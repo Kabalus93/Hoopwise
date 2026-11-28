@@ -33,6 +33,8 @@ struct SAMApp: App {
 
     @State private var isInitialized = false
     @State private var hasOnboarded = UserDefaults.standard.bool(forKey: "hasOnboarded")
+    /// The first-launch tour: once, to a new coach (WelcomeTourGate).
+    @State private var showsWelcomeTour = WelcomeTourGate.shouldShowAtLaunch()
 
     init() {
         // The Mac's window is frosted glass and every layer above it is
@@ -82,6 +84,11 @@ struct SAMApp: App {
                     splashView
                 } else if let shot = debugSheetShot {
                     debugSheetRoot(shot: shot)
+                } else if showsWelcomeTour {
+                    WelcomeTourView {
+                        WelcomeTourGate.markSeen()
+                        withAnimation(.easeInOut(duration: 0.25)) { showsWelcomeTour = false }
+                    }
                 } else if !hasOnboarded {
                     OnboardingView {
                         hasOnboarded = true

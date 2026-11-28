@@ -41,6 +41,7 @@ struct FlightyCoachProfileView: View {
         return .general
     }()
     @State private var macTextSize = MacTextSize.current
+    @State private var showingWelcomeTour = false
 
     private var coach: Coach {
         dataManager.coach
@@ -981,6 +982,22 @@ struct FlightyCoachProfileView: View {
                     .foregroundStyle(.secondary)
             }
             .padding(.vertical, 2)
+
+            // The first-launch tour again (WelcomeTourView); replaying it
+            // never changes whether it shows by itself.
+            Button {
+                showingWelcomeTour = true
+            } label: {
+                HStack {
+                    Label(isChinese ? "重看新手导览" : "Replay the Tour", systemImage: "sparkles.rectangle.stack")
+                    Spacer()
+                }
+            }
+            .foregroundStyle(.primary)
+            .accessibilityIdentifier("profile.replayTour")
+            .fullScreenCover(isPresented: $showingWelcomeTour) {
+                WelcomeTourView { showingWelcomeTour = false }
+            }
         }
     }
 
