@@ -169,13 +169,15 @@ enum GameImpact {
         let second: UUID
         let games: Int
         let wins: Int
+        /// Games their team lost (a draw is neither a win nor a loss).
+        var losses = 0
         /// Their team's average margin when they play together, in baskets.
         let margin: Double
     }
 
     /// Pairs with enough games on the same team, best margin first.
     static func pairs(_ games: [TeamGame]) -> [Pair] {
-        struct Tally { var games = 0, wins = 0, margin = 0.0 }
+        struct Tally { var games = 0, wins = 0, losses = 0, margin = 0.0 }
         var tally: [String: (UUID, UUID, Tally)] = [:]
         for game in games {
             for (side, sign) in [(game.a, 1.0), (game.b, -1.0)] {
@@ -186,13 +188,14 @@ enum GameImpact {
                         var entry = tally[key] ?? (side[i], side[j], Tally())
                         entry.2.games += 1; entry.2.margin += m
                         if m > 0 { entry.2.wins += 1 }
+                        if m < 0 { entry.2.losses += 1 }
                         tally[key] = entry
                     }
                 }
             }
         }
         return tally.values.filter { $0.2.games >= minimumPairGames }
-            .map { Pair(first: $0.0, second: $0.1, games: $0.2.games, wins: $0.2.wins, margin: $0.2.margin / Double($0.2.games)) }
+            .map { Pair(first: $0.0, second: $0.1, games: $0.2.games, wins: $0.2.wins, losses: $0.2.losses, margin: $0.2.margin / Double($0.2.games)) }
             .sorted { $0.margin != $1.margin ? $0.margin > $1.margin : $0.id < $1.id }
     }
 

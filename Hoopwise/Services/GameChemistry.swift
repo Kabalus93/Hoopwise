@@ -107,7 +107,7 @@ enum GameChemistry {
         let creation = made.map { Creation(playerId: $0.key, baskets: $0.value.0, assisted: $0.value.1) }
             .sorted { ($0.baskets, $0.assisted) > ($1.baskets, $1.assisted) }
         let duos = pairs.values.map { Duo(passer: $0.0, scorer: $0.1, count: $0.2) }
-            .sorted { $0.count > $1.count }
+            .sorted { $0.count != $1.count ? $0.count > $1.count : $0.id < $1.id }
         let playmakers = given.map { passer, targets -> Playmaker in
             let top = targets.max { $0.value < $1.value }
             return Playmaker(playerId: passer, assists: targets.values.reduce(0, +),

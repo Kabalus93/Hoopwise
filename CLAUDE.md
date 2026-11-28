@@ -931,6 +931,54 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   layout (summary beside the games, results under) with the waiting note;
   NOT seen: the two-column results on real data, the shooting cards, the
   re-evaluate sheet.
+  STORY FIRST, AND THE COACH ARRANGES IT (28 Nov 2026, later; Luther on the
+  page above: "still not convinced" — "just lists of numbers, too many
+  cards, numbers hard to trust"; wanted "story first … but give me a way to
+  change that within the app, reorganize or choose styles").
+  Services/GameStory.swift (pure): `takeaways` turns GameImpact.Report, the
+  program's shooting lines and GameChemistry into SENTENCES — a headline a
+  coach can check against memory ("X's teams have won 6 of 7", never the
+  model's number alone; a winner needs a winning record), what it means on
+  the court, what it stands on ("From 7 games") and a TRUST mark (Early
+  read < 10 games · Firming up · Solid ≥ 20). Kinds: whose teams win / lose
+  (worth ±0.3), best / worst pair, one player carrying the scoring, training
+  showing up or not, a rating the games disagree with, quiet players,
+  shooting (≥ 20 shots), baskets off a pass (≥ 10 logged). `lead` = the
+  strongest three, one a section before any speaks twice.
+  `GameDashboardSection` (impact, pairs, transfer, mismatch, watch, scoring,
+  connections, shooting), `GameDashboardStyle`, `GameDashboardLayout` —
+  device settings `games.dashboard.style` / `.order` / `.hidden`.
+  GameDashboardView: STORY (default) = one quiet line ("16 games · 6.4
+  points a game · 43% of baskets off a pass" — the four tiles are gone
+  there), ONE pane of up to three takeaways in large type
+  (`games.story`, rows `games.story.takeaway`; a tap opens that section's
+  numbers under the sentence), then THE NUMBERS: one pane of folded rows
+  (`games.fold.<section>`, a teaser at the row's end; two panes side by side
+  from 700 pt with four or more) with the This session | Program switch.
+  BRIEF = the sentences alone. DETAILED = the cards as before, in the
+  coach's order. The sliders button in the header
+  (`games.dashboard.customize`) → GameDashboardCustomizeSheet: the three
+  styles (`games.customize.style.<raw>`), every section with an eye to hide
+  it (`games.customize.toggle.<section>`) and a handle to drag; a hidden
+  section is left out of the story too; Reset. The story always reads the
+  WHOLE program. On a wide page the story sits beside the game list and the
+  numbers run under both. Game Insights (the older three lines) is unchanged
+  under it. Seen on the iPhone simulator (made-up season, two athletes):
+  the story with one takeaway, the folded rows, the customize sheet (style
+  and eye taps), Detailed; the wide layout on the iPad mini. NOT seen: three
+  takeaways on real data, dragging to reorder, an opened takeaway.
+  WORDING RULES (after an independent review the same night): a pair is
+  said as its record — "1 won, 4 lost in 5 games" (`Pair.losses`; a draw is
+  neither, and a pair needs more losses than wins to be a concern) with
+  "who else was on the team is not allowed for"; a training sentence
+  appears only when the numbers AS PRINTED differ (two decimals) and says
+  "earlier games … the latest", never cause; the off-a-pass words follow the
+  printed percentage (< 25 · < 40 · ≤ 60 · above); Chinese never says
+  他/她; ties (most frequent connection, most accurate shooter) break the
+  same way every time. The empty story says "Nothing stands out yet" once
+  there are six games (and that sections are hidden, when they are). The
+  reading is redone when a rating, a miss or any stat changes
+  (`analysisKey`). Tests: GameStoryTests.
   SHOOTING PERCENTAGE, A COMMON BENCH, AND THE SETUP PAGE THAT WOULD NOT
   SCROLL (28 Nov 2026, Luther). Create Game's settings card has a second
   row of chips (team games only):
