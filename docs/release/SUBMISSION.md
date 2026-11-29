@@ -20,6 +20,9 @@ page fixed, Español removed.
 2. ~~Support page placeholder~~ — done on 29 November: the placeholder
    "Download TestFlight" buttons are gone, and the support page and FAQ no
    longer mention signing in, a demo mode, TestFlight or a beta.
+3. ~~Website screenshots~~ — done on 29 November: the Home page's phone
+   mockup and gallery show the new screens (`docs/release/website/`), and no
+   old screenshot remains on the site.
 
 ## 2. Get the branch (2 min)
 
