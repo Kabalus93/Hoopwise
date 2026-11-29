@@ -10,9 +10,10 @@ import Foundation
 // player played a game when they are among its PARTICIPANTS (a stat line, the
 // floor of the teams that played, or a substitution after the start).
 //
-// MINUTES: nobody's time on the floor is timed — the app knows who played a
-// game, not for how long. A player is credited the LENGTH of each game they
-// took part in (its clock, `durationMinutes`). The table says so in its footer.
+// MINUTES = time ON THE COURT with the clock running (29 Nov 2026, Luther),
+// counted on the live screen (`SessionGame.secondsOnCourt`). Only games timed
+// that way count; a player with none shows "—", and per game divides by the
+// games that were timed — never a guess from the game's length.
 //
 // FIELD GOALS: only games that count misses (`tracksShots`) have attempts;
 // made = baskets made in those games. A player without such a game has no
@@ -58,7 +59,9 @@ enum GameLeaderboard {
         var id: UUID { playerId }
         let playerId: UUID
         var games = 0
-        var minutes = 0
+        /// Seconds on the court in timed games, and how many were timed.
+        var seconds = 0
+        var timedGames = 0
         var points = 0
         var rebounds = 0
         var assists = 0
@@ -75,7 +78,9 @@ enum GameLeaderboard {
             func scaled(_ v: Int) -> Double { perGame ? Double(v) / n : Double(v) }
             switch c {
             case .games: return Double(games)
-            case .minutes: return scaled(minutes)
+            case .minutes:
+                guard timedGames > 0 else { return nil }
+                return Double(seconds) / 60 / (perGame ? Double(timedGames) : 1)
             case .points: return scaled(points)
             case .rebounds: return scaled(rebounds)
             case .assists: return scaled(assists)
@@ -94,7 +99,10 @@ enum GameLeaderboard {
                 for player in game.participants.keys where !excluding.contains(player) {
                     var row = out[player] ?? Row(playerId: player)
                     row.games += 1
-                    row.minutes += max(0, game.durationMinutes)
+                    if let timed = game.secondsOnCourt, !timed.isEmpty {
+                        row.seconds += timed[player] ?? 0
+                        row.timedGames += 1
+                    }
                     if let line = game.stats(for: player) {
                         row.points += line.points
                         row.rebounds += line.rebounds
@@ -136,6 +144,11 @@ enum GameLeaderboard {
         let values = rows.compactMap { $0.value(column, perGame: perGame) }
         guard let top = values.max(), top > 0, values.contains(where: { $0 < top - 0.0001 }) else { return nil }
         return top
+    }
+
+    /// Whether any game in scope was timed on the court.
+    static func timesCourt(_ sessions: [SessionEvent]) -> Bool {
+        sessions.contains { s in !SessionLifecycle.didNotHappen(s) && s.games.contains { !($0.secondsOnCourt ?? [:]).isEmpty } }
     }
 
     /// Whether any game in scope counts misses (else the FG% column says why it is empty).

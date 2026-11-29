@@ -43,6 +43,13 @@ struct LiveGameScoringView: View {
     /// Set the moment the countdown reaches 0 so we don't fire the alarm
     /// every tick afterward. Reset by `resetTimer()` and on round transitions.
     @State private var hasFiredAlarm = false
+    /// Seconds of running clock per floor player not yet written into the
+    /// game (written every 15 s and whenever the clock stops) — TIME ON THE
+    /// COURT (29 Nov 2026).
+    @State private var pendingCourtSeconds: [UUID: Int] = [:]
+    /// Set when the screen itself resets the scores (a new round), so that
+    /// change is not read as points scored against the floor.
+    @State private var scoresResetting = false
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     // MARK: - Countdown helpers
@@ -149,6 +156,8 @@ struct LiveGameScoringView: View {
             .onReceive(timer) { _ in
                 guard isTimerRunning && game.status == .inProgress else { return }
                 timerSeconds += 1
+                for p in game.floorPlayers.keys { pendingCourtSeconds[p, default: 0] += 1 }
+                if timerSeconds % 15 == 0 { flushCourtSeconds() }
                 // First tick that crosses the duration: ring + vibrate but
                 // keep ticking. Coach manually ends the game from the toolbar.
                 if !hasFiredAlarm && isExpired {
@@ -156,6 +165,17 @@ struct LiveGameScoringView: View {
                     hasFiredAlarm = true
                 }
             }
+            // ON-COURT PLUS-MINUS: every change of a team's score once the
+            // game has started is credited to the players on the floor
+            // (Undo takes it back the same way).
+            .onChange(of: game.teamScores) { old, new in
+                if scoresResetting { scoresResetting = false; return }
+                guard game.startedAt != nil else { return }
+                for team in Set(old.keys).union(new.keys) {
+                    game.recordScoreChange(team: team, by: (new[team] ?? 0) - (old[team] ?? 0))
+                }
+            }
+            .onDisappear { flushCourtSeconds() }
             .onAppear {
                 if game.status == .inProgress, let startedAt = game.startedAt {
                     timerSeconds = Int(Date().timeIntervalSince(startedAt))
@@ -1083,7 +1103,16 @@ struct LiveGameScoringView: View {
         // The Button + simultaneous long press here re-added on release.
         return StatPressButton(label: localizedLabel, color: color, add: add, remove: remove)
     }
+    /// Write the counted court time into the game.
+    private func flushCourtSeconds() {
+        guard !pendingCourtSeconds.isEmpty else { return }
+        let seconds = pendingCourtSeconds
+        pendingCourtSeconds = [:]
+        game.addCourtSeconds(seconds)
+    }
+
     private func toggleTimer() {
+        if isTimerRunning { flushCourtSeconds() }
         isTimerRunning.toggle()
         if isTimerRunning {
             if game.status == .ready {
@@ -1099,6 +1128,10 @@ struct LiveGameScoringView: View {
         onSave()
     }
     private func resetTimer() {
+        // A restarted game starts its court time and plus-minus again.
+        pendingCourtSeconds = [:]
+        game.secondsOnCourt = nil
+        game.plusMinus = nil
         timerSeconds = 0
         isTimerRunning = false
         game.status = .ready
@@ -1149,6 +1182,7 @@ struct LiveGameScoringView: View {
     
     private func endRound() {
         isTimerRunning = false
+        flushCourtSeconds()
         
         // Determine winner of this round (use score(for:) which returns 0 if not set)
         let activeScores = game.activeTeamIds.map { teamId -> (UUID, Int) in
@@ -1177,7 +1211,13 @@ struct LiveGameScoringView: View {
                     endedAt: Date(),
                     winningTeamId: winner.0
                 )
-                onSaveCompletedRound?(completedRound)
+                var round = completedRound
+                round.secondsOnCourt = game.secondsOnCourt
+                round.plusMinus = game.plusMinus
+                onSaveCompletedRound?(round)
+                game.secondsOnCourt = nil
+                game.plusMinus = nil
+                scoresResetting = game.activeTeamIds.contains { game.score(for: $0) != 0 }
                 
                 // Rotate teams
                 game.rotateTeamsForWinner(winnerId: winner.0)
@@ -1228,6 +1268,7 @@ struct LiveGameScoringView: View {
     /// teams and lineups, `onCourt` playing.
     private func startNextGame(onCourt: [UUID]) {
         isTimerRunning = false
+        flushCourtSeconds()
         if game.status != .completed {
             game.status = .completed
             game.endedAt = Date()
@@ -1260,6 +1301,7 @@ struct LiveGameScoringView: View {
     }
 
     private func endGame() {
+        flushCourtSeconds()
         isTimerRunning = false; game.status = .completed; game.endedAt = Date()
         
         // Determine overall winner based on total scores

@@ -19,6 +19,10 @@ struct SessionGamesTabView: View {
     /// Organization coaches playing in this scrimmage / game prep: on game
     /// teams like anyone, left out of every stat and insight.
     var guestPlayers: [Student] = []
+    /// The athlete a leaderboard row or an analytics finding opened (the
+    /// session page hosts its own peep on the Attend tab only).
+    @State private var peepStudent: Student?
+    private var onOpenStudent: (Student) -> Void { { peepStudent = $0 } }
 
     /// Everyone who can be put on a team or scored.
     private var players: [Student] { enrolledStudents + guestPlayers }
@@ -38,10 +42,6 @@ struct SessionGamesTabView: View {
         return all.map { GameStatsReport.withoutPlayers(coachIds, in: $0) }
     }
 
-    private var gameStats: GameStatsReport.Report {
-        GameStatsReport.make(sessions: statsSessions, roster: enrolledStudents.map(\.id), current: session,
-                             excluding: Set(dataManager.staffCoaches.map(\.id)))
-    }
 
     
     private var isIPad: Bool {
@@ -70,7 +70,8 @@ struct SessionGamesTabView: View {
                 if statsSessions.contains(where: { $0.games.contains(where: GameStatsReport.played) }) {
                     GameLeaderboardView(session: session, programSessions: statsSessions,
                                         students: dataManager.students,
-                                        excluding: Set(dataManager.staffCoaches.map(\.id)))
+                                        excluding: Set(dataManager.staffCoaches.map(\.id)),
+                                        onOpen: onOpenStudent)
                         .padding(.horizontal, 16)
                 }
                 analyticsWindow
@@ -136,6 +137,9 @@ struct SessionGamesTabView: View {
                 )
             }
         }
+        .quickPeep(item: $peepStudent) { student in
+            StudentQuickPeepView(student: student, sessionId: session.id)
+        }
         .fullScreenCover(item: $selectedRecapGame) { game in
             GameRecapView(game: game, students: players, allGamesInSession: session.games)
         }
@@ -166,33 +170,15 @@ struct SessionGamesTabView: View {
         }
     }
 
-    /// ONE window at the foot of the tab: the story of the games, the
-    /// numbers folded under it, and at most three things worth acting on
-    /// (GameInsightsView) — each a quiet block inside it, not a pane of its own.
+    /// ONE window at the foot of the tab: only what needs the coach
+    /// (GameAnalytics — rewritten 29 Nov 2026).
     @ViewBuilder
     private var analyticsWindow: some View {
-        let report = gameStats
-        let insights = GameStatsReport.insights(report: report, sessions: statsSessions,
-                                                roster: enrolledStudents.map(\.id))
-        let played = statsSessions.contains { $0.games.contains(where: GameStatsReport.played) }
-        if played || !insights.isEmpty {
-            VStack(alignment: .leading, spacing: 24) {
-                if played {
-                    GameDashboardView(programSessions: statsSessions, session: session,
-                                      roster: enrolledStudents.map(\.id), students: dataManager.students,
-                                      excluding: Set(dataManager.staffCoaches.map(\.id)), part: .all)
-                }
-                if !insights.isEmpty {
-                    GameInsightsView(insights: insights, games: report.games, sessions: report.sessions,
-                                     students: dataManager.students)
-                }
-            }
-            .environment(\.analyticsWindow, true)
-            .padding(20)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .filmGlass(.regular, in: .rect(cornerRadius: 22))
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("games.analytics")
+        if statsSessions.contains(where: { $0.games.contains(where: GameStatsReport.played) }) {
+            GameAnalyticsView(programSessions: statsSessions, roster: enrolledStudents.map(\.id),
+                              students: dataManager.students,
+                              excluding: Set(dataManager.staffCoaches.map(\.id)),
+                              onOpen: onOpenStudent)
         }
     }
 

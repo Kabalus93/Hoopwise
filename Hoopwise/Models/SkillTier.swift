@@ -14,7 +14,8 @@ import Foundation
 // THE SCORE, per program (the group the child trains with):
 // · the coach's evaluation — the average of the rated octagon skills, at least
 //   `minimumRatedSkills` of the eight — 65 %;
-// · games — production per game in that program's games of the last
+// · games — production per game (per full game on the floor where the game
+//   was timed — `courtScale`) in that program's games of the last
 //   `gameWindowDays`, at least `minimumGames` — 35 %. Production is points +
 //   rebounds + 1.5 × assists + 2 × (steals + blocks).
 // Both are read RELATIVE to the group: the evaluation as points above or below
@@ -142,7 +143,8 @@ enum SkillLevel {
             for game in session.games where GameStatsReport.played(game) {
                 for (player, team) in game.participants where members.contains(player) {
                     let line = game.stats(for: player) ?? SessionPlayerStats(playerId: player, gameId: game.id, teamId: team)
-                    games[player, default: []].append((session.startTime, production(line, basketValue: game.basketValue)))
+                    let value = production(line, basketValue: game.basketValue) * courtScale(game, player)
+                    games[player, default: []].append((session.startTime, value))
                 }
             }
         }
@@ -155,6 +157,20 @@ enum SkillLevel {
             out[player] = used.reduce(0) { $0 + $1.value } / Double(used.count)
         }
         return out
+    }
+
+    /// TIME ON THE COURT (29 Nov 2026, Luther: "see if the above is being
+    /// taken into account when suggesting a player's level"). In a game the
+    /// live screen timed, production is read per FULL GAME on the floor —
+    /// what they made ÷ the share of the running clock they played — so a
+    /// player given four minutes is not compared on raw totals with one given
+    /// ten. The share is floored at a quarter of the game (a 30-second cameo
+    /// is not multiplied twentyfold). Untimed games count as they are.
+    static func courtScale(_ game: SessionGame, _ player: UUID) -> Double {
+        let total = game.timedSeconds
+        guard total > 0, let mine = game.secondsOnCourt?[player], mine > 0 else { return 1 }
+        let share = max(0.25, min(1, Double(mine) / Double(total)))
+        return 1 / share
     }
 
     /// Percentile (0 lowest … 1 highest, ties shared) of each value.

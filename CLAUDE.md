@@ -1050,6 +1050,50 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   the sliders button. Tests: GameLeaderboardTests. Seen on the iPad mini
   simulator (demo store, 3 players · 2 games); NOT seen on a phone (the
   numbers scroll beside the fixed names there) or with FG% data.
+  COURT TIME, PLUS-MINUS, ANALYTICS REWRITTEN, LEVEL (29 Nov 2026, later;
+  Luther: rows "open the player's quick peep"; "MIN … how long the player is
+  on the court while the in-game clock is running"; "rewrite analytics from
+  the ground up to be strictly useful and insightful. no noise"; "see if the
+  above is taken into account when suggesting a player's level").
+  · COURT TIME: `SessionGame.secondsOnCourt` and `plusMinus` ([UUID: Int],
+    games JSON, optional — older games have none). The live screen
+    (LiveGameScoringView) adds a second to every `floorPlayers` (each team on
+    court's first `starters`) on each tick of the RUNNING clock, written
+    every 15 s and whenever the clock stops, the round ends, the next game
+    starts or the screen goes (`flushCourtSeconds`); Reset clears both.
+    PLUS-MINUS: `.onChange(of: game.teamScores)` once the game has started
+    credits every change to the floor (+ for the scoring team, − for the
+    others; Undo takes it back the same way); a round's reset is not read
+    (`scoresResetting`). A completed round keeps its own. Leaderboard MIN =
+    those minutes in TIMED games only ("—" with none; per game ÷ timed games).
+  · ROWS OPEN THE QUICK PEEP (`games.leaderboard.row`); the Games tab hosts
+    its own `.quickPeep` (the session page's sits on the Attend tab only).
+  · ANALYTICS REWRITTEN: GameDashboardView, GameStory (+ its styles, order,
+    customize sheet) and GameInsightsView are DELETED. Services/
+    GameAnalytics.swift (pure) → at most FOUR findings, program-wide, each a
+    checkable headline, the evidence, ONE action, players, basis + trust:
+    rostered and not played (≥ 2 classes with games) · short court time
+    (≥ 3 timed games, ≤ half the group's median minutes) · on-court +/- per
+    10 min (≥ 30 timed minutes, ≥ 4 such players, ±3) — else whose teams win
+    (GameImpact, ≥ 6 games) · rating v games (Re-evaluate opens the sliders)
+    · one player ≥ 40 % of baskets · < 25 % of baskets off a pass · shoots a
+    lot and misses / makes a lot and rarely shoots (games counting misses)
+    · quiet players · training not / showing up · a pair that loses together.
+    Nothing crosses a line → one sentence saying what more is needed.
+    Views/Coaching/GameAnalyticsView.swift (`games.analytics`, findings
+    `games.analytics.finding`, worked out off the draw). GameStatsReport.
+    insights stays (tests) but nothing on screen reads it.
+  · THE LEVEL: `SkillLevel.courtScale` — in a timed game production is read
+    per FULL GAME on court (÷ their share of the running clock, floored at a
+    quarter), so less court time is not held against a player; untimed games
+    count as before. The level page says so. NOT taken into the level, on
+    purpose: plus-minus (noisy with shuffled teams in small samples) and
+    missed shots (only some games count them — it would punish the games
+    that do).
+  Tests: GameLeaderboardTests, GameAnalyticsTests, SessionWideLayoutUITests.
+  testGamesTabIsRecordsThenLeaderboardThenAnalytics (iPad mini: order, a row
+  opens the peep), GameStatsUITests. NOT seen: a live game being timed on a
+  device, a finding from court time or plus-minus on real data.
   WHAT THE RESULTS SAY — THE DASHBOARD REWORKED (28 Nov 2026, Luther, on
   the games dashboard: "is this the best we can do in terms of insight? … a
   better use of collected in-game data, be it to understand the group or

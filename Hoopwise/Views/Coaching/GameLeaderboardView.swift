@@ -11,6 +11,8 @@ struct GameLeaderboardView: View {
     let programSessions: [SessionEvent]
     let students: [Student]
     let excluding: Set<UUID>
+    /// A row opens the athlete's Quick Peep (29 Nov 2026, Luther).
+    var onOpen: ((Student) -> Void)? = nil
 
     @State private var chosenScope: Scope?
     enum Scope: Hashable { case session, program }
@@ -129,6 +131,10 @@ struct GameLeaderboardView: View {
                         nameCell(rank: i + 1, row.playerId)
                             .frame(height: rowHeight)
                             .overlay(alignment: .top) { if i > 0 { Divider() } }
+                            .contentShape(Rectangle())
+                            .onTapGesture { open(row.playerId) }
+                            .accessibilityAddTraits(.isButton)
+                            .accessibilityIdentifier("games.leaderboard.row")
                     }
                 }
                 .frame(width: nameWidth, alignment: .leading)
@@ -146,6 +152,8 @@ struct GameLeaderboardView: View {
                             }
                             .frame(height: rowHeight)
                             .overlay(alignment: .top) { if i > 0 { Divider() } }
+                            .contentShape(Rectangle())
+                            .onTapGesture { open(row.playerId) }
                         }
                     }
                 }
@@ -187,6 +195,11 @@ struct GameLeaderboardView: View {
         .accessibilityIdentifier("games.leaderboard.sort.\(c.rawValue)")
     }
 
+    private func open(_ id: UUID) {
+        guard let s = students.first(where: { $0.id == id }) else { return }
+        onOpen?(s)
+    }
+
     private func nameCell(rank: Int, _ id: UUID) -> some View {
         HStack(spacing: 8) {
             Text("\(rank)").font(.caption.monospacedDigit().weight(.semibold)).foregroundStyle(.tertiary)
@@ -225,6 +238,8 @@ struct GameLeaderboardView: View {
         switch c {
         case .fieldGoal: return "\(Int((v * 100).rounded()))%"
         case .games: return "\(Int(v))"
+        case .minutes:
+            return v < 10 ? String(format: "%.1f", v) : "\(Int(v.rounded()))"
         default:
             if v == 0 { return "0" }
             return perGame ? String(format: v < 10 ? "%.1f" : "%.0f", v) : "\(Int(v.rounded()))"
@@ -236,8 +251,10 @@ struct GameLeaderboardView: View {
     @ViewBuilder
     private func footer(rows: [GameLeaderboard.Row], sessions: [SessionEvent]) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(isChinese ? "分钟 = 所打比赛的时长（场上时间没有计时）。"
-                           : "MIN = the length of the games played (time on the floor isn't timed).")
+            Text(GameLeaderboard.timesCourt(sessions)
+                 ? (isChinese ? "分钟 = 比赛计时进行时在场上的时间。" : "MIN = time on the court while the game clock runs.")
+                 : (isChinese ? "分钟 = 比赛计时进行时在场上的时间，从这个版本之后计时的比赛开始记录。"
+                              : "MIN = time on the court while the game clock runs — counted in games timed from this version on."))
             if !GameLeaderboard.tracksShots(sessions) {
                 Text(isChinese ? "命中率需要记录投失的比赛：创建比赛时把“投篮”设为“进球 + 投失”。"
                                : "FG% needs games that count misses: set Shots to Makes + misses when you create a game.")

@@ -152,8 +152,8 @@ struct LevelPathSheet: View {
                     value: zh ? "每场 \(one(production))" : "\(one(production)) a game",
                     detail: s.groupProduction.map { zh ? "本组 \(one($0))" : "group \(one($0))" },
                     share: s.gameWeight)
-                Text(zh ? "比赛值 = 进球 ×2 + 篮板 + 助攻 ×1.5 +（抢断 + 盖帽）×2，取本组近六周的比赛。"
-                        : "A game counts baskets × 2 + rebounds + assists × 1.5 + (steals + blocks) × 2, over this group's games of the last six weeks.")
+                Text(zh ? "比赛值 = 进球 ×2 + 篮板 + 助攻 ×1.5 +（抢断 + 盖帽）×2，取本组近六周的比赛。计时的比赛按打满全场换算（上场时间少不吃亏）。"
+                        : "A game counts baskets × 2 + rebounds + assists × 1.5 + (steals + blocks) × 2, over this group's games of the last six weeks. In games played with the clock running it is read per full game on court, so less court time is not held against them.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             if s.rating == nil {

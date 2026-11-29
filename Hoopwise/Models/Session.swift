@@ -596,6 +596,16 @@ struct SessionGame: Codable, Hashable, Identifiable {
     /// With a common bench: the team a player was on when they went back to
     /// the bench — they played for it, and are on no team's list any more.
     var benchTeams: [UUID: UUID]?
+    /// TIME ON THE COURT (29 Nov 2026, Luther: "let MIN be how long the
+    /// player is on the court during games while the in-game clock is
+    /// running"): seconds each player spent on the floor with the clock
+    /// running, counted on the live screen. Games JSON, optional — games
+    /// played before it have none (their minutes are unknown, never guessed).
+    var secondsOnCourt: [UUID: Int]?
+    /// ON-COURT PLUS-MINUS (29 Nov 2026): every point scored while a player
+    /// was on the floor — + for their team's, − for the other's — once the
+    /// game had started. Games JSON, optional.
+    var plusMinus: [UUID: Int]?
     
     init(id: UUID = UUID(), sessionId: UUID, gameNumber: Int = 1,
          gameType: SessionGameType = .twoTeam, teams: [GameTeam] = [], 
@@ -656,13 +666,57 @@ struct SessionGame: Codable, Hashable, Identifiable {
         tracksShots = try? container.decodeIfPresent(Bool.self, forKey: .tracksShots)
         commonBench = try? container.decodeIfPresent([UUID].self, forKey: .commonBench)
         benchTeams = try? container.decodeIfPresent([UUID: UUID].self, forKey: .benchTeams)
+        secondsOnCourt = try? container.decodeIfPresent([UUID: Int].self, forKey: .secondsOnCourt)
+        plusMinus = try? container.decodeIfPresent([UUID: Int].self, forKey: .plusMinus)
     }
     
     private enum CodingKeys: String, CodingKey {
         case id, sessionId, gameNumber, gameType, teams, activeTeamIds, teamScores
         case playerStats, durationMinutes, basketValue, roundNumber, status, startedAt, endedAt
         case winningTeamId, notes, createdAt, updatedAt, baskets, playersPerSide, subbedIds
-        case plannedSubsDone, tracksShots, commonBench, benchTeams
+        case plannedSubsDone, tracksShots, commonBench, benchTeams, secondsOnCourt, plusMinus
+    }
+
+    /// Who is on the floor right now, player → team: each team on court's
+    /// first `starters` players (everyone on a team set up before starters).
+    /// Nobody in a game without teams.
+    var floorPlayers: [UUID: UUID] {
+        guard !gameType.isIndividual else { return [:] }
+        var out: [UUID: UUID] = [:]
+        let onCourt = activeTeamIds.isEmpty ? teams : teams.filter { activeTeamIds.contains($0.id) }
+        for team in onCourt {
+            for p in team.playerIds.prefix(min(team.starters ?? team.playerIds.count, team.playerIds.count)) { out[p] = team.id }
+        }
+        return out
+    }
+
+    /// A player's minutes on the court in this game, when it was timed.
+    func minutesOnCourt(_ playerId: UUID) -> Double? {
+        guard let s = secondsOnCourt, !s.isEmpty else { return nil }
+        return Double(s[playerId] ?? 0) / 60
+    }
+
+    /// The seconds the clock ran with players on the floor (the most any
+    /// player was on): the timed length of the game.
+    var timedSeconds: Int { secondsOnCourt?.values.max() ?? 0 }
+
+    /// The points scored with these players on the floor, per team (live
+    /// screen): + for the scoring team's floor, − for every other team's.
+    mutating func recordScoreChange(team: UUID, by delta: Int) {
+        guard delta != 0 else { return }
+        let floor = floorPlayers
+        guard !floor.isEmpty else { return }
+        var pm = plusMinus ?? [:]
+        for (p, t) in floor { pm[p, default: 0] += t == team ? delta : -delta }
+        plusMinus = pm
+    }
+
+    /// Seconds of running clock for everyone on the floor.
+    mutating func addCourtSeconds(_ seconds: [UUID: Int]) {
+        guard !seconds.isEmpty else { return }
+        var all = secondsOnCourt ?? [:]
+        for (p, s) in seconds { all[p, default: 0] += s }
+        secondsOnCourt = all
     }
     
     /// WHO PLAYED, player → team (20 Nov 2026, Luther: a player who took

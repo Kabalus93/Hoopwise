@@ -30,17 +30,27 @@ final class SessionWideLayoutUITests: XCTestCase {
         attach(app, "attend")
     }
 
-    func testGamesTabShowsTheDashboardBesideTheList() throws {
-        guard UIDevice.current.userInterfaceIdiom == .pad else { throw XCTSkip("iPad layout") }
+    /// The Games tab reads down (29 Nov 2026): the game records, then the
+    /// leaderboard, then the analytics window; a leaderboard row opens the
+    /// athlete's Quick Peep.
+    func testGamesTabIsRecordsThenLeaderboardThenAnalytics() throws {
         let app = launch(tab: 2)
-        let dash = app.descendants(matching: .any)["games.dashboard"].firstMatch
+        let board = app.descendants(matching: .any)["games.leaderboard"].firstMatch
+        guard board.waitForExistence(timeout: 20) else { throw XCTSkip("the demo program has no played games") }
         let newGame = app.buttons.matching(NSPredicate(format: "label CONTAINS 'New Game' OR label CONTAINS '新比赛'")).firstMatch
-        guard dash.waitForExistence(timeout: 20) else {
-            throw XCTSkip("the demo program has no played games")
-        }
         XCTAssertTrue(newGame.exists)
-        XCTAssertGreaterThan(dash.frame.minX, newGame.frame.minX, "the dashboard sits to the right of the list")
+        XCTAssertGreaterThan(board.frame.minY, newGame.frame.minY, "the leaderboard sits under the records")
+        let analytics = app.descendants(matching: .any)["games.analytics"].firstMatch
+        for _ in 0..<4 where !analytics.exists { app.swipeUp() }
+        XCTAssertTrue(analytics.waitForExistence(timeout: 10))
+        XCTAssertGreaterThan(analytics.frame.minY, board.frame.minY, "analytics at the bottom")
         attach(app, "games")
+        let row = app.descendants(matching: .any)["games.leaderboard.row"].firstMatch
+        for _ in 0..<4 where !row.isHittable { app.swipeDown() }
+        row.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["peep.handle"].firstMatch.waitForExistence(timeout: 10)
+                      || app.buttons["Edit Student"].waitForExistence(timeout: 5), "the row opens the Quick Peep")
+        attach(app, "peep")
     }
 
     private func attach(_ app: XCUIApplication, _ name: String) {

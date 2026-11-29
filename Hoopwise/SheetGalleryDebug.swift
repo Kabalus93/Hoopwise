@@ -170,38 +170,20 @@ enum SheetGalleryDebug {
                 missing("editStudent: no enrolled student")
             }
 
-        case "gameStats":
-            // The Games tab's insights over a made-up season of the first
-            // program's roster (its last player never plays) —
-            // built in memory, never saved.
-            if let program = dm.programs.first {
-                let roster = program.enrolledStudentIds
-                let sessions = demoSessions(roster: roster.count > 1 ? Array(roster.dropLast()) : roster)
-                let report = GameStatsReport.make(sessions: sessions, roster: roster, current: sessions.last)
-                ScrollView {
-                    GameInsightsView(insights: GameStatsReport.insights(report: report, sessions: sessions, roster: roster),
-                                     games: report.games, sessions: report.sessions, students: dm.students)
-                        .padding(16)
-                }
-                .background(Color(.systemGroupedBackground))
-            } else {
-                missing("gameStats: no program")
-            }
-
-        case "gameDashboard":
-            // The Games tab's dashboard over the same made-up season — in
-            // memory, never saved.
+        case "gameStats", "gameDashboard", "gameAnalytics":
+            // The Games tab's analytics (GameAnalytics, 29 Nov 2026) over a
+            // made-up season of the first program's roster (its last player
+            // never plays) — built in memory, never saved.
             if let program = dm.programs.first {
                 let roster = program.enrolledStudentIds
                 let sessions = demoSessions(roster: roster.count > 1 ? Array(roster.dropLast()) : roster)
                 ScrollView {
-                    GameDashboardView(programSessions: sessions, session: sessions.last!, roster: roster,
-                                      students: dm.students, excluding: [])
+                    GameAnalyticsView(programSessions: sessions, roster: roster, students: dm.students, excluding: [])
                         .padding(16)
                 }
                 .background(Color(.systemGroupedBackground))
             } else {
-                missing("gameDashboard: no program")
+                missing("gameAnalytics: no program")
             }
 
         case "studentProfile":
