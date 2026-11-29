@@ -57,6 +57,7 @@ struct GameDashboardView: View {
     @AppStorage(GameDashboardLayout.orderKey) private var orderRaw = ""
     @AppStorage(GameDashboardLayout.hiddenKey) private var hiddenRaw = ""
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.analyticsWindow) private var inWindow
 
     private var style: GameDashboardStyle { GameDashboardStyle(rawValue: styleRaw) ?? .story }
     private var hidden: Set<GameDashboardSection> { GameDashboardLayout.hidden(from: hiddenRaw) }
@@ -221,7 +222,7 @@ struct GameDashboardView: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .filmGlass(.regular, in: .rect(cornerRadius: 18))
+        .analyticsPane(radius: 18)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("games.story")
     }
@@ -326,7 +327,7 @@ struct GameDashboardView: View {
         }
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .filmGlass(.regular, in: .rect(cornerRadius: 16))
+        .analyticsPane(radius: 16)
     }
 
     /// A few characters at the row's end saying what is inside.
@@ -729,12 +730,23 @@ struct GameDashboardView: View {
 
     private func header(showsScope: Bool) -> some View {
         HStack(alignment: .center) {
-            Label {
-                Text(isChinese ? "比赛看板" : "GAME DASHBOARD").font(.caption2.weight(.bold)).monospaced()
-            } icon: {
-                Image(systemName: "chart.xyaxis.line").font(.caption)
+            if inWindow {
+                // The window's own title (29 Nov 2026): the analytics sit in
+                // one window at the foot of the Games tab, under the leaderboard.
+                Label {
+                    Text(isChinese ? "分析" : "ANALYTICS").font(.caption.weight(.bold)).monospaced()
+                } icon: {
+                    Image(systemName: "sparkles").font(.caption)
+                }
+                .foregroundStyle(Color.accentColor)
+            } else {
+                Label {
+                    Text(isChinese ? "比赛看板" : "GAME DASHBOARD").font(.caption2.weight(.bold)).monospaced()
+                } icon: {
+                    Image(systemName: "chart.xyaxis.line").font(.caption)
+                }
+                .foregroundStyle(.secondary)
             }
-            .foregroundStyle(.secondary)
             Spacer()
             if showsScope { scopePicker }
             Button { customizing = true } label: {
@@ -786,7 +798,7 @@ struct GameDashboardView: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .filmGlass(.regular, in: .rect(cornerRadius: 14))
+        .analyticsPane(radius: 14)
     }
 
     // MARK: How they score
@@ -913,7 +925,7 @@ struct GameDashboardView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .filmGlass(.regular, in: .rect(cornerRadius: 16))
+        .analyticsPane(radius: 16)
     }
 
     private func student(_ id: UUID) -> Student? { students.first { $0.id == id } }
@@ -1028,4 +1040,36 @@ struct GameDashboardCustomizeSheet: View {
             }
         }
     }
+}
+
+
+// MARK: - The analytics window (29 Nov 2026)
+
+/// Inside the Games tab's ANALYTICS window the dashboard's panes and the
+/// insights stop being glass panes of their own (a pane in a pane): they
+/// become quiet inset blocks of the one window.
+private struct AnalyticsWindowKey: EnvironmentKey { static let defaultValue = false }
+
+extension EnvironmentValues {
+    var analyticsWindow: Bool {
+        get { self[AnalyticsWindowKey.self] }
+        set { self[AnalyticsWindowKey.self] = newValue }
+    }
+}
+
+private struct AnalyticsPane: ViewModifier {
+    let radius: CGFloat
+    @Environment(\.analyticsWindow) private var inWindow
+    func body(content: Content) -> some View {
+        if inWindow {
+            content.background(RoundedRectangle(cornerRadius: radius, style: .continuous).fill(Color.primary.opacity(0.045)))
+        } else {
+            content.filmGlass(.regular, in: .rect(cornerRadius: radius))
+        }
+    }
+}
+
+extension View {
+    /// A pane of the games dashboard: glass on its own, an inset block in the analytics window.
+    func analyticsPane(radius: CGFloat) -> some View { modifier(AnalyticsPane(radius: radius)) }
 }

@@ -1023,6 +1023,33 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   looked at on screen: the two chips, the MISS button, the common bench card
   or its live strip. LiveGameBenchUITests is an iPad test (it expects both
   teams' panels) and fails on a phone simulator.
+  THE LEADERBOARD + ONE ANALYTICS WINDOW (29 Nov 2026, Luther: "a stats
+  leader page … keep the game records and under set a leaderboard with games
+  played, minutes played, points, rebounds, assists, steals, blocks, field
+  goal percentage. The rest of the data is analytics that should go at the
+  bottom of the page in one well designed window that is giving smart
+  context"). The Games tab is now ONE column on every width (≤ 1100 pt on a
+  wide page): the game records → GameLeaderboardView (`games.leaderboard`) →
+  the ANALYTICS window (`games.analytics`). The summary-beside-the-games
+  layout is gone. LEADERBOARD (Services/GameLeaderboard.swift, pure): a row a
+  PARTICIPANT of a played game (skipped classes out, staff coaches out) —
+  GP · MIN · PTS · REB · AST · STL · BLK · FG%; tap a column to sort
+  (`games.leaderboard.sort.<col>`, remembered `games.leaderboard.sort`),
+  Per game | Totals (`games.leaderboard.mode`, `games.leaderboard.perGame`),
+  This session | Program (`games.leaderboard.scope`, starts on this session
+  when it has games), top 8 then "Show all". MINUTES ARE NOT TIMED: each
+  player is credited the length (`durationMinutes`) of every game they took
+  part in — the footer says so. FG% only from games that count misses
+  (`tracksShots`): made / made + misses; none → "—" and a footer line saying
+  to set Shots to Makes + misses. A column's leader is amber only when
+  someone is behind (no leader in a tie for all, or a column of zeros);
+  zeros are dim. ANALYTICS WINDOW: one glass card holding the dashboard
+  (story, the numbers, or Detailed — the coach's style) and Game Insights;
+  env `analyticsWindow` turns their panes into quiet inset blocks
+  (`.analyticsPane(radius:)`) and the dashboard's header reads ANALYTICS with
+  the sliders button. Tests: GameLeaderboardTests. Seen on the iPad mini
+  simulator (demo store, 3 players · 2 games); NOT seen on a phone (the
+  numbers scroll beside the fixed names there) or with FG% data.
   WHAT THE RESULTS SAY — THE DASHBOARD REWORKED (28 Nov 2026, Luther, on
   the games dashboard: "is this the best we can do in terms of insight? … a
   better use of collected in-game data, be it to understand the group or

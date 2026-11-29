@@ -59,33 +59,27 @@ struct SessionGamesTabView: View {
             // By the tab's OWN width: in the Mac's class workspace the tab
             // shares the window with the roster and the sidebar, and at
             // ~400 pt the dashboard's tiles broke their words letter by letter.
-            if horizontalSizeClass == .regular && tabWidth >= 620 {
-                // The game list beside the summary; what the results say
-                // across the whole width under both (it sat in the right
-                // half only, with the left empty under a short game list).
-                VStack(alignment: .leading, spacing: 24) {
-                    HStack(alignment: .top, spacing: 20) {
-                        gamesColumn
-                            .frame(minWidth: 320, idealWidth: 420, maxWidth: 480)
-                        analysis(.summary)
-                            .padding(.top, 12)
-                            .padding(.trailing, 16)
-                            .frame(maxWidth: .infinity)
-                    }
-                    analysis(.results)
+            // THE PAGE (29 Nov 2026, Luther: "keep the game records and under
+            // set a leaderboard … the rest of the data is analytics that
+            // should go at the bottom of the page in one well designed window
+            // that is giving smart context"): the game records, the
+            // leaderboard, then ONE analytics window. The same order on
+            // every width; a wide page only gives each more room.
+            VStack(alignment: .leading, spacing: 24) {
+                gamesColumn
+                if statsSessions.contains(where: { $0.games.contains(where: GameStatsReport.played) }) {
+                    GameLeaderboardView(session: session, programSessions: statsSessions,
+                                        students: dataManager.students,
+                                        excluding: Set(dataManager.staffCoaches.map(\.id)))
                         .padding(.horizontal, 16)
                 }
-                .padding(.top, 8)
-                .padding(.bottom, 100)
-            } else {
-                VStack(spacing: 24) {
-                    gamesColumn
-                    analysis(.all)
-                        .padding(.horizontal, 16)
-                    Spacer(minLength: 76)
-                }
-                .padding(.top, 8)
+                analyticsWindow
+                    .padding(.horizontal, 16)
+                Spacer(minLength: 76)
             }
+            .frame(maxWidth: horizontalSizeClass == .regular ? 1100 : .infinity)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 8)
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { tabWidth = $0 }
         .alert(LocalizationManager.shared.currentLanguage == .chinese ? "删除比赛" : "Delete Game", isPresented: Binding(
@@ -172,24 +166,33 @@ struct SessionGamesTabView: View {
         }
     }
 
-    /// The dashboard, then at most three things worth acting on from the
-    /// program's games so far (October 2026, Luther: limited, smart).
+    /// ONE window at the foot of the tab: the story of the games, the
+    /// numbers folded under it, and at most three things worth acting on
+    /// (GameInsightsView) — each a quiet block inside it, not a pane of its own.
     @ViewBuilder
-    private func analysis(_ part: GameDashboardView.Part) -> some View {
+    private var analyticsWindow: some View {
         let report = gameStats
         let insights = GameStatsReport.insights(report: report, sessions: statsSessions,
                                                 roster: enrolledStudents.map(\.id))
         let played = statsSessions.contains { $0.games.contains(where: GameStatsReport.played) }
-        VStack(alignment: .leading, spacing: 24) {
-            if played {
-                GameDashboardView(programSessions: statsSessions, session: session,
-                                  roster: enrolledStudents.map(\.id), students: dataManager.students,
-                                  excluding: Set(dataManager.staffCoaches.map(\.id)), part: part)
+        if played || !insights.isEmpty {
+            VStack(alignment: .leading, spacing: 24) {
+                if played {
+                    GameDashboardView(programSessions: statsSessions, session: session,
+                                      roster: enrolledStudents.map(\.id), students: dataManager.students,
+                                      excluding: Set(dataManager.staffCoaches.map(\.id)), part: .all)
+                }
+                if !insights.isEmpty {
+                    GameInsightsView(insights: insights, games: report.games, sessions: report.sessions,
+                                     students: dataManager.students)
+                }
             }
-            if part != .summary, !insights.isEmpty {
-                GameInsightsView(insights: insights, games: report.games, sessions: report.sessions,
-                                 students: dataManager.students)
-            }
+            .environment(\.analyticsWindow, true)
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .filmGlass(.regular, in: .rect(cornerRadius: 22))
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("games.analytics")
         }
     }
 
