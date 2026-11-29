@@ -66,13 +66,12 @@ final class ReleaseScreens: XCTestCase {
     private func t(_ en: String, _ chinese: String) -> String { zh ? chinese : en }
 
     private func tab(_ en: String, _ chinese: String) {
+        // One tap. (`isSelected` never turns true on this tab bar, and tapping
+        // a tab that is already showing again and again is not harmless.)
         let button = app.tabBars.buttons[t(en, chinese)]
-        for _ in 0..<4 {
-            guard button.waitForExistence(timeout: 8) else { break }
-            button.tap()
-            sleep(1)
-            if button.isSelected { return }
-        }
+        guard button.waitForExistence(timeout: 8) else { return }
+        button.tap()
+        sleep(2)
     }
 
     /// Taps the first hittable element whose label contains `text`.

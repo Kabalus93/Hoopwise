@@ -109,8 +109,18 @@
 
 ## Proof
 
-Screenshots of every main screen running in Chinese are in
-`evidence/zh/` (taken on the fictional demo academy, see AUDIT.md for how).
+Every main screen running in Chinese: `evidence/zh/iphone/` (33 screens,
+iPhone 18 Pro) and `evidence/zh/ipad/` (12, iPad Pro 13-inch), captured by
+`SAMpUITests/ReleaseScreens` on the fictional demo academy with the app
+language set to Chinese and the simulator's region set to China.
+
+What is still English in those screenshots, and why:
+- "1 minute ago" on Home's play card — a relative time, formatted by the
+  system in the bundle's language.
+- "Private · 唐果" — the stored name of a private client's own program.
+- "Mikan Drill", "Zone-23", "Box-1", "23 Stack" — proper names of drills and
+  plays, as in the library.
+- The iPad status bar's date — the system's.
 
 ## Re-running the checks
 

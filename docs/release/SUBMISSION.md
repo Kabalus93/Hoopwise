@@ -30,7 +30,7 @@ git log --oneline main..release/app-store-prep
 git merge release/app-store-prep
 ```
 
-Four commits: the tour, the localization, the cleanup, the assets and docs.
+Six commits: the tour, the localization, the cleanup, the handoff, the screenshots, and the simulators' tidy-up of the docs.
 If another session has work in progress on `main`, merge after it lands.
 
 ## 3. Optional but recommended: remove Español from the language picker (2 min)
@@ -180,11 +180,9 @@ The header image ("Every session. With purpose.") can stay.
 - "Automatically release this version" is selected on your page, so it goes
   live when approved.
 - Put the App Store link on the support page.
-- Delete the two simulators I made if you like:
-
-  ```bash
-  xcrun simctl delete "HW Prep iPhone" "HW Prep iPad" "HW Prep Seed"
-  ```
+- Nothing of mine is left on the Mac: I deleted the simulators I created
+  ("HW Prep …") and my build folders when I finished, because the disk was
+  nearly full.
 
 ---
 
@@ -204,9 +202,17 @@ xcrun xcresulttool export attachments --path build/screens.xcresult --output-pat
 
 `TEST_RUNNER_HOOPWISE_LANG=zh` for Chinese; an iPad Pro 13-inch simulator for
 the iPad set. The run uses the fictional demo academy
-(`Hoopwise/DemoAcademy.swift`) in its own store with iCloud off, so it is safe
-on a simulator signed into your iCloud; all the same, I ran it only on
-simulators that have never been signed in.
+(`Hoopwise/DemoAcademy.swift`) in its own store with iCloud off, and the
+harness refuses to capture anything unless Home is greeting the demo coach, so
+it is safe on a simulator signed into your iCloud. All the same, I ran it only
+on simulators I created for the night, which were never signed in. The first
+launch on a simulator seeds the academy and takes about a minute.
+
+Known blemishes in tonight's set, if you retake: the live card on Home shows
+whichever drill the clock has reached, and one library drill's name carries a
+German parenthetical ("Shooting in Pairs (Wurf zu zweit)"); the Games shot's
+headline is whatever the made-up results produce ("Maya Chen's teams have
+lost 5 of 8").
 
 ---
 
@@ -238,9 +244,9 @@ simulators that have never been signed in.
   policy, all inside Apple's limits (COUNTS.md).
 - **Handoff** (Phase 5): this file.
 
-Four commits on `release/app-store-prep`, each made only after the iOS build,
-the whole unit suite (578 tests), the phase's UI tests and the Mac build
-passed. Nothing was pushed, uploaded or deployed.
+Six commits on `release/app-store-prep`. Every commit that touches app code
+was made only after the iOS build, the whole unit suite (578 tests), the
+tour's UI tests and the Mac build passed. Nothing was pushed, uploaded or deployed.
 
 ## Not done
 
@@ -260,7 +266,7 @@ passed. Nothing was pushed, uploaded or deployed.
 
 ## Decisions made without you
 
-All 30 are in DECISIONS.md with reasons. The ones most worth a second look:
+All 31 are in DECISIONS.md with reasons. The ones most worth a second look:
 
 1. The tour is pages of its own, not coach marks over the real screens, and
    only new installs see it automatically.
