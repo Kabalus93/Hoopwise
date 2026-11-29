@@ -14,10 +14,13 @@ Español option, you settled on the 29th: it is removed).
 ## 1. Publish the privacy policy and tidy the support page (10 min)
 
 1. Publish the text of `docs/release/listing/privacy-policy.md` at
-   **https://hoopwise.base44.app/Privacy**. The page exists but is empty, and
-   the app's own Settings → Privacy row now opens it.
-2. On **https://hoopwise.base44.app/Support**, remove or replace the literal
-   `[TESTFLIGHT_LINK_HERE]` in the Download line.
+   **https://hoopwise.base44.app/Privacy**, replacing what is there. The live
+   page holds the October policy, which still says the app loads Unsplash
+   images and records measurements. The app's own Settings → Privacy row
+   opens this page.
+2. ~~Support page placeholder~~ — done on 29 November: the placeholder
+   "Download TestFlight" buttons are gone, and the support page and FAQ no
+   longer mention signing in, a demo mode, TestFlight or a beta.
 
 ## 2. Get the branch (2 min)
 
