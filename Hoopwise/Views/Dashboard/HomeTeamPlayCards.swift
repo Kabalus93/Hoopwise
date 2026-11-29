@@ -200,7 +200,7 @@ struct HomePlayCard: View {
                             }
                             .foregroundStyle(edited ? Color.accentColor : .secondary)
                             Text("·").foregroundStyle(.tertiary)
-                            Text(mark.date, format: .relative(presentation: .named))
+                            Text(mark.date, format: .relative(presentation: .named).locale(AreaLanguage.appLocale))
                                 .font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
                         }
                     }

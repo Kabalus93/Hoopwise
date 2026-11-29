@@ -1,5 +1,6 @@
 #if DEBUG
 import SwiftUI
+import SwiftData
 import UIKit
 
 /// A FICTIONAL academy, seeded from nothing, for App Store screenshots and
@@ -43,6 +44,10 @@ enum DemoAcademy {
             seed(dm, zh: zh)
             print("DemoAcademy seeded \(language): athletes \(dm.students.count) programs \(dm.programs.count) phases \(dm.microCycles.count) sessions \(dm.sessionEvents.count) contracts \(dm.contracts.count) games \(dm.sessionEvents.reduce(0) { $0 + $1.games.count })")
         }
+        // The starter plays are seeded once per DEVICE; each demo store needs
+        // its own copy, in its own language.
+        let added = JournalPlayLibrary.restoreStarters(dm.modelContext, language: zh ? .zh : .en)
+        if added > 0 { try? dm.modelContext.save() }
         restage(dm, zh: zh, language: language)
         print("DemoAcademy ready \(language): sessions \(dm.sessionEvents.count) completed \(dm.sessionEvents.filter { $0.status == .completed }.count)")
     }

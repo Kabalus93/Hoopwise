@@ -5438,6 +5438,57 @@ changed. Test: ProgramListGroupTests. Not looked at on screen.
   (Luther, 30 October 2026). Real business names from the coach's store
   (e.g. 酷迅) must not appear in App Store screenshots.
 
+## App Store prep (29 November 2026, branch release/app-store-prep)
+Done unattended overnight at Luther's request; `docs/release/` is the record:
+DECISIONS.md (every choice made without him), AUDIT.md (fixed / deferred /
+needs his decision), LOCALIZATION_AUDIT.md, GLOSSARY.md, SUBMISSION.md (his
+steps), `listing/` (store text, review notes, privacy answers, the privacy
+policy to host), `screenshots/`, `evidence/`.
+- FIRST-LAUNCH TOUR: Views/Onboarding/WelcomeTourView.swift + WelcomeTourGate.
+  Splash → tour (six steps, each a drawing made in code; English | 中文 switch
+  in its top bar) → the existing name step. Shown once, to a NEW install only
+  (`welcomeTour.seen`; a coach past the name step is never interrupted);
+  Settings → About → "Replay the Tour". Tests: WelcomeTourGateTests,
+  WelcomeTourUITests.
+- ONE CHINESE TERM PER CONCEPT: docs/release/GLOSSARY.md. Program 项目 ·
+  Session 课程 (counted 节课) · prepaid session 课时 · Drill 训练 · Present 到场 ·
+  Attendance 出勤 · Roll call 点名 · Bundle 课时包 · Contract 合同 · Organization
+  机构 · Player 球员 · Athlete 学员. `python3 tools/release/l10n_terms.py` exits
+  1 when a replaced term comes back; `l10n_scan.py` lists UI literals with no
+  Chinese (run `dead_types.py` first — it writes the spans to skip).
+  `l10n_apply.py` adds Chinese by line number without touching the English.
+- STILL NO zh-Hans.lproj (Luther's decision, AUDIT.md #4). Consequences
+  handled without it: permission prompts are bilingual in one string;
+  `AreaLanguage.appIsChinese` / `appLocale` (nonisolated, read the
+  `app_language` key) — model display names (session status / type, game
+  status, training focus) are bilingual at the source through the first, and
+  the views' date formats pass the second (the system formats dates in the
+  BUNDLE's language, i.e. English).
+- WIDGETS AND NOTIFICATION CARDS FOLLOW THE APP LANGUAGE: the snapshot has an
+  optional `language` (`NextUpSnapshot.isChinese`, `nameLines(chinese:)`,
+  `Reason.chipLabel(chinese:)`, `WidgetGalleryText`); a notification is
+  stamped with `hw.lang` (`NotificationCard.appLanguage`, a closure set in
+  SAMApp.init — the shared file must not read UserDefaults, the notification
+  extension has no privacy manifest).
+- DEMO ACADEMY (DEBUG): Hoopwise/DemoAcademy.swift. `HOOPWISE_DEMO_ACADEMY=en|zh`
+  opens `demo-academy-<lang>.store` (CloudKit off, via ScreenshotStore.url) and
+  seeds a FICTIONAL academy from nothing through the app's own writers: 16
+  athletes with faces drawn in code (transparent, so level colours show), two
+  group programs planned by CyclePlanner, history, games with basket logs,
+  evaluations, two private clients, a team, reminders. Every launch restages a
+  U10 class LIVE NOW. `HOOPWISE_DEMO_ACADEMY_RESET=1` starts over. Use THIS for
+  screenshots — never the pruned copy of the real roster. SAMpUITests/
+  ReleaseScreens (gated: TEST_RUNNER_HOOPWISE_RELEASE_SCREENS=1,
+  TEST_RUNNER_HOOPWISE_LANG) captures every main screen on it and refuses to
+  capture unless Home greets the demo coach.
+- CLEANED: 22 wholly unreferenced files, the KuxunLogo / AppLogo /
+  ProfileBackgrounds / HoopwiseLogo assets, breakthrough_drills.json, the
+  microphone and speech-recognition usage keys (only dead code used them).
+  Settings → Help / Privacy / Terms open hoopwise.base44.app/Support, /Privacy
+  and Apple's standard EULA (they opened Apple's own pages).
+- LESSON: eight parallel subagents exhausted the account's 5-hour usage limit
+  in minutes and stalled the night for 3.5 hours. Sweep with scripts.
+
 ## Tests: never let CloudKit into the test process
 - ModelConfiguration's `cloudKitDatabase` defaults to **.automatic**, which
   attaches CloudKit mirroring whenever the target has the iCloud entitlement

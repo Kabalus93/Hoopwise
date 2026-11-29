@@ -45,6 +45,14 @@ final class ReleaseScreens: XCTestCase {
         // The first launch seeds the academy (a minute); later ones restage.
         _ = app.tabBars.buttons.firstMatch.waitForExistence(timeout: 180)
         sleep(4)
+        // Never capture anything but the fictional academy: its coach greets
+        // from Home. Any other store (a launch that lost its environment on a
+        // simulator that has real data) ends the test here.
+        let coach = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", zh ? "林浩" : "Jordan")).firstMatch
+        if !coach.waitForExistence(timeout: 20) {
+            app.terminate()
+            throw XCTSkip("not the demo academy — nothing captured")
+        }
     }
 
     private func shot(_ name: String) {
@@ -113,6 +121,10 @@ final class ReleaseScreens: XCTestCase {
     }
 
     func test03Session() {
+        // Through the calendar, so the session is a full page on an iPad too
+        // (from Home it opens as a sheet).
+        tab("Sessions", "课程")
+        _ = tap(t("Calendar", "日历"))
         guard tap(u10) else { shot("08-session-missing"); return }
         sleep(2)
         if tap(t("Plan", "计划")) { shot("08-session-plan") }
@@ -132,8 +144,10 @@ final class ReleaseScreens: XCTestCase {
     func test04Athletes() {
         tab("Athletes", "学员")
         shot("14-athletes")
-        let row = app.descendants(matching: .any).matching(identifier: "athletes.row").firstMatch
-        if row.waitForExistence(timeout: 5), row.isHittable { row.tap() } else { _ = tap(t("Maya Chen", "陈悦")) }
+        if !tap(t("Maya Chen", "陈悦")) {
+            let row = app.descendants(matching: .any).matching(identifier: "athletes.row").firstMatch
+            if row.waitForExistence(timeout: 5), row.isHittable { row.tap() }
+        }
         sleep(2)
         shot("15-athlete")
         app.swipeUp()

@@ -917,7 +917,7 @@ struct FlightyActionableDashboard: View {
                         .fill(.white)
                         .frame(width: 8, height: 8)
                         .symbolEffect(.pulse, options: .repeating)
-                    Text("LIVE")
+                    Text(fileZh ? "进行中" : "LIVE")
                         .font(.caption.weight(.bold))
                         .monospaced()
                 }
@@ -1099,7 +1099,7 @@ struct FlightyActionableDashboard: View {
 
                         if let hero = hero {
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                Text(hero.name)
+                                Text(hero.primaryDisplayName)
                                     .font(.title2.bold())
                                     .foregroundStyle(.primary)
                                     .lineLimit(1)
@@ -1595,7 +1595,7 @@ struct AllAttentionItemsSheet: View {
                                 .foregroundStyle(AppTheme.warningColor)
                         }
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(item.student.name)
+                            Text(item.student.primaryDisplayName)
                                 .font(.body.weight(.medium))
                                 .foregroundStyle(.primary)
                                 .lineLimit(1)
@@ -1826,7 +1826,7 @@ struct LiveSessionActivityCard: View {
                             .fill(engine.isPaused ? Color.secondary : Color.red)
                             .frame(width: 8, height: 8)
                             .symbolEffect(.pulse, options: .repeating, isActive: !engine.isPaused)
-                        Text(engine.isPaused ? "PAUSED" : "LIVE")
+                        Text(fileZh ? (engine.isPaused ? "已暂停" : "进行中") : (engine.isPaused ? "PAUSED" : "LIVE"))
                             .font(.caption2.weight(.bold))
                             .monospaced()
                             .foregroundStyle(engine.isPaused ? Color.secondary : Color.red)
@@ -1860,12 +1860,12 @@ struct LiveSessionActivityCard: View {
                         Image(systemName: "figure.basketball")
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                        Text(current.drill.name)
+                        Text(current.drill.localizedName)
                             .font(.subheadline)
                             .lineLimit(1)
                         Text("·")
                             .foregroundStyle(.tertiary)
-                        Text("\(engine.currentDrillIndex + 1) of \(engine.drills.count)")
+                        Text(fileZh ? "第 \(engine.currentDrillIndex + 1) / \(engine.drills.count) 项" : "\(engine.currentDrillIndex + 1) of \(engine.drills.count)")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .monospacedDigit()

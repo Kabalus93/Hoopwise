@@ -1,0 +1,298 @@
+# Submitting Hoopwise 3.0 — your steps, in order
+
+Everything here is yours to do: I did not touch App Store Connect, push,
+deploy the CloudKit schema, or change signing. Paths are relative to the repo.
+Allow about an hour, most of it waiting for the build to process.
+
+Before you start, read two short things: **DECISIONS.md** (what I chose
+without you) and the **"Needs your decision"** table in **AUDIT.md**.
+Decisions 1, 2, 3 and 5 there should be settled before you submit.
+
+---
+
+## 1. Publish the privacy policy and tidy the support page (10 min)
+
+1. Publish the text of `docs/release/listing/privacy-policy.md` at
+   **https://hoopwise.base44.app/Privacy**. The page exists but is empty, and
+   the app's own Settings → Privacy row now opens it.
+2. On **https://hoopwise.base44.app/Support**, remove or replace the literal
+   `[TESTFLIGHT_LINK_HERE]` in the Download line.
+
+## 2. Get the branch (2 min)
+
+In your normal checkout (`~/Developer/hoopwise`), with nothing uncommitted:
+
+```bash
+git log --oneline main..release/app-store-prep
+```
+
+```bash
+git merge release/app-store-prep
+```
+
+Four commits: the tour, the localization, the cleanup, the assets and docs.
+If another session has work in progress on `main`, merge after it lands.
+
+## 3. Optional but recommended: remove Español from the language picker (2 min)
+
+AUDIT.md decision 5. In `Hoopwise/Views/Profile/FlightyCoachProfileView.swift`
+delete the one line `Text("Español").tag(AppLanguage.spanish)`. A reviewer who
+picks it sees English everywhere.
+
+## 4. CloudKit: make sure Production has every field — BEFORE archiving (10 min)
+
+A released build reads the Production database, and Production only knows the
+fields that were deployed to it. You deployed on 15 November; nothing since
+then was meant to change the schema, and nothing on this branch does. This
+step proves it instead of assuming it.
+
+1. Push the full model to Development (the hook CLAUDE.md describes). Build
+   the Mac debug app, then run it once as a second copy:
+
+   ```bash
+   xcodebuild build -project Hoopwise.xcodeproj -scheme Hoopwise -destination 'platform=macOS,variant=Mac Catalyst' -derivedDataPath build/dd-mac
+   ```
+
+   ```bash
+   open -n --env HOOPWISE_INIT_CLOUDKIT_SCHEMA=1 build/dd-mac/Build/Products/Debug-maccatalyst/Hoopwise.app
+   ```
+
+   It quits by itself. If it times out the first time, run it again (it did
+   on 15 November).
+2. Open **https://icloud.developer.apple.com** → CloudKit Database → container
+   **iCloud.com.hoopwise.Hoopwise** → **Development** → **Deploy Schema
+   Changes…**
+3. Read the list it shows.
+   - **Nothing to deploy** → Production is current. Continue.
+   - **It lists record types or fields** → press **Deploy**. This cannot be
+     undone (Production schemas are additive only), which is what you want.
+
+## 5. Archive and upload (20 min)
+
+The last uploads were 3.0 (127) iOS and 3.0 (128) Mac, so use **129** or
+higher. Xcode must be the released one in `/Applications`.
+
+```bash
+xcodebuild archive -project Hoopwise.xcodeproj -scheme Hoopwise -destination 'generic/platform=iOS' -archivePath build/Hoopwise-129.xcarchive CURRENT_PROJECT_VERSION=129 -allowProvisioningUpdates
+```
+
+Check the archive carries no key file and the right version:
+
+```bash
+ls build/Hoopwise-129.xcarchive/Products/Applications/Hoopwise.app | grep -i xcconfig
+```
+
+(prints nothing)
+
+```bash
+plutil -p build/Hoopwise-129.xcarchive/Products/Applications/Hoopwise.app/Info.plist | grep -E "ShortVersion|\"CFBundleVersion|Usage"
+```
+
+(3.0, 129, and four usage descriptions: Calendar, Camera, Photos, Photos-add —
+no Microphone, no Speech)
+
+Upload: **Xcode → Window → Organizer → the archive → Distribute App → App
+Store Connect → Upload**. If you prefer the command line, your usual
+`xcodebuild -exportArchive` with the export plist (method
+`app-store-connect`, destination `upload`, team `3SGGYH29MQ`) works; if it
+says "Failed to Use Accounts", sign out and back in under Xcode → Settings →
+Apple Accounts.
+
+Wait for the "build has completed processing" email.
+
+## 6. Try the build once on your own phone (5 min)
+
+TestFlight → install 3.0 (129). Your data is untouched (you are already past
+the name step, so the tour does not appear by itself). Check two things:
+Settings → About → **Replay the Tour**, and Settings → Language → 中文 → look
+at Home, a session and the Hub.
+
+## 7. App Store Connect → Distribution → iOS App (20 min)
+
+Open the version page ("iOS App Version 1.0 — Rejected").
+
+### 7a. Version and build
+1. **Version** field (near the bottom of the page): change `1.0` to **`3.0`**.
+2. **Build** section: select **3.0 (129)**.
+
+### 7b. English (U.S.) — paste each file's contents
+
+| Field | Paste from |
+|---|---|
+| Promotional Text | `docs/release/listing/en/promotional_text.txt` |
+| Description | `docs/release/listing/en/description.txt` |
+| Keywords | `docs/release/listing/en/keywords.txt` |
+| Support URL | keep `https://hoopwise.base44.app/Support` |
+| Copyright | keep `© 2026 Hoopwise` |
+
+Subtitle (App Information page → Subtitle): `docs/release/listing/en/subtitle.txt`.
+The name stays "Hoopwise". Character counts are in `docs/release/listing/COUNTS.md`.
+
+### 7c. Screenshots — replace all of them
+The eight that are there now are the ones the rejection was about.
+
+1. Tab **App Previews and Screenshots** → **Remove All** on every device tab.
+2. **iPhone with Dynamic Island (medium display)** → drag in, in name order,
+   everything in `docs/release/screenshots/iphone-6.3/en/` (1206 × 2622).
+3. **iPad 13" display** → everything in `docs/release/screenshots/ipad-13/en/`
+   (2064 × 2752).
+4. Leave **iPhone Duo** and **Apple Watch** empty (Duo screenshots are not
+   required until April 2027; there is no Watch app).
+
+The header image ("Every session. With purpose.") can stay.
+
+### 7d. Add Chinese
+1. Language menu at the top right ("English (U.S.)") → **Add Languages** →
+   **Chinese (Simplified)**.
+2. Paste from `docs/release/listing/zh-Hans/`: `promotional_text.txt`,
+   `description.txt`, `keywords.txt`, and on App Information `subtitle.txt`.
+   Have a Chinese speaker read the description once first — it is marketing
+   copy and nobody native has seen it (LOCALIZATION_AUDIT.md, "Unsure").
+3. Screenshots, same two device tabs:
+   `docs/release/screenshots/iphone-6.3/zh-Hans/` and
+   `docs/release/screenshots/ipad-13/zh-Hans/`.
+
+### 7e. App Review Information
+1. **Sign-in required**: leave unticked.
+2. **Notes**: replace what is there with the contents of
+   `docs/release/listing/review_notes.txt` (a Chinese copy for your own
+   reading is beside it; App Review reads the English).
+3. Contact information: as it is.
+
+### 7f. App Privacy (left sidebar → App Privacy)
+1. Data collection: **No, we do not collect data from this app**
+   (the reasoning, line by line, is `docs/release/listing/privacy_labels.md`).
+2. **Privacy Policy URL**: `https://hoopwise.base44.app/Privacy`.
+
+### 7g. Reply to the rejection, then resubmit
+1. Sidebar → **App Review** → open the rejected submission → **Reply**:
+
+   > Thank you. The screenshots that showed stock photographs have been
+   > removed and retaken, and the images themselves have been removed from the
+   > app: headers are now drawn in code, and the screenshots use fictional
+   > demo data with illustrated avatars drawn by the app. The listing text has
+   > been rewritten. A new build, 3.0 (129), is attached.
+
+2. **Save**, then **Update Review** / **Resubmit to App Review**.
+
+## 8. After it is approved
+
+- "Automatically release this version" is selected on your page, so it goes
+  live when approved.
+- Put the App Store link on the support page.
+- Delete the two simulators I made if you like:
+
+  ```bash
+  xcrun simctl delete "HW Prep iPhone" "HW Prep iPad" "HW Prep Seed"
+  ```
+
+---
+
+## Retaking the screenshots later
+
+```bash
+xcodebuild build-for-testing -project Hoopwise.xcodeproj -scheme Hoopwise -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath build/dd-ios
+```
+
+```bash
+TEST_RUNNER_HOOPWISE_RELEASE_SCREENS=1 TEST_RUNNER_HOOPWISE_LANG=en xcodebuild test-without-building -project Hoopwise.xcodeproj -scheme Hoopwise -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath build/dd-ios -only-testing:HoopwiseUITests/ReleaseScreens -resultBundlePath build/screens.xcresult
+```
+
+```bash
+xcrun xcresulttool export attachments --path build/screens.xcresult --output-path build/screens
+```
+
+`TEST_RUNNER_HOOPWISE_LANG=zh` for Chinese; an iPad Pro 13-inch simulator for
+the iPad set. The run uses the fictional demo academy
+(`Hoopwise/DemoAcademy.swift`) in its own store with iCloud off, so it is safe
+on a simulator signed into your iCloud; all the same, I ran it only on
+simulators that have never been signed in.
+
+---
+
+# Summary of the night
+
+## Done
+
+- **First-launch tour** (Phase 1): six skippable steps after the splash, in
+  English and Chinese with a language switch on the tour itself, shown once
+  to a new install, replayable from Settings → About. Unit tests for the
+  shown-once rule, UI tests for the walk, Skip, the language switch and the
+  replay.
+- **Localization** (Phase 2): 438 strings that had no Chinese now have it —
+  among them the whole Revenue page, the Organization forms, the three
+  wizards, athlete transfer, sync status and the Edit Profile sheet. 116
+  existing strings moved to one term per concept (GLOSSARY.md). Session
+  status and type names, the home-screen widgets, the notification card and
+  the permission prompts follow the app's language; dates on the app's own
+  screens do too. Every change is listed with its English in
+  LOCALIZATION_AUDIT.md. Proof in Chinese: `evidence/zh/`.
+- **Cleanup** (Phase 3): a real business's logo and other unused images out
+  of the bundle; 22 unreferenced files deleted; the unused microphone and
+  speech permissions removed; the placeholder legal links fixed; secrets,
+  privacy manifest, entitlements, icon and version checked (AUDIT.md).
+- **Assets** (Phase 4): a fictional demo academy seeded from nothing, with
+  faces drawn in code; iPhone (1206 × 2622) and iPad (2064 × 2752) screenshot
+  sets in both languages; name, subtitle, promotional text, description,
+  keywords, what's new, review notes, privacy answers and an updated privacy
+  policy, all inside Apple's limits (COUNTS.md).
+- **Handoff** (Phase 5): this file.
+
+Four commits on `release/app-store-prep`, each made only after the iOS build,
+the whole unit suite (578 tests), the phase's UI tests and the Mac build
+passed. Nothing was pushed, uploaded or deployed.
+
+## Not done
+
+- **A warning-free Release build.** 328 warnings, nearly all actor-isolation
+  notices that only a refactor would silence (AUDIT.md, Deferred 1).
+- **The whole UI test suite.** Only the tour's tests and the screenshot
+  harness were run (AUDIT.md, Deferred 7).
+- **A native read of the Chinese.** Nobody who coaches in Chinese has read
+  the new strings or the Chinese listing.
+- **`zh-Hans.lproj`.** Left for you (AUDIT.md decision 4): the App Store page
+  will list the app as English, and relative times, date pickers and system
+  buttons stay English inside the Chinese app.
+- **Dead code inside live files** (about 170 types) and the compiler-warning
+  cleanup.
+- **Captions or device frames on the screenshots.**
+- **The Mac app's look with these changes** was built, not looked at.
+
+## Decisions made without you
+
+All 30 are in DECISIONS.md with reasons. The ones most worth a second look:
+
+1. The tour is pages of its own, not coach marks over the real screens, and
+   only new installs see it automatically.
+2. Program is 项目, Drill is 训练, Present is 到场 (GLOSSARY.md).
+3. Settings → Help / Privacy / Terms now open your own support and privacy
+   pages and Apple's standard licence — a change to an existing screen.
+4. Microphone and speech-recognition permissions were removed because only
+   dead code used them.
+5. Dates on the app's screens are formatted in the app's language.
+6. Screenshots come from a fictional academy built by new debug-only code,
+   not from the pruned copy of your roster.
+
+## Risks
+
+1. **The privacy page is an empty stub today.** If you submit before
+   publishing the policy there, the app's Privacy link and the listing's
+   Privacy Policy URL both lead to nothing. Step 1.
+2. **The Chinese has not been read by a native speaker.** Wrong tone is more
+   likely than wrong meaning, but the glossary choices are judgment calls.
+3. **Version 3.0 against a record that says 1.0.** One field (step 7a); if it
+   is left, the build cannot be selected.
+4. **CloudKit.** I believe Production already has every field, but only the
+   Console can confirm it (step 4). A missing field fails silently on your
+   coaches' devices, which is why that step comes before the archive.
+5. **The usage-limit stall.** Nine parallel workers exhausted the account's
+   limit at about 04:20 and everything stopped until 08:00. Their edits
+   compiled and passed the tests, but their own notes were lost, so roughly
+   half of the new Chinese strings were written by workers whose reasoning I
+   could not review — they are in the audit tables like the rest.
+6. **Your Mac's disk is nearly full.** A build failed mid-morning with "No
+   space left on device" (about 300 MB free). I deleted my own build folders
+   to continue. An archive needs a few GB; check before step 5.
+7. **Shared simulators and another session.** I worked only on simulators I
+   created, in a worktree, on my own branch; if the other session has
+   uncommitted work on `main`, merge after it lands (step 2).
