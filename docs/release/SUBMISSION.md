@@ -30,7 +30,7 @@ git log --oneline main..release/app-store-prep
 git merge release/app-store-prep
 ```
 
-Six commits: the tour, the localization, the cleanup, the handoff, the screenshots, and the simulators' tidy-up of the docs.
+Six commits: the tour, the localization, the cleanup, the handoff, the screenshots, and a last correction to these notes.
 If another session has work in progress on `main`, merge after it lands.
 
 ## 3. Optional but recommended: remove Español from the language picker (2 min)
@@ -266,7 +266,7 @@ tour's UI tests and the Mac build passed. Nothing was pushed, uploaded or deploy
 
 ## Decisions made without you
 
-All 31 are in DECISIONS.md with reasons. The ones most worth a second look:
+All 32 are in DECISIONS.md with reasons. The ones most worth a second look:
 
 1. The tour is pages of its own, not coach marks over the real screens, and
    only new installs see it automatically.
