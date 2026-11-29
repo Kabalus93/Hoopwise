@@ -6,8 +6,9 @@ Allow about an hour, most of it waiting for the build to process.
 
 Before you start, read two short things: **DECISIONS.md** (what I chose
 without you) and the **"Needs your decision"** table in **AUDIT.md**.
-Decision 3 there (the version number) must be settled before you submit; 1, 2 and 5 are done (the
-Español option, you settled on the 29th: it is removed).
+Decision 3 there (the version number) must be settled before you submit.
+Decisions 1, 2 and 5 were done on the 29th: privacy page published, support
+page fixed, Español removed.
 
 ---
 
