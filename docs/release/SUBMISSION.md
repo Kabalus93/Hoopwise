@@ -6,7 +6,8 @@ Allow about an hour, most of it waiting for the build to process.
 
 Before you start, read two short things: **DECISIONS.md** (what I chose
 without you) and the **"Needs your decision"** table in **AUDIT.md**.
-Decisions 1, 2, 3 and 5 there should be settled before you submit.
+Decisions 1, 2 and 3 there should be settled before you submit (5, the
+Español option, you settled on the 29th: it is removed).
 
 ---
 
@@ -30,14 +31,13 @@ git log --oneline main..release/app-store-prep
 git merge release/app-store-prep
 ```
 
-Six commits: the tour, the localization, the cleanup, the handoff, the screenshots, and a last correction to these notes.
+Seven commits: the tour, the localization, the cleanup, the handoff, the screenshots, a correction to these notes, and the Español option removed.
 If another session has work in progress on `main`, merge after it lands.
 
-## 3. Optional but recommended: remove Español from the language picker (2 min)
+## 3. Español in the language picker — done
 
-AUDIT.md decision 5. In `Hoopwise/Views/Profile/FlightyCoachProfileView.swift`
-delete the one line `Text("Español").tag(AppLanguage.spanish)`. A reviewer who
-picks it sees English everywhere.
+You said to remove it on the morning of 29 November, and it is gone from
+Settings → Language (English and 中文 remain). Nothing to do here.
 
 ## 4. CloudKit: make sure Production has every field — BEFORE archiving (10 min)
 
@@ -244,7 +244,7 @@ lost 5 of 8").
   policy, all inside Apple's limits (COUNTS.md).
 - **Handoff** (Phase 5): this file.
 
-Six commits on `release/app-store-prep`. Every commit that touches app code
+Seven commits on `release/app-store-prep`. Every commit that touches app code
 was made only after the iOS build, the whole unit suite (578 tests), the
 tour's UI tests and the Mac build passed. Nothing was pushed, uploaded or deployed.
 

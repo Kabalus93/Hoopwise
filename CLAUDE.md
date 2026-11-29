@@ -5486,6 +5486,10 @@ policy to host), `screenshots/`, `evidence/`.
   microphone and speech-recognition usage keys (only dead code used them).
   Settings → Help / Privacy / Terms open hoopwise.base44.app/Support, /Privacy
   and Apple's standard EULA (they opened Apple's own pages).
+- ESPAÑOL IS NOT OFFERED (Luther, 29 Nov 2026: "Yes, remove it"): Settings →
+  Language lists English and 中文. `AppLanguage.spanish` stays (a stored value;
+  the FEB phase templates have Spanish text); a device still set to it shows
+  English, and the picker says English.
 - LESSON: eight parallel subagents exhausted the account's 5-hour usage limit
   in minutes and stalled the night for 3.5 hours. Sweep with scripts.
 

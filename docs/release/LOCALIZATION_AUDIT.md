@@ -92,10 +92,9 @@
   Chinese. Adding it is one folder, and it would also make system controls
   (date pickers, Back, the share sheet, search fields' "Search") Chinese on a
   Chinese phone — a behaviour change CLAUDE.md warns about.
-- **Español.** Settings → Language offers it; almost nothing is translated
-  (the app has three-language text only for the FEB phase templates). The
-  tour offers English and 中文 only. Remove the option or accept it — your
-  call (AUDIT.md).
+- **Español.** Removed from Settings → Language on 29 November at your word:
+  almost nothing was translated into it (only the FEB phase templates carry
+  Spanish text). The app offers English and 中文.
 - **Mascot names** (Koalas, Strikers…) and the age-category blurbs are English
   only. Program names are composed from mascot names and stored, so they are
   data, not labels.

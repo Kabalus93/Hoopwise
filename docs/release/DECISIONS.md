@@ -25,7 +25,7 @@ Anything you would have decided differently is a small change; tell me which.
 | 1.3 | Who sees it automatically? | Only a new install (the name step not done yet). You, and any coach already using the app, are not interrupted by it after updating; Settings → About → "Replay the Tour" opens it. | "Shown once on first launch" — an update is not a first launch. |
 | 1.4 | What counts as "shown"? | Finishing or skipping. If the app is killed mid-tour, the tour comes back at the next launch. | Otherwise a crash or a phone call on step 1 would lose the tour for good. |
 | 1.5 | The app opens in English on a new install whatever the phone's language is. | The tour has an English / 中文 switch in its top bar. It sets the app's own language setting, the same one as Settings → Language. I did not change the default language. | A Chinese-speaking coach should not have to find Settings in English first. Changing the default by device language would also have flipped existing installs that never touched the setting. |
-| 1.6 | Español is in the app's language picker but nothing is translated into it. | The tour offers English and 中文 only. | The brief is EN + zh-Hans. See AUDIT.md, "needs your decision", for the picker itself. |
+| 1.6 | Español is in the app's language picker but nothing is translated into it. | The tour offers English and 中文 only. | The brief is EN + zh-Hans. The picker itself was your decision: on the morning of the 29th you said to remove the option, and it is removed. |
 | 1.7 | The Settings row is a change to an existing screen. | One row, "Replay the Tour", under the app's name in About (iPhone, iPad and the Mac's Settings window). | "Replayable from Settings" needs exactly one row. |
 
 ### The six steps, and why these

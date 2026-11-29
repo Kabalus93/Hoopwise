@@ -770,14 +770,19 @@ struct FlightyCoachProfileView: View {
         Section {
             SettingsPickerRow(title: isChinese ? "语言" : "Language", systemImage: "globe",
                               selection: Binding(
-                    get: { LocalizationManager.shared.currentLanguage },
+                    // Español is no longer offered (29 Nov 2026, Luther): almost
+                    // nothing was translated into it. A device still set to it
+                    // shows English everywhere already, so the picker says so.
+                    get: {
+                        let language = LocalizationManager.shared.currentLanguage
+                        return language == .spanish ? .english : language
+                    },
                     set: { newLang in
                         LocalizationManager.shared.setLanguage(newLang)
                         localSettings.language = newLang.rawValue
                     })) {
                 Text("English").tag(AppLanguage.english)
                 Text("中文").tag(AppLanguage.chinese)
-                Text("Español").tag(AppLanguage.spanish)
             }
 
             NavigationLink {
