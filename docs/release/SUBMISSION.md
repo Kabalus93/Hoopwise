@@ -6,18 +6,16 @@ Allow about an hour, most of it waiting for the build to process.
 
 Before you start, read two short things: **DECISIONS.md** (what I chose
 without you) and the **"Needs your decision"** table in **AUDIT.md**.
-Decisions 1, 2 and 3 there should be settled before you submit (5, the
+Decision 3 there (the version number) must be settled before you submit; 1, 2 and 5 are done (the
 Español option, you settled on the 29th: it is removed).
 
 ---
 
-## 1. Publish the privacy policy and tidy the support page (10 min)
+## 1. Privacy policy and support page — done
 
-1. Publish the text of `docs/release/listing/privacy-policy.md` at
-   **https://hoopwise.base44.app/Privacy**, replacing what is there. The live
-   page holds the October policy, which still says the app loads Unsplash
-   images and records measurements. The app's own Settings → Privacy row
-   opens this page.
+1. ~~Privacy policy~~ — done on 29 November: **https://hoopwise.base44.app/Privacy**
+   carries `docs/release/listing/privacy-policy.md` (last updated 29 November
+   2026). Keep the two in step if either changes.
 2. ~~Support page placeholder~~ — done on 29 November: the placeholder
    "Download TestFlight" buttons are gone, and the support page and FAQ no
    longer mention signing in, a demo mode, TestFlight or a beta.
