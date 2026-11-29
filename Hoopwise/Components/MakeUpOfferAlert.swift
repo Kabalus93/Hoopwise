@@ -40,7 +40,7 @@ struct MakeUpOfferAlert: ViewModifier {
         f.dateFormat = isChinese ? "M月d日 EEE HH:mm" : "EEE d MMM, HH:mm"
         let when = f.string(from: offer.start)
         return isChinese
-            ? "\(offer.className) 的训练计划已顺延一节课。在 \(when) 加一节补课，最后一个计划就不会丢。"
+            ? "\(offer.className) 的计划已顺延一节课。在 \(when) 加一节补课，最后一个计划就不会丢。"
             : "\(offer.className)'s plans moved on by one class. Add a make-up class on \(when) so the last plan isn't lost."
     }
 }

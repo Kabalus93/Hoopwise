@@ -356,7 +356,7 @@ struct SessionPlayPicker: View {
                     ContentUnavailableView {
                         Label(isChinese ? "还没有战术" : "No plays yet", systemImage: "sportscourt")
                     } description: {
-                        Text(isChinese ? "在 Hub → 战术 中绘制战术，然后在这里加入计划。"
+                        Text(isChinese ? "在“中心”→“战术”里绘制战术，然后在这里加入计划。"
                                        : "Draw plays in Hub → Plays, then add them to a plan here.")
                     }
                 } else if shown.isEmpty {

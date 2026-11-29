@@ -86,6 +86,8 @@ struct StatPressButton: View {
     @State private var addTick = 0
     @State private var removeTick = 0
 
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
     private func label(_ font: Font) -> some View {
         Text(label)
             .font(font)
@@ -146,6 +148,6 @@ struct StatPressButton: View {
             .accessibilityLabel(label)
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { if gate.tap(at: Date()) { add() } }
-            .accessibilityAction(named: "Remove one") { remove() }
+            .accessibilityAction(named: isChinese ? "减 1 个" : "Remove one") { remove() }
     }
 }

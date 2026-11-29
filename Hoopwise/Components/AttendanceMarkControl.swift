@@ -47,7 +47,7 @@ enum AttendanceMark: String, CaseIterable, Identifiable {
     func label(isChinese: Bool) -> String {
         switch self {
         case .unmarked: return isChinese ? "未记录" : "Not marked"
-        case .present:  return isChinese ? "出席"   : "Present"
+        case .present:  return isChinese ? "到场"   : "Present"
         case .excused:  return isChinese ? "请假"   : "Excused"
         case .absent:   return isChinese ? "缺席"   : "Absent"
         }
@@ -118,7 +118,7 @@ struct AttendanceMarkControl: View {
     }
 
     var body: some View {
-        Picker(isChinese ? "考勤" : "Attendance", selection: $selection) {
+        Picker(isChinese ? "出勤" : "Attendance", selection: $selection) {
             Image(systemName: "clock")
                 .accessibilityLabel(AttendanceMark.excused.label(isChinese: isChinese))
                 .tag(-1)

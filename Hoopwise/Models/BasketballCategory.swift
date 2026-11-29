@@ -2,7 +2,9 @@ import Foundation
 
 enum BallSize: String, Codable, CaseIterable {
     case size5 = "5", size6 = "6", size7 = "7"
-    var displayName: String { "Size \(rawValue)" }
+    var displayName: String {
+        LocalizationManager.shared.currentLanguage == .chinese ? "\(rawValue) 号球" : "Size \(rawValue)"
+    }
 }
 
 enum RimHeight: String, Codable, CaseIterable {

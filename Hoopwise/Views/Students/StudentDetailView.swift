@@ -323,7 +323,7 @@ struct StudentDetailView: View {
                 .frame(width: 28)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(isChinese ? c.kind.displayNameChinese : c.kind.displayName)
+                Text(isChinese ? kindNameChinese(c.kind) : c.kind.displayName)
                     .font(.subheadline.weight(.semibold))
                 Text(contractMetric(c))
                     .font(.caption)
@@ -340,6 +340,27 @@ struct StudentDetailView: View {
         .background(Color(.tertiarySystemGroupedBackground), in: .rect(cornerRadius: 10))
     }
 
+    /// The contract kind in Chinese, in the glossary's words (课时包, 团课).
+    private func kindNameChinese(_ kind: ContractKind) -> String {
+        switch kind {
+        case .privatePayPerSession: return "私教 · 按次付费"
+        case .privateBundle: return "私教 · 课时包"
+        case .group: return "团课报名"
+        }
+    }
+
+    /// The stored relationship (always the English word) in Chinese, for display only.
+    private func relationshipNameChinese(_ stored: String) -> String {
+        switch stored {
+        case "Parent": return "家长"
+        case "Guardian": return "监护人"
+        case "Mother": return "母亲"
+        case "Father": return "父亲"
+        case "Other": return "其他"
+        default: return stored
+        }
+    }
+
     /// One-line headline for a contract row, varying by kind.
     private func contractMetric(_ c: Contract) -> String {
         let symbol = dataManager.appSettings.currency.symbol
@@ -347,13 +368,13 @@ struct StudentDetailView: View {
         case .privatePayPerSession:
             let attended = dataManager.sessionsAttended(for: c)
             return isChinese
-                ? "\(symbol)\(Int(c.pricePerSession))/课 · 已出席 \(attended)"
+                ? "\(symbol)\(Int(c.pricePerSession))/课 · 已上 \(attended) 节"
                 : "\(symbol)\(Int(c.pricePerSession))/session · \(attended) attended"
         case .privateBundle:
             let used = c.bundleSessionIds.count
             let total = c.bundleSize
             return isChinese
-                ? "\(used)/\(total) 已用 · \(symbol)\(Int(c.bundleAmount)) 套餐"
+                ? "\(used)/\(total) 已用 · \(symbol)\(Int(c.bundleAmount)) 课时包"
                 : "\(used)/\(total) used · \(symbol)\(Int(c.bundleAmount)) bundle"
         case .group:
             let classes = dataManager.programs
@@ -362,7 +383,7 @@ struct StudentDetailView: View {
                 .map { $0.resolvedDisplayName(in: dataManager.programs) }
                 .sorted()
                 .joined(separator: isChinese ? "、" : ", ")
-            let where_ = classes.isEmpty ? (isChinese ? "未加入班级" : "No class") : classes
+            let where_ = classes.isEmpty ? (isChinese ? "未加入项目" : "No class") : classes
             if let left = c.bundleRedemptionsRemaining {
                 return isChinese ? "剩余 \(left) 课时 · \(where_)" : "\(left) sessions left · \(where_)"
             }
@@ -397,7 +418,7 @@ struct StudentDetailView: View {
                     Text(player.parentInfo.name)
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.primary)
-                    Text(player.parentInfo.relationship)
+                    Text(isChinese ? relationshipNameChinese(player.parentInfo.relationship) : player.parentInfo.relationship)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -453,7 +474,7 @@ struct StudentDetailView: View {
     private func notesSection(_ notes: String) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Label {
-                Text(isChinese ? "教练备注" : "Coach Notes")
+                Text(isChinese ? "教练笔记" : "Coach Notes")
                     .font(.footnote.weight(.semibold))
             } icon: {
                 Image(systemName: "note.text").font(.caption)

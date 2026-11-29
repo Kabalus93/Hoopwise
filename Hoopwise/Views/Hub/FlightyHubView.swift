@@ -5,6 +5,10 @@ import Charts
 
 // MARK: - Flighty-Inspired Hub View
 /// A command center for managing all coaching resources with Flighty's calm, confident aesthetic
+/// The app's language, for the Revenue pages and sheets below (each is its
+/// own view type; this saves a copy of the same one-liner in every one).
+private var hubZh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
 struct FlightyHubView: View {
     @EnvironmentObject var dataManager: DataManager
     @StateObject private var themeManager = ThemeManager.shared
@@ -218,7 +222,7 @@ struct FlightyHubView: View {
             .accessibilityIdentifier("hub.revenue")
 
             if shown.isEmpty {
-                Text(isChinese ? "没有进行中的私教课包" : "No private bundles running")
+                Text(isChinese ? "没有进行中的私教课时包" : "No private bundles running")
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.75))
             } else {
@@ -249,7 +253,7 @@ struct FlightyHubView: View {
                 Button {
                     showingRevenueHistory = true
                 } label: {
-                    Text(isChinese ? "\(bundles.count) 个课包 · 剩余 \(sessionsLeft) 节"
+                    Text(isChinese ? "\(bundles.count) 个课时包 · 剩余 \(sessionsLeft) 节"
                                    : "\(bundles.count) \(bundles.count == 1 ? "bundle" : "bundles") · \(sessionsLeft) \(sessionsLeft == 1 ? "session" : "sessions") left")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.white.opacity(0.75))
@@ -298,7 +302,7 @@ struct FlightyHubView: View {
                 .foregroundStyle(low ? Color.orange : .white.opacity(0.7))
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(student?.primaryDisplayName ?? ""), \(left) of \(size)")
+        .accessibilityLabel(hubZh ? "\(student?.primaryDisplayName ?? "")，剩 \(left) 课时，共 \(size)" : "\(student?.primaryDisplayName ?? ""), \(left) of \(size)")
     }
 
 
@@ -308,7 +312,7 @@ struct FlightyHubView: View {
         let playCount = (try? modelContext.fetchCount(FetchDescriptor<JournalPlay>())) ?? 0
         let teams = dataManager.teams.count
         let wide = horizontalSizeClass == .regular
-        let lexiconTitle = isChinese ? "术语词典" : "Lexicon"
+        let lexiconTitle = isChinese ? "术语" : "Lexicon"
         let lexiconCount = "\(Lexicon.shared.entryCount)"
         // The glass goes on the LINK, never inside its label: a glassEffect in
         // a NavigationLink's label swallowed every tap on iOS 26.
@@ -354,7 +358,7 @@ struct FlightyHubView: View {
                     .accessibilityIdentifier("hub.teams")
 
                     NavigationLink(destination: OrganizationView()) {
-                        hubTile(.organization, title: isChinese ? "组织" : "Organization",
+                        hubTile(.organization, title: isChinese ? "机构" : "Organization",
                                 count: "\(dataManager.staffCoaches.count)",
                                 unit: isChinese ? "名教练" : (dataManager.staffCoaches.count == 1 ? "coach" : "coaches"))
                     }
@@ -646,7 +650,7 @@ struct MonthlyRevenueHistoryView: View {
             }
             .listStyle(.insetGrouped)
         .filmRoomList()
-            .navigationTitle("Revenue")
+            .navigationTitle(hubZh ? "收入" : "Revenue")
             // A large title on the Mac, like Plays and Drills beside it in the sidebar.
             .navigationBarTitleDisplayModeCompat(FilmRoom.isOn ? .large : .inline)
             .toolbar {
@@ -655,7 +659,7 @@ struct MonthlyRevenueHistoryView: View {
                 }
                 if !pushed {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") { dismiss() }.fontWeight(.semibold)
+                        Button(hubZh ? "完成" : "Done") { dismiss() }.fontWeight(.semibold)
                     }
                 }
             }
@@ -756,7 +760,7 @@ struct MonthlyRevenueHistoryView: View {
             HStack(spacing: 6) {
                 Image(systemName: "minus")
                     .font(.caption2.weight(.bold))
-                Text("No activity vs \(prevLabel)")
+                Text(hubZh ? "对比 \(prevLabel)：无收入" : "No activity vs \(prevLabel)")
                     .font(.caption.weight(.semibold))
             }
             .padding(.horizontal, 10)
@@ -776,7 +780,7 @@ struct MonthlyRevenueHistoryView: View {
                 }
                 Text(abs(delta), format: .currency(code: currencyCode))
                     .font(.caption.monospacedDigit())
-                Text("vs \(prevLabel)")
+                Text(hubZh ? "对比 \(prevLabel)" : "vs \(prevLabel)")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -792,13 +796,13 @@ struct MonthlyRevenueHistoryView: View {
             Image(systemName: "chart.line.uptrend.xyaxis")
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(.tint)
-            Text("Projected")
+            Text(hubZh ? "预计" : "Projected")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Text(projected, format: .currency(code: currencyCode))
                 .font(.caption.weight(.semibold).monospacedDigit())
                 .foregroundStyle(.primary)
-            Text("by month-end")
+            Text(hubZh ? "到月底" : "by month-end")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
         }
@@ -828,23 +832,23 @@ struct MonthlyRevenueHistoryView: View {
                 breakdownRow(
                     color: .accentColor,
                     icon: "shippingbox.fill",
-                    title: "Bundles",
+                    title: hubZh ? "课时包" : "Bundles",
                     count: breakdown.bundleCount,
                     amount: breakdown.bundleTotal
                 )
                 breakdownRow(
                     color: .green,
                     icon: "person.fill.checkmark",
-                    title: "Pay per session",
+                    title: hubZh ? "按次付费" : "Pay per session",
                     count: breakdown.paygCount,
                     amount: breakdown.paygTotal
                 )
             }
             .padding(.vertical, 4)
         } header: {
-            Text("Breakdown")
+            Text(hubZh ? "构成" : "Breakdown")
         } footer: {
-            Text("Bundles are recognized in full when purchased; pay-per-session revenue lands each time a student attends a private session.")
+            Text(hubZh ? "课时包在购买当月全额计入收入；按次付费的收入在学员每次上私教课时计入。" : "Bundles are recognized in full when purchased; pay-per-session revenue lands each time a student attends a private session.")
                 .font(.caption2)
         }
     }
@@ -871,7 +875,7 @@ struct MonthlyRevenueHistoryView: View {
                     .font(.subheadline.weight(.semibold).monospacedDigit())
                     .foregroundStyle(.primary)
                 if breakdown.total > 0 {
-                    Text("\(Int((amount / breakdown.total * 100).rounded()))% of total")
+                    Text(hubZh ? "占总额 \(Int((amount / breakdown.total * 100).rounded()))%" : "\(Int((amount / breakdown.total * 100).rounded()))% of total")
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
                 }
@@ -921,15 +925,15 @@ struct MonthlyRevenueHistoryView: View {
             }
         } header: {
             HStack {
-                Text("Private clients")
+                Text(hubZh ? "私教学员" : "Private clients")
                 Spacer()
-                Text("^[\(count) client](inflect: true)")
+                (hubZh ? Text("\(count) 位学员") : Text("^[\(count) client](inflect: true)"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .textCase(nil)
             }
         } footer: {
-            Text("A bundle is paid up front and counts in the month it is bought; its sessions tick down as the student attends. Pay-per-session adds the price each time the student attends.")
+            Text(hubZh ? "课时包预先付款，在购买当月计入收入，课时随学员上课扣减。按次付费则在学员每次上课时计入课时费。" : "A bundle is paid up front and counts in the month it is bought; its sessions tick down as the student attends. Pay-per-session adds the price each time the student attends.")
                 .font(.caption2)
         }
     }
@@ -947,7 +951,7 @@ struct MonthlyRevenueHistoryView: View {
                     Text(student?.primaryDisplayName ?? "—")
                         .font(.body.weight(.medium))
                         .foregroundStyle(.primary)
-                    Text("Pay per session · \(contract.pricePerSession.formatted(.currency(code: currencyCode).precision(.fractionLength(0)))) each")
+                    Text(hubZh ? "按次付费 · 每次 \(contract.pricePerSession.formatted(.currency(code: currencyCode).precision(.fractionLength(0))))" : "Pay per session · \(contract.pricePerSession.formatted(.currency(code: currencyCode).precision(.fractionLength(0)))) each")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -956,7 +960,7 @@ struct MonthlyRevenueHistoryView: View {
                     Text("\(thisMonth)")
                         .font(.subheadline.weight(.semibold).monospacedDigit())
                         .foregroundStyle(.primary)
-                    Text("this month")
+                    Text(hubZh ? "本月" : "this month")
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
                 }
@@ -977,12 +981,12 @@ struct MonthlyRevenueHistoryView: View {
                     Text(student?.primaryDisplayName ?? "—")
                         .font(.body.weight(.medium))
                         .foregroundStyle(.secondary)
-                    Text("\(contract.bundleSize)-pack used up · last session \(last.formatted(.dateTime.month(.abbreviated).day()))")
+                    Text(hubZh ? "\(contract.bundleSize) 课时包已用完 · 最后一节 \(last.formatted(.dateTime.month(.abbreviated).day()))" : "\(contract.bundleSize)-pack used up · last session \(last.formatted(.dateTime.month(.abbreviated).day()))")
                         .font(.caption)
                         .foregroundStyle(.tertiary)
                 }
                 Spacer()
-                Text("Renew?")
+                Text(hubZh ? "续费？" : "Renew?")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.orange)
             }
@@ -1012,7 +1016,7 @@ struct MonthlyRevenueHistoryView: View {
                         Text(student?.primaryDisplayName ?? "—")
                             .font(.body.weight(.medium))
                             .foregroundStyle(.primary)
-                        Text("\(contract.bundleSize)-pack · purchased \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day()))")
+                        Text(hubZh ? "\(contract.bundleSize) 课时包 · 购于 \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day()))" : "\(contract.bundleSize)-pack · purchased \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day()))")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -1021,7 +1025,7 @@ struct MonthlyRevenueHistoryView: View {
                         Text("\(used) / \(contract.bundleSize)")
                             .font(.subheadline.weight(.semibold).monospacedDigit())
                             .foregroundStyle(.primary)
-                        Text("\(remaining) left")
+                        Text(hubZh ? "剩 \(remaining) 节" : "\(remaining) left")
                             .font(.caption2)
                             .foregroundStyle(lowStock ? AnyShapeStyle(Color.orange) : AnyShapeStyle(HierarchicalShapeStyle.tertiary))
                             .fontWeight(lowStock ? .semibold : .regular)
@@ -1042,11 +1046,11 @@ struct MonthlyRevenueHistoryView: View {
         Section {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 4) {
-                    Text("6-month trend")
+                    Text(hubZh ? "近 6 个月趋势" : "6-month trend")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
                     Spacer()
-                    Text("Avg")
+                    Text(hubZh ? "平均" : "Avg")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Text(trendAverage, format: .currency(code: currencyCode))
@@ -1098,7 +1102,7 @@ struct MonthlyRevenueHistoryView: View {
                 topStudentRow(slice)
             }
         } header: {
-            Text("Top students this month")
+            Text(hubZh ? "本月收入最高的学员" : "Top students this month")
         }
     }
 
@@ -1150,7 +1154,7 @@ struct MonthlyRevenueHistoryView: View {
     /// each month's total inline so the coach can scan and pick.
     private var monthMenu: some View {
         Menu {
-            Section("Jump to month") {
+            Section(hubZh ? "跳到月份" : "Jump to month") {
                 ForEach(dataManager.recentMonths(12), id: \.self) { month in
                     Button {
                         withAnimation { focusedMonth = month }
@@ -1169,10 +1173,10 @@ struct MonthlyRevenueHistoryView: View {
             Button {
                 showingReclassify = true
             } label: {
-                Label("Reclassify contracts…", systemImage: "arrow.triangle.2.circlepath")
+                Label(hubZh ? "重新归类合同…" : "Reclassify contracts…", systemImage: "arrow.triangle.2.circlepath")
             }
         } label: {
-            Label("Pick month", systemImage: "calendar")
+            Label(hubZh ? "选择月份" : "Pick month", systemImage: "calendar")
                 .labelStyle(.iconOnly)
         }
     }
@@ -1189,7 +1193,7 @@ struct MonthlyRevenueHistoryView: View {
                 ContentUnavailableView(
                     "No revenue",
                     systemImage: "yensign.circle",
-                    description: Text("Nothing was billed in \(monthLabel(focusedMonth)).")
+                    description: Text(hubZh ? "\(monthLabel(focusedMonth))没有收入。" : "Nothing was billed in \(monthLabel(focusedMonth)).")
                 )
                 .listRowBackground(Color.clear)
             }
@@ -1389,13 +1393,13 @@ struct PrivateClientDetailSheet: View {
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
+                    Button(hubZh ? "关闭" : "Close") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
                         showingScheduler = true
                     } label: {
-                        Label("Schedule", systemImage: "calendar.badge.plus")
+                        Label(hubZh ? "排课" : "Schedule", systemImage: "calendar.badge.plus")
                     }
                     .fontWeight(.semibold)
                 }
@@ -1458,7 +1462,7 @@ struct PrivateClientDetailSheet: View {
                 Text("\(used) / \(contract.bundleSize)")
                     .font(.system(.title, design: .rounded).weight(.bold))
                     .monospacedDigit()
-                Text("sessions used")
+                Text(hubZh ? "已用课时" : "sessions used")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -1468,14 +1472,14 @@ struct PrivateClientDetailSheet: View {
                 .padding(.horizontal, 8)
 
             HStack(spacing: 12) {
-                Label("\(remaining) left", systemImage: "calendar")
+                Label(hubZh ? "剩 \(remaining) 节" : "\(remaining) left", systemImage: "calendar")
                     .foregroundStyle(lowStock ? AnyShapeStyle(Color.orange) : AnyShapeStyle(HierarchicalShapeStyle.secondary))
                 Text("·").foregroundStyle(.tertiary)
                 Text(contract.bundleAmount, format: .currency(code: currencyCode))
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
                 Text("·").foregroundStyle(.tertiary)
-                Text("Purchased \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day().year()))")
+                Text(hubZh ? "购于 \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day().year()))" : "Purchased \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day().year()))")
                     .foregroundStyle(.secondary)
             }
             .font(.caption)
@@ -1488,7 +1492,7 @@ struct PrivateClientDetailSheet: View {
             VStack(spacing: 2) {
                 Text(contract.pricePerSession, format: .currency(code: currencyCode))
                     .font(.title3.weight(.semibold).monospacedDigit())
-                Text("per session")
+                Text(hubZh ? "每节课" : "per session")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -1496,7 +1500,7 @@ struct PrivateClientDetailSheet: View {
             VStack(spacing: 2) {
                 Text("\(attendedSessions.count)")
                     .font(.title3.weight(.semibold).monospacedDigit())
-                Text("attended total")
+                Text(hubZh ? "累计上课" : "attended total")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -1513,7 +1517,7 @@ struct PrivateClientDetailSheet: View {
                 .buttonStyle(.plain)
             }
         } header: {
-            Text("Upcoming")
+            Text(hubZh ? "即将上课" : "Upcoming")
         }
     }
 
@@ -1527,9 +1531,9 @@ struct PrivateClientDetailSheet: View {
                 .buttonStyle(.plain)
             }
         } header: {
-            Text("Past · attendance not marked")
+            Text(hubZh ? "已过 · 未点名" : "Past · attendance not marked")
         } footer: {
-            Text("These sessions don't count toward bundle redemption or pay-per-session revenue until the student is marked attended. Tap a row to fix.")
+            Text(hubZh ? "在把学员标记为到场之前，这些课不会扣课时，也不计入按次付费的收入。点一行即可补记。" : "These sessions don't count toward bundle redemption or pay-per-session revenue until the student is marked attended. Tap a row to fix.")
                 .font(.caption2)
         }
     }
@@ -1541,7 +1545,7 @@ struct PrivateClientDetailSheet: View {
                 ContentUnavailableView(
                     "No sessions yet",
                     systemImage: "calendar.badge.clock",
-                    description: Text("Tap Schedule to add the first private session.")
+                    description: Text(hubZh ? "点“排课”添加第一节私教课。" : "Tap Schedule to add the first private session.")
                 )
                 .listRowBackground(Color.clear)
             } else {
@@ -1588,7 +1592,7 @@ struct PrivateClientDetailSheet: View {
             Spacer(minLength: 8)
 
             if isUpcoming {
-                Text("Scheduled")
+                Text(hubZh ? "已排课" : "Scheduled")
                     .font(.caption2.weight(.semibold))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
@@ -1675,37 +1679,37 @@ struct SchedulePrivateSessionSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Session") {
-                    TextField("Title", text: $title)
-                    DatePicker("Date", selection: $date, displayedComponents: .date)
-                    DatePicker("Start", selection: $startTime, displayedComponents: .hourAndMinute)
+                Section(hubZh ? "课程" : "Session") {
+                    TextField(hubZh ? "标题" : "Title", text: $title)
+                    DatePicker(hubZh ? "日期" : "Date", selection: $date, displayedComponents: .date)
+                    DatePicker(hubZh ? "开始时间" : "Start", selection: $startTime, displayedComponents: .hourAndMinute)
                     Stepper(value: $duration, in: 15...240, step: 15) {
                         HStack {
-                            Text("Duration")
+                            Text(hubZh ? "时长" : "Duration")
                             Spacer()
-                            Text("\(duration) min")
+                            Text(hubZh ? "\(duration) 分钟" : "\(duration) min")
                                 .foregroundStyle(.secondary)
                                 .monospacedDigit()
                         }
                     }
                 }
 
-                Section("Location") {
+                Section(hubZh ? "场地" : "Location") {
                     if !dataManager.locations.isEmpty {
-                        Picker("Saved location", selection: $selectedLocationId) {
-                            Text("None").tag(UUID?.none)
+                        Picker(hubZh ? "已保存的场地" : "Saved location", selection: $selectedLocationId) {
+                            Text(hubZh ? "无" : "None").tag(UUID?.none)
                             ForEach(dataManager.locations) { loc in
                                 Text(loc.name).tag(UUID?.some(loc.id))
                             }
                         }
                     }
-                    TextField("Or type a place", text: $customLocation)
+                    TextField(hubZh ? "或输入场地" : "Or type a place", text: $customLocation)
                 }
 
                 Section {
                     Toggle(isOn: $markAttended) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Mark as attended")
+                            Text(hubZh ? "标记为已到场" : "Mark as attended")
                             Text(isPastDate
                                  ? "Counts toward bundle redemption / revenue right away."
                                  : "Pre-marks the session — leave off if you'd rather record attendance later.")
@@ -1714,30 +1718,30 @@ struct SchedulePrivateSessionSheet: View {
                         }
                     }
                 } header: {
-                    Text("Attendance")
+                    Text(hubZh ? "出勤" : "Attendance")
                 } footer: {
                     // Consent, not surprise: this toggle moves a prepaid
                     // session the moment Create is tapped, and it used to do
                     // so silently (it auto-switches on for past dates).
                     // Contract work, so permitted under the iOS UI freeze.
                     if markAttended, let remaining = contract.bundleRedemptionsRemaining {
-                        Text("Creating this session redeems 1 prepaid session — \(max(0, remaining - 1)) of \(contract.bundleSize) will remain. Deleting the session returns it.")
+                        Text(hubZh ? "创建这节课会扣除 1 课时，之后剩 \(max(0, remaining - 1)) 课时，共 \(contract.bundleSize)。删除这节课会退回。" : "Creating this session redeems 1 prepaid session — \(max(0, remaining - 1)) of \(contract.bundleSize) will remain. Deleting the session returns it.")
                     }
                 }
 
-                Section("Notes") {
-                    TextField("Optional", text: $notes, axis: .vertical)
+                Section(hubZh ? "备注" : "Notes") {
+                    TextField(hubZh ? "可选" : "Optional", text: $notes, axis: .vertical)
                         .lineLimit(2...4)
                 }
             }
-            .navigationTitle("Schedule Session")
+            .navigationTitle(hubZh ? "排课" : "Schedule Session")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(hubZh ? "取消" : "Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Create") { createSession() }
+                    Button(hubZh ? "创建" : "Create") { createSession() }
                         .fontWeight(.semibold)
                         .disabled(!canSave)
                 }
@@ -1813,7 +1817,7 @@ struct PrivateClientsListView: View {
                     ContentUnavailableView(
                         "No private clients",
                         systemImage: "person.crop.circle.badge.questionmark",
-                        description: Text("Create a private bundle or pay-per-session contract on a student to see them here.")
+                        description: Text(hubZh ? "为学员建立私教课时包或按次付费合同后，会显示在这里。" : "Create a private bundle or pay-per-session contract on a student to see them here.")
                     )
                     .listRowBackground(Color.clear)
                 }
@@ -1828,14 +1832,14 @@ struct PrivateClientsListView: View {
                         .buttonStyle(.plain)
                     }
                 } footer: {
-                    Text("Sessions scheduled from a client's detail page are program-less. They count toward bundle redemption and pay-per-session revenue automatically.")
+                    Text(hubZh ? "从学员详情页排的课不属于任何项目，会自动计入课时扣减和按次付费收入。" : "Sessions scheduled from a client's detail page are program-less. They count toward bundle redemption and pay-per-session revenue automatically.")
                         .font(.caption2)
                 }
             }
         }
         .listStyle(.insetGrouped)
         .filmRoomList()
-        .navigationTitle("Private clients")
+        .navigationTitle(hubZh ? "私教学员" : "Private clients")
         .navigationBarTitleDisplayModeCompat(.inline)
         .sheet(item: $presentedContract) { contract in
             PrivateClientDetailSheet(contract: contract)
@@ -1890,7 +1894,7 @@ struct PrivateClientsListView: View {
                 Text("\(contract.bundleSessionIds.count)/\(contract.bundleSize)")
                     .font(.subheadline.weight(.semibold).monospacedDigit())
                     .foregroundStyle(.primary)
-                Text("\(remaining) left")
+                Text(hubZh ? "剩 \(remaining) 节" : "\(remaining) left")
                     .font(.caption2)
                     .foregroundStyle(lowStock ? AnyShapeStyle(Color.orange) : AnyShapeStyle(HierarchicalShapeStyle.tertiary))
                     .fontWeight(lowStock ? .semibold : .regular)
@@ -1900,7 +1904,7 @@ struct PrivateClientsListView: View {
                 Text(contract.pricePerSession, format: .currency(code: currencyCode))
                     .font(.subheadline.weight(.semibold).monospacedDigit())
                     .foregroundStyle(.primary)
-                Text("/session")
+                Text(hubZh ? "/节" : "/session")
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
             }
@@ -1966,14 +1970,14 @@ struct ReclassifyContractsSheet: View {
             }
             .listStyle(.insetGrouped)
         .filmRoomList()
-            .navigationTitle("Reclassify Contracts")
+            .navigationTitle(hubZh ? "重新归类合同" : "Reclassify Contracts")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(hubZh ? "取消" : "Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Apply") { showingConfirmation = true }
+                    Button(hubZh ? "应用" : "Apply") { showingConfirmation = true }
                         .fontWeight(.semibold)
                         .disabled(contractsToFlip.isEmpty)
                 }
@@ -1984,12 +1988,12 @@ struct ReclassifyContractsSheet: View {
                     selectedIds: $keeperIds
                 )
             }
-            .alert("Reclassify \(contractsToFlip.count) contracts?",
+            .alert(hubZh ? "重新归类 \(contractsToFlip.count) 份合同？" : "Reclassify \(contractsToFlip.count) contracts?",
                    isPresented: $showingConfirmation) {
-                Button("Cancel", role: .cancel) { }
-                Button("Apply", role: .destructive) { applyChanges() }
+                Button(hubZh ? "取消" : "Cancel", role: .cancel) { }
+                Button(hubZh ? "应用" : "Apply", role: .destructive) { applyChanges() }
             } message: {
-                Text("\(affectedStudentCount) students will be moved to group billing. Bundle counts and per-session prices on those contracts will be cleared. This isn't reversible from inside the app.")
+                Text(hubZh ? "\(affectedStudentCount) 名学员将改为团课计费。这些合同上的课时包数量和每节课价格会被清除。此操作无法在 App 内撤销。" : "\(affectedStudentCount) students will be moved to group billing. Bundle counts and per-session prices on those contracts will be cleared. This isn't reversible from inside the app.")
             }
         }
     }
@@ -2000,20 +2004,20 @@ struct ReclassifyContractsSheet: View {
         Section {
             HStack(spacing: 16) {
                 summaryStat(value: "\(privateClientCandidates.count)",
-                            label: "Currently private")
+                            label: hubZh ? "目前为私教" : "Currently private")
                 Divider().frame(height: 32)
                 summaryStat(value: "\(keeperIds.count)",
-                            label: "Keeping",
+                            label: hubZh ? "保留" : "Keeping",
                             color: .green)
                 Divider().frame(height: 32)
                 summaryStat(value: "\(contractsToFlip.count)",
-                            label: "Will flip",
+                            label: hubZh ? "将改为团课" : "Will flip",
                             color: contractsToFlip.isEmpty ? .secondary : .orange)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 4)
         } footer: {
-            Text("Pick the students who actually are private clients. Every other private/bundle contract becomes a group contract when you tap Apply.")
+            Text(hubZh ? "选出真正的私教学员。点“应用”后，其余的私教或课时包合同都会变成团课合同。" : "Pick the students who actually are private clients. Every other private/bundle contract becomes a group contract when you tap Apply.")
                 .font(.caption2)
         }
     }
@@ -2037,7 +2041,7 @@ struct ReclassifyContractsSheet: View {
                 Button {
                     showingPicker = true
                 } label: {
-                    Label("Pick private clients to keep", systemImage: "person.crop.circle.badge.plus")
+                    Label(hubZh ? "选择要保留的私教学员" : "Pick private clients to keep", systemImage: "person.crop.circle.badge.plus")
                 }
             } else {
                 ForEach(keeperStudents) { student in
@@ -2065,11 +2069,11 @@ struct ReclassifyContractsSheet: View {
                 Button {
                     showingPicker = true
                 } label: {
-                    Label("Edit selection", systemImage: "pencil")
+                    Label(hubZh ? "修改选择" : "Edit selection", systemImage: "pencil")
                 }
             }
         } header: {
-            Text("Keep as private")
+            Text(hubZh ? "保留为私教" : "Keep as private")
         }
     }
 
@@ -2080,14 +2084,14 @@ struct ReclassifyContractsSheet: View {
             }
         } header: {
             HStack {
-                Text("Will become group")
+                Text(hubZh ? "将变为团课" : "Will become group")
                 Spacer()
-                Text("\(contractsToFlip.count) contract\(contractsToFlip.count == 1 ? "" : "s") · \(affectedStudentCount) student\(affectedStudentCount == 1 ? "" : "s")")
+                Text(hubZh ? "\(contractsToFlip.count) 份合同 · \(affectedStudentCount) 名学员" : "\(contractsToFlip.count) contract\(contractsToFlip.count == 1 ? "" : "s") · \(affectedStudentCount) student\(affectedStudentCount == 1 ? "" : "s")")
                     .textCase(nil)
                     .foregroundStyle(.secondary)
             }
         } footer: {
-            Text("`bundleSize`, `bundleSessionIds`, and `pricePerSession` on these contracts will be cleared.")
+            (hubZh ? Text("这些合同上的课时包数量、已扣课程和每节课价格会被清除。") : Text("`bundleSize`, `bundleSessionIds`, and `pricePerSession` on these contracts will be cleared."))
                 .font(.caption2)
         }
     }
@@ -2109,7 +2113,7 @@ struct ReclassifyContractsSheet: View {
             }
             Spacer(minLength: 8)
             HStack(spacing: 4) {
-                Text("Group")
+                Text(hubZh ? "团课" : "Group")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Image(systemName: "arrow.right.circle.fill")
@@ -2204,14 +2208,14 @@ struct ReclassifyKeeperPicker: View {
             .listStyle(.insetGrouped)
         .filmRoomList()
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: "Search clients")
+                        prompt: hubZh ? "搜索学员" : "Search clients")
             .navigationTitle(selectedIds.isEmpty
                              ? "Select clients"
                              : "\(selectedIds.count) selected")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(hubZh ? "完成" : "Done") { dismiss() }
                         .fontWeight(.semibold)
                 }
             }

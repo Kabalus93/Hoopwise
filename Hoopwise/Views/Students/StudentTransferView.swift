@@ -42,6 +42,8 @@ struct StudentTransferView: View {
 
     @State private var mode: Mode = .export
 
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
     var body: some View {
         NavigationStack {
             Group {
@@ -52,12 +54,12 @@ struct StudentTransferView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { dismiss() }
+                    Button(isChinese ? "完成" : "Done") { dismiss() }
                 }
                 ToolbarItem(placement: .principal) {
                     Picker("", selection: $mode) {
-                        Text("Export").tag(Mode.export)
-                        Text("Import").tag(Mode.importing)
+                        Text(isChinese ? "导出" : "Export").tag(Mode.export)
+                        Text(isChinese ? "导入" : "Import").tag(Mode.importing)
                     }
                     .pickerStyle(.segmented)
                     .frame(width: 220)
@@ -74,6 +76,8 @@ private struct TransferExportView: View {
 
     @State private var selectedIds: Set<UUID> = []
     @State private var searchText = ""
+
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
     private var sortedStudents: [Student] {
         dataManager.students.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
@@ -107,9 +111,9 @@ private struct TransferExportView: View {
                                   ? "checkmark.square.fill"
                                   : "square")
                                 .foregroundStyle(Color.accentColor)
-                            Text(selectedIds.count == sortedStudents.count ? "Deselect all" : "Select all")
+                            Text(selectedIds.count == sortedStudents.count ? (isChinese ? "取消全选" : "Deselect all") : (isChinese ? "全选" : "Select all"))
                             Spacer()
-                            Text("\(selectedIds.count) of \(sortedStudents.count)")
+                            Text(isChinese ? "\(selectedIds.count) / \(sortedStudents.count)" : "\(selectedIds.count) of \(sortedStudents.count)")
                                 .foregroundStyle(.secondary)
                                 .monospacedDigit()
                         }
@@ -140,16 +144,16 @@ private struct TransferExportView: View {
                         .buttonStyle(.plain)
                     }
                 } header: {
-                    Text("Students")
+                    Text(isChinese ? "学员" : "Students")
                 }
             }
             .listStyle(.insetGrouped)
         .filmRoomList()
-            .searchable(text: $searchText, prompt: "Search")
+            .searchable(text: $searchText, prompt: isChinese ? "搜索" : "Search")
 
             shareBar
         }
-        .navigationTitle("Export")
+        .navigationTitle(isChinese ? "导出" : "Export")
         .navigationBarTitleDisplayModeCompat(.inline)
     }
 
@@ -157,7 +161,7 @@ private struct TransferExportView: View {
         VStack(spacing: 8) {
             if let doc = buildDocument() {
                 ShareLink(item: doc, preview: SharePreview(doc.suggestedName, image: Image(systemName: "doc.fill"))) {
-                    Label("Share \(selectedIds.count) student\(selectedIds.count == 1 ? "" : "s")",
+                    Label(isChinese ? "分享 \(selectedIds.count) 名学员" : "Share \(selectedIds.count) student\(selectedIds.count == 1 ? "" : "s")",
                           systemImage: "square.and.arrow.up")
                         .font(.body.weight(.semibold))
                         .frame(maxWidth: .infinity)
@@ -167,7 +171,7 @@ private struct TransferExportView: View {
                 .controlSize(.large)
                 .disabled(selectedIds.isEmpty)
             } else {
-                Label("Select students to share", systemImage: "square.and.arrow.up")
+                Label(isChinese ? "选择要分享的学员" : "Select students to share", systemImage: "square.and.arrow.up")
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity)
@@ -187,9 +191,10 @@ private struct TransferExportView: View {
 
     private var footerText: String {
         guard !selectedIds.isEmpty else {
-            return "Pick at least one student to export. Profile photos and history are included."
+            return isChinese ? "至少选择一名学员再导出。头像和历史记录会一并导出。" : "Pick at least one student to export. Profile photos and history are included."
         }
         let bundleSummary = countSummary(for: selectedStudents)
+        if isChinese { return "包含 \(bundleSummary)。对方在 Hoopwise 的“导入”中打开此文件。" }
         return "Includes \(bundleSummary). Recipient opens the file in Hoopwise → Import."
     }
 
@@ -198,6 +203,13 @@ private struct TransferExportView: View {
         let players = dataManager.players.filter { ids.contains($0.studentId) }.count
         let contracts = dataManager.contracts.filter { ids.contains($0.studentId) }.count
         let measurements = dataManager.measurements.filter { ids.contains($0.studentId) }.count
+        if isChinese {
+            var zhParts: [String] = ["\(students.count) 名学员"]
+            if players > 0 { zhParts.append("\(players) 份档案") }
+            if contracts > 0 { zhParts.append("\(contracts) 份合同") }
+            if measurements > 0 { zhParts.append("\(measurements) 条身体数据") }
+            return zhParts.joined(separator: "、")
+        }
         var parts: [String] = ["\(students.count) student\(students.count == 1 ? "" : "s")"]
         if players > 0 { parts.append("\(players) profile\(players == 1 ? "" : "s")") }
         if contracts > 0 { parts.append("\(contracts) contract\(contracts == 1 ? "" : "s")") }
@@ -239,6 +251,8 @@ private struct TransferImportView: View {
     @State private var errorMessage: String?
     @State private var importResult: ImportResult?
 
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
     struct ImportResult {
         var added: Int
         var skipped: Int
@@ -254,7 +268,7 @@ private struct TransferImportView: View {
                 pickerPrompt
             }
         }
-        .navigationTitle("Import")
+        .navigationTitle(isChinese ? "导入" : "Import")
         .navigationBarTitleDisplayModeCompat(.inline)
         .fileImporter(
             isPresented: $pickerVisible,
@@ -277,9 +291,9 @@ private struct TransferImportView: View {
             Image(systemName: "square.and.arrow.down.on.square")
                 .font(.system(size: 56, weight: .light))
                 .foregroundStyle(.secondary)
-            Text("Choose a Hoopwise export file")
+            Text(isChinese ? "选择 Hoopwise 导出文件" : "Choose a Hoopwise export file")
                 .font(.headline)
-            Text("The recipient app will skip any student that already exists by ID, so re-importing is safe.")
+            Text(isChinese ? "已存在的学员（按 ID 判断）会被跳过，重复导入不会出错。" : "The recipient app will skip any student that already exists by ID, so re-importing is safe.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -287,7 +301,7 @@ private struct TransferImportView: View {
             Button {
                 pickerVisible = true
             } label: {
-                Label("Choose File", systemImage: "folder")
+                Label(isChinese ? "选择文件" : "Choose File", systemImage: "folder")
                     .frame(maxWidth: 260)
                     .frame(height: 32)
             }
@@ -309,18 +323,18 @@ private struct TransferImportView: View {
         VStack(spacing: 0) {
             List {
                 Section {
-                    summaryRow("Schema", "v\(bundle.schemaVersion)")
-                    summaryRow("Exported", bundle.exportedAt.formatted(date: .abbreviated, time: .shortened))
-                    if let by = bundle.exportedBy { summaryRow("From", by) }
+                    summaryRow(isChinese ? "格式版本" : "Schema", "v\(bundle.schemaVersion)")
+                    summaryRow(isChinese ? "导出时间" : "Exported", bundle.exportedAt.formatted(date: .abbreviated, time: .shortened))
+                    if let by = bundle.exportedBy { summaryRow(isChinese ? "来自" : "From", by) }
                 }
                 Section {
-                    summaryRow("Students", "\(bundle.students.count)")
-                    summaryRow("Profiles", "\(bundle.players.count)")
-                    summaryRow("Contracts", "\(bundle.contracts.count)")
-                    summaryRow("Measurements", "\(bundle.measurements.count)")
-                    summaryRow("Audit entries", "\(bundle.auditEntries.count)")
+                    summaryRow(isChinese ? "学员" : "Students", "\(bundle.students.count)")
+                    summaryRow(isChinese ? "档案" : "Profiles", "\(bundle.players.count)")
+                    summaryRow(isChinese ? "合同" : "Contracts", "\(bundle.contracts.count)")
+                    summaryRow(isChinese ? "身体数据" : "Measurements", "\(bundle.measurements.count)")
+                    summaryRow(isChinese ? "修改记录" : "Audit entries", "\(bundle.auditEntries.count)")
                 }
-                Section("Will be imported") {
+                Section(isChinese ? "将要导入" : "Will be imported") {
                     let collisions = bundle.students.filter { incoming in
                         dataManager.students.contains(where: { $0.id == incoming.id })
                     }
@@ -328,7 +342,7 @@ private struct TransferImportView: View {
                         HStack {
                             Image(systemName: "exclamationmark.triangle.fill")
                                 .foregroundStyle(.orange)
-                            Text("\(collisions.count) already exist on this device — they'll be skipped.")
+                            Text(isChinese ? "其中 \(collisions.count) 名已在本设备上，将被跳过。" : "\(collisions.count) already exist on this device — they'll be skipped.")
                                 .font(.subheadline)
                         }
                     }
@@ -345,7 +359,7 @@ private struct TransferImportView: View {
                         }
                     }
                     if bundle.students.count > 20 {
-                        Text("and \(bundle.students.count - 20) more")
+                        Text(isChinese ? "还有 \(bundle.students.count - 20) 名" : "and \(bundle.students.count - 20) more")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -355,7 +369,7 @@ private struct TransferImportView: View {
         .filmRoomList()
 
             HStack(spacing: 12) {
-                Button("Cancel", role: .cancel) {
+                Button(isChinese ? "取消" : "Cancel", role: .cancel) {
                     self.bundle = nil
                     self.sourceURL = nil
                 }
@@ -365,7 +379,7 @@ private struct TransferImportView: View {
                 Button {
                     performImport(bundle: bundle)
                 } label: {
-                    Label("Import", systemImage: "tray.and.arrow.down.fill")
+                    Label(isChinese ? "导入" : "Import", systemImage: "tray.and.arrow.down.fill")
                         .frame(maxWidth: .infinity)
                         .frame(height: 32)
                 }
@@ -384,14 +398,14 @@ private struct TransferImportView: View {
             Image(systemName: "checkmark.seal.fill")
                 .font(.system(size: 56))
                 .foregroundStyle(.green)
-            Text("Imported \(result.added) student\(result.added == 1 ? "" : "s")")
+            Text(isChinese ? "已导入 \(result.added) 名学员" : "Imported \(result.added) student\(result.added == 1 ? "" : "s")")
                 .font(.headline)
             if result.skipped > 0 {
-                Text("\(result.skipped) skipped (already on this device)")
+                Text(isChinese ? "跳过 \(result.skipped) 名（已在本设备上）" : "\(result.skipped) skipped (already on this device)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-            Button("Done") {
+            Button(isChinese ? "完成" : "Done") {
                 bundle = nil
                 sourceURL = nil
                 importResult = nil
@@ -421,14 +435,14 @@ private struct TransferImportView: View {
             decoder.dateDecodingStrategy = .iso8601
             let parsed = try decoder.decode(StudentTransferBundle.self, from: data)
             guard parsed.schemaVersion <= StudentTransferBundle.currentSchemaVersion else {
-                errorMessage = "This file was exported by a newer version of Hoopwise."
+                errorMessage = isChinese ? "此文件由更新版本的 Hoopwise 导出。" : "This file was exported by a newer version of Hoopwise."
                 return
             }
             bundle = parsed
             sourceURL = url
             errorMessage = nil
         } catch {
-            errorMessage = "Couldn't read this file. It may be corrupted or not a Hoopwise export."
+            errorMessage = isChinese ? "无法读取此文件。文件可能已损坏，或不是 Hoopwise 导出文件。" : "Couldn't read this file. It may be corrupted or not a Hoopwise export."
         }
     }
 

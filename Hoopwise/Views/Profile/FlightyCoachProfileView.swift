@@ -9,6 +9,9 @@ import UIKit
 import AppKit
 #endif
 
+/// The app's language, for the views in this file that have no accessor of their own.
+private var fileZh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
 // MARK: - Flighty Coach Profile View
 /// A clean, light-themed profile and settings view matching the actionable dashboard style
 struct FlightyCoachProfileView: View {
@@ -365,7 +368,7 @@ struct FlightyCoachProfileView: View {
                          icon: "person.2")
                 Divider().frame(height: 36)
                 statCell(value: "\(myProgramsCount)",
-                         label: isChinese ? "训练计划" : "Programs",
+                         label: isChinese ? "项目" : "Programs",
                          icon: "rectangle.stack")
                 Divider().frame(height: 36)
                 statCell(value: "\(mySessionsCount)",
@@ -607,7 +610,7 @@ struct FlightyCoachProfileView: View {
             Text(isChinese ? "Claude Desktop · 高级" : "Claude Desktop · Advanced")
         } footer: {
             Text(isChinese
-                 ? "开启后，本机上的 Claude Desktop 可以查看学员姓名、课程、考勤和训练计划，并在你同意后进行修改，包括删除课程和战术；学员档案、合同和付款永远不会被删除。数据会按 Anthropic 的条款发送给 Claude。设置里含有访问密钥，请勿分享。"
+                 ? "开启后，本机上的 Claude Desktop 可以查看学员姓名、课程、出勤和计划，并在你同意后进行修改，包括删除课程和战术；学员档案、合同和付款永远不会被删除。数据会按 Anthropic 的条款发送给 Claude。设置里含有访问密钥，请勿分享。"
                  : "When on, Claude Desktop on this Mac can read athletes' names, sessions, attendance and plans, and make changes you approve — including deleting sessions and plays. Athlete records, contracts and payments are never deleted. What Claude reads is sent to Anthropic under their terms. The setup contains this Mac's access key — don't share it.")
         }
         .alert(isChinese ? "允许 Claude Desktop 访问？" : "Let Claude Desktop in?", isPresented: $askingConnectorConsent) {
@@ -615,7 +618,7 @@ struct FlightyCoachProfileView: View {
             Button(isChinese ? "取消" : "Cancel", role: .cancel) {}
         } message: {
             Text(isChinese
-                 ? "Claude Desktop 将能读取学员姓名、课程、考勤和训练计划，这些内容会发送给 Anthropic。每次修改前 Claude 都会征求你的同意。你可以随时关闭。"
+                 ? "Claude Desktop 将能读取学员姓名、课程、出勤和计划，这些内容会发送给 Anthropic。每次修改前 Claude 都会征求你的同意。你可以随时关闭。"
                  : "Claude Desktop will be able to read athletes' names, sessions, attendance and plans, and what it reads is sent to Anthropic. Claude asks before every change. You can switch this off at any time.")
         }
         .fileExporter(isPresented: $savingBridge, document: ConnectorBridgeDocument(),
@@ -1238,18 +1241,18 @@ struct FlightyEditCoachProfileView: View {
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeadingCompat) {
-                    Button("Cancel") { dismiss() }
+                    Button(fileZh ? "取消" : "Cancel") { dismiss() }
                         .foregroundColor(AppTheme.textSecondary)
                 }
                 
                 ToolbarItem(placement: .principal) {
-                    Text("Edit Profile")
+                    Text(fileZh ? "编辑资料" : "Edit Profile")
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundColor(AppTheme.textPrimary)
                 }
                 
                 ToolbarItem(placement: .navigationBarTrailingCompat) {
-                    Button("Save") { saveProfile() }
+                    Button(fileZh ? "保存" : "Save") { saveProfile() }
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(AppTheme.accentColor)
                 }
@@ -1305,7 +1308,7 @@ struct FlightyEditCoachProfileView: View {
                 Task { await loadSelectedPhotoForEdit(newItem) }
             }
             
-            Text("Tap to change photo")
+            Text(fileZh ? "点击更换照片" : "Tap to change photo")
                 .font(.system(size: 12))
                 .foregroundColor(AppTheme.textSecondary)
         }
@@ -1363,7 +1366,7 @@ struct FlightyEditCoachProfileView: View {
                 Image(systemName: "person.fill")
                     .font(.system(size: 12))
                     .foregroundColor(.blue)
-                Text("CONTACT INFO")
+                Text(fileZh ? "联系方式" : "CONTACT INFO")
                     .font(.system(size: 11, weight: .bold, design: .monospaced))
                     .foregroundColor(AppTheme.textTertiary)
                 Spacer()
@@ -1375,7 +1378,7 @@ struct FlightyEditCoachProfileView: View {
             Divider().padding(.horizontal, 16)
             
             // Name field
-            inputField(label: "Name", placeholder: "Your name", text: $name)
+            inputField(label: fileZh ? "姓名" : "Name", placeholder: fileZh ? "你的姓名" : "Your name", text: $name)
 
             Divider().padding(.leading, 16)
 
@@ -1387,12 +1390,12 @@ struct FlightyEditCoachProfileView: View {
             Divider().padding(.leading, 16)
 
             // Email field
-            inputField(label: "Email", placeholder: "email@example.com", text: $email)
+            inputField(label: fileZh ? "邮箱" : "Email", placeholder: "email@example.com", text: $email)
             
             Divider().padding(.leading, 16)
             
             // Phone field
-            inputField(label: "Phone", placeholder: "Phone number", text: $phone)
+            inputField(label: fileZh ? "电话" : "Phone", placeholder: fileZh ? "电话号码" : "Phone number", text: $phone)
         }
         .background(AppTheme.cardBackground)
         .cornerRadius(16)
@@ -1422,7 +1425,7 @@ struct FlightyEditCoachProfileView: View {
                 Image(systemName: "text.alignleft")
                     .font(.system(size: 12))
                     .foregroundColor(.purple)
-                Text("ABOUT")
+                Text(fileZh ? "关于" : "ABOUT")
                     .font(.system(size: 11, weight: .bold, design: .monospaced))
                     .foregroundColor(AppTheme.textTertiary)
                 Spacer()
@@ -1441,7 +1444,7 @@ struct FlightyEditCoachProfileView: View {
                     .frame(minHeight: 80)
                     .scrollContentBackground(.hidden)
                 
-                Text("A brief description about yourself and your coaching philosophy")
+                Text(fileZh ? "简单介绍你自己和你的执教理念" : "A brief description about yourself and your coaching philosophy")
                     .font(.system(size: 11))
                     .foregroundColor(AppTheme.textSecondary)
             }
@@ -1452,7 +1455,7 @@ struct FlightyEditCoachProfileView: View {
             
             // Years of experience
             HStack {
-                Text("Years of Experience")
+                Text(fileZh ? "执教年限" : "Years of Experience")
                     .font(.system(size: 15))
                     .foregroundColor(AppTheme.textPrimary)
                 
@@ -1554,7 +1557,7 @@ struct FlightyEditCoachProfileView: View {
                 
                 if !newItem.wrappedValue.isEmpty {
                     Button(action: { addItem(to: items, from: newItem) }) {
-                        Text("Add")
+                        Text(fileZh ? "添加" : "Add")
                             .font(.system(size: 14, weight: .medium))
                             .foregroundColor(AppTheme.accentColor)
                     }

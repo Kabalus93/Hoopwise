@@ -108,10 +108,11 @@ struct FlightyProgramDetailView: View {
     /// Format the recurring days for display
     private var scheduleDisplay: String {
         let days = program.recurringDays
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
         if days.isEmpty {
-            return "No schedule set"
+            return zh ? "未设置上课时间" : "No schedule set"
         }
-        let dayNames = days.map { $0.shortName }.joined(separator: ", ")
+        let dayNames = days.map { zh ? ProgramListGroup.chineseDay($0) : $0.shortName }.joined(separator: zh ? "、" : ", ")
         if let time = program.defaultSessionTime {
             let formatter = DateFormatter()
             formatter.dateFormat = "h:mm a"
@@ -241,7 +242,7 @@ struct FlightyProgramDetailView: View {
 
                     Button(action: { showingEditProgram = true }) {
                         Label(
-                            LocalizationManager.shared.currentLanguage == .chinese ? "编辑训练计划" : "Edit Program",
+                            LocalizationManager.shared.currentLanguage == .chinese ? "编辑项目" : "Edit Program",
                             systemImage: "pencil"
                         )
                     }
@@ -261,7 +262,7 @@ struct FlightyProgramDetailView: View {
 
                     Button(role: .destructive, action: { showingDeleteConfirmation = true }) {
                         Label(
-                            LocalizationManager.shared.currentLanguage == .chinese ? "删除训练计划" : "Delete Program",
+                            LocalizationManager.shared.currentLanguage == .chinese ? "删除项目" : "Delete Program",
                             systemImage: "trash"
                         )
                     }
@@ -335,7 +336,7 @@ struct FlightyProgramDetailView: View {
         .sheet(isPresented: $showingParentSummary) {
             ParentProgramSummaryView(program: program)
         }
-        .alert(LocalizationManager.shared.currentLanguage == .chinese ? "删除训练计划？" : "Delete Program?", isPresented: $showingDeleteConfirmation) {
+        .alert(LocalizationManager.shared.currentLanguage == .chinese ? "删除项目？" : "Delete Program?", isPresented: $showingDeleteConfirmation) {
             Button(LocalizationManager.shared.currentLanguage == .chinese ? "取消" : "Cancel", role: .cancel) { }
             Button(LocalizationManager.shared.currentLanguage == .chinese ? "删除" : "Delete", role: .destructive) { deleteProgram() }
         } message: {
@@ -355,7 +356,7 @@ struct FlightyProgramDetailView: View {
             }
         } message: {
             Text(LocalizationManager.shared.currentLanguage == .chinese
-                 ? "将删除 \(duplicateSessionCount) 条重复课程，保留每天内容最丰富的那条（按已排课、笔记、出勤判断）。此操作无法撤销。"
+                 ? "将删除 \(duplicateSessionCount) 条重复课程，保留每天内容最丰富的那条（按训练、笔记、出勤判断）。此操作无法撤销。"
                  : "Will remove \(duplicateSessionCount) duplicate session\(duplicateSessionCount == 1 ? "" : "s"), keeping the most populated one per day (by drills, notes, attendance). This can't be undone.")
         }
         .alert(
@@ -363,7 +364,7 @@ struct FlightyProgramDetailView: View {
             isPresented: Binding(get: { dedupeResultMessage != nil },
                                  set: { if !$0 { dedupeResultMessage = nil } })
         ) {
-            Button("OK", role: .cancel) { dedupeResultMessage = nil }
+            Button(LocalizationManager.shared.currentLanguage == .chinese ? "好的" : "OK", role: .cancel) { dedupeResultMessage = nil }
         } message: {
             Text(dedupeResultMessage ?? "")
         }
@@ -379,7 +380,7 @@ struct FlightyProgramDetailView: View {
             LocalizationManager.shared.currentLanguage == .chinese ? "导出失败" : "Export Failed",
             isPresented: Binding(get: { cardExportError != nil }, set: { if !$0 { cardExportError = nil } })
         ) {
-            Button("OK", role: .cancel) { cardExportError = nil }
+            Button(LocalizationManager.shared.currentLanguage == .chinese ? "好的" : "OK", role: .cancel) { cardExportError = nil }
         } message: {
             Text(cardExportError ?? "")
         }
@@ -551,7 +552,7 @@ struct FlightyProgramDetailView: View {
                 if let stars = classRating {
                     compactStatDivider
                     compactStat(value: String(format: "%.1f★", stars),
-                                label: isChinese ? "近期课堂" : "Recent classes",
+                                label: isChinese ? "近几节课" : "Recent classes",
                                 color: .orange)
                         .accessibilityIdentifier("program.classRating")
                 }
@@ -577,7 +578,7 @@ struct FlightyProgramDetailView: View {
                         Text(coach.name)
                             .font(.subheadline.weight(.medium))
                             .foregroundStyle(.primary)
-                        Text(coach.role.rawValue)
+                        Text(coach.role.localizedName)
                             .font(.caption2)
                             .foregroundStyle(.tertiary)
                     }
@@ -1234,10 +1235,10 @@ struct FlightyMicroCycleDetailView: View {
                             .background(accentColor.opacity(0.12), in: Circle())
 
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(isChinese ? "尚未排程" : "No sessions scheduled")
+                            Text(isChinese ? "尚未排课" : "No sessions scheduled")
                                 .font(.callout.weight(.medium))
                                 .foregroundStyle(.primary)
-                            Text(isChinese ? "点按以创建第一节课" : "Tap to schedule the first one")
+                            Text(isChinese ? "点按排第一节课" : "Tap to schedule the first one")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -1401,6 +1402,7 @@ struct ProgramSkillTargetsSheet: View {
     
     @State private var targets: ProgramSkillTargets
     @State private var hasChanges = false
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     
     init(program: Binding<Program>) {
         self._program = program
@@ -1423,14 +1425,14 @@ struct ProgramSkillTargetsSheet: View {
                 .padding(16)
             }
             .filmRoomPage()
-            .navigationTitle("Skill Targets")
+            .navigationTitle(isChinese ? "技能目标" : "Skill Targets")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(isChinese ? "取消" : "Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { saveTargets() }
+                    Button(isChinese ? "保存" : "Save") { saveTargets() }
                         .fontWeight(.semibold)
                         .disabled(!hasChanges)
                 }
@@ -1449,13 +1451,13 @@ struct ProgramSkillTargetsSheet: View {
                     .foregroundColor(.white)
             }
             VStack(alignment: .leading, spacing: 4) {
-                Text("SKILL EXPECTATIONS")
+                Text(isChinese ? "技能要求" : "SKILL EXPECTATIONS")
                     .font(.system(size: 11, weight: .bold, design: .monospaced))
                     .foregroundColor(program.mascotColor)
                 Text(program.resolvedDisplayName(in: dataManager.programs))
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(.primary)
-                Text("\(program.ageGroup.displayName) • \(program.enrolledCount) athletes")
+                Text(isChinese ? "\(program.ageGroup.rawValue) • \(program.enrolledCount) 名学员" : "\(program.ageGroup.displayName) • \(program.enrolledCount) athletes")
                     .font(.system(size: 12))
                     .foregroundStyle(.tertiary)
             }
@@ -1469,7 +1471,7 @@ struct ProgramSkillTargetsSheet: View {
     private var overallTargetCard: some View {
         VStack(spacing: 12) {
             HStack {
-                Text("Overall Target")
+                Text(isChinese ? "总体目标" : "Overall Target")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(.primary)
                 Spacer()
@@ -1481,7 +1483,7 @@ struct ProgramSkillTargetsSheet: View {
                         .font(.system(size: 14))
                         .foregroundStyle(.tertiary)
                 } else {
-                    Text("Not set")
+                    Text(isChinese ? "未设置" : "Not set")
                         .font(.system(size: 14))
                         .foregroundStyle(.tertiary)
                 }
@@ -1497,7 +1499,7 @@ struct ProgramSkillTargetsSheet: View {
                 }
             }
             .frame(height: 12)
-            Text("Set a target only on the skills this program is about. Athletes are compared on the skills you have rated them on.")
+            Text(isChinese ? "只给这个项目要练的技能设目标。学员只在你评过分的技能上作比较。" : "Set a target only on the skills this program is about. Athletes are compared on the skills you have rated them on.")
                 .font(.system(size: 11))
                 .foregroundStyle(.tertiary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1512,7 +1514,7 @@ struct ProgramSkillTargetsSheet: View {
     /// retired six: Scoring, Playmaking, Rebounding…).
     private var skillSlidersSection: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("SKILL TARGETS")
+            Text(isChinese ? "技能目标" : "SKILL TARGETS")
                 .font(.system(size: 12, weight: .bold, design: .monospaced))
                 .foregroundStyle(.tertiary)
             
@@ -1546,7 +1548,7 @@ struct ProgramSkillTargetsSheet: View {
                         Image(systemName: "xmark.circle.fill").foregroundStyle(.tertiary)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("No target for \(axis.title)")
+                    .accessibilityLabel(isChinese ? "\(axis.title)不设目标" : "No target for \(axis.title)")
                 }
                 Text(value.map(String.init) ?? "—")
                     .font(.system(size: 16, weight: .bold, design: .rounded))
@@ -1567,7 +1569,7 @@ struct ProgramSkillTargetsSheet: View {
     private var athletesComparisonSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("ENROLLED ATHLETES")
+                Text(isChinese ? "已加入的学员" : "ENROLLED ATHLETES")
                     .font(.system(size: 12, weight: .bold, design: .monospaced))
                     .foregroundStyle(.tertiary)
                 Spacer()
@@ -1612,7 +1614,7 @@ struct ProgramSkillTargetsSheet: View {
                         HStack(spacing: 4) {
                             Image(systemName: "checkmark.circle.fill")
                                 .font(.system(size: 10))
-                            Text("Meets the targets they are rated on")
+                            Text(isChinese ? "已评分的技能都达到目标" : "Meets the targets they are rated on")
                                 .font(.system(size: 11))
                         }
                         .foregroundColor(.green)
@@ -1620,13 +1622,13 @@ struct ProgramSkillTargetsSheet: View {
                         HStack(spacing: 4) {
                             Image(systemName: "exclamationmark.triangle.fill")
                                 .font(.system(size: 10))
-                            Text("\(belowCount) skill\(belowCount > 1 ? "s" : "") below target")
+                            Text(isChinese ? "\(belowCount) 项技能低于目标" : "\(belowCount) skill\(belowCount > 1 ? "s" : "") below target")
                                 .font(.system(size: 11))
                         }
                         .foregroundColor(.orange)
                     }
                 } else {
-                    Text(targets.hasTargets ? "Not rated on these skills yet" : "No targets set")
+                    Text(targets.hasTargets ? (isChinese ? "这些技能还没有评分" : "Not rated on these skills yet") : (isChinese ? "未设置目标" : "No targets set"))
                         .font(.system(size: 11))
                         .foregroundStyle(.tertiary)
                 }
@@ -1731,7 +1733,7 @@ struct ProgramSessionsListView: View {
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(.primary)
                             Text("·").foregroundStyle(.tertiary)
-                            Text("^[\(group.sessions.count) session](inflect: true)")
+                            (isChinese ? Text("\(group.sessions.count) 节课") : Text("^[\(group.sessions.count) session](inflect: true)"))
                                 .textCase(nil)
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)

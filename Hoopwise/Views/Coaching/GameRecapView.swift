@@ -116,7 +116,7 @@ struct GameRecapView: View {
     }
 
     private func student(_ id: UUID) -> Student? { students.first { $0.id == id } }
-    private func name(_ id: UUID) -> String { student(id)?.primaryName(chinese: isChinese) ?? (isChinese ? "队员" : "Player") }
+    private func name(_ id: UUID) -> String { student(id)?.primaryName(chinese: isChinese) ?? (isChinese ? "球员" : "Player") }
 
     // MARK: - Body
 

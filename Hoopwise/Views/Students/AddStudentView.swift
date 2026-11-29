@@ -5,6 +5,9 @@ import UIKit
 import AVFoundation
 #endif
 
+/// The app's language, for the views in this file that have no accessor of their own.
+private var fileZh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
 // MARK: - Camera Picker (iOS only)
 #if os(iOS)
 struct CameraPicker: UIViewControllerRepresentable {
@@ -232,7 +235,7 @@ struct EditStudentView: View {
                                 .background(.quaternary)
                                 .cornerRadius(10)
                                 .accessibilityIdentifier("editStudent.medical")
-                            Text(isChinese ? "会显示在课堂名单、快速查看和学员页面上；不会出现在任何分享给家长的内容里。"
+                            Text(isChinese ? "会显示在课程名单、学员速览和学员页面上；不会出现在任何分享给家长的内容里。"
                                            : "Shown on the class roster, the Quick Peep and the profile; never on anything shared.")
                                 .font(.system(size: 11))
                                 .foregroundStyle(.secondary)
@@ -345,7 +348,7 @@ struct EditStudentView: View {
                         showingProfileCamera = true
                     }
                 }
-                Button(LocalizationManager.shared.currentLanguage == .chinese ? "从图库选择" : "Choose from Library") {
+                Button(LocalizationManager.shared.currentLanguage == .chinese ? "从相册选择" : "Choose from Library") {
                     imagePickerSource = .photoLibrary
                     showingImagePicker = true
                 }
@@ -385,7 +388,7 @@ struct EditStudentView: View {
                         .font(.system(size: 15, weight: .medium))
                         .foregroundStyle(.primary)
                     Text(isChinese
-                         ? "不会包含在组织数据导出中"
+                         ? "不会包含在机构数据导出中"
                          : "Won't be included in organization data exports")
                         .font(.system(size: 12))
                         .foregroundStyle(.secondary)
@@ -447,10 +450,10 @@ struct EditStudentView: View {
         return VStack(spacing: 16) {
             // Parent Name
             VStack(alignment: .leading, spacing: 6) {
-                Text("Parent/Guardian Name")
+                Text(isChinese ? "家长/监护人姓名" : "Parent/Guardian Name")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
-                TextField("Full name", text: $parentName)
+                TextField(isChinese ? "姓名" : "Full name", text: $parentName)
                     .textFieldStyle(.plain)
                     .padding(12)
                     .background(.quaternary)
@@ -459,14 +462,14 @@ struct EditStudentView: View {
             
             // Relationship
             VStack(alignment: .leading, spacing: 6) {
-                Text("Relationship")
+                Text(isChinese ? "关系" : "Relationship")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
                 
                 HStack(spacing: 8) {
                     ForEach(["Parent", "Guardian", "Mother", "Father", "Other"], id: \.self) { rel in
                         Button(action: { parentRelationship = rel }) {
-                            Text(rel)
+                            Text(isChinese ? relationshipName(rel) : rel)
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundColor(parentRelationship == rel ? .white : AppTheme.textSecondary)
                                 .padding(.horizontal, 12)
@@ -480,10 +483,10 @@ struct EditStudentView: View {
             
             // Phone
             VStack(alignment: .leading, spacing: 6) {
-                Text("Phone Number")
+                Text(isChinese ? "电话号码" : "Phone Number")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
-                TextField("Phone number", text: $parentPhone)
+                TextField(isChinese ? "电话号码" : "Phone number", text: $parentPhone)
                     #if os(iOS)
                     .keyboardType(.phonePad)
                     #endif
@@ -495,10 +498,10 @@ struct EditStudentView: View {
             
             // Email
             VStack(alignment: .leading, spacing: 6) {
-                Text("Email")
+                Text(isChinese ? "邮箱" : "Email")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
-                TextField("Email address", text: $parentEmail)
+                TextField(isChinese ? "邮箱地址" : "Email address", text: $parentEmail)
                     #if os(iOS)
                     .keyboardType(.emailAddress)
                     .textContentType(.emailAddress)
@@ -512,10 +515,10 @@ struct EditStudentView: View {
             
             // WeChat
             VStack(alignment: .leading, spacing: 6) {
-                Text("WeChat ID")
+                Text(isChinese ? "微信号" : "WeChat ID")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
-                TextField("WeChat ID", text: $parentWechat)
+                TextField(isChinese ? "微信号" : "WeChat ID", text: $parentWechat)
                     .textFieldStyle(.plain)
                     .padding(12)
                     .background(.quaternary)
@@ -545,6 +548,18 @@ struct EditStudentView: View {
         }
     }
     
+    /// The stored relationship (always the English word) in Chinese, for display only.
+    private func relationshipName(_ stored: String) -> String {
+        switch stored {
+        case "Parent": return "家长"
+        case "Guardian": return "监护人"
+        case "Mother": return "母亲"
+        case "Father": return "父亲"
+        case "Other": return "其他"
+        default: return stored
+        }
+    }
+
     // MARK: - Contract Edit Section
     private var contractEditSection: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -553,7 +568,7 @@ struct EditStudentView: View {
                 Image(systemName: "doc.text.fill")
                     .font(.system(size: 14))
                     .foregroundColor(.green)
-                Text("Contracts")
+                Text(fileZh ? "合同" : "Contracts")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.primary)
                 Spacer()
@@ -562,7 +577,7 @@ struct EditStudentView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "plus.circle.fill")
                             .font(.system(size: 14))
-                        Text("Add")
+                        Text(fileZh ? "添加" : "Add")
                             .font(.system(size: 13, weight: .medium))
                     }
                     .foregroundColor(.green)
@@ -573,7 +588,7 @@ struct EditStudentView: View {
                 HStack {
                     Image(systemName: "doc.badge.plus")
                         .foregroundColor(.secondary)
-                    Text("No contracts yet")
+                    Text(fileZh ? "还没有合同" : "No contracts yet")
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                     Spacer()
@@ -617,7 +632,7 @@ struct EditStudentView: View {
                 
                 // Sessions progress
                 HStack {
-                    Text("\(contract.attendedSessions)/\(contract.totalSessions) sessions")
+                    Text(fileZh ? "\(contract.attendedSessions)/\(contract.totalSessions) 课时" : "\(contract.attendedSessions)/\(contract.totalSessions) sessions")
                         .font(.system(size: 13))
                         .foregroundStyle(.primary)
                     
@@ -754,7 +769,7 @@ struct EditStudentView: View {
             
             // Name display
             VStack(spacing: 4) {
-                Text(name.isEmpty ? (LocalizationManager.shared.currentLanguage == .chinese ? "新学员" : "New Athlete") : name)
+                Text(name.isEmpty ? (LocalizationManager.shared.currentLanguage == .chinese ? "新建学员" : "New Athlete") : name)
                     .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(.primary)
 
@@ -789,7 +804,7 @@ struct EditStudentView: View {
                         HStack(spacing: 6) {
                             Image(systemName: "trash")
                                 .font(.system(size: 12))
-                            Text("Remove Photo")
+                            Text(LocalizationManager.shared.currentLanguage == .chinese ? "移除照片" : "Remove Photo")
                                 .font(.system(size: 12, weight: .medium))
                         }
                         .foregroundColor(.red.opacity(0.8))
@@ -857,7 +872,7 @@ struct EditStudentView: View {
                 Text(isChinese ? "姓名" : "Name")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
-                TextField(isChinese ? "全名" : "Full name", text: $name)
+                TextField(isChinese ? "姓名" : "Full name", text: $name)
                     .font(.system(size: 16))
                     .foregroundStyle(.primary)
                     .padding(14)
@@ -970,7 +985,7 @@ struct EditStudentView: View {
             if contractCount > 0 {
                 parts.append("\(contractCount) 份合同及其付款记录也会删除" + (paid > 0 ? "，过去的收入统计会相应减少。" : "。"))
             }
-            parts.append("学员会从项目、球队、之后的课程名单和提醒中移除；过去课程的考勤记录保留。")
+            parts.append("学员会从项目、球队、之后的课程名单和提醒中移除；过去课程的出勤记录保留。")
         } else {
             parts.append("This can't be undone. Their profile, photo and guardian details are removed.")
             if contractCount > 0 {
@@ -1000,18 +1015,18 @@ struct EditStudentView: View {
     // MARK: - Assignment Section
     private var assignmentSection: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("ASSIGNMENT")
+            Text(fileZh ? "分配" : "ASSIGNMENT")
                 .font(.system(size: 11, weight: .bold, design: .monospaced))
                 .foregroundStyle(.tertiary)
             
             // Category
             VStack(alignment: .leading, spacing: 8) {
-                Text("Category")
+                Text(fileZh ? "年龄组" : "Category")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
                 
                 Menu {
-                    Button("None") { selectedCategoryId = nil }
+                    Button(fileZh ? "无" : "None") { selectedCategoryId = nil }
                     ForEach(dataManager.ageCategories.filter { $0.isActive }) { category in
                         Button(action: { selectedCategoryId = category.id }) {
                             Label("\(category.shortName) - \(category.name)", systemImage: "circle.fill")
@@ -1028,7 +1043,7 @@ struct EditStudentView: View {
                                 .font(.system(size: 14))
                                 .foregroundStyle(.primary)
                         } else {
-                            Text("Select category")
+                            Text(fileZh ? "选择年龄组" : "Select category")
                                 .font(.system(size: 14))
                                 .foregroundStyle(.tertiary)
                         }
@@ -1045,12 +1060,12 @@ struct EditStudentView: View {
             
             // Coach
             VStack(alignment: .leading, spacing: 8) {
-                Text("Coach")
+                Text(fileZh ? "教练" : "Coach")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
                 
                 Menu {
-                    Button("None") { selectedCoachId = nil }
+                    Button(fileZh ? "无" : "None") { selectedCoachId = nil }
                     ForEach(dataManager.staffCoaches.filter { $0.isActive }) { coach in
                         Button(action: { selectedCoachId = coach.id }) {
                             Label(coach.name, systemImage: coach.role.icon)
@@ -1067,7 +1082,7 @@ struct EditStudentView: View {
                                 .font(.system(size: 14))
                                 .foregroundStyle(.primary)
                         } else {
-                            Text("Select coach")
+                            Text(fileZh ? "选择教练" : "Select coach")
                                 .font(.system(size: 14))
                                 .foregroundStyle(.tertiary)
                         }
@@ -1084,12 +1099,12 @@ struct EditStudentView: View {
             
             // Program
             VStack(alignment: .leading, spacing: 8) {
-                Text("Program")
+                Text(fileZh ? "项目" : "Program")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
                 
                 Menu {
-                    Button("None") { selectedProgramId = nil }
+                    Button(fileZh ? "无" : "None") { selectedProgramId = nil }
                     ForEach(dataManager.programs.filter { $0.isActive }) { program in
                         Button(action: { selectedProgramId = program.id }) {
                             Label(program.name, systemImage: program.mascot.icon)
@@ -1106,7 +1121,7 @@ struct EditStudentView: View {
                                 .font(.system(size: 14))
                                 .foregroundStyle(.primary)
                         } else {
-                            Text("Select program")
+                            Text(fileZh ? "选择项目" : "Select program")
                                 .font(.system(size: 14))
                                 .foregroundStyle(.tertiary)
                         }
@@ -1474,13 +1489,13 @@ struct ContractEditSheet: View {
                                 .padding(.horizontal, 16)
                             
                             HStack(spacing: 20) {
-                                Label("\(selectedContractType.totalSessions ?? 0) sessions", systemImage: "number.circle")
+                                Label(fileZh ? "\(selectedContractType.totalSessions ?? 0) 课时" : "\(selectedContractType.totalSessions ?? 0) sessions", systemImage: "number.circle")
                                     .font(.system(size: 12, weight: .medium))
                                     .foregroundColor(.green)
-                                Label("\(selectedContractType.durationMonths ?? 0) months", systemImage: "calendar")
+                                Label(fileZh ? "\(selectedContractType.durationMonths ?? 0) 个月" : "\(selectedContractType.durationMonths ?? 0) months", systemImage: "calendar")
                                     .font(.system(size: 12, weight: .medium))
                                     .foregroundColor(.blue)
-                                Label("\(selectedContractType.sessionsPerWeek ?? 0)x/week", systemImage: "repeat")
+                                Label(fileZh ? "每周 \(selectedContractType.sessionsPerWeek ?? 0) 次" : "\(selectedContractType.sessionsPerWeek ?? 0)x/week", systemImage: "repeat")
                                     .font(.system(size: 12, weight: .medium))
                                     .foregroundColor(.purple)
                             }
@@ -1602,7 +1617,7 @@ struct ContractEditSheet: View {
                             .foregroundColor(.green)
                         
                         if !existingContract.isPayAsYouGo, let remaining = existingContract.remainingSessions {
-                            Text("/ \(remaining) left")
+                            Text(fileZh ? "/ 剩 \(remaining)" : "/ \(remaining) left")
                                 .font(.system(size: 12))
                                 .foregroundColor(remaining <= 3 ? .orange : AppTheme.textSecondary)
                         }

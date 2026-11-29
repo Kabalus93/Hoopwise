@@ -1,6 +1,9 @@
 import SwiftUI
 import PhotosUI
 
+/// The app's language, for the views in this file that have no accessor of their own.
+private var fileZh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
 // The coach's profile and the Add / Edit Coach form (November 2026, Luther:
 // "very messy … make it look better and intentional … show the game stats
 // too, their last attended practice, their position when playing 5v5,
@@ -267,7 +270,7 @@ struct CoachProfileDetailView: View {
                 ForEach(teams) { team in
                     NavigationLink(destination: TeamWorkoutView(teamId: team.id, playerId: current.id)) {
                         LabeledContent(isChinese ? "\(team.name) 个人训练" : "\(team.name) workout") {
-                            Text(isChinese ? "\(team.playbook.workout(for: current.id).count) 个练习"
+                            Text(isChinese ? "\(team.playbook.workout(for: current.id).count) 个训练"
                                            : "\(team.playbook.workout(for: current.id).count) drills")
                         }
                     }
@@ -291,7 +294,7 @@ struct CoachProfileDetailView: View {
                                 .foregroundStyle(.secondary)
                         }
                         Spacer(minLength: 8)
-                        Text("\(item.line.points) PTS · \(item.line.rebounds) REB · \(item.line.assists) AST")
+                        Text(fileZh ? "\(item.line.points) 分 · \(item.line.rebounds) 篮板 · \(item.line.assists) 助攻" : "\(item.line.points) PTS · \(item.line.rebounds) REB · \(item.line.assists) AST")
                             .font(.subheadline.monospacedDigit())
                             .foregroundStyle(.secondary)
                             .lineLimit(1)

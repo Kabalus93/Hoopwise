@@ -29,7 +29,7 @@ struct AddEditSchoolView: View {
                 Section(isChinese ? "学校" : "School") {
                     TextField(isChinese ? "学校名称" : "School name", text: $name)
                         .textInputAutocapitalization(.words)
-                    TextField(isChinese ? "中文名称（选填）" : "Chinese name (optional)", text: $chineseName)
+                    TextField(isChinese ? "中文名称（可选）" : "Chinese name (optional)", text: $chineseName)
                 }
 
                 Section(isChinese ? "联系人" : "Contact") {
@@ -37,7 +37,7 @@ struct AddEditSchoolView: View {
                         .textInputAutocapitalization(.words)
                     TextField(isChinese ? "电话" : "Phone", text: $contactPhone)
                         .keyboardType(.phonePad)
-                    TextField(isChinese ? "电子邮箱" : "Email", text: $contactEmail)
+                    TextField(isChinese ? "邮箱" : "Email", text: $contactEmail)
                         .keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()

@@ -4,6 +4,9 @@ import os
 import UIKit
 import AudioToolbox
 
+/// The app's language, for the views in this file that have no accessor of their own.
+private var fileZh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
 // The session page's GAMES tab. Moved out of FlightySessionPageView.swift
 // (25 Nov 2026, clean-up: that file held the whole session page, 7,900 lines).
 // Behaviour unchanged.
@@ -201,7 +204,7 @@ struct SessionGamesTabView: View {
                     .font(.caption.weight(.bold))
                     .monospaced()
                     .foregroundStyle(.secondary)
-                Text("^[\(session.games.count) game](inflect: true)")
+                (fileZh ? Text("\(session.games.count) 场比赛") : Text("^[\(session.games.count) game](inflect: true)"))
                     .font(.footnote)
                     .foregroundStyle(.tertiary)
                     .contentTransition(.numericText(value: Double(session.games.count)))
@@ -405,7 +408,7 @@ struct SessionGamesTabView: View {
             // Game info
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 8) {
-                    Text("Game \(game.gameNumber)")
+                    Text(fileZh ? "第 \(game.gameNumber) 场" : "Game \(game.gameNumber)")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
                     statusBadge(game.status)
@@ -418,7 +421,7 @@ struct SessionGamesTabView: View {
                         .font(.caption.weight(.medium))
                     Text("·")
                         .foregroundStyle(.tertiary)
-                    Text("\(game.durationMinutes) min")
+                    Text(fileZh ? "\(game.durationMinutes) 分钟" : "\(game.durationMinutes) min")
                         .font(.caption)
                         .monospacedDigit()
                 }
@@ -509,7 +512,7 @@ struct SessionGamesTabView: View {
                 }
                 .lineLimit(1)
                 Label {
-                    Text("\(game.gameType.displayName) · \(game.durationMinutes) min")
+                    Text(fileZh ? "\(game.gameType.displayName) · \(game.durationMinutes) 分钟" : "\(game.gameType.displayName) · \(game.durationMinutes) min")
                 } icon: {
                     Image(systemName: game.gameType.icon)
                 }

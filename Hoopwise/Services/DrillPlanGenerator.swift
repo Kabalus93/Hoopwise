@@ -622,7 +622,7 @@ extension DrillPlanGenerator.PlanRationale {
         switch levelSource {
         case .coach: parts.append(zh ? "教练设定" : "set by coach")
         case .evaluations(let rated, let of, let average):
-            parts.append(zh ? "依据 \(rated)/\(of) 名球员评估（均分 \(String(format: "%.1f", average))）"
+            parts.append(zh ? "依据 \(rated)/\(of) 名学员评估（均分 \(String(format: "%.1f", average))）"
                             : "from \(rated)/\(of) player evaluations (avg \(String(format: "%.1f", average)))")
         case .standard: parts.append(zh ? "评估不足，按标准水平" : "too few evaluations, standard level")
         }

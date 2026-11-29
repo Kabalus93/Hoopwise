@@ -7,6 +7,9 @@ import UIKit
 import AudioToolbox
 #endif
 
+/// The app's language, for the views in this file that have no accessor of their own.
+private var fileZh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
 // MARK: - Flighty-Styled Session Page View
 /// A redesigned session detail page with Flighty's dark, confident aesthetic
 /// Preserves all functionality from SessionPageView with updated styling
@@ -1398,7 +1401,7 @@ struct FlightySessionPageView: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "sparkles")
-                    Text(isChinese ? "自动生成计划" : "Generate Plan")
+                    Text(isChinese ? "生成计划" : "Generate Plan")
                     Spacer()
                     Text(isChinese ? "基于年龄/水平/阶段" : "Age · Level · Phase")
                         .font(.caption2)
@@ -1808,7 +1811,7 @@ struct FlightySessionPageView: View {
                         .lineLimit(1)
 
                     HStack(spacing: 6) {
-                        Text("\(drill.durationMinutes) min")
+                        Text(fileZh ? "\(drill.durationMinutes) 分钟" : "\(drill.durationMinutes) min")
                             .font(.caption)
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
@@ -2498,13 +2501,13 @@ struct FlightySessionPageView: View {
                 ? AthletePickerSheet.Banner(
                     title: isChinese ? "仅加入本节课" : "This Session Only",
                     subtitle: isChinese
-                        ? "学员会被标记为出席，并从他自己的私教课包扣一节课；不会加入这个项目"
+                        ? "学员会被标记为到场，并从他自己的私教课时包扣一节课；不会加入这个项目"
                         : "They're marked present and one session comes off their own private bundle. They don't join this program.",
                     tint: programColor)
                 : AthletePickerSheet.Banner(
                     title: isChinese ? "从此课程开始计费" : "Sessions Count From Here",
                     subtitle: isChinese
-                        ? "学员加入这个项目以及本节和之后的课；合约课时从本节课开始计算"
+                        ? "学员加入这个项目以及本节和之后的课；合同课时从本节课开始计算"
                         : "They join this program, this class and the ones after it; their contract sessions count from this one",
                     tint: programColor
                 )
@@ -2688,7 +2691,7 @@ struct FlightySessionPageView: View {
                         if accessMode.canEdit {
                             Menu {
                                 Button(role: .destructive) { removeCoachFromSession(coach.id) } label: {
-                                    Label(isChinese ? "移出本节课" : "Remove from session", systemImage: "minus.circle")
+                                    Label(isChinese ? "从本节课移除" : "Remove from session", systemImage: "minus.circle")
                                 }
                             } label: {
                                 Image(systemName: "ellipsis.circle")
@@ -2878,7 +2881,7 @@ struct FlightySessionPageView: View {
                         Text(isChinese ? "添加课程照片" : "Add session photo")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.primary)
-                        Text(isChinese ? "作为出勤证据" : "Proof of who was present")
+                        Text(isChinese ? "作为到场证明" : "Proof of who was present")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -3032,7 +3035,7 @@ struct FlightySessionPageView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Label {
-                    Text(isChinese ? "考勤照片" : "Attendance Photo")
+                    Text(isChinese ? "点名照片" : "Attendance Photo")
                         .font(.caption.weight(.semibold))
                 } icon: {
                     Image(systemName: "camera.fill")

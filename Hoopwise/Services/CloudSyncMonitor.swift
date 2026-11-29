@@ -58,7 +58,7 @@ final class CloudSyncMonitor: ObservableObject {
         #if DEBUG
         return "Development"
         #else
-        return "Production"
+        return isChinese ? "生产环境" : "Production"
         #endif
     }
 
@@ -172,6 +172,9 @@ final class CloudSyncMonitor: ObservableObject {
 
     // MARK: - Display Helpers
 
+    private static var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+    private var isChinese: Bool { Self.isChinese }
+
     var accountStatusLabel: String { Self.describe(accountStatus) }
 
     /// Nil when there is nothing the user needs to act on.
@@ -180,31 +183,33 @@ final class CloudSyncMonitor: ObservableObject {
         case .available:
             return nil
         case .noAccount:
-            return "Sign in to iCloud in System Settings. A developer Apple ID in Xcode is not a system iCloud account."
+            return isChinese
+                ? "请在系统设置中登录 iCloud。Xcode 里的开发者 Apple ID 不是系统的 iCloud 账户。"
+                : "Sign in to iCloud in System Settings. A developer Apple ID in Xcode is not a system iCloud account."
         case .restricted:
-            return "iCloud is restricted on this device."
+            return isChinese ? "iCloud 在此设备上受限制。" : "iCloud is restricted on this device."
         case .couldNotDetermine:
-            return "Could not reach iCloud."
+            return isChinese ? "无法连接 iCloud。" : "Could not reach iCloud."
         case .temporarilyUnavailable:
-            return "iCloud is temporarily unavailable. Reconnecting…"
+            return isChinese ? "iCloud 暂时不可用，正在重新连接…" : "iCloud is temporarily unavailable. Reconnecting…"
         @unknown default:
-            return "Could not reach iCloud."
+            return isChinese ? "无法连接 iCloud。" : "Could not reach iCloud."
         }
     }
 
     var lastSyncLabel: String {
-        guard let lastSyncDate else { return "Never" }
+        guard let lastSyncDate else { return isChinese ? "从未" : "Never" }
         return lastSyncDate.formatted(.relative(presentation: .numeric))
     }
 
     private static func describe(_ status: CKAccountStatus) -> String {
         switch status {
-        case .available:              return "Signed in"
-        case .noAccount:              return "No iCloud account"
-        case .restricted:             return "Restricted"
-        case .couldNotDetermine:      return "Unavailable"
-        case .temporarilyUnavailable: return "Temporarily unavailable"
-        @unknown default:             return "Unavailable"
+        case .available:              return isChinese ? "已登录" : "Signed in"
+        case .noAccount:              return isChinese ? "没有 iCloud 账户" : "No iCloud account"
+        case .restricted:             return isChinese ? "受限制" : "Restricted"
+        case .couldNotDetermine:      return isChinese ? "不可用" : "Unavailable"
+        case .temporarilyUnavailable: return isChinese ? "暂时不可用" : "Temporarily unavailable"
+        @unknown default:             return isChinese ? "不可用" : "Unavailable"
         }
     }
 
@@ -213,15 +218,15 @@ final class CloudSyncMonitor: ObservableObject {
 
         switch ckError.code {
         case .notAuthenticated:
-            return "Not signed in to iCloud."
+            return isChinese ? "未登录 iCloud。" : "Not signed in to iCloud."
         case .networkUnavailable, .networkFailure:
-            return "No network connection to iCloud."
+            return isChinese ? "无法通过网络连接 iCloud。" : "No network connection to iCloud."
         case .quotaExceeded:
-            return "iCloud storage quota exceeded."
+            return isChinese ? "iCloud 储存空间已满。" : "iCloud storage quota exceeded."
         case .managedAccountRestricted:
-            return "This managed Apple ID restricts iCloud."
+            return isChinese ? "这个受管理的 Apple ID 限制使用 iCloud。" : "This managed Apple ID restricts iCloud."
         case .permissionFailure:
-            return "iCloud permission denied for this container."
+            return isChinese ? "没有访问这个 iCloud 容器的权限。" : "iCloud permission denied for this container."
         default:
             return ckError.localizedDescription
         }

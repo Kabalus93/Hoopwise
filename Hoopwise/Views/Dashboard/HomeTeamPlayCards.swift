@@ -63,7 +63,7 @@ struct HomeTeamCard: View {
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(team.name).font(.title2.bold()).lineLimit(2).minimumScaleFactor(0.8)
                                     .fixedSize(horizontal: false, vertical: true)
-                                Text(isChinese ? "\(summary.members.count) 名队员" : "\(summary.members.count) players")
+                                Text(isChinese ? "\(summary.members.count) 名球员" : "\(summary.members.count) players")
                                     .font(.footnote.weight(.medium)).foregroundStyle(.secondary)
                             }
                         }

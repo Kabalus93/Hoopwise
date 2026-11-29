@@ -157,7 +157,7 @@ enum GameStory {
                     id: "impact.top.\(top.playerId)", section: .impact, tone: .good,
                     headline: zh ? "\(name(top.playerId)) 所在的队 \(top.games) 场赢了 \(top.wins) 场"
                                  : "\(name(top.playerId))'s teams have won \(top.wins) of \(top.games)",
-                    meaning: zh ? "考虑了队友和对手之后，有这名队员的队每场大约多赢 \(num(top.worth)) 个球。分队时把这一点算进去。"
+                    meaning: zh ? "考虑了队友和对手之后，有这名球员的队每场大约多赢 \(num(top.worth)) 个球。分队时把这一点算进去。"
                                 : "Allowing for teammates and opponents, a team is about \(num(top.worth)) baskets a game better with them on it. Count that when you split teams.",
                     basis: games(top.games), trust: .from(games: top.games), players: [top.playerId],
                     score: 3 + top.worth * min(1, Double(top.games) / 8)))
@@ -167,7 +167,7 @@ enum GameStory {
                     id: "impact.low.\(low.playerId)", section: .impact, tone: .concern,
                     headline: zh ? "\(name(low.playerId)) 所在的队 \(low.games) 场输了 \(low.losses) 场"
                                  : "\(name(low.playerId))'s teams have lost \(low.losses) of \(low.games)",
-                    meaning: zh ? "考虑了队友和对手之后，有这名队员的队每场大约少赢 \(num(low.worth)) 个球。看看搭档是谁、在场上的任务是什么——换个角色或搭档可能就不同。"
+                    meaning: zh ? "考虑了队友和对手之后，有这名球员的队每场大约少赢 \(num(low.worth)) 个球。看看搭档是谁、在场上的任务是什么——换个角色或搭档可能就不同。"
                                 : "Allowing for teammates and opponents, a team comes out about \(num(low.worth)) baskets a game behind with them on it. Look at who they play with and what they are asked to do — a different role or partner may change it.",
                     basis: games(low.games), trust: .from(games: low.games), players: [low.playerId],
                     score: 2.2 + abs(low.worth) * min(1, Double(low.games) / 8)))
@@ -260,8 +260,8 @@ enum GameStory {
                 id: "watch.quiet", section: .watch, tone: .concern,
                 headline: one
                     ? (zh ? "\(name(quiet[0])) 打了三场以上，还没有任何数据" : "\(name(quiet[0])) has no stat in any game so far")
-                    : (zh ? "\(quiet.count) 名队员打了三场以上，还没有任何数据" : "\(quiet.count) players have no stat in any game so far"),
-                meaning: zh ? "\(one ? "" : names + "。")三场以上没有记录到得分、篮板、助攻、抢断或盖帽，在场上还没参与进来。给\(one ? "这名队员" : "每人")一个明确的任务，也看看记分时有没有漏记。"
+                    : (zh ? "\(quiet.count) 名球员打了三场以上，还没有任何数据" : "\(quiet.count) players have no stat in any game so far"),
+                meaning: zh ? "\(one ? "" : names + "。")三场以上没有记录到得分、篮板、助攻、抢断或盖帽，在场上还没参与进来。给\(one ? "这名球员" : "每人")一个明确的任务，也看看记分时有没有漏记。"
                             : "\(one ? "" : names + ". ")No basket, rebound, assist, steal or block recorded in three or more games. Give \(one ? "them" : "each") one clear job — and check nothing was missed while scoring.",
                 basis: zh ? "上场三场或以上" : "Three games or more on the floor",
                 trust: .early, players: Array(quiet.prefix(3)), score: 2.0 + min(1, Double(quiet.count) * 0.2)))

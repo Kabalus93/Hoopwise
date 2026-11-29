@@ -251,7 +251,7 @@ struct StudentQuickPeepView: View {
             case .fedBy(let player, let count, let of):
                 return StudentInsight(title: "Fed by \(name(player))", titleChinese: "\(name(player)) 最常喂球",
                     description: "\(count) of \(of) assisted baskets came from \(name(player)). Keep them on the floor together.",
-                    descriptionChinese: "\(of) 个助攻得分里有 \(count) 个来自 \(name(player))。让他们多一起上场。",
+                    descriptionChinese: "\(of) 个助攻得分里有 \(count) 个来自 \(name(player))。让两人多一起上场。",
                     icon: "person.2.fill", color: .indigo, priority: 6)
             }
         }
@@ -1080,9 +1080,9 @@ struct StudentInsightEngine {
         if recentAbsences >= 2 {
             insights.append(StudentInsight(
                 title: "Recent Absences",
-                titleChinese: "近期缺勤",
+                titleChinese: "近期缺席",
                 description: "Missed \(recentAbsences) of last 3 sessions. Check in about any issues.",
-                descriptionChinese: "最近3次课缺席\(recentAbsences)次。建议了解是否有问题。",
+                descriptionChinese: "最近 3 节课缺席 \(recentAbsences) 次。建议了解是否有问题。",
                 icon: "person.fill.questionmark",
                 color: .orange,
                 priority: 8
@@ -1106,7 +1106,7 @@ struct StudentInsightEngine {
                 insights.append(StudentInsight(
                     title: "Solid Foundation", titleChinese: "基础扎实",
                     description: "Good overall skills (\(String(format: "%.1f", avgSkill))/10). Focus on specific areas to level up.",
-                    descriptionChinese: "整体技术良好 (\(String(format: "%.1f", avgSkill))/10)。专注特定领域可以更上一层楼。",
+                    descriptionChinese: "整体技能良好（\(String(format: "%.1f", avgSkill))/10）。专注特定领域可以更上一层楼。",
                     icon: "chart.line.uptrend.xyaxis", color: .blue, priority: 5
                 ))
             }
@@ -1114,7 +1114,7 @@ struct StudentInsightEngine {
             if let weakest = rated.min(by: { $0.1 < $1.1 }), weakest.1 <= 4 {
                 insights.append(StudentInsight(
                     title: "Focus Area: \(weakest.0.title(chinese: false))",
-                    titleChinese: "重点提升: \(weakest.0.title(chinese: true))",
+                    titleChinese: "重点提升：\(weakest.0.title(chinese: true))",
                     description: "Rated \(weakest.1)/10. Include targeted drills for improvement.",
                     descriptionChinese: "当前评分 \(weakest.1)/10。建议针对性训练。",
                     icon: "arrow.up.circle.fill", color: .blue, priority: 6
@@ -1123,7 +1123,7 @@ struct StudentInsightEngine {
             if let strongest = rated.max(by: { $0.1 < $1.1 }), strongest.1 >= 8 {
                 insights.append(StudentInsight(
                     title: "Strength: \(strongest.0.title(chinese: false))",
-                    titleChinese: "优势: \(strongest.0.title(chinese: true))",
+                    titleChinese: "优势：\(strongest.0.title(chinese: true))",
                     description: "Rated \(strongest.1)/10. Can help teach teammates in this area.",
                     descriptionChinese: "评分 \(strongest.1)/10。可以帮助队友提升这方面能力。",
                     icon: "star.circle.fill", color: .green, priority: 5
@@ -1139,7 +1139,7 @@ struct StudentInsightEngine {
                     title: "Contract Ending Soon",
                     titleChinese: "合同即将到期",
                     description: "Only \(remaining) sessions remaining. Good time to discuss renewal.",
-                    descriptionChinese: "仅剩 \(remaining) 节课。适合讨论续约。",
+                    descriptionChinese: "仅剩 \(remaining) 课时。适合讨论续约。",
                     icon: "doc.text.fill",
                     color: .orange,
                     priority: 9
@@ -1188,7 +1188,7 @@ struct StudentInsightEngine {
             insights.append(StudentInsight(
                 title: "Initial Evaluation Needed", titleChinese: "需要初次评估",
                 description: "No skill evaluation on record. Tap Evaluate to rate the eight skills.",
-                descriptionChinese: "暂无技能评估记录。点击「评估」给八项技能打分。",
+                descriptionChinese: "暂无技能评估记录。点击“评估”给八项技能打分。",
                 icon: "plus.circle.fill", color: .blue, priority: 8
             ))
         }
@@ -1453,6 +1453,7 @@ struct QuickPeepStage<Peep: View>: View {
     /// The drag's distance kept while the settle animation starts.
     @State private var held: CGFloat = 0
     private let handleHeight: CGFloat = 22
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
     var body: some View {
         GeometryReader { geo in
@@ -1523,7 +1524,7 @@ struct QuickPeepStage<Peep: View>: View {
             .frame(maxWidth: .infinity, minHeight: handleHeight)
             .contentShape(Rectangle())
             .accessibilityElement()
-            .accessibilityLabel(full ? "Show less" : "Show more")
+            .accessibilityLabel(isChinese ? (full ? "收起" : "展开") : (full ? "Show less" : "Show more"))
             .accessibilityAddTraits(.isButton)
             .accessibilityIdentifier("peep.handle")
             .accessibilityAction { settle(full: !full) }

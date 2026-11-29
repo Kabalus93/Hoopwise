@@ -49,32 +49,34 @@ struct AddProgramOnboardingView: View {
         case type, dates, days, time, length, age, location, phases, athletes, review
 
         var title: String {
+            let isChinese = LocalizationManager.shared.currentLanguage == .chinese
             switch self {
-            case .type:      return "What kind of program?"
-            case .dates:     return "When does it run?"
-            case .days:      return "Which days of the week?"
-            case .time:      return "What time?"
-            case .length:    return "How long is each session?"
-            case .age:       return "Age group?"
-            case .location:  return "Where will it happen?"
-            case .phases:    return "Use training phases?"
-            case .athletes:  return "Add athletes"
-            case .review:    return "Ready to create"
+            case .type:      return isChinese ? "哪种项目？" : "What kind of program?"
+            case .dates:     return isChinese ? "什么时候开课？" : "When does it run?"
+            case .days:      return isChinese ? "每周哪几天上课？" : "Which days of the week?"
+            case .time:      return isChinese ? "几点上课？" : "What time?"
+            case .length:    return isChinese ? "每节课多长时间？" : "How long is each session?"
+            case .age:       return isChinese ? "年龄组？" : "Age group?"
+            case .location:  return isChinese ? "在哪里上课？" : "Where will it happen?"
+            case .phases:    return isChinese ? "使用训练阶段？" : "Use training phases?"
+            case .athletes:  return isChinese ? "添加学员" : "Add athletes"
+            case .review:    return isChinese ? "准备创建" : "Ready to create"
             }
         }
 
         var subtitle: String {
+            let isChinese = LocalizationManager.shared.currentLanguage == .chinese
             switch self {
-            case .type:      return "Pick the format that best fits."
-            case .dates:     return "Set a start date. Add an end date if it's a fixed-length program."
-            case .days:      return "Optional. Leave empty to schedule a session for every day in the date range."
-            case .time:      return "Default start time for every session."
-            case .length:    return "Most coaches choose 60–90 minutes."
-            case .age:       return "Players will be grouped by this age."
-            case .location:  return "Choose where sessions happen."
-            case .phases:    return "Phases let you sequence focus areas. You can add them later."
-            case .athletes:  return "You can also add athletes after creating."
-            case .review:    return "Quick check before we create the program."
+            case .type:      return isChinese ? "选择最合适的形式。" : "Pick the format that best fits."
+            case .dates:     return isChinese ? "设置开始日期。固定期限的项目可以再加上结束日期。" : "Set a start date. Add an end date if it's a fixed-length program."
+            case .days:      return isChinese ? "可选。不选则在日期范围内每天排一节课。" : "Optional. Leave empty to schedule a session for every day in the date range."
+            case .time:      return isChinese ? "每节课的默认开始时间。" : "Default start time for every session."
+            case .length:    return isChinese ? "大多数教练选 60–90 分钟。" : "Most coaches choose 60–90 minutes."
+            case .age:       return isChinese ? "学员会按这个年龄分组。" : "Players will be grouped by this age."
+            case .location:  return isChinese ? "选择上课的场地。" : "Choose where sessions happen."
+            case .phases:    return isChinese ? "阶段可以让你按顺序安排训练重点。也可以以后再加。" : "Phases let you sequence focus areas. You can add them later."
+            case .athletes:  return isChinese ? "创建后也可以再添加学员。" : "You can also add athletes after creating."
+            case .review:    return isChinese ? "创建项目前快速确认。" : "Quick check before we create the program."
             }
         }
     }
@@ -186,7 +188,7 @@ struct AddProgramOnboardingView: View {
     }
 
     private var continueLabel: String {
-        if step == .review { return isChinese ? "创建训练计划" : "Create Program" }
+        if step == .review { return isChinese ? "创建项目" : "Create Program" }
         if step == .athletes && selectedStudentIds.isEmpty { return isChinese ? "稍后再加" : "Skip for now" }
         return isChinese ? "继续" : "Continue"
     }
@@ -239,10 +241,10 @@ struct AddProgramOnboardingView: View {
                 stepHeader(.type)
                 VStack(spacing: 12) {
                     typeCard(.privateSessions, title: isChinese ? "私教课" : "Private Session",
-                             detail: isChinese ? "1对1或最多3名球员" : "1-on-1 or up to 3 players")
-                    typeCard(.group, title: isChinese ? "团体训练" : "Group Training",
-                             detail: isChinese ? "常规团队训练" : "Regular group sessions")
-                    typeCard(.school, title: isChinese ? "校园课程" : "School Program",
+                             detail: isChinese ? "1对1或最多3名学员" : "1-on-1 or up to 3 players")
+                    typeCard(.group, title: isChinese ? "团课" : "Group Training",
+                             detail: isChinese ? "常规团课" : "Regular group sessions")
+                    typeCard(.school, title: isChinese ? "校园项目" : "School Program",
                              detail: isChinese ? "与合作学校的课程（公司↔学校结算）" : "Sessions run with a partner school (company↔school billing)")
                     typeCard(.coachWorkshop, title: isChinese ? "教练研讨班" : "Coach Workshop",
                              detail: isChinese ? "为其他教练举办的培训" : "A session led for fellow coaches")
@@ -303,7 +305,7 @@ struct AddProgramOnboardingView: View {
                             if on { recurringDays.remove(day) } else { recurringDays.insert(day) }
                         } label: {
                             HStack {
-                                Text(day.displayName)
+                                Text(dayName(day))
                                     .font(.body)
                                 Spacer()
                                 if on {
@@ -626,7 +628,7 @@ struct AddProgramOnboardingView: View {
                             }
                         }
                         Text(isChinese
-                             ? "我们会创建 \(phaseCount) 个空白阶段。你可以稍后定义焦点和课程。"
+                             ? "我们会创建 \(phaseCount) 个空白阶段。你可以稍后定义重点和课程。"
                              : "We'll create \(phaseCount) empty phases. You can fill in focus and sessions later.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -655,7 +657,7 @@ struct AddProgramOnboardingView: View {
                         HStack {
                             Image(systemName: "person.2.badge.plus")
                             Text(selectedStudentIds.isEmpty
-                                 ? (isChinese ? "选择球员" : "Choose athletes")
+                                 ? (isChinese ? "选择学员" : "Choose athletes")
                                  : (isChinese ? "已选 \(selectedStudentIds.count) 名" : "\(selectedStudentIds.count) selected"))
                             Spacer()
                             Image(systemName: "chevron.right")
@@ -731,7 +733,7 @@ struct AddProgramOnboardingView: View {
 
                 VStack(spacing: 0) {
                     summaryRow(label: isChinese ? "类型" : "Type",
-                               value: programType?.displayName ?? "—",
+                               value: programTypeSummary,
                                icon: programType?.icon ?? "questionmark") { step = .type }
                     summaryRow(label: isChinese ? "日程" : "Days",
                                value: recurringDaysSummary,
@@ -817,7 +819,37 @@ struct AddProgramOnboardingView: View {
     // MARK: - Derived display
     private var recurringDaysSummary: String {
         guard !recurringDays.isEmpty else { return isChinese ? "范围内每天" : "Every day in range" }
-        return recurringDays.sorted(by: { $0.rawValue < $1.rawValue }).map { $0.shortName }.joined(separator: ", ")
+        return recurringDays.sorted(by: { $0.rawValue < $1.rawValue }).map { isChinese ? dayName($0) : $0.shortName }.joined(separator: ", ")
+    }
+
+    private func dayName(_ day: Weekday) -> String {
+        guard isChinese else { return day.displayName }
+        switch day {
+        case .sunday:    return "周日"
+        case .monday:    return "周一"
+        case .tuesday:   return "周二"
+        case .wednesday: return "周三"
+        case .thursday:  return "周四"
+        case .friday:    return "周五"
+        case .saturday:  return "周六"
+        }
+    }
+
+    private var programTypeSummary: String {
+        guard let type = programType else { return "—" }
+        return typeName(type)
+    }
+
+    private func typeName(_ type: ProgramType) -> String {
+        guard isChinese else { return type.displayName }
+        switch type {
+        case .group:           return "团课"
+        case .privateSessions: return "私教课"
+        case .coachWorkshop:   return "教练研讨班"
+        case .team:            return "球队项目"
+        case .clinic:          return "训练营"
+        case .school:          return "校园项目"
+        }
     }
 
     /// Default horizon when the coach didn't set an end date. Long enough that

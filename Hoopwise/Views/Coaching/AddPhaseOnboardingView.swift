@@ -333,7 +333,7 @@ struct AddPhaseOnboardingView: View {
 
     private func templateSummary(_ t: PhaseTemplate) -> String {
         let weeksLabel = localized(en: "\(t.weeks)w", zh: "\(t.weeks)周", es: "\(t.weeks)sem")
-        let focusLabel = t.focus.prefix(2).map { $0.displayName }.joined(separator: ", ")
+        let focusLabel = t.focus.prefix(2).map { focusName($0) }.joined(separator: ", ")
         return [weeksLabel, focusLabel].filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
@@ -367,7 +367,7 @@ struct AddPhaseOnboardingView: View {
 
                     Text(localized(
                         en: "Phase \(nextPhaseNumber) of this program",
-                        zh: "本计划第 \(nextPhaseNumber) 个阶段",
+                        zh: "本项目第 \(nextPhaseNumber) 个阶段",
                         es: "Fase \(nextPhaseNumber) de este programa"))
                         .font(.caption)
                         .foregroundStyle(.tertiary)
@@ -390,7 +390,8 @@ struct AddPhaseOnboardingView: View {
                             Text(localized(en: "Duration", zh: "持续时间", es: "Duración"))
                                 .font(.body)
                             Spacer()
-                            Text("^[\(weeks) week](inflect: true)")
+                            let weeksText = isChinese ? Text("\(weeks) 周") : Text("^[\(weeks) week](inflect: true)")
+                            weeksText
                                 .font(.body.weight(.semibold))
                                 .monospacedDigit()
                         }
@@ -430,7 +431,7 @@ struct AddPhaseOnboardingView: View {
             HStack(spacing: 8) {
                 Image(systemName: f.icon)
                     .font(.callout)
-                Text(f.displayName)
+                Text(focusName(f))
                     .font(.body.weight(.medium))
                 Spacer()
                 if isSelected {
@@ -620,7 +621,7 @@ struct AddPhaseOnboardingView: View {
                     summaryRow(label: localized(en: "Duration", zh: "时长", es: "Duración"), value: localized(en: "\(weeks) weeks", zh: "\(weeks) 周", es: "\(weeks) semanas"))
                     Divider().padding(.leading, 16)
                     summaryRow(label: localized(en: "Focus", zh: "重点", es: "Enfoque"),
-                               value: focus.isEmpty ? "—" : focus.map { $0.displayName }.joined(separator: ", "))
+                               value: focus.isEmpty ? "—" : focus.map { focusName($0) }.joined(separator: ", "))
                     Divider().padding(.leading, 16)
                     summaryRow(label: localized(en: "Objectives", zh: "目标", es: "Objetivos"),
                                value: objectives.filter { !$0.isEmpty }.isEmpty ? "—" :
@@ -741,6 +742,20 @@ struct AddPhaseOnboardingView: View {
     }
 
     // MARK: - Localization helper
+
+    private func focusName(_ f: TrainingFocus) -> String {
+        guard isChinese else { return f.displayName }
+        switch f {
+        case .shooting:     return "投篮"
+        case .ballHandling: return "控球"
+        case .passing:      return "传球"
+        case .defense:      return "防守"
+        case .conditioning: return "体能"
+        case .teamPlay:     return "团队配合"
+        case .gamePrep:     return "比赛准备"
+        case .recovery:     return "恢复"
+        }
+    }
 
     private func localized(en: String, zh: String, es: String) -> String {
         switch LocalizationManager.shared.currentLanguage {

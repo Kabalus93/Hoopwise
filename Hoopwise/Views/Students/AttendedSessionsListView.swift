@@ -1,5 +1,8 @@
 import SwiftUI
 
+/// The app's language, for the views in this file that have no accessor of their own.
+private var fileZh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
 /// Shows a list of all sessions a student has attended
 struct AttendedSessionsListView: View {
     @EnvironmentObject var dataManager: DataManager
@@ -201,7 +204,7 @@ struct AttendedSessionsListView: View {
             Spacer()
             
             // Duration
-            Text("\(session.durationMinutes) min")
+            Text(fileZh ? "\(session.durationMinutes) 分钟" : "\(session.durationMinutes) min")
                 .font(.system(size: 10))
                 .foregroundStyle(.tertiary)
         }

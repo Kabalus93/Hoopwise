@@ -440,7 +440,7 @@ enum PlaySheetDocument {
             lines.append(s)
         }
         if !sheet.focusDrills.isEmpty {
-            let s = NSMutableAttributedString(string: sheet.chinese ? "练习：" : "Drills: ", attributes: attributes(Font.label, color: .label))
+            let s = NSMutableAttributedString(string: sheet.chinese ? "训练：" : "Drills: ", attributes: attributes(Font.label, color: .label))
             s.append(NSAttributedString(string: sheet.focusDrills.joined(separator: " · "), attributes: attributes(Font.body, color: .label)))
             lines.append(s)
         }

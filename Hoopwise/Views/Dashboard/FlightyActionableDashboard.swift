@@ -2,6 +2,9 @@ import SwiftUI
 import SwiftData
 import Combine
 
+/// The app's language, for the views in this file that have no accessor of their own.
+private var fileZh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
 // MARK: - Flighty Actionable Dashboard
 /// A clean, Flighty-inspired home screen with full-width horizontal cards
 struct FlightyActionableDashboard: View {
@@ -533,7 +536,7 @@ struct FlightyActionableDashboard: View {
                 .overlay {
                     Circle().stroke(.quaternary, lineWidth: 0.5)
                 }
-                .accessibilityLabel("Coach Profile")
+                .accessibilityLabel(fileZh ? "教练资料" : "Coach Profile")
         }
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: showingProfile)
@@ -859,7 +862,7 @@ struct FlightyActionableDashboard: View {
                                 .foregroundStyle(.secondary)
                             }
 
-                            Text("^[\(playerCount) player](inflect: true)")
+                            (fileZh ? Text("\(playerCount) 名学员") : Text("^[\(playerCount) player](inflect: true)"))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                                 .contentTransition(.numericText(value: Double(playerCount)))
@@ -1569,7 +1572,7 @@ struct AllAttentionItemsSheet: View {
                 .buttonStyle(.plain)
             }
         } header: {
-            Text(isChinese ? "训练计划" : "Programs")
+            Text(isChinese ? "项目" : "Programs")
         }
     }
 
@@ -1670,7 +1673,7 @@ struct AllPlayersSheet: View {
                             }
                         }
                     } header: {
-                        Text("\(filtered.count) attending today")
+                        Text(fileZh ? "今天有 \(filtered.count) 名学员上课" : "\(filtered.count) attending today")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -1683,7 +1686,7 @@ struct AllPlayersSheet: View {
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { dismiss() }
+                    Button(fileZh ? "完成" : "Done") { dismiss() }
                 }
             }
         }
@@ -1867,7 +1870,7 @@ struct LiveSessionActivityCard: View {
                             .foregroundStyle(.secondary)
                             .monospacedDigit()
                     } else {
-                        Text("Session complete")
+                        Text(fileZh ? "课程已完成" : "Session complete")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }

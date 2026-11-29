@@ -62,7 +62,7 @@ struct AthleteShotChartCard: View {
         if !ShootingHistory.zoneMap(for: studentId, sessions: dataManager.sessionEvents).allSatisfy({ $0 == nil }) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text(isChinese ? "热区图" : "SHOT CHART")
+                    Text(isChinese ? "投篮热区图" : "SHOT CHART")
                         .font(.caption.weight(.bold)).foregroundStyle(.secondary)
                     Spacer()
                     Picker("", selection: $scopeRaw) {

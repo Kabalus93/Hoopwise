@@ -297,7 +297,7 @@ private struct WelcomeTourExhibit: View {
     // 2 — the three-position attendance control.
     private var rollCall: some View {
         VStack(spacing: 10) {
-            markRow(t("Maya", "陈悦"), mark: 2, caption: t("Present · uses 1 session", "出席 · 扣除 1 课时"))
+            markRow(t("Maya", "陈悦"), mark: 2, caption: t("Present · uses 1 session", "到场 · 扣除 1 课时"))
             markRow(t("Leo", "李昂"), mark: 0, caption: t("Excused · no session used", "请假 · 不扣课时"))
             markRow(t("Sofia", "王可"), mark: 1, caption: t("Not marked · absent later", "未记录 · 课后按缺席计"))
         }
@@ -359,7 +359,7 @@ private struct WelcomeTourExhibit: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 6) {
                     Image(systemName: "wand.and.stars")
-                    Text(t("Generate Plan", "自动生成计划"))
+                    Text(t("Generate Plan", "生成计划"))
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 }

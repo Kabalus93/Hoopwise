@@ -108,9 +108,9 @@ enum CalendarSync {
             .map { s in
                 let expected = AttendanceMath.expectedIds(of: s, programs: programs).count
                 var lines: [String] = []
-                if expected > 0 { lines.append(isChinese ? "\(expected) 名球员" : "\(expected) players") }
+                if expected > 0 { lines.append(isChinese ? "\(expected) 名学员" : "\(expected) players") }
                 let plan = s.curriculum.totalDrillCount
-                if plan > 0 { lines.append(isChinese ? "训练计划：\(plan) 项活动" : "Plan: \(plan) activities") }
+                if plan > 0 { lines.append(isChinese ? "计划：\(plan) 项活动" : "Plan: \(plan) activities") }
                 lines.append(isChinese ? "在 Hoopwise 中打开" : "Open in Hoopwise")
                 let location = s.location?.trimmingCharacters(in: .whitespacesAndNewlines)
                 return Entry(sessionId: s.id, title: s.title,

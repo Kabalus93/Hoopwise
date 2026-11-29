@@ -8,6 +8,9 @@ import AppKit
 typealias IntelPlatformImage = NSImage
 #endif
 
+/// The app's language, for the views in this file that have no accessor of their own.
+private var fileZh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
 // MARK: - Grade Change Notification
 extension Notification.Name {
     static let studentGradeChanged = Notification.Name("studentGradeChanged")
@@ -368,7 +371,7 @@ struct StudentIntelligenceListView: View {
             .searchable(
                 text: $searchText,
                 placement: .navigationBarDrawer(displayMode: .always),
-                prompt: LocalizationManager.shared.currentLanguage == .chinese ? "搜索运动员" : "Search athletes"
+                prompt: LocalizationManager.shared.currentLanguage == .chinese ? "搜索学员" : "Search athletes"
             )
             .searchFocused($searchFocused)
             // ⌘F / ⇧⌘N on the Mac (MainTabView switches here first).
@@ -465,14 +468,14 @@ struct StudentIntelligenceListView: View {
                         Button {
                             showingAddStudent = true
                         } label: {
-                            Label("Add Student", systemImage: "person.crop.circle.badge.plus")
+                            Label(fileZh ? "添加学员" : "Add Student", systemImage: "person.crop.circle.badge.plus")
                         }
                         Divider()
                         Button {
                             isSelecting = true
                             selectedStudentIds.removeAll()
                         } label: {
-                            Label("Select Multiple", systemImage: "checkmark.circle")
+                            Label(fileZh ? "多选" : "Select Multiple", systemImage: "checkmark.circle")
                         }
                         Divider()
                         Button {
@@ -495,12 +498,12 @@ struct StudentIntelligenceListView: View {
                         Button {
                             transferMode = .export
                         } label: {
-                            Label("Export…", systemImage: "square.and.arrow.up")
+                            Label(fileZh ? "导出…" : "Export…", systemImage: "square.and.arrow.up")
                         }
                         Button {
                             transferMode = .importing
                         } label: {
-                            Label("Import…", systemImage: "square.and.arrow.down")
+                            Label(fileZh ? "导入…" : "Import…", systemImage: "square.and.arrow.down")
                         }
                         Divider()
                         Button {
@@ -539,7 +542,7 @@ struct StudentIntelligenceListView: View {
                 .font(.system(size: 16))
                 .foregroundStyle(.tertiary)
             
-            TextField(LocalizationManager.shared.currentLanguage == .chinese ? "搜索运动员..." : "Search athletes...", text: $searchText)
+            TextField(LocalizationManager.shared.currentLanguage == .chinese ? "搜索学员..." : "Search athletes...", text: $searchText)
                 .font(.system(size: 15))
                 .foregroundStyle(.primary)
                 .onChange(of: searchText) { _, newValue in
@@ -817,7 +820,7 @@ struct StudentIntelligenceListView: View {
                             .foregroundStyle(.primary)
                         Text("·")
                             .foregroundStyle(.tertiary)
-                        Text("^[\(gradeGroup.students.count) athlete](inflect: true)")
+                        (fileZh ? Text("\(gradeGroup.students.count) 名学员") : Text("^[\(gradeGroup.students.count) athlete](inflect: true)"))
                             .textCase(nil)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -1237,7 +1240,7 @@ struct StudentIntelligenceListView: View {
                                 .foregroundColor(.blue)
                         } else {
                             let remaining = contract.remainingSessions ?? 0
-                            Text("\(remaining) left")
+                            Text(fileZh ? "剩 \(remaining) 节" : "\(remaining) left")
                                 .font(.system(size: 13))
                                 .foregroundColor(remaining <= 3 ? .orange : AppTheme.textTertiary)
                         }

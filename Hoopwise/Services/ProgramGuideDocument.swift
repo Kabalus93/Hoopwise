@@ -351,7 +351,7 @@ enum ProgramGuideDocument {
             gaps.append(zh ? "\(noSummary) 个阶段没有说明" : "\(noSummary) phase\(noSummary == 1 ? " has" : "s have") no description")
         }
         if input.purpose == nil {
-            gaps.append(zh ? "缺少计划简介" : "No program introduction")
+            gaps.append(zh ? "缺少项目简介" : "No program introduction")
         }
         if input.phases.isEmpty {
             gaps.append(zh ? "计划还没有阶段" : "The program has no phases yet")
@@ -751,7 +751,7 @@ enum ProgramGuideDocument {
         }
         doc.spacer(16 * s)
         let disclaimer = isChinese
-            ? "以上目标描述的是本计划要教的内容，并非孩子已经取得的成绩。"
+            ? "以上目标描述的是本项目要教的内容，并非孩子已经取得的成绩。"
             : "The goals above describe what the program teaches. They are not a record of what your child has already achieved."
         doc.text(disclaimer, style: style(9, layout, color: secondary))
         doc.spacer(28 * s)

@@ -5,14 +5,14 @@ enum TrainingFocus: String, Codable, CaseIterable {
     
     var displayName: String {
         switch self {
-        case .shooting: return "Shooting"
-        case .ballHandling: return "Ball Handling"
-        case .passing: return "Passing"
-        case .defense: return "Defense"
-        case .conditioning: return "Conditioning"
-        case .teamPlay: return "Team Play"
-        case .gamePrep: return "Game Preparation"
-        case .recovery: return "Recovery"
+        case .shooting: return AreaLanguage.appIsChinese ? "投篮" : "Shooting"
+        case .ballHandling: return AreaLanguage.appIsChinese ? "控球" : "Ball Handling"
+        case .passing: return AreaLanguage.appIsChinese ? "传球" : "Passing"
+        case .defense: return AreaLanguage.appIsChinese ? "防守" : "Defense"
+        case .conditioning: return AreaLanguage.appIsChinese ? "体能" : "Conditioning"
+        case .teamPlay: return AreaLanguage.appIsChinese ? "团队配合" : "Team Play"
+        case .gamePrep: return AreaLanguage.appIsChinese ? "比赛准备" : "Game Preparation"
+        case .recovery: return AreaLanguage.appIsChinese ? "恢复" : "Recovery"
         }
     }
     

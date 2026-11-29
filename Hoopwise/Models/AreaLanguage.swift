@@ -54,6 +54,12 @@ nonisolated enum AreaLanguage {
         defaults.set(choice.rawValue, forKey: area.key)
     }
 
+    /// Whether the APP is in Chinese, read from the key LocalizationManager
+    /// writes — for model display names, which are read off the main actor too.
+    nonisolated static var appIsChinese: Bool {
+        UserDefaults.standard.string(forKey: "app_language") == "zh"
+    }
+
     /// Whether `area` speaks Chinese right now. Reads the app language from
     /// the key LocalizationManager writes, so it works off the main actor.
     nonisolated static func isChinese(_ area: Area, defaults: UserDefaults = .standard) -> Bool {

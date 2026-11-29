@@ -1,5 +1,8 @@
 import SwiftUI
 
+/// The app's language, for the views in this file that have no accessor of their own.
+private var fileZh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
 // MARK: - Phase Templates Editor
 /// Settings → Coaching → Phase Templates. Lets the coach author per-age
 /// phase chains that override the FEB defaults inside `AddPhaseOnboardingView`
@@ -145,7 +148,7 @@ private struct PhaseTemplateDetailView: View {
                                       ))
                                 .font(.body.weight(.medium))
                             HStack {
-                                Stepper("\(phase.weeks) wk", value: $phase.weeks, in: 1...12)
+                                Stepper(fileZh ? "\(phase.weeks) 周" : "\(phase.weeks) wk", value: $phase.weeks, in: 1...12)
                                     .font(.caption)
                                 Spacer()
                                 Text(phase.focus.prefix(2).map { $0.displayName }.joined(separator: ", "))
@@ -176,7 +179,7 @@ private struct PhaseTemplateDetailView: View {
                     Text(isChinese ? "阶段（共 \(phases.count) 个）" : "Phases (\(phases.count))")
                 } footer: {
                     Text(isChinese
-                         ? "拖动重排，左滑删除。在程序中应用模板时可微调每个字段。"
+                         ? "拖动重排，左滑删除。在项目中应用模板时可微调每个字段。"
                          : "Drag to reorder, swipe to delete. Per-phase fields are editable when the template is applied to a program.")
                 }
             }

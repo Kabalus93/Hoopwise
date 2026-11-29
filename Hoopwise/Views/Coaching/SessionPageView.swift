@@ -6,25 +6,26 @@ struct EditSessionDetailsView: View {
     @EnvironmentObject var dataManager: DataManager
     @Binding var session: SessionEvent
     var onSave: (() -> Void)? = nil
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     
     var body: some View {
         NavigationStack {
             Form {
-                Section("Session Details") {
-                    TextField("Title", text: $session.title)
-                    DatePicker("Date", selection: $session.date, displayedComponents: .date)
-                    DatePicker("Start Time", selection: $session.startTime, displayedComponents: .hourAndMinute)
-                    DatePicker("End Time", selection: $session.endTime, displayedComponents: .hourAndMinute)
+                Section(isChinese ? "课程详情" : "Session Details") {
+                    TextField(isChinese ? "课程标题" : "Title", text: $session.title)
+                    DatePicker(isChinese ? "日期" : "Date", selection: $session.date, displayedComponents: .date)
+                    DatePicker(isChinese ? "开始时间" : "Start Time", selection: $session.startTime, displayedComponents: .hourAndMinute)
+                    DatePicker(isChinese ? "结束时间" : "End Time", selection: $session.endTime, displayedComponents: .hourAndMinute)
                 }
                 
-                Section("Location") {
-                    TextField("Location", text: Binding(
+                Section(isChinese ? "场地" : "Location") {
+                    TextField(isChinese ? "场地" : "Location", text: Binding(
                         get: { session.location ?? "" },
                         set: { session.location = $0.isEmpty ? nil : $0 }
                     ))
                 }
                 
-                Section("Notes") {
+                Section(isChinese ? "笔记" : "Notes") {
                     TextEditor(text: Binding(
                         get: { session.notes ?? "" },
                         set: { session.notes = $0.isEmpty ? nil : $0 }
@@ -32,13 +33,13 @@ struct EditSessionDetailsView: View {
                     .frame(minHeight: 100)
                 }
             }
-            .navigationTitle("Edit Session")
+            .navigationTitle(isChinese ? "编辑课程" : "Edit Session")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(isChinese ? "取消" : "Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
+                    Button(isChinese ? "保存" : "Save") {
                         dataManager.updateSessionEvent(session)
                         onSave?()
                         dismiss()
@@ -472,6 +473,7 @@ struct SessionStudentPickerView: View {
     let students: [Student]
     @Binding var selectedStudentId: UUID?
     var onSave: (() -> Void)? = nil
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     
     init(students: [Student], selectedStudentId: Binding<UUID?>, onSave: (() -> Void)? = nil) {
         self.students = students
@@ -501,10 +503,10 @@ struct SessionStudentPickerView: View {
                     }
                 }
             }
-            .navigationTitle("Select Player")
+            .navigationTitle(isChinese ? "选择球员" : "Select Player")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") {
+                    Button(isChinese ? "完成" : "Done") {
                         onSave?()
                         dismiss()
                     }

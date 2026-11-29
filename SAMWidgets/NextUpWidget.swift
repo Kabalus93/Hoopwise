@@ -185,6 +185,10 @@ struct NextUpWidgetView: View {
 
     private var family: WidgetFamily { familyOverride ?? envFamily }
 
+    /// The app's language, carried by the snapshot (the widget process
+    /// cannot read the app's setting).
+    private var zh: Bool { entry.snapshot?.isChinese ?? false }
+
     var body: some View {
         Group {
             switch family {
@@ -208,9 +212,10 @@ struct NextUpWidgetView: View {
     private var inlineBody: some View {
         Group {
             if let session = featured {
-                Text("Next · \(session.start.formatted(date: .omitted, time: .shortened)) \(session.title)")
+                Text(zh ? "下节课 · \(session.start.formatted(date: .omitted, time: .shortened)) \(session.title)"
+                        : "Next · \(session.start.formatted(date: .omitted, time: .shortened)) \(session.title)")
             } else {
-                Text("Rest day")
+                Text(zh ? "今天休息" : "Rest day")
             }
         }
         .widgetURL(featured.map { URL(string: "hoopwise://session/\($0.id.uuidString)")! })
@@ -225,12 +230,12 @@ struct NextUpWidgetView: View {
                 Text(session.start, format: .dateTime.hour().minute())
                     .font(.system(.title3, design: .rounded, weight: .semibold))
                     .monospacedDigit()
-                Text(Self.countdownText(to: session.start, from: entry.date))
+                Text(Self.countdownText(to: session.start, from: entry.date, chinese: zh))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             } else {
-                Text("Rest day").font(.headline)
-                Text("No sessions scheduled")
+                Text(zh ? "今天休息" : "Rest day").font(.headline)
+                Text(zh ? "没有排课" : "No sessions scheduled")
                     .font(.caption2).foregroundStyle(.secondary)
             }
         }
@@ -281,7 +286,8 @@ struct NextUpWidgetView: View {
                 RosterClusterView(members: roster,
                                   total: window?.rosterTotal ?? roster.count,
                                   session: session,
-                                  highlight: highlight)
+                                  highlight: highlight,
+                                  chinese: zh)
                     .frame(width: 124)
             } else if let student = highlight {
                 Divider().padding(.vertical, 8)
@@ -326,7 +332,7 @@ struct NextUpWidgetView: View {
             }
             Spacer(minLength: 0)
             if entry.snapshot?.isStale ?? false {
-                Text("Open app to refresh")
+                Text(zh ? "打开 App 以更新" : "Open app to refresh")
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
             }
@@ -337,7 +343,8 @@ struct NextUpWidgetView: View {
     private func header(for session: NextUpSession) -> some View {
         let isNow = session.start <= entry.date
         let isToday = Calendar.current.isDate(session.start, inSameDayAs: entry.date)
-        Text(isNow ? "NOW" : isToday ? "NEXT" : "NEXT · TOMORROW")
+        Text(zh ? (isNow ? "进行中" : isToday ? "下节课" : "下节课 · 明天")
+                : (isNow ? "NOW" : isToday ? "NEXT" : "NEXT · TOMORROW"))
             .font(.system(size: 10, weight: .bold, design: .rounded))
             .foregroundStyle(widgetAccent)
             .kerning(0.8)
@@ -345,25 +352,25 @@ struct NextUpWidgetView: View {
 
     @ViewBuilder
     private func countdown(for session: NextUpSession) -> some View {
-        Text(Self.countdownText(to: session.start, from: entry.date))
+        Text(Self.countdownText(to: session.start, from: entry.date, chinese: zh))
     }
 
-    static func countdownText(to start: Date, from now: Date) -> String {
+    static func countdownText(to start: Date, from now: Date, chinese: Bool = false) -> String {
         let seconds = start.timeIntervalSince(now)
-        if seconds <= 0 { return "under way" }
+        if seconds <= 0 { return chinese ? "进行中" : "under way" }
         let minutes = Int((seconds / 60).rounded(.up))
-        if minutes < 5 { return "starting soon" }
-        if minutes < 60 { return "in \(minutes)m" }
-        return "in \(minutes / 60)h \(minutes % 60)m"
+        if minutes < 5 { return chinese ? "即将开始" : "starting soon" }
+        if minutes < 60 { return chinese ? "\(minutes) 分钟后" : "in \(minutes)m" }
+        return chinese ? "\(minutes / 60) 小时 \(minutes % 60) 分钟后" : "in \(minutes / 60)h \(minutes % 60)m"
     }
 
     private var restDay: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("REST DAY")
+            Text(zh ? "今天休息" : "REST DAY")
                 .font(.system(size: 10, weight: .bold, design: .rounded))
                 .foregroundStyle(widgetAccent)
                 .kerning(0.8)
-            Text("No sessions\nscheduled")
+            Text(zh ? "没有排课" : "No sessions\nscheduled")
                 .font(.system(.title3, design: .rounded, weight: .medium))
                 .foregroundStyle(.secondary)
         }
@@ -376,21 +383,22 @@ struct NextUpWidgetView: View {
             avatar(student)
                 .frame(width: 52, height: 52)
             VStack(spacing: 1) {
-                Text(student.name)
+                let names = student.nameLines(chinese: zh)
+                Text(names.primary)
                     .font(.system(.footnote, weight: .semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                     .privacySensitive()
-                if let chinese = student.chineseName, chinese != student.name {
-                    Text(chinese)
+                if let second = names.secondary {
+                    Text(second)
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                         .privacySensitive()
                 }
             }
-            Text(student.reason.chipLabel)
+            Text(student.reason.chipLabel(chinese: zh))
                 .font(.system(size: 9, weight: .semibold))
                 .padding(.horizontal, 7).padding(.vertical, 2)
                 .background(widgetAccent.opacity(0.16), in: Capsule())
@@ -450,13 +458,23 @@ struct WidgetAvatar: View {
 
 // MARK: - Widget declaration
 
+/// A widget's name and description in the widget gallery, in the app's
+/// language (read from the snapshot the app last wrote; English until the app
+/// has run once).
+enum WidgetGalleryText {
+    static func pick(_ english: String, _ chinese: String) -> String {
+        (WidgetShared.loadSnapshot()?.isChinese ?? false) ? chinese : english
+    }
+}
+
 struct NextUpWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WidgetShared.widgetKind, provider: NextUpProvider()) { entry in
             NextUpWidgetView(entry: entry)
         }
-        .configurationDisplayName("Next Up")
-        .description("Your next session and one athlete worth a look.")
+        .configurationDisplayName(WidgetGalleryText.pick("Next Up", "下节课"))
+        .description(WidgetGalleryText.pick("Your next session and one athlete worth a look.",
+                                            "下一节课，以及一位值得留意的学员。"))
         .supportedFamilies([.systemSmall, .systemMedium,
                             .accessoryInline, .accessoryRectangular])
     }
@@ -473,6 +491,8 @@ struct RosterClusterView: View {
     let total: Int
     let session: NextUpSession
     let highlight: NextUpStudent?
+    /// The app's language (from the snapshot).
+    var chinese = false
 
     private static let slots: [CGPoint] = [
         CGPoint(x: 34, y: 26), CGPoint(x: 78, y: 18), CGPoint(x: 106, y: 44),
@@ -517,7 +537,7 @@ struct RosterClusterView: View {
                             .minimumScaleFactor(0.8)
                             .privacySensitive()
                         if let reason = labeled.reason {
-                            Text(reason.chipLabel)
+                            Text(reason.chipLabel(chinese: chinese))
                                 .font(.system(size: 8, weight: .semibold))
                                 .padding(.horizontal, 6).padding(.vertical, 1.5)
                                 .background(widgetAccent.opacity(0.16), in: Capsule())

@@ -138,7 +138,7 @@ struct AthleteCardShareSheet: View {
             }
             .alert(isChinese ? "无法生成" : "Couldn't make the card",
                    isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
-                Button("OK", role: .cancel) {}
+                Button(isChinese ? "好的" : "OK", role: .cancel) {}
             } message: {
                 Text(problem ?? "")
             }

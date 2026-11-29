@@ -13,6 +13,8 @@ struct LiveScoringView: View {
     @State private var showingQuarterSheet = false
     @State private var selectedPlayerId: UUID? = nil
     @State private var showingEndGameConfirm = false
+
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     
     // MARK: - Computed Properties
     var homeTeam: Team? {
@@ -72,27 +74,27 @@ struct LiveScoringView: View {
             }
             .background(AppTheme.background)
         .modifier(FilmRoomDestination())
-            .navigationTitle("Live Scoring")
+            .navigationTitle(isChinese ? "实时计分" : "Live Scoring")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") {
+                    Button(isChinese ? "完成" : "Done") {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Menu {
                         Button(action: { showingQuarterSheet = true }) {
-                            Label("Change Quarter", systemImage: "clock.badge")
+                            Label(isChinese ? "更改节次" : "Change Quarter", systemImage: "clock.badge")
                         }
                         if !game.scoringPlays.isEmpty {
                             Button(role: .destructive, action: undoLastScore) {
-                                Label("Undo Last Score", systemImage: "arrow.uturn.backward")
+                                Label(isChinese ? "撤销上一次得分" : "Undo Last Score", systemImage: "arrow.uturn.backward")
                             }
                         }
                         Divider()
                         Button(role: .destructive, action: { showingEndGameConfirm = true }) {
-                            Label("End Game", systemImage: "flag.checkered")
+                            Label(isChinese ? "结束比赛" : "End Game", systemImage: "flag.checkered")
                         }
                     } label: {
                         Image(systemName: "ellipsis.circle")
@@ -105,13 +107,13 @@ struct LiveScoringView: View {
                 }
                 .presentationDetents([.medium])
             }
-            .alert("End Game?", isPresented: $showingEndGameConfirm) {
-                Button("Cancel", role: .cancel) { }
-                Button("End Game", role: .destructive) {
+            .alert(isChinese ? "结束比赛？" : "End Game?", isPresented: $showingEndGameConfirm) {
+                Button(isChinese ? "取消" : "Cancel", role: .cancel) { }
+                Button(isChinese ? "结束比赛" : "End Game", role: .destructive) {
                     endGame()
                 }
             } message: {
-                Text("This will mark the game as finished. Final score: \(game.awayScore) - \(game.homeScore)")
+                Text(isChinese ? "比赛将标记为已结束。最终比分：\(game.awayScore) - \(game.homeScore)" : "This will mark the game as finished. Final score: \(game.awayScore) - \(game.homeScore)")
             }
             .onAppear {
                 initializeGame()
@@ -130,7 +132,7 @@ struct LiveScoringView: View {
             Button(action: { selectedTeamIsHome = false }) {
                 VStack(spacing: 8) {
                     TeamLogo(team: awayTeam, size: 48)
-                    Text(awayTeam?.shortName ?? "AWY")
+                    Text(awayTeam?.shortName ?? (isChinese ? "客队" : "AWY"))
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(!selectedTeamIsHome ? awayTeam?.primaryColor ?? AppTheme.accentColor : AppTheme.textSecondary)
                 }
@@ -169,7 +171,7 @@ struct LiveScoringView: View {
             Button(action: { selectedTeamIsHome = true }) {
                 VStack(spacing: 8) {
                     TeamLogo(team: homeTeam, size: 48)
-                    Text(homeTeam?.shortName ?? "HME")
+                    Text(homeTeam?.shortName ?? (isChinese ? "主队" : "HME"))
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(selectedTeamIsHome ? homeTeam?.primaryColor ?? AppTheme.accentColor : AppTheme.textSecondary)
                 }
@@ -207,7 +209,7 @@ struct LiveScoringView: View {
             if let q = game.quarter, q < 4 {
                 Button(action: { setQuarter(q + 1) }) {
                     HStack(spacing: 4) {
-                        Text("Next Quarter")
+                        Text(isChinese ? "下一节" : "Next Quarter")
                             .font(.system(size: 13, weight: .medium))
                         Image(systemName: "chevron.right")
                             .font(.system(size: 11, weight: .semibold))
@@ -216,7 +218,7 @@ struct LiveScoringView: View {
                 }
             } else if let q = game.quarter, q == 4 {
                 Button(action: { setQuarter(5) }) {
-                    Text("Overtime")
+                    Text(isChinese ? "加时" : "Overtime")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundColor(.orange)
                 }
@@ -233,7 +235,7 @@ struct LiveScoringView: View {
             // Away Team Tab
             Button(action: { selectedTeamIsHome = false }) {
                 VStack(spacing: 4) {
-                    Text(awayTeam?.name ?? "Away")
+                    Text(awayTeam?.name ?? (isChinese ? "客队" : "Away"))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundColor(!selectedTeamIsHome ? awayTeam?.primaryColor ?? AppTheme.accentColor : AppTheme.textSecondary)
                 }
@@ -251,7 +253,7 @@ struct LiveScoringView: View {
             // Home Team Tab
             Button(action: { selectedTeamIsHome = true }) {
                 VStack(spacing: 4) {
-                    Text(homeTeam?.name ?? "Home")
+                    Text(homeTeam?.name ?? (isChinese ? "主队" : "Home"))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundColor(selectedTeamIsHome ? homeTeam?.primaryColor ?? AppTheme.accentColor : AppTheme.textSecondary)
                 }
@@ -289,7 +291,7 @@ struct LiveScoringView: View {
                         Text(playerItem.student.displayName)
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(AppTheme.textPrimary)
-                        Text("Selected - tap stat button to add")
+                        Text(isChinese ? "已选中，点按数据按钮记录" : "Selected - tap stat button to add")
                             .font(.system(size: 11))
                             .foregroundColor(AppTheme.textSecondary)
                     }
@@ -306,7 +308,7 @@ struct LiveScoringView: View {
                 .padding(.vertical, 10)
                 .background(selectedTeamColor.opacity(0.15))
             } else {
-                Text("Select a player below, then tap a stat button")
+                Text(isChinese ? "先在下方选择球员，再点按数据按钮" : "Select a player below, then tap a stat button")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundColor(AppTheme.textSecondary)
                     .padding(.vertical, 8)
@@ -314,21 +316,21 @@ struct LiveScoringView: View {
             
             // Point Type Buttons (require player selection)
             HStack(spacing: 12) {
-                ScoreButton(label: "FT", subtitle: "Free Throw", points: 1, color: selectedPlayerId != nil ? .blue : .blue.opacity(0.4)) {
+                ScoreButton(label: isChinese ? "+1" : "FT", subtitle: isChinese ? "罚球" : "Free Throw", points: 1, color: selectedPlayerId != nil ? .blue : .blue.opacity(0.4)) {
                     if let playerId = selectedPlayerId {
                         addScore(playerId: playerId, points: 1, playType: .freeThrow)
                     }
                 }
                 .disabled(selectedPlayerId == nil)
                 
-                ScoreButton(label: "+2", subtitle: "2-Pointer", points: 2, color: selectedPlayerId != nil ? .green : .green.opacity(0.4)) {
+                ScoreButton(label: "+2", subtitle: isChinese ? "两分" : "2-Pointer", points: 2, color: selectedPlayerId != nil ? .green : .green.opacity(0.4)) {
                     if let playerId = selectedPlayerId {
                         addScore(playerId: playerId, points: 2, playType: .layup)
                     }
                 }
                 .disabled(selectedPlayerId == nil)
                 
-                ScoreButton(label: "+3", subtitle: "3-Pointer", points: 3, color: selectedPlayerId != nil ? .orange : .orange.opacity(0.4)) {
+                ScoreButton(label: "+3", subtitle: isChinese ? "三分" : "3-Pointer", points: 3, color: selectedPlayerId != nil ? .orange : .orange.opacity(0.4)) {
                     if let playerId = selectedPlayerId {
                         addScore(playerId: playerId, points: 3, playType: .threePointer)
                     }
@@ -339,28 +341,28 @@ struct LiveScoringView: View {
             
             // Stats Buttons (require player selection)
             HStack(spacing: 12) {
-                StatButton(label: "REB", subtitle: "Rebound", icon: "arrow.up.arrow.down", color: selectedPlayerId != nil ? .purple : .purple.opacity(0.4)) {
+                StatButton(label: isChinese ? "篮板" : "REB", subtitle: isChinese ? "篮板" : "Rebound", icon: "arrow.up.arrow.down", color: selectedPlayerId != nil ? .purple : .purple.opacity(0.4)) {
                     if let playerId = selectedPlayerId {
                         addRebound(playerId: playerId)
                     }
                 }
                 .disabled(selectedPlayerId == nil)
                 
-                StatButton(label: "AST", subtitle: "Assist", icon: "arrow.triangle.branch", color: selectedPlayerId != nil ? .cyan : .cyan.opacity(0.4)) {
+                StatButton(label: isChinese ? "助攻" : "AST", subtitle: isChinese ? "助攻" : "Assist", icon: "arrow.triangle.branch", color: selectedPlayerId != nil ? .cyan : .cyan.opacity(0.4)) {
                     if let playerId = selectedPlayerId {
                         addStat(playerId: playerId, statType: .assist)
                     }
                 }
                 .disabled(selectedPlayerId == nil)
                 
-                StatButton(label: "STL", subtitle: "Steal", icon: "hand.raised.fill", color: selectedPlayerId != nil ? .red : .red.opacity(0.4)) {
+                StatButton(label: isChinese ? "抢断" : "STL", subtitle: isChinese ? "抢断" : "Steal", icon: "hand.raised.fill", color: selectedPlayerId != nil ? .red : .red.opacity(0.4)) {
                     if let playerId = selectedPlayerId {
                         addStat(playerId: playerId, statType: .steal)
                     }
                 }
                 .disabled(selectedPlayerId == nil)
                 
-                StatButton(label: "BLK", subtitle: "Block", icon: "shield.fill", color: selectedPlayerId != nil ? .indigo : .indigo.opacity(0.4)) {
+                StatButton(label: isChinese ? "盖帽" : "BLK", subtitle: isChinese ? "盖帽" : "Block", icon: "shield.fill", color: selectedPlayerId != nil ? .indigo : .indigo.opacity(0.4)) {
                     if let playerId = selectedPlayerId {
                         addStat(playerId: playerId, statType: .block)
                     }
@@ -371,7 +373,7 @@ struct LiveScoringView: View {
             
             // Player Selection
             VStack(alignment: .leading, spacing: 10) {
-                Text("Tap to select player")
+                Text(isChinese ? "点按选择球员" : "Tap to select player")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(AppTheme.textTertiary)
                     .padding(.horizontal, 20)
@@ -383,7 +385,7 @@ struct LiveScoringView: View {
                             Image(systemName: "person.3")
                                 .font(.system(size: 28))
                                 .foregroundColor(AppTheme.textTertiary)
-                            Text("No players on roster")
+                            Text(isChinese ? "名单中没有球员" : "No players on roster")
                                 .font(.system(size: 13))
                                 .foregroundColor(AppTheme.textSecondary)
                         }
@@ -433,12 +435,12 @@ struct LiveScoringView: View {
     private var recentPlaysSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Recent Plays")
+                Text(isChinese ? "最近得分" : "Recent Plays")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundColor(AppTheme.textTertiary)
                 Spacer()
                 if !recentPlays.isEmpty {
-                    Button("Undo") {
+                    Button(isChinese ? "撤销" : "Undo") {
                         undoLastScore()
                     }
                     .font(.system(size: 12, weight: .medium))
@@ -448,7 +450,7 @@ struct LiveScoringView: View {
             .padding(.horizontal, 20)
             
             if recentPlays.isEmpty {
-                Text("No plays recorded yet")
+                Text(isChinese ? "还没有得分记录" : "No plays recorded yet")
                     .font(.system(size: 13))
                     .foregroundColor(AppTheme.textSecondary)
                     .padding(.horizontal, 20)
@@ -851,6 +853,8 @@ struct PlayerScoreButton: View {
     let isSelected: Bool
     let action: () -> Void
     let longPressAction: () -> Void
+
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     
     init(player: Player, student: Student, teamColor: Color, points: Int, rebounds: Int = 0, isSelected: Bool = false, action: @escaping () -> Void, longPressAction: @escaping () -> Void) {
         self.player = player
@@ -903,7 +907,7 @@ struct PlayerScoreButton: View {
             }
             
             // Name
-            Text(student.primaryDisplayName.components(separatedBy: " ").first ?? "Player")
+            Text(student.primaryDisplayName.components(separatedBy: " ").first ?? (isChinese ? "球员" : "Player"))
                 .font(.system(size: 11, weight: isSelected ? .bold : .medium))
                 .foregroundColor(isSelected ? teamColor : AppTheme.textPrimary)
                 .lineLimit(1)
@@ -913,7 +917,7 @@ struct PlayerScoreButton: View {
                 Text("\(points)")
                     .font(.system(size: 10, weight: .bold))
                     .foregroundColor(teamColor)
-                Text("pts")
+                Text(isChinese ? "分" : "pts")
                     .font(.system(size: 8))
                     .foregroundColor(AppTheme.textSecondary)
                 if rebounds > 0 {
@@ -923,7 +927,7 @@ struct PlayerScoreButton: View {
                     Text("\(rebounds)")
                         .font(.system(size: 10, weight: .bold))
                         .foregroundColor(.purple)
-                    Text("reb")
+                    Text(isChinese ? "板" : "reb")
                         .font(.system(size: 8))
                         .foregroundColor(AppTheme.textSecondary)
                 }
@@ -960,6 +964,23 @@ struct PlayRow: View {
     var team: Team? {
         dataManager.teams.first { $0.id == play.teamId }
     }
+
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    /// The play type in the app language (the raw value is what is stored).
+    private var playTypeName: String {
+        guard isChinese else { return play.playType.rawValue }
+        switch play.playType {
+        case .freeThrow: return "罚球"
+        case .layup: return "上篮"
+        case .jumpShot: return "跳投"
+        case .dunk: return "扣篮"
+        case .threePointer: return "三分"
+        case .hookShot: return "勾手"
+        case .tipIn: return "补篮"
+        case .putback: return "二次进攻"
+        }
+    }
     
     var body: some View {
         HStack(spacing: 10) {
@@ -977,7 +998,7 @@ struct PlayRow: View {
             // Player & Points
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 4) {
-                    Text(student?.primaryDisplayName ?? "Unknown")
+                    Text(student?.primaryDisplayName ?? (isChinese ? "未知" : "Unknown"))
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundColor(AppTheme.textPrimary)
                     Text("+\(play.points)")
@@ -988,7 +1009,7 @@ struct PlayRow: View {
                 HStack(spacing: 4) {
                     Image(systemName: play.playType.icon)
                         .font(.system(size: 9))
-                    Text(play.playType.rawValue)
+                    Text(playTypeName)
                         .font(.system(size: 10))
                 }
                 .foregroundColor(AppTheme.textSecondary)
@@ -1014,18 +1035,20 @@ struct QuarterSelectionSheet: View {
     @Environment(\.dismiss) private var dismiss
     let currentQuarter: Int
     let onSelect: (Int) -> Void
+
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     
     var body: some View {
         NavigationStack {
             List {
-                Section("Regulation") {
+                Section(isChinese ? "常规时间" : "Regulation") {
                     ForEach(1...4, id: \.self) { quarter in
                         Button(action: {
                             onSelect(quarter)
                             dismiss()
                         }) {
                             HStack {
-                                Text("Quarter \(quarter)")
+                                Text(isChinese ? "第 \(quarter) 节" : "Quarter \(quarter)")
                                     .foregroundColor(AppTheme.textPrimary)
                                 Spacer()
                                 if currentQuarter == quarter {
@@ -1037,14 +1060,14 @@ struct QuarterSelectionSheet: View {
                     }
                 }
                 
-                Section("Overtime") {
+                Section(isChinese ? "加时" : "Overtime") {
                     ForEach(1...3, id: \.self) { ot in
                         Button(action: {
                             onSelect(4 + ot)
                             dismiss()
                         }) {
                             HStack {
-                                Text("Overtime \(ot)")
+                                Text(isChinese ? "加时 \(ot)" : "Overtime \(ot)")
                                     .foregroundColor(AppTheme.textPrimary)
                                 Spacer()
                                 if currentQuarter == 4 + ot {
@@ -1056,11 +1079,11 @@ struct QuarterSelectionSheet: View {
                     }
                 }
             }
-            .navigationTitle("Select Quarter")
+            .navigationTitle(isChinese ? "选择节次" : "Select Quarter")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(isChinese ? "取消" : "Cancel") { dismiss() }
                 }
             }
         }

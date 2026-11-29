@@ -51,26 +51,28 @@ struct AddSessionOnboardingView: View {
         case type, when, length, location, recurring, program, review
 
         var title: String {
+            let isChinese = LocalizationManager.shared.currentLanguage == .chinese
             switch self {
-            case .type:      return "What kind of session?"
-            case .when:      return "When?"
-            case .length:    return "How long?"
-            case .location:  return "Where?"
-            case .recurring: return "Repeat weekly?"
-            case .program:   return "Part of a program?"
-            case .review:    return "Ready to create"
+            case .type:      return isChinese ? "哪种课程？" : "What kind of session?"
+            case .when:      return isChinese ? "什么时候？" : "When?"
+            case .length:    return isChinese ? "多长时间？" : "How long?"
+            case .location:  return isChinese ? "在哪里？" : "Where?"
+            case .recurring: return isChinese ? "每周重复？" : "Repeat weekly?"
+            case .program:   return isChinese ? "属于某个项目？" : "Part of a program?"
+            case .review:    return isChinese ? "准备创建" : "Ready to create"
             }
         }
 
         var subtitle: String {
+            let isChinese = LocalizationManager.shared.currentLanguage == .chinese
             switch self {
-            case .type:      return "Pick the format that best fits."
-            case .when:      return "Date and start time."
-            case .length:    return "Most coaches choose 60–90 minutes."
-            case .location:  return "Choose where it'll be held."
-            case .recurring: return "Generate the same session every week."
-            case .program:   return "Optional — link to a program so attendance and revenue track correctly."
-            case .review:    return "Quick check before creating."
+            case .type:      return isChinese ? "选择最合适的形式。" : "Pick the format that best fits."
+            case .when:      return isChinese ? "日期和开始时间。" : "Date and start time."
+            case .length:    return isChinese ? "大多数教练选 60–90 分钟。" : "Most coaches choose 60–90 minutes."
+            case .location:  return isChinese ? "选择上课的场地。" : "Choose where it'll be held."
+            case .recurring: return isChinese ? "每周生成同样的课程。" : "Generate the same session every week."
+            case .program:   return isChinese ? "可选。关联到项目后，出勤和收入才能正确统计。" : "Optional — link to a program so attendance and revenue track correctly."
+            case .review:    return isChinese ? "创建前快速确认。" : "Quick check before creating."
             }
         }
     }
@@ -251,7 +253,7 @@ struct AddSessionOnboardingView: View {
                     .foregroundStyle(selected ? Color.accentColor : .secondary)
                     .frame(width: 36)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(type.displayName)
+                    Text(type.localizedLabel)
                         .font(.headline)
                         .foregroundStyle(.primary)
                     Text(detail)
@@ -432,7 +434,7 @@ struct AddSessionOnboardingView: View {
                                         if on { recurringDays.remove(day) }
                                         else  { recurringDays.insert(day) }
                                     } label: {
-                                        Text(day.shortName)
+                                        Text(dayShort(day))
                                             .font(.subheadline.weight(.medium))
                                             .padding(.horizontal, 14)
                                             .padding(.vertical, 8)
@@ -452,7 +454,8 @@ struct AddSessionOnboardingView: View {
                                 HStack {
                                     Text(isChinese ? "持续" : "For")
                                     Spacer()
-                                    Text("^[\(recurringWeeks) week](inflect: true)")
+                                    let weeksText = isChinese ? Text("\(recurringWeeks) 周") : Text("^[\(recurringWeeks) week](inflect: true)")
+                                    weeksText
                                         .foregroundStyle(.secondary)
                                         .monospacedDigit()
                                 }
@@ -537,7 +540,7 @@ struct AddSessionOnboardingView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(isChinese ? "哪支球队？" : "Which team?")
                         .font(.largeTitle.weight(.bold))
-                    Text(isChinese ? "队员会成为这节训练的名单，球队的重点会显示在计划里。不计费。"
+                    Text(isChinese ? "球员会成为这节训练的名单，球队的重点会显示在计划里。不计费。"
                                    : "Its players become the roster and its focus shows in the plan. Never billed.")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
@@ -545,7 +548,7 @@ struct AddSessionOnboardingView: View {
                 .padding(.horizontal, 20).padding(.top, 24).padding(.bottom, 16)
                 VStack(spacing: 10) {
                     if dataManager.teams.isEmpty {
-                        Text(isChinese ? "还没有球队。先在 Hub → 球队 中新建一支。" : "No teams yet. Create one in Hub → Teams first.")
+                        Text(isChinese ? "还没有球队。先在“中心 → 球队”里新建一支。" : "No teams yet. Create one in Hub → Teams first.")
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
                     ForEach(dataManager.teams.sorted { $0.name < $1.name }) { team in
@@ -555,7 +558,7 @@ struct AddSessionOnboardingView: View {
                                 TeamBadge(team: team, size: 36)
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(team.name).font(.body.weight(.medium))
-                                    Text(isChinese ? "\(team.playerIds.count) 名队员" : "\(team.playerIds.count) players")
+                                    Text(isChinese ? "\(team.playerIds.count) 名球员" : "\(team.playerIds.count) players")
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
                                 Spacer()
@@ -582,7 +585,7 @@ struct AddSessionOnboardingView: View {
                 stepHeader(.review)
                 VStack(spacing: 0) {
                     summaryRow(label: isChinese ? "类型" : "Type",
-                               value: sessionType?.displayName ?? "—",
+                               value: sessionType?.localizedLabel ?? "—",
                                icon: sessionType?.icon ?? "questionmark") { step = .type }
                     summaryRow(label: isChinese ? "日期" : "Date",
                                value: dateFormatter.string(from: sessionDate),
@@ -599,7 +602,7 @@ struct AddSessionOnboardingView: View {
                     summaryRow(label: isChinese ? "重复" : "Recurring",
                                value: recurringSummary,
                                icon: "arrow.triangle.2.circlepath") { step = .recurring }
-                    summaryRow(label: sessionType == .teamPractice ? (isChinese ? "球队" : "Team") : (isChinese ? "训练计划" : "Program"),
+                    summaryRow(label: sessionType == .teamPractice ? (isChinese ? "球队" : "Team") : (isChinese ? "项目" : "Program"),
                                value: sessionType == .teamPractice ? (team?.name ?? "—") : (programName ?? (isChinese ? "无" : "None")),
                                icon: "rectangle.stack",
                                isLast: true) { step = .program }
@@ -668,8 +671,21 @@ struct AddSessionOnboardingView: View {
 
     private var recurringSummary: String {
         guard isRecurring else { return isChinese ? "否" : "Off" }
-        let days = recurringDays.sorted(by: { $0.rawValue < $1.rawValue }).map { $0.shortName }.joined(separator: ", ")
+        let days = recurringDays.sorted(by: { $0.rawValue < $1.rawValue }).map { dayShort($0) }.joined(separator: ", ")
         return isChinese ? "\(days) · \(recurringWeeks) 周" : "\(days) · \(recurringWeeks) wks"
+    }
+
+    private func dayShort(_ day: Weekday) -> String {
+        guard isChinese else { return day.shortName }
+        switch day {
+        case .sunday:    return "周日"
+        case .monday:    return "周一"
+        case .tuesday:   return "周二"
+        case .wednesday: return "周三"
+        case .thursday:  return "周四"
+        case .friday:    return "周五"
+        case .saturday:  return "周六"
+        }
     }
 
     /// Number of session events that will be created.

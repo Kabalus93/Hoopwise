@@ -195,7 +195,7 @@ struct GameDashboardView: View {
                         Text(isChinese ? "目前没有特别突出的情况" : "Nothing stands out yet")
                             .font(sizeClass == .regular ? .title2.weight(.semibold) : .title3.weight(.semibold))
                         Text((isChinese
-                              ? "两队对抗打了 \(analysis.games.count) 场：没有哪名队员、哪对组合或哪种习惯明显领先或落后。"
+                              ? "两队对抗打了 \(analysis.games.count) 场：没有哪名球员、哪对组合或哪种习惯明显领先或落后。"
                               : "\(analysis.games.count) games between two teams: no player, pair or habit is clearly ahead or behind.")
                              + (hidden.isEmpty ? "" : (isChinese ? " 有些部分已被隐藏（右上角可改）。" : " Some sections are hidden (the sliders button brings them back).")))
                             .font(.subheadline).foregroundStyle(.secondary)
@@ -919,7 +919,7 @@ struct GameDashboardView: View {
     private func student(_ id: UUID) -> Student? { students.first { $0.id == id } }
 
     private func name(_ id: UUID) -> String {
-        student(id)?.primaryDisplayName ?? (isChinese ? "队员" : "Player")
+        student(id)?.primaryDisplayName ?? (isChinese ? "球员" : "Player")
     }
 
     @ViewBuilder

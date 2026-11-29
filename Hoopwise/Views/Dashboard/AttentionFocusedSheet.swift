@@ -74,7 +74,7 @@ struct AttentionFocusedSheet: View {
                 : "No sessions or reminders to close out."
         case .reEngage:
             return isChinese
-                ? "所有私教学员近期都在出席。"
+                ? "所有私教学员近期都有上课。"
                 : "All private clients have attended recently."
         case .plan:
             return isChinese

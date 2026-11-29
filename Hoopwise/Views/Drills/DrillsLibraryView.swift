@@ -951,7 +951,7 @@ struct DrillsLibraryView: View {
         Button {
             dataManager.toggleDrillFavorite(drill)
         } label: {
-            Label(drill.isFavorite ? DrillLocalization.L("Unfavorite") : DrillLocalization.L("Favorite"),
+            Label(drill.isFavorite ? (isChinese ? "取消收藏" : "Unfavorite") : (isChinese ? "收藏" : "Favorite"),
                   systemImage: drill.isFavorite ? "heart.slash" : "heart")
         }
         .tint(.pink)
@@ -997,7 +997,7 @@ private struct SkillDots: View {
                     .frame(width: 6, height: 6)
             }
         }
-        .accessibilityLabel("\(score) of 3")
+        .accessibilityLabel(LocalizationManager.shared.currentLanguage == .chinese ? "\(score) 分，满分 3 分" : "\(score) of 3")
     }
 }
 
@@ -1095,7 +1095,7 @@ private struct LibraryRuleSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(DrillLocalization.L("Done")) { dismiss() }
+                    Button(LocalizationManager.shared.currentLanguage == .chinese ? "完成" : "Done") { dismiss() }
                 }
             }
         }
@@ -1190,7 +1190,7 @@ private struct LibraryGuidanceSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(DrillLocalization.L("Done")) { dismiss() }
+                    Button(isChinese ? "完成" : "Done") { dismiss() }
                 }
             }
         }
@@ -1265,7 +1265,9 @@ private struct DrillRow: View {
                     DrillPreferenceMark(preference: drill.preference)
                 }
                 HStack(spacing: 6) {
-                    Text("\(drill.localizedCategory) · \(drill.durationMinutes) min")
+                    Text(LocalizationManager.shared.currentLanguage == .chinese
+                         ? "\(drill.localizedCategory) · \(drill.durationMinutes) 分钟"
+                         : "\(drill.localizedCategory) · \(drill.durationMinutes) min")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -2702,7 +2704,7 @@ struct AddDrillView: View {
                 log.notice("drillWriter tracking: \(suggestedTracking.map { "\($0.kind.rawValue) · \($0.summary(chinese: false)) · main \($0.mainAttributes.map(\.rawValue)) · some \($0.some) · zones \($0.zones)" } ?? "none", privacy: .public)")
             }
             #endif
-            .navigationTitle(editing == nil ? (isChinese ? "新训练" : "New Drill") : (isChinese ? "编辑训练" : "Edit Drill"))
+            .navigationTitle(editing == nil ? (isChinese ? "新建训练" : "New Drill") : (isChinese ? "编辑训练" : "Edit Drill"))
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -2857,7 +2859,7 @@ struct AddDrillView: View {
                              ? (isChinese ? "点选这个训练的投篮区域。成绩会进入学员的投篮热区图。" : "Tap the zones this drill is shot from. Results join the athlete's shot chart.")
                              : (def.measure == .madeOf
                                 ? (isChinese ? "每个区域记录一次（\(def.zones.count) 个）；成绩进入学员的投篮热区图。" : "One number a zone (\(def.zones.count)); results join the athlete's shot chart.")
-                                : (isChinese ? "每个区域记录一次。限时成绩没有出手数，不进入热区图。" : "One number a zone. Timed results have no attempts, so they stay off the shot chart.")))
+                                : (isChinese ? "每个区域记录一次。限时成绩没有出手数，不进入投篮热区图。" : "One number a zone. Timed results have no attempts, so they stay off the shot chart.")))
                             .font(.caption).foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -2935,7 +2937,7 @@ struct AddDrillView: View {
         if main.isEmpty {
             lines.append(isChinese ? "还没有选择技能：成绩只显示在学员的训练成绩里。" : "No skill chosen yet: results show only under the athlete's tracked drills.")
         } else {
-            lines.append(isChinese ? "和他以前的成绩、同年级学员比较，显示在\(main.joined(separator: "、"))下，并给出建议评分。"
+            lines.append(isChinese ? "和该学员以前的成绩、同年级学员比较，显示在\(main.joined(separator: "、"))下，并给出建议评分。"
                                    : "Compared with their own history and athletes in the same grade, shown under \(main.joined(separator: ", ")), with a suggested rating.")
         }
         return lines.joined(separator: isChinese ? "" : " ")

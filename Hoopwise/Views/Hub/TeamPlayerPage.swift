@@ -45,7 +45,7 @@ struct TeamWorkoutView: View {
                 if athlete != nil { AthleteMediaCard(studentId: playerId) }
                 if roles.isEmpty {
                     card(isChinese ? "还没有号位" : "NO ROLE YET", icon: "person.crop.circle.badge.questionmark", tint: .orange) {
-                        Text(isChinese ? "打开战术手册里的一个战术，在“拆解”里把这名队员放到一个号位上：这里就会出现要练的技术、练习和战术。"
+                        Text(isChinese ? "打开战术手册里的一个战术，在“拆解”里把这名球员放到一个号位上：这里就会出现要练的技术、训练和战术。"
                                        : "Open a play in the playbook and put this player on a role in its breakdown: the skills, drills and plays for that role then show here.")
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
@@ -264,7 +264,7 @@ struct TeamWorkoutView: View {
         card(isChinese ? "个人训练" : "WORKOUT", icon: "figure.basketball", tint: .green,
              trailing: items.isEmpty ? nil : (isChinese ? "\(minutes) 分钟" : "\(minutes) min")) {
             if items.isEmpty {
-                Text(isChinese ? "这些号位还没有配练习：在战术拆解里给号位加练习。"
+                Text(isChinese ? "这些号位还没有配训练：在战术拆解里给号位加训练。"
                                : "These roles have no drills yet — add drills to a role in the play's breakdown.")
                     .font(.subheadline).foregroundStyle(.secondary)
             } else {
@@ -278,7 +278,7 @@ struct TeamWorkoutView: View {
                                     .frame(width: 26, height: 26)
                                     .background(Circle().fill(Color(.tertiarySystemFill)))
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(drill?.localizedName ?? (isChinese ? "已删除的练习" : "Deleted drill"))
+                                    Text(drill?.localizedName ?? (isChinese ? "已删除的训练" : "Deleted drill"))
                                         .font(.body.weight(.medium)).foregroundStyle(.primary).lineLimit(1)
                                     Text(([drill.map { isChinese ? "\($0.durationMinutes) 分钟" : "\($0.durationMinutes) min" }]
                                           + [isChinese ? "用于 " + item.sources.joined(separator: "、") : "for " + item.sources.joined(separator: ", ")])
@@ -318,7 +318,7 @@ struct TeamWorkoutView: View {
                                     Text(session.startTime.formatted(.dateTime.weekday(.wide).day().month(.abbreviated)))
                                         .font(.body.weight(.medium))
                                     Text(session.startTime.formatted(date: .omitted, time: .shortened)
-                                         + " · " + (isChinese ? "\(session.curriculum.skillDrillIds.count + session.curriculum.warmupDrillIds.count) 个练习"
+                                         + " · " + (isChinese ? "\(session.curriculum.skillDrillIds.count + session.curriculum.warmupDrillIds.count) 个训练"
                                                               : "\(session.curriculum.skillDrillIds.count + session.curriculum.warmupDrillIds.count) drills"))
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
@@ -395,7 +395,7 @@ struct PositionWorkoutSheet: View {
                 }
                 Section {
                     if drills.isEmpty {
-                        Text(isChinese ? "这些号位还没有配练习；课上可以再加。" : "These roles have no drills yet — you can add some on the session.")
+                        Text(isChinese ? "这些号位还没有配训练；课上可以再加。" : "These roles have no drills yet — you can add some on the session.")
                             .foregroundStyle(.secondary)
                     }
                     ForEach(drills) { drill in
@@ -420,7 +420,7 @@ struct PositionWorkoutSheet: View {
                         .accessibilityIdentifier("workout.drill")
                     }
                 } header: {
-                    Text(isChinese ? "练习" : "Drills")
+                    Text(isChinese ? "训练" : "Drills")
                 } footer: {
                     if !drills.isEmpty {
                         Text(isChinese ? "已选 \(chosen.count) 个 · 约 \(chosenMinutes) 分钟" : "\(chosen.count) chosen · about \(chosenMinutes) min")
@@ -540,7 +540,7 @@ struct PlayerPlaysShareSheet: View {
                     } header: {
                         Text(isChinese ? "\(playerName) 的战术" : "\(playerName)'s plays")
                     } footer: {
-                        Text(isChinese ? "每个战术一份球员单：这名队员的跑位加粗标色，每一步写明要做什么，附上号位标准和练习。"
+                        Text(isChinese ? "每个战术一份球员单：这名球员的跑位加粗标色，每一步写明要做什么，附上号位标准和训练。"
                                        : "One player sheet per play: this player's moves in bold colour, the job at each step, with the role's standard and drills.")
                     }
                     Section {

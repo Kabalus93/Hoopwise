@@ -245,7 +245,7 @@ struct AthleteSkillsEvaluationCard: View {
                         .cornerRadius(6)
                 }
             } else if !skills.isEvaluated {
-                Text(isChinese ? "还没有评估。点击「评估」给八项技能打 1–10 分；比赛数据会显示在每项下面作参考。"
+                Text(isChinese ? "还没有评估。点击“评估”给八项技能打 1–10 分；比赛数据会显示在每项下面作参考。"
                                : "Not evaluated yet. Tap Evaluate to rate the eight skills 1–10; game stats show under each as a reference.")
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)
@@ -261,7 +261,7 @@ struct AthleteSkillsEvaluationCard: View {
             if skills.isEvaluated, let lastDate = skills.lastEvaluatedDate {
                 HStack {
                     Image(systemName: "clock").font(.system(size: 9))
-                    Text((isChinese ? "最近评估: \(lastDate.formatted(date: .abbreviated, time: .omitted))"
+                    Text((isChinese ? "最近评估：\(lastDate.formatted(date: .abbreviated, time: .omitted))"
                                     : "Last evaluated: \(lastDate.formatted(date: .abbreviated, time: .omitted))")
                          + (skills.baseline.map { base in
                              isChinese ? " · 共 \(skills.history.count) 次，变化自 \(base.date.formatted(date: .abbreviated, time: .omitted))"

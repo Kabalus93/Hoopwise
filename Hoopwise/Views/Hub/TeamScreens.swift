@@ -78,7 +78,7 @@ struct TeamsScreen: View {
                 ContentUnavailableView {
                     Label(isChinese ? "还没有球队" : "No teams yet", systemImage: "person.3.sequence")
                 } description: {
-                    Text(isChinese ? "建一支你执教的球队：队员、战术、标准和每个人的训练都在这里。"
+                    Text(isChinese ? "建一支你执教的球队：球员、战术、标准和每个人的训练都在这里。"
                                    : "Create a team you coach: its players, its plays, its standards and each player's workout live here.")
                 } actions: {
                     Button(isChinese ? "新建球队" : "New Team") { creating = true }
@@ -140,7 +140,7 @@ private struct TeamCard: View {
                         .overlay(Circle().stroke(colour, lineWidth: 2))
                 }
                 Spacer()
-                Text([isChinese ? "\(roster.count) 名队员" : "\(roster.count) players",
+                Text([isChinese ? "\(roster.count) 名球员" : "\(roster.count) players",
                       isChinese ? "\(team.playbook.playCount) 个战术" : "\(team.playbook.playCount) plays"]
                     .joined(separator: " · "))
                     .font(.caption.weight(.semibold))
@@ -261,7 +261,7 @@ struct TeamDetailView: View {
                 dismiss()
             }
         } message: {
-            Text(isChinese ? "队员和战术本身不会被删除，只删除这支球队。" : "Its players and plays stay in the app; only the team goes.")
+            Text(isChinese ? "球员和战术本身不会被删除，只删除这支球队。" : "Its players and plays stay in the app; only the team goes.")
         }
     }
 
@@ -343,7 +343,7 @@ struct TeamDetailView: View {
                 if plays.isEmpty {
                     Text(book.playCount == 0
                          ? (isChinese ? "先在战术本里添加战术，再选出当前要练的。" : "Add plays to the playbook, then pick the ones practice works on now.")
-                         : (isChinese ? "选出当前要练的战术。球队训练会用它们的号位练习、所需技术和战术来生成计划。"
+                         : (isChinese ? "选出当前要练的战术。球队训练会用它们的号位训练、所需技术和战术来生成计划。"
                                       : "Pick the plays practice works on now. Team practices build their plan from them — the roles' drills, the skills they need, the plays."))
                         .font(.subheadline).foregroundStyle(.secondary)
                 } else {
@@ -362,7 +362,7 @@ struct TeamDetailView: View {
                                         Text(verbatim: found?.name ?? ref.name).font(.body.weight(.medium)).lineLimit(1)
                                         Text(roles.isEmpty
                                              ? (isChinese ? "还没拆解" : "Not broken down yet")
-                                             : (isChinese ? "\(roles.count) 个号位 · \(drills) 个练习" : "\(roles.count) roles · \(drills) drills"))
+                                             : (isChinese ? "\(roles.count) 个号位 · \(drills) 个训练" : "\(roles.count) roles · \(drills) drills"))
                                             .font(.caption).foregroundStyle(roles.isEmpty ? .orange : .secondary)
                                     }
                                     Spacer(minLength: 0)
@@ -454,7 +454,7 @@ struct TeamDetailView: View {
         let demands = team.playbook.skillDemands
         return TeamBlock(title: isChinese ? "标准" : "Standards", icon: "chart.bar.doc.horizontal", tint: .purple) {
             if demands.isEmpty {
-                Text(isChinese ? "打开一个战术，按号位拆解它：每个号位需要的技术、练习和标准。体系对每个人的要求会汇总在这里。"
+                Text(isChinese ? "打开一个战术，按号位拆解它：每个号位需要的技术、训练和标准。体系对每个人的要求会汇总在这里。"
                                : "Open a play and break it down by numbered role — the skills, drills and standard each needs. What your system asks of each player adds up here.")
                     .font(.subheadline).foregroundStyle(.secondary)
             } else {
@@ -538,7 +538,7 @@ struct TeamDetailView: View {
                                 TeamStore.update(teamId, in: dataManager) { team in
                                     team.playerIds.removeAll { $0 == player.id }
                                 }
-                            } label: { Label(isChinese ? "移出球队" : "Remove from team", systemImage: "minus.circle") }
+                            } label: { Label(isChinese ? "从球队移除" : "Remove from team", systemImage: "minus.circle") }
                         } label: {
                             Image(systemName: "ellipsis").foregroundStyle(.secondary).frame(width: 30, height: 30)
                         }
@@ -547,7 +547,7 @@ struct TeamDetailView: View {
                     if player.id != people.last?.id { Divider().padding(.leading, 52) }
                 }
                 Button { addingPlayers = true } label: {
-                    Label(isChinese ? "添加队员" : "Add Players", systemImage: "plus.circle.fill")
+                    Label(isChinese ? "添加球员" : "Add Players", systemImage: "plus.circle.fill")
                         .font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.top, 8)
@@ -794,12 +794,12 @@ struct TeamAddPlayersSheet: View {
     var body: some View {
         let taken = Set(team.playerIds)
         AthletePickerSheet(
-            title: isChinese ? "添加队员" : "Add Players",
+            title: isChinese ? "添加球员" : "Add Players",
             students: dataManager.students.filter { !taken.contains($0.id) },
             accentColor: Color(hex: team.colorHex),
             banner: AthletePickerSheet.Banner(
                 title: isChinese ? "加入 \(team.name)" : "Join \(team.name)",
-                subtitle: isChinese ? "从学员和组织里的教练中选择。不影响项目和合约。"
+                subtitle: isChinese ? "从学员和机构里的教练中选择。不影响项目和合同。"
                                     : "Pick athletes and coaches from your organization. Programs and contracts are not touched.",
                 icon: "person.3.sequence.fill",
                 tint: Color(hex: team.colorHex)),
@@ -961,7 +961,7 @@ struct PlayBreakdownView: View {
                     Text(isChinese ? "号位" : "Roles")
                         .font(.title3.weight(.bold))
                         .padding(.top, 4)
-                    Text(isChinese ? "每个号位需要的技术、练习和标准，以及谁来打。" : "What each role needs — skills, drills, a standard — and who plays it.")
+                    Text(isChinese ? "每个号位需要的技术、训练和标准，以及谁来打。" : "What each role needs — skills, drills, a standard — and who plays it.")
                         .font(.subheadline).foregroundStyle(.secondary)
                     ForEach(breakdown.roles) { role in
                         Button { editingRole = role.number } label: { roleCard(role) }
@@ -971,7 +971,7 @@ struct PlayBreakdownView: View {
                 } else {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(isChinese ? "拆解这个战术" : "Break this play down").font(.title3.weight(.bold))
-                        Text(isChinese ? "为战术里的每个号位写下需要的技术、对应的练习和标准，再分配给队员。每个人的个人训练会自动生成。"
+                        Text(isChinese ? "为战术里的每个号位写下需要的技术、对应的训练和标准，再分配给球员。每个人的个人训练会自动生成。"
                                        : "For each numbered role in the play, choose the skills it needs, the drills that build them and a standard — then say who plays it. Each player's workout builds itself.")
                             .font(.subheadline).foregroundStyle(.secondary)
                         Button(action: startBreakdown) {
@@ -1052,7 +1052,7 @@ struct PlayBreakdownView: View {
                         .font(.subheadline).foregroundStyle(.purple)
                 }
                 HStack(spacing: 10) {
-                    Label(isChinese ? "\(role.drillIds.count) 个练习" : "\(role.drillIds.count) drills", systemImage: "figure.basketball")
+                    Label(isChinese ? "\(role.drillIds.count) 个训练" : "\(role.drillIds.count) drills", systemImage: "figure.basketball")
                     if !players.isEmpty {
                         HStack(spacing: -8) {
                             ForEach(players.prefix(4)) { StudentAvatarView(student: $0, size: 24) }
@@ -1138,7 +1138,7 @@ struct RoleEditorSheet: View {
                     ForEach(role.drillIds, id: \.self) { id in
                         let drill = dataManager.drills.first { $0.id == id }
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(drill?.localizedName ?? (isChinese ? "已删除的练习" : "Deleted drill"))
+                            Text(drill?.localizedName ?? (isChinese ? "已删除的训练" : "Deleted drill"))
                             if let activity = drill?.libraryActivity {
                                 Text("\(activity.age.title) · \(activity.type.title)").font(.caption).foregroundStyle(.secondary)
                             }
@@ -1146,13 +1146,13 @@ struct RoleEditorSheet: View {
                     }
                     .onDelete { role.drillIds.remove(atOffsets: $0) }
                     Button { pickingDrills = true } label: {
-                        Label(isChinese ? "添加练习" : "Add drills", systemImage: "plus.circle.fill")
+                        Label(isChinese ? "添加训练" : "Add drills", systemImage: "plus.circle.fill")
                     }
                     .accessibilityIdentifier("role.addDrills")
                 } header: {
-                    Text(isChinese ? "练习" : "Drills")
+                    Text(isChinese ? "训练" : "Drills")
                 } footer: {
-                    Text(role.skills.isEmpty ? (isChinese ? "先选技术，练习列表会按技术筛选。" : "Choose skills first and the drill list narrows to them.")
+                    Text(role.skills.isEmpty ? (isChinese ? "先选技术，训练列表会按技术筛选。" : "Choose skills first and the drill list narrows to them.")
                                              : (isChinese ? "按上面的技术筛选。" : "Narrowed to the skills above."))
                 }
 
@@ -1160,7 +1160,7 @@ struct RoleEditorSheet: View {
                     let roster = TeamRoster(team: team, dataManager: dataManager).everyone(dataManager)
                     Section(isChinese ? "谁来打" : "Who plays it") {
                         if roster.isEmpty {
-                            Text(isChinese ? "球队还没有队员。" : "The team has no players yet.").foregroundStyle(.secondary)
+                            Text(isChinese ? "球队还没有球员。" : "The team has no players yet.").foregroundStyle(.secondary)
                         }
                         ForEach(roster) { player in
                             let on = role.playerIds.contains(player.id)
@@ -1267,8 +1267,8 @@ struct SkillDrillPicker: View {
                     }
                 }
             }
-            .searchable(text: $search, prompt: isChinese ? "搜索练习" : "Search drills")
-            .navigationTitle(isChinese ? "添加练习" : "Add drills")
+            .searchable(text: $search, prompt: isChinese ? "搜索训练" : "Search drills")
+            .navigationTitle(isChinese ? "添加训练" : "Add drills")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "取消" : "Cancel") { dismiss() } }
@@ -1451,7 +1451,7 @@ struct SessionTeamPlanCard: View {
             Button(isChinese ? "取消" : "Cancel", role: .cancel) {}
             Button(isChinese ? "重新生成" : "Rebuild") { build(book, plays) }
         } message: {
-            Text(isChinese ? "热身和技能会换成球队重点的练习；已添加的战术保留。"
+            Text(isChinese ? "热身和技术会换成重点战术的训练；已添加的战术保留。"
                            : "Warm-up and Skills are replaced with the focus plays' drills; plays already in the plan stay.")
         }
         .sheet(isPresented: $openTeam) {
@@ -1594,7 +1594,7 @@ struct TeamWorkoutProfileSection: View {
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(team.name).font(.subheadline.weight(.semibold))
                                 Text([team.playbook.roles(of: memberId).joined(separator: ", "),
-                                      isChinese ? "\(items.count) 个练习" : "\(items.count) drills"]
+                                      isChinese ? "\(items.count) 个训练" : "\(items.count) drills"]
                                     .filter { !$0.isEmpty }.joined(separator: " · "))
                                     .font(.caption).foregroundStyle(.secondary).lineLimit(2)
                             }

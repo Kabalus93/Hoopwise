@@ -105,7 +105,7 @@ struct AddEditContractSheet: View {
                 DocumentShareSheet(url: url)
             }
             .navigationTitle(existing == nil
-                             ? (isChinese ? "新合同" : "New Contract")
+                             ? (isChinese ? "新建合同" : "New Contract")
                              : (isChinese ? "编辑合同" : "Edit Contract"))
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
@@ -127,7 +127,7 @@ struct AddEditContractSheet: View {
         Section {
             Picker(selection: $kind) {
                 ForEach(ContractKind.allCases, id: \.self) { k in
-                    Label(k.displayName, systemImage: k.icon).tag(k)
+                    Label(kindName(k), systemImage: k.icon).tag(k)
                 }
             } label: {
                 Text(isChinese ? "类型" : "Kind")
@@ -136,10 +136,29 @@ struct AddEditContractSheet: View {
             HStack(alignment: .top, spacing: 8) {
                 Image(systemName: kind.icon)
                     .foregroundStyle(.secondary)
-                Text(kind.description)
+                Text(kindDescription(kind))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
+        }
+    }
+
+    /// The kind's name in the app language (the model's `displayName` is English).
+    private func kindName(_ k: ContractKind) -> String {
+        guard isChinese else { return k.displayName }
+        switch k {
+        case .privatePayPerSession: return "私教 · 按次付费"
+        case .privateBundle: return "私教 · 课时包"
+        case .group: return "团课报名"
+        }
+    }
+
+    private func kindDescription(_ k: ContractKind) -> String {
+        guard isChinese else { return k.description }
+        switch k {
+        case .privatePayPerSession: return "学员每上一节私教课收一次费。"
+        case .privateBundle: return "预付课时包，收入计入购买当月。"
+        case .group: return "团课。有预付课时时，每到场一节课扣 1 课时。"
         }
     }
 
@@ -156,7 +175,7 @@ struct AddEditContractSheet: View {
                 Text(isChinese ? "私教 · 按次付费" : "Pay per session")
             } footer: {
                 Text(isChinese
-                     ? "每次出席私教课时，按上述价格计入当月收入。"
+                     ? "学员每上一节私教课，按上述价格计入当月收入。"
                      : "Revenue is added each time the student attends a private session.")
             }
 
@@ -173,7 +192,7 @@ struct AddEditContractSheet: View {
                     }
                 }
                 HStack {
-                    Text(isChinese ? "套餐金额" : "Bundle total")
+                    Text(isChinese ? "课时包金额" : "Bundle total")
                     Spacer()
                     Text(currencyString(pricePerSession * Double(bundleSize)))
                         .foregroundStyle(.secondary)
@@ -186,17 +205,17 @@ struct AddEditContractSheet: View {
                         if existing == nil { enrollmentDate = newDate }
                     }
             } header: {
-                Text(isChinese ? "私教 · 套餐" : "Bundle")
+                Text(isChinese ? "私教 · 课时包" : "Bundle")
             } footer: {
                 Text(isChinese
-                     ? "套餐金额会在购买月计入收入，之后每次出席从套餐余额扣除。"
+                     ? "课时包金额会在购买月计入收入，之后每次到场从课时包余额扣除。"
                      : "The full bundle amount is counted as revenue in the purchase month. Subsequent attendance redeems sessions without adding more revenue.")
             }
 
         case .group:
             Section {
                 if studentClasses.isEmpty {
-                    Text(isChinese ? "尚未加入任何班级。" : "Not on any class roster yet.")
+                    Text(isChinese ? "尚未加入任何项目。" : "Not on any class roster yet.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else {
@@ -212,10 +231,10 @@ struct AddEditContractSheet: View {
                            selection: $enrollmentDate,
                            displayedComponents: .date)
             } header: {
-                Text(isChinese ? "班级" : "Classes")
+                Text(isChinese ? "项目" : "Classes")
             } footer: {
                 Text(isChinese
-                     ? "来自班级名单。在班级页面中添加或移除学员。"
+                     ? "来自项目名单。在项目页面中添加或移除学员。"
                      : "From the class rosters. Add or remove the student on the class's page.")
             }
 
@@ -239,7 +258,7 @@ struct AddEditContractSheet: View {
                         }
                     }
                     Picker(isChinese ? "适用于" : "Counts for", selection: $programId) {
-                        Text(isChinese ? "所有班级（共用）" : "All their classes (shared)").tag(UUID?.none)
+                        Text(isChinese ? "所有项目（共用）" : "All their classes (shared)").tag(UUID?.none)
                         ForEach(groupPrograms) { program in
                             Text(program.resolvedDisplayName(in: dataManager.programs)).tag(Optional(program.id))
                         }
@@ -250,7 +269,7 @@ struct AddEditContractSheet: View {
             } footer: {
                 Text(groupHasBalance
                      ? (isChinese
-                        ? "每次出席或无故缺席扣 1 课时；请假和未记录不扣。"
+                        ? "每次到场或无故缺席扣 1 课时；请假和未记录不扣。"
                         : "Each class attended, or missed without notice, deducts one session. Excused and unmarked deduct nothing.")
                      : (isChinese
                         ? "无预付课时：只记录出勤。"
@@ -399,7 +418,7 @@ struct AddEditContractSheet: View {
                 Text(isChinese ? "已消课时" : "Sessions deducted")
             } footer: {
                 Text(isChinese
-                     ? "如误扣课时，可在此退回。退回不会更改该节课的出席记录。"
+                     ? "如误扣课时，可在此退回。退回不会更改该节课的出勤记录。"
                      : "Return a session charged by mistake. Refunding does not change the session's attendance record.")
             }
         }
@@ -421,7 +440,7 @@ struct AddEditContractSheet: View {
                 Button {
                     exportStatement(existing)
                 } label: {
-                    Label(isChinese ? "出席与账户结算单" : "Attendance & Account Statement",
+                    Label(isChinese ? "出勤与账户结算单" : "Attendance & Account Statement",
                           systemImage: "doc.text")
                 }
                 Button {

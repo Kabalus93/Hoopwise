@@ -60,7 +60,7 @@ struct FlightySessionRootView: View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         let parts: [(Int, String, Int)] = [
             (1, isChinese ? "日历" : "Calendar", todaySessionsCount),
-            (0, isChinese ? "训练计划" : "Programs", dataManager.programs.filter { $0.status != .archived }.count)
+            (0, isChinese ? "项目" : "Programs", dataManager.programs.filter { $0.status != .archived }.count)
         ]
         return HStack(spacing: 16) {
             Text(isChinese ? "课程" : "Sessions")
@@ -98,7 +98,7 @@ struct FlightySessionRootView: View {
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "plus")
-                    Text(selectedSegment == 0 ? (isChinese ? "新建计划" : "New Program") : (isChinese ? "新建课程" : "New Session"))
+                    Text(selectedSegment == 0 ? (isChinese ? "新建项目" : "New Program") : (isChinese ? "新建课程" : "New Session"))
                 }
                 .font(.system(size: 13, weight: .medium))
                 .padding(.horizontal, 12)
@@ -132,7 +132,7 @@ struct FlightySessionRootView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "folder.fill")
                             .font(.system(size: 16))
-                        Text(isChinese ? "训练计划" : "Programs")
+                        Text(isChinese ? "项目" : "Programs")
                             .font(.system(size: 15, weight: .regular))
                         
                         // Count badge - pure glass
@@ -216,7 +216,7 @@ struct FlightySessionRootView: View {
                                 Circle()
                                     .fill(AppTheme.accentColor)
                             )
-                            .accessibilityLabel(isChinese ? "新建计划" : "New Program")
+                            .accessibilityLabel(isChinese ? "新建项目" : "New Program")
                     }
                     .buttonStyle(.plain)
                     .sensoryFeedback(.selection, trigger: showingAddProgram)
@@ -349,7 +349,7 @@ struct FlightyProgramsListView: View {
                 Section {
                     NavigationLink(destination: PrivateClientsListView()) {
                         Label {
-                            Text("Private clients · \(privateClientsCount)")
+                            Text(isChinese ? "私教学员 · \(privateClientsCount)" : "Private clients · \(privateClientsCount)")
                                 .foregroundStyle(.primary)
                         } icon: {
                             Image(systemName: "person.crop.circle.badge.checkmark")
@@ -376,7 +376,7 @@ struct FlightyProgramsListView: View {
                             .foregroundStyle(.primary)
                         Text("·")
                             .foregroundStyle(.tertiary)
-                        Text("^[\(dayGroup.programs.count) program](inflect: true)")
+                        (isChinese ? Text("\(dayGroup.programs.count) 个项目") : Text("^[\(dayGroup.programs.count) program](inflect: true)"))
                             .textCase(nil)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -390,7 +390,7 @@ struct FlightyProgramsListView: View {
                         showingArchivedPrograms = true
                     } label: {
                         Label {
-                            Text("Archived · \(archivedProgramsCount)")
+                            Text(isChinese ? "已归档 · \(archivedProgramsCount)" : "Archived · \(archivedProgramsCount)")
                                 .foregroundStyle(.primary)
                         } icon: {
                             Image(systemName: "archivebox.fill")
@@ -403,7 +403,7 @@ struct FlightyProgramsListView: View {
         .listStyle(.insetGrouped)
         .filmRoomList()
         .scrollContentBackground(.hidden)
-        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: isChinese ? "搜索训练班" : "Search programs")
+        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: isChinese ? "搜索项目" : "Search programs")
     }
 
     // MARK: - Day Section Header (unused; kept for compat)
@@ -416,7 +416,7 @@ struct FlightyProgramsListView: View {
             Text("·")
                 .foregroundStyle(.tertiary)
 
-            Text(isChinese ? "训练班" : "Programs")
+            Text(isChinese ? "项目" : "Programs")
                 .font(.caption)
                 .foregroundStyle(.tertiary)
 
@@ -502,7 +502,7 @@ struct FlightyProgramsListView: View {
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(Color.accentColor.opacity(0.12), in: .capsule)
-            .accessibilityLabel("Also on \(label)")
+            .accessibilityLabel(isChinese ? "另外周\(label)也上课" : "Also on \(label)")
     }
 
     private func shortWeekday(_ day: Weekday) -> String {
@@ -529,10 +529,10 @@ struct FlightyProgramsListView: View {
         if calendar.isDateInTomorrow(date) { return isChinese ? "明天" : "Tomorrow" }
 
         let days = calendar.dateComponents([.day], from: Date(), to: date).day ?? 0
-        if days < 7 { return "\(days)d" }
-        if days < 30 { return "\(days / 7)w" }
-        if days < 365 { return "\(days / 30)mo" }
-        return "\(days / 365)y"
+        if days < 7 { return isChinese ? "\(days) 天后" : "\(days)d" }
+        if days < 30 { return isChinese ? "\(days / 7) 周后" : "\(days / 7)w" }
+        if days < 365 { return isChinese ? "\(days / 30) 个月后" : "\(days / 30)mo" }
+        return isChinese ? "\(days / 365) 年后" : "\(days / 365)y"
     }
     
     // MARK: - All Archived State
@@ -548,11 +548,11 @@ struct FlightyProgramsListView: View {
             }
             
             VStack(spacing: 6) {
-                Text("All Programs Archived")
+                Text(isChinese ? "所有项目都已归档" : "All Programs Archived")
                     .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(.primary)
                 
-                Text("You have \(archivedProgramsCount) archived program\(archivedProgramsCount == 1 ? "" : "s")")
+                Text(isChinese ? "你有 \(archivedProgramsCount) 个已归档的项目" : "You have \(archivedProgramsCount) archived program\(archivedProgramsCount == 1 ? "" : "s")")
                     .font(.system(size: 14))
                     .foregroundStyle(.tertiary)
             }
@@ -561,7 +561,7 @@ struct FlightyProgramsListView: View {
                 HStack(spacing: 6) {
                     Image(systemName: "archivebox")
                         .font(.system(size: 12, weight: .semibold))
-                    Text("View Archived")
+                    Text(isChinese ? "查看已归档" : "View Archived")
                         .font(.system(size: 13, weight: .semibold))
                 }
                 .foregroundColor(.white)
@@ -617,11 +617,11 @@ struct FlightyProgramsListView: View {
             }
             
             VStack(spacing: 6) {
-                Text("No Programs Yet")
+                Text(isChinese ? "还没有项目" : "No Programs Yet")
                     .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(.primary)
                 
-                Text("Tap + in the header to create one")
+                Text(isChinese ? "点顶部的 + 新建一个" : "Tap + in the header to create one")
                     .font(.system(size: 14))
                     .foregroundStyle(.tertiary)
             }
@@ -1901,7 +1901,7 @@ struct FlightySessionsCalendarView: View {
                     }
                     Spacer()
                     if !sessionsForSelectedDate.isEmpty {
-                        Text("^[\(sessionsForSelectedDate.count) session](inflect: true)")
+                        (isChinese ? Text("\(sessionsForSelectedDate.count) 节课") : Text("^[\(sessionsForSelectedDate.count) session](inflect: true)"))
                             .textCase(nil)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -2214,7 +2214,7 @@ struct FlightySessionsCalendarView: View {
     private var sessionsCompactListView: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("SESSIONS")
+                Text(LocalizationManager.shared.currentLanguage == .chinese ? "课程" : "SESSIONS")
                     .font(.caption2.weight(.bold))
                     .monospaced()
                     .foregroundStyle(.tertiary)
@@ -2506,7 +2506,7 @@ struct CompactSessionRow: View {
                         .strikethrough(isCancelled)
                         .lineLimit(1)
                     if isNow {
-                        Text("NOW")
+                        Text(LocalizationManager.shared.currentLanguage == .chinese ? "进行中" : "NOW")
                             .font(.system(size: 9, weight: .bold))
                             .monospaced()
                             .foregroundStyle(.white)
@@ -2528,7 +2528,7 @@ struct CompactSessionRow: View {
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(.green)
                     } else if isSkipped {
-                        Text("SKIPPED")
+                        Text(LocalizationManager.shared.currentLanguage == .chinese ? "已跳过" : "SKIPPED")
                             .font(.system(size: 9, weight: .bold))
                             .monospaced()
                             .foregroundStyle(.white)
@@ -2536,7 +2536,7 @@ struct CompactSessionRow: View {
                             .padding(.vertical, 2)
                             .background(Color.gray, in: .rect(cornerRadius: 4))
                     } else if isCancelled {
-                        Text("CANCELLED")
+                        Text(LocalizationManager.shared.currentLanguage == .chinese ? "已取消" : "CANCELLED")
                             .font(.system(size: 9, weight: .bold))
                             .monospaced()
                             .foregroundStyle(.white)
@@ -2835,6 +2835,7 @@ struct SwipeableProgramRow: View {
 struct ArchivedProgramsView: View {
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) var dismiss
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     
     private var archivedPrograms: [Program] {
         dataManager.programs.filter { $0.status == .archived }
@@ -2862,11 +2863,11 @@ struct ArchivedProgramsView: View {
             }
             .background(AppTheme.background.ignoresSafeArea())
         .modifier(FilmRoomDestination())
-            .navigationTitle("Archived Programs")
+            .navigationTitle(isChinese ? "已归档的项目" : "Archived Programs")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { dismiss() }
+                    Button(isChinese ? "完成" : "Done") { dismiss() }
                 }
             }
         }
@@ -2884,11 +2885,11 @@ struct ArchivedProgramsView: View {
             }
             
             VStack(spacing: 6) {
-                Text("No Archived Programs")
+                Text(isChinese ? "没有已归档的项目" : "No Archived Programs")
                     .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(.primary)
                 
-                Text("Programs you archive will appear here")
+                Text(isChinese ? "归档的项目会显示在这里" : "Programs you archive will appear here")
                     .font(.system(size: 14))
                     .foregroundStyle(.tertiary)
             }
@@ -2918,6 +2919,7 @@ struct ArchivedProgramRow: View {
     @State private var showingDeleteConfirmation = false
     
     private var programColor: Color { Color(hex: program.colorHex) }
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     
     var body: some View {
         HStack(spacing: 12) {
@@ -2939,14 +2941,14 @@ struct ArchivedProgramRow: View {
                     .lineLimit(1)
                 
                 HStack(spacing: 6) {
-                    Text(program.ageGroup.displayName)
+                    Text(isChinese ? program.ageGroup.rawValue : program.ageGroup.displayName)
                         .font(.system(size: 11, weight: .medium))
                         .foregroundColor(programColor.opacity(0.8))
                     
                     Text("•")
                         .foregroundStyle(.tertiary)
                     
-                    Text("\(program.enrolledStudentIds.count) athletes")
+                    Text(isChinese ? "\(program.enrolledStudentIds.count) 名学员" : "\(program.enrolledStudentIds.count) athletes")
                         .font(.system(size: 11))
                         .foregroundStyle(.tertiary)
                 }
@@ -2982,15 +2984,15 @@ struct ArchivedProgramRow: View {
             RoundedRectangle(cornerRadius: 12)
                 .stroke(Color.orange.opacity(0.3), lineWidth: 1)
         )
-        .alert("Permanently Delete?", isPresented: $showingDeleteConfirmation) {
-            Button("Cancel", role: .cancel) { }
-            Button("Delete Forever", role: .destructive) {
+        .alert(isChinese ? "永久删除？" : "Permanently Delete?", isPresented: $showingDeleteConfirmation) {
+            Button(isChinese ? "取消" : "Cancel", role: .cancel) { }
+            Button(isChinese ? "永久删除" : "Delete Forever", role: .destructive) {
                 withAnimation {
                     onDelete()
                 }
             }
         } message: {
-            Text("This will permanently delete \"\(program.name)\" and all its phases and sessions. This cannot be undone.")
+            Text(isChinese ? "将永久删除“\(program.name)”及其所有阶段和课程，无法撤销。" : "This will permanently delete \"\(program.name)\" and all its phases and sessions. This cannot be undone.")
         }
     }
 }
@@ -3010,9 +3012,21 @@ nonisolated enum ProgramListGroup: Hashable {
 
     func title(chinese: Bool) -> String {
         switch self {
-        case .day(let d): d.displayName
+        case .day(let d): chinese ? Self.chineseDay(d) : d.displayName
         case .privateLessons: chinese ? "私教课" : "Private lessons"
         case .noFixedDay: chinese ? "没有固定上课日" : "No fixed day"
+        }
+    }
+
+    static func chineseDay(_ day: Weekday) -> String {
+        switch day {
+        case .sunday:    return "周日"
+        case .monday:    return "周一"
+        case .tuesday:   return "周二"
+        case .wednesday: return "周三"
+        case .thursday:  return "周四"
+        case .friday:    return "周五"
+        case .saturday:  return "周六"
         }
     }
 

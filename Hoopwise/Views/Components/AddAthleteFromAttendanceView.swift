@@ -97,7 +97,7 @@ struct AddAthleteFromAttendanceView: View {
                 Text(isChinese ? "从此课程开始计费" : "Sessions Count From Here")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundColor(AppTheme.textPrimary)
-                Text(isChinese ? "学员的合约课时将从本节课开始计算" : "The student's contract sessions will count starting from this session")
+                Text(isChinese ? "学员的合同课时将从本节课开始计算" : "The student's contract sessions will count starting from this session")
                     .font(.system(size: 11))
                     .foregroundColor(AppTheme.textSecondary)
             }

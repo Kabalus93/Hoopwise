@@ -39,7 +39,7 @@ enum WelcomeTourStep: Int, CaseIterable, Identifiable {
     func place(chinese: Bool) -> String {
         switch self {
         case .programs: chinese ? "课程 · 项目" : "SESSIONS · PROGRAMS"
-        case .rollCall: chinese ? "课程 · 考勤" : "SESSION · ATTEND"
+        case .rollCall: chinese ? "课程 · 出勤" : "SESSION · ATTEND"
         case .plan: chinese ? "课程 · 计划" : "SESSION · PLAN"
         case .games: chinese ? "课程 · 比赛" : "SESSION · GAMES"
         case .athletes: chinese ? "学员" : "ATHLETES"
@@ -62,15 +62,15 @@ enum WelcomeTourStep: Int, CaseIterable, Identifiable {
         switch self {
         case .programs:
             chinese
-            ? "一个项目就是一个班：学员、每周上课时间和训练阶段。在项目里排好课程后，每节课到点自动开始，不用手动点“开始”。"
+            ? "一个项目就是一组学员：名单、每周上课时间和训练阶段。在项目里排好课后，每节课到点自动开始，不用手动点“开始”。"
             : "A program is one group: its athletes, its weekly schedule and its phases. Once its sessions are on the calendar, each class starts on its own at class time. There is no Start button to remember."
         case .rollCall:
             chinese
-            ? "右边是出席，左边是请假，中间是未记录。开始点名后，仍留在中间的学员按缺席计算。出席和缺席各扣 1 课时，请假不扣。"
+            ? "右边是到场，左边是请假，中间是未记录。开始点名后，仍留在中间的学员按缺席计算。到场和缺席各扣 1 课时，请假不扣。"
             : "Right is present, left is excused, the middle is not marked. Once roll call has started, anyone left in the middle counts as absent. Present and absent each use one prepaid session; excused uses none."
         case .plan:
             chinese
-            ? "“自动生成计划”会按年龄和水平，从训练库里选出热身和技术练习，并避开上一节课练过的内容。八边形图显示这节课练到了哪些技能。"
+            ? "“生成计划”会按年龄和水平，从训练库里选出热身和技术训练，并避开上一节课练过的内容。八边形图显示这节课练到了哪些技能。"
             : "Generate Plan picks a warm-up and skills from the drill library for the group's age and level, and avoids repeating the last class. The octagon shows which of the eight skills the class trains."
         case .games:
             chinese
@@ -78,7 +78,7 @@ enum WelcomeTourStep: Int, CaseIterable, Identifiable {
             : "Tap a player for a basket. Press and drag onto a teammate to add the assist. Rebounds, steals and blocks are one tap each; hold to take one back."
         case .athletes:
             chinese
-            ? "在学员档案里为八项技能打分。头像背后的颜色表示该学员在班里的水平；预付课时会随考勤自动扣减。"
+            ? "在学员档案里为八项技能评分。头像背后的颜色表示该学员在组内的水平；预付课时会随点名自动扣减。"
             : "Rate eight skills on an athlete's profile. The colour behind a photo shows their level in the group, and prepaid sessions count down as you take attendance."
         case .library:
             chinese

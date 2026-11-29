@@ -56,14 +56,14 @@ struct VaultVideoView: View {
             ToolbarItem(placement: .topBarLeading) {
                 Menu {
                     Button(role: .destructive) { confirmingRemove = true } label: {
-                        Label(isChinese ? "从照片库中移出（视频保留）" : "Remove from vault (stays in Photos)", systemImage: "minus.circle")
+                        Label(isChinese ? "从照片库中移除（视频保留）" : "Remove from vault (stays in Photos)", systemImage: "minus.circle")
                     }
                 } label: { Image(systemName: "ellipsis.circle") }
             }
         }
-        .confirmationDialog(isChinese ? "从这位学员的照片中移出？" : "Remove from this athlete's media?",
+        .confirmationDialog(isChinese ? "从这位学员的照片中移除？" : "Remove from this athlete's media?",
                             isPresented: $confirmingRemove, titleVisibility: .visible) {
-            Button(isChinese ? "移出" : "Remove", role: .destructive) {
+            Button(isChinese ? "移除" : "Remove", role: .destructive) {
                 dataManager.setVault(studentId: studentId) { $0.removeAll { $0.id == entry.id } }
                 dismiss()
             }

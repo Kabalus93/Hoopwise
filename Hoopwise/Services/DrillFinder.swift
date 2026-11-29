@@ -47,10 +47,12 @@ nonisolated enum DrillFinderError: LocalizedError {
     case http(Int, String)
     case unreadable
     var errorDescription: String? {
+        // The app language, read off the main actor as AreaLanguage does.
+        let zh = UserDefaults.standard.string(forKey: "app_language") == AppLanguage.chinese.rawValue
         switch self {
-        case .noKey: return "No Anthropic API key is set."
-        case .http(let code, let message): return "Claude answered \(code): \(message)"
-        case .unreadable: return "Claude's answer could not be read."
+        case .noKey: return zh ? "还没有设置 Anthropic API 密钥。" : "No Anthropic API key is set."
+        case .http(let code, let message): return zh ? "Claude 返回了 \(code)：\(message)" : "Claude answered \(code): \(message)"
+        case .unreadable: return zh ? "无法读取 Claude 的回答。" : "Claude's answer could not be read."
         }
     }
 }

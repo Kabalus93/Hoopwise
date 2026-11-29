@@ -37,6 +37,18 @@ private struct OrgInactiveTag: View {
     }
 }
 
+extension CourtType {
+    /// "Indoor" / 室内 — the raw value is what is stored and stays English.
+    var localizedName: String {
+        guard LocalizationManager.shared.currentLanguage == .chinese else { return rawValue }
+        switch self {
+        case .indoor: return "室内"
+        case .outdoor: return "室外"
+        case .mixed: return "室内外"
+        }
+    }
+}
+
 extension CoachRole {
     var localizedName: String {
         guard LocalizationManager.shared.currentLanguage == .chinese else { return rawValue }

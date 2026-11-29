@@ -138,14 +138,14 @@ struct TeamPhotoView: View {
                 Menu {
                     if let image { ShareLink(item: Image(uiImage: image), preview: SharePreview("Photo", image: Image(uiImage: image))) }
                     Button(role: .destructive) { confirmingRemove = true } label: {
-                        Label(isChinese ? "从球队照片中移出（照片保留）" : "Remove from the team (stays in Photos)", systemImage: "minus.circle")
+                        Label(isChinese ? "从球队照片中移除（照片保留）" : "Remove from the team (stays in Photos)", systemImage: "minus.circle")
                     }
                 } label: { Image(systemName: "ellipsis.circle") }
             }
         }
-        .confirmationDialog(isChinese ? "从球队照片中移出？" : "Remove from the team's media?",
+        .confirmationDialog(isChinese ? "从球队照片中移除？" : "Remove from the team's media?",
                             isPresented: $confirmingRemove, titleVisibility: .visible) {
-            Button(isChinese ? "移出" : "Remove", role: .destructive) {
+            Button(isChinese ? "移除" : "Remove", role: .destructive) {
                 dataManager.setTeamVault(teamId: team.id) { $0.removeAll { $0.id == entry.id } }
                 dismiss()
             }

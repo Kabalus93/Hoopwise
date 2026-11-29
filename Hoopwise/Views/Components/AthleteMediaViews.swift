@@ -272,17 +272,17 @@ struct VaultPhotoView: View {
             }
             ToolbarItem(placement: .topBarLeading) {
                 Menu {
-                    if let image { ShareLink(item: Image(uiImage: image), preview: SharePreview("Photo", image: Image(uiImage: image))) }
+                    if let image { ShareLink(item: Image(uiImage: image), preview: SharePreview(isChinese ? "照片" : "Photo", image: Image(uiImage: image))) }
                     Button(role: .destructive) { confirmingRemove = true } label: {
-                        Label(isChinese ? "从照片库中移出（照片保留）" : "Remove from vault (stays in Photos)", systemImage: "minus.circle")
+                        Label(isChinese ? "从照片库中移除（照片保留）" : "Remove from vault (stays in Photos)", systemImage: "minus.circle")
                     }
                 } label: { Image(systemName: "ellipsis.circle") }
                 .accessibilityIdentifier("media.photo.more")
             }
         }
-        .confirmationDialog(isChinese ? "从这位学员的照片中移出？" : "Remove from this athlete's media?",
+        .confirmationDialog(isChinese ? "从这位学员的照片中移除？" : "Remove from this athlete's media?",
                             isPresented: $confirmingRemove, titleVisibility: .visible) {
-            Button(isChinese ? "移出" : "Remove", role: .destructive) {
+            Button(isChinese ? "移除" : "Remove", role: .destructive) {
                 dataManager.setVault(studentId: studentId) { $0.removeAll { $0.id == entry.id } }
                 dismiss()
             }
@@ -570,7 +570,7 @@ struct SessionPhotosSheet: View {
                     ContentUnavailableView {
                         Label(isChinese ? "这节课期间没有照片" : "No photos from this class", systemImage: "photo")
                     } description: {
-                        Text(isChinese ? "开始前 30 分钟到结束后 1 小时内用这台设备拍的照片和视频会自动出现在这里。也可以从照片图库里选。"
+                        Text(isChinese ? "开始前 30 分钟到结束后 1 小时内用这台设备拍的照片和视频会自动出现在这里。也可以从相册里选。"
                                        : "Photos and videos shot on this device from 30 minutes before to an hour after the class appear here by themselves. You can also choose any from your library.")
                     } actions: {
                         libraryButton.buttonStyle(.borderedProminent)
@@ -604,7 +604,7 @@ struct SessionPhotosSheet: View {
 
     private var libraryButton: some View {
         PhotosPicker(selection: $libraryPick, matching: .any(of: [.images, .videos]), photoLibrary: .shared()) {
-            Label(isChinese ? "从图库选择" : "Choose from Library", systemImage: "photo.badge.plus")
+            Label(isChinese ? "从相册选择" : "Choose from Library", systemImage: "photo.badge.plus")
         }
         .accessibilityIdentifier("classPhotos.library")
     }

@@ -218,7 +218,8 @@ enum WidgetSnapshotWriter {
             weekMap: weekMap,
             weeklyAttendancePercent: weeklyAttendance(dataManager: dataManager,
                                                       calendar: calendar),
-            windows: windows)
+            windows: windows,
+            language: LocalizationManager.shared.currentLanguage.rawValue)
         WidgetShared.saveSnapshot(snapshot)
         let boundsLine = sortedBounds
             .map { $0.formatted(date: .numeric, time: .standard) }

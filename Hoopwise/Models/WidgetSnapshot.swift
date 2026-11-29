@@ -121,8 +121,16 @@ struct NextUpSnapshot: Codable, Equatable {
     /// highlight, and roster cluster, so rollover changes BOTH the session
     /// and the student at the boundary without the app waking.
     var windows: [NextUpWindow]?
+    /// v2.2 (November 2026): the app's own language ("en", "zh"…). The widget
+    /// process cannot read the app's setting (standard UserDefaults, not the
+    /// App Group), so the snapshot carries it. Optional: a snapshot written
+    /// before this reads as English, which is what the widgets always showed.
+    var language: String?
 
     var schemaVersion: Int { version ?? 1 }
+
+    /// The widgets' words follow this, not the phone's language.
+    var isChinese: Bool { language == "zh" }
 
     var isStale: Bool {
         Date().timeIntervalSince(generatedAt) > WidgetShared.stalenessInterval
@@ -239,12 +247,14 @@ struct NextUpStudent: Codable, Equatable, Identifiable {
         case noted, attention, streak
         case bundle     // v2: bundle-low gets its own chip
 
-        var chipLabel: String {
+        var chipLabel: String { chipLabel(chinese: false) }
+
+        func chipLabel(chinese: Bool) -> String {
             switch self {
-            case .noted: return "Noted"
-            case .attention: return "Attendance"
-            case .streak: return "Streak"
-            case .bundle: return "Bundle"
+            case .noted: return chinese ? "有笔记" : "Noted"
+            case .attention: return chinese ? "出勤" : "Attendance"
+            case .streak: return chinese ? "连续到场" : "Streak"
+            case .bundle: return chinese ? "课时包" : "Bundle"
             }
         }
     }
@@ -259,6 +269,14 @@ struct NextUpStudent: Codable, Equatable, Identifiable {
     /// v2: file in AppGroup/WidgetPhotos — the only photo path the widget
     /// process reads.
     var photoFilename: String?
+
+    /// The big and the small name line for a language, as in the app: in
+    /// Chinese the Chinese name leads and the pinyin follows; an empty or
+    /// identical Chinese name adds nothing.
+    func nameLines(chinese: Bool) -> (primary: String, secondary: String?) {
+        guard let hanzi = chineseName, !hanzi.isEmpty, hanzi != name else { return (name, nil) }
+        return chinese ? (hanzi, name) : (name, hanzi)
+    }
 
     // Tolerate unknown future reason strings instead of failing the decode.
     init(id: UUID, name: String, chineseName: String?, initials: String,

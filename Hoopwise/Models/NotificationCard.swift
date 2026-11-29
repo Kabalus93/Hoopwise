@@ -35,6 +35,10 @@ enum NotificationCard {
     static let kindKey = "hw.kind"
     static let headlineKey = "hw.headline"
     static let detailKey = "hw.detail"
+    /// The app's language when the notification was written ("en", "zh"…):
+    /// the card's own word ("now") follows the headline's language, not the
+    /// phone's — the extension cannot read the app's setting.
+    static let languageKey = "hw.lang"
 
     /// Stamps the content: title/body for the banner, kind + lines for the card.
     /// Existing userInfo (session ids, epochs) is kept.
@@ -48,6 +52,7 @@ enum NotificationCard {
         info[kindKey] = kind.rawValue
         info[headlineKey] = headline
         info[detailKey] = detail
+        info[languageKey] = UserDefaults.standard.string(forKey: "app_language") ?? "en"
         content.userInfo = info
     }
 
@@ -61,6 +66,13 @@ enum NotificationCard {
         let headline = info[headlineKey] as? String ?? content.title
         let detail = info[detailKey] as? String ?? content.body
         return (kind, headline, detail)
+    }
+
+    /// Whether the card's own words are Chinese: the language stamped on the
+    /// notification, else (one scheduled by an older build) the phone's.
+    static func isChinese(_ content: UNNotificationContent) -> Bool {
+        if let stamped = content.userInfo[languageKey] as? String { return stamped == "zh" }
+        return Locale.preferredLanguages.first?.hasPrefix("zh") == true
     }
 
     /// "18:30" in the device's 24-hour style the coach reads everywhere else.

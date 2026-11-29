@@ -92,6 +92,7 @@ enum ClassList {
     }
 
     static func parse(rows: [[XLSXCell]]) -> Sheet? {
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
         func text(_ row: [XLSXCell], _ col: Int?) -> String {
             guard let col, col < row.count else { return "" }
             return row[col].stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -144,10 +145,14 @@ enum ClassList {
                     block.declaredCount = number(row, sessionsCol).map { Int($0) }
                 }
                 if !block.isUnscheduled, block.ageGroup == nil {
-                    issues.append(Issue(row: line, message: "\(classText): no age group (U6, U8 …) — choose one before importing"))
+                    issues.append(Issue(row: line, message: zh
+                        ? "\(classText)：没有年龄组（U6、U8 …），导入前请先选好"
+                        : "\(classText): no age group (U6, U8 …) — choose one before importing"))
                 }
                 if block.isUnscheduled, !classText.contains("不来") {
-                    issues.append(Issue(row: line, message: "\(classText): no weekday and time — its students are imported without a class"))
+                    issues.append(Issue(row: line, message: zh
+                        ? "\(classText)：没有星期和时间，这里的学员导入后不属于任何项目"
+                        : "\(classText): no weekday and time — its students are imported without a class"))
                 }
                 blocks.append(block)
                 continue
@@ -155,7 +160,7 @@ enum ClassList {
 
             guard !student.isEmpty, !student.hasPrefix("人数") else { continue }
             guard !blocks.isEmpty else {
-                issues.append(Issue(row: line, message: "\(student) is not under any class"))
+                issues.append(Issue(row: line, message: zh ? "\(student) 不在任何项目下面" : "\(student) is not under any class"))
                 continue
             }
             let sessions = number(row, sessionsCol)
@@ -166,10 +171,14 @@ enum ClassList {
                               note: nilIfEmpty(text(row, noteCol)),
                               row: line)
             if sessions != nil && months != nil {
-                issues.append(Issue(row: line, message: "\(student): both sessions and months are filled — using sessions"))
+                issues.append(Issue(row: line, message: zh
+                    ? "\(student)：课时和月数都填了，按课时算"
+                    : "\(student): both sessions and months are filled — using sessions"))
                 entry.monthsLeft = nil
             } else if sessions == nil && months == nil {
-                issues.append(Issue(row: line, message: "\(student): no balance — imported with none"))
+                issues.append(Issue(row: line, message: zh
+                    ? "\(student)：没有填余额，导入后没有课时余额"
+                    : "\(student): no balance — imported with none"))
             }
             blocks[blocks.count - 1].entries.append(entry)
         }
@@ -178,7 +187,9 @@ enum ClassList {
         for block in blocks {
             if let declared = block.declaredCount, declared != block.entries.count {
                 issues.append(Issue(row: block.row,
-                                    message: "\(block.title): 人数 says \(declared), \(block.entries.count) students are listed"))
+                                    message: zh
+                                        ? "\(block.title)：人数写的是 \(declared)，实际列了 \(block.entries.count) 名学员"
+                                        : "\(block.title): 人数 says \(declared), \(block.entries.count) students are listed"))
             }
         }
         if let declaredTotal {
@@ -187,8 +198,11 @@ enum ClassList {
                 .filter { totalCoach == nil || $0.coach == nil || $0.coach == totalCoach }
                 .reduce(0) { $0 + $1.entries.count }
             if counted != declaredTotal {
+                let coachZh = totalCoach.map { "\($0) 的" } ?? ""
                 issues.append(Issue(row: nil,
-                                    message: "总人次 says \(declaredTotal), the classes\(totalCoach.map { " of \($0)" } ?? "") list \(counted)"))
+                                    message: zh
+                                        ? "总人次写的是 \(declaredTotal)，\(coachZh)各项目共列了 \(counted)"
+                                        : "总人次 says \(declaredTotal), the classes\(totalCoach.map { " of \($0)" } ?? "") list \(counted)"))
             }
         }
         // One name, two different balances: the sheet treats a repeated name
@@ -197,8 +211,12 @@ enum ClassList {
         for entry in blocks.flatMap(\.entries) {
             if let first = seen[entry.name] {
                 if first.sessions != entry.sessions {
+                    let firstZh = first.sessions.map(String.init) ?? "无"
+                    let secondZh = entry.sessions.map(String.init) ?? "无"
                     issues.append(Issue(row: entry.row,
-                                        message: "\(entry.name) appears with \(first.sessions.map(String.init) ?? "no") and \(entry.sessions.map(String.init) ?? "no") sessions — the first (row \(first.row)) is used"))
+                                        message: zh
+                                            ? "\(entry.name) 出现了两次，课时分别是 \(firstZh) 和 \(secondZh)，以第一次（第 \(first.row) 行）为准"
+                                            : "\(entry.name) appears with \(first.sessions.map(String.init) ?? "no") and \(entry.sessions.map(String.init) ?? "no") sessions — the first (row \(first.row)) is used"))
                 }
             } else {
                 seen[entry.name] = entry
@@ -331,6 +349,7 @@ enum ClassList {
                      coaches: [StaffCoach],
                      accountCoach: (id: UUID, name: String)?,
                      options: Options) -> Plan {
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
         var issues = sheet.issues
         let calendar = options.calendar
 
@@ -355,8 +374,11 @@ enum ClassList {
             if let held {
                 student.keptExistingBalance = held.bundleRedemptionsRemaining
                 student.balanceSessions = nil
+                let sheetZh = entry.sessions.map(String.init) ?? "—"
                 issues.append(Issue(row: entry.row,
-                                    message: "\(entry.name) already has a balance (\(held.bundleRedemptionsRemaining ?? 0) left) — kept; the sheet's \(entry.sessions.map(String.init) ?? "—") is not added"))
+                                    message: zh
+                                        ? "\(entry.name) 已有课时余额（剩 \(held.bundleRedemptionsRemaining ?? 0) 课时），保留不变；表里的 \(sheetZh) 不会再加上"
+                                        : "\(entry.name) already has a balance (\(held.bundleRedemptionsRemaining ?? 0) left) — kept; the sheet's \(entry.sessions.map(String.init) ?? "—") is not added"))
             }
             planned[entry.name] = student
             order.append(entry.name)
@@ -401,8 +423,11 @@ enum ClassList {
         // One line per missing coach, not one per class.
         for name in missingCoaches.keys.sorted() {
             let titles = missingCoaches[name] ?? []
+            let whatZh = titles.count == 1 ? titles[0] : "\(titles.count) 个项目"
             issues.append(Issue(row: nil,
-                                message: "Coach \(name) is not in the app — \(titles.count == 1 ? titles[0] : "\(titles.count) classes") imported without a coach. Add \(name) as a coach (or their Chinese name) first to link them."))
+                                message: zh
+                                    ? "应用里没有教练 \(name)，\(whatZh)导入后没有教练。要关联的话，先把 \(name)（或其中文名）添加为教练。"
+                                    : "Coach \(name) is not in the app — \(titles.count == 1 ? titles[0] : "\(titles.count) classes") imported without a coach. Add \(name) as a coach (or their Chinese name) first to link them."))
         }
 
         // A student with a class is not "without class" because another block

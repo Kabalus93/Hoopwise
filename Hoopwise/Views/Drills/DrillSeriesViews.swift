@@ -136,7 +136,7 @@ struct DrillSeriesView: View {
                     } header: {
                         Text(isChinese ? "从易到难" : "Easiest first")
                     } footer: {
-                        Text(isChinese ? "点“编辑”可拖动排序；左滑移出系列（训练本身保留）。"
+                        Text(isChinese ? "点“编辑”可拖动排序；左滑从系列中移除（训练本身保留）。"
                                        : "Edit to drag levels into order; swipe to take one out (the drill itself stays).")
                     }
 

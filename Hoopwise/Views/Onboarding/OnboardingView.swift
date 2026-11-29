@@ -31,7 +31,7 @@ struct OnboardingView: View {
             VStack(spacing: 8) {
                 Text(isChinese ? "欢迎来到 Hoopwise" : "Welcome to Hoopwise")
                     .font(.system(size: 28, weight: .bold))
-                Text(isChinese ? "请输入您的姓名" : "Tell us your name to get started")
+                Text(isChinese ? "请输入你的姓名" : "Tell us your name to get started")
                     .font(.system(size: 15))
                     .foregroundStyle(.secondary)
             }
@@ -74,7 +74,7 @@ struct OnboardingView: View {
             }
 
             // Name field
-            TextField(isChinese ? "您的姓名" : "Your name", text: $name)
+            TextField(isChinese ? "你的姓名" : "Your name", text: $name)
                 .textContentType(.name)
                 .focused($nameFocused)
                 .padding(14)

@@ -18,6 +18,8 @@ private let agendaTimeFormatter: DateFormatter = {
 struct TodayWidgetView: View {
     @Environment(\.widgetFamily) private var envFamily
     var entry: NextUpEntry
+    /// The app's language, carried by the snapshot.
+    private var zh: Bool { entry.snapshot?.isChinese ?? false }
     var familyOverride: WidgetFamily?
 
     private var family: WidgetFamily { familyOverride ?? envFamily }
@@ -48,22 +50,22 @@ struct TodayWidgetView: View {
         let sessions = agenda
         VStack(alignment: .leading, spacing: roomy ? 10 : 6) {
             HStack {
-                Text("TODAY")
+                Text(zh ? "今天" : "TODAY")
                     .font(.system(size: 10, weight: .bold, design: .rounded))
                     .foregroundStyle(widgetAccent)
                     .kerning(0.8)
                 Spacer()
                 if entry.snapshot?.isStale ?? false {
-                    Text("Open app to refresh")
+                    Text(zh ? "打开 App 以更新" : "Open app to refresh")
                         .font(.caption2).foregroundStyle(.tertiary)
                 }
             }
             if sessions.isEmpty {
                 Spacer()
-                Text("Rest day")
+                Text(zh ? "今天休息" : "Rest day")
                     .font(.system(.title3, design: .rounded, weight: .medium))
                     .foregroundStyle(.secondary)
-                Text("No sessions scheduled")
+                Text(zh ? "没有排课" : "No sessions scheduled")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
                 Spacer()
@@ -75,7 +77,7 @@ struct TodayWidgetView: View {
                     .tint(.primary)
                 }
                 if sessions.count > maxRows {
-                    Text("+\(sessions.count - maxRows) later")
+                    Text(zh ? "之后还有 \(sessions.count - maxRows) 节" : "+\(sessions.count - maxRows) later")
                         .font(.caption2.weight(.medium))
                         .foregroundStyle(.tertiary)
                         .padding(.leading, 54)
@@ -144,7 +146,8 @@ struct TodayWidgetView: View {
         guard agenda.allSatisfy({ $0.end <= entry.date }),
               let first = entry.snapshot?.agendaTomorrow(at: entry.date).first
         else { return nil }
-        return "Tomorrow · \(agendaTimeFormatter.string(from: first.start)) \(first.title)"
+        return zh ? "明天 · \(agendaTimeFormatter.string(from: first.start)) \(first.title)"
+                  : "Tomorrow · \(agendaTimeFormatter.string(from: first.start)) \(first.title)"
     }
 
     // MARK: Circular — remaining count, a plain numeral.
@@ -155,7 +158,7 @@ struct TodayWidgetView: View {
             Text("\(remaining)")
                 .font(.system(size: 26, weight: .semibold, design: .rounded))
                 .monospacedDigit()
-            Text(remaining == 1 ? "session" : "sessions")
+            Text(zh ? "节课" : remaining == 1 ? "session" : "sessions")
                 .font(.system(size: 8, weight: .medium))
                 .foregroundStyle(.secondary)
         }
@@ -168,8 +171,8 @@ struct TodayWidget: Widget {
         StaticConfiguration(kind: WidgetShared.todayKind, provider: NextUpProvider()) { entry in
             TodayWidgetView(entry: entry)
         }
-        .configurationDisplayName("Today")
-        .description("The whole day's sessions at a glance.")
+        .configurationDisplayName(WidgetGalleryText.pick("Today", "今天"))
+        .description(WidgetGalleryText.pick("The whole day's sessions at a glance.", "今天的所有课程，一目了然。"))
         .supportedFamilies([.systemMedium, .systemLarge, .accessoryCircular])
     }
 }
@@ -179,6 +182,8 @@ struct TodayWidget: Widget {
 struct AttentionWidgetView: View {
     @Environment(\.widgetFamily) private var envFamily
     var entry: NextUpEntry
+    /// The app's language, carried by the snapshot.
+    private var zh: Bool { entry.snapshot?.isChinese ?? false }
     var familyOverride: WidgetFamily?
 
     private var family: WidgetFamily { familyOverride ?? envFamily }
@@ -195,7 +200,7 @@ struct AttentionWidgetView: View {
 
     private var smallBody: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("ATTENTION")
+            Text(zh ? "需要关注" : "ATTENTION")
                 .font(.system(size: 10, weight: .bold, design: .rounded))
                 .foregroundStyle(widgetAccent)
                 .kerning(0.8)
@@ -203,11 +208,11 @@ struct AttentionWidgetView: View {
                 Text("\(students.count)")
                     .font(.system(size: 32, weight: .medium, design: .rounded))
                     .monospacedDigit()
-                Text(students.count == 1 ? "needs you" : "need you")
+                Text(zh ? "位学员需要你" : students.count == 1 ? "needs you" : "need you")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 Spacer(minLength: 0)
-                Text(top.name)
+                Text(top.nameLines(chinese: zh).primary)
                     .font(.system(.footnote, weight: .semibold))
                     .lineLimit(1)
                     .privacySensitive()
@@ -226,7 +231,7 @@ struct AttentionWidgetView: View {
 
     private var mediumBody: some View {
         VStack(alignment: .leading, spacing: 7) {
-            Text("ATTENTION")
+            Text(zh ? "需要关注" : "ATTENTION")
                 .font(.system(size: 10, weight: .bold, design: .rounded))
                 .foregroundStyle(widgetAccent)
                 .kerning(0.8)
@@ -240,12 +245,13 @@ struct AttentionWidgetView: View {
                         HStack(spacing: 9) {
                             WidgetAvatar(student: student, size: 28)
                             VStack(alignment: .leading, spacing: 0) {
-                                Text(student.name)
+                                let names = student.nameLines(chinese: zh)
+                                Text(names.primary)
                                     .font(.system(.footnote, weight: .semibold))
                                     .lineLimit(1)
                                     .privacySensitive()
-                                if let chinese = student.chineseName, chinese != student.name {
-                                    Text(chinese)
+                                if let second = names.secondary {
+                                    Text(second)
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                         .lineLimit(1)
@@ -266,14 +272,14 @@ struct AttentionWidgetView: View {
 
     private var allSteady: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text("All steady")
+            Text(zh ? "一切正常" : "All steady")
                 .font(.system(.title3, design: .rounded, weight: .medium))
             if let percent = entry.snapshot?.weeklyAttendancePercent {
-                Text("\(percent)% attendance this week")
+                Text(zh ? "本周出勤率 \(percent)%" : "\(percent)% attendance this week")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else {
-                Text("Nothing needs you right now")
+                Text(zh ? "目前没有需要处理的事" : "Nothing needs you right now")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -281,7 +287,7 @@ struct AttentionWidgetView: View {
     }
 
     private func chip(_ reason: NextUpStudent.Reason) -> some View {
-        Text(reason.chipLabel)
+        Text(reason.chipLabel(chinese: zh))
             .font(.system(size: 9, weight: .semibold))
             .padding(.horizontal, 7).padding(.vertical, 2)
             .background(widgetAccent.opacity(0.16), in: Capsule())
@@ -294,8 +300,9 @@ struct AttentionWidget: Widget {
         StaticConfiguration(kind: WidgetShared.attentionKind, provider: NextUpProvider()) { entry in
             AttentionWidgetView(entry: entry)
         }
-        .configurationDisplayName("Attention")
-        .description("Athletes who need a look — notes, attendance, bundles.")
+        .configurationDisplayName(WidgetGalleryText.pick("Attention", "需要关注"))
+        .description(WidgetGalleryText.pick("Athletes who need a look — notes, attendance, bundles.",
+                                            "需要留意的学员：笔记、出勤、课时包。"))
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -304,13 +311,15 @@ struct AttentionWidget: Widget {
 
 struct CadenceWidgetView: View {
     var entry: NextUpEntry
+    /// The app's language, carried by the snapshot.
+    private var zh: Bool { entry.snapshot?.isChinese ?? false }
     var familyOverride: WidgetFamily?
 
     private var week: [WeekCell] { entry.snapshot?.week(at: entry.date) ?? [] }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("THIS WEEK")
+            Text(zh ? "本周" : "THIS WEEK")
                 .font(.system(size: 10, weight: .bold, design: .rounded))
                 .foregroundStyle(widgetAccent)
                 .kerning(0.8)
@@ -360,13 +369,15 @@ struct CadenceWidgetView: View {
         let today = entry.snapshot?.agendaToday(at: entry.date) ?? []
         let remaining = today.filter { $0.end > entry.date }.count
         if remaining > 0 {
+            if zh { return "今天还有 \(remaining) 节课" }
             return remaining == 1 ? "1 more today" : "\(remaining) more today"
         }
         if let next = entry.snapshot?.featuredSession(at: entry.date) {
             let day = next.start.formatted(.dateTime.weekday(.abbreviated))
-            return "Next · \(day) \(agendaTimeFormatter.string(from: next.start)) \(next.title)"
+            return zh ? "下节课 · \(day) \(agendaTimeFormatter.string(from: next.start)) \(next.title)"
+                      : "Next · \(day) \(agendaTimeFormatter.string(from: next.start)) \(next.title)"
         }
-        return "Nothing scheduled"
+        return zh ? "没有排课" : "Nothing scheduled"
     }
 }
 
@@ -375,8 +386,8 @@ struct CadenceWidget: Widget {
         StaticConfiguration(kind: WidgetShared.cadenceKind, provider: NextUpProvider()) { entry in
             CadenceWidgetView(entry: entry)
         }
-        .configurationDisplayName("Cadence")
-        .description("The shape of your training week.")
+        .configurationDisplayName(WidgetGalleryText.pick("Cadence", "训练节奏"))
+        .description(WidgetGalleryText.pick("The shape of your training week.", "这一周的训练安排。"))
         .supportedFamilies([.systemMedium])
     }
 }

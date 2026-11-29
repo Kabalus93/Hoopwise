@@ -5,13 +5,17 @@
 	<key>CFBundleDisplayName</key>
 	<string>Hoopwise</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Hoopwise adds your sessions to a Hoopwise calendar and keeps them up to date when a session moves or is cancelled.</string>
+	<string>Hoopwise adds your sessions to a Hoopwise calendar and keeps them up to date when a session moves or is cancelled.
+Hoopwise 会把课程写入“Hoopwise”日历，并在课程改期或取消时自动更新。</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Hoopwise needs camera access to take profile photos of students.</string>
+	<string>Hoopwise uses the camera to take athletes' profile photos and a class's roll-call photo.
+Hoopwise 使用相机为学员拍摄头像，以及拍摄课堂点名照片。</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Hoopwise reads your photo library to pick profile photos and to show each athlete's media vault — the photos stay in your library.</string>
+	<string>Hoopwise reads your photo library to pick profile photos and to show each athlete's media vault — the photos stay in your library.
+Hoopwise 读取照片图库，用于选择头像和显示每位学员的媒体库；照片仍保留在你的图库中。</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Hoopwise saves photos and puts athletes' photos in Hoopwise albums in your library.</string>
+	<string>Hoopwise saves photos and puts athletes' photos in Hoopwise albums in your library.
+Hoopwise 会保存照片，并把学员的照片放入图库里的 Hoopwise 相簿。</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Hoopwise uses speech recognition to transcribe voice notes during sessions.</string>
 	<key>NSMicrophoneUsageDescription</key>

@@ -326,7 +326,7 @@ struct AddReminderSheet: View {
                 .padding(20)
             }
             .background(Color(.systemBackground))
-            .navigationTitle(isEditing ? (isChinese ? "编辑提醒" : "Edit Reminder") : (isChinese ? "新提醒" : "New Reminder"))
+            .navigationTitle(isEditing ? (isChinese ? "编辑提醒" : "Edit Reminder") : (isChinese ? "新建提醒" : "New Reminder"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -620,7 +620,7 @@ struct ReminderCoachPicker: View {
                     Text(coach.name)
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(.primary)
-                    Text(coach.role.rawValue)
+                    Text(coach.role.localizedName)
                         .font(.system(size: 12))
                         .foregroundColor(.gray)
                 }

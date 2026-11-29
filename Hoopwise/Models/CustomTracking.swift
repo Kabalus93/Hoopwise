@@ -40,7 +40,7 @@ nonisolated enum TrackKind: String, Codable, CaseIterable, Identifiable, Sendabl
         switch self {
         case .shooting: chinese ? "投篮" : "Shooting"
         case .finishing: chinese ? "终结" : "Finishing"
-        case .ballHandling: chinese ? "运球" : "Ball handling"
+        case .ballHandling: chinese ? "控球" : "Ball handling"
         case .passing: chinese ? "传球" : "Passing"
         case .conditioning: chinese ? "体能" : "Conditioning"
         case .defense: chinese ? "防守" : "Defense"

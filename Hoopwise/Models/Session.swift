@@ -9,9 +9,9 @@ enum CurriculumSection: String, CaseIterable {
     
     var displayName: String {
         switch self {
-        case .warmup: return "Warmup"
-        case .main: return "Skills"
-        case .cooldown: return "Game"
+        case .warmup: return AreaLanguage.appIsChinese ? "热身" : "Warmup"
+        case .main: return AreaLanguage.appIsChinese ? "技术" : "Skills"
+        case .cooldown: return AreaLanguage.appIsChinese ? "比赛" : "Game"
         }
     }
     
@@ -64,13 +64,13 @@ enum SessionType: String, Codable, CaseIterable {
     
     var displayName: String {
         switch self {
-        case .training: return "Training"
-        case .scrimmage: return "Scrimmage"
-        case .gamePrep: return "Game Prep"
-        case .recovery: return "Recovery"
-        case .assessment: return "Assessment"
-        case .teamPractice: return "Team Practice"
-        case .game: return "Game"
+        case .training: return AreaLanguage.appIsChinese ? "训练" : "Training"
+        case .scrimmage: return AreaLanguage.appIsChinese ? "对抗赛" : "Scrimmage"
+        case .gamePrep: return AreaLanguage.appIsChinese ? "赛前准备" : "Game Prep"
+        case .recovery: return AreaLanguage.appIsChinese ? "恢复" : "Recovery"
+        case .assessment: return AreaLanguage.appIsChinese ? "评估测试" : "Assessment"
+        case .teamPractice: return AreaLanguage.appIsChinese ? "球队训练" : "Team Practice"
+        case .game: return AreaLanguage.appIsChinese ? "比赛" : "Game"
         }
     }
     
@@ -204,11 +204,11 @@ enum SessionEventStatus: String, Codable, CaseIterable {
     
     var displayName: String {
         switch self {
-        case .scheduled: return "Scheduled"
-        case .inProgress: return "In Progress"
-        case .completed: return "Completed"
-        case .cancelled: return "Cancelled"
-        case .skipped: return "Skipped"
+        case .scheduled: return AreaLanguage.appIsChinese ? "已排课" : "Scheduled"
+        case .inProgress: return AreaLanguage.appIsChinese ? "进行中" : "In Progress"
+        case .completed: return AreaLanguage.appIsChinese ? "已完成" : "Completed"
+        case .cancelled: return AreaLanguage.appIsChinese ? "已取消" : "Cancelled"
+        case .skipped: return AreaLanguage.appIsChinese ? "已跳过" : "Skipped"
         }
     }
     
@@ -234,9 +234,9 @@ enum SessionGameType: String, Codable, CaseIterable {
     
     var displayName: String {
         switch self {
-        case .twoTeam: return "Regular"
-        case .continuousFullCourt: return "Continuous"
-        case .battleRoyal: return "Battle Royal"
+        case .twoTeam: return AreaLanguage.appIsChinese ? "常规赛" : "Regular"
+        case .continuousFullCourt: return AreaLanguage.appIsChinese ? "全场轮转" : "Continuous"
+        case .battleRoyal: return AreaLanguage.appIsChinese ? "大乱斗" : "Battle Royal"
         }
     }
     
@@ -528,11 +528,11 @@ enum SessionGameStatus: String, Codable, CaseIterable {
     
     var displayName: String {
         switch self {
-        case .setup: return "Setup"
-        case .ready: return "Ready"
-        case .inProgress: return "In Progress"
-        case .paused: return "Paused"
-        case .completed: return "Completed"
+        case .setup: return AreaLanguage.appIsChinese ? "设置中" : "Setup"
+        case .ready: return AreaLanguage.appIsChinese ? "待开始" : "Ready"
+        case .inProgress: return AreaLanguage.appIsChinese ? "进行中" : "In Progress"
+        case .paused: return AreaLanguage.appIsChinese ? "已暂停" : "Paused"
+        case .completed: return AreaLanguage.appIsChinese ? "已完成" : "Completed"
         }
     }
 }

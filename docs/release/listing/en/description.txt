@@ -1,0 +1,47 @@
+Hoopwise is the coaching app for basketball coaches and academies. It keeps your athletes, programs, sessions, plans, games and prepaid sessions in one place, on iPhone and iPad, synced privately through your own iCloud.
+
+PLAN WITH PURPOSE
+• Build a program with phases and let Hoopwise lay out its sessions
+• Generate a session plan from a library of more than 400 activities for U6 to U16, matched to your group's age and level
+• See which of eight skills each plan trains, and what a phase is leaving out
+• Add your own drills, draw them on the court and line them up as a progression
+
+RUN THE CLASS
+• Sessions start on their own at class time, with a Live Activity on the Lock Screen
+• Roll call on one switch: present, excused or not marked
+• Each mark states whether it uses a prepaid session
+• Notes and reminders tied to the session and to the athletes in it
+
+SCORE GAMES LIVE
+• Tap a player for a basket, drag onto a teammate to add the assist
+• Rebounds, steals, blocks, substitutions and a bench
+• A recap after every game, and a dashboard that says in plain words what the results show
+
+KNOW EVERY ATHLETE
+• Profiles with photo, school grade, guardians and notes
+• Rate eight skills and see how they change over time
+• Tracked shooting drills and a shot chart
+• A player card and a progress report to share with families as an image or a PDF
+
+PLAYS AND TEAMS
+• Draw plays step by step and play them back, with Apple Pencil on iPad
+• A coach board for the sideline
+• Teams with a playbook, roles and game-day plans
+
+PREPAID SESSIONS, WITHOUT THE SPREADSHEET
+• Bundles and group balances counted down by attendance
+• A payment ledger, an attendance statement and a training agreement as PDF
+• Revenue from private lessons, month by month
+
+AT A GLANCE
+• Home Screen and Lock Screen widgets
+• Pull Home down to search everything
+• A short list of what needs you in the next two days, and nothing else
+
+ENGLISH AND 中文
+• Switch language inside the app
+
+PRIVATE BY DESIGN
+• No account and no sign-in
+• Your data stays on your devices and in your own iCloud. The developer cannot see it
+• No ads, no tracking, no analytics

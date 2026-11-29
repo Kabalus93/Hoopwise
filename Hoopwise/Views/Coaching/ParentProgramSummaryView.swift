@@ -268,16 +268,16 @@ private struct ProgramGuideEditor: View {
                 } header: {
                     Text(isChinese ? "抬头" : "Letterhead")
                 } footer: {
-                    Text(isChinese ? "所有计划共用。留空则使用教练姓名。" : "Shared by all programs. Leave empty to use the coach's name.")
+                    Text(isChinese ? "所有项目共用。留空则使用教练姓名。" : "Shared by all programs. Leave empty to use the coach's name.")
                 }
 
                 Section {
                     TextEditor(text: $purposeDraft)
                         .frame(minHeight: 100)
                 } header: {
-                    Text(isChinese ? "关于本计划" : "About this program")
+                    Text(isChinese ? "关于本项目" : "About this program")
                 } footer: {
-                    Text(isChinese ? "用家长听得懂的话说明这个计划的目的。" : "In plain words for parents: what this program is for and who it suits.")
+                    Text(isChinese ? "用家长听得懂的话说明这个项目的目的。" : "In plain words for parents: what this program is for and who it suits.")
                 }
 
                 ForEach(phases) { phase in

@@ -17,7 +17,8 @@ final class NotificationViewController: UIViewController, UNNotificationContentE
 
     func didReceive(_ notification: UNNotification) {
         let card = NotificationCard.read(notification.request.content)
-        let root = NotificationCardView(kind: card.kind, headline: card.headline, detail: card.detail)
+        let root = NotificationCardView(kind: card.kind, headline: card.headline, detail: card.detail,
+                                        chinese: NotificationCard.isChinese(notification.request.content))
         if let host {
             host.rootView = root
         } else {
@@ -44,6 +45,7 @@ struct NotificationCardView: View {
     let kind: NotificationCard.Kind
     let headline: String
     let detail: String
+    var chinese = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -52,7 +54,7 @@ struct NotificationCardView: View {
                     .font(.system(size: 13, weight: .semibold))
                     .kerning(1.2)
                 Spacer()
-                Text(Locale.preferredLanguages.first?.hasPrefix("zh") == true ? "现在" : "now")
+                Text(chinese ? "现在" : "now")
                     .font(.system(size: 14, weight: .medium))
             }
             .foregroundStyle(.white.opacity(0.88))

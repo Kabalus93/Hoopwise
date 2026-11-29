@@ -42,6 +42,9 @@ class MapSnapshotCache {
 }
 
 // MARK: - Organization View
+/// The app's language, for the venue and age-category forms below.
+private var orgZh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
 struct OrganizationView: View {
     @EnvironmentObject var dataManager: DataManager
 
@@ -153,7 +156,7 @@ struct OrganizationView: View {
             .contentMargins(.trailing, FilmRoom.isOn ? max(20, pageWidth - 900) : max(20, (pageWidth - 860) / 2), for: .scrollContent)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { pageWidth = $0 }
         }
-        .navigationTitle(isChinese ? "组织" : "Organization")
+        .navigationTitle(isChinese ? "机构" : "Organization")
         .navigationBarTitleDisplayModeCompat(.large)
         .searchable(text: $searchText, prompt: isChinese ? "搜索教练、场地、学校" : "Search coaches, venues, schools")
         .sheet(isPresented: $showingAddCoach) { AddEditCoachView(coach: nil) }
@@ -361,7 +364,7 @@ struct OrganizationView: View {
                 HStack(spacing: 12) {
                     OrgIconTile(icon: "square.and.arrow.up", tint: .accentColor)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(isChinese ? "共享组织数据…" : "Share organization data…")
+                        Text(isChinese ? "共享机构数据…" : "Share organization data…")
                             .font(.body.weight(.medium))
                             .foregroundStyle(.primary)
                         Text(isChinese
@@ -527,16 +530,16 @@ struct BundleImportPreviewSheet: View {
                         diffRow(label: isChinese ? "更新" : "Updated", count: plan.summary.updatedStudents, color: .orange)
                         diffRow(label: isChinese ? "已是最新（跳过）" : "Already up to date (skipped)", count: plan.summary.skippedStudents, color: .secondary)
                     }
-                    Section(isChinese ? "训练动作" : "Drills") {
+                    Section(isChinese ? "训练" : "Drills") {
                         diffRow(label: isChinese ? "新增" : "New", count: plan.summary.newDrills, color: .green)
                         diffRow(label: isChinese ? "更新" : "Updated", count: plan.summary.updatedDrills, color: .orange)
                         diffRow(label: isChinese ? "跳过" : "Skipped", count: plan.summary.skippedDrills, color: .secondary)
                     }
-                    Section(isChinese ? "组织" : "Organization") {
+                    Section(isChinese ? "机构" : "Organization") {
                         diffRow(label: isChinese ? "新教练" : "New coaches", count: plan.summary.newCoaches, color: .green)
                         diffRow(label: isChinese ? "更新教练" : "Updated coaches", count: plan.summary.updatedCoaches, color: .orange)
-                        diffRow(label: isChinese ? "新地点" : "New locations", count: plan.summary.newLocations, color: .green)
-                        diffRow(label: isChinese ? "更新地点" : "Updated locations", count: plan.summary.updatedLocations, color: .orange)
+                        diffRow(label: isChinese ? "新场地" : "New locations", count: plan.summary.newLocations, color: .green)
+                        diffRow(label: isChinese ? "更新场地" : "Updated locations", count: plan.summary.updatedLocations, color: .orange)
                     }
                 }
 
@@ -789,7 +792,7 @@ struct ReassignProgramSheet: View {
                                             HStack(spacing: 4) {
                                                 Image(systemName: coach.role.icon)
                                                     .font(.system(size: 9))
-                                                Text(coach.role.rawValue)
+                                                Text(coach.role.localizedName)
                                                     .font(.system(size: 10))
                                             }
                                             .foregroundColor(coach.role.color)
@@ -900,13 +903,13 @@ struct AddEditLocationView: View {
                                 .font(.system(size: 24))
                                 .foregroundColor(courtType.color)
                         }
-                        Text(name.isEmpty ? "Location Name" : name)
+                        Text(name.isEmpty ? orgZh ? "场地名称" : "Location Name" : name)
                             .font(.system(size: 16, weight: .bold))
                             .foregroundColor(name.isEmpty ? AppTheme.textTertiary : AppTheme.textPrimary)
                         HStack(spacing: 4) {
                             Text("\(courtCount)")
                                 .font(.system(size: 12, weight: .bold))
-                            Text(courtCount == 1 ? "Court" : "Courts")
+                            Text(courtCount == 1 ? orgZh ? "块球场" : "Court" : orgZh ? "块球场" : "Courts")
                                 .font(.system(size: 12))
                         }
                         .foregroundStyle(.secondary)
@@ -915,14 +918,14 @@ struct AddEditLocationView: View {
                     .padding(.vertical, 8)
                     
                     // Basic Info
-                    PanelSectionCard("Basic Info", icon: "building.2") {
+                    PanelSectionCard(orgZh ? "基本信息" : "Basic Info", icon: "building.2") {
                         VStack(spacing: 10) {
                             HStack {
-                                Text("Name")
+                                Text(orgZh ? "名称" : "Name")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
-                                TextField("Required", text: $name)
+                                TextField(orgZh ? "必填" : "Required", text: $name)
                                     .textFieldStyle(.plain)
                                     .font(.system(size: 12, weight: .medium))
                                     .multilineTextAlignment(.trailing)
@@ -933,11 +936,11 @@ struct AddEditLocationView: View {
                             AddressAutocompleteField(address: $address, city: $city)
                             #else
                             HStack {
-                                Text("Address")
+                                Text(orgZh ? "地址" : "Address")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
-                                TextField("Optional", text: $address)
+                                TextField(orgZh ? "可选" : "Optional", text: $address)
                                     .textFieldStyle(.plain)
                                     .font(.system(size: 12, weight: .medium))
                                     .multilineTextAlignment(.trailing)
@@ -946,11 +949,11 @@ struct AddEditLocationView: View {
                             #endif
                             Divider()
                             HStack {
-                                Text("City")
+                                Text(orgZh ? "城市" : "City")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
-                                TextField("Optional", text: $city)
+                                TextField(orgZh ? "可选" : "Optional", text: $city)
                                     .textFieldStyle(.plain)
                                     .font(.system(size: 12, weight: .medium))
                                     .multilineTextAlignment(.trailing)
@@ -960,10 +963,10 @@ struct AddEditLocationView: View {
                     }
                     
                     // Court Details
-                    PanelSectionCard("Court Details", icon: "sportscourt") {
+                    PanelSectionCard(orgZh ? "球场信息" : "Court Details", icon: "sportscourt") {
                         VStack(spacing: 10) {
                             HStack {
-                                Text("Courts")
+                                Text(orgZh ? "球场数量" : "Courts")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
@@ -972,13 +975,13 @@ struct AddEditLocationView: View {
                             }
                             Divider()
                             HStack {
-                                Text("Type")
+                                Text(orgZh ? "类型" : "Type")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
                                 Picker("", selection: $courtType) {
                                     ForEach(CourtType.allCases, id: \.self) { type in
-                                        Label(type.rawValue, systemImage: type.icon).tag(type)
+                                        Label(type.localizedName, systemImage: type.icon).tag(type)
                                     }
                                 }
                                 .pickerStyle(.menu)
@@ -986,11 +989,11 @@ struct AddEditLocationView: View {
                             }
                             Divider()
                             HStack {
-                                Text("Max Capacity")
+                                Text(orgZh ? "最多容纳人数" : "Max Capacity")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
-                                TextField("Optional", text: $maxCapacity)
+                                TextField(orgZh ? "可选" : "Optional", text: $maxCapacity)
                                     .textFieldStyle(.plain)
                                     .font(.system(size: 12, weight: .medium))
                                     .multilineTextAlignment(.trailing)
@@ -998,7 +1001,7 @@ struct AddEditLocationView: View {
                             }
                             Divider()
                             HStack {
-                                Text("Active")
+                                Text(orgZh ? "启用" : "Active")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
@@ -1010,13 +1013,13 @@ struct AddEditLocationView: View {
                     }
                     
                     // Contact
-                    PanelSectionCard("Contact", icon: "phone") {
+                    PanelSectionCard(orgZh ? "联系方式" : "Contact", icon: "phone") {
                         HStack {
-                            Text("Phone")
+                            Text(orgZh ? "电话" : "Phone")
                                 .font(.system(size: 12))
                                 .foregroundStyle(.secondary)
                             Spacer()
-                            TextField("Optional", text: $contactPhone)
+                            TextField(orgZh ? "可选" : "Optional", text: $contactPhone)
                                 .textFieldStyle(.plain)
                                 .font(.system(size: 12, weight: .medium))
                                 .multilineTextAlignment(.trailing)
@@ -1025,10 +1028,10 @@ struct AddEditLocationView: View {
                     }
                     
                     // Amenities
-                    PanelSectionCard("Amenities", icon: "checkmark.seal") {
+                    PanelSectionCard(orgZh ? "配套设施" : "Amenities", icon: "checkmark.seal") {
                         VStack(spacing: 8) {
                             if amenities.isEmpty {
-                                Text("No amenities added")
+                                Text(orgZh ? "还没有添加配套设施" : "No amenities added")
                                     .font(.system(size: 11))
                                     .foregroundStyle(.tertiary)
                                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -1056,7 +1059,7 @@ struct AddEditLocationView: View {
                             }
                             
                             HStack(spacing: 8) {
-                                TextField("Add amenity", text: $newAmenity)
+                                TextField(orgZh ? "添加配套设施" : "Add amenity", text: $newAmenity)
                                     .textFieldStyle(.plain)
                                     .font(.system(size: 12))
                                 Button(action: {
@@ -1080,7 +1083,7 @@ struct AddEditLocationView: View {
                     
                     if isEditing {
                         Button(role: .destructive, action: deleteLocation) {
-                            Label("Delete Location", systemImage: "trash")
+                            Label(orgZh ? "删除场地" : "Delete Location", systemImage: "trash")
                                 .font(.footnote.weight(.medium))
                                 .frame(maxWidth: .infinity)
                         }
@@ -1092,14 +1095,14 @@ struct AddEditLocationView: View {
                 .padding(16)
             }
             .filmRoomPage()
-            .navigationTitle(isEditing ? "Edit Location" : "Add Location")
+            .navigationTitle(isEditing ? orgZh ? "编辑场地" : "Edit Location" : orgZh ? "添加场地" : "Add Location")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(orgZh ? "取消" : "Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { saveLocation() }
+                    Button(orgZh ? "保存" : "Save") { saveLocation() }
                         .fontWeight(.semibold)
                         .disabled(name.isEmpty)
                 }
@@ -1219,7 +1222,7 @@ struct AddEditCategoryView: View {
                         Text(shortName.isEmpty ? "U?" : shortName)
                             .font(.system(size: 12, weight: .medium))
                             .foregroundColor(Color(hex: colorHex))
-                        Text("Ages \(minAge)-\(maxAge)")
+                        Text(orgZh ? "\(minAge)–\(maxAge) 岁" : "Ages \(minAge)-\(maxAge)")
                             .font(.system(size: 11))
                             .foregroundStyle(.secondary)
                     }
@@ -1227,14 +1230,14 @@ struct AddEditCategoryView: View {
                     .padding(.vertical, 8)
                     
                     // Basic Info
-                    PanelSectionCard("Basic Info", icon: "rectangle.stack") {
+                    PanelSectionCard(orgZh ? "基本信息" : "Basic Info", icon: "rectangle.stack") {
                         VStack(spacing: 10) {
                             HStack {
-                                Text("Name")
+                                Text(orgZh ? "名称" : "Name")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
-                                TextField("e.g., Under 8", text: $name)
+                                TextField(orgZh ? "例如：U8" : "e.g., Under 8", text: $name)
                                     .textFieldStyle(.plain)
                                     .font(.system(size: 12, weight: .medium))
                                     .multilineTextAlignment(.trailing)
@@ -1242,7 +1245,7 @@ struct AddEditCategoryView: View {
                             }
                             Divider()
                             HStack {
-                                Text("Short Name")
+                                Text(orgZh ? "简称" : "Short Name")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
@@ -1259,10 +1262,10 @@ struct AddEditCategoryView: View {
                     }
                     
                     // Age Range
-                    PanelSectionCard("Age Range", icon: "calendar") {
+                    PanelSectionCard(orgZh ? "年龄范围" : "Age Range", icon: "calendar") {
                         VStack(spacing: 10) {
                             HStack {
-                                Text("Min Age")
+                                Text(orgZh ? "最小年龄" : "Min Age")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
@@ -1271,7 +1274,7 @@ struct AddEditCategoryView: View {
                             }
                             Divider()
                             HStack {
-                                Text("Max Age")
+                                Text(orgZh ? "最大年龄" : "Max Age")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
@@ -1282,10 +1285,10 @@ struct AddEditCategoryView: View {
                     }
                     
                     // Equipment
-                    PanelSectionCard("Equipment", icon: "basketball") {
+                    PanelSectionCard(orgZh ? "器材" : "Equipment", icon: "basketball") {
                         VStack(spacing: 10) {
                             HStack {
-                                Text("Ball Size")
+                                Text(orgZh ? "用球尺寸" : "Ball Size")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
@@ -1299,7 +1302,7 @@ struct AddEditCategoryView: View {
                             }
                             Divider()
                             HStack {
-                                Text("Rim Height")
+                                Text(orgZh ? "篮筐高度" : "Rim Height")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
@@ -1315,15 +1318,15 @@ struct AddEditCategoryView: View {
                     }
                     
                     // Mascot Identity
-                    PanelSectionCard("Mascot", icon: "pawprint.fill") {
+                    PanelSectionCard(orgZh ? "吉祥物" : "Mascot", icon: "pawprint.fill") {
                         VStack(spacing: 12) {
                             // Mascot Name
                             HStack {
-                                Text("Name")
+                                Text(orgZh ? "名称" : "Name")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 Spacer()
-                                TextField("e.g., Koalas", text: $mascotNameOverride)
+                                TextField(orgZh ? "例如：考拉" : "e.g., Koalas", text: $mascotNameOverride)
                                     .textFieldStyle(.plain)
                                     .font(.system(size: 12, weight: .medium))
                                     .multilineTextAlignment(.trailing)
@@ -1334,7 +1337,7 @@ struct AddEditCategoryView: View {
                             
                             // Custom Icon
                             HStack {
-                                Text("Icon")
+                                Text(orgZh ? "图标" : "Icon")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.secondary)
                                 
@@ -1366,7 +1369,7 @@ struct AddEditCategoryView: View {
                                     Button(action: { showingImagePicker = true }) {
                                         HStack(spacing: 6) {
                                             Image(systemName: "photo.badge.plus")
-                                            Text("Upload")
+                                            Text(orgZh ? "上传" : "Upload")
                                         }
                                         .font(.system(size: 12, weight: .medium))
                                         .foregroundColor(Color.accentColor)
@@ -1378,7 +1381,7 @@ struct AddEditCategoryView: View {
                                 }
                             }
                             
-                            Text("Upload a custom icon image for this category. Use a simple outline icon for best results.")
+                            Text(orgZh ? "为这个年龄组上传自定义图标。建议使用简单的线条图标。" : "Upload a custom icon image for this category. Use a simple outline icon for best results.")
                                 .font(.system(size: 10))
                                 .foregroundStyle(.tertiary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1386,7 +1389,7 @@ struct AddEditCategoryView: View {
                     }
                     
                     // Color
-                    PanelSectionCard("Color", icon: "paintpalette") {
+                    PanelSectionCard(orgZh ? "颜色" : "Color", icon: "paintpalette") {
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: 8) {
                             ForEach(colorOptions, id: \.self) { color in
                                 Circle()
@@ -1406,9 +1409,9 @@ struct AddEditCategoryView: View {
                     }
                     
                     // Status
-                    PanelSectionCard("Status", icon: "checkmark.circle") {
+                    PanelSectionCard(orgZh ? "状态" : "Status", icon: "checkmark.circle") {
                         HStack {
-                            Text("Active")
+                            Text(orgZh ? "启用" : "Active")
                                 .font(.system(size: 12))
                                 .foregroundStyle(.secondary)
                             Spacer()
@@ -1421,7 +1424,7 @@ struct AddEditCategoryView: View {
                     // Delete Button
                     if isEditing {
                         Button(role: .destructive, action: deleteCategory) {
-                            Label("Delete Category", systemImage: "trash")
+                            Label(orgZh ? "删除年龄组" : "Delete Category", systemImage: "trash")
                                 .font(.footnote.weight(.medium))
                                 .frame(maxWidth: .infinity)
                         }
@@ -1433,14 +1436,14 @@ struct AddEditCategoryView: View {
                 .padding(16)
             }
             .filmRoomPage()
-            .navigationTitle(isEditing ? "Edit Category" : "Add Category")
+            .navigationTitle(isEditing ? orgZh ? "编辑年龄组" : "Edit Category" : orgZh ? "添加年龄组" : "Add Category")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(orgZh ? "取消" : "Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { saveCategory() }
+                    Button(orgZh ? "保存" : "Save") { saveCategory() }
                         .fontWeight(.semibold)
                         .disabled(name.isEmpty || shortName.isEmpty)
                 }
@@ -1471,7 +1474,7 @@ struct AddEditCategoryView: View {
             default: return nil
             }
         }()
-        return ageGroup?.mascotName ?? (name.isEmpty ? "Mascot Name" : name)
+        return ageGroup?.mascotName ?? (name.isEmpty ? orgZh ? "吉祥物名称" : "Mascot Name" : name)
     }
     
     private var previewMascotIcon: String {
@@ -1631,11 +1634,11 @@ struct AddressAutocompleteField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Text("Address")
+                Text(orgZh ? "地址" : "Address")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
                 Spacer()
-                TextField("Start typing...", text: $address)
+                TextField(orgZh ? "开始输入…" : "Start typing...", text: $address)
                     .textFieldStyle(.plain)
                     .font(.system(size: 12, weight: .medium))
                     .multilineTextAlignment(.trailing)
@@ -1791,7 +1794,7 @@ struct LocationDetailView: View {
                 HStack(spacing: 4) {
                     Image(systemName: location.courtType.icon)
                         .font(.system(size: 10))
-                    Text(location.courtType.rawValue)
+                    Text(location.courtType.localizedName)
                         .font(.system(size: 10, weight: .semibold))
                 }
                 .foregroundColor(.white)
@@ -1843,7 +1846,7 @@ struct LocationDetailView: View {
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
                 Spacer()
-                Text(location.courtType.rawValue)
+                Text(location.courtType.localizedName)
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(location.courtType.color)
             }

@@ -116,7 +116,7 @@ struct EditProgramView: View {
                 statusSection
                 skillTargetsSection
             }
-            .navigationTitle(isChinese ? "编辑训练计划" : "Edit Program")
+            .navigationTitle(isChinese ? "编辑项目" : "Edit Program")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -256,13 +256,13 @@ struct EditProgramView: View {
         Section {
             Picker(isChinese ? "类型" : "Type", selection: $draft.programType) {
                 ForEach(ProgramType.allCases, id: \.self) { type in
-                    Text(type.displayName).tag(type)
+                    Text(localizedType(type)).tag(type)
                 }
             }
 
             Picker(isChinese ? "年龄组" : "Age group", selection: $draft.ageGroup) {
                 ForEach(AgeGroup.allCases, id: \.self) { age in
-                    Text(age.displayName).tag(age)
+                    Text(localizedAge(age)).tag(age)
                 }
             }
 
@@ -342,7 +342,7 @@ struct EditProgramView: View {
             Text(isChinese ? "状态" : "Status")
         } footer: {
             Text(isChinese
-                 ? "归档的训练计划仍可查看，但不会出现在主列表中。"
+                 ? "归档的项目仍可查看，但不会出现在主列表中。"
                  : "Archived programs remain viewable but won't appear in the main list.")
         }
     }
@@ -394,6 +394,32 @@ struct EditProgramView: View {
         }
     }
 
+    private func localizedType(_ type: ProgramType) -> String {
+        guard isChinese else { return type.displayName }
+        switch type {
+        case .group:           return "团课"
+        case .privateSessions: return "私教课"
+        case .coachWorkshop:   return "教练研讨班"
+        case .team:            return "球队项目"
+        case .clinic:          return "训练营"
+        case .school:          return "校园项目"
+        }
+    }
+
+    private func localizedAge(_ age: AgeGroup) -> String {
+        guard isChinese else { return age.displayName }
+        switch age {
+        case .u6:    return "6 岁以下"
+        case .u8:    return "8 岁以下"
+        case .u10:   return "10 岁以下"
+        case .u12:   return "12 岁以下"
+        case .u14:   return "14 岁以下"
+        case .u16:   return "16 岁以下"
+        case .u18:   return "18 岁以下"
+        case .adult: return "成人"
+        }
+    }
+
     private func localizedStatus(_ status: ProgramStatus) -> String {
         guard isChinese else { return status.displayName }
         switch status {
@@ -437,7 +463,7 @@ struct EditProgramView: View {
     // MARK: - Schedule-delta dialog
 
     private var scheduleDeltaTitle: String {
-        isChinese ? "排期已变" : "Schedule changed"
+        isChinese ? "排课已变" : "Schedule changed"
     }
 
     private func scheduleDeltaMessage(for delta: ScheduleDelta) -> String {
@@ -445,13 +471,13 @@ struct EditProgramView: View {
         if !delta.added.isEmpty {
             let names = delta.added.map { dayName($0) }.joined(separator: ", ")
             parts.append(isChinese
-                         ? "新增了 \(names)。要为现有阶段生成对应的训练吗？"
+                         ? "添加了 \(names)。要为现有阶段生成对应的课程吗？"
                          : "Added \(names). Generate matching sessions across existing phases?")
         }
         if !delta.removed.isEmpty {
             let names = delta.removed.map { dayName($0) }.joined(separator: ", ")
             parts.append(isChinese
-                         ? "移除了 \(names)。要取消未来该日的训练吗？训练计划会顺延到保留的课程，过往训练会保留。"
+                         ? "移除了 \(names)。要取消以后这些天的课程吗？课程计划会顺延到保留的课程，过去的课程会保留。"
                          : "Removed \(names). Cancel future sessions on those days? Their plans move to the classes that remain; past sessions stay as history.")
         }
         return parts.joined(separator: "\n\n")
@@ -460,17 +486,17 @@ struct EditProgramView: View {
     private func moveButtonLabel(for delta: ScheduleDelta) -> String {
         let from = delta.removed.map { dayName($0) }.joined(separator: ", ")
         let to = delta.added.map { dayName($0) }.joined(separator: ", ")
-        return isChinese ? "把 \(from) 的训练移到 \(to)" : "Move \(from) sessions to \(to)"
+        return isChinese ? "把 \(from) 的课程移到 \(to)" : "Move \(from) sessions to \(to)"
     }
 
     private func generateButtonLabel(for days: [Weekday]) -> String {
         let names = days.map { dayName($0) }.joined(separator: ", ")
-        return isChinese ? "生成 \(names) 训练" : "Generate \(names) sessions"
+        return isChinese ? "生成 \(names) 的课程" : "Generate \(names) sessions"
     }
 
     private func cancelButtonLabel(for days: [Weekday]) -> String {
         let names = days.map { dayName($0) }.joined(separator: ", ")
-        return isChinese ? "取消 \(names) 训练" : "Cancel \(names) sessions"
+        return isChinese ? "取消 \(names) 的课程" : "Cancel \(names) sessions"
     }
 
     private func dayName(_ day: Weekday) -> String {

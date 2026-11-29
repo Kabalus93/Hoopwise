@@ -80,6 +80,7 @@ struct FloatingNumberPad: View {
     var chrome = true
 
     private let rows: [[Character]] = [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"]]
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
     var body: some View {
         VStack(spacing: 8) {
@@ -90,9 +91,9 @@ struct FloatingNumberPad: View {
                 if allowsDecimal {
                     key(".")
                 } else if nextKey {
-                    actionKey("→", symbol: "arrow.right", name: "next", label: "Next", prominent: false)
+                    actionKey("→", symbol: "arrow.right", name: "next", label: isChinese ? "下一项" : "Next", prominent: false)
                 } else if confirmKey {
-                    actionKey("✓", symbol: "checkmark", name: "confirm", label: "Log", prominent: true)
+                    actionKey("✓", symbol: "checkmark", name: "confirm", label: isChinese ? "记录" : "Log", prominent: true)
                 } else {
                     Color.clear.frame(maxWidth: .infinity, maxHeight: keyHeight)
                 }
@@ -105,15 +106,15 @@ struct FloatingNumberPad: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(NumberKeyStyle(plain: true))
-                .accessibilityLabel("Delete")
+                .accessibilityLabel(isChinese ? "删除" : "Delete")
                 .accessibilityIdentifier("\(identifier).key.delete")
             }
             // With a decimal point the action gets a row of its own.
             if allowsDecimal && (nextKey || confirmKey) {
                 if nextKey {
-                    actionKey("→", symbol: "arrow.right", name: "next", label: "Next", prominent: false)
+                    actionKey("→", symbol: "arrow.right", name: "next", label: isChinese ? "下一项" : "Next", prominent: false)
                 } else {
-                    actionKey("✓", symbol: "checkmark", name: "confirm", label: "Log", prominent: true)
+                    actionKey("✓", symbol: "checkmark", name: "confirm", label: isChinese ? "记录" : "Log", prominent: true)
                 }
             }
         }

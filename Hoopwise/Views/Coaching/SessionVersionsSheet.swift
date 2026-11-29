@@ -131,7 +131,7 @@ struct SessionVersionsSheet: View {
                 label("chart.bar", zh ? "\(stats) 条数据 · \(points) 分" : "\(stats) stat lines · \(points) pts")
             }
             HStack(spacing: 14) {
-                label("checkmark.circle", zh ? "出勤 \(e.actualAttendeeIds.count)" : "\(e.actualAttendeeIds.count) present")
+                label("checkmark.circle", zh ? "到场 \(e.actualAttendeeIds.count)" : "\(e.actualAttendeeIds.count) present")
                 label("hand.raised", zh ? "请假 \(e.excusedAbsences.count)" : "\(e.excusedAbsences.count) excused")
                 label("xmark.circle", zh ? "缺席 \(e.unexcusedAbsences.count)" : "\(e.unexcusedAbsences.count) absent")
                 if e.attendancePhotoPath != nil { label("camera", zh ? "照片" : "photo") }

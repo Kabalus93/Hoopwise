@@ -40,7 +40,7 @@ struct CyclePlannerSheet: View {
                 emphasisSection
                 previewSection
             }
-            .navigationTitle(isChinese ? "规划训练周期" : "Plan a cycle")
+            .navigationTitle(isChinese ? "规划周期" : "Plan a cycle")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
