@@ -92,7 +92,7 @@ struct ParentContactCard: View {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Image(systemName: c.type.icon).font(.caption).foregroundStyle(.secondary).frame(width: 18)
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(Self.title(c.type, chinese: isChinese) + " · " + c.date.formatted(date: .abbreviated, time: .omitted))
+                            Text(Self.title(c.type, chinese: isChinese) + " · " + c.date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale)))
                                 .font(.footnote.weight(.semibold))
                             if let n = c.notes, !n.isEmpty {
                                 Text(n).font(.footnote).foregroundStyle(.secondary)

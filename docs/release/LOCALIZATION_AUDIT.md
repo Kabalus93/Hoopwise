@@ -77,12 +77,16 @@
 
 ## Not done, and why
 
-- **Dates and numbers follow the phone, not the app.** About 130 call sites
-  format with `.formatted(…)` / `DateFormatter` and no explicit locale, so a
-  coach who runs the app in Chinese on an English phone sees "Nov 29" inside
-  Chinese sentences (and the reverse). Fixing it means either a locale passed
-  at every call site or shipping `zh-Hans.lproj`. Not a string fix; left for
-  your decision (AUDIT.md, "needs your decision").
+- **Dates: fixed on the app's own screens, not everywhere.** The system
+  formats a date in the language of the app BUNDLE, which is English only, so
+  a Chinese screen read "Nov 29". The 87 date formats in the views now pass
+  the app's language explicitly (`AreaLanguage.appLocale`: Chinese when the
+  app is in Chinese, otherwise the phone's own — English behaviour is
+  unchanged). Not changed: dates built in services (attention items, some
+  notification text, PDFs that take their own language), relative times
+  ("7 minutes ago"), and anything SwiftUI formats itself (`Text(date,
+  style:)`, date pickers). Those still follow the bundle, i.e. English, until
+  `zh-Hans.lproj` exists. Currency and 12/24-hour follow the phone's region.
 - **`zh-Hans.lproj` / App Store "Languages".** Without it the App Store page
   lists the app as English only, even though the listing itself can be
   Chinese. Adding it is one folder, and it would also make system controls

@@ -1,0 +1,18 @@
+Hoopwise has no account and no login. Everything is stored on the device and in the user's own iCloud private database; the developer receives nothing.
+
+About the previous rejection (Guideline 4.1(a)): the screenshots showed stock photographs that the app used as header images. Those images have been removed from the app altogether (headers are now drawn in code) and every screenshot has been retaken. All people, names and venues in the screenshots are fictional demo data, and the faces are illustrations drawn by the app itself. There is no third-party content in the app or in the listing.
+
+First launch: a six-step tour (Skip is at the top right), then one screen asking for the coach's name. After that the app opens to an empty academy, so everything can be tried from scratch:
+
+1. Athletes tab > + > Add Student. Type a name, Save. Add two.
+2. Sessions tab > Programs > +. Create a program and put the two athletes in it.
+3. Sessions tab > Calendar > Add Session. Choose the program and today. A session starts by itself when its start time is reached.
+4. Open the session > Attend. Tap the right-hand segment for one athlete (present) and the left-hand one for the other (excused).
+5. Plan tab > Generate Plan builds a plan from the built-in activity library.
+6. Games tab > New Game. Put the athletes on two teams and start: tap a player's row to score a basket.
+
+Language: Settings (the avatar at the top of Home) > Language switches between English and Chinese inside the app.
+
+iCloud is optional. Without an iCloud account the app works fully on the device.
+
+Permissions are asked only when the feature is used: Camera (an athlete's profile photo, the roll-call photo), Photos (choosing a profile photo, an athlete's media, saving an exported image), Calendar (only if "Add Sessions to Calendar" is switched on in Settings), Notifications (session reminders).

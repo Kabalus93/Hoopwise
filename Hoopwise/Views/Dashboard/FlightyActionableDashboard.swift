@@ -823,7 +823,7 @@ struct FlightyActionableDashboard: View {
         return Button { selectedSession = session } label: {
             VStack(spacing: 0) {
                 HStack(spacing: 14) {
-                    Text(session.startTime.formatted(date: .omitted, time: .shortened))
+                    Text(session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))
                         .font(.footnote.bold())
                         .monospacedDigit()
                         .foregroundStyle(isNow ? AnyShapeStyle(Color.accentColor) : (isPast ? AnyShapeStyle(HierarchicalShapeStyle.tertiary) : AnyShapeStyle(HierarchicalShapeStyle.primary)))
@@ -1463,7 +1463,7 @@ struct AllAttentionItemsSheet: View {
         let hasTime = !(comps.hour == 0 && comps.minute == 0)
 
         if hasTime {
-            return session.startTime.formatted(date: .omitted, time: .shortened)
+            return session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale))
         }
         return isChinese ? "时间待定" : "Time TBD"
     }

@@ -36,7 +36,7 @@ struct VaultVideoView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             if let date = entry.takenAt {
-                Text(date.formatted(date: .abbreviated, time: .shortened) + " · " + VideoTime.text(asset.duration))
+                Text(date.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(AreaLanguage.appLocale)) + " · " + VideoTime.text(asset.duration))
                     .font(.caption).foregroundStyle(.secondary)
             }
             Button { player?.pause(); composing = true } label: {

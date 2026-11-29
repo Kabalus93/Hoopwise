@@ -16,10 +16,6 @@ Hoopwise 读取照片图库，用于选择头像和显示每位学员的媒体�
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Hoopwise saves photos and puts athletes' photos in Hoopwise albums in your library.
 Hoopwise 会保存照片，并把学员的照片放入图库里的 Hoopwise 相簿。</string>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Hoopwise uses speech recognition to transcribe voice notes during sessions.</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Hoopwise needs microphone access for voice-to-text note taking during sessions.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>

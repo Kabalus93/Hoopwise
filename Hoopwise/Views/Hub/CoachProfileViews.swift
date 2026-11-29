@@ -224,7 +224,7 @@ struct CoachProfileDetailView: View {
             LabeledContent(isChinese ? "最近一次上场" : "Last played") {
                 if let last = lastPlayed {
                     VStack(alignment: .trailing, spacing: 1) {
-                        Text(last.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
+                        Text(last.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(AreaLanguage.appLocale)))
                         Text("\(last.sessionType.localizedLabel) · \(last.title)")
                             .font(.caption)
                             .foregroundStyle(.tertiary)
@@ -287,7 +287,7 @@ struct CoachProfileDetailView: View {
                 ForEach(recent) { item in
                     HStack(spacing: 12) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(item.date.formatted(.dateTime.day().month(.abbreviated)))
+                            Text(item.date.formatted(.dateTime.day().month(.abbreviated).locale(AreaLanguage.appLocale)))
                                 .font(.subheadline.weight(.medium))
                             Text(isChinese ? "第 \(item.game.gameNumber) 场" : "Game \(item.game.gameNumber)")
                                 .font(.caption)

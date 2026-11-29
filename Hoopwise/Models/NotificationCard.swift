@@ -39,6 +39,11 @@ enum NotificationCard {
     /// the card's own word ("now") follows the headline's language, not the
     /// phone's — the extension cannot read the app's setting.
     static let languageKey = "hw.lang"
+    /// Set by the app at launch (SAMApp.init). A closure rather than a read
+    /// of the setting here, because this file is also compiled into the
+    /// notification extension, which must not touch UserDefaults (it has no
+    /// privacy manifest of its own, and it never stamps anything).
+    nonisolated(unsafe) static var appLanguage: (() -> String)?
 
     /// Stamps the content: title/body for the banner, kind + lines for the card.
     /// Existing userInfo (session ids, epochs) is kept.
@@ -52,7 +57,7 @@ enum NotificationCard {
         info[kindKey] = kind.rawValue
         info[headlineKey] = headline
         info[detailKey] = detail
-        info[languageKey] = UserDefaults.standard.string(forKey: "app_language") ?? "en"
+        if let language = appLanguage?() { info[languageKey] = language }
         content.userInfo = info
     }
 

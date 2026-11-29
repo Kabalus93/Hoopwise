@@ -639,7 +639,7 @@ struct EditStudentView: View {
                     Spacer()
                     
                     if let expiry = contract.expiryDate {
-                        Text(expiry.formatted(date: .abbreviated, time: .omitted))
+                        Text(expiry.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale)))
                             .font(.caption)
                             .foregroundColor(contract.isExpired ? .red : .secondary)
                     }
@@ -1733,12 +1733,12 @@ struct ContractEditSheet: View {
                 
                 HStack(spacing: 6) {
                     // Date
-                    Text(session.date.formatted(date: .abbreviated, time: .omitted))
+                    Text(session.date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale)))
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                     
                     // Time
-                    Text(session.startTime.formatted(date: .omitted, time: .shortened))
+                    Text(session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                     

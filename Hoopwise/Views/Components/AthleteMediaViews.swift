@@ -248,7 +248,7 @@ struct VaultPhotoView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             if let date = entry.takenAt {
-                Text(date.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
+                Text(date.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(AreaLanguage.appLocale))).font(.caption).foregroundStyle(.secondary)
             }
             if faces.count > 1 {
                 Text(isChinese ? "点一下学员的脸——制作图片时会用它。" : "Tap the athlete's face — posters use it.")

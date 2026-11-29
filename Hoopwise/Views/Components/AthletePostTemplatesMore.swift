@@ -256,7 +256,7 @@ private struct Barcode: View {
                     x += w + CGFloat(n % 3 + 1) * 2
                 }
             }
-            Text(Date.now.formatted(.dateTime.year().month(.twoDigits).day(.twoDigits)).replacingOccurrences(of: "/", with: ""))
+            Text(Date.now.formatted(.dateTime.year().month(.twoDigits).day(.twoDigits).locale(AreaLanguage.appLocale)).replacingOccurrences(of: "/", with: ""))
                 .font(.system(size: 14, weight: .semibold, design: .monospaced)).foregroundStyle(.black)
         }
         .padding(8)

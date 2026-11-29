@@ -110,7 +110,7 @@ struct EditPhaseSheet: View {
     private var metaLine: String {
         var parts: [String] = []
         if let start = phase.startDate, let end = phase.endDate {
-            parts.append("\(start.formatted(.dateTime.month(.abbreviated).day())) – \(end.formatted(.dateTime.month(.abbreviated).day()))")
+            parts.append("\(start.formatted(.dateTime.month(.abbreviated).day().locale(AreaLanguage.appLocale))) – \(end.formatted(.dateTime.month(.abbreviated).day().locale(AreaLanguage.appLocale)))")
         }
         parts.append(isChinese ? "\(phase.durationWeeks) 周" : "\(phase.durationWeeks) wk\(phase.durationWeeks == 1 ? "" : "s")")
         let count = upcoming.count
@@ -421,9 +421,9 @@ struct PhaseDrillChooser: View {
                                 Image(systemName: chosen.contains(session.id) ? "checkmark.circle.fill" : "circle")
                                     .foregroundStyle(chosen.contains(session.id) ? Color.accentColor : .secondary)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(session.startTime.formatted(.dateTime.weekday(.wide).day().month(.abbreviated)))
+                                    Text(session.startTime.formatted(.dateTime.weekday(.wide).day().month(.abbreviated).locale(AreaLanguage.appLocale)))
                                         .foregroundStyle(.primary)
-                                    Text(session.startTime.formatted(date: .omitted, time: .shortened))
+                                    Text(session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
                             }
@@ -540,9 +540,9 @@ struct SeriesSpreadSheet: View {
                         let (session, slot) = pair
                         HStack(alignment: .top, spacing: 12) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
+                                Text(session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(AreaLanguage.appLocale)))
                                     .font(.subheadline.weight(.medium))
-                                Text(session.startTime.formatted(date: .omitted, time: .shortened))
+                                Text(session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                             .frame(width: 92, alignment: .leading)

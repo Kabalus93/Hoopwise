@@ -1,1 +1,1 @@
-coach,academy,attendance,training,drills,playbook,roster,youth,practice,session,plays,team,hoops,score
+coach,academy,attendance,training,drills,playbook,roster,youth,practice,session,plays,team,hoops,kid

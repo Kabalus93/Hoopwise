@@ -342,7 +342,7 @@ struct TeamDetailView: View {
             VStack(alignment: .leading, spacing: 10) {
                 if plays.isEmpty {
                     Text(book.playCount == 0
-                         ? (isChinese ? "先在战术本里添加战术，再选出当前要练的。" : "Add plays to the playbook, then pick the ones practice works on now.")
+                         ? (isChinese ? "先在战术手册里添加战术，再选出当前要练的。" : "Add plays to the playbook, then pick the ones practice works on now.")
                          : (isChinese ? "选出当前要练的战术。球队训练会用它们的号位训练、所需技术和战术来生成计划。"
                                       : "Pick the plays practice works on now. Team practices build their plan from them — the roles' drills, the skills they need, the plays."))
                         .font(.subheadline).foregroundStyle(.secondary)
@@ -396,7 +396,7 @@ struct TeamDetailView: View {
         let book = team.playbook
         let filled = TeamPlaybook.Kind.allCases.filter { !book[$0].isEmpty }
         let empty = TeamPlaybook.Kind.allCases.filter { book[$0].isEmpty }
-        return TeamBlock(title: isChinese ? "战术本" : "Playbook", icon: "sportscourt", tint: .orange) {
+        return TeamBlock(title: isChinese ? "战术手册" : "Playbook", icon: "sportscourt", tint: .orange) {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                 ForEach(filled) { kind in
                     NavigationLink(destination: TeamSectionView(teamId: teamId, kind: kind)) {
@@ -494,7 +494,7 @@ struct TeamDetailView: View {
     private func rosterBlock(_ team: Team, roster: TeamRoster) -> some View {
         let book = team.playbook
         let people = roster.everyone(dataManager)
-        return TeamBlock(title: isChinese ? "队员 · \(roster.count)" : "Roster · \(roster.count)", icon: "person.3.fill") {
+        return TeamBlock(title: isChinese ? "球员 · \(roster.count)" : "Roster · \(roster.count)", icon: "person.3.fill") {
             VStack(spacing: 0) {
                 ForEach(people) { player in
                     let isCoach = roster.coaches.contains { $0.id == player.id }
@@ -594,8 +594,8 @@ struct TeamDetailView: View {
 
     private func nextGame(_ session: SessionEvent, team: Team) -> some View {
         let plan = session.curriculum.gamePlan ?? GamePlan()
-        let details = [session.startTime.formatted(.dateTime.weekday(.wide).day().month(.abbreviated)),
-                       session.startTime.formatted(date: .omitted, time: .shortened),
+        let details = [session.startTime.formatted(.dateTime.weekday(.wide).day().month(.abbreviated).locale(AreaLanguage.appLocale)),
+                       session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)),
                        session.location].compactMap { $0 }.filter { !$0.isEmpty }
         let counts = [plan.starters.isEmpty ? nil : (isChinese ? "首发 \(plan.starters.count) 人" : "^[\(plan.starters.count) starter](inflect: true)"),
                       session.curriculum.plays.isEmpty ? nil : (isChinese ? "\(session.curriculum.plays.count) 个战术" : "^[\(session.curriculum.plays.count) play](inflect: true)"),
@@ -653,7 +653,7 @@ struct TeamDetailView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Text((plan.isHome ? "vs " : "@ ") + plan.opponentName(chinese: isChinese))
                         .font(.body.weight(.medium))
-                    Text(session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()))
+                    Text(session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute().locale(AreaLanguage.appLocale)))
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -687,9 +687,9 @@ struct TeamDetailView: View {
                         NavigationLink(destination: FlightySessionPageView(session: session, accessMode: .execution)) {
                             HStack {
                                 VStack(alignment: .leading, spacing: 1) {
-                                    Text(session.startTime.formatted(.dateTime.weekday(.wide).day().month(.abbreviated)))
+                                    Text(session.startTime.formatted(.dateTime.weekday(.wide).day().month(.abbreviated).locale(AreaLanguage.appLocale)))
                                         .font(.body.weight(.medium))
-                                    Text(session.startTime.formatted(date: .omitted, time: .shortened))
+                                    Text(session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
                                 Spacer()
@@ -1561,8 +1561,8 @@ struct TeamPracticeRecordView: View {
                     : (isChinese ? "缺席" : "Absent", .secondary)
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).year()))
-                    Text([team?.name, session.startTime.formatted(date: .omitted, time: .shortened)].compactMap { $0 }.joined(separator: " · "))
+                    Text(session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).year().locale(AreaLanguage.appLocale)))
+                    Text([team?.name, session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale))].compactMap { $0 }.joined(separator: " · "))
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()

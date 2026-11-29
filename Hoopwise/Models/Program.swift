@@ -439,18 +439,31 @@ struct Program: Identifiable, Codable, Hashable {
     /// One-line metadata under the title. Builds from whichever fields are
     /// present: `Day(s) · Time · Location · N athletes`. Empty pieces are
     /// dropped so the line never reads `· ·` or has trailing separators.
+    /// 周一 … 周日, for the one line under a program's name.
+    private static func chineseWeekday(_ day: Weekday) -> String {
+        switch day {
+        case .sunday: return "周日"
+        case .monday: return "周一"
+        case .tuesday: return "周二"
+        case .wednesday: return "周三"
+        case .thursday: return "周四"
+        case .friday: return "周五"
+        case .saturday: return "周六"
+        }
+    }
+
     func subtitleLine(localeIsChinese: Bool) -> String {
         var parts: [String] = []
         if !recurringDays.isEmpty {
             let days = recurringDays
                 .sorted { $0.rawValue < $1.rawValue }
-                .map { $0.shortName }
-                .joined(separator: ",")
+                .map { localeIsChinese ? Self.chineseWeekday($0) : $0.shortName }
+                .joined(separator: localeIsChinese ? "、" : ",")
             parts.append(days)
         }
         if let time = defaultSessionTime {
             let f = DateFormatter()
-            f.dateFormat = "h:mm a"
+            f.dateFormat = localeIsChinese ? "HH:mm" : "h:mm a"
             parts.append(f.string(from: time))
         }
         // Location only repeats here when the title is coach-authored —

@@ -178,12 +178,12 @@ struct AttendedSessionsListView: View {
                 
                 HStack(spacing: 8) {
                     // Date
-                    Text(session.date.formatted(date: .abbreviated, time: .omitted))
+                    Text(session.date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale)))
                         .font(.system(size: 10))
                         .foregroundStyle(.secondary)
                     
                     // Time
-                    Text(session.startTime.formatted(date: .omitted, time: .shortened))
+                    Text(session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                     

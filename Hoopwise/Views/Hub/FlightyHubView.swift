@@ -192,8 +192,8 @@ struct FlightyHubView: View {
         let last = history.count > 1 ? history[1].amount : 0
         let bundles = privateBundles.sorted { ($0.bundleRedemptionsRemaining ?? 0) < ($1.bundleRedemptionsRemaining ?? 0) }
         let sessionsLeft = bundles.reduce(0) { $0 + ($1.bundleRedemptionsRemaining ?? 0) }
-        let monthName = Date().formatted(.dateTime.month(.wide))
-        let lastName = Calendar.current.date(byAdding: .month, value: -1, to: Date())?.formatted(.dateTime.month(.wide)) ?? ""
+        let monthName = Date().formatted(.dateTime.month(.wide).locale(AreaLanguage.appLocale))
+        let lastName = Calendar.current.date(byAdding: .month, value: -1, to: Date())?.formatted(.dateTime.month(.wide).locale(AreaLanguage.appLocale)) ?? ""
         let shown = Array(bundles.prefix(5))
         return VStack(alignment: .leading, spacing: 14) {
             // The money line and the footer open Revenue; each client opens
@@ -700,12 +700,12 @@ struct MonthlyRevenueHistoryView: View {
                             .font(.headline)
                             .foregroundStyle(.primary)
                             .contentTransition(.opacity)
-                        Text(isFocusedOnCurrentMonth ? "This month"
+                        Text(isFocusedOnCurrentMonth ? (hubZh ? "本月" : "This month")
                              : Calendar.current.isDate(focusedMonth,
                                                        equalTo: previousMonth(thisMonth),
                                                        toGranularity: .month)
-                                ? "Last month"
-                                : focusedMonth.formatted(.dateTime.year()))
+                                ? (hubZh ? "上月" : "Last month")
+                                : focusedMonth.formatted(.dateTime.year().locale(AreaLanguage.appLocale)))
                             .font(.caption)
                             .foregroundStyle(.tertiary)
                     }
@@ -731,9 +731,10 @@ struct MonthlyRevenueHistoryView: View {
                         .foregroundStyle(.primary)
                         .contentTransition(.numericText())
                     let count = focusedEvents.count
-                    Text(count == 0
+                    (hubZh ? Text(count == 0 ? "本月没有收入" : "\(count) 笔收入")
+                           : Text(count == 0
                          ? "No revenue this month"
-                         : "^[\(count) revenue event](inflect: true)")
+                         : "^[\(count) revenue event](inflect: true)"))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -863,9 +864,10 @@ struct MonthlyRevenueHistoryView: View {
                 Text(title)
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.primary)
-                Text(count == 0
+                (hubZh ? Text(count == 0 ? "没有记录" : "\(count) 笔")
+                       : Text(count == 0
                      ? "No events"
-                     : "^[\(count) event](inflect: true)")
+                     : "^[\(count) event](inflect: true)"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -981,7 +983,7 @@ struct MonthlyRevenueHistoryView: View {
                     Text(student?.primaryDisplayName ?? "—")
                         .font(.body.weight(.medium))
                         .foregroundStyle(.secondary)
-                    Text(hubZh ? "\(contract.bundleSize) 课时包已用完 · 最后一节 \(last.formatted(.dateTime.month(.abbreviated).day()))" : "\(contract.bundleSize)-pack used up · last session \(last.formatted(.dateTime.month(.abbreviated).day()))")
+                    Text(hubZh ? "\(contract.bundleSize) 课时包已用完 · 最后一节 \(last.formatted(.dateTime.month(.abbreviated).day().locale(AreaLanguage.appLocale)))" : "\(contract.bundleSize)-pack used up · last session \(last.formatted(.dateTime.month(.abbreviated).day().locale(AreaLanguage.appLocale)))")
                         .font(.caption)
                         .foregroundStyle(.tertiary)
                 }
@@ -1016,7 +1018,7 @@ struct MonthlyRevenueHistoryView: View {
                         Text(student?.primaryDisplayName ?? "—")
                             .font(.body.weight(.medium))
                             .foregroundStyle(.primary)
-                        Text(hubZh ? "\(contract.bundleSize) 课时包 · 购于 \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day()))" : "\(contract.bundleSize)-pack · purchased \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day()))")
+                        Text(hubZh ? "\(contract.bundleSize) 课时包 · 购于 \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day().locale(AreaLanguage.appLocale)))" : "\(contract.bundleSize)-pack · purchased \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day().locale(AreaLanguage.appLocale)))")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -1147,7 +1149,7 @@ struct MonthlyRevenueHistoryView: View {
     }
 
     private func monthShort(_ date: Date) -> String {
-        date.formatted(.dateTime.month(.abbreviated))
+        date.formatted(.dateTime.month(.abbreviated).locale(AreaLanguage.appLocale))
     }
 
     /// Quick-jump menu in the top-leading slot. Lists the last 12 months with
@@ -1266,16 +1268,17 @@ struct MonthlyRevenueHistoryView: View {
             let size = contract?.bundleSize ?? 0
             let used = contract?.bundleSessionIds.count ?? 0
             let remaining = max(0, size - used)
-            return "Bundle · \(used)/\(size) used · \(remaining) left"
+            return hubZh ? "课时包 · 已用 \(used)/\(size) · 剩 \(remaining) 节"
+                         : "Bundle · \(used)/\(size) used · \(remaining) left"
         case .paygAttendance:
-            return "Pay per session · attended"
+            return hubZh ? "按次付费 · 已上课" : "Pay per session · attended"
         }
     }
 
     // MARK: - Helpers
 
     private func monthLabel(_ date: Date) -> String {
-        date.formatted(.dateTime.month(.wide).year())
+        date.formatted(.dateTime.month(.wide).year().locale(AreaLanguage.appLocale))
     }
 
     private func previousMonth(_ date: Date) -> Date {
@@ -1479,7 +1482,7 @@ struct PrivateClientDetailSheet: View {
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
                 Text("·").foregroundStyle(.tertiary)
-                Text(hubZh ? "购于 \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day().year()))" : "Purchased \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day().year()))")
+                Text(hubZh ? "购于 \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day().year().locale(AreaLanguage.appLocale)))" : "Purchased \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day().year().locale(AreaLanguage.appLocale)))")
                     .foregroundStyle(.secondary)
             }
             .font(.caption)
@@ -1564,7 +1567,7 @@ struct PrivateClientDetailSheet: View {
     private func sessionRow(_ event: SessionEvent, isUpcoming: Bool, unmarked: Bool = false) -> some View {
         HStack(spacing: 12) {
             VStack(spacing: 0) {
-                Text(event.date.formatted(.dateTime.month(.abbreviated)))
+                Text(event.date.formatted(.dateTime.month(.abbreviated).locale(AreaLanguage.appLocale)))
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Text("\(Calendar.current.component(.day, from: event.date))")
@@ -1574,12 +1577,12 @@ struct PrivateClientDetailSheet: View {
             .frame(width: 40)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(event.title.isEmpty ? "Private session" : event.title)
+                Text(event.title.isEmpty ? (hubZh ? "私教课" : "Private session") : event.title)
                     .font(.body.weight(.medium))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                 HStack(spacing: 6) {
-                    Text(event.startTime.formatted(date: .omitted, time: .shortened))
+                    Text(event.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))
                     if let location = event.location, !location.isEmpty {
                         Text("·").foregroundStyle(.tertiary)
                         Text(location).lineLimit(1)
@@ -2311,7 +2314,7 @@ struct ContractDetailSheet: View {
             
             VStack(spacing: 12) {
                 detailRow(label: "Contract #", value: contract.contractLabel)
-                detailRow(label: "Signed Date", value: contract.createdAt.formatted(.dateTime.month(.abbreviated).day().year()))
+                detailRow(label: "Signed Date", value: contract.createdAt.formatted(.dateTime.month(.abbreviated).day().year().locale(AreaLanguage.appLocale)))
                 detailRow(label: "Total Sessions", value: "\(contract.totalSessions)")
                 detailRow(label: "Price per Session", value: contract.pricePerSession.formatted(.currency(code: currency.currencyCode)))
                 

@@ -40,6 +40,8 @@ struct SAMApp: App {
         // The Mac's window is frosted glass and every layer above it is
         // clear (MacGlass; nothing off the Mac).
         MacGlass.install()
+        // Notification cards carry the app's language (NotificationCard).
+        NotificationCard.appLanguage = { UserDefaults.standard.string(forKey: "app_language") ?? "en" }
         #if targetEnvironment(macCatalyst)
         // Every popup on the Mac: no slide-up, window-sized (MacPresentation).
         MacPopups.install()

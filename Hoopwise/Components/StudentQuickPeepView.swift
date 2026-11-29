@@ -214,7 +214,7 @@ struct StudentQuickPeepView: View {
             .filter { $0.manOfTheMatchId == student.id && !SessionLifecycle.didNotHappen($0) }
             .sorted { $0.startTime > $1.startTime }
         guard let last = picks.first else { return [] }
-        let day = last.startTime.formatted(date: .abbreviated, time: .omitted)
+        let day = last.startTime.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale))
         return [StudentInsight(
             title: "Player of the Session ×\(picks.count)", titleChinese: "当堂最佳 ×\(picks.count)",
             description: picks.count == 1 ? "Picked once, on \(day). Worth telling the family."
@@ -662,7 +662,7 @@ struct StudentQuickPeepView: View {
                                 .font(.system(size: 11))
                                 .foregroundColor(.secondary)
                         } else {
-                            Text(contract.enrollmentDate.formatted(.dateTime.month(.abbreviated).day()))
+                            Text(contract.enrollmentDate.formatted(.dateTime.month(.abbreviated).day().locale(AreaLanguage.appLocale)))
                                 .font(.system(size: 20, weight: .bold, design: .rounded))
                                 .foregroundColor(.blue)
                             Text(isChinese ? "入学日期" : "Enrolled")
@@ -676,7 +676,7 @@ struct StudentQuickPeepView: View {
                     
                     VStack(spacing: 4) {
                         if !contract.isPayAsYouGo, let expiry = contract.expiryDate {
-                            Text(expiry.formatted(.dateTime.month(.abbreviated).day()))
+                            Text(expiry.formatted(.dateTime.month(.abbreviated).day().locale(AreaLanguage.appLocale)))
                                 .font(.system(size: 20, weight: .bold, design: .rounded))
                                 .foregroundColor(contract.isExpired ? .red : .secondary)
                             Text(contract.isExpired ? (isChinese ? "已过期" : "Expired") : (isChinese ? "到期日" : "Expires"))

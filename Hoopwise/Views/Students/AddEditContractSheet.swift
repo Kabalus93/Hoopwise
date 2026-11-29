@@ -297,7 +297,7 @@ struct AddEditContractSheet: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(currencyString(payment.amount))
                             .monospacedDigit()
-                        Text(payment.date.formatted(date: .abbreviated, time: .omitted))
+                        Text(payment.date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale)))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -428,7 +428,7 @@ struct AddEditContractSheet: View {
         guard let event = dataManager.sessionEvents.first(where: { $0.id == sessionId }) else {
             return isChinese ? "课程" : "Session"
         }
-        return "\(event.date.formatted(date: .abbreviated, time: .omitted)) · \(event.title)"
+        return "\(event.date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale))) · \(event.title)"
     }
 
     /// Statement and agreement export. Placed on the contract because both

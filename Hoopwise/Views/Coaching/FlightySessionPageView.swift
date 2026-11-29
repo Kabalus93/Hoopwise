@@ -252,9 +252,9 @@ struct FlightySessionPageView: View {
                     heroStatusPill
                     FormatBadge(format: dataManager.sessionFormat(session), size: .compact)
                     heroMetaPill(icon: "calendar",
-                                 value: session.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
+                                 value: session.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().locale(AreaLanguage.appLocale)))
                     heroMetaPill(icon: "clock",
-                                 value: "\(session.startTime.formatted(date: .omitted, time: .shortened)) – \(session.endTime.formatted(date: .omitted, time: .shortened))")
+                                 value: "\(session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale))) – \(session.endTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))")
                 }
             }
             .padding(.leading, embeddedInSplit ? 20 : 72).padding(.trailing, 72)
@@ -815,11 +815,11 @@ struct FlightySessionPageView: View {
                 FormatBadge(format: dataManager.sessionFormat(session), size: .compact)
                 heroMetaPill(
                     icon: "calendar",
-                    value: session.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+                    value: session.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().locale(AreaLanguage.appLocale))
                 )
                 heroMetaPill(
                     icon: "clock",
-                    value: "\(session.startTime.formatted(date: .omitted, time: .shortened)) – \(session.endTime.formatted(date: .omitted, time: .shortened))"
+                    value: "\(session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale))) – \(session.endTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))"
                 )
             }
         }
@@ -880,13 +880,13 @@ struct FlightySessionPageView: View {
     // MARK: - Schedule Bar (Scrollable)
     private var scheduleBar: some View {
         HStack(spacing: 0) {
-            scheduleItem(icon: "calendar", value: session.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
+            scheduleItem(icon: "calendar", value: session.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().locale(AreaLanguage.appLocale)))
             
             Rectangle()
                 .fill(Color.gray.opacity(0.2))
                 .frame(width: 1, height: 30)
             
-            scheduleItem(icon: "clock", value: "\(session.startTime.formatted(date: .omitted, time: .shortened)) - \(session.endTime.formatted(date: .omitted, time: .shortened))")
+            scheduleItem(icon: "clock", value: "\(session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale))) - \(session.endTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
@@ -3477,7 +3477,7 @@ struct FlightySessionPageView: View {
                 }
                 .foregroundStyle(.secondary)
                 Spacer()
-                Text(session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
+                Text(session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(AreaLanguage.appLocale)))
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.tertiary)
             }
@@ -3549,7 +3549,7 @@ struct FlightySessionPageView: View {
         switch choice {
         case .beforeNextClass:
             if let next = nextClassAfterSession {
-                let day = next.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+                let day = next.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(AreaLanguage.appLocale))
                 return isChinese ? "下节课前 · \(day)" : "Before next class · \(day)"
             }
             return isChinese ? "明天" : "Tomorrow"
@@ -3598,7 +3598,7 @@ struct FlightySessionPageView: View {
             } label: {
                 reminderChip(icon: "calendar",
                              text: quickReminderDue == .custom
-                                ? quickReminderCustomDate.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+                                ? quickReminderCustomDate.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(AreaLanguage.appLocale))
                                 : dueLabel(for: quickReminderDue),
                              active: true, tint: .accentColor)
             }
@@ -3932,7 +3932,7 @@ struct FlightySessionPageView: View {
                             }
                             .foregroundStyle(.secondary)
 
-                            Text("· \(prev.startTime.formatted(date: .abbreviated, time: .omitted))")
+                            Text("· \(prev.startTime.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale)))")
                                 .font(.caption2)
                                 .foregroundStyle(.tertiary)
                             Spacer()
@@ -4664,7 +4664,7 @@ struct FlightySessionPageView: View {
         let title = quickNoteTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         let resolvedTitle = title.isEmpty ? (isChinese ? "未命名笔记" : "Untitled Note") : title
         let timePrefix = isChinese ? "时间" : "Time"
-        let entry = "\(resolvedTitle)\n\(cleanBody)\n\(timePrefix): \(Date().formatted(date: .omitted, time: .shortened))"
+        let entry = "\(resolvedTitle)\n\(cleanBody)\n\(timePrefix): \(Date().formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))"
 
         switch notesEditorTarget {
         case .session:

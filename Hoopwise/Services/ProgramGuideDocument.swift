@@ -90,6 +90,7 @@ enum ProgramGuideStore {
 
     private static var demoAcademyName: String? {
         #if DEBUG
+        if let language = DemoAcademy.language { return DemoAcademy.academyName(language) }
         if ScreenshotStore.url != nil { return leakedDemoName }
         #endif
         return nil

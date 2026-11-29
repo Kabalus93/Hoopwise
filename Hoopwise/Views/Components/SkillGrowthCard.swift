@@ -46,8 +46,8 @@ struct SkillGrowthCard: View {
                     }
                     Spacer()
                     if let base = skills.baseline {
-                        Text(isChinese ? "自 \(base.date.formatted(date: .abbreviated, time: .omitted)) · \(skills.history.count) 次评估"
-                                       : "Since \(base.date.formatted(date: .abbreviated, time: .omitted)) · \(skills.history.count) evaluations")
+                        Text(isChinese ? "自 \(base.date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale))) · \(skills.history.count) 次评估"
+                                       : "Since \(base.date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale))) · \(skills.history.count) evaluations")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }

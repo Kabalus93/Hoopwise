@@ -230,7 +230,7 @@ struct TeamPostComposer: View {
                         ForEach(games) { g in
                             let plan = g.curriculum.gamePlan ?? GamePlan()
                             Text((plan.isHome ? "vs " : "@ ") + plan.opponentName(chinese: isChinese) + " · "
-                                 + g.startTime.formatted(.dateTime.day().month(.abbreviated)))
+                                 + g.startTime.formatted(.dateTime.day().month(.abbreviated).locale(AreaLanguage.appLocale)))
                                 .tag(Optional(g.id))
                         }
                     }

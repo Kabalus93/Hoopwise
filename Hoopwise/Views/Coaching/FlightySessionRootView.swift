@@ -1540,12 +1540,12 @@ struct WalletStyleCard: View {
                                 .fill(cardTier.accentColor)
                                 .frame(width: 4, height: 4)
                             if let startDate = program.startDate {
-                                Text("STARTED \(startDate.formatted(.dateTime.month(.abbreviated).day().year()))")
+                                Text("STARTED \(startDate.formatted(.dateTime.month(.abbreviated).day().year().locale(AreaLanguage.appLocale)))")
                                     .font(.system(size: 7, weight: .medium))
                                     .tracking(0.8)
                                     .foregroundColor(cardTier.secondaryTextColor)
                             } else {
-                                Text("CREATED \(program.createdAt.formatted(.dateTime.month(.abbreviated).year()))")
+                                Text("CREATED \(program.createdAt.formatted(.dateTime.month(.abbreviated).year().locale(AreaLanguage.appLocale)))")
                                     .font(.system(size: 7, weight: .medium))
                                     .tracking(0.8)
                                     .foregroundColor(cardTier.secondaryTextColor)
@@ -2201,7 +2201,7 @@ struct FlightySessionsCalendarView: View {
             
             Spacer()
 
-            Text(Date().formatted(date: .omitted, time: .shortened))
+            Text(Date().formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))
                 .font(.caption.bold())
                 .monospacedDigit()
                 .foregroundStyle(Color.accentColor)
@@ -2585,11 +2585,11 @@ struct CompactSessionRow: View {
             Spacer(minLength: 8)
 
             VStack(alignment: .trailing, spacing: 1) {
-                Text(session.startTime.formatted(date: .omitted, time: .shortened))
+                Text(session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))
                     .font(.subheadline.weight(.semibold))
                     .monospacedDigit()
                     .foregroundStyle(isCancelled || isCompleted || isSkipped ? AnyShapeStyle(HierarchicalShapeStyle.tertiary) : (isNow ? AnyShapeStyle(Color.green) : AnyShapeStyle(HierarchicalShapeStyle.primary)))
-                Text(session.endTime.formatted(date: .omitted, time: .shortened))
+                Text(session.endTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))
                     .font(.caption)
                     .monospacedDigit()
                     .foregroundStyle(.tertiary)

@@ -1018,7 +1018,7 @@ struct PlayRow: View {
             Spacer()
             
             // Time
-            Text(play.timestamp.formatted(date: .omitted, time: .shortened))
+            Text(play.timestamp.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))
                 .font(.system(size: 9))
                 .foregroundColor(AppTheme.textTertiary)
         }

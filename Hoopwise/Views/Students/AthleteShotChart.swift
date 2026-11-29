@@ -226,7 +226,7 @@ private struct ShotChartShareCard: View {
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(isChinese ? "投篮热区图" : "SHOT CHART").font(.system(size: 13, weight: .heavy)).foregroundStyle(.orange)
                     if let d = data.lastDate {
-                        Text(d.formatted(.dateTime.year().month(.abbreviated))).font(.system(size: 12)).foregroundStyle(.black.opacity(0.55))
+                        Text(d.formatted(.dateTime.year().month(.abbreviated).locale(AreaLanguage.appLocale))).font(.system(size: 12)).foregroundStyle(.black.opacity(0.55))
                     }
                 }
             }

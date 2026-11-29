@@ -432,7 +432,7 @@ struct HomeSearchView: View {
                 return au ? a.startTime < b.startTime : a.startTime > b.startTime
             }
         add(.sessions, sessions.map { session in
-            let when = session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute())
+            let when = session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute().locale(AreaLanguage.appLocale))
             return HomeSearch.Hit(id: "s\(session.id)", title: session.title,
                                   subtitle: [when, session.location].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "),
                                   target: .session(session))

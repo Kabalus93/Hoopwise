@@ -135,10 +135,10 @@ struct HomeTeamCard: View {
     private var nextValue: String {
         guard let session = summary.nextPractice else { return isChinese ? "未安排" : "Not scheduled" }
         if session.startTime <= .now { return isChinese ? "进行中" : "Now" }
-        let time = session.startTime.formatted(date: .omitted, time: .shortened)
+        let time = session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale))
         if Calendar.current.isDateInToday(session.startTime) { return (isChinese ? "今天 " : "Today ") + time }
         if Calendar.current.isDateInTomorrow(session.startTime) { return (isChinese ? "明天 " : "Tomorrow ") + time }
-        return session.startTime.formatted(.dateTime.weekday(.abbreviated)) + " " + time
+        return session.startTime.formatted(.dateTime.weekday(.abbreviated).locale(AreaLanguage.appLocale)) + " " + time
     }
 
 

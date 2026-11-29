@@ -158,7 +158,7 @@ struct CyclePlannerSheet: View {
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(.secondary)
                     }
-                    Text("\(p.start.formatted(.dateTime.month().day())) – \(p.end.formatted(.dateTime.month().day()))")
+                    Text("\(p.start.formatted(.dateTime.month().day().locale(AreaLanguage.appLocale))) – \(p.end.formatted(.dateTime.month().day().locale(AreaLanguage.appLocale)))")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Text(p.focus.prefix(4).map(\.displayName).joined(separator: " · "))

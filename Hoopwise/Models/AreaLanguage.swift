@@ -60,6 +60,14 @@ nonisolated enum AreaLanguage {
         UserDefaults.standard.string(forKey: "app_language") == "zh"
     }
 
+    /// The locale DATES are written in on the app's own screens: Chinese when
+    /// the app is in Chinese, otherwise the phone's. Without it a date inside a
+    /// Chinese sentence read "Nov 29" — the system formats in the language of
+    /// the app BUNDLE, which is English only.
+    nonisolated static var appLocale: Locale {
+        appIsChinese ? Locale(identifier: "zh_CN") : .current
+    }
+
     /// Whether `area` speaks Chinese right now. Reads the app language from
     /// the key LocalizationManager writes, so it works off the main actor.
     nonisolated static func isChinese(_ area: Area, defaults: UserDefaults = .standard) -> Bool {

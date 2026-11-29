@@ -1345,14 +1345,14 @@ struct FlightyPhaseSessionRow: View {
                     HStack(spacing: 3) {
                         Image(systemName: "calendar")
                             .font(.system(size: 9))
-                        Text(session.date.formatted(.dateTime.month(.abbreviated).day()))
+                        Text(session.date.formatted(.dateTime.month(.abbreviated).day().locale(AreaLanguage.appLocale)))
                             .font(.system(size: 11))
                     }
                     
                     HStack(spacing: 3) {
                         Image(systemName: "clock")
                             .font(.system(size: 9))
-                        Text(session.startTime.formatted(date: .omitted, time: .shortened))
+                        Text(session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale)))
                             .font(.system(size: 11))
                     }
                     
@@ -1697,7 +1697,7 @@ struct ProgramSessionsListView: View {
         return buckets.keys.sorted().map { monthStart in
             MonthGroup(
                 id: monthStart,
-                label: monthStart.formatted(.dateTime.month(.wide).year()),
+                label: monthStart.formatted(.dateTime.month(.wide).year().locale(AreaLanguage.appLocale)),
                 sessions: (buckets[monthStart] ?? []).sorted { $0.date < $1.date }
             )
         }

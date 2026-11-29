@@ -43,7 +43,7 @@ struct ShootingProfileSection: View {
                     VStack(alignment: .trailing, spacing: 2) {
                         Text(ShootingResult.text(latest.value, mode: mode, chinese: isChinese))
                             .font(.title3.weight(.bold)).monospacedDigit()
-                        Text(latest.date.formatted(.dateTime.month(.abbreviated).day()))
+                        Text(latest.date.formatted(.dateTime.month(.abbreviated).day().locale(AreaLanguage.appLocale)))
                             .font(.caption2).foregroundStyle(.secondary)
                     }
                 }

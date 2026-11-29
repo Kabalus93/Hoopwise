@@ -15,6 +15,7 @@ import Foundation
 /// enrolled in, and the staff coaches those programs name.
 enum ScreenshotStore {
     static var isActive = false
+    private static var didReset = false
 
     static var url: URL? {
         guard let dir = WidgetShared.containerURL?
@@ -24,6 +25,21 @@ enum ScreenshotStore {
         // `screenshots.store.on` beside the store (25 Nov 2026 — a debug
         // install on someone else's iPad opened from the home screen, where
         // no environment is passed).
+        // The FICTIONAL academy (DemoAcademy.swift): its own empty file per
+        // language, seeded from nothing — never a copy of the synced store.
+        if let language = DemoAcademy.language {
+            let store = dir.appendingPathComponent("demo-academy-\(language).store")
+            if ProcessInfo.processInfo.environment["HOOPWISE_DEMO_ACADEMY_RESET"] == "1", !didReset {
+                didReset = true
+                for suffix in ["", "-wal", "-shm"] {
+                    try? FileManager.default.removeItem(at: dir.appendingPathComponent(store.lastPathComponent + suffix))
+                }
+                UserDefaults.standard.removeObject(forKey: "demoAcademy.\(language).todaySessionId")
+                UserDefaults.standard.removeObject(forKey: "demoAcademy.\(language).nextSessionId")
+            }
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            return store
+        }
         let marked = FileManager.default.fileExists(atPath: dir.appendingPathComponent("screenshots.store.on").path)
         guard ProcessInfo.processInfo.environment["HOOPWISE_SCREENSHOT_STORE"] == "1" || marked else { return nil }
         return dir.appendingPathComponent("screenshots.store")
@@ -31,6 +47,8 @@ enum ScreenshotStore {
 
     /// First run: copy the synced store's files. Never overwrites.
     static func seedIfNeeded() {
+        // The fictional academy starts empty.
+        guard DemoAcademy.language == nil else { return }
         guard let url, !FileManager.default.fileExists(atPath: url.path) else { return }
         let dir = url.deletingLastPathComponent()
         for suffix in ["", "-wal", "-shm"] {
@@ -47,6 +65,11 @@ enum ScreenshotStore {
     @MainActor
     static func prune(dataManager dm: DataManager) {
         guard isActive else { return }
+        // The fictional academy is seeded, never pruned from real data.
+        if let language = DemoAcademy.language {
+            DemoAcademy.prepare(dataManager: dm, language: language)
+            return
+        }
         let demoStudents = Set(dm.students
             .filter { ($0.chineseName ?? "").isEmpty }
             .map(\.id))

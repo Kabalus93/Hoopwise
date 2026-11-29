@@ -324,7 +324,7 @@ private struct TransferImportView: View {
             List {
                 Section {
                     summaryRow(isChinese ? "格式版本" : "Schema", "v\(bundle.schemaVersion)")
-                    summaryRow(isChinese ? "导出时间" : "Exported", bundle.exportedAt.formatted(date: .abbreviated, time: .shortened))
+                    summaryRow(isChinese ? "导出时间" : "Exported", bundle.exportedAt.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(AreaLanguage.appLocale)))
                     if let by = bundle.exportedBy { summaryRow(isChinese ? "来自" : "From", by) }
                 }
                 Section {

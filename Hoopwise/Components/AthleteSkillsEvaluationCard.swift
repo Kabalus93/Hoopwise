@@ -261,11 +261,11 @@ struct AthleteSkillsEvaluationCard: View {
             if skills.isEvaluated, let lastDate = skills.lastEvaluatedDate {
                 HStack {
                     Image(systemName: "clock").font(.system(size: 9))
-                    Text((isChinese ? "最近评估：\(lastDate.formatted(date: .abbreviated, time: .omitted))"
-                                    : "Last evaluated: \(lastDate.formatted(date: .abbreviated, time: .omitted))")
+                    Text((isChinese ? "最近评估：\(lastDate.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale)))"
+                                    : "Last evaluated: \(lastDate.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale)))")
                          + (skills.baseline.map { base in
-                             isChinese ? " · 共 \(skills.history.count) 次，变化自 \(base.date.formatted(date: .abbreviated, time: .omitted))"
-                                       : " · \(skills.history.count) evaluations, change since \(base.date.formatted(date: .abbreviated, time: .omitted))"
+                             isChinese ? " · 共 \(skills.history.count) 次，变化自 \(base.date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale)))"
+                                       : " · \(skills.history.count) evaluations, change since \(base.date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(AreaLanguage.appLocale)))"
                          } ?? ""))
                         .font(.system(size: 10))
                 }

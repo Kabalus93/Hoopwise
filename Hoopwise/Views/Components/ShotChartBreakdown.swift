@@ -185,7 +185,7 @@ struct SessionShotChartShareCard: View {
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(chinese ? "投篮热区图" : "SHOT CHART").font(.system(size: 13, weight: .heavy)).foregroundStyle(.orange)
-                    Text(date.formatted(.dateTime.year().month(.abbreviated).day()))
+                    Text(date.formatted(.dateTime.year().month(.abbreviated).day().locale(AreaLanguage.appLocale)))
                         .font(.system(size: 12)).foregroundStyle(.black.opacity(0.55))
                 }
             }

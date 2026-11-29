@@ -315,9 +315,9 @@ struct TeamWorkoutView: View {
                         NavigationLink(destination: FlightySessionPageView(session: session, accessMode: .execution)) {
                             HStack {
                                 VStack(alignment: .leading, spacing: 1) {
-                                    Text(session.startTime.formatted(.dateTime.weekday(.wide).day().month(.abbreviated)))
+                                    Text(session.startTime.formatted(.dateTime.weekday(.wide).day().month(.abbreviated).locale(AreaLanguage.appLocale)))
                                         .font(.body.weight(.medium))
-                                    Text(session.startTime.formatted(date: .omitted, time: .shortened)
+                                    Text(session.startTime.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(AreaLanguage.appLocale))
                                          + " · " + (isChinese ? "\(session.curriculum.skillDrillIds.count + session.curriculum.warmupDrillIds.count) 个训练"
                                                               : "\(session.curriculum.skillDrillIds.count + session.curriculum.warmupDrillIds.count) drills"))
                                         .font(.caption).foregroundStyle(.secondary)

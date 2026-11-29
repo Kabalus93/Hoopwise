@@ -1009,13 +1009,13 @@ struct FlightyCoachProfileView: View {
         Section {
             legalLink(title: isChinese ? "帮助" : "Help",
                       systemImage: "questionmark.circle",
-                      urlString: "https://support.apple.com")
+                      urlString: "https://hoopwise.base44.app/Support")
             legalLink(title: isChinese ? "隐私" : "Privacy",
                       systemImage: "lock.shield",
-                      urlString: "https://www.apple.com/legal/privacy")
+                      urlString: "https://hoopwise.base44.app/Privacy")
             legalLink(title: isChinese ? "条款" : "Terms",
                       systemImage: "doc.text",
-                      urlString: "https://www.apple.com/legal/internet-services/terms")
+                      urlString: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
         }
     }
 
