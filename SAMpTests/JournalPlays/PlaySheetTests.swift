@@ -93,7 +93,7 @@ struct PlaySheetTests {
     @Test func sheetsAreA4AndAWrinkleStartsAPage() throws {
         let step = PlaySheet.Step(diagram: diagram, caption: "Entry", text: "1 pushes to the wing.")
         var sheet = PlaySheet(
-            playName: "Wing Entry", category: .halfCourt, court: .half, situation: "Against man", idea: "Get 2 a corner three.",
+            playName: "Wing Entry", category: .setSeries, court: .half, situation: "Against man", idea: "Get 2 a corner three.",
             parts: [.init(kind: .concept, name: "Wing Entry", notes: "", steps: [step, step]),
                     .init(kind: .wrinkle, name: "Back door", notes: "If 2 is denied.", steps: [step])],
             teamName: "Hawks", teamColor: .systemBlue, academy: "Academy",

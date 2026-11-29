@@ -140,7 +140,8 @@ extension ConnectorToolRegistry {
                 description: "Save a new play in the coach's library, drawn step by step, with optional wrinkles and variations. Call get_play_drawing_guide first. Everything is checked before anything is saved; a mistake comes back naming the field. Warnings (saved, but probably not meant) come back too — fix them with update_play_step.",
                 schema: playSchema([
                     "name": ["type": "string"],
-                    "category": ["type": "string", "enum": ["transition", "half_court", "baseline_inbound", "sideline_inbound", "versus_man", "other"]],
+                    "category": ["type": "string", "enum": JournalPlayAuthoring.categoryNames,
+                                 "description": "What the play does. The library is arranged by it."],
                     "court": ["type": "string", "enum": ["half", "full"]],
                     "situation": ["type": "string", "description": "When it's run, e.g. \"After a made basket against a 2-3 zone\""],
                     "concept": ["type": "string", "description": "The idea and the roles"],
@@ -167,7 +168,8 @@ extension ConnectorToolRegistry {
                 schema: playSchema([
                     "play_id": playProperty,
                     "name": ["type": "string"],
-                    "category": ["type": "string", "enum": ["transition", "half_court", "baseline_inbound", "sideline_inbound", "versus_man", "other"]],
+                    "category": ["type": "string", "enum": JournalPlayAuthoring.categoryNames,
+                                 "description": "What the play does. The library is arranged by it."],
                     "court": ["type": "string", "enum": ["half", "full"]],
                     "situation": ["type": "string"], "concept": ["type": "string"],
                     "source": ["type": "string"], "source_url": ["type": "string"],

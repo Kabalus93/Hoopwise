@@ -7,12 +7,16 @@ struct JournalNewPlaySheet: View {
     /// A play that starts from a drawing (the Coach board's Save as Play):
     /// its steps become the concept's, on the drawing's court.
     var drawing: DrillDrawing? = nil
+    /// What it does, when the library is showing one group.
+    var suggested: JournalPlayCategory? = nil
     let created: (JournalPlay) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @State private var name = ""
-    @State private var category = JournalPlayCategory.halfCourt
+    @State private var category = JournalPlayCategory.setSeries
+    /// The coach chose it (or the library did): the name stops suggesting.
+    @State private var categoryChosen = false
     @State private var court = JournalCourtKind.half
     @FocusState private var nameFocused: Bool
 
@@ -27,7 +31,8 @@ struct JournalNewPlaySheet: View {
                         .submitLabel(.done)
                 }
                 Section {
-                    JournalPlayCategoryPicker(selection: $category)
+                    JournalPlayCategoryPicker(selection: Binding(get: { category },
+                                                                 set: { category = $0; categoryChosen = true }))
                     if drawing == nil { JournalPlayCourtPicker(selection: $court) }
                 } footer: {
                     if let drawing {
@@ -59,7 +64,19 @@ struct JournalNewPlaySheet: View {
                     .disabled(trimmed.isEmpty)
                 }
             }
-            .onAppear { nameFocused = true }
+            .onAppear {
+                nameFocused = true
+                if let suggested {
+                    category = suggested
+                    categoryChosen = true
+                }
+            }
+            // "Spain pick-and-roll" is an action, "Horns" a set: the name
+            // fills the picker until the coach picks.
+            .onChange(of: name) {
+                guard !categoryChosen, let kind = JournalPlayPurpose.fromName(name) else { return }
+                category = kind
+            }
         }
         .presentationDetents([.medium, .large])
     }
@@ -210,17 +227,30 @@ struct JournalPlayPartSheet: View {
     }
 }
 
+/// What a play does: every kind, under its group's name where a group has
+/// several.
 struct JournalPlayCategoryPicker: View {
     @Binding var selection: JournalPlayCategory
 
     var body: some View {
         Picker(selection: $selection) {
-            ForEach(JournalPlayCategory.allCases) { category in
-                JText(category.label).tag(category)
+            ForEach(JournalPlayGroup.allCases) { group in
+                if group.kinds.count > 1 {
+                    Section {
+                        ForEach(group.kinds) { kind in
+                            JText(kind.label).tag(kind)
+                        }
+                    } header: {
+                        JText(group.title)
+                    }
+                } else if let kind = group.kinds.first {
+                    JText(kind.label).tag(kind)
+                }
             }
         } label: {
-            JText("Category")
+            JText("What it does")
         }
+        .accessibilityIdentifier("plays.kindPicker")
     }
 }
 

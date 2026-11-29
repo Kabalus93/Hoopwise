@@ -6,7 +6,7 @@ import Testing
 // Part of the serialized Model suite: it shares the test store.
 extension JournalPlayModelTests {
     private func horns(in context: ModelContext) -> JournalPlay {
-        let play = JournalPlay(name: "Horns", category: .halfCourt, court: .half)
+        let play = JournalPlay(name: "Horns", category: .setSeries, court: .half)
         context.insert(play)
         let concept = JournalPlayPart(kind: .concept, name: "Horns", order: 0)
         context.insert(concept)
@@ -27,7 +27,7 @@ extension JournalPlayModelTests {
         let step = try #require(play.conceptPart?.sortedSteps.first)
         #expect(step.diagram == JournalPlayMathTests.entry)
         #expect(play.parts(.wrinkle).map(\.name) == ["Flare"])
-        #expect(play.category == .halfCourt && play.court == .half)
+        #expect(play.category == .setSeries && play.court == .half)
     }
 
     @Test func deletingAPlayDeletesItsPartsAndSteps() throws {

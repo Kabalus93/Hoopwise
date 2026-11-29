@@ -44,7 +44,8 @@ enum JournalPlayLibrary {
 
     struct StarterPlay: Decodable, Sendable {
         let key: String
-        let category: JournalPlayCategory
+        /// As the file names it: a kind, or a value from before kinds.
+        let category: String
         let court: JournalCourtKind
         let name: Localized
         let situation: Localized
@@ -131,7 +132,9 @@ enum JournalPlayLibrary {
 
     @discardableResult
     static func insert(_ starter: StarterPlay, order: Int, into context: ModelContext, language: Language) -> JournalPlay {
-        let play = JournalPlay(name: starter.name.text(language), category: starter.category, court: starter.court)
+        let kind = JournalPlayPurpose.resolve(raw: starter.category, starterKey: starter.key,
+                                              name: starter.name.en, situation: starter.situation.en)
+        let play = JournalPlay(name: starter.name.text(language), category: kind, court: starter.court)
         context.insert(play)
         play.situation = starter.situation.text(language)
         play.concept = starter.concept.text(language)

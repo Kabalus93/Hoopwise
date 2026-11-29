@@ -362,11 +362,9 @@ struct SessionPlayPicker: View {
                 } else if shown.isEmpty {
                     ContentUnavailableView.search(text: search)
                 } else {
-                    ForEach(JournalPlayCategory.allCases) { category in
-                        let plays = shown.filter { $0.category == category }
-                        if !plays.isEmpty {
-                            Section { ForEach(plays) { row($0) } } header: { JText(category.label) }
-                        }
+                    // By what a play does, as in Hub → Plays.
+                    ForEach(JournalPlayShelf.shelves(shown) { $0.category }) { shelf in
+                        Section { ForEach(shelf.items) { row($0) } } header: { JText(shelf.group.title) }
                     }
                 }
             }

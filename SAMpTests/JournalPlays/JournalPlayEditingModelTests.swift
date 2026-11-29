@@ -7,8 +7,8 @@ import Testing
 extension JournalPlayModelTests {
     @Test func aNewPlayHasAConceptReadyToDraw() throws {
         let context = try JournalPlayTestStore.freshContext()
-        let first = JournalPlay.create(name: "Spain", category: .halfCourt, court: .half, in: context)
-        let second = JournalPlay.create(name: "Floppy", category: .halfCourt, court: .half, in: context)
+        let first = JournalPlay.create(name: "Spain", category: .setSeries, court: .half, in: context)
+        let second = JournalPlay.create(name: "Floppy", category: .setSeries, court: .half, in: context)
         try context.save()
         #expect(second.order == first.order + 1)
         let concept = try #require(second.conceptPart)
@@ -18,7 +18,7 @@ extension JournalPlayModelTests {
 
     @Test func aWrinkleStartsFromTheConceptsSet() throws {
         let context = try JournalPlayTestStore.freshContext()
-        let play = JournalPlay.create(name: "Horns", category: .halfCourt, court: .half, in: context)
+        let play = JournalPlay.create(name: "Horns", category: .setSeries, court: .half, in: context)
         play.conceptPart?.sortedSteps.first?.diagram = JournalPlayMathTests.entry
         let twist = play.addPart(.wrinkle, name: "Twist", in: context)
         try context.save()
@@ -30,7 +30,7 @@ extension JournalPlayModelTests {
 
     @Test func aStepAfterAnotherStartsWhereItEnds() throws {
         let context = try JournalPlayTestStore.freshContext()
-        let play = JournalPlay.create(name: "Zone", category: .halfCourt, court: .half, in: context)
+        let play = JournalPlay.create(name: "Zone", category: .setSeries, court: .half, in: context)
         let concept = try #require(play.conceptPart)
         let first = try #require(concept.sortedSteps.first)
         first.diagram = JournalPlayMathTests.entry
@@ -46,7 +46,7 @@ extension JournalPlayModelTests {
 
     @Test func partsMoveWithinTheirKind() throws {
         let context = try JournalPlayTestStore.freshContext()
-        let play = JournalPlay.create(name: "Horns", category: .halfCourt, court: .half, in: context)
+        let play = JournalPlay.create(name: "Horns", category: .setSeries, court: .half, in: context)
         let twist = play.addPart(.wrinkle, name: "Twist", in: context)
         let down = play.addPart(.variation, name: "Down", in: context)
         let flare = play.addPart(.wrinkle, name: "Flare", in: context)
@@ -60,7 +60,7 @@ extension JournalPlayModelTests {
 
     @Test func changingTheCourtRedrawsEveryStep() throws {
         let context = try JournalPlayTestStore.freshContext()
-        let play = JournalPlay.create(name: "Break", category: .transition, court: .half, in: context)
+        let play = JournalPlay.create(name: "Break", category: .fastBreak, court: .half, in: context)
         play.changeCourt(to: .full)
         #expect(play.court == .full)
         let step = try #require(play.conceptPart?.sortedSteps.first)

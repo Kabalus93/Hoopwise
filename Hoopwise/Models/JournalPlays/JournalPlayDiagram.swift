@@ -252,29 +252,6 @@ nonisolated struct JournalPlayDiagram: Codable, Equatable, Sendable {
 
 import Foundation
 
-/// When a play is run. The library is grouped by these.
-nonisolated enum JournalPlayCategory: String, CaseIterable, Identifiable, Codable, Sendable {
-    case transition
-    case halfCourt
-    case baselineInbound
-    case sidelineInbound
-    case versusMan
-    case other
-
-    var id: String { rawValue }
-
-    var label: JPString {
-        switch self {
-        case .transition: "Transition"
-        case .halfCourt: "Half court"
-        case .baselineInbound: "Baseline inbound"
-        case .sidelineInbound: "Sideline inbound"
-        case .versusMan: "Against man-to-man"
-        case .other: "Other"
-        }
-    }
-}
-
 /// The parts of a play: its concept (the base action), then wrinkles (a
 /// small change the defense doesn't expect) and variations (another way
 /// into the same idea).

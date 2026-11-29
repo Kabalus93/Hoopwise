@@ -11,7 +11,10 @@ import SwiftData
 final class JournalPlay {
     var createdAt: Date = Date.now
     var name: String = ""
-    var categoryRaw: String = JournalPlayCategory.halfCourt.rawValue
+    /// A `JournalPlayCategory`, or a value from before kinds ("halfCourt",
+    /// "transition", "versusMan") — read through `category`. The default is
+    /// the literal it always was, so the schema is unchanged.
+    var categoryRaw: String = "halfCourt"
     var courtRaw: String = JournalCourtKind.half.rawValue
     /// When you run it ("After a defensive rebound or made basket").
     var situation: String = ""
@@ -33,9 +36,17 @@ final class JournalPlay {
         self.courtRaw = court.rawValue
     }
 
+    /// What the play does. A play filed before kinds (29 Nov 2026) reads as
+    /// the kind its name says; the stored value changes only when it is set.
     var category: JournalPlayCategory {
-        get { JournalPlayCategory(rawValue: categoryRaw) ?? .other }
+        get { JournalPlayPurpose.resolve(raw: categoryRaw, starterKey: starterKey, name: name, situation: situation) }
         set { categoryRaw = newValue.rawValue }
+    }
+
+    /// Placed by its name: nobody has filed it since kinds (a starter play
+    /// is placed by its key, which is exact).
+    var isPlacedByName: Bool {
+        JournalPlayPurpose.isOld(categoryRaw) && starterKey.flatMap { JournalPlayPurpose.starters[$0] } == nil
     }
 
     var court: JournalCourtKind {

@@ -72,7 +72,7 @@ struct JournalPlayStringsTests {
 
     @Test func everyCategoryAndToolHasChinese() {
         for category in JournalPlayCategory.allCases {
-            #expect(JournalPlayStrings.table[category.label.key]?.zh != nil, "\(category)")
+            #expect((JournalPlayStrings.table[category.label.key] ?? JournalPlayStringsAdded.table[category.label.key])?.zh != nil, "\(category)")
         }
         for kind in JournalPlayPartKind.allCases {
             #expect(JournalPlayStrings.table[kind.label.key]?.zh != nil, "\(kind)")

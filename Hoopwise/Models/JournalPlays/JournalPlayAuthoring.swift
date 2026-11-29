@@ -49,7 +49,10 @@ enum JournalPlayAuthoring {
     y 0–15 across. Half-court line x 14. Free-throw lines x 5.8 and 22.2; lanes y 5.05–9.95.
     Players may stand up to 1.3 m outside the lines (an inbounder on the baseline: half y ≈ −0.7).
 
-    A PLAY = name, category (transition | half_court | baseline_inbound | sideline_inbound | versus_man | other), court (half | full), \
+    A PLAY = name, category = WHAT IT DOES (fast_break | early_offense | press_break · set_series = a play called from one alignment, \
+    with its options · trigger = the entry that starts the offense · action = a two- or three-player building block · \
+    motion = an offense that keeps flowing by rules · zone_offense · baseline_inbound | sideline_inbound | special = after a \
+    time-out, last shot · man_defense | zone_defense | press_defense · other), court (half | full), \
     situation ("when it's run"), concept (the idea and the roles), source, then PARTS: the concept's steps, and optional wrinkles \
     (a small change the defence doesn't expect) and variations (another way into the same idea), each with its own steps.
 
@@ -170,18 +173,15 @@ enum JournalPlayAuthoring {
         return p
     }
 
-    static func category(_ raw: Any?) throws -> JournalPlayCategory? {
+    /// The connector's names for what a play does.
+    static let categoryNames = JournalPlayCategory.allCases.map(\.connectorName)
+
+    /// A category as given: a kind, or one of the names from before kinds
+    /// (half_court, versus_man, transition), read through the play's name.
+    static func category(_ raw: Any?, name: String, situation: String) throws -> JournalPlayCategory? {
         guard let text = raw as? String else { return nil }
-        let key = text.lowercased().replacingOccurrences(of: "_", with: "").replacingOccurrences(of: "-", with: "")
-            .replacingOccurrences(of: " ", with: "")
-        let aliases: [String: JournalPlayCategory] = [
-            "transition": .transition, "fastbreak": .transition, "halfcourt": .halfCourt,
-            "baselineinbound": .baselineInbound, "blob": .baselineInbound, "sidelineinbound": .sidelineInbound,
-            "slob": .sidelineInbound, "versusman": .versusMan, "againstman": .versusMan, "againstmantoman": .versusMan,
-            "man": .versusMan, "other": .other,
-        ]
-        guard let category = aliases[key] else {
-            throw JournalPlayAuthoringError.invalid("category \"\(text)\": transition, half_court, baseline_inbound, sideline_inbound, versus_man or other.")
+        guard let category = JournalPlayPurpose.named(text, name: name, situation: situation) else {
+            throw JournalPlayAuthoringError.invalid("category \"\(text)\": \(categoryNames.joined(separator: ", ")).")
         }
         return category
     }
@@ -405,7 +405,10 @@ enum JournalPlayAuthoring {
             throw JournalPlayAuthoringError.invalid("name: the play's name.")
         }
         let court = try court(spec["court"]) ?? .half
-        let category = try category(spec["category"]) ?? .halfCourt
+        let situation = (spec["situation"] as? String ?? "").trimmed
+        // No category given: what the name says, as for a play from before kinds.
+        let category = try category(spec["category"], name: name, situation: situation)
+            ?? JournalPlayPurpose.suggest(old: "halfCourt", name: name, situation: situation)
         let start = JournalPlayMath.defaultAlignment(court)
         let (conceptSteps, conceptWarnings) = try steps(spec["steps"], start: start, court: court,
                                                         label: "steps", required: true)
@@ -533,7 +536,8 @@ enum JournalPlayAuthoring {
 
     /// The play's details; a court change turns every drawing to the new court.
     static func updatePlay(_ play: JournalPlay, _ spec: [String: Any], in context: ModelContext) throws {
-        let category = try category(spec["category"])
+        let category = try category(spec["category"], name: (spec["name"] as? String)?.trimmed ?? play.name,
+                                    situation: (spec["situation"] as? String)?.trimmed ?? play.situation)
         let court = try court(spec["court"])
         if let name = (spec["name"] as? String)?.trimmed {
             guard !name.isEmpty else { throw JournalPlayAuthoringError.invalid("name cannot be empty.") }
@@ -580,16 +584,7 @@ enum JournalPlayAuthoring {
         return out
     }
 
-    static func categoryName(_ c: JournalPlayCategory) -> String {
-        switch c {
-        case .transition: "transition"
-        case .halfCourt: "half_court"
-        case .baselineInbound: "baseline_inbound"
-        case .sidelineInbound: "sideline_inbound"
-        case .versusMan: "versus_man"
-        case .other: "other"
-        }
-    }
+    static func categoryName(_ c: JournalPlayCategory) -> String { c.connectorName }
 
     static func brief(_ play: JournalPlay) -> [String: Any] {
         [

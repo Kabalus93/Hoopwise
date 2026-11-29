@@ -3939,6 +3939,47 @@ HOOPWISE_SHOT=coachBoard. Tests: CoachBoardUITests (opens in the editor,
 draw, steps button, relaunch → still there, Save → Play/Drill, Clear; full
 court upright; ball rule + play in place), SkillIntegrationTests.
 
+## Plays arranged by what they do (29 Nov 2026, Luther)
+"Make play in the hub easier to navigate. arrange plays by what they do.
+Transitions, defense, dead ball (inbounds), set series, triggers, actions."
+Before, a play was filed by WHERE it runs, and 20 of his 26 plays were under
+"Half court". Models/JournalPlays/JournalPlayPurpose.swift: `JournalPlayCategory`
+is now a KIND (fastBreak, earlyOffense, pressBreak · setSeries · trigger ·
+action · motion · zoneOffense · baselineInbound, sidelineInbound, special
+(after a time-out / last shot) · manDefense, zoneDefense, pressDefense · other).
+Each kind belongs to a `JournalPlayGroup`, and each group to one of TWO
+HALVES, `JournalPlaySide` OFFENSE | DEFENSE (30 Nov 2026, Luther: "2 big
+subcategories: Defense and offense"). Offense: Transition, Set series,
+Triggers, Actions, Motion and continuity, Against a zone, Dead ball (inbounds
+are offense). Defense: Man-to-man, Zone, Press and traps. Then Other. The
+library, the plan picker and the connector all use these groups.
+NO SCHEMA CHANGE: it is stored in the same `categoryRaw` string. OLD VALUES
+("halfCourt", "transition", "versusMan") are NEVER rewritten in bulk —
+`JournalPlayPurpose.resolve` reads them as the kind the play's NAME says
+(whole words: "Spain pick-and-roll" → action, "Program" ≠ "ram"), then its
+situation, else a set; old "transition" splits into break / early / press
+break. Starter plays go by key (`starters`). The stored string changes only
+when the coach moves the play. An older build reads a new value as "Other".
+LIBRARY (JournalPlaysScreen): ONE dropdown button at the top
+(`plays.filter`, "All plays 25 ⌄"; pinned on iPhone/iPad, scrolling with the
+page on the Mac). It replaced a row of group chips (Luther, 30 Nov: "instead
+of a whole row at the top make it a dropdown menu that appears on tap"). The
+menu: All plays · OFFENSE: All offense, then its groups · DEFENSE: All
+defense, then its groups · Other — each with its count (`PlaysFilter` .all
+/ .side / .group). All shows "Offense 25" and "Defense N" as big titles
+(tap = that half alone), every group under them with a one-line description
+(tap the header = that group alone). On a phone a group with several kinds
+is split under kind headers; in columns (2 from 680 pt, 3 from 1080) each
+card names its kind instead. Search covers the whole library. Hold (or
+right-click) → MOVE TO (Undo) files a play. A group with no plays offers New play, and the new play starts in that
+group. New play's "What it does" picker is grouped, and it fills itself from
+the name until the coach picks. A footnote says how many plays were placed
+by their name. CONNECTOR: category takes the kinds (`connectorName`), plus
+the old names (read through the play's name) and aliases (blob, slob, ato,
+continuity …); the guide explains each kind. DEBUG HOOPWISE_PLAYS_GROUP=<group | offense | defense> (shot plays);
+HOOPWISE_DEMO_PLAYS=1|clear (demo store only) adds 18 well-known plays filed
+the old way. Tests: JournalPlayPurposeTests, PlaysLibraryGroupsUITests (iPad mini).
+
 ## Team plays: faces, follow a player, play sheets (23 Nov 2026, Luther)
 "When I'm using a play in a team practice or team option in the hub, let me
 have the choice of having either numbers or bubble pictures on the play … share

@@ -296,6 +296,7 @@ struct JournalPlaysLaunch {
 
     var open: String? { env["HOOPWISE_PLAYS_OPEN"] }
     var play: String? { env["HOOPWISE_PLAYS_PLAY"] }
+    var group: String? { env["HOOPWISE_PLAYS_GROUP"] }
     var part: Int? { env["HOOPWISE_PLAYS_PART"].flatMap(Int.init) }
     var step: Int? { env["HOOPWISE_PLAYS_STEP"].flatMap(Int.init) }
     func opens(_ name: String) -> Bool { open == name }

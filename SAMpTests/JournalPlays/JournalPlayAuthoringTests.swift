@@ -59,7 +59,7 @@ struct JournalPlayAuthoringTests {
         let context = try JournalPlayTestStore.freshContext()
         let made = try JournalPlayAuthoring.createPlay(Self.horns(), in: context)
         let play = made.play
-        #expect(play.name == "Horns Flare" && play.category == .halfCourt && play.court == .half)
+        #expect(play.name == "Horns Flare" && play.category == .setSeries && play.court == .half)
         #expect(play.situation == "Early offence or after a timeout")
         let steps = try #require(play.conceptPart?.sortedSteps)
         #expect(steps.map(\.caption) == ["Set", "Shot"])
@@ -155,7 +155,11 @@ struct JournalPlayAuthoringTests {
         #expect(first.caption == "Horns" && first.diagram.defense.isEmpty && first.diagram.actions.count == 3)
 
         try JournalPlayAuthoring.updatePlay(play, ["court": "full", "category": "transition"], in: context)
-        #expect(play.court == .full && play.category == .transition)
+        // "transition" is a name from before kinds: read through the play
+        // ("Early offence or after a timeout").
+        #expect(play.court == .full && play.category == .earlyOffense)
+        try JournalPlayAuthoring.updatePlay(play, ["category": "press_defense"], in: context)
+        #expect(play.category == .pressDefense && play.categoryRaw == "pressDefense")
         #expect(play.conceptPart?.sortedSteps[1].diagram.actions[1].path.last == P(26.425, 7.5))
 
         let (variation, _) = try JournalPlayAuthoring.addPart(to: play, [

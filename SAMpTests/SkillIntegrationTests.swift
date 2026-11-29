@@ -178,7 +178,7 @@ final class SkillIntegrationTests: XCTestCase {
         board.steps[0].diagram.cones = [JournalCourtPoint(3, 3)]
         board.steps[0].caption = "Entry"
         board.steps.append(DrillDrawing.Step(diagram: JournalPlayMath.defaultAlignment(.half), caption: "Swing"))
-        let play = JournalPlay.create(name: "Board play", category: .halfCourt, court: board.court, in: context)
+        let play = JournalPlay.create(name: "Board play", category: .setSeries, court: board.court, in: context)
         let concept = try XCTUnwrap(play.conceptPart)
         play.fill(concept, with: board, in: context)
         XCTAssertEqual(concept.sortedSteps.map(\.caption), ["Entry", "Swing"])

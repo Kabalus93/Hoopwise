@@ -78,16 +78,7 @@ extension PlaySheet {
         switch kind { case .concept: 0; case .wrinkle: 1; case .variation: 2 }
     }
 
-    static func categoryTitle(_ c: JournalPlayCategory, chinese: Bool) -> String {
-        switch c {
-        case .transition: chinese ? "转换进攻" : "Transition"
-        case .halfCourt: chinese ? "半场进攻" : "Half court"
-        case .baselineInbound: chinese ? "底线发球" : "Baseline inbound"
-        case .sidelineInbound: chinese ? "边线发球" : "Sideline inbound"
-        case .versusMan: chinese ? "对人盯人" : "Against man-to-man"
-        case .other: chinese ? "其他" : "Other"
-        }
-    }
+    static func categoryTitle(_ c: JournalPlayCategory, chinese: Bool) -> String { jp(c.label, chinese: chinese) }
 }
 
 @MainActor
@@ -356,7 +347,7 @@ enum PlaySheetDocument {
         let category = PlaySheet.categoryTitle(sheet.category, chinese: sheet.chinese)
         let courtName = sheet.court == .full ? (sheet.chinese ? "全场" : "Full court") : (sheet.chinese ? "半场" : "Half court")
         var meta = [category]
-        if courtName != category && !(sheet.court == .half && sheet.category == .halfCourt) { meta.append(courtName) }
+        meta.append(courtName)
         meta.append(sheet.chinese ? "\(steps) 步" : "\(steps) step\(steps == 1 ? "" : "s")")
         let extras = sheet.parts.count - 1
         if extras > 0 { meta.append(sheet.chinese ? "\(extras) 个变化" : "\(extras) option\(extras == 1 ? "" : "s")") }
