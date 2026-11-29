@@ -307,3 +307,16 @@ All 32 are in DECISIONS.md with reasons. The ones most worth a second look:
 7. **Shared simulators and another session.** I worked only on simulators I
    created, in a worktree, on my own branch; if the other session has
    uncommitted work on `main`, merge after it lands (step 2).
+
+## Done — 29 November 2026, 15:55
+
+Resubmitted from App Store Connect: version 3.0 with build 3.0 (129), status
+**Waiting for Review**. Done on the way:
+- English and Chinese (Simplified) listings: text, review notes, and iPhone
+  6.3" + iPad 13" screenshots, Home · Roll Call · Session Plan first.
+- Chinese (Simplified) Privacy Policy URL set (it blocked "Add for Review").
+- **China mainland removed from availability (174 regions).** Distribution
+  there needs an ICP filing (a mainland company or a mainland ID), plus the
+  Security Assessment and AI-content declaration App Store Connect asks for.
+  Turn it back on under Pricing and Availability once there is a filer.
+- Reply sent to App Review on the 4.1(a) thread (the text in step 7 above).
