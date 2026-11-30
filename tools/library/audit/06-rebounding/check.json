@@ -1,0 +1,41 @@
+{
+ "U12|compete|3-Second Box Out Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|1-on-1 Box Out Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|2 on 2 Box Out Game / 3 on 3 Rebounding Battle": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Square Rebounding": {
+  "verdict": "fix",
+  "problems": [
+   "points[0]: the plan says 'Create contact early to LIMIT offensive momentum'; the entry says 'stop' (EN) / 阻止 (ZH), which is stronger than the source. It also drops 'and physicality' from 'Accept losing vision to gain position and physicality'.",
+   "howItRunsZh (unchanged from the library): 两侧低位卡位点 calls the block a 'box-out spot' — the glossary's term for the block is 低位, and 卡位 means box out, so it reads as a box-out instruction; and 攻防转换 differs from the glossary's 攻守转换 used in this entry's own stepsZh."
+  ],
+  "fixed": {
+   "points": [
+    "Interior box outs (blocks to elbows): traditional body-to-body box outs. Accept losing sight of the ball to gain position and physicality; make contact early to limit the attacker's momentum.",
+    "Perimeter box outs (elbows to blocks, or across): use the \"T-Up\" technique — shoulder to chest, without turning your back. Keep vision and containment; absorb contact while staying balanced and active."
+   ],
+   "pointsZh": [
+    "内线卡位（低位到肘区）：用传统的身体贴身卡位。为了占住位置、加强身体对抗，可以暂时看不到球；尽早身体接触，限制进攻人的冲劲。",
+    "外线卡位（肘区到低位，或横向）：用“T字对抗”（T-Up）——肩对胸顶住，不要转身背对进攻人。保持视野、挡住对手；承受身体接触时保持平衡、积极移动。"
+   ],
+   "howItRunsZh": "四名进攻人站成正方形（两侧低位和两侧肘区），每人对位一名防守人；教练持球在弧顶或侧翼。投篮前，教练喊出轮转方式：“横向”“上下”或“对角”，防守人按该方向轮转并卡位。教练投篮后，不论投进还是投失，都进入实战。如果进攻方抢到篮板，继续打实战半场，直到得分、防守成功或失误。如果防守方抢到篮板，转入实战全场攻守转换。"
+  }
+ },
+ "U12|compete|Chaos Rebounding": {
+  "verdict": "fix",
+  "problems": [
+   "howItRunsZh (unchanged from the library) uses 限制区外 for 'outside the lane', while the glossary (lane = 罚球区) and this entry's own variationsZh use 罚球区; and 5秒进攻计时 where the glossary and variationsZh say 进攻时限."
+  ],
+  "fixed": {
+   "howItRunsZh": "半场2对2或3对3，其余球员在边线等候轮换上场。教练投篮，或传给一名必须立即出手的球员；防守方不干扰这第一次投篮。球一出手就进入实战，双方都可以抢篮板并尝试得分。打到得分为止，或每个篮板后都继续实战，直到达成目标，例如先投进两球的队获胜。进阶：5秒进攻时限、得分前必须传一次球，或第一次投篮必须在罚球区外。比赛版：抢到进攻篮板后直接得分，额外加分。"
+  }
+ }
+}

@@ -13,7 +13,33 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/11/",
   "fibaNameZh": null,
   "howItRunsZh": "两人一组，一个球放在地上。两人从球的位置走开四步，防守人背对球、面向进攻人。教练喊“投篮”时，防守人身体接触并卡位，进攻人设法摸到球；防守人争取卡住3秒。交换角色。防守方每卡住3秒得1分；进攻方每摸到一次球得2分。进行2分钟，球员自己记分。",
-  "seq": 318
+  "seq": 318,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 11",
+  "sourcePage": "Starter Plan 11, Building Skills – Rebounding: 3-Second Box Out Game (2 minutes)",
+  "steps": [
+   "Players partner up and get a ball.",
+   "Place the ball on the floor and take four steps away from it.",
+   "One player is offense; the other is defense, facing the offensive player with their back to the ball.",
+   "When the coach yells \"shot\", the defender makes contact and boxes out while the offensive player tries to touch the ball.",
+   "The defender tries to hold the box out for 3 seconds without the offensive player touching the ball.",
+   "Switch roles and repeat.",
+   "Score: the defense gets 1 point for every 3-second stop; the offense gets 2 points each time it touches the ball.",
+   "Play for 2 minutes; players keep their own scores."
+  ],
+  "stepsZh": [
+   "两人一组，拿一个球。",
+   "把球放在地上，两人从球的位置走开四步。",
+   "一人进攻；另一人防守，背对球、面向进攻人。",
+   "教练喊“投篮”时，防守人身体接触并卡位，进攻人设法去摸球。",
+   "防守人争取卡住3秒，不让进攻人摸到球。",
+   "交换角色，重复进行。",
+   "记分：防守人每卡住3秒得1分；进攻人每摸到一次球得2分。",
+   "进行2分钟，队员自己记分。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 11: the item agrees (four steps, back to the ball, 3-second hold, 1 and 2 points, 2 minutes). Steps added from the plan; the plan gives no key points or loads for this drill.",
+  "notDrawn": "The plan shows no diagram for this drill (a video only), and the pairs can stand anywhere.",
+  "zhReviewed": false
  },
  {
   "key": "U12|compete|1-on-1 Box Out Game",
@@ -29,7 +55,35 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/5/",
   "fibaNameZh": null,
   "howItRunsZh": "三人一组，一个球；几组可共用一个篮筐。投篮者在随机位置投篮，另外两人一攻一防争抢篮板。抢到篮板的人面对防守人继续完成进攻，打到得分或教练喊“停”为止。几轮后轮换角色。抢到篮板得1分，投进得1分；规定时间结束后，每个篮筐得分最高者获胜。进阶：加一名防守投篮者的球员，抢篮板后就变成实战2对2，事先指定投篮者的队友是谁。",
-  "seq": 319
+  "seq": 319,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 5",
+  "sourcePage": "Starter Plan 5, Building Skills – Rebounding: 1-on-1 Box Out Game (2 minutes)",
+  "steps": [
+   "Split the team into groups of three, one ball per group; use as many hoops as possible, several groups to a hoop.",
+   "A designated shooter in each group shoots from random spots.",
+   "The other two players, one on offense and one on defense, battle for the rebound.",
+   "The player who gets the rebound tries to score against the defense; play 1 on 1 until a score or the coach calls \"time\".",
+   "After a few rounds, rotate roles.",
+   "Players keep track of their rebounds (1 point) and baskets (1 point); after a set time the highest scorer at each hoop wins."
+  ],
+  "stepsZh": [
+   "全队分成三人一组，每组一个球；尽量多用篮筐，一个篮筐可以有几组。",
+   "每组指定一名投篮者，在随机位置投篮。",
+   "另外两人一攻一防，争抢篮板球。",
+   "抢到篮板球的人面对防守人设法得分；1对1打到得分或教练喊“停”为止。",
+   "几轮后轮换角色。",
+   "队员记录自己的篮板球（1分）和进球（1分）；规定时间结束后，每个篮筐得分最高者获胜。"
+  ],
+  "variations": [
+   "Tactical load: add a fourth player who guards the shooter. The shooter is allowed to shoot, then it becomes a live 2 on 2 off the rebound; name the shooter's teammate before the game starts."
+  ],
+  "variationsZh": [
+   "战术负荷：再加一名防守投篮者的队员。让投篮者出手，抢篮板球后变成实战2对2；比赛开始前先指定投篮者的队友。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 5: the item agrees. Steps and the tactical load added from the plan.",
+  "notDrawn": "The source shows no diagram for this drill and does not fix the players' positions. The shooter shoots from random spots.",
+  "zhReviewed": false
  },
  {
   "key": "U12|compete|2 on 2 Box Out Game / 3 on 3 Rebounding Battle",
@@ -45,7 +99,31 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/3/",
   "fibaNameZh": null,
   "howItRunsZh": "两队，每队两人（Starter级）或三人（All-Star级），从篮下出发，绕圈移动，不分固定攻防。教练或一名球员把球扔向篮筐。两队都卡位，抢到篮板的队转为进攻。如果另一队抢断或抢到投失的篮板，必须先把球带回三分线外。打到得分或教练喊停，然后换两支新队上场。每队轮2–3次，各队记分，决出胜者。",
-  "seq": 320
+  "seq": 320,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plans 3 and 7; All-Star Practice Plan 4",
+  "sourcePage": "Starter Plan 3 and Starter Plan 7, Building Skills – Rebounding: 2 on 2 Box Out Game (2–3 games); All-Star Plan 4, Building Skills: 3 on 3 Rebounding Battle (2–3 games) — the same text with teams of three",
+  "steps": [
+   "Make teams of 2 (2 on 2) or 3 (3 on 3).",
+   "Two teams start under the basket, moving in a circle; neither team is assigned offense or defense.",
+   "The coach (or another player) throws the ball up on the rim; both teams box out and go for the rebound.",
+   "The team that gets the rebound becomes the offense and tries to score.",
+   "If the defending team gets a steal or rebounds a missed shot, it must take the ball back behind the three-point line.",
+   "Play until one team scores or the coach calls time; two new teams rotate on.",
+   "Give each team 2–3 turns and have the teams track their scores to find the winner."
+  ],
+  "stepsZh": [
+   "分成两人一队（2对2）或三人一队（3对3）。",
+   "两队从篮下出发，绕圈移动；两队都不指定攻守。",
+   "教练（或一名队员）把球扔到篮筐上；两队都卡位，争抢篮板球。",
+   "抢到篮板球的队转为进攻，设法得分。",
+   "如果防守队抢断或抢到投失的篮板球，必须先把球带回三分线外。",
+   "打到一队得分或教练喊停为止；换两支新队上场。",
+   "每队轮2–3次，各队记分，决出胜者。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plans 3 and 7 (identical, teams of two) and All-Star Plan 4 (identical, teams of three): the item agrees. Steps added; the plans give no key points or loads.",
+  "notDrawn": "The plans show no diagram for this drill; the teams circle under the basket with no fixed spots.",
+  "zhReviewed": false
  },
  {
   "key": "U12|compete|Square Rebounding",
@@ -60,8 +138,38 @@
   "source": "[Jr. NBA All-Star Plan 8](https://jr.nba.com/basketball-practice-plans/all-star/page/8/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/8/",
   "fibaNameZh": null,
-  "howItRunsZh": "四名进攻人站成正方形（两侧低位卡位点和两侧肘区），每人对位一名防守人；教练持球在弧顶或侧翼。投篮前，教练喊出轮转方式：“横向”“上下”或“对角”，防守人按该方向轮转并卡位。教练投篮后，不论投进还是投失，都进入实战。如果进攻方抢到篮板，继续打实战半场，直到得分、防守成功或失误。如果防守方抢到篮板，转入实战全场攻防转换。",
-  "seq": 321
+  "howItRunsZh": "四名进攻人站成正方形（两侧低位和两侧肘区），每人对位一名防守人；教练持球在弧顶或侧翼。投篮前，教练喊出轮转方式：“横向”“上下”或“对角”，防守人按该方向轮转并卡位。教练投篮后，不论投进还是投失，都进入实战。如果进攻方抢到篮板，继续打实战半场，直到得分、防守成功或失误。如果防守方抢到篮板，转入实战全场攻守转换。",
+  "seq": 321,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 8",
+  "sourcePage": "All-Star Plan 8, Building Skills – Rebounding: Square Rebounding",
+  "steps": [
+   "Four offensive players form a square — two on the blocks, two on the elbows — with four defenders matched up.",
+   "The coach, with the ball at the top of the key or on the wing, calls a rotation before shooting: \"across\", \"up and down\" or \"diagonal\".",
+   "The defenders rotate and box out in the new direction.",
+   "On the coach's shot (make or miss), play is live.",
+   "If the offense rebounds, it plays live half court until a score, stop or turnover.",
+   "If the defense rebounds, it flows into live full-court transition."
+  ],
+  "stepsZh": [
+   "四名进攻人站成正方形——两人在两侧低位，两人在两侧肘区——四名防守人各自对位。",
+   "教练在弧顶或侧翼持球，投篮前喊出轮转方向：“横向”“上下”或“对角”。",
+   "防守人按新的方向轮转并卡位。",
+   "教练投篮后（不论投进还是投失）进入实战。",
+   "如果进攻方抢到篮板球，继续打实战半场，直到得分、防守成功或失误。",
+   "如果防守方抢到篮板球，直接转入实战全场攻守转换。"
+  ],
+  "points": [
+   "Interior box outs (blocks to elbows): traditional body-to-body box outs. Accept losing sight of the ball to gain position and physicality; make contact early to limit the attacker's momentum.",
+   "Perimeter box outs (elbows to blocks, or across): use the \"T-Up\" technique — shoulder to chest, without turning your back. Keep vision and containment; absorb contact while staying balanced and active."
+  ],
+  "pointsZh": [
+   "内线卡位（低位到肘区）：用传统的身体贴身卡位。为了占住位置、加强身体对抗，可以暂时看不到球；尽早身体接触，限制进攻人的冲劲。",
+   "外线卡位（肘区到低位，或横向）：用“T字对抗”（T-Up）——肩对胸顶住，不要转身背对进攻人。保持视野、挡住对手；承受身体接触时保持平衡、积极移动。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against All-Star Plan 8: the item agrees. Steps and the plan's two key points (interior and perimeter box outs) added. Checker: points[0]: the plan says 'Create contact early to LIMIT offensive momentum'; the entry says 'stop' (EN) / 阻止 (ZH), which is stronger than the source. It also drops 'and physicality' from 'Accept losing vision to gain position and physicality'.; howItRunsZh (unchanged from the library): 两侧低位卡位点 calls the block a 'box-out spot' — the glossary's term for the block is 低位, and 卡位 means box out, so it reads as a box-out instruction; and 攻防转换 differs from the glossary's 攻守转换 used in this entry's own stepsZh.",
+  "notDrawn": "The plan shows no diagram. The square (blocks and elbows) is fixed by the text, but where the defenders stand and which way each rotation goes are not, so it is not drawn.",
+  "zhReviewed": false
  },
  {
   "key": "U12|compete|Chaos Rebounding",
@@ -76,7 +184,47 @@
   "source": "[Jr. NBA All-Star Plan 7](https://jr.nba.com/basketball-practice-plans/all-star/page/7/), 11",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/7/",
   "fibaNameZh": null,
-  "howItRunsZh": "半场2对2或3对3，其余球员在边线等候轮换上场。教练投篮，或传给一名必须立即出手的球员；防守方不干扰这第一次投篮。球一出手就进入实战，双方都可以抢篮板并尝试得分。打到得分为止，或每个篮板后都继续实战，直到达成目标，例如先投进两球的队获胜。进阶：5秒进攻计时、得分前必须传一次球，或第一次投篮必须在限制区外。比赛版：抢到进攻篮板后直接得分，额外加分。",
-  "seq": 322
+  "howItRunsZh": "半场2对2或3对3，其余球员在边线等候轮换上场。教练投篮，或传给一名必须立即出手的球员；防守方不干扰这第一次投篮。球一出手就进入实战，双方都可以抢篮板并尝试得分。打到得分为止，或每个篮板后都继续实战，直到达成目标，例如先投进两球的队获胜。进阶：5秒进攻时限、得分前必须传一次球，或第一次投篮必须在罚球区外。比赛版：抢到进攻篮板后直接得分，额外加分。",
+  "seq": 322,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plans 7 and 11",
+  "sourcePage": "All-Star Plan 7 and All-Star Plan 11, Building Skills – Rebounding: Chaos Rebounding (the same text in both)",
+  "steps": [
+   "Play 2 on 2 or 3 on 3 in the half court; extra players from each team wait on the sideline to rotate in.",
+   "The coach takes a shot, or passes to a player who must shoot at once; the defense does not contest this first shot.",
+   "Once the shot is taken, play is live and either team can rebound and try to score.",
+   "Play until a team scores, or stay live on every rebound (make or miss) until a set goal, e.g. the first team to two baskets.",
+   "After each possession or rebound, reset quickly or rotate to keep the intensity."
+  ],
+  "stepsZh": [
+   "半场打2对2或3对3；每队其余队员在边线等候轮换上场。",
+   "教练投篮，或传给一名必须立即出手的队员；防守方不干扰这第一次投篮。",
+   "球一出手就进入实战，双方都可以抢篮板球并设法得分。",
+   "打到一队得分为止，或者每个篮板球后（不论投进还是投失）都继续实战，直到达成规定目标，例如先投进两球的队获胜。",
+   "每个回合或每个篮板球后，迅速重新站位或轮换，保持强度。"
+  ],
+  "variations": [
+   "Technical load — shot clock: a 5-second shot clock, for quick decisions and more rebounds.",
+   "Technical load — dribble limit: limit dribbles after a rebound, so players shoot or pass quickly.",
+   "Technical load — pass requirement: at least one pass before scoring.",
+   "Technical load — shot location: the first shot must come from outside the lane or beyond the three-point line, for long rebounds and box outs.",
+   "Technical load — player positions: keep certain players inside or outside the key, for chosen rebounding matchups.",
+   "Competitive load — score multipliers: bonus points for an offensive rebound that leads straight to a basket.",
+   "Competitive load — physicality: allow controlled contact, as in real rebounding battles.",
+   "Competitive load — random shots: the coach shoots from different spots (wing, corner, top of the key) so players learn to track rebounds from different angles."
+  ],
+  "variationsZh": [
+   "技术负荷——进攻时限：设5秒进攻时限，促使队员快速决策，增加抢篮板球的机会。",
+   "技术负荷——限制运球：抢到篮板球后限制运球次数，让队员尽快投篮或传球。",
+   "技术负荷——必须传球：得分前至少传一次球。",
+   "技术负荷——投篮位置：第一次投篮必须在罚球区外或三分线外，制造长篮板球和卡位的机会。",
+   "技术负荷——限定位置：规定某些队员只能在罚球区内或罚球区外，形成指定的篮板球对位。",
+   "竞赛负荷——加分：抢到进攻篮板球后直接得分，额外加分。",
+   "竞赛负荷——身体对抗：允许有控制的身体接触，模拟比赛中的篮板球争夺。",
+   "竞赛负荷——随机投篮：教练在不同位置投篮（侧翼、底角、弧顶），让队员学会从不同角度判断篮板球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plans 7 and 11 (identical): the item agrees; its 'outside the lane' shortens the plan's 'outside the lane or beyond the three-point line', which the variation now states in full. Steps and all eight loads added. Checker: howItRunsZh (unchanged from the library) uses 限制区外 for 'outside the lane', while the glossary (lane = 罚球区) and this entry's own variationsZh use 罚球区; and 5秒进攻计时 where the glossary and variationsZh say 进攻时限.",
+  "notDrawn": "The plans show no diagram for this drill, and the players are not placed.",
+  "zhReviewed": false
  }
 ]

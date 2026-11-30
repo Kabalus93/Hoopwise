@@ -590,5 +590,41 @@
  "high knees / squat / push-up": {
   "zh": "高抬腿 / 深蹲 / 俯卧撑",
   "source": "Not in an opened Chinese source; everyday PE wording, unconfirmed"
+ },
+ "box out": {
+  "zh": "卡位",
+  "source": "Not in an opened Chinese source (FIBA Mini CN has no box-out wording); everyday Chinese coaching term, kept from the existing library Chinese, unconfirmed"
+ },
+ "offensive rebound": {
+  "zh": "进攻篮板球",
+  "source": "Mini CN p.34, 5.2 Modified rules (抢得进攻篮板球的球员)"
+ },
+ "defensive rebound": {
+  "zh": "防守篮板球",
+  "source": "Mini CN p.41, 5.3 Small sided games (防守篮板球或是抢断)"
+ },
+ "transition (offense to defense and back)": {
+  "zh": "攻守转换",
+  "source": "Mini CN p.41, 5.3 Small sided games (三人篮球攻守转换; 模拟“攻守转换”)"
+ },
+ "shot clock": {
+  "zh": "进攻时限",
+  "source": "Mini CN p.34 prints 投球时限钟 / 时限钟计时 for the shot clock; the shorter 进攻时限 is everyday wording, unconfirmed"
+ },
+ "contact (physical contact)": {
+  "zh": "身体接触",
+  "source": "Mini CN p.35 uses 接触 only in the sense of 'more touches'; 身体接触 is plain description, unconfirmed"
+ },
+ "turnover": {
+  "zh": "失误",
+  "source": "Not in an opened Chinese source; everyday wording, kept from the existing library Chinese, unconfirmed"
+ },
+ "T-Up (perimeter box out, shoulder to chest)": {
+  "zh": "T字对抗（T-Up）",
+  "source": "Not in an opened Chinese source; plain description of Jr. NBA All-Star Plan 8's wording, unconfirmed"
+ },
+ "rotation (defenders rotate)": {
+  "zh": "轮转",
+  "source": "Not in an opened Chinese source; everyday wording, unconfirmed"
  }
 }
