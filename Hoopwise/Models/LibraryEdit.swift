@@ -24,6 +24,8 @@ nonisolated struct LibraryEdit: Codable, Equatable, Sendable {
     var stepsZh: [String]? = nil
     var points: [String]? = nil
     var pointsZh: [String]? = nil
+    var variations: [String]? = nil
+    var variationsZh: [String]? = nil
     var diagram: DrillDrawing? = nil
     /// Why the edit was made ("the source says ten passes, not twenty").
     var note: String? = nil
@@ -33,7 +35,8 @@ nonisolated struct LibraryEdit: Codable, Equatable, Sendable {
 
     var isEmpty: Bool {
         name == nil && nameZh == nil && howItRuns == nil && howItRunsZh == nil && steps == nil
-            && stepsZh == nil && points == nil && pointsZh == nil && diagram == nil
+            && stepsZh == nil && points == nil && pointsZh == nil && variations == nil && variationsZh == nil
+            && diagram == nil
     }
 
     /// The fields this edit changes, for listing ("name, steps, diagram").
@@ -47,6 +50,8 @@ nonisolated struct LibraryEdit: Codable, Equatable, Sendable {
         if stepsZh != nil { out.append("steps_zh") }
         if points != nil { out.append("points") }
         if pointsZh != nil { out.append("points_zh") }
+        if variations != nil { out.append("variations") }
+        if variationsZh != nil { out.append("variations_zh") }
         if diagram != nil { out.append("diagram") }
         return out
     }
@@ -62,6 +67,8 @@ nonisolated struct LibraryEdit: Codable, Equatable, Sendable {
         if let v = other.stepsZh { out.stepsZh = v }
         if let v = other.points { out.points = v }
         if let v = other.pointsZh { out.pointsZh = v }
+        if let v = other.variations { out.variations = v }
+        if let v = other.variationsZh { out.variationsZh = v }
         if let v = other.diagram { out.diagram = v }
         if let v = other.note { out.note = v }
         if let v = other.by { out.by = v }
@@ -85,10 +92,13 @@ extension LibraryActivity {
         else if let v = edit.stepsZh { a.stepsZh = v }
         if let v = edit.points { a.points = v; a.pointsZh = edit.pointsZh }
         else if let v = edit.pointsZh { a.pointsZh = v }
+        if let v = edit.variations { a.variations = v; a.variationsZh = edit.variationsZh }
+        else if let v = edit.variationsZh { a.variationsZh = v }
         if let v = edit.diagram { a.diagram = v; a.notDrawn = nil }
         a.edit = edit
         // Chinese written in an edit is unreviewed by definition.
-        if edit.nameZh != nil || edit.howItRunsZh != nil || edit.stepsZh != nil || edit.pointsZh != nil {
+        if edit.nameZh != nil || edit.howItRunsZh != nil || edit.stepsZh != nil || edit.pointsZh != nil
+            || edit.variationsZh != nil {
             a.zhReviewed = false
         }
         return a

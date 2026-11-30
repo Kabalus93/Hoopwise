@@ -65,7 +65,7 @@ def validate(items):
             errors.append(f"{where}: lives in {i.get('_file')} but its type is {i.get('type')}")
         v = i.get("verification")
         if v is not None and v not in CHECKS: errors.append(f"{where}: verification {v}")
-        for a, b in (("steps", "stepsZh"), ("points", "pointsZh")):
+        for a, b in (("steps", "stepsZh"), ("points", "pointsZh"), ("variations", "variationsZh")):
             if i.get(a) and i.get(b) is not None and len(i[a]) != len(i[b]):
                 errors.append(f"{where}: {a} has {len(i[a])} lines, {b} {len(i[b])}")
         d = i.get("diagram")
@@ -153,6 +153,11 @@ def write(tabs, items):
         "    static let embeddedJSON = #####\"\"\"\n" + body + "\n\"\"\"#####\n}\n"
     )
     open(OUT, "w").write(swift)
+    # The same JSON beside the build, for the diagram renderer
+    # (LibraryAuditTests reads it without a rebuild).
+    side = os.path.join(ROOT, "build", "library-sources")
+    os.makedirs(side, exist_ok=True)
+    open(os.path.join(side, "library.json"), "w").write(body)
     return len(clean)
 
 

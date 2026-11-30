@@ -161,6 +161,10 @@ struct LibraryActivity: Codable, Identifiable, Hashable {
     /// Coaching points, from the source only.
     var points: [String]? = nil
     var pointsZh: [String]? = nil
+    /// The source's own progressions or variations (Jr. NBA's "technical /
+    /// competitive load"), from the source only.
+    var variations: [String]? = nil
+    var variationsZh: [String]? = nil
     /// The source as a title and a page / plan / item ("FIBA Mini-Basketball
     /// coaches manual", "p.12, item 10").
     var sourceTitle: String? = nil
@@ -192,7 +196,7 @@ struct LibraryActivity: Codable, Identifiable, Hashable {
     /// Two rows are the same activity when their keys match (keys are unique).
     static func == (a: LibraryActivity, b: LibraryActivity) -> Bool {
         a.key == b.key && a.name == b.name && a.howItRuns == b.howItRuns
-            && a.steps == b.steps && a.points == b.points && a.diagram == b.diagram
+            && a.steps == b.steps && a.points == b.points && a.variations == b.variations && a.diagram == b.diagram
     }
     func hash(into hasher: inout Hasher) { hasher.combine(key) }
 
@@ -203,6 +207,11 @@ struct LibraryActivity: Codable, Identifiable, Hashable {
     var localizedSteps: [String] {
         if chinese, let stepsZh, stepsZh.count == (steps ?? []).count, !stepsZh.isEmpty { return stepsZh }
         return steps ?? []
+    }
+
+    var localizedVariations: [String] {
+        if chinese, let variationsZh, variationsZh.count == (variations ?? []).count, !variationsZh.isEmpty { return variationsZh }
+        return variations ?? []
     }
 
     var localizedPoints: [String] {
@@ -341,6 +350,7 @@ struct ActivityLibrary: Codable {
             instructions: activity.steps ?? [],
             keyPoints: activity.points ?? [],
             minPlayers: 1,
+            variations: activity.variations ?? [],
             tags: [tag, "library:\(activity.key)", activity.age.plannerTag,
                    "block:\(activity.block.rawValue)", "type:\(activity.type.rawValue)",
                    "kind:\(activity.kind)"],

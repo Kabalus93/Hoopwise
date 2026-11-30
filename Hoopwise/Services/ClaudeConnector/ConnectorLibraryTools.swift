@@ -30,6 +30,8 @@ extension ConnectorToolRegistry {
         out["steps_zh"] = a.stepsZh ?? []
         out["points"] = a.points ?? []
         out["points_zh"] = a.pointsZh ?? []
+        out["variations"] = a.variations ?? []
+        out["variations_zh"] = a.variationsZh ?? []
         if let d = a.diagram {
             out["diagram"] = [
                 "court": d.court.rawValue,
@@ -176,7 +178,7 @@ extension ConnectorToolRegistry {
                 Correct a LIBRARY drill. The library ships with the app and is re-seeded every launch, so this keeps a \
                 REVIEWED EDIT beside it (synced; shown in the app at once; revert_library_edit removes it; Luther folds \
                 accepted edits back into the library). Send only what changes: name, name_zh, description, \
-                description_zh, steps / steps_zh, points / points_zh (lists replace; a Chinese list must have as many \
+                description_zh, steps / steps_zh, points / points_zh, variations / variations_zh (lists replace; a Chinese list must have as many \
                 lines as its English), diagram (court + steps in the get_play_drawing_guide format, plus "cones": \
                 [[x, y]] per step). ALWAYS give `note`: what the source says that the library got wrong. Accuracy \
                 first: change only what the drill's source supports (get_drill shows the source). Edits to steps or \
@@ -186,6 +188,7 @@ extension ConnectorToolRegistry {
                     "drill": ref, "name": ["type": "string"], "name_zh": ["type": "string"],
                     "description": ["type": "string"], "description_zh": ["type": "string"],
                     "steps": list, "steps_zh": list, "points": list, "points_zh": list,
+                    "variations": list, "variations_zh": list,
                     "diagram": ["type": "object"], "note": ["type": "string"],
                 ] as [String: Any], "required": ["drill", "note"]],
                 category: .sessionWrite,
@@ -201,6 +204,7 @@ extension ConnectorToolRegistry {
                     edit.howItRuns = text("description"); edit.howItRunsZh = text("description_zh")
                     edit.steps = try lines(args["steps"], "steps"); edit.stepsZh = try lines(args["steps_zh"], "steps_zh")
                     edit.points = try lines(args["points"], "points"); edit.pointsZh = try lines(args["points_zh"], "points_zh")
+                    edit.variations = try lines(args["variations"], "variations"); edit.variationsZh = try lines(args["variations_zh"], "variations_zh")
                     if args["diagram"] != nil { edit.diagram = try libraryDiagram(args["diagram"]) }
                     guard !edit.isEmpty else { throw ConnectorToolError.badArguments("nothing to change — send at least one field") }
                     let current = drill.libraryEntry!

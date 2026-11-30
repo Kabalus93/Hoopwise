@@ -2729,11 +2729,13 @@ class SwiftDataManager: ObservableObject {
                     guard sd.lastModifiedAt == nil,
                           sd.name != fresh.name || sd.drillDescription != fresh.description
                             || sd.instructions != fresh.instructions || sd.keyPoints != fresh.keyPoints
+                            || sd.variations != fresh.variations
                             || sd.categoryRaw != fresh.category.rawValue || sd.tags != fresh.tags else { continue }
                     sd.name = fresh.name
                     sd.drillDescription = fresh.description
                     sd.instructions = fresh.instructions
                     sd.keyPoints = fresh.keyPoints
+                    sd.variations = fresh.variations
                     sd.categoryRaw = fresh.category.rawValue
                     sd.difficultyRaw = fresh.difficulty.rawValue
                     sd.tags = fresh.tags

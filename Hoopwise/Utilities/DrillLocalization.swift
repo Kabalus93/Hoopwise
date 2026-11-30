@@ -410,6 +410,10 @@ extension DrillItem {
     
     /// Localized variations - falls back to original if no translation
     var localizedVariations: [String] {
-        isLibraryDrill ? variations : (DrillContentLocalization.localizedVariations(for: name) ?? variations)
+        if let activity = libraryActivity, let entry = libraryEntry,
+           variations == (activity.variations ?? []) {
+            return entry.localizedVariations
+        }
+        return isLibraryDrill ? variations : (DrillContentLocalization.localizedVariations(for: name) ?? variations)
     }
 }

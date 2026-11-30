@@ -106,8 +106,17 @@ final class LibraryAuditTests: XCTestCase {
             try? FileManager.default.removeItem(at: folder)
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         }
+        // HOOPWISE_RENDER_LIBRARY_JSON=<path> renders a freshly generated
+        // library (tools/library/gen.py writes build/library-sources/
+        // library.json) without rebuilding the app.
+        var items = ActivityLibrary.shared.items
+        if let path = ProcessInfo.processInfo.environment["HOOPWISE_RENDER_LIBRARY_JSON"],
+           let data = FileManager.default.contents(atPath: path) {
+            items = try JSONDecoder().decode(ActivityLibrary.self, from: data).items
+        }
+        let only = ProcessInfo.processInfo.environment["HOOPWISE_RENDER_ONLY"]
         var count = 0
-        for item in ActivityLibrary.shared.items {
+        for item in items where only == nil || item.type.rawValue == only {
             guard let drawing = item.diagram else { continue }
             for (n, step) in drawing.steps.enumerated() {
                 let width: CGFloat = 900
