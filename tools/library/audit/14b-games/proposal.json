@@ -1,0 +1,2781 @@
+[
+ {
+  "key": "U12|smallGames|1 on 1 Dribble Duel",
+  "age": "U12",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "1 on 1 Dribble Duel",
+  "nameZh": "1对1运球对决",
+  "howItRuns": "Pairs face each other at the elbows or the top of the key, each with a ball. Both complete a dribbling task, for example 5 between-the-legs dribbles, or 2 crossovers and 2 behind-the-back. On the coach's \"Go\", or when the sequence is done, both race to finish at the rim. First to score wins. Next step: finish on the opposite side of the rim from the start, or go around a cone before finishing.",
+  "source": "[Jr. NBA All-Star Plan 9](https://jr.nba.com/basketball-practice-plans/all-star/page/9/), 10",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，在肘区或弧顶面对面站，各持一球。两人先完成一项运球任务，例如胯下运球5次，或体前变向2次加背后运球2次。教练喊“开始”，或做完规定动作后，两人冲向篮筐完成进攻。先投进者获胜。进阶：在出发一侧的篮筐对侧完成，或先绕过一个标志桶再完成。",
+  "seq": 284,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 9",
+  "sourcePage": "All-Star Plan 9, Building Skills – Ball Handling: 1 on 1 Dribble Duel (5 minutes); the same in All-Star Plan 10",
+  "steps": [
+   "Pair up players, each with a ball, facing each other at the elbows or the top of the key.",
+   "Both players complete a dribbling task (for example 5 between-the-legs, or 2 crossovers + 2 behind-the-back).",
+   "On the coach's \"Go\", or after completing the dribble sequence, both race to finish at the rim.",
+   "The first player to score wins the duel."
+  ],
+  "stepsZh": [
+   "两人一组，每人一个球，在肘区或弧顶面对面站。",
+   "两人都先完成一项运球任务（例如胯下运球5次，或体前变向2次加背后运球2次）。",
+   "教练喊“开始”，或做完规定的运球组合后，两人冲向篮筐完成终结。",
+   "先投进的人赢得这次对决。"
+  ],
+  "variations": [
+   "Tactical load: finish on the opposite side of the rim from where you started.",
+   "Tactical load: add a cone or marker to go around before finishing, to change the angle.",
+   "Technical load: only one dribble after the release before finishing.",
+   "Technical load: require a set finish, such as weak hand only, floater, reverse, or landing outside the paint.",
+   "Technical load: add contact, or allow bumping before the release."
+  ],
+  "variationsZh": [
+   "战术负荷：在出发一侧的篮筐对侧完成终结。",
+   "战术负荷：加一个标志桶或标志物，先绕过它再终结，改变进攻角度。",
+   "技术负荷：起动后只允许运球一次就要终结。",
+   "技术负荷：规定终结方式，例如只能用弱侧手、抛投、反手上篮，或在罚球区外起跳。",
+   "技术负荷：加入身体接触，或允许在起动前互相顶撞。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plans 9 and 10 (same text). The item agrees; steps and all five loads as printed (the item's next steps are the two tactical loads).",
+  "notDrawn": "The plan shows no diagram; the two players race from the elbows or the top of the key, and the task and finish vary.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|smallGames|Line Battles",
+  "age": "U12",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Line Battles",
+  "nameZh": "罚球区推进战",
+  "howItRuns": "Pairs or threes, one ball, playing inside the free-throw lane. The attacker starts on the baseline, guarded by a partner, and tries to reach the free-throw line as many times as possible in a set time or number of tries, staying inside the lane lines. Being forced out or losing the ball means restarting from the baseline. Reaching the free-throw line scores 1 point. Next step: weak hand only, or the defender starts a step ahead, shoulder to shoulder or trailing. Competitive version: a point counts only if the attacker goes into a scoring move after reaching the line.",
+  "source": "[Jr. NBA All-Star Plan 6](https://jr.nba.com/basketball-practice-plans/all-star/page/6/), 7, 10, 12",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人或三人一组，一个球，在罚球区内进行。进攻人从底线出发，由搭档防守，在规定时间或次数内尽可能多次推进到罚球线，必须保持在罚球区两条边线以内。被逼出边线或丢球，就回到底线重新开始。推进到罚球线得1分。进阶：只能用弱侧手；或防守人提前一步出发、与进攻人肩并肩出发、或从后面追防出发。比赛版：推进到罚球线后必须接着做得分动作，才算得分。",
+  "seq": 285,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 6",
+  "sourcePage": "All-Star Plan 6, Building Skills – Ball Handling: Line Battles (4 minutes); the same in All-Star Plans 7, 10 and 12",
+  "steps": [
+   "Divide the group into partners or threes; the inside of the free-throw lane is the playing space.",
+   "The attacker starts on the baseline, guarded by a partner, and tries to get to the free-throw line as many times as possible in a set time or number of tries.",
+   "The attacker must stay within the lane lines; forced out of bounds or losing the ball means going back to the baseline to restart.",
+   "Reaching the free-throw line scores one point; go back to the baseline and start again.",
+   "The defender works to stay in front, cutting off angles and limiting space."
+  ],
+  "stepsZh": [
+   "分成两人或三人一组，以罚球区内为比赛区域。",
+   "进攻人从底线出发，由搭档防守，在规定时间或次数内尽可能多次推进到罚球线。",
+   "进攻人必须留在罚球区两条边线以内；被逼出界或丢球，就回到底线重新开始。",
+   "到达罚球线得1分，然后回到底线再来。",
+   "防守人努力保持在进攻人前面，封住角度，压缩空间。"
+  ],
+  "points": [
+   "The attacker should use a variety of dribble moves (for example crossover, spin, behind-the-back) to keep the defender off balance."
+  ],
+  "pointsZh": [
+   "进攻人要运用多种运球动作（例如体前变向、转身、背后运球），让防守人失去平衡。"
+  ],
+  "variations": [
+   "Technical load: non-dominant hand only, or switch hands after each successful trip.",
+   "Technical load: start the defender at different spots (a step ahead, shoulder to shoulder, or trailing).",
+   "Competitive load: a point counts only if the attacker goes into a scoring move (floater, pull-up jumper or lay-up) after reaching the free-throw line.",
+   "Competitive load: add a time limit to reach the free-throw line; not making it in time is a turnover and the attacker starts again."
+  ],
+  "variationsZh": [
+   "技术负荷：只用非惯用手，或每成功推进一次就换手。",
+   "技术负荷：防守人从不同位置开始（提前一步、肩并肩或从后面追防）。",
+   "竞争负荷：到达罚球线后接着做得分动作（抛投、急停跳投或上篮），才算得分。",
+   "竞争负荷：规定到达罚球线的时限；超时算失误，进攻人重新开始。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plans 6, 7, 10 and 12 (identical text). The item agrees; steps, the key point and all four loads as printed (the time-limit load was missing from the item's summary and is now a variation).",
+  "notDrawn": "The plan shows no diagram; the attacker dribbles freely inside the lane, so there are no fixed paths to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|smallGames|1 on 1 – Cones",
+  "age": "U12",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "1 on 1 – Cones",
+  "nameZh": "1对1——摸桶",
+  "howItRuns": "Two lines at the top of the key, one nearer the wing, each with a cone on the baseline in front of it. The coach stands at the top with a ball. The first player in each line sprints to touch their cone, then sprints to the wing for 1 on 1. The player from the line nearer the wing attacks and the other defends. Maximum 3 dribbles per possession. Then the next two go. Games to 3.",
+  "source": "[Jr. NBA All-Star Plan 6](https://jr.nba.com/basketball-practice-plans/all-star/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "弧顶排两路纵队，其中一队更靠近侧翼，每队正前方的底线上各放一个标志桶。教练持球站在弧顶。两队排头分别冲刺摸自己的标志桶，再冲刺到侧翼打1对1。来自靠近侧翼那一队的球员进攻，另一人防守。每回合最多运球3次。然后下两人上。每局先得3分者胜。",
+  "seq": 286,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 6",
+  "sourcePage": "All-Star Plan 6, Competing: 1 on 1 – Cones (games to 3); the same in MVP Plan 7 (games to 4)",
+  "steps": [
+   "Make two lines at the top of the key, one closer to the wing; each line has a cone on the baseline directly in front of it.",
+   "The coach is also at the top with a ball.",
+   "The first player in each line sprints to the baseline, touches the cone in front of them, then sprints to the wing for 1 on 1.",
+   "The player from the line closer to the wing is the attacker; the other defends.",
+   "Play 1 on 1 with a maximum of 3 dribbles per possession.",
+   "After the possession, the next two players in line go."
+  ],
+  "stepsZh": [
+   "在弧顶排两路纵队，其中一队更靠近侧翼；每队正前方的底线上各放一个标志桶。",
+   "教练也持球站在弧顶。",
+   "两队排头冲刺到底线，摸自己前面的标志桶，再冲刺到侧翼打1对1。",
+   "来自靠近侧翼那一队的人进攻，另一人防守。",
+   "打1对1，每回合最多运球3次。",
+   "这一回合结束后，下两人上。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 6 (games to 3); MVP Plan 7 prints the same game to 4. The item agrees; steps as printed. The plan does not say who passes the ball to the attacker (the coach stands at the top with it).",
+  "notDrawn": "The plan shows no diagram, and it does not say who gets the coach's ball or where the 1 on 1 is played after the wing.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|smallGames|1 on 1 – Dribble Out",
+  "age": "U12",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "1 on 1 – Dribble Out",
+  "nameZh": "1对1——绕桶运球出击",
+  "howItRuns": "Two lines on the baseline near the sideline, one slightly nearer the top of the key, each with a cone in front of it between the three-point line and half court. The line nearer the sideline has the balls. On the coach's command the first two players go around their cones toward the middle, the ball handler dribbling the whole way, and then play 1 on 1. Then the next two go. Use the other side or other baskets for more turns. Games to 3.",
+  "source": "[Jr. NBA All-Star Plan 6](https://jr.nba.com/basketball-practice-plans/all-star/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "在靠近边线的底线处排两路纵队，其中一队稍靠近弧顶方向，每队前方在三分线和半场之间各放一个标志桶。靠近边线的一队持球。听教练口令，两队排头绕过各自的标志桶向中路移动，持球人全程运球，然后打1对1。然后下两人上。可以利用另一侧或其他篮筐增加轮次。每局先得3分者胜。",
+  "seq": 287,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 6",
+  "sourcePage": "All-Star Plan 6, Competing: 1 on 1 – Dribble Out (games to 3); the same in MVP Plan 10",
+  "steps": [
+   "Make two lines on the baseline near the sideline, one slightly closer to the top of the key.",
+   "Each line has a cone in front of it, above the three-point line but before half court; the line closer to the sideline has the balls.",
+   "On the coach's command, the first two players go to their cones and around them toward the middle of the court.",
+   "The player with the ball dribbles the whole way; after going around the cones they play 1 on 1.",
+   "After the possession, the next two players in line go."
+  ],
+  "stepsZh": [
+   "在靠近边线的底线处排两路纵队，其中一队稍靠近弧顶一侧。",
+   "每队前方、三分线以外但未到半场的地方各放一个标志桶；靠近边线的一队持球。",
+   "听教练口令，两队排头跑向各自的标志桶，绕过它向场地中路移动。",
+   "持球人全程运球；绕过标志桶后，两人打1对1。",
+   "这一回合结束后，下两人上。"
+  ],
+  "points": [
+   "This should be a fast-paced game.",
+   "Use the other side of the court or other baskets to get more turns."
+  ],
+  "pointsZh": [
+   "比赛节奏要快。",
+   "利用另一侧场地或其他篮筐，增加练习次数。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 6 and MVP Plan 10 (same text). The item agrees; steps and the plan's two closing notes as printed.",
+  "notDrawn": "The plan shows no diagram, and the cone spots (\"above the three point line but before half court\") and the 1 on 1 that follows are not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|smallGames|On the Block 1 on 1 Game",
+  "age": "U12",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "On the Block 1 on 1 Game",
+  "nameZh": "低位1对1",
+  "howItRuns": "Two lines on the baseline, with a player standing on each block. The coach has the ball at the free-throw line and passes to one of them. That player has at most 1 dribble to take a shot and may not move backwards. The player who did not get the pass defends. Play until the defence gets the ball or the attacker scores. Games to 3.",
+  "source": "[Jr. NBA Starter Plan 7](https://jr.nba.com/basketball-practice-plans/starter/page/7/), 10; All-Star Plan 4",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "底线排两路纵队，两侧低位各站一人。教练在罚球线持球，传给其中一人。接球者最多运球1次就要出手，而且不能后退。没接到球的人防守。打到防守方得球或进攻方得分为止。每局先得3分者胜。",
+  "seq": 288,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 7",
+  "sourcePage": "Starter Plan 7, Competing: On the Block 1 on 1 Game (games to 3); the same in Starter Plan 10 and All-Star Plan 4",
+  "steps": [
+   "Make two lines on the baseline, with two players standing on the blocks.",
+   "The coach has the ball at the free-throw line and passes to one of the two.",
+   "That player has a maximum of 1 dribble to take a shot and must not move backwards.",
+   "The player who did not get the pass defends and tries to stop the player with the ball.",
+   "Keep playing until the defence secures the ball or the offence scores."
+  ],
+  "stepsZh": [
+   "底线排两路纵队，两人分别站在两侧低位。",
+   "教练在罚球线持球，传给其中一人。",
+   "接球的人最多运球1次就要出手，而且不能后退。",
+   "没接到球的人防守，阻止持球人。",
+   "一直打到防守方控制住球或进攻方得分为止。"
+  ],
+  "points": [
+   "Work on finishing with a live pass and defence."
+  ],
+  "pointsZh": [
+   "练习在实战传球和防守下完成终结。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plans 7 and 10 (games to 3) and All-Star Plan 4 (no game length). The item agrees; steps and the key point as printed. The plans' diagram slot holds only a placeholder image.",
+  "notDrawn": "The plans' diagram is only a placeholder, and the coach may pass to either block, which decides who defends.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|smallGames|Elbows 1 on 1 Game",
+  "age": "U12",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Elbows 1 on 1 Game",
+  "nameZh": "肘区1对1",
+  "howItRuns": "Two lines on the baseline, with a player standing on each elbow. The coach has the ball at the top of the key and passes to one of them. That player has at most 2 dribbles to take a shot in the paint. The player who did not get the pass defends. Play until the defence gets the ball or the attacker scores. Games to 3.",
+  "source": "[Jr. NBA Starter Plan 7](https://jr.nba.com/basketball-practice-plans/starter/page/7/), 10",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "底线排两路纵队，两侧肘区各站一人。教练在弧顶持球，传给其中一人。接球者最多运球2次，必须在罚球区内出手。没接到球的人防守。打到防守方得球或进攻方得分为止。每局先得3分者胜。",
+  "seq": 289,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 7",
+  "sourcePage": "Starter Plan 7, Competing: Elbows 1 on 1 Game (games to 3); the same in Starter Plan 10",
+  "steps": [
+   "Make two lines on the baseline, with two players standing on the elbows.",
+   "The coach has the ball at the top of the key and passes to one of the two.",
+   "That player has a maximum of 2 dribbles to take a shot in the paint.",
+   "The player who did not get the pass defends and tries to stop the player with the ball.",
+   "Keep playing until the defence secures the ball or the offence scores."
+  ],
+  "stepsZh": [
+   "底线排两路纵队，两人分别站在两侧肘区。",
+   "教练在弧顶持球，传给其中一人。",
+   "接球的人最多运球2次，并在罚球区内出手。",
+   "没接到球的人防守，阻止持球人。",
+   "一直打到防守方控制住球或进攻方得分为止。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plans 7 and 10 (same text, games to 3). The item agrees; steps as printed.",
+  "notDrawn": "The plans show no diagram, and the coach may pass to either elbow, which decides who defends.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|smallGames|Full Court 2 on 2",
+  "age": "U12",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Full Court 2 on 2",
+  "nameZh": "全场2对2",
+  "howItRuns": "The full court is divided into two halves, each with a line on the baseline and a line at or near half court. A baseline attacker with the ball, guarded by one defender, tries to reach half court while staying within the lane. There a second attacker and defender join, and the 1 on 1 becomes 2 on 2. The second attacker starts with a different advantage each time: the defender on the hip, or a few steps behind. Next step: the attacker who starts with the ball must pass and try to score off a pass and cut. The plan gives no win condition.",
+  "source": "[Jr. NBA All-Star Plan 9](https://jr.nba.com/basketball-practice-plans/all-star/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "全场分成两个半区，每个半区在底线排一队，在半场线上或附近排一队。底线的进攻人持球，由一名防守人防守，在罚球区宽度的通道内推进到半场。到半场后，第二名进攻人和防守人加入，1对1变成2对2。第二名进攻人每次以不同的优势出发：防守人贴在髋侧，或落后几步。进阶：开始持球的进攻人必须传球，并通过传切配合得分。教案没有给出胜负规则。",
+  "seq": 290,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 9",
+  "sourcePage": "All-Star Plan 9, Building Skills – Ball Handling: Full Court 2 on 2 (6 minutes)",
+  "steps": [
+   "Divide the full court into two halves, with lines on the baseline and at or near half court on both halves.",
+   "One attacker and one defender start on the baseline with a ball; another attacker and defender start at or near half court.",
+   "The attacker tries to get to half court, staying within the lane.",
+   "Once at half court, the second attacker and defender join, and the 1 on 1 becomes 2 on 2.",
+   "Give the half-court attacker a different advantage each time: the defender on the hip, or the defender a few steps behind."
+  ],
+  "stepsZh": [
+   "把全场分成两个半区，每个半区在底线和半场线上（或附近）各排一队。",
+   "一名进攻人和一名防守人持球从底线出发；另一名进攻人和防守人在半场线上或附近出发。",
+   "进攻人要推进到半场，保持在罚球区宽度的通道内。",
+   "到达半场后，第二名进攻人和防守人加入，1对1变成2对2。",
+   "每次让半场处的进攻人以不同的优势出发：防守人贴在髋侧，或落后几步。"
+  ],
+  "variations": [
+   "Tactical load: the attacker who starts with the ball must pass to the teammate and try to score off a pass and cut."
+  ],
+  "variationsZh": [
+   "战术负荷：开始持球的进攻人必须传给队友，并通过传切配合争取得分。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 9. The item agrees; steps and the tactical load as printed. The plan gives no win condition (as the item says). Chinese: 他 removed.",
+  "notDrawn": "The plan shows no diagram; it fixes only the lines, not where the 2 on 2 is played.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|smallGames|2 on 2 Around the Cone",
+  "age": "U12",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "2 on 2 Around the Cone",
+  "nameZh": "绕桶2对2",
+  "howItRuns": "A cone on the weak-side wing. One attacker starts in front of a defender under the rim; the second attacker is in the corner with their defender in help position. The ball handler dribbles around the cone with the defender trailing, which gives a live 2 on 2 with a slight advantage to the offence. After a few turns, move the second attacker from the corner to the wing. Next step: the second attacker may start anywhere inside the three-point line, a second cone goes in the opposite corner, and the ball handler chooses which cone to go around. The plan gives no win condition.",
+  "source": "[Jr. NBA All-Star Plan 9](https://jr.nba.com/basketball-practice-plans/all-star/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "在弱侧侧翼放一个标志桶。一名进攻人站在篮下、防守人前面出发；第二名进攻人在底角，其防守人站在协防位置。持球人运球绕过标志桶，防守人从后面追防，形成进攻方略占优势的实战2对2。几轮后，把第二名进攻人从底角移到侧翼。进阶：第二名进攻人可以从三分线内任意位置出发；在对侧底角再放一个标志桶，由持球人选择绕哪一个。教案没有给出胜负规则。",
+  "seq": 291,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 9",
+  "sourcePage": "All-Star Plan 9, Team Concepts: 2 on 2 Around the Cone",
+  "steps": [
+   "One attacker starts in front of a defender under the rim; another attacker starts in the corner, with their defender in help position.",
+   "The ball handler dribbles around a cone set on the weak-side wing, with the defender trailing, which makes a live 2 on 2 with a slight advantage to the offence.",
+   "After a few turns, move the second attacker from the corner to the wing."
+  ],
+  "stepsZh": [
+   "一名进攻人站在篮下、防守人前面出发；另一名进攻人站在底角，其防守人站在协防位置。",
+   "持球人运球绕过放在弱侧侧翼的标志桶，防守人从后面追防，形成进攻方略占优势的实战2对2。",
+   "几次之后，把第二名进攻人从底角换到侧翼出发。"
+  ],
+  "variations": [
+   "Tactical load: the second attacker starts anywhere inside the three-point line and a second cone goes in the opposite corner; the ball handler chooses which cone to go around, then play live 2 on 2."
+  ],
+  "variationsZh": [
+   "战术负荷：第二名进攻人可在三分线内任意位置出发，在对侧底角再放一个标志桶；持球人选择绕哪个标志桶，然后打实战2对2。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 9. The item agrees; steps and the tactical load as printed. The plan gives no win condition. Chinese: 他 removed.",
+  "notDrawn": "The plan shows no diagram, and it does not say which side the corner player and the cone are on or how the defenders stand exactly.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|smallGames|2 on 2 Slide Up (Nachrutschen)",
+  "age": "U12",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "2 on 2 Slide Up",
+  "nameZh": "2对2依次补位",
+  "howItRuns": "Two 2 on 2 games side by side across the hall, with the other players on benches along the halfway line. The first team to score stays on. Two newcomers come on and new teams form, each winner with a newcomer. The losers go to the end of the benches and move up until they come back on. A basket counts; if nobody scores, a hit on the rim or board may count. Next step: two or three hits to win, games on one basket, or 4 on 4.",
+  "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.13",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "场馆内横向并排进行两场2对2，其余球员坐在中线旁的长凳上。先得分的队留在场上。两名新人上场，重新组队：每名胜者各搭配一名新人。输的人坐到长凳末端，依次往前挪，直到再次上场。投进算得分；如果都投不进，打中篮筐或篮板也可以算。进阶：投中两次或三次才算赢，在一个篮筐上进行，或改为4对4。",
+  "seq": 292,
+  "sourceTitle": "Basketball für Schulen (mobilesport.ch 11/2018, BASPO – Swiss Federal Office of Sport)",
+  "sourcePage": "p.12, Spiel- und Wettkampfformen — original title: Spielform 2 gegen 2: «Nachrutschen»",
+  "steps": [
+   "Play two 2 on 2 games across the hall; the other players sit on two benches on the halfway line.",
+   "The team that scores a basket first stays on the court.",
+   "Two new players come on and new teams form: each winner with a newcomer.",
+   "The losers sit down at the end of the benches, slide along toward the other end, and come back on at whichever court a game has just ended.",
+   "If no baskets are scored, a hit on the rim or the board can count."
+  ],
+  "stepsZh": [
+   "在场馆内横向同时进行两场2对2；其余学生坐在中线上的两条长凳上。",
+   "先投进一球的队留在场上。",
+   "两名新人上场，重新组队：每名胜者各配一名新人。",
+   "输的人坐到长凳末端，依次往另一端挪，再到刚结束比赛的那个场地上场。",
+   "如果没人投进，打中篮筐或篮板也可以算。"
+  ],
+  "points": [
+   "A simple game with a lot of changes and pace, and only short waits."
+  ],
+  "pointsZh": [
+   "这个简单的比赛换人多、节奏快，等待时间短。"
+  ],
+  "variations": [
+   "Two or three hits are needed to win.",
+   "Also possible as games on one basket.",
+   "Also possible as 4 on 4."
+  ],
+  "variationsZh": [
+   "需要投中两次或三次才算赢。",
+   "也可以在一个篮筐上进行。",
+   "也可以打4对4。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against BASPO \"Basketball für Schulen\" (read in German): the game is on printed p.12, not p.13 (page corrected). German name out of the title. The \"games on one basket\" variation added to the summary; otherwise the item agrees.",
+  "notDrawn": "The page's photo shows no set positions; free 2 on 2 play across the hall.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|game|3 on 3 Continuous",
+  "age": "U12",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "3 on 3 Continuous",
+  "nameZh": "3对3连续攻防",
+  "howItRuns": "Teams of three, full court. One team starts at half court with the ball, and two teams start on defence, one at each end; extra teams line up on the baselines at both ends. The offence attacks one basket. A score earns 1 point and keeps the ball to attack the other way. A waiting baseline team replaces the defence that was scored on; if none is waiting, that defence stays on. Whenever a defence gets a stop, it takes the ball the other way. All-Star plays to 3 makes.",
+  "source": "[Jr. NBA Starter Plan 9](https://jr.nba.com/basketball-practice-plans/starter/page/9/); All-Star Plan 1, 10",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三人一队，全场。一队持球从半场出发进攻，另两队分别在两端防守；其余队伍在两端底线排队等候。进攻方进攻一个篮筐。投进得1分并保留球权，转向另一端进攻。被得分的防守队由底线等候的队伍替换；如果没有等候的队伍，该防守队留在场上。防守队一旦防守成功，就拿球向另一端进攻。All-Star级打到投进3球为止。",
+  "seq": 325,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 9",
+  "sourcePage": "Starter Plan 9, Competing: 3 on 3 Continuous; also All-Star Plans 1 and 10 (games to 3 makes) and MVP Plans 1, 4 and 9 (games to 5 makes)",
+  "steps": [
+   "Divide the players into teams of 3; one team starts at half court with the ball.",
+   "Two other teams start on defence, one at each end; extra teams line up on the baseline at both ends.",
+   "The team at half court tries to score on one of the baskets.",
+   "If they score, they get a point and get the ball back to go the other way.",
+   "A team waiting on the baseline takes the place of the defence that was scored on; if no team is waiting, that defence stays.",
+   "The offence now tries to score at the other end; if they score, they stay on offence.",
+   "Any time a defence gets a stop, it takes the ball and goes the other way."
+  ],
+  "stepsZh": [
+   "分成三人一队；一队持球从半场出发。",
+   "另两队分别在两端防守；多出的队在两端底线排队。",
+   "半场出发的队向其中一个篮筐进攻。",
+   "投进得1分，拿回球向另一端进攻。",
+   "如有队在底线等候，就替换被得分的防守队；没有等候的队，该防守队留在场上。",
+   "进攻队接着向另一端进攻；投进就继续进攻。",
+   "防守队一旦防守成功，就拿球向另一端进攻。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 9, All-Star Plans 1 and 10 and MVP Plans 1, 4 and 9 (the same text; All-Star plays to 3 makes, MVP to 5). The item agrees; steps as printed.",
+  "notDrawn": "The plans show no diagram; continuous full-court play with teams waiting on the baselines.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|game|3 on 3 – Defense Wins",
+  "age": "U12",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "3 on 3 – Defense Wins",
+  "nameZh": "3对3——防守为王",
+  "howItRuns": "Teams of three; use both baskets with four or more teams. The offence starts with a live ball and players move and play freely. After every change of possession the ball goes back to the top of the key. If the offence scores, it moves to defence and a new offence comes on. If the defence gets a stop, it earns 1 point, stays on defence, and a new offence comes on. Games to 4, with no \"check\" so play stays quick.",
+  "source": "[Jr. NBA All-Star Plan 4](https://jr.nba.com/basketball-practice-plans/all-star/page/4/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三人一队；四队或以上时用两个篮筐。进攻方以活球开始，球员自由跑动、自由打。每次球权转换后，球都回到弧顶。进攻方投进，就转为防守，换一支新进攻队上场。防守方防守成功得1分，继续留守，换一支新进攻队上场。每局先得4分者胜，不做交球确认（check），保持比赛节奏快。",
+  "seq": 326,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 4",
+  "sourcePage": "All-Star Plan 4, Competing: 3 on 3 – Defense Wins (games to 4)",
+  "steps": [
+   "Divide the players into teams of 3; use both baskets if there are four or more teams.",
+   "The offence starts play; the ball is live and players move and play as they choose.",
+   "After every change of possession the ball must get back to the top of the key to start the next possession.",
+   "If the offence scores, it goes on defence and a new offensive team comes on.",
+   "If the defence gets a stop, it gets a point, stays on defence, and a new offensive team comes on.",
+   "Play to the set number of points."
+  ],
+  "stepsZh": [
+   "分成三人一队；有四队或以上时使用两个篮筐。",
+   "进攻队开始比赛；球是活球，队员自由跑动、自由打。",
+   "每次球权转换后，球必须先回到弧顶，才能开始下一回合。",
+   "进攻队投进，就转为防守，换一支新进攻队上场。",
+   "防守队防守成功得1分，继续防守，换一支新进攻队上场。",
+   "打到规定分数为止。"
+  ],
+  "points": [
+   "Keep the game moving quickly: no \"check\" is needed; players get to the top of the key and start their possession."
+  ],
+  "pointsZh": [
+   "保持比赛快速进行：不需要交球确认（check），队员到弧顶就开始进攻。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 4 (games to 4). The item agrees; steps as printed. Related game, not a duplicate: defence's \"Defense Wins Championships!\" (Rookie Plan 6) is 2 on 2 with the coach as a passer and games to 5.",
+  "notDrawn": "Free 3 on 3 play; the plan shows no diagram and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|game|3 on 3 No Dribble Game",
+  "age": "U12",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "3 on 3 No Dribble Game",
+  "nameZh": "3对3不运球比赛",
+  "howItRuns": "Teams of three; use as many hoops as possible. One team starts on offence at spots around the arc, another on defence. Play live 3 on 3 with no dribbling by the offence. After a made basket or a turnover, the ball is inbounded. There is a 30-second shot clock. Defenders may not switch off-ball screens; if they do, the offence gets 1 point. A team that scores twice wins the round, and new teams rotate in. Next step: 1 point for a defensive stop.",
+  "source": "[Jr. NBA All-Star Plan 1](https://jr.nba.com/basketball-practice-plans/all-star/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三人一队；尽量多用篮筐。一队站在三分弧周围各点进攻，另一队防守。打实战3对3，进攻方不能运球。投进或失误后，掷界外球重新开始。进攻时限30秒。防守队员不能对无球掩护换防；如果换防，进攻方得1分。先得分两次的队赢下这一轮，然后换新队上场。进阶：防守成功得1分。",
+  "seq": 327,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 1",
+  "sourcePage": "All-Star Plan 1, Competing: 3 on 3 No Dribble Game (4 games to 2)",
+  "steps": [
+   "Make teams of 3 and use as many hoops as possible; one team starts on offence at spots around the arc, another on defence.",
+   "Play live 3 on 3; the offence may not dribble.",
+   "After a made basket or a turnover, the ball is thrown in from out of bounds.",
+   "There is a 30-second shot clock.",
+   "Defenders may not switch off-ball screens; if they do, the offence gets 1 point.",
+   "A team that scores twice wins the round, and new teams rotate in."
+  ],
+  "stepsZh": [
+   "分成三人一队，尽量多用篮筐；一队站在三分弧周围各点进攻，另一队防守。",
+   "打实战3对3；进攻方不能运球。",
+   "投进或失误后，掷界外球重新开始。",
+   "进攻时限30秒。",
+   "防守队员不能对无球掩护换防；如果换防，进攻方得1分。",
+   "先得分两次的队赢下这一轮，换新队上场。"
+  ],
+  "variations": [
+   "Tactical load: 1 point for a defensive stop."
+  ],
+  "variationsZh": [
+   "战术负荷：防守成功得1分。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against All-Star Plan 1. The item left out one printed rule — defenders may not switch off-ball screens, or the offence gets a point; added. Otherwise it agrees; steps and the tactical load as printed.",
+  "notDrawn": "The plan shows no diagram; the offence starts \"at various points around the arc\".",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|game|Post 3 on 3 Game",
+  "age": "U12",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Post 3 on 3 Game",
+  "nameZh": "内线3对3",
+  "howItRuns": "Attackers and defenders on the block, the wing and the top of the key; one ball. The wing passes into the post, and once the ball is in the post it is live 3 on 3. If the defence steals or rebounds, it must clear the ball behind the three-point line. Play to a score or a set time. First team to 5 points wins.",
+  "source": "[Jr. NBA Starter Plan 8](https://jr.nba.com/basketball-practice-plans/starter/page/8/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "进攻人和防守人分别在低位、侧翼和弧顶；一个球。侧翼传球给内线，球一进内线，就进入实战3对3。如果防守方抢断或抢到篮板，必须先把球带出三分线外。打到得分或规定时间为止。先得5分的队获胜。",
+  "seq": 328,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 8",
+  "sourcePage": "Starter Plan 8, Team Concepts: Post 3 on 3 Game (games to 5)",
+  "steps": [
+   "Start with attackers and defenders on the block, on the wing and at the top of the key.",
+   "The attacker on the wing has the ball and passes into the post; once the ball goes into the post, live 3 on 3 starts.",
+   "If the defence gets a steal or a rebound, it must clear the ball behind the three-point line.",
+   "Play until a score or a set time.",
+   "The first team to score 5 points wins."
+  ],
+  "stepsZh": [
+   "进攻人和防守人分别站在低位、侧翼和弧顶。",
+   "侧翼进攻人持球，传给内线；球一进内线，就开始实战3对3。",
+   "防守方抢断或抢到篮板，必须先把球带出三分线外。",
+   "打到得分或规定时间为止。",
+   "先得5分的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 8. The item agrees; steps as printed. Chinese: 低位卡位点 → 低位 (glossary).",
+  "notDrawn": "The plan shows no diagram, and it does not say which side the post and wing are on or where the defenders stand.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|game|Game on One Basket (Auf einen Korb)",
+  "age": "U12",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Game on One Basket",
+  "nameZh": "半场单篮比赛",
+  "howItRuns": "Half court, one basket; 2 on 2, 3 on 3 or 4 on 4 (4 on 4 uses one half court per game). Start with a \"check\": the attacker bounce-passes the ball to the defender, who hands it back from below when ready. After a foul, violation, 3-second violation or out-of-bounds, the other team gets a check. After a basket play goes on, and the new attacking team must first pass or dribble outside the 3-point line. Defence is 1 on 1, no zone; the 3-second rule applies. Attackers stay at least 4 m apart and look for 1 on 1 drives first.",
+  "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.14",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "半场，一个篮筐；2对2、3对3或4对4（4对4每场比赛用一个半场）。以交球确认（check）开始：进攻人把球击地传给防守人，防守人准备好后从下方把球递回。犯规、违例、3秒违例或出界后，由另一队交球确认（check）开始。投进后比赛继续，新的进攻队必须先把球传出或运出三分线外。防守为1对1人盯人，不许区域防守；执行3秒规则。进攻人之间至少相距4米，先寻找1对1突破。",
+  "seq": 329,
+  "sourceTitle": "Basketball für Schulen (mobilesport.ch 11/2018, BASPO – Swiss Federal Office of Sport)",
+  "sourcePage": "p.13 — original title: Spielform «Auf einen Korb» (often known as streetball)",
+  "steps": [
+   "Play on one basket, on half a basketball court.",
+   "Play 2 on 2, 3 on 3 or 4 on 4.",
+   "Defence is 1 on 1 — always the same opponent; no zone defence.",
+   "Start with a check: the attacker stands in the court outside the 3-point line and bounce-passes to the defender, who shows the team is ready by handing the ball back into the attacker's hands from below.",
+   "After any rule breach (foul, travel, 3 seconds, ball out of bounds …) the other team gets the ball with a check, in the court outside the 3-point line.",
+   "After a basket play goes on without a break: the other team may take the ball and must first pass or dribble it outside the 3-point line.",
+   "If the ball goes out of bounds after a basket, the other team gets it with a check.",
+   "Apply the 3-second rule."
+  ],
+  "stepsZh": [
+   "在一个篮筐上进行，场地为半个篮球场。",
+   "可以打2对2、3对3或4对4。",
+   "防守必须是1对1——始终防同一名对手；不许区域防守。",
+   "以交球确认（check）开始：进攻人站在场内三分线外，击地传球给防守人；防守人准备好后，从下方把球递回进攻人手中，表示本队已就位。",
+   "任何违犯（犯规、走步、3秒、球出界等）之后，由对方在场内三分线外以交球确认（check）重新开始。",
+   "投进后比赛不停：另一队可以直接拿球，但必须先把球传出或运出三分线外。",
+   "投进后如果球出界，由另一队以交球确认（check）开始。",
+   "执行3秒规则。"
+  ],
+  "points": [
+   "Attackers keep at least 4 m apart and leave the 3-second zone free.",
+   "Look first for the 1 on 1 to the basket.",
+   "If the ball handler looks at a teammate and the pass cannot be made, that player cuts to the basket and then gets free again where there is space."
+  ],
+  "pointsZh": [
+   "进攻人之间至少相距4米，并空出3秒区。",
+   "首先寻找1对1攻篮的机会。",
+   "如果持球人看向某名队友而传不过去，这名队友就切向篮下，然后到有空间的地方重新摆脱接球。"
+  ],
+  "variations": [
+   "2 on 2 or 3 on 3 on four small courts is also possible; 4 on 4 uses one half of the court per game."
+  ],
+  "variationsZh": [
+   "也可以在四块小场地上打2对2或3对3；打4对4时，每场比赛使用半个场地。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against BASPO \"Basketball für Schulen\" (read in German): the game is on printed p.13, not p.14 (page corrected); the check starts with a bounce pass (Bodenpass), not just a low pass. German name out of the title. Otherwise the item agrees; the rule for the ball going out after a basket and the cutting tip added to the steps and points.",
+  "notDrawn": "Free play on one basket; the page fixes rules, not positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|game|4 on 4 alignments",
+  "age": "U12",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "4 on 4 alignments",
+  "nameZh": "4对4阵型",
+  "howItRuns": "4 Out: an open post with no set post player; a player may post up after cutting to the basket, then go back out. It works on pass and cut, flash cuts and back cuts. Low Post Triangle: a post player is introduced; it works on passing to the post, cutting off the post and back cuts. High Post Triangle: the post moves to the high post; it works on back cuts, post moves facing the basket, cutting off the post and driving from the wing. All players get turns in the post and on the perimeter. Positions are in the manual's diagrams.",
+  "source": "Mini p.47; p.44",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "四外（4 Out）：内线空出，不设固定内线球员；球员空切篮下后可以背身要位，然后再回到外线。练习传切配合、闪切和反跑。低位三角：加入一名内线球员；练习给内线传球、借内线切入和反跑。高位三角：内线移到高位；练习反跑、面框内线动作、借内线切入以及从侧翼突破。所有球员轮流打内线和外线。站位见手册示意图。",
+  "seq": 330,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.47, 5.4 Small sided games – 4x4 (three alignments with figures; p.44 on post play and ball reversal); PDF page 49",
+  "steps": [
+   "4 Out: an \"open post\" alignment without a designated post player; a player may post up after a cut to the basket, then move back to the perimeter.",
+   "Low Post Triangle: a post player is introduced; all players must get the chance to play in the post and on the perimeter.",
+   "High Post Triangle: the post player moves to a high-post position."
+  ],
+  "stepsZh": [
+   "四外站位（4出）：“无中锋”阵型，不设指定的内线球员；球员空切篮下后可以背身要位，然后回到外围。",
+   "低位三角阵型：加入一名内线球员；所有球员都要有机会在内线和外围打。",
+   "高位三角阵型：内线球员移到高位。"
+  ],
+  "points": [
+   "4 Out emphasises pass and cut, flash cuts and back cuts.",
+   "Low Post Triangle emphasises passing to the post, cutting off the post and back cuts (2).",
+   "High Post Triangle emphasises back cuts (2 and 3), post moves facing the basket, cutting off the post and driving to the basket from the wing.",
+   "Purposeful movement may first be shown with no or few defenders, then let the players play; give instructions on the run, or stop for no more than a minute, like a time-out."
+  ],
+  "pointsZh": [
+   "四外站位强调传切、闪切和背切。",
+   "低位三角强调传球给内线、借内线切入和背切（2号）。",
+   "高位三角强调背切（2号和3号）、面向篮筐的内线动作、借内线切入以及从侧翼突破上篮。",
+   "有目的的移动可以先在无防守或少量防守下讲解，然后让队员比赛；指导要在跑动中进行，或者暂停不超过一分钟，像一次暂停那样。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.47 (PDF 49) and p.44 (PDF 46), EN and the Chinese edition. The item agrees; the three alignments as steps, what each emphasises as points. Drawn from the three p.47 figures (the circled player has the ball). Overlaps teamPlay's \"Purposeful movement, 4 on 4\" (Mini p.46–47), which teaches the movement sequence on the same pages.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "4 Out",
+     "text": "Open post: no designated post player. As in the manual's first figure; 3 (circled) has the ball.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 3,
+        "at": [
+         1.2,
+         6.5
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         14.0,
+         6.2
+        ]
+       },
+       {
+        "number": 1,
+        "at": [
+         4.8,
+         10.7
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         9.9,
+         10.7
+        ]
+       }
+      ],
+      "balls": [
+       3
+      ]
+     }
+    },
+    {
+     "caption": "Low Post Triangle",
+     "text": "A post player (4) on the low post. As in the manual's second figure; 2 (circled) has the ball.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 4,
+        "at": [
+         4.4,
+         3.2
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         0.9,
+         5.7
+        ]
+       },
+       {
+        "number": 1,
+        "at": [
+         4.7,
+         10.8
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         10.4,
+         11.0
+        ]
+       }
+      ],
+      "balls": [
+       2
+      ]
+     }
+    },
+    {
+     "caption": "High Post Triangle",
+     "text": "The post player (4) moves to the high post. As in the manual's third figure; 1 (circled) has the ball.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 3,
+        "at": [
+         0.9,
+         6.4
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         4.9,
+         6.4
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         14.1,
+         5.5
+        ]
+       },
+       {
+        "number": 1,
+        "at": [
+         5.0,
+         10.7
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|game|4 on 4 Continuous with Constraints",
+  "age": "U12",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "4 on 4 Continuous with Constraints",
+  "nameZh": "4对4连续攻防（附加条件）",
+  "howItRuns": "Three teams of four (add substitutes to teams if numbers are odd), full court. One team starts at half court on offence; the other two defend, one at each end. After a score the offence quickly takes the ball and attacks the other basket; a defence that gets a stop becomes the offence and attacks the other basket. Constraints: a score within 7 seconds of gaining possession counts double; three defensive stops in a row win the game; once a team gains possession and crosses half court, it may switch baskets. Games to 3.",
+  "source": "[Jr. NBA Starter Plan 3](https://jr.nba.com/basketball-practice-plans/starter/page/3/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三队，每队四人（人数不能平均分配时给各队加替补），全场。一队在半场持球进攻；另两队分别在两端防守。得分后，进攻方迅速拿球攻向另一端；防守成功的队转为进攻，攻向另一端。附加条件：获得球权后7秒内得分，分数翻倍；连续三次防守成功即赢下比赛；一队获得球权并过半场后，可以换攻另一个篮筐。每局先得3分者胜。",
+  "seq": 331,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 3",
+  "sourcePage": "Starter Plan 3, Competing: 4 on 4 Continuous with Constraints (games to 3)",
+  "steps": [
+   "Divide the players into 3 teams of 4 (with an odd number, add substitutes to teams).",
+   "One team starts at half court on offence; the other teams start on defence, one at each end.",
+   "The offence tries to score on a basket; if it scores, it quickly gets the ball and attacks the other basket.",
+   "Whenever a defence stops the offence, it becomes the offence and goes to the other basket.",
+   "Fast and furious: a score within 7 seconds of gaining possession is worth double.",
+   "Defensive shutdown: a team that gets three defensive stops in a row wins the game.",
+   "Pinball: once a team gains possession and crosses half court, it may switch baskets and attack the other hoop."
+  ],
+  "stepsZh": [
+   "分成3队，每队4人（人数不能平分时，给各队加替补）。",
+   "一队在半场持球进攻；另两队分别在两端防守。",
+   "进攻队向一个篮筐进攻；投进后迅速拿球攻向另一个篮筐。",
+   "防守队一旦防守成功，就转为进攻，攻向另一个篮筐。",
+   "“快攻加倍”：获得球权后7秒内得分，分数翻倍。",
+   "“防守封锁”：连续三次防守成功的队直接赢得比赛。",
+   "“弹球”：一队获得球权并过半场后，可以换攻另一个篮筐。"
+  ],
+  "points": [
+   "Quick and high energy: players move up and down the court without getting out of control, as the defence is always set.",
+   "Make sure the defence matches up as the team comes toward them."
+  ],
+  "pointsZh": [
+   "比赛要快、要有活力：防守方总是已经站好位，所以球员能在全场来回攻防而不失控。",
+   "进攻队过来时，防守方要做好对位。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 3. The item agrees; steps (the three named constraints) and both key points as printed.",
+  "notDrawn": "Continuous full-court play; the plan shows no diagram.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|game|4 on 4 No Dribbles",
+  "age": "U12",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "4 on 4 No Dribbles",
+  "nameZh": "4对4不运球",
+  "howItRuns": "Teams of four play 4 on 4 with no dribbling. Encourage players to cut and move without the ball. Games to 3.",
+  "source": "[Jr. NBA All-Star Plan 10](https://jr.nba.com/basketball-practice-plans/all-star/page/10/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/10/",
+  "fibaNameZh": null,
+  "howItRunsZh": "四人一队，打4对4，不允许运球。鼓励球员无球空切和跑动。每局先得3分者胜。",
+  "seq": 332,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 10",
+  "sourcePage": "All-Star Plan 10, Competing: 4 on 4 No Dribbles (games to 3)",
+  "steps": [
+   "Divide the players into teams of 4 and play 4 on 4 with no dribbling.",
+   "Encourage the players to cut and move without the ball."
+  ],
+  "stepsZh": [
+   "分成四人一队，打4对4，不能运球。",
+   "鼓励队员无球空切和跑动。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 10. The item agrees; steps as printed.",
+  "notDrawn": "Free 4 on 4 play; the plan shows no diagram.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|game|5 on 5",
+  "age": "U12",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "5 on 5",
+  "nameZh": "5对5",
+  "howItRuns": "Teams of five, with substitutes if needed. Play until a team makes 3 shots, and encourage players to cut, move the ball and use the concepts they have learned. All-Star Plan 1 (\"5 on 5 Controlled\") plays 4-minute full-court games and, when a coaching point comes up, stops play, makes the point and restarts.",
+  "source": "[Jr. NBA Starter Plan 3](https://jr.nba.com/basketball-practice-plans/starter/page/3/), 5, 8, 12; All-Star Plan 1",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "五人一队，必要时有替补。打到一队投进3球为止，鼓励球员空切、传导球，运用学过的战术概念。All-Star第1课（“5对5控制比赛”）打4分钟全场比赛，出现需要讲的要点时就停下比赛讲解，然后重新开始。",
+  "seq": 333,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 3",
+  "sourcePage": "Starter Plan 3, Competing: 5 on 5 (games to 3); the same game in Starter Plans 5, 8 and 12, All-Star Plans 4, 7, 8, 10 and 12 and MVP Plans 1, 2, 4, 7 and 9; \"5 on 5 Controlled\" in All-Star Plan 1 (4-minute games) and MVP Plan 10",
+  "steps": [
+   "Divide the players into teams (with substitutes if needed).",
+   "Play 5 on 5 until a team makes 3 shots.",
+   "Encourage the players to cut, move the ball and work on all the basketball concepts they have learned."
+  ],
+  "stepsZh": [
+   "分队（需要时安排替补）。",
+   "打5对5，直到一队投进3球。",
+   "鼓励队员空切、传导球，运用学过的所有篮球概念。"
+  ],
+  "variations": [
+   "5 on 5 Controlled (All-Star Plan 1): play full court in 4-minute games so the players play hard the whole game; when there is a coaching point, stop the game, make the point, then continue."
+  ],
+  "variationsZh": [
+   "5对5控制比赛（All-Star第1课）：打全场，每局4分钟，让队员全程拼搏；出现需要讲解的要点时，停下比赛讲完再继续。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plans 3, 5, 8, 12 and All-Star Plan 1, and the same text in All-Star 4, 7, 8, 10, 12 and MVP 1, 2, 4, 7, 9. The item agrees. Note: the All-Star headings say \"games to 5\" and the MVP ones \"games to 7\", while every text says \"until a team makes 3 shots\"; the item follows the text.",
+  "notDrawn": "Free 5 on 5 play; the plans show no diagram.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|game|5 on 5 With Constraints",
+  "age": "U12",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "5 on 5 With Constraints",
+  "nameZh": "5对5附加条件",
+  "howItRuns": "Teams of five. Only two dribbles are allowed each time a player catches the ball; more than two is a turnover. After one or two games with this rule, change it to no dribbles at all. Play 3 to 4 games of 3 minutes each. Starter Plan 11 also plays the no-dribble game on its own in 3-minute games, a dribble being a turnover; All-Star Plan 3 (\"5 on 5 Dictated – No Dribbles\") plays it full court to 3 made baskets.",
+  "source": "[Jr. NBA Starter Plan 4](https://jr.nba.com/basketball-practice-plans/starter/page/4/), 11; All-Star Plan 3",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "五人一队。每次接球后最多运球两次；超过两次算失误。按这个规则打一两局后，改为完全不允许运球。打3–4局，每局3分钟。Starter第11课也单独进行不运球比赛，每局3分钟，运球算失误；All-Star第3课（“5对5指定规则——不运球”）打全场，先投进3球者胜。",
+  "seq": 334,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 4",
+  "sourcePage": "Starter Plan 4, Competing: 5 on 5 With Constraints (3 minute games); \"5 on 5 No Dribbles\" in Starter Plan 11 and \"5 on 5 Dictated – No Dribbles\" in All-Star Plan 3 and MVP Plan 9",
+  "steps": [
+   "Divide the players into teams and play 5 on 5, but only two dribbles are allowed each time a player catches the ball.",
+   "A player who dribbles more than twice commits a turnover.",
+   "Play one or two games with this rule, then change it to no dribbles at all.",
+   "Play 3–4 games of 3 minutes each."
+  ],
+  "stepsZh": [
+   "分队打5对5，但每次接球后最多只能运球两次。",
+   "运球超过两次算失误。",
+   "按这个规则打一两局，然后改为完全不能运球。",
+   "打3–4局，每局3分钟。"
+  ],
+  "points": [
+   "Encourage the players to keep moving and cutting to get chances to score.",
+   "Remind the defence that with limited dribbles they can pressure the ball and deny passes."
+  ],
+  "pointsZh": [
+   "鼓励队员不停移动、空切，创造得分机会。",
+   "提醒防守方：进攻运球受限，可以紧逼持球人并阻断传球。"
+  ],
+  "variations": [
+   "5 on 5 No Dribbles (Starter Plan 11): 3-minute games with no dribbles; a dribble is a turnover and the other team gets the ball; afterwards share observations about the play.",
+   "5 on 5 Dictated – No Dribbles (All-Star Plan 3, MVP Plan 9): full-court games to 3 made baskets; neither team may dribble."
+  ],
+  "variationsZh": [
+   "5对5不运球（Starter第11课）：每局3分钟，不能运球；运球算失误，球权交给对方；结束后交流对比赛的观察。",
+   "5对5指定规则——不运球（All-Star第3课、MVP第9课）：全场比赛，先投进3球者胜；双方都不能运球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 4, Starter Plan 11 and All-Star Plan 3 (MVP Plan 9 prints the All-Star 3 game). The item agrees; steps and key points from Starter Plan 4, the two no-dribble games as variations.",
+  "notDrawn": "Free 5 on 5 play; the plans show no diagram.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|game|5 on 5 Dictated – Minimum 4 Passes",
+  "age": "U12",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "5 on 5 Dictated – Minimum 4 Passes",
+  "nameZh": "5对5指定规则——至少传4次",
+  "howItRuns": "Full-court games to 4 made baskets. No shot may be taken until the team with the ball has made 4 passes.",
+  "source": "[Jr. NBA All-Star Plan 2](https://jr.nba.com/basketball-practice-plans/all-star/page/2/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "全场比赛，先投进4球者胜。持球队传满4次之前不能投篮。",
+  "seq": 335,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 2",
+  "sourcePage": "All-Star Plan 2, Competing: 5 on 5 Dictated – Minimum 4 Passes (games to 4 makes)",
+  "steps": [
+   "Divide the players into teams and play full-court games to 4 made baskets.",
+   "No shot may be taken until the team with the ball has made 4 passes."
+  ],
+  "stepsZh": [
+   "分队打全场比赛，先投进4球者胜。",
+   "持球队传满4次之前不能投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 2. The item agrees; steps as printed.",
+  "notDrawn": "Free full-court play; the plan shows no diagram.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|game|5 on 5 Half Court",
+  "age": "U12",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "5 on 5 Half Court",
+  "nameZh": "半场5对5",
+  "howItRuns": "Teams of five (more if there are substitutes but not enough for three teams), half court. One team defends for 5 possessions; with a third team, the offence changes every possession. A possession ends with a made shot, a rebound or a turnover; a deflection out of bounds does not end it. Each team gets 5 possessions on defence, and the team with the most stops wins.",
+  "source": "[Jr. NBA All-Star Plan 5](https://jr.nba.com/basketball-practice-plans/all-star/page/5/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "五人一队（有替补但不够组成第三队时，每队可多于五人），半场。一队连续防守5个回合；如果有第三队，每个回合更换进攻队。投进、篮板或失误即结束一个回合；碰球出界不算结束。每队防守5个回合，防守成功次数最多的队获胜。",
+  "seq": 336,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 5",
+  "sourcePage": "All-Star Plan 5, Competing: 5 on 5 Half Court (5 possessions at a time)",
+  "steps": [
+   "Divide the players into groups of 5 (more if there are substitutes but not enough for 3 teams).",
+   "One team starts on defence, another on offence; the defending team plays half-court defence for 5 possessions.",
+   "If there is a third team, the offensive team changes every possession.",
+   "A possession ends with a made shot, a rebound or a turnover; a deflection out of bounds does not end it.",
+   "Each team gets 5 possessions on defence; the team with the most defensive stops wins."
+  ],
+  "stepsZh": [
+   "分成五人一组（有替补但不够组成第三队时，每队可多于5人）。",
+   "一队防守、一队进攻；防守队连续防守5个半场回合。",
+   "如果有第三队，进攻队每回合轮换。",
+   "投进、篮板或失误时一个回合结束；碰球出界不算结束。",
+   "每队轮流防守5个回合，防守成功次数最多的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 5. The item agrees; steps as printed.",
+  "notDrawn": "Free half-court 5 on 5; the plan shows no diagram.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|smallGames|Ball Tag Game",
+  "age": "U14",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Ball Tag Game",
+  "nameZh": "持球免捉",
+  "howItRuns": "Everyone starts and stays inside half court, with one basketball. One player is \"it\" and runs for the set time trying to tag others; after a tag, the tagger's turn is over. A player holding the ball cannot be tagged, so as the tagger comes close, the ball holder passes to the player about to be tagged. Coaches can adjust it to the team, for example 2 taggers or 2 balls.",
+  "source": "[Jr. NBA All-Star Plan 12](https://jr.nba.com/basketball-practice-plans/all-star/page/12/); [MVP Plan 6](https://jr.nba.com/basketball-practice-plans/mvp/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/12/",
+  "fibaNameZh": null,
+  "howItRunsZh": "所有人从头到尾都在半场内，只用一个篮球。一人当捉人者，在规定时间内追捉其他人；捉到一人后，该捉人者的回合结束。持球的人不能被捉，所以捉人者靠近时，持球人要把球传给快要被捉到的人。教练可根据队伍情况调整，例如2名捉人者或2个球。",
+  "seq": 360,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 12",
+  "sourcePage": "All-Star Plan 12, Warm Up: Ball Tag Game (8 taggers); the same in MVP Plan 6 (20 seconds each)",
+  "steps": [
+   "All players start inside half court and must stay there.",
+   "One player is \"it\" and runs for the set time trying to tag other players.",
+   "If the tagger tags someone, the tagger's turn is over.",
+   "A player holding the basketball cannot be tagged.",
+   "As the tagger comes close to a player, whoever has the ball tries to pass it to that player so that they are safe."
+  ],
+  "stepsZh": [
+   "所有人从半场内开始，并且不能离开半场。",
+   "一人当捉人者，在规定时间内追捉其他人。",
+   "捉人者捉到一人后，这名捉人者的回合就结束。",
+   "持有篮球的人不能被捉。",
+   "捉人者靠近某人时，持球人设法把球传给这个人，让对方安全。"
+  ],
+  "points": [
+   "The aim is to get the players and their bodies warm and ready to practise in a fun way."
+  ],
+  "pointsZh": [
+   "目的是用有趣的方式让队员身体热起来，为训练做好准备。"
+  ],
+  "variations": [
+   "Mix up the game for your team's needs, for example 2 taggers or 2 balls."
+  ],
+  "variationsZh": [
+   "根据球队需要调整游戏，例如2名捉人者或2个球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 12 (8 taggers) and MVP Plan 6 (20 seconds each); same text. The item agrees; steps, key point and the adjustment as printed.",
+  "notDrawn": "A tag game anywhere in half court — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|smallGames|Breakout Dribble",
+  "age": "U14",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Breakout Dribble",
+  "nameZh": "突围运球",
+  "howItRuns": "Four defenders stand on the corners of a square, with one dribbler in the centre. The defenders stay on the edge of the square and move side to side only, to contain. The dribbler tries to break out, without contact or force, within 5 to 8 seconds. If time runs out, the coach calls a change and a new dribbler comes in; after a breakout, the dribbler rotates out. Defenders rotate every 2 or 3 possessions. Next step: a second attacker in the square, or defenders dribble while they contain. Competitive version: 1 point per breakout, or less time to break out.",
+  "source": "[Jr. NBA All-Star Plan 8](https://jr.nba.com/basketball-practice-plans/all-star/page/8/), 12",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "四名防守人站在一个方形区域的四角，一名运球人在中间。防守人只能在方形边上左右移动进行封堵。运球人要在5到8秒内冲出方形，不能靠身体接触或硬挤。若超时，教练喊“换”，换新的运球人进入；成功突围后，运球人轮换出去。防守人每2到3个回合轮换一次。进阶：方形内增加第二名进攻人，或防守人边运球边封堵。比赛版：每突围一次得1分，或缩短突围时间。",
+  "seq": 361,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 8",
+  "sourcePage": "All-Star Plan 8, Building Skills – Ball Handling: Breakout Dribble; the same in All-Star Plan 12",
+  "steps": [
+   "Four defenders form a square, one on each corner; one attacker with a ball starts in the centre.",
+   "The defenders must stay on the edge of the square and move sideways only, working to keep the attacker from breaking out.",
+   "The attacker tries to break out, without physical contact or force, within a set time (for example 5–8 seconds).",
+   "If there is no breakout in time, the coach calls \"change\" and rotates in a new attacker.",
+   "After a successful breakout, the attacker rotates out.",
+   "Defenders rotate every 2 or 3 possessions."
+  ],
+  "stepsZh": [
+   "四名防守人站成一个方形，各占一角；一名持球进攻人从中间出发。",
+   "防守人只能留在方形边上横向移动，阻止进攻人突围。",
+   "进攻人要在规定时间内（例如5–8秒）突围，不能靠身体接触或硬挤。",
+   "超时未能突围，教练喊“换”，换一名新的进攻人。",
+   "突围成功后，进攻人轮换出去。",
+   "防守人每2或3个回合轮换一次。"
+  ],
+  "variations": [
+   "Tactical load: add a second attacker in the square to create spacing challenges.",
+   "Technical load: defenders dribble while they contain the attacker.",
+   "Competitive load: 1 point for each successful breakout.",
+   "Competitive load: reduce the breakout time to increase urgency and decision speed."
+  ],
+  "variationsZh": [
+   "战术负荷：在方形内加入第二名进攻人，增加空间配合的难度。",
+   "技术负荷：防守人边运球边封堵进攻人。",
+   "竞争负荷：每成功突围一次得1分。",
+   "竞争负荷：缩短突围时间，增加紧迫感，加快决策。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plans 8 and 12 (same text). The item agrees; steps and all four loads as printed. The plan gives no size for the square.",
+  "notDrawn": "The plan shows no diagram and gives no size or place for the square.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|smallGames|Partner Running Pass Drill",
+  "age": "U14",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Partner Running Pass Drill",
+  "nameZh": "两人跑动传球（带防守）",
+  "howItRuns": "Groups of three, up to three groups at a time, starting on the baseline. Two passers face each other with a defender between them. Against live defence, the passers pass back and forth as they run the court and try to score a lay-up; they must complete a set number of passes first. Roles switch on the way back. Next step: one dribble allowed after each catch. Passers do not drop passes, call each other's names and lead the receiver.",
+  "source": "[Jr. NBA All-Star Plan 9](https://jr.nba.com/basketball-practice-plans/all-star/page/9/); [MVP Plan 8](https://jr.nba.com/basketball-practice-plans/mvp/page/8/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三人一组，每次最多三组，从底线出发。两名传球人面对面，中间站一名防守人。在积极防守下，两名传球人边跑全场边来回传球，力争上篮得分；必须先完成规定次数的传球。返回时交换角色。进阶：每次接球后允许运球一次。传球人不能漏接，要互喊名字，传球要传到接球人前方。",
+  "seq": 362,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 9",
+  "sourcePage": "All-Star Plan 9, Warm Up: Partner Running Pass Drill (8 to 1); the same in MVP Plan 8",
+  "steps": [
+   "Make groups of three: two passers and one defender, standing on the baseline with the passers facing each other and the defender in the middle.",
+   "With the defender playing live defence, the passers pass back and forth as they run down the court and try to score a lay-up at the other end.",
+   "The offence must make a set number of passes before the lay-up — for example 8 passes in the first round.",
+   "Up to 3 groups can go at a time.",
+   "Switch roles going back the other way."
+  ],
+  "stepsZh": [
+   "三人一组：两名传球人、一名防守人，站在底线上，两名传球人面对面，防守人站在中间。",
+   "防守人积极防守，两名传球人边向前场跑边来回传球，在另一端争取上篮得分。",
+   "上篮前必须完成规定次数的传球——例如第一轮要传8次。",
+   "每次最多3组同时进行。",
+   "返回时交换角色。"
+  ],
+  "points": [
+   "Try not to drop any passes.",
+   "Call each other's names and lead the receiver with the pass."
+  ],
+  "pointsZh": [
+   "尽量不漏接任何一次传球。",
+   "互相喊名字，把球传到接球人的前方。"
+  ],
+  "variations": [
+   "Technical load: allow the offence one dribble each time they catch."
+  ],
+  "variationsZh": [
+   "技术负荷：进攻人每次接球后允许运球一次。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 9 and MVP Plan 8 (same text). The item agrees; steps, key points and the technical load as printed. \"8 to 1\" in the heading suggests the pass count comes down each round; the text only gives 8 for the first round.",
+  "notDrawn": "The plan shows no diagram; the trio runs the length of the court passing freely.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|smallGames|Around the World – Makes!",
+  "age": "U14",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Around the World – Makes!",
+  "nameZh": "环游世界投篮（投进才算）",
+  "howItRuns": "Five cones mark the shooting spots and players split evenly among them, the first in each line with a ball. Each player shoots, rebounds and goes to the back of the line. A team shoots from its spot until it makes 5, then rotates, until it has 5 makes at all five spots. Then the team must make a half-court shot. First team to finish wins.",
+  "source": "[Jr. NBA MVP Plan 8](https://jr.nba.com/basketball-practice-plans/mvp/page/8/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "用五个标志桶标出投篮点，队员平均分到各点，每队第一人持球。每人投篮、自抢篮板，排到队尾。每队在本点投进5个后轮换到下一点，直到五个点都各投进5个。然后全队必须投进一个半场球。最先完成的队获胜。",
+  "seq": 363,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 8",
+  "sourcePage": "MVP Plan 8, Building Skills – Shooting: Around the World – Makes! (1 game)",
+  "steps": [
+   "Place five cones around the court as five shooting spots and divide the players evenly at the cones; the first player in each line has a ball.",
+   "Each player shoots, gets their own rebound and returns to the back of the same line.",
+   "The team shoots until it has made 5 shots from that spot.",
+   "After 5 makes, the group rotates to the next spot, until it has shot at all five spots.",
+   "After 5 makes from all 5 spots, the team must make a half-court shot to finish.",
+   "The first team to finish wins."
+  ],
+  "stepsZh": [
+   "用五个标志桶在场上标出五个投篮点，把队员平均分到各点；每队第一人持球。",
+   "每人投篮、自抢篮板，回到本队队尾。",
+   "每队在本点一直投，直到投进5球。",
+   "投进5球后，转到下一个点，直到五个点都投过。",
+   "五个点都各投进5球后，全队还要投进一个半场球才算完成。",
+   "最先完成的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 8. The item agrees; steps as printed. The plan does not say where the five cones go. Not a duplicate of shooting's \"Around the World\" (Mini / Start Coaching, every player shoots each spot) or Rookie Plan 11's version (3 shots each, most makes wins).",
+  "notDrawn": "The plan does not say where the five shooting spots are.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|smallGames|25 Point Free Throw Game",
+  "age": "U14",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "25 Point Free Throw Game",
+  "nameZh": "25分罚球赛",
+  "howItRuns": "One shooter per basket, at as many baskets as possible. Each player shoots 5 free throws in a row. Each shot scores: 5 for a swish that comes back so the shooter can catch it with one foot still on the line; 4 for any other swish; 3 for a make that touches the rim or board once; 2 for two touches; 1 for three touches or rolling around the rim; 0 for a miss. Highest score wins, out of 25.",
+  "source": "[Jr. NBA MVP Plan 5](https://jr.nba.com/basketball-practice-plans/mvp/page/5/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每个篮筐一名投篮人，尽量利用所有篮筐。每人连续罚5个球。每投计分：空心入网，且球弹回、投篮人一只脚仍踩在罚球线上就能接住——5分；其他空心入网——4分；碰筐或碰板一次后投进——3分；碰两次后投进——2分；碰三次或在筐上滚动后投进——1分；投失——0分。满分25分，得分最高者获胜。",
+  "seq": 364,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 5",
+  "sourcePage": "MVP Plan 5, Building Skills – Shooting: 25 Point Free Throw Game (1 game)",
+  "steps": [
+   "Use as many baskets as possible, with 1 player shooting at a time per basket.",
+   "Each player shoots 5 free throws in a row, until all players have shot.",
+   "5 points: nothing but net and the ball comes back so the shooter can grab it with one foot still touching the free-throw line.",
+   "4 points: nothing but net, but the ball cannot be grabbed with a foot still on the line.",
+   "3 points: made after touching the rim (or backboard) once; 2 points: twice; 1 point: three times or rolling around the rim.",
+   "0 points: a miss.",
+   "A coach or other players count the points after every shot; the highest score wins (25 at most)."
+  ],
+  "stepsZh": [
+   "尽量多用篮筐，每个篮筐每次一人罚球。",
+   "每人连续罚5个球，直到所有人都罚完。",
+   "5分：空心入网，且球弹回，投篮人一只脚仍踩在罚球线上就能接住。",
+   "4分：空心入网，但脚仍在罚球线上时接不到球。",
+   "3分：碰篮筐（或篮板）一次后投进；2分：碰两次；1分：碰三次或在篮筐上滚动后投进。",
+   "0分：投失。",
+   "由教练或其他队员在每投后计分；得分最高者获胜（最高25分）。"
+  ],
+  "points": [
+   "Players learn to be extremely focused on their free throws; they will often make the shot and still be frustrated with the score.",
+   "The scoring lets players set goals and beat their record."
+  ],
+  "pointsZh": [
+   "让队员高度专注于罚球；常常投进了，却仍对得分不满意。",
+   "这种计分方式让队员可以设定目标，刷新自己的纪录。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 5. The item agrees; steps (the scoring as printed) and key points.",
+  "notDrawn": "Free throws — one shooter at the line, nothing to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|game|3 on 3 Dictated",
+  "age": "U14",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "3 on 3 Dictated",
+  "nameZh": "指定开局3对3",
+  "howItRuns": "Teams of three; use both baskets with four or more teams. The coach dictates the first action and players must start the possession that way; after it, the ball is live and players play freely. Set versions: every possession starts with a pass and cut or a pass and ball screen (All-Star Plan 2), with a down screen (All-Star Plan 11; MVP Plans 3, 11), or with a pick and roll (MVP Plans 3, 11). After every change of possession the ball goes back to the top of the key. A team that scores keeps the ball. No check. Games to 3.",
+  "source": "[Jr. NBA All-Star Plan 2](https://jr.nba.com/basketball-practice-plans/all-star/page/2/), 9, 11; [MVP Plan 3](https://jr.nba.com/basketball-practice-plans/mvp/page/3/), 11",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三人一队；四队及以上时使用两个篮筐。教练指定第一个动作，队员必须以此开始回合；之后成为活球，自由比赛。设定版本：每个回合以传切或传球后持球掩护开始（All-Star第2课），以下掩护开始（All-Star第11课；MVP第3、11课），或以挡拆开始（MVP第3、11课）。每次球权转换后，球回到弧顶。得分方继续控球。不用交球确认（check）。每局先得3分者胜。",
+  "seq": 400,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 9",
+  "sourcePage": "All-Star Plan 9, Competing: 3 on 3 Dictated (games to 3); set versions: \"Pass & Cut or Pass & Ball Screen\" (All-Star Plan 2), \"Down Screen\" (All-Star Plan 11; MVP Plans 3, 11) and \"Pick & Roll\" (MVP Plans 3, 11), each games to 3 makes",
+  "steps": [
+   "Divide the players into teams of 3; use both baskets if there are four or more teams.",
+   "Whenever the coach dictates a first action, the players must start the play that way.",
+   "After that, the ball is live and players move and play as they choose.",
+   "After every change of possession the ball must get back to the top of the key to start the next possession.",
+   "If the offence scores, it gets the ball back."
+  ],
+  "stepsZh": [
+   "分成三人一队；四队或以上时使用两个篮筐。",
+   "教练一旦指定第一个动作，队员就必须以这个动作开始进攻。",
+   "之后球成为活球，队员自由跑动、自由打。",
+   "每次球权转换后，球必须先回到弧顶，才能开始下一回合。",
+   "进攻队投进后继续控球。"
+  ],
+  "points": [
+   "Keep the game moving quickly: no \"check\" is needed; players get to the top of the key and start their possession."
+  ],
+  "pointsZh": [
+   "保持比赛快速进行：不需要交球确认（check），队员到弧顶就开始进攻。"
+  ],
+  "variations": [
+   "Pass & Cut or Pass & Ball Screen (All-Star Plan 2): every possession starts with a pass and cut, or a pass and ball screen.",
+   "Down Screen (All-Star Plan 11; MVP Plans 3, 11): every possession starts with a down screen.",
+   "Pick & Roll (MVP Plans 3, 11): every possession starts with a pick and roll."
+  ],
+  "variationsZh": [
+   "传切或传球后持球掩护（All-Star第2课）：每个回合以传切或传球后做有球掩护开始。",
+   "下掩护（All-Star第11课；MVP第3、11课）：每个回合以下掩护开始。",
+   "挡拆（MVP第3、11课）：每个回合以挡拆开始。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plans 2, 9, 11 and MVP Plans 3, 11. The item agrees; MVP Plans 3 and 11 also have a Pick & Roll version, added to the summary and the variations. Series level 1 (MVP Plans 3 and 11 run Down Screen, Pick & Roll, Screen the Screener, Elbow Pass in that order).",
+  "notDrawn": "Free 3 on 3 after a first action the coach chooses; no positions are fixed.",
+  "series": {
+   "name": "3 on 3 Dictated",
+   "nameZh": "指定开局3对3",
+   "block": "skills",
+   "summary": "Jr. NBA's 3 on 3 games where the coach dictates the first action, in plan order: a dictated start such as pass and cut, a ball screen or a down screen (All-Star Plans 2, 9, 11; MVP Plans 3, 11), then two set starts from MVP Plans 3 and 11 — screen the screener, then the pass to the elbow with two guards on one side.",
+   "summaryZh": "Jr. NBA中由教练指定第一个动作的3对3比赛，按教案顺序：先用传切、有球掩护或下掩护等指定开局（All-Star第2、9、11课；MVP第3、11课），再练MVP第3、11课中的两种固定开局——先“掩护掩护人”，再“传肘区”（两名后卫在同一侧配合）。",
+   "level": 1
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|game|3 on 3 Kings Court",
+  "age": "U14",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "3 on 3 Kings Court",
+  "nameZh": "3对3王者场",
+  "howItRuns": "Teams of 3 or 4 (larger teams substitute), on as many baskets as possible, all games at once. One court is the Kings Court, where a win is worth 3 points. When the Kings Court game ends, every game ends. The team with the highest score among the other courts' winners then plays the Kings Court winner. Teams track their scores over a set period, such as 10 minutes. The page does not say what a win on the other courts is worth.",
+  "source": "[Jr. NBA All-Star Plan 12](https://jr.nba.com/basketball-practice-plans/all-star/page/12/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/12/",
+  "fibaNameZh": null,
+  "howItRunsZh": "3或4人一队（人多的队轮换上场），尽量利用所有篮筐，所有场地同时比赛。其中一个场地为“王者场”，在王者场获胜得3分。王者场比赛结束时，所有比赛同时结束。随后，其他场地胜者中得分最高的队挑战王者场胜者。各队在规定时间内（例如10分钟）累计得分。原资料未说明在其他场地获胜得几分。",
+  "seq": 401,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 12",
+  "sourcePage": "All-Star Plan 12, Competing: 3 on 3 Kings Court",
+  "steps": [
+   "Set up a 3 on 3 Kings Court tournament: teams of 3–4 players, on as many baskets as possible so as many teams as possible play at the same time.",
+   "Choose one court as the \"Kings Court\", where a win is worth 3 points.",
+   "Games are played at the same time; whenever the Kings Court game ends, the other courts' games end.",
+   "The winning teams with the highest score on the other courts get to play the winner of the Kings Court game.",
+   "Teams keep track of their score over a set period, such as 10 minutes.",
+   "Teams with more than 3 players use substitutions."
+  ],
+  "stepsZh": [
+   "组织一场3对3“王者场”比赛：每队3–4人，尽量多用篮筐，让尽可能多的队同时比赛。",
+   "指定一个场地为“王者场”，在这里获胜得3分。",
+   "各场同时比赛；王者场比赛一结束，其他场地的比赛也同时结束。",
+   "其他场地获胜且得分最高的队，挑战王者场的胜者。",
+   "各队在规定时间内（例如10分钟）记录自己的得分。",
+   "超过3人的队要轮换上场。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 12. The item agrees; steps as printed. The plan does not say what a win on the other courts is worth. Similar idea to Rookie Plan 12's \"3v3 Champions Court\" (games, U8), a different game.",
+  "notDrawn": "Several free 3 on 3 games at once; nothing to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|game|3 on 2 Trailer Game",
+  "age": "U14",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "3 on 2 Trailer Game",
+  "nameZh": "3打2加回防人",
+  "howItRuns": "Two teams, full court. Each team always defends the same basket with two players and has a player or line on the sideline at half court. When the three attackers cross half court, the defending team's sideline player runs to the middle of half court, touches the floor and joins the defence. After a score or a stop, those three defenders attack the other way, and the other team's sideline player does the same as they cross half court. The aim is to score in the 3 on 2 before the third defender arrives. Games to 5 makes.",
+  "source": "[Jr. NBA All-Star Plan 6](https://jr.nba.com/basketball-practice-plans/all-star/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两队，全场。每队始终用两名队员防守同一个篮筐，并在中线与边线交界处安排一名队员或一队队员。三名进攻人过半场时，防守方的边线队员跑到中线中点，用手触地后加入防守。得分或防守成功后，这三名防守人向另一端进攻，对方的边线队员在他们过半场时同样操作。目标是在第三名防守人赶到前完成3打2得分。每局先投进5球者胜。",
+  "seq": 402,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 6",
+  "sourcePage": "All-Star Plan 6, Team Concepts: 3 on 2 Trailer Game (games to 5 makes)",
+  "steps": [
+   "Divide the players into 2 teams.",
+   "Each team always defends the same basket with 2 players, and has a player or a line of players starting on the sideline at half court.",
+   "As the first team brings the ball up with three players and crosses half court, the defending team's player at the sideline runs to the middle of half court, touches the floor, then helps the teammates on defence.",
+   "After the score or stop, those 3 defenders go the other way to score.",
+   "As they cross half court, the other team's player at the sideline runs to touch the floor at the middle of half court and helps on defence.",
+   "Continue until the set score."
+  ],
+  "stepsZh": [
+   "分成2队。",
+   "每队始终用2人防守同一个篮筐，并在中线靠边线处安排一名队员（或一队队员）。",
+   "第一队三人运球推进，过半场时，防守队在边线中线处的队员跑到中圈，用手触地，再回去帮队友防守。",
+   "得分或防守成功后，这3名防守人转向另一端进攻。",
+   "他们过半场时，对方在边线中线处的队员同样跑到中圈触地，再回去帮助防守。",
+   "一直打到规定分数。"
+  ],
+  "points": [
+   "Encourage the players to score in the 3 on 2 before the third defender arrives."
+  ],
+  "pointsZh": [
+   "鼓励队员在第三名防守人赶到之前，利用3打2完成得分。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 6. The item agrees; steps and key point as printed. Chinese: 他们 here is the plural (the three attackers).",
+  "notDrawn": "The plan shows no diagram; the 3 on 2 is played freely.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|game|11-Person Transition Drill",
+  "age": "U14",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "11-Person Transition Drill",
+  "nameZh": "11人攻防转换",
+  "howItRuns": "Two defenders wait at each basket, three attackers start near half court and the other players wait on the sidelines. The three attack one basket 3 on 2. After a shot or turnover, whoever gets the ball goes straight on offence with the sideline players on that half, dribbling or passing up the court to attack the other basket 3 on 2, and play continues. Players not in play fill open spots as the coach directs. Next step: start each possession with an outlet pass to a sideline player; at most two passes before a shot. Competitive version: each player scores 1 point for a rebound or live-ball steal and 1 when their team scores.",
+  "source": "[Jr. NBA All-Star Plan 7](https://jr.nba.com/basketball-practice-plans/all-star/page/7/), 11; [MVP Plan 5](https://jr.nba.com/basketball-practice-plans/mvp/page/5/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每个篮筐下各有两名防守人等候，三名进攻人从中线附近出发，其余队员在边线等候。三人向一侧篮筐3打2进攻。投篮或失误后，得到球的人立即与该半场边线上的队员转为进攻，运球或传球推进，向另一端篮筐3打2，比赛连续进行。未上场的队员按教练指示填补空位。进阶：每个回合以传给边线队员的一传开始；投篮前最多传两次。比赛版：每名队员抢到篮板或活球抢断得1分，所在队得分时也得1分。",
+  "seq": 403,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 7",
+  "sourcePage": "All-Star Plan 7, Team Concepts: 11-Person Transition Drill (3-5 minutes), Diagrams 1–4; the same in All-Star Plan 11 and MVP Plan 5 (5 minutes)",
+  "steps": [
+   "Start with two defenders at each basket and three attackers near half court attacking one of the baskets.",
+   "Place two more players on each sideline, at different spots: in the corner, at the free-throw line extended, or between the free-throw line and half court.",
+   "The three attackers attack one side 3 on 2.",
+   "After a shot or a turnover, whichever player gets the ball (offence or defence) goes straight on offence with the two players waiting on the sideline on that half; the player can dribble or pass up the court.",
+   "Those three attack the other basket 3 on 2, and the game goes on.",
+   "Players not playing offence or defence fill the open spots as the coach guides them."
+  ],
+  "stepsZh": [
+   "开始时每个篮筐下各有两名防守人，三名进攻人在中线附近，向其中一个篮筐进攻。",
+   "每条边线上再安排两名队员，站在不同位置：底角、罚球线延长线处，或罚球线与中线之间。",
+   "三名进攻人向一侧进行3打2。",
+   "投篮或失误后，无论进攻方还是防守方，谁拿到球就立即转为进攻，与这半场边线上等候的两名队员一起推进；可以运球或传球推进。",
+   "这三人向另一端篮筐进行3打2，比赛继续。",
+   "没在攻防中的队员，在教练指导下填补空位。"
+  ],
+  "variations": [
+   "Technical load: after a rebound or a steal/turnover, the next possession must start with an outlet pass to one of the two players joining from the sideline.",
+   "Technical load: the offence may pass only twice before a shot.",
+   "Competitive load: players count their own score — 1 point for a rebound or a live-ball steal, 1 point when their team scores."
+  ],
+  "variationsZh": [
+   "技术负荷：抢到篮板或抢断/对方失误后，下一回合必须先把球传给从边线加入的两名队员之一。",
+   "技术负荷：进攻方投篮前最多只能传两次球。",
+   "竞争负荷：队员各自计分——抢到篮板或活球抢断得1分，本队得分时得1分。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plans 7 and 11 and MVP Plan 5 (same text and diagrams). The item agrees; steps and the three loads as printed. Drawn from the plan's four diagrams (full court, the plan's attack to the right shown upward).",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "3 on 2 starts",
+     "text": "Diagram 1: 3, 4 (ball) and 5 attack from half court. Two defenders at each basket (the plan's 6 and 7 at the attacked basket, 1 and 2 at the other). 8, 9, 10 and 11 wait on the sidelines.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 3,
+        "at": [
+         14.0,
+         2.6
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         14.0,
+         7.5
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         14.0,
+         12.4
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         7.5,
+         -0.3
+        ]
+       },
+       {
+        "number": 9,
+        "at": [
+         20.5,
+         -0.3
+        ]
+       },
+       {
+        "number": 10,
+        "at": [
+         7.5,
+         15.3
+        ]
+       },
+       {
+        "number": 11,
+        "at": [
+         20.5,
+         15.3
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         22.9,
+         7.5
+        ]
+       },
+       {
+        "at": [
+         25.1,
+         7.5
+        ]
+       },
+       {
+        "at": [
+         2.9,
+         7.5
+        ]
+       },
+       {
+        "at": [
+         5.1,
+         7.5
+        ]
+       }
+      ],
+      "balls": [
+       4
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          14.0,
+          7.5
+         ],
+         [
+          17.7,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 3,
+        "path": [
+         [
+          14.0,
+          2.6
+         ],
+         [
+          17.7,
+          2.6
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 5,
+        "path": [
+         [
+          14.0,
+          12.4
+         ],
+         [
+          17.7,
+          12.4
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Pass and shot",
+     "text": "Diagram 2: 4 passes to 3, who shoots.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 3,
+        "at": [
+         24.0,
+         3.2
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         19.4,
+         7.5
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         24.0,
+         12.1
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         7.5,
+         -0.3
+        ]
+       },
+       {
+        "number": 9,
+        "at": [
+         20.5,
+         -0.3
+        ]
+       },
+       {
+        "number": 10,
+        "at": [
+         7.5,
+         15.3
+        ]
+       },
+       {
+        "number": 11,
+        "at": [
+         20.5,
+         15.3
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         22.0,
+         7.5
+        ]
+       },
+       {
+        "at": [
+         24.5,
+         6.3
+        ]
+       },
+       {
+        "at": [
+         2.9,
+         7.5
+        ]
+       },
+       {
+        "at": [
+         5.1,
+         7.5
+        ]
+       }
+      ],
+      "balls": [
+       4
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 4,
+        "receiver": 3,
+        "path": [
+         [
+          19.4,
+          7.5
+         ],
+         [
+          24.0,
+          3.2
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 3,
+        "path": [
+         [
+          24.0,
+          3.2
+         ],
+         [
+          26.425,
+          7.5
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Outlet",
+     "text": "Diagram 3: the defender who got the ball (the plan's 7, here 7 with the ball) goes on offence with 9 and 11 from that half's sidelines, here with an outlet pass to 11. 3, 4 and 5 leave the court (two of them become the new defenders at this basket); 6 fills a sideline spot.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 7,
+        "at": [
+         25.3,
+         7.4
+        ]
+       },
+       {
+        "number": 9,
+        "at": [
+         20.5,
+         -0.3
+        ]
+       },
+       {
+        "number": 11,
+        "at": [
+         20.5,
+         15.3
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         7.5,
+         -0.3
+        ]
+       },
+       {
+        "number": 10,
+        "at": [
+         7.5,
+         15.3
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         2.9,
+         7.5
+        ]
+       },
+       {
+        "at": [
+         5.1,
+         7.5
+        ]
+       }
+      ],
+      "balls": [
+       7
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 7,
+        "receiver": 11,
+        "path": [
+         [
+          25.3,
+          7.4
+         ],
+         [
+          20.5,
+          15.3
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "3 on 2 the other way",
+     "text": "Diagram 4: 9, 11 (ball) and 7 attack the other basket 3 on 2 against the two defenders waiting there. 4 and 5 now defend the first basket; 3 and 6 wait on the sidelines with 8 and 10.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 9,
+        "at": [
+         14.0,
+         2.5
+        ]
+       },
+       {
+        "number": 11,
+        "at": [
+         14.0,
+         7.4
+        ]
+       },
+       {
+        "number": 7,
+        "at": [
+         14.0,
+         12.3
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         7.4,
+         -0.3
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         20.5,
+         -0.3
+        ]
+       },
+       {
+        "number": 10,
+        "at": [
+         7.4,
+         15.3
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         20.5,
+         15.3
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         2.9,
+         7.4
+        ]
+       },
+       {
+        "at": [
+         5.0,
+         7.4
+        ]
+       },
+       {
+        "at": [
+         22.9,
+         7.4
+        ]
+       },
+       {
+        "at": [
+         25.1,
+         7.4
+        ]
+       }
+      ],
+      "balls": [
+       11
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 11,
+        "path": [
+         [
+          14.0,
+          7.4
+         ],
+         [
+          10.4,
+          7.4
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 9,
+        "path": [
+         [
+          14.0,
+          2.5
+         ],
+         [
+          10.4,
+          2.5
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 7,
+        "path": [
+         [
+          14.0,
+          12.3
+         ],
+         [
+          10.4,
+          12.3
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|game|5 on 1 Build Up",
+  "age": "U14",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "5 on 1 Build Up",
+  "nameZh": "5打1逐步加人",
+  "howItRuns": "Five attackers in any alignment (for example 5 out, 4 out 1 in, or staggered); five defenders in a row behind the baseline; one ball. The first defender passes to any attacker and closes out. After each pass the next defender is released, so the game builds from 5 on 1 to 5 on 5; once the fifth defender is in, play is live. The offence moves the ball quickly to use its advantage before the defence recovers. Next step: keep the offence on for a 3-minute burst, changing alignment each possession; change the order the defenders enter; or the offence must finish on a paint touch.",
+  "source": "[Jr. NBA All-Star Plan 8](https://jr.nba.com/basketball-practice-plans/all-star/page/8/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "五名进攻人以任意阵型站位（例如5外、4外1内或交错站位）；五名防守人在底线外排成一排；一个球。第一名防守人传球给任意进攻人并扑防。每传一次球，放出下一名防守人，比赛从5打1逐步增加到5对5；第五名防守人上场后转为实战。进攻方快速转移球，在防守方到位前利用人数优势。进阶：进攻方连续打3分钟，每个回合变换阵型；改变防守人上场顺序；或进攻方必须在球进入罚球区后才能终结。",
+  "seq": 404,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 8",
+  "sourcePage": "All-Star Plan 8, Team Concepts: 5 on 1 Build Up",
+  "steps": [
+   "Start with 5 attackers in any alignment (for example 5-out, 4-out 1-in, staggered spacing) and 5 defenders in a line behind the baseline.",
+   "The first defender in line, with the ball, passes it to any attacker and closes out to start the drill.",
+   "The offence moves the ball quickly to keep its numerical advantage.",
+   "After each pass the next defender in line is released: 5 on 1 becomes 5 on 2, then 5 on 3, 5 on 4 and finally 5 on 5.",
+   "Once the fifth defender enters, the game is live; the offence looks to convert its temporary advantages, ideally before the defence recovers."
+  ],
+  "stepsZh": [
+   "5名进攻人按任意阵型站位（例如5外、4外1内、交错站位），5名防守人在底线外排成一排。",
+   "排头防守人持球，传给任意一名进攻人后扑防，开始练习。",
+   "进攻方快速转移球，保持人数优势。",
+   "每传一次球，就放下一名防守人上场：5打1变成5打2，再到5打3、5打4，最后5对5。",
+   "第五名防守人上场后转为实战；进攻方要抓住暂时的优势，最好在防守方到位之前得分。"
+  ],
+  "variations": [
+   "Tactical load: keep the offence on for a 3-minute burst, changing its alignment every possession.",
+   "Tactical load: change the order in which defenders enter (not always the next in line).",
+   "Technical load: the offence must finish on a paint touch.",
+   "Technical load: the defence traps the last pass to simulate pressure."
+  ],
+  "variationsZh": [
+   "战术负荷：进攻方连续打3分钟，每个回合都要换阵型。",
+   "战术负荷：改变防守人上场的顺序（不总是排在下一个的人）。",
+   "技术负荷：进攻方必须在球进入罚球区后才能终结。",
+   "技术负荷：防守方对最后一传进行包夹，模拟压迫。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 8. The item agrees; steps and all four loads as printed (the trap on the last pass was not in the summary; it is a variation now). Chinese: \"paint touch\" now 球进入罚球区 (was 触及限制区).",
+  "notDrawn": "The plan shows no diagram, and the offence may line up in any alignment.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|game|3 Trips & Flip",
+  "age": "U14",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "3 Trips & Flip",
+  "nameZh": "三回合后互换",
+  "howItRuns": "Two or more teams, full court. The offence starts a half-court possession and can keep trying to score off its own rebounds. After a score, a defensive rebound or a steal, play goes live for one possession the other way. Then the team that started with the ball brings it back to its starting basket, completing the three trips. The teams then flip, so the other team starts in the half court. The coach can dictate a play or action. Games to 5 makes.",
+  "source": "[Jr. NBA MVP Plan 2](https://jr.nba.com/basketball-practice-plans/mvp/page/2/), 10",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两队或多队，全场。进攻方开始一次半场进攻，可以利用自己的进攻篮板持续尝试得分。得分、防守篮板或抢断后，向另一端打一个实战回合。然后最初持球的队把球带回自己的起始篮筐，完成三个回合。之后两队互换，由另一队在半场开始进攻。教练可指定战术或动作。每局先投进5球者胜。",
+  "seq": 405,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 2",
+  "sourcePage": "MVP Plan 2, Competing: 3 Trips & Flip (games to 5 makes); the same in MVP Plan 10",
+  "steps": [
+   "Divide the players into two or more teams: one on offence and one on defence at a basket.",
+   "The offence plays a possession starting in the half court; if it gets the rebound, it can keep trying to score.",
+   "When it scores, or the defence gets a rebound or a steal, play goes live for a possession the other way.",
+   "After that possession the game is still live, and the team that started with the ball brings it back down to the basket it started at.",
+   "After this possession the 3 trips are over, and the teams switch so the other team starts with the ball in the half court.",
+   "Play to the set number of baskets."
+  ],
+  "stepsZh": [
+   "分成两队或多队：一队进攻、一队防守，在一个篮筐进行。",
+   "进攻队从半场开始一个回合；抢到进攻篮板可以继续争取得分。",
+   "进攻队得分，或防守队抢到篮板或抢断后，向另一端打一个实战回合。",
+   "这个回合之后比赛仍不停，最初持球的队把球带回自己开始进攻的那个篮筐。",
+   "这个回合结束，三趟完成，两队互换，由另一队在半场持球开始。",
+   "打到规定的进球数。"
+  ],
+  "points": [
+   "The coach can dictate a play or a particular action for the players to run in the half-court possession or the 2 full-court possessions."
+  ],
+  "pointsZh": [
+   "教练可以指定一个战术或某个动作，让队员在半场回合或两个全场回合中执行。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plans 2 and 10 (same text). The item agrees; steps as printed; the coach's dictated play is the plan's key point.",
+  "notDrawn": "Free half-court and full-court possessions; the plan shows no diagram.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|game|Half Court 5 on 5 – 3 seconds",
+  "age": "U14",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Half Court 5 on 5 – 3 seconds",
+  "nameZh": "半场5对5——3秒",
+  "howItRuns": "Teams of five, half court, games to 5 makes. After the first pass, any player who holds the ball longer than 3 seconds commits a turnover. A team that scores keeps the ball.",
+  "source": "[Jr. NBA MVP Plan 4](https://jr.nba.com/basketball-practice-plans/mvp/page/4/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "五人一队，半场，每局先投进5球者胜。第一次传球后，任何队员持球超过3秒即判失误。得分方继续控球。",
+  "seq": 406,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 4",
+  "sourcePage": "MVP Plan 4, Competing: Half Court 5 on 5 – 3 seconds (games to 5 makes)",
+  "steps": [
+   "Divide the players into teams and play 5 on 5 half court, games to 5 makes; players play hard the whole game.",
+   "After the first pass, no player may hold the ball longer than 3 seconds, or it counts as a turnover.",
+   "If the offence scores, it keeps the ball."
+  ],
+  "stepsZh": [
+   "分队打半场5对5，先投进5球者胜；队员全场都要拼尽全力。",
+   "第一次传球之后，任何人持球都不能超过3秒，否则算失误。",
+   "进攻队投进后继续控球。"
+  ],
+  "points": [
+   "Keep the energy up and work on everything practised."
+  ],
+  "pointsZh": [
+   "保持活力，把练过的内容都用上。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 4. The item agrees; steps as printed.",
+  "notDrawn": "Free half-court 5 on 5; the plan shows no diagram.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|game|5 on 5 Situational Play",
+  "age": "U14",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "5 on 5 Situational Play",
+  "nameZh": "5对5情景比赛",
+  "howItRuns": "Teams are given a specific game situation, for example: a team has the ball and leads by 1 with 45 seconds left; or a team has the ball and trails by 2 with 2:30 left. The situations teach game and clock management, and the coach reinforces key points as they come up.",
+  "source": "[Jr. NBA All-Star Plan 3](https://jr.nba.com/basketball-practice-plans/all-star/page/3/), 6; [MVP Plan 8](https://jr.nba.com/basketball-practice-plans/mvp/page/8/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "给各队设定具体比赛情景，例如：一队控球，领先1分，剩45秒；或一队控球，落后2分，剩2分30秒。这些情景用来教比赛管理和时间管理，教练在关键点出现时及时强调。",
+  "seq": 407,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 3",
+  "sourcePage": "All-Star Plan 3, Competing: 5 on 5 Situational Play (3 x); the same in All-Star Plan 6 and MVP Plan 8 (games to 7 makes)",
+  "steps": [
+   "Divide the players into teams and give them a specific game situation.",
+   "For example: a team has the ball and leads by 1 point with 45 seconds left.",
+   "Or: a team has the ball and trails by 2 with 2:30 left in the game.",
+   "Help the players understand game and clock management, and reinforce the key points that come up."
+  ],
+  "stepsZh": [
+   "分队，并给出具体的比赛情景。",
+   "例如：一队控球，领先1分，比赛还剩45秒。",
+   "又如：一队控球，落后2分，比赛还剩2分30秒。",
+   "帮助队员理解比赛管理和时间管理，并强调情景中出现的要点。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plans 3 and 6 and MVP Plan 8 (same text). The item agrees; steps as printed.",
+  "notDrawn": "A game situation, not a set of positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|game|Small-sided ladder",
+  "age": "U14",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Small-sided ladder",
+  "nameZh": "小场比赛阶梯",
+  "howItRuns": "1 on 1 to 5 on 5 on courts sized to the numbers: 15 × 6 m, 22 × 8 m, 24 × 11 m, 26 × 13 m and 28 × 15 m (baskets at each end of the court). Two bouts of 1, 2, 3, 4 and 5 minutes respectively, with 2 minutes' rest. FIBA rules, except no time-outs or free throws: a foul gives the ball to the fouled team with a sideline throw-in. In national-level U14 and U16 players, 1 on 1 gave the most steals, lost balls, shots and rebounds per minute, 2 on 2 and 3 on 3 more passes received, forward passes and shots than the larger formats, and 5 on 5 the highest perceived effort.",
+  "source": "[Clemente 2020](https://doi.org/10.2478/hukin-2019-0082)",
+  "sourceUrl": "https://doi.org/10.2478/hukin-2019-0082",
+  "fibaNameZh": null,
+  "howItRunsZh": "从1对1到5对5，场地大小与人数对应：15×6米、22×8米、24×11米、26×13米和28×15米（篮筐设在场地两端）。各形式分别打两节，每节1、2、3、4、5分钟，节间休息2分钟。采用FIBA规则，但不设暂停和罚球：犯规后由被犯规队在边线掷界外球。在国家级U14和U16球员中，1对1每分钟的抢断、丢球、投篮和篮板最多；2对2和3对3的接球、向前传球和投篮多于人数更多的形式；5对5的主观疲劳感最高。",
+  "seq": 408,
+  "sourceTitle": "Clemente FM, Sanches R, Moleiro CF, Gomes M, Lima R (2020). Technical Performance and Perceived Exertion Variations Between Small-Sided Basketball Games in Under-14 and Under-16 Competitive Levels. Journal of Human Kinetics 71: 179–189",
+  "sourcePage": "Methods (Design and Procedures; Small-sided games, Table 2), Results (Table 3, Figure 2) and Discussion",
+  "steps": [
+   "Play each format on its own court: 1 on 1 on 15 × 6 m, 2 on 2 on 22 × 8 m, 3 on 3 on 24 × 11 m, 4 on 4 on 26 × 13 m, 5 on 5 on 28 × 15 m, with the baskets at each end of that court.",
+   "Play two bouts of each format: 1 minute (1 on 1), 2 (2 on 2), 3 (3 on 3), 4 (4 on 4) or 5 minutes (5 on 5), with 2 minutes' rest between bouts.",
+   "Balance the teams by level and playing position.",
+   "FIBA rules apply, except time-outs and free throws: a foul gives the ball to the fouled team, which throws it in from the sideline.",
+   "Put spare balls around the court so no time is lost when a ball goes out."
+  ],
+  "stepsZh": [
+   "每种形式用各自的场地：1对1用15×6米，2对2用22×8米，3对3用24×11米，4对4用26×13米，5对5用28×15米，篮筐设在该场地两端。",
+   "每种形式打两节：1对1每节1分钟，2对2每节2分钟，3对3每节3分钟，4对4每节4分钟，5对5每节5分钟，节间休息2分钟。",
+   "按水平和场上位置平衡分队。",
+   "采用FIBA规则，但不设暂停和罚球：犯规后球权归被犯规队，由其在边线掷界外球。",
+   "在场边放备用球，球出界时不浪费时间。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Read the full text (Europe PMC, PMC7052724). Courts, bouts, rest and the foul rule agree. Corrected: \"2 on 2 gave the most shots\" is not what the study found — 1 on 1 had the most shots per minute (very likely in U16), and 2 on 2 and 3 on 3 more than the larger formats. Players: 20 male national-level club players, mean age 12.0 (U14) and 14.3 (U16).",
+  "notDrawn": "Courts of different sizes, free play; nothing to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|game|2 on 2 full-court bouts",
+  "age": "U14",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "2 on 2 full-court bouts",
+  "nameZh": "2对2全场对抗",
+  "howItRuns": "Full court, player-to-player defence, 3 bouts of 4 minutes with 2 minutes' passive rest. In regional-level U15 players, 2 on 2 gave a higher heart rate and perceived effort and more dribbles, shots and rebounds than 4 on 4, with no significant difference in passes.",
+  "source": "[Conte 2017](https://doi.org/10.3390/sports5010003)",
+  "sourceUrl": "https://doi.org/10.3390/sports5010003",
+  "fibaNameZh": null,
+  "howItRunsZh": "全场，人盯人防守，3节×4分钟，节间被动休息2分钟。在地区级U15球员中，2对2比4对4心率和主观疲劳感更高，运球、投篮和篮板更多，传球次数无显著差异。",
+  "seq": 409,
+  "sourceTitle": "Conte D, Favero T, Niederhausen M, Capranica L, Tessitore A (2017). Effect of Number of Players and Maturity on Ball-Drills Training Load in Youth Basketball. Sports 5(1): 3",
+  "sourcePage": "2.2 Procedures (p.3), Abstract and 3. Results",
+  "steps": [
+   "Play 2 on 2 on the full court, man-to-man defence only.",
+   "Play 3 bouts of 4 minutes with 2 minutes of passive rest between them.",
+   "Balance the teams by skill and playing position.",
+   "A foul gives no free throws; restart with a throw-in.",
+   "Put spare balls around the boundary lines to replace a ball as soon as it is out of play."
+  ],
+  "stepsZh": [
+   "在全场打2对2，只允许人盯人防守。",
+   "打3节，每节4分钟，节间被动休息2分钟。",
+   "按技术水平和场上位置平衡分队。",
+   "犯规不罚球，以掷界外球重新开始。",
+   "在边线外放备用球，球一出界立即换球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Read the full article (MDPI Sports 2017, 5(1):3). The item agrees: 3 × 4 min, 2 min passive recovery, full court, man-to-man only; 2 on 2 had higher %HRmax, RPE, dribbles, shots and rebounds than 4 on 4, passes not significantly different. Added RPE and that the players were a regional-level Under-15 team (12 boys, mean age 13.9).",
+  "notDrawn": "Free 2 on 2 on the full court; nothing to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|smallGames|1st to 50",
+  "age": "U16",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "1st to 50",
+  "nameZh": "先传满50次",
+  "howItRuns": "Two teams of 5, one ball. The team with the ball may not dribble, screen or shoot; every pass counts toward 50, and the first team to 50 wins. A steal, turnover or deflection gives the other team the ball, and they start counting their passes. A team that wins the ball back carries on from its own count: a team that had 12 restarts at 12. The defence can pressure aggressively, so passes must be strong and accurate.",
+  "source": "[Jr. NBA MVP Plan 6](https://jr.nba.com/basketball-practice-plans/mvp/page/6/), 12",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两队各5人，一个球。持球队不能运球、掩护或投篮；每传一次球计1次，先累计到50次的队获胜。出现抢断、失误或碰球（干扰），球权交给对方，对方开始累计自己的传球数。重新夺回球权的队接着自己原来的数继续：原来是12次，就从12次接着数。防守方可以积极施压，所以传球必须有力、准确。",
+  "seq": 436,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 6",
+  "sourcePage": "MVP Plan 6, Building Skills – Passing: 1st to 50 (1 game); the same in MVP Plan 12",
+  "steps": [
+   "Two teams of five, one ball.",
+   "The team on offence may not dribble or screen and must pass the ball from player to player without taking a shot.",
+   "Count every pass; the first team to reach 50 passes wins.",
+   "If the defence gets a steal, a turnover or a deflection, the ball is immediately theirs and they start passing and counting.",
+   "When possession changes back, a team carries on from the number it had reached: a team that had 12 passes starts again at 12."
+  ],
+  "stepsZh": [
+   "两队各5人，一个球。",
+   "进攻队不能运球、不能掩护，只能在队员之间传球，不能投篮。",
+   "每传一次计一次；先累计到50次的队获胜。",
+   "防守队一旦抢断、对方失误或碰到球，球权立即归防守队，由其开始传球计数。",
+   "重新拿回球权的队从原来的次数接着数：原来传了12次，就从12次继续。"
+  ],
+  "points": [
+   "The defence can really pressure the ball and look for turnovers, so the offence must be strong and make good passes under pressure."
+  ],
+  "pointsZh": [
+   "防守方可以大胆紧逼、积极抢断，所以进攻方必须护好球，在压迫下传出好球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plans 6 and 12 (same text). The item agrees; steps and the closing note as printed.",
+  "notDrawn": "Free passing play; the plan shows no diagram.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|smallGames|Circle Trap 3 on 3",
+  "age": "U16",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Circle Trap 3 on 3",
+  "nameZh": "圆圈包夹3对3",
+  "howItRuns": "Three attackers in a circle on the perimeter with one ball; three defenders inside it. Two defenders trap and go for a steal, deflection or forced turnover; solo traps are not allowed. The third is the interceptor, reading passes. The attackers move the ball quickly; the two without it adjust their spacing for better passing angles. Any steal, deflection or defensive touch switches roles. With more than 2 teams, a new three comes on as offence, the offence moves to defence and the defence goes off. Next step: change the number of defenders, such as 4 v 3; add a shot clock or touch count; or, on a turnover or the coach's call, flow into live full-court 3 v 3.",
+  "source": "[Jr. NBA All-Star Plan 8](https://jr.nba.com/basketball-practice-plans/all-star/page/8/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三名进攻人在外围站成一圈，一个球；三名防守人在圈内。两名防守人包夹，力争抢断、碰球或逼出失误；不允许一人单独包抢。第三名防守人负责拦截，判断传球。进攻方快速转移球；两名无球队员调整站位间距，创造更好的传球角度。出现抢断、碰球或防守方碰到球，攻防互换。超过2队时，新上场的三人进攻，原进攻方转防守，原防守方下场。进阶：改变防守人数，如4防3；加入进攻时限或触球次数限制；或在失误或教练喊口令时，直接转入全场3对3实战。",
+  "seq": 437,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 8",
+  "sourcePage": "All-Star Plan 8, Building Skills – Passing: Circle Trap 3 on 3 (4-6 minutes)",
+  "steps": [
+   "Make teams of 3.",
+   "Three attackers form a circle on the perimeter with 1 ball; three defenders are inside the circle.",
+   "Two defenders are active trappers, going for a steal, deflection or forced turnover (no solo traps); the third is the interceptor, reading and anticipating passes.",
+   "The attackers move the ball quickly and decisively against pressure and double teams; the two without the ball react to the trap by adjusting spacing for better passing angles.",
+   "On a turnover (steal, deflection, or ball touched by the defence), switch roles; with more than 2 teams, a new three comes on offence, the offence moves to defence and the defence goes off.",
+   "The coach can call change if the offence keeps the ball for a set time."
+  ],
+  "stepsZh": [
+   "三人一队。",
+   "三名进攻人在外围站成一圈，一个球；三名防守人站在圈内。",
+   "两名防守人负责包夹，争取抢断、碰到球或逼出失误（不允许一人单独包抢）；第三人负责拦截，判断并预判传球。",
+   "进攻人在压迫和夹击下果断、快速地转移球；两名无球进攻人根据包夹调整间距，创造更好的传球角度。",
+   "出现失误（抢断、碰到球或球被防守方触及）时攻防互换；超过2队时，新的三人上场进攻，原进攻队转防守，原防守队下场。",
+   "如果进攻方保持控球达到规定时间，教练可以喊“换”。"
+  ],
+  "variations": [
+   "Tactical load: vary the number of defenders (for example 4 v 3) to overload the offence and force harder reads.",
+   "Tactical load: on a turnover or the coach's call, flow into live full-court 3 v 3 to simulate transition.",
+   "Technical load: add a shot clock or a touch count to speed up decisions."
+  ],
+  "variationsZh": [
+   "战术负荷：改变防守人数（例如4防3），给进攻方增加压力，逼出更难的判断。",
+   "战术负荷：出现失误或教练喊口令时，直接转入全场实战3对3，模拟攻守转换。",
+   "技术负荷：加入进攻时限或触球次数限制，加快决策。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 8. The item agrees; steps (with the coach's \"change\") and the three loads as printed. Glossary: trap → 包夹 (new, unconfirmed).",
+  "notDrawn": "The plan shows no diagram and gives no size for the circle.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|smallGames|Beating 2 Defenders",
+  "age": "U16",
+  "block": "smallGames",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Beating 2 Defenders",
+  "nameZh": "1打2突破",
+  "howItRuns": "Groups of 3 with one ball, starting at the centre of half court. One player attacks; the other two defend from just above the 3-point line. The attacker has 10 seconds to make a move and get a shot off against both. Then the next group comes on. The three rotate every possession so each gets a turn on offence. Keys from the plan: attack the weaker defender, split the defenders if they leave space, and create space.",
+  "source": "[Jr. NBA MVP Plan 6](https://jr.nba.com/basketball-practice-plans/mvp/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "3人一组，一个球，从半场线中点出发。一人进攻，另两人在三分线稍外处防守。进攻人有10秒时间做动作，在两人防守下完成出手。然后换下一组上场。三人每回合轮换，每人都轮到进攻。教案要点：攻击较弱的防守人；两名防守人之间留出空当就从中间切开；创造空间。",
+  "seq": 438,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 6",
+  "sourcePage": "MVP Plan 6, Building Skills – Shooting: Beating 2 Defenders (3 x each)",
+  "steps": [
+   "Players get in groups of 3 with 1 ball and start at the centre of half court.",
+   "One player takes the ball and attacks; the other two defend and stand just above the 3-point line.",
+   "The attacker has 10 seconds to make a move and get a shot off against the two defenders.",
+   "After the possession, the next group comes on.",
+   "The three rotate every possession so a new attacker gets a turn, for the set number of turns."
+  ],
+  "stepsZh": [
+   "三人一组，一个球，从半场中间出发。",
+   "一人持球进攻，另两人防守，站在三分线稍外的地方。",
+   "进攻人有10秒钟，在两人防守下做动作并完成出手。",
+   "这一回合结束后，下一组上场。",
+   "三人每回合轮换，让每人轮流进攻，达到规定次数。"
+  ],
+  "points": [
+   "Teach keys such as attacking the weaker defender, splitting if the defenders leave space, and creating space."
+  ],
+  "pointsZh": [
+   "教给队员一些要点：攻击较弱的防守人；两名防守人之间留出空当就从中间切开；创造空间。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 6. The item agrees; steps and key point as printed.",
+  "notDrawn": "The plan shows no diagram, and the defenders' spots above the arc are not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|game|Additive Transition",
+  "age": "U16",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Additive Transition",
+  "nameZh": "递增人数攻防转换",
+  "howItRuns": "Two teams, one at each end, full court. The advantage team starts 2 on 1 toward the other end. After a shot or turnover, the lone defender gets a teammate and they come back 2 on 2. Each later shot or turnover adds one player to the attacking side: 3 on 2, back 3 on 3, down 4 on 3, back 4 on 4, down 5 on 4, back 5 on 5. After the 5 on 5 possession the teams swap and the new advantage team restarts. First team to the set points wins.",
+  "source": "[Jr. NBA MVP Plan 9](https://jr.nba.com/basketball-practice-plans/mvp/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两队各站一端，全场。优势方先以2打1向另一端进攻。投篮或失误后，那名防守人加入一名队友，两人反攻回来打2对2。之后每次投篮或失误，进攻方都加一人：3打2过去，3对3回来，4打3过去，4对4回来，5打4过去，5对5回来。5对5回合结束后两队互换，新的优势方重新开始。先达到规定分数的队获胜。",
+  "seq": 469,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 9",
+  "sourcePage": "MVP Plan 9, Team Concepts: Additive Transition (1 x 15), Diagrams 1–12",
+  "steps": [
+   "Divide the players into 2 teams, one at each end of the court.",
+   "One team is the advantage team and starts with the ball, going 2 on 1 toward the other team.",
+   "After a shot or turnover, the one defender gets a teammate and they go back the other way 2 on 2.",
+   "After a shot or turnover, one player is added to the advantage team as they go back 3 on 2.",
+   "Continue: back 3 on 3, down 4 on 3, back 4 on 4, down 5 on 4, back 5 on 5.",
+   "After the 5 on 5 possession, the teams switch so there is a new advantage team, and start over.",
+   "The first team to the set number of points wins."
+  ],
+  "stepsZh": [
+   "分成2队，各站一端。",
+   "一队为优势队，持球开始，以2打1攻向对方。",
+   "投篮或失误后，那名防守人加入一名队友，两人反攻回去打2对2。",
+   "投篮或失误后，优势队加一人，再攻回去打3打2。",
+   "继续：回来3对3，过去4打3，回来4对4，过去5打4，回来5对5。",
+   "5对5回合结束后，两队互换，由另一队当优势队，从头开始。",
+   "先达到规定分数的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 9 and its 12 diagrams. The item agrees; steps as printed. Drawn from Diagrams 1, 3 and 5 (2 on 1, 2 on 2 back, 3 on 2); the other nine show the same pattern up to 5 on 5.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "2 on 1",
+     "text": "Diagram 1: team A's 1 (ball) and 2 attack 2 on 1 against team B's first player at the far basket. Team A's 3, 4 and 5 wait behind their baseline; team B's other four wait behind the far baseline (drawn as defenders there).",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         6.8,
+         4.1
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         6.8,
+         10.8
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         -0.3,
+         2.6
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         -0.3,
+         7.5
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         -0.3,
+         12.3
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         22.3,
+         7.5
+        ]
+       },
+       {
+        "at": [
+         28.3,
+         2.7
+        ]
+       },
+       {
+        "at": [
+         28.3,
+         5.9
+        ]
+       },
+       {
+        "at": [
+         28.3,
+         9.1
+        ]
+       },
+       {
+        "at": [
+         28.3,
+         12.2
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          6.8,
+          4.1
+         ],
+         [
+          11.2,
+          4.1
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 2,
+        "path": [
+         [
+          6.8,
+          10.8
+         ],
+         [
+          11.2,
+          10.8
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "2 on 2 back",
+     "text": "Diagram 3: after the shot, team B's first player (6, ball) is joined by a teammate (7) and they come back 2 on 2 against team A's 1 and 2. Team B's 8, 9 and 10 wait behind their baseline; team A's 3, 4 and 5 wait behind theirs (drawn as defenders).",
+     "diagram": {
+      "offense": [
+       {
+        "number": 6,
+        "at": [
+         22.1,
+         4.1
+        ]
+       },
+       {
+        "number": 7,
+        "at": [
+         22.1,
+         10.8
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         28.3,
+         5.8
+        ]
+       },
+       {
+        "number": 9,
+        "at": [
+         28.3,
+         9.0
+        ]
+       },
+       {
+        "number": 10,
+        "at": [
+         28.3,
+         12.1
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         6.7,
+         4.1
+        ]
+       },
+       {
+        "at": [
+         6.7,
+         10.8
+        ]
+       },
+       {
+        "at": [
+         -0.3,
+         2.6
+        ]
+       },
+       {
+        "at": [
+         -0.3,
+         7.5
+        ]
+       },
+       {
+        "at": [
+         -0.3,
+         12.3
+        ]
+       }
+      ],
+      "balls": [
+       6
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 6,
+        "path": [
+         [
+          22.1,
+          4.1
+         ],
+         [
+          17.7,
+          4.1
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 7,
+        "path": [
+         [
+          22.1,
+          10.8
+         ],
+         [
+          17.7,
+          10.8
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "3 on 2",
+     "text": "Diagram 5: team A adds a player and goes 3 on 2 — 1, 2 (ball) and 3 against team B's 6 and 7. Team A's 4 and 5 wait behind their baseline; team B's 8, 9 and 10 behind theirs (drawn as defenders). The pattern goes on to 5 on 5.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         6.9,
+         3.5
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         5.8,
+         7.5
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         6.9,
+         11.4
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         -0.3,
+         7.5
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         -0.3,
+         12.4
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         22.4,
+         5.1
+        ]
+       },
+       {
+        "at": [
+         22.4,
+         9.9
+        ]
+       },
+       {
+        "at": [
+         28.3,
+         5.9
+        ]
+       },
+       {
+        "at": [
+         28.3,
+         9.1
+        ]
+       },
+       {
+        "at": [
+         28.3,
+         12.2
+        ]
+       }
+      ],
+      "balls": [
+       2
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          5.8,
+          7.5
+         ],
+         [
+          11.0,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          6.9,
+          3.5
+         ],
+         [
+          11.0,
+          3.5
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 3,
+        "path": [
+         [
+          6.9,
+          11.4
+         ],
+         [
+          11.0,
+          11.4
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|game|3 on 3 Dictated – Screen the Screener",
+  "age": "U16",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "3 on 3 Dictated – Screen the Screener",
+  "nameZh": "3对3指定开局：掩护掩护人",
+  "howItRuns": "Teams of 3; use both baskets with 4 or more teams. After every change of possession the ball goes back to the top of the key; a team that scores keeps the ball; no check ball. The coach starts with the ball on the wing. A guard on the ball-side block screens across the lane for a post coming to the ball side; then a player near the free-throw line screens for the guard, who comes off to the top. Then the ball is live. Games to 3 makes.",
+  "source": "[Jr. NBA MVP Plan 3](https://jr.nba.com/basketball-practice-plans/mvp/page/3/), 11",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "3人一队；4队或以上时使用两个篮筐。每次球权转换后，球回到弧顶；得分的队继续持球；不用交球确认（check）。教练在侧翼持球开始。强侧低位的一名后卫横穿罚球区，为一名移向强侧的内线做掩护；接着罚球线附近的一名队员为这名后卫做掩护，后卫借掩护上到弧顶。之后进入实战。先投进3球者胜。",
+  "seq": 470,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 3",
+  "sourcePage": "MVP Plan 3, Competing: 3 on 3 Dictated – Screen the Screener (games to 3 makes); the same in MVP Plan 11",
+  "steps": [
+   "Divide the players into teams of 3; use both baskets if there are four or more teams.",
+   "Every possession starts with a screen the screener: the coach starts with the ball on the wing.",
+   "A guard on the ball-side block screens across the lane for a post player to come to the ball side.",
+   "Then a player around the free-throw line sets a screen for the guard, who comes off to the top.",
+   "After that, the ball is live and players move and play as they choose.",
+   "After every change of possession the ball must get back to the top of the key; if the offence scores, it gets the ball back."
+  ],
+  "stepsZh": [
+   "分成三人一队；四队或以上时使用两个篮筐。",
+   "每个回合以“掩护掩护人”开始：教练在侧翼持球。",
+   "强侧低位的一名后卫横穿罚球区，为一名内线球员做掩护，让其移到强侧。",
+   "接着，罚球线附近的一名队员为这名后卫做掩护，后卫借掩护上到弧顶。",
+   "之后球成为活球，队员自由跑动、自由打。",
+   "每次球权转换后，球必须先回到弧顶；进攻队投进后继续控球。"
+  ],
+  "points": [
+   "Keep the game moving quickly: no \"check\" is needed; players get to the top of the key and start their possession."
+  ],
+  "pointsZh": [
+   "保持比赛快速进行：不需要交球确认（check），队员到弧顶就开始进攻。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plans 3 and 11 (same text). The item agrees; steps as printed. Series level 2. Not drawn: the text does not say which side the coach's wing is or where the third player starts exactly (\"around the free throw line area\").",
+  "notDrawn": "The plan shows no diagram, and the text fixes neither the side of the coach's wing nor the third player's exact spot.",
+  "series": {
+   "name": "3 on 3 Dictated",
+   "nameZh": "指定开局3对3",
+   "block": "skills",
+   "summary": "Jr. NBA's 3 on 3 games where the coach dictates the first action, in plan order: a dictated start such as pass and cut, a ball screen or a down screen (All-Star Plans 2, 9, 11; MVP Plans 3, 11), then two set starts from MVP Plans 3 and 11 — screen the screener, then the pass to the elbow with two guards on one side.",
+   "summaryZh": "Jr. NBA中由教练指定第一个动作的3对3比赛，按教案顺序：先用传切、有球掩护或下掩护等指定开局（All-Star第2、9、11课；MVP第3、11课），再练MVP第3、11课中的两种固定开局——先“掩护掩护人”，再“传肘区”（两名后卫在同一侧配合）。",
+   "level": 2
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|game|3 on 3 Dictated – Elbow Pass",
+  "age": "U16",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "3 on 3 Dictated – Elbow Pass",
+  "nameZh": "3对3指定开局：肘区传球",
+  "howItRuns": "Teams of 3; use both baskets with 4 or more teams. After every change of possession the ball goes back to the top of the key; a team that scores keeps the ball; no check ball. Play starts with a pass from a guard at the top to the elbow. A second guard is on the same-side wing, so the two guards can run several cuts and screens on that side. Then the ball is live. Games to 3 makes.",
+  "source": "[Jr. NBA MVP Plan 3](https://jr.nba.com/basketball-practice-plans/mvp/page/3/), 11",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "3人一队；4队或以上时使用两个篮筐。每次球权转换后，球回到弧顶；得分的队继续持球；不用交球确认（check）。比赛由弧顶的后卫传球到肘区开始。第二名后卫在同侧侧翼，两名后卫可以在这一侧跑几次空切和掩护。之后进入实战。先投进3球者胜。",
+  "seq": 471,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 3",
+  "sourcePage": "MVP Plan 3, Competing: 3 on 3 Dictated – Elbow Pass (games to 3 makes); the same in MVP Plan 11",
+  "steps": [
+   "Divide the players into teams of 3; use both baskets if there are four or more teams.",
+   "Every possession starts with a pass from a guard at the top to the elbow.",
+   "A second guard is on the same-side wing, so the two guards can run several cuts and screens together on that side.",
+   "After that, the ball is live and players move and play as they choose.",
+   "After every change of possession the ball must get back to the top of the key; if the offence scores, it gets the ball back."
+  ],
+  "stepsZh": [
+   "分成三人一队；四队或以上时使用两个篮筐。",
+   "每个回合都由弧顶的后卫传球到肘区开始。",
+   "第二名后卫站在同侧侧翼，两名后卫可以在这一侧多次空切和掩护配合。",
+   "之后球成为活球，队员自由跑动、自由打。",
+   "每次球权转换后，球必须先回到弧顶；进攻队投进后继续控球。"
+  ],
+  "points": [
+   "Keep the game moving quickly: no \"check\" is needed; players get to the top of the key and start their possession."
+  ],
+  "pointsZh": [
+   "保持比赛快速进行：不需要交球确认（check），队员到弧顶就开始进攻。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plans 3 and 11 (same text). The item agrees; steps as printed. Series level 3.",
+  "notDrawn": "The plan shows no diagram and does not say which elbow; the guards' cuts and screens are their choice.",
+  "series": {
+   "name": "3 on 3 Dictated",
+   "nameZh": "指定开局3对3",
+   "block": "skills",
+   "summary": "Jr. NBA's 3 on 3 games where the coach dictates the first action, in plan order: a dictated start such as pass and cut, a ball screen or a down screen (All-Star Plans 2, 9, 11; MVP Plans 3, 11), then two set starts from MVP Plans 3 and 11 — screen the screener, then the pass to the elbow with two guards on one side.",
+   "summaryZh": "Jr. NBA中由教练指定第一个动作的3对3比赛，按教案顺序：先用传切、有球掩护或下掩护等指定开局（All-Star第2、9、11课；MVP第3、11课），再练MVP第3、11课中的两种固定开局——先“掩护掩护人”，再“传肘区”（两名后卫在同一侧配合）。",
+   "level": 3
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|game|5 on 5 Full Court Man to Man",
+  "age": "U16",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "5 on 5 Full Court Man to Man",
+  "nameZh": "5对5全场人盯人",
+  "howItRuns": "Balanced teams of 5, full court. Each player matches up with and guards one opponent full court. The coach stresses full-court pressure, with off-ball players staying on the line of the ball. Games to 5.",
+  "source": "[Jr. NBA MVP Plan 6](https://jr.nba.com/basketball-practice-plans/mvp/page/6/), 12",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "实力均衡的两队各5人，全场。每名球员对位一名对手，全场盯防。教练强调全场紧逼，无球防守人保持在球线上。先到5分者胜。",
+  "seq": 472,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 6",
+  "sourcePage": "MVP Plan 6, Competing: 5 on 5 Full Court Man to Man (games to 5); the same in MVP Plan 12",
+  "steps": [
+   "Divide the players into balanced teams and play 5 on 5.",
+   "Players match up and guard each other full court.",
+   "The coach emphasises full-court pressure, with the other players on the line of the ball."
+  ],
+  "stepsZh": [
+   "分成实力均衡的两队，打5对5。",
+   "队员各自对位，全场盯防对手。",
+   "教练强调全场紧逼，其他防守人保持在球线上。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plans 6 and 12 (same text). The item agrees; steps as printed. Not a duplicate of defence's \"Full Court Man to Man\" (All-Star Plan 8), a 1 on 1 zig-zag drill in pairs.",
+  "notDrawn": "Free full-court 5 on 5; the plan shows no diagram.",
+  "zhReviewed": false
+ }
+]

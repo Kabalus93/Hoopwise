@@ -1,0 +1,247 @@
+{
+ "U12|smallGames|1 on 1 Dribble Duel": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|smallGames|Line Battles": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|smallGames|1 on 1 – Cones": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|smallGames|1 on 1 – Dribble Out": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|smallGames|On the Block 1 on 1 Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|smallGames|Elbows 1 on 1 Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|smallGames|Full Court 2 on 2": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage names the wrong part of the plan: in All-Star Plan 9 (cached text and HTML order) Full Court 2 on 2 is under Competing, not Building Skills – Ball Handling. Content agrees with the plan."
+  ],
+  "fixed": {
+   "sourcePage": "All-Star Plan 9, Competing: Full Court 2 on 2 (6 minutes)"
+  }
+ },
+ "U12|smallGames|2 on 2 Around the Cone": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage names the wrong part of the plan: in All-Star Plan 9 it is under Competing, not Team Concepts. Content agrees with the plan."
+  ],
+  "fixed": {
+   "sourcePage": "All-Star Plan 9, Competing: 2 on 2 Around the Cone"
+  }
+ },
+ "U12|smallGames|2 on 2 Slide Up (Nachrutschen)": {
+  "verdict": "fix",
+  "problems": [
+   "The `source` field still says p.13 while the corrected sourcePage (rightly) says p.12 — the game is on printed page 12 (© BASPO 12). Content, the added 'games on one basket' variation and the rest agree with the German text."
+  ],
+  "fixed": {
+   "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.12"
+  }
+ },
+ "U12|game|3 on 3 Continuous": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|game|3 on 3 – Defense Wins": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|game|3 on 3 No Dribble Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|game|Post 3 on 3 Game": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage names the wrong part of the plan: in Starter Plan 8 Post 3 on 3 Game is under Competing, not Team Concepts. Content agrees."
+  ],
+  "fixed": {
+   "sourcePage": "Starter Plan 8, Competing: Post 3 on 3 Game (games to 5)"
+  }
+ },
+ "U12|game|Game on One Basket (Auf einen Korb)": {
+  "verdict": "fix",
+  "problems": [
+   "The `source` field still says p.14 while the corrected sourcePage (rightly) says p.13 — Spielform «Auf einen Korb» is on printed page 13. The bounce-pass check, out-of-bounds-after-a-basket rule and cutting tip are all in the German text; content agrees."
+  ],
+  "fixed": {
+   "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.13"
+  }
+ },
+ "U12|game|4 on 4 alignments": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: howItRunsZh renders back cuts as 反跑 (three times), while the points and the glossary (Mini CN p.47) use 背切 — one term for one thing. Replaced. English, page and all three diagrams agree with Mini p.47 and its figures (positions measured on the figures, circled player = ball; renders compared)."
+  ],
+  "fixed": {
+   "howItRunsZh": "四外（4 Out）：内线空出，不设固定内线球员；球员空切篮下后可以背身要位，然后再回到外线。练习传切配合、闪切和背切。低位三角：加入一名内线球员；练习给内线传球、借内线切入和背切。高位三角：内线移到高位；练习背切、面框内线动作、借内线切入以及从侧翼突破。所有球员轮流打内线和外线。站位见手册示意图。"
+  }
+ },
+ "U12|game|4 on 4 Continuous with Constraints": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|game|4 on 4 No Dribbles": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|game|5 on 5": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|game|5 on 5 With Constraints": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|game|5 on 5 Dictated – Minimum 4 Passes": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|game|5 on 5 Half Court": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|smallGames|Ball Tag Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|smallGames|Breakout Dribble": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|smallGames|Partner Running Pass Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|smallGames|Around the World – Makes!": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage names the wrong part of the plan: in MVP Plan 8 it is under Competing, not Building Skills – Shooting. Content agrees."
+  ],
+  "fixed": {
+   "sourcePage": "MVP Plan 8, Competing: Around the World – Makes! (1 game)"
+  }
+ },
+ "U14|smallGames|25 Point Free Throw Game": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage names the wrong part of the plan: in MVP Plan 5 it is under Competing, not Building Skills – Shooting. Content and scoring agree."
+  ],
+  "fixed": {
+   "sourcePage": "MVP Plan 5, Competing: 25 Point Free Throw Game (1 game)"
+  }
+ },
+ "U14|game|3 on 3 Dictated": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|game|3 on 3 Kings Court": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage names the wrong part of the plan: in All-Star Plan 12 it is under Team Concepts, not Competing. Content agrees."
+  ],
+  "fixed": {
+   "sourcePage": "All-Star Plan 12, Team Concepts: 3 on 3 Kings Court"
+  }
+ },
+ "U14|game|3 on 2 Trailer Game": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage names the wrong part of the plan: in All-Star Plan 6 it is under Competing, not Team Concepts. Content agrees."
+  ],
+  "fixed": {
+   "sourcePage": "All-Star Plan 6, Competing: 3 on 2 Trailer Game (games to 5 makes)"
+  }
+ },
+ "U14|game|11-Person Transition Drill": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage names the wrong part of the plan: in All-Star Plans 7 and 11 it is under Competing (Team Concepts only in MVP Plan 5). Text, loads and the four-step diagram agree with All-Star 7 Diagrams 1–4 (positions measured, pass/shot/dribble/cut kinds and directions, upright full court; renders compared). Diagram 3 leaves out the greyed-out 3, 4, 5 and 6 the figure shows standing aside; its words say where they go, so the drawing is kept."
+  ],
+  "fixed": {
+   "sourcePage": "All-Star Plan 7, Competing: 11-Person Transition Drill (3-5 minutes), Diagrams 1–4; the same in All-Star Plan 11 (Competing) and MVP Plan 5 (Team Concepts, 5 minutes)"
+  }
+ },
+ "U14|game|5 on 1 Build Up": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage names the wrong part of the plan: in All-Star Plan 8 it is under Competing, not Team Concepts. Content and loads agree."
+  ],
+  "fixed": {
+   "sourcePage": "All-Star Plan 8, Competing: 5 on 1 Build Up"
+  }
+ },
+ "U14|game|3 Trips & Flip": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|game|Half Court 5 on 5 – 3 seconds": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|game|5 on 5 Situational Play": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|game|Small-sided ladder": {
+  "verdict": "fix",
+  "problems": [
+   "Result sentence says more than the Results section: 1 on 1 did NOT give the most shots in U14 (Table 3: 0.75 shots/min in 1 on 1 v 1.40 in 2 on 2; the 1 on 1 shot increase is reported for U16 only); 1 on 1's steals exceeded every format only in U14 (U16: v 3 on 3 and 4 on 4), and its lost-ball differences in U16 were unclear. Rewritten to what the Results report, in English and Chinese. Courts, regimen (2 bouts, 2 min rest), team balancing, FIBA rules without time-outs and free throws, the sideline throw-in after a foul and the spare balls all agree with Methods/Table 2."
+  ],
+  "fixed": {
+   "howItRuns": "1 on 1 to 5 on 5 on courts sized to the numbers: 15 × 6 m, 22 × 8 m, 24 × 11 m, 26 × 13 m and 28 × 15 m (baskets at each end of the court). Two bouts of 1, 2, 3, 4 and 5 minutes respectively, with 2 minutes' rest. FIBA rules, except no time-outs or free throws: a foul gives the ball to the fouled team with a sideline throw-in. In national-level U14 and U16 club players, 1 on 1 gave more steals and rebounds per minute than the larger formats, more lost balls in U14 and, in U16, more shots than every other format; 2 on 2 and 3 on 3 gave more forward passes, passes received and shots than 4 on 4 and 5 on 5; 5 on 5 gave clearly higher perceived effort than every other format in both age groups.",
+   "howItRunsZh": "从1对1到5对5，场地大小与人数对应：15×6米、22×8米、24×11米、26×13米和28×15米（篮筐设在场地两端）。各形式分别打两节，每节1、2、3、4、5分钟，节间休息2分钟。采用FIBA规则，但不设暂停和罚球：犯规后由被犯规队在边线掷界外球。在国家级俱乐部的U14和U16球员中，1对1每分钟的抢断和篮板多于人数更多的形式，在U14中丢球更多，在U16中投篮多于其他所有形式；2对2和3对3的向前传球、接球和投篮多于4对4和5对5；两个年龄组中，5对5的主观疲劳感都明显高于其他所有形式。"
+  }
+ },
+ "U14|game|2 on 2 full-court bouts": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|smallGames|1st to 50": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|smallGames|Circle Trap 3 on 3": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|smallGames|Beating 2 Defenders": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage names the wrong part of the plan: in MVP Plan 6 Beating 2 Defenders is under Building Skills – Ball Handling, not Shooting.",
+   "Chinese: howItRunsZh says 从半场线中点出发 (midpoint of the halfway line) where the plan and the step say 'the centre of half court' (stepsZh: 从半场中间出发); made the same."
+  ],
+  "fixed": {
+   "sourcePage": "MVP Plan 6, Building Skills – Ball Handling: Beating 2 Defenders (3 x each)",
+   "howItRunsZh": "3人一组，一个球，从半场中间出发。一人进攻，另两人在三分线稍外处防守。进攻人有10秒时间做动作，在两人防守下完成出手。然后换下一组上场。三人每回合轮换，每人都轮到进攻。教案要点：攻击较弱的防守人；两名防守人之间留出空当就从中间切开；创造空间。"
+  }
+ },
+ "U16|game|Additive Transition": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|game|3 on 3 Dictated – Screen the Screener": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|game|3 on 3 Dictated – Elbow Pass": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|game|5 on 5 Full Court Man to Man": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

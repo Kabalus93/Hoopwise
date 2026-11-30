@@ -1234,5 +1234,73 @@
  "Four Corners Game / Fisherman / Wolf and Sheep / Dog and Hare / Crocodile": {
   "zh": "四角落游戏 / 渔夫游戏 / 狼与羊游戏 / 小狗与野兔游戏 / 鳄鱼游戏",
   "source": "Mini CN p.18 items 12–13; p.19 items 14, 16; p.22 item 9"
+ },
+ "trap (two defenders trap the ball handler)": {
+  "zh": "包夹",
+  "source": "Not in an opened Chinese source (Mini CN p.44 uses 双人夹击 for a double team); everyday coaching wording, unconfirmed"
+ },
+ "throw in / inbound the ball": {
+  "zh": "掷界外球",
+  "source": "Not in an opened Chinese source (the official rules term is 掷球入界, not opened here); everyday coaching wording kept from the existing library Chinese, unconfirmed"
+ },
+ "screen the screener": {
+  "zh": "掩护掩护人",
+  "source": "Not in an opened Chinese source; literal rendering kept from the existing library Chinese, unconfirmed"
+ },
+ "Low Post Triangle / High Post Triangle (4x4 alignments)": {
+  "zh": "低位三角阵型 / 高位三角阵型",
+  "source": "Mini CN p.47"
+ },
+ "open post (no designated post player)": {
+  "zh": "无中锋",
+  "source": "Mini CN p.47 (这是一种“无中锋”阵型)"
+ },
+ "zone defence": {
+  "zh": "区域防守",
+  "source": "Mini CN p.34 and p.36 (区域防守)"
+ },
+ "violation": {
+  "zh": "违例",
+  "source": "Mini CN p.34 (5秒违例 / 8秒违例)"
+ },
+ "3-second rule / 3-second zone": {
+  "zh": "3秒规则 / 3秒区",
+  "source": "Not in an opened Chinese source; everyday wording kept from the existing library Chinese, unconfirmed"
+ },
+ "game and clock management": {
+  "zh": "比赛管理和时间管理",
+  "source": "Not in an opened Chinese source; plain description kept from the existing library Chinese, unconfirmed"
+ },
+ "Kings Court (Jr. NBA tournament format)": {
+  "zh": "王者场",
+  "source": "Not in an opened Chinese source; literal rendering kept from the existing library Chinese, unconfirmed"
+ },
+ "line of the ball (off-ball defenders level with the ball)": {
+  "zh": "球线",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "full-court pressure": {
+  "zh": "全场紧逼",
+  "source": "Not in an opened Chinese source (Mini CN p.44 says 全场防守 for full-court defence); everyday coaching wording, unconfirmed"
+ },
+ "paint touch (the ball gets into the paint)": {
+  "zh": "球进入罚球区",
+  "source": "Plain description using 罚球区 (Mini CN p.17, the glossary's keyway entry); unconfirmed as a term"
+ },
+ "half-court shot": {
+  "zh": "半场球（半场投篮）",
+  "source": "Not in an opened Chinese source; everyday wording kept from the existing library Chinese, unconfirmed"
+ },
+ "perceived exertion (RPE)": {
+  "zh": "主观疲劳感",
+  "source": "Not in an opened Chinese source; plain description, unconfirmed"
+ },
+ "cut without the ball (move off the ball)": {
+  "zh": "空切 / 无球空切",
+  "source": "Not in an opened Chinese source (Mini CN p.47 says 切球 / 背切 / 闪切); everyday coaching wording kept from the existing library Chinese, unconfirmed"
+ },
+ "5-out / 4-out 1-in / staggered spacing (alignments)": {
+  "zh": "5外 / 4外1内 / 交错站位",
+  "source": "Not in an opened Chinese source (Mini CN p.47 writes “4出” for 4 Out); everyday coaching wording kept from the existing library Chinese, unconfirmed"
  }
 }
