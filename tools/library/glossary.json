@@ -966,5 +966,53 @@
  "toss the ball off the backboard": {
   "zh": "把球打板",
   "source": "Not in an opened Chinese source; everyday coaching wording kept from the existing library Chinese, unconfirmed"
+ },
+ "hedge (the screener's defender steps out at the ball handler)": {
+  "zh": "上前延误",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese (延误), unconfirmed"
+ },
+ "hard hedge": {
+  "zh": "强力延误 / 上前强力延误",
+  "source": "Not in an opened Chinese source; built from 上前延误 (kept from the existing library Chinese), unconfirmed"
+ },
+ "drop back / sit back (screener's defender stays off the ball)": {
+  "zh": "后撤 / 退守不上前",
+  "source": "Not in an opened Chinese source; plain description kept from the existing library Chinese, unconfirmed"
+ },
+ "go over the screen (chase over the top)": {
+  "zh": "从掩护上方追防",
+  "source": "Not in an opened Chinese source; plain description kept from the existing library Chinese (追防, see 'trailing'), unconfirmed"
+ },
+ "go under the screen": {
+  "zh": "从掩护下方绕过",
+  "source": "Not in an opened Chinese source; plain description kept from the existing library Chinese, unconfirmed"
+ },
+ "split (the ball screen, between the two defenders)": {
+  "zh": "从两人中间切开",
+  "source": "Not in an opened Chinese source; plain description kept from the existing library Chinese, unconfirmed"
+ },
+ "re-screen (ask for the screen again)": {
+  "zh": "再要一次掩护",
+  "source": "Not in an opened Chinese source; plain description kept from the existing library Chinese, unconfirmed"
+ },
+ "freeze (the defender)": {
+  "zh": "定住（防守人）",
+  "source": "Not in an opened Chinese source; everyday coaching wording kept from the existing library Chinese, unconfirmed"
+ },
+ "same hand, same foot finish": {
+  "zh": "同手同脚上篮",
+  "source": "Built from 上篮 (Mini CN p.29); kept from the existing library Chinese, unconfirmed as a term"
+ },
+ "screener / screener's defender": {
+  "zh": "掩护人 / 掩护人的防守人",
+  "source": "Built from 掩护 (Mini CN p.43); unconfirmed as a term"
+ },
+ "on-ball defender": {
+  "zh": "持球防守人",
+  "source": "Built from 持球 (Mini CN p.9, 持球球员) and 防守人; unconfirmed as a term"
+ },
+ "designated shot": {
+  "zh": "指定的投篮",
+  "source": "Built from 指定的点 (Mini CN p.22, 4.2 item 9) and 投篮 (Mini CN p.15); plain description"
  }
 }

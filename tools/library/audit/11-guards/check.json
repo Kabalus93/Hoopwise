@@ -1,0 +1,32 @@
+{
+ "U16|compete|GUARDS: Same Hand, Same Foot Finishes": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|GUARDS: Rebound, Sprint & Shoot": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|GUARDS: Pick & Roll Situational Shooting": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|GUARDS: Pick & Roll Reads-On Ball": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|GUARDS: Pick & Roll Reads – Second Defender": {
+  "verdict": "fix",
+  "problems": [
+   "stepsZh[1] says 防守掩护人的防守人 while howItRunsZh, the sibling drill and the glossary say 掩护人的防守人 (screener's defender); same meaning, wording made consistent."
+  ],
+  "fixed": {
+   "stepsZh": [
+    "每名后卫一球，从侧翼高位开始。",
+    "放一个标志桶或一把椅子当掩护人；教练扮演掩护人的防守人。",
+    "教练上前强力延误，后卫就从两人中间切开投篮。",
+    "教练退守不上前，后卫就借掩护而出投篮，或先定住教练，再攻击篮筐。"
+   ]
+  }
+ }
+}

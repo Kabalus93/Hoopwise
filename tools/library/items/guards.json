@@ -12,8 +12,34 @@
   "source": "[Jr. NBA MVP Plan 1](https://jr.nba.com/basketball-practice-plans/mvp/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/",
   "fibaNameZh": null,
-  "howItRunsZh": "分小组，篮筐两侧各排一路纵队，每队前两人持球；可多用几个篮架。排头运球到篮下，从哪一侧进就用哪一侧的手上篮（右侧用右手，左侧用左手），起跳脚与出手手同侧（右手上篮用右脚起跳）。完成规定次数后换另一侧。教案提示，这种上篮一开始可能会觉得别扭。",
-  "seq": 446
+  "howItRunsZh": "分小组，篮筐两侧各排一路纵队，每队前两人持球；可多用几个篮架。排头运球到篮下，从哪一侧进就用哪一侧的手上篮（右侧用右手，左侧用左手），起跳脚与投篮手同侧（右手上篮用右脚起跳）。完成规定次数后换另一侧。教案提示，这种上篮一开始可能会觉得别扭。",
+  "seq": 446,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 1",
+  "sourcePage": "MVP Plan 1, Shooting: GUARDS: Same Hand, Same Foot Finishes (2 x 5 reps each / each side); in no other plan",
+  "steps": [
+   "Divide the players into small groups, one group on each side of the basket; use several baskets for more reps.",
+   "The first 2 players in each line have a ball.",
+   "The first player dribbles to the basket and shoots with the right hand on the right side of the basket, the left hand on the left side.",
+   "Shooting with the right hand, jump off the right foot instead of the left; on the left side, jump off the left foot to shoot with the left hand.",
+   "Do the set number of reps, then change sides."
+  ],
+  "stepsZh": [
+   "分成小组，篮筐两侧各一组；多用几个篮架，增加练习次数。",
+   "每队前2人各持一球。",
+   "排头运球到篮下：在篮筐右侧用右手投篮，在左侧用左手投篮。",
+   "右手投篮时用右脚起跳，而不是左脚；在左侧用左脚起跳、左手投篮。",
+   "完成规定次数后换到另一侧。"
+  ],
+  "points": [
+   "Help the players begin to feel natural with this way of finishing, which may feel awkward at first."
+  ],
+  "pointsZh": [
+   "帮助队员逐渐习惯这种上篮方式；一开始可能会觉得别扭。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 1 (Shooting, under the GUARDS heading): the item agrees. Steps and the plan's one key point added. Chinese: 出手手 → 投篮手 (glossary). Name kept with the plan's GUARDS: prefix, as BIGS: in Batch 10.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills or are the placeholder).",
+  "zhReviewed": false
  },
  {
   "key": "U16|compete|GUARDS: Rebound, Sprint & Shoot",
@@ -28,8 +54,30 @@
   "source": "[Jr. NBA MVP Plan 7](https://jr.nba.com/basketball-practice-plans/mvp/page/7/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/7/",
   "fibaNameZh": null,
-  "howItRunsZh": "篮下两路纵队，每人一球；一名教练。排头把球抛给教练，起跳摸篮板，然后拉开宽度冲刺，摸半场线与边线交界处，再冲刺回同侧底角，接教练传球，完成指定投篮。另一队的队员紧接着出发。后卫跑动时拉开宽度，接球即可投篮。",
-  "seq": 447
+  "howItRunsZh": "篮下两路纵队，每人一球；一名教练。排头把球抛给教练，起跳摸篮板，然后拉开宽度冲刺，摸中线与边线交界处，再冲刺回同侧底角，接教练传球，完成指定投篮。另一队的队员紧接着出发。后卫跑动时拉开宽度，接球即可投篮。",
+  "seq": 447,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 7",
+  "sourcePage": "MVP Plan 7, Team Concepts: GUARDS: Rebound, Sprint & Shoot (6 minutes); in no other plan",
+  "steps": [
+   "The guards start in two lines under the basket with a ball.",
+   "The first player tosses their ball to the coach and jumps to touch the backboard.",
+   "After touching the backboard, the player sprints out wide to touch the line where half court and the sideline meet.",
+   "The player sprints back to the corner on the same side, catches a pass from the coach and takes the designated shot.",
+   "Right after this, the player in the other line begins the same process.",
+   "Make sure the guards run the floor wide and are ready to shoot on the catch."
+  ],
+  "stepsZh": [
+   "后卫在篮下排成两路纵队，持球。",
+   "排头把自己的球抛给教练，起跳摸篮板。",
+   "摸到篮板后，拉开宽度冲刺，去摸中线与边线的交界处。",
+   "再冲刺回同侧底角，接教练的传球，完成指定的投篮。",
+   "紧接着，另一队的排头开始同样的流程。",
+   "要求后卫拉开宽度跑动，接球即可投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 7 (Team Concepts, the guards' half of the segment whose other half is BIGS: Rebound, Sprint & Seal): the item agrees. Steps as printed; the plan has no key points (its last line, run wide and be ready on the catch, is kept as a step). Chinese: 半场线 → 中线 (glossary).",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills or are the placeholder).",
+  "zhReviewed": false
  },
  {
   "key": "U16|compete|GUARDS: Pick & Roll Situational Shooting",
@@ -44,8 +92,34 @@
   "source": "[Jr. NBA MVP Plan 1](https://jr.nba.com/basketball-practice-plans/mvp/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/",
   "fibaNameZh": null,
-  "howItRunsZh": "每人一球，在半场一侧；用一把椅子或一个标志桶当掩护人，教练扮演掩护人的防守人。球员运球推进，示意要持球掩护，做好准备动作后借掩护而出，假定持球防守人从掩护上方追防并被挡住。教练可以上前延误（hedge）、后撤，或站在两者之间。球员观察教练的选择，完成相应的投篮。",
-  "seq": 448
+  "howItRunsZh": "每人一球，在半场一侧；用一把椅子或一个标志桶当掩护人，教练扮演掩护人的防守人。球员运球推进，示意要有球掩护，做好准备动作后借掩护而出，假定持球防守人从掩护上方追防并被挡住。教练可以上前延误、后撤，或站在两者之间。球员观察教练的选择，完成相应的投篮。",
+  "seq": 448,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 1",
+  "sourcePage": "MVP Plan 1, Shooting: GUARDS: Pick & Roll Situational Shooting (5 reps each / each side); in no other plan",
+  "steps": [
+   "All the players start with a ball inside half court, on one side of the court or the other.",
+   "The players dribble in and call for / signal that they want a ball screen (a chair or a cone acts as the screener).",
+   "The player sets up the screen and comes off it, assuming their own defender goes over the top of the screen but gets hit by it.",
+   "The coach acts as the screener's defender and either hedges the screen, drops back, or plays between the two.",
+   "The offensive player reads the coach's defence and takes the appropriate shot."
+  ],
+  "stepsZh": [
+   "每人一球，从中线以内、球场的某一侧开始。",
+   "运球推进，喊出或示意需要有球掩护（用一把椅子或一个标志桶当掩护人）。",
+   "做好借掩护的准备动作后借掩护而出，假定自己的防守人从掩护上方追防，但被掩护挡住。",
+   "教练扮演掩护人的防守人，选择上前延误、后撤，或站在两者之间。",
+   "进攻人观察教练的防守，完成相应的投篮。"
+  ],
+  "points": [
+   "Work on coming off a pick and roll and reading the post defender."
+  ],
+  "pointsZh": [
+   "练习借挡拆而出，并观察内线防守人。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 1 (Shooting, GUARDS): the item agrees. Steps and the key point added. Chinese: English in brackets (hedge) removed, 持球掩护 → 有球掩护 (glossary). It reads the same defender as GUARDS: Pick & Roll Reads – Second Defender (MVP 4), with different options, so it was left out of the series.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills or are the placeholder).",
+  "zhReviewed": false
  },
  {
   "key": "U16|compete|GUARDS: Pick & Roll Reads-On Ball",
@@ -61,7 +135,35 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/4/",
   "fibaNameZh": null,
   "howItRunsZh": "每名后卫一球，站在侧翼高位；用标志桶或椅子当掩护人，教练扮演持球防守人。教练从掩护上方追防，后卫就借掩护运球后急停跳投。教练从掩护下方绕过，后卫可以在掩护后面停球投篮，或假装再要一次掩护，然后从另一侧借掩护而出跳投。两侧都练。",
-  "seq": 449
+  "seq": 449,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 4",
+  "sourcePage": "MVP Plan 4, Team Concepts: GUARDS: Pick & Roll Reads-On Ball (8 minutes); in no other plan",
+  "steps": [
+   "All the guards get a ball and start up high on the wing.",
+   "Place a cone or a chair as the screener; the coach acts as the on-ball defender.",
+   "If the coach goes over the screen, dribble off the screen for a pull-up jump shot.",
+   "If the coach goes under the screen, stop behind the screen and shoot, or simulate a re-screen and come back off the other direction for a jump shot.",
+   "Work on this from both sides and encourage the players to make good reads."
+  ],
+  "stepsZh": [
+   "每名后卫一球，从侧翼高位开始。",
+   "放一个标志桶或一把椅子当掩护人；教练扮演持球防守人。",
+   "教练从掩护上方追防，就借掩护运球，急停跳投。",
+   "教练从掩护下方绕过，就在掩护后面停下投篮，或假装再要一次掩护，然后从另一个方向借掩护而出跳投。",
+   "两侧都练，鼓励队员做出正确的判断。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 4 (Team Concepts, the guards' half of the segment whose other half is BIGS: Pick & Roll Reads-Rotation): the item agrees. Steps as printed (the plan's doubled 'simulate a simulate a rescreen' read once); no key points. Series level 1.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills or are the placeholder).",
+  "series": {
+   "name": "Pick-and-roll reads (guard)",
+   "nameZh": "挡拆阅读（后卫）",
+   "level": 1,
+   "block": "skills",
+   "summary": "The ball handler reads the ball screen against a coach: first the on-ball defender, then the screener's defender (Jr. NBA MVP Plan 4, in that order).",
+   "summaryZh": "持球人对着教练阅读有球掩护：先读持球防守人，再读掩护人的防守人（Jr. NBA MVP第4课，按此顺序）。"
+  },
+  "zhReviewed": false
  },
  {
   "key": "U16|compete|GUARDS: Pick & Roll Reads – Second Defender",
@@ -76,7 +178,33 @@
   "source": "[Jr. NBA MVP Plan 4](https://jr.nba.com/basketball-practice-plans/mvp/page/4/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/4/",
   "fibaNameZh": null,
-  "howItRunsZh": "每名后卫一球，站在侧翼高位；用标志桶或椅子当掩护人，教练扮演掩护人的防守人。教练强力上前延误（hard hedge），后卫就从两人中间切开投篮。教练退守不上前，后卫就借掩护而出投篮，或用节奏定住教练后攻击篮筐。",
-  "seq": 450
+  "howItRunsZh": "每名后卫一球，站在侧翼高位；用标志桶或椅子当掩护人，教练扮演掩护人的防守人。教练上前强力延误，后卫就从两人中间切开投篮。教练退守不上前，后卫就借掩护而出投篮，或先定住教练，再攻击篮筐。",
+  "seq": 450,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 4",
+  "sourcePage": "MVP Plan 4, Team Concepts: GUARDS: Pick & Roll Reads – Second Defender (8 minutes); in no other plan",
+  "steps": [
+   "All the guards get a ball and start up high on the wing.",
+   "Place a cone or a chair as the screener; the coach acts as the defender guarding the screener.",
+   "If the coach steps out to hard hedge, the players split for a shot.",
+   "If the coach sits back, the player comes off and shoots, or freezes the coach and attacks the basket."
+  ],
+  "stepsZh": [
+   "每名后卫一球，从侧翼高位开始。",
+   "放一个标志桶或一把椅子当掩护人；教练扮演掩护人的防守人。",
+   "教练上前强力延误，后卫就从两人中间切开投篮。",
+   "教练退守不上前，后卫就借掩护而出投篮，或先定住教练，再攻击篮筐。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 4 (Team Concepts): the item agrees. Steps as printed; no key points. Chinese: English in brackets (hard hedge) removed; '用节奏定住教练' → '定住教练' (the plan does not say how). Series level 2. Checker: stepsZh[1] says 防守掩护人的防守人 while howItRunsZh, the sibling drill and the glossary say 掩护人的防守人 (screener's defender); same meaning, wording made consistent.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills or are the placeholder).",
+  "series": {
+   "name": "Pick-and-roll reads (guard)",
+   "nameZh": "挡拆阅读（后卫）",
+   "level": 2,
+   "block": "skills",
+   "summary": "The ball handler reads the ball screen against a coach: first the on-ball defender, then the screener's defender (Jr. NBA MVP Plan 4, in that order).",
+   "summaryZh": "持球人对着教练阅读有球掩护：先读持球防守人，再读掩护人的防守人（Jr. NBA MVP第4课，按此顺序）。"
+  },
+  "zhReviewed": false
  }
 ]
