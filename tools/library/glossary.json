@@ -1066,5 +1066,81 @@
  "wraps (ball around waist, head, knees)": {
   "zh": "绕球（绕腰、绕头、绕膝）",
   "source": "Built from the glossary entry 'wrap (the ball around the waist)' = 绕腰; unconfirmed"
+ },
+ "warm-up": {
+  "zh": "热身",
+  "source": "Mini CN p.26 item 6 (“热身传球”, page-028)"
+ },
+ "injury prevention (warm-up programme)": {
+  "zh": "防伤热身 / 预防损伤",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "march (forward / backward / lateral)": {
+  "zh": "踏步走（向前 / 向后 / 侧向）",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "quick feet / side push": {
+  "zh": "快速步 / 侧推步",
+  "source": "Not in an opened Chinese source; unconfirmed. 快速步, not 快速小碎步: the Jr. NBA plan defines Quick Feet as a side push, not small steps (Batch 13 checker)."
+ },
+ "carioca": {
+  "zh": "交叉步（卡里奥卡步）",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "side shuffle (zig-zag)": {
+  "zh": "（之字形）侧滑步",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "front plank / side plank": {
+  "zh": "平板支撑 / 侧平板支撑",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "Nordic hamstring curl": {
+  "zh": "北欧腘绳肌练习（北欧挺）",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "walking lunge / side lunge / 3-D lunge": {
+  "zh": "行进弓步 / 侧弓步 / 三维弓步",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "squat jump / skate jump": {
+  "zh": "深蹲跳 / 滑冰跳",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "single-leg balance": {
+  "zh": "单腿站立平衡",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "leg swings / knee hugs / calf raises / trunk twists": {
+  "zh": "摆腿 / 抱膝走 / 提踵 / 转体",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed; kept from the existing library Chinese"
+ },
+ "pogo jumps / bear hold / ankling / A skip / lateral chop": {
+  "zh": "弹簧跳 / 熊式支撑 / 踝关节小步跑 / A字跳步 / 侧向碎步",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed; the library keeps the English names in brackets"
+ },
+ "press-up (FIFA 11+ Kids)": {
+  "zh": "俯卧撑",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "Spiderman (FIFA 11+ Kids exercise)": {
+  "zh": "蜘蛛侠",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed; literal name"
+ },
+ "sideways roll (falling technique)": {
+  "zh": "侧滚翻（倒地保护技术）",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "skating jumps (FIFA 11+ Kids)": {
+  "zh": "滑冰跳",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "level (of an exercise)": {
+  "zh": "级别（第1级…第5级）",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed"
+ },
+ "explosion leap": {
+  "zh": "爆发式远跳",
+  "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed; kept from the existing library Chinese"
  }
 }

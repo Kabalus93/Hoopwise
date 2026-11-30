@@ -1,0 +1,172 @@
+{
+ "U8|routine|FIFA 11+ Kids": {
+  "verdict": "fix",
+  "problems": [
+   "Dosage: step 3 says '5 throws' — the manuals give 5 throws PER PLAYER (ESM 1 p.16 'je 5 Würfen pro Spieler'; FIFA manual p.27).",
+   "Dosage missing from three variation lines (running game L2–L5: 3 sets of 5 stop commands; skating jumps L2–L5: 2 sets of 10 jumps, 5 per leg; single-leg stance L2–L4: 1 set on each leg, 5 throws / passes per player) while the other four lines state theirs; for an injury-prevention programme every level needs its dose.",
+   "Chinese: '点球' (stepsZh 6, howItRunsZh) is the everyday word for a penalty kick; 'stroking the ball' (German 'tippen … rollen') is 轻拨球.",
+   "Level rule: the manual's individual rule is right for the programme, but the trial whose result the text quotes instructed coaches to move on 'when all players were able to perform the exercise' (paper, Methods — Intervention); added in brackets so the trial claim is not misread.",
+   "Not a defect, recorded: the English one-page poster (poster_11plus_kids 2015) gives 5–7 rolls per side, 5–7 m for Spiderman L5 and juggling for running-game L5; both manuals (study ESM 1 and FIFA 2016) give 5 rolls, 3–7 m and dribbling — the entry follows the manuals. sourceUrl is the journal DOI (original publisher) — correct."
+  ],
+  "fixed": {
+   "howItRuns": "About 15 minutes (15–20 once the exercises are learned), replacing the usual warm-up at the start of every training session (at least twice a week), one ball per player. Seven exercises in a fixed order: running game (stop on a call or a signal), skating jumps, single-leg stance with ball throws, press-ups, single-leg jumps, \"Spiderman\" (its levels include tapping the ball with a foot, crawling and dribbling) and sideways rolls (falling technique). Each exercise has 5 levels: start at level 1, do not skip levels, and a player moves up after doing the exercise correctly for the set time or repetitions over several sessions — a player may be on different levels in different exercises (in the trial, coaches moved on to the next level when all players could do the exercise). In a trial with 3,895 football players aged 7–12, teams asked to use it at least twice a week had an overall injury rate about half that of control teams (hazard ratio 0.52). It was designed for football, not basketball.",
+   "howItRunsZh": "约15分钟（熟练后15–20分钟），在每次训练开始时替代平时的热身（每周至少两次），每人一球。七个练习按固定顺序进行：跑动游戏（听口令或看信号停住）、滑冰跳、单腿站立抛接球、俯卧撑、单腿跳、“蜘蛛侠”（各级别包括用脚轻拨球、爬行和带球）和侧滚翻（倒地保护技术）。每个练习分5个级别：从第1级开始，不要跳级；队员在几次训练中都能按规定的时间或次数正确完成后，再升一级——同一名队员在不同练习中可以处于不同级别（试验中，教练是在全体队员都能完成后才升级的）。在一项针对3,895名7–12岁足球运动员的试验中，被要求每周至少使用两次的球队，总体受伤率约为对照组的一半（风险比0.52）。该方案是为足球设计的，并非为篮球设计。",
+   "steps": [
+    "1 \"Alertness\" running game, level 1 (listen for the stop command): players start on a line about 2 m apart and run towards the coach; on \"right\" or \"left\" they stand on that leg for about 3 seconds; 3 sets of 5 stop commands.",
+    "2 Skating jumps, level 1 (learning how to land): jump forward-sideways from one leg onto the other, zigzagging forward, and stand on the landing leg for 3 seconds; the coach shows the direction; 2 sets of 10 jumps (5 per leg).",
+    "3 Single-leg stance, level 1 (throwing the ball): two players stand on one leg 3–5 m apart and take turns throwing a ball to each other; 1 set on each leg, 5 throws per player.",
+    "4 Press-ups, level 1 (tunnel): the players in press-up position form a tunnel, hands and feet hip-width apart; the standing player rolls a ball through and joins the front; 2 sets, each child rolling the ball once (at most 8 per group).",
+    "5 Single-leg jumps, level 1 (forwards): jump forward on one leg as far as possible, land on the same leg and stand still about 3 seconds; 2 sets of 5 jumps on one leg and 5 on the other.",
+    "6 Spiderman, level 1 (stroking the ball): on hands and feet, back to the ground, body straight from head to knees; lift one leg, touch the ball with the foot and roll it gently forward and back, alternating legs; 3 sets of 15 seconds.",
+    "7 Sideways roll, level 1 (squatting position): from a squat, hands in front of the knees, chin to chest, roll diagonally over the arm, shoulder and back onto the feet; wait at least 5 seconds between rolls; 5 rolls per side."
+   ],
+   "stepsZh": [
+    "1 “警觉”跑动游戏，第1级（听停止口令）：队员在一条线上站好，间隔约2米，向教练跑去；教练喊“右”或“左”，队员用那条腿站住约3秒；3组，每组5次停止口令。",
+    "2 滑冰跳，第1级（学会落地）：单腿向斜前方跳到另一条腿上，呈之字形向前，落地后单腿站稳3秒；教练指示方向；2组，每组10跳（每条腿5跳）。",
+    "3 单腿站立，第1级（抛球）：两人单腿站立，相距3–5米，轮流向对方抛球；每条腿1组，每人抛5次。",
+    "4 俯卧撑，第1级（隧道）：队员成俯卧撑姿势并排组成“隧道”，手和脚与髋同宽；站着的队员把球从隧道下滚过去，然后到隧道前端加入；2组，每人滚一次球（每组最多8人）。",
+    "5 单腿跳，第1级（向前）：单腿尽量向前远跳，同一条腿落地，站稳约3秒；2组，每组一条腿5跳、另一条腿5跳。",
+    "6 蜘蛛侠，第1级（轻拨球）：手脚撑地，背朝地面，头到膝成一条直线；抬起一条腿，用脚碰球，把球轻轻向前、向后滚，两腿交替；3组，每组15秒。",
+    "7 侧滚翻，第1级（蹲姿）：蹲下，双手撑在膝前，下巴贴近胸口，沿手臂、肩膀和背部斜向滚过，回到双脚站立；每次滚翻之间至少等5秒；每侧5次。"
+   ],
+   "variations": [
+    "Running game: L2 watch the coach for the stop command (the coach shows the leg); L3 as L1 holding a ball in both hands; L4 as L2 holding a ball; L5 dribbling the ball with the feet — at the command, stop the ball with the foot and stand on one leg without touching it — each 3 sets of 5 stop commands.",
+    "Skating jumps: L2 ball in both hands; L3 balancing the ball on one open palm (one set per hand); L4 after landing, stretch the ball overhead, bend forward and touch it to the ground, slowly; L5 as L4, then stretch the free leg back and both arms forward before returning — each 2 sets of 10 jumps (5 per leg).",
+    "Single-leg stance: L2 after catching, move the ball around the free leg, then throw (1 set on each leg, 5 throws per player); L3 pass the ball along the ground with the inside of the foot (2–5 m), stopping it first (1 set on each leg, 5 passes per player); L4 one partner throws, the other passes it back with the foot before it touches the ground (1 set on each leg, 5 throws per player); L5 within reach, both holding a ball, push the balls together at chest height to unbalance the partner — 20 seconds on each leg.",
+    "Press-ups: L2 forearm support with both shins on the ball, pull forward and push back, 3 x 15 s; L3 press-up position, roll the ball around the supporting hand in a figure 8, 3 x 15 s; L4 roll the ball under the body from hand to foot and pass it with the foot to the other hand, 3 x 15 s; L5 both hands on the ball, walk the feet back and forward in small steps, 3 x 10 s (on wet grass use L4).",
+    "Single-leg jumps: L2 forward or backward as the coach shows, starting 2 m in front of the line; L3 sideways; L4 forward, back, left or right as the coach shows; L5 as L4 with a ball in both hands — each 2 sets of 5 jumps per leg.",
+    "Spiderman: L2 walk the hands back and return, then the feet forward until the body is stretched and back, 3 x 15 s; L3 move forward on all fours, feet first, towards the coach, 3 x 5–10 m; L4 as L3 while \"dribbling\" a ball with the feet, 3 x 5–10 m; L5 feet on the ball, roll it under the feet to move forward slowly, 3 x 3–7 m.",
+    "Sideways roll: L2 slowly from standing — bend the knees into the squat, chin to chest, place the hands slowly, then roll; L3 the same, quickly and dynamically from standing; L4 from a slow walk; L5 from a faster forward movement (fast walk or jog), only once L4 is safe both ways — each 5 rolls per side."
+   ],
+   "variationsZh": [
+    "跑动游戏：第2级 看教练的停止手势（教练示意用哪条腿）；第3级 同第1级，双手持球；第4级 同第2级，双手持球；第5级 用脚带球跑——听到口令，用脚把球停住，单腿站立，另一只脚不碰球——每级3组，每组5次停止口令。",
+    "滑冰跳：第2级 双手持球；第3级 把球放在一只张开的手掌上保持平衡（左右手各一组）；第4级 落地后把球举过头顶，再向前弯腰把球轻点地面，动作缓慢；第5级 同第4级，再把非支撑腿向后伸、双臂向前伸，然后还原——每级2组，每组10跳（每条腿5跳）。",
+    "单腿站立：第2级 接球后让球绕抬起的腿转一圈，再抛出（每条腿1组，每人抛5次）；第3级 用脚内侧贴地传球（相距2–5米），先停球再回传（每条腿1组，每人传5次）；第4级 一人抛球，另一人在球落地前用脚踢回（每条腿1组，每人抛5次）；第5级 两人相距一臂，各双手持球，在胸前把球互相对推，设法让对方失去平衡——每条腿20秒。",
+    "俯卧撑：第2级 前臂支撑，两小腿放在球上，向前拉、向后推，3组×15秒；第3级 俯卧撑姿势，用手把球绕支撑手滚成“8”字，3组×15秒；第4级 把球从身体下方由手滚到脚，再用脚传到另一只手，3组×15秒；第5级 双手撑在球上，双脚小步向后走再走回，3组×10秒（草地潮湿时改做第4级）。",
+    "单腿跳：第2级 按教练指示向前或向后跳，起点在线前2米；第3级 向侧面跳；第4级 按教练指示向前、后、左、右跳；第5级 同第4级，双手持球——每级2组，每条腿5跳。",
+    "蜘蛛侠：第2级 双手向后移再回来，然后双脚向前移到身体伸直再回来，3组×15秒；第3级 四肢着地、脚在前，向教练爬行，3组×5–10米；第4级 同第3级，同时用脚“带”球前进，3组×5–10米；第5级 双脚踩在球上，让球在脚下滚动，缓慢向前移动，3组×3–7米。",
+    "侧滚翻：第2级 从站立慢慢做——屈膝下蹲，下巴贴胸，慢慢撑手，再滚翻；第3级 同样的动作，从站立快速、连贯地做；第4级 从慢走中做；第5级 从较快的前进中（快走或慢跑）做，必须先能安全地向两侧完成第4级——每级每侧5次。"
+   ]
+  },
+  "rejectFields": []
+ },
+ "U8|routine|March, High Knees, Quick Feet": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: 'Quick Feet' rendered 快速小碎步 ('quick small steps') in stepsZh/pointsZh, while the source defines it as the side PUSH ('pushing instead of stepping') and this item's own howItRunsZh says 快速步; made consistent with 快速步. English verified against Rookie Plan 2 and Starter Plan 8."
+  ],
+  "fixed": {
+   "stepsZh": [
+    "踏步走：高抬膝走，脚尖勾起，手臂弯成90度。",
+    "再加入后退踏步和侧向踏步。",
+    "高抬腿：快速向前移动，膝盖抬高靠近胸部，两腿交替；膝盖用力上提，脚尖勾起；肘关节90度，手臂和肩膀一起摆动。",
+    "快速步（教案中也写作“侧推步”）：保持准备姿势，靠后脚蹬地向侧面移动——向右移动时用左脚蹬地。"
+   ],
+   "pointsZh": [
+    "踏步走教会正确的跑步动作；后退和侧向移动与比赛中的移动方式相通。",
+    "高抬腿通过手臂和腿部动作的配合练习加速。",
+    "快速步：要“蹬”出去，不是迈步或拖步；练习髋部、脚步和平衡。"
+   ]
+  },
+  "rejectFields": []
+ },
+ "U8|routine|Run to That Line": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: 'Quick Feet' as 快速小碎步 — the plan's own description of Quick Feet is the lateral side push (see March, High Knees, Quick Feet); use 快速步 as that item's howItRunsZh does. English verified against Rookie Plan 2, Starter Plans 1 and 8 (identical text)."
+  ],
+  "fixed": {
+   "stepsZh": [
+    "带着队员绕球场走一圈，说出各个区域的名称：半场、三分线、边线等。",
+    "让队员跟着复述每个区域的名称。",
+    "喊出一个动作和一条线或一个区域，例如“高抬腿到底线！”——共5条线。",
+    "动作：向前、向后或侧向踏步走；向前、向后或侧向垫步跳；高抬腿；快速步。",
+    "加入其他运动的动作：游泳划臂、滑冰动作、跳远、板球或棒球挥棒、足球带球。"
+   ],
+   "howItRunsZh": "教练带着队员绕球场走一圈，说出各个区域的名称，如半场、三分线、边线，队员跟着复述。然后教练喊出一个动作和一条线，例如“高抬腿到底线！”，共喊五条线。动作包括：向前、向后或侧向的踏步走或垫步跳、高抬腿、快速步，以及其他运动的动作，如游泳划臂、滑冰。进阶：让队员自选动作，或两人手拉手连成一串移动。"
+  },
+  "rejectFields": []
+ },
+ "U10|routine|Line Hops": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U10|routine|Tuck Back Drill": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U12|routine|Dynamic Warm-Up Part 4": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U12|routine|Dynamic Warm-Up Part 5": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U14|routine|Explosion Leaps": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U16|routine|Follow the Leader Warm-Up": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U16|routine|Dynamic Warm-Up Part 11": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U16|routine|Dynamic Warm-Up Part 14": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U12|routine|SHRed Injuries Basketball warm-up": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U14|routine|SHRed Injuries Basketball warm-up": {
+  "verdict": "fix",
+  "problems": [
+   "howItRuns / howItRunsZh still read 'As on the U12 tab…' — a dangling reference to a spreadsheet tab, meaningless on a drill page; replaced with the U12 entry's text, which was verified against the Calgary page, the v3.0 handout and the JOSPT 2022 abstract (same 13 exercises, steps and points as this entry).",
+   "That text quotes the Emery 2022 trial, so sourceTitle / sourcePage carry the paper as the U12 entry does."
+  ],
+  "fixed": {
+   "howItRuns": "About 10 minutes, before the basketball warm-up, at all practices and games. Thirteen exercises in four parts, choosing Level 1 or Level 2 of each. Aerobic: forward run with backward zig-zag side shuffle (L2 carioca); skipping forward and backward (L2 sideways); forward run; forward run building speed. Agility: single-leg hops over a line forward and backward (L2 side to side); squat jumps (L2 skate jumps). Strength: front plank (L2 with alternating leg lifts); side plank (L2 with torso rotation); Nordic hamstring curl; walking lunges with torso rotation (L2 with arm and knee lifts); 3-D lunges (L2 side lunges with arm circles). Balance: single-leg balance with torso rotation (L2 with ball roll); with squat pass or ball toss (L2 and jump catch). Reps and times are in the steps. In Calgary players aged 11–18, ankle and knee injury rates were 36% lower in the season it was used (a before-and-after comparison, not a randomised trial).",
+   "howItRunsZh": "约10分钟，在篮球专项热身之前进行，每次训练和比赛都要做。共四部分十三个动作，每个动作选做1级或2级。有氧：向前跑，接向后之字形侧滑步（2级：交叉步/卡里奥卡步）；向前、向后垫步跳（2级：侧向垫步跳）；向前跑；向前跑并逐步加速。灵敏：单腿前后跳过一条线（2级：左右跳）；深蹲跳（2级：滑冰跳）。力量：平板支撑（2级：加交替抬腿）；侧平板支撑（2级：加躯干旋转）；北欧腘绳肌练习；行进弓步加躯干旋转（2级：加摆臂和提膝）；三维弓步（2级：侧弓步加手臂画圈）。平衡：单腿站立加躯干旋转（2级：加滚球）；单腿站立加下蹲传球或抛球（2级：再加跳起接球）。组数和时间见步骤。在卡尔加里，11–18岁球员在使用这套热身的赛季中，踝关节和膝关节受伤率降低了36%（这是前后对比，不是随机对照试验）。",
+   "sourceTitle": "University of Calgary SIPRC — SHRED Injuries: Basketball Neuromuscular Training Resources, and the Basketball Neuromuscular Training Warm-Up Program handout (v3.0); Emery C.A. et al. (2022) The 'SHRed Injuries Basketball' Neuromuscular Training Warm-up Program Reduces Ankle and Knee Injury Rates by 36% in Youth Basketball. JOSPT 52(1):40–48",
+   "sourcePage": "Web page (categories, levels, exercise pages with reps) and the two-page handout 23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf (reps and times); Emery 2022 abstract (quasi-experimental, players 11–18, 13 exercises, IRR 0.64)"
+  },
+  "rejectFields": []
+ },
+ "U16|routine|SHRed Injuries Basketball warm-up": {
+  "verdict": "fix",
+  "problems": [
+   "howItRuns / howItRunsZh still read 'As on the U12 tab…' — a dangling reference to a spreadsheet tab, meaningless on a drill page; replaced with the U12 entry's text, which was verified against the Calgary page, the v3.0 handout and the JOSPT 2022 abstract (same 13 exercises, steps and points as this entry).",
+   "That text quotes the Emery 2022 trial, so sourceTitle / sourcePage carry the paper as the U12 entry does."
+  ],
+  "fixed": {
+   "howItRuns": "About 10 minutes, before the basketball warm-up, at all practices and games. Thirteen exercises in four parts, choosing Level 1 or Level 2 of each. Aerobic: forward run with backward zig-zag side shuffle (L2 carioca); skipping forward and backward (L2 sideways); forward run; forward run building speed. Agility: single-leg hops over a line forward and backward (L2 side to side); squat jumps (L2 skate jumps). Strength: front plank (L2 with alternating leg lifts); side plank (L2 with torso rotation); Nordic hamstring curl; walking lunges with torso rotation (L2 with arm and knee lifts); 3-D lunges (L2 side lunges with arm circles). Balance: single-leg balance with torso rotation (L2 with ball roll); with squat pass or ball toss (L2 and jump catch). Reps and times are in the steps. In Calgary players aged 11–18, ankle and knee injury rates were 36% lower in the season it was used (a before-and-after comparison, not a randomised trial).",
+   "howItRunsZh": "约10分钟，在篮球专项热身之前进行，每次训练和比赛都要做。共四部分十三个动作，每个动作选做1级或2级。有氧：向前跑，接向后之字形侧滑步（2级：交叉步/卡里奥卡步）；向前、向后垫步跳（2级：侧向垫步跳）；向前跑；向前跑并逐步加速。灵敏：单腿前后跳过一条线（2级：左右跳）；深蹲跳（2级：滑冰跳）。力量：平板支撑（2级：加交替抬腿）；侧平板支撑（2级：加躯干旋转）；北欧腘绳肌练习；行进弓步加躯干旋转（2级：加摆臂和提膝）；三维弓步（2级：侧弓步加手臂画圈）。平衡：单腿站立加躯干旋转（2级：加滚球）；单腿站立加下蹲传球或抛球（2级：再加跳起接球）。组数和时间见步骤。在卡尔加里，11–18岁球员在使用这套热身的赛季中，踝关节和膝关节受伤率降低了36%（这是前后对比，不是随机对照试验）。",
+   "sourceTitle": "University of Calgary SIPRC — SHRED Injuries: Basketball Neuromuscular Training Resources, and the Basketball Neuromuscular Training Warm-Up Program handout (v3.0); Emery C.A. et al. (2022) The 'SHRed Injuries Basketball' Neuromuscular Training Warm-up Program Reduces Ankle and Knee Injury Rates by 36% in Youth Basketball. JOSPT 52(1):40–48",
+   "sourcePage": "Web page (categories, levels, exercise pages with reps) and the two-page handout 23-KIN-396101-NMT-Basketball-Handout-HR-v3.0.pdf (reps and times); Emery 2022 abstract (quasi-experimental, players 11–18, 13 exercises, IRR 0.64)"
+  },
+  "rejectFields": []
+ }
+}
