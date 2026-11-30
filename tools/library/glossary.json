@@ -1142,5 +1142,97 @@
  "explosion leap": {
   "zh": "爆发式远跳",
   "source": "Not in an opened Chinese source; everyday PE / fitness wording, unconfirmed; kept from the existing library Chinese"
+ },
+ "tag game / tagger (\"it\")": {
+  "zh": "捉人游戏 / 捉人者",
+  "source": "Not in an opened official source as such: Mini CN p.17 items 2–4 render tag / tagger literally as 贴标签 / 贴标签者 (kept in fibaNameZh); 捉人 is everyday PE wording, unconfirmed"
+ },
+ "catcher (Swiss Fänger, the tagger)": {
+  "zh": "捉人者",
+  "source": "Same as tagger; not in an opened Chinese source, unconfirmed"
+ },
+ "freeze / unfreeze (Freeze Tag)": {
+  "zh": "冻住 / 解冻",
+  "source": "Not in an opened Chinese source; everyday wording, unconfirmed"
+ },
+ "ribbon tail (tucked into the shorts)": {
+  "zh": "丝带（尾巴）",
+  "source": "Mini CN p.17 item 10 (把一根丝带塞到短裤后面…成为“尾巴”)"
+ },
+ "hoop (on the floor, Hoop Ball)": {
+  "zh": "圈（放在地上的圈）",
+  "source": "Mini CN p.31 uses 篮圈 for the floor hoop (篮圈球); not used, because 篮圈 also means the rim (Mini CN p.33 碰到篮圈) — plain 圈, unconfirmed"
+ },
+ "pins (Relay Race with Pins)": {
+  "zh": "标杆",
+  "source": "Mini CN p.20 item 20 (标杆接力赛)"
+ },
+ "side baskets (across the court)": {
+  "zh": "边筐",
+  "source": "Mini CN p.41 (若是球场有“边筐”)"
+ },
+ "small-sided game": {
+  "zh": "小场比赛",
+  "source": "Mini CN p.35 (5.3 小场篮球比赛)"
+ },
+ "double team (two defenders on the ball)": {
+  "zh": "双人夹击",
+  "source": "Mini CN p.44 (“双人夹击”战术)"
+ },
+ "4-out alignment": {
+  "zh": "四外站位",
+  "source": "Mini CN p.44 writes “4出”阵型 (literal); 四外站位 is coaching usage, unconfirmed"
+ },
+ "possession / change of possession": {
+  "zh": "回合 / 球权转换",
+  "source": "Not in an opened Chinese source (Mini CN p.41 says 攻守转换 for any change); unconfirmed"
+ },
+ "outlet (a player to pass to when stuck)": {
+  "zh": "出球点",
+  "source": "Not in an opened Chinese source; plain wording, unconfirmed"
+ },
+ "keep-off (keepings off: make a set number of passes)": {
+  "zh": "传球不让对方抢到",
+  "source": "Mini CN p.16 item 3 mistranslates it as 持停规则 (and \"uneven teams\" as 奇数); plain description used, unconfirmed"
+ },
+ "ball cart": {
+  "zh": "球车",
+  "source": "Not in an opened Chinese source; plain wording, unconfirmed"
+ },
+ "bib (training bib)": {
+  "zh": "训练背心",
+  "source": "Not in an opened Chinese source; plain wording, unconfirmed"
+ },
+ "air squat": {
+  "zh": "徒手深蹲",
+  "source": "Not in an opened Chinese source; built from 深蹲 (glossary), unconfirmed"
+ },
+ "wall jump (touch the wall)": {
+  "zh": "摸墙跳",
+  "source": "Not in an opened Chinese source; plain wording, unconfirmed"
+ },
+ "vaulting box (Swiss Kasten)": {
+  "zh": "跳箱",
+  "source": "Not in an opened Chinese source; the usual PE term, unconfirmed"
+ },
+ "tic-tac-toe": {
+  "zh": "井字棋",
+  "source": "Not in an opened Chinese source; everyday word, unconfirmed"
+ },
+ "mascot": {
+  "zh": "吉祥物",
+  "source": "Not in an opened Chinese source; everyday word, unconfirmed"
+ },
+ "treasure (objects to collect in a game)": {
+  "zh": "宝藏",
+  "source": "Not in an opened Chinese source; everyday word, unconfirmed"
+ },
+ "safety line (away from the wall)": {
+  "zh": "安全线",
+  "source": "Not in an opened Chinese source; plain wording, unconfirmed"
+ },
+ "Four Corners Game / Fisherman / Wolf and Sheep / Dog and Hare / Crocodile": {
+  "zh": "四角落游戏 / 渔夫游戏 / 狼与羊游戏 / 小狗与野兔游戏 / 鳄鱼游戏",
+  "source": "Mini CN p.18 items 12–13; p.19 items 14, 16; p.22 item 9"
  }
 }

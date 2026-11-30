@@ -1,0 +1,511 @@
+{
+ "U6|smallGames|Pac Man": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|smallGames|Tiger Tail": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|smallGames|Tail Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|smallGames|Dribble Tag": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|smallGames|1-2-3 Stop": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|smallGames|Wolf and Sheep": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|smallGames|Fisherman": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|smallGames|Four Corners": {
+  "verdict": "fix",
+  "problems": [
+   "Series: as proposed, level 1 (U6) and level 2 (U7) are the same game — identical steps (both sprint-dribble), identical diagram; only U6's variation mentions running. That is not a progression. U6 leaves the series; the series is U7 sprint-dribbling (item 13) then U8 tag version (item 15). The entry itself agrees with Mini p.18 item 13 and its figure (render compared)."
+  ],
+  "fixed": {},
+  "rejectFields": [
+   "series"
+  ]
+ },
+ "U6|smallGames|NBA Tag Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|smallGames|Transfer the Treasure": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|compete|Touch game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|compete|Dribble races": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|compete|Crocodile": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|compete|All Together to the Basket": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|game|Hoop Ball": {
+  "verdict": "fix",
+  "problems": [
+   "Diagram: the Mini p.31 figure shows black 2 cutting in toward the lane and back out to the lower left (a V), with red 2 moving after him; the proposal drew 2 as one straight line and left red 2 standing. Path bent and red 2's move added (re-rendered and compared with the figure). Text agrees with p.31."
+  ],
+  "fixed": {
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "Score to the hoop",
+      "text": "As in the manual's figure: a hoop at each side of the area; black 1 stands in its team's hoop (right), red's hoop player (left). 3 has the ball; 2 cuts in and back out and 4 moves down to get free, each followed by a defender.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          14.0,
+          6.4
+         ]
+        },
+        {
+         "number": 2,
+         "at": [
+          4.3,
+          1.4
+         ]
+        },
+        {
+         "number": 3,
+         "at": [
+          6.0,
+          10.4
+         ]
+        },
+        {
+         "number": 4,
+         "at": [
+          10.0,
+          2.4
+         ]
+        }
+       ],
+       "defense": [
+        {
+         "at": [
+          1.3,
+          7.0
+         ]
+        },
+        {
+         "at": [
+          3.0,
+          2.8
+         ]
+        },
+        {
+         "at": [
+          5.9,
+          9.0
+         ]
+        },
+        {
+         "at": [
+          8.4,
+          3.0
+         ]
+        }
+       ],
+       "balls": [
+        3
+       ],
+       "actions": [
+        {
+         "kind": "cut",
+         "player": 2,
+         "path": [
+          [
+           4.3,
+           1.4
+          ],
+          [
+           6.0,
+           2.3
+          ],
+          [
+           2.9,
+           4.4
+          ]
+         ]
+        },
+        {
+         "kind": "cut",
+         "player": 4,
+         "path": [
+          [
+           10.0,
+           2.4
+          ],
+          [
+           10.3,
+           5.0
+          ]
+         ]
+        },
+        {
+         "kind": "cut",
+         "player": -4,
+         "path": [
+          [
+           8.4,
+           3.0
+          ],
+          [
+           9.5,
+           5.6
+          ]
+         ]
+        },
+        {
+         "kind": "cut",
+         "player": -2,
+         "path": [
+          [
+           3.0,
+           2.8
+          ],
+          [
+           4.6,
+           2.0
+          ]
+         ]
+        }
+       ],
+       "notes": [
+        {
+         "text": "hoop",
+         "at": [
+          14.0,
+          7.6
+         ]
+        },
+        {
+         "text": "hoop",
+         "at": [
+          1.3,
+          8.2
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "U6|game|More attackers than defenders": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|game|3 on 3 across the court": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|smallGames|Dribble Gang": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|smallGames|Dog and Hare Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|smallGames|Four Corners, dribbling": {
+  "verdict": "fix",
+  "problems": [
+   "Series: U6 (identical game) leaves the series, so this becomes level 1 and the summary drops the duplicate step. Text and diagram agree with Mini p.18 item 13 and the figure's first panel (render compared)."
+  ],
+  "fixed": {
+   "series": {
+    "name": "Four Corners",
+    "nameZh": "四角落游戏",
+    "block": "skills",
+    "summary": "The Four Corners Game from the FIBA Mini manual, in its order: the sprint-dribbling game (item 13), then the tag version where the middle player tags (item 15).",
+    "summaryZh": "FIBA小篮球教练手册中的四角落游戏，按手册顺序：先玩快速运球版（第13项），再玩中间队员捉人的版本（第15项）。",
+    "level": 1
+   }
+  }
+ },
+ "U7|smallGames|Relay Race with Pins": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|smallGames|Swipers Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|smallGames|20 Passes": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|smallGames|20 Passes, Keeping Off": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|smallGames|4x3 Pass Tag": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|game|Munnsy Hoops": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|game|5 Point Passing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|game|Pass and Win": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|game|Tallyball Touchdown": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|game|5 Possessions": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|game|3 on 3 or 4 on 4 across the court": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|smallGames|Skip Tag": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|smallGames|Freeze Tag": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|smallGames|Robbers and Police (Räuber und Polizei)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|smallGames|Lions and Tigers": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: howItRunsZh renders the coach's \"Go\" as 跑 while step 4 says 开始; one call word, as in the plan."
+  ],
+  "fixed": {
+   "howItRunsZh": "速度相近的两人一组，在球场中间相距3米面对面站，每组一个球；一边是“狮子”，另一边是“老虎”。教练喊“狮子”时，老虎追赶并设法抓狮子，被抓到的人回到起始位置。教练可以喊“右脚”“左脚”或“双脚”，让队员平稳急停，再喊“开始”。在离墙足够远的地方设一条安全线。进阶：喊“换”时，追的和被追的交换角色；改用侧滑步或垫步跳；用任意一只手运球进行。比赛版：每抓到一次得1分，然后轮换搭档。"
+  }
+ },
+ "U8|smallGames|Snake Dribbling": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|smallGames|Four Corners, tag version": {
+  "verdict": "fix",
+  "problems": [
+   "Series: level 2 now (U6 left the series, see U6/U7). Text agrees with Mini p.19 item 15."
+  ],
+  "fixed": {
+   "series": {
+    "name": "Four Corners",
+    "nameZh": "四角落游戏",
+    "block": "skills",
+    "summary": "The Four Corners Game from the FIBA Mini manual, in its order: the sprint-dribbling game (item 13), then the tag version where the middle player tags (item 15).",
+    "summaryZh": "FIBA小篮球教练手册中的四角落游戏，按手册顺序：先玩快速运球版（第13项），再玩中间队员捉人的版本（第15项）。",
+    "level": 2
+   }
+  }
+ },
+ "U8|smallGames|Mascot Tag": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|smallGames|Coach, What Time Is It?": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: howItRunsZh has the calls as 比赛时间到！/上篮时间到！ while the steps, point and variation say 比赛时间！/上篮时间！ — children answer to the exact call, so one wording."
+  ],
+  "fixed": {
+   "howItRunsZh": "队员站在一侧底线；教练站在另一侧底线附近，背对队员。队员一起喊：“教练，教练，几点了？”教练回答1到12中的一个数字（如“10点！”），队员就向前迈相应数量的大步。教练喊“比赛时间！”时可以转身抓人，队员跑回自己的底线就安全了；被抓到的人加入教练一方。进阶：每迈一步都运一次球；教练喊“上篮时间！”时，所有人运球到篮下，在被抓到之前尝试上篮。"
+  }
+ },
+ "U8|smallGames|Dribble Chaos": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|smallGames|Up or Down Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|smallGames|Capture the Cones Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|smallGames|Tic-Tac-Toe Dribbling Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|smallGames|The Ball Carts (Die Ballwagen)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|smallGames|Over/Under Relay": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|Points Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|Into the Key": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: nameZh 攻入限制区 uses 限制区 while the entry (and the glossary, keyway = 罚球区, Mini CN p.17) now says 罚球区 throughout; name brought into line."
+  ],
+  "fixed": {
+   "nameZh": "攻入罚球区"
+  }
+ },
+ "U8|game|Cone Knockdown Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|5 Pass Knockout": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|Advantage Numbers Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|2 on 2 Numbers Game; 3 On 3 Numbers Game": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage: Starter Plans 5 and 12 also head their 2 on 2 Numbers Game 'games to 3' while the text says 5; the page line now says so. The correction itself (3 on 3 to 5) is confirmed: Rookie 11's heading says 3, its text and Starter 1, 2, 6, 7, 11, 12 say 5."
+  ],
+  "fixed": {
+   "sourcePage": "Rookie Plan 7, Competing: 2 on 2 Numbers Game (games to 5); Rookie Plan 11, Competing: 3 On 3 Numbers Game (games to 3 in the heading, 5 in the text); also Starter Plans 5 and 12 (2 on 2; headed games to 3, text 5) and 1, 2, 6, 7, 11, 12 (3 on 3, games to 5)"
+  }
+ },
+ "U8|game|Scramble Game": {
+  "verdict": "fix",
+  "problems": [
+   "Diagram drawn from text alone guesses: Rookie Plan 8 says the coach throws to 'one of the three' attackers — the drawing picks the top player (2), and the coach who throws is not shown. A different receiver is a different picture, not a mirror. Diagram rejected. Text agrees with Rookie Plan 8."
+  ],
+  "fixed": {
+   "notDrawn": "The plan has no diagram; its text fixes the three starting spots but not which attacker the coach throws to, so a drawing would have to guess."
+  },
+  "rejectFields": [
+   "diagram"
+  ]
+ },
+ "U8|game|2 on 2 Surprise": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|Coach Assisted 2 on 2 Small-Sided Game": {
+  "verdict": "fix",
+  "problems": [
+   "Diagram drawn from text alone guesses: Rookie Plan 5 says 'one side of offensive players start by passing to the coach and making a cut' — it does not say whether the wing or the corner player passes and cuts (the drawing picks the wing), nor that the coach passes back to the cutter rather than the teammate ('to the cutter or their teammate'). Diagram rejected. Text agrees with Rookie Plan 5."
+  ],
+  "fixed": {
+   "notDrawn": "The plan has no diagram; its text fixes the wing, corner and elbow spots but not which attacker passes to the coach and cuts, or whom the coach passes back to."
+  },
+  "rejectFields": [
+   "diagram"
+  ]
+ },
+ "U8|game|3v3 Champions Court": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Team Tag": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: howItRunsZh says 号码背心 (a numbered vest) where the steps and the glossary say 训练背心 (bib)."
+  ],
+  "fixed": {
+   "howItRunsZh": "两队，在全场或半场进行。捉人者手持一件训练背心、一件衣服、一个标志桶或其他物品，去抓对方队员。被抓到的队员接过这件物品，成为新的捉人者。游戏持续到教练吹哨或喊停为止，结束时手上没有背心的队员获胜。进阶：所有人都运球。或者每名队员全程拉着搭档的手。"
+  }
+ },
+ "U10|smallGames|The Chase Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Jail Break": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Pivot Tag (Sternschritt-Fangis)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Fir-Tree Tag (Tannenbaum-Fangis)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Rabbit Hunt (Hasenjagd)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Ball Depot (Das Balldepot)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Hit Relay (Treff-Stafette)": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: howItRunsZh calls the treasure 宝物 while the steps and the glossary say 宝藏; made consistent."
+  ],
+  "fixed": {
+   "howItRunsZh": "4或5人一组，在同一个篮筐下；除两人外每人一球，另有一堆“宝藏”（瓶盖、小标志桶或卡片）。听到“开始”后，持球者先完成一项运球任务（例如在小标志桶之间移动一个网球），然后投篮。球从等待队员的两腿之间滚回，交给没有球的队员。投进得2件宝藏，投失得1件。宝藏拿完后，宝藏最多的小组获胜。进阶：改变投篮距离。"
+  }
+ },
+ "U10|game|Line Ball (Linienball)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|Criss Cross Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|Scrimmage Activity": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|5 v 5 closing game (Spiel 5 gegen 5)": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: howItRunsZh says 侧面篮筐 while the steps and the glossary (Mini CN p.41) say 边筐."
+  ],
+  "fixed": {
+   "howItRunsZh": "每节J+S-Kids训练课都以15分钟的5对5结束。如果有边筐，就改为横场打3对3。"
+  }
+ },
+ "U10|game|Tower Ball": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|Score and Defend": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

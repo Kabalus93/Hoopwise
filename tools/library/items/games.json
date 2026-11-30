@@ -10,10 +10,26 @@
   "nameZh": "吃豆人",
   "howItRuns": "A tag game in which taggers and runners may move only along the court lines.",
   "source": "Mini p.12, Body Orientation item 1",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "捉人游戏，捉人者和逃跑者都只能沿着球场上的线移动。",
-  "seq": 14
+  "seq": 14,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.12, 3.2 Balance and Coordination, Body Orientation in Space and Laterality, item 1 (PDF page 14)",
+  "steps": [
+   "Explore the court's lines (sidelines, end lines, circles), walking, running, jumping and dribbling along them.",
+   "Progress to Pac Man: some players are taggers and try to tag the other players.",
+   "All players may run only along the lines on the court."
+  ],
+  "stepsZh": [
+   "沿球场上的线（边线、底线、圆圈）熟悉球场，沿线走、跑、跳和运球。",
+   "进阶为“吃豆人”游戏：指定几名队员当捉人者，去捉其他队员。",
+   "所有队员都只能沿着球场上的线跑。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.12, Body Orientation item 1 (EN and CN): the item agrees. Steps as printed. The same Pac Man progression is a variation of ballMovement's \"Line explorers\", and Mini p.17 item 3 (\"Dribble Tag – Lines\") is the dribbling form — noted for Luther, not removed.",
+  "notDrawn": "Players move along any court line — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U6|smallGames|Tiger Tail",
@@ -26,10 +42,36 @@
   "nameZh": "老虎尾巴",
   "howItRuns": "Every player tucks a ribbon into the back of the shorts and tries to take other players' ribbons. On the whistle everyone freezes, and anyone who moves gives the tails they have collected to the nearest player. A lost tail can be replaced with one collected. Most ribbons wins. Add dribbling to make it harder.",
   "source": "Start Coaching, Plan 9",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "每名队员把一条彩带塞在短裤后腰当尾巴，设法抢别人的彩带。哨声一响所有人定住，谁动了就要把自己抢到的尾巴交给离他最近的队员。自己的尾巴被抢走后，可以用抢到的一条补上。彩带最多者获胜。加难：加入运球。",
-  "seq": 15
+  "howItRunsZh": "每名队员把一条丝带塞在短裤后腰当尾巴，设法抢别人的丝带。哨声一响所有人定住，谁动了就要把自己抢到的尾巴交给离自己最近的队员。自己的尾巴被抢走后，可以用抢到的一条补上。丝带最多者获胜。加难：加入运球。",
+  "seq": 15,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #9, Warm Up: Tiger Tail (4 mins), p.50",
+  "steps": [
+   "Every player tucks a ribbon into the back of their shorts.",
+   "Players run around and try to steal the ribbons of other players.",
+   "When the coach blows the whistle, all players stop and stand still; anyone who moves after the whistle gives the tails they have collected to whoever is nearest.",
+   "A player who loses a tail can replace it with one they have collected.",
+   "The player with the most ribbons wins."
+  ],
+  "stepsZh": [
+   "每名队员把一条丝带塞在短裤后腰。",
+   "队员四处跑动，设法抢别人的丝带。",
+   "教练吹哨时所有人停下站定；哨后还在动的人，要把自己抢到的尾巴交给离自己最近的人。",
+   "自己的尾巴被抢走后，可以用抢到的一条补上。",
+   "抢到丝带最多的队员获胜。"
+  ],
+  "variations": [
+   "Have some (or all) players dribble a ball to make it more complex."
+  ],
+  "variationsZh": [
+   "让部分（或全部）队员运球，增加难度。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #9 p.50: the item agrees. Steps as printed, the dribbling teaching point as a variation. Chinese: 他 removed, ribbon as 丝带 (Mini CN p.17 item 10).",
+  "notDrawn": "A tag game played anywhere inside the area — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U6|smallGames|Tail Game",
@@ -42,10 +84,28 @@
   "nameZh": "尾巴游戏",
   "howItRuns": "Every child has a ball and a ribbon tail and dribbles inside a marked area. One child with no tail tries to grab tails for a set time. The player who grabs the most tails wins.",
   "source": "Mini p.17, item 10",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "每个小朋友一个球、一条彩带尾巴，在划定区域内运球。一名没有尾巴的小朋友在规定时间内设法抓尾巴。抓到尾巴最多的队员获胜。",
-  "seq": 16
+  "howItRunsZh": "每个小朋友一个球、一条丝带尾巴，在划定区域内运球。一名没有尾巴的小朋友在规定时间内设法抓尾巴。抓到尾巴最多的队员获胜。",
+  "seq": 16,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.17, 4.1 Dribbling, item 10 \"Tail Game\" (PDF page 19)",
+  "steps": [
+   "Each child tucks a ribbon into the back of their shorts, leaving enough of a tail for someone to grab it.",
+   "Each child has a ball and dribbles in a marked area; the fewer the players, the smaller the area.",
+   "One player has no tail and, for a set time, tries to grab the other players' tails.",
+   "The player who grabs the most tails wins."
+  ],
+  "stepsZh": [
+   "每个小朋友把一条丝带塞在短裤后腰，露出一段“尾巴”，让别人抓得到。",
+   "每人一个球，在划定区域内运球；人越少，区域越小。",
+   "一名没有尾巴的队员在规定时间内设法抓其他人的尾巴。",
+   "抓到尾巴最多的队员获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.17 item 10 (EN and CN): the item agrees. Steps as printed. Ribbon as 丝带, as in the Chinese edition.",
+  "notDrawn": "A tag game played anywhere inside the area — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U6|smallGames|Dribble Tag",
@@ -58,10 +118,34 @@
   "nameZh": "运球捉人",
   "howItRuns": "Three or four taggers dribble and chase the other players for a set time. Next step: everyone dribbles.",
   "source": "Mini p.17, item 2",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": "运球贴标签",
   "howItRunsZh": "三到四名捉人者运球，在规定时间内追捉其他队员。进阶：所有人都运球。",
-  "seq": 17
+  "seq": 17,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.17, 4.1 Dribbling, item 2 \"Dribble Tag\" (PDF page 19)",
+  "steps": [
+   "Choose 3 or 4 players as taggers.",
+   "The taggers dribble around the court, chasing the other players and trying to tag them.",
+   "Play for a set time and count how many tags they get."
+  ],
+  "stepsZh": [
+   "指定3到4名队员当捉人者。",
+   "捉人者在场上运球，追其他队员并设法碰到他们。",
+   "规定时间，统计捉到了几个人。"
+  ],
+  "variations": [
+   "Tagged players stand still and may move again only when another player runs between their legs.",
+   "Progress to all players dribbling."
+  ],
+  "variationsZh": [
+   "被捉到的队员原地站住，只有另一名队员从其两腿间穿过才能再动。",
+   "进阶：所有队员都运球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.17 item 2 (EN and CN): the item agrees. Steps as printed; the stand-still-until-freed rule, also in the item, added as a variation. The Chinese edition calls it 运球贴标签 (kept in fibaNameZh); 捉人 is the usual word for tag.",
+  "notDrawn": "A tag game played anywhere inside the area — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U6|smallGames|1-2-3 Stop",
@@ -74,10 +158,30 @@
   "nameZh": "一二三木头人",
   "howItRuns": "One player at half court faces away and calls \"1-2-3 Stop\" while the others dribble in from the baseline. On \"Stop\" the caller turns, and anyone seen moving goes back to the baseline. First to half court wins.",
   "source": "Mini p.19, item 17",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": "1-2-3停",
   "howItRunsZh": "一名队员站在半场处背对大家，喊“1-2-3停”，其他人从底线向前运球。喊到“停”时，喊口令的人转身，被看到还在动的人退回底线。最先到达半场者获胜。",
-  "seq": 18
+  "seq": 18,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.19, 4.1 Dribbling, item 17 \"1-2-3 Stop\" (PDF page 21)",
+  "steps": [
+   "Each player has a ball. One player stands at half court; the others stand behind the baseline.",
+   "The player at half court faces away and calls out \"1-2-3 Stop\"; on \"1\" the players start dribbling toward half way.",
+   "On \"Stop\" the caller turns around, and anyone seen still moving goes back to the baseline.",
+   "The caller may count as fast as they want.",
+   "The first to reach half court without being seen moving wins."
+  ],
+  "stepsZh": [
+   "每人一个球。一名队员站在半场，其他队员站在底线后。",
+   "半场的队员背对大家喊“1-2-3停”；喊“1”时，队员开始向半场运球。",
+   "喊“停”时，喊口令的人转身，看到谁还在动，谁就回到底线。",
+   "喊口令的人可以随意加快报数。",
+   "最先到达半场且没被看到在动的队员获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.19 item 17 (EN and CN): the item agrees. Steps as printed. The Chinese edition adds that each number must be said aloud; the English text is followed.",
+  "notDrawn": "The players dribble straight up the court from the baseline — the source shows no figure and the line-up is free.",
+  "zhReviewed": false
  },
  {
   "key": "U6|smallGames|Wolf and Sheep",
@@ -90,10 +194,34 @@
   "nameZh": "狼与羊游戏",
   "howItRuns": "Everyone has a ball. On \"the wolf isn't here\" the sheep leave the key and dribble anywhere. On \"here comes the wolf\" the wolf may tag any sheep outside a key. Tagged sheep become wolves.",
   "source": "Mini p.19, item 16",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "每人一球。喊“狼不在”时，羊离开限制区，在场上任意运球。喊“狼来了”时，狼可以去抓任何不在限制区内的羊。被抓到的羊变成狼。",
-  "seq": 19
+  "howItRunsZh": "每人一球。喊“狼不在”时，羊离开罚球区，在场上任意运球。喊“狼来了”时，狼可以去抓任何不在罚球区内的羊。被抓到的羊变成狼。",
+  "seq": 19,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.19, 4.1 Dribbling, item 16 \"The Wolf and Sheep Game\" (PDF page 21)",
+  "steps": [
+   "Every player has a ball. One player, the wolf, starts in the centre circle; the others, the sheep, start in a keyway.",
+   "When the coach says \"The wolf isn't here\", the sheep dribble freely anywhere on the court and may not stay in the keyway; the wolf may move too but may not touch the sheep.",
+   "When the coach says \"Here comes the wolf\", the wolf may touch any sheep outside a keyway.",
+   "Sheep touched outside a keyway become wolves, and the game goes on."
+  ],
+  "stepsZh": [
+   "每人一个球。一名队员当“狼”，从中圈出发；其他队员当“羊”，从罚球区出发。",
+   "教练说“狼不在这里”时，羊可以在场上任何地方自由运球，但不能停留在罚球区；狼也可以移动，但不能碰羊。",
+   "教练说“狼来了”时，狼可以去碰任何在罚球区外的羊。",
+   "在罚球区外被碰到的羊变成狼，游戏继续。"
+  ],
+  "variations": [
+   "The child who is \"it\" tries to touch as many children as possible in a set time (e.g. 1 minute)."
+  ],
+  "variationsZh": [
+   "当“狼”的孩子在规定时间内（例如1分钟）尽量多碰到其他孩子。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.19 item 16 (EN and CN): the item agrees. Steps as printed (the source's \"outside of the circle\" in the last sentence is read as outside a keyway, as earlier in the item); the alternative as a variation. Chinese: 限制区 → 罚球区 (keyway, Mini CN p.17), as in the steps.",
+  "notDrawn": "Free dribbling between the centre circle and the keyways — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U6|smallGames|Fisherman",
@@ -106,10 +234,26 @@
   "nameZh": "渔夫游戏",
   "howItRuns": "The fish dribble from one baseline to the other past a fisherman at half court. Anyone tagged becomes a fisherman.",
   "source": "Mini p.19, item 14",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "小鱼从一条底线运球到另一条底线，要穿过站在半场的渔夫。被抓到的人变成渔夫。",
-  "seq": 20
+  "seq": 20,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.19, 4.1 Dribbling, item 14 \"The Fisherman Game\" (PDF page 21)",
+  "steps": [
+   "One player, the fisherman, stands at half court; the other players, the fish, stand on the baseline.",
+   "When the coach says \"go\", the fish dribble and try to get beyond the other end line without being tagged.",
+   "Anyone tagged becomes a fisherman."
+  ],
+  "stepsZh": [
+   "一名队员当“渔夫”站在半场，其他队员当“鱼”站在底线上。",
+   "教练说“开始”时，鱼运球，设法跑过对面底线而不被渔夫碰到。",
+   "被碰到的人变成渔夫。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.19 item 14 (EN and CN): the item agrees. Steps as printed.",
+  "notDrawn": "The fish dribble anywhere across the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U6|smallGames|Four Corners",
@@ -122,10 +266,160 @@
   "nameZh": "四角落游戏",
   "howItRuns": "Four players stand at the corners of a half court and one in the middle. On \"go\" the corner players move to the next corner while the middle player tries to get to one first. FIBA allows running in place of dribbling.",
   "source": "Mini p.18, item 13",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "四名队员分站半场的四个角，一名站在中间。喊“开始”时，四角的队员移动到下一个角，中间的队员设法抢先占到一个角。FIBA允许用跑代替运球。",
-  "seq": 21
+  "seq": 21,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.18, 4.1 Dribbling, item 13 \"The Four Corners Game\" and its figure (PDF page 20)",
+  "steps": [
+   "Four players stand in the corners of the half court, each holding a ball; one player is in the middle.",
+   "When the coach says \"go\", the corner players sprint-dribble to the next corner; the coach decides whether they go clockwise or counter-clockwise.",
+   "The middle player tries to get to a corner before the other player does.",
+   "If the middle player gets there first, they keep the corner and the other player moves into the middle."
+  ],
+  "stepsZh": [
+   "四名队员各拿一个球，站在半场的四个角落；一名队员站在中间。",
+   "教练说“开始”时，角落的队员快速运球到下一个角落；顺时针还是逆时针由教练决定。",
+   "中间的队员设法抢在别人之前到达一个角落。",
+   "如果中间的队员先到，就占住这个角落，另一名队员到中间去。"
+  ],
+  "variations": [
+   "The game can also be played running instead of dribbling."
+  ],
+  "variationsZh": [
+   "也可以跑动代替运球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.18 item 13 and its figure (EN and CN): the item agrees. Steps as printed; running instead of dribbling as the variation. Drawn from the figure's first panel. The U7 \"Four Corners, dribbling\" item cites the same item 13 — kept as the next level of a series, noted for Luther. Checker: Series: as proposed, level 1 (U6) and level 2 (U7) are the same game — identical steps (both sprint-dribble), identical diagram; only U6's variation mentions running. That is not a progression. U6 leaves the series; the series is U7 sprint-dribbling (item 13) then U8 tag version (item 15). The entry itself agrees with Mini p.18 item 13 and its figure (render compared).",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Go",
+     "text": "As in the manual's figure: 1–4 hold a ball in the corners of the half court, 5 is in the middle. On \"go\" the corner players sprint-dribble to the next corner (the coach sets the direction) and 5 races to get to a corner first.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         0.6,
+         0.6
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         14.4,
+         0.6
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         0.6,
+         13.4
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         14.4,
+         13.4
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         7.5,
+         7.5
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          14.4,
+          0.6
+         ],
+         [
+          1.4,
+          0.6
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          0.6,
+          0.6
+         ],
+         [
+          0.6,
+          12.6
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          0.6,
+          13.4
+         ],
+         [
+          13.6,
+          13.4
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          14.4,
+          13.4
+         ],
+         [
+          14.4,
+          1.4
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 5,
+        "path": [
+         [
+          7.5,
+          7.5
+         ],
+         [
+          1.6,
+          1.6
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
  },
  {
   "key": "U6|smallGames|NBA Tag Game",
@@ -141,7 +435,39 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/6/",
   "fibaNameZh": null,
   "howItRunsZh": "每名队员从两三个队名中选一个。教练站在中间喊一个队名，该队队员跑向对面底线，途中不能被抓到。被抓到的队员在被抓的位置坐下或跪下。进阶：所有人都运球。",
-  "seq": 22
+  "seq": 22,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 6",
+  "sourcePage": "Rookie Plan 6, Warm Up: NBA Tag Game (2 games); the same game in Rookie Plan 8",
+  "steps": [
+   "All players start on the baseline. The coach picks two or three NBA teams, and each player chooses one of them.",
+   "The coach stands at centre court and calls out one team; its players try to run across to the opposite baseline without being tagged by the coach.",
+   "A tagged player sits or kneels on the court where they were tagged.",
+   "If the coach calls \"NBA!\", all players try to cross at the same time.",
+   "Repeat until only 2 or 3 players are left; they become the taggers for the next game."
+  ],
+  "stepsZh": [
+   "所有队员从底线出发。教练选两到三支NBA球队的名字，每名队员选其中一支。",
+   "教练站在中圈，喊出一支球队的名字；这支队的队员设法跑到对面底线，不被教练碰到。",
+   "被碰到的队员就在被碰到的地方坐下或单膝跪下。",
+   "如果教练喊“NBA！”，所有队员同时过场。",
+   "重复进行，直到只剩2到3名队员；他们在下一局当捉人者。"
+  ],
+  "points": [
+   "Fairness: make sure tagged players sit or take a knee and do not cheat, and praise players who honestly admit being tagged."
+  ],
+  "pointsZh": [
+   "公平：被碰到的队员要坐下或单膝跪下，不许耍赖；表扬诚实承认被碰到的队员。"
+  ],
+  "variations": [
+   "Technical load: all players have a ball and dribble across; a tagged player dribbles in place while seated or kneeling."
+  ],
+  "variationsZh": [
+   "技术负荷：每人一个球，运球过场；被碰到的队员坐着或跪着原地运球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 6; Rookie Plan 8 prints the same text. The item agrees. Steps, the key point and the technical load as printed; the \"NBA!\" call and the end of the game were missing from howItRuns but are in the steps.",
+  "notDrawn": "Players run across the court from one baseline — the plan has no diagram and fixes only the coach's spot.",
+  "zhReviewed": false
  },
  {
   "key": "U6|smallGames|Transfer the Treasure",
@@ -157,7 +483,41 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/6/",
   "fibaNameZh": null,
   "howItRunsZh": "一名教练站在半场处背对队员，身边摆一圈标志桶当宝藏。队员从底线运球出发，拿一个标志桶并运球带回。如果教练转身看到有队员正朝宝藏移动，可以追捉；被抓到的队员要交出标志桶。最先拿到3个标志桶者获胜。",
-  "seq": 23
+  "seq": 23,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 6",
+  "sourcePage": "Rookie Plan 6, Building Skills – Ball Handling: Transfer the Treasure (2 games)",
+  "steps": [
+   "All players start on the baseline with a ball. The coach (or a player) starts at half court facing the other way, surrounded by cones: the treasure.",
+   "Players try to dribble out, pick up a piece of treasure and dribble it back to the baseline.",
+   "If the coach turns and sees a player moving toward the treasure, the coach may run and try to tag them.",
+   "A player who gets back to the baseline without being tagged is safe; a tagged player loses any treasure they have.",
+   "The first player with 3 pieces of treasure on the baseline wins."
+  ],
+  "stepsZh": [
+   "每人一个球，从底线出发。教练（或一名队员）站在半场背对大家，周围放着标志桶，这就是“宝藏”。",
+   "队员运球出去，拿起一件宝藏，再运球带回底线。",
+   "如果教练转身看到有人正朝宝藏移动，就可以跑过去设法碰到这名队员。",
+   "回到底线没被碰到就安全；被碰到的队员要交出手上的宝藏。",
+   "最先在底线集齐3件宝藏的队员获胜。"
+  ],
+  "points": [
+   "Place the treasure at a fair distance, so every player can reach it and has a chance."
+  ],
+  "pointsZh": [
+   "宝藏要放在合适的距离，让每名队员都够得着、都有机会。"
+  ],
+  "variations": [
+   "Tactical load: divide the players into teams that work together to finish the game with the most cones.",
+   "Technical load: instead of dribbling back to the baseline to be safe, a player completes a set dribble combination quickly before being tagged; a player carrying treasure may drop it to do the combination and be safe."
+  ],
+  "variationsZh": [
+   "战术负荷：把队员分成几队，队内合作，争取最后拿到最多的标志桶。",
+   "技术负荷：不必运回底线才算安全，而是在被碰到之前快速完成一组指定的运球组合动作；拿着宝藏的队员可以先放下宝藏再做组合动作，做完即安全。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 6 (the only plan that prints it): the item agrees. Steps, the key point and both loads as printed.",
+  "notDrawn": "Players dribble from the baseline to cones around the coach at half court — the plan has no diagram and the cones' spots are free.",
+  "zhReviewed": false
  },
  {
   "key": "U6|compete|Touch game",
@@ -170,10 +530,32 @@
   "nameZh": "触碰游戏",
   "howItRuns": "Pairs with a ball each dribble and try to touch the partner's ball, knee or back. Most touches in a set time wins.",
   "source": "Mini p.13, Coordination item 4; p.16, Speed item 3",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "两人一组，每人一球，边运球边设法碰到对方的球、膝盖或后背。规定时间内碰到次数最多者获胜。",
-  "seq": 33
+  "seq": 33,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.13, 3.2 Coordination, item 4 (PDF page 15); p.16, 3.4 Speed, item 3 (PDF page 18)",
+  "steps": [
+   "Work in pairs, one ball each.",
+   "Dribble and try to touch the partner's back, knees or ball.",
+   "The player who touches the other most times in a set time wins."
+  ],
+  "stepsZh": [
+   "两人一组，每人一个球。",
+   "一边运球，一边设法碰对方的背、膝盖或球。",
+   "规定时间内碰到对方次数多的人获胜。"
+  ],
+  "variations": [
+   "While dribbling, also try to untie the partner's shoelaces (p.16)."
+  ],
+  "variationsZh": [
+   "运球的同时，还可以试着解开对方的鞋带（第16页）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.13 Coordination item 4 (pairs, touch back, knees, ball; most touches in a set time wins) and p.16 Speed item 3 (the same while dribbling, plus shoelaces), EN and CN: the item agrees. Steps as printed. oneOnOne's \"Knee Tag\" is a related game — noted for Luther.",
+  "notDrawn": "Pairs play anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U6|compete|Dribble races",
@@ -186,10 +568,26 @@
   "nameZh": "运球赛跑",
   "howItRuns": "Race dribbling over 15 to 20 metres, in and out of cones, or as a relay.",
   "source": "Mini p.15, Endurance items 1–3",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "运球竞速：15到20米直线、绕标志桶穿行，或以接力形式进行。",
-  "seq": 34
+  "seq": 34,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.15, 3.3 Endurance, items 1–3 (PDF page 17)",
+  "steps": [
+   "Race dribbling over 15–20 metres.",
+   "Race dribbling in a slalom, in and out of cones.",
+   "Run relay races and dribbling races."
+  ],
+  "stepsZh": [
+   "运球赛跑15到20米。",
+   "绕标志桶穿梭运球赛跑。",
+   "进行接力赛和运球赛跑。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.15 Endurance items 1–3 (EN and CN): the item agrees. Steps as printed.",
+  "notDrawn": "Races of any length and layout — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U6|compete|Crocodile",
@@ -202,10 +600,44 @@
   "nameZh": "鳄鱼游戏",
   "howItRuns": "Players shoot from a spot close to the basket. A miss sends the shooter to the baseline. Each make rescues one player from there. If everyone ends up on the baseline, the crocodile wins.",
   "source": "Mini p.22, item 9; Start Coaching, Plan 1",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "队员在离篮筐较近的一个点投篮。投失的人去底线站。每投进一球，可以从底线救回一名队员。如果所有人都到了底线，鳄鱼获胜。",
-  "seq": 35
+  "seq": 35,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches); Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Mini p.22, 4.2 Shooting, item 9 \"Crocodile\" (PDF page 24); Start Coaching Practice Plan #1, Warm Down: Crocodile, p.14 (the same in Plan #2, p.19)",
+  "steps": [
+   "Players shoot from a set spot.",
+   "A player who makes the shot rejoins the line; a player who misses stands on the baseline, where the crocodile can eat them.",
+   "Each made shot rescues one player from the baseline, if anyone is there.",
+   "If all the players end up on the baseline, the crocodile wins."
+  ],
+  "stepsZh": [
+   "队员从指定位置投篮。",
+   "投中的队员回到队尾；没投中的队员站到底线上，在那里可能被“鳄鱼”吃掉。",
+   "每投中一个球，就能从底线上救回一个人（如果有人在那里）。",
+   "如果所有队员最后都站到底线上，鳄鱼赢！"
+  ],
+  "points": [
+   "Be balanced before shooting.",
+   "Push up as high as possible; with very young players reward hitting the net or the ring."
+  ],
+  "pointsZh": [
+   "投篮前保持平衡。",
+   "尽量向上伸展出手；对年龄很小的队员，碰到篮网或篮圈也给予奖励。"
+  ],
+  "variations": [
+   "Team version (Mini): one team against the other, first to a set score; a team loses at once if all its players end up on the baseline.",
+   "Start Coaching version: shoot from close to the basket; after a make jog to half way and rejoin the line, after a miss jog to the sideline and then stand near the basket; when only one player is left to shoot, a make rescues everyone."
+  ],
+  "variationsZh": [
+   "分队版（小篮球手册）：两队对抗，先到规定分数的队获胜；如果一队所有人都站到底线上，这队直接输。",
+   "Start Coaching版：在篮下附近投篮；投中后慢跑到中线再回到队尾，没投中则慢跑到边线后站到篮下；只剩最后一人投篮时，投中就救回所有人。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.22 item 9 (EN and CN) and Start Coaching Plan #1 p.14 (Plan #2 p.19 is identical). howItRuns combines the two (close to the basket from Start Coaching, the baseline from Mini) and agrees with them. Steps follow Mini; Start Coaching's version, its teaching points and Mini's team version added.",
+  "notDrawn": "One line shooting from a spot near the basket — the sources show no figure for it and do not fix the spot.",
+  "zhReviewed": false
  },
  {
   "key": "U6|compete|All Together to the Basket",
@@ -218,10 +650,36 @@
   "nameZh": "全体投篮",
   "howItRuns": "Two teams stand back to back at half way, a ball each. On the signal everyone dribbles to the basket they face and shoots, with up to three tries, then dribbles back. Most makes wins.",
   "source": "Mini p.23, item 1",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "两队在中线背对背站好，每人一球。信号一响，所有人运球冲向自己面对的篮筐投篮，最多投三次，然后运球返回。投进最多的队获胜。",
-  "seq": 36
+  "seq": 36,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.23, 4.3 Dribbling and Shooting, item 1 \"All Together to the Basket\" (PDF page 25)",
+  "steps": [
+   "Divide the players into two teams, each player with a ball. They stand on the half-way line, the teams back to back.",
+   "On the coach's signal the players dribble toward the basket they are facing and shoot.",
+   "A player who misses may take two more shots; after a make (or 3 shots) players dribble back to half way.",
+   "The team that makes the most shots wins."
+  ],
+  "stepsZh": [
+   "分成两队，每人一个球。队员站在中线上，两队背对背。",
+   "教练发出信号后，队员向自己面对的篮筐运球并投篮。",
+   "没投中还可以再投两次；投中（或投满3次）后运球回到中线。",
+   "投中次数多的队获胜。"
+  ],
+  "variations": [
+   "Start from sitting, kneeling or lying down.",
+   "Start with a front or reverse pivot on the coach's signal, then dribble and shoot at the basket opposite the starting point."
+  ],
+  "variationsZh": [
+   "从坐姿、跪姿或躺姿开始。",
+   "听教练信号先做一个前转身或后转身，再向起始位置对面的篮筐运球投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.23 item 1 (EN and CN): the item agrees. Steps and both variations as printed.",
+  "notDrawn": "Each player dribbles straight from the half-way line to a basket — no figure is given for this game and spots along the line are free.",
+  "zhReviewed": false
  },
  {
   "key": "U6|game|Hoop Ball",
@@ -234,10 +692,193 @@
   "nameZh": "圈中接球",
   "howItRuns": "Two small teams, 3 to 7 a side. A teammate stands in a floor hoop at each end, and a team scores by getting the ball to that teammate. Dribbling and passing are both allowed. Change the player in the hoop often.",
   "source": "Mini p.31",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": "篮圈球",
   "howItRunsZh": "两支小队，每队3到7人。两端地上各放一个呼啦圈，各有一名本队队员站在圈内，把球交到这名队友手中即得分。运球和传球都允许。经常更换圈内的队员。",
-  "seq": 37
+  "seq": 37,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.31, 5.1 Basketball Activities with no Baskets: Hoop Ball, and its figure (PDF page 33)",
+  "steps": [
+   "Two small teams of 3–7 players; adjust the size of the area to the numbers.",
+   "Place a hoop at each end of the area; one player from each team stands in a hoop.",
+   "Players may dribble or pass; a team scores by throwing the ball to its teammate standing in the hoop.",
+   "After a score the opponents start with the ball at half way, and the two players in the hoops may swap with a teammate.",
+   "If an opponent steals the ball, they can try to score at once.",
+   "Play for a set time or to a set score, and change the player in the hoop regularly."
+  ],
+  "stepsZh": [
+   "两支小队，每队3到7人；场地大小按人数调整。",
+   "在场地两端各放一个圈，每队派一名队员站在圈里。",
+   "可以运球也可以传球；把球传给站在圈里的本队队员就得分。",
+   "得分后由对方在中线发球开始，两个站在圈里的队员可以和队友换人。",
+   "对方抢断后可以立即进攻得分。",
+   "规定时间或得分上限；教练要经常更换站在圈里的队员。"
+  ],
+  "points": [
+   "The game gives a good chance to practise stopping and pivoting."
+  ],
+  "pointsZh": [
+   "这个游戏是练习急停和转身的好机会。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.31 Hoop Ball and its figure (EN and CN): the item agrees. Steps and the point as printed. Drawn from the figure (the black team as numbers, the red team as defenders). The Chinese edition calls the game 篮圈球 (kept in fibaNameZh); 篮圈 also means the rim, so the floor hoop is called 圈 here. Checker: Diagram: the Mini p.31 figure shows black 2 cutting in toward the lane and back out to the lower left (a V), with red 2 moving after him; the proposal drew 2 as one straight line and left red 2 standing. Path bent and red 2's move added (re-rendered and compared with the figure). Text agrees with p.31.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Score to the hoop",
+     "text": "As in the manual's figure: a hoop at each side of the area; black 1 stands in its team's hoop (right), red's hoop player (left). 3 has the ball; 2 cuts in and back out and 4 moves down to get free, each followed by a defender.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         14.0,
+         6.4
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         4.3,
+         1.4
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         6.0,
+         10.4
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         10.0,
+         2.4
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         1.3,
+         7.0
+        ]
+       },
+       {
+        "at": [
+         3.0,
+         2.8
+        ]
+       },
+       {
+        "at": [
+         5.9,
+         9.0
+        ]
+       },
+       {
+        "at": [
+         8.4,
+         3.0
+        ]
+       }
+      ],
+      "balls": [
+       3
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 2,
+        "path": [
+         [
+          4.3,
+          1.4
+         ],
+         [
+          6.0,
+          2.3
+         ],
+         [
+          2.9,
+          4.4
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 4,
+        "path": [
+         [
+          10.0,
+          2.4
+         ],
+         [
+          10.3,
+          5.0
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": -4,
+        "path": [
+         [
+          8.4,
+          3.0
+         ],
+         [
+          9.5,
+          5.6
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": -2,
+        "path": [
+         [
+          3.0,
+          2.8
+         ],
+         [
+          4.6,
+          2.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "hoop",
+        "at": [
+         14.0,
+         7.6
+        ]
+       },
+       {
+        "text": "hoop",
+        "at": [
+         1.3,
+         8.2
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "series": {
+   "name": "Hoop games",
+   "nameZh": "圈中接球游戏",
+   "block": "skills",
+   "summary": "Games without a basket from the FIBA Mini manual (p.31): Hoop Ball, where a team scores by passing to its teammate standing in a hoop, then Munnsy Hoops, \"similar to Hoop Ball\" with three hoops, a 2-second limit in a hoop and the scoring team keeping the ball.",
+   "summaryZh": "FIBA小篮球教练手册第31页的无篮筐游戏：先玩圈中接球（传给站在圈里的队友得分），再玩三圈传球赛——与前者类似，但有三个圈，每人在圈里最多站2秒，得分的队继续控球。",
+   "level": 1
+  },
+  "zhReviewed": false
  },
  {
   "key": "U6|game|More attackers than defenders",
@@ -250,10 +891,32 @@
   "nameZh": "以多打少",
   "howItRuns": "Uneven teams play keep-away. A team scores by making a set number of passes, or by passing the ball into the key.",
   "source": "Mini p.16, Anticipation and Choice item 3; p.25",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "人数不等的两队进行传球护球游戏，不让对方拿到球。完成规定次数的传球，或把球传进限制区，即得分。",
-  "seq": 38
+  "howItRunsZh": "人数不等的两队进行传球护球游戏，不让对方拿到球。完成规定次数的传球，或把球传进罚球区，即得分。",
+  "seq": 38,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.16, 3.5 Anticipation and Choice, item 3 (PDF page 18); p.25, 4.4 Passing, introduction (PDF page 27)",
+  "steps": [
+   "Play games with an uneven number of players on each team.",
+   "Teams can play keep-off (trying to make a set number of passes) or score by passing the ball into the keyway."
+  ],
+  "stepsZh": [
+   "进行两队人数不等的比赛。",
+   "可以玩传球不让对方抢到（争取完成规定次数的传球），也可以把球传进罚球区得分。"
+  ],
+  "points": [
+   "More attackers than defenders makes it easier to see an open player.",
+   "Other ways to help young passers: a smaller area so teammates are closer, no dribbling (at all, or until a set number of passes), and defenders may intercept passes but not take the ball away from a player."
+  ],
+  "pointsZh": [
+   "进攻人数多于防守人数，更容易看到空位队友。",
+   "其他帮助小队员传球的办法：缩小场地让队友离得更近；不许运球（完全不许，或传满规定次数后才许）；防守队员可以拦截传球，但不能从持球人手中抢球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.16, Anticipation and Choice item 3 and the p.25 passing introduction (EN and CN): the item agrees. Steps from p.16, points from p.25. Chinese: 限制区 → 罚球区 (keyway, Mini CN p.17), as in the steps.",
+  "notDrawn": "Free keep-off play with uneven teams — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U6|game|3 on 3 across the court",
@@ -266,10 +929,38 @@
   "nameZh": "横场3对3",
   "howItRuns": "A small-sided game played across the court on side baskets, with attack and defence at both ends.",
   "source": "Mini p.33, p.35, p.41",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "横向使用球场、在两侧边篮架上进行的小场比赛，两端都有进攻和防守。",
-  "seq": 39
+  "seq": 39,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.33, 5.2 Modified rules in competitions – Court (PDF page 35); p.35, 5.3 Small Sided Games – 3x3 (PDF page 37); p.41, Using 3x3 with Transition (PDF page 43)",
+  "steps": [
+   "Where the court has side baskets, play across the court instead of along its full length.",
+   "Play 3 on 3: each player gets more chances to have the ball, and there is more space to drive and to see open teammates.",
+   "With a basket at each end, players attack and defend at both ends and so experience the transition from offence to defence."
+  ],
+  "stepsZh": [
+   "如果球场有边筐，就横着打，不打全场纵向。",
+   "打3对3：每人拿球的机会更多，也有更多空间突破、看到空位队友。",
+   "两端都有篮筐，队员两头攻守，体验由攻转守的攻守转换。"
+  ],
+  "points": [
+   "Across a half court with baskets at each end, full-court principles apply: defend the basket and then the ball in transition, turn or channel the dribbler, pass the ball ahead rather than dribbling, and run wide lanes."
+  ],
+  "pointsZh": [
+   "在两端有篮筐的半场横向比赛，可以运用全场的原则：攻守转换时先护篮再盯球；迫使运球者转向或把运球者引向边路；向前传球而不是一路运球；拉开跑宽跑道。"
+  ],
+  "variations": [
+   "Only a half court with one basket: on every change of possession (score, defensive rebound or steal) all players touch the half-way line (or another marker) before they can play; nobody waits for the others."
+  ],
+  "variationsZh": [
+   "只有一个篮筐的半场：每次球权转换（得分、防守篮板球或抢断）后，所有队员都要先摸中线（或其他标志）才能参与比赛；不用等其他人。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.33 (court across with side baskets), p.35 (3x3 benefits) and p.41 (transition across a half court; the half-court rule), EN and CN: the item agrees. Steps, point and variation from those pages. Side baskets as 边筐 (Mini CN p.41).",
+  "notDrawn": "Free 3 on 3 play — the p.41 figures show principles, not a set-up to copy, and the source fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U7|smallGames|Dribble Gang",
@@ -282,10 +973,24 @@
   "nameZh": "运球越捉越多",
   "howItRuns": "Dribble tag in which a tagged player joins the taggers.",
   "source": "Mini p.17, item 4",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": "运球连连转",
   "howItRunsZh": "运球捉人游戏，被抓到的队员加入捉人者一方。",
-  "seq": 60
+  "seq": 60,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.17, 4.1 Dribbling, item 4 \"Dribble Gang\" (PDF page 19)",
+  "steps": [
+   "Play as in Dribble Tag: 3 or 4 taggers dribble around the court, chasing the other players and trying to tag them.",
+   "When a player is tagged, they join in trying to tag the others."
+  ],
+  "stepsZh": [
+   "和运球捉人一样：3到4名捉人者在场上运球，追其他队员并设法碰到他们。",
+   "被碰到的队员加入捉人者，一起去捉别人。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.17 item 4, which refers to item 2 (Dribble Tag), EN and CN: the item agrees. Steps as printed.",
+  "notDrawn": "A tag game played anywhere inside the area — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U7|smallGames|Dog and Hare Game",
@@ -298,10 +1003,28 @@
   "nameZh": "小狗与野兔游戏",
   "howItRuns": "Two teams, a ball each. The dogs start in the centre circle and the hares anywhere on court. On \"go\" the dogs dribble and try to touch hares; a hare who is touched stops and sits. Most touches in a set time wins.",
   "source": "Mini p.18, item 12",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "两队，每人一球。小狗队从中圈出发，野兔队在场上任意位置。喊“开始”后，小狗运球去碰野兔；被碰到的野兔停下坐好。规定时间内碰到次数最多者获胜。",
-  "seq": 61
+  "seq": 61,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.18, 4.1 Dribbling, item 12 \"Dog and Hare Game\" (PDF page 20)",
+  "steps": [
+   "Two teams, each player with a ball. One team, the dogs, start in the centre circle; the other team, the hares, may start anywhere on the court.",
+   "When the coach says go, the dogs dribble and try to touch the hares.",
+   "A hare who is touched stops and sits.",
+   "The player who touches the most hares in a fixed time wins."
+  ],
+  "stepsZh": [
+   "分成两队，每人一个球。一队当“小狗”，从中圈出发；另一队当“野兔”，可以从场上任何地方出发。",
+   "教练说“开始”时，小狗运球，设法碰到野兔。",
+   "被碰到的野兔停下坐下。",
+   "规定时间内碰到野兔最多的队员获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.18 item 12 and its figure (EN and CN): the item agrees (the winner is the single player with the most touches). Steps as printed.",
+  "notDrawn": "The figure shows dogs and hares dribbling freely — no positions are fixed.",
+  "zhReviewed": false
  },
  {
   "key": "U7|smallGames|Four Corners, dribbling",
@@ -312,12 +1035,164 @@
   "kind": "game",
   "name": "Four Corners, dribbling",
   "nameZh": "四角落游戏（运球版）",
-  "howItRuns": "As on the U6 and under tab, with the corner players sprint-dribbling to the next corner.",
+  "howItRuns": "Four players stand in the corners of a half court, each holding a ball, and one player stands in the middle. On \"go\" the corner players sprint-dribble to the next corner, in the direction the coach sets, while the middle player tries to reach a corner first; whoever is left without a corner goes to the middle.",
   "source": "Mini p.18, item 13",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": "四角落游戏",
-  "howItRunsZh": "玩法同“U6及以下”页，四角的队员改为快速运球冲到下一个角。",
-  "seq": 62
+  "howItRunsZh": "四名队员各拿一个球站在半场的四个角落，一名队员站在中间。听到“开始”，角落的队员按教练指定的方向快速运球到下一个角落，中间的队员设法抢先占住一个角落；没抢到角落的人到中间去。",
+  "seq": 62,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.18, 4.1 Dribbling, item 13 \"The Four Corners Game\" and its figure (PDF page 20)",
+  "steps": [
+   "Four players stand in the corners of the half court, each holding a ball; one player is in the middle.",
+   "When the coach says \"go\", the corner players sprint-dribble to the next corner, clockwise or counter-clockwise as the coach decides.",
+   "The middle player tries to get to a corner before the other player does.",
+   "If the middle player gets there first, they keep the corner and the other player moves into the middle."
+  ],
+  "stepsZh": [
+   "四名队员各拿一个球，站在半场的四个角落；一名队员站在中间。",
+   "教练说“开始”时，角落的队员快速运球到下一个角落，顺时针还是逆时针由教练决定。",
+   "中间的队员设法抢在别人之前到达一个角落。",
+   "如果中间的队员先到，就占住这个角落，另一名队员到中间去。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.18 item 13 and its figure (EN and CN): the item agrees. howItRuns now carries the full game instead of \"As on the U6 and under tab\". Drawn from the figure. Same source item as U6 \"Four Corners\" — the two are levels of one series, noted for Luther. Checker: Series: U6 (identical game) leaves the series, so this becomes level 1 and the summary drops the duplicate step. Text and diagram agree with Mini p.18 item 13 and the figure's first panel (render compared).",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Go",
+     "text": "As in the manual's figure: 1–4 hold a ball in the corners of the half court, 5 is in the middle. On \"go\" the corner players sprint-dribble to the next corner (the coach sets the direction) and 5 races to get to a corner first.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         0.6,
+         0.6
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         14.4,
+         0.6
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         0.6,
+         13.4
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         14.4,
+         13.4
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         7.5,
+         7.5
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          14.4,
+          0.6
+         ],
+         [
+          1.4,
+          0.6
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          0.6,
+          0.6
+         ],
+         [
+          0.6,
+          12.6
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          0.6,
+          13.4
+         ],
+         [
+          13.6,
+          13.4
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          14.4,
+          13.4
+         ],
+         [
+          14.4,
+          1.4
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 5,
+        "path": [
+         [
+          7.5,
+          7.5
+         ],
+         [
+          1.6,
+          1.6
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "series": {
+   "name": "Four Corners",
+   "nameZh": "四角落游戏",
+   "block": "skills",
+   "summary": "The Four Corners Game from the FIBA Mini manual, in its order: the sprint-dribbling game (item 13), then the tag version where the middle player tags (item 15).",
+   "summaryZh": "FIBA小篮球教练手册中的四角落游戏，按手册顺序：先玩快速运球版（第13项），再玩中间队员捉人的版本（第15项）。",
+   "level": 1
+  },
+  "zhReviewed": false
  },
  {
   "key": "U7|smallGames|Relay Race with Pins",
@@ -327,13 +1202,185 @@
   "group": null,
   "kind": "game",
   "name": "Relay Race with Pins",
-  "nameZh": "推倒球瓶接力",
+  "nameZh": "标杆接力赛",
   "howItRuns": "Two teams, one ball each. The first player dribbles with one hand and knocks down the pins along the path with the other, then dribbles back. The next player dribbles and stands the pins up again, and so on.",
   "source": "Mini p.20, item 20",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": "标杆接力赛",
-  "howItRunsZh": "两队，每队一个球。第一名队员单手运球，用另一只手推倒路线上的球瓶，然后运球返回。下一名队员运球过去，把球瓶重新立起来，依此轮流进行。",
-  "seq": 63
+  "howItRunsZh": "分成两队，每队一个球。第一名队员一只手运球，另一只手把路线上的标杆打倒，然后运球回来。下一名队员运球时把标杆重新扶起来，依次进行。",
+  "seq": 63,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.20, 4.1 Dribbling, item 20 \"Relay Race with Pins\" and its figure (PDF page 22)",
+  "steps": [
+   "Players are in two teams, with one ball per team.",
+   "When the coach says go, the first player in line dribbles with one hand and with the other tries to knock down the pins along the path, then dribbles back quickly so the second in line can start.",
+   "The second player dribbles with one hand and with the other stands the pins up again; the game cannot go on until the pins are standing.",
+   "Continue in turn."
+  ],
+  "stepsZh": [
+   "分成两队，每队一个球。",
+   "教练说“开始”时，排头队员一只手运球，另一只手设法打倒路线上的标杆，然后迅速运球返回，让第二名队员出发。",
+   "第二名队员一只手运球，另一只手把标杆重新扶起来；标杆没立好，游戏不能继续。",
+   "依次进行。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.20 item 20 and its figure (EN and CN): the item agrees. Steps as printed. Drawn from the figure. Chinese name and 标杆 for the pins as in the Chinese edition (fibaNameZh); the old 球瓶 is replaced.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "Knock them down",
+     "text": "As in the manual's figure: each team lines up behind a baseline in a corner (1–3 and 4–6; 2, 3, 5 and 6 wait behind the line) with a row of pins along the sideline to half court. The first player dribbles down beside the pins, knocking them over with the free hand, and back up the other side; the next player stands them up again.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         27.4,
+         0.9
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         28.35,
+         0.6
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         28.35,
+         1.8
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         0.6,
+         14.1
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         -0.35,
+         14.4
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         -0.35,
+         13.2
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       4
+      ],
+      "cones": [
+       [
+        26.2,
+        1.6
+       ],
+       [
+        24.2,
+        1.6
+       ],
+       [
+        22.2,
+        1.6
+       ],
+       [
+        20.2,
+        1.6
+       ],
+       [
+        18.2,
+        1.6
+       ],
+       [
+        16.2,
+        1.6
+       ],
+       [
+        1.8,
+        13.4
+       ],
+       [
+        3.8,
+        13.4
+       ],
+       [
+        5.8,
+        13.4
+       ],
+       [
+        7.8,
+        13.4
+       ],
+       [
+        9.8,
+        13.4
+       ],
+       [
+        11.8,
+        13.4
+       ]
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          27.4,
+          0.9
+         ],
+         [
+          14.8,
+          0.9
+         ],
+         [
+          14.8,
+          2.4
+         ],
+         [
+          26.8,
+          2.4
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          0.6,
+          14.1
+         ],
+         [
+          13.2,
+          14.1
+         ],
+         [
+          13.2,
+          12.6
+         ],
+         [
+          1.2,
+          12.6
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
  },
  {
   "key": "U7|smallGames|Swipers Game",
@@ -348,8 +1395,38 @@
   "source": "[Jr. NBA Rookie Plan 6](https://jr.nba.com/basketball-practice-plans/rookie/page/6/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/6/",
   "fibaNameZh": null,
-  "howItRunsZh": "两队。一队运球。教练喊“拍球手”时，另一队设法把球拍掉。不许身体接触：拍球手只能碰球。球被拍掉的队员把球举过头顶，直到有队友把一个球从他两腿之间滚过去才能继续。2分钟后两队交换。",
-  "seq": 64
+  "howItRunsZh": "两队。一队运球。教练喊“拍球手”时，另一队设法把球拍掉。不许身体接触：拍球手只能碰球。球被拍掉的队员把球举过头顶，直到有队友把一个球从其两腿之间滚过去才能继续。2分钟后两队交换。",
+  "seq": 64,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 6",
+  "sourcePage": "Rookie Plan 6, Building Skills – Ball Handling: Swipers Game (1 game); the same game in Rookie Plan 7",
+  "steps": [
+   "Divide the players into two teams. One team has balls and dribbles around the court; the other team moves around, waiting for the coach to call \"Swipers\".",
+   "When the coach says \"Swipers\", the team without balls tries to knock the ball away from the players with balls.",
+   "There is no contact between players: swipers may touch only the ball.",
+   "A player whose ball is knocked away gets the ball and holds it over their head.",
+   "When a teammate with a ball rolls it between their legs, they may begin dribbling again.",
+   "After two minutes switch teams."
+  ],
+  "stepsZh": [
+   "分成两队。一队每人一个球在场上运球；另一队四处走动，等教练喊“拍球手”。",
+   "教练喊“拍球手”时，没有球的一队设法把运球人的球拍掉。",
+   "队员之间不能有身体接触：拍球手只能碰球。",
+   "球被拍掉的队员把球捡回来，举过头顶。",
+   "有球的队友把球从其两腿间滚过去，这名队员就可以重新开始运球。",
+   "两分钟后两队交换。"
+  ],
+  "variations": [
+   "Physical load: after losing the ball to a swiper, a player does air squats while waiting for a ball to be rolled.",
+   "Technical load: give the swipers balls too; they must keep their dribble while swiping."
+  ],
+  "variationsZh": [
+   "体能负荷：球被拍掉后，等队友滚球时原地做徒手深蹲。",
+   "技术负荷：拍球手也每人一个球，拍球时必须保持运球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 6; Rookie Plan 7 prints the same text. The item agrees. Steps and both loads as printed. Chinese: 他 removed.",
+  "notDrawn": "Free dribbling over the whole court — the plan has no diagram and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U7|smallGames|20 Passes",
@@ -362,10 +1439,54 @@
   "nameZh": "传球20次",
   "howItRuns": "Two teams, a ball each. After each pass the passer runs to a sideline. First team to 20 passes wins, and a dropped pass costs one point. FIBA's manual runs the same game with a rule against passing straight back, and with questions between rounds (Mini p.8).",
   "source": "Start Coaching, Plan 1",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "两队，每队一个球。每次传球后，传球人要跑到边线。最先完成20次传球的队获胜，传球掉地扣1分。FIBA手册中也有同样的游戏，另加不许直接回传给传球人的规则，并在每轮之间向队员提问（Mini 第8页）。",
-  "seq": 65
+  "seq": 65,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches); Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Start Coaching Practice Plan #1, Warm Up: 20 Passes (4 mins), p.10; Mini p.8, 2.3 How to use a game-based approach: Passing Game (PDF page 10)",
+  "steps": [
+   "Two teams, each with a ball.",
+   "Players pass the ball and then must run to a sideline.",
+   "The first team to make 20 passes wins.",
+   "If a pass is dropped, one point is lost."
+  ],
+  "stepsZh": [
+   "分成两队，每队一个球。",
+   "传球后，传球人必须跑到一侧边线。",
+   "最先完成20次传球的队获胜。",
+   "传球掉地，扣1分。"
+  ],
+  "points": [
+   "Jump stop (land on two feet) when catching the ball.",
+   "Pivot with one foot on the ground.",
+   "Hands up to catch the ball."
+  ],
+  "pointsZh": [
+   "接球时跳步急停（双脚落地）。",
+   "转身时一只脚始终不离地。",
+   "举起双手准备接球。"
+  ],
+  "variations": [
+   "Mini manual version (p.8): players stay inside a set area (the more players, the bigger the area) and may not pass back to the player who passed to them; if the ball touches the ground the team loses a point.",
+   "After 3 or 4 minutes stop to ask how to catch and how to make the pass arrive, then change the rules: players must move to catch, then must stop as they catch (Mini p.8)."
+  ],
+  "variationsZh": [
+   "小篮球手册版本（第8页）：队员必须待在指定区域内（人越多区域越大），不能回传给刚传球给自己的人；球落地，这队扣1分。",
+   "玩3到4分钟后停下来提问：怎样接球？怎样让传球准确到位？然后改规则：先要求移动中接球，再要求接球时停住（小篮球手册第8页）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #1 p.10 and Mini p.8 (EN and CN): the item agrees. Steps and teaching points from Start Coaching; Mini's version as variations.",
+  "notDrawn": "Free passing anywhere on the court — the plan shows no figure for it and fixes no positions.",
+  "series": {
+   "name": "20 Passes",
+   "nameZh": "传球20次",
+   "block": "skills",
+   "summary": "FIBA Start Coaching's warm-up passing game, in its plan order: 20 Passes with a ball for each team (Plan #1), then \"Keeping Off\" with one ball, where the defence must steal it (Plan #3).",
+   "summaryZh": "FIBA Start Coaching课程中的热身传球游戏，按课程顺序：先每队一个球玩“传球20次”（第1课），再用一个球玩“有抢断”版，防守方必须抢断（第3课）。",
+   "level": 1
+  },
+  "zhReviewed": false
  },
  {
   "key": "U7|smallGames|20 Passes, Keeping Off",
@@ -378,10 +1499,50 @@
   "nameZh": "传球20次（有抢断）",
   "howItRuns": "One ball. The team without it tries to intercept passes and may not take the ball out of a player's hands. Each defender guards one player. A team that wins the ball starts its own count to 20. In Start Coaching the count resets to zero if the ball hits the floor.",
   "source": "Start Coaching, Plan 3; Mini p.9",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "只用一个球。无球一方设法抢断传球，但不能从持球队员手中抢球。每名防守队员盯一名队员。抢到球的队从零开始数自己的20次。在Start Coaching中，球一落地，计数就归零。",
-  "seq": 66
+  "seq": 66,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches); Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Start Coaching Practice Plan #3, Warm Up: 20 Passes – \"Keeping Off\" (4 mins), p.20; Mini p.9, 2.3 How to use a game-based approach (PDF page 11)",
+  "steps": [
+   "Two teams and one ball.",
+   "The rules for the offence are the same as in 20 Passes.",
+   "The defence has to steal the ball and then make 20 passes to win.",
+   "The score resets to zero if the ball hits the ground."
+  ],
+  "stepsZh": [
+   "两队，只用一个球。",
+   "进攻方的规则和“传球20次”一样。",
+   "防守方要先抢断，再完成20次传球才能获胜。",
+   "球落地，计数归零。"
+  ],
+  "points": [
+   "Defenders should guard one person.",
+   "The defence should be between their opponent and the player with the ball."
+  ],
+  "pointsZh": [
+   "每名防守队员盯一个人。",
+   "防守队员要站在自己的对手和持球人之间。"
+  ],
+  "variations": [
+   "Mini manual version (p.9): the team without the ball tries to intercept passes but may not take the ball from a player's hands; if the ball hits the floor or is intercepted, the other team immediately starts passing toward the target."
+  ],
+  "variationsZh": [
+   "小篮球手册版本（第9页）：没球的一队设法拦截传球，但不能从持球人手中抢球；球落地或被拦截，另一队立即开始传球计数。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #3 p.20 and Mini p.9 (EN and CN): the item agrees. Steps and teaching points from Start Coaching; Mini's version as a variation.",
+  "notDrawn": "Free passing anywhere on the court — the plan shows no figure for it and fixes no positions.",
+  "series": {
+   "name": "20 Passes",
+   "nameZh": "传球20次",
+   "block": "skills",
+   "summary": "FIBA Start Coaching's warm-up passing game, in its plan order: 20 Passes with a ball for each team (Plan #1), then \"Keeping Off\" with one ball, where the defence must steal it (Plan #3).",
+   "summaryZh": "FIBA Start Coaching课程中的热身传球游戏，按课程顺序：先每队一个球玩“传球20次”（第1课），再用一个球玩“有抢断”版，防守方必须抢断（第3课）。",
+   "level": 2
+  },
+  "zhReviewed": false
  },
  {
   "key": "U7|smallGames|4x3 Pass Tag",
@@ -394,10 +1555,42 @@
   "nameZh": "三抓四传球捉人",
   "howItRuns": "Three taggers pass one ball among themselves and try to touch one of the four runners with the ball held in the hands, never thrown. Start Coaching adds that taggers may pivot but not travel; FIBA's manual lets the coach allow dribbling. Runners stay inside a marked area such as the 3-point line. Count the tags in a set time, then change taggers. Jr. NBA's team version has a video ([Rookie Plan 6](https://jr.nba.com/basketball-practice-plans/rookie/page/6/)).",
   "source": "Mini p.32; Start Coaching, Plan 7",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": "4x3传球贴便签",
   "howItRunsZh": "三名捉人者互相传一个球，设法用拿在手里的球碰到四名逃跑者中的一人，球绝不能扔出去碰人。Start Coaching补充：捉人者可以做转身，但不能走步；FIBA手册允许教练准许运球。逃跑者须留在划定区域内，例如三分线以内。规定时间内统计捉到的次数，然后更换捉人者。Jr. NBA的团队版有视频（[Jr. NBA Rookie 第6课](https://jr.nba.com/basketball-practice-plans/rookie/page/6/)）。",
-  "seq": 67
+  "seq": 67,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches); Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Mini p.32, 5.1 Basketball Activities with no Baskets: 4x3 Pass Tag (PDF page 34); Start Coaching Practice Plan #7, Warm Up: Pass Tag, p.40 (the same in Plan #8, p.45); Jr. NBA Rookie Plan 6, Passing: Pass Tag",
+  "steps": [
+   "Three players are the taggers; the other four move around a defined area (e.g. inside the 3-point line) and try not to be tagged.",
+   "The taggers pass the ball among themselves (the coach may allow dribbling) and try to touch an opponent with the ball.",
+   "The tagger must hold the ball in their hands and must not throw it at an opponent.",
+   "Play for a set time and count the tags, then play again with different taggers."
+  ],
+  "stepsZh": [
+   "三名队员当捉人者，另外四名在指定区域内（例如三分线内）移动，避免被捉到。",
+   "捉人者之间互相传球（教练可以允许运球），设法用球碰到对手。",
+   "捉人者必须把球拿在手里，不能把球扔向对手。",
+   "规定时间，统计捉到的次数，然后换人当捉人者再玩。"
+  ],
+  "points": [
+   "Taggers must move as a team.",
+   "Do not allow taggers to travel; they may pivot."
+  ],
+  "pointsZh": [
+   "捉人者要作为一个整体移动。",
+   "捉人者不能走步，但可以转身。"
+  ],
+  "variations": [
+   "Jr. NBA team version (Rookie Plan 6): two teams; only the tagger holding the ball can tag, and may not dribble or move with the ball; tagged players leave the area but may deflect the taggers' passes from outside it; when all are tagged switch roles, and the team that tags all its opponents in the shortest time wins."
+  ],
+  "variationsZh": [
+   "Jr. NBA分队版（Rookie第6课）：两队对抗；只有持球的捉人者可以捉人，且不能运球或持球移动；被捉到的队员离开场地，但可以在场外碰掉捉人方的传球；全部捉完后交换角色，用时最短的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.32 (EN and CN), Start Coaching Plan #7 p.40 (Plan #8 p.45 is identical) and Jr. NBA Rookie Plan 6's Pass Tag: the item agrees with each. Steps from Mini, teaching points from Start Coaching, the Jr. NBA team version as a variation.",
+  "notDrawn": "Free tag play inside the 3-point line — the Mini figure shows one moment of a free game and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U7|game|Munnsy Hoops",
@@ -410,10 +1603,184 @@
   "nameZh": "三圈传球赛",
   "howItRuns": "Teams of 3 to 5 and three floor hoops. A team scores by passing to a teammate standing in any hoop, and nobody may stand in a hoop for more than 2 seconds. The scoring team keeps the ball. The defence wins it only by intercepting a pass or stealing from a dribbler.",
   "source": "Mini p.31",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": "Munnsy（穆尼西）篮圈",
   "howItRunsZh": "每队3到5人，地上放三个呼啦圈。把球传给站在任一圈内的队友即得分，任何人在圈内停留不得超过2秒。得分队继续控球。防守方只能通过抢断传球或抢断运球者的球来获得球权。",
-  "seq": 80
+  "seq": 80,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.31, 5.1 Basketball Activities with no Baskets: Munnsy Hoops, and its figure (PDF page 33)",
+  "steps": [
+   "Teams of 3–5; place 3 hoops in the playing area.",
+   "As in Hoop Ball, a team scores by passing to a teammate standing in a hoop; a player may stand in a hoop for at most 2 seconds before stepping out, and any player may stand in a hoop.",
+   "A team that scores keeps the ball.",
+   "The defence can get the ball only by intercepting a pass or stealing it from a player who is dribbling; at first, do not let them take the ball out of an opponent's hands.",
+   "Play for a set time or to a set score."
+  ],
+  "stepsZh": [
+   "每队3到5人；在场地内放3个圈。",
+   "和圈中接球一样，把球传给站在圈里的队友就得分；队员在圈里最多站2秒就必须出来，任何队员都可以站进圈里。",
+   "得分的队继续控球。",
+   "防守方只能靠拦截传球或从运球人手中抢断得到球；一开始不允许从对手手中抢球。",
+   "规定时间或得分上限。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.31 Munnsy Hoops and its figure (EN and CN): the item agrees. Steps as printed. Drawn from the figure (one team only, as the manual shows it).",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Pass into a hoop",
+     "text": "As in the manual's figure (one team only): three hoops in the area. 3 passes to 5, who has moved into the left hoop; 1, 2 and 4 keep moving.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         3.0,
+         1.0
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         13.6,
+         1.2
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         2.6,
+         11.6
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         14.2,
+         6.2
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         8.2,
+         9.2
+        ]
+       }
+      ],
+      "balls": [
+       3
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          3.0,
+          1.0
+         ],
+         [
+          5.0,
+          3.0
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 2,
+        "path": [
+         [
+          13.6,
+          1.2
+         ],
+         [
+          9.2,
+          2.4
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 4,
+        "path": [
+         [
+          14.2,
+          6.2
+         ],
+         [
+          14.2,
+          10.4
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 5,
+        "path": [
+         [
+          8.2,
+          9.2
+         ],
+         [
+          1.8,
+          6.6
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 3,
+        "path": [
+         [
+          2.6,
+          11.6
+         ],
+         [
+          1.8,
+          6.6
+         ]
+        ],
+        "receiver": 5
+       }
+      ],
+      "notes": [
+       {
+        "text": "hoop",
+        "at": [
+         1.8,
+         5.4
+        ]
+       },
+       {
+        "text": "hoop",
+        "at": [
+         14.0,
+         2.4
+        ]
+       },
+       {
+        "text": "hoop",
+        "at": [
+         11.6,
+         12.6
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "series": {
+   "name": "Hoop games",
+   "nameZh": "圈中接球游戏",
+   "block": "skills",
+   "summary": "Games without a basket from the FIBA Mini manual (p.31): Hoop Ball, where a team scores by passing to its teammate standing in a hoop, then Munnsy Hoops, \"similar to Hoop Ball\" with three hoops, a 2-second limit in a hoop and the scoring team keeping the ball.",
+   "summaryZh": "FIBA小篮球教练手册第31页的无篮筐游戏：先玩圈中接球（传给站在圈里的队友得分），再玩三圈传球赛——与前者类似，但有三个圈，每人在圈里最多站2秒，得分的队继续控球。",
+   "level": 2
+  },
+  "zhReviewed": false
  },
  {
   "key": "U7|game|5 Point Passing",
@@ -426,10 +1793,40 @@
   "nameZh": "5分传球",
   "howItRuns": "Two equal teams. Each completed pass earns 1 point, and a pass to the teammate in the marked 5-point zone earns 5. Defenders try to intercept; after an interception the passing team gets the ball back. Play for a set time and rotate the player in the zone.",
   "source": "Mini p.32",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "人数相等的两队。每完成一次传球得1分，传给站在划定5分区内的队友得5分。防守方设法抢断；抢断后，球交还传球一方。按规定时间进行，并轮换5分区内的队员。",
-  "seq": 81
+  "seq": 81,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.32, 5.1 Basketball Activities with no Baskets: 5 Point Passing (PDF page 34)",
+  "steps": [
+   "Two teams with the same number of players. One player from each team stands in a marked \"5 point\" zone and may move anywhere in it.",
+   "The team with the ball passes among themselves, earning 1 point for every successful pass and 5 points for a pass to the teammate in the 5-point zone.",
+   "The opponents try to intercept; if they do, they put the ball on the ground for the passing team to pick up.",
+   "Play for a set time and see how many points the team scores; change the player in the 5-point zone regularly."
+  ],
+  "stepsZh": [
+   "两队人数相同。每队派一名队员站在划定的“5分区”内，可以在区内任意移动。",
+   "持球队互相传球，每成功传一次得1分；传给站在5分区的队友得5分。",
+   "对方设法拦截；拦截后把球放在地上，让传球队捡起来继续。",
+   "规定时间，看能得多少分；教练要经常更换站在5分区的队员。"
+  ],
+  "variations": [
+   "Nobody is assigned to the zone: any player may move into it, as long as only one player is in it at a time.",
+   "Whenever a pass is intercepted, the passing team loses points.",
+   "If a pass is dropped or thrown away, the passing team loses points.",
+   "If the defence intercepts a pass, they become the passing team; see which team has the most points at the end."
+  ],
+  "variationsZh": [
+   "不指定站区的人：任何队员都可以进入5分区，但区内同时只能有一人。",
+   "传球被拦截，传球队扣分。",
+   "传球掉地或传丢，传球队扣分。",
+   "防守方拦截成功就变成传球队；最后看哪队得分最多。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.32 5 Point Passing (EN and CN): the item agrees. Steps, the no-assigned-player option and the three listed variations as printed.",
+  "notDrawn": "The figure's shaded 5-point zones (strips at each end) are areas, not positions, and play is free — not drawn.",
+  "zhReviewed": false
  },
  {
   "key": "U7|game|Pass and Win",
@@ -442,10 +1839,186 @@
   "nameZh": "传球制胜",
   "howItRuns": "Equal teams. One team starts in the centre circle and scores by passing to a teammate inside the no-charge circle. Dribbling in does not score. Each defender stays with one player and may intercept passes but not take the ball from a player's hands.",
   "source": "Start Coaching, Plan 1",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "人数相等的两队。一队从中圈出发，把球传给站在无撞人半圆区内的队友即得分。运球进去不算得分。每名防守队员盯一人，可以抢断传球，但不能从持球人手中抢球。",
-  "seq": 82
+  "seq": 82,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #1, Team Skills: Pass and Win (7 mins), p.13, and its figure; the same game in Plan #2, p.18",
+  "steps": [
+   "Teams with equal numbers.",
+   "One team starts in the centre circle and tries to get the ball into the no-charge circle.",
+   "Players can dribble or pass.",
+   "Each defender must stay with one player.",
+   "If the defence gets the ball, they move to their own goal.",
+   "After a score, the other team starts with the ball."
+  ],
+  "stepsZh": [
+   "两队人数相等。",
+   "一队从中圈开始，设法把球送进无撞人半圆区。",
+   "可以运球也可以传球。",
+   "每名防守队员必须盯住一名对手。",
+   "防守方得球后，转向自己的“球门”进攻。",
+   "得分后由另一队开始持球。"
+  ],
+  "points": [
+   "Defenders should be able to see their opponent and the player with the ball.",
+   "Do not allow stealing the ball from the player who has it: the defence must intercept passes.",
+   "A team cannot score by dribbling; it must pass to someone in the goal area."
+  ],
+  "pointsZh": [
+   "防守队员要同时看到自己的对手和持球人。",
+   "不允许从持球人手中抢球：防守方必须拦截传球。",
+   "不能运球进入得分：必须传给站在得分区里的队友。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #1 p.13 and its figure; Plan #2 p.18 prints the same rules with other teaching points (spacing 2–3 m, lead into the key and back out, cut after passing). The item agrees. Steps and Plan #1's teaching points as printed. Drawn from the figure.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Pass into the circle",
+     "text": "As in the plan's figure: 1 starts at the top of the centre circle and passes to 2, who dribbles toward the wing; 3 cuts into the no-charge circle and 2 passes to 3. Each defender stays with one player.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         7.5,
+         13.2
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         4.0,
+         9.4
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         12.6,
+         6.8
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         7.4,
+         12.2
+        ]
+       },
+       {
+        "at": [
+         5.2,
+         9.0
+        ]
+       },
+       {
+        "at": [
+         11.6,
+         6.6
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 1,
+        "path": [
+         [
+          7.5,
+          13.2
+         ],
+         [
+          4.0,
+          9.4
+         ]
+        ],
+        "receiver": 2
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          4.0,
+          9.4
+         ],
+         [
+          3.0,
+          6.6
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": -2,
+        "path": [
+         [
+          5.2,
+          9.0
+         ],
+         [
+          4.2,
+          6.4
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 3,
+        "path": [
+         [
+          12.6,
+          6.8
+         ],
+         [
+          8.2,
+          2.6
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": -3,
+        "path": [
+         [
+          11.6,
+          6.6
+         ],
+         [
+          8.0,
+          3.2
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 2,
+        "path": [
+         [
+          3.0,
+          6.6
+         ],
+         [
+          8.2,
+          2.6
+         ]
+        ],
+        "receiver": 3
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
  },
  {
   "key": "U7|game|Tallyball Touchdown",
@@ -458,10 +2031,36 @@
   "nameZh": "计数达阵",
   "howItRuns": "Equal teams. A team must make 6 passes and then pass to a teammate in the key to score a point. The count resets if the ball touches the floor.",
   "source": "Start Coaching, Plan 3",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "人数相等的两队。一队必须先完成6次传球，再传给限制区内的队友，才得1分。球一落地，计数归零。",
-  "seq": 83
+  "howItRunsZh": "人数相等的两队。一队必须先完成6次传球，再传给罚球区内的队友，才得1分。球一落地，计数归零。",
+  "seq": 83,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #3, Team Skills: Tallyball Touchdown (7 mins), p.23",
+  "steps": [
+   "Teams with equal numbers.",
+   "A team must make 6 passes and then pass to someone in the keyway to score a point.",
+   "After a score, the opponents start with the ball in the keyway.",
+   "The count of 6 passes resets if the ball touches the ground."
+  ],
+  "stepsZh": [
+   "两队人数相等。",
+   "一队要先完成6次传球，再传给站在罚球区里的队友，才能得1分。",
+   "得分后，对方从罚球区持球开始。",
+   "球落地，6次传球的计数重新开始。"
+  ],
+  "points": [
+   "Move toward the ball and do not stop until you catch it.",
+   "If the ball is not passed to you, move away so that someone else can move to the ball."
+  ],
+  "pointsZh": [
+   "迎着球移动，接到球之前不要停。",
+   "如果球没传给你，就移开，让别人能迎球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #3 p.23: the item agrees. Steps and teaching points as printed (the restart in the keyway added). Chinese: 限制区 → 罚球区 (keyway, Mini CN p.17), as in the steps.",
+  "notDrawn": "Free passing play — the plan shows no figure for it and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U7|game|5 Possessions",
@@ -474,10 +2073,40 @@
   "nameZh": "5个回合",
   "howItRuns": "Equal teams. The offence earns 1 point for getting the ball into the key and 2 points for a made shot from inside the key. After five possessions the teams swap. Each defender stays with one player, and the coach may limit dribbles.",
   "source": "Start Coaching, Plan 1",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "人数相等的两队。进攻方把球送进限制区得1分，在限制区内投篮命中得2分。五个回合后两队攻守交换。每名防守队员盯一人，教练可以限制运球次数。",
-  "seq": 84
+  "howItRunsZh": "人数相等的两队。进攻方把球送进罚球区得1分，在罚球区内投篮命中得2分。五个回合后两队攻守交换。每名防守队员盯一人，教练可以限制运球次数。",
+  "seq": 84,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #1, Contested Activities: 5 Possessions (10 mins), p.14; the same in Plan #2, p.19, and Plan #3, p.24",
+  "steps": [
+   "Teams with equal numbers.",
+   "The coach passes to one offence player.",
+   "The offence gets 1 point for getting the ball into the key and 2 points for a successful shot from inside the key.",
+   "When the defence gets the ball, they pass to the coach and the activity starts again.",
+   "After 5 possessions offence and defence swap."
+  ],
+  "stepsZh": [
+   "两队人数相等。",
+   "教练把球传给一名进攻队员。",
+   "进攻方把球送进罚球区得1分，在罚球区内投篮命中得2分。",
+   "防守方得球后把球传给教练，重新开始。",
+   "5个回合后攻守交换。"
+  ],
+  "points": [
+   "Defenders must stay on one player.",
+   "Dribble only to attack the key; the coach may limit the number of dribbles.",
+   "Offensive players should stay 2–3 metres apart."
+  ],
+  "pointsZh": [
+   "每名防守队员盯住一名对手。",
+   "只为攻入罚球区而运球；教练可以限制运球次数。",
+   "进攻队员之间保持2到3米的距离。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #1 p.14; Plans #2 (p.19) and #3 (p.24) print the same. The item agrees. Steps and teaching points as printed (the coach's pass to start each possession added). Chinese: 限制区 → 罚球区 (keyway, Mini CN p.17), as in the steps.",
+  "notDrawn": "The plan's small figure shows one example possession whose arrows cannot be read reliably; not drawn.",
+  "zhReviewed": false
  },
  {
   "key": "U7|game|3 on 3 or 4 on 4 across the court",
@@ -488,12 +2117,36 @@
   "kind": "game",
   "name": "3 on 3 or 4 on 4 across the court",
   "nameZh": "横场3对3或4对4",
-  "howItRuns": "As on the U6 and under tab. With four a side the passes are shorter. With only a half court, FIBA's stand-in for transition is that every player touches half way after each change of possession before rejoining play.",
+  "howItRuns": "A small-sided game, 3 on 3 or 4 on 4, played across the court on side baskets, so players attack and defend at both ends. With four a side the passes are shorter, which helps young players reverse the ball. With only a half court, FIBA's stand-in for transition is that every player touches half way after each change of possession before rejoining play.",
   "source": "Mini p.41, p.44",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "玩法同“U6及以下”页。每队四人时传球距离更短。如果只有半场，FIBA用来替代攻防转换的做法是：每次球权转换后，所有队员都要先摸一下中线，再回来参与比赛。",
-  "seq": 85
+  "howItRunsZh": "3对3或4对4的小场比赛，利用边筐横场进行，让队员两头攻守。每队4人时传球距离更短，有利于小队员换边传球。只有半场时，FIBA用这样的办法模拟攻守转换：每次球权转换后，每名队员都要先摸中线才能重新参与比赛。",
+  "seq": 85,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.41, Using 3x3 with Transition (PDF page 43); p.44, 5.4 Small Sided Games – 4x4 (PDF page 46)",
+  "steps": [
+   "Where side baskets are available, play 3 on 3 or 4 on 4 across the court, over the shorter distance, so players learn the transition between offence and defence.",
+   "In 4 on 4, give every player the chance to play in both post and perimeter positions.",
+   "With four players the passes are shorter, which makes reversing the ball (passing from one side to the other) easier for very young players, e.g. from a 4-out alignment."
+  ],
+  "stepsZh": [
+   "有边筐时，利用较短的横向距离打3对3或4对4，让队员学习攻守转换。",
+   "打4对4时，让每名队员都有机会打内线和外围位置。",
+   "4人时传球距离更短，小队员更容易换边传球（从球场一侧传到另一侧），例如采用四外站位。"
+  ],
+  "variations": [
+   "Only a half court: on every change of possession (score, defensive rebound or steal) all players touch the half-way line (or another marker) before they can play; nobody waits for the others.",
+   "In 4 on 4 full-court defence there is scope for double teams (two defenders on the ball)."
+  ],
+  "variationsZh": [
+   "只有半场：每次球权转换（得分、防守篮板球或抢断）后，所有队员都要先摸中线（或其他标志）才能参与比赛；不用等其他人。",
+   "4对4全场防守时，可以采用双人夹击（两名防守队员同时防持球人）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.41 and p.44 (EN and CN): the item agrees. howItRuns now carries the full text instead of \"As on the U6 and under tab\". Steps and variations from the two pages.",
+  "notDrawn": "Free small-sided play — the p.41 and p.44 figures show principles (transition, ball reversal), not a set-up to copy.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Skip Tag",
@@ -509,7 +2162,39 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/4/",
   "fibaNameZh": null,
   "howItRunsZh": "在划定的范围内进行，如半场。一名队员或教练当捉人者。所有人，包括捉人者，都只能垫步跳移动。每抓到一人暂停一下，被抓到的人也变成捉人者，一起去抓。进阶：所有人边垫步跳边运球；或教练也可以改为跑动。",
-  "seq": 115
+  "seq": 115,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 4",
+  "sourcePage": "Rookie Plan 4, Warm Up: Skip Tag (1 game)",
+  "steps": [
+   "Set boundaries (such as inside half court) and have all players stand inside them.",
+   "One player or the coach is \"it\".",
+   "All players, including the one who is \"it\", skip around the court; skipping is the only movement allowed.",
+   "When a player is tagged, pause the game so that everyone sees the tagged player is now also \"it\" and helps tag the others."
+  ],
+  "stepsZh": [
+   "划定范围（例如半场以内），所有队员站在范围内。",
+   "指定一名队员或教练当捉人者。",
+   "所有人（包括捉人者）都在场上垫步跳移动；只允许垫步跳。",
+   "有人被捉到时暂停游戏，让大家看清：被捉到的人也成了捉人者，和原来的捉人者一起去捉别人。"
+  ],
+  "points": [
+   "Make sure players do not run and only skip."
+  ],
+  "pointsZh": [
+   "确保队员只垫步跳，不跑。"
+  ],
+  "variations": [
+   "Technical load: all players, the tagger included, dribble a ball while skipping (or running, if the coach prefers).",
+   "Physical load: once the tagger tags someone new, they do 10 jumping jacks (or another activity) before entering the game as a non-tagger."
+  ],
+  "variationsZh": [
+   "技术负荷：所有人（包括捉人者）垫步跳时都要运球（教练也可以改为跑动）。",
+   "体能负荷：捉人者每捉到一个新的人，先做10个开合跳（或其他练习），再以非捉人者的身份回到游戏中。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 4 (the only plan that prints it): the item agrees. Steps, key point and both loads as printed. The physical load (the tagger rejoins as a non-tagger) does not sit easily with the main rule (every tagged player helps tag); both are given as printed.",
+  "notDrawn": "A tag game played anywhere inside the area — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Freeze Tag",
@@ -525,7 +2210,35 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/5/",
   "fibaNameZh": null,
   "howItRunsZh": "在划定的范围内进行，如半场，一名队员或教练当捉人者。被抓到的人定住，直到没被定住的队员碰一下才能解冻。所有人都被定住时游戏结束；需要时增加捉人者。时间两分钟。进阶：除捉人者外，所有人都运球。比赛版：分两队；一队尽快把另一队全部定住，然后交换角色，用时短的一队获胜。",
-  "seq": 116
+  "seq": 116,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 5",
+  "sourcePage": "Rookie Plan 5, Warm Up: Freeze Tag (2 minutes); the same in Rookie Plan 11 and Starter Plan 3 (Starter Plan 6 has a \"Dribble Freeze Tag Game\" with every player dribbling)",
+  "steps": [
+   "Set boundaries according to the numbers (e.g. stay inside half court).",
+   "One player or the coach is \"it\".",
+   "A player tagged by \"it\" is frozen and must stand in place without moving.",
+   "A frozen player is unfrozen when an unfrozen player comes and touches them.",
+   "The game ends when all players are frozen; add more players who are \"it\" if needed."
+  ],
+  "stepsZh": [
+   "按人数划定范围（例如半场以内）。",
+   "指定一名队员或教练当捉人者。",
+   "被捉人者碰到的队员被“冻住”，必须原地站着不动。",
+   "没被冻住的队员过来碰一下，被冻住的队员就解冻。",
+   "所有队员都被冻住时游戏结束；需要时可以增加捉人者。"
+  ],
+  "variations": [
+   "Technical load: all non-taggers have a ball and must dribble when moving.",
+   "Competitive load: two teams; one team is \"it\" and tries to freeze the whole other team as fast as it can; after one round switch roles, and the team with the faster time wins."
+  ],
+  "variationsZh": [
+   "技术负荷：除捉人者外每人一个球，移动时必须运球。",
+   "竞争负荷：分成两队；一队当捉人者，尽快把另一队全部冻住；一轮后交换角色，用时短的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 5; Rookie Plan 11 and Starter Plan 3 print the same text, Starter Plan 6 a dribbling version. The item agrees. Steps and both loads as printed.",
+  "notDrawn": "A tag game played anywhere inside the area — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Robbers and Police (Räuber und Polizei)",
@@ -534,14 +2247,34 @@
   "type": "games",
   "group": null,
   "kind": "game",
-  "name": "Robbers and Police (Räuber und Polizei)",
+  "name": "Robbers and Police",
   "nameZh": "警察抓小偷",
   "howItRuns": "The robbers have a ball each; the police have none. Police touch robbers. A touched robber becomes a prisoner and stands still with arms out until a robber slaps their hand. Police score 1 point per touch and robbers 1 point per freed prisoner. Then swap roles.",
   "source": "[J+S-Kids Basketball](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2011/02/Basketball_1_Dribbeln_1_d.pdf) Lesson 1",
   "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2011/02/Basketball_1_Dribbeln_1_d.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "“小偷”每人一球，“警察”没有球。警察去碰小偷。被碰到的小偷成为“囚犯”，原地站住、张开双臂，直到有小偷拍一下他的手才能解救。警察每碰到一人得1分，小偷每解救一名囚犯得1分。然后交换角色。",
-  "seq": 117
+  "howItRunsZh": "“小偷”每人一球，“警察”没有球。警察去碰小偷。被碰到的小偷成为“囚犯”，原地站住、张开双臂，直到有小偷拍一下囚犯的手才能解救。警察每碰到一人得1分，小偷每解救一名囚犯得1分。然后交换角色。",
+  "seq": 117,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 1: Dribbeln 1 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "Lesson 1 (Dribbeln 1), main part, 12 minutes, p.2 — original title: Räuber und Polizei",
+  "steps": [
+   "The robbers each have a ball; the police have none.",
+   "The police try to touch the robbers; each touch scores a point.",
+   "A robber who is touched becomes a prisoner and must stand still with arms stretched out.",
+   "A robber frees a prisoner by slapping their hand, which scores a point.",
+   "Robbers and police swap roles."
+  ],
+  "stepsZh": [
+   "“小偷”每人一个球，“警察”没有球。",
+   "警察设法碰到小偷，每碰到一次得1分。",
+   "被碰到的小偷成为“囚犯”，必须张开双臂站着不动。",
+   "小偷拍一下囚犯的手就能把囚犯救出来，得1分。",
+   "小偷和警察交换角色。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against J+S-Kids Lesson 1 (Dribbeln 1), p.2, read in German (the Lesson 1 PDF opened at the cited link): the item agrees. German title out of the name into sourcePage. Steps as printed. Chinese: 他 removed.",
+  "notDrawn": "A tag game played anywhere inside the area — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Lions and Tigers",
@@ -556,8 +2289,44 @@
   "source": "[Jr. NBA Rookie Plan 7](https://jr.nba.com/basketball-practice-plans/rookie/page/7/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/7/",
   "fibaNameZh": null,
-  "howItRunsZh": "速度相近的两人一组，在球场中间相距3米面对面站，每组一个球；一边是“狮子”，另一边是“老虎”。教练喊“狮子”时，老虎追赶并设法抓狮子，被抓到的人回到起始位置。教练可以喊“右脚”“左脚”或“双脚”，让队员平稳急停，再喊“跑”。在离墙足够远的地方设一条安全线。进阶：喊“换”时，追的和被追的交换角色；改用侧滑步或垫步跳；用任意一只手运球进行。比赛版：每抓到一次得1分，然后轮换搭档。",
-  "seq": 118
+  "howItRunsZh": "速度相近的两人一组，在球场中间相距3米面对面站，每组一个球；一边是“狮子”，另一边是“老虎”。教练喊“狮子”时，老虎追赶并设法抓狮子，被抓到的人回到起始位置。教练可以喊“右脚”“左脚”或“双脚”，让队员平稳急停，再喊“开始”。在离墙足够远的地方设一条安全线。进阶：喊“换”时，追的和被追的交换角色；改用侧滑步或垫步跳；用任意一只手运球进行。比赛版：每抓到一次得1分，然后轮换搭档。",
+  "seq": 118,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 7",
+  "sourcePage": "Rookie Plan 7, Warm Up: Lions and Tigers",
+  "steps": [
+   "Players pair up with someone of similar speed, one ball per pair, and line up in the middle of the court facing their partner 3 metres apart.",
+   "One side are the lions and the other the tigers. When the coach calls \"Lions\", the tigers chase the lions and try to tag them.",
+   "Tagged players return to their starting spots. Have a safety line a good distance from the wall.",
+   "The coach can also call \"right foot\", \"left foot\" or \"two feet\", and the players must come to a balanced stop; \"Go\" starts the movement."
+  ],
+  "stepsZh": [
+   "速度相近的两人一组，每组一个球，在球场中间面对面站好，相距3米。",
+   "一边是“狮子”，另一边是“老虎”。教练喊“狮子”时，老虎追狮子，设法碰到对方。",
+   "被碰到的队员回到起点。在离墙足够远的地方设一条安全线。",
+   "教练也可以喊“右脚”、“左脚”或“双脚”，队员要以平衡的姿势停住；喊“开始”再继续。"
+  ],
+  "points": [
+   "Before starting, remind the players about fairness; during the game stop and ask them for examples of fair behaviour in the game."
+  ],
+  "pointsZh": [
+   "开始前提醒队员公平竞赛；游戏中停下来，请队员举出游戏里公平的行为。"
+  ],
+  "variations": [
+   "Physical load: the coach calls \"change\", and players change direction and swap who chases and who is chased.",
+   "Physical load: change the running to side shuffles or skipping, and adjust the starting distance.",
+   "Technical load: play with the ball and dribble with different hands while moving.",
+   "Competitive load: keep score, a tag is 1 point; rotate right or left to a new partner."
+  ],
+  "variationsZh": [
+   "体能负荷：教练喊“换”，队员改变方向，追和被追的角色互换。",
+   "体能负荷：把跑改为侧滑步或垫步跳，并调整起始距离。",
+   "技术负荷：带球进行，移动时换不同的手运球。",
+   "竞争负荷：计分，碰到一次得1分；向左或向右轮换，换一个搭档。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 7 (the only plan that prints it): the item agrees. Steps, the fairness note and the four loads as printed. Checker: Chinese: howItRunsZh renders the coach's \"Go\" as 跑 while step 4 says 开始; one call word, as in the plan.",
+  "notDrawn": "Pairs face each other anywhere across the middle of the court — the plan has no diagram and the number of pairs is open.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Snake Dribbling",
@@ -573,7 +2342,25 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/8/",
   "fibaNameZh": null,
   "howItRunsZh": "所有人在三分线内运球。一名队员当“蛇”，开始时没有球。喊“开始”后，蛇去抓运球的人。被抓到的人一只手搭在蛇的肩上，连成蛇身，用另一只空着的手去抓人。蛇越来越长，直到只剩最后一名队员。",
-  "seq": 119
+  "seq": 119,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 8",
+  "sourcePage": "Rookie Plan 8, Building Skills – Ball Handling: Snake Dribbling (2 games)",
+  "steps": [
+   "All players have a ball and must stay inside the three-point arc. One player, the snake, starts without a ball.",
+   "When the coach says \"Go\", the snake tries to tag any of the players dribbling in the area.",
+   "A tagged player joins the snake by holding on to its shoulder with one hand and tries to tag the remaining players with the other hand.",
+   "The snake grows until only one player is left."
+  ],
+  "stepsZh": [
+   "每人一个球，必须待在三分线内。一名队员当“蛇”，开始时没有球。",
+   "教练说“开始”时，蛇设法碰到区域内任何正在运球的队员。",
+   "被碰到的队员一只手搭在蛇的肩上，加入蛇身，用另一只手去碰剩下的队员。",
+   "蛇越来越长，直到只剩最后一名队员。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 8 (the only plan that prints it): the item agrees. Steps as printed.",
+  "notDrawn": "A tag game played anywhere inside the area — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Four Corners, tag version",
@@ -584,12 +2371,38 @@
   "kind": "game",
   "name": "Four Corners, tag version",
   "nameZh": "四角落游戏（捉人版）",
-  "howItRuns": "As on the U6 and under tab, but the middle player tries to tag a player before they reach a corner. A tagged player stops where they are until another corner player touches them; then both dribble to the corner. It works best with at least 9 players.",
+  "howItRuns": "Played like the Four Corners Game (four players with a ball in the corners of a half court and one in the middle; on \"go\" the corner players dribble to the next corner), but the middle player tries to tag a player before they reach a corner. A tagged player stops where they are until another corner player touches them; then both dribble to the corner. It works best with at least 9 players.",
   "source": "Mini p.19, item 15",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "玩法同“U6及以下”页的“四角落游戏”，但中间的队员要在别人跑到角之前抓住他们。被抓到的人原地停住，直到另一名在角上的队员过来碰他一下；然后两人一起运球到角。至少9人时效果最好。",
-  "seq": 120
+  "howItRunsZh": "玩法同四角落游戏（四名队员各持一球站在半场四角，一人站在中间；听到“开始”，角落的队员运球到下一个角落），但中间的队员要在别人到达角落之前碰到对方。被碰到的队员原地站住，等另一名角落队员来碰一下，然后两人一起运球去角落。至少9人时效果最好。",
+  "seq": 120,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.19, 4.1 Dribbling, item 15 (an alternative to item 13, p.18) (PDF page 21)",
+  "steps": [
+   "Set up the Four Corners Game: players with a ball in the corners of the half court and one player in the middle; on \"go\" the corner players dribble to the next corner.",
+   "The middle player tries to tag one of the other players before they get to a corner.",
+   "A tagged player stops and stands in place, waiting for another corner player to touch them; then both may dribble to the corner.",
+   "It works best with at least 9 players."
+  ],
+  "stepsZh": [
+   "按四角落游戏站位：队员持球站在半场四角，一人在中间；听到“开始”，角落的队员运球到下一个角落。",
+   "中间的队员设法在其他队员到达角落前碰到一人。",
+   "被碰到的队员停下原地站住，等另一名角落队员来碰一下，然后两人都可以运球去角落。",
+   "至少9人时效果最好。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.19 item 15 and item 13 on p.18 (EN and CN): the item agrees. howItRuns now carries the full game instead of \"As on the U6 and under tab\". Steps as printed. Item 15 has no figure of its own. Checker: Series: level 2 now (U6 left the series, see U6/U7). Text agrees with Mini p.19 item 15.",
+  "notDrawn": "Item 15 has no figure of its own, and its text does not fix where the extra players stand.",
+  "series": {
+   "name": "Four Corners",
+   "nameZh": "四角落游戏",
+   "block": "skills",
+   "summary": "The Four Corners Game from the FIBA Mini manual, in its order: the sprint-dribbling game (item 13), then the tag version where the middle player tags (item 15).",
+   "summaryZh": "FIBA小篮球教练手册中的四角落游戏，按手册顺序：先玩快速运球版（第13项），再玩中间队员捉人的版本（第15项）。",
+   "level": 2
+  },
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Mascot Tag",
@@ -605,7 +2418,27 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/11/",
   "fibaNameZh": null,
   "howItRunsZh": "用一排标志桶从底线到半场线把半场一分为二，两侧边线是各自的安全线。分两队，每人一球，每队以自己认为跑得最快的NBA吉祥物命名，在标志桶两侧面对面站好。教练讲一个编出来的故事；故事里说到哪队的吉祥物，那一队就运球跑回自己的边线，另一队追上去抓。每抓到一人得1分，队员各自记分。每讲一个新故事前，回到标志桶处重新站好。",
-  "seq": 121
+  "seq": 121,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 11",
+  "sourcePage": "Rookie Plan 11, Building Skills – Ball Handling: Mascot Tag (2 minutes)",
+  "steps": [
+   "On a half court, use the sidelines as goal lines and mark a line of cones from baseline to half court that splits the court in half.",
+   "Make 2 teams; each takes the name of the NBA mascot it thinks is fastest. Every player has a ball and lines up along the cones on their team's side, facing the other team.",
+   "The coach tells a made-up story that includes one team's mascot; when the coach says the mascot, that team dribbles back to its sideline while the other team dribbles after them and tries to tag them.",
+   "A player who tags a retreating player gets a point; players keep track of their points to count at the end.",
+   "Reset at the cones and tell another story to continue."
+  ],
+  "stepsZh": [
+   "在半场上把两条边线当作安全线，用标志桶从底线到中线摆一条线，把半场一分为二。",
+   "分成2队，每队用一个自认为跑得最快的NBA吉祥物作队名。每人一个球，在本队一侧沿标志桶排好，面对对方。",
+   "教练讲一个编出来的故事，故事里会出现某一队的吉祥物；一说到这个吉祥物，这队就运球退回自己的边线，另一队运球追，设法碰到他们。",
+   "碰到一名后退的队员得1分；每人自己记分，最后统计。",
+   "回到标志桶前重新站好，讲下一个故事。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 11 (the only plan that prints it): the item agrees. Steps as printed.",
+  "notDrawn": "Two lines of dribblers either side of a line of cones — the plan has no diagram, the number of players is open, and both teams dribble.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Coach, What Time Is It?",
@@ -620,8 +2453,42 @@
   "source": "[Jr. NBA Rookie Plan 4](https://jr.nba.com/basketball-practice-plans/rookie/page/4/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/4/",
   "fibaNameZh": null,
-  "howItRunsZh": "队员站在一侧底线；教练站在另一侧底线附近，背对队员。队员一起喊：“教练，教练，几点了？”教练回答1到12中的一个数字（如“10点！”），队员就向前迈相应数量的大步。教练喊“比赛时间到！”时可以转身抓人，队员跑回自己的底线就安全了；被抓到的人加入教练一方。进阶：每迈一步都运一次球；教练喊“上篮时间到！”时，所有人运球到篮下，在被抓到之前尝试上篮。",
-  "seq": 122
+  "howItRunsZh": "队员站在一侧底线；教练站在另一侧底线附近，背对队员。队员一起喊：“教练，教练，几点了？”教练回答1到12中的一个数字（如“10点！”），队员就向前迈相应数量的大步。教练喊“比赛时间！”时可以转身抓人，队员跑回自己的底线就安全了；被抓到的人加入教练一方。进阶：每迈一步都运一次球；教练喊“上篮时间！”时，所有人运球到篮下，在被抓到之前尝试上篮。",
+  "seq": 122,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 4",
+  "sourcePage": "Rookie Plan 4, Competing: Coach, What Time Is It? (1-2 games)",
+  "steps": [
+   "All players start on the baseline; the coach starts near the opposite baseline, facing away from the players.",
+   "The players say together, \"Coach, Coach, what time is it?\"",
+   "The coach answers with any number from 1 to 12 (e.g. \"10 o'clock!\"), and the players take that many big steps forward.",
+   "After the steps they ask again; the coach gives another number or yells \"Game time!\"",
+   "On \"Game time!\" the coach may turn around and tag; the players run back to their starting baseline to be safe.",
+   "A player who is caught joins the coach."
+  ],
+  "stepsZh": [
+   "所有队员从底线出发；教练站在对面底线附近，背对队员。",
+   "队员一起喊：“教练，教练，几点了？”",
+   "教练喊出1到12中的任意一个数（例如“10点！”），队员就向前迈相应数量的大步。",
+   "走完再问；教练再报一个数，或者喊“比赛时间！”",
+   "喊“比赛时间！”时，教练可以转身去碰队员；队员跑回出发的底线才安全。",
+   "被碰到的队员加入教练一方。"
+  ],
+  "points": [
+   "If needed, add the ball: players dribble for the steps they take, and dribble to get away when the coach yells \"Game time!\""
+  ],
+  "pointsZh": [
+   "需要时可以加球：队员迈步时运球，教练喊“比赛时间！”时也运球逃开。"
+  ],
+  "variations": [
+   "Technical load: all players have a ball and dribble toward the coach; if the coach says \"Layup time!\", all players dribble to a hoop and try a lay-up before they are tagged."
+  ],
+  "variationsZh": [
+   "技术负荷：每人一个球，运球走向教练；教练喊“上篮时间！”时，所有人运球到篮下，在被碰到之前完成一次上篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 4 (the only plan that prints it): the item agrees. Steps, key point and technical load as printed. Checker: Chinese: howItRunsZh has the calls as 比赛时间到！/上篮时间到！ while the steps, point and variation say 比赛时间！/上篮时间！ — children answer to the exact call, so one wording.",
+  "notDrawn": "Players step forward from one baseline toward the coach — the plan has no diagram and fixes no other positions.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Dribble Chaos",
@@ -634,10 +2501,34 @@
   "nameZh": "运球大乱斗",
   "howItRuns": "Two players from each team start in the key, each with a ball. They dribble and try to knock opponents' balls out of the key. A player whose ball is knocked out, or who double dribbles, steps out and a teammate takes the ball into the key. Players outside may knock at opponents' balls but may not step into the key. Dribblers keep their heads up and push the ball hard.",
   "source": "Start Coaching, Plan 3",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "每队两名队员各持一球在限制区内开始。边运球边设法把对手的球打出限制区。球被打出限制区或两次运球的队员出局，由一名队友持球进入限制区接替。场外队员可以去打对手的球，但不能踏进限制区。运球队员要抬头，用力按拍球。",
-  "seq": 123
+  "howItRunsZh": "每队两名队员各持一球在罚球区内开始。边运球边设法把对手的球打出罚球区。球被打出罚球区或两次运球的队员出局，由一名队友持球进入罚球区接替。场外队员可以去打对手的球，但不能踏进罚球区。运球队员要抬头，用力按拍球。",
+  "seq": 123,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #3, Warm Up: Dribble Chaos (4 mins), p.20",
+  "steps": [
+   "Two players from each team stand in the keyway with a ball each; they dribble and try to knock the opponents' balls out of the key.",
+   "When a player's ball is knocked out of the key (or they double dribble), the player steps out and a teammate takes the ball into the key.",
+   "Players outside the key may knock opponents' balls but may not step into the key."
+  ],
+  "stepsZh": [
+   "每队两名队员各持一球站在罚球区内，运球并设法把对方的球打出罚球区。",
+   "球被打出罚球区（或两次运球）的队员出来，由一名队友持球进入罚球区。",
+   "罚球区外的队员可以去打对方的球，但不能踏进罚球区。"
+  ],
+  "points": [
+   "Dribblers must keep their head up.",
+   "Dribble \"hard\", pushing the ball as hard as possible."
+  ],
+  "pointsZh": [
+   "运球时必须抬头。",
+   "用力运球，尽量用力推按球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #3 p.20: the item agrees. Steps and teaching points as printed. Chinese: 限制区 → 罚球区 (keyway, Mini CN p.17), as in the steps.",
+  "notDrawn": "Free dribbling inside the keyway — the plan shows no figure for it and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Up or Down Game",
@@ -653,7 +2544,43 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/2/",
   "fibaNameZh": null,
   "howItRunsZh": "分为“立”队和“倒”队，每人一球。在场馆内分散摆放标志桶，立着的和倒扣的各一半，标志桶总数至少每人一个。所有人运球移动；“立”队把标志桶立起来，“倒”队把标志桶倒扣，只能用手。队员要一直移动，不能守着标志桶。时间到后数标志桶决定胜负。进阶：翻动标志桶前先完成指定的运球动作，如连续5次体前变向；出现失误要换一个标志桶。比赛版：全体队员对抗教练。",
-  "seq": 124
+  "seq": 124,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 2",
+  "sourcePage": "Rookie Plan 2, Building Skills – Ball Handling: Up or Down Game (2 games); the same in Rookie Plans 4 and 10",
+  "steps": [
+   "Divide the players into 2 teams, Team \"Up\" and Team \"Down\".",
+   "Spread cones around the gym facing up, and the same number facing down.",
+   "All players have a ball: the Up team dribbles around the gym trying to stand all the cones up, the Down team trying to put them all face down.",
+   "Players must keep moving and may not guard the cones; they may use only their hands.",
+   "After the set time, count the cones up and down to find the winning team."
+  ],
+  "stepsZh": [
+   "分成2队：“立”队和“倒”队。",
+   "在场馆里分散摆放标志桶，立着的和倒着的一样多。",
+   "每人一个球：“立”队运球在场馆里跑，设法把标志桶都立起来；“倒”队设法把它们都放倒。",
+   "队员必须一直移动，不能守着标志桶；只能用手。",
+   "到时间后数一数立着和倒着的标志桶，决出胜队。"
+  ],
+  "points": [
+   "Make sure players keep moving and do not guard the cones.",
+   "Use at least as many cones as there are players, if not more."
+  ],
+  "pointsZh": [
+   "确保队员一直移动，不守着标志桶。",
+   "标志桶数量至少和队员人数一样多，多一些更好。"
+  ],
+  "variations": [
+   "Technical load: before turning a cone a player completes a set dribble move (e.g. 5 crossovers in a row, 2 behind-the-back or 2 between-the-legs dribbles in a row); after a mistake they may not turn that cone and must try the move again at a new cone.",
+   "Competitive load: all players compete against the coach or coaches."
+  ],
+  "variationsZh": [
+   "技术负荷：翻动标志桶之前要先完成指定的运球动作（例如连续5次体前变向、连续2次背后运球或连续2次胯下运球）；做错了就不能翻这个标志桶，要换一个标志桶重新做。",
+   "竞争负荷：全体队员对抗教练。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 2; Rookie Plans 4 and 10 print the same text. The item agrees. Steps, key points and both loads as printed.",
+  "notDrawn": "Cones spread anywhere in the gym — the plan has no diagram and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Capture the Cones Game",
@@ -669,7 +2596,37 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/8/",
   "fibaNameZh": null,
   "howItRunsZh": "分四队，各占一个角，每人运一个球。队员从其他角拿标志桶带回自己的角；不能守着自己的角。教练在场内走动，去抓拿着标志桶的队员，被抓到的人要把标志桶送回原处。队员必须一直运球，应该去拿对角的标志桶。4分钟后，标志桶最多的队获胜。进阶：去拿标志桶时用右手运球，带回时用左手运球。",
-  "seq": 125
+  "seq": 125,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 8",
+  "sourcePage": "Rookie Plan 8, Building Skills – Ball Handling: Capture the Cones Game (2 x 4 minutes); the same in Rookie Plan 10",
+  "steps": [
+   "Divide the players into four teams and assign each a corner.",
+   "Each team collects cones from the other corners and places them in its own corner; players may not protect their own corner.",
+   "Coaches move around the area and tag players as they try to take cones; a tagged player returns the cone to where it came from.",
+   "Players dribble at all times; encourage them to go for the cones diagonal from them.",
+   "The game ends after 4 minutes, and the team with the most cones wins."
+  ],
+  "stepsZh": [
+   "分成四队，每队占一个角落。",
+   "各队从其他角落拿标志桶，放到自己的角落；不能守自己的角落。",
+   "教练在场内走动，碰拿标志桶的队员；被碰到的队员把标志桶送回原处。",
+   "队员必须一直运球；鼓励他们去拿对角的标志桶。",
+   "4分钟后结束，标志桶最多的队获胜。"
+  ],
+  "variations": [
+   "Technical load: a player tagged by the coach (or other taggers) returns the cone and makes 1 lay-up at a hoop (or 2 lay-ups at 2 different hoops) before returning to the game.",
+   "Technical load: dribble with the right hand while going to collect a cone and with the left hand after taking one.",
+   "Physical load: after bringing a cone back to the team's corner, a player does an exercise (e.g. 10 wall jumps, air squats, single-leg jumps over a line or push-ups) before trying for another cone; the exercise can change during the game."
+  ],
+  "variationsZh": [
+   "技术负荷：被教练（或其他捉人者）碰到的队员送回标志桶后，要到篮下完成1次上篮（或在两个篮筐各上篮1次）才能回到游戏。",
+   "技术负荷：去拿标志桶时用右手运球，拿到后用左手运球。",
+   "体能负荷：把标志桶带回本队角落后，先做一项练习（例如10次摸墙跳、徒手深蹲、单脚跳过一条线或俯卧撑）才能再去拿；练习内容可以在游戏中变换。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 8; Rookie Plan 10 prints the same text. The item agrees. Steps and the three loads as printed.",
+  "notDrawn": "Four teams in the four corners of an open area — the plan has no diagram and does not fix the area or the cones.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Tic-Tac-Toe Dribbling Game",
@@ -685,7 +2642,27 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/9/",
   "fibaNameZh": null,
   "howItRunsZh": "分为X队和O队，排在场地中间井字棋盘的两侧，棋盘用标志桶、呼啦圈或胶带摆成。喊“开始”后，每队排头运球到棋盘，站进任意一格，把球传回本队，并用手臂摆出X或O。下一名队员接着做。最先连成三个一线的队获胜；平局则再玩一次。",
-  "seq": 126
+  "seq": 126,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 9",
+  "sourcePage": "Rookie Plan 9, Building Skills – Ball Handling: Tic-Tac-Toe Dribbling Game (2-3 games)",
+  "steps": [
+   "Divide the group into two teams, Team X and Team O, lined up on opposite sides of the court; make a tic-tac-toe board out of cones, hula hoops or tape in the middle.",
+   "When the coach says \"Go\", the first player in each line dribbles to the board, stands in any spot and passes the ball back to their line.",
+   "A Team X player holds their arms up in an X; a Team O player makes an O with their arms.",
+   "The next player of each team then dribbles out and does the same.",
+   "Each team tries to be first to get 3 players in a row across, up and down or diagonally; once a team wins or the game is a tie, start again."
+  ],
+  "stepsZh": [
+   "分成两队，X队和O队，分别站在球场两侧；在中间用标志桶、呼啦圈或胶带摆出井字棋盘。",
+   "教练说“开始”时，每队排头运球到棋盘，站进任意一格，再把球传回本队队尾。",
+   "X队队员双臂举起摆成X形；O队队员用双臂摆成O形。",
+   "每队下一名队员接着运球出去，同样进行。",
+   "两队都争取最先让3人连成一线（横、竖或斜）；有队获胜或打平后，重新开始。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 9 (the only plan that prints it): the item agrees. Steps as printed (the source says the ball goes back to the player's \"original line\").",
+  "notDrawn": "The plan has no diagram and does not fix where the board or the lines stand.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|The Ball Carts (Die Ballwagen)",
@@ -694,14 +2671,30 @@
   "type": "games",
   "group": null,
   "kind": "game",
-  "name": "The Ball Carts (Die Ballwagen)",
+  "name": "The Ball Carts",
   "nameZh": "运球进球车",
   "howItRuns": "Two teams and two ball carts, with balls of different sizes. Each player takes a ball and dribbles it into the other team's cart. The first team with an empty cart wins.",
   "source": "[J+S-Kids Basketball](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-4_d.pdf) Lesson 4",
   "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-4_d.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "分两队，有两辆球车，车里放着大小不同的球。每名队员拿一个球，运球放进对方的球车。最先把自己的球车清空的队获胜。",
-  "seq": 127
+  "seq": 127,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 4: Dribbeln 2 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "Lesson 4 (Dribbeln 2), introduction, 10 minutes, p.1 — original title: Die Ballwagen",
+  "steps": [
+   "Two teams and two ball carts, with balls of different kinds and sizes.",
+   "Each player grabs a ball and dribbles it to put it in the other team's ball cart.",
+   "The first team with an empty ball cart wins."
+  ],
+  "stepsZh": [
+   "两队，两辆球车，车里放各种不同大小的球。",
+   "每名队员拿一个球，运球把它放进对方的球车。",
+   "最先把自己球车清空的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against J+S-Kids Lesson 4 (Dribbeln 2), p.1, read in German: the item agrees. German title out of the name into sourcePage. Steps as printed. Lesson 9's \"Ball Depot\" is its passing version (U10).",
+  "notDrawn": "The lesson shows no figure for this game and does not fix where the carts stand.",
+  "zhReviewed": false
  },
  {
   "key": "U8|smallGames|Over/Under Relay",
@@ -712,12 +2705,40 @@
   "kind": "game",
   "name": "Over/Under Relay",
   "nameZh": "上下传球接力",
-  "howItRuns": "Even groups on the baseline. The first player dribbles three times with the right hand, then passes back over the head or under the legs. Each next player does the same, passing the opposite way from how they got the ball. The last player runs to the front and the group repeats with the left hand; done when the ball reaches the last player a second time. FIBA's version: roll the ball between the teammates' legs, and the last player dribbles it to the front; first team whose starting player is back at the front wins.",
+  "howItRuns": "Even groups on the baseline. The first player dribbles three times with the right hand, then hands the ball back over the head or under the legs. Each next player does the same, handing it on the opposite way from how they got it. The last player runs to the front and the group repeats with the left hand; done when the ball reaches the last player a second time. FIBA's version: roll the ball between the teammates' legs, and the last player dribbles it to the front; first team whose starting player is back at the front wins.",
   "source": "[Jr. NBA Rookie Plan 9](https://jr.nba.com/basketball-practice-plans/rookie/page/9/); Mini p.25, item 5",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/9/",
   "fibaNameZh": null,
-  "howItRunsZh": "人数相等的几组站在底线。排头右手运球三次，然后从头上或胯下把球传给身后的人。后面每名队员照做，传球方式与自己接球的方式相反（从头上接到就从胯下传，反之亦然）。最后一名队员拿球跑到最前面，全组换左手重复；球第二次传到最后一名队员时完成。FIBA的版本：把球从队友们的胯下滚过去，最后一名队员拿球运到最前面；最先让原来的排头回到最前面的队获胜。",
-  "seq": 128
+  "howItRunsZh": "各组人数相等，在底线排好。排头用右手运球三次，然后从头顶上方或胯下把球递给后面的人。下一个人同样运球，再用与自己接球时相反的方式往后递。球到队尾，最后一人跑到排头，全组改用左手再来一轮；球第二次到达队尾即结束。FIBA的版本：把球从队友们的两腿间滚过去，最后一人接球运到排头；最先让起始队员回到排头的队获胜。",
+  "seq": 128,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 9; Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Jr. NBA Rookie Plan 9, Warm Up: Over/Under Relay (1 game); Mini p.25, 4.4 Passing, item 5 (PDF page 27)",
+  "steps": [
+   "Divide the players into even groups lined up on the baseline; the player at the front of each line has a ball.",
+   "The front player dribbles three times with the right hand, then hands the ball over their head or under their legs to the player behind.",
+   "The next player dribbles three times with the right hand and hands the ball on the opposite way from how they received it.",
+   "Repeat until the ball reaches the last player, who runs to the front of the line and starts again, now dribbling with the left hand.",
+   "When the ball reaches the last player this time, the game is over."
+  ],
+  "stepsZh": [
+   "分成人数相等的几组，在底线排成纵队；每组排头拿一个球。",
+   "排头用右手运球三次，然后从头顶上方或胯下把球递给后面的人。",
+   "下一个人用右手运球三次，再用与自己接球时相反的方式把球往后递。",
+   "依次进行，直到球到达队尾；最后一人跑到排头重新开始，这次用左手运球。",
+   "球再次到达最后一人手中时，游戏结束。"
+  ],
+  "variations": [
+   "FIBA Mini version (p.25 item 5): the first in line rolls the ball between the teammates' legs, and the last player gets it and dribbles it to the front; continue until the player who started is back at the front — that team wins.",
+   "Mini: hand the ball to the player behind by turning the body sideways, standing or sitting down."
+  ],
+  "variationsZh": [
+   "FIBA小篮球版（第25页第5项）：排头把球从队友们的两腿间滚过去，最后一人接球后运球到排头；一直进行到起始队员重新回到排头，这队获胜。",
+   "小篮球版：侧转身把球递给后面的人，可以站着也可以坐着。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 9 (the only plan that prints it) and Mini p.25 item 5 (EN and CN). Corrected: the plan has the ball handed back, not passed, over the head or under the legs. Steps from the plan; Mini's two versions as variations.",
+  "notDrawn": "Lines of players on the baseline — the plan has no diagram and the number of groups is open.",
+  "zhReviewed": false
  },
  {
   "key": "U8|game|Points Game",
@@ -730,10 +2751,36 @@
   "nameZh": "传球得分赛",
   "howItRuns": "Teams of 3 to 5, with six cones spread around the court. Passes may go only to a player at a cone or to a player in the key. A pass to a cone scores 1 point, a pass in the key 3 points, and a dribble into the key 1 point. If the defence gets the ball, it becomes the offence. Defenders must see both their opponent and the ball, and may not take the ball from a player's hands; they must intercept passes.",
   "source": "Start Coaching, Plan 2",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "每队3–5人，场上分散摆放六个标志桶。只能传给站在桶旁的球员或限制区内的球员。传给桶旁球员得1分，传给限制区内球员得3分，运球进入限制区得1分。防守方得球后转为进攻。防守人必须同时看到对手和球，不能从持球人手中抢球，只能拦截传球。",
-  "seq": 176
+  "howItRunsZh": "每队3–5人，场上分散摆放六个标志桶。只能传给站在桶旁的球员或罚球区内的球员。传给桶旁球员得1分，传给罚球区内球员得3分，运球进入罚球区得1分。防守方得球后转为进攻。防守人必须同时看到对手和球，不能从持球人手中抢球，只能拦截传球。",
+  "seq": 176,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #2, Team Skills: Points Game (7 mins), p.18; the same in Plan #3, p.23",
+  "steps": [
+   "Spread six cones around the court; 3–5 players on each team.",
+   "Pass only to someone at a cone or in the keyway.",
+   "Each pass to a cone is worth 1 point and a pass in the keyway 3 points; a dribble into the key is worth 1 point.",
+   "If the defence gets the ball, they are now on offence."
+  ],
+  "stepsZh": [
+   "在场上分散摆放6个标志桶；每队3到5人。",
+   "只能传给站在标志桶旁或罚球区里的队友。",
+   "传给标志桶旁的队友得1分，传进罚球区得3分；运球进入罚球区得1分。",
+   "防守方得球后转为进攻。"
+  ],
+  "points": [
+   "Defenders should be able to see their opponent and the player with the ball.",
+   "Do not allow stealing the ball from the player who has it: the defence must intercept passes."
+  ],
+  "pointsZh": [
+   "防守队员要同时看到自己的对手和持球人。",
+   "不允许从持球人手中抢球：防守方必须拦截传球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #2 p.18; Plan #3 p.23 prints the same. The item agrees. Steps and teaching points as printed. Chinese: 限制区 → 罚球区 (keyway, Mini CN p.17), as in the steps.",
+  "notDrawn": "Six cones spread anywhere — the plan shows no figure for this game and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U8|game|Into the Key",
@@ -743,13 +2790,41 @@
   "group": null,
   "kind": "game",
   "name": "Into the Key",
-  "nameZh": "攻入限制区",
+  "nameZh": "攻入罚球区",
   "howItRuns": "Equal teams. Players pass and dribble to try to get into the key. They stay 2 to 3 metres apart, lead into the key and then move back out to the perimeter, and after a pass cut to the basket and back out. The coach can play on offence to shorten passes, and cones can mark where players may stand on the perimeter.",
   "source": "Start Coaching, Plan 1",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "两队人数相等。球员通过传球和运球尝试进入限制区。队员之间保持2–3米距离，切入限制区后再回到外围；传球后向篮下切入，再回到外围。教练可以参与进攻以缩短传球距离，也可以用标志桶标出外围可以站的位置。",
-  "seq": 177
+  "howItRunsZh": "两队人数相等。球员通过传球和运球尝试进入罚球区。队员之间保持2–3米距离，切入罚球区后再回到外围；传球后向篮下切入，再回到外围。教练可以参与进攻以缩短传球距离，也可以用标志桶标出外围可以站的位置。",
+  "seq": 177,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #1, Team Skills: Into the Key (7 mins), p.13",
+  "steps": [
+   "Teams with equal numbers.",
+   "Players pass and dribble and try to get into the key.",
+   "The coach can be an offensive player to make passing distances shorter.",
+   "Cones on the court can show where players may be on the perimeter."
+  ],
+  "stepsZh": [
+   "两队人数相等。",
+   "队员通过传球和运球设法进入罚球区。",
+   "教练可以作为一名进攻队员参与，缩短传球距离。",
+   "可以在场上摆标志桶，标出队员在外围可以站的位置。"
+  ],
+  "points": [
+   "Players should stay 2–3 metres apart.",
+   "Lead into the key and then back out to the perimeter.",
+   "After passing, cut to the basket (and then back out to the perimeter)."
+  ],
+  "pointsZh": [
+   "队员之间保持2到3米的距离。",
+   "先摆脱切进罚球区，再回到外围。",
+   "传球后切向篮下（然后再回到外围）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #1 p.13: the item agrees. Steps and teaching points as printed. Chinese: 限制区 → 罚球区 (keyway, Mini CN p.17), as in the steps. Checker: Chinese: nameZh 攻入限制区 uses 限制区 while the entry (and the glossary, keyway = 罚球区, Mini CN p.17) now says 罚球区 throughout; name brought into line.",
+  "notDrawn": "The plan's figure shows one moment of free play (a pass to the coach, two cuts); the rules fix no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U8|game|Cone Knockdown Game",
@@ -765,7 +2840,41 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/7/",
   "fibaNameZh": null,
   "howItRunsZh": "用标志桶围出长方形，或用半个场地，两端各放一个桶；两队各分到一个桶。一个球。两队从中间开始，一队进攻，向本队的桶传球推进，用传球击倒桶得分。抢断或碰球即交换球权。防守人不能守桶，进攻受阻时可以传给教练。打到规定分数或规定时间。降低难度：传球前允许运球2–3次。",
-  "seq": 178
+  "seq": 178,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 7",
+  "sourcePage": "Rookie Plan 7, Building Skills – Passing: Cone Knockdown Game (1 game); the same in Rookie Plan 12 and Starter Plan 9",
+  "steps": [
+   "Make a rectangular playing area with cones, or use a half court, and place one cone (or other object) at each end.",
+   "Divide the group into two teams; each team is assigned one of the cones to knock down with a pass. Both teams start in the middle, one on offence with a ball and the other on defence.",
+   "Teams advance the ball by passing closer to their cone; if the defence steals the ball or a pass is deflected, possession changes.",
+   "Teams may pass to the coach if they get stuck and need an outlet.",
+   "A team scores by knocking down its cone with a pass; defenders may not guard the cones. Play to a set score or time."
+  ],
+  "stepsZh": [
+   "用标志桶围出一块长方形场地，或者用半场；两端各放一个标志桶（或其他物品）。",
+   "分成两队，每队分到一个要用传球打倒的标志桶。两队从中间开始，一队持球进攻，另一队防守。",
+   "通过传球把球推进到离本队标志桶更近的地方；防守方抢断或碰到传球，球权转换。",
+   "进攻受阻时可以传给教练，教练作为出球点。",
+   "用传球打倒本队的标志桶得分；防守队员不能守在标志桶旁。打到规定分数或时间。"
+  ],
+  "points": [
+   "Players must move without the ball and work to get open with quick cuts.",
+   "Offensive players use pass fakes and pivots to open passing lanes."
+  ],
+  "pointsZh": [
+   "无球队员要积极移动，用快速切入摆脱接球。",
+   "进攻队员用传球假动作和转身打开传球路线。"
+  ],
+  "variations": [
+   "Deload: allow players only 2 or 3 dribbles before a pass."
+  ],
+  "variationsZh": [
+   "降低难度：传球前允许运球2到3次。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 7; Rookie Plan 12 and Starter Plan 9 print the same text. The item agrees. Steps, key points and the deload as printed.",
+  "notDrawn": "The plan has no diagram; the area and the players' spots are free.",
+  "zhReviewed": false
  },
  {
   "key": "U8|game|5 Pass Knockout",
@@ -780,8 +2889,36 @@
   "source": "[Jr. NBA Rookie Plan 7](https://jr.nba.com/basketball-practice-plans/rookie/page/7/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/7/",
   "fibaNameZh": null,
-  "howItRunsZh": "两队各3–6人，在场地线围出的区域内进行，一个球；人数不等时安排替补。进攻方利用转身和空切，尝试完成5次传球，不准运球。如果防守方碰到球、球出界或被判走步，防守方拿球直接转为进攻。降低难度：转身后的传球得2分，其他传球得1分，或减少一名防守人。比赛版：统计一队完成5次传球的次数；用限制区或三分线以内区域作为场地；或要求完成5次传球后还要得分。",
-  "seq": 179
+  "howItRunsZh": "两队各3–6人，在场地线围出的区域内进行，一个球；人数不等时安排替补。进攻方利用转身和空切，尝试完成5次传球，不准运球。如果防守方碰到球、球出界或被判走步，防守方拿球直接转为进攻。降低难度：转身后的传球得2分，其他传球得1分，或减少一名防守人。比赛版：统计一队完成5次传球的次数；用罚球区或三分线以内区域作为场地；或要求完成5次传球后还要得分。",
+  "seq": 179,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 7",
+  "sourcePage": "Rookie Plan 7, Building Skills – Footwork and Conditioning: 5 Pass Knockout (5 minutes)",
+  "steps": [
+   "Divide the players into teams of 3–6; two teams play each other in a space marked by the court lines. Use substitutions if the teams are not even.",
+   "The offence starts with the ball and tries to complete 5 passes in the space using pivots and cuts; no dribbling.",
+   "If the defence taps the ball, the ball goes out of bounds or they cause a travel, they pick up the ball and are immediately on offence, trying for 5 passes."
+  ],
+  "stepsZh": [
+   "分成每队3到6人；两队在用球场线划定的区域内对抗。人数不等时轮换上场。",
+   "进攻方先持球，在区域内利用转身和切入设法连续完成5次传球；不许运球。",
+   "防守方碰到球、球出界或进攻方走步时，防守方拿起球立即转为进攻，争取完成5次传球。"
+  ],
+  "variations": [
+   "Deload: passes completed off a pivot are worth 2 points and all other passes 1 point.",
+   "Deload: remove a defender so that the passing team has one player open.",
+   "Competitive load: count how many times a team gets to 5 passes.",
+   "Competitive load: use the key or the area inside the 3-point line as the space, and require a score after the 5 passes to earn the point."
+  ],
+  "variationsZh": [
+   "降低难度：转身后完成的传球得2分，其他传球得1分。",
+   "降低难度：减少一名防守队员，让传球方总有一人空位。",
+   "竞争负荷：统计一队完成5次传球的次数。",
+   "竞争负荷：把区域缩小到罚球区或三分线内，并要求完成5次传球后还要投篮得分才算1分。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 7 (the only plan that prints it): the item agrees. Steps and all loads as printed. Chinese: 限制区 → 罚球区 (keyway, Mini CN p.17), as in the steps.",
+  "notDrawn": "Free passing play in an area marked by court lines — the plan has no diagram.",
+  "zhReviewed": false
  },
  {
   "key": "U8|game|Advantage Numbers Game",
@@ -797,7 +2934,45 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/2/",
   "fibaNameZh": null,
   "howItRunsZh": "两队人数相等，分别站在两侧边线，每人编号。教练站在罚球线面向进攻方，用离篮筐较远的那只手持球。教练最多叫3个号码；被叫到号码的进攻人跑出来，从教练手中拿球尝试得分。相同号码的防守人必须先与教练空着的手击掌。打到得分、防守篮板或抢断为止，然后攻防交换。打规定回合数或规定时间。人数为单数时，由一人担任两个号码。进阶：投篮前每名进攻人都要触球。",
-  "seq": 180
+  "seq": 180,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 2",
+  "sourcePage": "Rookie Plan 2, Competing: Advantage Numbers Game (1 game); the same in Rookie Plans 3 and 4",
+  "steps": [
+   "Divide the group into two even teams and give each player on both teams a number (e.g. 1–6 on each team). The teams line up on opposite sidelines; pick a team to start on offence.",
+   "The coach stands at the free-throw line facing the offensive team, both arms fully out at the sides, balancing a ball in the hand farther from the basket, and calls out any group of up to 3 numbers (e.g. 1, 3 and 5).",
+   "The offensive players with those numbers run out, take the ball from the coach's hand and try to score; the defensive players with those numbers must each high-five the coach's hand without the ball before they can defend.",
+   "Play continues until the offence scores or the defence gets a defensive rebound or a steal; then the offensive and defensive teams switch.",
+   "Play to a set number of offensive possessions for each team or for a set time."
+  ],
+  "stepsZh": [
+   "分成人数相等的两队，两队队员都编号（例如每队1到6号）。两队分别站在两侧边线；选一队先进攻。",
+   "教练站在罚球线，面对进攻队，双臂向两侧完全伸直，把球托在离篮筐较远的那只手上，喊出不超过3个号码（例如1、3、5）。",
+   "进攻队中被叫到号码的队员跑出来，从教练手上拿球进攻；防守队中被叫到号码的队员必须先和教练没拿球的那只手击掌，才能去防守。",
+   "进攻得分，或防守方拿到防守篮板球或抢断，这一回合结束；然后攻守交换。",
+   "打到每队规定的进攻次数，或规定时间。"
+  ],
+  "points": [
+   "Players must always be ready, as they never know when their number will be called.",
+   "With an odd number of players, give one player two numbers to make the teams even.",
+   "The game gives the offence a slight advantage: make quick decisions and get a good shot before the defence is set."
+  ],
+  "pointsZh": [
+   "队员要时刻准备好，因为不知道什么时候会叫到自己的号码。",
+   "人数为单数时，让一名队员有两个号码，使两队人数相等。",
+   "这个游戏让进攻方略占优势：要快速决策，在防守站好之前完成一次好的投篮。"
+  ],
+  "variations": [
+   "Technical load: every offensive player must touch the ball before a shot is taken.",
+   "Physical load: players whose numbers are not called do a movement such as jumping jacks, high knees or skips until the possession ends."
+  ],
+  "variationsZh": [
+   "技术负荷：投篮前每名进攻队员都必须触球。",
+   "体能负荷：没被叫到号码的队员做开合跳、高抬腿或垫步跳等动作，直到这一回合结束。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 2; Rookie Plans 3 and 4 print the same text. The item agrees. Steps, key points and both loads as printed.",
+  "notDrawn": "The plan has no diagram; the number of players on each sideline is open.",
+  "zhReviewed": false
  },
  {
   "key": "U8|game|2 on 2 Numbers Game; 3 On 3 Numbers Game",
@@ -808,12 +2983,44 @@
   "kind": "game",
   "name": "2 on 2 Numbers Game; 3 On 3 Numbers Game",
   "nameZh": "2对2 / 3对3叫号",
-  "howItRuns": "Two players share each number, and everyone stands on the baseline. The coach throws the ball onto the court and calls two numbers, and those players race for the ball. The pair that gets it attacks and the other pair defends, for one possession and one shot. Mix the numbers evenly. First team to 5 points, counting by ones. In the 3 On 3 Numbers Game three players share each number; its target score is unclear in the source (3 in the heading, 5 in the text).",
+  "howItRuns": "Two players share each number, and everyone stands on the baseline. The coach throws the ball onto the court and calls two numbers, and those players race for the ball. The pair that gets it attacks and the other pair defends, for one possession and one shot. Mix the numbers evenly. First team to 5 points, counting by ones. In the 3 On 3 Numbers Game three players share each number; Rookie Plan 11's heading says games to 3, but its text and the Starter plans play to 5.",
   "source": "[Jr. NBA Rookie Plan 7](https://jr.nba.com/basketball-practice-plans/rookie/page/7/), 11",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/7/",
   "fibaNameZh": null,
-  "howItRunsZh": "每个号码由两人共用，所有人站在底线。教练把球抛进场内并叫出两个号码，被叫到的球员冲去抢球。抢到球的两人进攻，另外两人防守，打一个回合、投一次篮。号码要搭配均匀。最先得5分的队获胜，每球计1分。3对3叫号游戏中每个号码由三人共用；原资料中其目标分数不明确（标题为3分，正文为5分）。",
-  "seq": 181
+  "howItRunsZh": "每两名队员共用一个号码，所有人站在底线上。教练把球抛进场内并叫出两个号码，被叫到的队员冲去抢球。抢到球的一组进攻，另一组防守，只打一个回合、投一次篮。叫号要均匀。先得5分（每次1分）的队获胜。3对3叫号游戏中每三名队员共用一个号码；Rookie第11课标题写的是打到3分，但正文和Starter各课都是打到5分。",
+  "seq": 181,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 7; Jr. NBA Practice Plans – Rookie Practice Plan 11",
+  "sourcePage": "Rookie Plan 7, Competing: 2 on 2 Numbers Game (games to 5); Rookie Plan 11, Competing: 3 On 3 Numbers Game (games to 3 in the heading, 5 in the text); also Starter Plans 5 and 12 (2 on 2; headed games to 3, text 5) and 1, 2, 6, 7, 11, 12 (3 on 3, games to 5)",
+  "steps": [
+   "Give the same number to 2 players, who are teammates, and have everybody stand on the baseline.",
+   "The coach throws the ball onto the court and calls out 2 numbers.",
+   "The players with those numbers go for the ball; the pair that gets it is on offence and the other pair on defence, for 1 possession and 1 shot of 2 on 2.",
+   "Mix up the numbers evenly; the game is over when a team gets to 5 points, playing by ones."
+  ],
+  "stepsZh": [
+   "每两名队员用同一个号码，结为队友；所有人站在底线上。",
+   "教练把球抛进场内，叫出2个号码。",
+   "被叫到号码的队员去抢球；抢到球的一组进攻，另一组防守，打一个回合、投一次篮的2对2。",
+   "叫号要均匀；有一队先得5分（每次1分）时比赛结束。"
+  ],
+  "points": [
+   "Hustle to the ball and make good team plays to score.",
+   "On defence, move the feet, play active defence and contest all shots."
+  ],
+  "pointsZh": [
+   "全力抢球，打出好的团队配合得分。",
+   "防守时移动脚步、积极防守，干扰每一次投篮。"
+  ],
+  "variations": [
+   "3 On 3 Numbers Game (Rookie Plan 11; Starter Plans 1, 2, 6, 7, 11, 12): three players share each number and play 1 possession of 3 on 3; first team to 5 points by ones."
+  ],
+  "variationsZh": [
+   "3对3叫号游戏（Rookie第11课；Starter第1、2、6、7、11、12课）：每三名队员共用一个号码，打一个回合的3对3；先得5分（每次1分）的队获胜。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against Jr. NBA Rookie Plans 7 and 11 and the Starter plans that repeat them. Corrected: the item said the 3 on 3 target was unclear; Rookie Plan 11's heading says 3, but its text and every Starter plan say 5, so 5 is given and the heading noted. Steps and key points as printed. Checker: sourcePage: Starter Plans 5 and 12 also head their 2 on 2 Numbers Game 'games to 3' while the text says 5; the page line now says so. The correction itself (3 on 3 to 5) is confirmed: Rookie 11's heading says 3, its text and Starter 1, 2, 6, 7, 11, 12 say 5.",
+  "notDrawn": "Everyone starts on the baseline and races for a thrown ball — the plan has no diagram and nothing else is fixed.",
+  "zhReviewed": false
  },
  {
   "key": "U8|game|Scramble Game",
@@ -829,7 +3036,37 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/8/",
   "fibaNameZh": null,
   "howItRunsZh": "两队人数相等。三名进攻人站在三分线外的两侧侧翼和弧顶，三名防守人各自对位，相距约1.8米。教练传球给其中一名进攻人，接球即开始实战。该进攻人的防守人必须先跑去摸中线，再回来防守，所以进攻开始时是3打2。两队轮换：进攻人转为防守人，换三名新进攻人上场。先投进5球的队获胜。进阶：每次接球后最多运球3次。",
-  "seq": 182
+  "seq": 182,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 8",
+  "sourcePage": "Rookie Plan 8, Competing: Scramble Game (game to 5); the same in Rookie Plan 9 and Starter Plan 6",
+  "steps": [
+   "Divide the group into two even teams. Three attackers start outside the three-point line at each wing and the top of the key; three defenders match up, each standing about 6 feet (about 1.8 m) from their player.",
+   "The coach throws the ball to one of the three attackers; once they catch it the game is live and the offence tries to score.",
+   "The defender matched up with the player who caught the pass must run and touch the half-court line before running back to defend.",
+   "Teams alternate offence and defence: the attackers become defenders and three new attackers rotate in. The first team to score 5 baskets wins."
+  ],
+  "stepsZh": [
+   "分成人数相等的两队。三名进攻队员站在三分线外的两个侧翼和弧顶；三名防守队员各自对位，离自己的对手约6英尺（约1.8米）。",
+   "教练把球传给三名进攻队员中的一人；接到球比赛即开始，进攻方设法得分。",
+   "防守接球人的那名防守队员必须先跑去摸中线，再跑回来防守。",
+   "两队轮流攻守：进攻队员转为防守，再换三名新的进攻队员上场。先进5个球的队获胜。"
+  ],
+  "points": [
+   "The game gives the offence a 3 on 2 advantage: make quick decisions and find the open player."
+  ],
+  "pointsZh": [
+   "这个游戏让进攻方形成3打2：要快速决策，找到空位队友。"
+  ],
+  "variations": [
+   "Technical load: at most 3 dribbles each time a player gets the ball."
+  ],
+  "variationsZh": [
+   "技术负荷：每次拿球最多运球3次。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 8; Rookie Plan 9 and Starter Plan 6 print the same text. The item agrees. Steps, key point and load as printed. Drawn from the text (the plan has no diagram; the text fixes the three spots and the 6-foot gap). Checker: Diagram drawn from text alone guesses: Rookie Plan 8 says the coach throws to 'one of the three' attackers — the drawing picks the top player (2), and the coach who throws is not shown. A different receiver is a different picture, not a mirror. Diagram rejected. Text agrees with Rookie Plan 8.",
+  "zhReviewed": false,
+  "notDrawn": "The plan has no diagram; its text fixes the three starting spots but not which attacker the coach throws to, so a drawing would have to guess."
  },
  {
   "key": "U8|game|2 on 2 Surprise",
@@ -844,8 +3081,137 @@
   "source": "[Jr. NBA Rookie Plan 10](https://jr.nba.com/basketball-practice-plans/rookie/page/10/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/10/",
   "fibaNameZh": null,
-  "howItRunsZh": "每队2人或以上，在多个篮筐进行。一名持球进攻人站在弧顶的三分线处，有人防守。第二名防守人站在篮下面向球，第二名进攻人站在他身后，向空着的侧翼切出接球。然后打实战2对2，篮下防守人扑防持球人。每回合后攻防交换；先得3分的队获胜。比赛版：其他队在底线等候，在得分或防守成功后轮换上场防守；先得5分者获胜。",
-  "seq": 183
+  "howItRunsZh": "每队2人或以上，在多个篮筐进行。一名持球进攻人站在弧顶的三分线处，有人防守。第二名防守人站在篮下面向球，第二名进攻人站在这名防守人身后，向空着的侧翼切出接球。然后打实战2对2，篮下防守人扑防持球人。每回合后攻防交换；先得3分的队获胜。比赛版：其他队在底线等候，在得分或防守成功后轮换上场防守；先得5分者获胜。",
+  "seq": 183,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 10",
+  "sourcePage": "Rookie Plan 10, Competing: 2 on 2 Surprise (games to 3)",
+  "steps": [
+   "Make teams of 2 or more, with substitutions. One team is on offence at a basket and one on defence; use several baskets.",
+   "One attacker starts at the top of the key on the 3-point line with the ball, guarded by a player from the other team.",
+   "The second defender stands under the basket facing the ball; the second attacker stands behind that defender and cuts to an open right or left wing on the 3-point line for a pass.",
+   "The player at the top passes to the teammate on the wing, and they play live 2 on 2 as the defender under the basket closes out on the ball.",
+   "Switch offence and defence after each possession; the first team to score 3 wins."
+  ],
+  "stepsZh": [
+   "每队2人或以上，可以轮换。一队在一个篮筐进攻，另一队防守；同时使用多个篮筐。",
+   "一名进攻队员持球站在弧顶三分线处，由对方一名队员防守。",
+   "第二名防守队员站在篮下面向球；第二名进攻队员站在这名防守队员身后，切出到左侧或右侧三分线外空着的侧翼接球。",
+   "弧顶的队员传球给侧翼的队友，双方开始实战2对2，篮下的防守队员扑防持球人。",
+   "每个回合后攻守交换；先得3分的队获胜。"
+  ],
+  "points": [
+   "A player who catches on the wing can practise drive and kick or give-and-go play.",
+   "Attackers can use fakes to move the defender under the basket as they cut out to a wing."
+  ],
+  "pointsZh": [
+   "在侧翼接球的队员可以练习突破分球或传切配合。",
+   "进攻队员切出到侧翼时，可以用假动作调动篮下的防守队员。"
+  ],
+  "variations": [
+   "Competitive load: a third or fourth team waits on the baseline and rotates in on defence after a score (for the team scored on) or a stop; the first team to 5 points wins.",
+   "Technical load: move the attackers' starting spots, e.g. the ball on the wing with the cutter filling the corner or the top; different spots on the floor can start the 2 on 2."
+  ],
+  "variationsZh": [
+   "竞争负荷：第三、第四队在底线等候，对方得分（替换被得分的队）或防守成功后轮换上场防守；先得5分的队获胜。",
+   "技术负荷：改变进攻队员的起始位置，例如持球人在侧翼，切入的人补到底角或弧顶；可以从场上不同位置开始2对2。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 10 (the only plan that prints it): the item agrees. Steps, key points and both loads as printed. Drawn from the text, which fixes every starting spot (the plan has no diagram). Chinese: 他 removed.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "The surprise",
+     "text": "As the plan describes it: 1 has the ball at the top on the 3-point line, guarded; the second defender is under the basket facing the ball with 2 behind them. 2 cuts out to an open wing, 1 passes, and the defender under the basket closes out on the ball.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         7.5,
+         8.6
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         8.4,
+         1.0
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         7.5,
+         7.6
+        ]
+       },
+       {
+        "at": [
+         7.5,
+         2.6
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 2,
+        "path": [
+         [
+          8.4,
+          1.0
+         ],
+         [
+          11.5,
+          3.4
+         ],
+         [
+          13.3,
+          7.4
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "pass",
+        "player": 1,
+        "path": [
+         [
+          7.5,
+          8.6
+         ],
+         [
+          13.3,
+          7.4
+         ]
+        ],
+        "receiver": 2
+       },
+       {
+        "kind": "cut",
+        "player": -2,
+        "path": [
+         [
+          7.5,
+          2.6
+         ],
+         [
+          12.3,
+          6.7
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
  },
  {
   "key": "U8|game|Coach Assisted 2 on 2 Small-Sided Game",
@@ -861,7 +3227,41 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/5/",
   "fibaNameZh": null,
   "howItRunsZh": "半场一分为二。每侧两名进攻人和两名防守人分别站在侧翼和底角，教练站在肘区。进攻方传球给教练，在实战防守下向篮下切入。教练回传给切入者或其队友；如果没有回传，切入者回到三分线外。打到得分或防守成功为止，或直到教练喊“实战”转入2对2。然后防守人转为进攻，换两名新防守人上场。比赛版：实战2对2投进得1分，传切配合回传后得分得2分。",
-  "seq": 184
+  "seq": 184,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 5",
+  "sourcePage": "Rookie Plan 5, Competing: Coach Assisted 2 on 2 Small-Sided Game (16 x 30 seconds)",
+  "steps": [
+   "Divide the half court into two sides, each with two attackers and two defenders at the wing and the corner; a coach stands at the elbow on each side.",
+   "On one side the attackers start by passing to the coach and cutting to the basket; the defender plays live defence, and the coach tries to pass back to the cutter or their teammate.",
+   "If the cutter does not get a pass from the coach, they return to a spot outside the three-point line; passing and cutting go on until a score, or until the coach calls \"Live\" and they play 2 on 2.",
+   "After the score or defensive stop, the two defenders become attackers and two new defenders rotate in; the coach moves to the other side of the half court and starts a new round."
+  ],
+  "stepsZh": [
+   "把半场分成左右两边，每边两名进攻队员、两名防守队员，分别在侧翼和底角；每边肘区站一名教练。",
+   "一边的进攻队员先传球给教练并切向篮下；防守队员实战防守，教练设法回传给切入的人或其队友。",
+   "如果切入的人没接到教练的回传，就回到三分线外；继续传切，直到得分，或教练喊“实战”后打2对2。",
+   "得分或防守成功后，两名防守队员转为进攻，再换两名新的防守队员；教练换到半场另一边开始新一轮。"
+  ],
+  "points": [
+   "Read the defender's position and fake before cutting to the basket.",
+   "If stuck, pass to the coach as an outlet; a player may also pass to the teammate (if open) and cut for a give and go."
+  ],
+  "pointsZh": [
+   "切向篮下之前先观察防守位置并做假动作。",
+   "进攻受阻时可以传给教练作为出球点；也可以传给空位的队友，再切入做传切配合。"
+  ],
+  "variations": [
+   "Technical load: when the defence gets a stop or a rebound, they run a fast break to the opposite basket for a lay-up before returning to the line as offence.",
+   "Competitive load: teams keep score — 1 point for a live 2 on 2 basket and 2 points for a score off a give-and-go pass; the highest score wins."
+  ],
+  "variationsZh": [
+   "技术负荷：防守方防守成功或拿到篮板后，快攻到对面篮筐上篮，再回到队尾准备进攻。",
+   "竞争负荷：各队计分——实战2对2进球得1分，传切配合得分得2分；分高者获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 5 (the only plan that prints it): the item agrees. Steps, key points and both loads as printed. Drawn from the text, which fixes the wing, corner and elbow spots (the plan has no diagram); one side shown. Checker: Diagram drawn from text alone guesses: Rookie Plan 5 says 'one side of offensive players start by passing to the coach and making a cut' — it does not say whether the wing or the corner player passes and cuts (the drawing picks the wing), nor that the coach passes back to the cutter rather than the teammate ('to the cutter or their teammate'). Diagram rejected. Text agrees with Rookie Plan 5.",
+  "zhReviewed": false,
+  "notDrawn": "The plan has no diagram; its text fixes the wing, corner and elbow spots but not which attacker passes to the coach and cuts, or whom the coach passes back to."
  },
  {
   "key": "U8|game|3v3 Champions Court",
@@ -877,7 +3277,47 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/12/",
   "fibaNameZh": null,
   "howItRunsZh": "每队3人。一队先防守，下一队在半场的教练旁等候；等候的队在场外互相传球。进攻方先与教练击掌，然后进攻，直到得分，或防守方抢断、抢到篮板。得分的队继续持球，冲刺回去与教练击掌后再次进攻。防守方得球后冲刺与教练击掌，转为进攻。输的一队把球传给下一队并下场。每局先得3分者胜。",
-  "seq": 185
+  "seq": 185,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 12",
+  "sourcePage": "Rookie Plan 12, Competing: 3v3 Champions Court (games to 3)",
+  "steps": [
+   "Make teams of 3. One team starts on defence and one waits at half court next to the coach; teams waiting to rotate in stand off the court and pass a ball to each other.",
+   "The game starts when the offensive team high-fives the coach and tries to score; play continues until they score or the defence gets a steal or a rebound.",
+   "If the offence scores, they get the ball, sprint back to half court, high-five the coach and try to score again as quickly as they can.",
+   "If the defence gets a steal or a rebound, they sprint to half court, high-five the coach and become the offensive team; the losing team passes the ball to the next team in line and rotates off, and the team rotating in must quickly get ready to defend.",
+   "Games to 3."
+  ],
+  "stepsZh": [
+   "每队3人。一队先防守，一队在半场教练身边等候进攻；其余等候轮换的队在场外互相传球。",
+   "进攻队和教练击掌后开始进攻；直到进攻得分，或防守方抢断或拿到篮板球。",
+   "进攻得分后继续拿球，快跑回半场和教练击掌，再尽快发动下一次进攻。",
+   "防守方抢断或拿到篮板球后，快跑到半场和教练击掌，转为进攻队；输的一队把球传给下一支等候的队并下场，新上场的队要迅速准备防守。",
+   "打到3分。"
+  ],
+  "points": [
+   "Encourage the defence to communicate and be accountable on and off the ball, and remind the players to move and share the ball on offence."
+  ],
+  "pointsZh": [
+   "鼓励防守方相互沟通，有球无球都要尽到责任；提醒进攻时多移动、多分享球。"
+  ],
+  "variations": [
+   "Competitive load: instead of high-fiving the coach, the team scores a basket at the other end and comes back to play.",
+   "Competitive load: run a Champions Court game at both ends; a team that scores runs to play offence on the court at the other end, and a waiting team fills in on defence.",
+   "Technical load: give an extra point for chosen concepts, such as give and go, rebounds or lay-ups.",
+   "Social load: with uneven numbers, the substitutes coach their team while it is on the court.",
+   "Deload: the coach moves around the court for the high fives; the farther away the coach is, the more time the new team has to get into defence."
+  ],
+  "variationsZh": [
+   "竞争负荷：不和教练击掌，改为先到另一端投进一球再回来比赛。",
+   "竞争负荷：两个半场同时进行擂台赛；得分的队跑到另一端去进攻，等候的队补上防守。",
+   "技术负荷：用额外加分强调某些技术，例如传切配合、篮板球、上篮等。",
+   "社交负荷：人数不齐有替补时，替补在本队上场时担任“教练”。",
+   "降低难度：教练在场上移动位置接受击掌；教练离得越远，新上场的队就有越多时间准备防守。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 12 (the only plan that prints it): the item agrees. Steps, key point and all loads as printed (\"games to 3\" is the plan's heading).",
+  "notDrawn": "Free 3 on 3 play on a half court — the plan has no diagram and fixes only the coach at half court.",
+  "zhReviewed": false
  },
  {
   "key": "U10|smallGames|Team Tag",
@@ -892,8 +3332,32 @@
   "source": "[Jr. NBA Starter Plan 2](https://jr.nba.com/basketball-practice-plans/starter/page/2/), 9",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/2/",
   "fibaNameZh": null,
-  "howItRunsZh": "两队，在全场或半场进行。捉人者手持一件号码背心、一件衣服、一个标志桶或其他物品，去抓对方队员。被抓到的队员接过这件物品，成为新的捉人者。游戏持续到教练吹哨或喊停为止，结束时手上没有背心的队员获胜。进阶：所有人都运球。或者每名队员全程拉着搭档的手。",
-  "seq": 213
+  "howItRunsZh": "两队，在全场或半场进行。捉人者手持一件训练背心、一件衣服、一个标志桶或其他物品，去抓对方队员。被抓到的队员接过这件物品，成为新的捉人者。游戏持续到教练吹哨或喊停为止，结束时手上没有背心的队员获胜。进阶：所有人都运球。或者每名队员全程拉着搭档的手。",
+  "seq": 213,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 2",
+  "sourcePage": "Starter Plan 2, Warm Up: Team Tag (6 minutes); the same in Starter Plan 9 and All-Star Plan 5",
+  "steps": [
+   "Divide the group into two teams; one team are the taggers and hold bibs, shirts, cones or another object. Play on a full or half court.",
+   "The taggers try to tag the other team; a tagger who tags a player gives that player the bib (or object), and there is a new tagger.",
+   "The game continues until the coach blows the whistle or calls time; the players who do not have bibs are the winners."
+  ],
+  "stepsZh": [
+   "分成两队；一队当捉人者，手里拿训练背心、上衣、标志桶或其他物品。全场或半场都可以。",
+   "捉人者设法碰到另一队的队员；碰到后把背心（或物品）交给被碰到的人，这个人成为新的捉人者。",
+   "直到教练吹哨或叫停；结束时手里没有背心的队员获胜。"
+  ],
+  "variations": [
+   "Physical load: every player holds a partner's hand throughout the game, both to avoid the taggers and to tag others.",
+   "Technical load: all players have a ball and must dribble while they play; all other rules stay the same."
+  ],
+  "variationsZh": [
+   "体能负荷：每名队员全程和搭档手拉手，一起躲避或一起捉人。",
+   "技术负荷：每人一个球，游戏中必须运球；其他规则不变。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plan 2; Starter Plan 9 and All-Star Plan 5 print the same text. The item agrees. Steps and both loads as printed (the plan's \"The 6 players who do not have bibs\" is given as \"the players\"). Checker: Chinese: howItRunsZh says 号码背心 (a numbered vest) where the steps and the glossary say 训练背心 (bib).",
+  "notDrawn": "A tag game played anywhere inside the area — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U10|smallGames|The Chase Game",
@@ -909,7 +3373,183 @@
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/",
   "fibaNameZh": null,
   "howItRunsZh": "四人一队，每人一球，在全场进行。1号站在底线，2号（追人者）站在罚球线，3号站在半场，4号站在对面底线。听到“开始”后，2号要在3号到达4号所在的底线之前抓到3号。如果3号成功到达，4号成为追人者，向1号所在的底线追2号。追人者一旦抓到被追的人，立即与其交换角色。队员各自统计抓到的次数，抓人最多的前四名在下一局组成一个新队。降低难度：不用球，或缩短场地。加难：只用非惯用手运球。",
-  "seq": 214
+  "seq": 214,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 1",
+  "sourcePage": "Starter Plan 1, Building Skills – Ball Handling: The Chase Game (2-3 games); the same in All-Star Plan 5",
+  "steps": [
+   "Make teams of four; everyone needs a ball. Player 1 starts on the baseline, player 2 (the chaser) at the free-throw line, player 3 at mid-court and player 4 on the opposite baseline.",
+   "When the coach says go, 2 tries to tag 3 before 3 reaches the baseline where 4 is waiting.",
+   "If 3 makes it to the baseline, 4 becomes the new chaser and chases 2, who reverses course and tries to get to the baseline where 1 is.",
+   "If any chaser tags the player they are chasing before that player crosses the baseline, their roles switch at once."
+  ],
+  "stepsZh": [
+   "每组4人，每人一个球。1号站在底线，2号（追的人）站在罚球线，3号站在中线，4号站在对面底线。",
+   "教练说“开始”时，2号设法在3号跑到4号所在的底线之前碰到3号。",
+   "如果3号到了底线，4号就成为新的追的人去追2号；2号掉头，设法跑到1号所在的底线。",
+   "追的人在对方过底线之前碰到对方，两人立即交换角色。"
+  ],
+  "variations": [
+   "Deload: remove the balls or shorten the court distance.",
+   "Competitive load: each player keeps track of how many times they catch and tag another player in a game; the top four catchers form a new team for the next game.",
+   "Technical load: players dribble only with their off hand; this can also be an individual load for advanced players."
+  ],
+  "variationsZh": [
+   "降低难度：不用球，或缩短距离。",
+   "竞争负荷：每人记下自己在一局中追上并碰到别人的次数；次数最多的四人组成新的一组进行下一局。",
+   "技术负荷：只能用非惯用手运球；也可以作为对水平高的队员的个人加难。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plan 1; All-Star Plan 5 prints the same text. The item agrees. Steps and all loads as printed. Drawn from the text, which fixes the four starting spots along the court (the plan has no diagram; sideways the players are placed along one side).",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "2 chases 3",
+     "text": "Starting spots as the plan gives them: 1 on the baseline, 2 (the chaser) at the free-throw line, 3 at mid-court, 4 on the opposite baseline. 2 tries to tag 3 before 3 reaches 4's baseline.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         0.4,
+         11.5
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         5.8,
+         11.5
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         14.0,
+         11.5
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         27.6,
+         11.5
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          14.0,
+          11.5
+         ],
+         [
+          27.0,
+          12.2
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          5.8,
+          11.5
+         ],
+         [
+          25.6,
+          11.2
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "4 chases 2",
+     "text": "3 got there, so 4 becomes the chaser and 2 turns back toward 1's baseline. A chaser who tags the player being chased swaps roles with them at once.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         0.4,
+         11.5
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         25.6,
+         11.2
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         27.4,
+         12.4
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         27.6,
+         10.2
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          25.6,
+          11.2
+         ],
+         [
+          1.2,
+          11.2
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          27.6,
+          10.2
+         ],
+         [
+          3.0,
+          10.4
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
  },
  {
   "key": "U10|smallGames|Jail Break",
@@ -924,8 +3564,26 @@
   "source": "[Jr. NBA Starter Plan 3](https://jr.nba.com/basketball-practice-plans/starter/page/3/), 6, 12",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/3/",
   "fibaNameZh": null,
-  "howItRunsZh": "两队。运球者每人一球，从限制区内出发；防守者沿三分线站开。运球者要设法运球突破防守者，越过三分线。防守者不能抢球，只能用滑步逼对方改变方向。成功突破的运球者变成防守者。一直进行到只剩一名运球者，然后交换角色开始新一局。",
-  "seq": 215
+  "howItRunsZh": "两队。运球者每人一球，从罚球区内出发；防守者沿三分线站开。运球者要设法运球突破防守者，越过三分线。防守者不能抢球，只能用滑步逼对方改变方向。成功突破的运球者变成防守者。一直进行到只剩一名运球者，然后交换角色开始新一局。",
+  "seq": 215,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 3",
+  "sourcePage": "Starter Plan 3, Building Skills – Ball Handling: Jail Break (2 games); the same in Starter Plans 6 and 12",
+  "steps": [
+   "Divide the group into two teams, dribblers and defenders. The dribblers all start inside the key; the defenders start along the three-point line.",
+   "The dribblers all try to dribble past the defenders and over the three-point line; defenders may not steal the ball but can slide their feet to make the dribblers change direction.",
+   "Once a dribbler makes it past the defence, they become a defender.",
+   "Go until only one dribbler is left, then start a new game and switch roles."
+  ],
+  "stepsZh": [
+   "分成两队：运球队和防守队。运球的队员都从罚球区内出发，防守队员沿三分线站开。",
+   "运球队员设法运球突破防守队员、越过三分线；防守队员不能抢球，但可以滑步逼迫运球人改变方向。",
+   "突破成功的运球队员变成防守队员。",
+   "直到只剩一名运球队员，然后开始新的一局，两队交换角色。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plan 3; Starter Plans 6 and 12 print the same text. The item agrees. Steps as printed. Chinese: 限制区 → 罚球区 (keyway, Mini CN p.17), as in the steps.",
+  "notDrawn": "Dribblers in the key and defenders along the three-point line, in any numbers — the plan has no diagram and fixes no single spots.",
+  "zhReviewed": false
  },
  {
   "key": "U10|smallGames|Pivot Tag (Sternschritt-Fangis)",
@@ -934,14 +3592,42 @@
   "type": "games",
   "group": null,
   "kind": "game",
-  "name": "Pivot Tag (Sternschritt-Fangis)",
+  "name": "Pivot Tag",
   "nameZh": "转身捉人",
   "howItRuns": "Everyone has a ball except 2 to 4 catchers. A player touched by a catcher gives up the ball and becomes a catcher. A chased player who holds the ball in both hands and pivots correctly shakes off the catcher, who must then chase someone else; only one catcher at a time can be shaken off this way. The double-dribble rule is suspended. Next step: set the dribbling hand, or change the field size or the number of catchers.",
   "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.5",
   "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "除2至4名捉人者外，每人一球。被捉人者碰到的队员交出球，成为捉人者。被追的队员如果双手持球并做出正确的转身动作，就能甩掉捉人者，捉人者必须改去追别人；每次只能用这种方法甩掉一名捉人者。暂不判两次运球。进阶：指定运球手，或改变场地大小、捉人者人数。",
-  "seq": 216
+  "seq": 216,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.5, Exercises — original title: Sternschritt-Fangis",
+  "steps": [
+   "Everyone has a ball except 2 to 4 catchers.",
+   "A player touched by a catcher gives up the ball and takes over as a catcher.",
+   "A chased player who holds the ball firmly in both hands and starts pivoting correctly sends the catcher off after another player; only one catcher can be shaken off this way.",
+   "The double-dribble rule does not apply in this game."
+  ],
+  "stepsZh": [
+   "除2到4名捉人者外，每人一个球。",
+   "被捉人者碰到的队员交出球，成为捉人者。",
+   "被追的队员双手握紧球、开始做正确的转身时，捉人者必须去追别人；用这种办法只能甩掉一名捉人者。",
+   "这个游戏里不执行两次运球规则。"
+  ],
+  "variations": [
+   "Set the dribbling hand.",
+   "Change the size of the field.",
+   "Change the number of catchers."
+  ],
+  "variationsZh": [
+   "指定运球的手。",
+   "改变场地大小。",
+   "改变捉人者人数。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against BASPO \"Basketball in der Schule\" p.5, read in German: the item agrees. German title out of the name into sourcePage. Steps and the three variations as printed.",
+  "notDrawn": "A tag game played anywhere inside the area — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U10|smallGames|Fir-Tree Tag (Tannenbaum-Fangis)",
@@ -950,14 +3636,42 @@
   "type": "games",
   "group": null,
   "kind": "game",
-  "name": "Fir-Tree Tag (Tannenbaum-Fangis)",
+  "name": "Fir-Tree Tag",
   "nameZh": "圣诞树捉人",
   "howItRuns": "Everyone has a ball and dribbles constantly; 2 to 4 catchers are marked with a band. A touched player becomes a \"fir tree\", feet wide and ball overhead, and is freed when someone dribbles a ball through their legs. Next step: change the field size or the number of catchers, set the hand, or free trees by crawling under their legs instead.",
   "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.5",
   "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "每人一球，全程不停运球；2至4名捉人者戴上标志带。被碰到的队员变成一棵“圣诞树”：双脚大大分开，双手把球举过头顶；有人运球从他的两腿之间穿过，他就被解救。进阶：改变场地大小或捉人者人数，指定运球手，或改为从“树”的两腿之间钻过去来解救。",
-  "seq": 217
+  "howItRunsZh": "每人一球，全程不停运球；2至4名捉人者戴上标志带。被碰到的队员变成一棵“圣诞树”：双脚大大分开，双手把球举过头顶；有人运球从“树”的两腿之间穿过，这棵“树”就被解救。进阶：改变场地大小或捉人者人数，指定运球手，或改为从“树”的两腿之间钻过去来解救。",
+  "seq": 217,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.5, Exercises — original title: Tannenbaum-Fangis",
+  "steps": [
+   "Everyone has a ball and must dribble all the time; 2–4 fixed catchers are chosen and marked with a band.",
+   "A player touched by a catcher becomes a fir tree: feet wide, ball held over the head.",
+   "A fir tree is freed when someone dribbles a ball through between its legs."
+  ],
+  "stepsZh": [
+   "每人一个球，必须一直运球；指定2到4名固定的捉人者，用布带标出。",
+   "被捉人者碰到的队员变成一棵“圣诞树”：双脚分开站，双手把球举过头顶。",
+   "有人运球从“圣诞树”两腿间穿过，这棵树就被救出。"
+  ],
+  "variations": [
+   "Change the size of the field.",
+   "Set the dribbling hand.",
+   "Change the number of catchers.",
+   "Change how a tree is freed: crawl under its legs."
+  ],
+  "variationsZh": [
+   "改变场地大小。",
+   "指定运球的手。",
+   "改变捉人者人数。",
+   "改变解救方式：从“树”的两腿下爬过去。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against BASPO \"Basketball in der Schule\" p.5, read in German: the item agrees. German title out of the name into sourcePage. Steps and the four variations as printed. Chinese: 他 removed.",
+  "notDrawn": "A tag game played anywhere inside the area — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U10|smallGames|Rabbit Hunt (Hasenjagd)",
@@ -966,14 +3680,30 @@
   "type": "games",
   "group": null,
   "kind": "game",
-  "name": "Rabbit Hunt (Hasenjagd)",
+  "name": "Rabbit Hunt",
   "nameZh": "猎兔",
   "howItRuns": "Three roles: rabbits, who have a ball; hunters, who have none; and stationary players, \"X\". Hunters chase rabbits. A rabbit under pressure can dribble away or pass to an X, who passes back quickly. A hunter who touches a rabbit swaps roles with them.",
   "source": "[J+S-Kids Basketball](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-6_d.pdf) Lesson 6",
   "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-6_d.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "三种角色：兔子（有球）、猎人（无球）和站在原地不动的队员“X”。猎人追兔子。兔子受到逼抢时，可以运球逃开，也可以传给某个X，X要快速回传。猎人碰到兔子后，两人交换角色。",
-  "seq": 218
+  "seq": 218,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 6: Passen 2 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "Lesson 6 (Passen 2), main part, 12 minutes, p.1 — original title: Hasenjagd",
+  "steps": [
+   "The children with a ball (the rabbits) are chased by the children without a ball (the hunters).",
+   "A rabbit under attack can try to escape by dribbling, or pass the ball to a stationary child (X), who passes it back as quickly as possible.",
+   "A rabbit touched by a hunter becomes a hunter, and the hunter becomes a rabbit."
+  ],
+  "stepsZh": [
+   "有球的孩子当“兔子”，没球的孩子当“猎人”去追兔子。",
+   "兔子被追时，可以运球逃跑，也可以把球传给一个站着不动的孩子（X），X要尽快把球传回来。",
+   "兔子被猎人碰到就变成猎人，猎人变成兔子。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against J+S-Kids Lesson 6 (Passen 2), p.1, read in German: the item agrees. German title out of the name into sourcePage. Steps as printed.",
+  "notDrawn": "Free chasing with stationary passers anywhere — the lesson shows no figure for it and fixes no positions.",
+  "zhReviewed": false
  },
  {
   "key": "U10|smallGames|Ball Depot (Das Balldepot)",
@@ -982,14 +3712,36 @@
   "type": "games",
   "group": null,
   "kind": "game",
-  "name": "Ball Depot (Das Balldepot)",
+  "name": "Ball Depot",
   "nameZh": "传球入库",
   "howItRuns": "Two teams, each with a ball cart. Pairs cross the court passing one ball between them and put it in the other team's cart. The first team with an empty cart wins. Next step: each team has a ball thief who intercepts passes and dribbles stolen balls to the other team's cart.",
   "source": "[J+S-Kids Basketball](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-9_d.pdf) Lesson 9",
   "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-9_d.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "两队，每队一辆球车。两人一组，相互传一个球穿过场地，把球放进对方队的球车。先把自己球车清空的队获胜。进阶：每队派一名“偷球者”，拦截对方的传球，并把抢到的球运到对方队的球车里。",
-  "seq": 219
+  "seq": 219,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 9: Passen 3 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "Lesson 9 (Passen 3), introduction, 10 minutes, p.1 — original title: Das Balldepot (Passvariante), the passing version",
+  "steps": [
+   "Two teams, each with a ball cart.",
+   "Each pair takes a ball and crosses the court with passes to put the ball in the other team's ball cart.",
+   "The first team to empty its ball cart wins."
+  ],
+  "stepsZh": [
+   "两队，每队一辆球车。",
+   "每两人拿一个球，用传球穿过球场，把球放进对方的球车。",
+   "最先清空自己球车的队获胜。"
+  ],
+  "variations": [
+   "Each team has a ball thief who tries to intercept passes; a thief who succeeds dribbles to the other team's cart and puts the ball in it."
+  ],
+  "variationsZh": [
+   "每队有一名“偷球者”设法拦截传球；拦截成功就运球到对方球车，把球放进去。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against J+S-Kids Lesson 9 (Passen 3), p.1, read in German (the Lesson 9 PDF opened at the cited link): the item agrees. German title out of the name into sourcePage. Steps and the variant as printed. U8 \"The Ball Carts\" (Lesson 4) is the dribbling version.",
+  "notDrawn": "Pairs cross the court passing — the lesson shows no figure for it and does not fix where the carts stand.",
+  "zhReviewed": false
  },
  {
   "key": "U10|smallGames|Hit Relay (Treff-Stafette)",
@@ -998,14 +3750,42 @@
   "type": "games",
   "group": null,
   "kind": "game",
-  "name": "Hit Relay (Treff-Stafette)",
+  "name": "Hit Relay",
   "nameZh": "投篮寻宝接力",
   "howItRuns": "Groups of 4 or 5 under one basket; all but two have a ball, and there is a pile of \"treasure\" (bottle caps, small cones or cards). On \"go\", ball carriers do a dribbling task, for example moving a tennis ball between small cones, then shoot. Balls are rolled back through the legs of waiting players to a player without a ball. A basket earns the shooter 2 treasure pieces and a miss 1. When the treasure is gone, the group with the most pieces wins. Next step: change the shooting distance.",
   "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.8",
   "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "4或5人一组，在同一个篮筐下；除两人外每人一球，另有一堆“宝物”（瓶盖、小标志桶或卡片）。听到“开始”后，持球者先完成一项运球任务（例如在小标志桶之间移动一个网球），然后投篮。球从等待队员的两腿之间滚回，交给没有球的队员。投进得2件宝物，投失得1件。宝物拿完后，宝物最多的小组获胜。进阶：改变投篮距离。",
-  "seq": 220
+  "howItRunsZh": "4或5人一组，在同一个篮筐下；除两人外每人一球，另有一堆“宝藏”（瓶盖、小标志桶或卡片）。听到“开始”后，持球者先完成一项运球任务（例如在小标志桶之间移动一个网球），然后投篮。球从等待队员的两腿之间滚回，交给没有球的队员。投进得2件宝藏，投失得1件。宝藏拿完后，宝藏最多的小组获胜。进阶：改变投篮距离。",
+  "seq": 220,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.8, Exercises — original title: Treff-Stafette",
+  "steps": [
+   "The players stand in groups of 4 or 5, each group under a basket; all but two players have a ball.",
+   "On \"Go!\" the players with a ball do a dribbling task (e.g. while dribbling, move a tennis ball from one small cone to another) and then shoot at the basket.",
+   "A player who scores may fetch two pieces of treasure (bottle caps, small cones, playing cards and so on), dribbling; a player who misses may fetch one.",
+   "The balls are rolled from behind through the legs of the waiting players to a player without a ball.",
+   "The game ends when the treasure is shared out; the group with the most pieces wins."
+  ],
+  "stepsZh": [
+   "分成4到5人一组，每组站在一个篮筐下；除两人外，每人一个球。",
+   "听到“开始！”，有球的队员先完成一项运球任务（例如一边运球，一边把网球从一个小标志桶上移到另一个上），然后投篮。",
+   "投中的队员可以运球去拿两件“宝藏”（瓶盖、小标志桶、纸牌等）；没投中的可以拿一件。",
+   "球从后面滚过等候队员的两腿之间，传到一名没球的队员手里。",
+   "宝藏分完时游戏结束，宝藏最多的一组获胜。"
+  ],
+  "variations": [
+   "Change the shooting distance.",
+   "Add an extra task."
+  ],
+  "variationsZh": [
+   "改变投篮距离。",
+   "增加一项附加任务。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against BASPO \"Basketball in der Schule\" p.8, read in German: the item agrees. German title out of the name into sourcePage. Steps and both variations as printed (the treasure is fetched dribbling). Checker: Chinese: howItRunsZh calls the treasure 宝物 while the steps and the glossary say 宝藏; made consistent.",
+  "notDrawn": "Groups under their own baskets with a free dribbling task — no positions are fixed.",
+  "zhReviewed": false
  },
  {
   "key": "U10|game|Line Ball (Linienball)",
@@ -1014,14 +3794,40 @@
   "type": "games",
   "group": null,
   "kind": "game",
-  "name": "Line Ball (Linienball)",
+  "name": "Line Ball",
   "nameZh": "过线球",
   "howItRuns": "Two teams, one ball. A team scores by getting the ball behind the opponents' baseline using passes only. BASPO's school version plays across the hall in 2 to 4 fields with teams of 2 or 3: passing and pivoting only, no dribbling, and a point for placing the ball on the floor behind the line without travelling. Next step (school version): change the field size or team size, play a league or rotation tournament, or allow a set number of dribbles.",
   "source": "[J+S-Kids Basketball](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-6_d.pdf) Lesson 6; [BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.9",
   "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-6_d.pdf",
   "fibaNameZh": null,
   "howItRunsZh": "两队，一个球。只能通过传球把球带到对方底线后面才得分。BASPO的学校版本在场馆内横向分成2至4个场地，每队2或3人：只能传球和转身，不能运球，在不走步的前提下把球放到线后的地面上得1分。进阶（学校版本）：改变场地大小或每队人数，进行联赛或轮换赛，或允许规定次数的运球。",
-  "seq": 256
+  "seq": 256,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 6: Passen 2 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet); Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "J+S-Kids Lesson 6 (Passen 2), introduction, 13 minutes, p.1; BASPO \"Basketball in der Schule\" p.9 — original title: Linienball",
+  "steps": [
+   "Two teams, one ball.",
+   "Each team tries, using passes only, to put the ball down behind the opponents' baseline."
+  ],
+  "stepsZh": [
+   "两队，一个球。",
+   "每队只用传球，设法把球放到对方底线后面。"
+  ],
+  "variations": [
+   "School version (BASPO p.9): play across the hall on two to four fields, teams of 2 or 3; with the ball a player may only pass or pivot, and a point is scored when the ball is put on the floor behind the line without travelling.",
+   "School version: change the field size or the team size.",
+   "School version: play it as a tournament (league, rotation tournament and so on).",
+   "School version: allow a set number of dribbles."
+  ],
+  "variationsZh": [
+   "学校版（BASPO第9页）：在场馆里横向分成两到四块场地，每队2到3人；持球时只能传球或转身，持球没有走步并把球放到线后地上，得1分。",
+   "学校版：改变场地大小或每队人数。",
+   "学校版：以比赛形式进行（联赛、轮换赛等）。",
+   "学校版：允许运球规定的次数。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against J+S-Kids Lesson 6 p.1 and BASPO p.9, read in German: the item agrees. German title out of the name into sourcePage. Steps from the lesson, the school version and its variations from BASPO.",
+  "notDrawn": "Free passing play toward a line — neither source fixes positions.",
+  "zhReviewed": false
  },
  {
   "key": "U10|game|Criss Cross Game",
@@ -1036,8 +3842,268 @@
   "source": "[Jr. NBA Starter Plan 4](https://jr.nba.com/basketball-practice-plans/starter/page/4/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/4/",
   "fibaNameZh": null,
-  "howItRunsZh": "3人一队，在半场进行，一个球。防守队从底线出发；进攻队在三分线外的两侧侧翼和弧顶出发。防守者沿底线从最左侧向最右侧传球，最右侧的防守者传给离他最近的进攻侧翼。然后防守者冲刺出去防守斜对面的队员，中间的防守者防弧顶，同时进攻者把球从右向左转移。球到达另一侧后开始实战。得分的队继续进攻；防守成功的队下一回合进攻。无论哪种情况，都换上新的防守队。先得3分获胜。",
-  "seq": 257
+  "howItRunsZh": "3人一队，在半场进行，一个球。防守队从底线出发；进攻队在三分线外的两侧侧翼和弧顶出发。防守者沿底线从最左侧向最右侧传球，最右侧的防守者传给离自己最近的进攻侧翼。然后防守者冲刺出去防守斜对面的队员，中间的防守者防弧顶，同时进攻者把球从右向左换边传球。球到达另一侧后开始实战。得分的队继续进攻；防守成功的队下一回合进攻。无论哪种情况，都换上新的防守队。先得3分获胜。",
+  "seq": 257,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 4",
+  "sourcePage": "Starter Plan 4, Team Concepts: Criss Cross Game (games to 3)",
+  "steps": [
+   "On a half court make several teams of 3. One team starts on defence, lined up on the baseline; one team starts on offence outside the three-point line, with players at each wing and at the top of the key.",
+   "The defender on the far left of the baseline passes to the teammate next to them, who passes to the teammate on the far right of the baseline, who passes out to the offensive wing closest to them.",
+   "After passing, the defenders run out to guard the player diagonal from them; the middle defender guards the player at the top of the key.",
+   "Once the offence receives the pass, they quickly reverse the ball from right to left as the defence closes out; once the ball reaches the opposite side, the offence can attack and the game is live.",
+   "If the offence scores, they stay on offence and a new defensive team rotates in; if the defence gets a stop, they go on offence and a new defensive team rotates in.",
+   "Teams keep track of their scores; the first team to score three points wins."
+  ],
+  "stepsZh": [
+   "在半场组织多支3人小队。一队先防守，在底线排开；一队进攻，站在三分线外两个侧翼和弧顶。",
+   "底线最左边的防守队员传给旁边的队友，再传给底线最右边的队友，由其传给离自己最近的进攻侧翼。",
+   "传球后防守队员冲出去防守自己斜对面的进攻队员；中间的防守队员防弧顶。",
+   "进攻方接球后，趁防守扑防时迅速从右向左换边传球；球到达另一侧后即可进攻，比赛开始。",
+   "进攻得分则继续进攻，换一支新队上来防守；防守成功则转为进攻，也换一支新队上来防守。",
+   "各队记分，先得3分的队获胜。"
+  ],
+  "variations": [
+   "Deload: remove the middle defender, so the offence has a 3 on 2 advantage after reversing the ball.",
+   "Social load: give each team 30 seconds to huddle up and plan before its offensive turn."
+  ],
+  "variationsZh": [
+   "降低难度：去掉中间的防守队员，换边传球后进攻方形成3打2。",
+   "社交负荷：每队进攻前给30秒时间围在一起商量战术。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plan 4 (the only plan that prints it): the item agrees. Steps and both loads as printed. Drawn from the text, which fixes every starting spot and pass (the plan has no diagram); the defending team is drawn as 4–6 while it passes along the baseline. Chinese: 他 removed.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Pass along the baseline",
+     "text": "The defending team (drawn here as 4, 5, 6) passes along the baseline from left to right, and 6 passes out to the nearest attacking wing, 3. Attackers: 1 left wing, 2 top, 3 right wing.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         1.6,
+         7.6
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         7.5,
+         9.4
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         13.4,
+         7.6
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         4.0,
+         0.4
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         7.5,
+         0.4
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         11.0,
+         0.4
+        ]
+       }
+      ],
+      "balls": [
+       4
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 4,
+        "path": [
+         [
+          4.0,
+          0.4
+         ],
+         [
+          7.5,
+          0.4
+         ]
+        ],
+        "receiver": 5
+       },
+       {
+        "kind": "pass",
+        "player": 5,
+        "path": [
+         [
+          7.5,
+          0.4
+         ],
+         [
+          11.0,
+          0.4
+         ]
+        ],
+        "receiver": 6
+       },
+       {
+        "kind": "pass",
+        "player": 6,
+        "path": [
+         [
+          11.0,
+          0.4
+         ],
+         [
+          13.4,
+          7.6
+         ]
+        ],
+        "receiver": 3
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Criss-cross and reverse",
+     "text": "The defenders run out to guard the player diagonal from them (the middle one takes the top) while the offence reverses the ball from right to left; once it reaches 1 the game is live.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         1.6,
+         7.6
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         7.5,
+         9.4
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         13.4,
+         7.6
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         4.0,
+         0.4
+        ]
+       },
+       {
+        "at": [
+         7.5,
+         0.4
+        ]
+       },
+       {
+        "at": [
+         11.0,
+         0.4
+        ]
+       }
+      ],
+      "balls": [
+       3
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": -1,
+        "path": [
+         [
+          4.0,
+          0.4
+         ],
+         [
+          12.3,
+          6.8
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": -2,
+        "path": [
+         [
+          7.5,
+          0.4
+         ],
+         [
+          7.5,
+          8.3
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": -3,
+        "path": [
+         [
+          11.0,
+          0.4
+         ],
+         [
+          2.7,
+          6.8
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 3,
+        "path": [
+         [
+          13.4,
+          7.6
+         ],
+         [
+          7.5,
+          9.4
+         ]
+        ],
+        "receiver": 2
+       },
+       {
+        "kind": "pass",
+        "player": 2,
+        "path": [
+         [
+          7.5,
+          9.4
+         ],
+         [
+          1.6,
+          7.6
+         ]
+        ],
+        "receiver": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
  },
  {
   "key": "U10|game|Scrimmage Activity",
@@ -1050,10 +4116,36 @@
   "nameZh": "攻防教学赛",
   "howItRuns": "Two teams, two halves. In the first half one team attacks at one end and the other defends. When the defence gets the ball, it goes to the other end and shoots, with no defence, until it scores; then the ball comes back for another contested possession. At half time the defending team is probably ahead, since it scored every time it had the ball. The teams swap in the second half. The coach can change how a contested possession scores, for example getting the ball into the key or a shot hitting the ring.",
   "source": "Start Coaching, Plan 9",
-  "sourceUrl": null,
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "两队，分上下半场。上半场一队在一端进攻，另一队防守。防守方得球后，跑到另一端无人防守地投篮，直到投进为止；然后球回来，再进行一次有对抗的回合。到中场时，防守队很可能领先，因为它每次得球都得分。下半场两队互换。教练可以改变对抗回合的得分方式，例如把球带进限制区，或投篮碰到篮筐即得分。",
-  "seq": 258
+  "howItRunsZh": "两队，分上下半场。上半场一队在一端进攻，另一队防守。防守方得球后，跑到另一端无人防守地投篮，直到投进为止；然后球回来，再进行一次有对抗的回合。到中场时，防守队很可能领先，因为它每次得球都得分。下半场两队互换。教练可以改变对抗回合的得分方式，例如把球带进罚球区，或投篮碰到篮筐即得分。",
+  "seq": 258,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #9, Contested Activities: Scrimmage Activity (10 mins), p.54; the same in Plan #10, p.59",
+  "steps": [
+   "Play the game in 2 halves.",
+   "In the first half one team is on offence at one end and the other team is on defence.",
+   "When the defence gets the ball, they go to the other end and shoot until they score, with no defence played against them; then the ball comes back for another contested possession.",
+   "At half time the team on defence is probably ahead, as it scored every time it had the ball.",
+   "The teams swap in the second half."
+  ],
+  "stepsZh": [
+   "比赛分上下两个半场。",
+   "上半场一队在一端进攻，另一队防守。",
+   "防守方得球后到另一端投篮，直到投进为止，没有人防守；然后球拿回来，再打一个有对抗的回合。",
+   "半场时，防守的一队大概会领先，因为每次拿到球都能得分。",
+   "下半场两队交换。"
+  ],
+  "points": [
+   "The coach can vary how a team scores in the contested possessions, e.g. getting the ball into the key, or a shot hitting the ring."
+  ],
+  "pointsZh": [
+   "教练可以改变有对抗回合的得分方式，例如把球送进罚球区，或投篮碰到篮圈就算。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #9 p.54; Plan #10 p.59 prints the same. The item agrees. Steps and the teaching point as printed. Chinese: 限制区 → 罚球区 (keyway, Mini CN p.17), as in the steps.",
+  "notDrawn": "Full-court play with free positions — the plan shows no figure for it.",
+  "zhReviewed": false
  },
  {
   "key": "U10|game|5 v 5 closing game (Spiel 5 gegen 5)",
@@ -1062,14 +4154,28 @@
   "type": "games",
   "group": null,
   "kind": "game",
-  "name": "5 v 5 closing game (Spiel 5 gegen 5)",
+  "name": "5 v 5 closing game",
   "nameZh": "5对5收尾比赛",
   "howItRuns": "Every J+S-Kids lesson ends with 15 minutes of 5 v 5. Where side baskets are available, play 3 v 3 across the width of the court instead.",
   "source": "[J+S-Kids Basketball](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-6_d.pdf) Lesson 6 (all lessons)",
   "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-6_d.pdf",
   "fibaNameZh": null,
-  "howItRunsZh": "每节J+S-Kids训练课都以15分钟的5对5结束。如果有侧面篮筐，就改为横向使用场地打3对3。",
-  "seq": 259
+  "howItRunsZh": "每节J+S-Kids训练课都以15分钟的5对5结束。如果有边筐，就改为横场打3对3。",
+  "seq": 259,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 6: Passen 2 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "Every J+S-Kids lesson ends with it, 15 minutes (opened: Lessons 1, 2, 3, 4, 5, 6 and 9), e.g. Lesson 6 p.2 — original title: Spiel 5 gegen 5",
+  "steps": [
+   "End the lesson with 15 minutes of 5 v 5.",
+   "If side baskets are available, play 3 v 3 across the width of the court."
+  ],
+  "stepsZh": [
+   "每节课最后进行15分钟的5对5比赛。",
+   "如果有边筐，就横场打3对3。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against the closing part of J+S-Kids Lessons 1, 2, 3, 4, 5, 6 and 9, read in German: each ends with 15 minutes of 5 v 5, or 3 v 3 across the court where there are side baskets. The item agrees. German title out of the name into sourcePage. Checker: Chinese: howItRunsZh says 侧面篮筐 while the steps and the glossary (Mini CN p.41) say 边筐.",
+  "notDrawn": "A free 5 v 5 game — nothing to draw.",
+  "zhReviewed": false
  },
  {
   "key": "U12|smallGames|1 on 1 Dribble Duel",
@@ -1758,5 +4864,71 @@
   "fibaNameZh": null,
   "howItRunsZh": "实力均衡的两队各5人，全场。每名球员对位一名对手，全场盯防。教练强调全场紧逼，无球防守人保持在球线上。先到5分者胜。",
   "seq": 472
+ },
+ {
+  "key": "U10|game|Tower Ball",
+  "age": "U10",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Tower Ball",
+  "nameZh": "塔球",
+  "howItRuns": "A team scores a point by passing the ball to its player standing on a \"tower\": a vaulting box placed in the key two metres from the basket, one at each end. Throw-ins are taken from behind the box.",
+  "howItRunsZh": "把球传给站在“塔”上的本队队员，就得1分；“塔”是放在罚球区内、离篮筐两米的跳箱，两端各一个。发界外球在跳箱后面进行。",
+  "source": "J+S-Kids Lesson 9 p.1",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-9_d.pdf",
+  "fibaNameZh": null,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 9: Passen 3 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "Lesson 9 (Passen 3), introduction, 10 minutes, p.1 — original title: Turmball",
+  "steps": [
+   "Place two towers (vaulting boxes), each in the key two metres from a basket; each team has a player on a tower.",
+   "A team gets a point when it passes the ball to its player on the tower.",
+   "The throw-in is taken from behind the box."
+  ],
+  "stepsZh": [
+   "放两个“塔”（跳箱），各放在罚球区内离篮筐两米处；每队有一名队员站在塔上。",
+   "把球传给站在塔上的本队队员，这队得1分。",
+   "界外球在跳箱后面发。"
+  ],
+  "verification": "verified",
+  "checkNote": "New. From J+S-Kids Lesson 9 (Passen 3), p.1, read in German (one ball, bibs, 2 boxes). Checked against all items/*.json: the nearest are Hoop Ball and Munnsy Hoops (U6–U7, floor hoops, no basket) — Tower Ball uses a box near the basket and fits U10.",
+  "notDrawn": "Only the towers are fixed (in the key, two metres from each basket); play is free.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|game|Score and Defend",
+  "age": "U10",
+  "block": "game",
+  "type": "games",
+  "group": null,
+  "kind": "game",
+  "name": "Score and Defend",
+  "nameZh": "得分与防守",
+  "howItRuns": "Each team lines up on the baseline with a ball. On the coach's signal both try to attack the other basket with passes only and score. The first team to score hands its ball to the coach in the middle of the court and defends against the other team, which attacks the other way on the coach's signal, until a basket. A basket scores 2 points and winning the ball 3; after each basket the teams start again from the baseline.",
+  "howItRunsZh": "每队持一个球在底线排好。教练发出信号后，两队只用传球向对面篮筐进攻，设法投进。先投进的一队把球交给站在球场中间的教练，然后防守另一队；另一队听教练信号向另一端进攻，打到投进为止。投进得2分，抢到球得3分；每次投进后，两队回到底线重新开始。",
+  "source": "J+S-Kids Lesson 9 p.2",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-9_d.pdf",
+  "fibaNameZh": null,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 9: Passen 3 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "Lesson 9 (Passen 3), main part, 15 minutes, p.2 — original title: Treffen und Verteidigen",
+  "steps": [
+   "Each team lines up on the baseline with a ball.",
+   "On the coach's signal the teams try, with passes only, to attack the other basket and score.",
+   "The first team to score hands its ball to the coach (C), who stands in the middle of the court, and then defends against the other team, which attacks the other side on the coach's signal.",
+   "Play until a basket is scored.",
+   "A basket scores 2 points, a ball won 3; after each basket the teams start again on the baseline."
+  ],
+  "stepsZh": [
+   "每队持一个球在底线排好。",
+   "教练发出信号后，两队只用传球向对面篮筐进攻，设法投进。",
+   "先投进的一队把球交给站在球场中间的教练（C），然后防守另一队；另一队听教练信号向另一侧进攻。",
+   "打到有人投进为止。",
+   "投进得2分，抢到球得3分；每次投进后，两队回到底线重新开始。"
+  ],
+  "verification": "verified",
+  "checkNote": "New. From J+S-Kids Lesson 9 (Passen 3), p.2, read in German (2 balls, bibs). Checked against all items/*.json: no item has this race-then-defend passing game (Line Ball and the Jr. NBA transition games differ).",
+  "notDrawn": "The lesson's text fixes only the baseline start and the coach in the middle; play is free.",
+  "zhReviewed": false
  }
 ]
