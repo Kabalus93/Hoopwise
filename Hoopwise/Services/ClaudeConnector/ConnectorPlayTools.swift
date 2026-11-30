@@ -58,11 +58,11 @@ extension ConnectorToolRegistry {
                 "actions": ["type": "array", "description": "In the order they happen.", "items": [
                     "type": "object",
                     "properties": [
-                        "kind": ["type": "string", "enum": ["cut", "dribble", "pass", "shot", "screen"]],
+                        "kind": ["type": "string", "enum": ["cut", "dribble", "pass", "handoff", "shot", "screen"]],
                         "player": ["type": "integer"],
                         "path": ["type": "array", "items": point,
                                  "description": "cut/dribble/screen: where the player goes ([[x,y]]) or bends then the end"],
-                        "to": ["type": "integer", "description": "pass: the receiver's number"],
+                        "to": ["type": "integer", "description": "pass / handoff: the receiver's number. A hand-off (DHO) is ALWAYS kind handoff, never a short pass"],
                         "shape": ["type": "string", "enum": ["straight", "curved"]],
                     ],
                     "required": ["kind", "player"],
@@ -71,6 +71,11 @@ extension ConnectorToolRegistry {
                     "type": "object",
                     "properties": ["text": ["type": "string"], "x": ["type": "number"], "y": ["type": "number"]],
                     "required": ["text", "x", "y"],
+                ]],
+                "areas": ["type": "array", "description": "The floor a player covers: owner (offense number) or defender (1…), and a path outline or a radius ring", "items": [
+                    "type": "object",
+                    "properties": ["owner": ["type": "integer"], "defender": ["type": "integer"],
+                                   "path": ["type": "array", "items": point], "radius": ["type": "number"]],
                 ]],
             ],
         ]

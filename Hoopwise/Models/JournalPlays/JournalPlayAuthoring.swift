@@ -77,6 +77,10 @@ enum JournalPlayAuthoring {
     • defense_mode: "man" | "2-3" | "3-2" | "off" — AUTO DEFENSE: defenders are placed for you and follow the offense in \
     playback (man: matched to the nearest player, one each, ball–you–man positions, and on every screen the two defenders \
     SWITCH; zones shift toward the ball). Set it on the first step; later steps carry it. With it on, do not give "defense".
+    • areas: [{"owner": 4}, {"defender": 2, "path": [[2, 3], [5, 3], [5, 7], [2, 7]]}] — the floor a player (or defender, 1…) covers, \
+    drawn as a soft wash in their colour: an outline "path" (≥ 3 points, drawn as one smooth closed curve) or, without one, a ring \
+    around them ("radius", default 2.4). A defender's area carries to the next steps; an attacker's belongs to its step. Use them \
+    sparingly: a zone's areas, the floor a spacer must fill — not on every step.
     • notes: [{"text": "Rebound", "x": 3.5, "y": 4}] — a word or two written on the court; a single character is drawn large (①).
 
     PLAYBACK follows the order the actions are written, each as soon as it can: everyone free moves at once; a pass leaves \
@@ -259,6 +263,44 @@ enum JournalPlayAuthoring {
                 }
                 if text.count > 14 { warnings.append("\(label).notes[\(i)]: \"\(text)\" is long for the court; a word or two reads best.") }
                 return D.Note(text: text, at: try point(note, "\(label).notes[\(i)]", court: court))
+            }
+        }
+
+        // Areas players cover (30 Nov 2026): {"owner": 5} or {"defender": 2},
+        // with an outline "path" [[x, y], …] (≥ 3 points) or, without one, a
+        // ring around them ("radius", default 2.4 m). Given = replaces.
+        if let areas = spec["areas"] {
+            guard let list = areas as? [Any] else { throw JournalPlayAuthoringError.invalid("\(label).areas: a list.") }
+            d.areas = try list.enumerated().map { i, item in
+                let where_ = "\(label).areas[\(i)]"
+                guard let area = item as? [String: Any] else {
+                    throw JournalPlayAuthoringError.invalid("\(where_): {\"owner\" or \"defender\", \"path\" or \"radius\"}.")
+                }
+                var owner: Int?
+                var center: P?
+                if let n = int(area["owner"]) {
+                    guard let p = d.player(n) else { throw JournalPlayAuthoringError.invalid("\(where_).owner: no player \(n) on the floor.") }
+                    owner = n; center = p.at
+                } else if let k = int(area["defender"]) {
+                    guard d.defense.indices.contains(k - 1) else {
+                        throw JournalPlayAuthoringError.invalid("\(where_).defender: \(k) — there are \(d.defense.count) defenders (1…).")
+                    }
+                    owner = D.defenderActor(k - 1); center = d.defense[k - 1].at
+                }
+                if let raw = area["path"] as? [Any] {
+                    let outline: [P] = try raw.map { pt in
+                        guard let xy = pt as? [Any], xy.count == 2, let x = (xy[0] as? NSNumber)?.doubleValue,
+                              let y = (xy[1] as? NSNumber)?.doubleValue else {
+                            throw JournalPlayAuthoringError.invalid("\(where_).path: [[x, y], …].")
+                        }
+                        return P(x, y)
+                    }
+                    guard outline.count >= 3 else { throw JournalPlayAuthoringError.invalid("\(where_).path: at least 3 points.") }
+                    return D.Area(outline: outline, owner: owner ?? JournalPlayMath.areaOwner(outline, in: d))
+                }
+                guard let center else { throw JournalPlayAuthoringError.invalid("\(where_): a ring needs an owner or a defender.") }
+                let radius = (area["radius"] as? NSNumber)?.doubleValue ?? JournalPlayMath.ringRadius
+                return D.Area(outline: JournalPlayMath.ring(around: center, radius: min(max(radius, 0.8), 6)), owner: owner)
             }
         }
 
@@ -581,6 +623,15 @@ enum JournalPlayAuthoring {
         ]
         if let mode = d.defenseMode { out["defense_mode"] = mode == .man ? "man" : mode == .zone23 ? "2-3" : "3-2" }
         if !d.notes.isEmpty { out["notes"] = d.notes.map { ["text": $0.text, "x": r($0.at.x), "y": r($0.at.y)] } }
+        if !d.areas.isEmpty {
+            out["areas"] = d.areas.map { area -> [String: Any] in
+                var item: [String: Any] = ["path": area.outline.map { [r($0.x), r($0.y)] }]
+                if let o = area.owner {
+                    if let k = D.defenderIndex(o) { item["defender"] = k + 1 } else { item["owner"] = o }
+                }
+                return item
+            }
+        }
         return out
     }
 

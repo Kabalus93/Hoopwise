@@ -169,6 +169,7 @@ struct JournalPlaysScreen: View {
         .task {
             JournalPlayLibrary.seedIfNeeded(context)
             JournalPlayLibrary.removeDuplicateStarters(context)
+            JournalPlayLibrary.repairHandoffs(context)
             #if DEBUG
             debugOpen()
             #endif

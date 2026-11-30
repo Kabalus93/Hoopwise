@@ -183,6 +183,17 @@ struct EditorToolGlyph: View {
                 band.move(to: p(0.14, 0.86)); band.addLine(to: p(0.86, 0.86))
                 context.stroke(band, with: ink, style: stroke)
 
+            case .area:
+                // A soft blob of floor with the player standing in it: a
+                // light wash, one stroke round it, a small dot inside.
+                let blob = JournalPlayDiagramView.closedCurve([
+                    p(0.20, 0.30), p(0.52, 0.14), p(0.84, 0.30), p(0.86, 0.66), p(0.56, 0.86), p(0.18, 0.70),
+                ])
+                context.fill(blob, with: colored ? .color(JPalette.play.opacity(0.22)) : .color(.white.opacity(0.25)))
+                context.stroke(blob, with: ink, style: stroke)
+                let d = s * 0.16
+                context.fill(Path(ellipseIn: CGRect(x: s * 0.50 - d / 2, y: s * 0.50 - d / 2, width: d, height: d)), with: ink)
+
             case .erase:
                 // An eraser on the bias: the working end filled.
                 var block = Path(roundedRect: CGRect(x: -s * 0.36, y: -s * 0.16, width: s * 0.72, height: s * 0.32),

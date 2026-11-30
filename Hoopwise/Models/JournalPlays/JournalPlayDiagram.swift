@@ -145,6 +145,17 @@ nonisolated struct JournalPlayDiagram: Codable, Equatable, Sendable {
         var at: JournalCourtPoint
     }
 
+    /// AREAS (30 Nov 2026, Luther: "zones as in areas that a player covers
+    /// … highlights in a sophisticated and thoughtful way"): a closed outline
+    /// on the floor, owned by the player or defender who covers it (an
+    /// offensive number, or a defender's actor number — see
+    /// `defenderActor`), or nobody's. Drawn under the court lines as a soft
+    /// wash in the owner's colour.
+    struct Area: Codable, Equatable, Sendable {
+        var outline: [JournalCourtPoint]
+        var owner: Int?
+    }
+
     var offense: [Player] = []
     var defense: [Defender] = []
     /// The players with a ball when the step starts, one entry per ball. A
@@ -172,6 +183,9 @@ nonisolated struct JournalPlayDiagram: Codable, Equatable, Sendable {
     /// included, as `JournalPlayCourt.point` draws), so it lands on the same
     /// spot at any size. nil = none; written only when present.
     var ink: Data? = nil
+    /// The areas players cover (written only when there are some, so older
+    /// builds read the step without them).
+    var areas: [Area] = []
     static let inkScale: CGFloat = 40
 
     /// The first ball's holder: the play's ball when there is only one.
@@ -213,7 +227,7 @@ nonisolated struct JournalPlayDiagram: Codable, Equatable, Sendable {
     // Stored as before with `ball` (the first holder) beside `balls`, so a
     // build from before several balls still reads a drawing's first ball,
     // and a drawing it saved (no `balls`) reads back as that one ball.
-    private enum CodingKeys: String, CodingKey { case offense, defense, ball, balls, actions, notes, cones, defenseMode, defenseScheme, lanes, ink }
+    private enum CodingKeys: String, CodingKey { case offense, defense, ball, balls, actions, notes, cones, defenseMode, defenseScheme, lanes, ink, areas }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -229,6 +243,7 @@ nonisolated struct JournalPlayDiagram: Codable, Equatable, Sendable {
         defenseScheme = try? c.decodeIfPresent(DefenseScheme.self, forKey: .defenseScheme)
         lanes = (try? c.decodeIfPresent(Bool.self, forKey: .lanes)) ?? false
         ink = try? c.decodeIfPresent(Data.self, forKey: .ink)
+        areas = (try? c.decodeIfPresent([Area].self, forKey: .areas)) ?? []
     }
 
     func encode(to encoder: Encoder) throws {
@@ -244,6 +259,7 @@ nonisolated struct JournalPlayDiagram: Codable, Equatable, Sendable {
         try c.encodeIfPresent(defenseScheme, forKey: .defenseScheme)
         if lanes { try c.encode(true, forKey: .lanes) }
         try c.encodeIfPresent(ink, forKey: .ink)
+        if !areas.isEmpty { try c.encode(areas, forKey: .areas) }
     }
 
     /// The number a new player takes: one past the highest on the court.

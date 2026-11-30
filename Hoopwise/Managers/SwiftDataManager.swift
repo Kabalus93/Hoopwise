@@ -623,6 +623,8 @@ class SwiftDataManager: ObservableObject {
         ensureDefaultContractsForAllStudents()
         if romanizeHanziNames() > 0 { refreshCachesSync() }
         if sweepUnsetRatings() > 0 { refreshCachesSync() }
+        // Hand-offs the connector could only draw as short passes (30 Nov 2026).
+        JournalPlayLibrary.repairHandoffs(modelContext)
         
         // syncAllContractAttendance() used to run here, on EVERY load, and
         // overwrite the newest contract's bundleSessionIds with every session

@@ -3990,6 +3990,35 @@ across the top with the team's badge at the right, a quiet meta line, then
 FOUR steps a page two by two (an upright full court: two), each court with its
 words under it led by the step's number and caption; no frame around courts;
 later pages repeat the title smaller (PlaySheetDocument).
+HAND-OFFS DRAWN AS PASSES (30 Nov 2026, Luther: "lots of plays that are
+supposed to have hand off are still drawing short passes"): the connector's
+tool schema listed cut / dribble / pass / shot / screen only, so every
+hand-off Claude drew became a short pass (often with a "Hand-off" note). The
+schema now lists handoff. `JournalPlayHandoffRepair` (pure) +
+`JournalPlayLibrary.repairHandoffs` (loadAllData and the Plays screen; saves
+only on a change; idempotent): a pass ≤ 2.6 m apart → a hand-off; with no
+such pass, the step's words or a court note saying hand-off / DHO / 手递手
+turn the SHORTEST pass ≤ 6 m into a dribble hand-off (dribble to 1.9 m first);
+the note goes. Tests: JournalPlayHandoffRepairTests. A connected Claude keeps
+the old tool list until its connector reconnects.
+AREAS (same day, Luther: "zones as in areas that a player covers … a tool
+that highlights in a sophisticated and thoughtful way, that means what it
+shows without being a nuisance"): `JournalPlayDiagram.areas` ([Area]:
+outline + owner = an offense number or a defender actor, nil = nobody's;
+written only when present — no schema change; older builds read the step
+without them). Editor tool AREA (key A, after Ball/Cone): draw a loop round
+the floor (smoothed to 14 even points, one closed Catmull-Rom curve; owner =
+who stands in it nearest its middle) or tap a player / hand-drawn defender
+for a 2.4 m ring (tap again removes it); Move selects (lowest hit priority —
+only where nothing else is), drags and nudges it; the inspector's "Covered
+by" changes the owner; Erase / ⌫ removes it. DRAWN under the court lines:
+a radial wash in the owner's colour (offense blue, defender muted red,
+nobody grey) brightest at the owner, a hairline edge; ×1.9 on a dark court;
+0.6 while the play moves; following a player leaves only theirs at full
+strength; hidden with the defense on a sheet. A defender's (or nobody's) area
+carries to the next step, an attacker's does not. Connector: step "areas"
+[{"owner": n | "defender": k, "path": [[x,y]…] | "radius"}]. Models/
+JournalPlays/JournalPlayAreas.swift. Tests: JournalPlayAreaTests.
 DEBUG HOOPWISE_PLAYS_GROUP=<group | offense | defense> (shot plays);
 HOOPWISE_DEMO_PLAYS=1|clear (demo store only) adds 18 well-known plays filed
 the old way. Tests: JournalPlayPurposeTests, PlaysLibraryGroupsUITests (iPad mini).

@@ -157,6 +157,7 @@ struct JournalPlayDiagramView: View {
     @Environment(\.playBubbles) private var bubbles
     @Environment(\.playFocus) private var focus
     @Environment(\.playHidesDefense) private var hidesDefense
+    @Environment(\.colorScheme) private var colorScheme
 
     /// Marks grow in thumbnails and on a small court (the full court on a
     /// phone) so players and numbers stay readable.
@@ -166,6 +167,8 @@ struct JournalPlayDiagramView: View {
         Canvas { context, size in
             let s = JournalPlayCourt.scale(court, width: size.width)
             let lines = JournalPlayCourtLines(kind: court).path(in: CGRect(origin: .zero, size: size))
+            // Areas first: a wash on the floor, under the court's own lines.
+            if !diagram.areas.isEmpty { drawAreas(in: &context, scale: s) }
             context.stroke(lines, with: .color(JPalette.courtLine),
                            lineWidth: max(0.6, JournalPlayCourt.courtLineWidth * s))
             if diagram.lanes { drawLanes(in: &context, scale: s) }
@@ -177,6 +180,65 @@ struct JournalPlayDiagramView: View {
         }
         .aspectRatio(JournalPlayCourt.aspectRatio(court), contentMode: .fit)
         .accessibilityHidden(true)
+    }
+
+    /// AREAS (30 Nov 2026, Luther): the floor a player covers, as a wash in
+    /// their colour — attackers the offense blue, defenders a muted red,
+    /// nobody's a neutral grey. A soft radial fill, strongest where the
+    /// player stands and fading toward the edge, and a hairline edge drawn
+    /// as one smooth closed curve. Quiet on purpose: it sits under the court
+    /// lines, it fades while the play moves, and following a player leaves
+    /// only their area at full strength.
+    private func drawAreas(in context: inout GraphicsContext, scale s: CGFloat) {
+        for (i, area) in diagram.areas.enumerated() where area.outline.count >= 3 {
+            let points = area.outline.map { JournalPlayCourt.point($0, scale: s, court: court) }
+            let path = Self.closedCurve(points)
+            let tint = Self.areaColor(owner: area.owner)
+            let selected = highlight == .area(i)
+            var layer = context
+            var strength: Double = frame != nil ? 0.6 : 1
+            if let focus, area.owner != focus { strength *= 0.35 }
+            if area.owner.flatMap(JournalPlayDiagram.defenderIndex) != nil, hidesDefense { continue }
+            layer.opacity = strength
+            // Brightest at the owner (else the middle).
+            let middle: CGPoint = {
+                if let owner = area.owner, let at = diagram.start(of: owner) { return JournalPlayCourt.point(at, scale: s, court: court) }
+                let c = JournalPlayMath.centroid(area.outline)
+                return JournalPlayCourt.point(c, scale: s, court: court)
+            }()
+            let reach = points.map { hypot($0.x - middle.x, $0.y - middle.y) }.max() ?? 1
+            // A dark court needs more of the colour to show the same wash.
+            let lift: Double = colorScheme == .dark ? 1.9 : 1
+            layer.fill(path, with: .radialGradient(
+                Gradient(stops: [.init(color: tint.opacity((compact ? 0.20 : 0.17) * lift), location: 0),
+                                 .init(color: tint.opacity((compact ? 0.10 : 0.06) * lift), location: 1)]),
+                center: middle, startRadius: 0, endRadius: max(1, reach)))
+            layer.stroke(path, with: .color(tint.opacity(selected ? 0.9 : min(0.7, 0.38 * lift))),
+                         style: StrokeStyle(lineWidth: selected ? max(1.4, s * 0.06) : max(0.6, s * 0.03),
+                                            lineJoin: .round, dash: selected ? [s * 0.3, s * 0.2] : []))
+        }
+    }
+
+    /// The colour of an area: who covers it.
+    static func areaColor(owner: Int?) -> Color {
+        guard let owner else { return JPalette.ink }
+        return owner < 0 ? Color(red: 0.82, green: 0.30, blue: 0.27) : JPalette.play
+    }
+
+    /// One smooth closed curve through `points` (Catmull-Rom as Béziers).
+    static func closedCurve(_ points: [CGPoint]) -> Path {
+        var path = Path()
+        let n = points.count
+        guard n >= 3 else { return path }
+        path.move(to: points[0])
+        for i in 0..<n {
+            let p0 = points[(i - 1 + n) % n], p1 = points[i], p2 = points[(i + 1) % n], p3 = points[(i + 2) % n]
+            let c1 = CGPoint(x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6)
+            let c2 = CGPoint(x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6)
+            path.addCurve(to: p2, control1: c1, control2: c2)
+        }
+        path.closeSubpath()
+        return path
     }
 
     /// The five lanes (19 Nov 2026, Luther): four dashed lines along the

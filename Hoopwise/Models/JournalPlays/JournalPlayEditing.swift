@@ -44,6 +44,7 @@ nonisolated extension JournalPlayMath {
                                                   receiver: $0.receiver, shape: $0.shape) }
         out.notes = diagram.notes.map { .init(text: $0.text, at: map($0.at)) }
         out.cones = diagram.cones.map(map)
+        out.areas = diagram.areas.map { .init(outline: $0.outline.map(map), owner: $0.owner) }
         return out
     }
 
@@ -130,6 +131,9 @@ nonisolated extension JournalPlayMath {
         case defender(Int)
         /// A cone (drill drawings).
         case cone(Int)
+        /// An area a player covers (lowest: a touch inside it picks it only
+        /// when nothing else is there).
+        case area(Int)
         /// The end of an action's path (its dashed ring, for a move).
         case actionEnd(Int)
         /// A bend point inside a line: action, point.
@@ -164,6 +168,7 @@ nonisolated extension JournalPlayMath {
             return zip(drawn, drawn.dropFirst()).map { distanceToSegment(point, $0, $1) }.min() ?? .infinity
         }) { return .action(i) }
         if let i = nearest(diagram.notes, { $0.at.distance(to: point) }) { return .note(i) }
+        if let i = diagram.areas.indices.last(where: { areaContains(diagram.areas[$0], point) }) { return .area(i) }
         return nil
     }
 
@@ -350,6 +355,13 @@ nonisolated extension JournalPlayMath {
             if i > index { moved.player = JournalPlayDiagram.defenderActor(i - 1) }
             return moved
         }
+        // His areas become nobody's; the later defenders keep theirs.
+        out.areas = diagram.areas.map { area in
+            guard let owner = area.owner, let i = JournalPlayDiagram.defenderIndex(owner) else { return area }
+            var a = area
+            a.owner = i == index ? nil : (i > index ? JournalPlayDiagram.defenderActor(i - 1) : owner)
+            return a
+        }
         return out
     }
 
@@ -381,6 +393,7 @@ nonisolated extension JournalPlayMath {
         case .player: break
         case .defender(let i): out = removing(defender: i, from: out)
         case .cone(let i): if out.cones.indices.contains(i) { out.cones.remove(at: i) }
+        case .area(let i): if out.areas.indices.contains(i) { out.areas.remove(at: i) }
         case .action(let i), .actionEnd(let i), .actionBend(let i, _):
             if out.actions.indices.contains(i) { out.actions.remove(at: i) }
         case .note(let i): if out.notes.indices.contains(i) { out.notes.remove(at: i) }
@@ -396,6 +409,7 @@ nonisolated extension JournalPlayMath {
         out.offense.removeAll { $0.number == number }
         out.actions.removeAll { $0.player == number || ($0.kind.hasReceiver && $0.receiver == number) }
         out.balls.removeAll { $0 == number }
+        for i in out.areas.indices where out.areas[i].owner == number { out.areas[i].owner = nil }
         return out
     }
 }

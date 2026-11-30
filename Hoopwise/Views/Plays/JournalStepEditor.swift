@@ -168,12 +168,14 @@ struct JournalPlayStepEditor: View {
         case defender(Int)
         case cone(Int)
         case action(Int)
+        case area(Int)
 
         var hit: JournalPlayMath.PlayHit {
             switch self {
             case .player(let n): .player(n)
             case .defender(let i): .defender(i)
             case .cone(let i): .cone(i)
+            case .area(let i): .area(i)
             case .action(let i): .action(i)
             }
         }
@@ -193,7 +195,7 @@ struct JournalPlayStepEditor: View {
     }
 
     enum Tool: String, CaseIterable, Identifiable {
-        case move, cut, dribble, pass, handoff, shot, screen, player, defender, ball, cone, erase
+        case move, cut, dribble, pass, handoff, shot, screen, player, defender, ball, cone, area, erase
         var id: String { rawValue }
 
         /// Player and Cone are a drill's: a play always has its five.
@@ -214,6 +216,7 @@ struct JournalPlayStepEditor: View {
             case .defender: "Defender"
             case .ball: "Ball"
             case .cone: "Cone"
+            case .area: "Area"
             case .erase: "Erase"
             }
         }
@@ -240,7 +243,8 @@ struct JournalPlayStepEditor: View {
             case .defender: "Tap the court to add a defender; tap one to mark the one to read."
             case .ball: "Tap a player to give or take a ball. Several players can each have one."
             case .cone: "Tap the court to add a cone."
-            case .erase: "Tap a line, a defender or a note to erase it."
+            case .area: "Draw around the floor a player covers, or tap a player for the floor around them."
+            case .erase: "Tap a line, a defender, an area or a note to erase it."
             }
         }
 
@@ -274,6 +278,7 @@ struct JournalPlayStepEditor: View {
             case .defender: "x"
             case .ball: "b"
             case .cone: "k"
+            case .area: "a"
             case .erase: "e"
             }
         }
@@ -281,7 +286,7 @@ struct JournalPlayStepEditor: View {
         /// The rail's groups: select | lines | marks | erase.
         static func railGroups(drill: Bool) -> [[Tool]] {
             [[.move], [.cut, .dribble, .pass, .handoff, .shot, .screen],
-             drill ? [.player, .defender, .ball, .cone] : [.defender, .ball], [.erase]]
+             drill ? [.player, .defender, .ball, .cone, .area] : [.defender, .ball, .area], [.erase]]
         }
     }
 
@@ -293,6 +298,10 @@ struct JournalPlayStepEditor: View {
         case actionEnd(Int)
         case bend(action: Int, point: Int)
         case line(player: Int, points: [JournalCourtPoint])
+        /// The Area tool's loop, as drawn.
+        case area(points: [JournalCourtPoint])
+        /// Move dragging a whole area; `last` is where the finger was.
+        case areaMove(Int, last: JournalCourtPoint)
         case tap
     }
 
@@ -1790,6 +1799,24 @@ struct JournalPlayStepEditor: View {
             if diagram.cones.indices.contains(i) {
                 inspectorSection("Cone") { deleteSelectionButton }
             }
+        case .area(let i):
+            if diagram.areas.indices.contains(i) {
+                inspectorSection("Area") {
+                    Picker(selection: Binding(get: { diagram.areas.indices.contains(i) ? (diagram.areas[i].owner ?? 0) : 0 },
+                                              set: { owner in
+                        guard diagram.areas.indices.contains(i) else { return }
+                        pushUndo()
+                        diagram.areas[i].owner = owner == 0 ? nil : owner
+                    })) {
+                        JText("Nobody").tag(0)
+                        ForEach(diagram.offense.map(\.number), id: \.self) { n in JText("Player \(n)").tag(n) }
+                        ForEach(diagram.defense.indices, id: \.self) { d in
+                            JText("Defender \(d + 1)").tag(JournalPlayDiagram.defenderActor(d))
+                        }
+                    } label: { JText("Covered by") }
+                    deleteSelectionButton
+                }
+            }
         case .defender(let i):
             if diagram.defense.indices.contains(i) {
                 inspectorSection("Defender") {
@@ -1882,6 +1909,10 @@ struct JournalPlayStepEditor: View {
             guard diagram.cones.indices.contains(i) else { return }
             pushUndo()
             diagram.cones.remove(at: i)
+        case .area(let i)?:
+            guard diagram.areas.indices.contains(i) else { return }
+            pushUndo()
+            diagram.areas.remove(at: i)
         case .defender(let i)?:
             guard diagram.defense.indices.contains(i) else { return }
             pushUndo()
@@ -1923,6 +1954,10 @@ struct JournalPlayStepEditor: View {
             pushUndo()
             diagram.cones[i].x += dx
             diagram.cones[i].y += dy
+        case .area(let i)?:
+            guard diagram.areas.indices.contains(i) else { return }
+            pushUndo()
+            diagram = JournalPlayMath.moving(area: i, by: dx, dy, in: diagram)
         default:
             break
         }
@@ -1934,6 +1969,7 @@ struct JournalPlayStepEditor: View {
         case .player(let n)?: if diagram.player(n) == nil { selection = nil }
         case .defender(let i)?: if !diagram.defense.indices.contains(i) { selection = nil }
         case .cone(let i)?: if !diagram.cones.indices.contains(i) { selection = nil }
+        case .area(let i)?: if !diagram.areas.indices.contains(i) { selection = nil }
         case .action(let i)?: if !diagram.actions.indices.contains(i) { selection = nil }
         case nil: break
         }
@@ -1970,6 +2006,11 @@ struct JournalPlayStepEditor: View {
     /// The drawing with the line being drawn, already straight or curved
     /// as it will be kept, so the hand's shake never shows.
     private var shown: JournalPlayDiagram {
+        if case .area(let points)? = drag, points.count >= 3 {
+            var out = diagram
+            out.areas.append(.init(outline: points, owner: JournalPlayMath.areaOwner(points, in: diagram)))
+            return out
+        }
         guard case .line(let player, let points)? = drag, points.count >= 2, let kind = activeTool.lineKind else {
             return diagram
         }
@@ -2046,7 +2087,7 @@ struct JournalPlayStepEditor: View {
     /// came down, the Pencil took over).
     private func cancelDrag() {
         switch drag {
-        case .player, .defender, .cone, .actionEnd, .bend:
+        case .player, .defender, .cone, .actionEnd, .bend, .areaMove:
             if let previous = undoStack.popLast() { diagram = previous }
         default:
             break
@@ -2139,6 +2180,7 @@ struct JournalPlayStepEditor: View {
                 case .player(let n): selection = .player(n)
                 case .defender(let i): selection = .defender(i)
                 case .cone(let i): selection = .cone(i)
+                case .area(let i): selection = .area(i)
                 case .actionEnd(let i), .actionBend(let i, _), .action(let i): selection = .action(i)
                 case .note, nil: selection = nil
                 }
@@ -2147,11 +2189,13 @@ struct JournalPlayStepEditor: View {
             case .player(let n): pushUndo(); return .player(n)
             case .defender(let i): pushUndo(); return .defender(i)
             case .cone(let i): pushUndo(); return .cone(i)
+            case .area(let i): pushUndo(); return .areaMove(i, last: point)
             case .actionEnd(let i): pushUndo(); return .actionEnd(i)
             case .actionBend(let a, let p): pushUndo(); return .bend(action: a, point: p)
             default: return .tap
             }
         }
+        if activeTool == .area { return .area(points: [point]) }
         if let kind = activeTool.lineKind,
            let start = JournalPlayMath.lineStart(at: point, in: diagram, radius: radius, defenders: kind == .cut),
            Self.mayStart(kind, by: start.player, in: diagram) {
@@ -2188,6 +2232,14 @@ struct JournalPlayStepEditor: View {
                 points.append(point)
                 drag = .line(player: player, points: points)
             }
+        case .area(var points):
+            if let last = points.last, last.distance(to: point) > 0.15 {
+                points.append(point)
+                drag = .area(points: points)
+            }
+        case .areaMove(let i, let last):
+            diagram = JournalPlayMath.moving(area: i, by: point.x - last.x, point.y - last.y, in: diagram)
+            drag = .areaMove(i, last: point)
         case .tap, nil: break
         }
     }
@@ -2201,7 +2253,14 @@ struct JournalPlayStepEditor: View {
                 pushUndo()
                 diagram = added
             }
-        case .player, .defender, .cone, .actionEnd:
+        case .area(let points):
+            if isTap {
+                areaTap(at: point, radius: radius)
+            } else if let outline = JournalPlayMath.areaOutline(from: points + [point]) {
+                pushUndo()
+                diagram.areas.append(.init(outline: outline, owner: JournalPlayMath.areaOwner(outline, in: diagram)))
+            }
+        case .player, .defender, .cone, .actionEnd, .areaMove:
             // A touch that didn't move changes nothing.
             if isTap, let previous = undoStack.popLast() { diagram = previous }
         case .bend(let a, _):
@@ -2217,6 +2276,29 @@ struct JournalPlayStepEditor: View {
         case .tap, nil:
             guard isTap else { return }
             tap(at: point, radius: radius)
+        }
+    }
+
+    /// The Area tool's tap: on a player or defender, the floor around
+    /// them (a second tap takes it away); inside an area, selects it.
+    private func areaTap(at point: JournalCourtPoint, radius: Double) {
+        let actor: (Int, JournalCourtPoint)? = {
+            switch JournalPlayMath.hit(point, in: diagram, radius: radius) {
+            case .player(let n)?: return diagram.player(n).map { (n, $0.at) }
+            case .defender(let i)? where diagram.defenseMode == nil:
+                return (JournalPlayDiagram.defenderActor(i), diagram.defense[i].at)
+            case .area(let i)?:
+                if isWorkspace { selection = .area(i) }
+                return nil
+            default: return nil
+            }
+        }()
+        guard let (owner, at) = actor else { return }
+        pushUndo()
+        if let ring = diagram.areas.lastIndex(where: { $0.owner == owner && JournalPlayMath.areaContains($0, at) }) {
+            diagram.areas.remove(at: ring)
+        } else {
+            diagram.areas.append(.init(outline: JournalPlayMath.ring(around: at), owner: owner))
         }
     }
 

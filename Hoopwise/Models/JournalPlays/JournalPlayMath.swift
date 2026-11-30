@@ -169,8 +169,11 @@ nonisolated extension JournalPlayMath {
         next.balls = ballsAfter(diagram)
         next.actions = []
         next.notes = []
-        // Lanes stay on; a step's annotations are its own.
+        // Lanes stay on; a step's annotations are its own. A defender's (or
+        // nobody's) area stays — a zone is covered all play long; an
+        // attacker's area belongs to the moment it was drawn for.
         next.ink = nil
+        next.areas = diagram.areas.filter { ($0.owner ?? -1) < 0 }
         return placingDefense(next, court: court)
     }
 
