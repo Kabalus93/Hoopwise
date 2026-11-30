@@ -1,0 +1,198 @@
+{
+ "dribble": {
+  "zh": "运球",
+  "source": "Mini CN p.17, 4.1 运球 (section title and item 1)"
+ },
+ "change hands": {
+  "zh": "换手",
+  "source": "Mini CN p.17, 4.1 item 1 (换手); p.20 item 24"
+ },
+ "change speed": {
+  "zh": "变速 / 改变速度",
+  "source": "Mini CN p.20 item 24 (变速); p.17 item 1 (改变速度)"
+ },
+ "change direction": {
+  "zh": "变向 / 改变方向",
+  "source": "Mini CN p.20 item 24 (变向); p.17 item 1 (改变方向)"
+ },
+ "walk backwards (reverse walking)": {
+  "zh": "倒走",
+  "source": "Mini CN p.17 item 1"
+ },
+ "dribble backwards": {
+  "zh": "倒退运球",
+  "source": "Mini CN p.17 item 9e"
+ },
+ "retreat dribble": {
+  "zh": "后退运球",
+  "source": "Mini CN p.20 item 24"
+ },
+ "jump stop": {
+  "zh": "跳步急停",
+  "source": "Mini CN p.17 item 6"
+ },
+ "stride stop": {
+  "zh": "跨步急停",
+  "source": "Mini CN p.17 item 6"
+ },
+ "pivot foot": {
+  "zh": "轴心脚",
+  "source": "Mini CN p.18 item 11"
+ },
+ "forward pivot / reverse pivot": {
+  "zh": "前转身 / 后转身",
+  "source": "Mini CN p.29 item 7 has 前转或后转 (forward and back pivots). Mini CN p.18 item 11 renders forward/reverse pivot as 左转身/右转身, a mistranslation, not used."
+ },
+ "sideline": {
+  "zh": "边线",
+  "source": "Mini CN p.18 item 11; p.12 Ball handling item 1"
+ },
+ "baseline": {
+  "zh": "底线",
+  "source": "Mini CN p.18 item 11; p.20 item 24. (The official Chinese rules call it 端线; the Mini manual's 底线 is used for coaching text.)"
+ },
+ "half court": {
+  "zh": "半场",
+  "source": "Mini CN p.20 item 24"
+ },
+ "free-throw line": {
+  "zh": "罚球线",
+  "source": "Mini CN p.20 item 24"
+ },
+ "free-throw line extended": {
+  "zh": "罚球线延长线",
+  "source": "Built from 罚球线 (Mini CN p.20 item 24); the extended line itself is not named in an opened Chinese source."
+ },
+ "centre circle": {
+  "zh": "中圈",
+  "source": "Mini CN p.17 item 9"
+ },
+ "keyway / lane": {
+  "zh": "罚球区",
+  "source": "Mini CN p.17 item 9 (keyway = 罚球区)"
+ },
+ "lay-up": {
+  "zh": "上篮 / 单手上篮",
+  "source": "Mini CN p.29 item 10"
+ },
+ "rebound": {
+  "zh": "篮板球",
+  "source": "Mini CN p.29 item 8 (抢篮板球)"
+ },
+ "pass": {
+  "zh": "传球",
+  "source": "Mini CN p.14 items 15–17"
+ },
+ "defender": {
+  "zh": "防守队员 / 防守球员",
+  "source": "Mini CN p.16, 3.5 item 1 (防守球员)"
+ },
+ "steal": {
+  "zh": "抢断",
+  "source": "Mini CN p.31 (抢断)"
+ },
+ "relay race": {
+  "zh": "接力赛",
+  "source": "Mini CN p.20 item 22; p.19 item 19"
+ },
+ "marker": {
+  "zh": "标志物",
+  "source": "Mini CN p.20 item 24"
+ },
+ "cone": {
+  "zh": "标志桶",
+  "source": "Not in an opened official Chinese source: the Mini CN text uses 圆锥体 (p.15) and 标志物 (p.20). 标志桶 is kept from the existing library Chinese; unconfirmed."
+ },
+ "figure 8 dribble": {
+  "zh": "8字形运球",
+  "source": "Mini CN p.13, Coordination items 9 and 10"
+ },
+ "between the legs (dribble)": {
+  "zh": "胯下运球",
+  "source": "Mini CN p.12, Ball handling item 7"
+ },
+ "two balls (dribbling)": {
+  "zh": "两只球 / 双球运球",
+  "source": "Mini CN p.13, Coordination items 5 and 7 (两只球, 两人双球运球)"
+ },
+ "chin to shoulder": {
+  "zh": "下巴贴肩",
+  "source": "Mini CN p.13 item 6 says 利用“下巴到肩”的空间进行观察; 下巴贴肩 is the existing library wording. Close to the source; unconfirmed as a fixed term."
+ },
+ "head up": {
+  "zh": "抬头",
+  "source": "Mini CN p.14 item 14 renders 'head up' as “向上看”; 抬头 is the everyday coaching word, unconfirmed in an opened official source."
+ },
+ "fingers / fingertips": {
+  "zh": "手指",
+  "source": "Mini CN p.11 (手掌和手指); p.12 Ball handling item 11 (一根……五根手指运球)"
+ },
+ "finger pads": {
+  "zh": "手指指腹",
+  "source": "Not in an opened Chinese source; unconfirmed."
+ },
+ "rhythm (dribble to a rhythm)": {
+  "zh": "节奏 / 有节奏地运球",
+  "source": "Mini CN p.13 item 12"
+ },
+ "fast break / counter-attack": {
+  "zh": "快攻",
+  "source": "Mini CN p.34 (“快攻和控球”)"
+ },
+ "crossover (dribble)": {
+  "zh": "体前换手运球 / 换手",
+  "source": "No opened Chinese source names the crossover; built from 换手 (Mini CN p.17). Unconfirmed — the usual coaching term is 体前变向换手运球."
+ },
+ "behind the back (dribble)": {
+  "zh": "背后运球",
+  "source": "Not in an opened Chinese source (Mini CN uses 背后 only for holding the ball, p.10, p.14); unconfirmed."
+ },
+ "spin (dribble)": {
+  "zh": "转身",
+  "source": "转身 is the Mini CN word for a turn/pivot (p.18 item 11); its use for the spin dribble is unconfirmed."
+ },
+ "in-and-out (dribble)": {
+  "zh": "内外运球",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed."
+ },
+ "jab step": {
+  "zh": "试探步",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed."
+ },
+ "step back": {
+  "zh": "后撤步",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed."
+ },
+ "triple threat": {
+  "zh": "三威胁姿势",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed."
+ },
+ "shooting hand": {
+  "zh": "投篮手",
+  "source": "Not in an opened Chinese source; unconfirmed."
+ },
+ "jump shot": {
+  "zh": "跳投",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed."
+ },
+ "floater": {
+  "zh": "抛投",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed."
+ },
+ "one step (finish)": {
+  "zh": "单步上篮",
+  "source": "Built from 上篮 (Mini CN p.29); kept from the existing library Chinese, unconfirmed."
+ },
+ "Eurostep": {
+  "zh": "欧洲步",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed."
+ },
+ "good stance / athletic stance": {
+  "zh": "良好姿势 / 准备姿势",
+  "source": "Not a fixed term in an opened Chinese source; plain description, unconfirmed."
+ },
+ "drive (to the basket)": {
+  "zh": "突破上篮",
+  "source": "Mini CN p.36 and p.40 (突破上篮)"
+ }
+}

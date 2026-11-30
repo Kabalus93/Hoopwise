@@ -2649,9 +2649,22 @@ Plan and batch reports: the side-session notes folder (drill-library-plan.md).
 - CONNECTOR (ConnectorLibraryTools.swift): list_library (flags, filters),
   get_drill's `library` block (source, verdict, EN + ZH, diagram in the play
   format, series, edit), edit_library_drill (note required), revert_library_edit,
-  list_library_edits. NOT yet verified over HTTP.
+  list_library_edits. Verified over HTTP on the Mac demo copy, 30 Nov 2026
+  (list, edit with a diagram and cones, get_drill, list edits, a refused
+  mismatched Chinese list, revert, update_drill refusing a library drill).
 - CHECKING DIAGRAMS: LibraryAuditTests.testEveryDiagramRenders writes a PNG per
   step with TEST_RUNNER_HOOPWISE_RENDER_LIBRARY=1 (prints the folder).
+- BATCHES: tools/library/audit/WRITER.md and CHECKER.md are the two briefs;
+  each batch folder holds proposal.json, writer-report.md, check.json,
+  checker-report.md and applied.md; `scripts/apply_batch.py <NN-type> <type>`
+  applies only what the checker accepted. Sources are cached in
+  build/library-sources/ (`scripts/fetch_jrnba.py`, `scripts/pdfpages.swift`).
+  tools/library/glossary.json = Chinese terms with where each was found. New
+  drills need octagon ratings: HOOPWISE_SHOT=rateLibrary +
+  HOOPWISE_RATE_MISSING=1 + HOOPWISE_RATE_BATCH=1 on the Mac demo copy (a
+  batch of two came back empty), the log line into tools/attributes/logs/,
+  then merge.py with the existing ratings. DEBUG HOOPWISE_DRILL_KEY=<key> on
+  drillDetail opens a library drill. Batch 01 dribbling done 30 Nov 2026.
 Tests: LibraryAuditTests.
 
 ## Tracked shooting drills (20 Nov 2026, Luther)

@@ -1,0 +1,2 @@
+rate U10|routine|Side to Side Dribble Low, Middle, High|3,0,0,0,0,0,0,1
+rate U12|routine|Distracted Dribbling|3,0,0,0,0,1,1,2

@@ -503,7 +503,10 @@ enum SheetGalleryDebug {
         case "drillDetail":
             // A drill's page as the session plan's Details opens it (a popup
             // with no Done of its own); prefers a drill with visuals.
-            if let drill = dm.drills.first(where: { !$0.media.isEmpty }) ?? dm.drills.first {
+            // HOOPWISE_DRILL_KEY=<library key> opens that library drill.
+            let key = ProcessInfo.processInfo.environment["HOOPWISE_DRILL_KEY"]
+            if let drill = key.flatMap({ k in dm.drills.first { $0.libraryActivity?.key == k } })
+                ?? dm.drills.first(where: { !$0.media.isEmpty }) ?? dm.drills.first {
                 NavigationStack { DrillDetailView(drill: drill) }
             } else {
                 missing("drillDetail: no drills")

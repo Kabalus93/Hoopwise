@@ -1,0 +1,3618 @@
+[
+ {
+  "key": "U7|routine|Signal dribble",
+  "age": "U7",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Signal dribble",
+  "nameZh": "听口令运球",
+  "howItRuns": "Dribble in the middle of the court and respond to the coach's calls: change speed, change direction, change hand, go backwards.",
+  "source": "Mini p.17, item 1",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "在场地中间运球，根据教练口令做出反应：变速、变向、换手、后退。",
+  "seq": 45,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.17, 4.1 Dribbling, item 1",
+  "steps": [
+   "Dribble in the middle of the court.",
+   "Follow the coach's directions: change speed, change direction, walk backwards, change hands."
+  ],
+  "stepsZh": [
+   "在球场中间运球。",
+   "按教练的指示变速、变向、倒走、换手。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.17 item 1: the item agrees. Steps added from the same text.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|routine|Dribble lines",
+  "age": "U7",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Dribble lines",
+  "nameZh": "沿线运球",
+  "howItRuns": "Dribble along the court lines. On meeting another player, change hand, reverse or change direction.",
+  "source": "Mini p.17, item 7",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": "运球线",
+  "howItRunsZh": "沿球场上的线运球。遇到其他队员时，换手、掉头或变向。",
+  "seq": 46,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.17, 4.1 Dribbling, item 7 (“Dribble lines”)",
+  "steps": [
+   "Dribble along the lines of the court.",
+   "When you meet another player, change hand, reverse or change direction."
+  ],
+  "stepsZh": [
+   "沿球场上的线运球。",
+   "遇到其他队员时，换手、掉头或变向。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.17 item 7: the item agrees.",
+  "notDrawn": "Players dribble along whichever court lines they choose — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|routine|Statue Game",
+  "age": "U7",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Statue Game",
+  "nameZh": "雕像游戏",
+  "howItRuns": "Everyone dribbles and stops on the coach's signal, using the stop the coach names: jump stop or stride stop. A late stop or the wrong stop loses a point.",
+  "source": "Mini p.17, item 6",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "所有人运球，听到教练信号后按教练指定的方式停住：跳步急停或跨步急停。停晚了或停错的扣1分。",
+  "seq": 47,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.17, 4.1 Dribbling, item 6 (“Statue Game”)",
+  "steps": [
+   "Everyone has a ball and dribbles in the middle of the court.",
+   "On the coach's signal, stop.",
+   "The coach can name the stop: jump stop (one count) or stride stop (two count).",
+   "A player who does not stop, or uses the wrong stop, loses a point."
+  ],
+  "stepsZh": [
+   "每人一球，在球场中间运球。",
+   "听到教练信号后停住。",
+   "教练可以指定急停方式：跳步急停（一拍）或跨步急停（两拍）。",
+   "没有停住或急停方式不对的队员扣1分。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.17 item 6. The source says players who do not stop lose a point; the item's “a late stop” means the same. Steps added from the text.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|routine|Stop and face",
+  "age": "U7",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Stop and face",
+  "nameZh": "急停转向",
+  "howItRuns": "Free dribbling. On the signal, stop and turn to face a basket, a sideline or the baseline, as called. The coach may also name the pivot foot and a forward or reverse pivot.",
+  "source": "Mini p.18, item 11",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "自由运球。听到信号后停住，按口令转向面对篮筐、边线或底线。教练也可以指定轴心脚，以及做前转身还是后转身。",
+  "seq": 48,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.18, 4.1 Dribbling, item 11",
+  "steps": [
+   "Dribble freely around the court.",
+   "On the coach's signal, stop and turn to face a basket, a sideline or the baseline, as the coach says.",
+   "The coach can also name the pivot foot and a forward or reverse pivot."
+  ],
+  "stepsZh": [
+   "在全场自由运球。",
+   "听到教练信号后停住，按教练指示转向面对篮筐、边线或底线。",
+   "教练也可以指定轴心脚，以及做前转身还是后转身。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.18 item 11: the item agrees. Chinese: “中枢脚” changed to the Mini manual's “轴心脚”. The Chinese Mini edition renders forward/reverse pivot as 左转身/右转身, a mistranslation; 前转身/后转身 is used here (Mini CN p.29 uses 前转/后转).",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|routine|Ball swap",
+  "age": "U7",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Ball swap",
+  "nameZh": "运球换球",
+  "howItRuns": "Everyone dribbles around the court. When two players come close, each takes over the other's ball without picking it up.",
+  "source": "Mini p.20, item 22",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "所有人在场上运球。两名队员靠近时，互相接过对方的球继续运，过程中不能把球抱起来。",
+  "seq": 49,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.20, 4.1 Dribbling, item 22",
+  "steps": [
+   "Each player has a ball and dribbles around the court.",
+   "When near another player, swap balls and keep dribbling with the new ball.",
+   "Do not pick the ball up: take over your team-mate's dribble."
+  ],
+  "stepsZh": [
+   "每人一球，在场上运球。",
+   "靠近另一名队员时交换球，用新球继续运球。",
+   "不能把球抱起来，要直接接过队友的运球。"
+  ],
+  "variations": [
+   "Swap while dribbling two balls.",
+   "Run it as a relay race between two or more teams."
+  ],
+  "variationsZh": [
+   "改为每人运两个球时交换。",
+   "在两队或多队之间进行接力比赛。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.20 item 22: the item agrees. The two progressions in the source (two balls, relay) added as variations.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|routine|Marker course",
+  "age": "U7",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Marker course",
+  "nameZh": "标志物路线",
+  "howItRuns": "Groups of 3 to 5 start on the baseline, with markers at both free-throw lines and at half court. At each marker the dribbler does the skill the coach has set: change hand, change speed, change direction, retreat dribble or jump stop.",
+  "source": "Mini p.20, item 24",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "3到5人一组沿底线站好，在两条罚球线和半场处各放一个标志物。运球者在每个标志物处完成教练指定的技术：换手、变速、变向、后退运球或跳步急停。",
+  "seq": 50,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.20, 4.1 Dribbling, item 24",
+  "steps": [
+   "Put players in groups of 3 to 5 along the baseline.",
+   "Set markers at the two free-throw lines and at half court (more can be added).",
+   "On the coach's signal, the first player in each line starts dribbling.",
+   "At each marker, do the skill the coach has set."
+  ],
+  "stepsZh": [
+   "队员3到5人一组，沿底线站好。",
+   "在两条罚球线和半场处各放一个标志物（也可以再加）。",
+   "教练发出信号后，每组第一名队员开始运球。",
+   "在每个标志物处完成教练指定的技术。"
+  ],
+  "variations": [
+   "Skills at the markers: change hand; retreat dribble; change speed; jump stop; retreat dribble, change hand and dribble forward; change direction."
+  ],
+  "variationsZh": [
+   "标志物处的技术：换手；后退运球；变速；跳步急停；后退运球、换手再向前运球；变向。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.20 item 24: the item agrees. The source's list of marker skills (it also has “retreat dribble, change hand and dribble forward”) added as a variation. Chinese “后撤运球” changed to the Mini manual's “后退运球”.",
+  "notDrawn": "The text fixes the markers but not how many lines there are or where they stand along the baseline; the Mini manual has no figure.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|routine|Dribble Chicken",
+  "age": "U7",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Dribble Chicken",
+  "nameZh": "迎面运球",
+  "howItRuns": "Two players dribble straight at each other, then change hands to go past. They keep dribbling throughout and may stop moving to avoid other pairs.",
+  "source": "Start Coaching, Plan 1",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两名队员面对面直线运球冲向对方，然后换手从对方身边过去。全程保持运球，为避开其他组可以停下脚步。",
+  "seq": 51,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #1, Individual Skills, p.12 (also Plans #3–#6)",
+  "steps": [
+   "Two players dribble directly toward each other.",
+   "They change hands to move past each other.",
+   "Keep dribbling all the time; you may stop moving to avoid running into other groups."
+  ],
+  "stepsZh": [
+   "两名队员面对面直线运球冲向对方。",
+   "换手运球，从对方身边过去。",
+   "全程不停运球；为避免撞到其他组，可以停下脚步。"
+  ],
+  "points": [
+   "Both partners start dribbling with the same hand.",
+   "Keep your head up to see the players on the court.",
+   "Cross over between knee and hip, pushing the ball hard."
+  ],
+  "pointsZh": [
+   "两人开始时用同一只手运球。",
+   "保持抬头，看清场上的其他队员。",
+   "换手时球的高度在膝盖和髋部之间，用力推球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #1 (p.12) and its figure; the item agrees. Plans #3–#6 repeat the activity; Plan #3 gives other teaching points (head up, “nose behind toes” on the jump stop), which are not used here.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Dribble at each other, change hands to pass",
+     "text": "As in the source's figure: two groups. 1 and 2 dribble at each other down the lane line, 3 waits behind 1. 4 and 5 dribble across the court, 6 waits behind 5. Each dribbler changes hands to go past.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         7.1,
+         3.6
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         7.1,
+         11.9
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         7.1,
+         2.0
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         1.0,
+         7.6
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         13.1,
+         7.6
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         14.5,
+         7.6
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       4,
+       5
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          7.1,
+          3.6
+         ],
+         [
+          7.4,
+          7.6
+         ],
+         [
+          8.2,
+          11.3
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          7.1,
+          11.9
+         ],
+         [
+          6.8,
+          8.0
+         ],
+         [
+          5.9,
+          3.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          1.0,
+          7.6
+         ],
+         [
+          7.3,
+          7.9
+         ],
+         [
+          13.0,
+          6.3
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 5,
+        "path": [
+         [
+          13.1,
+          7.6
+         ],
+         [
+          7.6,
+          7.4
+         ],
+         [
+          0.9,
+          8.7
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|routine|Copy Cat",
+  "age": "U7",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Copy Cat",
+  "nameZh": "影子运球",
+  "howItRuns": "Pairs. The dribbler faces the coach. The partner has their back to the coach and stays in front of the dribbler. The coach points, and the dribbler goes that way at any speed.",
+  "source": "Start Coaching, Plan 1",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组。运球者面向教练，搭档背对教练，始终站在运球者正前方。教练指一个方向，运球者以任意速度朝那个方向运球。",
+  "seq": 52,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #1, Warm Up, p.10 (also Plans #2, #5, #6)",
+  "steps": [
+   "Pairs. The player with the ball faces the coach; the defender has their back to the coach.",
+   "The coach points, and the players with the ball dribble that way.",
+   "The partner must stay in front of the dribbler.",
+   "The dribbler may move as quickly or slowly as they want."
+  ],
+  "stepsZh": [
+   "两人一组。持球队员面向教练，防守队员背对教练。",
+   "教练指向一个方向，持球队员朝那个方向运球。",
+   "搭档必须始终站在运球者前面。",
+   "运球者可以快，也可以慢，自己决定。"
+  ],
+  "points": [
+   "Dribblers keep their head up to see the direction the coach is pointing.",
+   "Dribble “hard”, pushing the ball as hard as possible."
+  ],
+  "pointsZh": [
+   "运球者保持抬头，看清教练指的方向。",
+   "用力运球，尽量用力推球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #1 (p.10) and its figure; the item agrees. Plans #2, #5 and #6 repeat it.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "The coach points; the dribbler goes, the partner stays in front",
+     "text": "As in the source's figure: three pairs near the baseline, each dribbler (1, 2, 3) with the partner in front, back to the coach (C). The dribblers go where the coach points; the partners move to stay in front (their moves are not drawn).",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         2.4,
+         1.2
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         7.5,
+         1.1
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         12.6,
+         1.1
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         2.1,
+         3.6
+        ]
+       },
+       {
+        "at": [
+         7.4,
+         3.7
+        ]
+       },
+       {
+        "at": [
+         12.6,
+         3.6
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          2.4,
+          1.2
+         ],
+         [
+          0.9,
+          3.5
+         ],
+         [
+          3.6,
+          5.0
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          7.5,
+          1.1
+         ],
+         [
+          6.1,
+          3.5
+         ],
+         [
+          8.7,
+          5.0
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          12.6,
+          1.1
+         ],
+         [
+          11.3,
+          3.5
+         ],
+         [
+          13.6,
+          5.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "C",
+        "at": [
+         7.5,
+         10.3
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|routine|Weak hand, two balls",
+  "age": "U7",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Weak hand, two balls",
+  "nameZh": "弱手与双球运球",
+  "howItRuns": "For players who are ready: dribble with the non-preferred hand, or dribble two balls alternately, standing and then moving.",
+  "source": "Mini p.5; p.13, Coordination item 5",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "适合已经准备好的队员：用非惯用手运球，或两球交替运球，先原地再行进间。",
+  "seq": 53,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.5, 1.4 (non-preferred hand); p.13, Coordination item 5 (two balls); also p.17, item 5",
+  "steps": [
+   "Players who are ready dribble with the non-preferred hand.",
+   "Or dribble two balls alternately: first standing still, then on the move."
+  ],
+  "stepsZh": [
+   "已经准备好的队员用非惯用手运球。",
+   "或者两球交替运球：先原地，再行进间。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.5 (players challenged to use the non-preferred hand) and p.13 Coordination item 5 (two balls alternately, stationary then running); p.17 item 5 also has two balls on the spot and on the move. The item agrees.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Low, Middle, High Dribble",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Low, Middle, High Dribble",
+  "nameZh": "低、中、高运球",
+  "howItRuns": "A ball each, starting on the sideline. Dribble low with the right hand for 20 seconds, eyes up, the left arm protecting the ball, then with the left hand. Repeat at middle height, then high (about shoulder level). The coach holds up fingers and players call out the number. Next step: partners face each other and one mirrors a leader who changes hand and height to \"lose\" them. Competitive version: partners shoulder to shoulder on opposite sides of a line, both dribbling with the outside hand, try to get two feet over the line.",
+  "source": "[Jr. NBA Rookie Plan 5](https://jr.nba.com/basketball-practice-plans/rookie/page/5/), 7",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球，从边线出发。右手低运球20秒，抬头看前方，左臂护球；再换左手。然后中等高度重复，再高运球（约与肩同高）。教练举起手指，队员喊出数字。进阶：两人一组面对面，一人做领做者，不断换手、换高度，想“甩掉”对方，另一人照做跟上。比赛版：两人肩并肩分站一条线的两侧，都用外侧手运球，努力把双脚都挤过这条线。",
+  "seq": 93,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 5",
+  "sourcePage": "Building Skills – Ball Handling (also Rookie Plan 7, identical)",
+  "steps": [
+   "Everyone has a ball (or shares) and stands on the sideline.",
+   "Dribble low with the right hand in a good stance, eyes up, using the left arm to protect the ball, for 20 seconds.",
+   "Switch to the left hand for 20 seconds.",
+   "Go back to the right hand and dribble at middle height for 20 seconds, then switch hands.",
+   "Last, dribble high, around shoulder level, for 20 seconds with each hand.",
+   "Throughout, the coach holds up fingers and players call out the number."
+  ],
+  "stepsZh": [
+   "每人一球（或共用），站在边线上。",
+   "保持良好姿势，右手低运球，抬头，用左臂护球，20秒。",
+   "换左手运球20秒。",
+   "再换回右手，用中等高度运球20秒，然后换手。",
+   "最后高运球，约与肩同高，每只手20秒。",
+   "整个过程中教练举起手指，队员要看清并喊出数字。"
+  ],
+  "points": [
+   "Keep a good stance with the chest and eyes up.",
+   "Use the fingertips and make low, middle and high quick dribbles to improve coordination and ball control."
+  ],
+  "pointsZh": [
+   "保持良好姿势，挺胸抬头。",
+   "用手指控球，低、中、高快速运球，提高协调性和控球能力。"
+  ],
+  "variations": [
+   "Technical load: pairs a short distance apart, facing each other. The leader dribbles with either hand, low, middle or high, and keeps changing hand and height to “lose” the partner, who mirrors. Switch and continue.",
+   "Competitive load: pairs on opposite sides of a court line, shoulder to shoulder, each with a ball and dribbling with the outside hand, try to get two feet over the line, staying low and using the lower body and shoulder."
+  ],
+  "variationsZh": [
+   "技术加量：两人一组面对面，相距不远。领做者用任意一只手低、中、高运球，不断换手和换高度，想“甩掉”搭档；搭档照做。交换后继续。",
+   "竞赛加量：两人肩并肩分站一条场地线两侧，各持一球用外侧手运球，努力把双脚挤过这条线；要降低重心，用下肢和肩膀发力。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plans 5 and 7 (same text): the item agrees. The plan gives 2 x 20 seconds for each level and hand.",
+  "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Stationary Crossover Low, Middle, High",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Stationary Crossover Low, Middle, High",
+  "nameZh": "原地体前变向（低中高）",
+  "howItRuns": "Knees bent, swing the ball side to side low and quick below the knees for 20 seconds, then at knee level for 20 seconds, then higher for 20 seconds. Next step: a partner mirrors a leader who changes level; then add 1, 2 or 3 dribbles before each crossover.",
+  "source": "[Jr. NBA Rookie Plan 3](https://jr.nba.com/basketball-practice-plans/rookie/page/3/); Starter Plan 1",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "屈膝，在膝盖以下低而快地左右来回拨球（体前变向）20秒，再在膝盖高度做20秒，然后再高一些做20秒。进阶：两人一组，一人领做并变换高度，搭档照做；之后每次体前变向前先加1次、2次或3次运球。",
+  "seq": 94,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 3",
+  "sourcePage": "Building Skills – Ball Handling (also Starter Plan 1, identical)",
+  "steps": [
+   "Everyone has a ball (or shares) and stands on the sideline.",
+   "Bend the knees and dribble back and forth, swinging the ball from right to left low and quick below the knees.",
+   "After 20 seconds, dribble at knee level for another 20 seconds.",
+   "Last, swing the ball side to side higher for 20 more seconds."
+  ],
+  "stepsZh": [
+   "每人一球（或共用），站在边线上。",
+   "屈膝，在膝盖以下低而快地左右来回拨球。",
+   "20秒后，改在膝盖高度再做20秒。",
+   "最后再高一些左右拨球20秒。"
+  ],
+  "points": [
+   "Keep a good stance with the chest and eyes up.",
+   "Use the fingertips and push the ball side to side with quick dribbles to improve coordination and ball control."
+  ],
+  "pointsZh": [
+   "保持良好姿势，挺胸抬头。",
+   "用手指把球快速地左右推送，提高协调性和控球能力。"
+  ],
+  "variations": [
+   "Technical load: pairs face each other a short distance apart; the leader crosses over low, middle or high and keeps changing the level to “lose” the partner, who mirrors. Switch and continue.",
+   "As players improve, add 1, 2 or 3 dribbles before each crossover; the partner mirrors those too."
+  ],
+  "variationsZh": [
+   "技术加量：两人一组面对面，相距不远；领做者做低、中、高的体前换手运球，不断变换高度想“甩掉”搭档，搭档照做。交换后继续。",
+   "队员熟练后，每次换手前先加1次、2次或3次运球；搭档同样照做。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 3 and Starter Plan 1 (same text): the item agrees. The plan gives 3 x 20 seconds each.",
+  "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Dribble Balance",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Dribble Balance",
+  "nameZh": "单脚平衡运球",
+  "howItRuns": "Stand on the right leg, knee slightly bent, and dribble with the right hand; then the left leg and left hand. 3 x 20 seconds each leg. Next step: a partner balancing on one leg leads changes of height and hand, and the other mirrors.",
+  "source": "[Jr. NBA Rookie Plan 8](https://jr.nba.com/basketball-practice-plans/rookie/page/8/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "右腿单脚站立，膝盖微屈，用右手运球；再换左腿站立、左手运球。每条腿3组×20秒。进阶：两人一组，一人单脚平衡站立领做，变换运球高度和换手，另一人照做。",
+  "seq": 95,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 8",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Everyone has a ball and stands on the sideline.",
+   "Stand only on the right leg with the knee slightly bent and dribble with the right hand.",
+   "Then do the same on the left foot with the left hand."
+  ],
+  "stepsZh": [
+   "每人一球，站在边线上。",
+   "只用右腿站立，膝盖微屈，右手运球。",
+   "然后换左脚站立，左手运球。"
+  ],
+  "points": [
+   "Work on ball-handling while keeping good balance and stability."
+  ],
+  "pointsZh": [
+   "在保持身体平衡和稳定的同时练习控球。"
+  ],
+  "variations": [
+   "Technical load: in pairs, the leader balances on one leg and changes the dribble from high to low and between hands; the follower copies.",
+   "Technical load: one ball for two. One player balances on one leg; the partner, facing them, passes the ball. The balancing player dribbles 3 times with each hand and passes back. Repeat a few times and switch; change the number or type of dribbles."
+  ],
+  "variationsZh": [
+   "技术加量：两人一组，领做者单腿站立，变换高低运球并换手，跟随者照做。",
+   "技术加量：两人共用一球。一人单腿站立，搭档面对他传球；单腿站立者左右手各运球3次后把球传回。重复几次后交换；可以改变运球次数或方式。"
+  ],
+  "series": {
+   "name": "Dribble balance",
+   "nameZh": "平衡运球",
+   "level": 1,
+   "block": "skills",
+   "summary": "Dribbling on one leg, first standing (Rookie Plan 8), then pushing forward from one balance stop to the next (Rookie Plan 9).",
+   "summaryZh": "单腿站立运球：先原地（Rookie第8课），再从一个平衡停顿点推进到下一个（Rookie第9课）。"
+  },
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 8: the item agrees. The plan's second technical load (partner passes, 3 dribbles each hand) added as a variation.",
+  "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Cone Dribbling",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Cone Dribbling",
+  "nameZh": "绕桶运球",
+  "howItRuns": "Even lines, five cones in a straight line from sideline to sideline for each line. Zig-zag through the cones, switching hands at each change of direction, and stop past the last cone. The next player starts when the one ahead is halfway. Then come back the other way. Next step: one or two players stand in place of cones as defenders; or run it as a relay.",
+  "source": "[Jr. NBA Rookie Plan 7](https://jr.nba.com/basketball-practice-plans/rookie/page/7/), 10; Starter Plan 1",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "分成人数相等的几路纵队，每路前方从边线到边线直线摆放5个标志桶。队员蛇形绕桶运球，每次变向时换手，绕过最后一个标志桶后停住。前一名队员运到一半时，下一名出发。然后按原路反方向运回来。进阶：让一两名队员代替标志桶站位当防守人；或改成接力比赛。",
+  "seq": 96,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 7",
+  "sourcePage": "Building Skills – Ball Handling (also Rookie Plan 10, Starter Plan 1, MVP Plan 1)",
+  "steps": [
+   "Divide the group into even groups.",
+   "Place five cones in a straight line from sideline to sideline for each group.",
+   "The first player in each line has a ball.",
+   "Dribble through the cones in a zig-zag, switching hands at each change of direction, all the way past the last cone, then stop.",
+   "When the player ahead is halfway through the cones, the next player starts.",
+   "When everyone in the group has gone, the first player comes back through the cones the other way."
+  ],
+  "stepsZh": [
+   "把队员分成人数相等的几组。",
+   "每组从边线到边线直线摆放5个标志桶。",
+   "每路第一名队员持球。",
+   "蛇形绕标志桶运球，每次变向时换手，一直运过最后一个标志桶后停住。",
+   "前一名队员运到一半时，下一名队员出发。",
+   "全组都完成后，第一名队员从反方向绕回来。"
+  ],
+  "points": [
+   "Stay low and control the dribble.",
+   "Push off the outside foot to change direction."
+  ],
+  "pointsZh": [
+   "降低重心，控制好运球。",
+   "用外侧脚蹬地变向。"
+  ],
+  "variations": [
+   "Technical load: one or two players stand in place of cones as defenders. A defender either jumps into the ball-handler's path, and the ball-handler switches hands as they change direction, or stays put, and the ball-handler carries on to the next cone.",
+   "Competitive load: make it a relay race; the first team to finish wins."
+  ],
+  "variationsZh": [
+   "技术加量：让一两名队员代替标志桶当防守队员。防守者要么跳到运球者的路线上，运球者变向并换手；要么站着不动，运球者继续运向下一个标志桶。",
+   "竞赛加量：改成接力赛，最先完成的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 7 and its diagram; Rookie Plan 10 and Starter Plan 1 have the same text (MVP Plan 1 too). The item agrees. Drawn from JrNBA_Rookie_PP7_ConeDribbling_Diagram1of2 (the second figure is not in the cache, so the way back is not drawn).",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "Zig-zag through five cones, sideline to sideline",
+     "text": "As in the source's figure: two lines, one on each half, five cones across the court. 1 and 2 are the first players of the two lines; the others wait behind the sideline (not drawn). Switch hands at each change of direction and stop past the last cone.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         5.3,
+         15.3
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         22.7,
+         15.3
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2
+      ],
+      "cones": [
+       [
+        5.3,
+        13.5
+       ],
+       [
+        5.3,
+        10.4
+       ],
+       [
+        5.3,
+        7.4
+       ],
+       [
+        5.3,
+        4.4
+       ],
+       [
+        5.3,
+        1.4
+       ],
+       [
+        22.7,
+        13.5
+       ],
+       [
+        22.7,
+        10.4
+       ],
+       [
+        22.7,
+        7.4
+       ],
+       [
+        22.7,
+        4.4
+       ],
+       [
+        22.7,
+        1.4
+       ]
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          5.3,
+          15.3
+         ],
+         [
+          6.6,
+          13.5
+         ],
+         [
+          4.0,
+          10.4
+         ],
+         [
+          6.6,
+          7.4
+         ],
+         [
+          4.0,
+          4.4
+         ],
+         [
+          6.6,
+          1.4
+         ],
+         [
+          5.3,
+          0.0
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          22.7,
+          15.3
+         ],
+         [
+          24.0,
+          13.5
+         ],
+         [
+          21.4,
+          10.4
+         ],
+         [
+          24.0,
+          7.4
+         ],
+         [
+          21.4,
+          4.4
+         ],
+         [
+          24.0,
+          1.4
+         ],
+         [
+          22.7,
+          0.0
+         ]
+        ],
+        "shape": "curved"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Two balls",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Two balls",
+  "nameZh": "两球交换",
+  "howItRuns": "In pairs with two balls, swap balls on the coach's signal, first by handing over, then by taking over the dribble. Then both partners dribble two balls each and swap on the signal. Next step: one player dribbles 4 balls.",
+  "source": "Mini p.13, Coordination items 7, 8",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组共两个球，听教练信号交换球：先用手递给对方，再改为直接接过对方的运球继续运。然后两人各运两个球，听信号交换。进阶：一名队员同时运4个球。",
+  "seq": 97,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.13, Coordination items 7 and 8",
+  "steps": [
+   "In pairs with two balls, dribble and swap balls on the coach's signal.",
+   "First swap by handing the ball to the partner; then by simply taking over the partner's dribble.",
+   "Then both players dribble two balls and, on the signal, dribble the partner's balls."
+  ],
+  "stepsZh": [
+   "两人一组共两个球，运球，听教练信号交换球。",
+   "先把球递给搭档交换；再改为直接接过搭档的运球。",
+   "然后两人各运两个球，听信号改运搭档的两个球。"
+  ],
+  "variations": [
+   "One player dribbles 4 balls: dribble two twice, then the other two twice."
+  ],
+  "variationsZh": [
+   "一名队员运4个球：先运其中两个各两次，再运另外两个各两次。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.13 Coordination items 7 and 8: the item agrees. The source's detail of the 4-ball step (two balls twice, then the other two twice) added to the variation.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Forward and back in pairs",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Forward and back in pairs",
+  "nameZh": "两人前进后退运球",
+  "howItRuns": "Pairs with a ball each. A dribbles forward while B dribbles backward, and they change on the coach's signal. The coach uses a spoken signal sometimes and a visual one at other times, so players keep their heads up. Next step: A picks any direction and B goes the opposite way.",
+  "source": "Mini p.14, Coordination item 14",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，每人一球。A向前运球，B向后退运球，听教练信号交换方向。教练有时用口令、有时用手势信号，让队员始终抬头。进阶：A任选方向运球，B朝相反方向运。",
+  "seq": 98,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.14, Coordination item 14",
+  "steps": [
+   "Pairs, a ball each.",
+   "A dribbles forward and B dribbles moving backwards.",
+   "On the coach's signal they change.",
+   "The coach uses a spoken signal sometimes and a visual signal at other times, so players keep their head up."
+  ],
+  "stepsZh": [
+   "两人一组，每人一球。",
+   "A向前运球，B向后退着运球。",
+   "听到教练信号后两人交换。",
+   "教练有时用口令，有时用手势，让队员保持抬头。"
+  ],
+  "variations": [
+   "A chooses any direction (sideways too) and B goes the opposite way."
+  ],
+  "variationsZh": [
+   "A任选方向（包括侧向），B朝相反方向运球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.14 Coordination item 14: the item agrees.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Smacks",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "More dribbling",
+  "kind": "activity",
+  "name": "Smacks",
+  "nameZh": "拍球",
+  "howItRuns": "Each player holds a ball in front with both hands and smacks it with each hand in turn for 20 seconds, to get comfortable with the ball and with contact on it.",
+  "source": "[Jr. NBA Rookie Plan 3](https://jr.nba.com/basketball-practice-plans/rookie/page/3/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人双手在身前持球，左右手轮流用力拍球20秒，熟悉球性、适应手与球的接触。",
+  "seq": 107,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 3",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Everyone has a ball (or shares) and stands in a set area.",
+   "Hold the ball with two hands in front of you and smack it with each hand in turn."
+  ],
+  "stepsZh": [
+   "每人一球（或共用），站在指定区域。",
+   "双手在身前持球，左右手轮流拍打球。"
+  ],
+  "points": [
+   "Get comfortable with the ball, warm up the fingers and hands, and get used to being physical by smacking the ball."
+  ],
+  "pointsZh": [
+   "通过拍球熟悉球性，活动手指和手掌，适应身体接触的力度。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 3: the item agrees (1 x 20 seconds).",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|One Hand Moving Rolls",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "More dribbling",
+  "kind": "activity",
+  "name": "One Hand Moving Rolls",
+  "nameZh": "单手推滚球行进",
+  "howItRuns": "Start on the baseline in a good stance with the ball on the floor and one hand behind it. Walk to half court rolling the ball with the hand kept on it, then turn and come back the same way. Repeat with the other hand.",
+  "source": "[Jr. NBA Rookie Plan 5](https://jr.nba.com/basketball-practice-plans/rookie/page/5/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "从底线出发，保持良好的准备姿势，球放在地上，一只手放在球的后面。手不离球，推着球滚动走到半场，然后转身用同样方法返回。再换另一只手。",
+  "seq": 108,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 5",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Everyone has a ball (or shares) and stands on the baseline.",
+   "Start in a good stance with the ball on the floor and one hand behind it.",
+   "Walk to half court rolling the ball, keeping the hand on it the whole time.",
+   "At half court turn around and come back the same way.",
+   "Repeat with the other hand."
+  ],
+  "stepsZh": [
+   "每人一球（或共用），站在底线上。",
+   "保持良好姿势，球放在地上，一只手放在球的后面。",
+   "推着球滚动走到半场，手始终不离开球。",
+   "到半场后转身，用同样方法返回。",
+   "换另一只手重复。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 5: the item agrees (1 x each hand to half court and back).",
+  "notDrawn": "Every player walks from the baseline to half court and back; the plan shows no diagram and does not fix where they stand.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Dribbling in a Linear Path",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "More dribbling",
+  "kind": "activity",
+  "name": "Dribbling in a Linear Path",
+  "nameZh": "直线运球",
+  "howItRuns": "Each player starts in triple threat with the ball at waist level on the shooting-hand side and walks in a straight line, dribbling with the shooting hand slightly behind the top of the ball. Painted floor lines help keep players straight. Heads stay up: players call out the number of fingers the coach holds up at the far end. The ball stays at or below the waist and is not slapped. Next step: walk, then jog, then sprint.",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.47",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "每名队员从三威胁姿势开始，球在投篮手一侧、腰的高度，沿直线行进运球，投篮手放在球顶部稍偏后的位置。可以沿着地板上的场地线走，帮助保持直线。始终抬头：教练在另一端举起手指，队员喊出数字。球保持在腰部或以下，不要拍打球。进阶：先走，再慢跑，再冲刺。",
+  "seq": 109,
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourcePage": "p.46–47, Skill 5: Dribbling to Advance the Basketball — Drill: Dribbling in a Linear Path",
+  "steps": [
+   "Start in triple threat with the ball at the waist on the shooting-hand side.",
+   "Walk in a straight line dribbling with the shooting hand; painted floor lines help keep players straight.",
+   "Put the hand slightly behind the top of the ball so the ball travels forward with you.",
+   "Keep the head up: call out the number of fingers the coach holds up at the other end.",
+   "Keep the ball at or below the waist."
+  ],
+  "stepsZh": [
+   "以三威胁姿势开始，球放在投篮手一侧的腰部。",
+   "沿直线走动，用投篮手运球；可以沿地板上的场地线走，帮助保持直线。",
+   "手放在球顶部稍偏后的位置，让球随身体向前。",
+   "保持抬头：喊出教练在场地另一端举起的手指数。",
+   "球保持在腰部或以下高度。"
+  ],
+  "points": [
+   "Controlled dribbling (no slapping).",
+   "Hand placement on the ball.",
+   "The hand pushes through the ball with a downward wrist movement.",
+   "Use both hands equally.",
+   "Dribble no higher than the waist.",
+   "Head up."
+  ],
+  "pointsZh": [
+   "控制运球（不要拍打球）。",
+   "注意手放在球上的位置。",
+   "手推送球，手腕向下发力。",
+   "两只手均衡练习。",
+   "运球不高于腰部。",
+   "抬头。"
+  ],
+  "variations": [
+   "Walk first, then jog, then sprint."
+  ],
+  "variationsZh": [
+   "先走，再慢跑，再冲刺。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against the USA Basketball guidebook p.46 (Skill 5 introduction: walk, jog, sprint) and p.47 (the drill and its points of emphasis): the item agrees.",
+  "notDrawn": "Players walk straight lines along any painted floor line; the source shows no diagram and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Two balls backwards, figure 8",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "More dribbling",
+  "kind": "activity",
+  "name": "Two balls backwards, figure 8",
+  "nameZh": "双球倒退运球与8字运球",
+  "howItRuns": "Walk backwards dribbling two balls, then run. Players keep \"chin to shoulder\" to see behind them, or work in pairs with the partner walking forwards and making sure the dribbler does not run into anything. Figure 8: dribble a figure 8 with the legs apart, then dribble figure 8s in pairs.",
+  "source": "Mini p.13, Coordination items 6, 9, 10",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "运两个球向后倒退走，然后倒退跑。队员保持“下巴贴肩”，以便看到身后；也可以两人一组，搭档面向前走，确保运球者不撞到东西。8字运球：两腿分开，在两腿间做8字运球；然后两人一组做8字运球。",
+  "seq": 110,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.13, Coordination items 6, 9 and 10",
+  "steps": [
+   "Walk backwards dribbling two balls, then run.",
+   "Keep “chin to shoulder” to see behind and avoid obstacles; or work in pairs, the partner walking forwards and making sure the dribbler does not run into anything.",
+   "Dribble a figure 8 with the legs apart.",
+   "Dribble figure 8s in pairs."
+  ],
+  "stepsZh": [
+   "运两个球向后倒退走，再倒退跑。",
+   "保持“下巴贴肩”，看清身后、避开障碍；或两人一组，搭档面向前走，确保运球者不撞到东西。",
+   "两腿分开做8字形运球。",
+   "两人一组做8字形运球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.13 Coordination items 6, 9 and 10: the item agrees.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Dribble starts",
+  "age": "U8",
+  "block": "compete",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Dribble starts",
+  "nameZh": "多姿势起步运球",
+  "howItRuns": "Start the dribble from different positions: standing, sitting, kneeling, lying on the back or on the tummy.",
+  "source": "Mini p.16, Speed item 2",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "从不同姿势开始运球：站立、坐地、跪姿、仰卧或俯卧。",
+  "seq": 129,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.16, 3.4 Speed, item 2",
+  "steps": [
+   "Start dribbling from different positions: standing, sitting, kneeling, lying on the back, lying on the tummy."
+  ],
+  "stepsZh": [
+   "从不同姿势开始运球：站立、坐地、跪姿、仰卧、俯卧。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.16 Speed item 2: the item agrees.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|First dribble record",
+  "age": "U8",
+  "block": "compete",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "First dribble record",
+  "nameZh": "运球纪录挑战",
+  "howItRuns": "Each player with a ball starts in triple threat, the ball at the waist on the shooting-hand side, dribbles a set number of times, then catches the ball in triple threat. The coach counts how many times this is done properly, and players try to beat their own record. Controlled dribbling, no slapping: the hand pushes through the ball with the wrist. Work the non-dominant hand too. Later in the level: use the finger pads, keep the ball at or below the waist and the head up.",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.45–47",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球，以三威胁姿势开始，球放在投篮手一侧的腰部，运球规定次数后以三威胁姿势接住球。教练记录正确完成的次数，队员努力打破自己的纪录。运球要有控制，不要拍打球：手腕发力推送球。非惯用手也要练。本阶段后期：用手指指腹控球，球保持在腰部或以下，抬头。",
+  "seq": 130,
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourcePage": "p.45–46, Skill 4: Stationary Ball-Handling: The First Dribble",
+  "steps": [
+   "Start in triple threat with the ball at the waist on the shooting-hand side.",
+   "Dribble in a controlled way: the hand pushes through the ball with the wrist, like a shooting follow-through.",
+   "When the ball comes back to the waist, stop it with the hand and push down through it again.",
+   "Dribble a set number of times, then catch the ball in triple threat.",
+   "The coach keeps count of how many times this is done properly; try to beat your previous record."
+  ],
+  "stepsZh": [
+   "以三威胁姿势开始，球放在投篮手一侧的腰部。",
+   "有控制地运球：手腕发力推送球，像投篮的随球动作一样。",
+   "球弹回到腰部时用手接住，再向下推送。",
+   "运球规定次数后，以三威胁姿势接住球。",
+   "教练记录正确完成的次数；努力打破自己上一次的纪录。"
+  ],
+  "points": [
+   "Balanced basketball position throughout the dribble.",
+   "Controlled dribbling (no slapping!).",
+   "The hand pushes through the ball, downward wrist movement.",
+   "Use both hands equally.",
+   "Later in the level: use the finger pads to control the ball.",
+   "Later in the level: dribble no higher than the waist.",
+   "Later in the level: head up."
+  ],
+  "pointsZh": [
+   "整个运球过程保持平衡的篮球姿势。",
+   "控制运球（不要拍打！）。",
+   "手推送球，手腕向下发力。",
+   "两只手均衡练习。",
+   "本阶段后期：用手指指腹控球。",
+   "本阶段后期：运球不高于腰部。",
+   "本阶段后期：抬头。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against the USA Basketball guidebook p.45–46 (Skill 4). Corrected: the page range (p.45–46, not 45–47), and the non-dominant hand, which the source introduces at this level, not later; the finger pads, ball at or below the waist and head up are the “later in the level” points.",
+  "notDrawn": "Stationary dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Dribble Balance Push",
+  "age": "U8",
+  "block": "compete",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Dribble Balance Push",
+  "nameZh": "单脚平衡推进运球",
+  "howItRuns": "Even lines, a ball each. The first player stands on the right leg, knee slightly bent, dribbling with the right hand. On \"go\" they push forward, switch to the left hand and dribble to the foul line, where they stop on the left foot and dribble left-handed until the next \"go\". Then they push off again, switching hands, and so on to half court, the far foul line and the far baseline. The next group starts when the first reaches the foul line.",
+  "source": "[Jr. NBA Rookie Plan 9](https://jr.nba.com/basketball-practice-plans/rookie/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "分成人数相等的几路纵队，每人一球。第一名球员右腿单脚站立，膝盖微屈，右手运球。听到“走”后向前推进，换左手运球到罚球线，在罚球线左脚单脚站定，左手运球，等待下一声“走”。然后再次推进、换手，依次推进到半场、对面罚球线和对面底线。第一组到达罚球线时，下一组出发。",
+  "seq": 131,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 9",
+  "sourcePage": "Building Skills – Ball Handling (also Starter Plan 7)",
+  "steps": [
+   "Line the players up in even groups, each with a ball.",
+   "The first player stands on the right leg, knee slightly bent, dribbling with the right hand until the coach says go.",
+   "Push forward, switching to dribble with the left hand, to the foul line area.",
+   "At the foul line stop on the left foot and dribble with the left hand until the coach says go.",
+   "Push forward dribbling with the right hand, and keep the pattern going.",
+   "When the first group reaches the foul line, the next group starts from the baseline.",
+   "Each group goes to the foul line, half court, the opposite foul line and the opposite baseline."
+  ],
+  "stepsZh": [
+   "队员分成人数相等的几路，每人一球。",
+   "第一名队员右腿单脚站立，膝盖微屈，右手运球，直到教练说“走”。",
+   "向前推进，同时换左手运球，运到罚球线附近。",
+   "到罚球线后左脚单脚站定，左手运球，直到教练说“走”。",
+   "再向前推进并换右手运球，按这个规律继续。",
+   "第一组到达罚球线时，下一组从底线出发。",
+   "每组依次到罚球线、半场、对面罚球线和对面底线。"
+  ],
+  "points": [
+   "Work on ball-handling while keeping good balance and stability.",
+   "Push off the outside foot to move forward, slightly to the opposite side."
+  ],
+  "pointsZh": [
+   "在保持身体平衡和稳定的同时练习控球。",
+   "用外侧脚蹬地向前推进，略微偏向另一侧。"
+  ],
+  "series": {
+   "name": "Dribble balance",
+   "nameZh": "平衡运球",
+   "level": 2,
+   "block": "skills",
+   "summary": "Dribbling on one leg, first standing (Rookie Plan 8), then pushing forward from one balance stop to the next (Rookie Plan 9).",
+   "summaryZh": "单腿站立运球：先原地（Rookie第8课），再从一个平衡停顿点推进到下一个（Rookie第9课）。"
+  },
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 9 and its diagram (Starter Plan 7 repeats it): the item agrees. The text says to line up on the sideline but starts each group from the baseline, as the diagram shows.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "Push, stop and balance at each line",
+     "text": "As in the source's figure: three lines on the baseline; 1, 2 and 3 are the first players (the rest of each line waits behind the baseline, not drawn). Dribble on one leg, push to the foul line, stop and balance on one foot, then on to half court, the far foul line and the far baseline (the arrows are drawn a little short of the far baseline, as the court drawing would read the middle one as a drive to the basket).",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         -0.3,
+         12.5
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         -0.3,
+         7.5
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         -0.3,
+         2.5
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          -0.3,
+          12.5
+         ],
+         [
+          5.8,
+          12.5
+         ],
+         [
+          14.0,
+          12.5
+         ],
+         [
+          22.2,
+          12.5
+         ],
+         [
+          24.8,
+          12.5
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          -0.3,
+          7.5
+         ],
+         [
+          5.8,
+          7.5
+         ],
+         [
+          14.0,
+          7.5
+         ],
+         [
+          22.2,
+          7.5
+         ],
+         [
+          24.8,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          -0.3,
+          2.5
+         ],
+         [
+          5.8,
+          2.5
+         ],
+         [
+          14.0,
+          2.5
+         ],
+         [
+          22.2,
+          2.5
+         ],
+         [
+          24.8,
+          2.5
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "Stop & balance",
+        "at": [
+         5.8,
+         10.0
+        ]
+       },
+       {
+        "text": "Stop & balance",
+        "at": [
+         14.0,
+         10.0
+        ]
+       },
+       {
+        "text": "Stop & balance",
+        "at": [
+         22.2,
+         10.0
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|5-5-5 Creative Dribble",
+  "age": "U8",
+  "block": "compete",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "5-5-5 Creative Dribble",
+  "nameZh": "5-5-5创意运球",
+  "howItRuns": "Each player has a ball in open space. Dribble with the right hand for 5 seconds, the left hand for 5 seconds, then any way they like for 5 seconds; repeat for a minute. Next step: dribble around the court and, on the whistle, race to find a partner and do the 5-5-5 together. Competitive version: a relay in which partners on the sideline both dribble to the far sideline, do the 5-5-5 and dribble back; the first pair finished wins.",
+  "source": "[Jr. NBA Rookie Plan 12](https://jr.nba.com/basketball-practice-plans/rookie/page/12/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/12/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球，在空地上散开。右手运球5秒，左手运球5秒，再自由运球5秒；循环1分钟。进阶：在场上运球，听到哨声后迅速找到一名搭档，两人一起做5-5-5。比赛版：接力形式，两人一组从边线一起运球到对面边线，完成5-5-5后运球返回；最先完成的一组获胜。",
+  "seq": 132,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 12",
+  "sourcePage": "Building Skills – Ball Handling (also Starter Plan 5)",
+  "steps": [
+   "Everyone has a ball (or shares) and finds open space on the court.",
+   "Dribble with the right hand for 5 seconds.",
+   "Dribble with the left hand for 5 seconds.",
+   "For the last 5 seconds, dribble creatively any way you want.",
+   "Repeat."
+  ],
+  "stepsZh": [
+   "每人一球（或共用），在场上找一块空地。",
+   "右手运球5秒。",
+   "左手运球5秒。",
+   "最后5秒随意发挥，用任何方式运球。",
+   "循环进行。"
+  ],
+  "points": [
+   "A fun drill that lets each player be creative with the ball."
+  ],
+  "pointsZh": [
+   "这是一个有趣的练习，让每名队员都能用球发挥创造力。"
+  ],
+  "variations": [
+   "Competitive load: a relay. Partners line up on the sideline; both dribble to the other sideline, do the 5-5-5 and dribble back. The first pair finished wins.",
+   "Social load: players dribble around the court; on the whistle or “go” they race to find a partner and do the 5-5-5 together. The last pair to finish does five jumping jacks."
+  ],
+  "variationsZh": [
+   "竞赛加量：接力赛。搭档一起站在边线上，两人运球到对面边线，完成5-5-5后运球返回，最先完成的一组获胜。",
+   "社交加量：队员在场上随意运球，听到哨声或“走”后迅速找一名搭档，两人同时完成5-5-5；最后完成的一组做5个开合跳。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 12 (Starter Plan 5 repeats it): the item agrees. The item's “next step” is the plan's social load; its penalty (five jumping jacks) added.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Relay past standing opponents",
+  "age": "U8",
+  "block": "compete",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Relay past standing opponents",
+  "nameZh": "运球过人接力",
+  "howItRuns": "Teams race from one end of the court to the other. Opponents stand on the court, and each dribbler gets past them with dribble moves and finishes with a lay-up. The standing players must stay still but may try to knock the ball away. The next player starts once the dribbler crosses half way.",
+  "source": "Mini p.29, item 10",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "各队从球场一端比赛到另一端。对手站在场上，运球者用运球动作越过他们，最后上篮。站着的球员必须原地不动，但可以尝试把球拍掉。运球者过半场后，下一名球员出发。",
+  "seq": 133,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.29, 4.5 Dribbling, passing and shooting, item 10",
+  "steps": [
+   "Teams race to dribble to the other end, making dribble moves on the way, and score a lay-up.",
+   "The next team-mate starts once the dribbler crosses half way.",
+   "Players of the other team stand on the court for the dribblers to get past.",
+   "They must stand still but may try to knock the ball away."
+  ],
+  "stepsZh": [
+   "各队比赛运球到球场另一端，途中做运球动作，最后上篮得分。",
+   "运球者过半场后，下一名队友出发。",
+   "对方队员站在场上，运球者要从他们身边运过去。",
+   "站着的队员不能移动，但可以试着把球拍掉。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.29 item 10 and its figure: the item agrees. Drawn from the figure, which shows two teams racing; the standing opponents of the “more realistic” version are not in the figure and are not drawn.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "Dribble moves up the court, finish with a lay-up",
+     "text": "As in the source's figure: two teams on the baseline. 1 (first of one team; 2 and 3 wait behind) and 4 (first of the other; 5 and 6 wait) dribble up the court changing direction, and score a lay-up. Players of the other team may stand on the court as obstacles (not drawn).",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         1.5,
+         5.1
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         -0.4,
+         5.2
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         -0.4,
+         3.5
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         1.5,
+         10.2
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         -0.4,
+         10.3
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         -0.4,
+         12.0
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       4
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          1.5,
+          5.1
+         ],
+         [
+          5.4,
+          7.0
+         ],
+         [
+          8.5,
+          3.0
+         ],
+         [
+          10.0,
+          7.7
+         ],
+         [
+          12.0,
+          4.4
+         ],
+         [
+          13.0,
+          9.0
+         ],
+         [
+          15.6,
+          7.5
+         ],
+         [
+          17.6,
+          9.5
+         ],
+         [
+          19.8,
+          4.9
+         ],
+         [
+          24.8,
+          6.8
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 1,
+        "path": [
+         [
+          24.8,
+          6.8
+         ],
+         [
+          26.425,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          1.5,
+          10.2
+         ],
+         [
+          5.5,
+          12.5
+         ],
+         [
+          7.7,
+          9.2
+         ],
+         [
+          13.9,
+          12.0
+         ],
+         [
+          16.2,
+          9.6
+         ],
+         [
+          20.0,
+          12.6
+         ],
+         [
+          21.8,
+          9.9
+         ],
+         [
+          25.7,
+          9.6
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 4,
+        "path": [
+         [
+          25.7,
+          9.6
+         ],
+         [
+          26.425,
+          7.5
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Dribble back along the sideline",
+     "text": "After the lay-up each player dribbles back along the far baseline and down the sideline to their team. The next player (2, 5) starts once the dribbler has crossed half way.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         25.6,
+         5.2
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         -0.4,
+         5.2
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         -0.4,
+         3.5
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         25.6,
+         9.8
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         -0.4,
+         10.3
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         -0.4,
+         12.0
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       4,
+       2,
+       5
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          25.6,
+          5.2
+         ],
+         [
+          25.6,
+          0.8
+         ],
+         [
+          0.6,
+          0.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          25.6,
+          9.8
+         ],
+         [
+          25.6,
+          14.2
+         ],
+         [
+          0.8,
+          14.2
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Retreat Dribble Drill",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Retreat Dribble Drill",
+  "nameZh": "后退运球练习",
+  "howItRuns": "Players start on the baseline with a ball. They dribble with the right hand to the extended free-throw line, then take two retreat dribbles back, keeping the shoulder between an imaginary defender and the ball. They square up, dribble forward and repeat at half court, the far extended free-throw line and the far baseline. Repeat with the other hand. Next step: after the retreat, add a crossover or one between-the-legs dribble to attack the next spot. The plan gives 3 x 15 seconds.",
+  "source": "[Jr. NBA Starter Plan 2](https://jr.nba.com/basketball-practice-plans/starter/page/2/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "队员持球从底线出发。右手运球到罚球线延长线，然后后退运球两次，用肩膀挡在假想防守人和球之间。重新面对前方，向前运球，并在半场、对面罚球线延长线和对面底线重复同样动作。换另一只手重复。进阶：后退之后加一次换手运球或一次胯下运球，攻向下一个点。教案安排：3组×15秒。",
+  "seq": 201,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 2",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Everyone has a ball (or shares) and stands on the baseline.",
+   "Dribble with the right hand to the free-throw line extended.",
+   "Take two retreat dribbles back, keeping the shoulder between the imaginary defender and the ball and pushing back.",
+   "After 2 dribbles back, square up and dribble forward.",
+   "Do the same at half court, the opposite foul line extended and the opposite baseline.",
+   "Do the same with the other hand."
+  ],
+  "stepsZh": [
+   "每人一球（或共用），站在底线上。",
+   "右手运球到罚球线延长线。",
+   "后退运球两次，用肩膀挡在假想防守人和球之间，向后推进。",
+   "后退两次后，重新面向前方，向前运球。",
+   "在半场、对面罚球线延长线和对面底线重复同样动作。",
+   "换另一只手重复。"
+  ],
+  "variations": [
+   "As players progress, add a move after the retreat, for example retreat 2 dribbles and cross over, or go between the legs for one dribble, to attack the next spot."
+  ],
+  "variationsZh": [
+   "队员进步后，在后退之后加一个动作，例如后退运球两次后换手，或胯下运球一次，再攻向下一个点。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plan 2 and its three diagrams: the item agrees. Chinese: “后撤运球” changed to the Mini manual's term “后退运球”. Drawn from JrNBA_Starter_PP2_RetreatDribbleDrill_Diagram1of3–3of3.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "To the foul line extended, two dribbles back, then on",
+     "text": "As in the source's figure 1: three lines on the baseline. 1–3 are the first players of the three lines (the source's 1s), 4–6 the second, 7–9 the third (they wait behind the baseline and come in in the next figures). Dribble to the foul line extended, retreat two dribbles, then dribble on to half court.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         0.0,
+         3.2
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         0.0,
+         7.9
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         0.0,
+         12.8
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          0.0,
+          3.2
+         ],
+         [
+          5.4,
+          3.2
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          5.4,
+          3.2
+         ],
+         [
+          3.7,
+          2.4
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          3.7,
+          2.4
+         ],
+         [
+          14.0,
+          2.4
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          0.0,
+          7.9
+         ],
+         [
+          5.4,
+          7.9
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          5.4,
+          7.9
+         ],
+         [
+          3.7,
+          7.1
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          3.7,
+          7.1
+         ],
+         [
+          14.0,
+          7.1
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          0.0,
+          12.8
+         ],
+         [
+          5.4,
+          12.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          5.4,
+          12.8
+         ],
+         [
+          3.7,
+          12.0
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          3.7,
+          12.0
+         ],
+         [
+          14.0,
+          12.0
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Retreat at half court; the next players start",
+     "text": "As in figure 2: 1–3 retreat two dribbles at half court and go on to the far foul line extended, while 4–6 start from the baseline.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         14.6,
+         2.4
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         14.6,
+         7.1
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         14.6,
+         12.0
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         0.0,
+         3.2
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         0.0,
+         7.9
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         0.0,
+         12.8
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          14.6,
+          2.4
+         ],
+         [
+          12.1,
+          3.2
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          12.1,
+          3.2
+         ],
+         [
+          22.2,
+          3.2
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          14.6,
+          7.1
+         ],
+         [
+          12.1,
+          7.9
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          12.1,
+          7.9
+         ],
+         [
+          22.2,
+          7.9
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          14.6,
+          12.0
+         ],
+         [
+          12.1,
+          12.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          12.1,
+          12.8
+         ],
+         [
+          22.2,
+          12.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          0.0,
+          3.2
+         ],
+         [
+          5.4,
+          3.2
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          5.4,
+          3.2
+         ],
+         [
+          3.7,
+          2.4
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          3.7,
+          2.4
+         ],
+         [
+          14.0,
+          2.4
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 5,
+        "path": [
+         [
+          0.0,
+          7.9
+         ],
+         [
+          5.4,
+          7.9
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 5,
+        "path": [
+         [
+          5.4,
+          7.9
+         ],
+         [
+          3.7,
+          7.1
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 5,
+        "path": [
+         [
+          3.7,
+          7.1
+         ],
+         [
+          14.0,
+          7.1
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 6,
+        "path": [
+         [
+          0.0,
+          12.8
+         ],
+         [
+          5.4,
+          12.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 6,
+        "path": [
+         [
+          5.4,
+          12.8
+         ],
+         [
+          3.7,
+          12.0
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 6,
+        "path": [
+         [
+          3.7,
+          12.0
+         ],
+         [
+          14.0,
+          12.0
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Retreat at the far foul line, finish at the baseline",
+     "text": "As in figure 3: 1–3 retreat at the far foul line extended and finish at the far baseline; 4–6 retreat at half court; 7–9 start from the baseline. Then repeat with the other hand.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         23.4,
+         2.4
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         23.4,
+         7.1
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         23.4,
+         12.0
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         15.0,
+         2.4
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         15.0,
+         7.1
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         15.0,
+         12.0
+        ]
+       },
+       {
+        "number": 7,
+        "at": [
+         0.0,
+         3.2
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         0.0,
+         7.9
+        ]
+       },
+       {
+        "number": 9,
+        "at": [
+         0.0,
+         12.8
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          23.4,
+          2.4
+         ],
+         [
+          20.7,
+          3.2
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          20.7,
+          3.2
+         ],
+         [
+          27.8,
+          3.2
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          23.4,
+          7.1
+         ],
+         [
+          20.7,
+          7.9
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          20.7,
+          7.9
+         ],
+         [
+          27.8,
+          7.9
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          23.4,
+          12.0
+         ],
+         [
+          20.7,
+          12.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          20.7,
+          12.8
+         ],
+         [
+          27.8,
+          12.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          15.0,
+          2.4
+         ],
+         [
+          12.1,
+          3.2
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          12.1,
+          3.2
+         ],
+         [
+          22.2,
+          3.2
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 5,
+        "path": [
+         [
+          15.0,
+          7.1
+         ],
+         [
+          12.1,
+          7.9
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 5,
+        "path": [
+         [
+          12.1,
+          7.9
+         ],
+         [
+          22.2,
+          7.9
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 6,
+        "path": [
+         [
+          15.0,
+          12.0
+         ],
+         [
+          12.1,
+          12.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 6,
+        "path": [
+         [
+          12.1,
+          12.8
+         ],
+         [
+          22.2,
+          12.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 7,
+        "path": [
+         [
+          0.0,
+          3.2
+         ],
+         [
+          5.4,
+          3.2
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 7,
+        "path": [
+         [
+          5.4,
+          3.2
+         ],
+         [
+          3.7,
+          2.4
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 7,
+        "path": [
+         [
+          3.7,
+          2.4
+         ],
+         [
+          14.0,
+          2.4
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 8,
+        "path": [
+         [
+          0.0,
+          7.9
+         ],
+         [
+          5.4,
+          7.9
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 8,
+        "path": [
+         [
+          5.4,
+          7.9
+         ],
+         [
+          3.7,
+          7.1
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 8,
+        "path": [
+         [
+          3.7,
+          7.1
+         ],
+         [
+          14.0,
+          7.1
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 9,
+        "path": [
+         [
+          0.0,
+          12.8
+         ],
+         [
+          5.4,
+          12.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 9,
+        "path": [
+         [
+          5.4,
+          12.8
+         ],
+         [
+          3.7,
+          12.0
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 9,
+        "path": [
+         [
+          3.7,
+          12.0
+         ],
+         [
+          14.0,
+          12.0
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Spin Dribble Drill",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Spin Dribble Drill",
+  "nameZh": "转身运球练习",
+  "howItRuns": "Every player has a ball and starts on the sideline. Take 2 dribbles with the right hand and spin to the left, then 2 dribbles with the left hand and spin back to the right. Continue down the court and back. The second dribble is a hard dribble, and the feet almost reach a jump stop at the same time as it, ready to spin. 3 minutes.",
+  "source": "[Jr. NBA Starter Plan 6](https://jr.nba.com/basketball-practice-plans/starter/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球，从边线出发。右手运球2次后向左转身，再左手运球2次后向右转身回来。一路运到对面再返回。第二次运球要用力往下砸，双脚几乎同时完成跳步急停，准备转身。时长3分钟。",
+  "seq": 202,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 6",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Everyone has a ball and starts on the sideline.",
+   "Take 2 dribbles with the right hand and spin to the left.",
+   "Take 2 dribbles with the left hand and spin back to the right.",
+   "Keep going all the way down the court and back."
+  ],
+  "stepsZh": [
+   "每人一球，从边线出发。",
+   "右手运球2次，然后向左转身。",
+   "左手运球2次，再向右转身回来。",
+   "一路运到对面再返回。"
+  ],
+  "points": [
+   "Make the 2nd dribble a hard dribble.",
+   "Think of the feet almost coming to a jump stop at the same time as the 2nd dribble, ready to spin."
+  ],
+  "pointsZh": [
+   "第二次运球要用力。",
+   "想象在第二次运球的同时双脚几乎完成跳步急停，准备转身。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plan 6: the item agrees (3 minutes).",
+  "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Change of Speed Game",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Change of Speed Game",
+  "nameZh": "变速运球游戏",
+  "howItRuns": "Partners, each with a ball, line up along the sideline with the leader in front. The leader runs, jogs or walks in a straight line to the other sideline, and the partner mirrors, staying within 2 feet (about 60 cm) of the leader. Roles switch on the way back. The plan gives 3 times down and back.",
+  "source": "[Jr. NBA Starter Plan 8](https://jr.nba.com/basketball-practice-plans/starter/page/8/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，每人一球，沿边线排开，领头的人在前面。领头者沿直线跑、慢跑或走到另一侧边线，搭档模仿他的速度，与领头者保持在约60厘米以内。返回时交换角色。教案安排：往返3次。",
+  "seq": 203,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 8",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Players pair up, each with a ball; one is the leader.",
+   "The leader lines up in front of the partner along the sideline; use as much of the sideline as possible.",
+   "The leader runs, jogs or walks in a straight line to the other sideline.",
+   "The partner copies the leader's movements and stays within 2 feet (about 60 cm) of the leader.",
+   "Switch roles coming back."
+  ],
+  "stepsZh": [
+   "两人一组，每人一球，其中一人为领头者。",
+   "领头者站在搭档前面，沿边线排开；尽量利用整条边线。",
+   "领头者沿直线跑、慢跑或走到另一侧边线。",
+   "搭档模仿领头者的动作，与领头者保持在约60厘米以内。",
+   "返回时交换角色。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plan 8: the item agrees (3 times down and back).",
+  "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|routine|Gauntlet Dribbling",
+  "age": "U12",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Gauntlet Dribbling",
+  "nameZh": "闯关运球",
+  "howItRuns": "Cones split a half court into 3 lanes, with 2 to 3 defenders in each lane who may only move side to side. One attacker per lane starts at half court, dribbles through the defenders and finishes with a lay-up or jump shot. The defenders try to steal the ball or knock it out of bounds. Then the defender nearest half court joins the attacking line, every defender moves up one spot, and the finisher takes the spot nearest the hoop. When everyone has gone, the first player starts again in the opposite direction. Next step: limit the dribbles, or defenders dribble their own ball.",
+  "source": "[Jr. NBA All-Star Plan 1](https://jr.nba.com/basketball-practice-plans/all-star/), 9",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/",
+  "fibaNameZh": null,
+  "howItRunsZh": "用标志桶把半场分成3条通道，每条通道里有2–3名防守人，防守人只能左右移动。每条通道一名进攻人从半场出发，运球突破防守人，最后上篮或跳投完成。防守人设法抢断，或把球打出界。之后，最靠近半场的防守人加入进攻队列，其余防守人各向前移一个位置，完成进攻的球员补到最靠近篮筐的位置。所有人都轮完后，从第一名球员开始，反方向再来。进阶：限制运球次数，或让防守人自己也运一个球。",
+  "seq": 274,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 1",
+  "sourcePage": "Building Skills – Ball Handling (also All-Star Plan 9)",
+  "steps": [
+   "Make three lanes in a half court with cones or other objects; space 2 to 3 defenders in each lane.",
+   "One attacker starts at half court in each lane.",
+   "Defenders may move only side to side.",
+   "The attacker dribbles through the defenders to the end of the lane and gets a shot.",
+   "Defenders try to steal the ball or knock it out of bounds.",
+   "After the finish (lay-up or jump shot), the defender nearest half court joins the attacking line, each defender moves up one spot, and the finisher takes the defence spot nearest the hoop.",
+   "When everyone has gone, the first player starts again in the opposite direction."
+  ],
+  "stepsZh": [
+   "用标志桶或其他物品把半场分成三条通道，每条通道里分散站2到3名防守队员。",
+   "每条通道一名进攻队员从半场出发。",
+   "防守队员只能左右移动。",
+   "进攻队员运球穿过防守队员，运到通道尽头投篮。",
+   "防守队员设法抢断，或把球打出界。",
+   "完成进攻（上篮或跳投）后，最靠近半场的防守队员加入进攻队列，其余防守队员各向前移一个位置，完成进攻的队员补到最靠近篮筐的防守位置。",
+   "所有人都轮完后，第一名队员从反方向重新开始。"
+  ],
+  "points": [
+   "Stay low and control the dribble.",
+   "Push off the outside foot to change direction."
+  ],
+  "pointsZh": [
+   "降低重心，控制好运球。",
+   "用外侧脚蹬地变向。"
+  ],
+  "variations": [
+   "Restrict the attacker to a set number of dribbles.",
+   "Defenders also dribble their own ball."
+  ],
+  "variationsZh": [
+   "限制进攻队员的运球次数。",
+   "防守队员也各自运一个球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA All-Star Plans 1 and 9 (same text): the item agrees. The plan's text speaks of going back “through the cones” in the opposite direction — wording carried over from Cone Dribbling.",
+  "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|routine|Partner Decision Dribbling Game",
+  "age": "U12",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Partner Decision Dribbling Game",
+  "nameZh": "看手势决策运球",
+  "howItRuns": "Pairs with one ball. The dribbler faces the hoop; the partner stands a few feet away with their back to the hoop and gives hand signals while the dribbler moves. \"Hands Up\" means pass, \"Hip Flip\" means drive to the basket, \"Step Backward\" means shoot. Next step: limit the dribbler to set moves, let the partner move side to side for new passing angles, or require a set shot (jump shot, lay-up or floater).",
+  "source": "[Jr. NBA All-Star Plan 1](https://jr.nba.com/basketball-practice-plans/all-star/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，一个球。运球者面向篮筐；搭档背对篮筐，站在几步外，在运球者移动时打手势。“举手”表示传球，“转胯”表示突破上篮，“后退一步”表示投篮。进阶：限定运球者只能用指定的运球动作；让搭档左右移动，制造新的传球角度；或指定投篮方式（跳投、上篮或抛投）。",
+  "seq": 275,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 1",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Everyone gets a partner and finds space on the court.",
+   "One player starts with a ball facing the hoop; the partner faces them a few feet away with their back to the hoop.",
+   "The player with the ball dribbles while the partner gives hand signals, so the dribbler has to think and keep the head up.",
+   "Hands up: pass.",
+   "Hip flip: drive to the basket.",
+   "Step backward: space to shoot."
+  ],
+  "stepsZh": [
+   "每人找一名搭档，在场上找一块空地。",
+   "一人持球面向篮筐；搭档面对他站在几步外，背对篮筐。",
+   "持球者运球，搭档打手势，让运球者边想边抬头。",
+   "举手：传球。",
+   "转胯：突破上篮。",
+   "后退一步：有空间，投篮。"
+  ],
+  "variations": [
+   "Limit the dribbler to set moves (crossovers, behind the back, etc.).",
+   "Let the partner giving signals move side to side to create different passing angles.",
+   "Require a certain type of shot (jump shot, lay-up, floater, etc.)."
+  ],
+  "variationsZh": [
+   "限定运球者只能用指定的运球动作（体前换手、背后运球等）。",
+   "让打手势的搭档左右移动，制造不同的传球角度。",
+   "要求指定的投篮方式（跳投、上篮、抛投等）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA All-Star Plan 1: the item agrees.",
+  "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|routine|Dribbling in the Counter-attack (Das Dribbling im Gegenangriff)",
+  "age": "U12",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Dribbling in the Counter-attack",
+  "nameZh": "快攻推进运球",
+  "howItRuns": "Full court, two lines in opposite corners. Players 1 and 4 dribble the length of the court at the same time, in opposite directions, and finish (lay-up, one step or Eurostep); then players 2 and 5 go. The maximum number of dribbles depends on the players' level; the source gives no number. Next step: limit the number of dribbles, then alternate the right and left hand on each dribble.",
+  "source": "[BASPO Training Forms](https://assets01.sdd1.ch/assets/lbwp-cdn/mobilesport/files/1691761148/mobilesport-basketball--trainingsformen-den-angriff-situationsangepasst-und-zielstrebig-aufbauen.pdf) p.14",
+  "sourceUrl": "https://www.mobilesport.ch/aktuell/basketball-den-angriff-situationsangepasst-und-zielstrebig-aufbauen-das-dribbling-im-gegenangriff/",
+  "fibaNameZh": null,
+  "howItRunsZh": "全场，两路纵队分别站在对角。1号和4号同时运球推进全场，方向相反，并完成进攻（上篮、单步上篮或欧洲步）；然后2号和5号出发。最多运球次数根据队员水平而定，原资料没有给出具体数字。进阶：限制运球次数，然后每次运球左右手交替。",
+  "seq": 276,
+  "sourceTitle": "Basketball – Den Angriff situationsangepasst und zielstrebig aufbauen: Das Dribbling im Gegenangriff (mobilesport.ch, BASPO; from D. Frey, Manual Basketball, 2023)",
+  "sourcePage": "Web page of the training form — original title: Das Dribbling im Gegenangriff (the PDF the old link pointed to, p.14, now refuses access)",
+  "steps": [
+   "Players 1 and 4 dribble the whole court at the same time and finish (lay-up, one step, Eurostep).",
+   "Then players 2 and 5 go.",
+   "The maximum number of dribbles depends on the players' level."
+  ],
+  "stepsZh": [
+   "1号和4号同时运球推进全场并完成进攻（上篮、单步上篮、欧洲步）。",
+   "然后2号和5号出发。",
+   "最多运球次数根据队员水平而定。"
+  ],
+  "points": [
+   "Push the ball with the hand from behind and dribble in front of the body.",
+   "Dribble high and under control.",
+   "Accelerate after every dribble.",
+   "See the whole court.",
+   "Jump up high on the finish."
+  ],
+  "pointsZh": [
+   "手从后面推球，在身体前方运球。",
+   "运球要高并且有控制。",
+   "每运一次球都加速。",
+   "看清全场。",
+   "完成进攻时向上高跳。"
+  ],
+  "variations": [
+   "Limit the number of dribbles.",
+   "Then use the right and left hand alternately on every dribble."
+  ],
+  "variationsZh": [
+   "限制运球次数。",
+   "然后每次运球左右手交替。"
+  ],
+  "verification": "corrected",
+  "checkNote": "The old PDF link returns “Access Denied”; the same training form was opened on mobilesport.ch (text and figure). Corrected: the German title moved out of the name, the source link and title, and the figure's detail that the two lines start in opposite corners and dribble in opposite directions. Coaching points and progression added from the page. The PDF's page number (p.14) could not be confirmed.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "Two lines, opposite corners, dribble the length and finish",
+     "text": "As in the source's figure: 4 (with 5 and 6 behind) starts in one corner and 1 (with 2 and 3 behind) in the opposite corner; the waiting players stand off the court and are not drawn. 1 and 4 dribble the length at the same time in opposite directions and finish at the far basket.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         25.6,
+         15.3
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         2.4,
+         -0.3
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       4
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          2.4,
+          -0.3
+         ],
+         [
+          22.2,
+          5.1
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 4,
+        "path": [
+         [
+          22.2,
+          5.1
+         ],
+         [
+          26.425,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          25.6,
+          15.3
+         ],
+         [
+          3.9,
+          10.0
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 1,
+        "path": [
+         [
+          3.9,
+          10.0
+         ],
+         [
+          1.575,
+          7.5
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|routine|Between Cross Behind",
+  "age": "U12",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Between Cross Behind",
+  "nameZh": "胯下-变向-背后连续运球",
+  "howItRuns": "A ball each. On the coach's command, dribble the sequence between the legs, crossover, behind the back. A mistake sends the player back to start with \"between\". One full sequence is one rep; get as many reps as possible. 2 x 20 seconds. Saying the sequence aloud helps keep the order.",
+  "source": "[Jr. NBA MVP Plan 6](https://jr.nba.com/basketball-practice-plans/mvp/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球。听教练口令，按“胯下—体前变向—背后”的顺序运球。出错就从“胯下”重新开始。完整做完一套算1次，尽量多做。2组×20秒。边做边大声念出顺序，有助于记住顺序。",
+  "seq": 277,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 6",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Everyone has a ball (or shares) and finds space on the court.",
+   "On the coach's command, dribble in the sequence between, cross, behind.",
+   "A mistake means starting over with between.",
+   "Three dribbles in a row — between, cross, behind — count as 1 rep.",
+   "Get as many reps as possible in the time."
+  ],
+  "stepsZh": [
+   "每人一球（或共用），在场上找一块空地。",
+   "听教练口令，按“胯下—换手—背后”的顺序运球。",
+   "出错就从“胯下”重新开始。",
+   "连续完成“胯下、换手、背后”三次运球算1次。",
+   "在规定时间内尽量多做。"
+  ],
+  "points": [
+   "Saying the sequence aloud helps players keep the order.",
+   "Challenge players to move quickly and beat previous scores."
+  ],
+  "pointsZh": [
+   "边做边念出顺序，有助于保持正确的顺序。",
+   "鼓励队员加快速度，打破之前的成绩。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plan 6: the item agrees (2 x 20 seconds).",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|routine|Open Step Back Breakdown Drill",
+  "age": "U12",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Open Step Back Breakdown Drill",
+  "nameZh": "侧后撤步分解练习",
+  "howItRuns": "Pairs facing each other, one ball. Dribble with the right hand, wait until the bounce is nearly done, then push off the left foot to the side and back while collecting the ball. Pass to the partner, who does the same. Then the other direction. 3 minutes.",
+  "source": "[Jr. NBA MVP Plan 9](https://jr.nba.com/basketball-practice-plans/mvp/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，面对面，一个球。右手运球，等这一下运球快结束时，左脚蹬地向侧后方撤步，同时收球。把球传给搭档，搭档做同样的动作。然后换另一个方向。3分钟。",
+  "seq": 278,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 9",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Players pair up with a ball and face each other.",
+   "Dribble with the right hand; when the ball is about to come back down out of the hand, push to the side and back off the left foot, to the right, while picking up the ball.",
+   "Pass the ball to the partner, who does the same.",
+   "Repeat, then do the move in the other direction."
+  ],
+  "stepsZh": [
+   "两人一组一球，面对面站好。",
+   "右手运球；在球即将离手落下时，左脚蹬地向右侧后方撤步，同时收球。",
+   "把球传给搭档，搭档做同样的动作。",
+   "重复练习，然后换另一个方向。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plan 9: the item agrees (3 minutes). The steps add the direction the plan gives (off the left foot, to the right).",
+  "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|routine|Contact Dribble",
+  "age": "U14",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Contact Dribble",
+  "nameZh": "对抗运球",
+  "howItRuns": "Pairs with one ball. One partner dribbles in a stationary stance, the way the coach specifies. The other gives contact by fouling the dribbler on the arms, shoulders, lower body and so on, in a natural way that serves the drill. The dribbler plays through the contact and keeps control. Swap roles after the time; 2 x 30 seconds each.",
+  "source": "[Jr. NBA MVP Plan 1](https://jr.nba.com/basketball-practice-plans/mvp/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组一球。一人按教练指定的方式原地运球；另一人以自然、贴合练习目的的方式，对运球人的手臂、肩膀、下肢等部位犯规式施加身体接触。运球人顶住接触，保持控球。时间到后交换角色；每人2组×30秒。",
+  "seq": 349,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 1",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Players pair up with one ball for the pair.",
+   "One player dribbles in a stationary stance, the way the coach says.",
+   "The partner gives contact by fouling the dribbler on the arms, shoulders, lower body and so on.",
+   "After the time, change roles and repeat."
+  ],
+  "stepsZh": [
+   "两人一组共用一球。",
+   "一人按教练指定的方式原地运球。",
+   "搭档对运球者的手臂、肩膀、下肢等部位犯规式施加接触。",
+   "时间到后交换角色重复。"
+  ],
+  "points": [
+   "The partner gives contact in a natural way that is productive for the drill.",
+   "The dribbler plays through the contact and keeps control of the ball."
+  ],
+  "pointsZh": [
+   "施加接触的搭档动作要自然，对练习有帮助。",
+   "运球者顶住接触，保持对球的控制。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plan 1: the item agrees (2 x 30 seconds each).",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|routine|Catch a Second Ball Series",
+  "age": "U14",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Catch a Second Ball Series",
+  "nameZh": "接第二球系列",
+  "howItRuns": "Pairs with two balls. One player dribbles with one hand while the partner tosses the second ball to the free hand. The dribbler catches it under control with soft hands, not smacking it back, and tosses it back. Repeat with both hands, and both players take a turn. Next step: use a tennis ball, or make a dribble move before each catch. 4 minutes.",
+  "source": "[Jr. NBA MVP Plan 2](https://jr.nba.com/basketball-practice-plans/mvp/page/2/), 10",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组两球。一人单手运球，搭档把第二个球抛向他空着的手。运球人用柔和的手稳稳接住，不要拍打回去，再把球抛回。左右手都要练，两人轮流。进阶：改用网球，或每次接球前先做一个运球动作。4分钟。",
+  "seq": 350,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 2",
+  "sourcePage": "Building Skills – Ball Handling (also MVP Plan 10)",
+  "steps": [
+   "Players pair up with two balls per pair.",
+   "One player dribbles one ball with one hand.",
+   "The partner tosses the other ball to the dribbler's other hand.",
+   "The dribbler controls the catch and tosses it back.",
+   "Repeat with both hands and both players."
+  ],
+  "stepsZh": [
+   "两人一组，共两个球。",
+   "一人单手运一个球。",
+   "搭档把另一个球抛向运球者的另一只手。",
+   "运球者稳稳接住球，再抛回去。",
+   "左右手都练，两人轮流。"
+  ],
+  "points": [
+   "Control the second ball with soft hands; do not just smack it back to the partner."
+  ],
+  "pointsZh": [
+   "用柔和的手控制第二个球，不要直接拍回给搭档。"
+  ],
+  "variations": [
+   "Mix in a tennis ball.",
+   "Make a dribble move before catching the ball."
+  ],
+  "variationsZh": [
+   "改用网球。",
+   "接球前先做一个运球动作。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plans 2 and 10 (same text): the item agrees (4 minutes).",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|routine|Rhythm Dribbling",
+  "age": "U14",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Rhythm Dribbling",
+  "nameZh": "节奏运球",
+  "howItRuns": "A ball each, spread out on the court. For the set time, players work on rhythm dribbling: standing tall and relaxed, then dropping low to make a move; changing speeds; taking several steps within one dribble; or dancing while they dribble. 3 minutes.",
+  "source": "[Jr. NBA MVP Plan 2](https://jr.nba.com/basketball-practice-plans/mvp/page/2/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球，在场上散开。在规定时间内练习节奏运球：身体挺直放松，再突然降低重心做动作；变换速度；一次运球内迈出多步；或边运球边跳舞。3分钟。",
+  "seq": 351,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 2",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Everyone has a ball and finds space on the court.",
+   "For the set time, work on rhythm dribbling.",
+   "Stand up and relax, then drop down to make a move; change speeds; take several steps in one dribble; or have fun and dance while dribbling."
+  ],
+  "stepsZh": [
+   "每人一球，在场上找一块空地。",
+   "在规定时间内练习节奏运球。",
+   "身体站直放松，再降低重心做动作；变换速度；一次运球内迈出多步；或者边运球边跳舞。"
+  ],
+  "points": [
+   "Rhythm is an important part of an offensive player's game and should be worked on."
+  ],
+  "pointsZh": [
+   "节奏是进攻队员技术的重要部分，需要专门练习。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plan 2: the item agrees (3 minutes).",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|routine|2-Ball Jab Drill",
+  "age": "U14",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "2-Ball Jab Drill",
+  "nameZh": "双球试探步练习",
+  "howItRuns": "Two balls each (or share with a partner), spread along the baseline in a good stance, pounding both balls at once. The coach stands at the free-throw line and raises the left or right hand. Players quickly jab the matching foot out to the side and bring it back under them. The coach keeps switching hands for the set time. 2 x 30 seconds.",
+  "source": "[Jr. NBA MVP Plan 3](https://jr.nba.com/basketball-practice-plans/mvp/page/3/), 11",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人两球（或与搭档共用），沿底线散开，保持良好准备姿势，双球同时用力运球。教练站在罚球线，举起左手或右手，队员迅速把对应一侧的脚向侧面做试探步，再收回到身体下方。教练在规定时间内不断换手。2组×30秒。",
+  "seq": 352,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 3",
+  "sourcePage": "Building Skills – Ball Handling (also MVP Plan 11)",
+  "steps": [
+   "Everyone has 2 balls (or shares with a partner) and spreads out on the baseline.",
+   "Get in a good stance and pound both balls at the same time.",
+   "The coach stands out at the free-throw line and encourages the players.",
+   "When the coach holds up the left or right hand, quickly jab the matching foot out to the side and bring it back underneath you.",
+   "The coach keeps holding up different hands for the set time."
+  ],
+  "stepsZh": [
+   "每人两个球（或与搭档共用），沿底线散开。",
+   "保持良好姿势，两个球同时用力运球。",
+   "教练站在罚球线，鼓励队员。",
+   "教练举起左手或右手时，迅速把对应一侧的脚向侧面做试探步，再快速收回到身体下方。",
+   "在规定时间内，教练不断变换举起的手。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plans 3 and 11: the item agrees (2 x 30 seconds).",
+  "notDrawn": "Players spread along the baseline and dribble in place; the plan shows no diagram and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|routine|2 Ball Alternate & React",
+  "age": "U14",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "2 Ball Alternate & React",
+  "nameZh": "双球交替运球反应",
+  "howItRuns": "Two balls each (or share with a partner), starting on the baseline in a good stance and dribbling the balls alternately. The coach starts at the free-throw line and stays in front. When the coach raises the left or right hand, players take one big explosive step forward with that foot first, still dribbling both balls. At half court they turn and come back, until time runs out. 2 x 30 seconds.",
+  "source": "[Jr. NBA MVP Plan 3](https://jr.nba.com/basketball-practice-plans/mvp/page/3/), 11",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人两球（或与搭档共用），从底线出发，保持良好准备姿势，双球交替运球。教练从罚球线开始，始终站在队员前方。教练举起左手或右手时，队员先迈对应一侧的脚，向前爆发式跨出一大步，双球继续运球。到中线后转身返回，如此往复直到时间结束。2组×30秒。",
+  "seq": 353,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 3",
+  "sourcePage": "Building Skills – Ball Handling (also MVP Plan 11)",
+  "steps": [
+   "Everyone has 2 balls (or shares with a partner) and spreads out on the baseline.",
+   "Get in a good stance and dribble the two balls alternately.",
+   "The coach stays in front of the players, starting at the free-throw line.",
+   "When the coach holds up the left or right hand, take one big explosive step forward with that foot first.",
+   "Keep dribbling both balls while reacting to the coach and exploding forward.",
+   "At half court, turn and come back, until the time is up."
+  ],
+  "stepsZh": [
+   "每人两个球（或与搭档共用），沿底线散开。",
+   "保持良好姿势，两个球交替运球。",
+   "教练从罚球线开始，始终站在队员前方。",
+   "教练举起左手或右手时，先迈对应一侧的脚，向前爆发式跨出一大步。",
+   "一边对教练的手势作出反应、向前爆发，一边继续运两个球。",
+   "到半场后转身返回，直到时间结束。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plans 3 and 11: the item agrees (2 x 30 seconds). The plan's first lines say to pound both balls at the same time, then to alternate them; the item follows the alternating instruction.",
+  "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|Early-Cross Jab Series",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Early-Cross Jab Series",
+  "nameZh": "提前换手接试探步",
+  "howItRuns": "Pairs. The ball carrier dribbles at the partner, who acts as the defender, and switches hands before getting too close. Right after the switch, the carrier drops into a jab step that takes them past the defender in the opposite direction. Work both hands and swap roles.",
+  "source": "[Jr. NBA MVP Plan 5](https://jr.nba.com/basketball-practice-plans/mvp/page/5/), 12",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组。持球人向搭档运球推进，搭档扮演防守人；持球人在离防守人太近之前换手运球。换手后立即接一个试探步（jab step），借此从相反方向越过防守人。左右手都练，然后交换角色。",
+  "seq": 422,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 5",
+  "sourcePage": "Building Skills – Ball Handling (also MVP Plan 12)",
+  "steps": [
+   "Players get a ball and a partner.",
+   "The player with the ball dribbles toward the partner, who is the defender.",
+   "Before getting too close to the defender, change the ball from one hand to the other.",
+   "Right after changing hands, drop into a jab step that pushes you past the defender in the opposite direction.",
+   "Work it with both hands and change roles with the partner."
+  ],
+  "stepsZh": [
+   "每人找一名搭档，一个球。",
+   "持球者向扮演防守者的搭档运球推进。",
+   "在离防守者太近之前，把球从一只手换到另一只手。",
+   "换手后立即降低重心做一个试探步，借此从相反方向越过防守者。",
+   "左右手都练，并与搭档交换角色。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plans 5 and 12 (same text): the item agrees (4 minutes).",
+  "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|Hard Step, Hard Pound Breakdown Drill",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Hard Step, Hard Pound Breakdown Drill",
+  "nameZh": "重踏步重拍球急停分解",
+  "howItRuns": "A ball each, starting on the baseline. Players take two fast dribbles forward with the right hand, then stop hard, with a forceful right-hand dribble and a forceful step landing together. Work both sides.",
+  "source": "[Jr. NBA MVP Plan 5](https://jr.nba.com/basketball-practice-plans/mvp/page/5/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球，从底线出发。右手向前快速运球两次，然后用力急停：右手用力拍一次球，同时用力踏出一步，拍球和落脚同时完成。左右两侧都练。",
+  "seq": 423,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 5",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Players start with a ball on the baseline.",
+   "Take two fast dribbles forward with the right hand.",
+   "Make a hard stop: a hard right-hand dribble at the same time as a hard step with the foot.",
+   "Work it to both sides."
+  ],
+  "stepsZh": [
+   "每人一球，从底线出发。",
+   "右手向前快速运球两次。",
+   "用力急停：右手用力运球一次，同时脚用力踏出一步停住。",
+   "左右两侧都练。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plan 5: the item agrees (2 minutes).",
+  "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|2 Ball Resistance Dribbling",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "2 Ball Resistance Dribbling",
+  "nameZh": "双球抗阻运球",
+  "howItRuns": "Pairs with 2 balls, on the baseline. The dribbler holds a strong, firm stance and alternates the two balls while the partner applies resistance to the shoulders, hips and outside of the knees. Halfway through the time, the dribbler changes to dribbling both balls at the same time. The partner then moves in front, puts two hands on the dribbler's shoulders and resists as the dribbler drives forward dribbling. Then partners switch.",
+  "source": "[Jr. NBA MVP Plan 6](https://jr.nba.com/basketball-practice-plans/mvp/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，两个球，在底线进行。运球人保持稳固、扎实的姿势，两球交替运球；搭档在其肩部、髋部和膝盖外侧施加阻力。时间过半时，运球人改为两球同时运球。之后搭档站到运球人正前方，双手按住其双肩施加阻力，运球人一边运球一边向前推进。然后搭档交换。",
+  "seq": 424,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 6",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Players pair up with 2 balls.",
+   "The dribbler starts in a stance on the baseline and dribbles the 2 balls alternately.",
+   "The partner applies pressure and resistance to the dribbler's shoulders, hips and the outside of the knees.",
+   "The dribbler stays in a good, strong stance and stays firm against the resistance.",
+   "Halfway through the time, the dribbler changes to dribbling both balls at the same time.",
+   "Then the partner gets in front and puts two hands on the dribbler's shoulders to resist as the dribbler drives forward dribbling.",
+   "After the time, partners switch."
+  ],
+  "stepsZh": [
+   "两人一组，两个球。",
+   "运球者在底线上保持姿势，两个球交替运球。",
+   "搭档对运球者的肩部、髋部和膝盖外侧施加压力和阻力。",
+   "运球者保持良好、稳固的姿势，顶住阻力。",
+   "时间过半时，运球者改为两个球同时运球。",
+   "然后搭档站到运球者正前方，双手按住其双肩施加阻力，运球者一边运球一边向前推进。",
+   "时间到后，两人交换。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plan 6: the item agrees (2 x 30 seconds each).",
+  "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|Over the Line Dribble Drill",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Over the Line Dribble Drill",
+  "nameZh": "跨线单手运球",
+  "howItRuns": "A ball each. Straddle a line, one foot on each side, knees bent in an athletic stance. Dribble with the right hand on the right side of the line, then control the ball so the next bounce lands on the left side, changing sides every dribble with one hand. Then switch hands.",
+  "source": "[Jr. NBA MVP Plan 10](https://jr.nba.com/basketball-practice-plans/mvp/page/10/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/10/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球。双脚分开跨在一条线两侧，一侧一只脚，屈膝成准备姿势。右手在线的右侧运球，然后控制球让下一次落地在线的左侧，单手每运一次换一侧。然后换手。",
+  "seq": 425,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 10",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Players get a ball and find a line on the court.",
+   "Put one foot on each side of the line, knees bent in a good stance.",
+   "Dribble with the right hand on the right side of the line; as the ball comes up, control it so the next dribble bounces on the left side.",
+   "Dribble on a different side of the line every dribble, using only one hand, for the set time.",
+   "Switch hands and repeat."
+  ],
+  "stepsZh": [
+   "每人一球，找一条场地线。",
+   "双脚分开跨在线的两侧，屈膝保持良好姿势。",
+   "右手在线的右侧运球；球弹起时控制好，让下一次落地在线的左侧。",
+   "在规定时间内只用一只手运球，每次运球换到线的另一侧。",
+   "换手重复。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plan 10: the item agrees (2 x 30 seconds each).",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|In & Out Overs Drill",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "In & Out Overs Drill",
+  "nameZh": "过手臂内外运球",
+  "howItRuns": "Pairs, one ball. One partner holds an arm straight out at about waist height. After 1 or 2 dribbles, the dribbler makes an in-and-out move over the arm, bounces the ball under it and brings it back to the starting hand. Keep going for 30 seconds, then switch hands and roles.",
+  "source": "[Jr. NBA MVP Plan 10](https://jr.nba.com/basketball-practice-plans/mvp/page/10/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/10/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，一个球。一人把一只手臂向前伸直，高度约齐腰。运球人运1–2次球后，手从手臂上方做一个内外运球（假变向）动作，让球从手臂下方弹过，再回到原来的手上。连续做30秒，然后换手、交换角色。",
+  "seq": 426,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 10",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Players pair up and share a ball.",
+   "One partner dribbles; the other holds an arm straight out in front of the dribbler at about waist height.",
+   "Take 1 or 2 dribbles, then make an in-and-out move that goes over the top of the arm, bounces under it and comes back to the hand it started in.",
+   "Do this for the set time, then switch hands and roles."
+  ],
+  "stepsZh": [
+   "两人一组共用一球。",
+   "一人运球；另一人在运球者前方把一只手臂伸直，约与腰同高。",
+   "运球1到2次后做内外运球：手从手臂上方过去，让球从手臂下方弹过，再回到原来那只手。",
+   "在规定时间内连续做，然后换手、交换角色。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plan 10: the item agrees (1 x 30 seconds each hand).",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|Figure 8 Dribble 4",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Figure 8 Dribble 4",
+  "nameZh": "四拍8字运球",
+  "howItRuns": "A ball each, lined up with space on the baseline. Players dribble a figure 8 using 4 dribbles: on the right side with the right hand, between the legs from right to left, on the left side with the left hand, then between the legs from left to right. Keep the pattern going for 2 x 20 seconds.",
+  "source": "[Jr. NBA MVP Plan 12](https://jr.nba.com/basketball-practice-plans/mvp/page/12/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/12/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球，在底线拉开间距站成一排。用4次运球完成8字运球：右手在右侧运一次，从右到左胯下运球一次，左手在左侧运一次，再从左到右胯下运球一次。连续循环，2组×20秒。",
+  "seq": 427,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 12",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Everyone gets a ball and lines up with space on the baseline.",
+   "Dribble the ball in a figure 8 using 4 dribbles, for the set time.",
+   "Dribble 1: on the right side with the right hand.",
+   "Dribble 2: between the legs from the right hand to the left.",
+   "Dribble 3: with the left hand on the left side of the body.",
+   "Dribble 4: between the legs from the left side to the right side.",
+   "Keep the pattern going."
+  ],
+  "stepsZh": [
+   "每人一球，在底线上拉开间距站好。",
+   "在规定时间内用4次运球完成8字形运球。",
+   "第1次：右手在身体右侧运球。",
+   "第2次：从右手到左手胯下运球。",
+   "第3次：左手在身体左侧运球。",
+   "第4次：从左侧到右侧胯下运球。",
+   "连续循环。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plan 12: the item agrees (2 x 20 seconds). The plan numbers the last dribble “fifth”, an evident slip for the fourth.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|1-Ball Pound, 1-Ball Control",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "1-Ball Pound, 1-Ball Control",
+  "nameZh": "一拍一控双球练习",
+  "howItRuns": "Two balls each, spread out facing the coach. One ball stays on the floor under one hand while the player holds a good stance and dribbles the other with eyes and chest up. The coach calls numbers 1 to 4, each a direction for moving the floor ball out and back: on \"3!\" players keep dribbling and move the floor ball to the 3 spot and back. Use both hands. The plan's text does not say which direction each number means.",
+  "source": "[Jr. NBA MVP Plan 12](https://jr.nba.com/basketball-practice-plans/mvp/page/12/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/12/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人两个球，面向教练散开站好。一个球放在地上，用一只手按住；保持良好姿势，另一只手运另一个球，抬眼挺胸。教练喊1到4的数字，每个数字代表一个方向，把地上的球推出去再拉回来：喊“3！”时，球员继续运球，同时把地上的球移到3号位再拉回。双手都练。教案没有写明每个数字对应哪个方向。",
+  "seq": 428,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 12",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Players get 2 balls and find open space facing the coach.",
+   "One ball is on the floor with a hand touching it; keep a good stance and dribble the other ball with eyes and chest up.",
+   "The coach explains that each number from 1 to 4 means moving the floor ball in a certain direction and back to the start.",
+   "When the coach calls a number, e.g. “3!”, keep dribbling and quickly move the floor ball to the 3 spot and back.",
+   "Continue for the set time, with both hands."
+  ],
+  "stepsZh": [
+   "每人两个球，在空地上面向教练站好。",
+   "一个球放在地上，用一只手按住；保持良好姿势，另一只手运另一个球，抬眼挺胸。",
+   "教练说明1到4每个数字代表把地上的球推向某个方向再拉回起点。",
+   "教练喊数字时，例如“3！”，继续运球，同时迅速把地上的球推到3号位再拉回。",
+   "在规定时间内持续练习，两只手都练。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plan 12: the item agrees (3 x 20 seconds each way). The plan does not say which direction each number means, so the coach sets it.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Side to Side Dribble Low, Middle, High",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Side to Side Dribble Low, Middle, High",
+  "nameZh": "单手左右拉球（低、中、高）",
+  "howItRuns": "A ball each, in open space facing the coach. With the ball in the right hand, dribble low from right to left and back, using only the right hand, for 15 seconds; then at middle height for 15 seconds; then high for 15 seconds. That is one set with the right hand. The plan gives 3 sets with each hand.",
+  "howItRunsZh": "每人一球，在空地上面向教练站好。球在右手，只用右手在身前从右到左来回低运球15秒；再在中等高度做15秒；然后高运球15秒。这样算右手完成1组。教案安排每只手3组。",
+  "source": "Jr. NBA Starter Plan 8",
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 8",
+  "sourcePage": "Building Skills – Ball Handling",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/8/",
+  "steps": [
+   "Get a ball and stand in open space facing the coach.",
+   "Start with the ball in the right hand and dribble it low from right to left and back, using only the right hand, for 15 seconds.",
+   "Do the same at the middle level for 15 seconds.",
+   "Do the same at the high level for 15 seconds. That completes 1 set with the right hand."
+  ],
+  "stepsZh": [
+   "每人一球，在空地上面向教练站好。",
+   "球在右手，只用右手把球在身前从右到左来回低运球，15秒。",
+   "在中等高度做同样动作15秒。",
+   "在高位做同样动作15秒。这样算右手完成1组。"
+  ],
+  "points": [
+   "This drill makes players keep good control of the ball and have quick hands."
+  ],
+  "pointsZh": [
+   "这个练习要求队员控制好球，手要快。"
+  ],
+  "verification": "verified",
+  "checkNote": "New. From Jr. NBA Starter Plan 8 (3 sets each hand). Different from Stationary Crossover Low, Middle, High (the ball crosses between the hands there; here one hand moves it side to side). Checked against all item files by name and content.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|routine|Distracted Dribbling",
+  "age": "U12",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Distracted Dribbling",
+  "nameZh": "干扰下运球",
+  "howItRuns": "Partners, one ball. A guided defender in a low stance applies light pressure but does not try to steal. The dribbler works within the coach's constraints — weak hand only, alternating heights, stationary or moving, eyes closed briefly — and the coach gives verbal or visual cues such as “switch hands”, “change speeds” or “move forward”. Switch roles after each rep (30–40 seconds). Next steps: react at once to the coach's signals; progress the defender to full, live defence; require set moves (crossover, behind the back, spin) before changing direction or answering a cue.",
+  "howItRunsZh": "两人一组，一个球。“引导式”防守者降低重心施加轻度压力，但不抢球。运球者按教练设定的限制运球——只用弱手、交替高度、原地或行进间、短暂闭眼——教练给出口令或手势提示，例如“换手”“变速”“向前”。每组（30–40秒）后交换角色。进阶：对教练信号立即作出反应；防守者从引导式压力逐步变为完全的真实防守；要求在变向或回应提示前先做指定动作（体前换手、背后运球、转身运球）。",
+  "source": "Jr. NBA All-Star Plan 7",
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 7",
+  "sourcePage": "Building Skills – Ball Handling",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/7/",
+  "steps": [
+   "Divide the group into partners; one player starts with a ball.",
+   "The guided defender is in a low stance, applying light pressure but not trying to steal the ball.",
+   "The dribbler works within constraints set by the coach, such as weak hand only, alternating heights, stationary or moving dribbling, eyes closed briefly, or others.",
+   "The coach can give verbal or visual cues during the drill (e.g. “switch hands”, “change speeds”, “move forward”).",
+   "Switch roles after each rep."
+  ],
+  "stepsZh": [
+   "两人一组，一人持球。",
+   "引导式防守者降低重心，施加轻度压力，但不抢球。",
+   "运球者按教练设定的限制运球，例如只用弱手、交替高度、原地或行进间运球、短暂闭眼等。",
+   "练习中教练可以给出口令或手势提示（例如“换手”“变速”“向前”）。",
+   "每组完成后交换角色。"
+  ],
+  "points": [
+   "Keep the eyes up and a strong, balanced stance.",
+   "Control the ball while reacting to pressure and changing conditions.",
+   "Adapt quickly to different dribbling challenges without losing rhythm."
+  ],
+  "pointsZh": [
+   "抬头，保持稳固、平衡的姿势。",
+   "在应对压力和变化的条件时控制好球。",
+   "快速适应不同的运球要求，不丢失节奏。"
+  ],
+  "variations": [
+   "Reactive cueing: the dribbler responds at once to the coach's signals (verbal or visual).",
+   "Live defender: progress the defender from guided pressure to full, live defence.",
+   "Task constraints: require set moves (e.g. crossover, behind the back, spin) before changing direction or responding to a cue."
+  ],
+  "variationsZh": [
+   "反应提示：运球者对教练的信号（口令或手势）立即作出反应。",
+   "真实防守：防守者从引导式压力逐步变为完全的真实防守。",
+   "任务限制：要求在变向或回应提示之前先做指定动作（例如体前换手、背后运球、转身运球）。"
+  ],
+  "verification": "verified",
+  "checkNote": "New. From Jr. NBA All-Star Plan 7 (30–40 seconds per rep). Checked against all item files by name and content: Contact Dribble (U14) has a partner fouling a stationary dribbler; here the defender only pressures lightly and the coach adds constraints and cues.",
+  "notDrawn": "Free dribbling in open space — no positions to draw.",
+  "zhReviewed": false
+ }
+]

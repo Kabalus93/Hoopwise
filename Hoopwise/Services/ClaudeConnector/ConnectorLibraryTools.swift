@@ -37,7 +37,7 @@ extension ConnectorToolRegistry {
                 "court": d.court.rawValue,
                 "steps": d.steps.map { step -> [String: Any] in
                     var item = JournalPlayAuthoring.describe(step.diagram)
-                    if !step.diagram.cones.isEmpty { item["cones"] = step.diagram.cones.map { [$0.x, $0.y] } }
+                    if !step.diagram.cones.isEmpty { item["cones"] = step.diagram.cones.map { [(($0.x * 100).rounded() / 100), (($0.y * 100).rounded() / 100)] } }
                     return ["caption": step.caption, "text": step.text, "diagram": item]
                 },
             ] as [String: Any]

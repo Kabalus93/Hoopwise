@@ -1,0 +1,225 @@
+{
+ "U7|routine|Signal dribble": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|routine|Dribble lines": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|routine|Statue Game": {
+  "verdict": "fix",
+  "problems": [
+   "howItRuns says a LATE stop loses a point; Mini p.17 item 6 says a player who does NOT stop loses a point (steps already say this correctly). howItRunsZh carries the same error (停晚了)."
+  ],
+  "fixed": {
+   "howItRuns": "Everyone dribbles and stops on the coach's signal; the coach can name the stop: jump stop or stride stop. A player who does not stop, or uses the wrong stop, loses a point.",
+   "howItRunsZh": "所有人运球，听到教练信号后停住；教练可以指定急停方式：跳步急停或跨步急停。没有停住或急停方式不对的队员扣1分。"
+  }
+ },
+ "U7|routine|Stop and face": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|routine|Ball swap": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|routine|Marker course": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|routine|Dribble Chicken": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Render matches Start Coaching p.12 figure (two crossing pairs, a waiting player behind one of each pair, each ends where the partner started)."
+ },
+ "U7|routine|Copy Cat": {
+  "verdict": "fix",
+  "problems": [
+   "Diagram: the source figure (Start Coaching p.10) draws each partner's slide (x1–x3 move with the dribbler, ending further toward the coach, i.e. still in front). The render leaves the partners standing and the dribble path runs round the partner and ends beyond it, toward the coach — it shows the dribbler getting past the partner, the opposite of 'the partner must stay in front'. The step text's 'their moves are not drawn' contradicts the figure, which does draw them. Text fields agree with the source."
+  ],
+  "rejectFields": [
+   "diagram"
+  ],
+  "fixed": {
+   "notDrawn": "Not drawn yet: the source figure (Start Coaching p.10) shows each partner sliding to stay in front of the dribbler; a drawing must show those moves, with the dribbler never ending past the partner."
+  }
+ },
+ "U7|routine|Weak hand, two balls": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Low, Middle, High Dribble": {
+  "verdict": "fix",
+  "problems": [
+   "Count: Rookie Plan 5 heads the drill '2 x 20 seconds each level & each hand'; howItRuns and steps give a single 20-second round at each height with each hand, halving the volume. Other entries in this batch state the plan's sets ('The plan gives …'); this one states a wrong total."
+  ],
+  "fixed": {
+   "howItRuns": "A ball each, starting on the sideline. Dribble low with the right hand for 20 seconds, eyes up, the left arm protecting the ball, then with the left hand. Repeat at middle height, then high (about shoulder level). The coach holds up fingers and players call out the number. Next step: partners face each other and one mirrors a leader who changes hand and height to \"lose\" them. Competitive version: partners shoulder to shoulder on opposite sides of a line, both dribbling with the outside hand, try to get two feet over the line. The plan gives 2 x 20 seconds at each height with each hand.",
+   "howItRunsZh": "每人一球，从边线出发。右手低运球20秒，抬头看前方，左臂护球；再换左手。然后中等高度重复，再高运球（约与肩同高）。教练举起手指，队员喊出数字。进阶：两人一组面对面，一人做领做者，不断换手、换高度，想“甩掉”对方，另一人照做跟上。比赛版：两人肩并肩分站一条线的两侧，都用外侧手运球，努力把双脚都挤过这条线。教案安排：每个高度、每只手各2组×20秒。"
+  }
+ },
+ "U8|routine|Stationary Crossover Low, Middle, High": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Chinese uses 体前变向 in name/howItRuns and 体前换手运球 in a variation — same meaning, glossary says 体前换手运球 / 换手."
+ },
+ "U8|routine|Dribble Balance": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Cone Dribbling": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Render matches Rookie Plan 7 figure 1 (two lines, one per half, five cones sideline to sideline, zig-zag ending past the last cone); waiting players 2, 3 behind each line are not drawn, and the plan's '3 x down and back' is not stated — neither changes the drill."
+ },
+ "U8|routine|Two balls": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Forward and back in pairs": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Smacks": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|One Hand Moving Rolls": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Dribbling in a Linear Path": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Two balls backwards, figure 8": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Dribble starts": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|First dribble record": {
+  "verdict": "fix",
+  "problems": [
+   "The short source field says USAB p.45–47, but the drill is on p.45–46 (Skill 4); p.47 is the next drill (Dribbling in a Linear Path). sourcePage already says p.45–46. Content (the correction: non-dominant hand is 'at this level', not later) agrees with the source."
+  ],
+  "fixed": {
+   "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.45–46"
+  }
+ },
+ "U8|compete|Dribble Balance Push": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Render matches Rookie Plan 9 figure (three lines from the baseline, stop-and-balance at the foul line, half court and far foul line, on to the far end); waiting players not drawn; '2 x down and back' not stated. Source says the lines start 'on the sideline' but then 'begin on the baseline' — the proposal's baseline follows the figure."
+ },
+ "U8|compete|5-5-5 Creative Dribble": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Relay past standing opponents": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Renders match the Mini p.29 figure (two teams, dribble moves up the court, lay-up, back along the sideline). The standing opponents are text-only in the source too."
+ },
+ "U10|routine|Retreat Dribble Drill": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Three renders match Starter Plan 2 figures 1–3 (waves of three, forward to the line, short retreat, on to the next line). Chinese renders crossover as 换手 (glossary allows 体前换手运球 / 换手)."
+ },
+ "U10|routine|Spin Dribble Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Change of Speed Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|Gauntlet Dribbling": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|Partner Decision Dribbling Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|Dribbling in the Counter-attack (Das Dribbling im Gegenangriff)": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Text agrees with the mobilesport.ch page word for word; 'opposite corners / opposite directions' comes from the figure and is right. Render matches the figure turned upright (start points ~2.5 m from each baseline, opposite sidelines, finish at the far basket); waiting players 2, 3 / 5, 6 not drawn. The item KEY still carries the German title (the name is fixed)."
+ },
+ "U12|routine|Between Cross Behind": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Chinese steps say 换手 for 'cross' while howItRunsZh says 体前变向 — same meaning, inconsistent wording."
+ },
+ "U12|routine|Open Step Back Breakdown Drill": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. howItRuns paraphrases the timing loosely ('wait until the bounce is nearly done') and drops 'to the right'; the steps carry the source wording."
+ },
+ "U14|routine|Contact Dribble": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|routine|Catch a Second Ball Series": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|routine|Rhythm Dribbling": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|routine|2-Ball Jab Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|routine|2 Ball Alternate & React": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Source contradicts itself (pound both balls at once, then alternate); proposal follows the specific 'alternate' line."
+ },
+ "U16|routine|Early-Cross Jab Series": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Hard Step, Hard Pound Breakdown Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|2 Ball Resistance Dribbling": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Over the Line Dribble Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|In & Out Overs Drill": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. howItRunsZh adds the gloss （假变向） after 内外运球 — not in the source, but it only explains the move."
+ },
+ "U16|routine|Figure 8 Dribble 4": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Source numbers the last dribble 'fifth' (typo); the proposal's fourth is right for a 4-dribble pattern."
+ },
+ "U16|routine|1-Ball Pound, 1-Ball Control": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Side to Side Dribble Low, Middle, High": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "New, accepted. Starter Plan 8 (cached, readable); text agrees; not a duplicate (Stationary Crossover swings the ball between hands; this is one hand only); U10 matches the other Starter items."
+ },
+ "U12|routine|Distracted Dribbling": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "New, accepted. All-Star Plan 7 (cached, readable); text agrees item by item; no duplicate (Contact Dribble is foul-contact on a stationary dribbler with no cues); U12 matches the other All-Star items."
+ }
+}

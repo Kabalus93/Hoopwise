@@ -16,11 +16,12 @@ final class ActivityLibraryTests: XCTestCase {
 
     func testTheWholeLibraryDecodes() {
         let lib = ActivityLibrary.shared
-        XCTAssertEqual(lib.items.count, 476)
+        // 476 at first; the audit (30 Nov 2026) adds sourced drills.
+        XCTAssertGreaterThanOrEqual(lib.items.count, 476)
         XCTAssertEqual(lib.tabs.map(\.age), ActivityAge.allCases)
         XCTAssertEqual(lib.items.filter(\.isRule).count, 54)
-        XCTAssertEqual(lib.plannable.count, 422)
-        XCTAssertEqual(Set(lib.items.map(\.key)).count, 476, "keys are unique")
+        XCTAssertEqual(lib.plannable.count, lib.items.filter { !$0.isRule && !$0.isRemoved }.count)
+        XCTAssertEqual(Set(lib.items.map(\.key)).count, lib.items.count, "keys are unique")
     }
 
     func testIdsAreDeterministicAndUnique() {
@@ -43,7 +44,7 @@ final class ActivityLibraryTests: XCTestCase {
         let after = try drills()
         XCTAssertFalse(after.contains { $0.id == legacy.id }, "bundled sample removed")
         XCTAssertTrue(after.contains { $0.id == coachOwn.id }, "a coach's own drill is never removed")
-        XCTAssertEqual(after.filter { ActivityLibrary.activity(forDrillId: $0.id) != nil }.count, 422)
+        XCTAssertEqual(after.filter { ActivityLibrary.activity(forDrillId: $0.id) != nil }.count, ActivityLibrary.shared.plannable.count)
         XCTAssertFalse(after.contains { ActivityLibrary.activity(forDrillId: $0.id)?.isRule == true },
                        "rule options never become drills")
 

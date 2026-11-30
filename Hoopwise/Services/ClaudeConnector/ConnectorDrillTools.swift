@@ -67,7 +67,7 @@ extension ConnectorToolRegistry {
 
     private func findDrill(_ raw: String, personalOnly: Bool) throws -> DrillItem {
         if personalOnly, let library = try? findDrill(raw, personalOnly: false), library.isLibraryDrill {
-            throw ConnectorToolError.ruleViolation("\(library.localizedName) is a library activity (re-seeded from the bundled library every launch), so it cannot be changed or deleted here. use edit_library_drill to correct its text, Chinese or diagram, or create_drill a personal version.")
+            throw ConnectorToolError.ruleViolation("\(library.localizedName) is a library activity (re-seeded from the bundled library every launch), so it cannot be changed or deleted here. Use edit_library_drill to correct its text, Chinese or diagram, or create_drill a personal version.")
         }
         let pool = dataManager.drills.filter { !personalOnly || !$0.isLibraryDrill }
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
