@@ -138,7 +138,7 @@
   "source": "[Jr. NBA Rookie Plan 3](https://jr.nba.com/basketball-practice-plans/rookie/page/3/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/3/",
   "fibaNameZh": null,
-  "howItRunsZh": "4–5人一组。除一人外每人一球，原地运球。没有球的“连线人”依次跑到每名球员面前，伸出双手并喊出该球员的名字；该球员给连线人击地传球或胸前传球，连线人再传回。听到“换”时，换一名新的连线人。进阶：连线人只伸手不喊名字，球员通过眼神交流传球；或球员先做3次体前换手运球再传球。",
+  "howItRunsZh": "4–5人一组。除一人外每人一球，原地运球。没有球的“连线人”依次跑到每名球员面前，伸出双手并喊出该球员的名字；该球员给连线人击地传球或胸前传球，连线人再传回。听到“换”时，换一名新的连线人。进阶：连线人只伸手不喊名字，球员通过眼神交流传球；或球员先做3次体前变向运球再传球。",
   "seq": 141,
   "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 3",
   "sourcePage": "Building Skills – Ball Handling",
@@ -170,10 +170,10 @@
   ],
   "variationsZh": [
    "社交负荷：连线人只伸手、不喊名字；队员要抬头，在连线人与自己有眼神交流时传球。",
-   "技术负荷：队员先做3次体前换手运球，再传给连线人。"
+   "技术负荷：队员先做3次体前变向运球，再传给连线人。"
   ],
   "verification": "verified",
-  "checkNote": "Checked against Jr. NBA Rookie Plan 3 (listed under Ball Handling there): the item agrees. Steps, key points and loads added. Chinese 体前变向 → 体前换手运球 to match the glossary.",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 3 (listed under Ball Handling there): the item agrees. Steps, key points and loads added. Chinese 体前变向 → 体前变向运球 to match the glossary.",
   "notDrawn": "Small groups anywhere on the court; the plan shows no diagram and fixes no positions.",
   "zhReviewed": false
  },

@@ -378,7 +378,7 @@
   "source": "[Jr. NBA Starter Plan 9](https://jr.nba.com/basketball-practice-plans/starter/page/9/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/9/",
   "fibaNameZh": null,
-  "howItRunsZh": "两人一组，一个球。持球者朝搭档慢速运球1到2次，搭档扮演防守人，要么把一只手放低，要么把手臂伸到大约胸口高度。手放低：持球者做高位（与肩同高）的体前换手运球，运球过人。手抬起：做低位体前换手运球过人。然后转身返回。共做10次，然后换搭档。",
+  "howItRunsZh": "两人一组，一个球。持球者朝搭档慢速运球1到2次，搭档扮演防守人，要么把一只手放低，要么把手臂伸到大约胸口高度。手放低：持球者做高位（与肩同高）的体前变向运球，运球过人。手抬起：做低位体前变向运球过人。然后转身返回。共做10次，然后换搭档。",
   "seq": 222,
   "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 9",
   "sourcePage": "Starter Plan 9, Ball Handling: Read the Hand Drill (10 total)",
@@ -393,8 +393,8 @@
   "stepsZh": [
    "两人一组，一个球，在场上找一块空地。",
    "持球者朝搭档慢速运球1到2次，搭档扮演防守人。",
-   "防守人要么把一只手放低（准备拍掉体前换手运球的球），要么把手臂向前伸到大约胸口高度。",
-   "进攻人看防守人的手：手放低，做高位（与肩同高）的体前换手运球过人；手抬起，做低位体前换手运球过人。",
+   "防守人要么把一只手放低（准备拍掉体前变向运球的球），要么把手臂向前伸到大约胸口高度。",
+   "进攻人看防守人的手：手放低，做高位（与肩同高）的体前变向运球过人；手抬起，做低位体前变向运球过人。",
    "然后转身返回。",
    "做完规定次数后换搭档。"
   ],
@@ -1380,7 +1380,7 @@
   "name": "Knee Tag",
   "nameZh": "拍膝盖",
   "howItRuns": "Pairs with one ball, spread out. The player without the ball tags the partner's knees as many times as possible in the set time; the dribbler avoids the tags by moving feet and body, but may move only up to 3 steps in any direction. Switch roles; the one with more tags wins. Next step: the dribbler uses the non-dominant hand, both players dribble, or the tagger must do a crossover (or a physical task) after each tag.",
-  "howItRunsZh": "两人一组，一个球，分散站开。没有球的队员在规定时间内尽可能多次触碰搭档的膝盖；运球人移动脚步和身体躲开，但向任何方向最多只能移动3步。然后交换角色；触碰次数多的人获胜。进阶：运球人用非惯用手运球；两人都运球；或触碰者每碰一次都要做一次体前换手运球（或一项体能动作）。",
+  "howItRunsZh": "两人一组，一个球，分散站开。没有球的队员在规定时间内尽可能多次触碰搭档的膝盖；运球人移动脚步和身体躲开，但向任何方向最多只能移动3步。然后交换角色；触碰次数多的人获胜。进阶：运球人用非惯用手运球；两人都运球；或触碰者每碰一次都要做一次体前变向运球（或一项体能动作）。",
   "source": "Jr. NBA Rookie Plan 1",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/",
   "fibaNameZh": null,
@@ -1407,7 +1407,7 @@
   "variationsZh": [
    "技术负荷：运球人用非惯用手运球。",
    "技术负荷：两人都各运一个球。",
-   "技术负荷：触碰者每碰一次膝盖都要做一次体前换手运球。",
+   "技术负荷：触碰者每碰一次膝盖都要做一次体前变向运球。",
    "体能负荷：触碰者每碰一次都要完成一项体能动作，例如跳一次、做一个波比跳或冲刺到一条线。"
   ],
   "verification": "verified",

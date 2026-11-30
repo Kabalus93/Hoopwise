@@ -549,7 +549,7 @@
    "As players improve, add 1, 2 or 3 dribbles before each crossover; the partner mirrors those too."
   ],
   "variationsZh": [
-   "技术加量：两人一组面对面，相距不远；领做者做低、中、高的体前换手运球，不断变换高度想“甩掉”搭档，搭档照做。交换后继续。",
+   "技术加量：两人一组面对面，相距不远；领做者做低、中、高的体前变向运球，不断变换高度想“甩掉”搭档，搭档照做。交换后继续。",
    "队员熟练后，每次换手前先加1次、2次或3次运球；搭档同样照做。"
   ],
   "verification": "verified",
@@ -2711,7 +2711,7 @@
    "Require a certain type of shot (jump shot, lay-up, floater, etc.)."
   ],
   "variationsZh": [
-   "限定运球者只能用指定的运球动作（体前换手、背后运球等）。",
+   "限定运球者只能用指定的运球动作（体前变向、背后运球等）。",
    "让打手势的搭档左右移动，制造不同的传球角度。",
    "要求指定的投篮方式（跳投、上篮、抛投等）。"
   ],
@@ -3448,7 +3448,7 @@
   "name": "Distracted Dribbling",
   "nameZh": "干扰下运球",
   "howItRuns": "Partners, one ball. A guided defender in a low stance applies light pressure but does not try to steal. The dribbler works within the coach's constraints — weak hand only, alternating heights, stationary or moving, eyes closed briefly — and the coach gives verbal or visual cues such as “switch hands”, “change speeds” or “move forward”. Switch roles after each rep (30–40 seconds). Next steps: react at once to the coach's signals; progress the defender to full, live defence; require set moves (crossover, behind the back, spin) before changing direction or answering a cue.",
-  "howItRunsZh": "两人一组，一个球。“引导式”防守者降低重心施加轻度压力，但不抢球。运球者按教练设定的限制运球——只用弱手、交替高度、原地或行进间、短暂闭眼——教练给出口令或手势提示，例如“换手”“变速”“向前”。每组（30–40秒）后交换角色。进阶：对教练信号立即作出反应；防守者从引导式压力逐步变为完全的真实防守；要求在变向或回应提示前先做指定动作（体前换手、背后运球、转身运球）。",
+  "howItRunsZh": "两人一组，一个球。“引导式”防守者降低重心施加轻度压力，但不抢球。运球者按教练设定的限制运球——只用弱手、交替高度、原地或行进间、短暂闭眼——教练给出口令或手势提示，例如“换手”“变速”“向前”。每组（30–40秒）后交换角色。进阶：对教练信号立即作出反应；防守者从引导式压力逐步变为完全的真实防守；要求在变向或回应提示前先做指定动作（体前变向、背后运球、转身运球）。",
   "source": "Jr. NBA All-Star Plan 7",
   "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 7",
   "sourcePage": "Building Skills – Ball Handling",
@@ -3485,7 +3485,7 @@
   "variationsZh": [
    "反应提示：运球者对教练的信号（口令或手势）立即作出反应。",
    "真实防守：防守者从引导式压力逐步变为完全的真实防守。",
-   "任务限制：要求在变向或回应提示之前先做指定动作（例如体前换手、背后运球、转身运球）。"
+   "任务限制：要求在变向或回应提示之前先做指定动作（例如体前变向、背后运球、转身运球）。"
   ],
   "verification": "verified",
   "checkNote": "New. From Jr. NBA All-Star Plan 7 (30–40 seconds per rep). Checked against all item files by name and content: Contact Dribble (U14) has a partner fouling a stationary dribbler; here the defender only pressures lightly and the coach adds constraints and cues.",

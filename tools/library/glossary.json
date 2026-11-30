@@ -140,8 +140,8 @@
   "source": "Mini CN p.34 (“快攻和控球”)"
  },
  "crossover (dribble)": {
-  "zh": "体前换手运球 / 换手",
-  "source": "No opened Chinese source names the crossover; built from 换手 (Mini CN p.17). Unconfirmed — the usual coaching term is 体前变向换手运球."
+  "zh": "体前变向运球 / 体前变向",
+  "source": "Chosen by Luther (30 Nov 2026): 变向. Not in an opened official Chinese source."
  },
  "behind the back (dribble)": {
   "zh": "背后运球",
@@ -544,7 +544,7 @@
   "source": "Not in an opened Chinese source; built from 后撤步 (glossary 'step back'); kept from the existing library Chinese, unconfirmed"
  },
  "in-and-out crossover": {
-  "zh": "内外运球接体前换手运球",
+  "zh": "内外运球接体前变向运球",
   "source": "Built from the glossary entries 'in-and-out (dribble)' and 'crossover (dribble)'; unconfirmed"
  },
  "pocket pass": {

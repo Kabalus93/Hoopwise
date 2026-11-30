@@ -225,7 +225,7 @@
   "source": "[Jr. NBA Rookie Plan 2](https://jr.nba.com/basketball-practice-plans/rookie/page/2/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/2/",
   "fibaNameZh": null,
-  "howItRunsZh": "所有人在半场内运球。教练喊“1、2、3！”，球员回答“三威胁！”并迅速做出三威胁姿势。听到“走！”后继续运球。进阶：移动中用非惯用手运球或做体前换手运球；在三威胁姿势时，把球从左到右“扫球”，低扫在膝盖以下，或高扫举过头顶。",
+  "howItRunsZh": "所有人在半场内运球。教练喊“1、2、3！”，球员回答“三威胁！”并迅速做出三威胁姿势。听到“走！”后继续运球。进阶：移动中用非惯用手运球或做体前变向运球；在三威胁姿势时，把球从左到右“扫球”，低扫在膝盖以下，或高扫举过头顶。",
   "seq": 134,
   "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 2; Starter Practice Plan 2",
   "sourcePage": "Rookie Plan 2, Building Skills – Offense (2 x 1 minute); the same drill in Starter Plan 2 (1 x 90 seconds)",
@@ -252,11 +252,11 @@
    "In triple threat, \"rip\" the ball from left to right, low below the knees or above the head, as if against a defender reaching in."
   ],
   "variationsZh": [
-   "移动中用非惯用手运球，或做体前换手运球。",
+   "移动中用非惯用手运球，或做体前变向运球。",
    "在三威胁姿势时把球从左向右“扫球”，低扫在膝盖以下或高扫过头顶，模拟对付伸手抢球的防守人。"
   ],
   "verification": "verified",
-  "checkNote": "Checked against Jr. NBA Rookie Plan 2 and Starter Plan 2 (same text): the item agrees; the name is the plan's own title. Steps, key point, the plan's triple-threat fundamentals and the two technical loads added from the plan. Checker: howItRunsZh renders crossover as 体前变向 while variationsZh and the glossary use 体前换手运球; made consistent.",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 2 and Starter Plan 2 (same text): the item agrees; the name is the plan's own title. Steps, key point, the plan's triple-threat fundamentals and the two technical loads added from the plan. Checker: howItRunsZh renders crossover as 体前变向 while variationsZh and the glossary use 体前变向运球; made consistent.",
   "notDrawn": "Free dribbling around the half court — no positions to draw.",
   "zhReviewed": false
  },
