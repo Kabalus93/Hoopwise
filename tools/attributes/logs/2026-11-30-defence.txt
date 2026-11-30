@@ -1,0 +1,2 @@
+rate U8|compete|Defense Wins Championships!|1,1,0,1,1,2,3,2
+rate U14|compete|1 v 1 against a player without the ball|0,1,0,1,1,2,3,2

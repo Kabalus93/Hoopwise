@@ -625,7 +625,7 @@
  },
  "rotation (defenders rotate)": {
   "zh": "轮转",
-  "source": "Not in an opened Chinese source; everyday wording, unconfirmed"
+  "source": "Hupu report on Tencent News (29 Aug 2026) summarising the Chinese Basketball Association's U12 camp plan (轮转, 防守轮转, 补位轮转)"
  },
  "defensive slide (slide the feet)": {
   "zh": "防守滑步",
@@ -678,5 +678,101 @@
  "Jr. NBA loads (technical / tactical / competitive / social / physical load)": {
   "zh": "技术负荷 / 战术负荷 / 竞争负荷 / 社交负荷 / 体能负荷",
   "source": "Not in an opened Chinese source; the wording used for Jr. NBA's loads throughout batches 01–06, unconfirmed"
+ },
+ "help (help defence) / help position": {
+  "zh": "协防 / 协防位置",
+  "source": "Not in an opened official Chinese source (Mini CN has no 协防); everyday coaching wording, kept from the existing library Chinese; unconfirmed"
+ },
+ "help the helper (rotate to cover the helper)": {
+  "zh": "补位（协防协防人）",
+  "source": "Hupu report on Tencent News (29 Aug 2026) summarising the Chinese Basketball Association's U12 camp plan: 队友防守失位时临近队员及时补位轮转 (补位)"
+ },
+ "shell drill": {
+  "zh": "贝壳防守",
+  "source": "Hupu report on Tencent News (29 Aug 2026) summarising the Chinese Basketball Association's U12 camp plan (贝壳防守, 贝壳防守轮转)"
+ },
+ "strong side / weak side": {
+  "zh": "强侧 / 弱侧",
+  "source": "Hupu report on Tencent News (29 Aug 2026) summarising the Chinese Basketball Association's U12 camp plan (球所在一侧即为强侧; 弱侧防守人)"
+ },
+ "deny (a pass)": {
+  "zh": "阻绝 / 阻断传球",
+  "source": "Hupu report on Tencent News (29 Aug 2026) summarising the Chinese Basketball Association's U12 camp plan uses 阻绝 (强侧队员采取阻绝姿态); 阻断 is the library's existing plain wording, unconfirmed"
+ },
+ "lateral slide": {
+  "zh": "横滑步",
+  "source": "Hupu report on Tencent News (29 Aug 2026) summarising the Chinese Basketball Association's U12 camp plan (横滑步)"
+ },
+ "zig-zag backward slide": {
+  "zh": "之字后滑步",
+  "source": "Hupu report on Tencent News (29 Aug 2026) summarising the Chinese Basketball Association's U12 camp plan (之字后滑步)"
+ },
+ "trace the ball (hand follows the ball)": {
+  "zh": "跟球 / 跟球手",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "jump to the ball": {
+  "zh": "向球跳步",
+  "source": "Not in an opened Chinese source; plain description kept from the existing library Chinese, unconfirmed"
+ },
+ "dig (in the post)": {
+  "zh": "下沉干扰",
+  "source": "Not in an opened Chinese source; plain description kept from the existing library Chinese, unconfirmed"
+ },
+ "stunt and recover": {
+  "zh": "假协防与回位",
+  "source": "Not in an opened Chinese source; plain description kept from the existing library Chinese, unconfirmed"
+ },
+ "backpedal": {
+  "zh": "后退跑",
+  "source": "Not in an opened Chinese source; everyday PE wording, unconfirmed"
+ },
+ "post entry pass": {
+  "zh": "内线入球 / 传内线入球",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "screen": {
+  "zh": "掩护",
+  "source": "Mini CN p.43 (为球员2提供掩护); also the CBA U12 report (不做有球掩护)"
+ },
+ "cross screen": {
+  "zh": "横掩护",
+  "source": "Built from 掩护 (Mini CN p.43); not found as a term in an opened Chinese source, unconfirmed"
+ },
+ "switch (defenders exchange players)": {
+  "zh": "换防",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "man-to-man defence": {
+  "zh": "盯人防守 / 人盯人",
+  "source": "Mini CN p.35 (发展对盯人防守位置的理解); 人盯人 is everyday wording, unconfirmed"
+ },
+ "load to the paint (sprint back and pack the lane)": {
+  "zh": "回收罚球区",
+  "source": "Not in an opened Chinese source; plain description (罚球区 per the glossary's keyway entry), unconfirmed"
+ },
+ "crash the offensive boards": {
+  "zh": "冲抢进攻篮板",
+  "source": "Built from 进攻篮板球 (Mini CN p.34); unconfirmed as a phrase"
+ },
+ "drop step (defensive)": {
+  "zh": "撤步",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "Winners' ball (the winner stays on offence)": {
+  "zh": "赢者控球",
+  "source": "Not in an opened Chinese source; plain rendering of Swiss Basketball's 'Winner's ball' (Aufbau der individuellen Verteidigung p.4), unconfirmed"
+ },
+ "wall principle (BASPO Mauer-Prinzip)": {
+  "zh": "“墙”的原则",
+  "source": "Not in an opened Chinese source; plain rendering of BASPO's 'Mauer-Prinzip', unconfirmed"
+ },
+ "pull the chair (step away from a post player leaning in)": {
+  "zh": "抽椅子",
+  "source": "Not in an opened Chinese source; literal rendering of Jr. NBA's phrase, kept from the existing library Chinese, unconfirmed"
+ },
+ "passing lane": {
+  "zh": "传球路线",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
  }
 }

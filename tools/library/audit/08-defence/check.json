@@ -1,0 +1,812 @@
+{
+ "U8|compete|Windows Defensive Slide Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|One-on-One Tag Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Tracing the Ball Breakdown Drill": {
+  "verdict": "fix",
+  "problems": [
+   "variations[2]: the English drops the plan's \"for added pressure\" and \"keeping a good body position\", which the Chinese (用双手施压 … 保持身体位置) keeps — English and Chinese said different things. English completed from the plan.",
+   "diagram step 3 text says \"2 is back on the spot\"; 2 was never on that spot — in diagrams 4–6 (and in the drawing) the closer takes the passer's old spot. Text reworded; the drawing itself agrees with the six figures."
+  ],
+  "fixed": {
+   "variations": [
+    "Technical load: the ball moves on both sides of the body, so the tracer switches hands.",
+    "Technical load: the player with the ball adds a pivot, so the tracer switches hands and moves the body with the pivot.",
+    "Technical load: the player with the ball may use 1 dribble to gain a passing angle; once the dribble is picked up the tracer uses both hands for added pressure, moving the feet in an athletic stance and keeping a good body position."
+   ],
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "Close out",
+      "text": "As in the plan's diagrams 1–2: 1 (with the ball) and 3 face each other a little more than the lane width apart; 2 starts in the middle and closes out on 1, calls \"ball\" and traces the ball.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          5.0,
+          3.8
+         ]
+        },
+        {
+         "number": 2,
+         "at": [
+          7.5,
+          3.8
+         ]
+        },
+        {
+         "number": 3,
+         "at": [
+          10.0,
+          3.8
+         ]
+        }
+       ],
+       "balls": [
+        1
+       ],
+       "actions": [
+        {
+         "kind": "cut",
+         "player": 2,
+         "path": [
+          [
+           7.5,
+           3.8
+          ],
+          [
+           6.2,
+           3.8
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "caption": "Pass and follow",
+      "text": "As in diagrams 3–4: after 3 seconds 1 passes to 3, follows the pass and closes out on 3.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          5.0,
+          3.8
+         ]
+        },
+        {
+         "number": 2,
+         "at": [
+          6.2,
+          3.8
+         ]
+        },
+        {
+         "number": 3,
+         "at": [
+          10.0,
+          3.8
+         ]
+        }
+       ],
+       "balls": [
+        1
+       ],
+       "actions": [
+        {
+         "kind": "pass",
+         "player": 1,
+         "path": [
+          [
+           5.0,
+           3.8
+          ],
+          [
+           10.0,
+           3.8
+          ]
+         ],
+         "receiver": 3
+        },
+        {
+         "kind": "cut",
+         "player": 1,
+         "path": [
+          [
+           5.0,
+           3.8
+          ],
+          [
+           6.6,
+           5.0
+          ],
+          [
+           8.8,
+           3.8
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "caption": "And again",
+      "text": "As in diagrams 5–6: 2 has taken 1's old spot and 1 stands beside 3; 3 passes to 2, follows and closes out on 2. The cycle goes on.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          8.8,
+          3.8
+         ]
+        },
+        {
+         "number": 2,
+         "at": [
+          5.0,
+          3.8
+         ]
+        },
+        {
+         "number": 3,
+         "at": [
+          10.0,
+          3.8
+         ]
+        }
+       ],
+       "balls": [
+        3
+       ],
+       "actions": [
+        {
+         "kind": "pass",
+         "player": 3,
+         "path": [
+          [
+           10.0,
+           3.8
+          ],
+          [
+           5.0,
+           3.8
+          ]
+         ],
+         "receiver": 2
+        },
+        {
+         "kind": "cut",
+         "player": 3,
+         "path": [
+          [
+           10.0,
+           3.8
+          ],
+          [
+           8.4,
+           5.0
+          ],
+          [
+           6.2,
+           3.8
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "U8|compete|Defense Wins Championships!": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|Defensive stance and slides": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Jump to the Ball Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|2-Person Closeout Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Closeout 1 on 1 Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Tracing the Ball 2 on 2 Game": {
+  "verdict": "fix",
+  "problems": [
+   "howItRuns gets the rotation backwards and adds a false remark: the plan says \"Switch defense to offense and bring in two new defenders\" — the DEFENDERS become the attackers. howItRuns said the attackers become the defenders and that \"the plan does not say who attacks next\"; howItRunsZh said the same (进攻人转为防守人 … 教案没有说明下一轮由谁进攻). The steps (step 6 and stepsZh 防守方转为进攻方) were right. checkNote's \"including its remark that the plan does not say who attacks next\" is therefore wrong."
+  ],
+  "fixed": {
+   "howItRuns": "Two attackers stand 12 to 15 feet (about 3.5 to 4.5 m) from the basket and 5 to 6 feet (about 1.5 to 2 m) apart. Two defenders with balls start under the basket. The defenders pass to the attackers, close out and trace the ball. One attacker passes their ball to a coach, and it becomes live 2 on 2: the passer may cut at once, and the other attacker may dribble and attack or shoot. The offence has 5 seconds to score. Then the defenders become the attackers and two new defenders come in.",
+   "howItRunsZh": "两名进攻人站在距篮筐约3.5–4.5米处，两人相距约1.5–2米。两名防守人各持一球，从篮下出发。防守人把球传给进攻人，随即扑防，并用手跟随球的移动（跟球手）。其中一名进攻人把自己的球传给教练，进入实战2对2：传球者可以马上空切，另一名进攻人可以运球进攻或投篮。进攻方有5秒得分。然后防守人转为进攻人，换两名新的防守人上来。"
+  }
+ },
+ "U12|compete|2 on 2 Closeout": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Shell Drill – 4 on 4": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|routine|Closeout, Slide & Backpedal Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|routine|Zig Zag Defensive Slides – with Dribbler": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Ball Up Ball Down Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Closeout to Prevent Middle": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Partner Closeout Shooting": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Timing the Dribble": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Hand on Top Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|1 v 1: close the driving line (1:1 Durchbruchslinie schliessen)": {
+  "verdict": "fix",
+  "problems": [
+   "source still links the BASPO Training Forms PDF (p.6–8), which answers 403 Access Denied (checked: curl returns AccessDenied XML), while sourceUrl, sourceTitle and checkNote now point at the mobilesport.ch article. source changed to link the article the item was checked against."
+  ],
+  "fixed": {
+   "source": "[mobilesport.ch (BASPO)](https://www.mobilesport.ch/aktuell/basketball-kompakt-und-situationsangepasst-verteidigen-defensive-duelle-erfolgreich-bestreiten-11-durchbruchslinie-schliessen/)"
+  }
+ },
+ "U14|compete|1 v 1 for five seconds (1:1 während fünf Sekunden)": {
+  "verdict": "fix",
+  "problems": [
+   "source still links the BASPO Training Forms PDF (p.9–10), which answers 403 Access Denied (checked: curl returns AccessDenied XML), while sourceUrl, sourceTitle and checkNote now point at the mobilesport.ch article. source changed to link the article the item was checked against.",
+   "howItRunsZh calls the backdoor cut 反跑 (twice) while variationsZh and pointsZh say 背切; the glossary's term is 背切 (Mini CN p.47). howItRunsZh changed to 背切.",
+   "diagram: the figure's cut has two V's (in, out, in, out: about (12.2,5.6)→(11.2,4.2)→(11.6,6.0)→(10.3,4.7)→(10.6,6.5) in court metres); the drawing had one. Path redrawn from the figure; positions of coach, 1 and the defender agreed."
+  ],
+  "fixed": {
+   "source": "[mobilesport.ch (BASPO)](https://www.mobilesport.ch/aktuell/basketball-kompakt-und-situationsangepasst-verteidigen-defensive-duelle-erfolgreich-bestreiten-11-waehrend-fuenf-sekunden/)",
+   "howItRunsZh": "教练持球，一名进攻人、一名防守人。进攻人设法摆脱、接球并打1对1。防守人必须阻断接球至少5秒；做到则攻防互换。做不到，进攻人打1对1直到回合结束。进阶顺序：在侧翼（45°）接球，不允许背切；然后允许背切；然后在底角接球；然后在四分之一场内除罚球区外的任意位置；然后四分之一场内任意位置；最后“赢者控球”（谁赢得球权，谁下一回合进攻）。",
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "Get free on the wing",
+      "text": "As in the figure: the coach (9) holds the ball at the top; 1 starts low on the wing and works to get free at the 45-degree spot with two V-cuts in and back out, while the defender denies the pass (the figure does not show the defender's moves).",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          13.6,
+          5.2
+         ]
+        },
+        {
+         "number": 9,
+         "at": [
+          6.7,
+          9.6
+         ]
+        }
+       ],
+       "defense": [
+        {
+         "at": [
+          11.4,
+          6.9
+         ]
+        }
+       ],
+       "balls": [
+        9
+       ],
+       "actions": [
+        {
+         "kind": "cut",
+         "player": 1,
+         "path": [
+          [
+           13.6,
+           5.2
+          ],
+          [
+           12.2,
+           5.6
+          ],
+          [
+           11.2,
+           4.2
+          ],
+          [
+           11.6,
+           6.0
+          ],
+          [
+           10.3,
+           4.7
+          ],
+          [
+           10.6,
+           6.5
+          ]
+         ],
+         "shape": "straight"
+        }
+       ],
+       "notes": [
+        {
+         "text": "Coach",
+         "at": [
+          6.7,
+          10.7
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "U14|compete|Deny Layup Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|1 on 1 – 3 Stops": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Full Court Man to Man": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|2 v 2 and 3 v 3 without dribbling (2:2 und 3:3 ohne Dribbling)": {
+  "verdict": "fix",
+  "problems": [
+   "source still links the BASPO Training Forms PDF (p.3–5), which answers 403 Access Denied (checked: curl returns AccessDenied XML), while sourceUrl, sourceTitle and checkNote now point at the mobilesport.ch article. source changed to link the article the item was checked against.",
+   "diagram: the figure's left panel has three passes — 1 to 2 (after 2's V-cut), 2 back to 1 (after 1's own V-cut in the middle corridor), then 1 to 3 (after 3's V-cut) — and all three attackers V-cut. The drawing had 1's V-cut missing and a direct 2-to-3 pass across the court that the figure does not show. Actions and step text redrawn from the figure; positions agreed.",
+   "howItRuns ends \"full court with transition over the whole court\"; the article says \"Ganzfeld mit offensiver Transition\" (offensive transition), as the variations say. howItRuns and howItRunsZh (攻防转换 → 进攻转换) brought into line."
+  ],
+  "fixed": {
+   "source": "[mobilesport.ch (BASPO)](https://www.mobilesport.ch/aktuell/basketball-kompakt-und-situationsangepasst-verteidigen-defensive-duelle-erfolgreich-bestreiten-22-und-33-ohne-dribbling/)",
+   "howItRuns": "2 v 2 in a quarter court. The attackers try to score without dribbling; if the defence wins the ball, it tries to score too. The defenders pressure the player with the ball (who may not dribble), deny direct passes, use the \"wall\" principle against cuts to the basket and break fast after a steal. Next steps: half court in three corridors, one attacker in each; then half court without fixed roles; then full court with offensive transition over the whole court.",
+   "howItRunsZh": "在四分之一场打2对2。进攻方不运球，设法得分；防守方如果抢到球，也设法得分。防守人对持球人施压（持球人不能运球），阻断直接传球，用“墙”的原则防住切向篮下，抢断后快速转换反击。进阶：半场分成三条通道，每条通道一名进攻人；然后半场不固定位置；最后全场，包含全场的进攻转换。",
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "Three corridors, no dribbling",
+      "text": "As in the figure's left panel: the half court split into three corridors along the lane lines, one attacker and one defender in each. 2 V-cuts and gets 1's pass; 1 V-cuts and gets the ball back from 2; 3 V-cuts deep and comes back out for 1's pass. Nobody dribbles; the defenders pressure the ball and deny the direct pass (their moves are not drawn).",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          7.5,
+          13.2
+         ]
+        },
+        {
+         "number": 2,
+         "at": [
+          12.5,
+          13.0
+         ]
+        },
+        {
+         "number": 3,
+         "at": [
+          1.6,
+          13.0
+         ]
+        }
+       ],
+       "defense": [
+        {
+         "at": [
+          7.4,
+          11.7
+         ]
+        },
+        {
+         "at": [
+          12.5,
+          12.0
+         ]
+        },
+        {
+         "at": [
+          2.2,
+          11.9
+         ]
+        }
+       ],
+       "balls": [
+        1
+       ],
+       "actions": [
+        {
+         "kind": "cut",
+         "player": 2,
+         "path": [
+          [
+           12.5,
+           13.0
+          ],
+          [
+           12.1,
+           9.0
+          ],
+          [
+           10.7,
+           11.9
+          ]
+         ],
+         "shape": "straight"
+        },
+        {
+         "kind": "pass",
+         "player": 1,
+         "path": [
+          [
+           7.5,
+           13.2
+          ],
+          [
+           10.7,
+           11.9
+          ]
+         ],
+         "receiver": 2
+        },
+        {
+         "kind": "cut",
+         "player": 1,
+         "path": [
+          [
+           7.5,
+           13.2
+          ],
+          [
+           6.7,
+           8.0
+          ],
+          [
+           8.1,
+           11.2
+          ]
+         ],
+         "shape": "straight"
+        },
+        {
+         "kind": "pass",
+         "player": 2,
+         "path": [
+          [
+           10.7,
+           11.9
+          ],
+          [
+           8.1,
+           11.2
+          ]
+         ],
+         "receiver": 1
+        },
+        {
+         "kind": "cut",
+         "player": 3,
+         "path": [
+          [
+           1.6,
+           13.0
+          ],
+          [
+           1.1,
+           3.6
+          ],
+          [
+           2.8,
+           7.3
+          ]
+         ],
+         "shape": "straight"
+        },
+        {
+         "kind": "pass",
+         "player": 1,
+         "path": [
+          [
+           8.1,
+           11.2
+          ],
+          [
+           2.8,
+           7.3
+          ]
+         ],
+         "receiver": 3
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "U14|compete|Tag & Pursue Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|4 on 4 Rebounding": {
+  "verdict": "fix",
+  "problems": [
+   "howItRuns says \"The coach passes or shoots so the defenders adjust to the ball\" (howItRunsZh 教练传球或投篮). The plan's garbled line is \"The coach will or pass the ball to make sure the defenders adjust to where the ball is and they will pass back to coach\"; the shot comes only \"after a short period\". \"or shoots\" fills the gap with a guess, which the checkNote says was not done. Reduced to passing, as the steps have it."
+  ],
+  "fixed": {
+   "howItRuns": "Lines on the perimeter inside the 3-point line and on the baseline at the post; the coach has the ball. The first player in each line defends and the next steps in on offence. The coach passes the ball so the defenders adjust to where it is, and the defenders pass back to the coach. After a short time the coach shoots and the defenders box out, or tag and pursue. If the offence rebounds it may try to score, and the defence stays on; either way a new offence comes in. A defence must get 5 rebounds in a row before rotating off.",
+   "howItRunsZh": "在三分线内的外线位置和底线附近的内线位置各排一路纵队；教练持球。每路第一人防守，下一人上场进攻。教练传球，让防守人根据球的位置调整站位，防守人再把球传回教练。片刻后教练投篮，防守人卡位，或触人后追球。进攻方抢到篮板可以继续进攻，防守方留在场上；无论哪种情况，都换新的进攻方上场。防守方必须连续抢到5个篮板才能轮换下场。"
+  }
+ },
+ "U14|compete|Rebound & Score": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|4 on 4 Shell to Rebound": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Shell Drill 5 On 5 – with Post": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|3 on 3 from Help the Helper": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|1 v 1 against a player without the ball": {
+  "verdict": "fix",
+  "problems": [
+   "diagram: the defender's jump to the ball is drawn far too short. In the figure the defender jumps from beside 1 to about (11.7, 6.9) in court metres — level with 1's step toward the ball, into the passing lane — and the drawing put the jump at (12.2, 4.6), barely off the start. The backdoor cut in the figure also goes in front of the rim (about y 2.6, the block line) before curving out to the far wing; the drawing kept it at about 4.1. Both paths redrawn from the figure; the assistant's dribble and the start positions agreed."
+  ],
+  "fixed": {
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "Pass and jump to the ball",
+      "text": "As in the figure: 1 (lower right) passes to the assistant (9) up top; during the pass the defender jumps to the ball, up the floor toward the passing lane, between ball and basket.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          14.0,
+          3.6
+         ]
+        },
+        {
+         "number": 9,
+         "at": [
+          9.4,
+          9.4
+         ]
+        }
+       ],
+       "defense": [
+        {
+         "at": [
+          12.9,
+          3.4
+         ]
+        }
+       ],
+       "balls": [
+        1
+       ],
+       "actions": [
+        {
+         "kind": "pass",
+         "player": 1,
+         "path": [
+          [
+           14.0,
+           3.6
+          ],
+          [
+           9.4,
+           9.4
+          ]
+         ],
+         "receiver": 9
+        },
+        {
+         "kind": "cut",
+         "player": -1,
+         "path": [
+          [
+           12.9,
+           3.4
+          ],
+          [
+           11.7,
+           6.9
+          ]
+         ]
+        }
+       ],
+       "notes": [
+        {
+         "text": "Assistant",
+         "at": [
+          9.4,
+          10.5
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "caption": "Backdoor and out the other side",
+      "text": "As in the figure: 1 moves toward the ball, cuts backdoor through the key and goes out on the other side; the assistant dribbles across to that side. The defender turns with the cut, runs to the basket with 1 and denies the catch on the other side.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          14.0,
+          3.6
+         ]
+        },
+        {
+         "number": 9,
+         "at": [
+          9.4,
+          9.4
+         ]
+        }
+       ],
+       "defense": [
+        {
+         "at": [
+          11.7,
+          6.9
+         ]
+        }
+       ],
+       "balls": [
+        9
+       ],
+       "actions": [
+        {
+         "kind": "cut",
+         "player": 1,
+         "path": [
+          [
+           14.0,
+           3.6
+          ],
+          [
+           12.6,
+           6.6
+          ],
+          [
+           9.4,
+           2.6
+          ],
+          [
+           4.9,
+           2.7
+          ],
+          [
+           1.5,
+           6.6
+          ]
+         ],
+         "shape": "curved"
+        },
+        {
+         "kind": "dribble",
+         "player": 9,
+         "path": [
+          [
+           9.4,
+           9.4
+          ],
+          [
+           5.0,
+           9.5
+          ]
+         ]
+        },
+        {
+         "kind": "cut",
+         "player": -1,
+         "path": [
+          [
+           11.7,
+           6.9
+          ],
+          [
+           9.0,
+           4.0
+          ],
+          [
+           6.4,
+           4.1
+          ],
+          [
+           2.8,
+           6.2
+          ]
+         ],
+         "shape": "curved"
+        }
+       ],
+       "notes": [
+        {
+         "text": "Assistant",
+         "at": [
+          9.4,
+          10.5
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "U16|compete|Digging in the Post": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|1 on 1 From Post Cross Screen": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|3 on 3 Post Entry & Play": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Load to the Paint": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|1 on 1 – Stunt & Recover": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|3 on 3 from Closeout": {
+  "verdict": "accept",
+  "problems": []
+ }
+}
