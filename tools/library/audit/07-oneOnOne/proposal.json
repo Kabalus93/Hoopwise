@@ -1,0 +1,1418 @@
+[
+ {
+  "key": "U7|compete|Defend the Circles",
+  "age": "U7",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1",
+  "kind": "activity",
+  "name": "Defend the Circles",
+  "nameZh": "守护圆圈",
+  "howItRuns": "An attacker and a defender start in a corner. The attacker has 10 seconds to dribble into the no-charge circle, the free-throw circle or the centre circle. The defender wins by keeping them out and does not need to take the ball.",
+  "source": "Start Coaching, Plan 4",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "一名进攻队员和一名防守队员从底角出发。进攻队员有10秒时间，运球进入无撞人半圆区、罚球圈或中圈。防守队员只要挡住运球人、不让其进入就算赢，不需要把球抢下来。",
+  "seq": 73,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #4, Individual Skills, p.27: Defend the Circles (the same activity in Plans #7 and #10, p.42 and p.56)",
+  "steps": [
+   "Offence and defence start in the corner.",
+   "The offence tries to dribble into the \"no charge\" circle, the free-throw circle or the centre circle.",
+   "The defender tries to keep the dribbler on the sideline.",
+   "The offence has 10 seconds, after which the defence wins."
+  ],
+  "stepsZh": [
+   "进攻队员和防守队员从底角出发。",
+   "进攻队员设法运球进入无撞人半圆区、罚球圈或中圈。",
+   "防守队员设法把运球人挡在边线一侧。",
+   "进攻队员有10秒时间，10秒后防守队员获胜。"
+  ],
+  "points": [
+   "The defender does not need to get the ball, just stop the dribbler for 10 seconds.",
+   "The activity stops if the offence loses their dribble, steps out of bounds, etc."
+  ],
+  "pointsZh": [
+   "防守队员不需要抢到球，只要挡住运球人10秒即可。",
+   "如果进攻队员运球失误、踩出界等，活动即停止。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #4 p.27 and its figure (the same text and figure in Plan #7 p.42; the same text in Plan #10 p.56): the item agrees. Steps and teaching points as printed. The old Chinese said 他 for the attacker; rewritten neutrally. Drawn from the figure.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "From the corner to a circle",
+     "text": "As in the Start Coaching figure: 1 (with the ball) and the defender start in the corner. 1 dribbles toward the centre circle; the defender runs alongside to keep the dribbler on the sideline. The no-charge circle and the free-throw circle are the other two targets.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         1.4,
+         0.9
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         2.9,
+         1.7
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          1.4,
+          0.9
+         ],
+         [
+          1.5,
+          2.6
+         ],
+         [
+          3.0,
+          5.5
+         ],
+         [
+          5.2,
+          9.0
+         ],
+         [
+          7.0,
+          12.5
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": -1,
+        "path": [
+         [
+          2.9,
+          1.7
+         ],
+         [
+          3.0,
+          3.4
+         ],
+         [
+          7.9,
+          12.5
+         ]
+        ],
+        "shape": "straight"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|compete|\"GO\"",
+  "age": "U7",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1",
+  "kind": "activity",
+  "name": "\"GO\"",
+  "nameZh": "“冲！”",
+  "howItRuns": "An attacker and a defender pass the ball to each other while moving across the court. At any moment the attacker can go and drive to the basket. The defender tries to keep them out of the key.",
+  "source": "Start Coaching, Plan 7",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "一名进攻队员和一名防守队员横穿球场，边移动边互相传球。进攻队员随时可以突然“冲”，运球突破攻向篮筐。防守队员设法阻止进攻队员进入罚球区。",
+  "seq": 74,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #7, Individual Skills, p.42: \"GO\" (the same activity in Plans #8, #9 and #10, p.47, p.52 and p.57)",
+  "steps": [
+   "Offence and defence pass the ball to each other while moving across the court.",
+   "At any time, the offence can \"GO\" and drive to the basket.",
+   "The defender tries to stop them getting into the key."
+  ],
+  "stepsZh": [
+   "进攻队员和防守队员一边横穿球场移动，一边互相传球。",
+   "进攻队员随时可以喊“冲”，运球突破攻向篮筐。",
+   "防守队员设法阻止进攻队员进入罚球区。"
+  ],
+  "points": [
+   "Dribble with head up.",
+   "Keep \"nose behind toes\" on jump stop."
+  ],
+  "pointsZh": [
+   "运球时抬头。",
+   "跳步急停时保持“鼻子在脚尖后面”。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #7 p.42 and its figure (the same text in Plans #8–#10): the item agrees. The two teaching points are printed beside this activity, though they repeat those of Dribble Chicken (Plan #4 p.27) and the jump stop is not part of the activity; kept as printed. The old Chinese said 他; rewritten neutrally (罚球区 for the key, as in the glossary). Drawn from the figure; the passes between attacker and defender are written as a note, because a pass can only be drawn to an attacker.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Pass back and forth across the court",
+     "text": "As in the Start Coaching figure: 1 (with the ball) and the defender move across the court side by side, passing to each other as they go (the figure shows four passes). The passes are not drawn: a pass can only be drawn to an attacker.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         1.3,
+         12.0
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         1.6,
+         8.5
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          1.3,
+          12.0
+         ],
+         [
+          8.7,
+          12.2
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "cut",
+        "player": -1,
+        "path": [
+         [
+          1.6,
+          8.5
+         ],
+         [
+          6.5,
+          8.8
+         ]
+        ],
+        "shape": "straight"
+       }
+      ],
+      "notes": [
+       {
+        "text": "Passing to each other",
+        "at": [
+         4.2,
+         10.4
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "\"GO\": drive to the basket",
+     "text": "At any moment 1 calls \"GO\" and drives to the basket; the defender tries to stop 1 getting into the key.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         8.7,
+         12.2
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         6.5,
+         8.8
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          8.7,
+          12.2
+         ],
+         [
+          10.0,
+          9.8
+         ],
+         [
+          9.6,
+          6.5
+         ],
+         [
+          9.1,
+          4.8
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "cut",
+        "player": -1,
+        "path": [
+         [
+          6.5,
+          8.8
+         ],
+         [
+          7.8,
+          4.1
+         ]
+        ],
+        "shape": "straight"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|compete|1 on 1 from every spot",
+  "age": "U7",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1",
+  "kind": "activity",
+  "name": "1 on 1 from every spot",
+  "nameZh": "各位置1对1",
+  "howItRuns": "FIBA lists 1 on 1 games from all positions on the court and gives no further detail.",
+  "source": "Mini p.16, Anticipation and Choice item 2",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "FIBA列出了从球场各个位置开始的1对1游戏，没有给出更多细节。",
+  "seq": 75,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.16, 3.5 Anticipation and Choice, item 2",
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.16 item 2 (EN and CN): the manual gives only the one line \"Games 1 on 1 in all positions of the court\" (CN: 在球场所有位置开展一对一篮球比赛). The item says exactly that; no steps or points to add.",
+  "notDrawn": "The source is one line and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Defense, I Love It Drill",
+  "age": "U10",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1: dribble and defend",
+  "kind": "activity",
+  "name": "Defense, I Love It Drill",
+  "nameZh": "我爱防守",
+  "howItRuns": "Players spread out in front of the coach. On \"Defense!\", they slap the floor, get into a defensive stance and say \"I love it!\", staying in the stance; repeat the call and response 5 times. The coach then points left or right and players slide that way; if the coach fakes a shot, they put one hand up to contest. Next step: groups of 3 or 4, each with a leader who gives the cues; switch leaders after 30 to 45 seconds. The plan gives 2 x 5.",
+  "source": "[Jr. NBA Starter Plan 1](https://jr.nba.com/basketball-practice-plans/starter/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/",
+  "fibaNameZh": null,
+  "howItRunsZh": "队员在教练面前散开站好。教练喊“防守！”，队员拍一下地面，成防守姿势，并喊“我爱防守！”，保持姿势；这样一呼一应重复5次。然后教练指向左或右，队员向该方向防守滑步；如果教练做投篮假动作，队员举起一只手干扰投篮。进阶：3或4人一组，每组由一名领队发口令；30至45秒后换领队。教案安排：2组×5次。",
+  "seq": 221,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 1",
+  "sourcePage": "Starter Plan 1, Team Concepts: Defense, I Love It Drill (2 x 5)",
+  "steps": [
+   "Have the players spread out on the court in front of the coach.",
+   "When the coach says \"Defense!\", players slap the floor and get in a defensive stance while saying \"I love it!\"",
+   "Players stay in the stance; repeat this call and response 5 times.",
+   "When the coach points left or right, players slide their feet in that direction.",
+   "If the coach fakes a shot, players put one hand up and contest the shot."
+  ],
+  "stepsZh": [
+   "队员在教练面前散开站好。",
+   "教练喊“防守！”，队员拍一下地面，成防守姿势，同时喊“我爱防守！”",
+   "队员保持防守姿势；这样一呼一应重复5次。",
+   "教练指向左或右，队员向该方向防守滑步。",
+   "教练做投篮假动作时，队员举起一只手干扰投篮。"
+  ],
+  "points": [
+   "Make sure the players have a lot of energy and enjoy this, and keep good form in the defensive stance."
+  ],
+  "pointsZh": [
+   "让队员充满活力、乐在其中，同时保持正确的防守姿势。"
+  ],
+  "variations": [
+   "Social load: small groups of 3–4, each with a leader who acts as the coach and gives the defensive cues; switch leaders after 30–45 seconds."
+  ],
+  "variationsZh": [
+   "社交负荷：分成3至4人的小组，每组一名领队扮演教练、发出防守口令；30至45秒后换领队。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plan 1 (Team Concepts): the item agrees. Steps, the key point and the social load as printed. The plan shows no diagram for this drill.",
+  "notDrawn": "The plan shows no diagram; players spread out freely in front of the coach.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Read the Hand Drill",
+  "age": "U10",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1: dribble and defend",
+  "kind": "activity",
+  "name": "Read the Hand Drill",
+  "nameZh": "看手变向练习",
+  "howItRuns": "Partners with one ball. The ball handler takes 1 or 2 slow dribbles toward the partner, who acts as a defender and either holds one hand down low or holds an arm out at about chest height. Hand down: the ball handler makes a high, shoulder-height crossover and dribbles past. Hand up: a low crossover and past. The player then turns and comes back. 10 in total, then switch partners.",
+  "source": "[Jr. NBA Starter Plan 9](https://jr.nba.com/basketball-practice-plans/starter/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，一个球。持球者朝搭档慢速运球1到2次，搭档扮演防守人，要么把一只手放低，要么把手臂伸到大约胸口高度。手放低：持球者做高位（与肩同高）的体前换手运球，运球过人。手抬起：做低位体前换手运球过人。然后转身返回。共做10次，然后换搭档。",
+  "seq": 222,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 9",
+  "sourcePage": "Starter Plan 9, Ball Handling: Read the Hand Drill (10 total)",
+  "steps": [
+   "Partner up with 1 ball and find some space on the court.",
+   "The player with the ball takes 1–2 slow dribbles toward the partner, who pretends to be a defender.",
+   "The defender either places one hand down low, like a dig hand to deflect a crossover, or extends an arm out in front at about chest level.",
+   "The offensive player reads the defender's hand: hand down, make a high (shoulder) crossover and dribble past; hand up, make a low crossover and dribble past.",
+   "The player then turns and comes back.",
+   "Continue for the set reps, then switch partners."
+  ],
+  "stepsZh": [
+   "两人一组，一个球，在场上找一块空地。",
+   "持球者朝搭档慢速运球1到2次，搭档扮演防守人。",
+   "防守人要么把一只手放低（准备拍掉体前换手运球的球），要么把手臂向前伸到大约胸口高度。",
+   "进攻人看防守人的手：手放低，做高位（与肩同高）的体前换手运球过人；手抬起，做低位体前换手运球过人。",
+   "然后转身返回。",
+   "做完规定次数后换搭档。"
+  ],
+  "points": [
+   "Have the players work on reading the defense as they make their dribble move."
+  ],
+  "pointsZh": [
+   "让队员在做运球动作时练习观察防守。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plan 9 (Ball Handling): the item agrees. Steps and key point as printed (the plan prints \"turn and come back\" after \"switch partners\"; put in the order it happens). The plan shows no diagram.",
+  "notDrawn": "The plan shows no diagram; pairs work anywhere on the court.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Shield Steal Game",
+  "age": "U10",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1: dribble and defend",
+  "kind": "activity",
+  "name": "Shield Steal Game",
+  "nameZh": "护球抢球游戏",
+  "howItRuns": "Pairs with one ball. On a half court, cones mark a square for each pair, just big enough for the two players. On \"Go\", the attacker dribbles as long as possible while the defender tries to steal, and the attacker counts how long they keep the ball. On a steal or the whistle, players switch roles. 4 minutes.",
+  "source": "[Jr. NBA Starter Plan 2](https://jr.nba.com/basketball-practice-plans/starter/page/2/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，一个球。在半场用标志桶给每组围出一个方块，大小刚好容下两个人。听到“开始”后，进攻者尽可能长时间地运球，防守者设法抢断，进攻者自己数控球坚持了多久。被抢断或教练吹哨时，两人交换角色。时长4分钟。",
+  "seq": 223,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 2",
+  "sourcePage": "Starter Plan 2, Ball Handling: Shield Steal Game (4 minutes)",
+  "steps": [
+   "Divide the group into pairs.",
+   "In a half-court-sized space, use cones or other items to make a square for each pair, just big enough for both players.",
+   "One player has a ball and is on offense; the other is on defense.",
+   "On \"Go\", the offensive player dribbles for as long as they can while the defender tries to steal; the offensive player counts how long they keep control.",
+   "When the defense steals the ball or the coach blows the whistle, switch offense and defense."
+  ],
+  "stepsZh": [
+   "把队员分成两人一组。",
+   "在半场大小的场地上，用标志桶或其他物品给每组围一个方块，大小刚好容下两人。",
+   "一人持球进攻，另一人防守。",
+   "教练喊“开始”后，进攻人尽可能长时间地运球，防守人设法抢断；进攻人数自己控球坚持了多久。",
+   "防守人抢断成功或教练吹哨时，攻防互换。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plan 2 (Ball Handling): the item agrees. Steps as printed; the plan gives no key points or loads and no diagram.",
+  "notDrawn": "The plan shows no diagram and does not fix where the squares go.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Middle Corridor (Mittelkorridor)",
+  "age": "U10",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1: dribble and defend",
+  "kind": "activity",
+  "name": "Middle Corridor",
+  "nameZh": "中路通道",
+  "howItRuns": "Pairs play 1 on 1 in a side corridor. The coach first explains what is and is not a foul. The attacker dribbles up the side corridor from one end of the hall to the other, and the pair runs back through the middle; each pair goes to the side where fewer players are. The next pair starts when the one ahead has crossed the half-court line. The defender slides sideways in the basic stance, one arm's length from the attacker. If the ball is lost, it goes straight back to the attacker. Defence at 50%: keep arm's length. At 75%: if too close, sprint past without contact. At 100%: defend without fouling.",
+  "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.10",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，在边路通道里进行1对1。教练先讲清楚什么算犯规、什么不算。进攻人沿边路通道从场地一端运球到另一端，然后两人从中路跑回；每组都去等候人数少的那一侧。前一组越过中线后，下一组才出发。防守人以基本姿势侧向滑步，与进攻人保持一臂距离。如果丢球，球立即还给进攻人。防守强度50%：保持一臂距离。75%：距离太近时，冲刺超到前面，不要有身体接触。100%：在不犯规的前提下防守。",
+  "seq": 224,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.10, Verteidigung (Defence) — original title: Mittelkorridor; the basic stance is on p.2",
+  "steps": [
+   "The teacher explains what is a foul and what is not.",
+   "Pairs dribble 1 on 1 in a side corridor from one end of the hall to the other, then run back through the middle.",
+   "Each pair goes to the side where fewer players are; the next pair starts only when the one ahead has crossed the half-court line.",
+   "The defender moves sideways in the basic stance, one arm's length from the attacker.",
+   "If the ball is lost, give it straight back to the attacker.",
+   "Defence at 50%: one arm's length away.",
+   "Defence at 75%: if the gap gets too small, sprint past without contact.",
+   "Defence at 100%: defend without fouling."
+  ],
+  "stepsZh": [
+   "教师先讲清楚什么算犯规、什么不算。",
+   "两人一组，在边路通道里1对1运球，从场地一端到另一端，然后从中路跑回。",
+   "每组都去等候人数少的那一侧；前一组越过中线后，下一组才能出发。",
+   "防守人以基本姿势侧向移动，与进攻人保持一臂距离。",
+   "如果丢球，立即把球还给进攻人。",
+   "防守强度50%：保持一臂距离。",
+   "防守强度75%：距离太近时，冲刺超到前面，不要有身体接触。",
+   "防守强度100%：在不犯规的前提下防守。"
+  ],
+  "points": [
+   "Make sure players dribble with the left hand when going left and with the right hand when going right."
+  ],
+  "pointsZh": [
+   "注意让队员向左运球时用左手，向右运球时用右手。"
+  ],
+  "variations": [
+   "On the way back, one player runs forwards and plays chest passes; the other runs backwards and plays bounce passes."
+  ],
+  "variationsZh": [
+   "跑回时，一人向前跑并传双手胸前传球；另一人倒退跑并传击地传球。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against BASPO p.10 (text and figure). Corrected: the German title left the name (now in sourcePage); the old text said the pair runs back \"on the less crowded side\" — the source means each pair starts on whichever side corridor has fewer players waiting, and the run back is through the middle; \"half way\" is the half-court line. The left-hand/right-hand point and the passing variation added from the page. Drawn from the figure.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "1 on 1 up the side corridors",
+     "text": "As in the BASPO figure: one pair in each side corridor. 1 and 2 (with a ball) dribble from side to side up the corridor to the far end; each defender slides backwards just ahead of the dribbler, one arm's length away, along the same zigzag. The waiting pairs stand behind the near baseline and are not drawn.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         1.3,
+         1.6
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         1.3,
+         13.4
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         3.3,
+         1.6
+        ]
+       },
+       {
+        "at": [
+         3.3,
+         13.4
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          1.3,
+          1.6
+         ],
+         [
+          5.1,
+          4.3
+         ],
+         [
+          9.5,
+          1.7
+         ],
+         [
+          13.8,
+          4.3
+         ],
+         [
+          18.1,
+          1.7
+         ],
+         [
+          22.4,
+          4.3
+         ],
+         [
+          26.6,
+          1.8
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "cut",
+        "player": -1,
+        "path": [
+         [
+          3.3,
+          1.6
+         ],
+         [
+          7.1,
+          4.3
+         ],
+         [
+          11.5,
+          1.7
+         ],
+         [
+          15.8,
+          4.3
+         ],
+         [
+          20.1,
+          1.7
+         ],
+         [
+          24.4,
+          4.3
+         ],
+         [
+          27.9,
+          2.2
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          1.3,
+          13.4
+         ],
+         [
+          5.1,
+          10.7
+         ],
+         [
+          9.5,
+          13.3
+         ],
+         [
+          13.8,
+          10.7
+         ],
+         [
+          18.1,
+          13.3
+         ],
+         [
+          22.4,
+          10.7
+         ],
+         [
+          26.6,
+          13.2
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "cut",
+        "player": -2,
+        "path": [
+         [
+          3.3,
+          13.4
+         ],
+         [
+          7.1,
+          10.7
+         ],
+         [
+          11.5,
+          13.3
+         ],
+         [
+          15.8,
+          10.7
+         ],
+         [
+          20.1,
+          13.3
+         ],
+         [
+          24.4,
+          10.7
+         ],
+         [
+          27.9,
+          12.8
+         ]
+        ],
+        "shape": "straight"
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Back through the middle",
+     "text": "At the far end the pair runs back to the start through the middle of the court, as the figure's two long arrows show, and joins the side where fewer players are waiting. (The figure also shows six round marks along the middle; the text does not mention them, so they are left out.)",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         26.8,
+         7.0
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         26.8,
+         8.0
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          26.8,
+          7.0
+         ],
+         [
+          1.2,
+          7.0
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "cut",
+        "player": -1,
+        "path": [
+         [
+          26.8,
+          8.0
+         ],
+         [
+          1.2,
+          8.0
+         ]
+        ],
+        "shape": "straight"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Rooted 1 on 1",
+  "age": "U10",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1: dribble and defend",
+  "kind": "activity",
+  "name": "Rooted 1 on 1",
+  "nameZh": "定脚1对1",
+  "howItRuns": "Three lines at half court, a ball at the front of each, and one defender per line at the 3-point line. The attacker dribbles toward the defender and has five dribbles to score. The defender may not move until the attacker is right in front of them. Players keep their own points. The attacker becomes the defender, and the defender joins the back of a half-court line. 2 minutes.",
+  "source": "[Jr. NBA Starter Plan 3](https://jr.nba.com/basketball-practice-plans/starter/page/3/), 8",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "在半场排三路纵队，每队排头持球，每队对应一名防守者站在三分线。进攻者向防守者运球推进，最多运球五次，要在五次运球之内得分。进攻者运到防守者正面之前，防守者不能移动。队员各自记分。进攻者转为防守者，防守者回到某一路半场纵队的队尾。时长2分钟。",
+  "seq": 225,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plans 3 and 8",
+  "sourcePage": "Starter Plan 3, Rooted 1 on 1 (2 minutes); the same text in Starter Plan 8",
+  "steps": [
+   "Start with three lines at half court; the first person in each line has a ball.",
+   "One defender per line stands at the three-point line.",
+   "The offense dribbles toward the defender and gets only five dribbles to score.",
+   "The defender cannot move until the offense is right in front of them.",
+   "Players keep track of their points.",
+   "Offense goes to defense, and the defense joins the lines at half court."
+  ],
+  "stepsZh": [
+   "在半场排三路纵队，每队排头持球。",
+   "每路纵队对应一名防守人，站在三分线。",
+   "进攻人向防守人运球推进，最多运球五次，要在五次之内得分。",
+   "进攻人运到防守人正面之前，防守人不能移动。",
+   "队员各自记分。",
+   "进攻人转为防守人，防守人回到半场的纵队。"
+  ],
+  "variations": [
+   "Tactical load: 1 on 2 — the defender at the three-point line may defend only above the line while a second defender plays inside the key; the offense has eight dribbles to shoot."
+  ],
+  "variationsZh": [
+   "战术负荷：1打2——三分线处的防守人只能在三分线外防守，另一名防守人在罚球区内防守；进攻人可运球八次，完成投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plans 3 and 8 (identical text): the item agrees. Steps as printed and the tactical load (1 on 2) as a variation. The plan shows no diagram.",
+  "notDrawn": "The plan shows no diagram and does not say where along half court the three lines stand.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|compete|Pull Back 1 on 1 Game",
+  "age": "U12",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1 with the ball",
+  "kind": "activity",
+  "name": "Pull Back 1 on 1 Game",
+  "nameZh": "后拉步1对1",
+  "howItRuns": "Pairs, with three pairs spaced around the arc. The attacker pushes off the left foot and takes a long step forward on the right, swinging the ball low by the right foot to create space while the defender crowds without stealing. The attacker then pushes back off the right foot and pulls the ball back with one bounce, left foot as the pivot foot. Then the attacker shoots if there is space or attacks the basket, and it is live 1 on 1. Switch roles regularly and alternate pivot feet.",
+  "source": "[Jr. NBA All-Star Plan 4](https://jr.nba.com/basketball-practice-plans/all-star/page/4/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，三组沿三分弧分散站位。进攻人左脚蹬地，右脚向前跨一大步，把球低摆到右脚旁，拉开空间；防守人贴近施压，但不抢断。然后进攻人右脚蹬地后撤，运一次球把球拉回来，以左脚为轴心脚。接着有空间就投篮，否则突破攻篮，进入实战1对1。定期交换攻防，并交替使用左右轴心脚。",
+  "seq": 293,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 4",
+  "sourcePage": "All-Star Plan 4, Ball Handling: Pull Back 1 on 1 Game (4 minutes)",
+  "steps": [
+   "Partner up, one on offense and one on defense; station 3 pairs around the arc with the offense facing the basket.",
+   "The offense pushes forward off the left foot and puts the right foot out in front in a long stride, swinging the ball low near the right foot to create space from the defender, who crowds without stealing.",
+   "The offense pushes back off the right foot and pulls the ball back with one bounce; the left foot is the pivot foot.",
+   "Then the offense shoots if there is enough space or attacks the basket: it is now a live 1 on 1 game.",
+   "Switch offense and defense periodically and alternate pivot feet."
+  ],
+  "stepsZh": [
+   "两人一组，一攻一守；三组沿三分弧分散站位，进攻人面向篮筐。",
+   "进攻人左脚蹬地，右脚向前跨一大步，同时把球低摆到右脚旁，与防守人拉开空间；防守人贴近施压，但不抢断。",
+   "进攻人右脚蹬地后撤，运一次球把球拉回来；左脚为轴心脚。",
+   "接着有足够空间就投篮，否则突破攻篮：进入实战1对1。",
+   "定期攻防互换，并交替使用左右轴心脚。"
+  ],
+  "points": [
+   "Players work on creative moves against live defense out of the initial pull back dribble."
+  ],
+  "pointsZh": [
+   "队员在后拉运球之后，面对实战防守尝试有创意的动作。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA All-Star Plan 4 (Ball Handling): the item agrees. Steps as printed (\"facing the basketball\" in the plan is read as facing the basket); the plan's line on creative moves as the point. The old Chinese used 中枢脚; the steps use 轴心脚 (glossary). No diagram in the plan.",
+  "notDrawn": "The plan shows no diagram; three pairs somewhere around the arc, positions not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|compete|Pivot 1 on 1",
+  "age": "U12",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1 with the ball",
+  "kind": "activity",
+  "name": "Pivot 1 on 1",
+  "nameZh": "转身1对1",
+  "howItRuns": "Pairs inside the three-point line, one ball. The defender starts a few steps away and passes to the attacker to start. The attacker may not dribble and must pivot to create space for a shot while the defender pressures; the attacker tries to finish with a lay-up or shot. Switch after a shot or a steal. After a few rounds, allow 1 dribble before pivoting. Next step: change the starting spot, set a time limit to score, or name the pivot (front, reverse, step-through).",
+  "source": "[Jr. NBA All-Star Plan 2](https://jr.nba.com/basketball-practice-plans/all-star/page/2/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，在三分线内，一个球。防守人站在几步外，传球给进攻人开始。进攻人不能运球，必须用转身制造投篮空间，防守人施压；进攻人争取上篮或投篮完成。出手或被抢断后交换。几轮后，允许转身前运球1次。进阶：改变出发位置；限定得分时间；或指定转身方式（前转身、后转身、跨步转身）。",
+  "seq": 294,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 2",
+  "sourcePage": "All-Star Plan 2, Ball Handling: Pivot 1 on 1 (6 minutes)",
+  "steps": [
+   "Partner up, one on offense and one on defense; each pair finds space inside the three-point line, the defender a few steps away.",
+   "The defender passes the ball to the offensive player to start.",
+   "The offensive player may not dribble and must pivot to create space for a shot while the defender applies pressure.",
+   "The offensive player tries to finish with a lay-up or shot.",
+   "Switch roles once a shot is taken or the ball is stolen.",
+   "After a few rounds, the offense gets 1 dribble before pivoting."
+  ],
+  "stepsZh": [
+   "两人一组，一攻一守；每组在三分线内找一块空地，防守人站在几步之外。",
+   "防守人把球传给进攻人，开始。",
+   "进攻人不能运球，必须用转身制造投篮空间，防守人施压。",
+   "进攻人争取以上篮或投篮完成进攻。",
+   "出手或被抢断后交换角色。",
+   "几轮之后，进攻人可以先运球1次再转身。"
+  ],
+  "variations": [
+   "Tactical load: change the starting location to simulate different game situations.",
+   "Competitive load: set a time limit for the offensive player to score.",
+   "Technical load: focus on a specific pivot — front, reverse or step-through."
+  ],
+  "variationsZh": [
+   "战术负荷：改变1对1的起始位置，模拟不同的比赛情境。",
+   "竞争负荷：限定进攻人得分的时间。",
+   "技术负荷：专练某一种转身——前转身、后转身或跨步转身。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA All-Star Plan 2 (Ball Handling): the item agrees. Steps as printed; the tactical, competitive and technical loads as variations. No diagram in the plan.",
+  "notDrawn": "The plan shows no diagram; pairs find their own space inside the arc.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|compete|Three-quarter 1 on 1 (Dreiviertel 1 gegen 1)",
+  "age": "U12",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1 with the ball",
+  "kind": "activity",
+  "name": "Three-quarter 1 on 1",
+  "nameZh": "四分之三场1对1",
+  "howItRuns": "The court is halved lengthwise. Pairs with one ball start at the baseline; leave plenty of space between groups. The player in front hands the ball over at about free-throw-line height and becomes the defender; the partner attacks the remaining three quarters. Three intensity levels: 50%, no defence up to the three-point line, then a \"check\" and 1 on 1; 75%, defend from the start and give the ball back after a steal; 100%, defend from the start and a steal ends the action. Next step: hand over only at half way, limit the dribbles, change the direction of the circuit, or play across to side baskets.",
+  "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.11",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "球场纵向分成两半。两人一组一个球，从底线出发，各组之间留足间隔。前面的队员大约在罚球线高度把球交给搭档，自己转为防守人；搭档向剩下的四分之三场进攻。三种强度：50%——到三分线之前不防守，到了三分线交球确认（check），再打1对1；75%——从一开始就防守，抢断后把球还给对方；100%——从一开始就防守，一旦抢断，该回合结束。进阶：改为到中线才交球、限制运球次数、改变循环方向，或横向攻侧面的篮筐。",
+  "seq": 295,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.11 — original title: Dreiviertel 1 gegen 1",
+  "steps": [
+   "Halve the court lengthwise.",
+   "The player in front hands the ball over at about free-throw-line height and becomes the defender; the partner attacks.",
+   "Leave plenty of space between the groups.",
+   "Defence at 50%: up to the three-point line, then a check and 1 on 1.",
+   "Defence at 75%: from the start; whoever steals the ball gives it back.",
+   "Defence at 100%: from the start; a steal ends the action."
+  ],
+  "stepsZh": [
+   "把球场纵向分成两半。",
+   "前面的队员大约在罚球线高度把球交给搭档，自己转为防守人；搭档进攻。",
+   "各组之间留足间隔。",
+   "防守强度50%：到三分线之前不防守，到了三分线交球确认（check），再打1对1。",
+   "防守强度75%：从一开始就防守；抢到球的人把球还回去。",
+   "防守强度100%：从一开始就防守；一旦抢断，该回合结束。"
+  ],
+  "points": [
+   "Handing the ball over after a quarter of the distance avoids collisions with players on the other side."
+  ],
+  "pointsZh": [
+   "跑完四分之一距离就交球，可以避免和另一侧的队员相撞。"
+  ],
+  "variations": [
+   "Hand the ball over only at the half-court line.",
+   "Set a maximum number of dribbles.",
+   "Change the direction of the circuit.",
+   "Play across the court to side baskets."
+  ],
+  "variationsZh": [
+   "改为到中线才交球。",
+   "规定最多运球次数。",
+   "改变循环方向。",
+   "横向攻侧面的篮筐。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against BASPO p.11 (text and figure). Corrected: the German title left the name (now in sourcePage); the 50% level was misread — the defence starts only at the three-point line (\"Bis zur Dreipunktelinie, Check und Spiel 1 gegen 1\"), not stops there; the ball is handed over (übergibt), not passed; \"Umlaufsinn wechseln\" is changing the direction of the circuit. Starting at the baseline is not written but follows from handing over at the free-throw line after a quarter of the distance, and is what the figure shows. Drawn from the figure.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "Hand over at the free-throw line",
+     "text": "As in the BASPO figure, one pair in each half of the court, going opposite ways. 1 dribbles along the sideline and 2 runs beside; at about free-throw-line height 1 hands the ball to 2 and steps ahead to defend. On the other side 3 and 4 do the same toward the other end. The waiting pairs stand behind the baselines and are not drawn.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         0.4,
+         1.1
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         0.4,
+         2.0
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         28.3,
+         14.1
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         28.3,
+         13.0
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       3
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          0.4,
+          1.1
+         ],
+         [
+          6.4,
+          1.1
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "cut",
+        "player": 2,
+        "path": [
+         [
+          0.4,
+          2.0
+         ],
+         [
+          7.4,
+          2.3
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "handoff",
+        "player": 1,
+        "path": [
+         [
+          6.4,
+          1.1
+         ],
+         [
+          7.4,
+          2.3
+         ]
+        ],
+        "receiver": 2
+       },
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          6.4,
+          1.1
+         ],
+         [
+          9.4,
+          2.3
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          28.3,
+          14.1
+         ],
+         [
+          21.2,
+          14.1
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "cut",
+        "player": 4,
+        "path": [
+         [
+          28.3,
+          13.0
+         ],
+         [
+          20.4,
+          12.9
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "handoff",
+        "player": 3,
+        "path": [
+         [
+          21.2,
+          14.1
+         ],
+         [
+          20.4,
+          12.9
+         ]
+        ],
+        "receiver": 4
+       },
+       {
+        "kind": "cut",
+        "player": 3,
+        "path": [
+         [
+          21.2,
+          14.1
+         ],
+         [
+          18.4,
+          12.9
+         ]
+        ],
+        "shape": "straight"
+       }
+      ]
+     }
+    },
+    {
+     "caption": "1 on 1 over the remaining three quarters",
+     "text": "2 and 4 attack the far basket along their half of the court, changing direction as in the figure, and finish with a shot; their defenders slide back just ahead of them along the same path, so the two lines cross where the dribbler changes direction, as in the figure.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 2,
+        "at": [
+         7.4,
+         2.3
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         20.4,
+         12.9
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         9.4,
+         2.3
+        ]
+       },
+       {
+        "at": [
+         18.4,
+         12.9
+        ]
+       }
+      ],
+      "balls": [
+       2,
+       4
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          7.4,
+          2.3
+         ],
+         [
+          13.0,
+          0.6
+         ],
+         [
+          16.1,
+          2.9
+         ],
+         [
+          23.6,
+          1.1
+         ],
+         [
+          25.5,
+          5.0
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "shot",
+        "player": 2,
+        "path": [
+         [
+          25.5,
+          5.0
+         ],
+         [
+          26.425,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": -1,
+        "path": [
+         [
+          9.4,
+          2.3
+         ],
+         [
+          15.0,
+          0.6
+         ],
+         [
+          18.1,
+          2.9
+         ],
+         [
+          25.6,
+          1.1
+         ],
+         [
+          26.0,
+          3.4
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          20.4,
+          12.9
+         ],
+         [
+          15.1,
+          14.4
+         ],
+         [
+          13.4,
+          12.2
+         ],
+         [
+          4.4,
+          13.7
+         ],
+         [
+          2.5,
+          10.0
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "shot",
+        "player": 4,
+        "path": [
+         [
+          2.5,
+          10.0
+         ],
+         [
+          1.575,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": -2,
+        "path": [
+         [
+          18.4,
+          12.9
+         ],
+         [
+          13.1,
+          14.4
+         ],
+         [
+          11.4,
+          12.2
+         ],
+         [
+          2.4,
+          13.7
+         ],
+         [
+          2.0,
+          11.6
+         ]
+        ],
+        "shape": "straight"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|compete|1 on 1 Half-court",
+  "age": "U12",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1 with the ball",
+  "kind": "activity",
+  "name": "1 on 1 Half-court",
+  "nameZh": "半场1对1",
+  "howItRuns": "Pairs at or near half court, up to 4 pairs per half court. Against live defence, the attacker must dribble from half court to the baseline within 8 seconds, up and back 3 times. Round 1: the defender starts in front. Round 2: shoulder to shoulder. Round 3: slightly behind and a few steps to the side. Then switch roles. The attacker scores 1 point for each crossing within 8 seconds.",
+  "source": "[Jr. NBA All-Star Plan 2](https://jr.nba.com/basketball-practice-plans/all-star/page/2/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，在半场线上或附近，每个半场最多4组。面对实战防守，进攻人必须在8秒内从半场运球推进到底线，往返3次。第1轮：防守人在正前方出发。第2轮：两人肩并肩出发。第3轮：防守人稍落后，并偏向一侧几步出发。然后交换攻防。进攻人每在8秒内完成一次推进得1分。",
+  "seq": 296,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 2",
+  "sourcePage": "All-Star Plan 2, Ball Handling: 1 on 1 Half-court (5 minutes)",
+  "steps": [
+   "Partner up, one on offense and one on defense; both start at or near half court, up to 4 pairs on one half court.",
+   "The offense tries to dribble from half court to the baseline in 8 seconds against live defense, up and back 3 times.",
+   "Round 1: the defense starts in front of the offense.",
+   "Round 2: the defense starts shoulder to shoulder with the offense.",
+   "Round 3: the defense starts slightly behind the offense and a few steps to the side.",
+   "After 3 rounds, switch offense and defense; the offense gets one point each time they cross in 8 seconds."
+  ],
+  "stepsZh": [
+   "两人一组，一攻一守；两人都在中线上或附近出发，每个半场最多4组。",
+   "面对实战防守，进攻人设法在8秒内从中线运球推进到底线，往返3次。",
+   "第1轮：防守人在进攻人正前方出发。",
+   "第2轮：防守人与进攻人肩并肩出发。",
+   "第3轮：防守人稍落后于进攻人，并偏向一侧几步出发。",
+   "3轮后攻防互换；进攻人每在8秒内推进成功一次得1分。"
+  ],
+  "series": {
+   "name": "Beat the defender up the court",
+   "nameZh": "运球推进突破防守",
+   "level": 1,
+   "block": "skills",
+   "summary": "Dribble from half court to the baseline against live defence: first one defender in 8 seconds, then a second defender coming from the sideline in 10 seconds.",
+   "summaryZh": "面对实战防守，从中线运球推进到底线：先对一名防守人、限时8秒，再加上一名从边线上来的防守人、限时10秒。"
+  },
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA All-Star Plan 2 (Ball Handling): the item agrees. Steps as printed; no key points or loads, no diagram. Proposed as level 1 of a series with All-Star Plan 3's 1 on 1+1 Half-court, which repeats this drill with a second defender.",
+  "notDrawn": "The plan shows no diagram and does not fix where along half court the pairs start.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|compete|1 on 1+1 Half-court",
+  "age": "U12",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1 with the ball",
+  "kind": "activity",
+  "name": "1 on 1+1 Half-court",
+  "nameZh": "半场1对1+1",
+  "howItRuns": "Groups of three: one attacker, two defenders, up to 2 groups on one half court. The attacker and one defender start at or near half court; the second defender starts about 10–12 feet away near the sideline. The attacker must dribble from half court to the baseline in 10 seconds against live 2 on 1 defence, up and back 3 times. Round 1: the first defender starts in front, the second on the sideline half way between baseline and half court. Round 2: shoulder to shoulder. Round 3: slightly behind and a few steps to the side; the second defender starts from a different spot on the sideline in rounds 2 and 3. Then switch roles. One point for each crossing in 10 seconds.",
+  "howItRunsZh": "三人一组：一名进攻人，两名防守人，每个半场最多2组。进攻人和第一名防守人在中线上或附近出发；第二名防守人在约3至3.5米（10至12英尺）外、靠近边线处出发。面对实战的2防1，进攻人必须在10秒内从中线运球推进到底线，往返3次。第1轮：第一名防守人在正前方出发，第二名防守人站在边线上、底线与中线之间的中点。第2轮：肩并肩出发。第3轮：稍落后并偏向一侧几步出发；第2、3轮第二名防守人换到边线上的不同位置出发。然后交换角色。每在10秒内推进成功一次得1分。",
+  "source": "Jr. NBA All-Star Plan 3",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/3/",
+  "fibaNameZh": null,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 3",
+  "sourcePage": "All-Star Plan 3, Ball Handling: 1 on 1+1 Half-court (5–7 minutes)",
+  "steps": [
+   "Get in groups of three, one player on offense and two on defense.",
+   "The offensive player and one defender start at or near half court; the second defender starts about 10–12 feet away near the sideline. Up to 2 groups on one half court.",
+   "The offense tries to dribble from half court to the baseline in 10 seconds against live 2 on 1 defense, up and back 3 times.",
+   "Round 1: the defender at half court starts in front of the offense; the second defender starts on the sideline half way between the baseline and half court.",
+   "Round 2: the defender at half court starts shoulder to shoulder with the offense; the second defender starts at a different spot on the sideline.",
+   "Round 3: the defender at half court starts slightly behind the offense and a few steps to the side; the second defender starts at a different spot on the sideline.",
+   "After 3 rounds, switch roles; the offense gets one point each time they cross in 10 seconds."
+  ],
+  "stepsZh": [
+   "三人一组，一人进攻，两人防守。",
+   "进攻人和一名防守人在中线上或附近出发；第二名防守人在约3至3.5米（10至12英尺）外、靠近边线处出发。每个半场最多2组。",
+   "面对实战的2防1，进攻人设法在10秒内从中线运球推进到底线，往返3次。",
+   "第1轮：中线处的防守人在进攻人正前方出发；第二名防守人站在边线上、底线与中线之间的中点出发。",
+   "第2轮：中线处的防守人与进攻人肩并肩出发；第二名防守人换到边线上的另一个位置出发。",
+   "第3轮：中线处的防守人稍落后于进攻人，并偏向一侧几步出发；第二名防守人换到边线上的另一个位置出发。",
+   "3轮后交换角色；进攻人每在10秒内推进成功一次得1分。"
+  ],
+  "verification": "verified",
+  "checkNote": "New. From Jr. NBA All-Star Plan 3 (Ball Handling), steps as printed; the plan gives no key points, loads or diagram. It is All-Star Plan 2's 1 on 1 Half-court with a second defender and 10 seconds instead of 8, so it is proposed as level 2 of that series. Checked against every items/*.json by name and content: no 1 against 2 dribble-up-the-court drill exists (1 on 1 Half-court is the 1 on 1 version).",
+  "notDrawn": "The plan shows no diagram; the starting spots are given only roughly (\"at or near half court\", \"a different spot on the sideline\").",
+  "series": {
+   "name": "Beat the defender up the court",
+   "nameZh": "运球推进突破防守",
+   "level": 2,
+   "block": "skills",
+   "summary": "Dribble from half court to the baseline against live defence: first one defender in 8 seconds, then a second defender coming from the sideline in 10 seconds.",
+   "summaryZh": "面对实战防守，从中线运球推进到底线：先对一名防守人、限时8秒，再加上一名从边线上来的防守人、限时10秒。"
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Knee Tag",
+  "age": "U8",
+  "block": "compete",
+  "type": "oneOnOne",
+  "group": "1 on 1",
+  "kind": "activity",
+  "name": "Knee Tag",
+  "nameZh": "拍膝盖",
+  "howItRuns": "Pairs with one ball, spread out. The player without the ball tags the partner's knees as many times as possible in the set time; the dribbler avoids the tags by moving feet and body, but may move only up to 3 steps in any direction. Switch roles; the one with more tags wins. Next step: the dribbler uses the non-dominant hand, both players dribble, or the tagger must do a crossover (or a physical task) after each tag.",
+  "howItRunsZh": "两人一组，一个球，分散站开。没有球的队员在规定时间内尽可能多次触碰搭档的膝盖；运球人移动脚步和身体躲开，但向任何方向最多只能移动3步。然后交换角色；触碰次数多的人获胜。进阶：运球人用非惯用手运球；两人都运球；或触碰者每碰一次都要做一次体前换手运球（或一项体能动作）。",
+  "source": "Jr. NBA Rookie Plan 1",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/",
+  "fibaNameZh": null,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 1",
+  "sourcePage": "Rookie Plan 1, Ball Handling: Knee Tag",
+  "steps": [
+   "Pair the players; one player in each pair has a ball. Pairs spread out in the space.",
+   "The player without the ball tags the partner's knees as many times as they can in the given time.",
+   "The player with the ball dribbles and avoids the tags by moving their feet and body, moving only up to 3 steps in any direction.",
+   "Switch roles. The partner with more tags wins."
+  ],
+  "stepsZh": [
+   "队员两人一组，每组一人持球。各组在场地内分散站开。",
+   "没有球的队员在规定时间内尽可能多次触碰搭档的膝盖。",
+   "持球的队员运球，移动脚步和身体躲开触碰，向任何方向最多只能移动3步。",
+   "交换角色。触碰次数多的人获胜。"
+  ],
+  "variations": [
+   "Technical load: the dribbler uses the non-dominant hand.",
+   "Technical load: both players dribble a ball.",
+   "Technical load: the tagger does a crossover after each knee tag.",
+   "Physical load: the tagger does a physical task after each tag, e.g. a jump, a burpee or a sprint to a line."
+  ],
+  "variationsZh": [
+   "技术负荷：运球人用非惯用手运球。",
+   "技术负荷：两人都各运一个球。",
+   "技术负荷：触碰者每碰一次膝盖都要做一次体前换手运球。",
+   "体能负荷：触碰者每碰一次都要完成一项体能动作，例如跳一次、做一个波比跳或冲刺到一条线。"
+  ],
+  "verification": "verified",
+  "checkNote": "New. From Jr. NBA Rookie Plan 1 (Ball Handling), steps and loads as printed; no key point and no diagram for this drill. Checked against every items/*.json: the games item \"Touch game\" (Mini p.13/p.16) has both partners dribbling and touching each other's ball, knee or back — the same as this drill's second technical load, but not the drill itself (one ball, one tagger, the dribbler limited to 3 steps); no other knee-tag drill exists. Placed at U8 like the library's other Rookie activities; group \"1 on 1\" as at U7.",
+  "notDrawn": "Pairs spread out anywhere; nothing to fix.",
+  "zhReviewed": false
+ }
+]

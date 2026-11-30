@@ -1,0 +1,2 @@
+rate U8|compete|Knee Tag|3,0,0,0,0,1,2,2
+rate U12|compete|1 on 1+1 Half-court|3,0,0,2,1,3,2,2

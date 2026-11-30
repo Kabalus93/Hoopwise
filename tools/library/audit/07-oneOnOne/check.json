@@ -1,0 +1,488 @@
+{
+ "U7|compete|Defend the Circles": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|compete|\"GO\"": {
+  "verdict": "fix",
+  "problems": [
+   "stepsZh[1] says 进攻队员随时可以喊“冲” — the attacker SHOUTS go. The plan says only that the offence can \"GO\" and drive (the English step and howItRunsZh rightly do not say it is called out). 喊 removed.",
+   "diagram step 2 text says '1 calls \"GO\"' — the same addition; changed to 'can \"GO\" and drive'. The drawing itself agrees with the figure.",
+   "Flag, not changed: step 1's court note 'Passing to each other' is English text drawn on the court; diagram notes have no Chinese, so a Chinese-language coach sees English on the court. No other library diagram uses a note."
+  ],
+  "fixed": {
+   "stepsZh": [
+    "进攻队员和防守队员一边横穿球场移动，一边互相传球。",
+    "进攻队员随时可以“冲”，运球突破攻向篮筐。",
+    "防守队员设法阻止进攻队员进入罚球区。"
+   ],
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "Pass back and forth across the court",
+      "text": "As in the Start Coaching figure: 1 (with the ball) and the defender move across the court side by side, passing to each other as they go (the figure shows four passes). The passes are not drawn: a pass can only be drawn to an attacker.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          1.3,
+          12.0
+         ]
+        }
+       ],
+       "defense": [
+        {
+         "at": [
+          1.6,
+          8.5
+         ]
+        }
+       ],
+       "balls": [
+        1
+       ],
+       "actions": [
+        {
+         "kind": "cut",
+         "player": 1,
+         "path": [
+          [
+           1.3,
+           12.0
+          ],
+          [
+           8.7,
+           12.2
+          ]
+         ],
+         "shape": "straight"
+        },
+        {
+         "kind": "cut",
+         "player": -1,
+         "path": [
+          [
+           1.6,
+           8.5
+          ],
+          [
+           6.5,
+           8.8
+          ]
+         ],
+         "shape": "straight"
+        }
+       ],
+       "notes": [
+        {
+         "text": "Passing to each other",
+         "at": [
+          4.2,
+          10.4
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "caption": "\"GO\": drive to the basket",
+      "text": "At any moment 1 can \"GO\" and drive to the basket; the defender tries to stop 1 getting into the key.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          8.7,
+          12.2
+         ]
+        }
+       ],
+       "defense": [
+        {
+         "at": [
+          6.5,
+          8.8
+         ]
+        }
+       ],
+       "balls": [
+        1
+       ],
+       "actions": [
+        {
+         "kind": "dribble",
+         "player": 1,
+         "path": [
+          [
+           8.7,
+           12.2
+          ],
+          [
+           10.0,
+           9.8
+          ],
+          [
+           9.6,
+           6.5
+          ],
+          [
+           9.1,
+           4.8
+          ]
+         ],
+         "shape": "curved"
+        },
+        {
+         "kind": "cut",
+         "player": -1,
+         "path": [
+          [
+           6.5,
+           8.8
+          ],
+          [
+           7.8,
+           4.1
+          ]
+         ],
+         "shape": "straight"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "U7|compete|1 on 1 from every spot": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Defense, I Love It Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Read the Hand Drill": {
+  "verdict": "accept",
+  "problems": [],
+  "notes": [
+   "Crossover: the batch changed 体前变向 to 体前换手运球 in howItRunsZh and stepsZh (per the glossary); nameZh still says 看手变向练习. Left for the coach's decision on the crossover term — not changed here."
+  ]
+ },
+ "U10|compete|Shield Steal Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Middle Corridor (Mittelkorridor)": {
+  "verdict": "fix",
+  "problems": [
+   "diagram step 1 text says the defender 'slides backwards'; BASPO p.10 says 'Der Verteidiger bewegt sich seitwärts in der Grundposition' (sideways, in the basic stance), as the entry's own step 4 says. Text corrected; the drawing agrees with the figure (both corridors, same direction, back through the middle)."
+  ],
+  "fixed": {
+   "diagram": {
+    "court": "full",
+    "steps": [
+     {
+      "caption": "1 on 1 up the side corridors",
+      "text": "As in the BASPO figure: one pair in each side corridor. 1 and 2 (with a ball) dribble from side to side up the corridor to the far end; each defender moves sideways in the basic stance just ahead of the dribbler, one arm's length away, along the same zigzag. The waiting pairs stand behind the near baseline and are not drawn.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          1.3,
+          1.6
+         ]
+        },
+        {
+         "number": 2,
+         "at": [
+          1.3,
+          13.4
+         ]
+        }
+       ],
+       "defense": [
+        {
+         "at": [
+          3.3,
+          1.6
+         ]
+        },
+        {
+         "at": [
+          3.3,
+          13.4
+         ]
+        }
+       ],
+       "balls": [
+        1,
+        2
+       ],
+       "actions": [
+        {
+         "kind": "dribble",
+         "player": 1,
+         "path": [
+          [
+           1.3,
+           1.6
+          ],
+          [
+           5.1,
+           4.3
+          ],
+          [
+           9.5,
+           1.7
+          ],
+          [
+           13.8,
+           4.3
+          ],
+          [
+           18.1,
+           1.7
+          ],
+          [
+           22.4,
+           4.3
+          ],
+          [
+           26.6,
+           1.8
+          ]
+         ],
+         "shape": "straight"
+        },
+        {
+         "kind": "cut",
+         "player": -1,
+         "path": [
+          [
+           3.3,
+           1.6
+          ],
+          [
+           7.1,
+           4.3
+          ],
+          [
+           11.5,
+           1.7
+          ],
+          [
+           15.8,
+           4.3
+          ],
+          [
+           20.1,
+           1.7
+          ],
+          [
+           24.4,
+           4.3
+          ],
+          [
+           27.9,
+           2.2
+          ]
+         ],
+         "shape": "straight"
+        },
+        {
+         "kind": "dribble",
+         "player": 2,
+         "path": [
+          [
+           1.3,
+           13.4
+          ],
+          [
+           5.1,
+           10.7
+          ],
+          [
+           9.5,
+           13.3
+          ],
+          [
+           13.8,
+           10.7
+          ],
+          [
+           18.1,
+           13.3
+          ],
+          [
+           22.4,
+           10.7
+          ],
+          [
+           26.6,
+           13.2
+          ]
+         ],
+         "shape": "straight"
+        },
+        {
+         "kind": "cut",
+         "player": -2,
+         "path": [
+          [
+           3.3,
+           13.4
+          ],
+          [
+           7.1,
+           10.7
+          ],
+          [
+           11.5,
+           13.3
+          ],
+          [
+           15.8,
+           10.7
+          ],
+          [
+           20.1,
+           13.3
+          ],
+          [
+           24.4,
+           10.7
+          ],
+          [
+           27.9,
+           12.8
+          ]
+         ],
+         "shape": "straight"
+        }
+       ]
+      }
+     },
+     {
+      "caption": "Back through the middle",
+      "text": "At the far end the pair runs back to the start through the middle of the court, as the figure's two long arrows show, and joins the side where fewer players are waiting. (The figure also shows six round marks along the middle; the text does not mention them, so they are left out.)",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          26.8,
+          7.0
+         ]
+        }
+       ],
+       "defense": [
+        {
+         "at": [
+          26.8,
+          8.0
+         ]
+        }
+       ],
+       "balls": [
+        1
+       ],
+       "actions": [
+        {
+         "kind": "cut",
+         "player": 1,
+         "path": [
+          [
+           26.8,
+           7.0
+          ],
+          [
+           1.2,
+           7.0
+          ]
+         ],
+         "shape": "straight"
+        },
+        {
+         "kind": "cut",
+         "player": -1,
+         "path": [
+          [
+           26.8,
+           8.0
+          ],
+          [
+           1.2,
+           8.0
+          ]
+         ],
+         "shape": "straight"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "U10|compete|Rooted 1 on 1": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Pull Back 1 on 1 Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Pivot 1 on 1": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Three-quarter 1 on 1 (Dreiviertel 1 gegen 1)": {
+  "verdict": "fix",
+  "problems": [
+   "steps[3] keeps the German's elliptical 'up to the three-point line, then a check and 1 on 1', while howItRuns and stepsZh[3] (到三分线之前不防守) say plainly that there is no defence before the three-point line. That reading is right — it is set against 75%/100% 'Von Anfang an' (defend from the start) — so the English step is made to say it too, matching the Chinese."
+  ],
+  "fixed": {
+   "steps": [
+    "Halve the court lengthwise.",
+    "The player in front hands the ball over at about free-throw-line height and becomes the defender; the partner attacks.",
+    "Leave plenty of space between the groups.",
+    "Defence at 50%: no defence up to the three-point line, then a check and 1 on 1.",
+    "Defence at 75%: from the start; whoever steals the ball gives it back.",
+    "Defence at 100%: from the start; a steal ends the action."
+   ]
+  }
+ },
+ "U12|compete|1 on 1 Half-court": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|1 on 1+1 Half-court": {
+  "verdict": "fix",
+  "problems": [
+   "howItRunsZh and stepsZh[1] give 10–12 feet as 约3至3.5米; 12 feet is 3.66 m. Changed to 约3至3.7米."
+  ],
+  "fixed": {
+   "howItRunsZh": "三人一组：一名进攻人，两名防守人，每个半场最多2组。进攻人和第一名防守人在中线上或附近出发；第二名防守人在约3至3.7米（10至12英尺）外、靠近边线处出发。面对实战的2防1，进攻人必须在10秒内从中线运球推进到底线，往返3次。第1轮：第一名防守人在正前方出发，第二名防守人站在边线上、底线与中线之间的中点。第2轮：肩并肩出发。第3轮：稍落后并偏向一侧几步出发；第2、3轮第二名防守人换到边线上的不同位置出发。然后交换角色。每在10秒内推进成功一次得1分。",
+   "stepsZh": [
+    "三人一组，一人进攻，两人防守。",
+    "进攻人和一名防守人在中线上或附近出发；第二名防守人在约3至3.7米（10至12英尺）外、靠近边线处出发。每个半场最多2组。",
+    "面对实战的2防1，进攻人设法在10秒内从中线运球推进到底线，往返3次。",
+    "第1轮：中线处的防守人在进攻人正前方出发；第二名防守人站在边线上、底线与中线之间的中点出发。",
+    "第2轮：中线处的防守人与进攻人肩并肩出发；第二名防守人换到边线上的另一个位置出发。",
+    "第3轮：中线处的防守人稍落后于进攻人，并偏向一侧几步出发；第二名防守人换到边线上的另一个位置出发。",
+    "3轮后交换角色；进攻人每在10秒内推进成功一次得1分。"
+   ]
+  }
+ },
+ "U8|compete|Knee Tag": {
+  "verdict": "accept",
+  "problems": [],
+  "notes": [
+   "Crossover written 体前换手运球 (variationsZh, howItRunsZh) — the open crossover question."
+  ]
+ }
+}

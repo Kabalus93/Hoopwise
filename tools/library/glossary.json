@@ -626,5 +626,57 @@
  "rotation (defenders rotate)": {
   "zh": "轮转",
   "source": "Not in an opened Chinese source; everyday wording, unconfirmed"
+ },
+ "defensive slide (slide the feet)": {
+  "zh": "防守滑步",
+  "source": "Not in an opened Chinese source (Mini CN has no defensive-footwork wording); the term on the writer brief's list of official terms, unconfirmed"
+ },
+ "free-throw circle": {
+  "zh": "罚球圈",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "out of bounds": {
+  "zh": "出界",
+  "source": "Mini CN p.12, Ball handling item (球出界前接住球); p.32, 5.2 Modified rules (传球时球掉地上或是出界)"
+ },
+ "touch / tag (a partner's knee)": {
+  "zh": "触碰",
+  "source": "Mini CN p.16, 3.4 Speed item 3 (尝试触碰到对方的球、膝盖、背部)"
+ },
+ "knee": {
+  "zh": "膝盖",
+  "source": "Mini CN p.16, 3.4 Speed item 3 (膝盖)"
+ },
+ "arm's length (distance)": {
+  "zh": "一臂距离",
+  "source": "Not in an opened Chinese source; plain description of BASPO's 'eine Armlänge Abstand', unconfirmed"
+ },
+ "basic stance (BASPO Grundposition)": {
+  "zh": "基本姿势",
+  "source": "Not in an opened Chinese source; plain description of BASPO p.2/p.10 'Grundposition', unconfirmed"
+ },
+ "check (hand the ball to the defender and back before play)": {
+  "zh": "交球确认（check）",
+  "source": "Not in an opened Chinese source; plain description of BASPO p.11/p.13 'Check', unconfirmed"
+ },
+ "corridor (a strip of the court)": {
+  "zh": "通道 / 边路通道",
+  "source": "Not in an opened Chinese source; plain description of BASPO p.10 'seitlicher Korridor', unconfirmed"
+ },
+ "step-through pivot": {
+  "zh": "跨步转身",
+  "source": "Not in an opened Chinese source; built from 转身 (Mini CN p.18 item 11), unconfirmed"
+ },
+ "pull back dribble": {
+  "zh": "后拉运球",
+  "source": "Not in an opened Chinese source; built from 运球 (Mini CN p.17), unconfirmed"
+ },
+ "burpee": {
+  "zh": "波比跳",
+  "source": "Not in an opened Chinese source; everyday PE wording, unconfirmed"
+ },
+ "Jr. NBA loads (technical / tactical / competitive / social / physical load)": {
+  "zh": "技术负荷 / 战术负荷 / 竞争负荷 / 社交负荷 / 体能负荷",
+  "source": "Not in an opened Chinese source; the wording used for Jr. NBA's loads throughout batches 01–06, unconfirmed"
  }
 }
