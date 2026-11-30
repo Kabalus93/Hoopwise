@@ -1014,5 +1014,57 @@
  "designated shot": {
   "zh": "指定的投篮",
   "source": "Built from 指定的点 (Mini CN p.22, 4.2 item 9) and 投篮 (Mini CN p.15); plain description"
+ },
+ "ankles (ball between the ankles)": {
+  "zh": "脚踝 / 脚踝夹球",
+  "source": "Mini CN p.11, 3.1 items 9–10 (脚踝夹球走动 / 脚踝夹球跳动)"
+ },
+ "tennis ball / size 3 ball / size 5 ball": {
+  "zh": "网球 / 3号球 / 5号球",
+  "source": "Mini CN p.10, 3.1 intro (使用3号球或是网球); p.21, 4.2 item 1 (网球、3号球、5号球)"
+ },
+ "bench (bin on a bench)": {
+  "zh": "长凳",
+  "source": "Mini CN p.21, 4.2 Vary the Target (把球投到长凳上的一个筒中)"
+ },
+ "bin / container (target)": {
+  "zh": "桶 / 筒",
+  "source": "Mini CN p.21, 4.2 item 1 (容器中（例如垃圾桶）) and Vary the Target (筒); 桶 is the everyday word kept from the library"
+ },
+ "pins (to knock down)": {
+  "zh": "球瓶",
+  "source": "Not in an opened Chinese source: Mini CN p.21 item 4 renders 'pins' as 标杆; 球瓶 (bowling pins) is kept from the existing library Chinese, unconfirmed"
+ },
+ "Jack-Hammer Game": {
+  "zh": "气锤游戏",
+  "source": "Mini CN p.17, 4.1 item 8"
+ },
+ "Car Game (gears: start your engine, 1st gear … pit stop)": {
+  "zh": "汽车游戏（发动引擎、一挡、二挡、最高挡、倒车、红灯、绿灯、进站）",
+  "source": "Mini CN p.17, 4.1 item 9 has 汽车游戏, 一挡, 二挡, 红灯, 绿灯; it prints 启动, 全速, 倒挡, 进站加油 for the other calls. 发动引擎 / 最高挡 / 倒车 / 进站 are kept from the existing library Chinese as calls a child understands; unconfirmed"
+ },
+ "fingertips (tap the ball)": {
+  "zh": "指尖",
+  "source": "Not in an opened Chinese source (Mini CN has 手指, p.11 item 26); everyday wording, unconfirmed"
+ },
+ "pick up the ball (end the dribble)": {
+  "zh": "收球",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "dribble high / low": {
+  "zh": "高运球 / 低运球",
+  "source": "Mini CN p.12, Body Orientation item 10 prints 高处运球 / 低处运球; the shorter 高运球 / 低运球 is everyday wording kept from the library"
+ },
+ "Deload (Jr. NBA)": {
+  "zh": "降低难度",
+  "source": "Not in an opened Chinese source; the wording used for Jr. NBA's DELOAD in earlier batches, unconfirmed"
+ },
+ "hot ball (taps)": {
+  "zh": "烫手球（拨球）",
+  "source": "Not in an opened Chinese source; plain rendering of Jr. NBA's name kept from the existing library Chinese, unconfirmed"
+ },
+ "wraps (ball around waist, head, knees)": {
+  "zh": "绕球（绕腰、绕头、绕膝）",
+  "source": "Built from the glossary entry 'wrap (the ball around the waist)' = 绕腰; unconfirmed"
  }
 }

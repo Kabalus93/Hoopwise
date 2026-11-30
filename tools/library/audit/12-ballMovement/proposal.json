@@ -1,0 +1,925 @@
+[
+ {
+  "key": "U6|routine|Walks and runs with the ball",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Walks and runs with the ball",
+  "nameZh": "持球走跑",
+  "howItRuns": "Walk on heels, on tiptoes and on the inside and outside of the feet. Walk or run forward, and walk backward and sideways, holding the ball high, low or behind the back.",
+  "source": "Mini p.10, items 1–2",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "用脚跟走、踮脚尖走，再用脚的内侧和外侧走。持球举高、放低或放在背后，向前走或跑，再向后走、向侧方走。",
+  "seq": 0,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.10, 3.1 General Movement and Ball Control, items 1–2 (PDF page 12)",
+  "steps": [
+   "Walk in every way: on the heels, on tiptoes, on the inside and on the outside of the feet.",
+   "Walk or run forward, then walk backward and sideways, holding the ball high, low and behind the back."
+  ],
+  "stepsZh": [
+   "用各种方式走：脚跟走、踮脚尖走、用脚的内侧和外侧走。",
+   "向前走或向前跑，再向后走、向侧方走，球分别举高、放低、放在背后。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.10 items 1–2 (EN and CN): the item agrees. Walking on the inside and outside of the feet (item 1) added to howItRuns and the steps; nothing else changed.",
+  "notDrawn": "Free activity anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Heel flicks and high knees",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Heel flicks and high knees",
+  "nameZh": "后踢腿与高抬腿",
+  "howItRuns": "Run so the heels touch the ball held behind the back. Run so the knees touch the ball held in front.",
+  "source": "Mini p.10, items 3–4",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "球拿在背后，跑动中用脚跟踢到球。球拿在身前，跑动中用膝盖碰到球。",
+  "seq": 1,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.10, 3.1 General Movement and Ball Control, items 3–4 (PDF page 12)",
+  "steps": [
+   "Run lifting the heels so they hit the bottom, or hit the ball held behind the back.",
+   "Run lifting the knees high, holding the ball in front; the knees may hit the ball."
+  ],
+  "stepsZh": [
+   "跑动中抬脚跟，让脚跟碰到屁股，或碰到放在背后的球。",
+   "双手把球拿在身前，高抬腿跑，膝盖可以碰到球。"
+  ],
+  "points": [
+   "If the elbows stay bent, the knees have to lift higher to reach the ball."
+  ],
+  "pointsZh": [
+   "手肘保持弯曲时，膝盖要抬得更高才能碰到球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.10 items 3–4 (EN and CN): the item agrees. Steps as printed (item 3 also allows heels to the bottom); the note on bent elbows from item 4 as a point.",
+  "notDrawn": "Free activity anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Ball around the body",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Ball around the body",
+  "nameZh": "绕身体传球",
+  "howItRuns": "While walking or running, pass the ball around the head, body and legs, roll it along the floor, or toss it from hand to hand. Eyes stay up on the coach.",
+  "source": "Mini p.10, item 5",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "边走或边跑，让球绕头、绕身体、绕腿传递，或在地上滚球，或在两手之间来回抛接。眼睛始终看着教练。",
+  "seq": 2,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.10, 3.1 General Movement and Ball Control, item 5 (PDF page 12)",
+  "steps": [
+   "While walking or running, pass the ball around the head, the trunk and the legs.",
+   "Or roll it along the floor, or toss it from one hand to the other."
+  ],
+  "stepsZh": [
+   "边走或边跑，让球绕头、绕躯干、绕腿传递。",
+   "也可以在地上滚球，或把球从一只手抛到另一只手。"
+  ],
+  "points": [
+   "Keep looking up so you can see the coach.",
+   "Bend the knees to get low rather than bending at the waist."
+  ],
+  "pointsZh": [
+   "一直抬头，能看到教练。",
+   "要放低身体时弯膝盖，不要弯腰。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.10 item 5 (EN and CN): the item agrees. \"Roll it along the floor\" added to howItRuns; the two points (look up; bend the knees, not the waist) as printed.",
+  "notDrawn": "Free activity anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Music stop",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Music stop",
+  "nameZh": "音乐停",
+  "howItRuns": "Move with the ball while music plays and freeze when it stops. Next step: the same while dribbling freely with one or two hands.",
+  "source": "Mini p.10, items 6–7",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "音乐响起时持球移动，音乐一停立即定住。进阶：同样玩法，改为单手或双手自由运球。",
+  "seq": 3,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.10, 3.1 General Movement and Ball Control, items 6–7 (PDF page 12)",
+  "steps": [
+   "Walk or run in the middle of the court holding the ball while the music plays.",
+   "When the music stops, everyone stops. Start the music again."
+  ],
+  "stepsZh": [
+   "音乐响起时，持球在球场中间走或跑。",
+   "音乐一停，所有人都停住。再放音乐，继续。"
+  ],
+  "points": [
+   "In the dribbling version players may stop the dribble and start again."
+  ],
+  "pointsZh": [
+   "运球版本中，可以停球后再重新开始运球。"
+  ],
+  "variations": [
+   "Dribble freely on the court instead, with one hand or two (encourage players with better skills to use one hand only)."
+  ],
+  "variationsZh": [
+   "改为在场上自由运球，单手或双手都可以（鼓励技术好的队员只用一只手）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.10 items 6–7 (EN and CN): the item agrees. Item 6 as steps, item 7 (dribbling) as the variation, with its notes on one hand and stopping the dribble.",
+  "notDrawn": "Free activity anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Which part of the hand?",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Which part of the hand?",
+  "nameZh": "用手的哪里拍？",
+  "howItRuns": "Bounce the ball with a fist, the side of the hand, the back of the hand, then palm and fingers. Ask which gave the most control.",
+  "source": "Mini p.11, item 26",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "依次用拳头、手掌侧面、手背拍球，最后用手掌和手指。问小朋友：哪种拍法最能控制住球？",
+  "seq": 4,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.11, 3.1 General Movement and Ball Control, item 26 (PDF page 13)",
+  "steps": [
+   "Bounce the ball on the floor with a fist, the side of the hand, the back of the hand, the palm, and the palm and fingers, standing still and on the move.",
+   "Then use two fists, two sides and two backs of the hands.",
+   "Afterwards ask which way gave the most control."
+  ],
+  "stepsZh": [
+   "原地和行进间，依次用拳头、手掌侧面、手背、手掌、手掌加手指拍球。",
+   "再用两个拳头、两只手的侧面、两个手背拍球。",
+   "结束后问队员：哪种拍法最能控制住球？"
+  ],
+  "points": [
+   "Most players will say the palm and fingers — which is good dribbling technique."
+  ],
+  "pointsZh": [
+   "大多数队员会说用手掌和手指，这正是好的运球技术。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.11 item 26 (EN and CN): the item agrees. Steps (one hand, then two hands, standing and moving) and the closing question as printed.",
+  "notDrawn": "Free activity anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|High and low",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "High and low",
+  "nameZh": "高低运球",
+  "howItRuns": "Dribble high, very high, low and very low. Sitting down, dribble with one finger, then two, up to five.",
+  "source": "Mini p.12, Body Orientation items 10–11",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "高运球、很高运球、低运球、很低运球。坐在地上，先用一根手指运球，再用两根，一直加到五根。",
+  "seq": 5,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.12, 3.2 Balance and Coordination, Body Orientation in Space and Laterality, items 10–11 (PDF page 14)",
+  "steps": [
+   "Dribble high, very high, low, very low.",
+   "Sitting down, dribble with one finger, then two, three, four and five fingers."
+  ],
+  "stepsZh": [
+   "高运球、很高运球、低运球、很低运球。",
+   "坐在地上，用一根手指运球，再用两根、三根、四根、五根手指。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.12, Body Orientation items 10–11 (EN and CN): the item agrees. Steps as printed.",
+  "notDrawn": "Free activity anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Toss, clap, catch",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Toss, clap, catch",
+  "nameZh": "抛球拍手接",
+  "howItRuns": "Throw the ball high and catch it after clapping in front, behind the back or under the legs. Then touch the floor or turn around before the catch.",
+  "source": "Mini p.12, Spatial-Temporal item 4",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "把球高高抛起，在身前、背后或腿下拍手后再接住。然后改为接球前先摸一下地面或原地转一圈。",
+  "seq": 6,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.12, 3.2 Balance and Coordination, Spatial-Temporal Perception, item 4 (PDF page 14)",
+  "steps": [
+   "Throw the ball very high and clap several times in front of the body before catching it.",
+   "Then clap behind the back, then in front and behind, or under the legs.",
+   "Instead of clapping, touch the ground with one or both hands, or turn around in a circle, before the catch."
+  ],
+  "stepsZh": [
+   "把球抛得很高，在身前拍几次手再接住。",
+   "然后在背后拍手，再身前身后各拍，或在腿下拍手。",
+   "不拍手，改为接球前用一只或两只手摸地，或原地转一圈。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.12, Spatial-Temporal item 4 (EN and CN): the item agrees. Steps as printed.",
+  "notDrawn": "Free activity anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Line explorers",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Line explorers",
+  "nameZh": "沿线探险",
+  "howItRuns": "Walk, run, jump and dribble along the lines and circles of the court.",
+  "source": "Mini p.12, Body Orientation items 1 and 4",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "沿着球场上的线和圆圈走、跑、跳和运球。",
+  "seq": 7,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.12, 3.2 Balance and Coordination, Body Orientation in Space and Laterality, items 1 and 4 (PDF page 14)",
+  "steps": [
+   "Explore the court along the sidelines, end lines and circles: walk, run, jump and dribble along the lines.",
+   "Dribble following the court lines, circles and lanes."
+  ],
+  "stepsZh": [
+   "沿边线、底线和圆圈认识球场：沿着线走、跑、跳和运球。",
+   "沿着球场上的线、圆圈和罚球区的线运球。"
+  ],
+  "variations": [
+   "Progress to \"Pac Man\": some players are taggers and everyone may only run along the lines (see the Pac Man game)."
+  ],
+  "variationsZh": [
+   "进阶为“吃豆人”：指定几名队员抓人，所有人只能沿着线跑（见“吃豆人”游戏）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.12, Body Orientation items 1 and 4 (EN and CN): the item agrees. Steps as printed; item 1's progression to Pac Man as the variation (it is also its own item in games).",
+  "notDrawn": "Movement along every line of the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Obstacle roll",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Obstacle roll",
+  "nameZh": "绕障碍滚球",
+  "howItRuns": "Scatter cones, bottles or bags on the court. Players move around them rolling the ball with one hand, left then right. Then two hands, then feet, and last dribbling.",
+  "source": "Mini p.12, Spatial-Temporal item 1",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "在场上随意摆放标志桶、饮料瓶或包。队员绕着这些物品移动，单手滚球，左手右手都要用。然后双手滚球，再用脚带球，最后改为运球。",
+  "seq": 8,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.12, 3.2 Balance and Coordination, Spatial-Temporal Perception, item 1 (PDF page 14)",
+  "steps": [
+   "Scatter objects (cones, drink bottles, bags) on the court.",
+   "Players move around the court avoiding them, rolling the ball with one hand — both the left and the right.",
+   "Then use two hands, then the feet, and finally dribble the ball."
+  ],
+  "stepsZh": [
+   "在场上随意摆放物品（标志桶、饮料瓶、包）。",
+   "队员在场上移动，避开这些物品，单手滚球，左手右手都要用。",
+   "然后用双手，再用脚，最后改为运球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.12, Spatial-Temporal item 1 (EN and CN): the item agrees. Steps as printed; the existing Chinese said 沙包 (sandbags) for \"bags\", now 包.",
+  "notDrawn": "Objects scattered anywhere — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Clap the rhythm",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Clap the rhythm",
+  "nameZh": "拍节奏运球",
+  "howItRuns": "The coach claps a rhythm and the players dribble it, standing first and then on the move.",
+  "source": "Mini p.13, Spatial-Temporal item 12",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "教练拍出一个节奏，队员按这个节奏运球，先原地，再行进间。",
+  "seq": 9,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.13, 3.2 Balance and Coordination, Spatial-Temporal Perception, item 12 (PDF page 15)",
+  "steps": [
+   "The coach claps a rhythm.",
+   "Players dribble the rhythm standing still.",
+   "Then they dribble it on the move."
+  ],
+  "stepsZh": [
+   "教练拍出一个节奏。",
+   "队员原地按这个节奏运球。",
+   "然后在行进间按节奏运球。"
+  ],
+  "variations": [
+   "Do it in pairs."
+  ],
+  "variationsZh": [
+   "两人一组进行。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.13, Spatial-Temporal item 12 (EN and CN): the item agrees. Steps as printed; \"can also be done in pairs\" as the variation.",
+  "notDrawn": "Free activity anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Jack-Hammer Game",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Jack-Hammer Game",
+  "nameZh": "气锤游戏",
+  "howItRuns": "A leader dribbles high, low, slow and fast. The others copy.",
+  "source": "Mini p.17, item 8",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "一名领头人运球，时高时低、时慢时快，其他人跟着模仿。",
+  "seq": 10,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.17, 4.1 Dribbling, item 8 (PDF page 19) — Chinese edition: 气锤游戏",
+  "steps": [
+   "Choose one player as the leader.",
+   "The leader dribbles like a jack-hammer: high, low, slowly, fast.",
+   "The other players copy."
+  ],
+  "stepsZh": [
+   "指定一名队员当领头人。",
+   "领头人像气锤一样运球：高、低、慢、快。",
+   "其他队员跟着模仿。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.17 item 8 (EN and CN): the item agrees. Steps as printed; the Chinese edition's name 气锤游戏 matches.",
+  "notDrawn": "Free activity anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Car Game",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Car Game",
+  "nameZh": "汽车游戏",
+  "howItRuns": "Everyone dribbles to the coach's calls: start your engine (on the spot), first gear (walk), second gear (jog), top gear (sprint), reverse, red light (stop, keep dribbling), green light, left or right (change direction and hands), pit stop (sprint back to the start).",
+  "source": "Mini p.17, item 9",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "所有人按教练口令运球：“发动引擎”（原地运球）、“一挡”（走）、“二挡”（慢跑）、“最高挡”（冲刺）、“倒车”、“红灯”（停住，继续运球）、“绿灯”、“左转”或“右转”（改变方向并换手）、“进站”（冲刺回到起点）。",
+  "seq": 11,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.17, 4.1 Dribbling, item 9 (PDF page 19) — Chinese edition: 汽车游戏",
+  "steps": [
+   "Each player has a ball and starts in the keyway or the centre circle.",
+   "The coach calls and the players dribble: \"Start your engine\" — dribble standing still; \"1st gear\" — walk; \"2nd gear\" — jog; \"Top gear\" — sprint.",
+   "\"Reverse\" — dribble backward; \"Red light\" — stop, keep dribbling; \"Green light\" — start moving again.",
+   "\"Right\" / \"Left\" — change direction and hands; \"Pit stop\" — sprint-dribble back to the starting spot."
+  ],
+  "stepsZh": [
+   "每名队员一个球，从罚球区或中圈出发。",
+   "教练喊口令，队员运球：“发动引擎”——原地运球；“一挡”——走；“二挡”——慢跑；“最高挡”——冲刺。",
+   "“倒车”——后退运球；“红灯”——停住，继续运球；“绿灯”——重新开始移动。",
+   "“右转”/“左转”——改变方向并换手；“进站”——快速运球回到出发的位置。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.17 item 9 (EN and CN): the item agrees. Steps with the nine calls as printed; howItRuns now says that \"red light\" keeps the dribble going and that a turn changes hands, as the source does.",
+  "notDrawn": "Free dribbling to calls; the start in the keyway or centre circle does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Hot Ball (Taps) and Around The World Wraps",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Hot Ball (Taps) and Around The World Wraps",
+  "nameZh": "烫手球与绕身环绕",
+  "howItRuns": "Tap the ball fast from hand to hand at the waist, in front of the face and overhead. Then wrap it around the waist, head and knees, ten times each way.",
+  "source": "[Jr. NBA Rookie Plan 1](https://jr.nba.com/basketball-practice-plans/rookie/page/1/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/",
+  "fibaNameZh": null,
+  "howItRunsZh": "球在两手之间快速来回拨动，分别在腰前、面前和头顶做。然后让球绕腰、绕头、绕膝盖环绕，每个方向各10次。",
+  "seq": 12,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 1",
+  "sourcePage": "Rookie Plan 1, Building Skills — Ball Handling: Hot Ball (Taps) (2 x 30 seconds) and Around The World Wraps (1 x 10 reps each way)",
+  "steps": [
+   "Each player has a ball (or shares) and stands in a set area.",
+   "Hot ball: arms out in front of the waist, tap the ball quickly from hand to hand with the fingertips, as if it were too hot to hold.",
+   "Move the hot ball above the head, in front of the face and back to the waist while tapping.",
+   "Wraps: with the ball in front of the waist, wrap it quickly in circles around the waist; change direction after 10.",
+   "Then wrap it around the head and then the knees, both directions."
+  ],
+  "stepsZh": [
+   "每名队员一个球（或共用），站在指定区域。",
+   "烫手球：双臂伸在腰前，用指尖把球在两手之间快速来回拨动，就像球太烫拿不住一样。",
+   "一边拨球，一边把球移到头顶上方、面前，再回到腰前。",
+   "绕球：球放在腰前，快速绕腰转圈；绕10次后换方向。",
+   "然后绕头，再绕膝盖，两个方向都做。"
+  ],
+  "points": [
+   "Get comfortable with the ball, warm up the fingers and hands, and learn to control the ball.",
+   "Move the ball as if it were part of the body; push for fast wraps to challenge control."
+  ],
+  "pointsZh": [
+   "熟悉球，活动手指和手，学会控制球。",
+   "让球像身体的一部分一样移动；鼓励快速绕球，挑战控球能力。"
+  ],
+  "variations": [
+   "Social load (hot ball): a leader moves the ball through the levels and the others follow; change the leader.",
+   "Competitive load (wraps): in pairs, who finishes 10 wraps first; change where, which way and how many to suit the players.",
+   "Physical load (wraps): players wrap the ball as fast as they can around any part of the body, in any direction."
+  ],
+  "variationsZh": [
+   "社交负荷（烫手球）：一名领头人带着球在不同高度移动，其他人跟着做；轮换领头人。",
+   "竞争负荷（绕球）：两人一组，看谁先完成10次绕球；根据队员水平调整绕的部位、方向和次数。",
+   "体能负荷（绕球）：队员自由发挥，用最快的速度让球绕身体任何部位、朝任何方向转。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 1 (Ball Handling), the only plan that prints either drill: the item agrees. Steps, key points and the three loads as printed. sourceUrl set to the plan's page as cached (…/rookie/); the cell's …/page/1/ link is kept in source.",
+  "notDrawn": "Each player on their own spot — the plan shows no diagram for these drills.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Follow the Leader",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Follow the Leader",
+  "nameZh": "跟着领头人",
+  "howItRuns": "Players, a ball each, spread out in a line behind the leader (the coach first) and copy the leader's action while walking or jogging around the gym. The leader changes action every 5 to 15 seconds and after one minute high-fives the next leader.",
+  "source": "[Jr. NBA Rookie Plan 6](https://jr.nba.com/basketball-practice-plans/rookie/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "队员每人一球，在领头人（先由教练当）身后排成一列，边走或慢跑绕场，边模仿领头人的动作。领头人每5到15秒换一个动作，1分钟后与下一位领头人击掌交接。",
+  "seq": 13,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 6",
+  "sourcePage": "Rookie Plan 6, Building Skills — Ball Handling: Follow the Leader (3 x 1 minute); the same drill in Rookie Plan 11",
+  "steps": [
+   "Every player has a ball and spreads out in a straight line behind the coach.",
+   "The coach leads first, walking or jogging around the gym doing an action (e.g. circling the ball around the waist, dribbling with one hand).",
+   "Players follow and do whatever the leader does.",
+   "The leader keeps an action for 5–15 seconds, then changes (e.g. a sideways shuffle dribble).",
+   "After 1 minute the leader high-fives another player or coach, who becomes the new leader."
+  ],
+  "stepsZh": [
+   "每名队员一个球，在教练身后排成一列。",
+   "先由教练当领头人，边走或慢跑绕场边做一个动作（例如让球绕腰转、单手运球）。",
+   "队员跟着领头人，领头人做什么就做什么。",
+   "每个动作做5到15秒，再换另一个动作（例如侧向滑步运球）。",
+   "1分钟后，领头人与另一名队员或教练击掌，换成新的领头人。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 6 and Rookie Plan 11 (same text): the item agrees. Steps as printed; howItRuns now says the coach leads first and the hand-over is a high five. No key points or loads in the plan; the plan's video is not a figure, so nothing drawn.",
+  "notDrawn": "Players follow a leader around the gym — no fixed positions and no diagram.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|compete|Target throw",
+  "age": "U6",
+  "block": "compete",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Target throw",
+  "nameZh": "投准练习",
+  "howItRuns": "Throw balls of different weights and sizes from different distances into bins, circles and baskets at different heights, at spots or numbers on a wall, into circles on the floor or held by another player, or to knock down pins and hit other objects.",
+  "source": "Mini p.21, items 1, 3 and 4",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "用不同重量和大小的球，从不同距离投进不同高度的桶、圈和篮筐，投向墙上的点或数字、地上的圆圈或同伴拿着的圈，或用球击倒球瓶、打中其他物体。",
+  "seq": 24,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.21, 4.2 Shooting, activities 1, 3 and 4 (PDF page 23)",
+  "steps": [
+   "Throw balls of different weights and sizes (tennis balls, size 3 and size 5 balls, volleyballs, soccer balls) into bins, circles and baskets at different heights and from different distances.",
+   "Throw at spots or numbers on the wall, into circles on the floor, or into a circle held by another player.",
+   "Throw to knock down pins or hit other balls and objects, still or moving."
+  ],
+  "stepsZh": [
+   "用不同重量和大小的球（网球、3号球、5号球、排球、足球），从不同距离投进不同高度的桶、圈和篮筐。",
+   "投向墙上的点或数字、地上的圆圈，或同伴拿着的圈。",
+   "投球击倒球瓶，或打中其他球和物体（静止或移动的都可以）。"
+  ],
+  "points": [
+   "Targets above the players help them learn to throw the ball up; targets at their own height are good for passing, but do not let players push the ball up.",
+   "Lower the ring if possible and use a smaller ball (size 5 or size 3)."
+  ],
+  "pointsZh": [
+   "目标高于队员，帮助队员学会向上投球；与队员同高的目标适合练传球，但不要让队员向上推球。",
+   "尽量降低篮筐，并用小一些的球（5号或3号球）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.21 activities 1, 3 and 4 (EN and CN): the item agrees. Different distances, circles on the floor or held by a partner, and hitting moving objects added from the same three activities; the two points from p.21's \"Vary the Target\" text.",
+  "notDrawn": "Targets placed anywhere — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|compete|Throw up to a target",
+  "age": "U6",
+  "block": "compete",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Throw up to a target",
+  "nameZh": "向上投准",
+  "howItRuns": "Sitting on the floor, throw into a bin placed on a bench, so the ball has to travel upward.",
+  "source": "Mini p.21, \"Vary the Target\"",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "坐在地上，把球投进放在长凳上的桶里，让球必须向上飞。",
+  "seq": 25,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.21, 4.2 Shooting, \"Vary the Target\" (PDF page 23)",
+  "steps": [
+   "Players sit on the floor.",
+   "They throw the ball into a bin on top of a bench."
+  ],
+  "stepsZh": [
+   "队员坐在地上。",
+   "把球投进放在长凳上的桶里。"
+  ],
+  "points": [
+   "Targets above the players develop the skill of throwing the ball up."
+  ],
+  "pointsZh": [
+   "目标高于队员，可以培养向上投球的能力。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.21, \"Vary the Target\" (EN and CN): the item agrees. Steps and the reason for the high target as printed.",
+  "notDrawn": "One player and a bin on a bench — the source fixes no positions on the court.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|compete|Every touch scores",
+  "age": "U6",
+  "block": "compete",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Every touch scores",
+  "nameZh": "碰到就得分",
+  "howItRuns": "Free shooting in which hitting the ring, net or backboard also counts. Team version: 2 points for a basket, 1 for the ring, half a point for the backboard; first team to a set score wins.",
+  "source": "Mini p.21, items 2 and 6",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "自由投篮，球碰到篮筐、篮网或篮板也算。团队版：投进得2分，碰篮筐得1分，碰篮板得0.5分；最先达到规定分数的队获胜。",
+  "seq": 26,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.21, 4.2 Shooting, activities 2 and 6 (PDF page 23)",
+  "steps": [
+   "Shoot freely at the basket; for young players hitting the ring, net or backboard also counts as a score.",
+   "Team competition: 2 points for a basket, 1 point if the ring is touched, half a point for the backboard.",
+   "The first team to reach a set score wins."
+  ],
+  "stepsZh": [
+   "自由向篮筐投篮；对年龄小的队员，碰到篮筐、篮网或篮板也算得分。",
+   "团队比赛：投进得2分，碰到篮圈得1分，碰到篮板得半分。",
+   "最先达到规定分数的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.21 activities 2 and 6 (EN and CN): the item agrees. Steps as printed.",
+  "notDrawn": "Free shooting at any basket — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|compete|Stop on the signal",
+  "age": "U6",
+  "block": "compete",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Stop on the signal",
+  "nameZh": "听信号急停",
+  "howItRuns": "Run and stop at once on a signal. Then the same while dribbling. Then stop and stand on one foot.",
+  "source": "Mini p.13, Balance items 5 and 8",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "跑动中听到信号立即停住。然后在运球中做同样练习。再改为停住后单脚站立。",
+  "seq": 27,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.13, 3.2 Balance and Coordination, Balance, items 5 and 8 (PDF page 15)",
+  "steps": [
+   "Run around the court and stop at once at a signal.",
+   "Progress to dribbling.",
+   "Dribble on the court and, at the signal, stop still standing on one foot."
+  ],
+  "stepsZh": [
+   "在场上跑，听到或看到信号立即停住。",
+   "进阶为边运球边做。",
+   "在场上运球，听到或看到信号停住，单脚站立。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.13, Balance items 5 and 8 (EN and CN): the item agrees. Steps as printed.",
+  "notDrawn": "Free activity anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|compete|Jump Stop Game",
+  "age": "U6",
+  "block": "compete",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Jump Stop Game",
+  "nameZh": "跳步急停游戏",
+  "howItRuns": "Players spread along the baseline in an athletic stance. Coach's arm up means go; arm down means jump stop in balance. A player who is out of position, off balance or late takes three steps back. First across the far baseline wins; then back the same way. Next step: with a ball, dribbling and picking it up on the jump stop.",
+  "source": "[Jr. NBA Rookie Plan 1](https://jr.nba.com/basketball-practice-plans/rookie/page/1/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/",
+  "fibaNameZh": null,
+  "howItRunsZh": "队员沿底线散开，做准备姿势。教练举起手臂表示出发，放下手臂表示跳步急停并站稳。位置不对、没站稳或停晚了的队员后退三步。最先越过对面底线者获胜，然后同样方式返回。进阶：带球进行，移动时运球，跳步急停时收球。",
+  "seq": 28,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 1",
+  "sourcePage": "Rookie Plan 1, Footwork and Conditioning: Jump Stop Game (2 x down & back); the same game in Starter Plan 1",
+  "steps": [
+   "Players spread out across the baseline in an athletic stance.",
+   "The coach stands in front and raises an arm for \"Go\"; players move forward.",
+   "When the coach lowers the arm, players jump stop in a balanced position.",
+   "Anyone out of position, unbalanced or late takes 3 steps back.",
+   "The first player to cross the far baseline wins; wait there until everyone finishes, then come back the same way."
+  ],
+  "stepsZh": [
+   "队员沿底线散开，做好准备姿势。",
+   "教练站在队员前面，举起手臂表示“出发”，队员向前移动。",
+   "教练放下手臂时，队员跳步急停，保持平衡。",
+   "位置不对、没站稳或停晚了的队员后退3步。",
+   "最先越过对面底线的队员获胜；在那里等所有人完成，再用同样方式返回。"
+  ],
+  "points": [
+   "Let players land in the jump stop and wait a few seconds before raising the arm again, so they find their balance."
+  ],
+  "pointsZh": [
+   "队员跳步急停落地后，等几秒再举起手臂，让队员先站稳。"
+  ],
+  "variations": [
+   "Technical load: each player has a ball (or shares); dribble when moving and pick up the ball on the jump stop.",
+   "Social load: the winner of the first round leads the next game as the \"coach\"; or split into small groups, each with a player leading.",
+   "Deload: when players have balls, the coach can call out instead of using the arm."
+  ],
+  "variationsZh": [
+   "技术负荷：每名队员一个球（或共用）；移动时运球，跳步急停时收球。",
+   "社交负荷：第一轮的获胜者在下一轮当“教练”；或分成小组，每组由一名队员带领。",
+   "降低难度：队员带球时，教练可以用口令代替手势。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 1 and Starter Plan 1 (same text): the item agrees. Steps, key point and the three loads as printed; howItRuns adds the return trip and that the ball is picked up on the jump stop. The plan's line about the next player starting once the group ahead moves on is unclear and left out of the steps. sourceUrl set to the plan page as cached (…/rookie/).",
+  "notDrawn": "Players spread anywhere along the baseline and stop wherever the signal catches them — no fixed positions and no diagram.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|compete|Partner swaps",
+  "age": "U6",
+  "block": "compete",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Partner swaps",
+  "nameZh": "搭档换球",
+  "howItRuns": "Pairs sit face to face with a ball each and swap balls by rolling, bouncing and throwing.",
+  "source": "Mini p.14, Coordination item 21",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组面对面坐下，每人一球，用滚球、击地和抛球的方式互换球。",
+  "seq": 29,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.14, 3.2 Balance and Coordination, Coordination, item 21 (PDF page 16)",
+  "steps": [
+   "Pairs sit facing each other, one ball each.",
+   "Exchange balls by rolling, by bouncing and by throwing."
+  ],
+  "stepsZh": [
+   "两人一组面对面坐下，每人一个球。",
+   "用滚球、击地、抛球的方式互相换球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.14, Coordination item 21 (EN and CN): the item agrees. Steps as printed.",
+  "notDrawn": "Pairs anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|compete|Clap before the catch",
+  "age": "U6",
+  "block": "compete",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Clap before the catch",
+  "nameZh": "拍手再接球",
+  "howItRuns": "In pairs, A passes to B, and B must clap before catching.",
+  "source": "Mini p.14, Coordination item 25",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，A传球给B，B必须先拍手再接球。",
+  "seq": 30,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.14, 3.2 Balance and Coordination, Coordination, item 25 (PDF page 16)",
+  "steps": [
+   "In pairs, A passes the ball to B.",
+   "Before catching it, B must clap."
+  ],
+  "stepsZh": [
+   "两人一组，A传球给B。",
+   "B接球前必须先拍手。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.14, Coordination item 25 (EN and CN): the item agrees. Steps as printed.",
+  "notDrawn": "Pairs anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|compete|Knock the coin",
+  "age": "U6",
+  "block": "compete",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Knock the coin",
+  "nameZh": "击硬币",
+  "howItRuns": "Pairs bounce-pass to each other, trying to knock a coin on the floor toward the partner.",
+  "source": "Mini p.14, Coordination item 18",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组互相击地传球，设法用球把地上的硬币打向搭档那边。",
+  "seq": 31,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.14, 3.2 Balance and Coordination, Coordination, item 18 (PDF page 16)",
+  "steps": [
+   "In pairs, place a coin (or small rock) on the ground between the partners.",
+   "Partners bounce-pass to each other, trying to knock the coin toward the partner."
+  ],
+  "stepsZh": [
+   "两人一组，在两人之间的地上放一枚硬币（或小石子）。",
+   "两人互相击地传球，设法用球把硬币打向对方。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.14, Coordination item 18 (EN): the item agrees. Steps as printed. (The Chinese edition says only \"try to hit the coin\"; the English \"toward the partner\" is kept.)",
+  "notDrawn": "Pairs anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|compete|Lay-up footwork",
+  "age": "U6",
+  "block": "compete",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Lay-up footwork",
+  "nameZh": "上篮脚步",
+  "howItRuns": "Players jump to high-five the coach. Then, from the block, they take one step with the foot away from the baseline and jump at the basket. Then add a ball: a tennis ball or a size 3 for young children. Use both sides and more than one basket so nobody waits long.",
+  "source": "Start Coaching, Plan 1",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "队员跳起与教练击掌。然后从低位卡位点出发，用远离底线的那只脚迈一步，朝篮筐起跳。再加上球：年龄小的用网球或3号球。两侧都练，并使用多个篮筐，避免有人长时间等待。",
+  "seq": 32,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #1, Individual Skills: Lay-up Footwork (5 mins), p.11",
+  "steps": [
+   "Introduce lay-up footwork with players jumping to high-five the coach.",
+   "Progress to shooting a ball (if possible a tennis ball or a size 3 ball for young children).",
+   "Practise on both sides of the basket, and use more than one basket if needed so nobody waits long."
+  ],
+  "stepsZh": [
+   "先让队员跳起与教练击掌，引入上篮脚步。",
+   "进阶为持球投篮（年龄小的孩子尽量先用网球或3号球）。",
+   "篮筐两侧都练，需要时使用多个篮筐，不要让孩子等太久。"
+  ],
+  "points": [
+   "Start on the block at the side of the keyway.",
+   "Take one step (with the foot away from the baseline) and jump at the basket.",
+   "Use the block as the reference point: pick up the ball, take one step and shoot."
+  ],
+  "pointsZh": [
+   "从罚球区侧面的低位出发。",
+   "迈一步（用远离底线的那只脚），朝篮筐起跳。",
+   "以低位为参照点：收球，迈一步，投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Practice Plans, Plan #1 p.11: the item agrees. Activity lines as steps and the three teaching points as printed. No figure for this activity.",
+  "notDrawn": "The plan shows no figure; players work on both sides of several baskets with no positions fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Ball between the ankles",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Ball between the ankles",
+  "nameZh": "脚踝夹球",
+  "howItRuns": "Walk holding the ball between the ankles, then jump with it there.",
+  "howItRunsZh": "用脚踝夹住球走，再夹着球跳。",
+  "source": "Mini p.11, items 9–10",
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "sourcePage": "p.11, 3.1 General Movement and Ball Control, items 9–10 (PDF page 13)",
+  "fibaNameZh": null,
+  "steps": [
+   "Walk holding the ball between the ankles.",
+   "Jump holding the ball between the ankles."
+  ],
+  "stepsZh": [
+   "用脚踝夹住球走。",
+   "用脚踝夹住球跳。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from Mini p.11 items 9–10 (EN and CN: 脚踝夹球走动 / 跳动). Nothing in the library uses them (searched every items/*.json by name and content). Two one-line list items, so the steps are those two lines.",
+  "notDrawn": "Free activity anywhere on the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Catch it before it goes out",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Catch it before it goes out",
+  "nameZh": "出界前接住球",
+  "howItRuns": "Standing inside the court, throw the ball toward a sideline and try to catch it before it goes out; then the same toward the end lines.",
+  "howItRunsZh": "站在场内，把球朝边线抛出，在球出界前接住；然后同样朝底线抛。",
+  "source": "Mini p.12, Body Orientation item 2",
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "sourcePage": "p.12, 3.2 Balance and Coordination, Body Orientation in Space and Laterality, item 2 (PDF page 14)",
+  "fibaNameZh": null,
+  "steps": [
+   "Stand inside the court and throw the ball toward a sideline.",
+   "Try to catch it before it goes out of court.",
+   "Do the same toward the end lines."
+  ],
+  "stepsZh": [
+   "站在场内，把球朝边线抛出。",
+   "设法在球出界前接住。",
+   "再朝底线做同样的练习。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from Mini p.12, Body Orientation item 2 (EN and CN). Not in the library (searched every items/*.json by name and content).",
+  "notDrawn": "Players throw from anywhere inside the court — the source shows no figure and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U6|routine|Throw, chase and catch",
+  "age": "U6",
+  "block": "routine",
+  "type": "ballMovement",
+  "group": null,
+  "kind": "activity",
+  "name": "Throw, chase and catch",
+  "nameZh": "抛球追接",
+  "howItRuns": "Walking, throw the ball forward and grab it right after it touches the ground; then throw it backward and get it back at once. Then roll the ball, run and catch it before it reaches a set mark.",
+  "howItRunsZh": "边走边把球向前抛，球一落地马上抓住；再把球向后抛，立即拿回来。然后把球滚出去，跑过去在球到达指定标志前接住。",
+  "source": "Mini p.12, Spatial-Temporal items 2, 3 and 8",
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "sourcePage": "p.12, 3.2 Balance and Coordination, Spatial-Temporal Perception, items 2, 3 and 8 (PDF page 14)",
+  "fibaNameZh": null,
+  "steps": [
+   "Walk, throw the ball forward and grab it as soon as it has touched the ground.",
+   "Walk, throw the ball backward and get it back at once; repeat.",
+   "Roll the ball, run and catch it before it reaches a set mark."
+  ],
+  "stepsZh": [
+   "边走边把球向前抛，球一碰地就马上抓住。",
+   "边走边把球向后抛，立即拿回来；重复。",
+   "把球滚出去，跑过去在球到达指定标志前接住。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from Mini p.12, Spatial-Temporal items 2, 3 and 8 (EN; the Chinese edition misprints item 3 as 向前抛球 — the English \"backwards\" is followed). Not in the library (searched every items/*.json by name and content).",
+  "notDrawn": "Players move anywhere on the court; the \"set mark\" is the coach's choice — the source fixes no positions.",
+  "zhReviewed": false
+ }
+]
