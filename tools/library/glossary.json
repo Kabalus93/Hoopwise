@@ -774,5 +774,133 @@
  "passing lane": {
   "zh": "传球路线",
   "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "pass and cut / give and go": {
+  "zh": "传切 / 传切配合",
+  "source": "Mini CN p.29 and p.39 (“传切”); 传切配合 for give and go is everyday wording, unconfirmed"
+ },
+ "replace (fill the spot a cutter left)": {
+  "zh": "置换",
+  "source": "Mini CN p.46 (“置换”–向外围位置切入; 传-切-置换)"
+ },
+ "reverse the ball (pass it from one side to the other)": {
+  "zh": "换边传球",
+  "source": "Mini CN p.43 (“换边传球”) and p.46"
+ },
+ "skip pass": {
+  "zh": "跨场传球",
+  "source": "Mini CN p.43 (“跨场传球”（从球场一边传到另一边）)"
+ },
+ "weave": {
+  "zh": "波浪传球 / 八字传球",
+  "source": "Mini CN p.27 item 14 (“波浪传球”); 八字传球 is the library's existing name, everyday wording, unconfirmed"
+ },
+ "perimeter": {
+  "zh": "外围",
+  "source": "Mini CN p.46 (外围位置)"
+ },
+ "high post": {
+  "zh": "高位",
+  "source": "Mini CN p.47 (高位三角阵型; 将中锋球员放在高位位置)"
+ },
+ "spacing": {
+  "zh": "空间间隔 / 拉开空间",
+  "source": "Mini CN p.43 (空间间隔); 拉开空间 is everyday wording, unconfirmed"
+ },
+ "short corner": {
+  "zh": "短底角",
+  "source": "Not in an opened Chinese source; everyday coaching wording kept from the existing library Chinese, unconfirmed"
+ },
+ "dunker spot": {
+  "zh": "扣篮区",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "ball screen": {
+  "zh": "有球掩护",
+  "source": "The CBA U12 report on Tencent News (不做有球掩护), see Batch 08; replaces 持球掩护 used before"
+ },
+ "off-ball screen": {
+  "zh": "无球掩护",
+  "source": "Built from 有球掩护 / 掩护; not found as a term in an opened Chinese source, unconfirmed"
+ },
+ "pick and roll": {
+  "zh": "挡拆",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "down screen / pin-down screen": {
+  "zh": "下掩护",
+  "source": "Built from 掩护 (Mini CN p.43); unconfirmed"
+ },
+ "flare screen": {
+  "zh": "外弹掩护",
+  "source": "Built from 掩护 (Mini CN p.43); unconfirmed"
+ },
+ "back screen": {
+  "zh": "背掩护",
+  "source": "Built from 掩护 (Mini CN p.43); unconfirmed"
+ },
+ "curl (cut tightly around a screen)": {
+  "zh": "绕切 / 弧线绕切",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "pop (screener steps out after the screen)": {
+  "zh": "外弹",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "roll (screener goes to the basket)": {
+  "zh": "顺下",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "slip (screener leaves the screen early for the basket)": {
+  "zh": "提前顺下",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "hook pass": {
+  "zh": "勾手传球",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "dribble handoff": {
+  "zh": "运球手递手",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "banana cut (curved cut)": {
+  "zh": "弧线切入",
+  "source": "Not in an opened Chinese source; descriptive wording, unconfirmed"
+ },
+ "outlet pass": {
+  "zh": "出球传球（把篮板球传出）",
+  "source": "Not in an opened Chinese source; descriptive wording, unconfirmed"
+ },
+ "balance the floor": {
+  "zh": "平衡站位",
+  "source": "Not in an opened Chinese source; descriptive wording, unconfirmed"
+ },
+ "running lanes (fast-break lanes)": {
+  "zh": "跑道（外道 / 内道 / 中道）",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "match up (find your player in transition)": {
+  "zh": "对位",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "stop the ball (in transition defence)": {
+  "zh": "堵球",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "trailing (chase a cutter around a screen)": {
+  "zh": "紧跟追防 / 追防",
+  "source": "Not in an opened Chinese source; descriptive wording, unconfirmed"
+ },
+ "flash (cut back toward the ball)": {
+  "zh": "闪切 / 闪回",
+  "source": "Mini CN p.47 (“闪切”); 闪回 (flash back toward the ball) is descriptive wording, unconfirmed"
+ },
+ "fade (drift away from a screen to the corner)": {
+  "zh": "外飘",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "finish (complete a move at the basket)": {
+  "zh": "终结",
+  "source": "Not in an opened Chinese source; everyday coaching wording kept from the existing library Chinese, unconfirmed"
  }
 }

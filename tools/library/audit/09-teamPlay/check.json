@@ -1,0 +1,235 @@
+{
+ "U8|compete|Recognizing Spots on the Floor": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Proper Floor and Player Awareness": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Spacing": {
+  "verdict": "fix",
+  "problems": [
+   "source still read \"p.80–81\" while sourcePage and the checkNote say p.80. Skill 4 (Spacing) begins and ends on printed p.80 (PDF page 52); p.81 is Skill 5. Source page corrected."
+  ],
+  "fixed": {
+   "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.80"
+  }
+ },
+ "U8|compete|Pass & Cut Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Give & Go Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Transition from Defense to Offense": {
+  "verdict": "fix",
+  "problems": [
+   "source still read \"p.81\" although the checkNote says the cell was wrong and sourcePage says p.80–81. Skill 5 starts on printed p.80 (PDF 52) and runs to p.81 (PDF 53). Source page corrected."
+  ],
+  "fixed": {
+   "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.80–81"
+  }
+ },
+ "U8|compete|Drive & Kick Competition Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Pairs passing up the court": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Weaves": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Dribble & Pass to Target Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Pass and Cut, 2 on 2": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Pass Fake & Drive Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|The Kick Pass Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|2 on 2 Drive and Kick": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|3-Line Layups Add Variations": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|2-on-1 Fast Break Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Full Court Transition Outnumbered Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|3 On 2 Advantage": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Call for and Receive the Ball on the Move (Den Ball aus der Bewegung heraus verlangen und annehmen)": {
+  "verdict": "fix",
+  "problems": [
+   "source still linked the dead BASPO Training Forms PDF (HTTP 403) with \"p.15–16\", while sourceUrl, sourceTitle and checkNote name the mobilesport.ch article (8 Dec 2025, from Frey 2023). Source link changed to the article, which I opened and read in German: text, six coaching points, progression and figure agree with the item."
+  ],
+  "fixed": {
+   "source": "[mobilesport.ch (BASPO)](https://www.mobilesport.ch/aktuell/basketball-den-angriff-situationsangepasst-und-zielstrebig-aufbauen-den-ball-aus-der-bewegung-heraus-verlangen-und-annehmen/)"
+  }
+ },
+ "U12|compete|Pass, Cut & Replace Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Purposeful movement, 4 on 4": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Get Open 1 on 1 from Wing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|3-Second Deny 1 on 1": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|3-Person Pass, Cut and Replace": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|3 on 3 Deny": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Defending the 2-on-1 Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Dunker Spot 2 on 1": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Skip Pass 2 on 1": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|2 on 1 Bunch Spacing Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|3 on 1 Drive and Kick Reaction": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|3-Cone Game (3-Hütchen-Spiel)": {
+  "verdict": "fix",
+  "problems": [
+   "source still read \"p.16\"; the training form (3-Hütchen-Spiel, with its three figures) is on p.15 of Basketball für Schulen, as sourcePage and the checkNote say (p.16 is not this drill). Source page corrected."
+  ],
+  "fixed": {
+   "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.15"
+  }
+ },
+ "U12|compete|3 on 1 Transition": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Hook Pass Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Using a Screen Shooting Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Using a Screen Shooting Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Using a Screen 2 on 1 Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Screening Reaction Bursts": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Half Court Spacing Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|5 on 0 Fast Break": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Balance the Floor Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|3 on 0, 2 on 1": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|3 on 2, 2 on 1 Modified": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|3 on 2, 2 on 1": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Line Up Transition Defense Drill": {
+  "verdict": "fix",
+  "problems": [
+   "howItRunsZh renders the single sprinting player's \"in front of them\" as 冲刺到他们前面的底线 — 他们 for one player, and it reads as if the baseline were in front of the other team. The steps already say 冲刺到其面前的底线; howItRunsZh brought into line (no 他/她 for a player)."
+  ],
+  "fixed": {
+   "howItRunsZh": "两队：五人站在底线，五人站在罚球线延长线上，面对他们；一个球、一名教练。教练传球给一名底线队员，该队向远端篮筐进攻。罚球线上正对持球人的那名队员冲刺到其面前的底线，转身再冲刺回到场上。防守方必须堵住球并完成对位，在该队员回来之前以4防5。每个回合后两队交换位置。最先达到规定防守成功次数的队获胜。"
+  }
+ },
+ "U16|compete|Curl & Pop Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Pick & Pop Shooting": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Pocket Pass & Shoot": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Slip Pass Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Side Ball Screen Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Reverse the Ball Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Pass & Cut Decision Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Wing Open & Decide": {
+  "verdict": "accept",
+  "problems": []
+ }
+}
