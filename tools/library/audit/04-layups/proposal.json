@@ -1,0 +1,2668 @@
+[
+ {
+  "key": "U7|routine|Lay-up footwork, moving",
+  "age": "U7",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups",
+  "kind": "activity",
+  "name": "Lay-up footwork, moving",
+  "nameZh": "行进间上篮脚步",
+  "howItRuns": "Players start outside the 3-point line, run into the key, take the ball from the coach at the block, take one step and jump. Next step: dribble in from the 3-point line.",
+  "source": "Start Coaching, Plan 3",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "队员从三分线外出发，跑进罚球区，在低位从教练手中接球，迈一步后起跳。进阶：从三分线运球进来。",
+  "seq": 54,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #3, Individual Skills, p.21: Lay-up Footwork (5 mins)",
+  "steps": [
+   "Start outside the 3-point line.",
+   "Run into the key and take the ball from the coach at the block.",
+   "Take one step, then jump."
+  ],
+  "stepsZh": [
+   "从三分线外出发。",
+   "跑进罚球区，在低位从教练手中接球。",
+   "迈一步，然后起跳。"
+  ],
+  "points": [
+   "Use the block as a reference point to pick up the ball, take one step and shoot."
+  ],
+  "pointsZh": [
+   "以低位为参照点拿球，迈一步后投篮。"
+  ],
+  "variations": [
+   "Progress to dribbling in from the 3-point line."
+  ],
+  "variationsZh": [
+   "进阶：从三分线运球进来。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against Start Coaching Practice Plan #3, p.21 (Lay-up Footwork). Corrected the start: the plan has players start outside the 3-point line (the item said 'from the 3-point line'). Steps, the one teaching point and the progression are the plan's. Plans #1–#2 (p.11, p.16) have the standing version, which is the ballMovement item 'Lay-up footwork' (U6).",
+  "notDrawn": "The source shows no figure for this activity, and the start spot outside the 3-point line is not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|routine|1-2 Step Lay-Ups",
+  "age": "U7",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups",
+  "kind": "activity",
+  "name": "1-2 Step Lay-Ups",
+  "nameZh": "一步、两步上篮",
+  "howItRuns": "Pairs with one ball, up to three pairs per basket (side, middle, side). The shooter starts 3 to 6 feet (about 1 to 2 m) from the basket; the partner stands just behind the basket. On the coach's \"1, 2\" the shooter takes one or two steps, without a dribble, and lays the ball off the square on the backboard. The partner rebounds and gives the ball back. Swap after one minute.",
+  "source": "[Jr. NBA Rookie Plan 6](https://jr.nba.com/basketball-practice-plans/rookie/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组一个球，每个篮筐可有三组（左侧、中间、右侧）。投篮人站在离篮筐约1到2米处，搭档站在篮筐正后方。教练喊“1、2”，投篮人不运球，迈一步或两步，把球打在篮板的小方框上投篮。搭档抢篮板球后把球还给投篮人。1分钟后交换。",
+  "seq": 55,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 6; Rookie Practice Plan 4",
+  "sourcePage": "Rookie Plan 6, Building Skills – Shooting: 1-2 Step Lay-Ups (3 x 1 minute each); identical in Rookie Plan 4",
+  "steps": [
+   "Get a partner; one ball per pair. Up to three pairs can share a basket (side, middle, side).",
+   "One player lines up 3 to 6 feet (about 1 to 2 m) from the basket; the partner stands just behind the basket.",
+   "When the coach says \"1, 2\", the player takes 1–2 steps and makes a lay-up, aiming for the square on the backboard. No dribble.",
+   "The partner grabs the rebound and gives the ball back to the shooter to repeat.",
+   "After one minute, switch with the partner."
+  ],
+  "stepsZh": [
+   "两人一组，每组一个球。一个篮筐最多可有三组（左侧、中间、右侧）。",
+   "一人站在离篮筐约1到2米处；搭档站在篮筐正后方。",
+   "教练喊“1、2”时，迈一到两步上篮，瞄准篮板上的小方框。不运球。",
+   "搭档抢到篮板球，把球还给投篮人继续练。",
+   "1分钟后与搭档交换。"
+  ],
+  "points": [
+   "Emphasize the correct hand and foot until the movement becomes natural for the players."
+  ],
+  "pointsZh": [
+   "强调用对手、迈对脚，直到动作变得自然。"
+  ],
+  "variations": [
+   "Technical load: a \"2 foot power layup\" — jump stop close to the hoop and shoot off two feet.",
+   "Competitive load: each pair races to be the first to make 10 lay-ups."
+  ],
+  "variationsZh": [
+   "技术负荷：“双脚力量上篮”——在篮下附近跳步急停，双脚起跳投篮。",
+   "竞赛负荷：各组比赛，看哪一组最先投进10个上篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 6 and Rookie Plan 4 (the same text in both): the item agrees. Added the three-pairs-per-basket set-up, the coach's count and the partner's position from the plan; steps, the key point and the two loads are the plan's.",
+  "notDrawn": "The source shows no diagram for this drill.",
+  "series": {
+   "name": "Lay-up footwork (Jr. NBA Rookie Plan 4)",
+   "nameZh": "上篮脚步（Jr. NBA Rookie第4课）",
+   "level": 3,
+   "block": "skills",
+   "summary": "Rookie Plan 4's lay-up sequence, in the plan's order: the 1-2 steps without a ball to a high five (Lay-Up High Five Drill), the whole group stepping \"1, 2, jump\" down the court (Lay-Up Skips Drill), then 1-2 step lay-ups with a ball close to the basket.",
+   "summaryZh": "Rookie第4课的上篮练习，按课中顺序：先不持球走“1、2”步跳起击掌（上篮击掌练习），再全队听“1、2、跳”口令沿球场垫步跳（上篮垫步跳），最后在篮下持球做一步、两步上篮。"
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|routine|Parallel Relay Race",
+  "age": "U7",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups",
+  "kind": "activity",
+  "name": "Parallel Relay Race",
+  "nameZh": "并行接力赛",
+  "howItRuns": "Three or four small teams on the baseline. On \"go\" the first player in each line dribbles to the far basket, stops and shoots, with up to three shots, rebounds, returns and high-fives the next player. The shot can be a jump stop shot, a lay-up or a moving lay-up. Most baskets in a set time wins. Keep the groups small so few players wait; the next player may start once the one ahead crosses half way.",
+  "source": "Mini p.24, item 6",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "三到四个小队站在底线。教练说“开始”，各队第一名队员运球到对面篮筐，停下投篮，最多投三次，抢到篮板球后返回，与下一名队员击掌。可以跳停投篮、单手上篮或运动单手上篮。规定时间内投进最多的队获胜。每队人数要少，避免太多人站着等；也可以在前一名队员过半场时，就让下一名队员出发。",
+  "seq": 56,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.24, 4.3 Dribbling and shooting, item 6",
+  "steps": [
+   "Divide the players into three or four teams, each starting on the baseline.",
+   "When the coach says \"go\", the first player in each line dribbles towards the opposite basket.",
+   "Stop and shoot; three shots are available.",
+   "Get the rebound, return and give a \"high five\" to the second player in the line, who then starts."
+  ],
+  "stepsZh": [
+   "把队员分成三到四队，每队从底线出发。",
+   "教练说“开始”，各队排头朝对面篮筐运球。",
+   "停下投篮，最多可投三次。",
+   "抢到篮板球后返回，与本队第二名队员击掌，第二名队员随即出发。"
+  ],
+  "points": [
+   "The team that scores the most baskets in a set period of time wins.",
+   "The shots may be a jump stop shot, a lay-up or a moving lay-up.",
+   "Do not have too many players standing and waiting at one time: make the groups small."
+  ],
+  "pointsZh": [
+   "规定时间内投进最多的队获胜。",
+   "投篮可以是跳停投篮、单手上篮或运动单手上篮。",
+   "不要让太多队员同时站着等：每组人数要少。"
+  ],
+  "variations": [
+   "A second player from each group may start dribbling once the teammate ahead crosses half way."
+  ],
+  "variationsZh": [
+   "前一名队友过半场后，同组第二名队员就可以开始运球。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against Mini p.24 item 6 (EN and CN, PDF page 26). Corrected the shot types (the manual lists a jump stop shot, a lay-up or a moving lay-up; the item had two) and added the manual's advice on small groups and the early start. The CN manual prints 调停投篮, a misprint of 跳停投篮.",
+  "notDrawn": "The manual's figure shows only the start of two lines; it does not fix positions beyond 'on the baseline'.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Lay-Up High Five Drill",
+  "age": "U8",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups",
+  "kind": "activity",
+  "name": "Lay-Up High Five Drill",
+  "nameZh": "上篮击掌练习",
+  "howItRuns": "One line, no ball. The coach shows a right-hand lay-up: step with the right foot, second step, jump off the left foot, extend the right hand. Each player does the two steps saying \"1, 2\" and high-fives the coach's raised hand with the right hand. Then the left side with the opposite footwork (jump off the right) and the left hand. 3 minutes each side.",
+  "source": "[Jr. NBA Rookie Plan 4](https://jr.nba.com/basketball-practice-plans/rookie/page/4/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "排成一路纵队，不用球。教练示范右手上篮：右脚迈第一步，再迈第二步，左脚起跳，右手向上伸展。每名队员边走这两步边喊“1、2”，然后用右手与教练举起的手击掌。再练左侧，脚步相反（右脚起跳），用左手击掌。每侧3分钟。",
+  "seq": 99,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 4",
+  "sourcePage": "Rookie Plan 4, Building Skills – Shooting: Lay-Up High Five Drill (3 minutes each side)",
+  "steps": [
+   "Line up in one line, no ball.",
+   "The coach demonstrates: one step with the right foot, a second step, jump off the left foot and extend the right hand, as in a right-handed lay-up.",
+   "The coach holds a hand in the air; each player comes by, does the 1, 2 step saying \"1, 2\", and gives the coach a high five with the right hand.",
+   "Keep the line moving quickly; with another coach, use 2 or more lines.",
+   "Repeat going left: the opposite footwork (jump off the right foot) and the left hand for the high five."
+  ],
+  "stepsZh": [
+   "排成一路纵队，不用球。",
+   "教练示范：右脚迈一步，再迈第二步，左脚起跳，右手向上伸展，就像右手上篮。",
+   "教练把一只手举在空中；每名队员依次走过来，边走“1、2”两步边喊“1、2”，用右手与教练击掌。",
+   "队伍要移动得快；如果有另一名教练，可以排两路或更多路纵队。",
+   "再练左侧：脚步相反（右脚起跳），用左手击掌。"
+  ],
+  "points": [
+   "Emphasize the correct hand and foot until the movement becomes natural for the players."
+  ],
+  "pointsZh": [
+   "强调用对手、迈对脚，直到动作变得自然。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 4 (Lay-Up High Five Drill) and its two diagrams: the item agrees. Steps and the key point from the plan; the plan gives no loads for this drill. Drawn from the two diagrams.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "1, 2 — then jump",
+     "text": "As in the source's first diagram: one line outside the right lane line below the free-throw line (1 first, then 2, 3, 4); the coach (C) beside the basket with a hand up. 1 steps right foot (R), then left (L), toward the basket.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         10.7,
+         5.75
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         11.3,
+         7.1
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         11.8,
+         8.35
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         12.3,
+         9.6
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          10.7,
+          5.75
+         ],
+         [
+          10.5,
+          4.8
+         ],
+         [
+          9.9,
+          4.5
+         ],
+         [
+          9.5,
+          3.9
+         ],
+         [
+          9.05,
+          3.35
+         ]
+        ],
+        "shape": "curved"
+       }
+      ],
+      "notes": [
+       {
+        "text": "C",
+        "at": [
+         10.3,
+         1.6
+        ]
+       },
+       {
+        "text": "R",
+        "at": [
+         9.25,
+         4.55
+        ]
+       },
+       {
+        "text": "L",
+        "at": [
+         8.45,
+         3.35
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "High five",
+     "text": "As in the second diagram: 1 jumps and high-fives the coach's raised hand; 2 steps up to the front of the line.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         8.7,
+         2.25
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         10.8,
+         5.75
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         11.35,
+         7.05
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         11.9,
+         8.35
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "C",
+        "at": [
+         10.3,
+         1.6
+        ]
+       },
+       {
+        "text": "High five!",
+        "at": [
+         9.6,
+         0.7
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "series": {
+   "name": "Lay-up footwork (Jr. NBA Rookie Plan 4)",
+   "nameZh": "上篮脚步（Jr. NBA Rookie第4课）",
+   "level": 1,
+   "block": "skills",
+   "summary": "Rookie Plan 4's lay-up sequence, in the plan's order: the 1-2 steps without a ball to a high five (Lay-Up High Five Drill), the whole group stepping \"1, 2, jump\" down the court (Lay-Up Skips Drill), then 1-2 step lay-ups with a ball close to the basket.",
+   "summaryZh": "Rookie第4课的上篮练习，按课中顺序：先不持球走“1、2”步跳起击掌（上篮击掌练习），再全队听“1、2、跳”口令沿球场垫步跳（上篮垫步跳），最后在篮下持球做一步、两步上篮。"
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Lay-Up Skips Drill",
+  "age": "U8",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups",
+  "kind": "activity",
+  "name": "Lay-Up Skips Drill",
+  "nameZh": "上篮垫步跳",
+  "howItRuns": "Everyone on the baseline moves together on the coach's \"1, 2, jump\"; the coach says which foot steps first. Jumping off one foot, players reach up with the opposite hand at the same time (jump off the left, extend the right hand). Down and back twice.",
+  "source": "[Jr. NBA Rookie Plan 4](https://jr.nba.com/basketball-practice-plans/rookie/page/4/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "全体站在底线，听教练喊“1、2、跳”一起做；教练指定先迈哪只脚。单脚起跳的同时，用异侧手向上伸（左脚起跳，伸右手）。往返两次。",
+  "seq": 100,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 4",
+  "sourcePage": "Rookie Plan 4, Building Skills – Shooting: Lay-Up Skips Drill (2 x down and back)",
+  "steps": [
+   "Line up on the baseline.",
+   "Follow the coach's command of \"1, 2 jump\"; the coach says which foot to step with first.",
+   "As you jump off one foot, extend the opposite hand up at the same time (jump off the left, extend the right hand).",
+   "Everyone moves together on the coach's command.",
+   "After going down the court one way, come back the opposite way and repeat."
+  ],
+  "stepsZh": [
+   "在底线上站成一排。",
+   "听教练喊“1、2、跳”的口令做；教练指定先迈哪只脚。",
+   "单脚起跳的同时，把异侧手向上伸（左脚起跳，伸右手）。",
+   "全体按教练口令一起做。",
+   "沿球场做到另一端后，反方向回来再做一遍。"
+  ],
+  "points": [
+   "Don't let players move ahead of the coach's command.",
+   "Emphasize the correct hand and foot until the movement becomes natural for the players."
+  ],
+  "pointsZh": [
+   "不要让队员抢在教练口令之前动。",
+   "强调用对手、迈对脚，直到动作变得自然。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 4 (Lay-Up Skips Drill) and its diagram: the item agrees. Steps and key points from the plan. Drawn from the diagram, which shows three lanes up the full court with 1, 2 and Jump! repeated.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "1, 2, jump! — down the court together",
+     "text": "As in the source's diagram: three lanes up the floor, players starting on the baseline (1, 2, 3 here; the rest of the group lines up beside them). On the coach's \"1, 2, jump!\" everyone steps 1, steps 2 and jumps, again and again to the far end, then back.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         -0.3,
+         3.7
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         -0.3,
+         7.5
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         -0.3,
+         11.3
+        ]
+       }
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          -0.3,
+          3.7
+         ],
+         [
+          27.6,
+          3.7
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "cut",
+        "player": 2,
+        "path": [
+         [
+          -0.3,
+          7.5
+         ],
+         [
+          27.6,
+          7.5
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "cut",
+        "player": 3,
+        "path": [
+         [
+          -0.3,
+          11.3
+         ],
+         [
+          27.6,
+          11.3
+         ]
+        ],
+        "shape": "straight"
+       }
+      ],
+      "notes": [
+       {
+        "text": "1, 2, jump!",
+        "at": [
+         5.0,
+         1.6
+        ]
+       },
+       {
+        "text": "1, 2, jump!",
+        "at": [
+         9.5,
+         1.6
+        ]
+       },
+       {
+        "text": "1, 2, jump!",
+        "at": [
+         14.0,
+         1.6
+        ]
+       },
+       {
+        "text": "1, 2, jump!",
+        "at": [
+         18.6,
+         1.6
+        ]
+       },
+       {
+        "text": "1, 2, jump!",
+        "at": [
+         23.0,
+         1.6
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "series": {
+   "name": "Lay-up footwork (Jr. NBA Rookie Plan 4)",
+   "nameZh": "上篮脚步（Jr. NBA Rookie第4课）",
+   "level": 2,
+   "block": "skills",
+   "summary": "Rookie Plan 4's lay-up sequence, in the plan's order: the 1-2 steps without a ball to a high five (Lay-Up High Five Drill), the whole group stepping \"1, 2, jump\" down the court (Lay-Up Skips Drill), then 1-2 step lay-ups with a ball close to the basket.",
+   "summaryZh": "Rookie第4课的上篮练习，按课中顺序：先不持球走“1、2”步跳起击掌（上篮击掌练习），再全队听“1、2、跳”口令沿球场垫步跳（上篮垫步跳），最后在篮下持球做一步、两步上篮。"
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Snatching the Basketball",
+  "age": "U8",
+  "block": "compete",
+  "type": "layups",
+  "group": "Rebounding and lay-ups",
+  "kind": "activity",
+  "name": "Snatching the Basketball",
+  "nameZh": "高点抢球",
+  "howItRuns": "Players jump and grab the ball with both hands at full overhead extension, then pull it down hard to the chin with elbows out. Knees bend for a high jump. Next step: a standing jump, then one step and jump.",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.63",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "球员跳起，双臂在头顶完全伸直，用双手抓住球，再用力向下把球拉到下巴处，两肘向外张开护球。屈膝，跳得更高。进阶：先原地起跳抓球，再上一步起跳抓球。",
+  "seq": 170,
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourcePage": "p.63 (PDF page 35), Introductory Level – Rebounding, Skill 1: Snatching the Basketball",
+  "steps": [
+   "Jump and grab, or snatch, the ball with both hands, both arms fully extended above the head.",
+   "Pull the ball toward you in a hard, downward motion.",
+   "Bring it down to chin level, elbows out to protect the ball."
+  ],
+  "stepsZh": [
+   "跳起，双臂在头顶完全伸直，用双手抓住（“抢”到）球。",
+   "用力向下把球拉向身体。",
+   "把球拉到下巴的高度，两肘向外张开护球。"
+  ],
+  "points": [
+   "Knees bent for maximum height on the jump.",
+   "Full extension of the arms.",
+   "Both hands on the ball.",
+   "Snatch the ball to the chin.",
+   "Head and chin up as the ball is snatched."
+  ],
+  "pointsZh": [
+   "屈膝，跳得最高。",
+   "双臂完全伸直。",
+   "双手都抓住球。",
+   "把球抢到下巴处。",
+   "抢球时抬头、抬下巴。"
+  ],
+  "variations": [
+   "Snatch the ball from a standing-jump position first, then from a one-step-and-jump position."
+  ],
+  "variationsZh": [
+   "先原地起跳抢球，再上一步起跳抢球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against USAB Part 2, printed p.63 (PDF page 35 of the 53-page PDF), Introductory Rebounding Skill 1: the item agrees. Steps, the five points of emphasis and the standing-jump → one-step progression are the guide's. It is a skill description, not a drill with a set-up.",
+  "notDrawn": "A skill description with no set-up or figure — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Toss & Get It Drill",
+  "age": "U8",
+  "block": "compete",
+  "type": "layups",
+  "group": "Rebounding and lay-ups",
+  "kind": "activity",
+  "name": "Toss & Get It Drill",
+  "nameZh": "抛板抢篮板",
+  "howItRuns": "Players line up in the paint, and the coach throws the ball off the backboard. The first player rebounds, chins the ball, tosses it back to the coach and goes to the end of the line. Next step: after the rebound, one shot to make a basket. FIBA's version: a player or the coach throws the ball against the backboard, and a teammate rebounds, lands and shoots.",
+  "source": "[Jr. NBA Rookie Plan 9](https://jr.nba.com/basketball-practice-plans/rookie/page/9/), 11; Mini p.22, item 18",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "球员在罚球区内排成一路纵队，教练把球抛向篮板。第一名球员抢到篮板球，把球护在下巴处，再抛回给教练，然后回到队尾。进阶：抢到篮板球后投篮一次，争取投进。FIBA的版本：一名球员或教练把球投向篮板，队友跳起来抢篮板球，落地后投篮。",
+  "seq": 171,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 9; Rookie Practice Plan 11; Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Rookie Plan 9, Building Skills – Rebounding: Toss & Get It Drill (2 minutes each side); identical in Rookie Plan 11; Mini p.22, 4.2 Shooting, item 18",
+  "steps": [
+   "Players line up in the paint.",
+   "The coach throws the ball up off the backboard.",
+   "The first player in line grabs the rebound, chins it and tosses it back to the coach.",
+   "That player goes to the back of the line; the next player steps up and does the same."
+  ],
+  "stepsZh": [
+   "球员在罚球区内排成一路纵队。",
+   "教练把球抛向篮板。",
+   "排头抢到篮板球，把球护在下巴处，再抛回给教练。",
+   "这名球员回到队尾；下一名球员上前做同样的动作。"
+  ],
+  "points": [
+   "Emphasize seeing the ball, timing the jump, and chinning the ball once the rebound is secured."
+  ],
+  "pointsZh": [
+   "强调看球、把握起跳时机，抢到篮板球后把球护在下巴处。"
+  ],
+  "variations": [
+   "Technical load: after the rebound, the player takes one shot to make a basket before going to the end of the line.",
+   "Physical load: before every rebound, all players squat and jump as high as they can to grab an imaginary rebound; when everyone lands, the coach tosses the ball off the backboard for the first player.",
+   "FIBA's version (Mini p.22 item 18): one player, or the coach, throws the ball against the backboard and a teammate jumps to rebound it, lands and then shoots."
+  ],
+  "variationsZh": [
+   "技术负荷：抢到篮板球后投篮一次，争取投进，再回到队尾。",
+   "体能负荷：每次抢篮板前，全体下蹲后尽力向上跳，抓一个想象中的篮板球；大家落地后，教练再把球抛向篮板给排头。",
+   "FIBA的版本（小篮球手册第22页第18项）：一名球员或教练把球投向篮板，队友跳起来抢篮板球，落地然后投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plans 9 and 11 (the same text) and Mini p.22 item 18 (EN and CN, PDF page 24): the item agrees. Steps, the key point and both loads from Rookie Plan 9; the physical load was missing and is added as a variation.",
+  "notDrawn": "The source shows no diagram (the plan has only a video), and positions in the paint are not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Lay-Up Bowling",
+  "age": "U8",
+  "block": "compete",
+  "type": "layups",
+  "group": "Rebounding and lay-ups",
+  "kind": "activity",
+  "name": "Lay-Up Bowling",
+  "nameZh": "上篮保龄球",
+  "howItRuns": "Two teams on opposite baselines, each with two balls: one with the first player and one on the floor near the sideline. 3 cones 2 to 3 feet (about 0.6 to 0.9 m) apart near half court, toward each team's sideline. The first player dribbles to the far end for a lay-up, rebounds, dribbles back, jump stops and gives the ball to the next player. After a miss they go to the back of the line; after a make they get the spare ball, bowl it at the cones, sprint to get it and put it back near the sideline. A cone that is hit counts as knocked over and the coach removes it. First team to hit all 3 of its cones wins. Next step: the coach at half court holds up 1 (a direct lay-up) or 2 (a quick crossover, then a lay-up on the other side of the basket).",
+  "source": "[Jr. NBA Rookie Plan 8](https://jr.nba.com/basketball-practice-plans/rookie/page/8/), 12",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两队分别站在两端底线，每队两个球：一个在排头手里，一个放在本队一侧边线附近的地上。教练在中线附近、靠各队所在边线一侧摆3个标志桶，间距约0.6–0.9米。第一名队员运球到对面上篮，抢篮板球，运球返回起点，跳步急停后把球交给下一名队员。投失则回到队尾；投进则去边线拿备用球，像打保龄球一样把球滚向标志桶，再冲过去把球捡回来放回边线附近。滚中一个标志桶就算撞倒，教练把它拿走。最先滚中本队全部3个标志桶的队获胜。进阶：队员运球上篮时，教练站在中线处举起1或2，1表示直接上篮，2表示迅速做一次体前换手运球，从篮筐另一侧上篮。",
+  "seq": 172,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 8; Rookie Practice Plan 12",
+  "sourcePage": "Rookie Plan 8, Competitive Drills: Lay-Up Bowling (1-2 games); identical in Rookie Plan 12",
+  "steps": [
+   "Divide the players into 2 teams lined up on opposite baselines.",
+   "Each team has 2 balls: one with the first player in line and one on the ground near the sideline.",
+   "The coach sets up 3 cones about 2 or 3 feet (about 0.6–0.9 m) apart near half court, towards the sideline the team is stationed at.",
+   "The first player dribbles to the opposite end and shoots a lay-up, gets the rebound, dribbles back to the start, jump stops and gives the ball to the next player.",
+   "After a miss, go to the back of the line. After a make, go to the sideline, bowl the extra ball towards the cones, sprint to get it and put it back near the sideline.",
+   "A cone that is hit counts as knocked over and the coach removes it. The team that hits all 3 of its cones first wins."
+  ],
+  "stepsZh": [
+   "把队员分成2队，分别站在两端底线。",
+   "每队2个球：一个在排头手里，一个放在本队一侧边线附近的地上。",
+   "教练在中线附近、靠本队所在边线一侧摆3个标志桶，间距约0.6–0.9米。",
+   "排头运球到对面上篮，抢篮板球，运球回到起点，跳步急停后把球交给下一名队员。",
+   "投失就回到队尾。投进就去边线拿备用球，把球像打保龄球一样滚向标志桶，再冲过去捡回球，放回边线附近。",
+   "滚中的标志桶算撞倒，由教练拿走。最先撞倒本队全部3个标志桶的队获胜。"
+  ],
+  "variations": [
+   "Technical load: the coach stands at half court and, as players dribble in for their lay-up, holds up 1 (a direct lay-up) or 2 (a quick crossover and a lay-up on the other side of the basket)."
+  ],
+  "variationsZh": [
+   "技术负荷：教练站在中线处，队员运球去上篮时举起1或2：1表示直接上篮，2表示迅速做一次体前换手运球，从篮筐另一侧上篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plans 8 and 12 (the same text) and the plan's diagram: the item agrees. Added the cone-removal rule and the sprint back with the spare ball from the plan. The plan gives no key points. Drawn from the diagram (both teams at once).",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "Dribble the length of the court for a lay-up",
+     "text": "As in the source's diagram: team A's first player (1) behind one baseline, team B's (2) behind the other; the rest of each team lines up behind them (not drawn). Each team's 3 cones sit on the half-court line toward its own side, with its spare ball by that sideline. Both dribble the length of the court and shoot a lay-up.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         -0.3,
+         8.7
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         28.3,
+         6.3
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2
+      ],
+      "cones": [
+       [
+        14.0,
+        11.3
+       ],
+       [
+        14.0,
+        12.2
+       ],
+       [
+        14.0,
+        13.1
+       ],
+       [
+        14.0,
+        2.0
+       ],
+       [
+        14.0,
+        2.9
+       ],
+       [
+        14.0,
+        3.8
+       ]
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          -0.3,
+          8.7
+         ],
+         [
+          12.0,
+          8.7
+         ],
+         [
+          24.6,
+          8.7
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "shot",
+        "player": 1,
+        "path": [
+         [
+          24.6,
+          8.7
+         ],
+         [
+          26.425,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          28.3,
+          6.3
+         ],
+         [
+          16.0,
+          6.3
+         ],
+         [
+          3.4,
+          6.3
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "shot",
+        "player": 2,
+        "path": [
+         [
+          3.4,
+          6.3
+         ],
+         [
+          1.575,
+          7.5
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "Team A",
+        "at": [
+         1.2,
+         10.4
+        ]
+       },
+       {
+        "text": "Team B",
+        "at": [
+         26.8,
+         4.6
+        ]
+       },
+       {
+        "text": "A's spare ball",
+        "at": [
+         1.6,
+         13.6
+        ]
+       },
+       {
+        "text": "B's spare ball",
+        "at": [
+         26.4,
+         1.2
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Dribble back; after a make, bowl at the cones",
+     "text": "Each player rebounds, dribbles back on the other side of the lane line, jump stops and gives the ball to the next player. After a make they go to the spare ball by the sideline and bowl it at their team's cones (the roll is not drawn), sprint after it and put it back.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         25.2,
+         8.4
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         2.8,
+         6.6
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2
+      ],
+      "cones": [
+       [
+        14.0,
+        11.3
+       ],
+       [
+        14.0,
+        12.2
+       ],
+       [
+        14.0,
+        13.1
+       ],
+       [
+        14.0,
+        2.0
+       ],
+       [
+        14.0,
+        2.9
+       ],
+       [
+        14.0,
+        3.8
+       ]
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          25.2,
+          8.4
+         ],
+         [
+          25.8,
+          10.3
+         ],
+         [
+          12.0,
+          10.3
+         ],
+         [
+          -0.3,
+          10.3
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          -0.3,
+          10.3
+         ],
+         [
+          -0.3,
+          12.1
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          2.8,
+          6.6
+         ],
+         [
+          2.2,
+          4.7
+         ],
+         [
+          16.0,
+          4.7
+         ],
+         [
+          28.3,
+          4.7
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "cut",
+        "player": 2,
+        "path": [
+         [
+          28.3,
+          4.7
+         ],
+         [
+          28.3,
+          2.9
+         ]
+        ],
+        "shape": "straight"
+       }
+      ],
+      "notes": [
+       {
+        "text": "bowl at the cones",
+        "at": [
+         6.5,
+         12.6
+        ]
+       },
+       {
+        "text": "bowl at the cones",
+        "at": [
+         21.5,
+         2.4
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Rock, Paper, Scissors Game",
+  "age": "U8",
+  "block": "compete",
+  "type": "layups",
+  "group": "Rebounding and lay-ups",
+  "kind": "activity",
+  "name": "Rock, Paper, Scissors Game",
+  "nameZh": "石头剪刀布",
+  "howItRuns": "Three cones on the half-court line. Two teams with balls, each in 3 lines on its baseline facing the cones. The first player in each line dribbles to meet an opponent at a cone and, still dribbling with one hand, plays rock, paper, scissors with the other. The winner pivots and dribbles to their basket for a lay-up while the other player follows to apply pressure. A made lay-up scores 1 point; first team to 10 wins. Players then join a different line. In the key, players may jump stop and shoot.",
+  "source": "[Jr. NBA Rookie Plan 10](https://jr.nba.com/basketball-practice-plans/rookie/page/10/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/10/",
+  "fibaNameZh": null,
+  "howItRunsZh": "中线上摆三个标志桶。全体都持球，分成两队，各在本队底线排成3路纵队，对着中线的标志桶。每路排头运球到中线的标志桶处与对手相遇，一只手继续运球，用另一只手玩石头剪刀布。赢的一方转身运球攻向本队篮筐上篮，输的一方运球追上去，给上篮的人施加压力。上篮投进，进攻方所在队得1分；最先得10分的队获胜。之后回到本队底线，换到另一路纵队。如果上篮时罚球区里有人，可以跳步急停后投篮。",
+  "seq": 173,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 10",
+  "sourcePage": "Rookie Plan 10, Building Skills – Shooting: Rock, Paper, Scissors Game (2 games)",
+  "steps": [
+   "Place 3 cones spaced out along the half-court line. All players have a ball and are divided into two teams.",
+   "Each team makes 3 lines on its baseline, lining up with the cones at half court.",
+   "The first players in each line dribble to meet each other at the cones; they keep the dribble in one hand and play rock, paper, scissors with the other.",
+   "Rock (a fist) beats scissors, scissors (two fingers) beats paper, paper (a flat hand) beats rock; each player counts to 3 and shows a sign.",
+   "The winner pivots and dribbles to their hoop to score; the other player dribbles after them, putting pressure on the lay-up.",
+   "A made lay-up scores 1 point for the attacker's team; the first team to 10 points wins. Players return to their baseline and join a different line."
+  ],
+  "stepsZh": [
+   "沿中线间隔摆3个标志桶。全体都持球，分成两队。",
+   "每队在本队底线排成3路纵队，对准中线的标志桶。",
+   "每路排头运球到标志桶处与对手相遇；一只手保持运球，用另一只手玩石头剪刀布。",
+   "石头（拳头）赢剪刀，剪刀（两根手指）赢布，布（手掌摊平）赢石头；双方数到3一起出手。",
+   "赢的一方转身，运球攻向本队篮筐得分；输的一方运球追上去，给上篮施加压力。",
+   "上篮投进，进攻方所在队得1分；最先得10分的队获胜。之后回到本队底线，换一路纵队排队。"
+  ],
+  "points": [
+   "If there are players in the key when going for the lay-up, players can come to a jump stop for a shot."
+  ],
+  "pointsZh": [
+   "上篮时如果罚球区里有人，可以跳步急停后投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 10 (Rock, Paper, Scissors Game): the item agrees. Steps and the key point from the plan; it gives no loads or diagram.",
+  "notDrawn": "The source shows no diagram; the line spacing is not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Chase lay-ups",
+  "age": "U8",
+  "block": "compete",
+  "type": "layups",
+  "group": "Rebounding and lay-ups",
+  "kind": "activity",
+  "name": "Chase lay-ups",
+  "nameZh": "追逐上篮",
+  "howItRuns": "Partners with one ball. The ball handler starts at a spot such as the right wing; the partner starts about 2 strides behind at a cone. On \"Go\" the ball handler dribbles in for a lay-up and the partner runs to catch up and contest. Both go to the back of the line and switch roles. Change spots, and change the gap to suit ability. Next step: extra points for scoring in set ways, such as underhand, weak hand or off two feet; or add a second attacker and defender, so a ball handler who is cut off can pass.",
+  "source": "[Jr. NBA Rookie Plan 9](https://jr.nba.com/basketball-practice-plans/rookie/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组一个球。持球人从指定位置出发，例如右侧翼；搭档在持球人身后约2大步、一个标志桶处出发。教练喊“走”，持球人运球上篮，搭档从后面追，干扰上篮。两人都回到队尾并交换角色。变换出发位置，并根据能力调整前后距离。进阶：用指定方式得分可加分，例如低手上篮、非惯用手上篮或双脚起跳上篮；或加一名进攻人和一名防守人，持球人被拦住时可以传给新队友。",
+  "seq": 174,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 9",
+  "sourcePage": "Rookie Plan 9, Building Skills – Shooting: Chase lay-ups (3 minutes)",
+  "steps": [
+   "Partner up with one ball.",
+   "The player with the ball starts at a set spot, such as the right wing; the partner starts about 2 strides behind, at a cone.",
+   "When the coach says \"Go\", the ball handler dribbles in for a lay-up while the partner runs from behind to catch up and contest it.",
+   "The pair go to the back of the line and switch positions.",
+   "Change the spots on the court and vary the distance between attacker and defender to suit the players."
+  ],
+  "stepsZh": [
+   "两人一组，一个球。",
+   "持球人从指定位置出发，例如右侧翼；搭档在身后约2大步、一个标志桶处出发。",
+   "教练喊“走”，持球人运球上篮，搭档从后面追上来干扰上篮。",
+   "两人回到队尾，交换角色。",
+   "变换出发位置，并根据队员能力调整进攻人和防守人之间的距离。"
+  ],
+  "points": [
+   "Emphasize the correct hand and foot until the movement becomes natural for the players."
+  ],
+  "pointsZh": [
+   "强调用对手、迈对脚，直到动作变得自然。"
+  ],
+  "variations": [
+   "Technical load: award extra points when the attacker scores in a set way (underhand, with the weak hand, off two feet, etc.).",
+   "Tactical load: add a second attacker and a second defender. The new defender starts a fair distance across from the ball handler and has to run to stop the ball; the second attacker starts further behind the second defender. The ball handler scores, or passes to the new teammate if cut off."
+  ],
+  "variationsZh": [
+   "技术负荷：进攻人用指定方式得分时加分（低手上篮、非惯用手上篮、双脚起跳上篮等）。",
+   "战术负荷：再加一名进攻人和一名防守人。新防守人站在持球人对面、相隔一段距离，要跑过去拦球；第二名进攻人站在第二名防守人身后更远处。持球人可以自己上篮，被拦住时传给新队友。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 9 (Chase lay-ups): the item agrees. Steps, the key point and both loads from the plan. Starter Plan 8 (Chase Lay-Ups) and Starter Plan 11 (Partner Lay-Ups) print the same drill from the right wing at the 3-point line, with the next pair starting immediately behind and no loads; the full-court version (All-Star Plan 6) is a new item in this batch.",
+  "notDrawn": "The source shows no diagram, and the start spot is any spot the coach picks.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Frequent Flyers",
+  "age": "U8",
+  "block": "compete",
+  "type": "layups",
+  "group": "Rebounding and lay-ups",
+  "kind": "activity",
+  "name": "Frequent Flyers",
+  "nameZh": "环球飞人",
+  "howItRuns": "About 5 cones round the perimeter, each named after a city. Attackers outnumber defenders (3:1, 4:2, 5:2 and so on). Each attacker has a ball and starts at a cone; the defenders start in the lane. Attackers dribble in and try to score in the paint while the defence tries to stop them, with one shot per drive. A make from a cone \"stamps the passport\" there, and the player then tries the cones not yet scored from; after a miss they may start from any of those. The first to score from every cone wins.",
+  "source": "[Jr. NBA Rookie Plan 7](https://jr.nba.com/basketball-practice-plans/rookie/page/7/), 8, 12",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "外围摆约5个标志桶，每个以一座城市命名。分成进攻和防守两组，进攻人数要多（3:1、4:2、5:2等）。每名进攻人持球，从一个标志桶出发；防守人都从罚球区内出发。比赛开始，进攻人运球突入，争取在罚球区内得分，防守人阻止。从某个标志桶出发投进，就在那里“盖了护照章”，之后去尚未得分的标志桶出发；投失后，可以从任一尚未得分的标志桶重新出发。最先在所有位置都得分的人获胜。换人再玩。",
+  "seq": 175,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 7; Rookie Practice Plan 8; Rookie Practice Plan 12",
+  "sourcePage": "Rookie Plan 7, Building Skills – Shooting: Frequent Flyers (2 games); identical in Rookie Plans 8 and 12 and Starter Plan 11",
+  "steps": [
+   "Place about 5 cones around the perimeter and name each after a city.",
+   "Divide the players into offense and defense, with more on offense (3:1, 4:2, 5:2, etc.).",
+   "Every attacker has a ball and starts at a cone; the defense all start in the lane.",
+   "When the game starts, the attackers try to dribble in and score inside the paint while the defense tries to stop them.",
+   "A made shot from a cone \"stamps the passport\" there; the player then tries to score from the cones not yet scored from. After a miss, start at any cone not yet scored from.",
+   "The first player to score from all spots wins. Change players and play again."
+  ],
+  "stepsZh": [
+   "在外围摆约5个标志桶，每个以一座城市命名。",
+   "把队员分成进攻和防守两组，进攻人数多于防守（3:1、4:2、5:2等）。",
+   "每名进攻人持球，从一个标志桶出发；防守人都从罚球区内出发。",
+   "比赛开始，进攻人运球突入，争取在罚球区内得分，防守人设法阻止。",
+   "从某个标志桶出发投进，就在那里“盖了护照章”，之后再去尚未得分的标志桶出发。投失后，可以从任一尚未得分的标志桶出发。",
+   "最先在所有位置都得分的人获胜。换人再玩。"
+  ],
+  "points": [
+   "Only allow 1 shot per drive.",
+   "Adjust the number of defenders to make the game easier or harder."
+  ],
+  "pointsZh": [
+   "每次突破只能投一次。",
+   "增减防守人数，让游戏更容易或更难。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plans 7, 8 and 12 and Starter Plan 11 (the same text in all four): the item agrees. Steps and key points from the plan; it gives no loads or diagram.",
+  "notDrawn": "The source shows no diagram; the cones are 'around the perimeter' at no fixed spots.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Press Lay-up (Drück-Korbleger)",
+  "age": "U10",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Press Lay-up",
+  "nameZh": "按球上篮",
+  "howItRuns": "Players spread over all the baskets. For a right-hander: press the ball to the floor while stepping with the left foot, take two ground contacts (right, left), jump off the left leg, pull the swing-leg knee up and shoot one-handed off the backboard. Teach the shot before the lay-up, and bend the knees deeply for a clear start. Next step: more advanced players learn both sides, right with the right hand and left with the left.",
+  "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.7",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "队员分散到所有可用的篮筐。以右手投篮者为例：左脚上步的同时把球向下按到地上，接着两次触地（右、左），左腿起跳，提起摆动腿的膝盖，单手把球打板投进。先教投篮，再教上篮；这个预备动作要求队员把身体放低，动作开始得很清楚。进阶：能力较强的队员可以学两侧上篮——右侧用右手，左侧用左手。",
+  "seq": 207,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.7, Korbleger — original title: Drück-Korbleger",
+  "steps": [
+   "Spread the players over all the baskets available.",
+   "Press the ball to the floor; a right-hander steps with the left foot at the same time.",
+   "Take two ground contacts (a right-hander: right, left).",
+   "Jump off (a right-hander off the left leg), pull the knee of the swing leg up and shoot the ball one-handed off the backboard into the basket."
+  ],
+  "stepsZh": [
+   "让队员分散到所有可用的篮筐。",
+   "把球向下按到地上；右手投篮者同时左脚上一步。",
+   "两次触地（右手投篮者：右、左）。",
+   "起跳（右手投篮者用左腿），提起摆动腿的膝盖，单手把球打板投进篮筐。"
+  ],
+  "points": [
+   "This preliminary form is valuable because players have to go low and so get a clear start to the movement.",
+   "Teach the shot first, and the lay-up only later."
+  ],
+  "pointsZh": [
+   "这个预备动作很有价值：队员必须把身体放低，因此动作开始得很清楚。",
+   "先教投篮，之后再教上篮。"
+  ],
+  "variations": [
+   "More able players can try to learn the lay-up from both sides (from the right with the right hand, from the left with the left)."
+  ],
+  "variationsZh": [
+   "能力较强的队员可以尝试学两侧上篮（右侧用右手，左侧用左手）。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against BASPO 'Basketball in der Schule' p.7 (Drück-Korbleger): the item agrees. Corrected the name — the German original moved to sourcePage. Steps, the two remarks and the both-sides progression are the article's. The same page's Hütchen-Spiel uses this lay-up (the shooting item Cone Game).",
+  "notDrawn": "The source shows no figure and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Star Lay-up",
+  "age": "U10",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Star Lay-up",
+  "nameZh": "星星上篮",
+  "howItRuns": "1 dribbles and passes to 2, 2 dribbles and passes to 3, 3 dribbles and passes to 4, and 4 passes to 5, who shoots a lay-up. 6 rebounds and passes, and the activity continues. Players move to the line they passed to and call for the ball. Next step: players lead for the ball instead of dribbling. Both sources show the start positions only in their figures. The Mini manual's version differs: groups of at least 6, 5 dribbles in for the lay-up, 2 rebounds and the shooter moves to 2's spot.",
+  "source": "Start Coaching, Plan 4; Mini p.26, item 9",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "1号运球后传给2号，2号运球后传给3号，3号运球后传给4号，4号传给5号，5号上篮。6号抢篮板球后传球，练习继续。队员传球后跑到接球的那一队，并喊着要球。进阶：不运球，改为摆脱接球。两份资料都只在示意图中标出起始站位。小篮球手册的版本有所不同：每组至少6人，由5号运球上篮，2号抢篮板球，投篮人跑到2号的位置。",
+  "seq": 208,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches); Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Start Coaching Practice Plan #4, Individual Skills, p.26: Star Lay-up (5 mins); Mini p.26, 4.4 Passing, item 9 (Star Lay-ups)",
+  "steps": [
+   "1 dribbles and passes to 2.",
+   "2 dribbles and passes to 3.",
+   "3 dribbles and passes to 4.",
+   "4 passes to 5, who shoots a lay-up.",
+   "6 rebounds and passes, and the activity continues.",
+   "Players move to the line that they passed to."
+  ],
+  "stepsZh": [
+   "1号运球后传给2号。",
+   "2号运球后传给3号。",
+   "3号运球后传给4号。",
+   "4号传给5号，5号上篮。",
+   "6号抢篮板球后传球，练习继续。",
+   "队员传球后跑到接球的那一队。"
+  ],
+  "points": [
+   "Call for the ball."
+  ],
+  "pointsZh": [
+   "喊着要球。"
+  ],
+  "variations": [
+   "Instead of dribbling, players can lead for the ball.",
+   "Mini's version (p.26 item 9): groups of at least 6; each player follows the pass to stand behind the receiver; 5 dribbles for a lay-up, which 2 rebounds; after shooting, 5 moves to the spot where 2 was."
+  ],
+  "variationsZh": [
+   "不运球，改为摆脱接球。",
+   "小篮球手册的版本（第26页第9项）：每组至少6人；每名队员传球后跟着球站到接球人身后；5号运球上篮，2号抢篮板球；投篮后5号跑到2号原来的位置。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against Start Coaching Plan #4 p.26 (text and figure) and Mini p.26 item 9 (EN, CN and figure, PDF page 28). Corrected one sentence: the item said neither text gives positions and only FIBA's manual shows them, but Start Coaching's figure shows them too. Steps, the teaching point and the 'lead for the ball' progression are Start Coaching's; the Mini version is a variation. The CN manual's item 9 is garbled (5次传球后上篮…投篮5次后), so the Chinese here follows the English. Drawn from the Start Coaching figure.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Dribble, pass, follow the pass — 5 finishes",
+     "text": "As in Start Coaching's figure: 1 on the left near the baseline (6 waits behind the baseline), 2 at the right free-throw-line extended, 3 at the left, 4 at the right baseline corner of the lane, 5 at the top. 1 dribbles in and passes to 2; 2 dribbles in and passes to 3; 3 dribbles in and passes to 4; 5 cuts in, 4 passes to 5, who shoots a lay-up. 6 rebounds. Each passer then joins the line they passed to (not drawn).",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         4.5,
+         0.8
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         14.05,
+         5.8
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         0.9,
+         5.8
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         9.9,
+         0.55
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         7.15,
+         10.3
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         3.5,
+         -0.3
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          4.5,
+          0.8
+         ],
+         [
+          5.9,
+          2.2
+         ],
+         [
+          7.15,
+          3.2
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 2,
+        "path": [
+         [
+          7.15,
+          3.2
+         ],
+         [
+          14.05,
+          5.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          14.05,
+          5.8
+         ],
+         [
+          11.9,
+          5.95
+         ],
+         [
+          9.85,
+          6.05
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "pass",
+        "player": 2,
+        "receiver": 3,
+        "path": [
+         [
+          9.85,
+          6.05
+         ],
+         [
+          0.9,
+          5.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          0.9,
+          5.8
+         ],
+         [
+          2.6,
+          4.9
+         ],
+         [
+          4.2,
+          4.1
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "pass",
+        "player": 3,
+        "receiver": 4,
+        "path": [
+         [
+          4.2,
+          4.1
+         ],
+         [
+          9.9,
+          0.55
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 5,
+        "path": [
+         [
+          7.15,
+          10.3
+         ],
+         [
+          6.6,
+          4.2
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "pass",
+        "player": 4,
+        "receiver": 5,
+        "path": [
+         [
+          9.9,
+          0.55
+         ],
+         [
+          6.6,
+          4.2
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 5,
+        "path": [
+         [
+          6.6,
+          4.2
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Spin Step-In Drill",
+  "age": "U10",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Spin Step-In Drill",
+  "nameZh": "旋转抛球上步练习",
+  "howItRuns": "One line on the baseline, each player with a ball; use several baskets. Three cones go around the paint: just above the block, in the middle of the lane and just above the opposite block. At the first cone, spin the ball out in front, step forward and land on the inside foot. Once square and balanced, repeat at the middle cone. At the third cone, plant the inside foot and shoot. The shooter rebounds and goes to the back of the line; the next player starts when the one ahead reaches the middle cone. Work in both directions.",
+  "source": "[Jr. NBA Starter Plan 4](https://jr.nba.com/basketball-practice-plans/starter/page/4/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "在底线排成一路纵队，每人一球；尽量多用几个篮筐。在罚球区周围放三个标志桶：一个在低位稍上方，一个在罚球区中间，一个在对侧低位稍上方。到第一个标志桶前，把球旋转着抛到身前，向前移动，用内侧脚踏步接球。站正、站稳后，到中间的标志桶重复同样动作。站正、站稳后，再到第三个标志桶，内侧脚踩实，这次投篮。投篮人自己抢篮板球，然后回到队尾；前一名队员到达中间标志桶时，下一名队员才出发。两个方向都要练。",
+  "seq": 209,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 4",
+  "sourcePage": "Starter Plan 4, Building Skills – Shooting: Spin Step-In Drill (1 x 2 minutes each way)",
+  "steps": [
+   "Each player gets a ball and starts in 1 line on the baseline; use multiple baskets.",
+   "Place 3 cones around the paint: 1 just above the block, 1 in the middle of the lane and 1 just above the opposite block.",
+   "Spin the ball out in front of the first cone, move forward and step into the ball with the inside foot.",
+   "Once square and balanced, repeat at the cone in the middle of the paint.",
+   "Once square and balanced again, move to the 3rd cone, plant the inside foot and this time shoot.",
+   "Get the rebound and go to the back of the line. The next player starts once the player in front is at the middle cone."
+  ],
+  "stepsZh": [
+   "每人一球，在底线排成一路纵队；多用几个篮筐。",
+   "在罚球区周围放3个标志桶：一个在低位稍上方，一个在罚球区中间，一个在对侧低位稍上方。",
+   "在第一个标志桶前把球旋转着抛到身前，向前移动，用内侧脚踏步接球。",
+   "站正、站稳后，在罚球区中间的标志桶重复同样的动作。",
+   "再次站正、站稳后，移动到第3个标志桶，内侧脚踩实，这次投篮。",
+   "自己抢篮板球，回到队尾。前一名队员到达中间标志桶时，下一名队员出发。"
+  ],
+  "points": [
+   "Work on balance and good footwork.",
+   "Be sure to go both directions."
+  ],
+  "pointsZh": [
+   "练习平衡和正确的脚步。",
+   "两个方向都要练。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 4 (Spin Step-In Drill): the item agrees. Steps and key points from the plan; it gives no loads or diagram (a video only).",
+  "notDrawn": "The source shows no diagram, and where the line stands on the baseline is not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|routine|Chaos Layups",
+  "age": "U12",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Chaos Layups",
+  "nameZh": "混乱上篮",
+  "howItRuns": "As many players with a ball as possible, split evenly across the baskets. Players start outside the three-point line and dribble the whole time. They may drive, but may shoot a lay-up only inside a set area (inside the lane lines or the restricted area), and after each attempt they dribble back outside the three-point line. The coach adds \"chaos\": weak-hand finishes only, a few defenders at each basket to pressure the shooters, or a time limit to see who makes the most. Encourage players to dribble around the arc to find open space. Next step: limit the lay-up area to one side of the basket, or add up scores in teams of three or four.",
+  "source": "[Jr. NBA All-Star Plan 1](https://jr.nba.com/basketball-practice-plans/all-star/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/",
+  "fibaNameZh": null,
+  "howItRunsZh": "尽量让更多球员每人一球，平均分到各个篮筐。球员从三分线外出发，全程运球。可以突破，但只有进入指定区域（罚球区两条边线以内，或无撞人半圆区内）才能上篮；每次出手后都要运球回到三分线外。教练加入“混乱”规则：只能用非惯用手完成；每个篮筐派几名防守人给投篮人施压；或限时比谁投进最多。鼓励球员沿三分线运球，寻找空当上篮。进阶：把上篮区域限定在篮筐一侧，或分成三四人一队累计得分。",
+  "seq": 279,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 1",
+  "sourcePage": "All-Star Plan 1, Building Skills – Shooting: Chaos Layups",
+  "steps": [
+   "Give as many players as possible a ball and divide them as evenly as possible across the baskets.",
+   "Set a lay-up area: within the lane lines, or inside the restricted area.",
+   "Start outside the three-point line, dribbling all the time; drive to the basket and attempt a lay-up only once inside the lay-up area.",
+   "After each attempt, dribble back outside the three-point line before attempting another.",
+   "The coach adds constraints for a chaotic environment: weak-hand finishes (non-dominant hand only); a few defenders at each basket to pressure the shooters; a time limit to see who makes the most lay-ups."
+  ],
+  "stepsZh": [
+   "尽量让更多球员每人一球，尽量平均分到各个篮筐。",
+   "指定上篮区域：罚球区两条边线以内，或无撞人半圆区内。",
+   "从三分线外出发，全程运球；突破到篮下，只有进入上篮区域后才能上篮。",
+   "每次出手后，先运球回到三分线外，再进行下一次上篮。",
+   "教练加入限制条件，制造混乱：只能用非惯用手完成；每个篮筐派几名防守人给投篮人施压；限时比谁投进最多。"
+  ],
+  "points": [
+   "Encourage players to dribble around the arc to find open space for a lay-up."
+  ],
+  "pointsZh": [
+   "鼓励球员沿三分线运球，寻找空当上篮。"
+  ],
+  "variations": [
+   "Technical load: after a couple of rounds, limit the lay-up area to just one side of the basket.",
+   "Competitive load: make teams of three or four and add up their scores."
+  ],
+  "variationsZh": [
+   "技术负荷：几轮之后，把上篮区域限定在篮筐的一侧。",
+   "竞赛负荷：分成三四人一队，累计全队得分。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against All-Star Plan 1 (Chaos Layups). Corrected: the plan lists three constraints and the item had two — the defenders applying pressure is added — and the plan's advice to dribble around the arc for space is added. Steps, the point and both loads are the plan's.",
+  "notDrawn": "Free dribbling and driving at every basket — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|routine|1 on 1 Finishing Game",
+  "age": "U12",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "1 on 1 Finishing Game",
+  "nameZh": "1对1抢先终结",
+  "howItRuns": "Two players, each with a ball, on either side of the hoop, dribbling with a set hand. On the whistle both try to finish first, at the front of the rim or on the opposite side. Phase 1: only 1 dribble. Phase 2: finish on the opposite side of the rim. Phase 3: no backboard. Rotate quickly, bringing in two new players after a few rounds.",
+  "source": "[Jr. NBA All-Star Plan 10](https://jr.nba.com/basketball-practice-plans/all-star/page/10/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/10/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两名球员各持一球，分站篮筐两侧，用指定的手运球。哨响后，两人比谁先完成：在篮筐正面或篮筐另一侧出手。第1阶段：只能运球1次。第2阶段：必须在篮筐另一侧完成。第3阶段：不能打板。快速轮换，几轮后换两名新球员上场。",
+  "seq": 280,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 10",
+  "sourcePage": "All-Star Plan 10, Building Skills – Shooting: 1 on 1 Finishing Game",
+  "steps": [
+   "Two players, both with a ball, start on either side of the hoop, dribbling with a set hand.",
+   "On the whistle, both try to be first to finish, at the front of the rim or on the other side of the rim.",
+   "Rotate quickly, with two new players jumping in after a few rounds."
+  ],
+  "stepsZh": [
+   "两名球员各持一球，分站篮筐两侧，用指定的手运球。",
+   "哨响后，两人比谁先完成：在篮筐正面或篮筐另一侧出手。",
+   "快速轮换，几轮后换两名新球员上场。"
+  ],
+  "variations": [
+   "Phase 1: players may take only 1 dribble.",
+   "Phase 2: players must finish on the opposite side of the rim.",
+   "Phase 3: players may not use the backboard."
+  ],
+  "variationsZh": [
+   "第1阶段：只能运球1次。",
+   "第2阶段：必须在篮筐另一侧完成。",
+   "第3阶段：不能打板。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 10 (1 on 1 Finishing Game): the item agrees. Steps from the plan; the three phases are its progression. No key points or diagram.",
+  "notDrawn": "The source shows no diagram; 'either side of the hoop' does not fix the spots.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|routine|Backdoor Pass Lay-Up Drill",
+  "age": "U14",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Backdoor Pass Lay-Up Drill",
+  "nameZh": "反跑传球上篮",
+  "howItRuns": "Two lines, one at the top and one on the wing or in the corner, with the balls in the top line; two groups or four lines per basket, based on numbers. The ball handler dribbles toward the wing. The wing player times the cut, steps up, then cuts backdoor, and the ball handler snaps a bounce pass to the cutter for a lay-up. Players rebound and switch lines. 20 makes.",
+  "source": "[Jr. NBA MVP Plan 4](https://jr.nba.com/basketball-practice-plans/mvp/page/4/), 11",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两路纵队，一路在弧顶，一路在侧翼或底角，球在弧顶一队；根据人数，每个篮筐可分两组或排四路纵队。持球人向侧翼运球。侧翼队员把握切入时机，先上提，再背切，持球人快速击地传球给切入的队员上篮。传球、上篮后，两人抢篮板球并交换队列。投进20个。",
+  "seq": 354,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 4; MVP Practice Plan 11",
+  "sourcePage": "MVP Plan 4, Building Skills – Offense: Backdoor Pass Lay-Up Drill (20 makes); identical in MVP Plan 11",
+  "steps": [
+   "Make 2 lines, 1 at the top and one on the wing or in the corner; the balls start in the line at the top.",
+   "The player with the ball dribbles towards the wing.",
+   "The wing player times the cut: step up, then back cut.",
+   "The ball handler snaps a bounce pass to the cutter, who takes a lay-up.",
+   "After the pass and the lay-up, the players get the rebound, switch lines and continue.",
+   "Depending on numbers, use 2 groups or 4 lines at each basket."
+  ],
+  "stepsZh": [
+   "排成2路纵队，一路在弧顶，一路在侧翼或底角；球在弧顶一队。",
+   "持球人向侧翼运球。",
+   "侧翼队员把握切入时机：先上提，再背切。",
+   "持球人快速击地传球给切入的队员，切入队员上篮。",
+   "传球、上篮后，两人抢篮板球，交换队列，继续进行。",
+   "根据人数，每个篮筐可分2组或排4路纵队。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plans 4 and 11 (the same text): the item agrees. Steps from the plan; it gives no key points, loads or diagram.",
+  "notDrawn": "The source shows no diagram, and the wing line may stand on the wing or in the corner.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|routine|Filling the Corner Drill",
+  "age": "U14",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Filling the Corner Drill",
+  "nameZh": "填补底角",
+  "howItRuns": "One line on each wing, with a ball in one line. The ball handler drives baseline side, looking to score. As they drive, the player on the other wing drops to fill the corner. Near the basket the driver passes to the corner player, who is ready with hands up and knees bent, and who catches and shoots. Players rebound and switch lines. The team keeps going until it reaches the set number of makes, then repeats the other way. Printed as 2 games to 8.",
+  "source": "[Jr. NBA MVP Plan 3](https://jr.nba.com/basketball-practice-plans/mvp/page/3/), 9",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两侧侧翼各一路纵队，球在其中一队。持球人沿底线一侧突破，带着得分的想法运球进罚球区。突破的同时，另一侧侧翼队员下沉填补底角。接近篮下时，突破者传球给底角队员；底角队员双手举起、屈膝，准备接球投篮。两人抢篮板球后交换队列。后面的队员接着做，直到全队投进规定数量，再换另一侧做。原资料标为“2局，每局投进8个”。",
+  "seq": 355,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 3; MVP Practice Plan 9",
+  "sourcePage": "MVP Plan 3, Building Skills – Offense: Filling the Corner Drill (2 games to 8); identical in MVP Plan 9 (diagrams filed as JrNBA_AllStar_PP3_FillingtheCornerDrill 1–3, shown on both MVP pages)",
+  "steps": [
+   "Make one line on a wing with a ball and another line on the other wing.",
+   "The player with the ball drives towards the basket on the baseline side.",
+   "As the player drives, the player on the other wing drops to fill the corner.",
+   "Close to the basket, the driver passes to the teammate in the corner, who catches and shoots.",
+   "The players get the rebound and switch lines.",
+   "The next players continue until the team has made the set number of shots, then do the same the other way."
+  ],
+  "stepsZh": [
+   "一侧侧翼排一路纵队并持球，另一侧侧翼排另一路纵队。",
+   "持球人沿底线一侧向篮筐突破。",
+   "突破的同时，另一侧侧翼队员下沉填补底角。",
+   "接近篮下时，突破者把球传给底角的队友，队友接球投篮。",
+   "两人抢篮板球后交换队列。",
+   "后面的队员接着做，直到全队投进规定数量，再换另一个方向做。"
+  ],
+  "points": [
+   "Players should dribble into the paint thinking of scoring.",
+   "Make a good pass to the player in the corner, who is ready to catch with hands up and knees bent, ready to shoot."
+  ],
+  "pointsZh": [
+   "运球进罚球区时要带着得分的想法。",
+   "给底角队员传好球；底角队员双手举起、屈膝，准备接球投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plans 3 and 9 (the same text) and the three diagrams shown with it: the item agrees. Steps and key points from the plan. Drawn from the three diagrams.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Drive baseline; the other wing fills the corner",
+     "text": "As in the source's first diagram: 1 (ball) on the right wing with 2 behind, 3 on the left wing with 4 behind. 1 drives baseline side toward the basket; 3 drops to the left corner.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         12.3,
+         7.55
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         12.3,
+         9.25
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         2.6,
+         7.55
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         2.6,
+         9.25
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          12.3,
+          7.55
+         ],
+         [
+          12.15,
+          4.5
+         ],
+         [
+          11.05,
+          3.1
+         ],
+         [
+          9.75,
+          2.0
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "cut",
+        "player": 3,
+        "path": [
+         [
+          2.6,
+          7.55
+         ],
+         [
+          1.1,
+          5.0
+         ],
+         [
+          0.6,
+          2.0
+         ]
+        ],
+        "shape": "curved"
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Pass to the corner, catch and shoot",
+     "text": "As in the second diagram: near the basket 1 passes to 3 in the corner, who shoots. 2 and 4 step up to the front of their lines.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         9.4,
+         2.1
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         12.3,
+         7.55
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         0.95,
+         2.1
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         2.6,
+         7.55
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 3,
+        "path": [
+         [
+          9.4,
+          2.1
+         ],
+         [
+          0.95,
+          2.1
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 3,
+        "path": [
+         [
+          0.95,
+          2.1
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Switch lines; the next pair goes",
+     "text": "As in the third diagram: the players switch lines (1 now waits behind 4, 3 behind 2), and 2 drives while 4 fills the corner.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         2.65,
+         9.2
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         12.3,
+         7.5
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         12.3,
+         9.2
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         2.65,
+         7.5
+        ]
+       }
+      ],
+      "balls": [
+       2
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          12.3,
+          7.5
+         ],
+         [
+          12.15,
+          4.5
+         ],
+         [
+          11.05,
+          3.1
+         ],
+         [
+          9.75,
+          2.0
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "cut",
+        "player": 4,
+        "path": [
+         [
+          2.65,
+          7.5
+         ],
+         [
+          1.1,
+          5.0
+         ],
+         [
+          0.6,
+          2.0
+         ]
+        ],
+        "shape": "curved"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|routine|Reverse Pivot Series",
+  "age": "U14",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Reverse Pivot Series",
+  "nameZh": "后转身系列",
+  "howItRuns": "Two lines on the wings with balls. The first player stands wide off the block facing the ball line, catches a pass, does the move, rebounds and goes to the back of the line; the passer is next. Then the other side. The eight moves: (1) reverse pivot rip for a lay-up; (2) reverse pivot rip opposite for a lay-up; (3) reverse pivot straight into a jab and shot; (4) reverse pivot opposite straight into a jab and shot; (5) reverse pivot, jab, attack opposite for a pull-up; (6) the same off the opposite foot; (7) reverse pivot, jab, attack opposite for a move of choice; (8) the same off the opposite foot. 2 each side.",
+  "source": "[Jr. NBA MVP Plan 7](https://jr.nba.com/basketball-practice-plans/mvp/page/7/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两侧侧翼各一路纵队，持球。第一人站在低位外侧拉开，面向持球的队列，接球后做动作，自己抢篮板球，排到队尾；传球人接着成为下一个投篮人。然后换另一侧。八个动作：（1）后转身扫球上篮；（2）后转身向反方向扫球上篮；（3）后转身后直接接试探步投篮；（4）反方向后转身后直接接试探步投篮；（5）后转身、试探步，向反方向突破急停跳投；（6）同上，换另一只脚做后转身；（7）后转身、试探步，向反方向突破后自选动作；（8）同上，换另一只脚做后转身。每侧各2次。",
+  "seq": 356,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 7",
+  "sourcePage": "MVP Plan 7, Building Skills – Footwork and Conditioning: Reverse Pivot Series (2 each side)",
+  "steps": [
+   "Start in two lines on the wings with the balls; the first player stands wide off the block, facing the line with the balls.",
+   "The player in line passes to the player facing them, who makes the move, gets the rebound and goes to the back of the line.",
+   "The passer becomes the next shooter.",
+   "Do the same from the opposite side.",
+   "The 8 moves: reverse pivot rip for a lay-up; reverse pivot rip opposite for a lay-up; reverse pivot straight into a jab and shot; reverse pivot opposite straight into a jab and shot; reverse pivot, jab and attack opposite for a pull-up; the same off the opposite foot; reverse pivot, jab and attack opposite for a move of choice; the same off the opposite foot."
+  ],
+  "stepsZh": [
+   "在两侧侧翼各排一路纵队，球在队列里；第一人站在低位外侧拉开，面向持球的队列。",
+   "队列中的人把球传给对面的队员，接球人做动作，自己抢篮板球，回到队尾。",
+   "传球人成为下一个投篮人。",
+   "另一侧做同样的练习。",
+   "8个动作：后转身扫球上篮；后转身向反方向扫球上篮；后转身后直接接试探步投篮；反方向后转身后直接接试探步投篮；后转身、试探步，向反方向突破急停跳投；同上，换另一只脚；后转身、试探步，向反方向突破后自选动作；同上，换另一只脚。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 7 (Reverse Pivot Series): the item agrees, including the eight moves. Steps from the plan (its eighth line misprints 'Opposite foot opposite foot'); no key points, loads or diagram. Chinese terms aligned with the glossary (扫球 for rip, 低位 for block).",
+  "notDrawn": "The source shows no diagram; 'wide off the block' and 'on the wings' do not fix the spots.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|In & Out Around the Lane",
+  "age": "U16",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "In & Out Around the Lane",
+  "nameZh": "沿罚球区边线内外运球上篮",
+  "howItRuns": "A ball each, in one line on the baseline where it meets the lane line; use more baskets if needed. The first player takes a dribble, then makes a quick in-and-out move coming up the lane line, repeating it 2 to 3 more times until past the elbow. Above the elbow they turn the corner back toward the basket and attack for a lay-up. The next player starts when the one ahead is halfway up the lane. 3 each side.",
+  "source": "[Jr. NBA MVP Plan 7](https://jr.nba.com/basketball-practice-plans/mvp/page/7/), 12",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球，在底线与罚球区边线交界处排成一路纵队；人多可多用几个篮筐。排头先运一次球，然后沿罚球区边线向上做一次快速内外运球，再重复2–3次，直到运过肘区。过了肘区，转向篮筐进攻上篮。前一人运到罚球区一半时，下一人出发。每侧3次。",
+  "seq": 429,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 7; MVP Practice Plan 12",
+  "sourcePage": "MVP Plan 7, Building Skills – Ball Handling: In & Out Around the Lane (3 each side); identical in MVP Plan 12",
+  "steps": [
+   "Each player gets a ball; line up on the baseline where the lane line meets it.",
+   "The first player takes a dribble, then drops into a quick in-and-out move coming up the lane line.",
+   "Do this 2 to 3 more times up the lane line until past the elbow.",
+   "Above the elbow, turn the corner back towards the basket and attack for a lay-up.",
+   "As soon as the player in front is halfway up the lane, the next player starts.",
+   "Continue for the set reps; use more baskets if needed."
+  ],
+  "stepsZh": [
+   "每人一球，在底线与罚球区边线交界处排队。",
+   "排头先运一次球，然后沿罚球区边线向上，做一次快速内外运球。",
+   "沿罚球区边线再做2–3次，直到运过肘区。",
+   "过了肘区，转向篮筐，进攻上篮。",
+   "前一人运到罚球区一半时，下一人马上出发。",
+   "做完规定次数；人多可多用几个篮筐。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plans 7 and 12 (the same text) and the two diagrams: the item agrees ('take a dribble, then' added from the plan). Steps from the plan; no key points or loads. Drawn from the two diagrams.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "In-and-out moves up the lane line",
+     "text": "As in the source's first diagram: a line on the baseline at the lane line (1, then 2 and 3, each with a ball). 1 dribbles up the lane line with three quick in-and-out moves until past the elbow.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         5.05,
+         -0.3
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         3.9,
+         -0.3
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         2.75,
+         -0.3
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          5.05,
+          -0.3
+         ],
+         [
+          5.05,
+          1.2
+         ],
+         [
+          5.6,
+          1.6
+         ],
+         [
+          4.6,
+          1.9
+         ],
+         [
+          5.05,
+          2.3
+         ],
+         [
+          5.05,
+          3.4
+         ],
+         [
+          5.6,
+          3.8
+         ],
+         [
+          4.6,
+          4.1
+         ],
+         [
+          5.05,
+          4.5
+         ],
+         [
+          5.05,
+          5.4
+         ],
+         [
+          5.6,
+          5.8
+         ],
+         [
+          4.6,
+          6.1
+         ],
+         [
+          5.05,
+          6.4
+         ]
+        ],
+        "shape": "straight"
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Turn the corner and attack for a lay-up",
+     "text": "As in the second diagram: above the elbow 1 turns back toward the basket and attacks for a lay-up; 2 has started up the lane line, since 1 passed halfway.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         5.6,
+         6.4
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         5.05,
+         -0.3
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         3.9,
+         -0.3
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          5.6,
+          6.4
+         ],
+         [
+          7.6,
+          5.2
+         ],
+         [
+          8.6,
+          3.1
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "shot",
+        "player": 1,
+        "path": [
+         [
+          8.6,
+          3.1
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          5.05,
+          -0.3
+         ],
+         [
+          5.05,
+          1.2
+         ],
+         [
+          5.6,
+          1.6
+         ],
+         [
+          4.6,
+          1.9
+         ],
+         [
+          5.05,
+          2.3
+         ],
+         [
+          5.05,
+          3.4
+         ],
+         [
+          5.6,
+          3.8
+         ],
+         [
+          4.6,
+          4.1
+         ],
+         [
+          5.05,
+          4.5
+         ],
+         [
+          5.05,
+          5.4
+         ],
+         [
+          5.6,
+          5.8
+         ],
+         [
+          4.6,
+          6.1
+         ],
+         [
+          5.05,
+          6.4
+         ]
+        ],
+        "shape": "straight"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|Floater Series",
+  "age": "U16",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Floater Series",
+  "nameZh": "抛投组合练习",
+  "howItRuns": "Small groups, one basket and one ball per group. Each player shoots 3 reps of 4 types of floater. First, right hand off the left leg; once everyone has taken 3, left hand off the right foot. Then floaters off two feet: 3 with the right hand, then 3 with the left. 2 sets.",
+  "source": "[Jr. NBA MVP Plan 2](https://jr.nba.com/basketball-practice-plans/mvp/page/2/), 10",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "分小组，每组找一个篮筐、一个球。每人练4种抛投，每种3次。先是左腿起跳、右手抛投；所有人轮流做完3次后，换成右脚起跳、左手抛投。然后练双脚起跳抛投：右手3次，再左手3次。共2组。",
+  "seq": 430,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 2; MVP Practice Plan 10",
+  "sourcePage": "MVP Plan 2, Building Skills – Shooting: Floater Series (2 sets); identical in MVP Plan 10",
+  "steps": [
+   "Divide into small groups; each group finds a basket and 1 ball.",
+   "Each player shoots 3 reps of 4 types of floater.",
+   "First, 3 floaters each with the right hand off the left leg.",
+   "After everyone has rotated through 3, change to the left hand off the right foot.",
+   "Next, floaters off two feet: 3 with the right hand, then 3 with the left."
+  ],
+  "stepsZh": [
+   "分成小组，每组找一个篮筐、一个球。",
+   "每人练4种抛投，每种3次。",
+   "先每人做3次左腿起跳、右手抛投。",
+   "大家轮流做完3次后，换成右脚起跳、左手抛投。",
+   "然后练双脚起跳抛投：右手3次，再左手3次。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plans 2 and 10 (the same text): the item agrees. Steps from the plan; no key points, loads or diagram.",
+  "notDrawn": "The source shows no diagram and fixes no spots.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|Jump Through the Hips & Finish",
+  "age": "U16",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Jump Through the Hips & Finish",
+  "nameZh": "转髋跳步上篮",
+  "howItRuns": "Lines, with a couple of balls at the front of each. Players dribble in as for a normal lay-up. Before reaching the basket they imagine a defender cutting in front, take a hard last dribble while jumping and twisting the hips toward the middle of the floor, land, and jump straight back up to shoot. 3 minutes each way, on both sides of the court.",
+  "source": "[Jr. NBA MVP Plan 12](https://jr.nba.com/basketball-practice-plans/mvp/page/12/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/12/",
+  "fibaNameZh": null,
+  "howItRunsZh": "排成几路纵队，每队排头放几个球。球员像正常上篮一样运球切入。快到篮下时，想象有防守人横切到身前，用力运最后一次球，同时起跳，把髋部转向球场中路，落地后立即再起跳投篮。每个方向3分钟，球场两侧都练。",
+  "seq": 431,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 12",
+  "sourcePage": "MVP Plan 12, Building Skills – Shooting: Jump Through the Hips & Finish (3 minutes each way)",
+  "steps": [
+   "Get in lines with a couple of balls at the front of each line.",
+   "Dribble in as if taking a traditional lay-up.",
+   "Before reaching the basket, imagine a defender cutting in front: take a hard last dribble as you jump and twist your hips to the middle of the floor.",
+   "On landing, quickly jump back up to shoot.",
+   "Repeat for the set time, on both sides of the court."
+  ],
+  "stepsZh": [
+   "排成几路纵队，每队排头放几个球。",
+   "像正常上篮一样运球切入。",
+   "快到篮下时，想象有防守人横切到身前：用力运最后一次球，同时起跳，把髋部转向球场中路。",
+   "落地后，迅速再起跳投篮。",
+   "在规定时间内重复，球场两侧都练。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 12 (Jump Through the Hips & Finish): the item agrees. Steps from the plan; no key points, loads or diagram.",
+  "notDrawn": "The source shows no diagram, and the lines are not placed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|Finishing Through Contact",
+  "age": "U16",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Finishing Through Contact",
+  "nameZh": "对抗中上篮",
+  "howItRuns": "A line on the wing, each player with a ball; a coach with a pad. Each player makes a dribble move and drives for a lay-up. As the player goes up to finish, the coach makes contact, with a pad or otherwise. The player rebounds and goes to the end of the line. The plan's point: finish through contact by jumping off two feet to keep balance and strength. 3 each side.",
+  "source": "[Jr. NBA MVP Plan 9](https://jr.nba.com/basketball-practice-plans/mvp/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "在侧翼排成一路纵队，每人一球；一名教练手持护垫。每人做一个运球动作后突破上篮。球员上篮时，教练用护垫或其他方式与球员身体接触。球员自己抢篮板球后回到队尾。教案要点：双脚起跳，保持平衡和力量，顶住对抗完成上篮。每侧3次。",
+  "seq": 432,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 9",
+  "sourcePage": "MVP Plan 9, Building Skills – Offense: Finishing Through Contact (3 x each side)",
+  "steps": [
+   "Start in a line on the wing, each player with a ball.",
+   "Make a dribble move and attack the basket for a lay-up.",
+   "The coach uses a pad, or another way, to foul the player going in to finish.",
+   "Get the rebound and go to the end of the line, until the set number of attempts.",
+   "Use more baskets or lines if possible."
+  ],
+  "stepsZh": [
+   "在侧翼排成一路纵队，每人一球。",
+   "做一个运球动作，突破上篮。",
+   "球员上篮时，教练用护垫或其他方式对球员犯规（身体接触）。",
+   "自己抢篮板球，回到队尾，直到做完规定次数。",
+   "条件允许时，多用几个篮筐或多排几路纵队。"
+  ],
+  "points": [
+   "Work on attacking the basket and finishing through contact by jumping off two feet to keep balance and strength."
+  ],
+  "pointsZh": [
+   "练习攻篮，并用双脚起跳保持平衡和力量，顶住身体接触完成上篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 9 (Finishing Through Contact): the item agrees. Steps and the key point from the plan; no loads or diagram.",
+  "notDrawn": "The source shows no diagram; 'a line on the wing' does not fix the spot.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|routine|Chase Layup Drill-Full Court",
+  "age": "U12",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Chase Layup Drill-Full Court",
+  "nameZh": "全场追逐上篮",
+  "howItRuns": "Partners with one ball. The ball handler starts on the elbow and the partner where the lane line meets the baseline. On the coach's signal the ball handler dribbles the full court for a lay-up while the partner runs from behind to contest it. The next pair starts right behind them, and each pair switches roles every time. Change spots as players get more comfortable.",
+  "howItRunsZh": "两人一组一个球。持球人站在肘区，搭档站在罚球区边线与底线交界处。教练示意后，持球人运球推进全场上篮，搭档从后面追上来干扰上篮。下一组紧跟着出发，每组每次都交换角色。队员熟练后变换出发位置。",
+  "source": "Jr. NBA All-Star Plan 6",
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 6",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/6/",
+  "sourcePage": "All-Star Plan 6, Competing: Chase Layup Drill-Full Court (1 x 3 minutes)",
+  "steps": [
+   "Partner up with one ball for the two.",
+   "The player with the ball starts on the elbow; the partner starts where the lane line meets the baseline.",
+   "When the coach signals, the ball handler dribbles the full court for a lay-up while the partner runs from behind to contest it.",
+   "The next pair starts immediately behind them; each pair switches positions each time.",
+   "Change spots on the court as players get more comfortable."
+  ],
+  "stepsZh": [
+   "两人一组，共用一个球。",
+   "持球人站在肘区；搭档站在罚球区边线与底线交界处。",
+   "教练示意后，持球人运球推进全场上篮，搭档从后面追上来干扰上篮。",
+   "下一组紧跟在后面出发；每组每次都交换角色。",
+   "队员熟练后，变换出发位置。"
+  ],
+  "points": [
+   "Players finish lay-ups at game speed with a real defender behind them, which demands more concentration."
+  ],
+  "pointsZh": [
+   "在身后有真实防守人的情况下，以比赛速度完成上篮，需要更集中的注意力。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from All-Star Plan 6 (Competing). Checked against every library item: Chase lay-ups (U8, Rookie Plan 9) starts on a wing two strides ahead of the chaser and goes to the near basket; this one runs the full court from the elbow with the chaser on the baseline, a pair from each end at once, as the four diagrams show. Dribbling in the Counter-attack (dribbling) has no chaser. Drawn from diagrams 1 and 2 (3 and 4 repeat them with the next pairs).",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "Dribble the full court; the partner chases",
+     "text": "As in the source's first diagram: a pair at each end. 1 (ball) at the elbow and 2 at the baseline end of the lane line; at the other end 3 (ball) at the elbow and 4 on the baseline. Next pairs wait behind the baselines: 5 (ball) and 6 behind 1 and 2, 7 (ball) and 8 behind 3 and 4. 1 and 3 dribble the length of the court for a lay-up; 2 and 4 chase.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         5.6,
+         10.9
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         -0.3,
+         9.5
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         22.3,
+         4.1
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         28.3,
+         5.5
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         -0.3,
+         11.4
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         -0.3,
+         13.4
+        ]
+       },
+       {
+        "number": 7,
+        "at": [
+         28.3,
+         3.5
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         28.3,
+         1.6
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       3,
+       5,
+       7
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          5.6,
+          10.9
+         ],
+         [
+          15.6,
+          10.9
+         ],
+         [
+          24.9,
+          9.2
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "cut",
+        "player": 2,
+        "path": [
+         [
+          -0.3,
+          9.5
+         ],
+         [
+          4.5,
+          9.5
+         ],
+         [
+          23.8,
+          7.5
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          22.3,
+          4.1
+         ],
+         [
+          12.3,
+          4.1
+         ],
+         [
+          3.0,
+          5.8
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "cut",
+        "player": 4,
+        "path": [
+         [
+          28.3,
+          5.5
+         ],
+         [
+          23.4,
+          5.5
+         ],
+         [
+          4.1,
+          7.5
+         ]
+        ],
+        "shape": "straight"
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Finish with the chaser behind; the next pairs step in",
+     "text": "As in the second diagram: 1 and 3 shoot their lay-ups with 2 and 4 contesting from behind. 5 moves up to the elbow and 6 to the lane line; 7 to the other elbow and 8 to the baseline. Then 5–8 go the same way (the source's diagrams 3 and 4), and each pair switches roles next time.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         24.9,
+         9.2
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         23.8,
+         7.5
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         3.0,
+         5.8
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         4.1,
+         7.5
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         5.6,
+         10.9
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         -0.3,
+         9.5
+        ]
+       },
+       {
+        "number": 7,
+        "at": [
+         22.3,
+         4.1
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         28.3,
+         5.5
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       3,
+       5,
+       7
+      ],
+      "actions": [
+       {
+        "kind": "shot",
+        "player": 1,
+        "path": [
+         [
+          24.9,
+          9.2
+         ],
+         [
+          26.425,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 3,
+        "path": [
+         [
+          3.0,
+          5.8
+         ],
+         [
+          1.575,
+          7.5
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "fibaNameZh": null,
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|compete|Animal Layups",
+  "age": "U12",
+  "block": "compete",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Animal Layups",
+  "nameZh": "动物上篮",
+  "howItRuns": "Several players at each basket; half start with a ball. Those without a ball start around the paint or at set spots. Attackers (with a ball) try to score quickly; defenders (without) try to steal, block or rebound a ball, and a defender who gains one becomes an attacker. Each minute, change where the attackers start. Next step: require a set dribble move before the shot, or a set finish (off two feet, one foot, or a stop and pivot).",
+  "howItRunsZh": "每个篮筐分几名球员，其中一半开始时持球。没有球的球员站在罚球区周围或指定位置。进攻人（持球）争取尽快得分；防守人（不持球）设法抢断、盖帽或抢篮板球，抢到球的防守人就转为进攻人。每分钟变换一次进攻人的出发位置。进阶：投篮前必须做指定的运球动作，或用指定方式完成（双脚起跳、单脚起跳，或急停转身）。",
+  "source": "Jr. NBA All-Star Plan 3, 10",
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 3; All-Star Practice Plan 10",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/3/",
+  "sourcePage": "All-Star Plan 3, Building Skills – Shooting: Animal Layups (5 minutes); identical in All-Star Plan 10",
+  "steps": [
+   "Divide the group so there are several players at each basket; half the players at each basket start with a ball.",
+   "Players without a ball start around the paint or at set spots.",
+   "The attackers (with a ball) try to score quickly.",
+   "The defenders (without a ball) try to steal, block or rebound a ball.",
+   "A defender who gains possession of a ball becomes an attacker.",
+   "Each minute, change where the attackers start."
+  ],
+  "stepsZh": [
+   "分组，让每个篮筐有几名球员；每个篮筐一半的球员开始时持球。",
+   "没有球的球员站在罚球区周围或指定位置。",
+   "进攻人（持球）争取尽快得分。",
+   "防守人（不持球）设法抢断、盖帽或抢到篮板球。",
+   "抢到球的防守人转为进攻人。",
+   "每分钟变换一次进攻人的出发位置。"
+  ],
+  "points": [
+   "Players must make quick decisions and adapt to changing situations; the chaotic drill makes a fun, competitive atmosphere."
+  ],
+  "pointsZh": [
+   "球员必须快速做决定，适应不断变化的情况；混乱的练习营造出有趣、有竞争的气氛。"
+  ],
+  "variations": [
+   "Technical load: require a set dribble move (for example a crossover, behind-the-back or spin) before a shot.",
+   "Technical load: set the finish — off two feet, off one foot, or with a stop and pivot."
+  ],
+  "variationsZh": [
+   "技术负荷：投篮前必须做指定的运球动作（例如体前换手运球、背后运球或转身运球）。",
+   "技术负荷：指定完成方式——双脚起跳、单脚起跳，或急停转身后出手。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from All-Star Plans 3 and 10 (the same text). Checked against every library item: Chaos Layups (All-Star Plan 1) has everyone with a ball and only optional defenders who pressure; Chaos Rebounding (rebounding) is a rebounding game; no item has ball-less defenders who turn into attackers when they win a ball.",
+  "notDrawn": "Players start anywhere around the paint — no positions to draw.",
+  "fibaNameZh": null,
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Lay-up points race",
+  "age": "U8",
+  "block": "compete",
+  "type": "layups",
+  "group": "Rebounding and lay-ups",
+  "kind": "game",
+  "name": "Lay-up points race",
+  "nameZh": "上篮积分赛",
+  "howItRuns": "FIBA's example of an objective that focuses on the process: teams race to 20 points from lay-ups. A lay-up with the correct footwork and the correct shooting hand scores one point, and a second point if it goes in. Incorrect footwork or shooting hand loses a point.",
+  "howItRunsZh": "FIBA举的“以过程为目标”的例子：各队比赛，看谁先用上篮得到20分。上篮脚步正确、投篮手正确，得1分；在此基础上投进，再得1分。脚步或投篮手不对，扣1分。",
+  "source": "Start Coaching p.8",
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "sourcePage": "p.8, 1.3 Conducting Activities, guideline 6: Set objectives that focus on the process",
+  "steps": [
+   "Teams race to score 20 points from lay-ups.",
+   "Award one point if the lay-up is made with the correct footwork and the correct shooting hand.",
+   "Award a second point if that lay-up goes in.",
+   "Deduct a point for incorrect footwork or shooting hand."
+  ],
+  "stepsZh": [
+   "各队比赛，看谁先用上篮得到20分。",
+   "上篮时脚步正确、投篮手正确，得1分。",
+   "这样的上篮如果投进，再得1分。",
+   "脚步或投篮手不对，扣1分。"
+  ],
+  "points": [
+   "Set objectives that focus on the process (the guideline this example illustrates)."
+  ],
+  "pointsZh": [
+   "设定注重过程的目标（这个例子所说明的原则）。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from Start Coaching p.8 (section 1.3, guideline 6 — the text extraction misnumbers it; the page image shows 6). Checked against every library item: Swish Lay-up (shooting) counts lay-ups in a row off the board without the ring; no item scores footwork and hand. The source gives only the scoring, not how the teams line up.",
+  "notDrawn": "The source gives the scoring only; no set-up or figure.",
+  "fibaNameZh": null,
+  "zhReviewed": false
+ }
+]

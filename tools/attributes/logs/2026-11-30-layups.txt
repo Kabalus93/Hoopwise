@@ -1,0 +1,2 @@
+rate U12|compete|Chase Layup Drill-Full Court|2,0,0,3,0,1,1,2
+rate U12|compete|Animal Layups|2,0,1,3,0,2,2,2

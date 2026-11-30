@@ -326,5 +326,133 @@
  "centre of gravity": {
   "zh": "重心",
   "source": "Not in an opened Chinese source (Mini CN has no 重心); everyday PE wording, unconfirmed."
+ },
+ "moving lay-up": {
+  "zh": "运动单手上篮",
+  "source": "Mini CN p.24, 4.3 item 6 (单手上篮或是运动单手上篮)"
+ },
+ "jump stop shot": {
+  "zh": "跳停投篮",
+  "source": "Built from 跳停 (Mini CN p.25 item 2) and 投篮; Mini CN p.24 item 6 prints 调停投篮, a misprint of the same phrase"
+ },
+ "backboard": {
+  "zh": "篮板",
+  "source": "Mini CN p.22, 4.2 item 18 (向篮板投球); item 7 (有篮板或无篮板 — printed 有篮球或无篮板)"
+ },
+ "jump up / land": {
+  "zh": "跳起来 / 落地",
+  "source": "Mini CN p.22, 4.2 item 18 (跳起来抢篮板球，落地然后投篮)"
+ },
+ "basket (rim)": {
+  "zh": "篮筐",
+  "source": "Mini CN p.24, 4.3 item 6 (朝对面篮筐运球)"
+ },
+ "under the basket": {
+  "zh": "篮下",
+  "source": "Mini CN p.37 (向篮下切)"
+ },
+ "backdoor cut / back cut": {
+  "zh": "背切",
+  "source": "Mini CN p.47 (背切); p.37 uses “后门”切入 for the same cut"
+ },
+ "two feet / one foot": {
+  "zh": "双脚 / 单脚",
+  "source": "Mini CN p.12, Ball handling item 7 (双脚跳运球，单脚…)"
+ },
+ "foul": {
+  "zh": "犯规",
+  "source": "Mini CN p.30 (不能犯规)"
+ },
+ "left hand / right hand": {
+  "zh": "左手 / 右手",
+  "source": "Mini CN p.29, 4.5 item 9 (可使用左手也可使用右手)"
+ },
+ "three-point line": {
+  "zh": "三分线",
+  "source": "Mini CN p.33 (从三分线外投中的球)"
+ },
+ "attacker (offensive player)": {
+  "zh": "进攻球员 / 进攻人",
+  "source": "Mini CN p.25 (进攻球员多于防守球员); the short form 进攻人 is everyday coaching wording, unconfirmed"
+ },
+ "defender (short form)": {
+  "zh": "防守人",
+  "source": "Short everyday form of 防守球员 (Mini CN p.16); not in an opened Chinese source, unconfirmed"
+ },
+ "ball handler": {
+  "zh": "持球人",
+  "source": "Mini CN p.9 has 持球球员; the short form 持球人 is unconfirmed"
+ },
+ "take off (jump off one foot)": {
+  "zh": "起跳",
+  "source": "Not in an opened Chinese source (Mini CN has 跳起); everyday wording, unconfirmed"
+ },
+ "square on the backboard": {
+  "zh": "篮板上的小方框",
+  "source": "Not in an opened Chinese source; plain description, unconfirmed"
+ },
+ "power lay-up (off two feet)": {
+  "zh": "双脚力量上篮 / 双脚起跳上篮",
+  "source": "Built from 双脚 (Mini CN p.12) and 上篮 (Mini CN p.29); not a term found in an opened source, unconfirmed"
+ },
+ "underhand lay-up": {
+  "zh": "低手上篮",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "contest (a shot)": {
+  "zh": "干扰投篮 / 干扰上篮",
+  "source": "Not in an opened Chinese source; plain description, unconfirmed"
+ },
+ "block (a shot)": {
+  "zh": "盖帽",
+  "source": "Not in an opened Chinese source; everyday wording, unconfirmed"
+ },
+ "pull-up (jump shot off the dribble)": {
+  "zh": "急停跳投",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "restricted area (no-charge semi-circle)": {
+  "zh": "无撞人半圆区",
+  "source": "The official Chinese rules' term as far as known; the rules were not opened in this batch — unconfirmed"
+ },
+ "swing leg": {
+  "zh": "摆动腿",
+  "source": "Not in an opened Chinese source; PE wording, unconfirmed"
+ },
+ "inside foot": {
+  "zh": "内侧脚",
+  "source": "Not in an opened Chinese source; plain description, unconfirmed"
+ },
+ "chin the ball": {
+  "zh": "把球护在下巴处",
+  "source": "Not in an opened Chinese source; plain description of USAB's 'snatch the ball to the chin', unconfirmed"
+ },
+ "dribble move": {
+  "zh": "运球动作",
+  "source": "Built from 运球 (Mini CN p.17); plain description, unconfirmed"
+ },
+ "step up (before a cut)": {
+  "zh": "上提",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "stop and pivot": {
+  "zh": "急停转身",
+  "source": "Built from 急停 (Mini CN p.17, 跳步急停 / 跨步急停) and 转身 (Mini CN p.18 item 11); unconfirmed as a phrase"
+ },
+ "pad (contact pad)": {
+  "zh": "护垫",
+  "source": "Not in an opened Chinese source; plain description, unconfirmed"
+ },
+ "spin the ball out (toss with spin)": {
+  "zh": "把球旋转着抛出",
+  "source": "Not in an opened Chinese source; plain description of Jr. NBA Starter Plan 4's wording, unconfirmed"
+ },
+ "half-court line": {
+  "zh": "中线",
+  "source": "Not in an opened Chinese source (Mini CN says 半场 for half way, p.24 item 6); the official rules' term as far as known, unconfirmed"
+ },
+ "lead for the ball (get open to receive)": {
+  "zh": "摆脱接球",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
  }
 }

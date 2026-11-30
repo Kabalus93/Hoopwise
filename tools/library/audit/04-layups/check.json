@@ -1,0 +1,152 @@
+{
+ "U7|routine|Lay-up footwork, moving": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|routine|1-2 Step Lay-Ups": {
+  "verdict": "fix",
+  "problems": [
+   "The plan says 'There can be at least 3 partner groups per basket'; howItRuns, steps[0] and the Chinese turned it into 'up to three' (最多), a cap the source does not set."
+  ],
+  "fixed": {
+   "howItRuns": "Pairs with one ball, at least three pairs per basket (side, middle, side). The shooter starts 3 to 6 feet (about 1 to 2 m) from the basket; the partner stands just behind the basket. On the coach's \"1, 2\" the shooter takes one or two steps, without a dribble, and lays the ball off the square on the backboard. The partner rebounds and gives the ball back. Swap after one minute.",
+   "howItRunsZh": "两人一组一个球，每个篮筐至少可有三组（左侧、中间、右侧）。投篮人站在离篮筐约1到2米处，搭档站在篮筐正后方。教练喊“1、2”，投篮人不运球，迈一步或两步，把球打在篮板的小方框上投篮。搭档抢篮板球后把球还给投篮人。1分钟后交换。",
+   "steps": [
+    "Get a partner; one ball per pair. At least three pairs can share a basket (side, middle, side).",
+    "One player lines up 3 to 6 feet (about 1 to 2 m) from the basket; the partner stands just behind the basket.",
+    "When the coach says \"1, 2\", the player takes 1–2 steps and makes a lay-up, aiming for the square on the backboard. No dribble.",
+    "The partner grabs the rebound and gives the ball back to the shooter to repeat.",
+    "After one minute, switch with the partner."
+   ],
+   "stepsZh": [
+    "两人一组，每组一个球。一个篮筐至少可有三组（左侧、中间、右侧）。",
+    "一人站在离篮筐约1到2米处；搭档站在篮筐正后方。",
+    "教练喊“1、2”时，迈一到两步上篮，瞄准篮板上的小方框。不运球。",
+    "搭档抢到篮板球，把球还给投篮人继续练。",
+    "1分钟后与搭档交换。"
+   ]
+  }
+ },
+ "U7|routine|Parallel Relay Race": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Lay-Up High Five Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Lay-Up Skips Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Snatching the Basketball": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Toss & Get It Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Lay-Up Bowling": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Rock, Paper, Scissors Game": {
+  "verdict": "fix",
+  "problems": [
+   "howItRuns ends 'In the key, players may jump stop and shoot', dropping the plan's condition 'If there are players in the key when going for the layup' (kept correctly in howItRunsZh and in the point), so the English and Chinese disagree."
+  ],
+  "fixed": {
+   "howItRuns": "Three cones on the half-court line. Two teams with balls, each in 3 lines on its baseline facing the cones. The first player in each line dribbles to meet an opponent at a cone and, still dribbling with one hand, plays rock, paper, scissors with the other. The winner pivots and dribbles to their basket for a lay-up while the other player follows to apply pressure. A made lay-up scores 1 point; first team to 10 wins. Players then join a different line. If there are players in the key, a player going for the lay-up may come to a jump stop and shoot instead."
+  }
+ },
+ "U8|compete|Chase lay-ups": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Frequent Flyers": {
+  "verdict": "fix",
+  "problems": [
+   "howItRuns and howItRunsZh do not say the same: the English has 'one shot per drive' and the Chinese drops it; the Chinese ends 换人再玩 (change players and play again) and the English drops it. Both facts are in the plan, so both are added to the side missing them."
+  ],
+  "fixed": {
+   "howItRuns": "About 5 cones round the perimeter, each named after a city. Attackers outnumber defenders (3:1, 4:2, 5:2 and so on). Each attacker has a ball and starts at a cone; the defenders start in the lane. Attackers dribble in and try to score in the paint while the defence tries to stop them, with one shot per drive. A make from a cone \"stamps the passport\" there, and the player then tries the cones not yet scored from; after a miss they may start from any of those. The first to score from every cone wins. Change players and play again.",
+   "howItRunsZh": "外围摆约5个标志桶，每个以一座城市命名。分成进攻和防守两组，进攻人数要多（3:1、4:2、5:2等）。每名进攻人持球，从一个标志桶出发；防守人都从罚球区内出发。比赛开始，进攻人运球突入，争取在罚球区内得分，防守人阻止，每次突破只能投一次。从某个标志桶出发投进，就在那里“盖了护照章”，之后去尚未得分的标志桶出发；投失后，可以从任一尚未得分的标志桶重新出发。最先在所有位置都得分的人获胜。换人再玩。"
+  }
+ },
+ "U10|routine|Press Lay-up (Drück-Korbleger)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Star Lay-up": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Spin Step-In Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|Chaos Layups": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|1 on 1 Finishing Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|routine|Backdoor Pass Lay-Up Drill": {
+  "verdict": "fix",
+  "problems": [
+   "nameZh 反跑传球上篮 (kept from the old library) does not use the glossary term for a backdoor cut, 背切 (Mini CN p.47), which the item's own stepsZh use."
+  ],
+  "fixed": {
+   "nameZh": "背切传球上篮"
+  }
+ },
+ "U14|routine|Filling the Corner Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|routine|Reverse Pivot Series": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|In & Out Around the Lane": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Floater Series": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Jump Through the Hips & Finish": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Finishing Through Contact": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|Chase Layup Drill-Full Court": {
+  "verdict": "fix",
+  "problems": [
+   "Block: the plan files this drill under 'Competing' (All-Star Plan 6), and the library's half-court version, Chase lay-ups, is block compete; 'routine' does not fit a chaser-contest drill. New item, so the key changes with the block.",
+   "Close to U8|compete|Chase lay-ups (same mechanic: dribble for a lay-up while a partner chases from behind to contest), but distinct: full court from the elbow with the chaser on the baseline, pairs from both ends, a different plan and level. Accepted as its own drill; a two-level series with Chase lay-ups would be a reasonable later choice."
+  ],
+  "fixed": {
+   "block": "compete",
+   "key": "U12|compete|Chase Layup Drill-Full Court"
+  }
+ },
+ "U12|compete|Animal Layups": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Lay-up points race": {
+  "verdict": "reject",
+  "problems": [
+   "Start Coaching p.8 (section 1.3, guideline 6) is a coaching guideline, 'Set objectives that focus on the process', illustrated by a SCORING RULE: teams race to 20 points from lay-ups, 1 point for correct footwork and shooting hand, a second if it goes in, minus 1 for incorrect footwork/hand. It describes no drill: no set-up, no lines or baskets, no approach (dribble or not, from where), no turns or rotation. A coach cannot run it as the source describes it; it is a scoring overlay to put on a lay-up drill (it could be a variation of an existing lay-up item, sourced as such).",
+   "howItRuns opens with meta text ('FIBA's example of an objective…') rather than a drill, which shows the same problem."
+  ]
+ }
+}
