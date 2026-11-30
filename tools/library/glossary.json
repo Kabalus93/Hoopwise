@@ -902,5 +902,69 @@
  "finish (complete a move at the basket)": {
   "zh": "终结",
   "source": "Not in an opened Chinese source; everyday coaching wording kept from the existing library Chinese, unconfirmed"
+ },
+ "post player / post (the inside position)": {
+  "zh": "中锋 / 内线",
+  "source": "Mini CN p.47 (中锋球员 = post player; 传球给中锋 = passing to the post); 内线 is the library's existing everyday wording, unconfirmed in an opened source"
+ },
+ "post play": {
+  "zh": "禁区单打",
+  "source": "Mini CN p.44 (介绍禁区单打 = Introduce Post Play)"
+ },
+ "back to the basket / post up": {
+  "zh": "背对篮筐 / 背身要位",
+  "source": "Mini CN p.47 (可“背对篮筐” = may “post up”); 背身要位 is everyday coaching wording, unconfirmed"
+ },
+ "face the basket": {
+  "zh": "面向篮筐",
+  "source": "Mini CN p.47 (高位移动–面向篮筐)"
+ },
+ "front the post (fronting)": {
+  "zh": "绕前防守",
+  "source": "Not in an opened Chinese source; everyday coaching wording kept from the existing library Chinese, unconfirmed"
+ },
+ "play behind the post": {
+  "zh": "站在（内线）身后防守",
+  "source": "Not in an opened Chinese source; plain description (replaces the library's 绕后防守, which reads as going around behind), unconfirmed"
+ },
+ "three-quarter fronting": {
+  "zh": "四分之三绕前",
+  "source": "Not in an opened Chinese source; built from 绕前防守, unconfirmed"
+ },
+ "seal (hold the defender to receive the ball)": {
+  "zh": "封位卡住",
+  "source": "Not in an opened Chinese source; descriptive wording built from the library's 卡位 (box out), unconfirmed"
+ },
+ "up and under (post move)": {
+  "zh": "上下步",
+  "source": "Not in an opened Chinese source; everyday coaching wording kept from the existing library Chinese, unconfirmed"
+ },
+ "drop step (offensive post move)": {
+  "zh": "撤步（低位撤步）",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese (4-5-4 Drop Step Drill), unconfirmed. Same word as the defensive drop step entry"
+ },
+ "high-low pass": {
+  "zh": "高低位传球",
+  "source": "Built from 高位 (Mini CN p.47) and 低位 (Mini CN p.39); unconfirmed as a term"
+ },
+ "lob pass": {
+  "zh": "高吊传球",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "bump (move the defender with the body)": {
+  "zh": "顶开 / 顶人",
+  "source": "Not in an opened Chinese source; everyday coaching wording kept from the existing library Chinese, unconfirmed"
+ },
+ "power dribble": {
+  "zh": "强力运球",
+  "source": "Not in an opened Chinese source; plain description, unconfirmed"
+ },
+ "target hand (give a target for the pass)": {
+  "zh": "目标手（伸手做传球目标）",
+  "source": "Not in an opened Chinese source; plain description of FIBA Basketball for Young Players p.291, unconfirmed"
+ },
+ "toss the ball off the backboard": {
+  "zh": "把球打板",
+  "source": "Not in an opened Chinese source; everyday coaching wording kept from the existing library Chinese, unconfirmed"
  }
 }

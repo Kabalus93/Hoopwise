@@ -1,0 +1,132 @@
+{
+ "U14|compete|Post Pass & Screen Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|2 on 1 Post Passing Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|2 on 2 With a Post": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|BIGS: Catch it High, Keep it High": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|BIGS: Dribble. Bump. Balance.": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|BIGS: Rebound, Sprint & Seal": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|BIGS: Defending Post Cross Screen": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|BIGS: Pick & Roll Reads-Rotation": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Pass & Up & Under Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|4-5-4 Drop Step Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Spin 5 Series": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Post Pass Shooting Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|High Low Passing Drill": {
+  "verdict": "fix",
+  "problems": [
+   "Points are taken from the plan's two 'Fundamentals' entries printed before the drill (If Fronted Flash, The High Low Pass). Points 1 and 3 describe exactly what this drill trains and are kept. Point 2 ('On the catch at the high post, read the defence to shoot, drive or make the high-low pass') contradicts the drill as the plan prints it: here the high post always makes the high-low pass to the fronted post, with no defender on the flasher. A coach reading it would think the drill has a shoot/drive read. Dropped (EN and ZH)."
+  ],
+  "fixed": {
+   "points": [
+    "If fronted, flash: when the post on the block is fronted, the player whose defender is helping flashes to the high post, so that defender must choose between helping on the low post and guarding the high post.",
+    "The high-low pass goes from the high post to the low post; it is often a lob over the low-post defender, thrown with touch so the post can catch and score."
+   ],
+   "pointsZh": [
+    "被绕前就闪切：低位内线被绕前防守时，其防守人正在协防的那名进攻人闪切到高位，迫使这名防守人在继续协防低位和上前防高位之间做选择。",
+    "高低位传球是从高位传到低位，常常是一记越过低位防守人的高吊传球，力度要柔和，让内线接球就能得分。"
+   ]
+  }
+ },
+ "U16|compete|2 on 2 From High Low Flash": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Low-post decision 3 on 3": {
+  "verdict": "fix",
+  "problems": [
+   "Point 2 (judge a decision by criteria present before it, not by its result) comes from printed p.297 (PDF page 33), which the source line (p.298–304) and sourcePage (p.298–304, PDF 34–40) leave out. Page range widened to p.297–304. Everything else agrees with p.297–304: steps, points, the two later stages as variations (splitting them follows the book, which presents them as successive steps), and the three diagram steps match Diagrams 27, 28 and 29 (positions, ball, pass directions, defenders, 3's curved cut to the baseline) within the accuracy of the small figures."
+  ],
+  "fixed": {
+   "source": "[FIBA, Basketball for Young Players (2000)](<https://kki.is/library/Skrar/07.CAPITULO%207%20(Ingles).pdf>) ch.8, p.297–304",
+   "sourcePage": "8.3 Developing Tactical Decision-Making, Some Examples: Passing to the Low Post, Low Post's Decisions, Perimeter Players' Decisions — printed p.297–304 (PDF pages 33–40 of the chapter file; the criterion for judging decisions, point 2, is on p.297)"
+  }
+ },
+ "U10|routine|Drop Step Lay-Up Breakdown Drill": {
+  "verdict": "fix",
+  "problems": [
+   "Step 6 says it keeps the plan's own words in brackets, but changes them: Starter Plan 2 says 'the 3rd player will start from the opposite side', the step says 'the next player'. In a pairs drill that turns an unexplained third player into an interpretation. Restored to the plan's '3rd player' (EN and ZH). Otherwise the drill agrees with the plan; no figure (placeholder only); not a duplicate (no drop-step item in footwork.json or layups.json); U10 routine fits the other Starter items."
+  ],
+  "fixed": {
+   "steps": [
+    "Partner up and face each other at half court, each with your back to the opposite baseline.",
+    "One player has a ball; the other gets into a good post-up stance.",
+    "Roll the ball to your partner, who sits in a good stance, grabs the ball and drops the left foot back while turning and taking one dribble.",
+    "After the one dribble, pick up the ball and pretend to jump and shoot at the basket you now face.",
+    "Land, turn back around and roll the ball to your partner, who does the same.",
+    "Complete 5 drop step lay-ups (the plan adds: alternating sides, so that on the last one the 3rd player starts from the opposite side), then switch the drop-step foot."
+   ],
+   "stepsZh": [
+    "两人一组，在半场面对面站立，各自背对对面的底线。",
+    "一人持球；另一人做好背身要位的姿势。",
+    "把球滚给搭档，搭档屈膝站好，拿球，左脚向后撤步，同时转身运一次球。",
+    "运完这一次球后收球，面向此时正对的篮筐，假装起跳投篮。",
+    "落地，转回来，把球滚给搭档，搭档做同样的动作。",
+    "完成5次撤步上篮（教案还写着：两侧交替，最后一次由第3名队员从另一侧开始），然后换另一只脚撤步。"
+   ]
+  }
+ },
+ "U16|routine|Low-post catching technique": {
+  "verdict": "fix",
+  "problems": [
+   "Point 6 drops half of the book's rule (p.291, 'Playing With the Ball'): with a free pathway to the basket the post should move quickly to shoot; only if not should they turn the head and look. As written it says always look first. Rewritten to the book's two options (EN and ZH). Steps, the other five points and the 'later with a defender' variation agree with p.294 and p.290–291; no figure; no post-catching drill elsewhere in the library."
+  ],
+  "fixed": {
+   "points": [
+    "Keep a good stance with the knees well bent; hold up the defender with the shoulder and arm and give the opposite hand as a target for the pass.",
+    "Stop the ball with the target hand while still holding up the defender; only then catch it with the other hand.",
+    "With the defender behind, make contact with the lower back, knees bent, upper body slightly forward, arms and hands extended asking for the pass.",
+    "Take the ball with the arms extended, not near the chest; then open the elbows and bring it back to the chest, well protected.",
+    "Stepping towards the ball can make the pass harder to intercept, but catch it where you can be dangerous.",
+    "After the catch, shoot quickly if the way to the basket is free; if not, turn the head and take a quick look — do not dribble at once or look down."
+   ],
+   "pointsZh": [
+    "保持良好姿势，膝盖充分弯曲；用肩和手臂顶住防守人，另一只手伸出做传球目标。",
+    "仍然顶住防守人，先用目标手把球停住，再用另一只手接稳。",
+    "防守人在身后时，用下背部贴住防守人，膝盖弯曲，上身稍前倾，双臂和双手向前伸出要球。",
+    "伸直手臂接球，不要在胸前接；然后张开双肘，把球收回胸前护好。",
+    "迎着球上一步可以让球更难被断，但要在有威胁的位置接球。",
+    "接球后，如果有通往篮筐的空路，就迅速出手；如果没有，转头快速看一眼——不要马上运球或低头。"
+   ]
+  }
+ },
+ "U16|compete|Low post: work for a free passing lane": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

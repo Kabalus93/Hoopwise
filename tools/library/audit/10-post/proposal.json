@@ -1,0 +1,1117 @@
+[
+ {
+  "key": "U14|compete|Post Pass & Screen Drill",
+  "age": "U14",
+  "block": "compete",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "Post Pass & Screen Drill",
+  "nameZh": "内线传球加掩护",
+  "howItRuns": "A line near the top of the key with a ball; players on the wing and the block. The first player passes to the wing, who passes into the post and then screens for the top player. The top player cuts toward the wing while the screener slips to the basket, and the post passes to the cutter for a shot (or, as an option, to the screener). Rotate: post to the back of the line, screener to post, shooter to wing. Repeat to a set number of makes. Competitive version: add three defenders and play live 3 on 3 once the post catches, with double points for a score off the screen after the post entry. 8 minutes.",
+  "source": "[Jr. NBA Starter Plan 8](https://jr.nba.com/basketball-practice-plans/starter/page/8/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "弧顶附近一路纵队持球；侧翼和低位各站一人。第一人传球给侧翼，侧翼传球进内线，然后为弧顶队员做掩护。弧顶队员借掩护向侧翼切出，掩护人提前顺下切向篮筐，内线传球给借掩护切出的队员投篮（也可选择传给顺下的掩护人）。轮换：内线到队尾，掩护人到内线，投篮人到侧翼。重复至投进规定数量。比赛版：加入三名防守人，内线接球后打实战3对3，球进内线后借掩护得分计双倍分。8分钟。",
+  "seq": 370,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 8",
+  "sourcePage": "Starter Plan 8, Team Concepts: Post Pass & Screen Drill (8 minutes); the drill appears in no other plan (the other Starter pages only list its name in the skills checklist)",
+  "steps": [
+   "Start a line of players near the top of the key with a ball; put another player on the wing and another on the block.",
+   "The first player in line passes to the wing; the wing makes a post entry pass.",
+   "After the entry pass, the wing screens for the player at the top of the key, who comes off towards the wing.",
+   "After a quick screen, the screener slips to the basket.",
+   "The post passes to the player coming off the screen, who catches and shoots (or, if preferred, to the screener cutting to the basket).",
+   "The post rebounds and goes to the back of the line, the screener becomes the post and the shooter becomes the wing.",
+   "The next player in line passes to the wing and the sequence repeats until the set number of shots is made; with enough players, run it on the other side too and have the groups compete."
+  ],
+  "stepsZh": [
+   "弧顶附近排一路纵队，持一个球；侧翼站一人，低位站一人。",
+   "排头传球给侧翼；侧翼传球进内线。",
+   "传球进内线后，侧翼为弧顶的队员做掩护，弧顶队员借掩护向侧翼切出。",
+   "掩护做完后，掩护人迅速提前顺下切向篮筐。",
+   "内线传球给借掩护切出的队员，接球投篮（也可以改为传给顺下切向篮筐的掩护人）。",
+   "内线抢篮板后到队尾，掩护人变成内线，投篮人变成侧翼。",
+   "下一人传球给侧翼，重复进行，直到投进规定数量；人数够的话，另一侧同时进行，两组比赛。"
+  ],
+  "variations": [
+   "Competitive load: add two defenders on the player at the top and the player on the wing. After the post entry, those two try to score using screens and cuts; the post passes to the first open player, who has 2 dribbles to score or can pass to the teammate, who also has 2 dribbles. Offence rotates to defence.",
+   "Competitive load: add three defenders; once the post catches, the 3 on 3 game is live. Double points if the offence scores off the screening action after the post entry.",
+   "Social load: after each possession, the offence huddles and talks through what they felt, saw and did; the defence does the same."
+  ],
+  "variationsZh": [
+   "竞争负荷：加两名防守人，分别防弧顶和侧翼的队员。球进内线后，这两人利用掩护和切入争取得分；内线传给第一个空位的队员，接球人最多运2次球得分，也可以传给队友，队友同样最多运2次球。进攻方轮换到防守。",
+   "竞争负荷：加三名防守人；内线接球后打实战3对3。球进内线后借掩护配合得分计双倍分。",
+   "社交负荷：每个回合后，进攻方聚在一起讨论刚才的感受、看到了什么、做了什么；防守方也一样。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 8 (Team Concepts): the item agrees. Steps as printed; the plan's two competitive loads and its social load are the variations (the item's text mentions only the 3 on 3 load). Chinese rewritten: 低位卡位点 → 低位 (卡位 means box out), no English in brackets.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|compete|2 on 1 Post Passing Game",
+  "age": "U14",
+  "block": "compete",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "2 on 1 Post Passing Game",
+  "nameZh": "内线传球2打1",
+  "howItRuns": "Groups of three, at least two groups per hoop: one attacker on the post, one on the wing or top of the key, and one defender on the post. The post defender may play behind, front, or deny the pass from the side with an arm. The passer must get the ball into the post three times, and the post makes a scoring move based on the defence. Rotate after three sets. When everyone has played each role, the defender moves onto the passer and the game restarts. 5 minutes.",
+  "source": "[Jr. NBA All-Star Plan 6](https://jr.nba.com/basketball-practice-plans/all-star/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三人一组，每个篮筐至少两组：一名进攻人在内线，一名在侧翼或弧顶，一名防守人先防内线。内线防守人可以站在内线身后防守、绕前防守，或站在侧面伸臂阻断传球。传球人必须把球传进内线三次，内线根据防守做得分动作。完成三组后轮换角色。每人都打过每个角色后，防守人改防传球人，重新开始。5分钟。",
+  "seq": 371,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 6",
+  "sourcePage": "All-Star Plan 6, Building Skills: 2 on 1 Post Passing Game (5 minutes); in no other plan",
+  "steps": [
+   "Make groups of 3, at least 2 groups at each hoop: one player starts on offence in the post and one on offence on the wing or at the top of the key.",
+   "The third player is on defence and guards the post first: behind the post, fronting the post, or on the side, denying the pass with an arm.",
+   "The passer must get the ball into the post three times; each time the post makes a move to score depending on the defence.",
+   "After three sets, rotate the roles.",
+   "When everyone has played each role, move the defender onto the passer and start again."
+  ],
+  "stepsZh": [
+   "三人一组，每个篮筐至少两组：一人在内线进攻，一人在侧翼或弧顶进攻。",
+   "第三人防守，先防内线：可以站在内线身后、绕前防守，或站在侧面伸臂阻断传球。",
+   "传球人必须三次把球传进内线；每次内线都根据防守做动作得分。",
+   "做完三组后，轮换角色。",
+   "每人都打过每个角色后，防守人改防传球人，重新开始。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 6 (printed under Ball Handling, before the Passing heading): the item agrees. Steps as printed; the plan has no key points or loads. Chinese: 绕后防守 → 站在身后防守 (the plan means playing behind, not going around).",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|compete|2 on 2 With a Post",
+  "age": "U14",
+  "block": "compete",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "2 on 2 With a Post",
+  "nameZh": "带内线的2对2",
+  "howItRuns": "Four lines: one on each wing and one on each block. The first player in each wing and post line plays offence and the second plays defence. The wing starts with the ball and must make an entry pass to the post, and the post defender must play behind. Once the ball is in the post, play is live 2 on 2. Everyone takes turns on the wing and in the post. 5 minutes.",
+  "source": "[Jr. NBA All-Star Plan 9](https://jr.nba.com/basketball-practice-plans/all-star/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "四路纵队：两侧侧翼和两侧低位各一路。侧翼和内线队列的第一人进攻，第二人防守。侧翼持球开始，必须传球进内线，内线防守人必须站在内线身后防守。球进内线后，打实战2对2。每人轮流在侧翼和内线打。5分钟。",
+  "seq": 372,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 9",
+  "sourcePage": "All-Star Plan 9, Team Concepts: 2 on 2 With a Post (5 minutes); in no other plan",
+  "steps": [
+   "Make 4 lines: 1 on each wing and 1 on each block.",
+   "The first two players in each wing and post line are on offence and defence respectively.",
+   "The wing starts with the ball and must make an entry pass to the post; the post defender must play behind the post.",
+   "Once the ball is in the post, play live 2 on 2.",
+   "Give every player the chance to play on the wing and in the post."
+  ],
+  "stepsZh": [
+   "排四路纵队：两侧侧翼各一路，两侧低位各一路。",
+   "侧翼和内线队列的前两人，第一人进攻，第二人防守。",
+   "侧翼持球开始，必须传球进内线；内线防守人必须站在内线身后防守。",
+   "球进内线后，打实战2对2。",
+   "让每名球员都有机会在侧翼和内线打。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 9 (Team Concepts): the item agrees. Steps as printed; no key points or loads in the plan. Chinese: 卡位点 and 绕后 replaced (see glossary 'block', 'play behind the post').",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|BIGS: Catch it High, Keep it High",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "BIGS (position-specific)",
+  "kind": "activity",
+  "name": "BIGS: Catch it High, Keep it High",
+  "nameZh": "内线：高接高保护",
+  "howItRuns": "Pairs, one ball, several pairs per basket. The shooter stands in the paint around the block. The partner tosses the ball high; the shooter jumps, catches with arms outstretched, keeps the ball high on landing, then immediately jumps back up and shoots. The partner rebounds and repeats until the shooter makes 5, then they switch. The ball must not come down on the catch.",
+  "source": "[Jr. NBA MVP Plan 1](https://jr.nba.com/basketball-practice-plans/mvp/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组一个球，每个篮架安排几组。投篮人站在罚球区内低位附近。搭档把球高抛；投篮人起跳，双臂伸直在高处接球，落地时球保持在高处，随即再次起跳投篮。搭档抢篮板继续抛球，直到投篮人投进5球，然后交换。接球时球不能放低。",
+  "seq": 451,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 1",
+  "sourcePage": "MVP Plan 1, Offense: BIGS: Catch it High, Keep it High (2 x 5 reps each / each side); in no other plan",
+  "steps": [
+   "Partner up with 1 ball per pair: one shooter, one rebounder/passer.",
+   "The shooter stands in the paint around the block area.",
+   "The passer tosses the ball up high to the shooter.",
+   "The shooter jumps and catches the ball high with arms outstretched, and keeps it up high, arms outstretched, on landing.",
+   "As soon as the shooter lands, they jump straight back up with the ball high and shoot.",
+   "The rebounder/passer grabs the rebound and repeats until the shooter makes 5; then change roles."
+  ],
+  "stepsZh": [
+   "两人一组一个球：一人投篮，一人抢篮板兼传球。",
+   "投篮人站在罚球区内低位附近。",
+   "传球人把球高高抛给投篮人。",
+   "投篮人起跳，双臂伸直在高处接球，落地时双臂仍伸直，把球保持在高处。",
+   "一落地，马上带球再次起跳投篮，球始终在高处。",
+   "抢篮板兼传球的队员抢下篮板，重复抛球，直到投篮人投进5球；然后交换角色。"
+  ],
+  "points": [
+   "Make sure players don't bring the ball down when they catch it.",
+   "Have the rebounder hustle after the ball, and use several pairs per basket to make the most of the space."
+  ],
+  "pointsZh": [
+   "接球时不能把球放低。",
+   "抢篮板的队员要积极追球；每个篮架安排几组，充分利用场地。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 1 (Offense, under the BIGS heading): the item agrees. Steps and the plan's key points added. Name kept with the plan's BIGS: prefix, as the GUARDS: drills were kept in earlier batches.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|BIGS: Dribble. Bump. Balance.",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "BIGS (position-specific)",
+  "kind": "activity",
+  "name": "BIGS: Dribble. Bump. Balance.",
+  "nameZh": "内线：运球·顶人·平衡",
+  "howItRuns": "Pairs, one ball. The attacker starts with the ball under the backboard, with the defender directly behind, between the attacker and the basket. The attacker takes one dribble, bumps the defender back, balances on two feet and goes up strong to finish. Repeat to the set number of makes, then switch roles; work both sides. Key points from the plan: create space with a power dribble and a strong bump, stay low, strong and balanced, and set a good angle for the shot.",
+  "source": "[Jr. NBA MVP Plan 1](https://jr.nba.com/basketball-practice-plans/mvp/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，一个球。进攻人持球从篮板下开始，防守人站在进攻人正后方，位于进攻人与篮筐之间。进攻人运一次球，把防守人顶开，双脚站稳保持平衡，然后强力起跳完成终结。重复到规定的投进次数后交换角色；两侧都练。教案要点：用强力运球和有力的顶人创造空间；重心低、身体强硬、保持平衡；找好投篮角度。",
+  "seq": 452,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 1",
+  "sourcePage": "MVP Plan 1, Offense: BIGS: Dribble. Bump. Balance. (2 x 5 reps each / each side); in no other plan",
+  "steps": [
+   "One player starts with the ball under the backboard; the partner stands directly behind them, between the offensive player and the basket.",
+   "The player with the ball takes 1 dribble, bumps the defender back, balances on 2 feet and goes up strong to finish.",
+   "Repeat until the offensive player makes the set number of baskets.",
+   "Switch roles and do the same; work on both sides."
+  ],
+  "stepsZh": [
+   "一人持球站在篮板下；搭档站在其正后方，位于进攻人与篮筐之间。",
+   "持球人运1次球，把防守人顶开，双脚站稳保持平衡，然后强力起跳终结。",
+   "重复，直到进攻人投进规定的球数。",
+   "交换角色再做；两侧都要练。"
+  ],
+  "points": [
+   "Create space with a power dribble and a strong bump on the defender.",
+   "Stay low, strong and balanced.",
+   "Give yourself a good angle for the shot."
+  ],
+  "pointsZh": [
+   "用一次强力运球和有力的顶人创造空间。",
+   "重心低、身体强硬、保持平衡。",
+   "给自己找好投篮角度。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 1 (Offense, BIGS): the item agrees. Steps and the three key points from the plan. Chinese: 他 removed (neutral wording).",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|BIGS: Rebound, Sprint & Seal",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "BIGS (position-specific)",
+  "kind": "activity",
+  "name": "BIGS: Rebound, Sprint & Seal",
+  "nameZh": "内线：篮板冲刺封位要球",
+  "howItRuns": "Post players in a line with a ball at one basket; a coach. The first player bounces the ball off the backboard, rebounds, makes a good outlet pass to the coach, sprints to half court and back to the paint. The next player defends in the paint, holding a ball overhead with both hands. The first player seals the defender, catches the coach's pass and finishes. The defender then does the backboard toss and the pattern repeats. Run it from both sides.",
+  "source": "[Jr. NBA MVP Plan 7](https://jr.nba.com/basketball-practice-plans/mvp/page/7/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "内线队员在一个篮架前排成一路纵队，持球；一名教练。第一人把球打板，抢下篮板，给教练一个好的出球传球，跑到半场，再冲刺回罚球区。下一人在罚球区内防守，双手把自己的球举过头顶。第一人封位卡住防守人，接教练的传球完成终结。然后刚才防守的队员把球打板，开始同样的流程。两侧都练。",
+  "seq": 453,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 7",
+  "sourcePage": "MVP Plan 7, Team Concepts: BIGS: Rebound, Sprint & Seal (6 minutes); in no other plan",
+  "steps": [
+   "The post players start in a line at one basket with a ball.",
+   "The first player tosses the ball off the backboard, grabs the rebound and makes a good outlet pass to the coach.",
+   "The player runs to half court and sprints back to the paint.",
+   "The next player in line defends in the paint, holding their own ball with 2 hands above their head.",
+   "The offensive player seals the defender, receives a pass from the coach and finishes.",
+   "The defender then tosses their ball off the backboard and begins the same process; work on it from both sides of the court."
+  ],
+  "stepsZh": [
+   "内线队员在一个篮架前排成一路纵队，持球。",
+   "第一人把球打板，抢下篮板，给教练一个好的出球传球。",
+   "跑到半场，再冲刺回罚球区。",
+   "下一人在罚球区内防守，双手把自己的球举过头顶。",
+   "进攻人封位卡住防守人，接教练的传球后终结。",
+   "然后刚才防守的队员把自己的球打板，开始同样的流程；两侧都要练。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 7 (Team Concepts): the item agrees. Steps as printed; no key points in the plan. Chinese: 一传 → 出球传球 and 封住（卡住）→ 封位卡住 (glossary).",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|BIGS: Defending Post Cross Screen",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "BIGS (position-specific)",
+  "kind": "activity",
+  "name": "BIGS: Defending Post Cross Screen",
+  "nameZh": "内线：防守内线横掩护",
+  "howItRuns": "One offensive and one defensive post on each block; the coach has the ball on the wing. First teach how to defend a big-to-big post screen without switching. The ball-side player sets a cross screen for the opposite big. Run several reps of defending the screen before adding the pass. The offence rotates to defence and two new attackers come in; with few posts, rotate one spot at a time.",
+  "source": "[Jr. NBA MVP Plan 4](https://jr.nba.com/basketball-practice-plans/mvp/page/4/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两侧低位各有一名进攻内线和一名防守内线；教练在侧翼持球。先教如何在不换防的情况下防守内线之间的掩护。强侧（有球一侧）的进攻人给对侧内线做横掩护。先练几次防掩护，再加入传球打起来。进攻方轮换到防守，换两名新的进攻人上场；内线人少时，每次只轮换一个位置。",
+  "seq": 454,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 4",
+  "sourcePage": "MVP Plan 4, Team Concepts: BIGS: Defending Post Cross Screen (8 minutes); in no other plan",
+  "steps": [
+   "Start an offensive and a defensive player on each block; the coach has the ball on the wing.",
+   "Teach (or have taught) how you want players to defend a big-to-big post screen without switching.",
+   "The ball-side player sets a cross screen for the opposite big.",
+   "Let the players defend it properly for several reps before adding the pass and letting them play.",
+   "Offence rotates to defence and 2 new offensive players come in; without enough post players, rotate one spot at a time."
+  ],
+  "stepsZh": [
+   "两侧低位各站一名进攻人和一名防守人；教练在侧翼持球。",
+   "先教（或已经教过）在不换防的情况下怎样防守内线之间的掩护。",
+   "强侧的进攻人给对侧内线做横掩护。",
+   "先让队员正确地防几次掩护，再加入传球，打起来。",
+   "进攻方轮换到防守，换两名新的进攻人上场；内线人数不够时，每次只轮换一个位置。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 4 (Team Concepts): the item agrees. Steps as printed (the plan's sentence ends 'before adding the pass in and letting the play', read as letting them play). No key points.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|BIGS: Pick & Roll Reads-Rotation",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "BIGS (position-specific)",
+  "kind": "activity",
+  "name": "BIGS: Pick & Roll Reads-Rotation",
+  "nameZh": "内线：挡拆阅读——补防轮转",
+  "howItRuns": "Posts in a line on the baseline; one player in the corner with a defender; the coach in the opposite slot. The first post screens for the coach, who goes away from the corner player and passes to the rolling post. On the catch, the roller reads the corner defender: if the defender helps, pass to the corner for a shot; if not, finish at the basket. Rotate: roller to corner shooter, corner shooter to defender, defender to the end of the line.",
+  "source": "[Jr. NBA MVP Plan 4](https://jr.nba.com/basketball-practice-plans/mvp/page/4/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "内线在底线排成一路纵队；一名球员在底角，配一名防守人；教练在对侧弧顶与侧翼之间。第一名内线上前给教练做掩护，让教练向远离底角队员的方向移动，教练传给顺下的内线。顺下内线接球时迅速判断底角防守人：防守人协防，就传给底角投篮；没有协防，就直接终结。轮换：顺下内线→底角投篮人→防守人→队尾。",
+  "seq": 455,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 4",
+  "sourcePage": "MVP Plan 4, Team Concepts: BIGS: Pick & Roll Reads-Rotation (8 minutes); in no other plan",
+  "steps": [
+   "The post players start in a line on the baseline; one player in the corner with a defender guarding them.",
+   "The first post runs up and sets a screen for the coach in the opposite slot, so the coach moves away from the corner player.",
+   "The coach passes to the rolling post.",
+   "On the catch, the post quickly reads whether the defender is helping or staying with the corner player.",
+   "If the defender helps, pass to the corner for a shot; if not, finish.",
+   "The roller becomes the corner shooter, the corner shooter becomes the defender and the defender goes to the end of the line."
+  ],
+  "stepsZh": [
+   "内线队员在底线排成一路纵队；底角站一名球员，一名防守人防守这名球员。",
+   "第一名内线跑上去，给对侧弧顶与侧翼之间的教练做掩护，让教练向远离底角队员的方向移动。",
+   "教练传球给顺下的内线。",
+   "接球时，内线迅速判断防守人是在协防还是仍然盯住底角队员。",
+   "防守人协防，就传给底角投篮；没有协防，就自己终结。",
+   "顺下的内线变成底角投篮人，底角投篮人变成防守人，防守人回到队尾。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 4 (Team Concepts): the item agrees. Steps as printed; no key points. Chinese: 补防 → 协防, (slot位) removed.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|Pass & Up & Under Drill",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "Pass & Up & Under Drill",
+  "nameZh": "传球接上下步",
+  "howItRuns": "One player on each block, with a line on the wing in front of each block; the first players in each line have a ball. The first player makes a post entry pass to the post on the block. The post catches, makes an up-and-under move, rebounds and goes to the back of the line. The passer runs to the block, posts up and gets ready for the next pass. Then switch sides.",
+  "source": "[Jr. NBA MVP Plan 9](https://jr.nba.com/basketball-practice-plans/mvp/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两侧低位各站一人，每个低位前方的侧翼各排一路纵队；每队前几人持球。排头给低位队员传一次内线入球。低位队员接球后做上下步，自抢篮板后回到队尾。传球人跑到低位，背身要位，准备接下一次传球。然后换另一侧。",
+  "seq": 456,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 9",
+  "sourcePage": "MVP Plan 9, Shooting: Pass & Up & Under Drill (1 x 3 reps each way); in no other plan (the Starter pages only list 'Up & Under' in the skills checklist)",
+  "steps": [
+   "One player starts on each block, with a line on the wing in front of each; the first few players in each line have a ball.",
+   "The first player makes a good post entry pass to the player posting up on the block.",
+   "The post catches, executes an up and under, gets the rebound and goes to the back of the line.",
+   "The passer runs to the block, posts up and gets ready for the pass from the next player in line.",
+   "Continue for the set time, then switch sides."
+  ],
+  "stepsZh": [
+   "两侧低位各站一人，每个低位前方的侧翼各排一路纵队；每队前几人持球。",
+   "排头给在低位背身要位的队员传一记好的内线入球。",
+   "内线接球，做上下步，自抢篮板后到队尾。",
+   "传球人跑到低位，背身要位，准备接队列下一人的传球。",
+   "按规定时间进行，然后换另一侧。"
+  ],
+  "points": [
+   "Make sure players make good post entry passes, post up well and make good up and under moves."
+  ],
+  "pointsZh": [
+   "确保传球人的内线入球到位，低位队员背身要位扎实，上下步做得好。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 9 (Shooting): the item agrees. Steps and the key point from the plan. Chinese: the gloss of up and under (shot fake then step to a lay-up) removed — the plan does not describe the move.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|4-5-4 Drop Step Drill",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "4-5-4 Drop Step Drill",
+  "nameZh": "4-5-4低位撤步练习",
+  "howItRuns": "Groups of 3 at a basket with 2 balls, one on each block. One player rebounds and quickly puts each ball back on its block. The shooter goes block to block making a drop step and finish each time. After the 4th drop step, the player on the other side switches in and does 5, then the last player does 4. The plan says the 4-5-4 count keeps the changeovers quick and smooth.",
+  "source": "[Jr. NBA MVP Plan 12](https://jr.nba.com/basketball-practice-plans/mvp/page/12/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/12/",
+  "fibaNameZh": null,
+  "howItRunsZh": "3人一组一个篮架，2个球，两侧低位各放一个。一人负责抢篮板，并迅速把每个球放回原来的低位。投篮人在两侧低位之间快速来回，每次都做撤步并完成终结。第4次撤步后，另一侧的队员换上做5次，最后一人做4次。教案说明，4-5-4的计数方式能让换人快速顺畅。",
+  "seq": 457,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 12",
+  "sourcePage": "MVP Plan 12, Shooting: 4-5-4 Drop Step Drill (3 x); in no other plan",
+  "steps": [
+   "Get in groups of 3 at a basket with 2 balls, one on each block.",
+   "One player is responsible for rebounding and quickly putting each ball back on its block.",
+   "The shooter goes quickly from block to block, executing a drop step and finish each time.",
+   "After the shooter's 4th drop step, the player on the other side changes roles and begins.",
+   "That player completes 5 drop steps, then changes with the last player, who completes 4."
+  ],
+  "stepsZh": [
+   "3人一组一个篮架，2个球，两侧低位各放一个。",
+   "一人负责抢篮板，每次都迅速把球放回原来的低位。",
+   "投篮人在两侧低位之间快速来回，每次做一个撤步并终结。",
+   "投篮人完成第4次撤步后，另一侧的队员换上开始。",
+   "这名队员做5次撤步，再与最后一人交换，最后一人做4次。"
+  ],
+  "points": [
+   "The 4-5-4 count keeps the changeovers quick and smooth."
+  ],
+  "pointsZh": [
+   "4-5-4的计数让换人快速、顺畅。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 12 (Shooting): the item agrees. Steps and key point from the plan. Chinese: 卡位点 → 低位. Series level 2 after the Starter breakdown drill.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "series": {
+   "name": "Drop step",
+   "nameZh": "低位撤步",
+   "level": 2,
+   "block": "skills",
+   "summary": "The post drop step: first the footwork away from the basket with a partner rolling the ball, then drop steps and finishes from block to block at the basket.",
+   "summaryZh": "低位撤步：先在远离篮筐处由搭档滚球、练撤步脚步，再到篮下在两侧低位之间连续撤步终结。"
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|Spin 5 Series",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "Spin 5 Series",
+  "nameZh": "转身五式",
+  "howItRuns": "A ball each, starting on the baseline along the lane line; coach at the top. In turn, players pass to the coach, flash to the same-side elbow and make the move, until each has done all 5: turn and rip baseline with 1 dribble, quick spin back to the middle; the same with 2 hard dribbles and a big spin (both finish with no more dribbles); rip baseline with 2 hard dribbles, half spin toward the middle, turn back baseline for a shot; catch with the back to the basket, quick spin off an imagined defender for a shot of choice; one dribble with the back to the basket, quick spin into a shot of choice. Then the other elbow.",
+  "source": "[Jr. NBA MVP Plan 3](https://jr.nba.com/basketball-practice-plans/mvp/page/3/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球，从底线沿罚球区边线排队；教练在弧顶。球员依次传球给教练，闪切到同侧肘区接球做动作，直到每人做完全部5种：①转身向底线方向扫球突破，运1次球，快速转身回中路；②同样向底线扫球，用力运2次球，做大幅度转身回中路（①②转身后都不再运球，直接终结）；③向底线扫球，用力运2次球，向中路做半转身，再转回底线方向投篮；④背对篮筐接球，想象有防守人，快速转身摆脱后自选方式投篮；⑤背对篮筐运一次球，快速转身接自选方式投篮。然后换另一侧肘区。",
+  "seq": 458,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 3",
+  "sourcePage": "MVP Plan 3, Offense: Spin 5 Series (2 x each way); in no other plan",
+  "steps": [
+   "Everyone has a ball and starts on the baseline along the lane line; use the other side of the lane or other lines for more reps.",
+   "A player passes to the coach at the top and flashes to the same-side elbow.",
+   "The player completes the move; then the next player passes to the coach, until each player has gone 5 times, with a different move each time.",
+   "Move 1: turn and rip to the baseline with 1 dribble, quick spin back to the middle, finish with no more dribbles.",
+   "Move 2: turn and rip to the baseline, 2 hard dribbles, big spin back to the middle, finish with no more dribbles.",
+   "Move 3: turn and rip to the baseline, 2 hard dribbles, half spin towards the middle, then turn back to the baseline for a shot.",
+   "Move 4: catch at the elbow facing away from the basket, imagine a defender, and quick spin off the defender for the shot of your choice.",
+   "Move 5: take a dribble with your back to the basket, then quick spin off into the shot of your choice. Then work from the other elbow."
+  ],
+  "stepsZh": [
+   "每人一球，从底线沿罚球区边线排队；可以同时用罚球区另一侧或更多队列，增加练习次数。",
+   "球员传球给弧顶的教练，然后闪切到同侧肘区。",
+   "做完动作后，下一人传球给教练，依次进行，直到每人做满5次，每次做不同的动作。",
+   "动作1：转身向底线扫球，运1次球，快速转身回中路，不再运球直接终结。",
+   "动作2：转身向底线扫球，用力运2次球，大幅度转身回中路，不再运球直接终结。",
+   "动作3：转身向底线扫球，用力运2次球，向中路做半转身，再转回底线方向投篮。",
+   "动作4：在肘区背对篮筐接球，想象有防守人，快速转身摆脱，自选方式投篮。",
+   "动作5：背对篮筐运1次球，然后快速转身，自选方式投篮。之后换另一侧肘区。"
+  ],
+  "points": [
+   "Work on a variety of spin moves to finishes: the first three spins start from turning to face the basket, the last two with the back to the basket."
+  ],
+  "pointsZh": [
+   "练习多种转身接终结：前三种从转身面向篮筐开始，后两种从背对篮筐开始。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 3 (Offense): the item agrees. Steps (the five moves) and the key point from the plan. Chinese: 抢拉（rip）→ 扫球 (glossary 'rip').",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|Post Pass Shooting Drill",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "Post Pass Shooting Drill",
+  "nameZh": "内线传球投篮",
+  "howItRuns": "A line at the top with a couple of balls; one player on the post and one on the wing. The top player passes to the wing; the wing passes to the post and cuts; the post passes to the cutter for an open jump shot. The shooter rebounds and goes to the back of the line. The post flashes to the wing and takes a pass from the next player at the top, while the previous top player sprints to the baseline, then back to the block to post up. The pattern repeats to the set makes.",
+  "source": "[Jr. NBA MVP Plan 12](https://jr.nba.com/basketball-practice-plans/mvp/page/12/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/12/",
+  "fibaNameZh": null,
+  "howItRunsZh": "弧顶排一路纵队，队列里备几个球；低位一人，侧翼一人。弧顶队员传给侧翼；侧翼传给低位后切入；低位传给切入者，切入者空位跳投。投篮人自抢篮板后排到队尾。低位队员迅速闪到侧翼，接弧顶下一人的传球；刚才弧顶的队员冲刺到底线，再回到低位背身要位。如此循环，直到投进规定球数。",
+  "seq": 459,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 12",
+  "sourcePage": "MVP Plan 12, Team Concepts: Post Pass Shooting Drill (2 x 15); in no other plan",
+  "steps": [
+   "Start a line at the top with a couple of balls in it, a player on the post and a player on the wing.",
+   "The player at the top passes to the wing.",
+   "The wing passes to the post and then cuts; the post passes to the cutter for an open jump shot.",
+   "The shooter rebounds and goes to the back of the line.",
+   "The post quickly flashes out to the wing and receives a pass from the next player at the top.",
+   "The previous player at the top sprints to the baseline, then back to the block to post up and receive the pass from the wing.",
+   "The wing passes and cuts and the post passes back for a shot; continue to the set number of makes."
+  ],
+  "stepsZh": [
+   "弧顶排一路纵队，队列里备几个球；低位站一人，侧翼站一人。",
+   "弧顶的队员传球给侧翼。",
+   "侧翼传给低位后切入；低位传给切入者，切入者空位跳投。",
+   "投篮人自抢篮板后排到队尾。",
+   "低位队员迅速闪到侧翼，接弧顶下一人的传球。",
+   "刚才弧顶的队员冲刺到底线，再回到低位背身要位，接侧翼的传球。",
+   "侧翼传球后切入，低位回传给切入者投篮；一直进行到投进规定球数。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 12 (Team Concepts): the item agrees. Steps as printed; no key points. Chinese: 卡位点 → 低位.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|High Low Passing Drill",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "High Low Passing Drill",
+  "nameZh": "高低位传球练习",
+  "howItRuns": "The coach on the wing; a post player and a defender on the ball-side block; a line on the opposite block, each player with a ball. The first player in line passes to the coach. The coach looks into the post, where the defender is fronting, which signals the opposite-block player to flash to the high post. The coach passes to the high post, who makes a high-low pass to the post player to finish. Rotate: flasher to block defender, defender to block attacker, attacker to the back of the line. 4 each side.",
+  "source": "[Jr. NBA MVP Plan 5](https://jr.nba.com/basketball-practice-plans/mvp/page/5/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "教练在侧翼；强侧低位有一名内线和一名防守人；对侧低位排一路纵队，每人一球。排头传球给对面侧翼的教练。教练看向内线，防守人在绕前防守，这就是信号：对侧低位的队员闪切到高位。教练传给高位，高位给低位内线一记高低位传球，内线终结。轮换：闪切者→低位防守人，防守人→低位进攻人，进攻人→队尾。每侧4次。",
+  "seq": 460,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 5",
+  "sourcePage": "MVP Plan 5, Passing: High Low Passing Drill (4 each side), after the plan's 'Fundamentals of If Fronted Flash' and 'Fundamentals of the High Low Pass'; in no other plan",
+  "steps": [
+   "The coach starts on the wing; a post player and a defender on the ball-side block; a line on the opposite block, everyone in it with a ball.",
+   "The first player passes to the coach on the wing across from them.",
+   "The coach looks into the post, where the defender is fronting the offensive player; that tells the player on the opposite block to flash to the high post.",
+   "The coach passes to the high post, who makes a high-low pass to the post player, who finishes.",
+   "The flasher becomes the defender on the block, the defender becomes the offensive player on the block and the offensive player goes to the back of the line; repeat for the set number of reps."
+  ],
+  "stepsZh": [
+   "教练在侧翼；强侧低位站一名内线和一名防守人；对侧低位排一路纵队，每人一球。",
+   "排头传球给对面侧翼的教练。",
+   "教练看向内线，防守人正在绕前防守；这告诉对侧低位的队员闪切到高位。",
+   "教练传给高位，高位给低位内线一记高低位传球，内线终结。",
+   "闪切者变成低位防守人，防守人变成低位进攻人，进攻人回到队尾；按规定次数重复。"
+  ],
+  "points": [
+   "If fronted, flash: when the post on the block is fronted, the player whose defender is helping flashes to the high post, so that defender must choose between helping on the low post and guarding the high post.",
+   "On the catch at the high post, read the defence to shoot, drive or make the high-low pass.",
+   "The high-low pass goes from the high post to the low post; it is often a lob over the low-post defender, thrown with touch so the post can catch and score."
+  ],
+  "pointsZh": [
+   "被绕前就闪切：低位内线被绕前防守时，其防守人正在协防的那名进攻人闪切到高位，迫使这名防守人在继续协防低位和上前防高位之间做选择。",
+   "在高位接球后，观察防守，决定投篮、突破或高低位传球。",
+   "高低位传球是从高位传到低位，常常是一记越过低位防守人的高吊传球，力度要柔和，让内线接球就能得分。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 5 (Passing): the item agrees. Steps as printed. The plan has no key points for the drill itself; the points are the two 'Fundamentals' entries the plan prints directly before it (If Fronted Flash, The High Low Pass). Series level 1.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "series": {
+   "name": "High-low from the flash",
+   "nameZh": "闪切高位接高低位传球",
+   "level": 1,
+   "block": "skills",
+   "summary": "When the low post is fronted, the weak-side player flashes high and throws the high-low pass: first as a passing drill, then live 2 on 2 for one possession.",
+   "summaryZh": "低位被绕前时，弱侧队员闪切到高位，传高低位球：先做传球练习，再打一个回合的实战2对2。"
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|2 on 2 From High Low Flash",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "2 on 2 From High Low Flash",
+  "nameZh": "高低位闪切2对2",
+  "howItRuns": "The coach on the wing; an attacking post and a defender on the ball-side block; an attacker and a defender on the opposite block; the others wait in pairs. The coach looks into the post, where the defender is fronting, and the opposite-block player flashes to the high post. The coach passes to the high post and the game is live for one possession. After the shot or turnover, players rotate. Games to 4.",
+  "source": "[Jr. NBA MVP Plan 5](https://jr.nba.com/basketball-practice-plans/mvp/page/5/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "教练在侧翼；强侧低位有一名进攻内线和一名防守人；对侧低位有一名进攻人和一名防守人；其余人两两一组等候。教练看向内线，防守人在绕前，对侧低位队员闪切到高位。教练传给高位，开始实战一个回合。投篮或失误后轮换。先到4分者胜。",
+  "seq": 461,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 5",
+  "sourcePage": "MVP Plan 5, Competing: 2 on 2 From High Low Flash (games to 4); in no other plan",
+  "steps": [
+   "The coach starts on the wing; a post player and a defender on the ball-side block, an offensive and a defensive player on the opposite block.",
+   "Everyone else partners up; pairs rotate from offence to defence and from defence off.",
+   "The ball starts with the coach on the wing, who looks into the post, where the defender is fronting the offensive player.",
+   "Then the player on the opposite block flashes to the high post for the ball.",
+   "The coach passes to the high post and the game is live for one possession; after the shot or turnover, rotate."
+  ],
+  "stepsZh": [
+   "教练在侧翼；强侧低位站一名内线和一名防守人，对侧低位站一名进攻人和一名防守人。",
+   "其余队员两两一组；每组从进攻轮换到防守，再从防守轮换下场。",
+   "球在侧翼的教练手里，教练看向内线，防守人正在绕前防守。",
+   "这时对侧低位的队员闪切到高位要球。",
+   "教练传给高位，打一个回合的实战；投篮或失误后轮换。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 5 (Competing): the item agrees. Steps as printed; no key points. Series level 2 after High Low Passing Drill, same plan.",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "series": {
+   "name": "High-low from the flash",
+   "nameZh": "闪切高位接高低位传球",
+   "level": 2,
+   "block": "skills",
+   "summary": "When the low post is fronted, the weak-side player flashes high and throws the high-low pass: first as a passing drill, then live 2 on 2 for one possession.",
+   "summaryZh": "低位被绕前时，弱侧队员闪切到高位，传高低位球：先做传球练习，再打一个回合的实战2对2。"
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|Low-post decision 3 on 3",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "Low-post decision 3 on 3",
+  "nameZh": "低位决策3对3",
+  "howItRuns": "3 on 3 on one basket for 10 minutes; a team that scores keeps the ball. A basket counts only after a correct pass into the low post: from below the extended free-throw line, with the post defender behind (later also three-quarter fronting on the side away from the passer). Perimeter defenders may not intercept the pass into the post. A pass from above the line, or into a fronted post, is a wrong decision; a basket scored without a correct post pass does not count, and the other team gets the ball. Next step: the post with the ball passes out if a perimeter defender helps and plays 1 on 1 if not; perimeter players move to an open passing lane when their defender helps. +1 for each correct decision, −1 for a wrong one.",
+  "source": "[FIBA, Basketball for Young Players (2000)](<https://kki.is/library/Skrar/07.CAPITULO%207%20(Ingles).pdf>) ch.8, about p.298–304",
+  "sourceUrl": "https://kki.is/library/Skrar/07.CAPITULO%207%20(Ingles).pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "一个篮架打3对3，10分钟；得分的队继续进攻。只有在正确地把球传进低位之后得分才算：传球点在罚球线延长线以下，且低位防守人在身后（后期，低位防守人在远离传球人一侧做四分之三绕前时传入也算正确）。外围防守人不得拦截传入低位的球。从罚球线延长线以上传球，或传给被绕前的低位，都是错误决策；没有经过正确低位传球的得分不算，球权交给对方。进阶：持球的低位队员遇到外围防守人协防就分球出来，没有协防就打1对1；外围队员的防守人去协防时，移动到空出的传球线路上。每个正确决策+1分，每个错误决策−1分。",
+  "seq": 462,
+  "sourceTitle": "FIBA, Basketball for Young Players (2000) — chapter 8, Coaching 15–18 Year Old Players (J. M. Buceta, L. Killik)",
+  "sourcePage": "8.3 Developing Tactical Decision-Making, Some Examples: Passing to the Low Post, Low Post's Decisions, Perimeter Players' Decisions — printed p.298–304 (PDF pages 34–40 of the chapter file)",
+  "steps": [
+   "Play 3 on 3 on one basket for ten minutes; the team that scores keeps playing offence; the winners rest for two minutes and the losers run sprints.",
+   "A team can score only after a correct pass into the low post: from below the extended free-throw line, with the post's defender behind (later also when the defender plays three-quarter fronting on the side opposite the passer).",
+   "Everyone can score by shooting and rebounding, but only after that correct pass; a score without it does not count and the ball goes to the other team.",
+   "At this stage the post's defender plays only behind (later behind and three-quarter fronting), and the perimeter defenders may not intercept the pass inside."
+  ],
+  "stepsZh": [
+   "一个篮架打3对3，10分钟；得分的队继续进攻；胜方休息两分钟，负方做冲刺跑。",
+   "只有正确地把球传进低位之后才能得分：在罚球线延长线以下传球，且低位防守人在身后（后期，防守人在远离传球人一侧做四分之三绕前时也算）。",
+   "每个人都可以投篮、抢篮板得分，但必须先有这次正确的低位传球；没有经过它的得分不算，球权交给对方。",
+   "这一阶段，低位防守人只能站在身后防守（后期可以身后防守和四分之三绕前），外围防守人不得拦截传进内线的球。"
+  ],
+  "points": [
+   "At this stage, passing to the low post from above the extended free-throw line, or with the post's defender in front, is an incorrect decision.",
+   "Judge a decision by criteria that exist before it is made, not by its result (a pass that is intercepted is not automatically a wrong decision).",
+   "Begin with a restricted drill like this so the players get used to making the correct decision.",
+   "The coach does not need to keep saying 'pass to the low post': the rules make the players focus on the decision and its criteria."
+  ],
+  "pointsZh": [
+   "这一阶段，从罚球线延长线以上传球进低位，或在低位防守人绕前时传球，都是错误决策。",
+   "判断决策对错要看做决策之前就存在的条件，而不是结果（传球被断不一定就是错误决策）。",
+   "先从这样有限制条件的练习开始，让球员习惯做出正确决策。",
+   "教练不必一直喊“传低位”：规则会让球员把注意力放在决策和判断标准上。"
+  ],
+  "variations": [
+   "Low post's decisions: once the post has the ball (defender behind), pass to the teammate who gets open if the perimeter defenders help, play 1 on 1 to score if they do not. +1 for each correct decision (at most two a play), −1 for each wrong one. If the defenders always react the same way, they lose three or five points when, at the end, one option outnumbers the other by more than three; the coach keeps count and tells them every three minutes.",
+   "Perimeter players' decisions: when your defender helps inside, move to a spot with a free passing lane from the post; on the pass back, shoot if your defender does not come back, or fake slightly and drive for a lay-up or a jump shot after one or two dribbles if they do; later, pass to the open teammate if the other perimeter defender rotates. +1 for each correct decision (at most three a play), −1 for each wrong one; at least one perimeter defender must help when the post catches, or their team loses a point and the offence keeps the ball."
+  ],
+  "variationsZh": [
+   "低位队员的决策：低位接球后（防守人在身后），外围防守人协防就传给拉开到空位的队友，不协防就打1对1得分。每个正确决策+1分（每回合最多2分），每个错误决策−1分。如果防守人总是做同一种反应，到练习结束时两种选择的次数相差超过三次，防守方扣三分或五分；教练做记录，每三分钟告诉他们一次。",
+   "外围队员的决策：自己的防守人去内线协防时，移动到与低位之间有空出传球路线的位置；球回传后，防守人没有回来就投篮，回来了就做一个小的投篮假动作，突破上篮或运一两次球跳投；后期，另一名外围防守人轮转过来时，传给空位的队友。每个正确决策+1分（每回合最多3分），每个错误决策−1分；低位接球时至少一名外围防守人必须协防，否则防守方扣一分，进攻方继续持球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Opened the chapter PDF (kki.is, 83 pages; it is chapter 8 of the book although the file is named Capítulo 7) and read printed p.297–304: the item agrees. Steps, comments and the two further stages (low post's and perimeter players' decisions) added from the text; the item's 'next step' sentence merges those two stages, which the variations now keep apart. Diagrams 27–29 drawn from the book's small figures (positions approximate; player numbers in the PDF render as unreadable boxes, so only 3, named in the text, is the book's).",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Correct pass: defender behind",
+     "text": "As in the book's Diagram 27: the perimeter player above the extended free-throw line passes to 3, below it; 3 passes into the low post 5, whose defender is behind. Only the players the book draws are shown; numbers other than 3 are ours (the book's are unreadable in the PDF).",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         2.9,
+         7.3
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         1.3,
+         2.4
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         4.3,
+         1.7
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         5.4,
+         1.7
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 1,
+        "path": [
+         [
+          2.9,
+          7.3
+         ],
+         [
+          1.3,
+          2.4
+         ]
+        ],
+        "receiver": 3
+       },
+       {
+        "kind": "pass",
+        "player": 3,
+        "path": [
+         [
+          1.3,
+          2.4
+         ],
+         [
+          4.3,
+          1.7
+         ]
+        ],
+        "receiver": 5
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Correct pass: three-quarter front",
+     "text": "As in Diagram 28: the same passes, the post's defender playing three-quarter fronting on the side opposite the passer (allowed later in the drill).",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         3.1,
+         7.6
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         1.5,
+         2.75
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         4.4,
+         2.0
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         4.7,
+         3.1
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 1,
+        "path": [
+         [
+          3.1,
+          7.6
+         ],
+         [
+          1.5,
+          2.75
+         ]
+        ],
+        "receiver": 3
+       },
+       {
+        "kind": "pass",
+        "player": 3,
+        "path": [
+         [
+          1.5,
+          2.75
+         ],
+         [
+          4.4,
+          2.0
+         ]
+        ],
+        "receiver": 5
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Next step: the post passes out",
+     "text": "As in Diagram 29: 3's defender helps on the post, so 3 moves towards the baseline into a free lane and 5 passes back out.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 5,
+        "at": [
+         4.25,
+         2.0
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         1.25,
+         2.65
+        ]
+       },
+       {
+        "number": 1,
+        "at": [
+         3.35,
+         6.4
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         5.5,
+         2.0
+        ]
+       },
+       {
+        "at": [
+         3.65,
+         3.05
+        ]
+       },
+       {
+        "at": [
+         4.35,
+         5.4
+        ]
+       }
+      ],
+      "balls": [
+       5
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 3,
+        "path": [
+         [
+          1.25,
+          2.65
+         ],
+         [
+          0.95,
+          1.6
+         ],
+         [
+          1.3,
+          0.7
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "pass",
+        "player": 5,
+        "path": [
+         [
+          4.25,
+          2.0
+         ],
+         [
+          1.3,
+          0.7
+         ]
+        ],
+        "receiver": 3
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Drop Step Lay-Up Breakdown Drill",
+  "age": "U10",
+  "block": "routine",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "Drop Step Lay-Up Breakdown Drill",
+  "nameZh": "低位撤步上篮分解练习",
+  "howItRuns": "Partners face each other at half court, each with their back to the opposite baseline; one has a ball, the other gets into a good post-up stance. The ball is rolled to the partner, who sits in a good stance, grabs it and drop-steps with the left foot while turning and taking one dribble, then picks the ball up and pretends to jump and shoot at the basket now in front. The player lands, turns back and rolls the ball to the partner, who does the same. After the set, switch the drop-step foot. 2 minutes each way.",
+  "howItRunsZh": "两人在半场相对站立，各自背对对面的底线；一人持球，另一人做好背身要位的姿势。持球人把球滚给搭档，搭档屈膝站好，拿球，同时左脚撤步、转身并运一次球，然后收球，面向此时正对的篮筐假装起跳投篮。落地后转回来，把球滚给搭档，搭档做同样的动作。做完一组后换另一只脚撤步。每个方向2分钟。",
+  "source": "Jr. NBA Starter Plan 2",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/2/",
+  "fibaNameZh": null,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 2",
+  "sourcePage": "Starter Plan 2, Shooting: Drop Step Lay-Up Breakdown Drill (1 x 2 minutes each way); in no other plan (other Starter pages list 'Drop-Step Lay-Ups' in the skills checklist only)",
+  "steps": [
+   "Partner up and face each other at half court, each with your back to the opposite baseline.",
+   "One player has a ball; the other gets into a good post-up stance.",
+   "Roll the ball to your partner, who sits in a good stance, grabs the ball and drops the left foot back while turning and taking one dribble.",
+   "After the one dribble, pick up the ball and pretend to jump and shoot at the basket you now face.",
+   "Land, turn back around and roll the ball to your partner, who does the same.",
+   "Complete 5 drop step lay-ups (the plan adds: alternating sides, so that on the last one the next player starts from the opposite side), then switch the drop-step foot."
+  ],
+  "stepsZh": [
+   "两人一组，在半场面对面站立，各自背对对面的底线。",
+   "一人持球；另一人做好背身要位的姿势。",
+   "把球滚给搭档，搭档屈膝站好，拿球，左脚向后撤步，同时转身运一次球。",
+   "运完这一次球后收球，面向此时正对的篮筐，假装起跳投篮。",
+   "落地，转回来，把球滚给搭档，搭档做同样的动作。",
+   "完成5次撤步上篮（教案还写着：两侧交替，最后一次由下一名队员从另一侧开始），然后换另一只脚撤步。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from Starter Plan 2 (Shooting), opened in the cached plan text. Steps as printed. One sentence of the plan ('…on their last lay-up, the 3rd player will start from the opposite side') mentions a third player in a pairs drill; it is kept as the plan's words, in brackets, not interpreted. Checked against every item in items/*.json: no drop-step footwork drill exists apart from the 4-5-4 Drop Step Drill (series level 1 before it). Placed U10 like the other Starter drills; routine (a breakdown with no basket or defender).",
+  "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
+  "series": {
+   "name": "Drop step",
+   "nameZh": "低位撤步",
+   "level": 1,
+   "block": "skills",
+   "summary": "The post drop step: first the footwork away from the basket with a partner rolling the ball, then drop steps and finishes from block to block at the basket.",
+   "summaryZh": "低位撤步：先在远离篮筐处由搭档滚球、练撤步脚步，再到篮下在两侧低位之间连续撤步终结。"
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|Low-post catching technique",
+  "age": "U16",
+  "block": "routine",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "Low-post catching technique",
+  "nameZh": "低位接球技术",
+  "howItRuns": "One low post and two teammates on the perimeter, each with a ball. The post catches a pass and passes it back, then catches the other ball, and so on, while the coach demonstrates and stops to correct. No defender at first; later the same drill with one.",
+  "howItRunsZh": "一名低位队员，两名外围队友各持一球。低位接一个球后回传，再接另一个球，如此反复；教练示范，并随时叫停纠正。开始时没有防守，之后加入一名防守人做同样的练习。",
+  "source": "FIBA Basketball for Young Players ch.8 p.294",
+  "sourceUrl": "https://kki.is/library/Skrar/07.CAPITULO%207%20(Ingles).pdf",
+  "fibaNameZh": null,
+  "sourceTitle": "FIBA, Basketball for Young Players (2000) — chapter 8, Coaching 15–18 Year Old Players (J. M. Buceta, L. Killik)",
+  "sourcePage": "8.2 Improving Individual Fundamentals, Low Post Moves: Drills, 'Goal: improve catching technique', printed p.294 (PDF page 30); the catching technique it trains is described on p.290–291",
+  "steps": [
+   "Place one low post and two teammates at the perimeter, each with a ball.",
+   "The low post catches the ball and passes it back, then catches the other ball, and so on.",
+   "The coach demonstrates and stops the drill to correct. No defender."
+  ],
+  "stepsZh": [
+   "一名低位队员，两名队友站在外围，各持一球。",
+   "低位接球后回传，再接另一个球，如此反复。",
+   "教练示范，并叫停纠正。没有防守。"
+  ],
+  "points": [
+   "Keep a good stance with the knees well bent; hold up the defender with the shoulder and arm and give the opposite hand as a target for the pass.",
+   "Stop the ball with the target hand while still holding up the defender; only then catch it with the other hand.",
+   "With the defender behind, make contact with the lower back, knees bent, upper body slightly forward, arms and hands extended asking for the pass.",
+   "Take the ball with the arms extended, not near the chest; then open the elbows and bring it back to the chest, well protected.",
+   "Stepping towards the ball can make the pass harder to intercept, but catch it where you can be dangerous.",
+   "After the catch, do not dribble at once or look down: turn the head and take a quick look."
+  ],
+  "pointsZh": [
+   "保持良好姿势，膝盖充分弯曲；用肩和手臂顶住防守人，另一只手伸出做传球目标。",
+   "仍然顶住防守人，先用目标手把球停住，再用另一只手接稳。",
+   "防守人在身后时，用下背部贴住防守人，膝盖弯曲，上身稍前倾，双臂和双手向前伸出要球。",
+   "伸直手臂接球，不要在胸前接；然后张开双肘，把球收回胸前护好。",
+   "迎着球上一步可以让球更难被断，但要在有威胁的位置接球。",
+   "接球后不要马上运球或低头：转头快速看一眼。"
+  ],
+  "variations": [
+   "Later, the same drill with a defender."
+  ],
+  "variationsZh": [
+   "之后，加入一名防守人做同样的练习。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the same FIBA chapter as Low-post decision 3 on 3 (opened, printed p.288–294). Steps from the p.294 drill; points from the catching technique the drill refers to (p.290–291, 'Before Receiving the Ball' and 'Playing With the Ball'). Checked against every item in items/*.json: no post catching drill exists. U16 because the chapter is for 15–18 year olds; routine (no defender).",
+  "notDrawn": "The book shows no figure for this drill and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|Low post: work for a free passing lane",
+  "age": "U16",
+  "block": "compete",
+  "type": "post",
+  "group": "Post play",
+  "kind": "activity",
+  "name": "Low post: work for a free passing lane",
+  "nameZh": "低位：争取空出的传球路线",
+  "howItRuns": "One low post with a defender and two perimeter players with a ball. The post tries to get a free passing lane, the defender tries to stop the pass, and the perimeter players try to pass the ball inside through a free lane. Next step: 2 on 2 or 3 on 3 in game conditions, the post fighting for a free lane, receiving and deciding between passing and playing to score.",
+  "howItRunsZh": "一名低位队员和一名防守人，两名外围队员持一个球。低位努力争取一条空出的传球路线，防守人设法阻止传球，外围队员找空出的路线把球传进内线。进阶：在比赛条件下打2对2或3对3，低位争取空出的路线，接球后在传球和自己得分之间做决定。",
+  "source": "FIBA Basketball for Young Players ch.8 p.294",
+  "sourceUrl": "https://kki.is/library/Skrar/07.CAPITULO%207%20(Ingles).pdf",
+  "fibaNameZh": null,
+  "sourceTitle": "FIBA, Basketball for Young Players (2000) — chapter 8, Coaching 15–18 Year Old Players (J. M. Buceta, L. Killik)",
+  "sourcePage": "8.2 Improving Individual Fundamentals, Low Post Moves: Drills, 'Goal: working to get a free passing lane' (Diagram 24) and 'Goal: playing under normal game conditions', printed p.294 (PDF page 30); getting a passing lane is described on p.290–291",
+  "steps": [
+   "One low post and one defender; two perimeter players.",
+   "The low post tries to get a free passing lane; the defender tries to stop the pass.",
+   "The perimeter players try to pass the ball inside through a free passing lane."
+  ],
+  "stepsZh": [
+   "一名低位队员和一名防守人；两名外围队员。",
+   "低位努力争取一条空出的传球路线；防守人设法阻止传球。",
+   "外围队员设法从空出的传球路线把球传进内线。"
+  ],
+  "points": [
+   "To have a passing lane the post must be between the ball and the defender; for example, move away from the ball to take the defender along, then change direction and speed to come back into the lane.",
+   "Faking, changing direction and speed in a small space, timing, stopping and a balanced stance all matter.",
+   "If the lane is not free, do not chase the ball: use the defender's position to work for the next pass, holding the defender with shoulder and arm so the lane is free when the ball goes to the next teammate.",
+   "Once the lane is free, hold up the defender until the ball arrives; letting go when the pass is thrown lets the defender intercept."
+  ],
+  "pointsZh": [
+   "要有传球路线，低位必须站在球和防守人之间；例如先离开球的方向，把防守人带走，再变向变速回到传球路线上。",
+   "在小空间里做假动作、变向变速，掌握时机、急停和平衡的姿势都很重要。",
+   "传球路线没有空出时不要追着球跑：利用防守人的位置争取下一次传球，用肩和手臂顶住防守人，等球转到下一名队友时路线就空出来了。",
+   "路线空出后，一直顶住防守人直到接到球；传球一出手就松开，防守人就会断球。"
+  ],
+  "variations": [
+   "Game conditions: 2 on 2 or 3 on 3; the perimeter players try to pass to the low post, who must fight for a free lane, receive the ball and decide between passing and playing to score, then use the proper pass or move."
+  ],
+  "variationsZh": [
+   "比赛条件：2对2或3对3；外围队员设法传球给低位，低位要争取空出的路线，接球后在传球和自己得分之间做决定，再用合适的传球或动作完成。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the same FIBA chapter (opened, printed p.290–294). Steps from the p.294 drill, points from p.290–291, the next step from the following drill on p.294. Checked against every item: closest is 2 on 1 Post Passing Game (Jr. NBA), where the defender picks a fixed position and the post scores; here the post works to get open against an active defender and the ball can move between two passers. Diagram from the book's Diagram 24 (positions approximate, numbers ours).",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Get a free lane",
+     "text": "As in the book's Diagram 24: 2 (with the ball) and 1 are on the perimeter; the post 4 works to get between the ball and the defender, and the ball goes inside through the free lane. The book draws the ball moving from 2 to 1 and in to 4; numbers are ours (the book's are unreadable in the PDF).",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         1.3,
+         1.8
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         2.7,
+         6.5
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         4.4,
+         1.7
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         4.6,
+         2.65
+        ]
+       }
+      ],
+      "balls": [
+       2
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 2,
+        "path": [
+         [
+          2.7,
+          6.5
+         ],
+         [
+          1.3,
+          1.8
+         ]
+        ],
+        "receiver": 1
+       },
+       {
+        "kind": "pass",
+        "player": 1,
+        "path": [
+         [
+          1.3,
+          1.8
+         ],
+         [
+          4.4,
+          1.7
+         ]
+        ],
+        "receiver": 4
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ }
+]
