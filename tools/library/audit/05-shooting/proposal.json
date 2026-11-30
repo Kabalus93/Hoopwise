@@ -1,0 +1,4096 @@
+[
+ {
+  "key": "U7|routine|Pair Shooting",
+  "age": "U7",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Pair Shooting",
+  "nameZh": "结对投篮",
+  "howItRuns": "One player shoots; the partner rebounds and passes the ball out. Three shots, then swap. Pairs can race to a set score.",
+  "source": "Mini p.29, item 8",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "一人投篮，搭档抢篮板并把球传出来。投三次后交换。各组可以比赛谁先达到规定分数。",
+  "seq": 57,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.29, 4.5 Dribbling, passing and shooting, item 8 (“Pair Shooting”)",
+  "steps": [
+   "One player shoots.",
+   "The partner goes for the rebound and passes the ball out.",
+   "After three shots each, change roles."
+  ],
+  "stepsZh": [
+   "一人投篮。",
+   "搭档抢篮板球，并把球传出来。",
+   "每人投三次后交换。"
+  ],
+  "variations": [
+   "Pairs compete to be first to reach a certain score."
+  ],
+  "variationsZh": [
+   "各组比赛，看哪组先达到规定分数。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.29 item 8 (EN and CN): the item agrees. Steps and the competition from the item; the manual gives no teaching points.",
+  "notDrawn": "The source shows no figure and does not fix where the pair stands.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|routine|Around the World",
+  "age": "U7",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Around the World",
+  "nameZh": "环游世界游戏",
+  "howItRuns": "The coach sets 6 to 10 spots inside the players' range. Players shoot in turn. A make moves the shooter to the next spot; a miss passes the turn to the next player. After three misses at one spot the shooter moves on anyway. First to make one from every spot wins. Give every player a ball to cut waiting.",
+  "source": "Mini p.22, item 11; Start Coaching, Plan 3",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "教练在队员投篮范围内设6到10个投篮点。队员轮流投篮。投进就移到下一个点；投失就轮到下一名队员。在同一个点投失三次后，也照样移到下一个点。最先在每个点都投进一球者获胜。每人一球可以减少等待。",
+  "seq": 58,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches); Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Start Coaching Practice Plan #3, Contested Activities, p.24: Around the World (repeated in later plans); Mini p.22, 4.2 Shooting, item 11",
+  "steps": [
+   "Choose 6–10 shooting positions within the players' range.",
+   "Players start at the first spot and shoot in turn.",
+   "A player who makes the basket moves to the next position; after a miss, the next player in line shoots.",
+   "A player who misses three shots from a position still moves on to the next position.",
+   "The first player to make one from each spot wins.",
+   "Give every player a ball to reduce waiting time."
+  ],
+  "stepsZh": [
+   "选6–10个在队员投篮范围内的投篮位置。",
+   "队员从第一个投篮位置开始，轮流投篮。",
+   "投中就移到下一个投篮位置；投失则由队列中的下一名队员投篮。",
+   "在一个投篮位置投失三次的队员，仍然移到下一个投篮位置。",
+   "最先在每个投篮位置都投中一球者获胜。",
+   "每人一球，可以减少等待。"
+  ],
+  "points": [
+   "Be balanced before shooting.",
+   "Push up as high as possible (reward hitting the net or ring with very young players)."
+  ],
+  "pointsZh": [
+   "投篮前身体保持平衡。",
+   "尽量向上推球出手（对很小的队员，碰到篮网或篮圈也给予奖励）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #3 p.24 and Mini p.22 item 11: the item agrees (\"within the players' range\" and \"a ball each\" are Start Coaching's). Steps and the two teaching points from Start Coaching.",
+  "notDrawn": "The source shows no figure; the coach chooses the spots.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|routine|Pick Your Shot",
+  "age": "U7",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Pick Your Shot",
+  "nameZh": "选点投篮",
+  "howItRuns": "Cones mark shooting spots, some close and a few farther out. Teams line up at half court, and one player at a time dribbles to a cone and shoots. A make wins that cone for the team. Most cones wins. If makes are rare, move the cones closer or count hitting the rim.",
+  "source": "[Jr. NBA Rookie Plan 1](https://jr.nba.com/basketball-practice-plans/rookie/page/1/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/",
+  "fibaNameZh": null,
+  "howItRunsZh": "用标志桶标出投篮点，有的近，少数几个远一些。各队在半场排队，每次一人运球到一个标志桶处投篮。投进就为本队赢下这个标志桶。赢得标志桶最多的队获胜。如果很少投进，就把标志桶移近，或改为碰到篮筐也算。",
+  "seq": 59,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 1",
+  "sourcePage": "Rookie Plan 1, Building Skills – Shooting: Pick Your Shot Game (2 rounds)",
+  "steps": [
+   "Place several cones around the court, some close to the basket and a few farther away.",
+   "Divide the group into teams, one ball each, lined up at half court or another set area.",
+   "The first player in each line dribbles to any cone and shoots from that spot.",
+   "After a make, the player takes the cone back to the team's line and hands the ball to the next player.",
+   "After a miss, the player leaves the cone, dribbles back and hands the ball to the next player.",
+   "When all the cones are picked up (or the coach ends the game), the team with the most cones wins."
+  ],
+  "stepsZh": [
+   "在场上各处摆几个标志桶，有的离篮筐近，少数几个远一些。",
+   "把队员分成几队，每队一个球，在半场或其他指定区域排队。",
+   "每队排头运球到任意一个标志桶，从那里投篮。",
+   "投进后，把标志桶拿回本队队列，把球交给下一名队员。",
+   "投失后，标志桶留在原处，运球回来，把球交给下一名队员。",
+   "所有标志桶都被拿走（或教练结束比赛）时，标志桶最多的队获胜。"
+  ],
+  "variations": [
+   "Players must make a crossover or other dribble move before shooting at a cone.",
+   "Two players from each team go at a time, one passing to the other for the shot.",
+   "Easier: move the cones closer to the hoop, or let a player take a cone for hitting the rim."
+  ],
+  "variationsZh": [
+   "队员到标志桶投篮前，必须先做一次体前换手运球或其他运球动作。",
+   "每队每次两人一起出发，一人传球给另一人投篮。",
+   "降低难度：把标志桶移近篮筐，或碰到篮筐也可以拿走标志桶。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 1 (Pick Your Shot Game): the item agrees. Steps (including the plan's rules for a miss and the end of the game), both technical loads and the deload from the plan.",
+  "notDrawn": "The plan shows no diagram for this game, and the cones are placed at random.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|compete|Signal shots",
+  "age": "U7",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting and finishing contests",
+  "kind": "activity",
+  "name": "Signal shots",
+  "nameZh": "听信号投篮",
+  "howItRuns": "Stand with the back to the basket and pivot to shoot on the signal. Or start with the ball on the floor, pick it up and shoot on the signal.",
+  "source": "Mini p.22, items 13–14",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "背对篮筐站立，听到信号转身投篮。或者先把球放在地上，听到信号捡起球投篮。",
+  "seq": 76,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.22, 4.2 Shooting, items 13 and 14",
+  "steps": [
+   "Players stand around the free-throw line (or another suitable distance or set area), one ball each, with their back to the basket.",
+   "On the coach's signal, they pivot (front or reverse) and shoot."
+  ],
+  "stepsZh": [
+   "队员站在罚球线附近（或其他合适距离、指定区域），每人一球，背对篮筐。",
+   "听到教练信号后，转身（前转身或后转身）投篮。"
+  ],
+  "variations": [
+   "Players face the basket with the ball on the floor; on the coach's signal they quickly grab it and shoot."
+  ],
+  "variationsZh": [
+   "队员面对篮筐，球放在地上；听到教练信号后迅速拿起球投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.22 items 13–14 (EN and CN): the item agrees. Item 13 as the steps, item 14 as the variation. The Chinese edition renders 'front or reverse' pivot as 左转身或右转身; the Chinese here follows the English (前转身或后转身, glossary).",
+  "notDrawn": "The source shows no figure and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|compete|Dribbling and Shooting Relay Race",
+  "age": "U7",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting and finishing contests",
+  "kind": "activity",
+  "name": "Dribbling and Shooting Relay Race",
+  "nameZh": "运球和投篮接力赛",
+  "howItRuns": "Two groups. The first player dribbles toward the basket, stops and shoots, with up to three tries, then returns. Most baskets in a set time wins.",
+  "source": "Mini p.23, item 2",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "分两组。第一名队员运球向篮筐，停下投篮，最多投三次，然后返回。规定时间内投进最多的组获胜。",
+  "seq": 77,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.23, 4.3 Dribbling and shooting, items 2 and 3",
+  "steps": [
+   "Divide the players into two groups.",
+   "On the signal, the first player of each team dribbles toward the basket, stops and shoots.",
+   "After a basket the player quickly returns to the line; after a miss the player has two more tries.",
+   "After three tries, the player returns to the starting point.",
+   "The team that scores the most baskets in a set time wins."
+  ],
+  "stepsZh": [
+   "把队员分成两组。",
+   "听到信号后，每队的第一名队员向篮筐运球，停下投篮。",
+   "投中就迅速回到队列；没投中还有两次机会。",
+   "用完三次投篮机会后，回到出发点。",
+   "在规定时间内投中次数最多的队获胜。"
+  ],
+  "variations": [
+   "Each player has only one shot; the next player starts toward the basket once the player in front has shot."
+  ],
+  "variationsZh": [
+   "每人只有一次投篮机会；前一名队员投篮后，下一名队员立即向篮筐出发。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.23 items 2–3: the item agrees. Item 3 added as the variation. The English says the players have a ball each; the Chinese edition says one ball per group — left out of the steps.",
+  "notDrawn": "The source's figure on this page belongs to item 4 (Dribble Slalom Relay Races); nothing fixes positions for this relay.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|compete|Dribble Slalom Relay Races",
+  "age": "U7",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting and finishing contests",
+  "kind": "activity",
+  "name": "Dribble Slalom Relay Races",
+  "nameZh": "绕桶运球接力赛",
+  "howItRuns": "Teams start at half way, dribble around cones and shoot. Most baskets in a set time, or first to a set score. In Start Coaching the players change hands at each cone and finish with a lay-up.",
+  "source": "Mini p.23, item 4; Start Coaching, Plan 6",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": "弯道运球接力赛",
+  "howItRunsZh": "各队从中线出发，绕标志桶运球后投篮。比规定时间内谁投进最多，或谁先达到规定分数。在Start Coaching中，队员在每个标志桶处换手，最后以上篮结束。",
+  "seq": 78,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches); Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Mini p.23, 4.3 Dribbling and shooting, item 4 and figure; Start Coaching Practice Plan #6, Individual Skills, p.36: Dribble Slalom (also Plans #7 and #8, p.41 and p.46)",
+  "steps": [
+   "Divide the players into two teams, starting at half way.",
+   "Each player dribbles around the cones and then takes a shot.",
+   "After the shot, the player returns to the line and the next player dribbles.",
+   "The team that makes the most baskets in a set time wins (or the first to a set score)."
+  ],
+  "stepsZh": [
+   "把队员分成两队，从中线出发。",
+   "每名队员绕标志桶运球，然后投篮。",
+   "投篮后回到队列，下一名队员接着运球。",
+   "在规定时间内投中最多的队获胜（或最先达到规定分数的队获胜）。"
+  ],
+  "points": [
+   "A coach or parent can stand at the cones to deflect the ball if it is not protected."
+  ],
+  "pointsZh": [
+   "教练或家长可以站在标志桶旁，球没有护好时把球拍走。"
+  ],
+  "variations": [
+   "Start Coaching's version: players change hands at each cone and finish with a lay-up."
+  ],
+  "variationsZh": [
+   "Start Coaching的做法：队员每过一个标志桶都要换手运球，最后以上篮结束。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.23 item 4 and its figure, and Start Coaching Plan #6 p.36 (same in Plans #7–#8): the item agrees. The teaching point and the hand-change/lay-up version are Start Coaching's. Drawn from the Mini figure.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "Two teams, two slaloms",
+     "text": "As in the Mini figure: one team (1, 2, 3) by one sideline at half way, the other (4, 5, 6) by the other sideline. 1 dribbles round three cones toward one basket and shoots; 4 does the same toward the other basket. The next player goes once the shot is taken.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         14.8,
+         1.4
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         16.6,
+         1.4
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         18.3,
+         1.4
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         13.1,
+         13.2
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         11.2,
+         13.2
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         9.3,
+         13.2
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       4
+      ],
+      "cones": [
+       [
+        8.3,
+        1.6
+       ],
+       [
+        10.1,
+        7.1
+       ],
+       [
+        3.5,
+        5.1
+       ],
+       [
+        20.1,
+        13.2
+       ],
+       [
+        17.9,
+        8.9
+       ],
+       [
+        25.3,
+        10.7
+       ]
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          14.8,
+          1.4
+         ],
+         [
+          11.0,
+          0.9
+         ],
+         [
+          7.5,
+          1.0
+         ],
+         [
+          8.6,
+          2.6
+         ],
+         [
+          10.4,
+          6.4
+         ],
+         [
+          9.6,
+          7.6
+         ],
+         [
+          6.0,
+          6.0
+         ],
+         [
+          3.0,
+          5.4
+         ],
+         [
+          2.3,
+          4.9
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "shot",
+        "player": 1,
+        "path": [
+         [
+          2.3,
+          4.9
+         ],
+         [
+          1.575,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          13.1,
+          13.2
+         ],
+         [
+          17.0,
+          14.0
+         ],
+         [
+          20.8,
+          14.1
+         ],
+         [
+          19.6,
+          12.4
+         ],
+         [
+          17.5,
+          9.4
+         ],
+         [
+          18.4,
+          8.2
+         ],
+         [
+          22.5,
+          9.8
+         ],
+         [
+          25.6,
+          11.1
+         ],
+         [
+          26.3,
+          10.4
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "shot",
+        "player": 4,
+        "path": [
+         [
+          26.3,
+          10.4
+         ],
+         [
+          26.425,
+          7.5
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|compete|Swish Lay-up",
+  "age": "U7",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting and finishing contests",
+  "kind": "activity",
+  "name": "Swish Lay-up",
+  "nameZh": "擦板不碰筐上篮",
+  "howItRuns": "The team tries to make lay-ups in a row that go in off the backboard without touching the ring. FIBA's target is 10. Players jump up at the basket, not forward toward the baseline.",
+  "source": "Start Coaching, Plan 4",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "全队设法连续上篮命中，球要擦板入筐、不碰篮筐。FIBA的目标是连续10个。队员向上朝篮筐起跳，而不是向前冲向底线。",
+  "seq": 79,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #4, Individual Skills, p.26: Swish Lay-up (5 mins); also Plans #5–#7 (p.31, 36, 41)",
+  "steps": [
+   "The team tries to make 10 lay-ups in a row that hit the backboard but do not hit the ring."
+  ],
+  "stepsZh": [
+   "全队设法连续上篮命中10个，球要碰板，但不碰篮圈。"
+  ],
+  "points": [
+   "Players must jump up to the basket, not 'long jump' toward the baseline."
+  ],
+  "pointsZh": [
+   "队员要向上朝篮筐起跳，而不是向底线方向“跳远”。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #4 p.26 (the same activity in Plans #5–#7): the item agrees. The plan describes it in one line and gives one teaching point.",
+  "notDrawn": "The source shows no figure for this activity and does not fix where the lay-ups start.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Perfect Shot No Basket Drill",
+  "age": "U8",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting and rebounding",
+  "kind": "activity",
+  "name": "Perfect Shot No Basket Drill",
+  "nameZh": "无篮完美投篮",
+  "howItRuns": "No basket. Knees bent, elbow under the ball, shoot up and hold the follow-through. A perfect shot goes up, bounces in front and comes back into the hand without the hand moving. First to two perfect shots wins; 3 x 8 attempts. Harder: a dribble move, or a squat, push-up or sideline run, before each shot.",
+  "source": "[Jr. NBA Rookie Plan 3](https://jr.nba.com/basketball-practice-plans/rookie/page/3/); Starter Plan 7",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "不用篮筐。屈膝，肘关节在球的正下方，向上投出并保持跟随动作。完美的一投：球向上飞出，落在身前弹起，回到手里，手不用移动。先完成两次完美投篮者获胜；3组×8次。加难：每次投篮前先做一个运球动作，或做一次深蹲、一个俯卧撑或跑一趟边线。",
+  "seq": 101,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 3",
+  "sourcePage": "Rookie Plan 3, Building Skills – Shooting: Perfect Shot No Basket Drill (3 x 8 attempts); identical in Starter Plan 7",
+  "steps": [
+   "Every player has a ball (or shares) and finds some open space.",
+   "Remind players of good shooting form: knees bent, elbow under the ball, shoot up and follow through.",
+   "For a \"perfect shot\", shoot the ball up so that it bounces on the floor in front and comes back up to the hand without the hand moving from the follow-through.",
+   "The first player to complete two perfect shots wins."
+  ],
+  "stepsZh": [
+   "每人一球（或共用），各自找一块空地。",
+   "提醒队员良好的投篮姿势：屈膝，肘在球的正下方，向上投出并做跟随动作。",
+   "“完美的一投”：把球向上投出，球落在身前的地面弹起，回到手里，手停在跟随动作的位置不动。",
+   "最先完成两次完美投篮者获胜。"
+  ],
+  "points": [
+   "Players focus on everything being perfect and do not move the hand after the follow-through.",
+   "Good rotation helps the ball bounce back up to the hand."
+  ],
+  "pointsZh": [
+   "队员要专注于每个细节都做到完美，跟随动作后手不能移动。",
+   "球的旋转好，才能弹回到手里。"
+  ],
+  "variations": [
+   "Make a dribble (or dribble move) before shooting, still shooting stationary.",
+   "Do a squat or push-up, or run from sideline to sideline, before each perfect shot."
+  ],
+  "variationsZh": [
+   "投篮前先运一次球（或做一个运球动作），投篮时仍然原地不动。",
+   "每次完美投篮前，先做一次深蹲或俯卧撑，或从一侧边线跑到另一侧边线。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 3 and Starter Plan 7 (identical text): the item agrees. Steps, key points, technical and physical loads from the plan.",
+  "notDrawn": "No court positions: players shoot to themselves in any open space.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Block to Block Shooting Drill",
+  "age": "U8",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting and rebounding",
+  "kind": "activity",
+  "name": "Block to Block Shooting Drill",
+  "nameZh": "篮下左右点投篮",
+  "howItRuns": "Partners at a basket. The shooter shoots from one block, runs to the other block and gets the ball back from the rebounder. 30 seconds, then switch. Partners count makes to beat their last score. Aim for the square on the backboard.",
+  "source": "[Jr. NBA Rookie Plan 11](https://jr.nba.com/basketball-practice-plans/rookie/page/11/), 6; Starter Plan 8",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/11/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组在一个篮下。投篮者在一侧低位卡位点（篮下两侧小方块）投篮，然后跑到另一侧卡位点，接抢篮板搭档传回的球再投。30秒后交换。两人一起数投进个数，争取超过上次成绩。瞄准篮板小方框打板。",
+  "seq": 102,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 11",
+  "sourcePage": "Rookie Plan 11, Building Skills – Shooting: Block to Block Shooting Drill (2 x 30 seconds); identical in Rookie Plan 6 and Starter Plan 8 (30 seconds each player); diagrams as filed with Rookie Plan 6",
+  "steps": [
+   "Partners at a basket with one ball; one player starts with the ball on the block.",
+   "On the start, the player shoots and quickly runs to the other block.",
+   "The shooter or the partner rebounds and passes quickly to the shooter on the other block.",
+   "The shooter keeps going back and forth after every shot; the rebounder helps rebound and pass.",
+   "After 30 seconds, switch roles."
+  ],
+  "stepsZh": [
+   "两人一组，在一个篮下共用一个球；一人持球站在一侧低位。",
+   "开始后，持球者投篮，然后迅速跑到另一侧低位。",
+   "投篮者或搭档抢下篮板，迅速传给已到另一侧低位的投篮者。",
+   "投篮者每投一次就换一侧，来回进行；篮板手帮忙抢篮板和传球。",
+   "30秒后交换角色。"
+  ],
+  "points": [
+   "Work on using the backboard and hitting the square.",
+   "Partners count the shooter's makes to try to beat their previous best score."
+  ],
+  "pointsZh": [
+   "练习打板，瞄准篮板上的小方框。",
+   "搭档数投篮者投进的个数，争取超过上次的最好成绩。"
+  ],
+  "variations": [
+   "Partners count makes to try to beat their previous score.",
+   "Move back or up toward the free-throw line to change the angle off the backboard.",
+   "The rebounder puts a hand up as a distraction; if the defense is too close to shoot, the shooter leaves the ball and cuts to the other block for a new pass."
+  ],
+  "variationsZh": [
+   "两人数投进个数，争取超过上次成绩。",
+   "往后退或往罚球线方向移，改变打板的角度。",
+   "篮板手举手干扰投篮；如果防守太近无法投篮，投篮者放下这个球，切到另一侧低位接新的传球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 11 (same text in Rookie Plan 6 and Starter Plan 8) and the three diagrams: the item agrees. Steps, key points and the competitive and technical loads from the plan. Drawn from the three diagrams.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Shoot, run to the other block",
+     "text": "As in the first diagram: 1 shoots from the right block and runs across to the left block; 2 waits by the basket to rebound.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         9.1,
+         2.85
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         6.5,
+         1.25
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "shot",
+        "player": 1,
+        "path": [
+         [
+          9.1,
+          2.85
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          9.1,
+          2.85
+         ],
+         [
+          6.1,
+          2.85
+         ]
+        ],
+        "shape": "straight"
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Rebound and pass",
+     "text": "As in the second diagram: 2 has the rebound and passes to 1 on the left block.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         5.9,
+         2.75
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         8.6,
+         2.0
+        ]
+       }
+      ],
+      "balls": [
+       2
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 2,
+        "path": [
+         [
+          8.6,
+          2.0
+         ],
+         [
+          5.9,
+          2.75
+         ]
+        ],
+        "receiver": 1
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Shoot, back to the first block",
+     "text": "As in the third diagram: 1 shoots from the left block and runs back across; 2 is by the basket again for the rebound.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         5.9,
+         2.75
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         8.4,
+         1.2
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "shot",
+        "player": 1,
+        "path": [
+         [
+          5.9,
+          2.75
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          5.9,
+          2.75
+         ],
+         [
+          8.9,
+          2.75
+         ]
+        ],
+        "shape": "straight"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Self-Toss Rebound Drill",
+  "age": "U8",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting and rebounding",
+  "kind": "activity",
+  "name": "Self-Toss Rebound Drill",
+  "nameZh": "自抛自抢篮板",
+  "howItRuns": "Three lines at each basket. Toss the ball up with two hands, move to it, jump and catch it at its highest point, land, take one shot, rebound and return to the line. 3 x 8. Competitive version: no balls; the coach shoots off the backboard, the first three in line go for the rebound and the winner gets an unguarded shot.",
+  "source": "[Jr. NBA Rookie Plan 5](https://jr.nba.com/basketball-practice-plans/rookie/page/5/), 7",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每个篮下排三路纵队。双手把球向上抛，移动到球的落点，跳起在最高点接球，落地后投篮一次，抢下篮板后回到队尾。3组×8次。比赛版：不发球；教练投篮打板，每队排头的三名队员争抢篮板，抢到者获得一次无人防守的投篮。",
+  "seq": 103,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 5",
+  "sourcePage": "Rookie Plan 5, Building Skills – Rebounding: Self-Toss Rebound Drill (3 x 8); identical in Rookie Plan 7",
+  "steps": [
+   "Every player has a ball (or shares); make 3 lines at each basket.",
+   "The first players in line toss the ball into the air with two hands.",
+   "Move toward the ball, jump and catch it at the peak.",
+   "Land with the ball and take one shot at the basket.",
+   "Get the rebound and return to the line; the next group goes."
+  ],
+  "stepsZh": [
+   "每人一球（或共用）；每个篮下排三路纵队。",
+   "排头队员用双手把球抛向空中。",
+   "移动到球的方向，跳起，在最高点接球。",
+   "持球落地后，投篮一次。",
+   "抢下篮板后回到队尾；下一组接着做。"
+  ],
+  "points": [
+   "See the ball, track its flight, and jump and catch it at the peak."
+  ],
+  "pointsZh": [
+   "看着球，判断球的飞行路线，跳起在最高点接球。"
+  ],
+  "variations": [
+   "Players shout \"I got it!\", \"Mine!\" or \"Ball!\" when they grab the rebound.",
+   "No balls for the players: the coach shoots off the backboard, the first 3 players in line go for the rebound, and whoever gets it takes a shot without defense."
+  ],
+  "variationsZh": [
+   "抢到篮板时要大喊“我的！”或“球！”。",
+   "队员不拿球：教练投篮打板，每路排头共三名队员争抢篮板，抢到者获得一次无人防守的投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 5 (same text in Rookie Plan 7): the item agrees. Steps, the key point, the social and competitive loads from the plan.",
+  "notDrawn": "The plan shows no diagram and does not fix where the three lines stand.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Shooting Line Game",
+  "age": "U8",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting and rebounding",
+  "kind": "activity",
+  "name": "Shooting Line Game",
+  "nameZh": "分组投篮赛",
+  "howItRuns": "Each line at a shooting spot is a team. Shoot once, get your own rebound, pass to the next player and go to the back. First team to the set number of makes (the plan uses 8) wins, then lines change spots. Variation: spell a word, one letter per make.",
+  "source": "[Jr. NBA Rookie Plan 2](https://jr.nba.com/basketball-practice-plans/rookie/page/2/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每个投篮点的一路纵队为一队。投篮一次，自己抢篮板，传给下一名队员后到队尾。最先投进规定个数（教案中为8个）的队获胜，然后各队交换投篮点。变化：拼一个单词，每投进一球得一个字母。",
+  "seq": 104,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 2",
+  "sourcePage": "Rookie Plan 2, Team Concepts: Shooting Line Game (2 games to 8 makes); diagram as filed with Rookie Plan 1",
+  "steps": [
+   "Divide the players into two or more lines, each at a set shooting spot.",
+   "Each line is a team and keeps its score together.",
+   "Shoot once, get your own rebound, give the ball to the next player and go to the back of the same line.",
+   "Continue until one team makes the set number of shots; then switch spots and repeat."
+  ],
+  "stepsZh": [
+   "把队员分成两路或更多路纵队，各站在一个指定的投篮位置。",
+   "每路纵队为一队，一起计分。",
+   "投篮一次，自己抢篮板，把球交给下一名队员，然后回到本队队尾。",
+   "直到有一队投进规定个数为止；然后各队交换投篮位置，再来一次。"
+  ],
+  "points": [
+   "Players count the makes out loud for all teams to hear.",
+   "Cheer for teammates and use the shooting form worked on."
+  ],
+  "pointsZh": [
+   "队员大声数出投进个数，让各队都听得到。",
+   "为队友加油，用上练过的投篮姿势。"
+  ],
+  "variations": [
+   "Instead of counting makes, each make earns a letter; the first team to spell a word (e.g. \"Champs\", \"Shooters\", \"Team\") wins."
+  ],
+  "variationsZh": [
+   "不数投进个数，改为每投进一球得一个字母；最先拼出一个单词（如Champs、Shooters、Team）的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 2 and the diagram (filed as Rookie PP1): the item agrees. Steps, key points and the competitive load from the plan. Drawn from the diagram.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Three lines, three teams",
+     "text": "As in the source's diagram: three lines at three shooting spots (left wing 1–4, middle at the free-throw line 5–8, right wing 9–12). The first player of each line (1, 5, 9) shoots, rebounds, gives the ball to the next and goes to the back of the line.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         4.0,
+         3.7
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         3.2,
+         4.5
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         2.4,
+         5.3
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         1.7,
+         6.1
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         7.5,
+         5.2
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         7.5,
+         6.3
+        ]
+       },
+       {
+        "number": 7,
+        "at": [
+         7.5,
+         7.5
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         7.5,
+         8.6
+        ]
+       },
+       {
+        "number": 9,
+        "at": [
+         11.0,
+         3.7
+        ]
+       },
+       {
+        "number": 10,
+        "at": [
+         11.8,
+         4.5
+        ]
+       },
+       {
+        "number": 11,
+        "at": [
+         12.6,
+         5.3
+        ]
+       },
+       {
+        "number": 12,
+        "at": [
+         13.3,
+         6.1
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       5,
+       9
+      ],
+      "actions": [
+       {
+        "kind": "shot",
+        "player": 1,
+        "path": [
+         [
+          4.0,
+          3.7
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 5,
+        "path": [
+         [
+          7.5,
+          5.2
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 9,
+        "path": [
+         [
+          11.0,
+          3.7
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Form shooting progression",
+  "age": "U8",
+  "block": "routine",
+  "type": "shooting",
+  "group": "More shooting",
+  "kind": "activity",
+  "name": "Form shooting progression",
+  "nameZh": "基础投篮分步练习",
+  "howItRuns": "A shooting progression, each step first with the shooting hand only and then adding the guide hand on the side of the ball. On one knee (the knee opposite the shooting hand), raise the ball from the waist to shoulder level, pause to check form and shoot it up to oneself; then from both knees, rising to an upright kneel while shooting. Standing, add the legs by rising onto the balls of the feet without jumping, shooting to oneself and then at a wall from about five feet (1.5 m), aiming at an exact spot. On a hoop, which can be lower at first, with the middle finger last to touch the ball. Lying on the back, shooting straight up, is an extra step for players who struggle with the follow-through. Good mechanics matter more than makes.",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.68–75",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "一套投篮分步练习，每一步都先只用投篮手，再加上辅助手扶在球的侧面。单膝跪地（投篮手异侧的膝盖着地），把球从腰部举到肩的高度，停顿检查动作，然后向上投给自己；之后改为双膝跪坐，投篮时起身成跪立姿势。站立：加上腿部动作，脚掌踮起但不跳，先投给自己，再在约1.5米处对墙投，瞄准墙上一个确定的点。对篮筐：开始时篮筐可以调低，中指最后离球。仰卧向上投篮，是给跟随动作有困难的队员的额外一步。动作规范比投进更重要。",
+  "seq": 111,
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourcePage": "Introductory Level, Shooting, printed pp.68–74 (PDF pp.40–46): Skill 2 Shooting from a position on the knees (Drills 1–2), Skill 3 Shooting from a standing position (Drills 1–4), Skill 4 Shooting from a position on the ground, Skill 5 Shooting on a basketball hoop",
+  "steps": [
+   "On one knee (the knee opposite the shooting hand), back straight and square to a target, hold the ball at waist level on the finger pads of the shooting hand, guide hand behind the back.",
+   "Raise the ball to shoulder level, turning the wrist so the fingers point backward and the elbow forms a \"U\"; pause to correct, then shoot up and follow through with four fingers pointing to the floor.",
+   "Add the guide hand on the side of the ball; then shoot from both knees, rising from sitting on the heels to an upright kneel.",
+   "Standing, feet balanced and shoulders square, shoot to yourself with one hand, using the legs by rising onto the balls of the feet without jumping; then with two hands.",
+   "Shoot against a wall from about five feet, first with one hand, then two, aiming at an exact spot.",
+   "Shoot on a hoop (lower at first if needed) with one hand, eyes on the same spot on the rim, middle finger last to touch the ball, follow-through held until the ball hits the ground; then with two hands, upper and lower body together."
+  ],
+  "stepsZh": [
+   "单膝跪地（投篮手异侧的膝盖着地），背部挺直，正对目标；用投篮手的手指指腹把球托在腰部高度，辅助手放在背后。",
+   "把球举到肩的高度，同时转动手腕，使手指朝后，肘部成“U”形；停顿纠正动作，然后向上投出，做跟随动作，四指指向地面。",
+   "加上辅助手扶在球的侧面；然后改为双膝跪地，从坐在脚跟上起身成跪立姿势时投篮。",
+   "站立，两脚平衡，两肩正对目标，单手投给自己，脚掌踮起借助腿部力量，但不跳；然后改用双手。",
+   "在离墙约1.5米处对墙投篮，先单手，再双手，瞄准墙上一个确定的点。",
+   "对篮筐单手投篮（需要时先调低篮筐），眼睛盯住篮圈上同一个点，中指最后离球，保持跟随动作直到球落地；然后改用双手，上下肢协调用力。"
+  ],
+  "points": [
+   "Focus on the details of the mechanics; ensure proper technique with one hand before moving to two.",
+   "Control the ball when raising it from the waist to head level.",
+   "Legs work together with the upper body.",
+   "Encourage proper mechanics rather than made shots."
+  ],
+  "pointsZh": [
+   "注重动作细节；单手动作正确后再改用双手。",
+   "把球从腰部举到头部高度时要控制好球。",
+   "腿部与上肢协调用力。",
+   "鼓励规范的动作，而不是投进的个数。"
+  ],
+  "variations": [
+   "For a player who struggles with the follow-through: lie on the back with the ball held above the head on the finger pads of the shooting hand, elbow tucked in a \"U\", and shoot straight up to the coach so the ball returns to the hand; then add the guide hand.",
+   "Combine with receiving: catch the returning ball on a two-foot hop in the shooting pocket (triple threat) and shoot again."
+  ],
+  "variationsZh": [
+   "给跟随动作有困难的队员：仰卧，用投篮手的手指指腹把球托在头的上方，肘部收紧成“U”形，向上直投给站在上方的教练，球回到手里；然后加上辅助手。",
+   "结合接球：球弹回来时用双脚跳步接球，把球放在投篮位置（三威胁姿势），再投一次。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against USAB Part 2, printed pp.68–74 (= PDF pp.40–46; the old cell's p.75 is team defense). Corrected howItRuns: the wall is part of the standing stage (Skill 3), the both-knees step was missing, and the guidebook's optional lying-on-the-back stage (Skill 4) is now a variation. Steps, points of emphasis and variations from those pages.",
+  "notDrawn": "No court positions: the progression is done on the knees, standing, at a wall and at any hoop.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|1-Step Form Drill",
+  "age": "U8",
+  "block": "routine",
+  "type": "shooting",
+  "group": "More shooting",
+  "kind": "activity",
+  "name": "1-Step Form Drill",
+  "nameZh": "一步投篮脚步练习",
+  "howItRuns": "Two lines face each other across the lane. The first player pushes off the foot nearer half court to cover as much of the lane as possible, lands on the leg nearer the basket and swings the outside leg round into a shooting stance, arms as if holding a ball. They join the opposite line, whose first player goes next. After a minute, each push finishes with a jump as if shooting, landing on the same spot with the follow-through held up. Next step: toss a ball to the player crossing, and add the shot if appropriate.",
+  "source": "[Jr. NBA Rookie Plan 5](https://jr.nba.com/basketball-practice-plans/rookie/page/5/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两路纵队隔着罚球区面对面站。排头队员用靠近半场一侧的脚蹬地，尽量跨过罚球区更远的距离，用靠近篮筐一侧的腿落地，外侧腿顺势转过来，成投篮站姿，双手做持球姿势。然后排到对面队尾，由对面排头接着做。一分钟后，每次蹬跨后加一个投篮式起跳，落回原地，保持跟随手型。进阶：给横跨过来的队员抛一个球，合适时加上投篮。",
+  "seq": 112,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 5",
+  "sourcePage": "Rookie Plan 5, Building Skills – Shooting: 1-Step Form Drill (1 x 2 minutes)",
+  "steps": [
+   "Line up in 2 lines, one on each side of the lane, facing each other.",
+   "The first player pushes off the foot nearer half court, trying to move as far across the lane as possible.",
+   "Land on the leg nearer the basket and quickly swing the outside leg round into a shooting stance, arms as if holding a ball.",
+   "Go to the opposite line; the first player of that line does the same. Repeat for a minute.",
+   "After a minute, finish each push and square-up with a jump as if shooting, landing on the same spot with the follow-through up."
+  ],
+  "stepsZh": [
+   "排成两路纵队，分站在罚球区两侧，面对面。",
+   "排头队员用靠近半场一侧的脚蹬地，尽量横跨过罚球区更远的距离。",
+   "用靠近篮筐一侧的腿落地，外侧腿迅速转过来，成投篮站姿，双手做持球姿势。",
+   "排到对面队尾；对面排头接着做。持续一分钟。",
+   "一分钟后，每次蹬跨、转身面向篮筐后，加一个投篮式起跳，落回原地，保持跟随手型。"
+  ],
+  "points": [
+   "Cover a lot of ground on the push-out, land on the inside foot and turn to square up on balance."
+  ],
+  "pointsZh": [
+   "蹬跨时尽量跨远，用内侧脚落地，转身面向篮筐时保持平衡。"
+  ],
+  "variations": [
+   "Toss a ball from one line to the player pushing across the lane, and add the shot if appropriate."
+  ],
+  "variationsZh": [
+   "由一路纵队把球抛给正在横跨罚球区的队员，合适时再加上投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 5 (1-Step Form Drill): the item agrees. Steps, the key point and the progression from the plan.",
+  "notDrawn": "The plan shows no diagram; the two lines are only placed 'on each side of the lane'.",
+  "series": {
+   "name": "Stepping into the shot (Jr. NBA)",
+   "nameZh": "上步投篮（Jr. NBA）",
+   "level": 1,
+   "block": "warmup",
+   "summary": "Footwork into the shot in the Jr. NBA plans' order: the push and square-up without a shot (Rookie Plan 5), then the 1-2 step into a shot from a partner's pass (Starter Plan 8).",
+   "summaryZh": "按Jr. NBA教案的顺序练习上步投篮的脚步：先练蹬跨转身面向篮筐（不投篮，Rookie第5课），再练接搭档传球后一二步上步投篮（Starter第8课）。"
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Between-the-legs and ankle-lift shots",
+  "age": "U8",
+  "block": "routine",
+  "type": "shooting",
+  "group": "More shooting",
+  "kind": "activity",
+  "name": "Between-the-legs and ankle-lift shots",
+  "nameZh": "胯下拍球投篮与脚夹球投篮",
+  "howItRuns": "Players face the basket, a ball each. On the coach's signal they either bounce the ball from behind them between the legs, catch it and shoot; or, holding the ball between the ankles, jump to lift it into the air, catch it and shoot. For the ankle lift, catch after one bounce at first, then before the ball touches the floor.",
+  "source": "Mini p.22, items 15 and 17",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "队员面向篮筐，每人一球。听教练信号，做其中一种：从身后把球经胯下向前击地，接住后投篮；或者用两脚踝夹住球，跳起把球带到空中，接住后投篮。脚夹球时，开始可以等球弹地一次再接，之后要在球落地前接住。",
+  "seq": 113,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.22, 4.2 Shooting, items 15 and 17",
+  "steps": [
+   "Players face the basket, each with a ball.",
+   "Holding the ball behind them, on the coach's signal they bounce it from behind to the front between the legs, grab it and shoot.",
+   "Or, holding the ball between the ankles, on the coach's signal they jump, lifting the ball into the air, catch it and shoot."
+  ],
+  "stepsZh": [
+   "队员面对篮筐，每人一球。",
+   "双手在身后持球，听到教练信号后，把球从身后经胯下弹到身前，抓住球投篮。",
+   "或者用两脚踝夹住球，听到教练信号后跳起，把球带到空中，接住后投篮。"
+  ],
+  "variations": [
+   "For the ankle lift, catch the ball after one bounce at first, then progress to catching it before it hits the floor."
+  ],
+  "variationsZh": [
+   "脚夹球时，开始可以等球落地弹起一次再接，之后进步到在球落地前接住。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.22 items 15 and 17 (EN and CN): the item agrees.",
+  "notDrawn": "The source shows no figure and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Pass and Shot (Pass und Wurf)",
+  "age": "U8",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Pass and Shot",
+  "nameZh": "传球与投篮",
+  "howItRuns": "Two columns, A and B, and marker cones. Everyone has a ball except the first player in column A, who runs to a marker, takes a pass from the first player in B and shoots. The shooter rebounds and switches columns; the passer, now without a ball, runs to the other marker and the sequence repeats. Next step: vary the shooting positions; finish as a competition.",
+  "source": "[J+S-Kids Basketball](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-5_d.pdf) Lesson 5",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-5_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "分成A、B两路纵队，摆放标志桶。除A队排头外每人一球；A队排头跑到一个标志桶处，接B队排头的传球后投篮。投篮者抢自己的篮板后换到另一路纵队；传球者此时手中无球，跑到另一个标志桶处，接球投篮，循环进行。进阶：变换投篮位置；最后以比赛形式进行。",
+  "seq": 162,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 5: Werfen 2 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "p.1, Hauptteil (main part, 15 min) — original title: Pass und Wurf",
+  "steps": [
+   "Two columns, A and B, and marker cones; every player has a ball except the first player of column A.",
+   "The player without a ball runs to the marker, receives a pass from the first player of column B and shoots.",
+   "The shooter rebounds the shot and changes column.",
+   "The passer, now without a ball, runs to the other marker, receives a pass and shoots, and so on."
+  ],
+  "stepsZh": [
+   "分成A、B两路纵队，摆放标志桶；除A队排头外每人一球。",
+   "没有球的队员跑到标志桶处，接B队排头的传球后投篮。",
+   "投篮者抢自己的篮板后换到另一路纵队。",
+   "传球者此时手中无球，跑到另一个标志桶处，接球投篮，依此循环。"
+  ],
+  "variations": [
+   "Vary the shooting positions.",
+   "At the end, run it as a competition."
+  ],
+  "variationsZh": [
+   "变换投篮位置。",
+   "最后以比赛形式进行。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against J+S-Kids Lesson 5 (Werfen 2) p.1: the item agrees. Corrected the name: the German original went into sourcePage. Chinese rewritten without a gendered pronoun.",
+  "notDrawn": "The lesson shows no usable figure and does not fix where the columns and markers stand.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Pass and Go (Passe et va)",
+  "age": "U8",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Pass and Go",
+  "nameZh": "传球前进",
+  "howItRuns": "Pairs with a ball at a basket, and six chalked zones 3 steps apart. Each partner starts in one of the two zones farthest from the basket. Pass to the partner, then run to the next zone closer to the basket. Partners take turns shooting once each and repeat until the minute ends; most baskets in one minute wins. Next step: the pair plays against another pair.",
+  "source": "[FFBB Bouge au basket](https://eduscol.education.gouv.fr/sites/default/files/document/30-dactivite-physique-bouge-au-basketpdf-102369.pdf) sheet 6",
+  "sourceUrl": "https://eduscol.education.gouv.fr/sites/default/files/document/30-dactivite-physique-bouge-au-basketpdf-102369.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组一个球，在一个篮筐前，用粉笔画出六个区域，每个间隔3步。两人各从离篮筐最远的两个区域之一出发。传球给搭档，然后跑到更靠近篮筐的下一个区域。两人轮流各投一次，重复直到1分钟结束；1分钟内投进最多的一组获胜。进阶：两组对抗。",
+  "seq": 163,
+  "sourceTitle": "Bouge au basket – 30 minutes d'activité physique par jour (Fédération Française de Basket-Ball, Éduscol)",
+  "sourcePage": "Sheet 6 (PDF p.7), Passe et tir — original title: « Passe et va »",
+  "steps": [
+   "Chalk 6 zones on the floor, 3 steps apart.",
+   "Stand in one of the two zones farthest from the basket; the partner stands in the other.",
+   "On \"go\", pass to the partner and run to the next zone, closer to the basket.",
+   "The partner does the same, and so on up to the basket.",
+   "Each partner shoots once in turn.",
+   "Start the course again until the minute ends; score as many baskets as possible."
+  ],
+  "stepsZh": [
+   "用粉笔在地上画6个区域，每个间隔3步。",
+   "自己站在离篮筐最远的两个区域之一，搭档站在另一个。",
+   "听到“开始”，传球给搭档，然后跑到旁边更靠近篮筐的下一个区域。",
+   "搭档也这样做，依次前进，直到篮下。",
+   "两人轮流各投一次。",
+   "重新开始，直到1分钟结束；争取投进尽可能多的球。"
+  ],
+  "variations": [
+   "Play with the partner against another pair: the pair with the most baskets at the end of the minute wins."
+  ],
+  "variationsZh": [
+   "与搭档一起对抗另一组：1分钟结束时投进最多的一组获胜。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against FFBB 'Bouge au basket' sheet 6 (PDF p.7; sheet n = PDF page n+1): the item agrees. Corrected the name: the French original went into sourcePage.",
+  "notDrawn": "The sheet's sketch shows the zones only schematically; their positions on a court are not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|1, 2, 3",
+  "age": "U8",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "1, 2, 3",
+  "nameZh": "1、2、3投篮",
+  "howItRuns": "A basket and three chalked zones one step apart, numbered 1 (closest) to 3. Shoot from zone 1, then 2, then 3, and repeat until the minute ends. A basket from zone 1 scores 1 point, from zone 2 scores 2 and from zone 3 scores 3; add up the points. Next step: play against an opponent on three new zones, or move the zones farther back.",
+  "source": "[FFBB Bouge au basket](https://eduscol.education.gouv.fr/sites/default/files/document/30-dactivite-physique-bouge-au-basketpdf-102369.pdf) sheet 4",
+  "sourceUrl": "https://eduscol.education.gouv.fr/sites/default/files/document/30-dactivite-physique-bouge-au-basketpdf-102369.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "一个篮筐，用粉笔画出三个区域，每个间隔一步，从近到远编号1到3。依次从1区、2区、3区投篮，重复直到1分钟结束。1区投进得1分，2区得2分，3区得3分；累计得分。进阶：在三个新区域与对手比赛，或把区域往后移。",
+  "seq": 164,
+  "sourceTitle": "Bouge au basket – 30 minutes d'activité physique par jour (Fédération Française de Basket-Ball, Éduscol)",
+  "sourcePage": "Sheet 4 (PDF p.5), Tir — original title: « 1,2,3 »",
+  "steps": [
+   "Chalk 3 shooting zones one behind the other, one step apart, numbered 1 (closest to the basket) to 3.",
+   "Shoot from zone 1, then zone 2, then zone 3.",
+   "Repeat the course until the minute ends.",
+   "A basket from zone 1 is worth 1 point, from zone 2 worth 2, from zone 3 worth 3; add up the points."
+  ],
+  "stepsZh": [
+   "用粉笔画3个投篮区，一个在另一个后面，间隔一步，从近到远编号1到3（1区离篮筐最近）。",
+   "先在1区投篮，再在2区，再在3区。",
+   "重复，直到1分钟结束。",
+   "1区投进得1分，2区得2分，3区得3分；累计得分。"
+  ],
+  "variations": [
+   "Play against an opponent on three new zones.",
+   "Move the three zones back."
+  ],
+  "variationsZh": [
+   "在另画的三个投篮区与对手比赛。",
+   "把三个投篮区往后移。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against FFBB sheet 4 (PDF p.5): the item agrees.",
+  "notDrawn": "The sheet's sketch is schematic; the zones' place on a court is not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Free Throw (Lancer franc)",
+  "age": "U8",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Free Throw",
+  "nameZh": "罚球游戏",
+  "howItRuns": "A start zone and a shooting zone 10 steps away. Shoot twice, dribble to the line, dribble back and repeat. One basket scores 1 point and two baskets score 3. Most points after one minute wins. Next step: 1 v 1, or with a partner against another pair, the partner passing after each shot.",
+  "source": "[FFBB Bouge au basket](https://eduscol.education.gouv.fr/sites/default/files/document/30-dactivite-physique-bouge-au-basketpdf-102369.pdf) sheet 5",
+  "sourceUrl": "https://eduscol.education.gouv.fr/sites/default/files/document/30-dactivite-physique-bouge-au-basketpdf-102369.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "设一个出发区，和一个距离10步的投篮区。投篮两次，运球到线，再运球回来，重复。投进一球得1分，两球都进得3分。1分钟后得分最多者获胜。进阶：1对1，或与搭档一起对抗另一组，每次投篮后由搭档传球。",
+  "seq": 165,
+  "sourceTitle": "Bouge au basket – 30 minutes d'activité physique par jour (Fédération Française de Basket-Ball, Éduscol)",
+  "sourcePage": "Sheet 5 (PDF p.6), Tir et dribble — original title: « Lancer franc »",
+  "steps": [
+   "Chalk a start zone and a shooting zone 10 steps away from it.",
+   "On \"go\", shoot twice, dribble to the line and dribble back to start again.",
+   "One basket scores 1 point; both baskets score 3 points.",
+   "Play for 1 minute and add up the points."
+  ],
+  "stepsZh": [
+   "用粉笔画一个出发区，和一个离出发区10步远的投篮区。",
+   "听到“开始”，投篮两次，运球到线，再运球回来重新开始。",
+   "投进一球得1分；两球都进得3分。",
+   "进行1分钟，累计得分。"
+  ],
+  "variations": [
+   "Play against an opponent: whoever has scored more at the end of the minute wins.",
+   "Play with a partner against another pair: the partner gives the ball after the shots."
+  ],
+  "variationsZh": [
+   "与对手比赛：1分钟结束时得分多者获胜。",
+   "与搭档一起对抗另一组：投篮后由搭档把球给投篮者。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against FFBB sheet 5 (PDF p.6): the item agrees. Corrected the name: the French original went into sourcePage (the game uses a zone 10 steps from the start, not the free-throw line).",
+  "notDrawn": "The sheet's sketch is schematic; the zones' place on a court is not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Shooting in Pairs (Wurf zu zweit)",
+  "age": "U8",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Shooting in Pairs",
+  "nameZh": "两人投篮",
+  "howItRuns": "Pairs at the halfway line with one ball. Player 1 picks a side and shoots once, rebounds, dribbles back to the halfway line and hands the ball to the partner, who shoots from the other side. One point per basket; first pair to 10 baskets wins.",
+  "source": "[J+S-Kids Basketball](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2011/02/Basketball_2_Werfen_1_d.pdf) Lesson 2",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2011/02/Basketball_2_Werfen_1_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，在中线处共用一个球。1号队员选一侧投篮一次，抢篮板，运球回到中线，把球交给搭档，搭档从另一侧投篮。投进一球得1分；最先投进10球的一组获胜。",
+  "seq": 166,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 2: Werfen 1 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "p.1, Einleitung (introduction, 10 min) — original title: Wurf zu zweit",
+  "steps": [
+   "Two players line up together at the halfway line with one ball.",
+   "The first player chooses a side and shoots at the basket (one attempt only).",
+   "The shooter gets the ball (rebound), dribbles back to the halfway line and hands the ball to the partner, who tries to score on the other side.",
+   "Each basket counts one point; the first pair to score 10 baskets wins."
+  ],
+  "stepsZh": [
+   "两人一组，在中线处站好，共用一个球。",
+   "第一名队员选一侧向篮筐投篮（只投一次）。",
+   "投篮者抢回球（篮板），运球回到中线，把球交给搭档，搭档在另一侧投篮。",
+   "每投进一球得一分；最先投进10球的一组获胜。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against J+S-Kids Lesson 2 (Werfen 1) p.1: the item agrees. Corrected the name (the German original went into sourcePage) and howItRuns: the lesson says the ball is handed over (übergibt), not passed.",
+  "notDrawn": "The lesson's sketch was not usable and the text does not fix where on the court the pairs shoot.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Shooting competition",
+  "age": "U8",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Shooting competition",
+  "nameZh": "投篮比赛",
+  "howItRuns": "Teams shoot freely from in front of the basket. Each basket is 1 point, and the team with the most baskets in a set time wins. Next step: change the distance, shoot from either side, with or without the backboard. FIBA also lists a free-throw competition, individual or in teams.",
+  "source": "Mini p.22, items 7–8",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "各队在篮筐正前方自由投篮。投进一球得1分，规定时间内投进最多的队获胜。进阶：改变距离，从左右两侧投篮，打板或不打板。FIBA还列出了罚球比赛，可个人或分队进行。",
+  "seq": 167,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.22, 4.2 Shooting, items 7 and 8",
+  "steps": [
+   "Divide the players into teams.",
+   "Teams shoot freely from in front of the basket, 1 point for each basket.",
+   "The team that scores the most baskets in a set time wins."
+  ],
+  "stepsZh": [
+   "把队员分成几队。",
+   "各队在篮筐前面自由投篮，每投进一球得1分。",
+   "在规定时间内投进最多的队获胜。"
+  ],
+  "variations": [
+   "Shoot from different distances, from either side, with or without the backboard.",
+   "Free-throw competition, individual or in teams."
+  ],
+  "variationsZh": [
+   "从不同距离、从球场两侧投篮，打板或不打板。",
+   "罚球比赛，个人或分队进行。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.22 items 7–8: the item agrees. (The Chinese edition misprints 'with or without the backboard' as 有篮球或无篮板.)",
+  "notDrawn": "The source shows no figure and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Wrap Battle",
+  "age": "U8",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Wrap Battle",
+  "nameZh": "绕腰投篮对决",
+  "howItRuns": "Two teams line up side by side at the free-throw line, at as many baskets as possible; the first player in each line has a ball. The first two tap balls together, wrap the ball round the waist three times, then shoot. The first to make a shot or a put-back scores a point for the team. They pass to the next two, and play goes on for 3 minutes; most points wins. Next step: wrap round the head, one leg or the ankles; or, as an easier version, dribble in for a lay-up after wrapping.",
+  "source": "[Jr. NBA Rookie Plan 7](https://jr.nba.com/basketball-practice-plans/rookie/page/7/), 9",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两队在罚球线并排排队，尽可能多用几个篮筐；每队排头持一球。前两人先互相碰球，把球绕腰三圈，然后投篮。最先投进或补篮得手者为本队得1分。之后传给下两人，持续3分钟；得分多的队获胜。进阶：改为绕头、绕单腿或绕脚踝；或降低难度，绕完后运球上篮。",
+  "seq": 168,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 7",
+  "sourcePage": "Rookie Plan 7, Building Skills – Shooting: Wrap Battle (1 x 3 minutes); identical in Rookie Plan 9",
+  "steps": [
+   "Divide the group into two teams, lined up next to each other at the free-throw line; use as many baskets as possible. The first player in each line has a ball.",
+   "The first two players tap their balls together, then wrap the ball around the waist three times before shooting.",
+   "The first player to make a shot or a put-back scores a point for the team.",
+   "They pass the ball to the next two players in line and the game continues.",
+   "Play for three minutes; the team with the most points wins."
+  ],
+  "stepsZh": [
+   "把队员分成两队，在罚球线并排排队；尽量多用几个篮筐。每队排头持一球。",
+   "前两人先互相碰球，然后把球绕腰三圈，再投篮。",
+   "最先投进或补篮得手者，为本队得1分。",
+   "把球传给本队下一名队员，比赛继续。",
+   "进行三分钟，得分最多的队获胜。"
+  ],
+  "variations": [
+   "Wrap the ball around different body parts before shooting (head, one leg, ankles).",
+   "Easier: after wrapping, dribble in for a lay-up instead of a jump shot."
+  ],
+  "variationsZh": [
+   "投篮前把球绕身体其他部位（头、单腿、脚踝）。",
+   "降低难度：绕完球后运球上篮，代替跳投。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 7 (same text in Rookie Plan 9): the item agrees. Steps, the physical load and the deload from the plan. Starter Plan 6 prints a 'Jab Step Wrap Battle' (a jab step and one dribble into a jump shot after the wraps) — not added here.",
+  "notDrawn": "The plan shows no diagram for this game.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Make For a Cone Game",
+  "age": "U8",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Make For a Cone Game",
+  "nameZh": "投篮赢桶",
+  "howItRuns": "Two to four teams of at most five, each at a spot such as the wing, elbow or corner, with a line of cones beside it, one per player. The first player in each line shoots and gets the rebound. A make lets them take a cone from any other team. Make or miss, they pass to the next player in line. The team with the most cones at the end wins. Next step: shoot from the 3-point line, or start with a drive and kick to the shooter.",
+  "source": "[Jr. NBA Rookie Plan 5](https://jr.nba.com/basketball-practice-plans/rookie/page/5/), 10",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "2–4队，每队最多5人，各站一个位置（如侧翼、肘区或底角），旁边摆一排标志桶，每人一个。每队排头投篮并抢篮板。投进可以从任意其他队拿走一个桶。无论投进与否，都传球给本队下一名球员。最后桶最多的队获胜。进阶：从三分线投篮，或先突破分球再由投手投篮。",
+  "seq": 169,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 5",
+  "sourcePage": "Rookie Plan 5, Building Skills – Competitive Drills: Make For a Cone Game (games of 3 minutes each); identical in Rookie Plan 10",
+  "steps": [
+   "Divide the group into 2–4 teams of at most five players; each team starts at a set spot (wing, elbow, corner).",
+   "Each team has a line of cones beside it, one cone per player.",
+   "The first player in each line shoots and gets the rebound; after a make, the player may take a cone from any other team.",
+   "Make or miss, the player passes to the next person in line.",
+   "The team with the most cones at the end wins."
+  ],
+  "stepsZh": [
+   "把队员分成2–4队，每队最多五人；各队站在一个指定位置（侧翼、肘区、底角）。",
+   "每队旁边摆一排标志桶，每人一个。",
+   "每队排头投篮并抢篮板；投进后，可以从任意一个其他队拿走一个标志桶。",
+   "无论投进与否，都把球传给本队下一名队员。",
+   "最后标志桶最多的队获胜。"
+  ],
+  "variations": [
+   "Move all players back to the three-point line.",
+   "Start with a drive and kick to the shooter."
+  ],
+  "variationsZh": [
+   "所有队员退到三分线投篮。",
+   "先突破分球，再由投篮者投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Rookie Plan 5 (same text in Rookie Plan 10): the item agrees. The plan's header says games of 3 minutes while the text says 1 minute each game, so no length is given here.",
+  "notDrawn": "The plan shows no diagram; the spots are named only as examples.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|See-Through Ball (Der durchsichtige Ball)",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "See-Through Ball",
+  "nameZh": "透明球",
+  "howItRuns": "Everyone dribbles an imaginary ball through the hall. On signal 1, players move into the shooting start position; on signal 2, they shoot and hold the finish. A further signal restarts the sequence. BASPO's cues: shooting hand on the nose, guide hand at the ear, ball at chest height; after release, the shooting hand's fingers point to the floor and the guide hand's to the ceiling. Next step: players correct themselves or each other; then use a real ball.",
+  "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.6; p.2",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "每个人在场地内运一个想象中的球。听到第1个信号，队员摆出投篮准备姿势；听到第2个信号，做投篮动作并保持收尾姿势。再给一个信号，重新开始整个流程。BASPO的动作要点：投篮手位于鼻子前方，辅助手位于耳朵旁，球在胸口高度；出手后，投篮手手指指向地面，辅助手手指指向天花板。进阶：队员自我纠正或互相纠正；然后改用真球。",
+  "seq": 210,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.6, Wurf — original title: Der durchsichtige Ball; shooting cues from p.2 (Grundtechniken für die Schule, Wurf)",
+  "steps": [
+   "Everyone has an invisible ball (no ball) and dribbles freely through the hall.",
+   "On the teacher's signal, players move into the basic position for the shot.",
+   "Only on a further signal do they throw the ball and hold the end position.",
+   "On another signal the exercise starts again."
+  ],
+  "stepsZh": [
+   "每人一个“看不见的球”（即不拿球），在场地内自由运球。",
+   "听到教师信号，队员摆出投篮的基本姿势。",
+   "听到下一个信号才做投篮动作，并保持结束姿势。",
+   "再听到信号，练习从头开始。"
+  ],
+  "points": [
+   "Before the shot: shooting hand on the nose, guide hand on the ear, ball at chest height.",
+   "After the shot: shooting hand's five fingers point to the floor, guide hand's five fingers to the ceiling; the ball flies with backspin in a high arc."
+  ],
+  "pointsZh": [
+   "投篮前：投篮手在鼻子前，辅助手在耳朵旁，球在胸口高度。",
+   "投篮后：投篮手五指指向地面，辅助手五指指向天花板；球带着后旋、以高弧线飞出。"
+  ],
+  "variations": [
+   "Players correct themselves or each other.",
+   "Work with a real ball."
+  ],
+  "variationsZh": [
+   "队员自我纠正或互相纠正。",
+   "改用真球练习。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against BASPO 'Basketball in der Schule' p.6 (the activity) and p.2 (the shooting cues): the item agrees. Corrected the name: the German original went into sourcePage.",
+  "notDrawn": "Free movement through the hall — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Through the Middle to the Marker (Durch die Mitte zur Markierung)",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Through the Middle to the Marker",
+  "nameZh": "穿越中圈到标志物",
+  "howItRuns": "Each player has a ball. Dribble through the centre circle, jump-stop onto a free floor marker in the shooting stance, shoot, collect the ball and dribble back through the centre circle. The coach sets one focus at a time: basic position, guide-hand fingers up, shooting-hand fingers down, backspin, high arc. Competitive version: a ring hit scores 1 point and a basket 3.",
+  "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.6",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球。运球穿过中圈，用跳步急停停在一个空着的地面标志物上，成投篮姿势，投篮，拿回球，再运球穿过中圈。教练每次只强调一个重点：基本姿势、辅助手手指朝上、投篮手手指朝下、后旋、高弧线。比赛版：球碰到篮筐得1分，投进得3分。",
+  "seq": 211,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.6, Wurf — original title: Durch die Mitte zur Markierung",
+  "steps": [
+   "Every player has a ball.",
+   "Dribble through the centre circle.",
+   "Jump-stop at a free floor marker, landing in the basic position for the shot.",
+   "Shoot at the basket, fetch the ball yourself and dribble back through the centre circle."
+  ],
+  "stepsZh": [
+   "每人一球。",
+   "运球穿过中圈。",
+   "在一个空着的地面标志物用跳步急停停下，落地成投篮基本姿势。",
+   "向篮筐投篮，自己捡回球，再运球穿过中圈。"
+  ],
+  "points": [
+   "The teacher sets one focus: basic position; guide hand, five fingers to the ceiling; shooting hand, five fingers to the floor; backspin; high arc."
+  ],
+  "pointsZh": [
+   "教师每次给出一个重点：基本姿势；辅助手五指指向天花板；投篮手五指指向地面；后旋；高弧线。"
+  ],
+  "variations": [
+   "Competitions are possible, e.g. a ring hit scores 1 point and a basket 3 points."
+  ],
+  "variationsZh": [
+   "也可以进行比赛，例如球碰篮圈得1分，投进得3分。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against BASPO p.6: the item agrees. Corrected the name: the German original went into sourcePage.",
+  "notDrawn": "The markers are spread freely; the source does not fix their positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Partner Step-In Shooting Drill",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Partner Step-In Shooting Drill",
+  "nameZh": "搭档上步投篮练习",
+  "howItRuns": "Pairs with one ball. One player stands inside the 3-point line facing the basket in a good stance, ready to catch; the other stands under the basket with the ball and passes. The shooter takes a 1-2 step into the shot and shoots. The passer rebounds and passes again until the shooter has made 10 shots, then the players change places.",
+  "source": "[Jr. NBA Starter Plan 8](https://jr.nba.com/basketball-practice-plans/starter/page/8/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，一个球。一人站在三分线内，面向篮筐，摆好姿势准备接球；另一人持球站在篮下传球。投篮者用一二步上步接球投篮。传球者抢篮板后再次传球，直到投篮者投进10个，然后两人交换位置。",
+  "seq": 212,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 8",
+  "sourcePage": "Starter Plan 8, Building Skills – Shooting: Partner Step-In Shooting Drill (10 makes each)",
+  "steps": [
+   "One player stands inside the 3-point line facing the basket, in a good stance ready to catch.",
+   "The partner stands under the basket with the ball and passes to the shooter.",
+   "On the catch, the shooter takes a 1-2 step into the shot and shoots.",
+   "The passer rebounds and passes again until the shooter has made 10 shots.",
+   "After 10 makes, the players change positions."
+  ],
+  "stepsZh": [
+   "一人站在三分线内，面向篮筐，摆好准备接球的姿势。",
+   "搭档持球站在篮下，传球给投篮者。",
+   "投篮者接球时一二步上步投篮。",
+   "传球者抢下篮板再传，直到投篮者投进10个。",
+   "投进10个后，两人交换位置。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 8 (Partner Step-In Shooting Drill): the item agrees. The plan gives no key points or loads for this drill.",
+  "notDrawn": "The plan shows no diagram; the shooter's spot inside the 3-point line is not fixed.",
+  "series": {
+   "name": "Stepping into the shot (Jr. NBA)",
+   "nameZh": "上步投篮（Jr. NBA）",
+   "level": 2,
+   "block": "warmup",
+   "summary": "Footwork into the shot in the Jr. NBA plans' order: the push and square-up without a shot (Rookie Plan 5), then the 1-2 step into a shot from a partner's pass (Starter Plan 8).",
+   "summaryZh": "按Jr. NBA教案的顺序练习上步投篮的脚步：先练蹬跨转身面向篮筐（不投篮，Rookie第5课），再练接搭档传球后一二步上步投篮（Starter第8课）。"
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Shot Fake Breakdown Drill",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shot fakes, jabs and shooting decisions",
+  "kind": "activity",
+  "name": "Shot Fake Breakdown Drill",
+  "nameZh": "投篮假动作分解练习",
+  "howItRuns": "Players start on the baseline, each with a ball. Each player spins the ball to themselves, catches, shot fakes and takes one dribble forward with the right hand, repeating to half court; on the way back they dribble forward with the left hand. Stay low, show the ball as for a normal shot, and do not rush the fake. The coach gives feedback along the way. 2 minutes.",
+  "source": "[Jr. NBA Starter Plan 5](https://jr.nba.com/basketball-practice-plans/starter/page/5/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "队员每人一球，从底线出发。每人把球旋转抛给自己，接球，做投篮假动作，然后右手向前运球一次，这样一直重复到半场；返回时改用左手向前运球。重心保持低，像正常投篮一样把球亮出来，假动作不要着急。教练在过程中给予反馈。时长2分钟。",
+  "seq": 237,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 5",
+  "sourcePage": "Starter Plan 5, Building Skills – Shooting: Shot Fake Breakdown Drill (2 minutes)",
+  "steps": [
+   "Players start on the baseline with a ball.",
+   "Spin the ball to yourself, catch it, shot fake and take one dribble forward with the right hand.",
+   "Repeat all the way to half court.",
+   "On the way back, dribble forward with the left hand.",
+   "The coach coaches the players as they go."
+  ],
+  "stepsZh": [
+   "队员每人一球，从底线出发。",
+   "把球旋转着抛给自己，接球，做投篮假动作，然后右手向前运球一次。",
+   "这样一直重复到半场。",
+   "返回时改用左手向前运球。",
+   "教练在过程中随时指导。"
+  ],
+  "points": [
+   "Stay low and show the ball like a normal shot.",
+   "Do not rush the shot fake."
+  ],
+  "pointsZh": [
+   "重心保持低，像正常投篮一样把球亮出来。",
+   "投篮假动作不要着急。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 5 (Shot Fake Breakdown Drill): the item agrees.",
+  "notDrawn": "The plan shows no diagram; players go from the baseline to half court anywhere along it.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Jab Attack Drill",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shot fakes, jabs and shooting decisions",
+  "kind": "activity",
+  "name": "Jab Attack Drill",
+  "nameZh": "试探步进攻练习",
+  "howItRuns": "A player with a ball starts facing the basket where half court meets the sideline. Jab with the foot nearest the sideline, then step across the body with the jab foot, taking a big step and a big dribble forward at an angle the other way, and pick up the ball with a 1-2 stop as if to shoot. Reset, jab again and attack the middle. The goal is to be inside the 3-point line after 3 jabs and take a jump shot after the third. Always 1-2 step; no hopping onto two feet after the dribble. 3 times from each side.",
+  "source": "[Jr. NBA Starter Plan 6](https://jr.nba.com/basketball-practice-plans/starter/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "队员持球，站在半场线与边线的交点，面向篮筐。用靠近边线的脚做试探步，然后这只脚交叉跨过身体，向另一侧斜前方迈一大步、运一大步球，用一二步急停收球，像要投篮一样。重新站好，再做试探步，攻向中路。目标是3次试探步后进入三分线内，并在第三次后跳投。始终用一二步急停；运球后不要双脚跳停。每侧3次。",
+  "seq": 238,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 6",
+  "sourcePage": "Starter Plan 6, Building Skills – Footwork and Conditioning: Jab Attack Drill (3 x each side)",
+  "steps": [
+   "Start facing the basket where half court and the sideline meet.",
+   "Jab with the foot nearest the sideline.",
+   "Immediately step across the body with the jab foot, taking a big step and a big dribble forward at an angle the other way.",
+   "Pick up the ball as if to shoot with a one-stride 1-2 stop.",
+   "Stay there, reset, and repeat: jab again and attack the middle of the court.",
+   "Aim to be inside the 3-point line after 3 jabs, and take a jump shot after the third.",
+   "Do the drill from both directions."
+  ],
+  "stepsZh": [
+   "站在半场线与边线的交点，面向篮筐。",
+   "用靠近边线的脚做试探步。",
+   "紧接着，这只脚交叉跨过身体，向另一侧斜前方迈一大步，同时运一大步球。",
+   "用一大步的一二步急停收球，像要投篮一样。",
+   "原地重新站好，重复：再做试探步，攻向场地中路。",
+   "目标是3次试探步后进入三分线内，并在第三次后跳投。",
+   "两个方向都要练。"
+  ],
+  "points": [
+   "Take a big stride, cover a lot of ground and explode up into the shot.",
+   "Some players may need to start with more than 3 dribbles.",
+   "Do not hop onto two feet after the dribble; always 1-2 step."
+  ],
+  "pointsZh": [
+   "步子要大，尽量多前进，然后爆发起跳投篮。",
+   "有的队员可能一开始需要多于3次运球。",
+   "运球后不要双脚跳停；始终用一二步。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 6 (Jab Attack Drill): the item agrees. Steps and key points from the plan.",
+  "notDrawn": "The plan shows no diagram; after the start only the direction is given.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Variation Shooting",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shot fakes, jabs and shooting decisions",
+  "kind": "activity",
+  "name": "Variation Shooting",
+  "nameZh": "变化投篮",
+  "howItRuns": "Partners, one shooter and one passer, with up to 4 pairs per basket. Round 1: the shooter takes 6 shots, all from different spots and ranges, and the passer passes from a different angle each time. Round 2: the same with a different stance: narrow, wide, off one leg, staggered. Round 3: after each pass the passer closes out, and the shooter shot fakes and takes one or two dribbles before the shot, changing spot on every catch. Switch roles after each round. The plan gives 3 to 5 minutes.",
+  "source": "[Jr. NBA Starter Plan 5](https://jr.nba.com/basketball-practice-plans/starter/page/5/), 9",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，一人投篮一人传球，每个篮筐最多4组。第1轮：投篮者投6次，每次都换不同的位置和距离，传球者每次从不同角度传球。第2轮：同样的练习，换不同的站姿：窄站、宽站、单脚、前后开立。第3轮：传球者每次传球后上前扑防，投篮者做投篮假动作，运球一到两次后投篮，每次接球都换位置。每轮结束后交换角色。教案安排：3至5分钟。",
+  "seq": 239,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 5",
+  "sourcePage": "Starter Plan 5, Building Skills – Shooting: Variation Shooting (3–5 minutes); identical in Starter Plan 9",
+  "steps": [
+   "Players partner up at a hoop, one shooter and one passer; up to 4 pairs per hoop.",
+   "Round 1: the shooter takes 6 shots, all from different locations and ranges; the passer passes from a different angle each time.",
+   "Round 2: the same with a different shooting stance (legs narrow, legs wide, off one leg, staggered).",
+   "Round 3: after each pass the passer closes out; the shooter shot fakes and takes one or two dribbles before the shot, changing location on every catch.",
+   "Switch roles after each round."
+  ],
+  "stepsZh": [
+   "两人一组在一个篮筐，一人投篮一人传球；每个篮筐最多4组。",
+   "第1轮：投篮者投6次，每次换不同的位置和距离；传球者每次从不同角度传球。",
+   "第2轮：同样的练习，换不同的投篮站姿（窄站、宽站、单脚、前后开立）。",
+   "第3轮：传球者每次传球后上前扑防；投篮者做投篮假动作，运一到两次球后投篮，每次接球都换位置。",
+   "每轮结束后交换角色。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 5 (same text in Starter Plan 9): the item agrees.",
+  "notDrawn": "The plan shows no diagram; the spots change on every shot.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Triangle Decision Shooting",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shot fakes, jabs and shooting decisions",
+  "kind": "activity",
+  "name": "Triangle Decision Shooting",
+  "nameZh": "三角决策投篮",
+  "howItRuns": "Cones form three triangles, one at the free-throw line and one on each wing, tips pointing to the basket, with groups of 2, 3 or 4 at each. A defender starts at the tip; an attacker with the ball starts on the opposite side, facing the basket. The defender closes out to one side, and the attacker reads it and takes one or two dribbles toward the basket the other way for a jump shot. The shooter becomes the defender, and the defender joins a line at another triangle. After a set time, players count their makes; the highest total wins. The plan gives 4 minutes.",
+  "source": "[Jr. NBA Starter Plan 4](https://jr.nba.com/basketball-practice-plans/starter/page/4/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "用标志桶摆出三个三角形，一个在罚球线，两侧侧翼各一个，尖端都指向篮筐，每个三角形安排2、3或4人。防守者从尖端出发；持球进攻者从对面一侧出发，面向篮筐。防守者向一侧扑防，进攻者读出防守，向另一侧朝篮筐运球一到两次后跳投。投篮者转为防守者，防守者到另一个三角形排队。规定时间结束后，队员统计各自投进的数量，总数最多者获胜。教案安排：4分钟。",
+  "seq": 240,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 4",
+  "sourcePage": "Starter Plan 4, Building Skills – Shooting: Triangle Decision Shooting (4 minutes)",
+  "steps": [
+   "Use cones to set up three triangles: one at the free-throw line and one at each wing, the tip of each nearer the hoop.",
+   "Players line up in groups of 2, 3 or 4 at each triangle; one player starts at the tip as a defender, and an attacker starts with the ball facing the hoop at the other side of the triangle.",
+   "The defender closes out to either side of the triangle, left or right.",
+   "The attacker reads which way the defender goes and takes one or two dribbles toward the hoop the opposite way for a jump shot.",
+   "The shooter rotates to defense; the defender joins the end of the line at a different triangle.",
+   "After a set time, players count their makes; the player with the most wins."
+  ],
+  "stepsZh": [
+   "用标志桶摆三个三角形：罚球线一个，两侧侧翼各一个，尖端都靠近篮筐。",
+   "每个三角形排2、3或4人；一人站在尖端当防守人，进攻人持球站在三角形另一端，面向篮筐。",
+   "防守人向三角形的左边或右边扑防。",
+   "进攻人读出防守人的方向，向相反一侧朝篮筐运一到两次球后跳投。",
+   "投篮者转为防守人；防守人排到另一个三角形的队尾。",
+   "规定时间结束后，队员统计自己投进的数量，最多者获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 4 (Triangle Decision Shooting): the item agrees.",
+  "notDrawn": "The plan shows no diagram, and the size of the triangles is not given.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Decision 1 on 1",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shot fakes, jabs and shooting decisions",
+  "kind": "activity",
+  "name": "Decision 1 on 1",
+  "nameZh": "决策1对1",
+  "howItRuns": "Pairs with a ball at spots around the 3-point line; the coach stands in the lane and gives each pair a number. The defender stands just inside the 3-point line in a stance, facing the basket; the attacker stands behind, touching the ball to the defender's back. When the coach calls a pair's number, the attacker pulls the ball away and attacks the basket, and the defender must touch the floor with both hands before defending. If the coach stays out of the play, the attacker takes a lay-up; if the coach steps forward, the attacker pulls up for a shot. Possessions alternate, make or miss. Games to 3.",
+  "source": "[Jr. NBA Starter Plan 1](https://jr.nba.com/basketball-practice-plans/starter/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组持一个球，分布在三分线周围的各个位置；教练站在罚球区内，给每组一个编号。防守人站在三分线内一点，成防守姿势，面向篮筐；进攻人站在防守人身后，用球贴着防守人的后背。教练喊到某组的编号时，进攻人把球拉开，攻向篮筐，防守人必须先双手触地才能开始防守。如果教练不参与，进攻人上篮；如果教练向前迈步，进攻人急停跳投。无论投进与否，双方交替进攻。先得3分获胜。",
+  "seq": 241,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 1",
+  "sourcePage": "Starter Plan 1, Building Skills – Shooting: Decision 1 on 1 (games to 3)",
+  "steps": [
+   "Players partner up with a ball at spots around the 3-point line; the coach starts in the lane and gives each pair a number.",
+   "The defender stands just inside the 3-point line in a stance, facing the basket; the attacker stands behind with the ball, touching it to the defender's back.",
+   "When the coach calls a pair's number, the attacker pulls the ball off the defender's back and attacks the hoop; the defender must touch the floor with two hands before defending.",
+   "As the attacker attacks, the coach either stays out of play or steps forward toward the attacker.",
+   "The attacker reads the coach: continue to the hoop for a lay-up if the coach stays out, or pull up for a shot if the coach steps forward.",
+   "Alternate possessions, make or miss, and play to a set score."
+  ],
+  "stepsZh": [
+   "两人一组持一个球，分布在三分线周围的各个位置；教练站在罚球区内，给每组一个编号。",
+   "防守人站在三分线内一点，成防守姿势，面向篮筐；进攻人持球站在后面，用球贴着防守人的后背。",
+   "教练喊到某组编号时，进攻人把球从防守人背上拉开，攻向篮筐；防守人必须先双手触地才能开始防守。",
+   "进攻人进攻时，教练要么不参与，要么向进攻人迈步上前。",
+   "进攻人读教练的位置：教练不参与就继续上篮，教练上前就急停跳投。",
+   "无论投进与否，双方交替进攻，先达到规定分数者获胜。"
+  ],
+  "points": [
+   "The coach makes a clear, committed action so the attacker decides quickly from the coach's position; give feedback on the decision.",
+   "The defender contests lay-ups without fouling."
+  ],
+  "pointsZh": [
+   "教练的动作要清楚、果断，让进攻人根据教练的位置迅速做决定；对决定给予反馈。",
+   "防守人干扰上篮，但不要犯规。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 1 (Decision 1 on 1): the item agrees. Steps and key points from the plan; the Chinese howItRuns no longer uses a gendered pronoun.",
+  "notDrawn": "The plan shows no diagram; the pairs stand at any spots around the arc.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Blind 1 on 1",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shot fakes, jabs and shooting decisions",
+  "kind": "activity",
+  "name": "Blind 1 on 1",
+  "nameZh": "背后起动1对1",
+  "howItRuns": "Partners at any spot on the 3-point line, up to three pairs per basket. The attacker stands behind the defender, holding the ball on the defender's back. As soon as the attacker moves to dribble, the defender may play live. The attacker has two dribbles to score with a lay-up or jump shot. Next step: lay-ups only, then lay-ups with the non-dominant hand only. The plan gives 4 games.",
+  "source": "[Jr. NBA Starter Plan 6](https://jr.nba.com/basketball-practice-plans/starter/page/6/), 7",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，站在三分线上任意位置，每个篮筐最多三组。进攻者站在防守者身后，把球贴在防守者的后背上。进攻者一动身运球，防守者即可开始实战防守。进攻者最多运球两次，用上篮或跳投得分。进阶：只允许上篮，再进一步只允许用非惯用手上篮。教案安排：4局。",
+  "seq": 242,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 6",
+  "sourcePage": "Starter Plan 6, Building Skills – Footwork and Conditioning: Blind 1 on 1 (4 games); identical in Starter Plan 7",
+  "steps": [
+   "Partners line up at any spot on the three-point line; use as many hoops as possible, up to three pairs per hoop.",
+   "The attacker starts with a ball behind the defender, holding the ball on the defender's back.",
+   "As soon as the attacker moves to take a dribble, the defender may play live defense.",
+   "The attacker has two dribbles to score with a lay-up or jump shot."
+  ],
+  "stepsZh": [
+   "两人一组，站在三分线上任意位置；尽量多用篮筐，每个篮筐最多三组。",
+   "进攻人持球站在防守人身后，把球贴在防守人的后背上。",
+   "进攻人一开始运球，防守人就可以实战防守。",
+   "进攻人最多运球两次，用上篮或跳投得分。"
+  ],
+  "variations": [
+   "Lay-ups only; for more challenge, lay-ups with the non-dominant hand only."
+  ],
+  "variationsZh": [
+   "只允许上篮；再加难，只允许用非惯用手上篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 6 (same text in Starter Plan 7): the item agrees.",
+  "notDrawn": "The plan shows no diagram; pairs start at any spot on the arc.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Shoot And Follow",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting contests",
+  "kind": "activity",
+  "name": "Shoot And Follow",
+  "nameZh": "投篮跟进",
+  "howItRuns": "Groups of 3 with 2 balls at a basket; the coach sets the distance and type of shot. On \"start\", one player shoots and the second shoots right after. Shooters chase their own shot, rebound and pass to the open teammate, and the passer moves to a new spot for the next pass. After two minutes, groups change baskets, type of shot or side of the basket. Competitive version: teams count makes, and the most makes after a set time wins. The plan gives 3 x 2 minutes.",
+  "source": "[Jr. NBA Starter Plan 1](https://jr.nba.com/basketball-practice-plans/starter/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/",
+  "fibaNameZh": null,
+  "howItRunsZh": "3人一组，每组2个球，在一个篮筐进行；教练指定投篮距离和方式。听到“开始”后，一人投篮，第二人紧接着投篮。投篮者追着自己的球抢篮板，然后传给空着的队友，传球者移动到新的位置准备下一次传球。两分钟后，各组换篮筐、换投篮方式或换到篮筐另一侧。比赛版：各队统计投进数，规定时间结束时投进最多的队获胜。教案安排：3组×2分钟。",
+  "seq": 247,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 1",
+  "sourcePage": "Starter Plan 1, Building Skills – Shooting: Shoot And Follow (3 x 2 minutes)",
+  "steps": [
+   "Groups of 3 with 2 balls, each group at a basket; the coach sets the depth and type of shot.",
+   "When the coach says start, one player shoots, quickly followed by the second.",
+   "Players follow their shot to get the rebound and pass to the open player.",
+   "After passing, a player relocates to a new spot to receive the next pass.",
+   "After two minutes, groups change baskets, type of shot or side of the basket."
+  ],
+  "stepsZh": [
+   "3人一组，每组2个球，各在一个篮筐；教练规定投篮距离和方式。",
+   "教练喊“开始”后，一人投篮，第二人紧接着投篮。",
+   "投篮者跟进自己的投篮抢篮板，传给空位的队友。",
+   "传球后移动到新的位置，准备接下一次传球。",
+   "两分钟后，各组换篮筐、换投篮方式或换到篮筐另一侧。"
+  ],
+  "points": [
+   "Emphasize speed of release and quality of passes; shooters are ready to shoot."
+  ],
+  "pointsZh": [
+   "强调出手速度和传球质量；投篮者随时准备投篮。"
+  ],
+  "variations": [
+   "Teams count their makes; the team with the most makes after a set time wins."
+  ],
+  "variationsZh": [
+   "各队统计投进数，规定时间结束时投进最多的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 1 (Shoot And Follow): the item agrees.",
+  "notDrawn": "The plan shows no diagram; spots change freely.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Hit Games (Treff-Spiele)",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting contests",
+  "kind": "activity",
+  "name": "Hit Games",
+  "nameZh": "命中比赛",
+  "howItRuns": "Groups spread across the baskets, one ball per group, and repeat the shooting technique. The first group to 10 baskets wins. A gross technique error, such as a two-handed shot, costs the group all its points. Next step: change the distance; score 1 for the ring and 3 for a basket; change the number of baskets to win or the number of balls; move groups to the next basket after each round; shoot lay-ups.",
+  "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.7",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "各组分散到各个篮筐，每组一个球，重复练习投篮技术。先投进10个的组获胜。出现严重技术错误（例如双手投篮），该组所有得分清零。进阶：改变投篮距离；碰篮圈得1分、投进得3分；改变获胜所需的投进数或球的数量；每轮结束后各组换到下一个篮筐；改为上篮。",
+  "seq": 248,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.7, Wurf — original title: Treff-Spiele",
+  "steps": [
+   "Spread the players evenly over the baskets, one ball per group.",
+   "The group that first scores 10 times wins.",
+   "If anyone in the group makes a gross shooting-technique error (e.g. a two-handed shot), the group loses its points (all of them)."
+  ],
+  "stepsZh": [
+   "把队员平均分到各个篮筐，每组一个球。",
+   "最先投进10次的组获胜。",
+   "组里有人出现严重的投篮技术错误（例如双手投篮），该组失去所有得分。"
+  ],
+  "variations": [
+   "Change the distance.",
+   "A ring hit scores 1 point, a basket 3 points.",
+   "Change the number of baskets needed to win.",
+   "After each round, groups rotate to the next basket.",
+   "Change the number of balls per group.",
+   "Lay-ups."
+  ],
+  "variationsZh": [
+   "改变距离。",
+   "碰篮圈得1分，投进得3分。",
+   "改变获胜所需的投进数。",
+   "每轮结束后各组轮换到下一个篮筐。",
+   "改变每组的球数。",
+   "改为上篮。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against BASPO p.7: the item agrees. Corrected the name: the German original went into sourcePage.",
+  "notDrawn": "Groups shoot at any basket from anywhere; nothing to fix.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|21",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting contests",
+  "kind": "activity",
+  "name": "21",
+  "nameZh": "21分游戏",
+  "howItRuns": "Two teams, as even as possible, each with two balls, lined up at a set spot. A basket from the spot scores 2 points. A player who catches the rebound before it bounces may take a second shot, worth 1 point. The next player starts once the one ahead has scored or used both shots. The first team to at least 21 points wins.",
+  "source": "Mini p.22, item 10",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两队，实力尽量均衡，每队两个球，在指定位置排队。在指定位置投进得2分。在球落地前接住篮板的队员可以补投一次，投进得1分。前一名队员得分或用完两次投篮后，下一名队员出发。先达到（或超过）21分的队获胜。",
+  "seq": 249,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.22, 4.2 Shooting, item 10 (“21”)",
+  "steps": [
+   "Divide the players into two teams, as even as possible, lined up at a set spot; each team has two balls.",
+   "A basket from the set spot scores 2 points.",
+   "After shooting, the player tries to rebound; a rebound caught before the ball bounces earns a second shot, worth 1 point.",
+   "The next player starts when the one ahead has made a basket or used both shots.",
+   "The first team to at least 21 points wins."
+  ],
+  "stepsZh": [
+   "把队员分成两队，人数尽量相同，在一个指定的点排队；每队两个球。",
+   "从指定的点投中得2分。",
+   "投篮后去抢篮板；在球没落地前拿到篮板，可以再投一次，投中得1分。",
+   "前一名队员投中或用完两次机会后，下一名队员开始投篮。",
+   "先达到（或超过）21分的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.22 item 10: the item agrees with the English. The Chinese edition prints 1 point for the first basket (投中一球就能得到一分); the English 2 points is kept.",
+  "notDrawn": "The source shows no figure; the spot is the coach's choice.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Pressure Shot",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting contests",
+  "kind": "activity",
+  "name": "Pressure Shot",
+  "nameZh": "压力投篮",
+  "howItRuns": "Two teams race to make 10 shots that the coach chooses, within the players' range. A team on 3 that misses its next shot goes back to zero; a team on 5 that misses its next shot loses 1 point.",
+  "source": "Start Coaching, Plan 8",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两队比赛，看谁先投进10个由教练指定、在队员投篮范围内的投篮。已有3分的队如果下一投投失，分数归零；已有5分的队如果下一投投失，扣1分。",
+  "seq": 250,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #8, Individual Skills, p.46: Pressure Shot (5 mins); also Plans #9 and #10 (p.51, p.56)",
+  "steps": [
+   "Two teams compete to be the first to make 10 shots that the coach designates.",
+   "When a team is on 3, a missed next shot sends it back to zero.",
+   "When a team is on 5, a missed next shot loses 1 point."
+  ],
+  "stepsZh": [
+   "两队比赛，看哪队先投进10个由教练指定的投篮。",
+   "某队得到3分时，如果下一投投失，分数归零。",
+   "某队得到5分时，如果下一投投失，扣1分。"
+  ],
+  "points": [
+   "Choose shots within the players' range."
+  ],
+  "pointsZh": [
+   "选择在队员投篮范围内的投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #8 p.46 (also in Plans #9–#10): the item agrees.",
+  "notDrawn": "The source shows no figure; the coach chooses the shots.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Free Throw Golf",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting contests",
+  "kind": "activity",
+  "name": "Free Throw Golf",
+  "nameZh": "罚球高尔夫",
+  "howItRuns": "Use as many baskets as possible, with one player shooting at a time. Each player shoots 2 free throws at a time and rotates until they have shot 10. Nothing but net scores minus 2, any other make minus 1, and a miss plus 1. The lowest score after 10 free throws wins. Competitive version: partner groups compete, and partners may distract the shooter but not block or touch them.",
+  "source": "[Jr. NBA Starter Plan 3](https://jr.nba.com/basketball-practice-plans/starter/page/3/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "尽量使用所有篮筐，每次只有一人投篮。每人每次罚球2个，然后轮换，直到每人投满10个。空心入网记负2分，其他方式投进记负1分，投失记正1分。10个罚球后总分最低者获胜。比赛版：两人一组对抗，可以干扰对手投篮，但不能盖帽或碰到对手。",
+  "seq": 251,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 3",
+  "sourcePage": "Starter Plan 3, Building Skills – Shooting: Free Throw Golf (1 game)",
+  "steps": [
+   "Use as many baskets as possible, with 1 player shooting at a time.",
+   "Each player shoots 2 free throws at a time and rotates until every player has shot 10.",
+   "Scoring: a make that is nothing but net is −2; any other make is −1; a miss is +1.",
+   "After 10 free throws each, the player with the lowest score wins."
+  ],
+  "stepsZh": [
+   "尽量使用所有篮筐，每次只有一人投篮。",
+   "每人每次罚球2个，然后轮换，直到每人都投满10个。",
+   "计分：空心入网记−2分；其他方式投进记−1分；投失记+1分。",
+   "每人投完10个罚球后，总分最低者获胜。"
+  ],
+  "variations": [
+   "Partner groups compete against each other; partners may try to distract their opponent while shooting, but may not block or touch them."
+  ],
+  "variationsZh": [
+   "两人一组相互对抗；可以在对手罚球时干扰对手，但不能盖帽或碰到对手。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 3 (Free Throw Golf): the item agrees. Chinese howItRuns no longer uses a gendered pronoun.",
+  "notDrawn": "Shot from the free-throw line; nothing else to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Jump Stop Shooting Game",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting contests",
+  "kind": "activity",
+  "name": "Jump Stop Shooting Game",
+  "nameZh": "跳步急停投篮游戏",
+  "howItRuns": "Up to 4 groups at shooting spots on the wings and slots, the first player in each line with a ball, and a cone a few feet from the basket. The first player dribbles to the cone, jump stops and shoots, rebounds their own shot and passes to the next in line. The first team to the target number of baskets wins. Work on a good, balanced jump stop at game speed.",
+  "source": "[Jr. NBA Starter Plan 12](https://jr.nba.com/basketball-practice-plans/starter/page/12/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/12/",
+  "fibaNameZh": null,
+  "howItRunsZh": "最多4组，分别站在两侧侧翼和45度位置的投篮点，每队排头持球，离篮筐不远处（几步之内）放一个标志桶。排头队员运球到标志桶，跳步急停后投篮，抢自己的篮板，传给队里下一人。先达到目标投进数的队获胜。要以比赛速度练出稳定、平衡的跳步急停。",
+  "seq": 252,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 12",
+  "sourcePage": "Starter Plan 12, Building Skills – Shooting: Jump Stop Shooting Game (games to 5)",
+  "steps": [
+   "Divide the players into up to 4 groups at shooting spots (wings and slots); the first player in each line has a ball.",
+   "Dribble in to the cone set a few feet from the basket, jump stop and shoot.",
+   "Get the rebound and give it to the next player in line.",
+   "The first team to the target number of made baskets wins."
+  ],
+  "stepsZh": [
+   "把队员分成最多4组，分站在投篮位置（两侧侧翼和45度位置）；每队排头持球。",
+   "运球到离篮筐几步远的标志桶处，跳步急停投篮。",
+   "抢下篮板，交给本队下一名队员。",
+   "最先投进目标数量的队获胜。"
+  ],
+  "points": [
+   "Work on a good, balanced jump stop and making shots at game speed."
+  ],
+  "pointsZh": [
+   "练好平衡的跳步急停，以比赛速度投篮命中。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 12 (Jump Stop Shooting Game): the item agrees. The plan's header says games to 5 and its text says the first team to 6, so the target is left to the coach.",
+  "notDrawn": "The plan shows no diagram; the cone is only 'a few feet from the basket'.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|2-Bounce Shooting Game",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting contests",
+  "kind": "activity",
+  "name": "2-Bounce Shooting Game",
+  "nameZh": "两次落地投篮游戏",
+  "howItRuns": "Four players at a basket, each with a ball, start outside the 3-point line. Each takes one dribble toward the basket and shoots, then must get the rebound before the ball bounces twice; if it bounces twice, the basket does not count. After the rebound the player goes back out to the perimeter and repeats. The first to make 5 shots wins.",
+  "source": "[Jr. NBA Starter Plan 10](https://jr.nba.com/basketball-practice-plans/starter/page/10/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/10/",
+  "fibaNameZh": null,
+  "howItRunsZh": "四名队员在一个篮筐，每人一球，从三分线外出发。每人朝篮筐运球一次后投篮，然后必须在球第二次落地之前抢到篮板；如果球落地两次，这个进球不算。抢到篮板后回到外线重复。先投进5个者获胜。",
+  "seq": 253,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 10",
+  "sourcePage": "Starter Plan 10, Building Skills – Shooting: 2-Bounce Shooting Game (games to 5)",
+  "steps": [
+   "Four players at a basket, each with a ball, start outside the 3-point line.",
+   "Take 1 dribble toward the basket and shoot.",
+   "After the shot, get to the rebound before the ball bounces 2 times; if it bounces 2 times, the make does not count.",
+   "Take the ball back out to the perimeter and repeat until someone has made 5 shots."
+  ],
+  "stepsZh": [
+   "四名队员在一个篮筐，每人一球，从三分线外出发。",
+   "向篮筐运球1次后投篮。",
+   "投篮后，要在球第2次落地前抢到篮板；如果球落地2次，这个进球不算。",
+   "把球带回外线，重复，直到有人投进5个。"
+  ],
+  "points": [
+   "Players hustle for their rebounds."
+  ],
+  "pointsZh": [
+   "队员要积极拼抢篮板。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Starter Plan 10 (2-Bounce Shooting Game): the item agrees.",
+  "notDrawn": "The plan shows no diagram; players start anywhere outside the arc.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Cone Game (Hütchen-Spiel)",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting contests",
+  "kind": "activity",
+  "name": "Cone Game",
+  "nameZh": "抢桶投篮",
+  "howItRuns": "At least 2 players per basket, a fixed shooting spot at each basket, and about half as many cones as groups in the middle. After making 5 press lay-ups, a group may fetch a cone and put it beside its marker; from then on it scores with shots from there, not lay-ups. Cones may not be fought over. A group whose cone is taken must make 5 press lay-ups again before fetching one. The first group to the agreed points total wins. BASPO's example: 22 players, 6 baskets, groups of 3 or 4, 2 balls per group, 3 cones, 10 points to win.",
+  "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.7",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "每个篮筐至少2人，每个篮筐设一个固定投篮点，场地中间放的标志桶约为组数的一半。一组投进5次按球上篮后，可以去拿一个标志桶，放在自己的标志物旁边；从此该组在那里投篮得分，不再上篮。不能争抢标志桶。标志桶被拿走的组，必须重新投进5次按球上篮，才能再去拿。先达到约定总分的组获胜。BASPO的示例：22名队员，6个篮筐，每组3或4人，每组2个球，3个标志桶，10分获胜。",
+  "seq": 254,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.7 — original title: Hütchen-Spiel",
+  "steps": [
+   "Divide the players over the baskets (no fewer than 2 per basket); at each basket a marker or line fixes exactly where to shoot from.",
+   "Put a set number of cones in the middle (about half as many as there are groups).",
+   "When a group has made 5 press lay-ups, it may fetch a cone and put it beside its marker, and from there score points with shots (not lay-ups).",
+   "If a group's cone is taken (cones may not be fought over), it must first make 5 press lay-ups again before it may fetch a cone; points keep counting.",
+   "The group that first reaches the agreed number of points wins."
+  ],
+  "stepsZh": [
+   "把队员分到各个篮筐（每个篮筐不少于2人）；每个篮筐用标志物或线规定投篮的确切位置。",
+   "在场地中间放一定数量的标志桶（约为组数的一半）。",
+   "一组投进5次按球上篮后，可以去拿一个标志桶，放在自己的标志物旁边，从那里投篮得分（不是上篮）。",
+   "如果某组的标志桶被拿走（不能争抢标志桶），该组必须先重新投进5次按球上篮，才能再去拿；分数继续累计。",
+   "最先达到约定分数的组获胜。"
+  ],
+  "variations": [
+   "BASPO's example: 22 players, 6 baskets, groups of 3 to 4, 2 balls per group, 3 cones, 10 points to win."
+  ],
+  "variationsZh": [
+   "BASPO的示例：22名队员，6个篮筐，每组3到4人，每组2个球，3个标志桶，10分获胜。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against BASPO p.7: corrected the name (German original into sourcePage) and one detail — the source says a group may fetch 'a cone of another group' (ein Hütchen einer anderen Gruppe), while the cones start in the middle; the old 'from the middle or from another group' was an inference, so it now says only 'fetch a cone'.",
+  "notDrawn": "The shooting spots are set per basket by the teacher; nothing fixes positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Shooting Ladders",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting contests",
+  "kind": "activity",
+  "name": "Shooting Ladders",
+  "nameZh": "投篮阶梯",
+  "howItRuns": "Partners share a ball, and several pairs can use one basket. Each basket has a three-step ladder: short (near the block), medium (near the free-throw line) and long (near the 3-point line). Taking turns, partners try to make a shot at each step, rebound their own shot and pass to the partner, and count how many times they complete the ladder in 3 minutes. Move the spots closer or farther to suit the players. Harder: every shot off the dribble (pull-up, side step or step-back), or only a swish moves the shooter back to the next spot. Competitive version: waiting players or coaches contest the shots.",
+  "source": "[Jr. NBA Starter Plan 4](https://jr.nba.com/basketball-practice-plans/starter/page/4/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人共用一个球，一个篮筐可以安排多组。每个篮筐设三级“阶梯”：近（低位附近）、中（罚球线附近）、远（三分线附近）。两人轮流在每一级投篮，自己抢篮板后传给搭档，统计3分钟内完成整个阶梯的次数。根据队员水平把各点移近或移远。加难：每次都要运球后投篮（急停跳投、侧步或后撤步），或只有空心入网才能后移到下一个点。比赛版：等待的队员或教练上前干扰投篮。",
+  "seq": 255,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 4",
+  "sourcePage": "Starter Plan 4, Building Skills – Shooting: Shooting Ladders (2 games)",
+  "steps": [
+   "Players partner up, one ball per pair; several pairs can shoot at the same hoop.",
+   "Set up a \"ladder\" at each hoop: a short shot (near the block), a medium shot (near the free-throw line) and a long shot (near the three-point line).",
+   "Taking turns, partners try to make a shot at each step of the ladder; each player gets their own rebound and passes to the partner.",
+   "Count how many times the pair completes the ladder in 3 minutes."
+  ],
+  "stepsZh": [
+   "两人一组，每组一个球；多组可以在同一个篮筐投篮。",
+   "在每个篮筐设一个“阶梯”：近投（低位附近）、中投（罚球线附近）、远投（三分线附近）。",
+   "两人轮流，在阶梯的每一级争取投进；每人自己抢篮板后传给搭档。",
+   "统计3分钟内两人完成整个阶梯的次数。"
+  ],
+  "points": [
+   "Players get their own rebound and pass to the partner for the next shot.",
+   "Move the shooting locations closer or farther away to suit the players' ability to make shots."
+  ],
+  "pointsZh": [
+   "队员自己抢篮板，再传给搭档投下一个。",
+   "根据队员的投篮能力，把投篮位置移近或移远。"
+  ],
+  "variations": [
+   "Every shot is off the dribble: a pull-up, side step or step-back.",
+   "Players must score a swish to move back to the next shot.",
+   "Waiting players or coaches contest the shots so shooters have to shoot over them."
+  ],
+  "variationsZh": [
+   "每次都要运球后投篮：急停跳投、侧步或后撤步。",
+   "必须空心入网，才能后移到下一个投篮点。",
+   "等待的队员或教练上前干扰，投篮者要越过干扰出手。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against Starter Plan 4: corrected howItRuns — the pairs count ladders completed in 3 minutes (missing), and the off-the-dribble and swish rules are two separate technical loads, not one.",
+  "notDrawn": "The plan shows no diagram; the spots are only 'near' the block, free-throw line and 3-point line.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|routine|3-Person Shooting",
+  "age": "U12",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "3-Person Shooting",
+  "nameZh": "三人投篮",
+  "howItRuns": "Groups of three at one basket: shooter, passer and rebounder. The shooter takes 10 shots in a row. Then the shooter becomes the rebounder, the rebounder the passer and the passer the shooter. Continue until each player has taken the set number of shots; the plan prints 2 x 10 shots each.",
+  "source": "[Jr. NBA All-Star Plan 3](https://jr.nba.com/basketball-practice-plans/all-star/page/3/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三人一组，一个篮筐：投篮者、传球者、篮板手。投篮者连续投10次。然后投篮者换成篮板手，篮板手换成传球者，传球者换成投篮者。一直进行到每人都投完规定次数；教案规定每人2组×10次。",
+  "seq": 281,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 3",
+  "sourcePage": "All-Star Plan 3, Building Skills – Shooting: 3-Person Shooting (2 x 10 shots each)",
+  "steps": [
+   "Players get in groups of 3.",
+   "One player shoots 10 straight shots; another passes, and another rebounds.",
+   "After 10 shots, the shooter becomes the rebounder, the rebounder the passer, and the passer the shooter.",
+   "Continue until the players have taken the allotted number of shots."
+  ],
+  "stepsZh": [
+   "三人一组。",
+   "一人连续投10次；一人传球，一人抢篮板。",
+   "投完10次后，投篮者换成篮板手，篮板手换成传球者，传球者换成投篮者。",
+   "一直进行到每人都投完规定次数。"
+  ],
+  "points": [
+   "Use the drill to get a lot of game-speed shots.",
+   "The rebounder hustles for rebounds and the passer gives good game passes."
+  ],
+  "pointsZh": [
+   "用这个练习进行大量比赛速度的投篮。",
+   "篮板手积极拼抢篮板，传球者传出比赛中那样的好球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 3 and its diagram: the item agrees. Key points added from the plan. Drawn from the diagram.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Rebound, pass, shoot",
+     "text": "As in the source's diagram: 1 (rebounder) under the basket passes out to 2 (passer) at the top; 2 passes to 3 (shooter) on the right wing, who shoots.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         7.5,
+         2.8
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         7.5,
+         8.8
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         12.7,
+         6.7
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 1,
+        "path": [
+         [
+          7.5,
+          2.8
+         ],
+         [
+          7.5,
+          8.8
+         ]
+        ],
+        "receiver": 2
+       },
+       {
+        "kind": "pass",
+        "player": 2,
+        "path": [
+         [
+          7.5,
+          8.8
+         ],
+         [
+          12.7,
+          6.7
+         ]
+        ],
+        "receiver": 3
+       },
+       {
+        "kind": "shot",
+        "player": 3,
+        "path": [
+         [
+          12.7,
+          6.7
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|routine|2 Balls, 3 Shooters V-Cut Shooting",
+  "age": "U12",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "2 Balls, 3 Shooters V-Cut Shooting",
+  "nameZh": "两球三人V字切投篮",
+  "howItRuns": "Teams of three with two balls. Two players spread out and one starts near the rim with a ball. Each player makes a V-cut before receiving a pass from the teammate who has just rebounded their own shot. Shooters rebound their own shot and always pass to the same teammate: 1 to 2, 2 to 3, 3 to 1. Shoot from a different spot each time. Play one minute at a time and count makes. Next step: one dribble into a pull-up jump shot after the catch, or the passer closes out and contests.",
+  "source": "[Jr. NBA All-Star Plan 4](https://jr.nba.com/basketball-practice-plans/all-star/page/4/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三人一队，两个球。两人拉开站位，一人持球站在篮下附近。每名球员先做V字切，再接刚抢到自己投篮篮板的那名队友的传球。投篮者自己抢自己的篮板，并且始终传给同一名队友：1传2，2传3，3传1。每次换一个位置投篮。每轮1分钟，统计投进数。进阶：接球后运一次球急停跳投；或传球者传球后扑防并干扰投篮。",
+  "seq": 282,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 4",
+  "sourcePage": "All-Star Plan 4, Building Skills – Shooting: 2 Balls, 3 Shooters V-Cut Shooting (3–4 minutes)",
+  "steps": [
+   "Teams of three with two balls: two players spaced out, and one near the rim with one of the balls.",
+   "Players make a V-cut before receiving a pass from a player who has just rebounded their own shot.",
+   "After shooting, players get their own rebound and pass to the same player each time: 1 to 2, 2 to 3, 3 to 1.",
+   "Go for one minute at a time; each team counts its makes.",
+   "Shooters shoot from different locations each time."
+  ],
+  "stepsZh": [
+   "三人一队，两个球：两人拉开站位，一人持其中一个球站在篮筐附近。",
+   "队员先做V字切，再接刚抢下自己投篮篮板的队友的传球。",
+   "投篮后自己抢篮板，每次都传给同一名队友：1传2，2传3，3传1。",
+   "每轮1分钟；各队统计投进数。",
+   "每次都换不同的位置投篮。"
+  ],
+  "variations": [
+   "After the V-cut and catch, take 1 dribble into a pull-up jump shot.",
+   "The passer closes out on the shooter and contests the shot."
+  ],
+  "variationsZh": [
+   "V字切接球后，运一次球急停跳投。",
+   "传球者传球后扑防投篮者，干扰投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 4: the item agrees. Steps and both technical loads from the plan.",
+  "notDrawn": "The plan shows no diagram; the spots change every shot.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|routine|Progression Shooting Competition",
+  "age": "U12",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Progression Shooting Competition",
+  "nameZh": "递进投篮比赛",
+  "howItRuns": "Teams spread across the baskets, one ball each. The first player takes the set shot, rebounds, passes to the next player and goes to the back of the line. Every make counts toward the team total at that spot. The progression is 8 lay-ups, 8 floaters, 8 mid-range catch-and-shoot, 8 one-dribble pull-ups starting at the 3-point line, and 8 catch-and-shoot 3s. The first team to make all shots from all spots wins.",
+  "source": "[Jr. NBA All-Star Plan 2](https://jr.nba.com/basketball-practice-plans/all-star/page/2/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "各队分散到各个篮筐，每队一个球。第一名球员按规定方式投篮，自己抢篮板，传给下一名球员，然后排到队尾。每个投进的球都计入全队在该点位的总数。递进顺序：上篮8个，抛投8个，中距离接球投篮8个，从三分线开始运一次球急停跳投8个，接球投三分8个。最先投进所有点位全部球数的队获胜。",
+  "seq": 283,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 2",
+  "sourcePage": "All-Star Plan 2, Building Skills – Shooting: Progression Shooting Competition (1 x 8 makes each)",
+  "steps": [
+   "Divide the players into teams, spread out at the baskets, one ball per team.",
+   "The first player in line takes the designated shot, gets the rebound, passes to the next person and goes to the back of the line.",
+   "Every make counts toward the team's total at that spot.",
+   "The progression: 8 lay-ups, 8 floaters, 8 catch-and-shoot mid-range shots, 8 one-dribble pull-ups starting at the 3-point line, 8 catch-and-shoot 3s.",
+   "The first team to make all the shots from all spots wins."
+  ],
+  "stepsZh": [
+   "把队员分成几队，分散到各个篮筐，每队一个球。",
+   "排头按规定方式投篮，抢篮板，传给下一人，然后排到队尾。",
+   "每个投进的球都计入全队在这个点位的总数。",
+   "递进顺序：上篮8个，抛投8个，中距离接球投篮8个，从三分线开始运一次球急停跳投8个，接球投三分8个。",
+   "最先投进所有点位全部球数的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 2: the item agrees.",
+  "notDrawn": "The plan shows no diagram and does not fix the spots.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|compete|Contested Shooting Game",
+  "age": "U12",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting against a defender",
+  "kind": "activity",
+  "name": "Contested Shooting Game",
+  "nameZh": "干扰投篮比赛",
+  "howItRuns": "An attacker on each elbow and a line under the hoop; use as many hoops as possible. One elbow player shoots and the other contests. The first player under the hoop passes to the shooter, and as soon as the pass leaves the passer's hand the defender sprints to contest. Rotate through the roles quickly. After a few rounds, the shooter takes one stationary dribble before shooting, and the defender may go only on the catch. Then change the contest angle to the baseline, or the shot spot. Count makes, individually or as teams, for a set time or to a set number.",
+  "source": "[Jr. NBA All-Star Plan 10](https://jr.nba.com/basketball-practice-plans/all-star/page/10/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/10/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两侧肘区各一名进攻人，篮下排一队；尽量多用篮筐。一侧肘区的球员投篮，另一侧的负责干扰。篮下排头传球给投篮者，球一离开传球者的手，防守人立刻冲刺扑防干扰。快速轮换角色。几轮后，投篮者原地运一次球再投，防守人只能在投篮者接球时启动。然后把干扰方向改为从底线一侧，或改变投篮点。按个人或分队统计投进数，限时进行或先达到规定数。",
+  "seq": 309,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 10",
+  "sourcePage": "All-Star Plan 10, Building Skills – Shooting: Contested Shooting Game (4 minutes)",
+  "steps": [
+   "Using as many hoops as possible, start with a player on each elbow and a line under the hoop.",
+   "One elbow player is the shooter and the other contests the shot.",
+   "The first player under the hoop passes to the shooter, who catches and shoots.",
+   "As soon as the pass leaves the passer's hand, the defender sprints to contest the shot.",
+   "Rotate through the roles quickly.",
+   "Count made shots, individually or as a team, for a set time or to a set number of makes."
+  ],
+  "stepsZh": [
+   "尽量多用篮筐；两侧肘区各站一人，篮下排一路纵队。",
+   "一侧肘区的队员投篮，另一侧的负责干扰。",
+   "篮下排头传球给投篮者，投篮者接球投篮。",
+   "球一离开传球者的手，防守人立即冲刺上前干扰投篮。",
+   "快速轮换角色。",
+   "按个人或分队统计投进数，限时进行，或先达到规定数。"
+  ],
+  "variations": [
+   "After a few rounds: the shooter takes one stationary dribble before shooting, and the defender may go only when the shooter catches the ball.",
+   "Next, change the angle of the contest to come from the baseline, or change the location of the shot."
+  ],
+  "variationsZh": [
+   "几轮后：投篮者原地运一次球再投，防守人只能在投篮者接球时启动。",
+   "然后把干扰方向改为从底线一侧过来，或改变投篮位置。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 10: the item agrees.",
+  "notDrawn": "The plan shows no diagram; the elbows and the line under the hoop are clear, but the defender's starting elbow and the contest path are not drawn in the source.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|compete|Hot Shot Shooting",
+  "age": "U12",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting against a defender",
+  "kind": "activity",
+  "name": "Hot Shot Shooting",
+  "nameZh": "热手投篮",
+  "howItRuns": "Groups of three: shooter, defender and passer-rebounder. The defender starts facing the passer, with space between them and the shooter. The shooter moves one way to get free before the pass. The defender contests at the level the coach sets: guided (close out and contest without blocking) or live (may fully challenge the shot). Coaches may add one dribble before the shot, a drive on the catch, or a choice to shoot or drive. Bursts of five shots per player, with optional scoring such as 1 point per make.",
+  "source": "[Jr. NBA All-Star Plan 7](https://jr.nba.com/basketball-practice-plans/all-star/page/7/), 12",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三人一组：投篮者、防守人、传球兼篮板手。防守人开始时面向传球者，与投篮者之间留出距离。投篮者先向一侧移动摆脱，再接传球。防守人按教练设定的强度干扰：引导式（扑防并干扰，但不盖帽）或实战式（可以全力盖帽）。教练可以加入：投篮前运一次球、接球就突破，或自己选择投篮还是突破。每人连续投5次为一组，可选计分，例如投进一个得1分。",
+  "seq": 310,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 7",
+  "sourcePage": "All-Star Plan 7, Building Skills – Shooting: Hot Shot Shooting; identical in All-Star Plan 12",
+  "steps": [
+   "Make groups of three: shooter, defender and passer/rebounder.",
+   "The defender starts facing the passer, with space between them and the shooter.",
+   "The shooter moves in one direction to create separation before receiving the pass.",
+   "The defender reacts to the pass and contests: guided (close out and contest without blocking) or live (may fully challenge the shot).",
+   "Run in bursts of five shots per player, with optional scoring (e.g. 1 point per make)."
+  ],
+  "stepsZh": [
+   "三人一组：投篮者、防守人、传球兼篮板手。",
+   "防守人开始时面向传球者，与投篮者之间留出距离。",
+   "投篮者先向一个方向移动摆脱，再接传球。",
+   "防守人根据传球做出反应并干扰：引导式（扑防干扰，但不盖帽）或实战式（可以全力盖帽）。",
+   "每人连续投5次为一组，可选计分（例如投进一个得1分）。"
+  ],
+  "points": [
+   "Game-like shot creation under defensive pressure: read the defender, create space and execute."
+  ],
+  "pointsZh": [
+   "在防守压力下像比赛一样创造投篮：读防守、创造空间、完成投篮。"
+  ],
+  "variations": [
+   "Constraints: one dribble before shooting; drive on the catch; or the choice to shoot or drive.",
+   "Require specific shot types (e.g. step-back, floater, mid-range pull-up).",
+   "The shooter must change direction before the catch.",
+   "Track points per round, or add a time limit for the shooter to decide after the catch."
+  ],
+  "variationsZh": [
+   "限制条件：投篮前运一次球；接球就突破；或自己选择投篮还是突破。",
+   "规定投篮方式（例如后撤步、抛投、中距离急停跳投）。",
+   "投篮者接球前必须变向。",
+   "每轮记分，或限定投篮者接球后做决定的时间。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 7 (same text in All-Star Plan 12): the item agrees. Variations gathered from the plan's constraints, technical and competitive loads (the plan's guided/live and one-dribble loads repeat the main text and are not listed twice).",
+  "notDrawn": "The plan shows no diagram and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|compete|1 on 1 Create Space",
+  "age": "U12",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting against a defender",
+  "kind": "activity",
+  "name": "1 on 1 Create Space",
+  "nameZh": "1对1创造投篮空间",
+  "howItRuns": "Pairs, up to 3 per basket. The attacker starts with the ball outside the arc or in the mid-range, with the defender within arm's distance. The attacker may use up to 2 dribbles to create space for a pull-up jump shot and may not enter the paint. The defender may not steal but may distract the shooter in any way. Switch after 3 reps. Next step: the defender may not move until the attacker dribbles, and a false start that fools the defender earns a bonus point; later, the defender may steal.",
+  "source": "[Jr. NBA All-Star Plan 5](https://jr.nba.com/basketball-practice-plans/all-star/page/5/), 11",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，每个篮筐最多3组。进攻人持球从三分线外或中距离出发，防守人在一臂距离内。进攻人最多运球2次，为急停跳投创造空间，不能进入罚球区。防守人不能抢断，但可以用任何方式干扰投篮者。做3次后交换。进阶：进攻人运球前防守人不能动，进攻人用假启动骗到防守人，奖励1分；之后允许防守人抢断。",
+  "seq": 311,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 5",
+  "sourcePage": "All-Star Plan 5, Building Skills – Shooting: 1 on 1 Create Space (3–4 minutes); identical in All-Star Plan 11",
+  "steps": [
+   "Divide groups evenly over the baskets, up to three groups per basket.",
+   "The attacker begins with the ball anywhere outside the arc or inside the mid-range; the defender pressures within an arm's distance.",
+   "The attacker has at most two dribbles to create space and shoot a pull-up jump shot, and may not enter the paint.",
+   "The defender may not steal the ball but may distract the shooter however they want.",
+   "Change roles after three repetitions."
+  ],
+  "stepsZh": [
+   "各组平均分到各个篮筐，每个篮筐最多三组。",
+   "进攻人持球从三分线外或中距离任意位置开始；防守人在一臂距离内施压。",
+   "进攻人最多运球两次，创造空间后急停跳投，不能进入罚球区。",
+   "防守人不能抢断，但可以用任何方式干扰投篮者。",
+   "做三次后交换角色。"
+  ],
+  "variations": [
+   "The defender may use only one hand to steal or block.",
+   "The defender may not move until the attacker dribbles; a false start that tricks the defender earns the attacker a bonus point.",
+   "The defender is allowed to steal.",
+   "Stay for two repetitions: the attacker must attempt one rim finish and one pull-up jump shot, in any order.",
+   "The defender starts at different angles (straight up, shading to a side)."
+  ],
+  "variationsZh": [
+   "防守人只能用一只手抢断或盖帽。",
+   "进攻人运球前防守人不能动；进攻人用假启动骗到防守人，奖励1分。",
+   "允许防守人抢断。",
+   "连做两次：进攻人必须完成一次篮下终结和一次急停跳投，顺序不限。",
+   "防守人从不同角度开始（正对、偏向一侧）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 5 (same text in All-Star Plan 11): the item agrees. All technical and tactical loads listed as variations (howItRuns names two of them).",
+  "notDrawn": "The plan shows no diagram; the attacker starts anywhere around the arc.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|routine|Mixed Drills – Footwork Focus",
+  "age": "U14",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Mixed Drills – Footwork Focus",
+  "nameZh": "综合练习——脚步重点",
+  "howItRuns": "Every player has a ball, within 15 feet (about 4.5 m) of the basket. The coach calls an action; players do three of it, then take a shot. The actions: 2 feet forward and backward; 2 feet side to side; 1 foot forward and backward; 1 foot side to side; 2-foot hop up and down (each foot); 1-foot hop up and down (each foot).",
+  "source": "[Jr. NBA All-Star Plan 8](https://jr.nba.com/basketball-practice-plans/all-star/page/8/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球，位于离篮筐约4.5米范围内。教练喊出一个动作，队员做三次，然后投篮一次。动作包括：双脚前后跳；双脚左右跳；单脚前后跳；单脚左右跳；双脚原地上下跳（每只脚都做）；单脚原地上下跳（每只脚都做）。",
+  "seq": 357,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 8",
+  "sourcePage": "All-Star Plan 8, Warm Up: Mixed Drills – Footwork Focus (1 x 20 seconds)",
+  "steps": [
+   "All players have a ball and find a place within 15 feet (about 4.5 m) of the basket.",
+   "The coach calls out one action; players do three of it, then take a shot.",
+   "Actions: 2 feet forward and backward; 2 feet side to side; 1 foot forward and backward; 1 foot side to side; 2-foot hop up and down (each foot); 1-foot hop up and down (each foot)."
+  ],
+  "stepsZh": [
+   "每人一球，在离篮筐约4.5米（15英尺）范围内找一个位置。",
+   "教练喊出一个动作；队员做三次，然后投篮一次。",
+   "动作：双脚前后跳；双脚左右跳；单脚前后跳；单脚左右跳；双脚原地上下跳（每只脚）；单脚原地上下跳（每只脚）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plan 8: the item agrees with what the plan prints. It is a short warm-up activity (1 x 20 seconds) with no key points or loads; nothing has been added. Kept as an existing item because the plan describes it completely.",
+  "notDrawn": "Players spread anywhere within 15 feet of the basket — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|routine|Backboard Form Shooting",
+  "age": "U14",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Backboard Form Shooting",
+  "nameZh": "擦板基础投篮",
+  "howItRuns": "A ball each (partner up if needed), at as many backboards as possible. Players stand a short distance from the basket, to the side of the rim, and shoot at the backboard, aiming high so the ball touches the board on the way down. 3 x 8.",
+  "source": "[Jr. NBA MVP Plan 8](https://jr.nba.com/basketball-practice-plans/mvp/page/8/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球（必要时两人一组），尽量利用所有篮板。队员站在离篮筐不远、篮筐侧面的位置，向篮板投篮，瞄准高处，让球下落时碰板入筐。3组×8次。",
+  "seq": 358,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 8",
+  "sourcePage": "MVP Plan 8, Building Skills – Shooting: Backboard Form Shooting (3 x 8)",
+  "steps": [
+   "Players get a ball and use as many backboards as possible (partner up if needed).",
+   "Stand a short distance from the basket, to the side of the rim, and shoot at the backboard.",
+   "Shoot the ball high so that it touches the backboard on the way down.",
+   "Do this for the allotted reps."
+  ],
+  "stepsZh": [
+   "每人一球，尽量利用所有篮板（必要时两人一组）。",
+   "站在离篮筐不远、篮筐侧面的位置，向篮板投篮。",
+   "把球投得高一些，让球在下落时碰到篮板。",
+   "完成规定次数。"
+  ],
+  "points": [
+   "The drill works on arc and touch."
+  ],
+  "pointsZh": [
+   "这个练习练的是弧线和手感。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 8: the item agrees.",
+  "notDrawn": "The plan shows no diagram; 'a short distance, to the side of the rim' does not fix a spot.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|routine|Full Court Transition Shooting Drill",
+  "age": "U14",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Full Court Transition Shooting Drill",
+  "nameZh": "全场转换投篮",
+  "howItRuns": "At least 9 players, in three lines on one baseline: one side, middle, other side. One player from each line starts on the opposite baseline with a ball, and one at half court. The half-court player runs toward a baseline, catches a pass from the baseline player there, shoots, rebounds and joins that line. The passer sprints the length of the floor, catches a pass at the other end and shoots, then rebounds and becomes the passer there. The coach can vary the shot. When a team reaches the set number of makes, teams rotate spots. 3 minutes.",
+  "source": "[Jr. NBA MVP Plan 5](https://jr.nba.com/basketball-practice-plans/mvp/page/5/), 6",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "至少9人，在一侧底线排成三路纵队：一侧、中路、另一侧。每路各派一人持球站在对面底线，另各派一人站在中线。中线队员跑向一侧底线，接该底线队员的传球后投篮，自抢篮板，加入该队。传球人冲刺跑全场，在另一端接球投篮，然后抢篮板，成为那一端的传球人。教练可变换投篮方式。某一队达到规定投进数后，各队轮换位置。3分钟。",
+  "seq": 359,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 5",
+  "sourcePage": "MVP Plan 5, Building Skills – Shooting: Full Court Transition Shooting Drill (3 minutes); identical in MVP Plan 6; diagrams as filed with All-Star Plan 6",
+  "steps": [
+   "At least 9 players, in 3 groups: one lines up on the baseline at one side, one in the middle, one at the other side.",
+   "One player from each line stands on the opposite baseline with a ball, and one from each line at half court; the first person on the baseline also has a ball.",
+   "The half-court player runs toward the line on one of the baselines; the baseline player there passes, and the runner catches and shoots, rebounds and goes to the back of that line.",
+   "After passing, the passer runs all the way to the other baseline, catches a pass from there and shoots, then rebounds and becomes the passer at that baseline.",
+   "The rule: pass, run the length of the floor, catch and shoot. The coach can mix up the type of shot.",
+   "After a team makes the set number of shots, the teams rotate spots."
+  ],
+  "stepsZh": [
+   "至少9人，分成3组：一组在底线一侧排队，一组在底线中间，一组在底线另一侧。",
+   "每组各派一人持球站在对面底线，各派一人站在中线；底线上排头的队员也持球。",
+   "中线队员跑向一侧底线的队伍；那里的底线队员传球，跑来的队员接球投篮，抢篮板后排到该队队尾。",
+   "传球者传球后一直跑到另一端底线，接那里传来的球投篮，然后抢篮板，成为那一端的传球者。",
+   "规则：传球，跑全场，接球投篮。教练可以变换投篮方式。",
+   "某队投进规定数量后，各队轮换位置。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 5 (same text in MVP Plan 6) and its three diagrams (filed as All-Star PP6): the item agrees. Drawn from the diagrams; the grey 'next' arrows in diagrams 2 and 3 are drawn as the passes that start the next step.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "Run to the ball, catch and shoot",
+     "text": "As in the first diagram. Top baseline: 1, 2 and 3 with balls; half court: 4, 5, 6; bottom baseline: 7, 8, 9 with balls. The side players at half court (4, 6) run toward the top baseline, the middle one (5) toward the bottom; 1, 3 and 8 pass to them.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         27.8,
+         2.4
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         27.8,
+         7.5
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         27.8,
+         12.6
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         14.0,
+         2.4
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         14.0,
+         7.5
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         14.0,
+         12.6
+        ]
+       },
+       {
+        "number": 7,
+        "at": [
+         0.2,
+         2.4
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         0.2,
+         7.5
+        ]
+       },
+       {
+        "number": 9,
+        "at": [
+         0.2,
+         12.6
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       9
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 4,
+        "path": [
+         [
+          14.0,
+          2.4
+         ],
+         [
+          22.4,
+          3.6
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "cut",
+        "player": 6,
+        "path": [
+         [
+          14.0,
+          12.6
+         ],
+         [
+          22.4,
+          11.4
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "cut",
+        "player": 5,
+        "path": [
+         [
+          14.0,
+          7.5
+         ],
+         [
+          6.6,
+          7.5
+         ]
+        ],
+        "shape": "straight"
+       },
+       {
+        "kind": "pass",
+        "player": 1,
+        "path": [
+         [
+          27.8,
+          2.4
+         ],
+         [
+          22.4,
+          3.6
+         ]
+        ],
+        "receiver": 4
+       },
+       {
+        "kind": "pass",
+        "player": 3,
+        "path": [
+         [
+          27.8,
+          12.6
+         ],
+         [
+          22.4,
+          11.4
+         ]
+        ],
+        "receiver": 6
+       },
+       {
+        "kind": "pass",
+        "player": 8,
+        "path": [
+         [
+          0.2,
+          7.5
+         ],
+         [
+          6.6,
+          7.5
+         ]
+        ],
+        "receiver": 5
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Shoot; the passers run the floor",
+     "text": "As in the second diagram: 4, 6 and 5 shoot. The passers run the length of the floor: 1 and 3 down the sides toward the bottom basket, 8 up the middle toward the top basket.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         27.8,
+         2.4
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         27.8,
+         7.5
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         27.8,
+         12.6
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         22.4,
+         3.6
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         6.6,
+         7.5
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         22.4,
+         11.4
+        ]
+       },
+       {
+        "number": 7,
+        "at": [
+         0.2,
+         2.4
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         0.2,
+         7.5
+        ]
+       },
+       {
+        "number": 9,
+        "at": [
+         0.2,
+         12.6
+        ]
+       }
+      ],
+      "balls": [
+       2,
+       4,
+       5,
+       6,
+       7,
+       9
+      ],
+      "actions": [
+       {
+        "kind": "shot",
+        "player": 4,
+        "path": [
+         [
+          22.4,
+          3.6
+         ],
+         [
+          26.425,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 6,
+        "path": [
+         [
+          22.4,
+          11.4
+         ],
+         [
+          26.425,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 5,
+        "path": [
+         [
+          6.6,
+          7.5
+         ],
+         [
+          1.575,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          27.8,
+          2.4
+         ],
+         [
+          18.0,
+          3.0
+         ],
+         [
+          10.0,
+          3.4
+         ],
+         [
+          5.4,
+          3.7
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "cut",
+        "player": 3,
+        "path": [
+         [
+          27.8,
+          12.6
+         ],
+         [
+          18.0,
+          12.0
+         ],
+         [
+          10.0,
+          11.6
+         ],
+         [
+          5.4,
+          11.3
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "cut",
+        "player": 8,
+        "path": [
+         [
+          0.2,
+          7.5
+         ],
+         [
+          8.0,
+          9.0
+         ],
+         [
+          15.0,
+          9.4
+         ],
+         [
+          21.0,
+          7.5
+         ]
+        ],
+        "shape": "curved"
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Catch and shoot at the other end",
+     "text": "As in diagram 3: 7 and 9 pass to 1 and 3, and 2 passes to 8; they shoot. Then the new passers run: 7 and 9 up the sides, 2 down the middle. The shooters from step 2 (4, 6 at the top, 5 at the bottom) have rebounded and joined the lines; they are left out here.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         5.4,
+         3.7
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         27.8,
+         7.5
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         5.4,
+         11.3
+        ]
+       },
+       {
+        "number": 7,
+        "at": [
+         0.2,
+         2.4
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         21.0,
+         7.5
+        ]
+       },
+       {
+        "number": 9,
+        "at": [
+         0.2,
+         12.6
+        ]
+       }
+      ],
+      "balls": [
+       2,
+       7,
+       9
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 7,
+        "path": [
+         [
+          0.2,
+          2.4
+         ],
+         [
+          5.4,
+          3.7
+         ]
+        ],
+        "receiver": 1
+       },
+       {
+        "kind": "pass",
+        "player": 9,
+        "path": [
+         [
+          0.2,
+          12.6
+         ],
+         [
+          5.4,
+          11.3
+         ]
+        ],
+        "receiver": 3
+       },
+       {
+        "kind": "pass",
+        "player": 2,
+        "path": [
+         [
+          27.8,
+          7.5
+         ],
+         [
+          21.0,
+          7.5
+         ]
+        ],
+        "receiver": 8
+       },
+       {
+        "kind": "shot",
+        "player": 1,
+        "path": [
+         [
+          5.4,
+          3.7
+         ],
+         [
+          1.575,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 3,
+        "path": [
+         [
+          5.4,
+          11.3
+         ],
+         [
+          1.575,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 8,
+        "path": [
+         [
+          21.0,
+          7.5
+         ],
+         [
+          26.425,
+          7.5
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 7,
+        "path": [
+         [
+          0.2,
+          2.4
+         ],
+         [
+          10.0,
+          3.0
+         ],
+         [
+          18.0,
+          3.3
+         ],
+         [
+          22.4,
+          3.6
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "cut",
+        "player": 9,
+        "path": [
+         [
+          0.2,
+          12.6
+         ],
+         [
+          10.0,
+          12.0
+         ],
+         [
+          18.0,
+          11.7
+         ],
+         [
+          22.4,
+          11.4
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "cut",
+        "player": 2,
+        "path": [
+         [
+          27.8,
+          7.5
+         ],
+         [
+          20.0,
+          9.0
+         ],
+         [
+          12.0,
+          9.2
+         ],
+         [
+          6.6,
+          7.5
+         ]
+        ],
+        "shape": "curved"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|Hard Step & Shoot",
+  "age": "U16",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Hard Step & Shoot",
+  "nameZh": "重踏步急停投篮",
+  "howItRuns": "Three lines at the top, each player with a ball. The first player in each line takes two hard, fast right-hand dribbles, makes a quick stop combining a hard dribble and a hard step, shoots, rebounds and goes to the back of the line. Work both sides, 4 minutes each way.",
+  "source": "[Jr. NBA MVP Plan 5](https://jr.nba.com/basketball-practice-plans/mvp/page/5/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "在弧顶排三路纵队，每人一球。每队排头右手用力快速运球两次，以一次用力拍球加一次用力踏步完成快速急停，投篮，自抢篮板后回到队尾。左右两侧都练，每个方向4分钟。",
+  "seq": 433,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 5",
+  "sourcePage": "MVP Plan 5, Building Skills – Ball Handling: Hard Step & Shoot (4 minutes each way)",
+  "steps": [
+   "Players start with a ball in 3 lines at the top.",
+   "The first player in each line takes two hard, fast dribbles forward with the right hand.",
+   "After two dribbles, make a quick stop: a hard dribble with the right hand at the same time as a hard step with the foot.",
+   "Shoot, get the rebound and go to the back of the line.",
+   "Work on it to both sides."
+  ],
+  "stepsZh": [
+   "队员每人一球，在弧顶排三路纵队。",
+   "每队排头用右手向前用力快速运球两次。",
+   "运球两次后快速急停：右手用力拍一次球，同时一只脚用力踏一步停住。",
+   "投篮，抢篮板，回到队尾。",
+   "左右两侧都要练。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 5 (Hard Step & Shoot, listed under Ball Handling): the item agrees. The plan gives no key points.",
+  "notDrawn": "The plan shows no diagram; 'three lines at the top' does not fix the spots or the direction of the dribbles.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|Loop Shooting Drill",
+  "age": "U16",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Loop Shooting Drill",
+  "nameZh": "绕跑投篮",
+  "howItRuns": "Two lines, 2 balls in each, and one shooter on the court at the block. The first player in a line passes to the shooter, who shoots, rebounds, gives the ball back to the line it came from and goes to the back of that line. The passer loops around the outside of the shooter to the far side of the lane, catches from the other line and shoots. Keep looping. The coach sets the shooting distances.",
+  "source": "[Jr. NBA MVP Plan 3](https://jr.nba.com/basketball-practice-plans/mvp/page/3/), 11",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两路纵队，每队2个球；一名投篮人站在场上低位卡位点。一队排头传球给投篮人，投篮人投篮、自抢篮板，把球还给这一队，然后排到这一队的队尾。传球人从投篮人外侧绕过，跑到罚球区另一侧，接另一队的传球投篮。如此循环绕跑。投篮距离由教练设定。",
+  "seq": 434,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 3",
+  "sourcePage": "MVP Plan 3, Building Skills – Shooting: Loop Shooting Drill (10 makes at 5 spots); identical in MVP Plan 11; diagrams as filed with Starter Plan 4",
+  "steps": [
+   "Players start in two lines facing the court; each line has two balls.",
+   "One player starts on the court on the block.",
+   "The front player of a line passes to the player on the court, who shoots and gets the rebound.",
+   "The shooter gives the ball back to the line it came from and goes to the back of that line.",
+   "After passing, the passer loops around the outside of the shooter to the other side of the lane, catches from that line and shoots.",
+   "The player who made that pass loops behind in turn; keep going. The coach sets the shooting distance."
+  ],
+  "stepsZh": [
+   "队员面向场内排成两路纵队；每队两个球。",
+   "一名队员先站在场上一侧低位。",
+   "一路纵队的排头传球给场上的队员，场上队员投篮并抢篮板。",
+   "投篮者把球还给传球来的那一路纵队，然后排到那一路的队尾。",
+   "传球者传球后，从投篮者外侧绕过，跑到罚球区另一侧，接那一路纵队的传球后投篮。",
+   "传出这一球的队员接着绕跑，循环进行。投篮距离由教练规定。"
+  ],
+  "points": [
+   "Players go around the outside of the shooter.",
+   "Players get their rebounds quickly and give the ball to the line they received the pass from."
+  ],
+  "pointsZh": [
+   "队员要从投篮者的外侧绕过。",
+   "队员要迅速抢下篮板，把球还给传球来的那一路纵队。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 3 (same text in MVP Plan 11) and the four diagrams (filed as Starter PP4): the item agrees. The plan places the lines 'where the lane line meets the sideline'; its diagrams show them at the baseline ends of the lane lines, which is how they are drawn. Drawn from the four diagrams.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Pass to the first cutter",
+     "text": "As in the first diagram: two lines on the baseline at the ends of the lane lines (1 and 3 on the left, 2 and 4 on the right; the next players, 5 and 6, wait behind and are left out). 2 loops into the left side of the lane and 1 passes to 2.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         5.05,
+         0.5
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         9.95,
+         0.5
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         4.25,
+         -0.4
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         10.75,
+         -0.4
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       3,
+       4
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 2,
+        "path": [
+         [
+          9.95,
+          0.5
+         ],
+         [
+          9.95,
+          2.2
+         ],
+         [
+          9.2,
+          3.9
+         ],
+         [
+          7.6,
+          4.45
+         ],
+         [
+          5.8,
+          3.9
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "pass",
+        "player": 1,
+        "path": [
+         [
+          5.05,
+          0.5
+         ],
+         [
+          5.8,
+          3.9
+         ]
+        ],
+        "receiver": 2
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Shoot; the passer loops round",
+     "text": "As in the second diagram: 2 shoots, then takes the ball back to the left line and goes to its end. 1 loops round the outside of the shooter to the right side, and 4, now at the front of the right line, passes to 1. 6 has stepped up behind 4.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         5.05,
+         0.5
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         6.4,
+         3.1
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         4.25,
+         -0.4
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         9.95,
+         0.5
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         10.75,
+         -0.4
+        ]
+       }
+      ],
+      "balls": [
+       2,
+       3,
+       4,
+       6
+      ],
+      "actions": [
+       {
+        "kind": "shot",
+        "player": 2,
+        "path": [
+         [
+          6.4,
+          3.1
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          5.05,
+          0.5
+         ],
+         [
+          5.2,
+          2.5
+         ],
+         [
+          6.0,
+          3.7
+         ],
+         [
+          7.5,
+          4.4
+         ],
+         [
+          9.2,
+          3.8
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "pass",
+        "player": 4,
+        "path": [
+         [
+          9.95,
+          0.5
+         ],
+         [
+          9.2,
+          3.8
+         ]
+        ],
+        "receiver": 1
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Keep looping",
+     "text": "As in the third diagram: 1 shoots and returns the ball to the right line. 4 loops round to the left side and 3, now at the front of the left line, passes to 4.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         8.7,
+         3.1
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         5.05,
+         0.5
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         9.95,
+         0.5
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         4.25,
+         -0.4
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         10.75,
+         -0.4
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       3,
+       5,
+       6
+      ],
+      "actions": [
+       {
+        "kind": "shot",
+        "player": 1,
+        "path": [
+         [
+          8.7,
+          3.1
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 4,
+        "path": [
+         [
+          9.95,
+          0.5
+         ],
+         [
+          9.9,
+          2.5
+         ],
+         [
+          9.3,
+          3.8
+         ],
+         [
+          7.5,
+          4.4
+         ],
+         [
+          5.9,
+          3.8
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "pass",
+        "player": 3,
+        "path": [
+         [
+          5.05,
+          0.5
+         ],
+         [
+          5.9,
+          3.8
+         ]
+        ],
+        "receiver": 4
+       }
+      ]
+     }
+    },
+    {
+     "caption": "And again",
+     "text": "As in the fourth diagram: 4 shoots. 3 loops round to the right side and 6, at the front of the right line, passes to 3. 1 is now at the end of the right line.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         10.75,
+         -0.4
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         5.05,
+         0.5
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         6.2,
+         3.1
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         4.25,
+         -0.4
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         9.95,
+         0.5
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       4,
+       5,
+       6
+      ],
+      "actions": [
+       {
+        "kind": "shot",
+        "player": 4,
+        "path": [
+         [
+          6.2,
+          3.1
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 3,
+        "path": [
+         [
+          5.05,
+          0.5
+         ],
+         [
+          5.1,
+          2.5
+         ],
+         [
+          6.0,
+          3.7
+         ],
+         [
+          7.5,
+          4.4
+         ],
+         [
+          9.3,
+          3.8
+         ]
+        ],
+        "shape": "curved"
+       },
+       {
+        "kind": "pass",
+        "player": 6,
+        "path": [
+         [
+          9.95,
+          0.5
+         ],
+         [
+          9.3,
+          3.8
+         ]
+        ],
+        "receiver": 3
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|routine|Up & Out Shooting",
+  "age": "U16",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Up & Out Shooting",
+  "nameZh": "上提外切投篮",
+  "howItRuns": "One line on the baseline under the basket; the first player has no ball and the next few have one. The first player runs to the top of the key, then makes a straight-line cut to the wing. The next player passes; the cutter catches and shoots, or takes another designated shot, rebounds, gives the ball to the next player without one and goes to the back of the line. The passer runs to the top of the key and cuts straight to the opposite side.",
+  "source": "[Jr. NBA MVP Plan 7](https://jr.nba.com/basketball-practice-plans/mvp/page/7/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "在篮下底线排成一路纵队；排头不拿球，后面几人各拿一球。排头跑到弧顶，然后直线切向侧翼。下一人传球；切入者接球投篮，或完成另一种指定投篮，自抢篮板，把球交给后面下一个没球的队员，然后回到队尾。传球人随后跑到弧顶，直线切向另一侧。",
+  "seq": 435,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 7",
+  "sourcePage": "MVP Plan 7, Building Skills – Shooting: Up & Out Shooting (10 makes each)",
+  "steps": [
+   "Players start in 1 line on the baseline under the basket; the first player has no ball and the next few have one.",
+   "The first player runs to the top of the key, then makes a straight-line cut to the wing.",
+   "The next player in line passes; the cutter catches and shoots, or takes another designated shot.",
+   "The shooter gets the rebound, gives it to the next person in line without a ball and goes to the back of the line.",
+   "The passer runs to the top of the key and cuts straight to the opposite side from the player before; the next person passes, and so on, for the allotted shots."
+  ],
+  "stepsZh": [
+   "队员在篮下底线排成一路纵队；排头不拿球，后面几人各拿一球。",
+   "排头跑到弧顶，然后直线切向侧翼。",
+   "队列中下一人传球；切出者接球投篮，或完成另一种指定投篮。",
+   "投篮者抢下篮板，把球交给队列中下一个没球的人，然后回到队尾。",
+   "传球者跑到弧顶，直线切向与前一人相反的一侧；下一人传球，依此进行，直到完成规定投篮数。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 7: the item agrees.",
+  "notDrawn": "The plan shows no diagram; the wing spot is not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|In & Out Crossover to Shot",
+  "age": "U16",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shots off the dribble",
+  "kind": "activity",
+  "name": "In & Out Crossover to Shot",
+  "nameZh": "内外运球变向投篮",
+  "howItRuns": "Several lines at a basket; the first 1 or 2 players in each line have a ball. The first player makes an in-and-out crossover, shoots, rebounds and passes to the next player in line, who repeats. Work in both directions, 3 minutes each way. Competitive version: keep score.",
+  "source": "[Jr. NBA MVP Plan 6](https://jr.nba.com/basketball-practice-plans/mvp/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "一个篮架前排几路纵队，每队前1–2人持球。排头做一次内外运球接体前换手运球，投篮，自抢篮板后传给本队下一人，下一人重复。两个方向都练，每个方向3分钟。比赛版：计分。",
+  "seq": 439,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 6",
+  "sourcePage": "MVP Plan 6, Building Skills – Shooting: In & Out Crossover to Shot (3 minutes each way)",
+  "steps": [
+   "Players get in multiple lines at a basket, the first 1–2 players with a ball.",
+   "The first player in line makes an in-and-out crossover and shoots.",
+   "The shooter gets the rebound and passes to the next in line, who repeats.",
+   "Work in both directions, and keep score to make it competitive."
+  ],
+  "stepsZh": [
+   "队员在一个篮筐前排几路纵队，每队前1–2人持球。",
+   "排头做一次内外运球接体前换手运球，然后投篮。",
+   "投篮者抢下篮板，传给队列中的下一人，下一人重复。",
+   "两个方向都要练，并计分进行比赛。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 6: the item agrees.",
+  "notDrawn": "The plan shows no diagram and does not place the lines.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U16|compete|Slide to Open Step Back",
+  "age": "U16",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shots off the dribble",
+  "kind": "activity",
+  "name": "Slide to Open Step Back",
+  "nameZh": "侧滑运球接后撤步投篮",
+  "howItRuns": "Two lines on the wing with 2 balls in each line; use other baskets if needed. Each player takes 2 to 3 slide dribbles toward the baseline, chest facing the basket. After the last slide dribble they make an open step back or side step and shoot a jump shot from inside the 3-point line, rebound their own shot and pass to the next player. The two lines race to 4 makes, then switch sides.",
+  "source": "[Jr. NBA MVP Plan 9](https://jr.nba.com/basketball-practice-plans/mvp/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "在侧翼排两路纵队，每队2个球；需要时可用其他篮架。每人向底线方向做2–3次滑步运球，胸口始终朝向篮筐。最后一次滑步运球后，做一个开放式后撤步或侧步，在三分线内跳投，自抢篮板，传给下一人。两队比赛谁先投进4球，然后交换到另一侧。",
+  "seq": 440,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 9",
+  "sourcePage": "MVP Plan 9, Building Skills – Offense: Slide to Open Step Back (games to 4 makes each side)",
+  "steps": [
+   "Start with two lines on the wing and 2 balls in each line (use other baskets if needed).",
+   "Take 2 to 3 slide dribbles toward the baseline with the chest facing the basket.",
+   "After the last slide dribble, take an open step back or side step and shoot a jump shot inside the 3-point line.",
+   "Get your own rebound and pass to the next person in line.",
+   "Compete with the other line for the set number of baskets, then switch and compete on the other side."
+  ],
+  "stepsZh": [
+   "在侧翼排两路纵队，每队2个球（需要时用其他篮筐）。",
+   "向底线方向做2到3次滑步运球，胸口朝向篮筐。",
+   "最后一次滑步运球后，做一个开放式后撤步或侧步，在三分线内跳投。",
+   "自己抢篮板，传给队列中的下一人。",
+   "与另一路纵队比赛，先投进规定数量；然后换到另一侧再比。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against MVP Plan 9: the item agrees.",
+  "notDrawn": "The plan shows no diagram; the two lines on the wing are not placed exactly.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Knockout",
+  "age": "U10",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "game",
+  "name": "Knockout",
+  "nameZh": "淘汰投篮",
+  "howItRuns": "One line at the free-throw line; the first two players have a ball. The first player shoots: after a make, they pass to the next player and go to the back of the line; after a miss, they rebound and shoot from anywhere until they make it. If the player shooting behind them scores first, they are out.",
+  "howItRunsZh": "在罚球线排成一路纵队，排头两人各持一球。第一人投篮：投进就把球传给下一人，回到队尾；投失就自己抢篮板，从任何位置补投，直到投进。如果身后的投篮者先投进，前面这名队员就被淘汰。",
+  "source": "Jr. NBA Starter Plan 6",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/6/",
+  "fibaNameZh": null,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 6",
+  "sourcePage": "Starter Plan 6, Competing: Knockout (1 game)",
+  "steps": [
+   "Put the players in one line starting at the free-throw line; the first 2 players have a ball.",
+   "The first player shoots; after a make, pass the ball to the next person and go to the back of the line.",
+   "After a miss, rebound and shoot from anywhere until you make a shot, then give the ball to the next person and go to the back of the line.",
+   "If the player shooting behind you makes their shot before you, you are out."
+  ],
+  "stepsZh": [
+   "队员从罚球线开始排成一路纵队；排头两人各持一球。",
+   "第一人投篮；投进后把球传给下一人，回到队尾。",
+   "投失后自己抢篮板，从任何位置补投，直到投进，再把球交给下一人，回到队尾。",
+   "如果在你身后投篮的队员比你先投进，你就被淘汰。"
+  ],
+  "points": [
+   "Every shot is important: a miss can get you knocked out, so players shoot under pressure and compete to win."
+  ],
+  "pointsZh": [
+   "每一投都很重要：投失可能被淘汰，队员要在压力下投篮、拼搏求胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "New. From Jr. NBA Starter Plan 6 (Competing: Knockout); steps and key point as printed. The plan does not say how the game ends, so no winning rule is added. J+S-Kids Lesson 2 (Werfen 1) prints the same game as 'Königsspiel'. Checked against every items/*.json by name and content: no knockout shooting game exists (5 Pass Knockout and Dribble Knockout are other games).",
+  "notDrawn": "The plan shows no diagram; only the line at the free-throw line is given.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Partner Shooting Game",
+  "age": "U8",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Partner Shooting Game",
+  "nameZh": "搭档对投游戏",
+  "howItRuns": "Partners share a ball anywhere on the court and shoot the ball back and forth to each other, working on proper shooting technique. Harder: stand on a line and shoot so the ball lands straight in front on the same line for the partner to catch and shoot back; or run in place with high knees until the partner shoots back.",
+  "howItRunsZh": "两人共用一个球，在场上任意位置，用投篮动作把球投给对方，来回进行，练习正确的投篮技术。加难：站在一条线上投，让球正好落在身前同一条线上，由搭档接住再投回来；或者投出后原地高抬腿跑，直到搭档把球投回来。",
+  "source": "Jr. NBA Rookie Plan 1",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/",
+  "fibaNameZh": null,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 1",
+  "sourcePage": "Rookie Plan 1, Building Skills – Shooting: Partner Shooting Game (2 x 5 each)",
+  "steps": [
+   "Assign partners and use 1 ball per pair; each pair finds a spot anywhere on the court.",
+   "Players shoot the ball back and forth to each other, working on proper shooting technique."
+  ],
+  "stepsZh": [
+   "两人一组，每组一个球；各组在场上任意位置找一个地方。",
+   "两人用投篮动作把球投给对方，来回进行，练习正确的投篮技术。"
+  ],
+  "points": [
+   "Players copy the perfect shot and perfect form."
+  ],
+  "pointsZh": [
+   "队员要模仿完美的投篮和完美的姿势。"
+  ],
+  "variations": [
+   "Instead of shooting to the partner, stand on a line, shoot the ball up and try to make it land straight in front on the same line; the partner catches it and shoots back on the same line.",
+   "After shooting to the partner, run in place with high knees (or another movement) until the partner shoots the ball back."
+  ],
+  "variationsZh": [
+   "不直接投给搭档，而是站在一条线上把球向上投出，让球正好落在身前同一条线上；搭档接住后，也在这条线上投回来。",
+   "投给搭档后，原地高抬腿跑（或做其他动作），直到搭档把球投回来。"
+  ],
+  "verification": "verified",
+  "checkNote": "New. From Jr. NBA Rookie Plan 1 (Building Skills – Shooting): steps, key point, technical and physical loads as printed. Checked against every items/*.json: Perfect Shot No Basket Drill shoots to oneself; nothing shoots to a partner.",
+  "notDrawn": "Pairs anywhere on the court — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U12|compete|Transition Decision Shooting",
+  "age": "U12",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Transition Decision Shooting",
+  "nameZh": "转换决策投篮",
+  "howItRuns": "Groups of 3, up to three groups per hoop: a shooter, a passer above the 3-point line, and a rebounder in the key who gives the decision cues (and can also pass). The shooter runs to half court and back to the 3-point line, catches a pass and reads the cue: hands up — pass back and relocate along the arc for a jump shot; a close-out — pump fake and dribble into a pull-up; a slide to the block — drive toward the opposite block and give a pocket pass for a lay-up. 30–45 seconds each, switching roles between rounds.",
+  "howItRunsZh": "3人一组，每个篮筐最多3组：投篮者、站在三分线外的传球者、站在罚球区内的篮板手（负责给出决策信号，也可以传球）。投篮者跑到中线再跑回三分线，接球后读信号：举手——把球传回去，沿三分线移位后跳投；上前扑防——投篮假动作后运球急停跳投；滑到低位——向另一侧低位突破，用塞球传给对方上篮。每人30–45秒，每轮之间交换角色。",
+  "source": "Jr. NBA All-Star Plan 6",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/6/",
+  "fibaNameZh": null,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 6",
+  "sourcePage": "All-Star Plan 6, Building Skills – Passing: Transition Decision Shooting (5 minutes)",
+  "steps": [
+   "Divide the team into groups of 3, using as many hoops as possible, with up to 3 groups at each hoop.",
+   "One player is the shooter, one the passer positioned above the three-point line, and the third is in the key, rebounding and giving decision cues; the rebounder can also act as a passer.",
+   "The shooter runs to half court and back to the three-point line, where they receive a pass.",
+   "The shooter reads the rebounder/passer's cue: hands up — pass back to the rebounder and relocate along the arc for a jump shot.",
+   "A close-out toward the shooter — pump fake and dribble into a pull-up jump shot.",
+   "A slide to the block — drive toward the opposite block and deliver a pocket pass to that player for a lay-up.",
+   "Each player goes for 30–45 seconds; switch roles between rounds."
+  ],
+  "stepsZh": [
+   "把全队分成3人一组，尽量多用篮筐，每个篮筐最多3组。",
+   "一人是投篮者，一人是站在三分线外的传球者，第三人在罚球区内抢篮板并给出决策信号；篮板手也可以传球。",
+   "投篮者跑到中线，再跑回三分线，在那里接球。",
+   "投篮者读篮板手兼传球者的信号：举手——把球传回给篮板手，沿三分线移位后跳投。",
+   "上前扑防投篮者——投篮假动作，然后运球急停跳投。",
+   "滑到低位——向另一侧低位突破，用塞球传给这名队员上篮。",
+   "每人做30–45秒；每轮之间交换角色。"
+  ],
+  "verification": "verified",
+  "checkNote": "New. From Jr. NBA All-Star Plan 6 (Building Skills – Passing): steps as printed; the plan names the cue-giver both 'rebounder' and 'passer', so the steps say 'rebounder/passer' as it does. No key points or loads in the plan. Checked against every items/*.json: Triangle Decision Shooting and Decision 1 on 1 read a defender or the coach, not three cues after a sprint.",
+  "notDrawn": "The plan shows no diagram; the passer's and shooter's spots on the arc are not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Shooting Build-Up",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Shooting Build-Up",
+  "nameZh": "投篮动作建立",
+  "howItRuns": "Stand one metre from the basket at 45° to the backboard, eyes on the upper corner of the painted rectangle. Shoot one-handed: the guide hand comes a few centimetres off the ball and travels beside it without touching (five fingers to the ceiling); index and middle finger give the backspin and the wrist flips down (five fingers to the floor). After a make, dribble to the next free basket and repeat; after a miss, do an extra task first.",
+  "howItRunsZh": "站在离篮筐一米、与篮板成45°的位置，眼睛盯住篮板上所画方框的上角。单手投篮：辅助手离开球几厘米，投篮时在球旁平行跟随但不碰球（五指指向天花板）；食指和中指最后离球、产生后旋，手腕整个下压（五指指向地面）。投进就运球到下一个空篮筐重复；投失先完成一项附加任务。",
+  "source": "BASPO Basketball at School p.6",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
+  "fibaNameZh": null,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.6, Wurf — original title: Wurfaufbau",
+  "steps": [
+   "Stand one metre from the basket at 45° to the backboard, focus on the upper corner of the painted rectangle and bring the ball into position.",
+   "Take the guide hand a few centimetres off the ball and, during the shot, move it parallel to the ball without contact (five fingers point to the ceiling), so the shot really is one-handed.",
+   "Index and middle finger are last on the ball and give the backspin; the whole wrist flips down (fingers loosely spread, five fingers point to the floor).",
+   "Whoever scores dribbles easily to the next free basket and does the same movement there.",
+   "Whoever misses first does an extra task (e.g. touch two posts while dribbling, or high knees to the centre circle)."
+  ],
+  "stepsZh": [
+   "站在离篮筐一米、与篮板成45°的位置，眼睛盯住篮板上所画方框的上角，把球放到投篮位置。",
+   "辅助手离开球几厘米，投篮时在球旁平行跟随但不碰球（五指指向天花板），确保真正单手投篮。",
+   "食指和中指最后离球，产生后旋；手腕整个下压（手指自然张开，五指指向地面）。",
+   "投进的人轻松运球到下一个空篮筐，在那里做同样的动作。",
+   "投失的人先完成一项附加任务（例如运球去碰两根标杆，或高抬腿跑到中圈）。"
+  ],
+  "points": [
+   "Keep explanations of shooting technique to the essentials.",
+   "Ball size and basket height must match the level, or correct shooting is disturbed."
+  ],
+  "pointsZh": [
+   "讲解投篮技术时只讲要点。",
+   "球的大小和篮筐高度要与水平相符，否则会影响正确的投篮动作。"
+  ],
+  "verification": "verified",
+  "checkNote": "New. From BASPO 'Basketball in der Schule' p.6 (Wurfaufbau, the shooting build-up that opens the page before Der durchsichtige Ball). Steps and notes as printed. Checked against every items/*.json: Backboard Form Shooting (MVP Plan 8) shoots from the side of the rim in sets; nothing has this one-metre, 45°, basket-to-basket set-up with an extra task after a miss.",
+  "notDrawn": "The source's photo shows the shooting position only; one metre at 45° is drawn by no figure and the baskets used vary.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|compete|Grab and Shoot",
+  "age": "U7",
+  "block": "compete",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Grab and Shoot",
+  "nameZh": "抢球投篮",
+  "howItRuns": "Two players hold one ball together near the basket. When the coach calls \"Go\", both try to get possession; whoever gets it shoots, and the player who lost it does not guard the shot.",
+  "howItRunsZh": "两名队员在篮筐附近一起抓着一个球。教练喊“开始”后，两人抢球；抢到球的人投篮，没抢到的人不防守这次投篮。",
+  "source": "Mini p.22, item 16",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.22, 4.2 Shooting, item 16",
+  "steps": [
+   "Two players hold a ball together near the basket.",
+   "When the coach calls \"Go\", they both try to get possession.",
+   "Whoever gets possession shoots; the player who loses possession does not guard the shot."
+  ],
+  "stepsZh": [
+   "两名队员在篮筐附近一起抓着一个球。",
+   "教练喊“开始”后，两人都设法抢到球。",
+   "抢到球的人投篮；没抢到的人不防守这次投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "New. From Mini p.22 item 16 (English). The Chinese edition says the player who loses possession gets no shot (没抢到球的就没机会投篮) rather than that they do not guard it; the English is followed. Checked against every items/*.json: no item has two players fighting for one held ball and shooting.",
+  "notDrawn": "The source shows no figure; 'near the basket' does not fix a spot.",
+  "zhReviewed": false
+ }
+]

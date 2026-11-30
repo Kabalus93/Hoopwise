@@ -1,0 +1,947 @@
+{
+ "U7|routine|Pair Shooting": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|routine|Around the World": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|routine|Pick Your Shot": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|compete|Signal shots": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|compete|Dribbling and Shooting Relay Race": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|compete|Dribble Slalom Relay Races": {
+  "verdict": "fix",
+  "problems": [
+   "Diagram caption says 'The next player goes once the shot is taken'; Mini p.23 item 4 says once they have shot they return to the line and the next player dribbles (the steps already say so). Positions, cones, dribble paths and shots otherwise agree with the Mini figure."
+  ],
+  "fixed": {
+   "diagram": {
+    "court": "full",
+    "steps": [
+     {
+      "caption": "Two teams, two slaloms",
+      "text": "As in the Mini figure: one team (1, 2, 3) by one sideline at half way, the other (4, 5, 6) by the other sideline. 1 dribbles round three cones toward one basket and shoots; 4 does the same toward the other basket. Once they have shot, they go back to their line and the next player dribbles.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          14.8,
+          1.4
+         ]
+        },
+        {
+         "number": 2,
+         "at": [
+          16.6,
+          1.4
+         ]
+        },
+        {
+         "number": 3,
+         "at": [
+          18.3,
+          1.4
+         ]
+        },
+        {
+         "number": 4,
+         "at": [
+          13.1,
+          13.2
+         ]
+        },
+        {
+         "number": 5,
+         "at": [
+          11.2,
+          13.2
+         ]
+        },
+        {
+         "number": 6,
+         "at": [
+          9.3,
+          13.2
+         ]
+        }
+       ],
+       "balls": [
+        1,
+        4
+       ],
+       "cones": [
+        [
+         8.3,
+         1.6
+        ],
+        [
+         10.1,
+         7.1
+        ],
+        [
+         3.5,
+         5.1
+        ],
+        [
+         20.1,
+         13.2
+        ],
+        [
+         17.9,
+         8.9
+        ],
+        [
+         25.3,
+         10.7
+        ]
+       ],
+       "actions": [
+        {
+         "kind": "dribble",
+         "player": 1,
+         "path": [
+          [
+           14.8,
+           1.4
+          ],
+          [
+           11.0,
+           0.9
+          ],
+          [
+           7.5,
+           1.0
+          ],
+          [
+           8.6,
+           2.6
+          ],
+          [
+           10.4,
+           6.4
+          ],
+          [
+           9.6,
+           7.6
+          ],
+          [
+           6.0,
+           6.0
+          ],
+          [
+           3.0,
+           5.4
+          ],
+          [
+           2.3,
+           4.9
+          ]
+         ],
+         "shape": "curved"
+        },
+        {
+         "kind": "shot",
+         "player": 1,
+         "path": [
+          [
+           2.3,
+           4.9
+          ],
+          [
+           1.575,
+           7.5
+          ]
+         ]
+        },
+        {
+         "kind": "dribble",
+         "player": 4,
+         "path": [
+          [
+           13.1,
+           13.2
+          ],
+          [
+           17.0,
+           14.0
+          ],
+          [
+           20.8,
+           14.1
+          ],
+          [
+           19.6,
+           12.4
+          ],
+          [
+           17.5,
+           9.4
+          ],
+          [
+           18.4,
+           8.2
+          ],
+          [
+           22.5,
+           9.8
+          ],
+          [
+           25.6,
+           11.1
+          ],
+          [
+           26.3,
+           10.4
+          ]
+         ],
+         "shape": "curved"
+        },
+        {
+         "kind": "shot",
+         "player": 4,
+         "path": [
+          [
+           26.3,
+           10.4
+          ],
+          [
+           26.425,
+           7.5
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "U7|compete|Swish Lay-up": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Perfect Shot No Basket Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Block to Block Shooting Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Self-Toss Rebound Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Shooting Line Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Form shooting progression": {
+  "verdict": "fix",
+  "problems": [
+   "source cell says 'p.68–75'; the progression ends on printed p.74 (p.75 is team defense, as the sourcePage and checkNote say).",
+   "Minor, not changed: Skill 3 Drill 2's challenge to make the ball land on the same spot on the floor, and 'eyes on the target until the ball hits the ground', are not in the steps."
+  ],
+  "fixed": {
+   "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.68–74"
+  }
+ },
+ "U8|routine|1-Step Form Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Between-the-legs and ankle-lift shots": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Pass and Shot (Pass und Wurf)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Pass and Go (Passe et va)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|1, 2, 3": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Free Throw (Lancer franc)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Shooting in Pairs (Wurf zu zweit)": {
+  "verdict": "fix",
+  "problems": [
+   "howItRuns says the partner 'shoots from the other side'; the lesson says the partner tries to score 'auf der anderen Seite' (on the other side — the other basket, as player 1 chose a side from the halfway line). 'From' reads as a shooting position. The steps already say 'on the other side'."
+  ],
+  "fixed": {
+   "howItRuns": "Pairs at the halfway line with one ball. Player 1 picks a side and shoots once, rebounds, dribbles back to the halfway line and hands the ball to the partner, who shoots on the other side. One point per basket; first pair to 10 baskets wins.",
+   "howItRunsZh": "两人一组，在中线处共用一个球。1号队员选一侧投篮一次，抢篮板，运球回到中线，把球交给搭档，搭档在另一侧投篮。投进一球得1分；最先投进10球的一组获胜。"
+  }
+ },
+ "U8|compete|Shooting competition": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Wrap Battle": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Make For a Cone Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|See-Through Ball (Der durchsichtige Ball)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Through the Middle to the Marker (Durch die Mitte zur Markierung)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Partner Step-In Shooting Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Shot Fake Breakdown Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Jab Attack Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Variation Shooting": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Triangle Decision Shooting": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Decision 1 on 1": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Blind 1 on 1": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Shoot And Follow": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Hit Games (Treff-Spiele)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|21": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Pressure Shot": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Free Throw Golf": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Jump Stop Shooting Game": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese renders 'slots' as 45度位置 beside 侧翼 (wings). In Chinese coaching 45度 is the wing area, so the line reads as 'the wings and the wings'. A slot is the spot between the top of the key and the wing; said descriptively below (the glossary entry 'slot (45° spot)' has the same problem)."
+  ],
+  "fixed": {
+   "howItRunsZh": "最多4组，分别站在两侧侧翼和弧顶与侧翼之间的投篮点，每队排头持球，离篮筐不远处（几步之内）放一个标志桶。排头队员运球到标志桶，跳步急停后投篮，抢自己的篮板，传给队里下一人。先达到目标投进数的队获胜。要以比赛速度练出稳定、平衡的跳步急停。",
+   "stepsZh": [
+    "把队员分成最多4组，分站在投篮位置（两侧侧翼，以及弧顶与侧翼之间的位置）；每队排头持球。",
+    "运球到离篮筐几步远的标志桶处，跳步急停投篮。",
+    "抢下篮板，交给本队下一名队员。",
+    "最先投进目标数量的队获胜。"
+   ]
+  }
+ },
+ "U10|compete|2-Bounce Shooting Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Cone Game (Hütchen-Spiel)": {
+  "verdict": "fix",
+  "problems": [
+   "BASPO p.7 says a group may fetch 'ein Hütchen einer anderen Gruppe' (a cone of another group). The proposal drops that and says only 'fetch a cone', which loses the rule that makes step 4 ('if a group's cone is taken') possible. The cones start in the middle, so the first ones come from there; both are needed."
+  ],
+  "fixed": {
+   "steps": [
+    "Divide the players over the baskets (no fewer than 2 per basket); at each basket a marker or line fixes exactly where to shoot from.",
+    "Put a set number of cones in the middle (about half as many as there are groups).",
+    "When a group has made 5 press lay-ups, it may fetch a cone (from the middle, or one of another group's) and put it beside its marker, and from there score points with shots (not lay-ups).",
+    "If a group's cone is taken (cones may not be fought over), it must first make 5 press lay-ups again before it may fetch a cone; points keep counting.",
+    "The group that first reaches the agreed number of points wins."
+   ],
+   "stepsZh": [
+    "把队员分到各个篮筐（每个篮筐不少于2人）；每个篮筐用标志物或线规定投篮的确切位置。",
+    "在场地中间放一定数量的标志桶（约为组数的一半）。",
+    "一组投进5次按球上篮后，可以去拿一个标志桶（从中间拿，或拿走其他组的），放在自己的标志物旁边，从那里投篮得分（不是上篮）。",
+    "如果某组的标志桶被拿走（不能争抢标志桶），该组必须先重新投进5次按球上篮，才能再去拿；分数继续累计。",
+    "最先达到约定分数的组获胜。"
+   ],
+   "howItRuns": "At least 2 players per basket, a fixed shooting spot at each basket, and about half as many cones as groups in the middle. After making 5 press lay-ups, a group may fetch a cone, from the middle or from another group, and put it beside its marker; from then on it scores with shots from there, not lay-ups. Cones may not be fought over. A group whose cone is taken must make 5 press lay-ups again before fetching one. The first group to the agreed points total wins. BASPO's example: 22 players, 6 baskets, groups of 3 or 4, 2 balls per group, 3 cones, 10 points to win.",
+   "howItRunsZh": "每个篮筐至少2人，每个篮筐设一个固定投篮点，场地中间放的标志桶约为组数的一半。一组投进5次按球上篮后，可以去拿一个标志桶（从中间拿，或拿走其他组的），放在自己的标志物旁边；从此该组在那里投篮得分，不再上篮。不能争抢标志桶。标志桶被拿走的组，必须重新投进5次按球上篮，才能再去拿。先达到约定总分的组获胜。BASPO的示例：22名队员，6个篮筐，每组3或4人，每组2个球，3个标志桶，10分获胜。"
+  }
+ },
+ "U10|compete|Shooting Ladders": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|3-Person Shooting": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|2 Balls, 3 Shooters V-Cut Shooting": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|Progression Shooting Competition": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Contested Shooting Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Hot Shot Shooting": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|1 on 1 Create Space": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|routine|Mixed Drills – Footwork Focus": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|routine|Backboard Form Shooting": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|routine|Full Court Transition Shooting Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Hard Step & Shoot": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Loop Shooting Drill": {
+  "verdict": "fix",
+  "problems": [
+   "Diagrams 2 and 3 (Starter PP4 figures 2 and 3) draw the shooter's run back behind the line he received from (dashed line from the shot spot to the end of the left line in fig. 2, to the end of the right line in fig. 3); the renders left those lines out. Added as cuts and the two captions say the shooter runs to the end of the line. Everything else (positions, balls, loops, passes, four steps) agrees with the figures."
+  ],
+  "fixed": {
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "Pass to the first cutter",
+      "text": "As in the first diagram: two lines on the baseline at the ends of the lane lines (1 and 3 on the left, 2 and 4 on the right; the next players, 5 and 6, wait behind and are left out). 2 loops into the left side of the lane and 1 passes to 2.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          5.05,
+          0.5
+         ]
+        },
+        {
+         "number": 2,
+         "at": [
+          9.95,
+          0.5
+         ]
+        },
+        {
+         "number": 3,
+         "at": [
+          4.25,
+          -0.4
+         ]
+        },
+        {
+         "number": 4,
+         "at": [
+          10.75,
+          -0.4
+         ]
+        }
+       ],
+       "balls": [
+        1,
+        3,
+        4
+       ],
+       "actions": [
+        {
+         "kind": "cut",
+         "player": 2,
+         "path": [
+          [
+           9.95,
+           0.5
+          ],
+          [
+           9.95,
+           2.2
+          ],
+          [
+           9.2,
+           3.9
+          ],
+          [
+           7.6,
+           4.45
+          ],
+          [
+           5.8,
+           3.9
+          ]
+         ],
+         "shape": "curved"
+        },
+        {
+         "kind": "pass",
+         "player": 1,
+         "path": [
+          [
+           5.05,
+           0.5
+          ],
+          [
+           5.8,
+           3.9
+          ]
+         ],
+         "receiver": 2
+        }
+       ]
+      }
+     },
+     {
+      "caption": "Shoot; the passer loops round",
+      "text": "As in the second diagram: 2 shoots, rebounds, takes the ball back to the left line and runs to its end. 1 loops round the outside of the shooter to the right side, and 4, now at the front of the right line, passes to 1. 6 has stepped up behind 4.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          5.05,
+          0.5
+         ]
+        },
+        {
+         "number": 2,
+         "at": [
+          6.4,
+          3.1
+         ]
+        },
+        {
+         "number": 3,
+         "at": [
+          4.25,
+          -0.4
+         ]
+        },
+        {
+         "number": 4,
+         "at": [
+          9.95,
+          0.5
+         ]
+        },
+        {
+         "number": 6,
+         "at": [
+          10.75,
+          -0.4
+         ]
+        }
+       ],
+       "balls": [
+        2,
+        3,
+        4,
+        6
+       ],
+       "actions": [
+        {
+         "kind": "shot",
+         "player": 2,
+         "path": [
+          [
+           6.4,
+           3.1
+          ],
+          [
+           7.5,
+           1.575
+          ]
+         ]
+        },
+        {
+         "kind": "cut",
+         "player": 1,
+         "path": [
+          [
+           5.05,
+           0.5
+          ],
+          [
+           5.2,
+           2.5
+          ],
+          [
+           6.0,
+           3.7
+          ],
+          [
+           7.5,
+           4.4
+          ],
+          [
+           9.2,
+           3.8
+          ]
+         ],
+         "shape": "curved"
+        },
+        {
+         "kind": "pass",
+         "player": 4,
+         "path": [
+          [
+           9.95,
+           0.5
+          ],
+          [
+           9.2,
+           3.8
+          ]
+         ],
+         "receiver": 1
+        },
+        {
+         "kind": "cut",
+         "player": 2,
+         "path": [
+          [
+           6.4,
+           3.1
+          ],
+          [
+           6.5,
+           1.6
+          ],
+          [
+           6.2,
+           0.2
+          ],
+          [
+           5.6,
+           -0.9
+          ]
+         ],
+         "shape": "curved"
+        }
+       ]
+      }
+     },
+     {
+      "caption": "Keep looping",
+      "text": "As in the third diagram: 1 shoots, rebounds, returns the ball to the right line and runs to its end. 4 loops round to the left side and 3, now at the front of the left line, passes to 4.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          8.7,
+          3.1
+         ]
+        },
+        {
+         "number": 3,
+         "at": [
+          5.05,
+          0.5
+         ]
+        },
+        {
+         "number": 4,
+         "at": [
+          9.95,
+          0.5
+         ]
+        },
+        {
+         "number": 5,
+         "at": [
+          4.25,
+          -0.4
+         ]
+        },
+        {
+         "number": 6,
+         "at": [
+          10.75,
+          -0.4
+         ]
+        }
+       ],
+       "balls": [
+        1,
+        3,
+        5,
+        6
+       ],
+       "actions": [
+        {
+         "kind": "shot",
+         "player": 1,
+         "path": [
+          [
+           8.7,
+           3.1
+          ],
+          [
+           7.5,
+           1.575
+          ]
+         ]
+        },
+        {
+         "kind": "cut",
+         "player": 4,
+         "path": [
+          [
+           9.95,
+           0.5
+          ],
+          [
+           9.9,
+           2.5
+          ],
+          [
+           9.3,
+           3.8
+          ],
+          [
+           7.5,
+           4.4
+          ],
+          [
+           5.9,
+           3.8
+          ]
+         ],
+         "shape": "curved"
+        },
+        {
+         "kind": "pass",
+         "player": 3,
+         "path": [
+          [
+           5.05,
+           0.5
+          ],
+          [
+           5.9,
+           3.8
+          ]
+         ],
+         "receiver": 4
+        },
+        {
+         "kind": "cut",
+         "player": 1,
+         "path": [
+          [
+           8.7,
+           3.1
+          ],
+          [
+           8.6,
+           1.6
+          ],
+          [
+           8.9,
+           0.2
+          ],
+          [
+           9.4,
+           -0.9
+          ]
+         ],
+         "shape": "curved"
+        }
+       ]
+      }
+     },
+     {
+      "caption": "And again",
+      "text": "As in the fourth diagram: 4 shoots. 3 loops round to the right side and 6, at the front of the right line, passes to 3. 1 is now at the end of the right line.",
+      "diagram": {
+       "offense": [
+        {
+         "number": 1,
+         "at": [
+          10.75,
+          -0.4
+         ]
+        },
+        {
+         "number": 3,
+         "at": [
+          5.05,
+          0.5
+         ]
+        },
+        {
+         "number": 4,
+         "at": [
+          6.2,
+          3.1
+         ]
+        },
+        {
+         "number": 5,
+         "at": [
+          4.25,
+          -0.4
+         ]
+        },
+        {
+         "number": 6,
+         "at": [
+          9.95,
+          0.5
+         ]
+        }
+       ],
+       "balls": [
+        1,
+        4,
+        5,
+        6
+       ],
+       "actions": [
+        {
+         "kind": "shot",
+         "player": 4,
+         "path": [
+          [
+           6.2,
+           3.1
+          ],
+          [
+           7.5,
+           1.575
+          ]
+         ]
+        },
+        {
+         "kind": "cut",
+         "player": 3,
+         "path": [
+          [
+           5.05,
+           0.5
+          ],
+          [
+           5.1,
+           2.5
+          ],
+          [
+           6.0,
+           3.7
+          ],
+          [
+           7.5,
+           4.4
+          ],
+          [
+           9.3,
+           3.8
+          ]
+         ],
+         "shape": "curved"
+        },
+        {
+         "kind": "pass",
+         "player": 6,
+         "path": [
+          [
+           9.95,
+           0.5
+          ],
+          [
+           9.3,
+           3.8
+          ]
+         ],
+         "receiver": 3
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "U16|routine|Up & Out Shooting": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|In & Out Crossover to Shot": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Slide to Open Step Back": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Knockout": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Partner Shooting Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|compete|Transition Decision Shooting": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Shooting Build-Up": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|compete|Grab and Shoot": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

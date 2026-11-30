@@ -454,5 +454,141 @@
  "lead for the ball (get open to receive)": {
   "zh": "摆脱接球",
   "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "free throw": {
+  "zh": "罚球",
+  "source": "Mini CN p.22, 4.2 item 8 (罚球比赛)"
+ },
+ "shooting position / spot": {
+  "zh": "投篮位置 / 指定的点",
+  "source": "Mini CN p.22, 4.2 item 11 (投篮位置); item 9 (指定的点)"
+ },
+ "signal (on the coach's signal)": {
+  "zh": "信号（教练发出信号）",
+  "source": "Mini CN p.22, 4.2 items 13–15 (在教练发出信号后)"
+ },
+ "hit the ring": {
+  "zh": "碰到篮圈 / 碰篮圈",
+  "source": "Mini CN p.21, 4.2 item 6 (碰到篮圈得一分); item 2 has 碰到篮筐环. The short 碰筐 in the library name 擦板不碰筐上篮 is kept from the existing library, unconfirmed"
+ },
+ "grab the ball (fight for possession)": {
+  "zh": "抢球",
+  "source": "Mini CN p.22, 4.2 item 16 (立即抢球，抢到球的投篮)"
+ },
+ "drive (penetrate)": {
+  "zh": "突破",
+  "source": "Mini CN p.39 (侧翼突破 = driving from the wing)"
+ },
+ "drive and kick": {
+  "zh": "突破分球",
+  "source": "Mini CN p.39 (“突破分球”)"
+ },
+ "dribble slalom (around cones)": {
+  "zh": "绕标志桶运球",
+  "source": "Mini CN p.23, 4.3 item 4 says 围绕一组圆锥体运球 (title 弯道运球接力赛); 标志桶 for the cones as in the glossary entry 'cone'. Built, unconfirmed as a phrase"
+ },
+ "follow-through": {
+  "zh": "跟随动作",
+  "source": "Not in an opened Chinese source; usual coaching wording, unconfirmed"
+ },
+ "guide hand": {
+  "zh": "辅助手",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "backspin": {
+  "zh": "后旋",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "arc (of the shot)": {
+  "zh": "弧线",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "shot fake / pump fake": {
+  "zh": "投篮假动作",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed (compare 假传球 for pass fake, Mini CN p.9)"
+ },
+ "close out": {
+  "zh": "扑防",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "V-cut": {
+  "zh": "V字切",
+  "source": "Not in an opened Chinese source; built from 切入 (Mini CN p.37); kept from the existing library Chinese, unconfirmed"
+ },
+ "nothing but net / swish": {
+  "zh": "空心入网",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "put-back": {
+  "zh": "补篮",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "catch and shoot": {
+  "zh": "接球投篮",
+  "source": "Built from 接球 (Mini CN p.25) and 投篮 (Mini CN p.15); unconfirmed as a phrase"
+ },
+ "mid-range": {
+  "zh": "中距离",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "side step": {
+  "zh": "侧步",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "slide dribble": {
+  "zh": "滑步运球",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "open step back": {
+  "zh": "开放式后撤步",
+  "source": "Not in an opened Chinese source; built from 后撤步 (glossary 'step back'); kept from the existing library Chinese, unconfirmed"
+ },
+ "in-and-out crossover": {
+  "zh": "内外运球接体前换手运球",
+  "source": "Built from the glossary entries 'in-and-out (dribble)' and 'crossover (dribble)'; unconfirmed"
+ },
+ "pocket pass": {
+  "zh": "塞球",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "relocate (move to a new spot)": {
+  "zh": "移位",
+  "source": "Not in an opened Chinese source; plain description, unconfirmed"
+ },
+ "wrap (the ball around the waist)": {
+  "zh": "绕腰",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "slot (45° spot)": {
+  "zh": "弧顶与侧翼之间",
+  "source": "Unconfirmed in an opened Chinese source. Not 45度位置: in Chinese coaching 45度 already means the wing (checker, batch 05)."
+ },
+ "knockout (elimination)": {
+  "zh": "淘汰",
+  "source": "Not in an opened Chinese source; everyday wording, unconfirmed"
+ },
+ "1-2 step": {
+  "zh": "一二步",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed"
+ },
+ "rebounder": {
+  "zh": "篮板手",
+  "source": "Not in an opened Chinese source; built from 篮板球 (Mini CN p.29); kept from the existing library Chinese, unconfirmed"
+ },
+ "defensive stance": {
+  "zh": "防守姿势",
+  "source": "Not in an opened Chinese source; plain description, unconfirmed"
+ },
+ "open (teammate)": {
+  "zh": "空位",
+  "source": "Not in an opened Chinese source; everyday coaching wording, unconfirmed"
+ },
+ "press lay-up (BASPO Drück-Korbleger)": {
+  "zh": "按球上篮",
+  "source": "Not in an opened Chinese source; kept from the library's Press Lay-up item (layups batch), unconfirmed"
+ },
+ "high knees / squat / push-up": {
+  "zh": "高抬腿 / 深蹲 / 俯卧撑",
+  "source": "Not in an opened Chinese source; everyday PE wording, unconfirmed"
  }
 }
