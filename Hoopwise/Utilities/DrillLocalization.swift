@@ -243,8 +243,8 @@ extension DrillItem {
         // A library drill's name comes from the library's own translation,
         // never the legacy name table (a name match there would be another
         // drill's text). A coach who renamed it keeps their name.
-        if let activity = libraryActivity, name == activity.name {
-            return activity.displayName
+        if let activity = libraryActivity, name == activity.name, let entry = libraryEntry {
+            return entry.displayName
         }
         if let tracked = trackedShooting, name == tracked.englishName {
             return tracked.title(chinese: LocalizationManager.shared.currentLanguage == .chinese)
@@ -378,8 +378,8 @@ extension DrillItem {
     /// Localized description - falls back to original if no translation
     var localizedDescription: String {
         // Library drill, text untouched by a coach: the library's translation.
-        if let activity = libraryActivity, description == activity.howItRuns {
-            return activity.localizedHowItRuns
+        if let activity = libraryActivity, description == activity.howItRuns, let entry = libraryEntry {
+            return entry.localizedHowItRuns
         }
         if isLibraryDrill { return description }
         if let tracked = trackedShooting, description == tracked.englishDescription {
@@ -390,12 +390,22 @@ extension DrillItem {
     
     /// Localized instructions - falls back to original if no translation
     var localizedInstructions: [String] {
-        isLibraryDrill ? instructions : (DrillContentLocalization.localizedInstructions(for: name) ?? instructions)
+        // Library drill whose steps a coach has not rewritten: the library's
+        // steps (with any reviewed edit) in the app's language.
+        if let activity = libraryActivity, let entry = libraryEntry,
+           instructions == (activity.steps ?? []) {
+            return entry.localizedSteps
+        }
+        return isLibraryDrill ? instructions : (DrillContentLocalization.localizedInstructions(for: name) ?? instructions)
     }
     
     /// Localized key points - falls back to original if no translation
     var localizedKeyPoints: [String] {
-        isLibraryDrill ? keyPoints : (DrillContentLocalization.localizedKeyPoints(for: name) ?? keyPoints)
+        if let activity = libraryActivity, let entry = libraryEntry,
+           keyPoints == (activity.points ?? []) {
+            return entry.localizedPoints
+        }
+        return isLibraryDrill ? keyPoints : (DrillContentLocalization.localizedKeyPoints(for: name) ?? keyPoints)
     }
     
     /// Localized variations - falls back to original if no translation

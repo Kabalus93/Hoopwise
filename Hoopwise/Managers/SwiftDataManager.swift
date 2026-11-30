@@ -2724,13 +2724,40 @@ class SwiftDataManager: ObservableObject {
                     fresh.tags += sd.tags.filter { $0.hasPrefix(DrillItem.preferencePrefix) }
                     // And a coach's tracking (CustomTracking).
                     fresh.tags += sd.tags.filter { $0.hasPrefix(DrillItem.trackPrefix) }
+                    // And a reviewed edit (LibraryEdit) laid over the library text.
+                    fresh.tags += sd.tags.filter { $0.hasPrefix(DrillItem.libraryEditPrefix) }
                     guard sd.lastModifiedAt == nil,
                           sd.name != fresh.name || sd.drillDescription != fresh.description
+                            || sd.instructions != fresh.instructions || sd.keyPoints != fresh.keyPoints
                             || sd.categoryRaw != fresh.category.rawValue || sd.tags != fresh.tags else { continue }
                     sd.name = fresh.name
                     sd.drillDescription = fresh.description
+                    sd.instructions = fresh.instructions
+                    sd.keyPoints = fresh.keyPoints
                     sd.categoryRaw = fresh.category.rawValue
                     sd.difficultyRaw = fresh.difficulty.rawValue
+                    sd.tags = fresh.tags
+                    updated += 1
+                } else {
+                    modelContext.insert(SDDrill.from(fresh))
+                    added += 1
+                }
+            }
+
+            // The library's series (30 Nov 2026) — re-seeded like its drills;
+            // a series the library no longer has is removed.
+            let librarySeries = ActivityLibrary.shared.series
+            let seriesIds = Set(librarySeries.map(\.id))
+            for sd in all where sd.tags.contains(DrillSeries.kindTag) && sd.tags.contains(ActivityLibrary.tag)
+                && !seriesIds.contains(sd.id) {
+                modelContext.delete(sd)
+                removed += 1
+            }
+            for fresh in librarySeries {
+                if let sd = existing[fresh.id] {
+                    guard sd.name != fresh.name || sd.drillDescription != fresh.description || sd.tags != fresh.tags else { continue }
+                    sd.name = fresh.name
+                    sd.drillDescription = fresh.description
                     sd.tags = fresh.tags
                     updated += 1
                 } else {
@@ -2904,6 +2931,24 @@ class SwiftDataManager: ObservableObject {
             }
         } catch {
             debugLog("❌ Failed to set drill preference: \(error)")
+        }
+    }
+
+    /// THE writer of a library drill's reviewed edit (`LibraryEdit`, 30 Nov
+    /// 2026): tags only — no revision, no lastModifiedAt, so the library's
+    /// own refresh keeps reaching the drill. nil removes the edit.
+    func setLibraryEdit(_ drillId: UUID, _ edit: LibraryEdit?) {
+        do {
+            let descriptor = FetchDescriptor<SDDrill>(predicate: #Predicate { $0.id == drillId })
+            if let sdDrill = try modelContext.fetch(descriptor).first {
+                let tags = DrillItem.tags(sdDrill.tags, libraryEdit: edit)
+                guard tags != sdDrill.tags else { return }
+                sdDrill.tags = tags
+                sdDrill.updatedAt = Date()
+                saveAndRefresh()
+            }
+        } catch {
+            debugLog("❌ Failed to set a library edit: \(error)")
         }
     }
 

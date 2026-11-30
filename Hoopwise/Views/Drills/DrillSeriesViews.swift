@@ -65,7 +65,7 @@ private struct SeriesRow: View {
                 .frame(width: 36, height: 36)
                 .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
-                Text(series.name).font(.body.weight(.medium))
+                Text(series.displayName).font(.body.weight(.medium))
                 Text(isChinese ? "\(series.levels.count) 级 · \(series.block == .warmup ? "热身" : "技能")"
                                : "\(series.levels.count) level\(series.levels.count == 1 ? "" : "s") · \(series.block == .warmup ? "Warm-up" : "Skills")")
                     .font(.caption).foregroundStyle(.secondary)
@@ -99,7 +99,9 @@ struct DrillSeriesView: View {
 
     var body: some View {
         Group {
-            if let series {
+            if let series, series.isLibrary {
+                libraryBody(series)
+            } else if let series {
                 List {
                     Section {
                         TextField(isChinese ? "名称" : "Name", text: Binding(get: { series.name },
@@ -148,7 +150,7 @@ struct DrillSeriesView: View {
                         Text(isChinese ? "只删除系列，各级训练保留在训练库中。" : "Only the series goes — its drills stay in the library.")
                     }
                 }
-                .navigationTitle(series.name)
+                .navigationTitle(series.displayName)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     // Edit shows the drag handles for reordering levels.
@@ -185,6 +187,37 @@ struct DrillSeriesView: View {
                 dismiss()
             }
         }
+    }
+
+    /// A library series (30 Nov 2026): the levels as the library orders
+    /// them, read-only — they are re-seeded from the library every launch.
+    private func libraryBody(_ series: DrillSeries) -> some View {
+        List {
+            Section {
+                Text(series.displayName).font(.title3.weight(.semibold))
+                if !series.displaySummary.isEmpty {
+                    Text(series.displaySummary).foregroundStyle(.secondary)
+                }
+                LabeledContent(isChinese ? "排进" : "Plans into",
+                               value: series.block == .warmup ? (isChinese ? "热身" : "Warm-up") : (isChinese ? "技能" : "Skills"))
+            }
+            Section {
+                ForEach(Array(series.levels.enumerated()), id: \.element) { i, id in
+                    NavigationLink(destination: drill(id).map { DrillDetailView(drill: $0) }) {
+                        levelRow(i, id)
+                    }
+                    .accessibilityIdentifier("series.level")
+                }
+            } header: {
+                Text(isChinese ? "从易到难" : "Easiest first")
+            } footer: {
+                Text(isChinese ? "这个系列来自训练库，各级按来源从易到难排列。"
+                               : "This series comes with the library; its levels follow the sources, easiest first.")
+            }
+        }
+        .navigationTitle(series.displayName)
+        .navigationBarTitleDisplayMode(.inline)
+        .accessibilityIdentifier("series.library")
     }
 
     private func levelRow(_ i: Int, _ id: UUID) -> some View {
@@ -224,8 +257,8 @@ struct DrillSeriesCard: View {
                         NavigationLink(destination: DrillSeriesView(seriesId: item.series.id)) {
                             HStack(spacing: 8) {
                                 Image(systemName: "stairs").foregroundStyle(Color.accentColor)
-                                Text(isChinese ? "\(item.series.name) · 第 \(item.level)/\(item.series.levels.count) 级"
-                                               : "\(item.series.name) · Level \(item.level) of \(item.series.levels.count)")
+                                Text(isChinese ? "\(item.series.displayName) · 第 \(item.level)/\(item.series.levels.count) 级"
+                                               : "\(item.series.displayName) · Level \(item.level) of \(item.series.levels.count)")
                                     .font(.subheadline.weight(.semibold))
                                 Spacer()
                                 Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)

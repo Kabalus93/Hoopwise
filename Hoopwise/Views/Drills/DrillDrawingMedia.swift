@@ -311,3 +311,38 @@ extension View {
             .contentShape(Capsule())
     }
 }
+
+/// A library drill's own diagram (30 Nov 2026, Luther: "give drills
+/// diagrams … draw a drill only when its source shows a diagram or describes
+/// the setup unambiguously"). Read-only — it ships with the library; the
+/// coach's own drawing, when he makes one, takes its place.
+struct LibraryDiagramCard: View {
+    let drawing: DrillDrawing
+    let activity: LibraryActivity
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                Text(isChinese ? "图示" : "Diagram")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .textCase(.uppercase)
+                if drawing.steps.count > 1 {
+                    Text(isChinese ? "\(drawing.steps.count) 步" : "\(drawing.steps.count) steps")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+                Spacer()
+            }
+            DrillDrawingPlayer(drawing: drawing)
+                .frame(maxWidth: 620)
+                .frame(maxWidth: .infinity)
+            Text(isChinese ? "按来源绘制：\(activity.sourceLine)" : "Drawn from the source: \(activity.sourceLine)")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("drill.libraryDiagram")
+    }
+}

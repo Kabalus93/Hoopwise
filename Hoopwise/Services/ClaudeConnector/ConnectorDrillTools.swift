@@ -67,7 +67,7 @@ extension ConnectorToolRegistry {
 
     private func findDrill(_ raw: String, personalOnly: Bool) throws -> DrillItem {
         if personalOnly, let library = try? findDrill(raw, personalOnly: false), library.isLibraryDrill {
-            throw ConnectorToolError.ruleViolation("\(library.localizedName) is a library activity (re-seeded from the bundled library every launch), so it cannot be changed or deleted here. create_drill a personal version instead.")
+            throw ConnectorToolError.ruleViolation("\(library.localizedName) is a library activity (re-seeded from the bundled library every launch), so it cannot be changed or deleted here. use edit_library_drill to correct its text, Chinese or diagram, or create_drill a personal version.")
         }
         let pool = dataManager.drills.filter { !personalOnly || !$0.isLibraryDrill }
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -144,6 +144,7 @@ extension ConnectorToolRegistry {
 
     private func drillDetail(_ drill: DrillItem) -> [String: Any] {
         var out = drillBrief(drill)
+        if let entry = drill.libraryEntry { out["library"] = libraryDetail(entry) }
         out["difficulty"] = drill.difficulty.rawValue
         out["description"] = drill.localizedDescription
         out["instructions"] = drill.instructions
@@ -174,7 +175,7 @@ extension ConnectorToolRegistry {
                     let all = (args["scope"] as? String) == "all"
                     let query = (args["query"] as? String ?? "").trimmingCharacters(in: .whitespaces)
                     let drills = dataManager.drills
-                        .filter { !$0.isSeries }
+                        .filter { !$0.isHiddenFromLibrary }
                         .filter { all || !$0.isLibraryDrill }
                         .filter { query.isEmpty || [$0.name, $0.localizedName, $0.description].contains { $0.localizedCaseInsensitiveContains(query) } }
                         .sorted { $0.localizedName.localizedCaseInsensitiveCompare($1.localizedName) == .orderedAscending }
@@ -185,7 +186,7 @@ extension ConnectorToolRegistry {
 
             ConnectorTool(
                 name: "get_drill",
-                description: "One drill in full: description, how it runs (instructions), key points, variations, equipment, players.",
+                description: "One drill in full: description, how it runs (instructions), key points, variations, equipment, players. A LIBRARY drill also carries `library`: its key, age, block, type, source (title, page, URL), the audit verdict, English AND Chinese name / description / steps / points, whether the Chinese is reviewed, its diagram (court metres, as get_play_drawing_guide describes) or why it is not drawn, its series, and any reviewed edit laid over it.",
                 schema: drillSchema(["drill_id": drillRef], ["drill_id"]),
                 category: .read,
                 run: { [self] args in
@@ -223,7 +224,7 @@ extension ConnectorToolRegistry {
 
             ConnectorTool(
                 name: "update_drill",
-                description: "Change a PERSONAL drill: any of its fields (lists given replace the old list). Library activities cannot be edited here.",
+                description: "Change a PERSONAL drill: any of its fields (lists given replace the old list). A LIBRARY drill is changed with edit_library_drill instead.",
                 schema: drillSchema(drillFields.merging(["drill_id": drillRef]) { $1 }, ["drill_id"]),
                 category: .sessionWrite,
                 run: { [self] args in

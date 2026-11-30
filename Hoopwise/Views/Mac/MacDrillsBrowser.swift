@@ -87,7 +87,7 @@ struct MacDrillsBrowser: View {
                 Text(isChinese ? "选择一个训练" : "Choose a drill")
                     .font(.system(size: 17, weight: .light))
                     .foregroundStyle(.secondary)
-                Text(isChinese ? "\(dataManager.drills.filter { !$0.isSeries }.count) 个训练" : "\(dataManager.drills.filter { !$0.isSeries }.count) drills")
+                Text(isChinese ? "\(dataManager.drills.filter { !$0.isHiddenFromLibrary }.count) 个训练" : "\(dataManager.drills.filter { !$0.isHiddenFromLibrary }.count) drills")
                     .font(.system(size: 12))
                     .foregroundStyle(.tertiary)
             }

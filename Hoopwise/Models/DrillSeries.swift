@@ -23,6 +23,26 @@ struct DrillSeries: Identifiable, Equatable {
     /// Drill ids, easiest first.
     var levels: [UUID]
     var block: PhaseDrillEditing.Block
+    /// A series that ships with the activity library (30 Nov 2026): seeded
+    /// from the library's data every launch, so it is read-only here.
+    var isLibrary = false
+    /// Its Chinese name (library series), else nil.
+    var nameZh: String? = nil
+    var summaryZh: String? = nil
+
+    static let zhPrefix = "series.zh:"
+    static let summaryZhPrefix = "series.summaryZh:"
+
+    /// The name in the app's language.
+    var displayName: String {
+        if LocalizationManager.shared.currentLanguage == .chinese, let nameZh, !nameZh.isEmpty { return nameZh }
+        return name
+    }
+
+    var displaySummary: String {
+        if LocalizationManager.shared.currentLanguage == .chinese, let summaryZh, !summaryZh.isEmpty { return summaryZh }
+        return summary
+    }
 
     init(id: UUID = UUID(), name: String, summary: String = "", levels: [UUID] = [],
          block: PhaseDrillEditing.Block = .warmup) {
@@ -48,6 +68,9 @@ struct DrillSeries: Identifiable, Equatable {
         levels = numbered.sorted { $0.0 < $1.0 }.map(\.1)
         let blockTag = drill.tags.first { $0.hasPrefix(Self.blockPrefix) }?.dropFirst(Self.blockPrefix.count)
         block = blockTag.flatMap { PhaseDrillEditing.Block(rawValue: String($0)) } ?? .warmup
+        isLibrary = drill.tags.contains(ActivityLibrary.tag)
+        nameZh = drill.tags.first { $0.hasPrefix(Self.zhPrefix) }.map { String($0.dropFirst(Self.zhPrefix.count)) }
+        summaryZh = drill.tags.first { $0.hasPrefix(Self.summaryZhPrefix) }.map { String($0.dropFirst(Self.summaryZhPrefix.count)) }
     }
 
     /// `drill` (a new record, or the stored one) carrying this series.
@@ -55,8 +78,11 @@ struct DrillSeries: Identifiable, Equatable {
         var d = drill
         d.name = name
         d.description = summary
-        d.tags = d.tags.filter { $0 != Self.kindTag && !$0.hasPrefix(Self.levelPrefix) && !$0.hasPrefix(Self.blockPrefix) }
+        d.tags = d.tags.filter { $0 != Self.kindTag && !$0.hasPrefix(Self.levelPrefix) && !$0.hasPrefix(Self.blockPrefix)
+            && !$0.hasPrefix(Self.zhPrefix) && !$0.hasPrefix(Self.summaryZhPrefix) }
         d.tags.append(Self.kindTag)
+        if let nameZh, !nameZh.isEmpty { d.tags.append(Self.zhPrefix + nameZh) }
+        if let summaryZh, !summaryZh.isEmpty { d.tags.append(Self.summaryZhPrefix + summaryZh) }
         d.tags.append(Self.blockPrefix + block.rawValue)
         for (i, level) in levels.enumerated() { d.tags.append("\(Self.levelPrefix)\(i + 1)=\(level.uuidString)") }
         return d
@@ -67,7 +93,7 @@ struct DrillSeries: Identifiable, Equatable {
 
     /// Every series in `drills`.
     static func all(in drills: [DrillItem]) -> [DrillSeries] {
-        drills.compactMap(DrillSeries.init(drill:)).sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        drills.compactMap(DrillSeries.init(drill:)).sorted { $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending }
     }
 
     /// The series `drillId` is a level of, with its level.

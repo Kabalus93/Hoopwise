@@ -2615,6 +2615,45 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   set) gates skill-target comparisons, so a level-only blob never shows
   default 5s as targets. Tests: PlanGeneratorTests, PlanGeneratorUITests.
 
+## The library cleaned, extended and illustrated (from 30 Nov 2026, Luther)
+"These drills are used with real children, so accuracy comes before volume."
+Audit every library drill against its source, add federation drills, draw
+diagrams only where the source shows or states the setup, Chinese for all
+(unreviewed until he checks), and let Claude in chat review it through MCP.
+Plan and batch reports: the side-session notes folder (drill-library-plan.md).
+- SOURCE OF TRUTH is now tools/library/: tabs.json + items/<type>.json;
+  `python3 tools/library/gen.py` writes ActivityLibraryData.swift (`--check`
+  validates). NEVER change an item's `key` (the drill id is its hash) — clean
+  `name`. A new item has no `seq` (the generator gives it one). Diagrams may be
+  written in shorthand (points as [x, y]); the generator fills the lists and
+  stable step ids. The Claude Doc is history now.
+- NEW FIELDS (all optional, no schema change): steps / stepsZh, points /
+  pointsZh (→ the drill's instructions / keyPoints, re-seeded), sourceTitle /
+  sourcePage, verification (verified · corrected · unverifiable · unchecked) +
+  checkNote, zhReviewed, diagram (a DrillDrawing) or notDrawn, series {name,
+  nameZh, level, block, summary}, removed (hidden everywhere through
+  `isHiddenFromLibrary`, the record kept so old plans resolve).
+- DRILL PAGE: the bundled diagram (LibraryDiagramCard, `drill.libraryDiagram`)
+  until the coach draws his own; the source line; an unverifiable source is
+  flagged in orange (`drill.source.unverifiable`); in Chinese "中文译文尚未审核"
+  until zhReviewed (`drill.zh.unreviewed`).
+- LIBRARY SERIES: `ActivityLibrary.series` builds series records (id = hash of
+  "series|<name>") from items sharing a series name, seeded by
+  syncActivityLibrary; read-only in DrillSeriesView; `DrillSeries.displayName`.
+- REVIEWED EDITS: `LibraryEdit` (Models/LibraryEdit.swift) kept in ONE synced
+  tag `libedit:<base64 JSON>` beside the bundled text; every reader goes
+  through `DrillItem.libraryEntry` (the row with the edit laid over it); THE
+  writer is `setLibraryEdit` (tags only — the library refresh keeps reaching
+  the drill). Rewriting an English list without Chinese drops that list's
+  Chinese; Chinese in an edit is unreviewed.
+- CONNECTOR (ConnectorLibraryTools.swift): list_library (flags, filters),
+  get_drill's `library` block (source, verdict, EN + ZH, diagram in the play
+  format, series, edit), edit_library_drill (note required), revert_library_edit,
+  list_library_edits. NOT yet verified over HTTP.
+- CHECKING DIAGRAMS: LibraryAuditTests.testEveryDiagramRenders writes a PNG per
+  step with TEST_RUNNER_HOOPWISE_RENDER_LIBRARY=1 (prints the folder).
+Tests: LibraryAuditTests.
+
 ## Tracked shooting drills (20 Nov 2026, Luther)
 "Drills that are part of Hoopwise — added to a session they appear as an
 add-on in the plan with a functioning mechanism … made vs miss or made in a

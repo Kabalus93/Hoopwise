@@ -82,7 +82,7 @@ struct DrillsLibraryView: View {
     private var visibleDrills: [DrillItem] {
         dataManager.drills.filter { drill in
             // A series is a ladder of drills, not one to list or pick.
-            guard !drill.isSeries else { return false }
+            guard !drill.isHiddenFromLibrary else { return false }
             let visibilityTag = drill.tags.first(where: { $0.hasPrefix("visibility:") })
             let ownerTag = drill.tags.first(where: { $0.hasPrefix("owner:") })
             if visibilityTag == "visibility:private" {
@@ -1135,13 +1135,26 @@ struct LibrarySourceView: View {
             if let urlString = activity.sourceUrl, let url = URL(string: urlString) {
                 Link(destination: url) {
                     HStack(spacing: 4) {
-                        Text(activity.sourceText).multilineTextAlignment(.leading)
+                        Text(activity.sourceLine).multilineTextAlignment(.leading)
                         Image(systemName: "arrow.up.right.square")
                     }
                     .font(.subheadline)
                 }
             } else {
-                Text(activity.sourceText).font(.subheadline)
+                Text(activity.sourceLine).font(.subheadline)
+            }
+            // Flagged in the audit (30 Nov 2026): no source could be traced.
+            if activity.isUnverifiable {
+                Label(isChinese ? "来源无法核实，待教练审阅" : "Source could not be traced — flagged for review",
+                      systemImage: "exclamationmark.triangle")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .accessibilityIdentifier("drill.source.unverifiable")
+            }
+            // Chinese not yet checked by Luther.
+            if isChinese, activity.zhReviewed != true {
+                Text("中文译文尚未审核").font(.caption).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("drill.zh.unreviewed")
             }
             // The FIBA Chinese edition's own name, when the title above
             // improves on it — so the page can still be found in that book.
@@ -1455,6 +1468,15 @@ struct DrillDetailView: View {
                     // Compact Hero Header
                     heroHeader
 
+                    // The library's own diagram (30 Nov 2026), until the
+                    // coach draws his own.
+                    if let entry = currentDrill.libraryEntry, let diagram = entry.diagram,
+                       !currentDrill.media.contains(where: { DrillDrawingMedia.drawing(for: $0) != nil }) {
+                        LibraryDiagramCard(drawing: diagram, activity: entry)
+                            .padding(.horizontal, AppTheme.spacing)
+                            .padding(.top, 14)
+                    }
+
                     // Media visuals — empty-state CTA when none, carousel when present.
                     mediaSection
                         .padding(.top, 14)
@@ -1466,7 +1488,7 @@ struct DrillDetailView: View {
                         if isQuickNoteDrill { quickInfoChips }
 
                         // Activity library: the source.
-                        if let activity = currentDrill.libraryActivity {
+                        if let activity = currentDrill.libraryEntry {
                             LibrarySourceView(activity: activity)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
@@ -2994,16 +3016,16 @@ struct AddDrillView: View {
         let joined = editing.map { DrillSeries.containing($0.id, in: dataManager.drills) } ?? []
         return Section {
             ForEach(joined, id: \.series.id) { item in
-                Label(isChinese ? "\(item.series.name) · 第 \(item.level)/\(item.series.levels.count) 级"
-                                : "\(item.series.name) · Level \(item.level) of \(item.series.levels.count)",
+                Label(isChinese ? "\(item.series.displayName) · 第 \(item.level)/\(item.series.levels.count) 级"
+                                : "\(item.series.displayName) · Level \(item.level) of \(item.series.levels.count)",
                       systemImage: "stairs")
                     .foregroundStyle(.secondary)
             }
             Picker(isChinese ? "加入系列" : "Add to a series", selection: $seriesChoice) {
                 Text(isChinese ? "不加入" : "None").tag("")
                 ForEach(all.filter { s in !joined.contains { $0.series.id == s.id } }) { series in
-                    Text(isChinese ? "\(series.name)（第 \(series.levels.count + 1) 级）"
-                                   : "\(series.name) (as level \(series.levels.count + 1))").tag(series.id.uuidString)
+                    Text(isChinese ? "\(series.displayName)（第 \(series.levels.count + 1) 级）"
+                                   : "\(series.displayName) (as level \(series.levels.count + 1))").tag(series.id.uuidString)
                 }
                 Text(isChinese ? "新系列…" : "New series…").tag("new")
             }

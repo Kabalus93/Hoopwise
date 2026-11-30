@@ -140,19 +140,83 @@ struct LibraryActivity: Codable, Identifiable, Hashable {
     let group: String?
     /// activity | game | rule
     let kind: String
-    let name: String
+    var name: String
     /// Chinese title (October 2026 translation, natural coaching Chinese).
-    let nameZh: String?
+    var nameZh: String?
     /// FIBA's own Chinese-edition name, kept when the translation improved
     /// on it, so a coach can still find the page in FIBA's Chinese manual.
     let fibaNameZh: String?
-    let howItRuns: String
-    let howItRunsZh: String?
+    var howItRuns: String
+    var howItRunsZh: String?
     /// The source cell as written (markdown links kept).
     let source: String
     let sourceUrl: String?
 
+    // MARK: Cleaned, extended, illustrated (30 Nov 2026, Luther: "accuracy
+    // comes before volume"). All optional: an item not yet audited has none.
+
+    /// The steps, in order, taken from the source only.
+    var steps: [String]? = nil
+    var stepsZh: [String]? = nil
+    /// Coaching points, from the source only.
+    var points: [String]? = nil
+    var pointsZh: [String]? = nil
+    /// The source as a title and a page / plan / item ("FIBA Mini-Basketball
+    /// coaches manual", "p.12, item 10").
+    var sourceTitle: String? = nil
+    var sourcePage: String? = nil
+    /// verified | corrected | unverifiable | unchecked (nil = unchecked).
+    var verification: String? = nil
+    /// What the check found, or why it could not be verified.
+    var checkNote: String? = nil
+    /// The Chinese has been reviewed by Luther. Until then it is shown with
+    /// a quiet "not yet reviewed" note.
+    var zhReviewed: Bool? = nil
+    /// A diagram drawn from the source's own figure or an unambiguous
+    /// description; nil with `notDrawn` saying why when it is not drawn.
+    var diagram: DrillDrawing? = nil
+    var notDrawn: String? = nil
+    /// The progression this item is a level of, easiest first.
+    var series: LibrarySeriesRef? = nil
+    /// Dropped from the library; the key stays so old plans still resolve.
+    var removed: Bool? = nil
+    /// The reviewed edit laid over this row (`LibraryEdit`), never in the
+    /// bundled JSON.
+    var edit: LibraryEdit? = nil
+
     var id: UUID { ActivityLibrary.drillId(forKey: key) }
+    var isRemoved: Bool { removed == true }
+    var isUnverifiable: Bool { verification == "unverifiable" }
+    var isChecked: Bool { verification == "verified" || verification == "corrected" }
+
+    /// Two rows are the same activity when their keys match (keys are unique).
+    static func == (a: LibraryActivity, b: LibraryActivity) -> Bool {
+        a.key == b.key && a.name == b.name && a.howItRuns == b.howItRuns
+            && a.steps == b.steps && a.points == b.points && a.diagram == b.diagram
+    }
+    func hash(into hasher: inout Hasher) { hasher.combine(key) }
+
+    private var chinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    /// Steps in the app's language (English when the Chinese is missing or
+    /// does not line up).
+    var localizedSteps: [String] {
+        if chinese, let stepsZh, stepsZh.count == (steps ?? []).count, !stepsZh.isEmpty { return stepsZh }
+        return steps ?? []
+    }
+
+    var localizedPoints: [String] {
+        if chinese, let pointsZh, pointsZh.count == (points ?? []).count, !pointsZh.isEmpty { return pointsZh }
+        return points ?? []
+    }
+
+    /// "FIBA Mini-Basketball coaches manual · p.12, item 10", else the cell.
+    var sourceLine: String {
+        if let sourceTitle, !sourceTitle.isEmpty {
+            return [sourceTitle, sourcePage].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+        }
+        return sourceText
+    }
     var isRule: Bool { kind == "rule" }
 
     /// Chinese name in Chinese, when the library has one.
@@ -171,6 +235,19 @@ struct LibraryActivity: Codable, Identifiable, Hashable {
     var sourceText: String {
         source.replacingOccurrences(of: #"\[([^\]]+)\]\([^)]*\)"#, with: "$1", options: .regularExpression)
     }
+}
+
+/// A library item's place in a progression of one skill.
+struct LibrarySeriesRef: Codable, Hashable {
+    let name: String
+    var nameZh: String? = nil
+    /// 1 = easiest.
+    let level: Int
+    /// warmup | skills — where the levels go in a session plan.
+    var block: String? = nil
+    /// What the series builds (said once, on any level).
+    var summary: String? = nil
+    var summaryZh: String? = nil
 }
 
 /// One age tab: its guidance bullets.
@@ -223,9 +300,33 @@ struct ActivityLibrary: Codable {
     }
 
     /// Everything except rule options — what is seeded as drills.
-    var plannable: [LibraryActivity] { items.filter { !$0.isRule } }
+    var plannable: [LibraryActivity] { items.filter { !$0.isRule && !$0.isRemoved } }
 
     func tab(_ age: ActivityAge) -> LibraryTab? { tabs.first { $0.age == age } }
+
+    /// The library's own series (30 Nov 2026): items whose `series` names
+    /// the same progression, easiest first, as series records with ids
+    /// derived from the series name — every device seeds the same record.
+    var series: [DrillItem] {
+        var groups: [String: [LibraryActivity]] = [:]
+        for item in items where !item.isRule && !item.isRemoved {
+            if let ref = item.series { groups[ref.name, default: []].append(item) }
+        }
+        return groups.keys.sorted().compactMap { name in
+            let levels = groups[name]!.sorted { $0.series!.level < $1.series!.level }
+            guard levels.count >= 2 else { return nil }
+            let first = levels[0].series!
+            var s = DrillSeries(id: Self.drillId(forKey: "series|" + name), name: name,
+                                levels: levels.map(\.id),
+                                block: PhaseDrillEditing.Block(rawValue: first.block ?? "") ?? .warmup)
+            s.nameZh = levels.compactMap { $0.series?.nameZh }.first
+            s.summary = levels.compactMap { $0.series?.summary }.first ?? ""
+            s.summaryZh = levels.compactMap { $0.series?.summaryZh }.first
+            var drill = DrillItem(id: s.id, name: name, category: levels[0].type.category, tags: [Self.tag])
+            drill = s.applied(to: drill)
+            return drill
+        }
+    }
 
     /// The drill a library row becomes. Duration 8 min: FIBA puts each
     /// activity at 5–10 minutes (Start Coaching workbook p.26).
@@ -237,6 +338,8 @@ struct ActivityLibrary: Codable {
             difficulty: activity.age.difficulty,
             durationMinutes: 8,
             description: activity.howItRuns,
+            instructions: activity.steps ?? [],
+            keyPoints: activity.points ?? [],
             minPlayers: 1,
             tags: [tag, "library:\(activity.key)", activity.age.plannerTag,
                    "block:\(activity.block.rawValue)", "type:\(activity.type.rawValue)",
@@ -250,4 +353,8 @@ extension DrillItem {
     /// The library row this drill was seeded from, if it is a library drill.
     var libraryActivity: LibraryActivity? { ActivityLibrary.activity(forDrillId: id) }
     var isLibraryDrill: Bool { tags.contains(ActivityLibrary.tag) }
+    /// Kept out of every list and picker: a series record (its levels are
+    /// listed instead) or a library item that was dropped in the audit
+    /// (its record stays so older plans still resolve).
+    var isHiddenFromLibrary: Bool { isSeries || (libraryActivity?.isRemoved ?? false) }
 }

@@ -295,7 +295,7 @@ struct EditPhaseSheet: View {
                             .frame(width: 32, height: 32)
                             .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(series.name).foregroundStyle(.primary)
+                            Text(series.displayName).foregroundStyle(.primary)
                             Text(isChinese ? "\(series.levels.count) 级 · \(upcoming.count) 节待上"
                                            : "\(series.levels.count) levels · over \(upcoming.count) upcoming sessions")
                                 .font(.caption).foregroundStyle(.secondary)
@@ -570,7 +570,7 @@ struct SeriesSpreadSheet: View {
                     Text(isChinese ? "每节课" : "Session by session")
                 }
             }
-            .navigationTitle(series.name)
+            .navigationTitle(series.displayName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -598,7 +598,7 @@ struct SeriesSpreadSheet: View {
             changed += 1
         }
         HapticFeedback.notification(.success)
-        done(isChinese ? "「\(series.name)」已排入 \(changed) 节课" : "Spread “\(series.name)” over \(changed) session\(changed == 1 ? "" : "s")")
+        done(isChinese ? "「\(series.displayName)」已排入 \(changed) 节课" : "Spread “\(series.displayName)” over \(changed) session\(changed == 1 ? "" : "s")")
         dismiss()
     }
 }
