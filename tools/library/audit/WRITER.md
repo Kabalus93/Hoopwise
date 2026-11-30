@@ -100,6 +100,10 @@ Format (shorthand the generator understands; metres):
   `actions` [{"kind": "cut"|"dribble"|"pass"|"shot"|"screen"|"handoff", "player": n, "path": [[x,y], …],
   "receiver": n (pass/handoff), "shape": "straight"|"curved"}], `notes` [{"text", "at"}].
   A path starts where the player stands. Actions play in order; a player can have several.
+  A hand-drawn DEFENDER can move too: a "cut" whose `player` is −(index + 1) (the first defender in
+  `defense` is −1, the second −2). Only cuts. Use it when the source shows a defender or partner moving.
+  Swiss (mobilesport.ch) PDFs refuse curl's default agent; use
+  -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 Safari/605.1.15".
   A pass's path is [passer spot, receiver spot]. A shot's path ends at the rim.
   Each step is complete (write every player's position; nothing carries over).
 - Map the source's notation to ours by MEANING (Jr. NBA draws a dribble as a dashed arrow; ours is a dribble
