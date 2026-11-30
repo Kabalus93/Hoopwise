@@ -1,0 +1,98 @@
+{
+ "U7|compete|Pairs Passing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|compete|Dribble, stop, pivot, pass": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|compete|Dribble, Pivot, Pass": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|The Locomotive (Die Lokomotive)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Under the arms, pivot, pass": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Corner Passing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Red Light": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Running Stop Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Running, Pivoting, and Body Control": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|1.2.3. Triple Threat": {
+  "verdict": "fix",
+  "problems": [
+   "howItRunsZh renders crossover as 体前变向 while variationsZh and the glossary use 体前换手运球; made consistent."
+  ],
+  "fixed": {
+   "howItRunsZh": "所有人在半场内运球。教练喊“1、2、3！”，球员回答“三威胁！”并迅速做出三威胁姿势。听到“走！”后继续运球。进阶：移动中用非惯用手运球或做体前换手运球；在三威胁姿势时，把球从左到右“扫球”，低扫在膝盖以下，或高扫举过头顶。"
+  }
+ },
+ "U8|compete|Forward Pivot Basic; Reverse Pivot Drill": {
+  "verdict": "fix",
+  "problems": [
+   "points[1] drops the source's qualifier: Rookie Plan 4 says the pivot foot can never change 'in the same sequence' or it is a travel; 'changing the pivot foot is a travel' is wrong as stated, since the drill itself changes pivot foot between sets.",
+   "howItRunsZh (kept from the old text) says 中枢脚 twice while stepsZh and the glossary use 轴心脚 (Mini CN p.18 item 11).",
+   "series summary names Diamond Passing as level 3; Diamond Passing is rejected (duplicate), so the summary is cut to the two remaining levels."
+  ],
+  "fixed": {
+   "points": [
+    "Help the players understand the basics of pivoting while gaining comfort, confidence and balance; keep them in a good stance while pivoting.",
+    "A pivot needs one pivot foot that stays on the ground at all times; the other foot can move in any direction and as far as wanted, but the pivot foot can never change in the same sequence, or it is a travel (the plan's Fundamentals of Pivoting)."
+   ],
+   "pointsZh": [
+    "帮助球员理解转身的基本要领，在转身中建立舒适感、信心和平衡；转身时保持良好的准备姿势。",
+    "转身时必须有一只轴心脚始终不离开地面；另一只脚可以向任何方向、任意远地移动，但在同一次动作中轴心脚绝不能更换，否则就是走步（本课“转身基础”）。"
+   ],
+   "howItRunsZh": "每人持球，在底线上保持良好的准备姿势。教练喊“转身！”，球员以左脚为轴心脚，每次转四分之一圈；转4次后重新面向前方。放松，然后换右脚作轴心脚重复。前转身基础练习每次向前转四分之一圈，后转身练习每次向后转四分之一圈。",
+   "series": {
+    "name": "Pivoting",
+    "nameZh": "转身",
+    "block": "skills",
+    "summary": "Pivoting with the ball: quarter-step pivots on each foot on the coach's command (Jr. NBA Rookie Plans 4 and 7), then the Coach Says Pivot Game (Rookie Plan 4).",
+    "summaryZh": "持球转身：先听教练口令以每只脚为轴心脚做四分之一圈转身（Jr. NBA Rookie第4、7课），再玩“教练说”转身游戏（Rookie第4课）。",
+    "level": 1
+   }
+  }
+ },
+ "U8|compete|Coach Says Pivot Game": {
+  "verdict": "fix",
+  "problems": [
+   "Content agrees with Rookie Plan 4 word for word. Only the series summary changes: it names Diamond Passing as level 3, which is rejected (duplicate)."
+  ],
+  "fixed": {
+   "series": {
+    "name": "Pivoting",
+    "nameZh": "转身",
+    "block": "skills",
+    "summary": "Pivoting with the ball: quarter-step pivots on each foot on the coach's command (Jr. NBA Rookie Plans 4 and 7), then the Coach Says Pivot Game (Rookie Plan 4).",
+    "summaryZh": "持球转身：先听教练口令以每只脚为轴心脚做四分之一圈转身（Jr. NBA Rookie第4、7课），再玩“教练说”转身游戏（Rookie第4课）。",
+    "level": 2
+   }
+  }
+ },
+ "U10|routine|Diamond Passing": {
+  "verdict": "reject",
+  "problems": [
+   "Duplicate by what players do. Jr. NBA Starter Plan 1's Diamond Passing (four lines round a centre point, dribble to the centre, jump stop, pivot, pass to the next line, follow the pass to that line) is the same activity as Start Coaching Plan 2's 'Dribble and Pass' (four lines, dribble into the free-throw line, jump stop, coach-designated forward or reverse pivot, pass to the next line, move to that line), which is already in Corner Passing as variation 3 AND is Corner Passing's drawing — and Mini p.29 item 7 (pass to the next line, run to it, pivot left/right/forward/back) is Corner Passing's own progression. The checkNote's distinction ('four half-court corners without changing pivots by the minute') ignores that variation and the drawing. The only real additions are a centre cone, one ball for the diamond, an overhead pass, the minute-by-minute pivot rotation and the two loads — material for a note on Corner Passing, not a new item. The batch-02 writer reached the same verdict.",
+   "Uncertain reading: 'Forward pivot left / right' is interpreted as the pivot foot (stepsZh/howItRunsZh 左脚前转身); the plan does not say whether left means the pivot foot or the turning direction.",
+   "Rejecting it leaves the Pivoting series at two levels; the series summaries of the other two items are fixed accordingly."
+  ]
+ }
+}

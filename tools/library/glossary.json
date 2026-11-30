@@ -29,7 +29,7 @@
  },
  "jump stop": {
   "zh": "跳步急停",
-  "source": "Mini CN p.17 item 6"
+  "source": "Mini CN p.17 item 6 (跳步急停); the shorter 跳停 is used on p.25 item 2 and p.28 items 3 and 5"
  },
  "stride stop": {
   "zh": "跨步急停",
@@ -41,7 +41,7 @@
  },
  "forward pivot / reverse pivot": {
   "zh": "前转身 / 后转身",
-  "source": "Mini CN p.29 item 7 has 前转或后转 (forward and back pivots). Mini CN p.18 item 11 renders forward/reverse pivot as 左转身/右转身, a mistranslation, not used."
+  "source": "Mini CN p.29 item 7 has 前转或后转 (forward and back pivots); the full words 前转身 / 后转身 are built from it and 转身 and do not appear in the manual. Mini CN p.18 item 11 and p.28 item 2 render forward/reverse (front and reverse) pivot as 左转身/右转身, a mistranslation, not used."
  },
  "sideline": {
   "zh": "边线",
@@ -274,5 +274,57 @@
  "deflection (touch a pass)": {
   "zh": "碰到球",
   "source": "Not a fixed term in an opened Chinese source; plain description, unconfirmed."
+ },
+ "pivot (turn on the pivot foot)": {
+  "zh": "转身",
+  "source": "Mini CN p.28 item 5 (跳停、转身然后把球传回队列); p.18 item 11"
+ },
+ "travel / travelling rule": {
+  "zh": "走步 / 走步规则",
+  "source": "Mini CN p.34 (走步与非法运球规则)"
+ },
+ "balance": {
+  "zh": "平衡",
+  "source": "Mini CN p.12, section 3.2 title (平衡与协调)"
+ },
+ "stand on one foot": {
+  "zh": "单脚站立",
+  "source": "Mini CN p.13, Balance item 8 (停止不动，单脚站立)"
+ },
+ "hop (on one foot)": {
+  "zh": "单脚跳",
+  "source": "Mini CN p.13, Balance item 1 (单脚跳运球)"
+ },
+ "high five": {
+  "zh": "击掌",
+  "source": "Mini CN p.24 (与第二个球员击掌)"
+ },
+ "half-circle (Mini p.28 item 6)": {
+  "zh": "半圆",
+  "source": "Not in an opened Chinese source: the Mini CN text of the same item says 中圈 (centre circle) where the English says half-circle; 半圆 follows the English, unconfirmed."
+ },
+ "dominant hand / non-dominant hand (off hand)": {
+  "zh": "惯用手 / 非惯用手",
+  "source": "Not in an opened Chinese source; plain description, unconfirmed."
+ },
+ "airplane balance stance": {
+  "zh": "“飞机”平衡姿势",
+  "source": "Not in an opened Chinese source; plain description of Jr. NBA Rookie Plan 3's wording, unconfirmed."
+ },
+ "rip (the ball)": {
+  "zh": "扫球",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed."
+ },
+ "eye contact": {
+  "zh": "眼神交流",
+  "source": "Not in an opened Chinese source; plain description, unconfirmed."
+ },
+ "skip / jumping jacks / butt kicks / high jumps": {
+  "zh": "垫步跳 / 开合跳 / 后踢腿跑 / 高跳",
+  "source": "Not in an opened Chinese source; everyday PE wording, unconfirmed."
+ },
+ "centre of gravity": {
+  "zh": "重心",
+  "source": "Not in an opened Chinese source (Mini CN has no 重心); everyday PE wording, unconfirmed."
  }
 }

@@ -81,7 +81,8 @@ Chinese must be in it, with where you found it.
    teaching material if you can open it) for terms: 运球, 交叉步运球/体前变向运球, 胯下运球, 背后运球,
    急停, 跨步急停/跳步急停, 转身, 前转身/后转身, 上篮, 传球, 接球, 防守滑步, 篮板球, 罚球线, 三分线, 底线,
    边线, 中线, 限制区 … — confirm each in a source and put it in the glossary. Natural coaching Chinese,
-   simple enough for a youth coach. Do not mark it reviewed.
+   simple enough for a youth coach. Do not mark it reviewed. NEUTRAL wording: never 他 / 她 for a player or
+   coach (say 运球人, 搭档, 这名防守人 …); 他们 for a group is fine.
 
 ## Diagrams
 Draw ONLY when the source shows a diagram (Jr. NBA PNGs) or describes the setup so precisely that every

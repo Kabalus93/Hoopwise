@@ -1,0 +1,889 @@
+[
+ {
+  "key": "U7|compete|Pairs Passing",
+  "age": "U7",
+  "block": "compete",
+  "type": "footwork",
+  "group": "Stops and pivots",
+  "kind": "activity",
+  "name": "Pairs Passing",
+  "nameZh": "结对传球",
+  "howItRuns": "Pairs with one ball. The receiver steps away, cuts back and catches with the stop the coach names, jump or stride. They pivot to face the basket, then pivot back and pass. The English manual misprints the name as \"Paris Passing\".",
+  "source": "Mini p.25, item 2",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组一个球。接球人先向外走开，再切回来，按教练指定的方式急停接球：跳步急停或跨步急停。转身面向篮筐，再转回来传球。英文版手册把名称误印成了“Paris Passing”。",
+  "seq": 68,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.25, 4.4 Passing, item 2 (printed “Paris Passing”)",
+  "steps": [
+   "Get into pairs with one ball.",
+   "The player without the ball takes one or two steps away from the partner, then cuts back toward them to receive a pass.",
+   "Stop as you catch: a jump stop or a stride stop, as the coach says.",
+   "Pivot to face the basket.",
+   "Pivot back to face your team mate and pass."
+  ],
+  "stepsZh": [
+   "两人一组，一个球。",
+   "没有球的球员先向远离同伴的方向走一两步，再切回来接同伴的传球。",
+   "接球时停住：按教练要求用跳步急停或跨步急停。",
+   "转身面向篮筐。",
+   "再转身面向同伴，把球传出。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.25 item 2 (EN and CN, PDF page 27): the item agrees, including the misprinted title. Steps taken from the same item; the source gives no coaching points or progression for it (item 3, groups of up to five, is a separate activity).",
+  "notDrawn": "The source shows no figure and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|compete|Dribble, stop, pivot, pass",
+  "age": "U7",
+  "block": "compete",
+  "type": "footwork",
+  "group": "Stops and pivots",
+  "kind": "activity",
+  "name": "Dribble, stop, pivot, pass",
+  "nameZh": "运球-急停-转身-传球",
+  "howItRuns": "Relay. Dribble to a set point, jump stop, pivot and pass back to the line, then jog back.",
+  "source": "Mini p.28, item 5",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "接力形式。运球到指定点，跳步急停，转身后把球传回本队队伍，然后慢跑回去。",
+  "seq": 69,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.28, 4.5 Dribbling, passing and shooting, item 5",
+  "steps": [
+   "Run it as a relay race.",
+   "Dribble to a set point and jump stop.",
+   "Pivot and pass back to your line.",
+   "Jog back to the line."
+  ],
+  "stepsZh": [
+   "以接力赛的形式进行。",
+   "运球到指定点，跳步急停。",
+   "转身，把球传回本队队伍。",
+   "慢跑回到队伍。"
+  ],
+  "variations": [
+   "Pass on the run, without stopping.",
+   "Then pass to a team mate who is on the move."
+  ],
+  "variationsZh": [
+   "边跑边传球，不停下。",
+   "然后传给正在移动的队友。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.28 item 5 (EN and CN, PDF page 30): the item agrees. The two progressions the item left out (passing on the run, then to a moving team mate) are added as variations; howItRuns kept.",
+  "notDrawn": "The source shows no figure and does not fix positions (\"a predetermined point\").",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|compete|Dribble, Pivot, Pass",
+  "age": "U7",
+  "block": "compete",
+  "type": "footwork",
+  "group": "Stops and pivots",
+  "kind": "activity",
+  "name": "Dribble, Pivot, Pass",
+  "nameZh": "运球转身传球（有防守）",
+  "howItRuns": "Groups of at least four. The first player dribbles out and jump stops. The second runs behind them and defends the pass back to the line. The passer uses fakes and pivots and does not throw high over the top.",
+  "source": "Start Coaching, Plan 1",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "至少四人一组。第一名队员运球出去后跳步急停。第二名队员跑到他身后，防守他回传给队伍的球。传球人利用假动作和转身摆脱，不能从防守人头顶高吊传球。",
+  "seq": 70,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Practice Plan #1, Individual Skills, p.12 (repeated in Practice Plan #2, p.17)",
+  "steps": [
+   "Make groups of at least four.",
+   "The first player dribbles and comes to a jump stop.",
+   "The second player runs behind them.",
+   "The first player turns around to throw to the next in line; the second player defends the pass.",
+   "Both players return to the line and change roles."
+  ],
+  "stepsZh": [
+   "至少四人一组。",
+   "第一名球员运球，然后跳步急停。",
+   "第二名球员跑到他身后。",
+   "第一名球员转过身，把球传给队伍里的下一名球员；第二名球员防守这次传球。",
+   "两人都回到队伍，交换角色。"
+  ],
+  "points": [
+   "Use pass fakes and pivot to make the pass.",
+   "Do not throw high passes over the top.",
+   "Be prepared to pass with either the left or the right hand."
+  ],
+  "pointsZh": [
+   "利用假传球和转身完成传球。",
+   "不要从防守人头顶传高球。",
+   "准备好用左手或右手传球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Practice Plan #1 p.12 and the identical activity in Practice Plan #2 p.17, with both figures: the item agrees. Steps and teaching points from the plan; drawn from the p.12 figure.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Dribble, jump stop, pivot, pass",
+     "text": "As in the plan's figure: 1 dribbles in from the left sideline and jump stops while x1 (the second player) runs in behind them; 1 pivots and passes back to 2, the next in line, with x1 defending the pass. 2 and x2 wait at the sideline, just off the court.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         1.7,
+         6.4
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         -0.3,
+         6.3
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         0.3,
+         6.3
+        ]
+       },
+       {
+        "at": [
+         -0.3,
+         7.0
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          1.7,
+          6.4
+         ],
+         [
+          5.0,
+          6.4
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": -1,
+        "path": [
+         [
+          0.3,
+          6.3
+         ],
+         [
+          5.0,
+          5.7
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 2,
+        "path": [
+         [
+          5.0,
+          6.4
+         ],
+         [
+          -0.3,
+          6.3
+         ]
+        ],
+        "shape": "curved"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|1.2.3. Triple Threat",
+  "age": "U8",
+  "block": "compete",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "1.2.3. Triple Threat",
+  "nameZh": "1、2、3，三威胁！",
+  "howItRuns": "Everyone dribbles around the half court. When the coach says \"1, 2, 3!\", players answer \"Triple Threat!\" and drop into a triple-threat stance. On \"Go!\" they dribble on. Next step: dribble with the off hand or crossover while moving; in the stance, \"rip\" the ball left to right, low below the knees or high above the head.",
+  "source": "[Jr. NBA Rookie Plan 2](https://jr.nba.com/basketball-practice-plans/rookie/page/2/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "所有人在半场内运球。教练喊“1、2、3！”，球员回答“三威胁！”并迅速做出三威胁姿势。听到“走！”后继续运球。进阶：移动中用非惯用手运球或做体前变向；在三威胁姿势时，把球从左到右“扫球”，低扫在膝盖以下，或高扫举过头顶。",
+  "seq": 134,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 2; Starter Practice Plan 2",
+  "sourcePage": "Rookie Plan 2, Building Skills – Offense (2 x 1 minute); the same drill in Starter Plan 2 (1 x 90 seconds)",
+  "steps": [
+   "All players dribble around in a half court.",
+   "When the coach says \"1, 2, 3!\", everyone answers \"Triple Threat!\" and drops into a good triple-threat stance.",
+   "When the coach says \"Go!\", move out of triple threat and keep dribbling."
+  ],
+  "stepsZh": [
+   "所有球员在半场内运球。",
+   "教练喊“1、2、3！”，所有人回答“三威胁！”，并迅速做出良好的三威胁姿势。",
+   "教练喊“走！”，从三威胁姿势出发，继续运球。"
+  ],
+  "points": [
+   "Make sure the players are in a good stance and understand the reason why.",
+   "Triple threat (the plan's Fundamentals of the Triple Threat): a threat to shoot, pass and dribble — knees bent, feet a little wider than shoulder width, elbows bent and strong, the ball slightly toward the dominant-hand side."
+  ],
+  "pointsZh": [
+   "确保球员姿势正确，并明白为什么要这样站。",
+   "三威胁（本课“三威胁基础”）：可以投篮、传球、运球——屈膝，两脚比肩略宽，屈肘有力，球略偏向惯用手一侧。"
+  ],
+  "variations": [
+   "Dribble with the off hand, or use crossover dribbles while moving around the court.",
+   "In triple threat, \"rip\" the ball from left to right, low below the knees or above the head, as if against a defender reaching in."
+  ],
+  "variationsZh": [
+   "移动中用非惯用手运球，或做体前换手运球。",
+   "在三威胁姿势时把球从左向右“扫球”，低扫在膝盖以下或高扫过头顶，模拟对付伸手抢球的防守人。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 2 and Starter Plan 2 (same text): the item agrees; the name is the plan's own title. Steps, key point, the plan's triple-threat fundamentals and the two technical loads added from the plan.",
+  "notDrawn": "Free dribbling around the half court — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Forward Pivot Basic; Reverse Pivot Drill",
+  "age": "U8",
+  "block": "compete",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "Forward and Reverse Pivot Drill",
+  "nameZh": "前转身与后转身练习",
+  "howItRuns": "Each player holds a ball in a good stance on the baseline. On the coach's \"Pivot!\", players pivot on the left foot in quarter steps; after 4 pivots they face forward again. Relax, then repeat with the right foot as the pivot foot. Forward Pivot Basic uses forward quarter steps and the Reverse Pivot Drill reverse quarter steps.",
+  "source": "[Jr. NBA Rookie Plan 4](https://jr.nba.com/basketball-practice-plans/rookie/page/4/), 7",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人持球，在底线上保持良好的准备姿势。教练喊“转身！”，球员以左脚为中枢脚，每次转四分之一圈；转4次后重新面向前方。放松，然后换右脚作中枢脚重复。前转身基础练习每次向前转四分之一圈，后转身练习每次向后转四分之一圈。",
+  "seq": 135,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 4; Rookie Practice Plan 7",
+  "sourcePage": "Rookie Plan 4, Footwork and Conditioning: Forward Pivot Basic (4 x each foot); Rookie Plan 7: Reverse Pivot Drill (4 x each foot)",
+  "steps": [
+   "Hold a ball and stand in a good stance on the baseline.",
+   "Keep the left foot on the floor and pivot around in quarter steps on the coach's command \"Pivot!\" — forward quarter steps (Plan 4), reverse quarter steps (Plan 7).",
+   "After 4 pivots you face forward again.",
+   "Relax, then repeat with the other foot as the pivot foot."
+  ],
+  "stepsZh": [
+   "持球，在底线上站好准备姿势。",
+   "左脚踩住地面不动，听教练喊“转身！”，每次转四分之一圈——向前转（第4课），向后转（第7课）。",
+   "转4次后重新面向前方。",
+   "放松，然后换另一只脚作轴心脚重复。"
+  ],
+  "points": [
+   "Help the players understand the basics of pivoting while gaining comfort, confidence and balance; keep them in a good stance while pivoting.",
+   "A pivot needs one pivot foot that stays on the ground at all times; the other foot can move in any direction and as far as wanted, but changing the pivot foot is a travel (the plan's Fundamentals of Pivoting)."
+  ],
+  "pointsZh": [
+   "帮助球员理解转身的基本要领，在转身中建立舒适感、信心和平衡；转身时保持良好的准备姿势。",
+   "转身时必须有一只轴心脚始终不离开地面；另一只脚可以向任何方向、任意远地移动，但更换轴心脚就是走步（本课“转身基础”）。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 4 (Forward Pivot Basic, with Fundamentals of Pivoting) and Rookie Plan 7 (Reverse Pivot Drill): same set-up, forward vs reverse quarter steps; the item agrees. Corrected the name (two drill names joined by a semicolon) to one English name that keeps both; key points and the pivot-foot rule added from the plans. The plans name no progression.",
+  "notDrawn": "Players pivot on the spot along the baseline; the source shows no diagram.",
+  "series": {
+   "name": "Pivoting",
+   "nameZh": "转身",
+   "block": "skills",
+   "summary": "Pivoting with the ball: quarter-step pivots on each foot on the coach's command (Jr. NBA Rookie Plans 4 and 7), then the Coach Says Pivot Game (Rookie Plan 4), then dribble, jump stop, pivot and pass in Diamond Passing (Starter Plan 1).",
+   "summaryZh": "持球转身：先听教练口令以每只脚为轴心脚做四分之一圈转身（Jr. NBA Rookie第4、7课），再玩“教练说”转身游戏（Rookie第4课），然后在菱形传球中运球、跳步急停、转身并传球（Starter第1课）。",
+   "level": 1
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|The Locomotive (Die Lokomotive)",
+  "age": "U8",
+  "block": "compete",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "The Locomotive",
+  "nameZh": "火车头",
+  "howItRuns": "Every player has a ball. Odd numbers are locomotives and even numbers are wagons. On the signal the locomotives dribble freely and the wagons follow, dribbling. On a signal everyone jump stops; on the next, everyone starts again. Then swap roles.",
+  "source": "[J+S-Kids Basketball](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-4_d.pdf) Lesson 4",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-4_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球。单号球员当火车头，双号球员当车厢。信号发出后，火车头自由运球，车厢运球跟随。听到信号，所有人跳步急停；再听到信号，所有人重新出发。然后交换角色。",
+  "seq": 136,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 4: Dribbeln 2 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "Lesson 4, introduction (5 minutes) — original title: Die Lokomotive",
+  "steps": [
+   "Odd-numbered players are the locomotives, even-numbered players the wagons; every player has a ball.",
+   "On the coach's signal the locomotives dribble freely around the hall and the wagons follow them, dribbling.",
+   "On the next signal everyone stops with a jump stop.",
+   "On the signal after that everyone starts dribbling again.",
+   "Swap roles."
+  ],
+  "stepsZh": [
+   "单号球员当火车头，双号球员当车厢；每人一个球。",
+   "教练发出信号后，火车头在场内自由运球，车厢运球跟在火车头后面。",
+   "听到下一个信号，所有人跳步急停。",
+   "再听到信号，所有人重新开始运球。",
+   "交换角色。"
+  ],
+  "points": [
+   "The lesson's aim: make a two-footed jump stop and start dribbling again without breaking the travelling rule."
+  ],
+  "pointsZh": [
+   "本课目标：做出双脚跳步急停，并在不违反走步规则的情况下重新开始运球。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against the J+S-Kids lesson 4 PDF (Dribbeln 2, p.1): the item agrees. Corrected the name — the German original moved to sourcePage. Steps from the activity; the one point is the lesson's stated objective (Zielsetzung). The lesson recommends ages 8–10; age left as sorted.",
+  "notDrawn": "Free dribbling around the hall; the sketch shows pairs scattered on the court with no fixed positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Under the arms, pivot, pass",
+  "age": "U8",
+  "block": "compete",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "Under the arms, pivot, pass",
+  "nameZh": "钻臂·转身·传球",
+  "howItRuns": "Pairs 3 to 4 metres apart. One player stands still with legs apart and arms stretched out. On the coach's signal the partner dribbles under the arms, circles the player and dribbles back to the start, then stops, pivots (forward and reverse) and passes to the standing player, who then does the same.",
+  "source": "Mini p.28, item 2",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，相距3–4米。一人原地站立，双腿分开，双臂伸展。教练发出信号后，搭档运球从其手臂下钻过，绕该球员一圈后运球回到起点，然后停下，转身（前转身和后转身），传球给站立的球员；之后由站立的球员做同样的练习。",
+  "seq": 137,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.28, 4.5 Dribbling, passing and shooting, item 2",
+  "steps": [
+   "In pairs, one player stands with legs apart and arms stretched out; the partner has a ball 3–4 metres away.",
+   "On the coach's signal, dribble under the arms of the standing player, circle around them and dribble back to the starting point.",
+   "Stop, pivot (front and reverse) and pass to the standing player.",
+   "The standing player then does the same."
+  ],
+  "stepsZh": [
+   "两人一组，一人双腿分开站立、双臂伸开；同伴持球站在3–4米外。",
+   "教练发出信号后，运球从站立球员的手臂下穿过，绕他一圈，再运球回到起点。",
+   "停下，转身（前转身和后转身），把球传给站立的球员。",
+   "然后由站立的球员做同样的练习。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.28 item 2 (PDF page 30): the item agrees. The Chinese edition renders \"pivot (front and reverse)\" as 左转身或右转身; the Chinese here follows the English (前转身和后转身), as the glossary records. Steps from the item; no points or progression in the source.",
+  "notDrawn": "The source shows no figure; pairs work anywhere on the court.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Corner Passing",
+  "age": "U8",
+  "block": "compete",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "Corner Passing",
+  "nameZh": "角落传球",
+  "howItRuns": "Teams line up at the four corners of a half court, one ball per corner. On the signal the first player dribbles to the half circle, stops, turns, passes to the next player in the line and runs back. Most passes in a set time wins. Next step: pass to the next corner's line and run to that line; pivot left or right, forward or back; pass with either hand. In Start Coaching (Dribble and Pass), players dribble to the free-throw line, jump stop, pivot forward or reverse as the coach calls, pass to the next line and join it.",
+  "source": "Mini p.28, item 6; p.29, item 7; Start Coaching, Plan 2",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "各队分别在半场的四个角排队，每个角一个球。信号发出后，第一名球员运球到半圆处，停下，转身，传球给本队下一名球员，然后跑回队伍。规定时间内传球次数最多的队获胜。进阶：传给下一个角的队伍，并跑到该队排队；向左或向右、向前或向后转身；左右手都可以传球。Start Coaching（运球与传球）中的做法：球员运球到罚球线，跳步急停，按教练口令做前转身或后转身，传球给下一队并排到该队后面。",
+  "seq": 138,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches); Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Mini p.28, 4.5 item 6 and p.29 item 7; Start Coaching Practice Plan #2, Individual Skills, p.17 (Dribble and Pass)",
+  "steps": [
+   "Line the players up at the four corners of a half court, one ball in each corner.",
+   "On the signal, the first player of each team dribbles to the half-circle, stops and turns.",
+   "Pass the ball to the second in line and run back.",
+   "The team that makes the most passes in a set time wins."
+  ],
+  "stepsZh": [
+   "球员在半场的四个角排队，每个角一个球。",
+   "信号发出后，每队第一名球员运球到半圆处，停下，转身。",
+   "把球传给队伍里的第二名球员，然后跑回队伍。",
+   "规定时间内传球最多的队获胜。"
+  ],
+  "points": [
+   "Start Coaching (Dribble and Pass): dribble with the head up.",
+   "Start Coaching (Dribble and Pass): keep the \"nose behind the toes\" on the jump stop."
+  ],
+  "pointsZh": [
+   "Start Coaching（运球与传球）：抬头运球。",
+   "Start Coaching（运球与传球）：跳步急停时保持“鼻子不超过脚尖”。"
+  ],
+  "variations": [
+   "Pass to the next line instead of your own, and run to that line (Mini item 7).",
+   "Pivot to the left or right, forward or back, and pass with either hand (Mini item 7).",
+   "Start Coaching, Dribble and Pass: dribble into the free-throw line and jump stop, pivot forward or reverse as the coach says, pass to the next line and move to the line you passed to."
+  ],
+  "variationsZh": [
+   "不传回本队，而是传给下一个角的队伍，并跑到该队排队（小篮球手册第7项）。",
+   "向左或向右、向前或向后转身，左右手都可以传球（小篮球手册第7项）。",
+   "Start Coaching“运球与传球”：运球到罚球线跳步急停，按教练口令做前转身或后转身，传给下一队，然后排到所传那一队的后面。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.28 item 6, p.29 item 7 (EN and CN) and Start Coaching Practice Plan #2 p.17 with its figure: the item agrees. Steps from Mini item 6, variations from item 7 and the Start Coaching activity, points from Start Coaching's teaching points. The Chinese edition says 中圈 (centre circle) where the English says \"half-circle\"; the Chinese here follows the English. The drawing is the Start Coaching version (the Mini manual has no figure).",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Start Coaching version: Dribble and Pass",
+     "text": "As in Start Coaching Plan 2's figure: four lines — top (2, then 6), left (3, then 7), right (4, then 8), half court (1, then 5). Each first player dribbles into the free-throw-line area and jump stops, pivots and passes to the next line: 2 to 7, 3 to 5, 1 to 8, 4 to 6. Each passer then joins the line they passed to. 7 and 8 stand just off the court.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         7.5,
+         12.5
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         7.5,
+         2.6
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         0.9,
+         7.0
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         14.0,
+         6.7
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         7.5,
+         14.0
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         7.5,
+         1.2
+        ]
+       },
+       {
+        "number": 7,
+        "at": [
+         -0.3,
+         7.0
+        ]
+       },
+       {
+        "number": 8,
+        "at": [
+         15.3,
+         6.9
+        ]
+       }
+      ],
+      "balls": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          7.5,
+          2.6
+         ],
+         [
+          7.5,
+          5.7
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 3,
+        "path": [
+         [
+          0.9,
+          7.0
+         ],
+         [
+          6.6,
+          6.9
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 4,
+        "path": [
+         [
+          14.0,
+          6.7
+         ],
+         [
+          8.1,
+          6.8
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          7.5,
+          12.5
+         ],
+         [
+          7.5,
+          7.4
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 2,
+        "receiver": 7,
+        "path": [
+         [
+          7.5,
+          5.7
+         ],
+         [
+          -0.3,
+          7.0
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 3,
+        "receiver": 5,
+        "path": [
+         [
+          6.6,
+          6.9
+         ],
+         [
+          7.5,
+          14.0
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 8,
+        "path": [
+         [
+          7.5,
+          7.4
+         ],
+         [
+          15.3,
+          6.9
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 4,
+        "receiver": 6,
+        "path": [
+         [
+          8.1,
+          6.8
+         ],
+         [
+          7.5,
+          1.2
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Red Light",
+  "age": "U8",
+  "block": "compete",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "Red Light",
+  "nameZh": "红绿灯",
+  "howItRuns": "Players start on one baseline with a ball each; the coach faces them from the far baseline. \"Green light\": dribble and jog or run toward the coach. \"Yellow light\": walk while dribbling. \"Orange light\": walk backward while dribbling. \"Red light\": a quick jump stop into triple threat. Anyone the coach sees still moving after \"Red light\" goes back to the baseline. The first player to reach the coach wins and leads the next round.",
+  "source": "[Jr. NBA Rookie Plan 2](https://jr.nba.com/basketball-practice-plans/rookie/page/2/), 8",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "球员每人一球，站在一侧底线；教练在对面底线面向他们。“绿灯”：运球慢跑或快跑向教练。“黄灯”：边运球边走。“橙灯”：边运球边倒退走。“红灯”：迅速跳步急停，成三威胁姿势。“红灯”后被教练看到仍在移动的球员退回底线。最先到达教练处的球员获胜，并主持下一轮。",
+  "seq": 139,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 2; Rookie Practice Plan 8",
+  "sourcePage": "Rookie Plan 2, Building Skills – Footwork and Conditioning (1 or 2 games); the same game in Rookie Plan 8",
+  "steps": [
+   "Everyone starts on the baseline with a ball; the coach stands on the opposite baseline facing the players.",
+   "\"Green light\": dribble and jog or run toward the other baseline.",
+   "\"Yellow light\": walk while dribbling.",
+   "\"Orange light\": walk backwards while dribbling.",
+   "\"Red light\": come quickly to a jump stop and stay in the triple-threat stance.",
+   "Anyone the coach sees still dribbling or moving after \"Red light\" goes back to the baseline and starts over."
+  ],
+  "stepsZh": [
+   "所有人持球站在底线；教练站在对面底线，面向球员。",
+   "“绿灯”：运球慢跑或快跑，朝对面底线前进。",
+   "“黄灯”：边运球边走。",
+   "“橙灯”：边运球边倒着走。",
+   "“红灯”：迅速跳步急停，保持三威胁姿势。",
+   "“红灯”后被教练看到还在运球或移动的球员，回到底线重新开始。"
+  ],
+  "points": [
+   "Make it a fun game for working on ball handling; make sure players keep taking controlled dribbles as they move."
+  ],
+  "pointsZh": [
+   "把它当作练习控球的趣味游戏；确保球员移动时运球始终受控。"
+  ],
+  "variations": [
+   "Competitive load: the first player to reach the coach wins and leads the next round as the \"coach\"; two players can lead separate games on different parts of the court.",
+   "Physical load: on \"Orange light\" players put the ball down and do a set number of movements such as high jumps, jumping jacks or butt kicks."
+  ],
+  "variationsZh": [
+   "竞争负荷：最先到达教练处的球员获胜，并在下一轮担任“教练”；也可以由两名球员在场地不同区域各主持一局。",
+   "体能负荷：“橙灯”时球员把球放下，完成规定次数的动作，如高跳、开合跳或后踢腿跑。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 2 and Rookie Plan 8 (identical text): the item agrees. Steps, key point and both loads added from the plan; the physical load was missing.",
+  "notDrawn": "Players move freely from baseline to baseline; the source shows no diagram.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Running Stop Drill",
+  "age": "U8",
+  "block": "routine",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "Running Stop Drill",
+  "nameZh": "跑动急停练习",
+  "howItRuns": "No ball. Players run around the gym in any direction, heads up. The coach calls \"2-Feet!\", \"Left-Foot!\" or \"Right-Foot!\" and players stop that way, quickly, and hold the position on balance before moving again.",
+  "howItRunsZh": "不用球。球员在场内向任意方向跑动，抬头观察。教练喊“双脚！”“左脚！”或“右脚！”，球员按口令迅速停住，保持平衡定住，然后再出发。",
+  "source": "Jr. NBA Rookie Plan 3",
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 3",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/3/",
+  "sourcePage": "Rookie Plan 3, Warm Up: Running Stop Drill (1 x 3 minutes)",
+  "fibaNameZh": null,
+  "steps": [
+   "Start on the baseline without a ball.",
+   "On \"Go!\", run around the gym in any direction, keeping the head up and scanning.",
+   "The coach calls \"2-Feet!\", \"Left-Foot!\" or \"Right-Foot!\" to say how to stop.",
+   "Stop the way the coach called and hold that position.",
+   "Repeat; players who stayed on balance give themselves a pat on the back, or a teammate a high five or \"good job\", before moving again."
+  ],
+  "stepsZh": [
+   "不持球，站在底线上。",
+   "听到“走！”，在场内向任意方向跑动，抬头观察四周。",
+   "教练喊“双脚！”“左脚！”或“右脚！”，说明怎样停。",
+   "按教练的口令停住，并保持这个姿势。",
+   "重复；保持住平衡的球员先拍拍自己的背，或者和队友击掌、说“干得好”，然后再出发。"
+  ],
+  "points": [
+   "Stopping should be very quick and work on balance."
+  ],
+  "pointsZh": [
+   "停要非常快，并练习平衡。"
+  ],
+  "variations": [
+   "Physical load: move around the court by skipping, hopping or other movements.",
+   "Physical load: after a left- or right-foot stop, take an airplane balance stance (arms out to the side, the free leg back as the tail) and move the centre of gravity forwards, backwards and side to side.",
+   "Technical load: add a ball and dribble while moving; then dribble with the non-dominant hand."
+  ],
+  "variationsZh": [
+   "体能负荷：改用垫步跳、单脚跳或其他方式在场内移动。",
+   "体能负荷：单脚停住后做“飞机”平衡姿势（双臂侧平举，另一条腿向后伸当机尾），把重心向前、向后、向两侧移动。",
+   "技术负荷：加上球，移动时运球；然后改用非惯用手运球。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from Jr. NBA Rookie Plan 3 (Warm Up). Checked against every library item: Jump Stop Game (ballMovement, Rookie Plan 1) is a hand-signal race, Statue Game (dribbling) stops a dribble; none has the called two-foot / one-foot stops.",
+  "notDrawn": "Free running around the gym — no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Coach Says Pivot Game",
+  "age": "U8",
+  "block": "compete",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "Coach Says Pivot Game",
+  "nameZh": "“教练说”转身游戏",
+  "howItRuns": "Like Simon says: players do what the coach calls only when it starts with \"Coach says\"; anyone who does it without \"Coach says\" is out. Calls: pivot right (on the right foot), pivot left, dribble (free dribbling around the court), triple threat (stop in triple threat).",
+  "howItRunsZh": "类似“老师说”：只有教练的口令以“教练说”开头时，球员才照做；没有说“教练说”就做了动作的球员出局。口令有：右转身（以右脚为轴心脚）、左转身、运球（在场内自由运球）、三威胁（停下成三威胁姿势）。",
+  "source": "Jr. NBA Rookie Plan 4",
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 4",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/4/",
+  "sourcePage": "Rookie Plan 4, Building Skills – Footwork and Conditioning: Coach Says Pivot Game (1-2 games)",
+  "fibaNameZh": null,
+  "steps": [
+   "Do everything the coach instructs, but only when the coach first says \"Coach says\"; a player who does an action without \"Coach says\" is out.",
+   "\"Coach says Pivot Right!\": pivot on the right foot. \"Pivot Left!\": pivot on the left foot.",
+   "\"Coach says Dribble!\": start freestyle dribbling around the court.",
+   "\"Triple Threat!\": stop in a triple-threat position."
+  ],
+  "stepsZh": [
+   "照教练的口令做，但只有教练先说“教练说”时才做；没有“教练说”就做了动作的球员出局。",
+   "“教练说右转身！”：以右脚为轴心脚转身。“左转身！”：以左脚为轴心脚转身。",
+   "“教练说运球！”：开始在场内自由运球。",
+   "“三威胁！”：停下成三威胁姿势。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from Jr. NBA Rookie Plan 4, where it follows Forward Pivot Basic. No item in the library is a Coach-says / Simon-says game. The plan's example calls \"Pivot Left!\" and \"Triple Threat!\" without \"Coach says\" yet says players do them; the steps keep the plan's words. The plan gives no key points or loads.",
+  "notDrawn": "Players pivot and dribble anywhere on the court — no positions to draw.",
+  "series": {
+   "name": "Pivoting",
+   "nameZh": "转身",
+   "block": "skills",
+   "summary": "Pivoting with the ball: quarter-step pivots on each foot on the coach's command (Jr. NBA Rookie Plans 4 and 7), then the Coach Says Pivot Game (Rookie Plan 4), then dribble, jump stop, pivot and pass in Diamond Passing (Starter Plan 1).",
+   "summaryZh": "持球转身：先听教练口令以每只脚为轴心脚做四分之一圈转身（Jr. NBA Rookie第4、7课），再玩“教练说”转身游戏（Rookie第4课），然后在菱形传球中运球、跳步急停、转身并传球（Starter第1课）。",
+   "level": 2
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Diamond Passing",
+  "age": "U10",
+  "block": "routine",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "Diamond Passing",
+  "nameZh": "菱形传球",
+  "howItRuns": "Cones make a diamond in the half court with one in the centre; lines at the corners, one ball. The player with the ball dribbles to the centre cone, jump stops, pivots to face the next line and throws an overhead pass, then joins that line. The receiver repeats. Every minute the pivot changes: forward left, forward right, reverse left, reverse right.",
+  "howItRunsZh": "在半场用标志物摆成菱形，中间再放一个；各角排队，一个球。持球球员运球到中间的标志物，跳步急停，转身面向下一队，用双手头顶传球传出，然后排到那一队后面。接球的球员重复。每一分钟换一种转身：左脚前转身、右脚前转身、左脚后转身、右脚后转身。",
+  "source": "Jr. NBA Starter Plan 1",
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 1",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/",
+  "sourcePage": "Starter Plan 1, Building Skills – Passing: Diamond Passing (4 x 1 minute)",
+  "fibaNameZh": null,
+  "steps": [
+   "With cones, make a diamond in the half court with a cone in the centre; at least two players start in the first line with one ball (make several diamonds so nobody stands around).",
+   "The player with the ball dribbles to the centre cone, makes a jump stop and forward pivots to face the next line.",
+   "Throw an overhead pass to the next line.",
+   "Follow the pass and join that line; the receiver dribbles to the centre cone and repeats.",
+   "After one minute switch to a new pivot: forward pivot left, forward pivot right, reverse pivot left, reverse pivot right."
+  ],
+  "stepsZh": [
+   "用标志物在半场摆成菱形，中间放一个标志物；第一队至少两人，一个球（多摆几个菱形，减少等待）。",
+   "持球球员运球到中间的标志物，跳步急停，前转身面向下一队。",
+   "用双手头顶传球传给下一队。",
+   "跟着球跑，排到那一队后面；接球的球员运球到中间的标志物，重复练习。",
+   "一分钟后换一种转身：左脚前转身、右脚前转身、左脚后转身、右脚后转身。"
+  ],
+  "points": [
+   "Come to a complete jump stop before passing.",
+   "Stay low and balanced when pivoting.",
+   "Make eye contact before passing; the receiver shows their hands as a target."
+  ],
+  "pointsZh": [
+   "传球前要完全跳步急停停稳。",
+   "转身时重心放低，保持平衡。",
+   "传球前先有眼神交流；接球人伸手示意目标。"
+  ],
+  "variations": [
+   "Social load: call out the name of the player you pass to.",
+   "Physical load: after the overhead pass, run to the closest wall or a set line before going to the next cone."
+  ],
+  "variationsZh": [
+   "社交负荷：传球时喊出接球队友的名字。",
+   "体能负荷：双手头顶传球后，先跑到最近的墙或指定的线，再去下一个标志物。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from Jr. NBA Starter Plan 1. No library item has the diamond with a centre cone; Corner Passing (this type) uses four half-court corners without changing pivots by the minute. \"Forward pivot left\" is read as the left foot as pivot foot, as in the Rookie pivot drills. The plan has no diagram for it.",
+  "notDrawn": "The source shows no diagram and does not fix the size of the diamond.",
+  "series": {
+   "name": "Pivoting",
+   "nameZh": "转身",
+   "block": "skills",
+   "summary": "Pivoting with the ball: quarter-step pivots on each foot on the coach's command (Jr. NBA Rookie Plans 4 and 7), then the Coach Says Pivot Game (Rookie Plan 4), then dribble, jump stop, pivot and pass in Diamond Passing (Starter Plan 1).",
+   "summaryZh": "持球转身：先听教练口令以每只脚为轴心脚做四分之一圈转身（Jr. NBA Rookie第4、7课），再玩“教练说”转身游戏（Rookie第4课），然后在菱形传球中运球、跳步急停、转身并传球（Starter第1课）。",
+   "level": 3
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|routine|Running, Pivoting, and Body Control",
+  "age": "U8",
+  "block": "routine",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "Running, Pivoting, and Body Control",
+  "nameZh": "跑动、转身与身体控制",
+  "howItRuns": "From the stopping and landing position, players pivot on one foot, pushing off the other so the body turns 180 degrees, then run in the direction the coach names, arms bent at 90 degrees, and jump stop on balance at a spot the coach picks. The direction of the pivot does not matter at this level.",
+  "howItRunsZh": "从急停落地的姿势开始，球员以一只脚为轴心转身，另一只脚蹬地，使身体转180度；然后朝教练指定的方向跑，手臂弯成90度，跑到教练选定的点后保持平衡跳步急停。这一阶段不必在意向哪个方向转身。",
+  "source": "USAB Curriculum p.49–50",
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "sourcePage": "p.49–50, Introductory Level, Footwork and Body Control, Skill 3: Running, Pivoting, and Body Control (Skills 1–2, Stopping and Landing and Pivoting, p.49)",
+  "fibaNameZh": null,
+  "steps": [
+   "Start in the stopping and landing position from Skill 1.",
+   "Pivot with one foot turning and push off with the other foot so the body turns 180 degrees.",
+   "After the pivot, run in a direction the coach specifies, arms bent so the forearm and upper arm form a 90-degree angle.",
+   "When you reach the spot the coach selected, make a jump stop while keeping good balance."
+  ],
+  "stepsZh": [
+   "从技能1的急停落地姿势开始。",
+   "一只脚转动作轴心，另一只脚蹬地，使身体转180度。",
+   "转身后朝教练指定的方向跑，手臂弯曲，前臂与上臂成90度。",
+   "跑到教练选定的点时，保持良好平衡，做跳步急停。"
+  ],
+  "points": [
+   "Slight knee bend.",
+   "Feet wider than the shoulders.",
+   "Head up.",
+   "Pivot on one foot, turning the body 180 degrees.",
+   "Arms at a 90-degree angle — the faster the arms move, the faster you run.",
+   "Jump stop with good balance.",
+   "Do not be concerned with the direction of the pivot; use proper form for the whole run."
+  ],
+  "pointsZh": [
+   "膝盖微屈。",
+   "两脚比肩宽。",
+   "抬头。",
+   "以一只脚为轴心转身，身体转180度。",
+   "手臂成90度——手臂摆得越快，跑得越快。",
+   "跳步急停时保持良好平衡。",
+   "不必在意向哪个方向转身；整个跑动过程都要动作规范。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook Part 2, printed p.49–50 (PDF pages 21–22): the Introductory Level's footwork skill that joins stopping, pivoting and running. Placed at U8 like the library's other Introductory Level USAB items. No library item turns 180 degrees on a pivot and then runs to a spot.",
+  "notDrawn": "The coach picks the direction and the spot — no positions are fixed by the text.",
+  "zhReviewed": false
+ }
+]

@@ -704,7 +704,7 @@
    "The receiver works on finishing with a defender contesting; the defence contests hard."
   ],
   "pointsZh": [
-   "防守人要明确防守一人，在传球前不离开他。",
+   "防守人要明确防守一人，在传球前不离开这名进攻人。",
    "快速决策，给队友传出好球。",
    "接球人练习在防守干扰下完成投篮；防守要全力干扰。"
   ],
@@ -714,7 +714,7 @@
    "Physical load: if the players make the right decision and score, the coaches do jumping jacks, squats or push-ups."
   ],
   "variationsZh": [
-   "技术负荷：第二名防守人跟着运球人到罚球线，运球人转身后防守他；传球后形成3打2。",
+   "技术负荷：第二名防守人跟着运球人到罚球线，运球人转身后由这名防守人防守；传球后形成3打2。",
    "竞争负荷：两名防守人防守成功得1分并继续防守；最先达到规定防守成功次数的一组获胜。",
    "体能负荷：如果队员判断正确并得分，教练做开合跳、深蹲或俯卧撑。"
   ],
@@ -1441,7 +1441,7 @@
   "source": "[Jr. NBA Starter Plan 6](https://jr.nba.com/basketball-practice-plans/starter/page/6/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/6/",
   "fibaNameZh": null,
-  "howItRunsZh": "三人一组，一个球，在用标志桶或场地线围出的小区域内进行。一名进攻者在区域内连续运球30秒，一名防守者设法抢断。另一名进攻者在区域外移动；他举起双手时，运球者必须在两秒内传球给他，他再回传。防守方每抢断或碰球一次得1分，传球者和接球者每完成一次传球得1分。每30秒轮换角色。教案安排：6组×30秒。",
+  "howItRunsZh": "三人一组，一个球，在用标志桶或场地线围出的小区域内进行。一名进攻者在区域内连续运球30秒，一名防守者设法抢断。另一名进攻者在区域外移动；这名进攻者举起双手时，运球者必须在两秒内把球传过去，再接回传。防守方每抢断或碰球一次得1分，传球者和接球者每完成一次传球得1分。每30秒轮换角色。教案安排：6组×30秒。",
   "seq": 227,
   "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 6",
   "sourcePage": "Building Skills – Passing",
@@ -1455,7 +1455,7 @@
   "stepsZh": [
    "三人一组，每组一球；用标志桶或场地线为每组围出一个小区域。",
    "一名进攻队员持球在区域内连续运球30秒；一名防守人防守运球人并设法抢断。",
-   "第三人是进攻方，从区域外开始，可以移动；他一举起双手，运球人必须在两秒内传给他，他再传回。",
+   "第三人是进攻方，从区域外开始，可以移动；第三人一举起双手，运球人必须在两秒内传给第三人，再接回传。",
    "防守方每抢断或碰到球一次得1分；传球人和接球人每完成一次传球得1分。",
    "每30秒轮换角色。"
   ],
@@ -1635,7 +1635,7 @@
   "source": "[Jr. NBA All-Star Plan 9](https://jr.nba.com/basketball-practice-plans/all-star/page/9/)",
   "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/9/",
   "fibaNameZh": null,
-  "howItRunsZh": "两人一组：弧顶一路传球队列，篮下一路切入队列。弧顶处一人在规定区域内运球，搭档对他施压。篮下一名进攻人和一名防守人。切入者选择一侧，向该侧侧翼切出，弧顶队员必须把握传球时机，防守人则争取碰球干扰。接球后，切入者最多运球3次完成得分。各组每轮打3到5个回合并计分。",
+  "howItRunsZh": "两人一组：弧顶一路传球队列，篮下一路切入队列。弧顶处一人在规定区域内运球，搭档对运球人施压。篮下一名进攻人和一名防守人。切入者选择一侧，向该侧侧翼切出，弧顶队员必须把握传球时机，防守人则争取碰球干扰。接球后，切入者最多运球3次完成得分。各组每轮打3到5个回合并计分。",
   "seq": 375,
   "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 9",
   "sourcePage": "Building Skills – Passing (diagrams filed as JrNBA_AllStar_PP8_PressureTimingDrill 1–3, shown on the Plan 9 page)",
@@ -2072,7 +2072,7 @@
   "variationsZh": [
    "技术负荷：增加第二、第三个球，让更多队员同时传球。",
    "技术负荷：把上篮改为投篮或指定的上篮方式。",
-   "技术负荷：篮下加一名教练防守，要越过他得分。",
+   "技术负荷：篮下加一名教练防守，要越过教练得分。",
    "体能负荷：边线队员传球后做一个波比跳或其他练习（10次单脚跳线、10次徒手深蹲）。",
    "体能负荷：边线队员单脚站立保持平衡传球，每传一次换脚。"
   ],

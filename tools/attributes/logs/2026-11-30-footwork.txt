@@ -1,0 +1,3 @@
+rate U8|compete|Coach Says Pivot Game|1,0,0,0,0,1,0,3
+rate U8|routine|Running Stop Drill|0,0,0,0,0,1,0,3
+rate U8|routine|Running, Pivoting, and Body Control|0,0,0,0,0,1,0,3
