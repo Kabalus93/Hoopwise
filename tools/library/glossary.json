@@ -194,5 +194,85 @@
  "drive (to the basket)": {
   "zh": "突破上篮",
   "source": "Mini CN p.36 and p.40 (突破上篮)"
+ },
+ "chest pass (two-handed)": {
+  "zh": "双手胸前传球",
+  "source": "Mini CN p.14, Coordination items 15 and 17 (双手胸前传球)"
+ },
+ "bounce pass": {
+  "zh": "击地传球",
+  "source": "Mini CN p.14, Coordination items 15, 17 and 18"
+ },
+ "overhead pass (two-handed)": {
+  "zh": "双手头顶传球",
+  "source": "Mini CN p.14, Coordination item 17 (双手头顶传球). Replaces the earlier library wording 头上传球."
+ },
+ "catch (the ball)": {
+  "zh": "接球",
+  "source": "Mini CN p.25, 4.4 Passing item 2 (转身接球, 接球时)"
+ },
+ "intercept (a pass)": {
+  "zh": "拦截",
+  "source": "Mini CN p.25, 4.4 Passing intro (但可以拦截球); p.9 (拦截传球)"
+ },
+ "pass fake": {
+  "zh": "假传球",
+  "source": "Mini CN p.9 (假传球). Replaces the earlier library wording 传球假动作."
+ },
+ "defending team": {
+  "zh": "防守队伍",
+  "source": "Mini CN p.15, 3.3 Endurance item 6 (增加一个防守队伍)"
+ },
+ "shoot / shot": {
+  "zh": "投篮",
+  "source": "Mini CN p.15, 3.3 Endurance item 5 (定时投篮比赛)"
+ },
+ "one on one": {
+  "zh": "一对一",
+  "source": "Mini CN p.16, 3.5 Anticipation and Choice item 2 (一对一篮球比赛)"
+ },
+ "wing": {
+  "zh": "侧翼",
+  "source": "Mini CN p.39 (侧翼突破 = driving from the wing)"
+ },
+ "low post / block": {
+  "zh": "低位",
+  "source": "Mini CN p.39 (低位 = Low Post). The block as a spot is called 低位 here; no opened Chinese source names the block itself."
+ },
+ "corner": {
+  "zh": "底角",
+  "source": "Mini CN p.18, figure caption (球员5将球员3逼至底角)"
+ },
+ "cut (to the basket)": {
+  "zh": "切入 / 切出",
+  "source": "Mini CN p.37 (切入机会, “后门”切入). 切出 (cut out to the wing) is built from it; unconfirmed."
+ },
+ "elbow (of the free-throw line)": {
+  "zh": "肘区",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed."
+ },
+ "top of the key": {
+  "zh": "弧顶",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed."
+ },
+ "one-hand pass": {
+  "zh": "单手传球",
+  "source": "Built from 单手 (Mini CN p.29 item 10, 单手上篮) and 传球; not a term found in an opened source; unconfirmed."
+ },
+ "overhand pass": {
+  "zh": "肩上传球",
+  "source": "Not in an opened Chinese source; kept from the existing library Chinese, unconfirmed."
+ },
+ "underhand pass": {
+  "zh": "低手传球",
+  "source": "Not in an opened Chinese source; plain description, unconfirmed."
+ },
+ "2 on 1 / 3 on 2": {
+  "zh": "2打1 / 3打2",
+  "source": "Not in an opened Chinese source (Mini CN has 一对一 only); kept from the existing library Chinese, unconfirmed."
+ },
+ "deflection (touch a pass)": {
+  "zh": "碰到球",
+  "source": "Not a fixed term in an opened Chinese source; plain description, unconfirmed."
  }
 }

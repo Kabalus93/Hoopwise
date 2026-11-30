@@ -1,0 +1,130 @@
+{
+ "U7|compete|Defender in the middle": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|compete|Timed passing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Stationary Wall Passing – Chest": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Make the Connection Game": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Chinese 体前换手运球 matches the glossary, but the term is NOT in the Chinese Mini manual (only 换手 is, p.17); the glossary entry is marked unconfirmed. The checkNote does not claim a Mini source for it."
+ },
+ "U8|compete|Pepper Passing": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Render matches the Mini p.26 item 6 figure (1 in the middle with the ball; 1→2, 2→1, 1→3, 3→1; 2–5 on an arc). Minor, unchanged from the old library: howItRuns carries a Chinese name inline (\"2 Ball Pepper Passing · 双球热身传球\")."
+ },
+ "U8|compete|Square Passing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Gates Passing Game": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. 双手头顶传球 confirmed in Mini CN p.14 item 17 (= EN 'two-handed overhead pass'); the Jr. NBA text says only 'overhead', which in practice is two-handed."
+ },
+ "U8|compete|Basketball Tennis": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Who Is Ready Drill": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. 假传球 confirmed in Mini CN p.9 (EN 'pass fake')."
+ },
+ "U8|compete|Partner Pass or Shoot Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|The Ball Thief (Der Balldieb)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|2 on 1 Shooting Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Open & Decide Drill": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. 罚球区 confirmed as the Mini CN term for the keyway (p.16 item 3, p.17 item 9). sourcePage's list of identical plans is incomplete (the drill is also in Starter Plans 10 and 11) — harmless."
+ },
+ "U8|compete|Keep Away Game": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Renders match Rookie PP9 Keep Away diagrams 1–4 (the plan's landscape figure turned a quarter turn, consistently: pass 2→1 with the defender moving to the ball; 3 fills the open cone; 1→3 with the defender following; 2 fills the open cone). Text checked against Rookie Plan 9 (and Starter Plan 4)."
+ },
+ "U10|routine|Face to Face (Vis-à-vis)": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. BASPO p.9 Vis-à-vis agrees (3 m, 1 ball, Brustpass direkt / Boden / Überkopfpass, two balls or passes combined, triangle of 3, groups of 3–5 following the pass, competition on passes). 双手头顶传球 as above."
+ },
+ "U10|routine|Star Passing": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Render matches the Mini p.26 item 8 figure: 1 and 2 behind the baseline, 3 and 4 on the wings, 5 at the top; 2 → 3 → 4 → 1 → 5 → 2."
+ },
+ "U10|routine|2 Ball Square Passing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Pass Fake Breakdown Drill": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. 假传球 confirmed in Mini CN p.9."
+ },
+ "U10|compete|Pass Under Pressure Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|The Gates (Die Tore)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Pirate Game (Piratenspiel)": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|compete|Pound Pass Drill": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. 罚球区 (lane) as above."
+ },
+ "U14|compete|Pound Pass 1 on 1": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Identical in All-Star Plans 3 and 8. 罚球区 as above."
+ },
+ "U14|compete|Pressure Timing Bursts": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Confirmed: the three images JrNBA_AllStar_PP8_PressureTimingDrill_Diagram1–3of3 sit inside the Pressure Timing Bursts section of the All-Star Plan 9 page (all-star-9.html, after the drill heading, before Shoot And Follow); they appear on no other plan page. Renders match all three (offense at the top in a coned area guarded; cutter under the basket guarded; cut to the left wing and pass; catch, dribble and finish; next pairs, cut to the right wing). Waiting pairs at the baseline and half court as drawn."
+ },
+ "U8|compete|Pass It Down the Line Game": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Text agrees with Rookie Plan 9 (the heading's '1 minute per group' against the text's 3 minutes is honestly noted). Renders agree with diagrams 1–6: sideline players at about 8.3 and 19.7 m on both sidelines, pass and return near half court, then near the far lane, lay-up below the basket, rebound and pass to the far player on the other sideline. Not a duplicate of any library item."
+ },
+ "U8|compete|Dribble, Jump Stop, & Pass Drill": {
+  "verdict": "fix",
+  "problems": [
+   "howItRuns has a grammar slip ('The first player of each line hold the ball'); meaning is right (both front players hold the ball together and pull)."
+  ],
+  "fixed": {
+   "howItRuns": "Two lines side by side at half court, between the sideline and the centre; the inside line has the ball. The first players of the two lines hold the ball together and pull; whoever wins it dribbles to the free-throw line, jump stops and bounce passes to the partner running up the side, who shoots a lay-up. The passer rebounds and the two switch lines. 2 minutes each side. Next steps: jump stop at the wing or the top, the partner filling the other spot; a coach defender who guards one of the two."
+  },
+  "note": "Text agrees with Rookie Plan 11 (2 minutes each side; both technical loads; key point). Render agrees with diagram 1 of 2: 1 in the centre at half court with the ball dribbles to just above the free-throw line and jump stops, 6 runs up near the sideline and in, 1 passes, follows to rebound, 6 takes a short dribble and lays it in. Not a duplicate (Drive & Kick Competition and the footwork relays are different drills)."
+ },
+ "U8|compete|Passes Against Dribbling": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Accepted. Lesson 3 p.1 (Pässe gegen Dribblings) and Lesson 6 p.1 (Passen gegen Dribbeln) both agree. Not a duplicate. Minor: sourceUrl names only Lesson 3; Lesson 6 is https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-6_d.pdf."
+ }
+}

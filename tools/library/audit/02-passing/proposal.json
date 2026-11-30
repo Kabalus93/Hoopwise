@@ -1,0 +1,2634 @@
+[
+ {
+  "key": "U7|compete|Defender in the middle",
+  "age": "U7",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing against a defender",
+  "kind": "activity",
+  "name": "Defender in the middle",
+  "nameZh": "中间有防守",
+  "howItRuns": "Two players pass with a defender between them. Then groups of three and five with one or two defenders.",
+  "source": "Mini p.16, Anticipation and Choice item 1",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人传球，中间站一名防守队员。然后改为三人组和五人组，配一到两名防守队员。",
+  "seq": 71,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.16, 3.5 Anticipation and Choice, item 1",
+  "steps": [
+   "Pass in pairs with a defender in the middle."
+  ],
+  "stepsZh": [
+   "两人传球，一名防守球员站在中间。"
+  ],
+  "variations": [
+   "Progress to groups of three and five, with one or two defenders."
+  ],
+  "variationsZh": [
+   "进阶为三人一组和五人一组，配一名或两名防守球员。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.16, 3.5 Anticipation and Choice item 1 (EN and CN): the item agrees. Steps and the progression taken from the same line.",
+  "notDrawn": "The source shows no figure and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U7|compete|Timed passing",
+  "age": "U7",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing against a defender",
+  "kind": "activity",
+  "name": "Timed passing",
+  "nameZh": "限时传球",
+  "howItRuns": "Teams of 2 to 5 count their passes in a set time, first with no defence and then against a defending team. Players stop as they catch.",
+  "source": "Mini p.15, Endurance item 6",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "每队2到5人，在规定时间内数传球次数，先无防守，再对抗一支防守队。队员接球时要停住。",
+  "seq": 72,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.15, 3.3 Endurance, item 6",
+  "steps": [
+   "In teams of 2, 3, 4 or 5 players, see how many passes can be made in a set time.",
+   "Start without defence, then add a defending team."
+  ],
+  "stepsZh": [
+   "每队2、3、4或5人，看在规定时间内能传多少次球。",
+   "开始时不设防守，然后增加一支防守队伍。"
+  ],
+  "points": [
+   "Emphasise players stopping as they catch the ball."
+  ],
+  "pointsZh": [
+   "强调队员接球时要停住。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.15, 3.3 Endurance item 6 (EN and CN): the item agrees.",
+  "notDrawn": "The source shows no figure and does not fix positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Stationary Wall Passing – Chest",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing and catching",
+  "kind": "activity",
+  "name": "Stationary Wall Passing – Chest",
+  "nameZh": "原地对墙胸前传球",
+  "howItRuns": "Each player stands a short distance from a wall with a target on it. Step toward the target with the lead foot, snap the thumbs down and extend the arms; let the ball bounce, catch it and repeat, 3 sets of 10 passes. Next step: dribble before passing, change the distance, or hit whichever target the coach or a partner calls. USA Basketball's Catch Own Pass Off Wall starts with a two-hand bounce pass, then a chest pass, catching with the hands in a \"W\" behind the ball.",
+  "source": "[Jr. NBA Rookie Plan 3](https://jr.nba.com/basketball-practice-plans/rookie/page/3/); [USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.59",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人站在离墙不远处，墙上贴有目标。前脚向目标迈步，拇指向下翻压，手臂伸直；让球弹回落地一次后接住，重复，3组×10次传球。进阶：传球前先运球，改变距离，或击中教练或搭档喊出的目标。USA Basketball的“对墙自传自接”先做双手击地传球，再做胸前传球，接球时双手在球后呈“W”形。",
+  "seq": 140,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 3; USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourcePage": "Rookie Plan 3, Building Skills – Passing (identical in Rookie Plan 1); USAB Part 2 p.59, Offensive Principles: Receiving, Skill 1, Drill 2: Catch Own Pass Off Wall",
+  "steps": [
+   "Get a ball (or share one), stand a short distance from a wall and find a target on it.",
+   "Step with the lead foot toward the target, snap the thumbs down and extend the arms to pass to the target.",
+   "After the ball hits the wall, let it bounce, catch it and repeat."
+  ],
+  "stepsZh": [
+   "每人一球（或共用），站在离墙不远处，在墙上找一个目标。",
+   "前脚向目标迈步，拇指向下翻压，手臂伸直，把球传向目标。",
+   "球碰墙后让它落地弹一次，接住，重复。"
+  ],
+  "points": [
+   "Keep good balance and look at the target.",
+   "Step toward the target, extend the arms and snap the thumbs down as you pass.",
+   "The ball should have backspin in the air."
+  ],
+  "pointsZh": [
+   "保持身体平衡，眼睛看目标。",
+   "传球时向目标迈步，手臂伸直，拇指向下翻压。",
+   "球在空中应带有后旋。"
+  ],
+  "variations": [
+   "Add one or more dribbles before passing to the wall.",
+   "Change the distance from the wall while still hitting a target.",
+   "Make several targets (wall markings, tape or chalk); the coach calls out the target.",
+   "In partners, the passer hits the target the partner announces.",
+   "USA Basketball, Catch Own Pass Off Wall: start with a two-hand bounce pass against the wall and catch with the hands in a \"W\" behind the ball; then move on to a two-hand chest pass."
+  ],
+  "variationsZh": [
+   "对墙传球前先运一次或几次球。",
+   "改变与墙的距离，仍要击中目标。",
+   "设置多个目标（墙上原有标记、胶带或粉笔），由教练喊出目标。",
+   "两人一组，传球者击中搭档报出的目标。",
+   "USA Basketball“对墙自传自接”：先对墙做双手击地传球，接球时双手在球后呈“W”形；然后进阶为双手胸前传球。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 3 (identical in Rookie Plan 1) and USAB Part 2. The USAB drill (Catch Own Pass Off Wall) is on printed p.59 only; p.60 is the next skill (Catch Pass from Coach), so the page is now p.59 in source and sourcePage. Text otherwise agrees; steps, key points and loads added from the plan.",
+  "notDrawn": "Each player works alone at a wall — no court positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Make the Connection Game",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing and catching",
+  "kind": "activity",
+  "name": "Make the Connection Game",
+  "nameZh": "连线传球",
+  "howItRuns": "Groups of 4 or 5. All but one have a ball and dribble in place. The connector, without a ball, moves to each player in turn, shows hands and calls that player's name; the player makes a bounce or chest pass to the connector, who passes it back. On \"switch\", a new connector. Next step: the connector shows hands without calling names, and players pass on eye contact; or players do 3 crossovers before passing.",
+  "source": "[Jr. NBA Rookie Plan 3](https://jr.nba.com/basketball-practice-plans/rookie/page/3/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "4–5人一组。除一人外每人一球，原地运球。没有球的“连线人”依次跑到每名球员面前，伸出双手并喊出该球员的名字；该球员给连线人击地传球或胸前传球，连线人再传回。听到“换”时，换一名新的连线人。进阶：连线人只伸手不喊名字，球员通过眼神交流传球；或球员先做3次体前换手运球再传球。",
+  "seq": 141,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 3",
+  "sourcePage": "Building Skills – Ball Handling",
+  "steps": [
+   "Make groups of 4 or 5; all but one player have a ball. The player without a ball is the connector and stands in front of the others.",
+   "Everyone dribbles in place.",
+   "The connector goes to each player in turn, shows hands and calls out that player's name; the player makes a bounce or chest pass to the connector, who passes it back.",
+   "When the coach says \"switch\", a new player becomes the connector."
+  ],
+  "stepsZh": [
+   "4或5人一组，除一人外每人一球。没有球的人是“连线人”，站在其他人前面。",
+   "所有人原地运球。",
+   "连线人依次走到每名队员面前，伸出双手并喊出该队员的名字；该队员给连线人击地传球或胸前传球，连线人再传回。",
+   "教练喊“换”时，换一名新的连线人。"
+  ],
+  "points": [
+   "Make eye contact before passing; the receiver shows hands as a target.",
+   "A bounce pass should bounce more than halfway to the teammate.",
+   "Make quick, sharp passes, call names loudly and keep working on ball handling."
+  ],
+  "pointsZh": [
+   "传球前先有眼神交流；接球人伸出双手作为目标。",
+   "击地传球的落点要超过两人距离的一半。",
+   "传球快而有力，大声喊名字，同时练好控球。"
+  ],
+  "variations": [
+   "Social load: the connector only shows hands and does not call names; players keep their heads up and pass when the connector makes eye contact.",
+   "Technical load: players make 3 crossover dribbles before passing to the connector."
+  ],
+  "variationsZh": [
+   "社交负荷：连线人只伸手、不喊名字；队员要抬头，在连线人与自己有眼神交流时传球。",
+   "技术负荷：队员先做3次体前换手运球，再传给连线人。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 3 (listed under Ball Handling there): the item agrees. Steps, key points and loads added. Chinese 体前变向 → 体前换手运球 to match the glossary.",
+  "notDrawn": "Small groups anywhere on the court; the plan shows no diagram and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Pepper Passing",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing and catching",
+  "kind": "activity",
+  "name": "Pepper Passing",
+  "nameZh": "热身传球",
+  "howItRuns": "Players stand in a circle with a passer in the middle. The ball goes from the outside to the middle player, who passes to the next player on the outside, and so on round the circle. Teams race to get round the circle quickest. Next step: two balls passed back and forth (2 Ball Pepper Passing · 双球热身传球).",
+  "source": "Mini p.26, items 6–7",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "球员站成一圈，一名传球者站在中间。球从外圈传给中间的球员，中间球员再传给外圈的下一名球员，依次绕圈。各队比赛谁最快传完一圈。进阶：两个球来回传（双球热身传球）。",
+  "seq": 142,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.26, 4.4 Passing, items 6–7",
+  "steps": [
+   "Players stand in a circle with a passer in the middle.",
+   "The ball is passed from the outside to the centre, who then passes it to the next player on the outside.",
+   "Teams can compete to see who can pass around the circle quickest."
+  ],
+  "stepsZh": [
+   "队员站成一圈，一名传球者站在中间。",
+   "球从外圈传给中间的人，中间的人再传给外圈的下一个人。",
+   "各队可以比赛，看谁最快传完一圈。"
+  ],
+  "variations": [
+   "2 Ball Pepper Passing (item 7): the same, but two balls are passed back and forth."
+  ],
+  "variationsZh": [
+   "双球热身传球（第7项）：同样的练习，但用两个球来回传。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.26 items 6–7 (EN and CN) and the item 6 figure: the item agrees. Drawn from the item 6 figure; the item 7 figure (two balls) is not drawn because the order of its passes is not readable.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Out to the middle and back",
+     "text": "As in the manual's figure for item 6: 1 in the middle with the ball, the others on an arc. 1 passes to 2, 2 passes back to 1, then 1 to 3 and 3 back to 1, and so on round the circle.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         7.4,
+         10.7
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         2.7,
+         8.6
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         5.0,
+         7.85
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         8.3,
+         7.85
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         11.2,
+         8.5
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 2,
+        "path": [
+         [
+          7.4,
+          10.7
+         ],
+         [
+          2.7,
+          8.6
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 2,
+        "receiver": 1,
+        "path": [
+         [
+          2.7,
+          8.6
+         ],
+         [
+          7.4,
+          10.7
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 3,
+        "path": [
+         [
+          7.4,
+          10.7
+         ],
+         [
+          5.0,
+          7.85
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 3,
+        "receiver": 1,
+        "path": [
+         [
+          5.0,
+          7.85
+         ],
+         [
+          7.4,
+          10.7
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Square Passing",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing and catching",
+  "kind": "activity",
+  "name": "Square Passing",
+  "nameZh": "方形传球",
+  "howItRuns": "Players stand in a square and pass the ball among themselves as quickly as possible. On the coach's signal they change direction, clockwise or counterclockwise. Next step: on the move, each passer follows the pass to join the line at the next corner.",
+  "source": "Mini p.26, item 11",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "球员站成方形，尽可能快地相互传球。教练发出信号后改变传球方向，顺时针或逆时针。进阶：在移动中进行，每名传球者传球后跟着球跑到下一个角排队。",
+  "seq": 143,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.26, 4.4 Passing, item 11",
+  "steps": [
+   "Players stand in a square and pass the ball between themselves as quickly as possible.",
+   "On the coach's signal they change the direction of the passes (clockwise and counterclockwise)."
+  ],
+  "stepsZh": [
+   "队员站成方形，尽可能快地相互传球。",
+   "教练发出信号后，改变传球方向（顺时针、逆时针）。"
+  ],
+  "variations": [
+   "On the move: passers follow their pass to join the line at the next corner."
+  ],
+  "variationsZh": [
+   "在移动中进行：传球后跟着球跑到下一个角排队。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.26 item 11 (EN and CN): the item agrees. The manual has no figure for this item.",
+  "notDrawn": "The source shows no figure for this item and does not fix the size of the square.",
+  "series": {
+   "name": "Square passing",
+   "nameZh": "方形传球",
+   "block": "skills",
+   "summary": "Passing round a square, reversing on the coach's signal: one ball, then two balls going opposite ways (FIBA Mini manual p.26, items 11 and 12).",
+   "summaryZh": "站成方形传球，听教练信号改变方向：先用一个球，再用两个球朝相反方向传（FIBA小篮球教练手册第26页，第11、12项）。",
+   "level": 1
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Gates Passing Game",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing and catching",
+  "kind": "activity",
+  "name": "Gates Passing Game",
+  "nameZh": "穿门传球",
+  "howItRuns": "Gates of two cones 2 to 5 feet (about 0.6 to 1.5 m) apart are spread across a half or full court, with at least as many gates as partners. Partners share a ball and start on the baseline. They dribble to any gate and throw a bounce or chest pass through it. The pair with the most passes through gates in one minute wins. Next step: dribble with only the left or right hand before passing, or use other passes such as overhead. Competitive version: first pair to 25 passes, counting out loud.",
+  "source": "[Jr. NBA Rookie Plan 2](https://jr.nba.com/basketball-practice-plans/rookie/page/2/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "用两个标志桶组成一个“门”，桶距约0.6–1.5米，分散摆在半场或全场，门的数量至少与搭档组数相同。两人一组共用一球，从底线出发。运球到任意一个门，用击地传球或胸前传球穿过门。1分钟内穿门传球最多的一组获胜。进阶：传球前只用左手或只用右手运球，或改用其他传球方式，如双手头顶传球。比赛版：最先完成25次传球的一组获胜，传球时大声数数。",
+  "seq": 144,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 2",
+  "sourcePage": "Building Skills – Passing",
+  "steps": [
+   "Place pairs of cones (\"gates\", 2–5 feet wide) across a half or full court, at least as many gates as pairs.",
+   "Partners share one ball and start on the baseline.",
+   "On the start, partners dribble to any gate and throw a bounce or chest pass through it.",
+   "Partners have one minute to pass through as many gates as they can; the pair with the most passes wins."
+  ],
+  "stepsZh": [
+   "在半场或全场摆上成对的标志桶作为“门”（宽约0.6–1.5米），门的数量至少与组数相同。",
+   "两人一组共用一球，从底线出发。",
+   "开始后，两人运球到任意一个门，用击地传球或胸前传球把球传过门。",
+   "每组有1分钟，尽可能多地穿门传球；传球次数最多的一组获胜。"
+  ],
+  "points": [
+   "Make eye contact before passing; the receiver shows hands as a target.",
+   "A bounce pass should bounce more than halfway to the teammate.",
+   "Step toward the target and snap the thumbs down."
+  ],
+  "pointsZh": [
+   "传球前先有眼神交流；接球人伸出双手作为目标。",
+   "击地传球的落点要超过两人距离的一半。",
+   "向目标迈步，拇指向下翻压。"
+  ],
+  "variations": [
+   "Competitive load: partners race to be first to 25 passes, counting out loud.",
+   "Technical load: dribble with only the left or the right hand before passing.",
+   "Technical load: vary the release point, such as passing from the right hip or the left shoulder.",
+   "Technical load: use other passes, such as overhead or rugby passes."
+  ],
+  "variationsZh": [
+   "竞争负荷：比哪组最先完成25次传球，边传边大声数。",
+   "技术负荷：传球前只用左手或只用右手运球。",
+   "技术负荷：改变出手点，例如从右髋或左肩处传球。",
+   "技术负荷：改用其他传球方式，例如双手头顶传球或橄榄球式传球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 2: the item agrees. Steps, key points and all loads added (the item left out the release-point and rugby-pass loads). Chinese 头上传球 → 双手头顶传球 (Mini CN p.14 term).",
+  "notDrawn": "Gates are spread anywhere on the court; the plan shows no diagram and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Basketball Tennis",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing and catching",
+  "kind": "activity",
+  "name": "Basketball Tennis",
+  "nameZh": "篮球网球",
+  "howItRuns": "Rectangles about 10 by 20 feet (about 3 by 6 m), marked with cones and split in half. Two players share a ball, one on each side. They bounce pass across the middle line, trying to make a pass the opponent cannot catch after one bounce, so the opponent has to move. Scoring is like tennis: 15, 30, 40, game. Ball fakes and pivots are encouraged.",
+  "source": "[Jr. NBA Rookie Plan 5](https://jr.nba.com/basketball-practice-plans/rookie/page/5/), 12",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "用标志桶摆出约3米×6米的长方形，中间一分为二。两人共用一球，各站一边。隔着中线击地传球，尽量传出对手在一次反弹后接不到的球，迫使对手移动。计分方式同网球：15、30、40、赢一局。鼓励使用持球假动作和转身。",
+  "seq": 145,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 5",
+  "sourcePage": "Building Skills – Passing (also Rookie Plan 12, identical)",
+  "steps": [
+   "Mark rectangles about 10 × 20 feet with cones, with a line or cones dividing each in half.",
+   "Pairs, one ball per pair; partners stand on opposite sides of the rectangle.",
+   "Throw bounce passes across the middle line, inside the court, so that the other player cannot catch the ball after one bounce.",
+   "As in tennis, try to make the other player move; score 15, 30, 40, game."
+  ],
+  "stepsZh": [
+   "用标志桶摆出约3×6米的长方形，中间用一条线或标志桶分成两半。",
+   "两人一组一球，分站长方形两边。",
+   "隔着中线向场内击地传球，让对方在一次反弹后接不到球。",
+   "像网球一样，设法让对方移动；计分为15、30、40、赢一局。"
+  ],
+  "points": [
+   "Use pass fakes to get the opponent to move.",
+   "Change the passing angles and the distance of the bounce passes.",
+   "Receivers stay in an athletic stance, ready to anticipate passes.",
+   "Encourage ball fakes and pivoting."
+  ],
+  "pointsZh": [
+   "用假传球让对手移动。",
+   "改变传球角度和击地传球的距离。",
+   "接球人保持准备姿势，预判来球。",
+   "鼓励持球假动作和转身。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plans 5 and 12 (identical): the item agrees. Steps and key points added.",
+  "notDrawn": "Small boxes anywhere on the court; the plan shows no diagram and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Who Is Ready Drill",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing against a defender",
+  "kind": "activity",
+  "name": "Who Is Ready Drill",
+  "nameZh": "谁准备好了",
+  "howItRuns": "Groups of 3 in a triangle with one ball. The passer faces away while the other two decide which of them will make eye contact. The passer jumps and turns, finds the player looking with hands up, takes a quick step and passes. The receiver becomes the passer. Next step: a fourth player defends one receiver, and the passer finds the one not defended; then a defender on the passer as well, with pass fakes encouraged.",
+  "source": "[Jr. NBA Rookie Plan 9](https://jr.nba.com/basketball-practice-plans/rookie/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "3人一组站成三角形，一个球。传球者背对另外两人，两人商定由谁进行眼神交流。传球者跳起转身，找到举手看着自己的球员，快速跨一步传球。接球者成为新的传球者。进阶：第四名球员防守其中一名接球者，传球者要找到无人防守的那一个；然后传球者也有人防守，鼓励做假传球。",
+  "seq": 146,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 9",
+  "sourcePage": "Building Skills – Passing (also Starter Plans 7 and 12, identical)",
+  "steps": [
+   "Groups of 3 stand in a triangle with one ball.",
+   "The player with the ball faces away from the other two.",
+   "The two without the ball decide which of them will make eye contact with the passer.",
+   "The passer jumps and turns to face them, finds the player looking with hands up, takes a quick step and passes.",
+   "Repeat with the new player with the ball."
+  ],
+  "stepsZh": [
+   "3人一组站成三角形，一个球。",
+   "持球人背对另外两人。",
+   "两名无球队员商定由谁与持球人进行眼神交流。",
+   "持球人跳起转身面向他们，找到看着自己并举手要球的人，快速跨一步传球。",
+   "由新的持球人重复。"
+  ],
+  "points": [
+   "The passer must quickly read and recognise who is ready to receive a pass.",
+   "The other two must quickly decide who will make eye contact."
+  ],
+  "pointsZh": [
+   "持球人要迅速判断谁已准备好接球。",
+   "另外两人要迅速决定由谁进行眼神交流。"
+  ],
+  "variations": [
+   "Add a 4th player as a defender; after turning, the passer passes to the player who is not defended.",
+   "Add a second defender on the passer, so the open pass goes through a defender; encourage pass fakes."
+  ],
+  "variationsZh": [
+   "加第4人做防守；持球人转身后传给无人防守的队员。",
+   "再加一名防守人防持球人，使传球要穿过防守；鼓励做假传球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 9 (identical in Starter Plans 7 and 12): the item agrees. Steps, key points and technical loads added. Chinese 传球假动作 → 假传球 (Mini CN p.9 term).",
+  "notDrawn": "A triangle anywhere on the court; the plan shows no diagram and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Partner Pass or Shoot Drill",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing against a defender",
+  "kind": "activity",
+  "name": "Partner Pass or Shoot Drill",
+  "nameZh": "传还是投",
+  "howItRuns": "Partners about 10 feet (3 m) apart with one ball. The partner without the ball gives a cue: open hands means pass; arms down at the sides means shoot the ball to the partner as if at a basket. Next step: add a defender to each pair, who either crowds the ball handler (pass around the defence) or gives space (shoot to the partner).",
+  "source": "[Jr. NBA Rookie Plan 5](https://jr.nba.com/basketball-practice-plans/rookie/page/5/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，相距约3米，一个球。无球的搭档给出信号：张开双手表示传球；双臂垂在身体两侧表示像投篮一样把球投给搭档。进阶：每组加一名防守人，防守人或者贴近持球人（绕过防守传球），或者让出空间（投给搭档）。",
+  "seq": 147,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 5",
+  "sourcePage": "Building Skills – Passing",
+  "steps": [
+   "Partners with one ball stand about 10 feet apart.",
+   "The partner without the ball gives the cue: hands shown means pass.",
+   "Arms down at the sides means shoot the ball to the partner as if shooting at a basket."
+  ],
+  "stepsZh": [
+   "两人一组一球，相距约3米。",
+   "无球的搭档给出信号：伸出双手表示传球。",
+   "双臂垂在身体两侧表示像投篮一样把球投给搭档。"
+  ],
+  "points": [
+   "A bounce pass should bounce more than halfway to the teammate.",
+   "Take a big step toward the partner and extend the elbows to make a good pass.",
+   "When shooting, bend the knees, extend the arms and snap the wrists on the release."
+  ],
+  "pointsZh": [
+   "击地传球的落点要超过两人距离的一半。",
+   "向搭档跨一大步，伸直肘部，传出好球。",
+   "投篮时屈膝，伸臂，出手时压腕。"
+  ],
+  "variations": [
+   "Add a defender to each pair: if the defender crowds the ball handler, pass around the defence; if the defender gives space, shoot to the partner. The defender clearly does one or the other."
+  ],
+  "variationsZh": [
+   "每组加一名防守人：防守人贴近持球人时，绕过防守传球；防守人让出空间时，投给搭档。防守人要明确地选择其中一种。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 5: the item agrees. Steps, key points and the technical load added.",
+  "notDrawn": "Pairs anywhere on the court; the plan shows no diagram and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|The Ball Thief (Der Balldieb)",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing against a defender",
+  "kind": "activity",
+  "name": "The Ball Thief",
+  "nameZh": "偷球贼",
+  "howItRuns": "The attackers may not move and pass among themselves. One defender tries to intercept as many passes as possible in 30 seconds, then the next defender has a turn. When everyone has defended, the trainer announces the steals, and the team with more interceptions wins. Next step: two defenders at once; no passing back; change the numbers of attackers and defenders to suit the level.",
+  "source": "[J+S-Kids Basketball](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2011/02/Basketball_3_Passen_1_d.pdf) Lesson 3",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2011/02/Basketball_3_Passen_1_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "进攻队员不能移动，相互传球。一名防守人在30秒内尽可能多地拦截传球，然后换下一名防守人。所有人都防守过后，教练公布抢断数，拦截多的队获胜。进阶：两名防守人同时防守；不准回传；根据水平调整进攻和防守人数。",
+  "seq": 148,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 3: Passen 1 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "p.2 (Hauptteil) — original title: Der Balldieb",
+  "steps": [
+   "The attackers may not move; they pass the ball to each other.",
+   "One defender tries to intercept the ball as often as possible in 30 seconds, then changes with the next defender.",
+   "When every player has defended once, the trainer announces the number of balls stolen.",
+   "The team that intercepted more balls wins."
+  ],
+  "stepsZh": [
+   "进攻队员不能移动，相互传球。",
+   "一名防守人在30秒内尽可能多地拦截球，然后换下一名防守人。",
+   "每人都防守过一次后，教练公布抢断的球数。",
+   "拦截球多的队获胜。"
+  ],
+  "variations": [
+   "The same with two defenders at the same time.",
+   "No passing back.",
+   "Change the numbers of attackers and defenders to suit the children's level."
+  ],
+  "variationsZh": [
+   "两名防守人同时防守。",
+   "不准回传。",
+   "根据孩子的水平调整进攻和防守人数。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against J+S-Kids Lesson 3 (Passen 1), p.2: German title moved out of the name; the source's Variation 1 (two defenders at once) was missing and is added to howItRuns and variations. Rest agrees.",
+  "notDrawn": "The lesson's sketch is schematic: it shows the attackers' rough spots and the waiting defenders but not where the active defender stands; positions are not fixed.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|2 on 1 Shooting Game",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing against a defender",
+  "kind": "activity",
+  "name": "2 on 1 Shooting Game",
+  "nameZh": "2打1投篮游戏",
+  "howItRuns": "At each basket, two attackers stand at the elbows facing the basket and a defender stands under the basket with a ball. The defender passes to one elbow player and runs out to defend. The attackers stay where they are: the receiver shoots if open or passes to the other attacker, who shoots if open. After a shot or a steal, one attacker rotates to defence and two new attackers come in. Next step: the defender rolls the ball or makes low passes; move the attackers to the wing and baseline.",
+  "source": "[Jr. NBA Rookie Plan 7](https://jr.nba.com/basketball-practice-plans/rookie/page/7/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每个篮筐处，两名进攻人站在两侧肘区面向篮筐，一名防守人持球站在篮下。防守人传球给一侧肘区的球员，然后跑出去防守。进攻人原地不动：接球者有空位就投篮，否则传给另一名进攻人，后者有空位就投篮。投篮或被抢断后，一名进攻人轮换去防守，两名新进攻人上场。进阶：防守人滚球或传低球；进攻人换到侧翼和底线位置。",
+  "seq": 149,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 7",
+  "sourcePage": "Building Skills – Passing",
+  "steps": [
+   "At every basket, put an offensive player at each elbow facing the basket and a defender under the basket with a ball.",
+   "The defender passes to one of the elbow players, then runs out to defend.",
+   "The receiver decides quickly: shoot if open, or make an \"extra pass\" to the other offensive player. The offensive players stay where they are.",
+   "After a shot or a steal, one offensive player rotates to defence and two new offensive players come in at the elbows."
+  ],
+  "stepsZh": [
+   "每个篮筐处，两侧肘区各站一名进攻队员面向篮筐，一名防守人持球站在篮下。",
+   "防守人把球传给一侧肘区的队员，然后跑出去防守。",
+   "接球人迅速判断：有空位就投篮，否则“多传一次”给另一名进攻队员。进攻队员原地不动。",
+   "投篮或被抢断后，一名进攻队员轮换去防守，两名新的进攻队员到肘区。"
+  ],
+  "points": [
+   "Make quick decisions and read the defender.",
+   "Make good, quick passes to set up the teammate for a shot."
+  ],
+  "pointsZh": [
+   "快速决策，读懂防守人。",
+   "快速传出好球，为队友创造投篮机会。"
+  ],
+  "variations": [
+   "The defender rolls the ball or makes low passes, giving more time to contest and forcing a tough catch.",
+   "Move the offensive players to other areas, such as the wing and the baseline, to shoot from different angles."
+  ],
+  "variationsZh": [
+   "防守人滚球或传低球，争取更多时间去干扰，并迫使接球人接困难球。",
+   "把进攻队员移到其他位置，例如侧翼和底线，从不同角度投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 7: the item agrees (\"two players at each elbow\" read as one at each elbow — the plan speaks of \"the two offensive players\"). Steps, key points and loads added.",
+  "notDrawn": "The plan shows no diagram; the text names the elbows and the basket but not the defender's path or which elbow gets the pass.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Open & Decide Drill",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing against a defender",
+  "kind": "activity",
+  "name": "Open & Decide Drill",
+  "nameZh": "空位判断",
+  "howItRuns": "Three players across the key: one on each block and one under the basket with the ball, with a defender behind the ball-handler. On \"go\" the ball-handler dribbles to the free-throw line, jump stops and pivots to face the basket. The defender guards one block player, and the ball-handler decides quickly whom to pass to for the shot. The passer becomes the shooter, the shooter the defender, and the defender goes to the back of the line. Keep a tally of makes over 3 minutes. Next step: a second defender follows the dribbler, and after the pass it is 3 on 2.",
+  "source": "[Jr. NBA Rookie Plan 8](https://jr.nba.com/basketball-practice-plans/rookie/page/8/), 10",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/8/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三人在罚球区内站成一排：两侧低位各一人，篮下一人持球，持球人身后有一名防守人。听到“开始”，持球人运球到罚球线，跳步急停，转身面向篮筐。防守人防守其中一名低位队员，持球人迅速判断传给谁投篮。传球者变投篮者，投篮者变防守人，防守人回到队尾。统计3分钟内的投进次数。进阶：第二名防守人跟随运球者，传球后形成3打2。",
+  "seq": 150,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 8",
+  "sourcePage": "Building Skills – Passing (also Rookie Plan 10 and Starter Plans 8 and 9, identical)",
+  "steps": [
+   "Three players start in a line across the key: one on each block and one under the basket with a ball; a defender stands behind the player with the ball.",
+   "On \"go\", the player with the ball dribbles to the free-throw line, jump stops and pivots to face the basket.",
+   "The defender picks one of the two block players to guard; the passer decides quickly and passes to the open player for a shot.",
+   "After the shot the passer takes the shooter's place, the shooter becomes the defender and the defender goes to the back of the line.",
+   "Keep a tally of the baskets made in 3 minutes, to beat in later practices."
+  ],
+  "stepsZh": [
+   "三名队员在罚球区内站成一排：两侧低位各一人，一人持球站在篮下；一名防守人站在持球人身后。",
+   "听到“开始”，持球人运球到罚球线，跳步急停，转身面向篮筐。",
+   "防守人选择防守两名低位队员中的一人；持球人迅速判断，传给空位队员投篮。",
+   "投篮后，传球人换到投篮人的位置，投篮人去防守，防守人回到队尾。",
+   "记录3分钟内的投中次数，在以后的训练中挑战这个数字。"
+  ],
+  "points": [
+   "The defender clearly guards one player and does not leave that player until the pass is made.",
+   "Make a quick decision and a good pass to the teammate.",
+   "The receiver works on finishing with a defender contesting; the defence contests hard."
+  ],
+  "pointsZh": [
+   "防守人要明确防守一人，在传球前不离开他。",
+   "快速决策，给队友传出好球。",
+   "接球人练习在防守干扰下完成投篮；防守要全力干扰。"
+  ],
+  "variations": [
+   "Technical load: a second defender follows the dribbler to the free-throw line and defends once the dribbler pivots; after the pass it is 3 v 2.",
+   "Competitive load: two defenders who get a stop score a point and stay on defence; the first pair to a set number of stops wins.",
+   "Physical load: if the players make the right decision and score, the coaches do jumping jacks, squats or push-ups."
+  ],
+  "variationsZh": [
+   "技术负荷：第二名防守人跟着运球人到罚球线，运球人转身后防守他；传球后形成3打2。",
+   "竞争负荷：两名防守人防守成功得1分并继续防守；最先达到规定防守成功次数的一组获胜。",
+   "体能负荷：如果队员判断正确并得分，教练做开合跳、深蹲或俯卧撑。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 8 (identical in Rookie Plan 10 and Starter Plans 8 and 9): the item agrees. Steps, key points and all three loads added. Chinese 限制区/低位卡位点 → 罚球区/低位 (Mini CN terms).",
+  "notDrawn": "The plan shows no diagram; the text does not fix which block the defender takes.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Keep Away Game",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing against a defender",
+  "kind": "activity",
+  "name": "Keep Away Game",
+  "nameZh": "抢球大战",
+  "howItRuns": "Groups of five: four cones in a square and a fifth to one side as a rest station. Three attackers stand at cones, so one cone is empty, with a defender in the middle. The ball may be passed only left or right, never across. Players without the ball either receive the pass or fill the empty cone. The defender has 30 seconds to steal the ball; then everyone rotates, the defender going to the rest station. Competitive version: live 2 on 2 using all four cones, with two dribbles allowed; a steal or tipped pass changes possession, and the first team to 20 passes wins.",
+  "source": "[Jr. NBA Rookie Plan 9](https://jr.nba.com/basketball-practice-plans/rookie/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "5人一组：4个标志桶摆成方形，第5个放在一侧作为休息站。三名进攻人各站一个桶，空出一个桶，一名防守人在中间。只能向左或向右传，不能对角传。无球球员要么接球，要么补到空着的桶。防守人有30秒抢球；之后所有人轮换，防守人去休息站。比赛版：用四个桶打实战2对2，允许运球两次；抢断或碰到传球即交换球权，最先完成20次传球的队获胜。",
+  "seq": 151,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 9",
+  "sourcePage": "Building Skills – Passing (also Starter Plan 4, identical)",
+  "steps": [
+   "Groups of five: set 4 cones in a square and a 5th cone to the side as the rest station.",
+   "Three players stand at cones on offence, so one cone is open; the 4th player defends in the middle; the 5th rests.",
+   "The player with the ball may pass only left or right, never across to the opposite side.",
+   "Players without the ball either receive the pass or fill the open spot.",
+   "The defender tries to steal the ball within 30 seconds; then rotate, the defender going to the rest station."
+  ],
+  "stepsZh": [
+   "5人一组：4个标志桶摆成方形，第5个放在一侧作为休息站。",
+   "三人各站一个桶做进攻，空出一个桶；第4人在中间防守；第5人休息。",
+   "持球人只能向左或向右传，不能传到对面。",
+   "无球队员要么接球，要么补到空出的位置。",
+   "防守人要在30秒内设法抢到球；然后轮换，防守人去休息站。"
+  ],
+  "variations": [
+   "Technical load: players must take one dribble and pass off the dribble.",
+   "Competitive load: live 2 v 2 keep away using all four cones; the offence may use two dribbles; possession changes on any steal or tipped pass; first team to 20 passes wins."
+  ],
+  "variationsZh": [
+   "技术负荷：接球后必须运一次球，运球后传球。",
+   "竞争负荷：用四个桶打实战2对2抢球；进攻方可以运球两次；抢断或碰到传球即交换球权；最先完成20次传球的队获胜。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 9 (identical in Starter Plan 4) and its four diagrams: the item agrees. Steps and loads added (the item left out the one-dribble technical load). Drawn from JrNBA_Rookie_PP9_KeepAwayGame diagrams 1–4.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "Pass to the side",
+     "text": "As in the plan's diagram 1: the square of cones around the centre circle, the rest cone to one side with 5 resting. The defender (the plan's player 4) starts in the middle. 2 passes to 1 and the defender moves toward the ball.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         10.5,
+         4.0
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         10.5,
+         11.0
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         17.5,
+         11.0
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         21.8,
+         9.3
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         14.0,
+         7.5
+        ]
+       }
+      ],
+      "balls": [
+       2
+      ],
+      "cones": [
+       [
+        9.2,
+        2.8
+       ],
+       [
+        9.2,
+        12.2
+       ],
+       [
+        18.8,
+        2.8
+       ],
+       [
+        18.8,
+        12.2
+       ],
+       [
+        21.8,
+        7.45
+       ]
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 2,
+        "receiver": 1,
+        "path": [
+         [
+          10.5,
+          11.0
+         ],
+         [
+          10.5,
+          4.0
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": -1,
+        "path": [
+         [
+          14.0,
+          7.5
+         ],
+         [
+          11.8,
+          5.3
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Fill the open spot",
+     "text": "Diagram 2: the defender is on 1, so 1 cannot pass across to 3. 3 moves up to the open cone.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         10.5,
+         4.0
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         10.5,
+         11.0
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         17.5,
+         11.0
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         21.8,
+         9.3
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         11.9,
+         5.4
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "cones": [
+       [
+        9.2,
+        2.8
+       ],
+       [
+        9.2,
+        12.2
+       ],
+       [
+        18.8,
+        2.8
+       ],
+       [
+        18.8,
+        12.2
+       ],
+       [
+        21.8,
+        7.45
+       ]
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 3,
+        "path": [
+         [
+          17.5,
+          11.0
+         ],
+         [
+          17.5,
+          4.2
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Pass to the filled spot",
+     "text": "Diagram 3: 1 passes to 3, who is now beside 1, and the defender follows the ball.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         10.5,
+         4.0
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         10.5,
+         11.0
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         17.5,
+         4.0
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         21.8,
+         9.3
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         11.9,
+         5.4
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "cones": [
+       [
+        9.2,
+        2.8
+       ],
+       [
+        9.2,
+        12.2
+       ],
+       [
+        18.8,
+        2.8
+       ],
+       [
+        18.8,
+        12.2
+       ],
+       [
+        21.8,
+        7.45
+       ]
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 3,
+        "path": [
+         [
+          10.5,
+          4.0
+         ],
+         [
+          17.5,
+          4.0
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": -1,
+        "path": [
+         [
+          11.9,
+          5.4
+         ],
+         [
+          15.1,
+          5.4
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Next open spot",
+     "text": "Diagram 4: the defender is on 3; 2 moves across to the open cone beside 3.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         10.5,
+         4.0
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         10.5,
+         11.0
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         17.5,
+         4.0
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         21.8,
+         9.3
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         16.1,
+         5.4
+        ]
+       }
+      ],
+      "balls": [
+       3
+      ],
+      "cones": [
+       [
+        9.2,
+        2.8
+       ],
+       [
+        9.2,
+        12.2
+       ],
+       [
+        18.8,
+        2.8
+       ],
+       [
+        18.8,
+        12.2
+       ],
+       [
+        21.8,
+        7.45
+       ]
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 2,
+        "path": [
+         [
+          10.5,
+          11.0
+         ],
+         [
+          17.1,
+          11.0
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Face to Face (Vis-à-vis)",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Face to Face",
+  "nameZh": "面对面传球",
+  "howItRuns": "Pairs stand 3 m apart with one ball and pass back and forth in the form the coach sets. Next step: chest, bounce and overhead passes; two balls, or two pass types combined; a triangle in threes; groups of 3 to 5 who follow their pass. Competitive version: count completed passes.",
+  "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.9",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，相距3米，一个球，按教练指定的方式来回传球。进阶：双手胸前传球、击地传球、双手头顶传球；用两个球，或把两种传球方式结合；三人一组三角传球；3至5人一组，传球后跟着球跑。比赛版：统计完成的传球次数。",
+  "seq": 204,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.9, Pass — original title: Vis-à-vis",
+  "steps": [
+   "Pairs stand 3 m apart, facing each other, with one ball per pair.",
+   "Pass the ball back and forth in the form that has been set."
+  ],
+  "stepsZh": [
+   "两人一组，面对面相距3米，每组一个球。",
+   "按规定的方式来回传球。"
+  ],
+  "variations": [
+   "Different passes: chest pass, bounce pass, overhead pass.",
+   "Two balls, or two passes combined.",
+   "Groups of 3 in a triangle.",
+   "Groups of 3 to 5 who follow their pass.",
+   "Competition on a number of completed passes."
+  ],
+  "variationsZh": [
+   "不同的传球方式：双手胸前传球、击地传球、双手头顶传球。",
+   "用两个球，或把两种传球方式结合。",
+   "3人一组站成三角形。",
+   "3至5人一组，传球后跟着球跑。",
+   "以完成的传球次数进行比赛。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against BASPO Basketball in der Schule p.9 (printed page = PDF page 9): German title moved out of the name; text agrees. Chinese 头上传球 → 双手头顶传球 (Mini CN p.14 term).",
+  "notDrawn": "The source's sketch is not to scale (pairs drawn about 7 m apart against the text's 3 m), so positions cannot be taken from it.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Star Passing",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Star Passing",
+  "nameZh": "星星传球",
+  "howItRuns": "Groups of 5 stand in a star formation. On the coach's signal they pass in a set pattern, shown in the manual's diagram. The team that makes the most passes in a set time wins. Next step, Double Star Passing · 双星传球: the players are split into two teams, each with a ball, and both teams pass at the same time.",
+  "source": "Mini p.26, items 8 and 10",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "5人一组，站成五角星队形。听到教练信号后，按固定路线传球（路线见手册中的示意图）。在规定时间内传球次数最多的队获胜。进阶——双星传球：队员分成两队，每队一个球，两队同时传球。",
+  "seq": 205,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.26, 4.4 Passing, items 8 and 10",
+  "steps": [
+   "Players are in groups of 5, standing in a \"star\" formation.",
+   "On the coach's signal they pass the ball in a set pattern.",
+   "The team that makes the most passes in a set time wins."
+  ],
+  "stepsZh": [
+   "队员5人一组，站成“星星”队形。",
+   "教练发出信号后，按固定路线传球。",
+   "在规定时间内传球最多的队获胜。"
+  ],
+  "variations": [
+   "Double Star Passing (item 10): players are divided into two teams, each with a ball, and the teams pass at the same time."
+  ],
+  "variationsZh": [
+   "双星传球（第10项）：队员分成两队，每队一个球，两队同时传球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.26 items 8 and 10 (EN and CN) and the item 8 figure: the item agrees. Drawn from the item 8 figure (the pattern 2 → 3 → 4 → 1 → 5 → 2).",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "The star pattern",
+     "text": "As in the manual's figure for item 8: 1 and 2 stand just behind the baseline, 3 and 4 on the wings, 5 at the top. 2 starts with the ball: 2 → 3 → 4 → 1 → 5 → 2, and round again.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         4.6,
+         -0.4
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         9.9,
+         -0.4
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         1.7,
+         5.6
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         13.3,
+         5.6
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         7.4,
+         8.0
+        ]
+       }
+      ],
+      "balls": [
+       2
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 2,
+        "receiver": 3,
+        "path": [
+         [
+          9.9,
+          -0.4
+         ],
+         [
+          1.7,
+          5.6
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 3,
+        "receiver": 4,
+        "path": [
+         [
+          1.7,
+          5.6
+         ],
+         [
+          13.3,
+          5.6
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 4,
+        "receiver": 1,
+        "path": [
+         [
+          13.3,
+          5.6
+         ],
+         [
+          4.6,
+          -0.4
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 5,
+        "path": [
+         [
+          4.6,
+          -0.4
+         ],
+         [
+          7.4,
+          8.0
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 5,
+        "receiver": 2,
+        "path": [
+         [
+          7.4,
+          8.0
+         ],
+         [
+          9.9,
+          -0.4
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|2 Ball Square Passing",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "2 Ball Square Passing",
+  "nameZh": "双球方形传球",
+  "howItRuns": "Players stand in a square and pass two balls in opposite directions. On the coach's signal both balls change direction.",
+  "source": "Mini p.26, item 12",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-eng.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "队员站成正方形，两个球朝相反方向传递。听到教练信号后，两个球同时改变传球方向。",
+  "seq": 206,
+  "sourceTitle": "Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "p.26, 4.4 Passing, item 12",
+  "steps": [
+   "As in Square Passing, players stand in a square, but two balls are passed in opposite directions.",
+   "On the coach's signal both balls must change direction."
+  ],
+  "stepsZh": [
+   "和方形传球一样站成方形，但用两个球朝相反方向传。",
+   "教练发出信号后，两个球都必须改变方向。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Mini p.26 item 12 (EN and CN): the item agrees. The manual has no figure for this item.",
+  "notDrawn": "The source shows no figure for this item and does not fix the size of the square.",
+  "series": {
+   "name": "Square passing",
+   "nameZh": "方形传球",
+   "block": "skills",
+   "summary": "Passing round a square, reversing on the coach's signal: one ball, then two balls going opposite ways (FIBA Mini manual p.26, items 11 and 12).",
+   "summaryZh": "站成方形传球，听教练信号改变方向：先用一个球，再用两个球朝相反方向传（FIBA小篮球教练手册第26页，第11、12项）。",
+   "level": 2
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Pass Fake Breakdown Drill",
+  "age": "U10",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing under pressure",
+  "kind": "activity",
+  "name": "Pass Fake Breakdown Drill",
+  "nameZh": "假传球分解练习",
+  "howItRuns": "Each player has a ball, spins it to themselves from the side, gives a quick reverse pass fake at chest level, and repeats. Change sides, and add pivots if appropriate. The fake is quick and moves both the ball and the eyes. 2 minutes.",
+  "source": "[Jr. NBA Starter Plan 5](https://jr.nba.com/basketball-practice-plans/starter/page/5/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/5/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人一球，从身体侧面把球旋转抛给自己，接球后在胸前高度快速做一个反向假传球，反复进行。换另一侧，合适时加入转身。假传球要快，球和眼睛都要动。时长2分钟。",
+  "seq": 226,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 5",
+  "sourcePage": "Building Skills – Passing",
+  "steps": [
+   "Players start with a ball and line up on the court.",
+   "Spin the ball to yourself from the side.",
+   "On the catch, give a quick reverse pass fake at chest level, and repeat.",
+   "Change sides, and add pivots if appropriate."
+  ],
+  "stepsZh": [
+   "每人一球，在场上排好。",
+   "从身体侧面把球旋转抛给自己。",
+   "接球后在胸前高度快速做一个反向假传球，反复进行。",
+   "换另一侧，合适时加入转身。"
+  ],
+  "points": [
+   "Pass fakes should be quick, with the ball moving and the eyes moving."
+  ],
+  "pointsZh": [
+   "假传球要快，球要动，眼睛也要动。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plan 5: the item agrees. Steps and the key point added. Chinese 传球假动作 → 假传球 (Mini CN p.9 term).",
+  "notDrawn": "Each player works alone in a line; no positions to draw.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Pass Under Pressure Game",
+  "age": "U10",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing under pressure",
+  "kind": "activity",
+  "name": "Pass Under Pressure Game",
+  "nameZh": "压迫下传球游戏",
+  "howItRuns": "Groups of three, one ball, in a small area marked with cones or lines. One attacker dribbles continuously inside the area for 30 seconds while a defender tries to steal. The other attacker moves around outside the area; when they raise their hands, the dribbler must pass to them within two seconds, and they pass back. The defence scores a point for each steal or deflection, and the passer and receiver a point for each completed pass. Switch roles every 30 seconds. The plan gives 6 x 30 seconds.",
+  "source": "[Jr. NBA Starter Plan 6](https://jr.nba.com/basketball-practice-plans/starter/page/6/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/starter/page/6/",
+  "fibaNameZh": null,
+  "howItRunsZh": "三人一组，一个球，在用标志桶或场地线围出的小区域内进行。一名进攻者在区域内连续运球30秒，一名防守者设法抢断。另一名进攻者在区域外移动；他举起双手时，运球者必须在两秒内传球给他，他再回传。防守方每抢断或碰球一次得1分，传球者和接球者每完成一次传球得1分。每30秒轮换角色。教案安排：6组×30秒。",
+  "seq": 227,
+  "sourceTitle": "Jr. NBA Practice Plans – Starter Practice Plan 6",
+  "sourcePage": "Building Skills – Passing",
+  "steps": [
+   "Groups of three, one ball per group; mark a small area with cones or lines for each group.",
+   "One offensive player starts with the ball inside the area and dribbles continuously for 30 seconds; a defender guards the dribbler and tries to steal.",
+   "The third player, on offence, starts outside the area and can move around; whenever this player puts the hands up, the dribbler must pass within two seconds, and the pass comes back.",
+   "The defence scores a point for each steal or deflection; passer and receiver score a point for each completed pass.",
+   "Switch roles every 30 seconds."
+  ],
+  "stepsZh": [
+   "三人一组，每组一球；用标志桶或场地线为每组围出一个小区域。",
+   "一名进攻队员持球在区域内连续运球30秒；一名防守人防守运球人并设法抢断。",
+   "第三人是进攻方，从区域外开始，可以移动；他一举起双手，运球人必须在两秒内传给他，他再传回。",
+   "防守方每抢断或碰到球一次得1分；传球人和接球人每完成一次传球得1分。",
+   "每30秒轮换角色。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Starter Plan 6: the item agrees. Steps added. Starter Plan 11's \"1 on 1+1 Pressure Passing Game\" is the same game (area about the size of the free-throw lane, defence scores only) and is not added separately.",
+  "notDrawn": "The plan shows no diagram; the small areas can be anywhere on the court.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|The Gates (Die Tore)",
+  "age": "U10",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing under pressure",
+  "kind": "activity",
+  "name": "The Gates",
+  "nameZh": "过门",
+  "howItRuns": "Three gates, each made of two cones, and 3 balls. Three attackers try to get through one of the gates using passes only, while 2 defenders try to stop them. A point for each time the group gets through; most points in a set time wins.",
+  "source": "[J+S-Kids Basketball](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-6_d.pdf) Lesson 6",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/06/Basketball_Lektion-6_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "三个门，每个门由两个标志桶组成，共3个球。三名进攻者只能通过传球设法穿过其中一个门，两名防守者阻止他们。小组每穿过一次得1分；在规定时间内得分最多者获胜。",
+  "seq": 228,
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 6: Passen 2 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "p.2 (Hauptteil) — original title: Die Tore",
+  "steps": [
+   "Three attackers try to get through one of the three gates, using passes only.",
+   "Two defenders try to stop them.",
+   "Each group of three that gets through a gate scores a point.",
+   "The team with the most points in a set time wins."
+  ],
+  "stepsZh": [
+   "三名进攻队员只能用传球，设法穿过三个门中的一个。",
+   "两名防守队员阻止他们。",
+   "每个穿过门的三人组得1分。",
+   "在规定时间内得分最多的队获胜。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against J+S-Kids Lesson 6 (Passen 2), p.2 (material: 3 balls, 6 cones): German title moved out of the name; text agrees.",
+  "notDrawn": "The lesson's sketch is schematic and the text does not fix where the gates stand.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U10|compete|Pirate Game (Piratenspiel)",
+  "age": "U10",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing under pressure",
+  "kind": "activity",
+  "name": "Pirate Game",
+  "nameZh": "海盗游戏",
+  "howItRuns": "Three pirates (defenders) each guard their own \"sea\". Seafarers in pairs with one ball must cross each sea, and may dribble. A pair that gets across runs round the outside back to the start, the \"harbour\". If the ball is intercepted or leaves the sea, the player responsible replaces the pirate. Next step: limit the number of dribbles, change the field size or the number of pirates, or set extra tasks for the way back.",
+  "source": "[BASPO Basketball at School](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf) p.9",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "三名海盗（防守者）各自看守一片“海域”。航海者两人一组、一个球，必须穿过每一片海域，可以运球。成功穿过的一组从场外绕回起点“港口”。如果球被拦截或出了海域，负责的那名队员替换海盗。进阶：限制运球次数，改变场地大小或海盗人数，或为返回途中增加附加任务。",
+  "seq": 229,
+  "sourceTitle": "Basketball in der Schule (mobilesport.ch 11/2018, Federal Office of Sport BASPO)",
+  "sourcePage": "p.9, Pass — original title: Piratenspiel",
+  "steps": [
+   "Three pirates (defenders) each stand in a sea (a marked area).",
+   "Seafarers (attackers) cross each sea in pairs with one ball; they may also dribble.",
+   "Successful seafarers run round the outside back to the starting harbour.",
+   "If the ball is intercepted or leaves a sea, the player responsible replaces the pirate."
+  ],
+  "stepsZh": [
+   "三名海盗（防守者）各站在一片海域（划定的区域）里。",
+   "航海者（进攻者）两人一组、一个球，依次穿过每片海域；也可以运球。",
+   "成功穿过的航海者从场外绕回起点“港口”。",
+   "如果球被拦截或出了海域，负责的那名队员替换海盗。"
+  ],
+  "variations": [
+   "Set the number of dribbles.",
+   "Change the field size.",
+   "Change the number of pirates.",
+   "Set extra tasks for the way back."
+  ],
+  "variationsZh": [
+   "规定运球次数。",
+   "改变场地大小。",
+   "改变海盗人数。",
+   "为返回途中增加附加任务。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against BASPO Basketball in der Schule p.9: German title moved out of the name; the source's fourth variation (extra tasks for the way back) was missing and is added. Rest agrees.",
+  "notDrawn": "The source's sketch is schematic and the text does not fix the size or place of the seas.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|compete|Pound Pass Drill",
+  "age": "U14",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing under pressure",
+  "kind": "activity",
+  "name": "Pound Pass Drill",
+  "nameZh": "重运球单手传球",
+  "howItRuns": "Pairs with one ball, at least a lane width apart. The player with the ball pounds it, then makes a one-hand overhand pass with the hand behind the ball and fingers pointing up. The partner catches with one hand and passes back the same way. Work at an intense pace and change the dribble before the pass. 2 x 1 minute.",
+  "source": "[Jr. NBA MVP Plan 1](https://jr.nba.com/basketball-practice-plans/mvp/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/mvp/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组一球，相距至少一个罚球区宽度。持球人用力运球，然后单手肩上传球，手在球后，手指朝上。搭档单手接球，用同样方式传回。高强度进行，每次传球前变换运球方式。2组×1分钟。",
+  "seq": 373,
+  "sourceTitle": "Jr. NBA Practice Plans – MVP Practice Plan 1",
+  "sourcePage": "Building Skills – Passing",
+  "steps": [
+   "Partners with one ball stand at least the lane width apart.",
+   "The player with the ball pounds it, then passes to the partner with one hand.",
+   "The pass is not underhand: it is overhand, the hand behind the ball and the fingers pointing up.",
+   "The partner catches with one hand and repeats the action back.",
+   "Work at an intense speed; change the dribbles leading into the pass."
+  ],
+  "stepsZh": [
+   "两人一组一球，相距至少一个罚球区宽度。",
+   "持球人用力运球，然后单手把球传给搭档。",
+   "不是低手传球，而是肩上传球：手在球后，手指朝上。",
+   "搭档单手接球，用同样的动作传回。",
+   "高强度进行；变换传球前的运球方式。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA MVP Plan 1: the item agrees. Steps added. Chinese 限制区 → 罚球区 (the Mini CN term for the lane).",
+  "notDrawn": "Pairs anywhere on the court; the plan shows no diagram and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|compete|Pound Pass 1 on 1",
+  "age": "U14",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing under pressure",
+  "kind": "activity",
+  "name": "Pound Pass 1 on 1",
+  "nameZh": "重运球单手传球1对1",
+  "howItRuns": "Partners at least a lane width apart; the attacker faces the hoop and starts with the ball. The attacker pounds the ball and makes a one-handed pass, and the partner catches with one hand and passes back the same way. After 3 passes the attacker may attack the basket and play is live. Change the dribble before the pass. Switch attack and defence after 1 minute, and change partners after another. Next step: the attacker starts with two balls and dribbles both before passing. 5 minutes.",
+  "source": "[Jr. NBA All-Star Plan 3](https://jr.nba.com/basketball-practice-plans/all-star/page/3/), 8",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组，相距至少一个罚球区宽度；进攻人面向篮筐，持球开始。进攻人用力运球后单手传球，搭档单手接球并用同样方式传回。传3次后，进攻人可以攻筐，转为实战。每次传球前变换运球方式。1分钟后攻防互换，再过1分钟更换搭档。进阶：进攻人持两球开始，双球运球后再传球。5分钟。",
+  "seq": 374,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 3",
+  "sourcePage": "Building Skills – Passing (also All-Star Plan 8, identical)",
+  "steps": [
+   "Partners with one ball stand at least the lane width apart; the offensive player starts with the ball, facing the hoop, and the other defends.",
+   "The offensive player pounds the ball and passes to the partner with one hand.",
+   "The partner catches with one hand and repeats the action back.",
+   "The offensive player may attack the basket at any point after 3 passes; then the game is live.",
+   "Change the dribbles leading into the pass. After one minute switch offence and defence; after another minute rotate partners."
+  ],
+  "stepsZh": [
+   "两人一组一球，相距至少一个罚球区宽度；进攻队员持球面向篮筐，另一人防守。",
+   "进攻队员用力运球，然后单手把球传给搭档。",
+   "搭档单手接球，用同样的动作传回。",
+   "传满3次后，进攻队员可以随时攻筐，比赛转为实战。",
+   "变换传球前的运球方式。1分钟后攻防互换，再过1分钟更换搭档。"
+  ],
+  "variations": [
+   "Tactical load: the offensive player starts with two balls and dribbles both before the pass."
+  ],
+  "variationsZh": [
+   "战术负荷：进攻队员持两个球开始，两个球都运球后再传球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA All-Star Plan 3 (identical in All-Star Plan 8): the item agrees. Steps and the tactical load added. Chinese 限制区 → 罚球区.",
+  "notDrawn": "Pairs anywhere on the court; the plan shows no diagram and fixes no positions.",
+  "zhReviewed": false
+ },
+ {
+  "key": "U14|compete|Pressure Timing Bursts",
+  "age": "U14",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing under pressure",
+  "kind": "activity",
+  "name": "Pressure Timing Bursts",
+  "nameZh": "压迫下把握传球时机",
+  "howItRuns": "Partners: a passing line at the top of the key and a cutting line under the basket. At the top, one player dribbles in a set area while the partner pressures. Under the basket, an attacker and a defender. The cutter picks a side and cuts toward that wing, and the top player must time the pass while the defenders try for deflections. On the catch, the cutter has 3 dribbles to score. Groups play bursts of 3 to 5 possessions and keep score.",
+  "source": "[Jr. NBA All-Star Plan 9](https://jr.nba.com/basketball-practice-plans/all-star/page/9/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/9/",
+  "fibaNameZh": null,
+  "howItRunsZh": "两人一组：弧顶一路传球队列，篮下一路切入队列。弧顶处一人在规定区域内运球，搭档对他施压。篮下一名进攻人和一名防守人。切入者选择一侧，向该侧侧翼切出，弧顶队员必须把握传球时机，防守人则争取碰球干扰。接球后，切入者最多运球3次完成得分。各组每轮打3到5个回合并计分。",
+  "seq": 375,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 9",
+  "sourcePage": "Building Skills – Passing (diagrams filed as JrNBA_AllStar_PP8_PressureTimingDrill 1–3, shown on the Plan 9 page)",
+  "steps": [
+   "Partners go together to the passing line at the top of the key or the cutting line under the basket.",
+   "The first pair at the top: one player dribbles on offence inside a set area at the top of the key; the partner defends with pressure.",
+   "The pair on the baseline starts under the basket: one on offence, one on defence.",
+   "The offensive player under the basket cuts out toward the wing on either side.",
+   "The player at the top times the pass and makes a good pass to the cutter while the defenders try for deflections.",
+   "On the catch, the cutter has 3 dribbles to score quickly.",
+   "Each pair goes in bursts of 3–5 possessions, keeping track of their points."
+  ],
+  "stepsZh": [
+   "两人一组，一起到弧顶的传球队列或篮下的切入队列。",
+   "弧顶的第一组：一人在弧顶规定区域内运球进攻，搭档紧逼防守。",
+   "底线的一组在篮下开始：一人进攻，一人防守。",
+   "篮下的进攻队员向任意一侧的侧翼切出。",
+   "弧顶队员把握时机，给切入者传出好球；防守人设法碰到球。",
+   "接球后，切入者最多运球3次，迅速得分。",
+   "每组以3–5个回合为一轮，记录得分。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA All-Star Plan 9 and the three diagrams on that page (their file names say PP8, but they belong to this drill on the Plan 9 page): the item agrees. Steps added. Drawn from diagrams 1–3; the diagrams are not to scale, positions follow them proportionally.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Cut to the wing, time the pass",
+     "text": "Diagram 1: the cones mark the area at the top. Attacker 1 dribbles there, guarded by a defender; attacker 2 starts under the basket with a defender in front. 2 cuts out to the left wing and 1 times the pass. Waiting pairs: 3 and a defender on the baseline, 4 and a defender at half court.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         7.46,
+         11.2
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         7.46,
+         2.98
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         6.8,
+         -0.3
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         6.8,
+         14.0
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         7.46,
+         9.49
+        ]
+       },
+       {
+        "at": [
+         7.46,
+         4.71
+        ]
+       },
+       {
+        "at": [
+         8.2,
+         -0.3
+        ]
+       },
+       {
+        "at": [
+         8.2,
+         14.0
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "cones": [
+       [
+        5.1,
+        8.3
+       ],
+       [
+        9.8,
+        8.3
+       ],
+       [
+        5.1,
+        12.3
+       ],
+       [
+        9.8,
+        12.3
+       ]
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 2,
+        "shape": "curved",
+        "path": [
+         [
+          7.46,
+          2.98
+         ],
+         [
+          4.75,
+          3.38
+         ],
+         [
+          3.1,
+          4.2
+         ],
+         [
+          2.1,
+          5.2
+         ],
+         [
+          1.4,
+          6.2
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 2,
+        "path": [
+         [
+          7.46,
+          11.2
+         ],
+         [
+          1.4,
+          6.2
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Three dribbles to score",
+     "text": "Diagram 2: 2 has caught on the wing with the defender recovering, attacks with up to three dribbles and scores.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         7.5,
+         11.2
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         1.4,
+         6.2
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         6.8,
+         -0.3
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         6.8,
+         14.0
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         7.5,
+         9.5
+        ]
+       },
+       {
+        "at": [
+         2.6,
+         5.2
+        ]
+       },
+       {
+        "at": [
+         8.2,
+         -0.3
+        ]
+       },
+       {
+        "at": [
+         8.2,
+         14.0
+        ]
+       }
+      ],
+      "balls": [
+       2
+      ],
+      "cones": [
+       [
+        5.1,
+        8.3
+       ],
+       [
+        9.8,
+        8.3
+       ],
+       [
+        5.1,
+        12.3
+       ],
+       [
+        9.8,
+        12.3
+       ]
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 2,
+        "path": [
+         [
+          1.4,
+          6.2
+         ],
+         [
+          2.3,
+          3.6
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 2,
+        "path": [
+         [
+          2.3,
+          3.6
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Next pairs, the other side",
+     "text": "Diagram 3: the next pairs go — 4 dribbles at the top under pressure, 3 cuts out to the right wing and 4 times the pass. The pairs that just played wait (1 on the baseline, 2 at half court).",
+     "diagram": {
+      "offense": [
+       {
+        "number": 4,
+        "at": [
+         7.55,
+         11.2
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         7.55,
+         2.98
+        ]
+       },
+       {
+        "number": 1,
+        "at": [
+         6.8,
+         -0.3
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         6.8,
+         14.0
+        ]
+       }
+      ],
+      "defense": [
+       {
+        "at": [
+         7.55,
+         9.5
+        ]
+       },
+       {
+        "at": [
+         7.55,
+         4.71
+        ]
+       },
+       {
+        "at": [
+         8.2,
+         -0.3
+        ]
+       },
+       {
+        "at": [
+         8.2,
+         14.0
+        ]
+       }
+      ],
+      "balls": [
+       4
+      ],
+      "cones": [
+       [
+        5.1,
+        8.3
+       ],
+       [
+        9.8,
+        8.3
+       ],
+       [
+        5.1,
+        12.3
+       ],
+       [
+        9.8,
+        12.3
+       ]
+      ],
+      "actions": [
+       {
+        "kind": "cut",
+        "player": 3,
+        "shape": "curved",
+        "path": [
+         [
+          7.55,
+          2.98
+         ],
+         [
+          10.3,
+          3.4
+         ],
+         [
+          11.9,
+          4.2
+         ],
+         [
+          12.9,
+          5.2
+         ],
+         [
+          13.6,
+          6.2
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 4,
+        "receiver": 3,
+        "path": [
+         [
+          7.55,
+          11.2
+         ],
+         [
+          13.6,
+          6.2
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Pass It Down the Line Game",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing and catching",
+  "kind": "activity",
+  "name": "Pass It Down the Line Game",
+  "nameZh": "沿边线传球比赛",
+  "howItRuns": "Two even groups: one stands along both sidelines without a ball, the other starts on the baseline with a ball. The player with the ball passes to and gets the ball back from each sideline player in turn, then dribbles in for a lay-up, rebounds and comes back up the other side. Count the team's lay-ups made in 3 minutes, then switch groups. Next steps: a second or third ball, another kind of shot or lay-up, a coach defender at the basket; physical loads for the sideline players.",
+  "howItRunsZh": "分成人数相等的两组：一组无球站在两侧边线上，另一组持球从底线出发。持球人依次与每名边线队员传球、接回球，然后运球上篮，抢下篮板后从另一侧返回。统计该组3分钟内的上篮命中数，然后两组交换。进阶：增加第二、第三个球，改用别的投篮或上篮方式，篮下加一名教练防守；给边线队员加体能负荷。",
+  "source": "Jr. NBA Rookie Plan 9",
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 9",
+  "sourcePage": "Building Skills – Passing",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/9/",
+  "steps": [
+   "Divide the players into 2 even groups: one group on both sidelines without a ball, the other starting on the baseline with a ball.",
+   "The player with the ball passes to, and receives the ball back from, each of the players on the sideline.",
+   "After the pass back from the last player, dribble to the basket for a lay-up.",
+   "Get your own rebound and continue by coming up the other side of the court.",
+   "Keep going for 3 minutes; count the lay-ups the team makes, then switch groups."
+  ],
+  "stepsZh": [
+   "把队员分成人数相等的两组：一组无球站在两侧边线上，另一组持球从底线出发。",
+   "持球人依次与每名边线队员传球，并接回球。",
+   "接到最后一名队员的回传后，运球到篮下上篮。",
+   "自己抢篮板，然后从球场另一侧继续返回。",
+   "持续3分钟；统计该组的上篮命中数，然后两组交换。"
+  ],
+  "variations": [
+   "Technical load: add a second or third ball so more players are passing.",
+   "Technical load: switch the finish to a shot or a specific lay-up.",
+   "Technical load: add a coach defender at the basket to score over.",
+   "Physical load: after passing, the sideline players do a burpee or another exercise (10 single-leg line jumps, 10 air squats).",
+   "Physical load: the sideline players balance and pass on one leg, switching legs after every pass."
+  ],
+  "variationsZh": [
+   "技术负荷：增加第二、第三个球，让更多队员同时传球。",
+   "技术负荷：把上篮改为投篮或指定的上篮方式。",
+   "技术负荷：篮下加一名教练防守，要越过他得分。",
+   "体能负荷：边线队员传球后做一个波比跳或其他练习（10次单脚跳线、10次徒手深蹲）。",
+   "体能负荷：边线队员单脚站立保持平衡传球，每传一次换脚。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from Jr. NBA Rookie Plan 9 (Passing). The heading says 1 minute per group while the text says 3 minutes; the text's 3 minutes is used. Drawn from the plan's diagrams 1–6 (diagram 5 downloaded from the plan page into the cache); diagrams 1–2 and 3–4 are combined into one step each.",
+  "diagram": {
+   "court": "full",
+   "steps": [
+    {
+     "caption": "Pass, go, get it back",
+     "text": "Diagrams 1–2: 1 starts on the baseline (the rest of the group waits behind, not drawn); 2, 3, 4 and 5 stand on the sidelines. 1 passes to 2, runs up the court and gets the ball back.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         0.1,
+         9.3
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         8.3,
+         14.8
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         19.7,
+         14.8
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         8.3,
+         0.2
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         19.7,
+         0.2
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 2,
+        "path": [
+         [
+          0.1,
+          9.3
+         ],
+         [
+          8.3,
+          14.8
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          0.1,
+          9.3
+         ],
+         [
+          7.5,
+          9.3
+         ],
+         [
+          12.1,
+          9.3
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 2,
+        "receiver": 1,
+        "path": [
+         [
+          8.3,
+          14.8
+         ],
+         [
+          12.1,
+          9.3
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Again with the next passer",
+     "text": "Diagrams 3–4: 1 passes to 3, keeps running and gets the ball back near the far basket.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         14.0,
+         9.2
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         8.3,
+         14.8
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         19.7,
+         14.8
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         8.3,
+         0.2
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         19.7,
+         0.2
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 3,
+        "path": [
+         [
+          14.0,
+          9.2
+         ],
+         [
+          19.7,
+          14.8
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          14.0,
+          9.2
+         ],
+         [
+          23.4,
+          9.2
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 3,
+        "receiver": 1,
+        "path": [
+         [
+          19.7,
+          14.8
+         ],
+         [
+          23.4,
+          9.2
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Lay-up",
+     "text": "Diagram 5: 1 dribbles in and finishes with a lay-up.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         23.4,
+         9.2
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         8.3,
+         14.8
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         19.7,
+         14.8
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         8.3,
+         0.2
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         19.7,
+         0.2
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          23.4,
+          9.2
+         ],
+         [
+          25.0,
+          8.6
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 1,
+        "path": [
+         [
+          25.0,
+          8.6
+         ],
+         [
+          26.425,
+          7.5
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "caption": "Back up the other side",
+     "text": "Diagram 6: after the rebound 1 passes to 5 and comes back up the other side of the court the same way.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         25.1,
+         6.3
+        ]
+       },
+       {
+        "number": 2,
+        "at": [
+         8.3,
+         14.8
+        ]
+       },
+       {
+        "number": 3,
+        "at": [
+         19.7,
+         14.8
+        ]
+       },
+       {
+        "number": 4,
+        "at": [
+         8.3,
+         0.2
+        ]
+       },
+       {
+        "number": 5,
+        "at": [
+         19.7,
+         0.2
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 5,
+        "path": [
+         [
+          25.1,
+          6.3
+         ],
+         [
+          19.7,
+          0.2
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Dribble, Jump Stop, & Pass Drill",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing and catching",
+  "kind": "activity",
+  "name": "Dribble, Jump Stop & Pass Drill",
+  "nameZh": "运球、急停、传球练习",
+  "howItRuns": "Two lines side by side at half court, between the sideline and the centre; the inside line has the ball. The first player of each line hold the ball together and pull; whoever wins it dribbles to the free-throw line, jump stops and bounce passes to the partner running up the side, who shoots a lay-up. The passer rebounds and the two switch lines. 2 minutes each side. Next steps: jump stop at the wing or the top, the partner filling the other spot; a coach defender who guards one of the two.",
+  "howItRunsZh": "两列队在中线处并排站在边线与球场中间之间，内侧一列持球。两列的第一人双手同时抓球用力拉，抢到球的人运球到罚球线，跳步急停，给沿边路跑上来的搭档击地传球，搭档上篮。传球人抢篮板，两人交换队列。每侧2分钟。进阶：在侧翼或弧顶急停，搭档补到另一个位置；加一名教练防守其中一人。",
+  "source": "Jr. NBA Rookie Plan 11",
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 11",
+  "sourcePage": "Building Skills – Passing",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/11/",
+  "steps": [
+   "Set up 2 lines side by side at half court, between the sideline and the centre of the court; the inside line has a ball.",
+   "The first players in each line face each other with all hands on the ball and pull; one wins the ball.",
+   "The player who wins the ball dribbles to the free-throw line, comes to a good jump stop and makes a good bounce pass to the partner running up the sideline.",
+   "The partner shoots a lay-up; the passer gets the rebound, and the players switch lines.",
+   "Continue for 2 minutes; run it on both sides of half court or at two baskets."
+  ],
+  "stepsZh": [
+   "在中线处，边线与球场中间之间并排站两列队；内侧一列持球。",
+   "两列的第一人面对面，双手都抓住球用力拉，一人抢到球。",
+   "抢到球的人运球到罚球线，做一个扎实的跳步急停，给沿边线跑上来的搭档传一个好的击地传球。",
+   "搭档上篮；传球人抢篮板，然后两人交换队列。",
+   "持续2分钟；可以在半场两侧或两个篮筐同时进行。"
+  ],
+  "points": [
+   "Dribble under control and come to a solid jump stop to make the bounce pass to a sprinting finisher."
+  ],
+  "pointsZh": [
+   "控制好运球，做扎实的跳步急停，再给快速跑动的终结者击地传球。"
+  ],
+  "variations": [
+   "Technical load: the player who wins the ball can dribble and jump stop at the wing or the top; the other fills the opposite spot for the pass and lay-up.",
+   "Technical load: a coach defender guards the player without the ball (the ball handler goes on for the lay-up) or steps up to the ball handler (who jump stops and passes)."
+  ],
+  "variationsZh": [
+   "技术负荷：抢到球的人可以运球到侧翼或弧顶急停；另一人补到对面位置接传球上篮。",
+   "技术负荷：教练防守无球队员（持球人自己继续上篮），或上前防守持球人（持球人急停后传球）。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from Jr. NBA Rookie Plan 11 (Passing). Not in the library under another name (the footwork relay \"Dribble, stop, pivot, pass\" passes back to a line; this is a pass to a cutting finisher). Drawn from the plan's diagram 1 of 2; diagram 2 (players returning to the opposite lines, off the court) is described, not drawn.",
+  "diagram": {
+   "court": "half",
+   "steps": [
+    {
+     "caption": "Dribble, jump stop, bounce pass",
+     "text": "Diagram 1: 1 has won the ball, dribbles to the free-throw line and jump stops; 6 runs up the side and cuts to the basket. 1 bounce passes to 6, who lays it in; 1 follows to rebound. The rest of both lines (2–5 behind 1, 7–10 behind 6) wait beyond half court and are not drawn. Afterwards the two switch lines.",
+     "diagram": {
+      "offense": [
+       {
+        "number": 1,
+        "at": [
+         7.5,
+         14.0
+        ]
+       },
+       {
+        "number": 6,
+        "at": [
+         13.7,
+         14.0
+        ]
+       }
+      ],
+      "balls": [
+       1
+      ],
+      "actions": [
+       {
+        "kind": "dribble",
+        "player": 1,
+        "path": [
+         [
+          7.5,
+          14.0
+         ],
+         [
+          7.5,
+          6.3
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 6,
+        "shape": "curved",
+        "path": [
+         [
+          13.7,
+          14.0
+         ],
+         [
+          13.7,
+          12.4
+         ],
+         [
+          13.6,
+          8.8
+         ],
+         [
+          12.9,
+          5.9
+         ],
+         [
+          11.8,
+          4.1
+         ],
+         [
+          10.5,
+          3.1
+         ]
+        ]
+       },
+       {
+        "kind": "pass",
+        "player": 1,
+        "receiver": 6,
+        "path": [
+         [
+          7.5,
+          6.3
+         ],
+         [
+          10.5,
+          3.1
+         ]
+        ]
+       },
+       {
+        "kind": "cut",
+        "player": 1,
+        "path": [
+         [
+          7.5,
+          6.3
+         ],
+         [
+          7.5,
+          3.1
+         ]
+        ]
+       },
+       {
+        "kind": "dribble",
+        "player": 6,
+        "path": [
+         [
+          10.5,
+          3.1
+         ],
+         [
+          8.8,
+          2.25
+         ]
+        ]
+       },
+       {
+        "kind": "shot",
+        "player": 6,
+        "path": [
+         [
+          8.8,
+          2.25
+         ],
+         [
+          7.5,
+          1.575
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "zhReviewed": false
+ },
+ {
+  "key": "U8|compete|Passes Against Dribbling",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing and catching",
+  "kind": "activity",
+  "name": "Passes Against Dribbling",
+  "nameZh": "传球对运球",
+  "howItRuns": "Two teams. Team A passes the ball among its players as often as possible while team B dribbles the same course. When every team B player is back at their starting place, the round ends and the coach notes the number of passes; then the roles change. The team with more passes wins. Lesson 6 version: the passing team passes the ball from one side of the court to the other while the other team dribbles a course marked with cones.",
+  "howItRunsZh": "两队比赛。A队尽可能多地相互传球，同时B队运球跑完同一条路线。B队所有队员都回到起始位置时本轮结束，教练记下传球次数；然后两队交换角色。传球次数多的队获胜。第6课的版本：传球队把球从场地一边传到另一边，另一队运球跑完用标志桶标出的路线。",
+  "source": "J+S-Kids Basketball Lesson 3; Lesson 6",
+  "sourceTitle": "J+S-Kids: Einführung Basketball – Lektion 3: Passen 1 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet); J+S-Kids: Einführung Basketball – Lektion 6: Passen 2 (Federal Office of Sport BASPO; Y. Zufferey, M. Chervet)",
+  "sourcePage": "Lesson 3, p.1 (Hauptteil) — original title: Pässe gegen Dribblings; Lesson 6, p.1 — original title: Passen gegen Dribbeln",
+  "sourceUrl": "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2011/02/Basketball_3_Passen_1_d.pdf",
+  "steps": [
+   "Team A passes the ball among its players as often as possible.",
+   "At the same time, team B dribbles the same course.",
+   "As soon as all team B players are back at their starting place, the round is over; the coach notes the number of passes.",
+   "Change roles. The team that made more passes wins."
+  ],
+  "stepsZh": [
+   "A队队员之间尽可能多地传球。",
+   "同时，B队运球跑完同一条路线。",
+   "B队所有队员一回到起始位置，本轮结束；教练记下传球次数。",
+   "交换角色。传球次数多的队获胜。"
+  ],
+  "variations": [
+   "Lesson 6 (Passen 2): one team passes the ball from one side of the court to the other while the other team dribbles a course marked with cones; the coach counts the passes until every dribbler is back at the start."
+  ],
+  "variationsZh": [
+   "第6课（传球2）：一队把球从场地一边传到另一边，另一队运球跑完用标志桶标出的路线；教练数传球次数，直到所有运球队员回到起点。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from J+S-Kids Lesson 3 (Passen 1) p.1, with the Lesson 6 (Passen 2) p.1 version as a variation (material: 2 balls, bibs; Lesson 6 adds cones). Not in the library under another name. Placed at U8 beside The Ball Thief from the same lesson (J+S recommends ages 8–10).",
+  "notDrawn": "The lesson's sketch is schematic: it shows a loop course but the text does not fix its size or where the passers stand.",
+  "zhReviewed": false
+ }
+]
