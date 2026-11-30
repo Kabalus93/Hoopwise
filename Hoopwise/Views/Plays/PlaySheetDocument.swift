@@ -8,17 +8,17 @@ import PDFKit
 //
 // A4 portrait, vector: every court is the app's own JournalPlayDiagramView
 // drawn through ImageRenderer straight into the PDF context (a Canvas of
-// paths and text stays vector; only a photo is a bitmap). One composition:
-//   header — team colour rule, eyebrow, play name, category · court · steps,
-//            when to run it, the idea;
+// paths and text stays vector; only a photo is a bitmap). Laid out like a
+// club's coaching sheet (30 Nov 2026, Luther):
+//   title  — "<team>  <play>" across the top, the team's badge at the right,
+//            a quiet line (category · court · steps), when / the idea;
 //   roles  — number → who plays it (team sheet) / "Your role" box with the
 //            role's standard and drills (player sheet);
-//   steps  — a grid of courts, half court two across, full court (upright)
-//            three across; the court is as large as lets the part take the
-//            fewest pages, never under 75 mm wide; each step's caption over
-//            it and its words under it (a player sheet adds "Your job",
-//            worded from the drawing by PlayRoleJob);
-//   wrinkles / variations — each from a new page;
+//   steps  — FOUR a page, two by two (an upright full court: two a page),
+//            each court with its words under it, led by the step's number
+//            and caption (a player sheet adds "Your job", worded from the
+//            drawing by PlayRoleJob);
+//   wrinkles / variations — each from a new page, under the title again;
 //   footer — the line legend, academy, page n of m.
 // Print rules: lines ≥ 0.5 mm come from the diagram's own scale, the followed
 // player is bold orange (reads as bold dark in grayscale), text ≥ 8 pt.
@@ -85,7 +85,7 @@ extension PlaySheet {
 enum PlaySheetDocument {
     static let pageSize = CGSize(width: 595.28, height: 841.89)   // A4
     static let margin: CGFloat = 36
-    static let gutter: CGFloat = 16
+    static let gutter: CGFloat = 24
     static let footerHeight: CGFloat = 34
     /// 75 mm: no court printed narrower.
     static let minCourtWidth: CGFloat = 75 / 25.4 * 72
@@ -160,8 +160,7 @@ enum PlaySheetDocument {
     private static func layout(_ sheet: PlaySheet) -> [[Op]] {
         var pages: [[Op]] = [[]]
         var y = margin
-        let headerOps = header(sheet, y: &y)
-        pages[0] += headerOps
+        pages[0] += header(sheet, y: &y)
 
         for (index, part) in sheet.parts.enumerated() {
             if index > 0 {
@@ -173,67 +172,64 @@ enum PlaySheetDocument {
             if part.kind != .concept || !part.notes.isEmpty {
                 pages[pages.count - 1] += partHeading(part, sheet: sheet, y: &y)
             }
-            let width = courtWidth(for: part, sheet: sheet, startingAt: y)
-            let cols = columns(sheet.court)
-            var row: [(Int, PlaySheet.Step)] = []
-            func flushRow() {
-                guard !row.isEmpty else { return }
-                let height = row.map { cellHeight($0.1, number: $0.0, sheet: sheet, width: width) }.max() ?? 0
-                if y + height > bottom, y > margin + 60 {
+            let cols = columns
+            let rows = rowsPerPage(sheet.court)
+            let width = courtWidth(for: part, sheet: sheet, top: y)
+            let chunks = stride(from: 0, to: part.steps.count, by: cols * rows).map {
+                Array(part.steps.enumerated())[$0..<min($0 + cols * rows, part.steps.count)]
+            }
+            for (c, chunk) in chunks.enumerated() {
+                if c > 0 {
                     pages.append([])
                     y = margin
                     pages[pages.count - 1] += continuation(sheet, y: &y)
                 }
-                let rowY = y
-                let used = CGFloat(row.count) * width + CGFloat(row.count - 1) * gutter
-                let fullWidth = CGFloat(cols) * width + CGFloat(cols - 1) * gutter
-                let x0 = margin + (contentWidth - fullWidth) / 2 + (row.count < cols && cols > 1 ? 0 : (fullWidth - used) / 2)
-                for (i, (number, step)) in row.enumerated() {
-                    let x = x0 + CGFloat(i) * (width + gutter)
-                    pages[pages.count - 1].append { cg in
-                        drawCell(step, number: number, sheet: sheet, at: CGPoint(x: x, y: rowY), width: width, in: cg)
+                let cells = Array(chunk)
+                for start in stride(from: 0, to: cells.count, by: cols) {
+                    let row = cells[start..<min(start + cols, cells.count)]
+                    let height = row.map { cellHeight($0.element, number: $0.offset + 1, sheet: sheet, width: width) }.max() ?? 0
+                    let rowY = y
+                    let column = (contentWidth - CGFloat(cols - 1) * gutter) / CGFloat(cols)
+                    for (i, (offset, step)) in row.enumerated() {
+                        // Each court centred in its column, as on a coach's sheet.
+                        let x = margin + CGFloat(i) * (column + gutter) + (column - width) / 2
+                        pages[pages.count - 1].append { cg in
+                            drawCell(step, number: offset + 1, sheet: sheet, at: CGPoint(x: x, y: rowY), width: width, in: cg)
+                        }
                     }
+                    y += height + rowGap
                 }
-                y += height + gutter
-                row = []
             }
-            for (i, step) in part.steps.enumerated() {
-                row.append((i + 1, step))
-                if row.count == cols { flushRow() }
-            }
-            flushRow()
         }
         return pages
     }
 
-    /// Half court two across; an upright full court three across IF three
-    /// courts of at least 75 mm fit the page — on A4 they do not (3 × 75 mm
-    /// is wider than the sheet: the outer two were cut off, found 23 Nov
-    /// 2026), so it is two across there too.
-    private static func columns(_ court: JournalCourtKind) -> Int {
-        let fits = Int((contentWidth + gutter) / (minCourtWidth + gutter))
-        return max(1, min(court == .full ? 3 : 2, fits))
-    }
+    // THE PAGE LIKE A COACH'S SHEET (30 Nov 2026, Luther, from a club's
+    // "Reaction to the ball inside" sheet: "let the disposition and
+    // organisation of the page be like this"): the title across the top, then
+    // FOUR steps a page, two by two, each court with its words under it.
+    // An upright full court is tall: two a page, side by side.
 
-    /// The widest court (up to the column width) with which the part takes
-    /// the fewest pages, never under 75 mm.
-    private static func courtWidth(for part: PlaySheet.Part, sheet: PlaySheet, startingAt top: CGFloat) -> CGFloat {
-        let cols = CGFloat(columns(sheet.court))
-        let widest = (contentWidth - (cols - 1) * gutter) / cols
-        func pages(_ width: CGFloat) -> Int {
-            var y = top, count = 1
-            for start in stride(from: 0, to: part.steps.count, by: Int(cols)) {
-                let row = part.steps[start..<min(start + Int(cols), part.steps.count)]
-                let height = row.enumerated().map { cellHeight($0.element, number: start + $0.offset + 1, sheet: sheet, width: width) }.max() ?? 0
-                if y + height > bottom { count += 1; y = margin + 30 }
-                y += height + gutter
-            }
-            return count
+    /// Two courts across, always (two 75 mm courts fit A4).
+    private static let columns = 2
+    private static let rowGap: CGFloat = 18
+
+    private static func rowsPerPage(_ court: JournalCourtKind) -> Int { court == .full ? 1 : 2 }
+
+    /// The widest court (up to its column) with which a page's rows — court
+    /// and words — fit between `top` and the footer.
+    private static func courtWidth(for part: PlaySheet.Part, sheet: PlaySheet, top: CGFloat) -> CGFloat {
+        let column = (contentWidth - CGFloat(columns - 1) * gutter) / CGFloat(columns)
+        let rows = CGFloat(rowsPerPage(sheet.court))
+        let perRow = (bottom - top - (rows - 1) * rowGap) / rows
+        var width = column
+        for _ in 0..<3 {
+            let words = part.steps.enumerated().map {
+                cellHeight($0.element, number: $0.offset + 1, sheet: sheet, width: width) - courtHeight(sheet.court, width: width)
+            }.max() ?? 0
+            width = min(column, (perRow - words) * JournalPlayCourt.aspectRatio(sheet.court))
         }
-        let best = pages(minCourtWidth)
-        var width = widest
-        while width > minCourtWidth, pages(width) > best { width -= 6 }
-        return max(minCourtWidth, min(widest, width))
+        return max(minCourtWidth, width)
     }
 
     // MARK: - Cells
@@ -248,49 +244,39 @@ enum PlaySheetDocument {
                                     name: sheet.name, chinese: sheet.chinese)
     }
 
+    /// "1  Entry  1 pushes to the wing…": the step's number and caption lead
+    /// its words, which sit under the court.
+    private static func words(_ step: PlaySheet.Step, number: Int, sheet: PlaySheet) -> NSAttributedString {
+        let caption = step.caption.trimmingCharacters(in: .whitespaces)
+        let body = step.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lead = "\(number)" + (caption.isEmpty ? "" : "  \(caption)") + (body.isEmpty ? "" : "   ")
+        let text = NSMutableAttributedString(string: lead, attributes: attributes(Font.cellTitle, color: .label))
+        text.append(NSAttributedString(string: body, attributes: attributes(Font.body, color: .label)))
+        return text
+    }
+
     private static func cellHeight(_ step: PlaySheet.Step, number: Int, sheet: PlaySheet, width: CGFloat) -> CGFloat {
-        var h = Font.cellTitle.lineHeight + 5
-        h += courtHeight(sheet.court, width: width)
+        var h = courtHeight(sheet.court, width: width)
+        h += 8 + measure(words(step, number: number, sheet: sheet), width: width, maxLines: 9)
         if let job = jobText(step, sheet: sheet), !job.isEmpty {
-            h += 6 + measure(job, Font.job, width: width, maxLines: 4)
+            h += 5 + measure(job, Font.job, width: width, maxLines: 4)
         }
-        let text = step.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !text.isEmpty { h += 4 + measure(text, Font.body, width: width, maxLines: 6) }
         return h
     }
 
     private static func drawCell(_ step: PlaySheet.Step, number: Int, sheet: PlaySheet, at origin: CGPoint,
                                  width: CGFloat, in cg: CGContext) {
         var y = origin.y
-        let caption = step.caption.trimmingCharacters(in: .whitespaces)
-        let title = (sheet.chinese ? "第 \(number) 步" : "Step \(number)") + (caption.isEmpty ? "" : "  ·  \(caption)")
-        draw(title, Font.cellTitle, color: .label, at: CGPoint(x: origin.x, y: y), width: width, maxLines: 1)
-        y += Font.cellTitle.lineHeight + 5
         let height = courtHeight(sheet.court, width: width)
-        let frame = CGRect(x: origin.x, y: y, width: width, height: height)
-        let border = UIBezierPath(roundedRect: frame, cornerRadius: 6)
-        cg.saveGState()
-        UIColor(white: 0.985, alpha: 1).setFill()
-        border.fill()
-        cg.restoreGState()
-        drawCourt(step.diagram, sheet: sheet, in: frame, context: cg)
-        cg.saveGState()
-        UIColor(white: 0.78, alpha: 1).setStroke()
-        border.lineWidth = 0.5
-        border.stroke()
-        cg.restoreGState()
-        y += height
+        drawCourt(step.diagram, sheet: sheet, in: CGRect(x: origin.x, y: y, width: width, height: height), context: cg)
+        y += height + 8
+        y += draw(words(step, number: number, sheet: sheet), at: CGPoint(x: origin.x, y: y), width: width, maxLines: 9)
         if let job = jobText(step, sheet: sheet), !job.isEmpty {
-            y += 6
+            y += 5
             let label = sheet.chinese ? "你的任务：" : "Your job: "
             let text = NSMutableAttributedString(string: label, attributes: attributes(Font.jobLabel, color: UIColor(PlayFocusStyle.color)))
             text.append(NSAttributedString(string: job, attributes: attributes(Font.job, color: .label)))
-            y += draw(text, at: CGPoint(x: origin.x, y: y), width: width, maxLines: 4)
-        }
-        let body = step.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !body.isEmpty {
-            y += 4
-            draw(body, Font.body, color: .secondaryLabel, at: CGPoint(x: origin.x, y: y), width: width, maxLines: 6)
+            draw(text, at: CGPoint(x: origin.x, y: y), width: width, maxLines: 4)
         }
     }
 
@@ -316,44 +302,56 @@ enum PlaySheetDocument {
 
     // MARK: - Header and headings
 
+    /// The title across the top — "Hawks  Reaction to the post entry" — with
+    /// the team's badge at the right, a quiet line of what it is under it.
+    private static func titleRow(_ sheet: PlaySheet, font: UIFont, y: inout CGFloat) -> [Op] {
+        var ops: [Op] = []
+        let x = margin, w = contentWidth
+        let badge: CGFloat = font.pointSize >= 18 ? 34 : 24
+        let team = sheet.teamName?.trimmingCharacters(in: .whitespaces) ?? ""
+        let title = team.isEmpty ? sheet.playName : "\(team)  \(sheet.playName)"
+        let titleW = w - badge - 12
+        let h = max(measure(title, font, width: titleW, maxLines: 2), badge)
+        let top = y
+        ops.append { _ in draw(title, font, color: .label, at: CGPoint(x: x, y: top + max(0, (badge - font.lineHeight) / 2)), width: titleW, maxLines: 2) }
+        let mark = team.isEmpty ? sheet.academy : team
+        if !mark.isEmpty {
+            let initials = String(mark.split(separator: " ").prefix(2).compactMap(\.first)).uppercased()
+            let color = lightUI(sheet.teamColor)
+            ops.append { cg in
+                let r = CGRect(x: x + w - badge, y: top, width: badge, height: badge)
+                cg.saveGState()
+                color.setFill()
+                UIBezierPath(ovalIn: r).fill()
+                cg.restoreGState()
+                let f = UIFont.systemFont(ofSize: badge * 0.36, weight: .heavy)
+                draw(initials, f, color: .white, at: CGPoint(x: r.minX, y: r.midY - f.lineHeight / 2), width: badge, maxLines: 1, alignment: .center)
+            }
+        }
+        y += h
+        return ops
+    }
+
     private static func header(_ sheet: PlaySheet, y: inout CGFloat) -> [Op] {
         var ops: [Op] = []
         let x = margin, w = contentWidth
-        let top = y
-        let color = sheet.teamColor
-        ops.append { cg in
-            cg.saveGState()
-            color.setFill()
-            UIBezierPath(roundedRect: CGRect(x: x, y: top, width: w, height: 4), cornerRadius: 2).fill()
-            cg.restoreGState()
-        }
-        y += 14
-        var eyebrow: String
+        ops += titleRow(sheet, font: Font.title, y: &y)
+        y += 4
+        let steps = sheet.parts.first?.steps.count ?? 0
+        let courtName = sheet.court == .full ? (sheet.chinese ? "全场" : "Full court") : (sheet.chinese ? "半场" : "Half court")
+        var meta: [String] = []
         if let focus = sheet.focus {
             let who = sheet.focusName ?? "\(focus)"
-            eyebrow = sheet.chinese ? "球员战术单 · \(who) · \(focus) 号位" : "PLAYER SHEET · \(who.uppercased()) · ROLE \(focus)"
-        } else {
-            eyebrow = sheet.chinese ? "全队战术单" : "TEAM PLAY SHEET"
+            meta.append(sheet.chinese ? "球员战术单 · \(who) · \(focus) 号位" : "Player sheet · \(who) · role \(focus)")
         }
-        if let team = sheet.teamName, !team.isEmpty { eyebrow = (sheet.chinese ? team : team.uppercased()) + "  ·  " + eyebrow }
-        let e = eyebrow, eyY = y
-        ops.append { _ in draw(e, Font.eyebrow, color: .secondaryLabel, at: CGPoint(x: x, y: eyY), width: w, maxLines: 1, kern: 1.2) }
-        y += Font.eyebrow.lineHeight + 4
-        let titleY = y, name = sheet.playName
-        let titleH = measure(name, Font.title, width: w, maxLines: 2)
-        ops.append { _ in draw(name, Font.title, color: .label, at: CGPoint(x: x, y: titleY), width: w, maxLines: 2) }
-        y += titleH + 3
-        let steps = sheet.parts.first?.steps.count ?? 0
-        let category = PlaySheet.categoryTitle(sheet.category, chinese: sheet.chinese)
-        let courtName = sheet.court == .full ? (sheet.chinese ? "全场" : "Full court") : (sheet.chinese ? "半场" : "Half court")
-        var meta = [category]
+        meta.append(PlaySheet.categoryTitle(sheet.category, chinese: sheet.chinese))
         meta.append(courtName)
         meta.append(sheet.chinese ? "\(steps) 步" : "\(steps) step\(steps == 1 ? "" : "s")")
         let extras = sheet.parts.count - 1
         if extras > 0 { meta.append(sheet.chinese ? "\(extras) 个变化" : "\(extras) option\(extras == 1 ? "" : "s")") }
         let m = meta.joined(separator: "  ·  "), metaY = y
         ops.append { _ in draw(m, Font.meta, color: .secondaryLabel, at: CGPoint(x: x, y: metaY), width: w, maxLines: 1) }
-        y += Font.meta.lineHeight + 10
+        y += Font.meta.lineHeight + 8
 
         for (label, value) in [(sheet.chinese ? "何时使用" : "When", sheet.situation),
                                (sheet.chinese ? "思路" : "The idea", sheet.idea)] {
@@ -361,10 +359,10 @@ enum PlaySheetDocument {
             guard !v.isEmpty else { continue }
             let text = NSMutableAttributedString(string: label + (sheet.chinese ? "：" : "  "), attributes: attributes(Font.label, color: .label))
             text.append(NSAttributedString(string: v, attributes: attributes(Font.body, color: .label)))
-            let h = measure(text, width: w, maxLines: 4)
+            let h = measure(text, width: w, maxLines: 3)
             let ty = y
-            ops.append { _ in _ = draw(text, at: CGPoint(x: x, y: ty), width: w, maxLines: 4) }
-            y += h + 5
+            ops.append { _ in _ = draw(text, at: CGPoint(x: x, y: ty), width: w, maxLines: 3) }
+            y += h + 4
         }
 
         if let focus = sheet.focus {
@@ -374,15 +372,7 @@ enum PlaySheetDocument {
             y += 4
             ops += rolesRow(sheet, y: &y)
         }
-        y += 8
-        let ruleY = y
-        ops.append { cg in
-            cg.saveGState()
-            UIColor(white: 0.85, alpha: 1).setFill()
-            cg.fill(CGRect(x: x, y: ruleY, width: w, height: 0.5))
-            cg.restoreGState()
-        }
-        y += 12
+        y += 20
         return ops
     }
 
@@ -485,20 +475,16 @@ enum PlaySheetDocument {
         return ops
     }
 
-    /// A following page's small header: the play's name (and who it is for).
+    /// A following page's header: the title row again, smaller.
     private static func continuation(_ sheet: PlaySheet, y: inout CGFloat) -> [Op] {
-        var text = sheet.playName
-        if let focus = sheet.focus { text += "  ·  " + (sheet.focusName ?? "\(focus)") }
-        let ty = y
-        let color = sheet.teamColor
-        let ops: [Op] = [{ cg in
-            cg.saveGState()
-            color.setFill()
-            cg.fill(CGRect(x: margin, y: ty, width: 3, height: Font.label.lineHeight))
-            cg.restoreGState()
-            draw(text, Font.label, color: .secondaryLabel, at: CGPoint(x: margin + 9, y: ty), width: contentWidth - 9, maxLines: 1)
-        }]
-        y += Font.label.lineHeight + 14
+        var ops = titleRow(sheet, font: Font.continued, y: &y)
+        if let focus = sheet.focus {
+            let who = (sheet.focusName ?? "\(focus)") + (sheet.chinese ? " · \(focus) 号位" : " · role \(focus)")
+            let ty = y + 2
+            ops.append { _ in draw(who, Font.meta, color: .secondaryLabel, at: CGPoint(x: margin, y: ty), width: contentWidth, maxLines: 1) }
+            y += Font.meta.lineHeight + 2
+        }
+        y += 16
         return ops
     }
 
@@ -617,12 +603,13 @@ enum PlaySheetDocument {
 
     private enum Font {
         static let eyebrow = UIFont.systemFont(ofSize: 8, weight: .semibold)
-        static let title = UIFont.systemFont(ofSize: 22, weight: .bold)
+        static let title = UIFont.systemFont(ofSize: 21, weight: .regular)
+        static let continued = UIFont.systemFont(ofSize: 14, weight: .regular)
         static let heading = UIFont.systemFont(ofSize: 16, weight: .bold)
         static let meta = UIFont.systemFont(ofSize: 10, weight: .medium)
         static let label = UIFont.systemFont(ofSize: 9.5, weight: .semibold)
-        static let body = UIFont.systemFont(ofSize: 9, weight: .regular)
-        static let cellTitle = UIFont.systemFont(ofSize: 10, weight: .semibold)
+        static let body = UIFont.systemFont(ofSize: 9.5, weight: .regular)
+        static let cellTitle = UIFont.systemFont(ofSize: 9.5, weight: .bold)
         static let job = UIFont.systemFont(ofSize: 9, weight: .medium)
         static let jobLabel = UIFont.systemFont(ofSize: 9, weight: .bold)
         static let badge = UIFont.systemFont(ofSize: 8, weight: .bold)

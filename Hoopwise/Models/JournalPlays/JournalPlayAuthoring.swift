@@ -51,7 +51,7 @@ enum JournalPlayAuthoring {
 
     A PLAY = name, category = WHAT IT DOES (fast_break | early_offense | press_break · set_series = a play called from one alignment, \
     with its options · trigger = the entry that starts the offense · action = a two- or three-player building block · \
-    motion = an offense that keeps flowing by rules · zone_offense · baseline_inbound | sideline_inbound | special = after a \
+    concept = a principle or reaction the team plays by (what we do when the ball goes inside) · motion = an offense that keeps flowing by rules · zone_offense · baseline_inbound | sideline_inbound | special = after a \
     time-out, last shot · man_defense | zone_defense | press_defense · other), court (half | full), \
     situation ("when it's run"), concept (the idea and the roles), source, then PARTS: the concept's steps, and optional wrinkles \
     (a small change the defence doesn't expect) and variations (another way into the same idea), each with its own steps.

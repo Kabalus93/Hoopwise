@@ -3976,7 +3976,21 @@ group. New play's "What it does" picker is grouped, and it fills itself from
 the name until the coach picks. A footnote says how many plays were placed
 by their name. CONNECTOR: category takes the kinds (`connectorName`), plus
 the old names (read through the play's name) and aliases (blob, slob, ato,
-continuity …); the guide explains each kind. DEBUG HOOPWISE_PLAYS_GROUP=<group | offense | defense> (shot plays);
+continuity …); the guide explains each kind. CONCEPTS (30 Nov 2026, Luther, sending a club's "Reacción a balón
+interior" sheet: "add concepts of this nature"): kind `concept`, group
+CONCEPTS on offense (after Actions) — principles and reactions the team plays
+by, not one called play; the name words concept / principle / reaction / rules
+place a play there (before triggers, so "Reaction to the post entry" is a
+concept). "Reaction to the ball inside" was created in his library over the
+connector, in English, 4 steps — stored as set_series (his running build
+predates the kind): Move to → Concepts. Its step 4 hand-off is drawn as a pass
++ "Hand-off" note (the connector client's schema had no handoff).
+PLAY SHEETS LAID OUT LIKE THAT SHEET (same day): the title "<team>  <play>"
+across the top with the team's badge at the right, a quiet meta line, then
+FOUR steps a page two by two (an upright full court: two), each court with its
+words under it led by the step's number and caption; no frame around courts;
+later pages repeat the title smaller (PlaySheetDocument).
+DEBUG HOOPWISE_PLAYS_GROUP=<group | offense | defense> (shot plays);
 HOOPWISE_DEMO_PLAYS=1|clear (demo store only) adds 18 well-known plays filed
 the old way. Tests: JournalPlayPurposeTests, PlaysLibraryGroupsUITests (iPad mini).
 

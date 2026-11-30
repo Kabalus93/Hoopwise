@@ -104,7 +104,7 @@ struct PlaySheetTests {
         let bounds = try #require(team.page(at: 0)).bounds(for: .mediaBox)
         #expect(abs(bounds.width - 595.28) < 0.5 && abs(bounds.height - 841.89) < 0.5)
         let text = team.page(at: 0)?.string ?? ""
-        #expect(text.contains("Wing Entry") && text.contains("Step 1") && text.contains("Leo"),
+        #expect(text.contains("Hawks") && text.contains("Wing Entry") && text.contains("Entry") && text.contains("Leo"),
                 "text is real text — the sheet is vector, not a picture")
         #expect(team.page(at: 1)?.string?.contains("Back door") == true)
 

@@ -23,6 +23,7 @@ nonisolated enum JournalPlayCategory: String, CaseIterable, Identifiable, Codabl
     case setSeries
     case trigger
     case action
+    case concept
     case motion
     case zoneOffense
     case baselineInbound
@@ -41,6 +42,7 @@ nonisolated enum JournalPlayCategory: String, CaseIterable, Identifiable, Codabl
         case .setSeries: .sets
         case .trigger: .triggers
         case .action: .actions
+        case .concept: .concepts
         case .motion: .motion
         case .zoneOffense: .zone
         case .baselineInbound, .sidelineInbound, .special: .deadBall
@@ -59,6 +61,7 @@ nonisolated enum JournalPlayCategory: String, CaseIterable, Identifiable, Codabl
         case .setSeries: "plays.group.sets"
         case .trigger: "plays.kind.trigger"
         case .action: "plays.kind.action"
+        case .concept: "plays.kind.concept"
         case .motion: "plays.group.motion"
         case .zoneOffense: "plays.group.zone"
         case .baselineInbound: "Baseline inbound"
@@ -80,6 +83,7 @@ nonisolated enum JournalPlayCategory: String, CaseIterable, Identifiable, Codabl
         case .setSeries: "set_series"
         case .trigger: "trigger"
         case .action: "action"
+        case .concept: "concept"
         case .motion: "motion"
         case .zoneOffense: "zone_offense"
         case .baselineInbound: "baseline_inbound"
@@ -125,6 +129,7 @@ nonisolated enum JournalPlayGroup: String, CaseIterable, Identifiable, Sendable 
     case sets
     case triggers
     case actions
+    case concepts
     case motion
     case zone
     case deadBall
@@ -153,6 +158,7 @@ nonisolated enum JournalPlayGroup: String, CaseIterable, Identifiable, Sendable 
         case .sets: "plays.group.sets"
         case .triggers: "plays.group.triggers"
         case .actions: "plays.group.actions"
+        case .concepts: "plays.group.concepts"
         case .motion: "plays.group.motion"
         case .zone: "plays.group.zone"
         case .deadBall: "plays.group.deadBall"
@@ -170,6 +176,7 @@ nonisolated enum JournalPlayGroup: String, CaseIterable, Identifiable, Sendable 
         case .sets: "plays.blurb.sets"
         case .triggers: "plays.blurb.triggers"
         case .actions: "plays.blurb.actions"
+        case .concepts: "plays.blurb.concepts"
         case .motion: "plays.blurb.motion"
         case .zone: "plays.blurb.zone"
         case .deadBall: "plays.blurb.deadBall"
@@ -186,6 +193,7 @@ nonisolated enum JournalPlayGroup: String, CaseIterable, Identifiable, Sendable 
         case .sets: "square.grid.2x2"
         case .triggers: "bolt"
         case .actions: "arrow.triangle.branch"
+        case .concepts: "lightbulb"
         case .motion: "arrow.triangle.2.circlepath"
         case .zone: "hexagon"
         case .deadBall: "flag"
@@ -252,7 +260,7 @@ nonisolated enum JournalPlayPurpose {
         let aliases: [String: JournalPlayCategory] = [
             "blob": .baselineInbound, "slob": .sidelineInbound, "ato": .special, "aftertimeout": .special,
             "sets": .setSeries, "set": .setSeries, "setplay": .setSeries, "triggers": .trigger, "entry": .trigger,
-            "actions": .action, "continuity": .motion, "motionoffense": .motion, "againstzone": .zoneOffense,
+            "actions": .action, "concepts": .concept, "principle": .concept, "principles": .concept, "reads": .concept, "continuity": .motion, "motionoffense": .motion, "againstzone": .zoneOffense,
             "versuszone": .zoneOffense, "zone": .zoneOffense, "secondarybreak": .earlyOffense, "secondary": .earlyOffense,
             "primarybreak": .fastBreak, "press": .pressDefense, "mandefence": .manDefense, "zonedefence": .zoneDefense,
         ]
@@ -291,6 +299,10 @@ nonisolated enum JournalPlayPurpose {
     private static let motions = ["flex", "shuffle", "swing", "triangle", "princeton", "motion", "continuity", "5 out",
                                   "4 out", "read and react", "dribble drive", "wheel", "连续", "动态", "三角", "普林斯顿",
                                   "五外"]
+    // Concepts (30 Nov 2026, Luther, a "Reaction to the ball inside" sheet):
+    // principles and reactions the team plays by, not one called play.
+    private static let concepts = ["concept", "concepts", "principle", "principles", "reaction", "reactions",
+                                   "rules", "概念", "原则", "规则", "反应"]
     private static let triggers = ["zipper", "iverson", "ucla", "chin", "entry", "wide", "发动", "拉链"]
     private static let actions = ["pick and roll", "pick and pop", "pnr", "spain", "ram", "hammer", "chicago", "zoom",
                                   "flare", "stagger", "pin down", "pindown", "dho", "hand off", "handoff", "back screen",
@@ -317,6 +329,7 @@ nonisolated enum JournalPlayPurpose {
         if n.has(["zone", "vs 2 3", "vs 3 2", "vs 1 3 1", "联防"]) { return .zoneOffense }
         if n.has(sets) { return .setSeries }
         if n.has(motions) { return .motion }
+        if n.has(concepts) { return .concept }
         if n.has(triggers) { return .trigger }
         if n.has(actions) { return .action }
         return nil

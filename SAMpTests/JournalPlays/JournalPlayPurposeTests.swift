@@ -46,6 +46,10 @@ struct JournalPlayPurposeTests {
         #expect(JournalPlayPurpose.fromName("Boxer") == nil)
         #expect(JournalPlayPurpose.fromName("Pick-and-Roll") == .action)
         #expect(JournalPlayPurpose.fromName("牛角") == .setSeries)
+        // A concept wins over the "entry" it reacts to; "read and react" stays motion.
+        #expect(JournalPlayPurpose.fromName("Reaction to the post entry") == .concept)
+        #expect(JournalPlayPurpose.fromName("Read and react") == .motion)
+        #expect(JournalPlayCategory.concept.group.side == .offense)
     }
 
     @Test func whenItIsRunDecidesOnlyWhenTheNameSaysNothing() {
@@ -108,7 +112,7 @@ struct JournalPlayPurposeTests {
     }
 
     @Test func theLibraryHasTwoHalvesOffenseAndDefense() {
-        #expect(JournalPlaySide.offense.groups == [.transition, .sets, .triggers, .actions, .motion, .zone, .deadBall])
+        #expect(JournalPlaySide.offense.groups == [.transition, .sets, .triggers, .actions, .concepts, .motion, .zone, .deadBall])
         #expect(JournalPlaySide.defense.groups == [.manDefense, .zoneDefense, .pressDefense])
         #expect(JournalPlayCategory.zoneDefense.group.side == .defense)
         #expect(JournalPlayCategory.baselineInbound.group.side == .offense, "an inbound play is offense")
