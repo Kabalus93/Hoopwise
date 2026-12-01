@@ -1,0 +1,61 @@
+{
+  "teamDefence.6": {
+    "technical": [
+      "U16|routine|Run and jump defence",
+      "U16|routine|Trapping defence: the L trap",
+      "U16|routine|Zone defences: 2-3, 1-3-1, 1-2-2 and 3-2",
+      "U16|routine|Time and score situations on defence",
+      "U16|routine|Press defences: man-to-man and zone presses",
+      "U16|routine|Defending inbounds plays",
+      "U16|routine|Transition defence and scramble situations",
+      "U14|compete|Line Up Transition Defense Drill"
+    ],
+    "game": "U16|game|Half-court scrimmage to five lost possessions",
+    "note": "USA Basketball Advanced Team Defensive Concepts, Skills 4–9 (p.283–291) in the book's order — run and jump, trapping, zones, time and score, presses, inbounds defence, transition scramble — then the existing Jr. NBA Line Up Transition Defense Drill (the rung map's libraryKey, for the scramble part). All seven are skill descriptions; run and jump and trapping carry the book's teaching set-ups. The Laker Drill, which the book names under the scramble skill, is written once, as team offence 7–8's game. Game: the book's half-court scrimmage to five lost possessions (p.374–375), new; the item is the book's game as written — playing it with the defence in a zone the coach names (2-3, 1-3-1, 1-2-2, 3-2) is the rung map's choice, said here and not in the item. Presses and run and jump need the full court (team defence 8's game)."
+  },
+  "teamDefence.7": {
+    "technical": [
+      "U16|routine|Help the helper: 3 on 3",
+      "U16|routine|Denial to disrupt the offence's flow",
+      "U16|routine|Denial by the opponent's personnel",
+      "U16|routine|Denying the perimeter L-cut"
+    ],
+    "game": "U14|compete|Shell Drill 5 On 5 – with Post",
+    "note": "USA Basketball Performance Team Defensive Skill 1, help the helper (p.367–368, with the book's 3 on 3 set-up), then the Performance passing chapter's defensive Skills 1–3 (p.337–340) in the book's order, as the rung map places them. The three denial items are skill descriptions without a set-up. Skill 5 of that chapter (in-game adjustments) is not in the rung map and was not written. Game: the existing Jr. NBA Shell Drill 5 On 5 – with Post, already tagged teamDefence.7."
+  },
+  "teamDefence.8": {
+    "technical": [
+      "U16|routine|The 1-2-1-1 press and its variations"
+    ],
+    "game": "U16|game|5 on 5 Full Court Man to Man",
+    "note": "USA Basketball Performance Team Defensive Skill 2 (p.368–369): one item, the normal press as steps and the book's six adjustments as variations. A skill description without a set-up. Game: the existing Jr. NBA 5 on 5 Full Court Man to Man, already tagged teamDefence.8; the 'after a made basket, 1-2-1-1' rule is the rung map's extension, not in the item."
+  },
+  "teamOffence.6": {
+    "technical": [
+      "U14|routine|Sets for personnel and matchups",
+      "U14|routine|Free-throw situations on offence",
+      "U14|routine|Breaking man-to-man pressure",
+      "U14|routine|Inbounds plays from under the basket and the sideline",
+      "U14|routine|Jump-ball situations",
+      "U14|routine|Time and score situations",
+      "U14|routine|Team offensive rebounding",
+      "U14|routine|Handling a trap",
+      "U16|routine|Attacking a zone: zone concepts",
+      "U16|routine|Breaking a zone press"
+    ],
+    "game": "U14|game|5 on 5 Situational Play",
+    "note": "The U14-a man-to-man items first (USA Basketball Advanced Team Offensive Concepts Skills 4 and 6–12, p.297–308, as in U14-a's slots.json), then the zone parts U14 left out: Skill 5 zone concepts (p.299–300), the zone-press parts of Skill 7 (p.301–302) and the zone part of Skill 8 (p.302–303). All three are skill descriptions without a set-up; the zone press and zone inbounds items are thin (three lines and two lines) because the book says no more. The U14-a items are proposals . Game: the existing Jr. NBA 5 on 5 Situational Play, already tagged teamOffence.6; setting a zone or a zone press as the situation is the coach's extension. The zone inbounds point (overload the ball side, three attackers in the area of two zone defenders, p.302–303) is a teaching point, not an item (checker)."
+  },
+  "teamOffence.7": {
+    "technical": [
+      "U16|routine|Secondary transition and the extra pass",
+      "U16|routine|Weak-side play on offence",
+      "U16|compete|Full-court lay-ups: 50 in a minute",
+      "U16|compete|Full-court jump shots: 22 in a minute",
+      "U16|compete|Five-ball shooting: 25 in a minute",
+      "U16|compete|Perfect lay-up drill: 25 points in a minute"
+    ],
+    "game": "U16|smallGames|Laker Drill",
+    "note": "USA Basketball Performance Team Offensive Concepts (p.370–377) in the book's order: Skill 1 transition, Skill 3 weak-side play, Skill 5's four competitive warm-ups (one item each). Skill 2 (advantage/disadvantage) IS the Laker Drill, written as the game; Skill 4 (scrimmaging) is practice-planning guidance apart from its half-court scrimmage game, written as team defence 6's game; Skill 6 (strategy, p.377–378) is the coach's choices (tempo, press or not, set plays) and nothing a session practises, so it is not an item — it belongs in the slot's teaching text. Game: the Laker Drill (p.372–373, also p.290–291), new."
+  }
+}

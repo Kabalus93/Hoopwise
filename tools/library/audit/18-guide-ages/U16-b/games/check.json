@@ -1,0 +1,15 @@
+{
+ "U16|smallGames|Laker Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|game|Half-court scrimmage to five lost possessions": {
+  "verdict": "fix",
+  "problems": [
+   "nameZh 失误五次换攻: 失误 is a turnover, but the book's count is 'lost the basketball five times' — a defensive rebound and an offensive foul are lost possessions too (p.374). The steps already say 失去球权; the name now does."
+  ],
+  "fixed": {
+   "nameZh": "半场对抗赛：失去五次球权换攻"
+  }
+ }
+}

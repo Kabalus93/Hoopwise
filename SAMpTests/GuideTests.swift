@@ -169,11 +169,11 @@ final class GuideTests: XCTestCase {
 
     /// Every age group with pathways (U10 Luther's; the others drafted on
     /// 2 Dec 2026): every session of every phase fills. Where the library is
-    /// complete (U8, U10, U12) nothing is empty but a slot the map leaves
+    /// complete (every age since batch 18) nothing is empty but a slot the map leaves
     /// without a game; drafted pathways are marked draft.
     func testEveryAgeGroupsSessionsFill() throws {
         let library = ActivityLibrary.shared.items
-        let complete: Set<String> = ["U8", "U10", "U12"]
+        let complete = Set(guide.ages.groups.map(\.id))   // every age's library is filled (2 Dec 2026)
         for pathway in guide.pathways {
             XCTAssertEqual(pathway.isDraft, pathway.age != "U10", "\(pathway.key): drafts are marked, U10 is Luther's")
             for phase in pathway.phases {

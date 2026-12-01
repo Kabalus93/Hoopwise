@@ -2240,8 +2240,8 @@
   "source": "Not in an opened Chinese source; built for batch 18 (U16-a, games: Jr. NBA All-Star Plan 3), unconfirmed; literal"
  },
  "run-and-jump (defence: a defender leaves their player to jump the dribbler)": {
-  "zh": "换位夹击（run-and-jump）",
-  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+  "zh": "跑动换防",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed Corrected: the book calls it \"run and switch\" — a switch, not a double team (checker, batch 18)."
  },
  "split the double team (pass or dribble between the two defenders)": {
   "zh": "从两名夹击防守人中间穿过（传球或运球）",
@@ -2366,5 +2366,125 @@
  "low-side denial (post defender below the post, ball in the corner)": {
   "zh": "下方一侧阻绝",
   "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed; built from 下方一侧 and 阻绝 in this glossary"
+ },
+ "run and switch (another name for run-and-jump; the book: a switch, not a trap)": {
+  "zh": "跑动换防",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed; used beside the glossary's 换位夹击（run-and-jump） so the move is not read as a double team"
+ },
+ "L trap (the two trappers' feet form an L)": {
+  "zh": "L形包夹",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed; built from 包夹 (glossary 'trap')"
+ },
+ "2-3 / 1-3-1 / 1-2-2 / 3-2 zone (zone defence alignments)": {
+  "zh": "2-3 / 1-3-1 / 1-2-2 / 3-2区域防守",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed; built from 区域防守 (glossary 'zone defence')"
+ },
+ "odd front / even front (zone)": {
+  "zh": "前排一人或两人（单数/双数前排）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed Corrected by the checker (前锋 is the forward position), batch 18."
+ },
+ "zone press / man-to-man press": {
+  "zh": "区域紧逼 / 人盯人紧逼",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed; built from 紧逼 (glossary 'press') and 区域防守 / 人盯人"
+ },
+ "three-quarter-court press": {
+  "zh": "四分之三场紧逼",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "1-2-1-1 / 2-2-1 / 1-2-2 / 1-3-1 press": {
+  "zh": "1-2-1-1 / 2-2-1 / 1-2-2 / 1-3-1紧逼",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "passive press": {
+  "zh": "保守型紧逼 / 比较保守的紧逼",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "point of attack (where a press traps)": {
+  "zh": "包夹点",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "one and done (press: one trap, then retreat)": {
+  "zh": "一次包夹后退守",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "floating man principles (the further from the ball, the looser)": {
+  "zh": "按离球远近放松站位",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "tip the ball from behind (defender sprinting back)": {
+  "zh": "从后面捅球",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "team-foul penalty (US 'the bonus')": {
+  "zh": "全队犯规处罚状态",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules), text/rules-cba-rules-2020 page-054 (如果犯规的队处于全队犯规处罚状态)"
+ },
+ "fouls to give (fouls left before the team-foul penalty)": {
+  "zh": "还有犯规可用",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "take a charge (draw a charging foul)": {
+  "zh": "制造带球撞人",
+  "source": "带球撞人: 中国篮球协会 审定 篮球规则 2020, text/rules-cba-rules-2020 page-082 (signals list); 制造 is plain wording, unconfirmed"
+ },
+ "offensive foul / defensive foul": {
+  "zh": "进攻犯规 / 防守犯规",
+  "source": "进攻犯规: 中国篮球协会 审定 篮球规则 2020, text/rules-cba-rules-2020 page-052; 防守犯规 built by analogy, unconfirmed"
+ },
+ "pass air time (while the pass is in the air)": {
+  "zh": "球在空中的时间",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "triangle-and-two (USAB 'triangle zone with two defenders guarding a man')": {
+  "zh": "三人区域防守加两人盯人",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "gap (between two zone defenders)": {
+  "zh": "空当",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "box area (USAB: a weak area of a zone, at the free-throw-lane blocks)": {
+  "zh": "方框区域",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed; literal for the book's 'box area'"
+ },
+ "overload the ball side (three attackers in the area of two zone defenders)": {
+  "zh": "在有球一侧形成人数优势",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed; built from 以多打少 / 人数优势 (glossary 'overload')"
+ },
+ "face-guard (denial: guard facing the attacker to stop the catch)": {
+  "zh": "面对面盯住",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed; same Chinese as the glossary's rebounding 'face-guard'"
+ },
+ "soft denial (deny with a cushion against a driver)": {
+  "zh": "松一些的阻绝（留出距离）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed; built from 阻绝 (glossary 'deny')"
+ },
+ "transition defence": {
+  "zh": "转换防守",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed; built from 攻守转换 (Mini CN p.41, glossary 'transition')"
+ },
+ "sprint back (on defence)": {
+  "zh": "快速回防",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "competitive warm-up": {
+  "zh": "竞赛式热身",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed; built from 热身 (Mini CN p.26)"
+ },
+ "baseball pass (one-hand long pass)": {
+  "zh": "棒球式传球",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "Laker Drill (USA Basketball 4 on 4 transition drill)": {
+  "zh": "湖人练习（Laker Drill）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed; literal, the English name kept"
+ },
+ "half-court scrimmage": {
+  "zh": "半场对抗赛",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed"
+ },
+ "lost possession": {
+  "zh": "失去球权",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-b, USA Basketball Advanced / Performance), unconfirmed; built from 球权 (glossary 'possession / change of possession')"
  }
 }

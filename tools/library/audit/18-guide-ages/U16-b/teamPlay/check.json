@@ -1,0 +1,50 @@
+{
+ "U16|routine|Attacking a zone: zone concepts": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: 'odd front or even front' rendered 单前锋或双前锋站位. 前锋 is the forward POSITION; 'front' here is the zone's front line (one defender at the top in a 1-3-1 / 1-2-2, two in a 2-3). Now 前排一人或两人的站位. The glossary entry 'odd front / even front = 单前锋站位 / 双前锋站位' should change the same way. English: every bullet and point of Skill 5 (p.299–300) present, in order, unchanged."
+  ],
+  "fixed": {
+   "howItRunsZh": "进攻任何区域防守（前排一人或两人的站位）的基本原则：球一到底线，任何区域防守都像2-3；运球插进空当，让两名防守人不知道由谁来防；给区域防守做掩护，高位或低位都可以；快速推进，制造2打1或3打2；把球打进罚球区，拉开外线；使用叠站；攻击四个薄弱区域——空当、罚球区两侧的方框区域、短底角和篮板区——并且冲抢篮板，因为区域防守人只负责区域，不卡位。用跨场传球、通过内线换边；球移动时移到空当。这是技术说明，书中建议用标志桶或椅子代表区域防守人。"
+  }
+ },
+ "U16|routine|Breaking a zone press": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Inbounds plays against a zone": {
+  "verdict": "reject",
+  "problems": [
+   "Not a library activity. Of its two lines, the first ('have inbounds plays for man, zone and either') is planning advice to the coach, and the second (overload the ball side: three attackers in the area of two zone defenders, p.303) is ONE teaching point with no play, no set-up and nothing else to run — a session that shows it gets a single sentence. Same ruling as the batch's rejected coaching guidance. Unlike 'Breaking a zone press' (three practisable actions and a point that together are how to beat a zone press), this belongs in teamOffence.6's teaching text (or a line under the U14 inbounds item at U16). The text itself is accurate to p.302–303."
+  ]
+ },
+ "U16|routine|Secondary transition and the extra pass": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Weak-side play on offence": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Full-court lay-ups: 50 in a minute": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Full-court jump shots: 22 in a minute": {
+  "verdict": "fix",
+  "problems": [
+   "howItRunsZh said the pass goes 沿边线方向 (along the sideline); the book says only 'passed straight down the court' and leaves which corners open (the item's own checkNote and notDrawn say so). Now 沿场地纵向, as stepsZh[1] already has. English unchanged and faithful (p.375, points p.376–377)."
+  ],
+  "fixed": {
+   "howItRunsZh": "球场四个角各一列；两个对角的第一名队员各持一球。把球沿场地纵向直传到场地另一端那一列没有球的第一名队员，然后跑过去接回传球跳投；投篮人留在那一端，给投篮人传球的队员抢篮板，把球传给底角那一列的队员并排到那一列。目标：一分钟投进22个；投进三分可以算两个。书中没有示意图。"
+  }
+ },
+ "U16|compete|Five-ball shooting: 25 in a minute": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|compete|Perfect lay-up drill: 25 points in a minute": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

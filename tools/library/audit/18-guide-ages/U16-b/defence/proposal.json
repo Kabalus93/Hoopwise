@@ -1,0 +1,704 @@
+[
+ {
+  "key": "U16|routine|Run and jump defence",
+  "age": "U16",
+  "block": "routine",
+  "type": "defence",
+  "group": "Pressure and zone defence",
+  "kind": "activity",
+  "name": "Run and jump defence",
+  "nameZh": "换位夹击（run-and-jump）防守",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.283–284",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.283–284, Advanced Level, Team Defensive Concepts, Skill 4: Run and Jump Defense (PDF pages 143–144)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Usually played full court, run and jump (also called run and switch) relies on surprise: as the ball is dribbled up the court, the defender guarding a player close to the dribbler leaves that player and runs at the dribbler, and the dribbler's defender sprints to the player left open. It works best when the dribbler's head is down or the dribbler is out of control. Taught 2 on 2 full court: both defenders start at the free-throw line and two attackers try to advance the ball. The book shows no diagram.",
+  "howItRunsZh": "换位夹击（run-and-jump，又称跑动换防）通常在全场使用，靠的是出其不意：对方运球推进时，防守运球人附近那名进攻队员的防守人离开自己的人，冲向运球人；原来防守运球人的队员则快跑去防守被放空的进攻队员。在运球人低头或运球失控时使用最有效。教学时用全场2对2：两名防守人从罚球线开始，两名进攻队员设法把球推进。书中没有示意图。",
+  "steps": [
+   "Play it in a full-court setting; it relies on surprising the offence.",
+   "As the ball is dribbled up the court, the defender guarding a player close to the dribbler leaves that player and runs to guard the dribbler.",
+   "The defender who was guarding the dribbler leaves the dribbler and sprints to the attacker left open.",
+   "Time it for when the dribbler has the head down or is out of control.",
+   "Teach it with both defenders at the free-throw line in a full-court setting and two attackers working to advance the ball down the court.",
+   "As one attacker dribbles to the middle of the court, the help defender runs to cover the dribbler while the dribbler's defender jumps to cover the open attacker."
+  ],
+  "stepsZh": [
+   "在全场使用；它靠的是出其不意。",
+   "对方运球推进时，防守运球人附近那名进攻队员的防守人离开自己的人，跑去防守运球人。",
+   "原来防守运球人的队员离开运球人，快跑去防守被放空的进攻队员。",
+   "在运球人低头或运球失控时发动。",
+   "教学时在全场进行：两名防守人站在罚球线，两名进攻队员设法把球推进到前场。",
+   "一名进攻队员运球到场地中路时，协防的防守人跑去防守运球人，原来防守运球人的队员跳过去防守空位的进攻队员。"
+  ],
+  "points": [
+   "The 'run' is the defender running to the dribbler; the 'jump' is the dribbler's defender switching to guard the open attacker.",
+   "The defender running to the dribbler sprints and gets the hands up on the way, to discourage a high pass.",
+   "The defender running to the dribbler calls out 'switch' — the call starts the run and jump."
+  ],
+  "pointsZh": [
+   "“跑”指防守人冲向运球人；“跳”指原来防守运球人的队员换去防守空位的进攻队员。",
+   "冲向运球人的防守人要快跑，接近时举起双手，阻止对方传高球。",
+   "冲向运球人的防守人要喊“换”——这一声喊发动换位夹击。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.283–284 (PDF pages 143–144). Steps are the skill's bullets in order (the 'run and switch' name in howItRuns), points its points of emphasis. The book calls it a switch, not a trap; the Chinese keeps the glossary's 换位夹击 (U14-a) and says 跑动换防 and 换 in the text so it is not read as a double team. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17), printed p.57–58; suits U16 only because the Guide closes team defence 6 and the zone parts of team offence 6 until U16 (zone defence).",
+  "notDrawn": "The book shows no diagram; it puts the defenders at the free-throw line but does not place the attackers or say which end.",
+  "rungs": [
+   "teamDefence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Trapping defence: the L trap",
+  "age": "U16",
+  "block": "routine",
+  "type": "defence",
+  "group": "Pressure and zone defence",
+  "kind": "activity",
+  "name": "Trapping defence: the L trap",
+  "nameZh": "包夹防守：L形包夹",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.284–285",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.284–285, Advanced Level, Team Defensive Concepts, Skill 5: Trapping Defenses (PDF page 144)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Traps disrupt the offence and take advantage of a team that passes poorly; they come when the ball is forced up the sideline or the dribble stops in a corner. The two trappers form an L — one with the shoulders perpendicular to the sideline, the other parallel to it — keep the hands up and never let the ball handler step between them. Taught with a dribbler starting on the baseline and dribbling toward a defender on the sideline: the two defenders trap, the dribbler pivots and passes to a teammate a step behind the ball on the ball side of the rim line, who dribbles to the other sideline and is trapped there — four traps the length of the floor. The book shows no diagram.",
+  "howItRunsZh": "包夹用来打乱对方进攻，专门针对传球差的球队；通常在球被逼到边线一侧推进、或持球人在底角停球时发动。两名包夹人站成L形——一人肩膀与边线垂直，另一人与边线平行——双手举起，绝不让持球人从两人中间穿过。教学时让一名进攻队员从底线开始，向站在边线的防守人运球：两名防守人包夹，运球人转身，把球传给在球后一步、站在篮筐线有球一侧的队友；这名队友运球到另一侧边线，在那里再被包夹——沿全场共包夹四次。书中没有示意图。",
+  "steps": [
+   "Trap when the ball is forced up the sideline or when the ball handler stops the dribble in a corner.",
+   "To teach it, start with an attacker with the ball on the baseline who dribbles toward a defender on the sideline.",
+   "The defender guarding the ball makes a trap with the defender on the sideline.",
+   "Form the L trap: one trapper with the shoulders perpendicular to the sideline, the other with the shoulders parallel to it; the feet form the letter L.",
+   "Do not let the ball handler step between the trappers to pass or to dribble; keep the hands up so the ball is hard to throw over the trap.",
+   "The trapped attacker pivots and passes to the other attacker, who is a step behind the ball and on the ball side of the rim line.",
+   "The new ball handler dribbles to the opposite sideline while the two trappers turn and sprint to trap again at that sideline.",
+   "The first ball handler is now the receiver, a step behind the ball and on the ball side of the rim line. Continue for four traps the length of the floor."
+  ],
+  "stepsZh": [
+   "球被逼到边线一侧推进时，或持球人在底角停球时，发动包夹。",
+   "教学时，让一名进攻队员持球从底线开始，向站在边线的防守人运球。",
+   "防守持球人的队员与边线的防守人一起包夹。",
+   "站成L形包夹：一名包夹人肩膀与边线垂直，另一人肩膀与边线平行；两人的脚形成字母L。",
+   "不让持球人从两名包夹人中间迈过去传球或运球；双手举起，让对方很难把球从包夹上方传出。",
+   "被包夹的进攻队员转身，把球传给另一名进攻队员；这名队员在球后一步，站在篮筐线有球的一侧。",
+   "新的持球人运球到对侧边线，两名包夹人转身快跑，在那条边线再次包夹。",
+   "原来的持球人现在成为接球人，站在球后一步、篮筐线有球的一侧。沿全场共包夹四次。"
+  ],
+  "points": [
+   "The trappers will probably not steal the ball in the trap itself; the steal or turnover comes when the ball is passed out of the trap.",
+   "Most traps are made in a full-court pressing defence set up by a made basket or a dead ball.",
+   "In the drill the attacker without the ball stays a step behind the ball and on the ball side of the rim line (the imaginary line from rim to rim), so the pass out of the trap can be made.",
+   "Trap a dribbler who is out of control or turns their back to the defender coming to trap."
+  ],
+  "pointsZh": [
+   "包夹本身多半抢不到球；抢断或失误出现在对方把球从包夹中传出的时候。",
+   "大多数包夹出现在对方投篮命中或死球之后组织的全场紧逼防守中。",
+   "练习中无球的进攻队员要留在球后一步、篮筐线有球的一侧（篮筐线：连接两个篮筐的假想线），这样才能把球从包夹中传出来。",
+   "包夹运球失控的运球人，或背对着前来包夹的防守人的运球人。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.284–285 (PDF pages 144–145). Steps are the skill's bullets in order (the purpose — disruption, a poor passing team, hands up — summarised in howItRuns and step 5), points its points of emphasis. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17), printed p.57–58; suits U16 only because the Guide closes team defence 6 and the zone parts of team offence 6 until U16 (zone defence).",
+  "notDrawn": "The book shows no diagram; it names the baseline and a sideline but not the defenders' spots or which side.",
+  "rungs": [
+   "teamDefence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Zone defences: 2-3, 1-3-1, 1-2-2 and 3-2",
+  "age": "U16",
+  "block": "routine",
+  "type": "defence",
+  "group": "Pressure and zone defence",
+  "kind": "activity",
+  "name": "Zone defences: 2-3, 1-3-1, 1-2-2 and 3-2",
+  "nameZh": "区域防守：2-3、1-3-1、1-2-2和3-2",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.285–286",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.285–286, Advanced Level, Team Defensive Concepts, Skill 6: Zone Defenses (PDF pages 144–145)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "In a zone the defenders guard whoever is in their area instead of one player. Four looks: 2-3, 1-3-1, 1-2-2 and 3-2, chosen for the opponent — a 2-3 against a big team, a 1-3-1 or a 3-2 against good perimeter shooters. With the ball on the baseline every zone becomes a 2-3. Played with man principles inside the zone, all five moving while the ball is in the air, talking, hands high and wide. A description of the zones; the book gives no drill set-up and no diagram.",
+  "howItRunsZh": "区域防守中，防守人负责防守进入自己区域的任何进攻队员，而不是盯一个人。四种阵型：2-3、1-3-1、1-2-2和3-2，根据对手选择——对付身材高大的球队用2-3，对付外线投篮好的球队用1-3-1或3-2。球到底线时，任何区域防守都变成2-3。区域内运用人盯人的原则，球在空中时五个人一起移动，互相沟通，双手高举张开。这是对各种区域防守的说明，书中没有给出练习的站位安排，也没有示意图。",
+  "steps": [
+   "Know what a zone is: the defenders guard any player in their area rather than a specific player.",
+   "2-3 zone: two defenders at the free-throw line and three closer to the baseline.",
+   "1-3-1 zone: one defender at the top of the key, three stretched across the free-throw line and wing areas, one in the lane.",
+   "1-2-2 zone: one defender at the top of the key, two at the free-throw line corners or wings, two at the block areas of the free-throw lane.",
+   "3-2 zone: three defenders across the free-throw line and wing areas, two at the blocks of the free-throw lane.",
+   "Choose the zone for the opponent: against a big team a 2-3 may defend the post players inside the lane and make the offence shoot from the perimeter; against a good perimeter shooting team a 1-3-1 or a 3-2 may be best.",
+   "With the ball on the baseline every zone looks like a 2-3, whatever it started as: a baseline defender on the ball, one in the post area, one on the help side, one guard at the ball-side free-throw line corner and the other at the opposite corner."
+  ],
+  "stepsZh": [
+   "明白什么是区域防守：防守人防守进入自己区域的任何进攻队员，而不是盯住某一个人。",
+   "2-3区域防守：两名防守人在罚球线，三名更靠近底线。",
+   "1-3-1区域防守：一人在弧顶，三人横向展开在罚球线和两侧侧翼一带，一人在罚球区内。",
+   "1-2-2区域防守：一人在弧顶，两人在罚球线两端或侧翼，两人在罚球区两侧的低位。",
+   "3-2区域防守：三人横向站在罚球线和两侧侧翼一带，两人在罚球区两侧的低位。",
+   "根据对手选择区域防守：对付高大的球队，2-3可以在罚球区内守住对方内线，逼对方在外线投篮；对付外线投篮好的球队，1-3-1或3-2可能最合适。",
+   "球到底线时，不管一开始是哪种区域防守，看起来都像2-3：底线一名防守人防守持球人，一人在内线，一人在协防侧，一名后卫在有球一侧罚球线的一端，另一名后卫在另一端。"
+  ],
+  "points": [
+   "Coach the zone in man principles, so the defenders understand how to guard a player who is in their area.",
+   "A zone can cover up weaknesses such as a lack of height or of the quickness to guard man to man.",
+   "All five defenders move while the ball is in the air, so the zone is in good rotation as the ball is caught.",
+   "Zones lend themselves to trapping as the attackers try to attack the gaps.",
+   "Talk: the offence may put two players in one defender's area of the zone.",
+   "Keep the hands and arms high and wide to distort the passing lanes."
+  ],
+  "pointsZh": [
+   "区域防守要按人盯人的原则来教，让防守人懂得怎样防守进入自己区域的队员。",
+   "区域防守可以弥补球队的弱点，例如身高不够或速度不足以打人盯人。",
+   "球在空中时五名防守人一起移动，对方接到球时区域防守已经轮转到位。",
+   "进攻队员会攻击区域防守的空当，这时正好可以包夹。",
+   "要沟通：对方可能让两名队员同时进入一名防守人的区域。",
+   "双手和手臂高举张开，干扰传球路线。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.285–286 (PDF pages 144–145). Steps are the skill's bullets in order, points its points of emphasis. The four zones are ONE skill in the book and one item here (not split). Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17), printed p.57–58; suits U16 only because the Guide closes team defence 6 and the zone parts of team offence 6 until U16 (zone defence).",
+  "notDrawn": "The book shows no diagram and places the defenders by area ('closer to the baseline', 'free throw line corners or wings'), not by spot.",
+  "rungs": [
+   "teamDefence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Time and score situations on defence",
+  "age": "U16",
+  "block": "routine",
+  "type": "defence",
+  "group": "Team defence situations",
+  "kind": "activity",
+  "name": "Time and score situations on defence",
+  "nameZh": "防守中的时间和比分",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.286–287",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.286–287, Advanced Level, Team Defensive Concepts, Skill 7: Time and Score Situations (PDF page 145)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Defenders always know the time and the score so they can adjust: fouls to give before the opponent reaches the penalty, whom to foul late, whether to foul when three points ahead, whether a last-second inbounds play must be a tip or can be a catch and shoot, switching from man to zone to rebound late, and pressing when behind. A skill description; the book gives no drill set-up. The book's rules are its own (US); the coach checks the class's rules.",
+  "howItRunsZh": "防守队员要始终清楚时间和比分，才能做出调整：对方进入罚球状态前我们还有几次犯规可用；比赛最后阶段该对谁犯规；领先三分时要不要犯规；最后不到一秒的掷界外球战术，对方只能拨球还是可以接球就投；比赛末段从人盯人换成区域防守来保护篮板；落后时使用紧逼。这是技术说明，书中没有给出练习的站位安排。书中的规则是美国的规则，教练要按本队比赛采用的规则核对。",
+  "steps": [
+   "Be aware at all times of the score and the time, so adjustments can be made.",
+   "If the offence leads late in the game, know whether you have fouls to give before the offence gets into the team-foul penalty (the book: 'the bonus').",
+   "Know which attacker to foul late in the game: the player with the worst free-throw percentage.",
+   "Ahead by 3 late in the game, know whether to foul and put the offence at the free-throw line, taking away the 3-point shot.",
+   "On an inbounds play with less than one second on the clock, know whether the offence must tip the shot or can catch and shoot.",
+   "Switch defences by the score and the time: from man to zone late in the game to rebound the ball better.",
+   "Press when behind, to try to steal the ball or make the offence take quicker shots."
+  ],
+  "stepsZh": [
+   "随时清楚比分和时间，以便做出调整。",
+   "比赛最后阶段对方领先时，要知道在对方进入全队犯规处罚状态（书中称“bonus”）之前，我们还有没有犯规可用。",
+   "要知道比赛最后阶段该对哪名进攻队员犯规：罚球命中率最低的那一个。",
+   "比赛最后阶段领先3分时，要知道该不该犯规，把对方送上罚球线，让对方没有机会投三分。",
+   "比赛时间不到一秒的掷界外球，要知道对方只能拨球入篮，还是可以接球就投。",
+   "根据比分和时间换防守：比赛末段从人盯人换成区域防守，更好地保护篮板球。",
+   "落后时使用紧逼，争取抢断，或逼对方更快出手。"
+  ],
+  "points": [
+   "Communication is very important, so every player understands the situation and the options.",
+   "Be ready to scramble on defence after trapping the attackers.",
+   "When fouling on purpose, foul before the shot is taken."
+  ],
+  "pointsZh": [
+   "沟通非常重要，让每名队员都清楚当前的局面和可选的办法。",
+   "包夹之后要准备好混乱防守（快速补位）。",
+   "故意犯规时，要在对方出手之前犯规。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.286–287 (PDF page 145). Steps are the skill's bullets in order, points its points of emphasis. 'The bonus' is written as the team-foul penalty (中国篮球协会 篮球规则 2020: 全队犯规处罚状态, page-054); the one-second tip rule is the book's (US) wording and is kept as the book says — under FIBA rules a deliberate foul can also be unsportsmanlike, so howItRuns says to check the class's rules. Close to U14-a's offensive 'Time and score situations' (Advanced Team Offence Skill 10) — that is the offence's side, this the defence's; both the book's. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17), printed p.57–58; suits U16 only because the Guide closes team defence 6 and the zone parts of team offence 6 until U16 (zone defence).",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamDefence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Press defences: man-to-man and zone presses",
+  "age": "U16",
+  "block": "routine",
+  "type": "defence",
+  "group": "Pressure and zone defence",
+  "kind": "activity",
+  "name": "Press defences: man-to-man and zone presses",
+  "nameZh": "紧逼防守：人盯人紧逼和区域紧逼",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.287–289",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.287–289, Advanced Level, Team Defensive Concepts, Skill 8: Press Defenses (PDF pages 145–146)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A press, full or three-quarter court, fits the team's personnel and philosophy and is built on the trap. Man-to-man presses guard a player each with the chance to run and jump or trap; zone presses are the 1-2-1-1 (trap the corner, the opposite guard reads the next pass at the ball-side elbow, the point guard takes the sideline lane, the centre comes to the centre line), the more passive 2-2-1, the 1-2-2 and the three-quarter-court 1-3-1. Force the ball to the sideline or the corner, allow only lob or bounce passes forward, and sprint back once the ball passes your line. A skill description; the book gives no drill set-up and no diagram.",
+  "howItRunsZh": "紧逼可以在全场或四分之三场进行，要符合球队的人员和打法理念，核心是包夹。人盯人紧逼每人盯一名对手，伺机换位夹击或包夹；区域紧逼有1-2-1-1（在底角包夹，对侧后卫到有球一侧肘区判断下一传，控球后卫封住沿边线的传球路线，中锋上到中线）、比较保守的2-2-1、1-2-2和四分之三场的1-3-1。把球逼向边线或底角，只允许对方向前传高吊球或击地球，球越过自己这条防线后立即快速回防。这是技术说明，书中没有给出练习的站位安排，也没有示意图。",
+  "steps": [
+   "Fit the press to the personnel of the team and to its basic philosophy.",
+   "Use the trapping skills: the trap is a vital part of the press.",
+   "Press full court or three-quarter court, with different areas of pressure for the traps.",
+   "Play the press man-to-man or as a zone.",
+   "Man-to-man press: each defender guards an attacker in a full or three-quarter-court set, with the chance to run and jump (run and switch) or trap.",
+   "1-2-1-1 full-court zone press: a bigger player guards the inbounder, two guards start at the free-throw line area, the point guard is in the middle and the centre at the back.",
+   "When the ball is thrown to the corner, the inbounder's defender and the closest guard trap; the opposite guard comes to the ball-side lane elbow and reads the next pass.",
+   "The point guard takes the passing lane straight up the sideline; the centre comes up to the centre line to defend the attacker in the middle.",
+   "2-2-1, a more passive press: two guards at the free-throw line, two forwards at the centre line, the centre back at the top of the key. Encourage the offence to bring the ball up the sideline, where a trap may come; everyone shifts so the middle, the sideline pass and the basket are covered.",
+   "1-2-2 press, full or three-quarter court: a defender at the top of the key, two players at the centre line and two at the free-throw line area at the back.",
+   "1-3-1 three-quarter-court press: three players across the mid line take away the middle."
+  ],
+  "stepsZh": [
+   "根据球队的人员特点和基本打法理念选择紧逼。",
+   "运用包夹技术：包夹是紧逼的关键部分。",
+   "在全场或四分之三场紧逼，包夹的施压区域可以不同。",
+   "紧逼可以是人盯人，也可以是区域紧逼。",
+   "人盯人紧逼：每名防守人在全场或四分之三场盯防一名进攻队员，伺机换位夹击（跑动换防）或包夹。",
+   "1-2-1-1全场区域紧逼：一名个子较高的队员防守掷界外球的球员，两名后卫从罚球线附近开始，控球后卫在中间，中锋在最后。",
+   "球传到底角时，防守掷界外球队员的防守人和最近的后卫包夹；对侧后卫移到有球一侧的肘区，判断下一传。",
+   "控球后卫封住沿边线直传的传球路线；中锋上到中线，防守中路的进攻队员。",
+   "2-2-1是比较保守的紧逼：两名后卫在罚球线，两名前锋在中线，中锋在后面的弧顶。引诱对方沿边线推进，在那里可能发动包夹；所有人移动，守住中路、边线传球和篮下。",
+   "1-2-2紧逼，可以是全场也可以是四分之三场：一名防守人在弧顶，两人在中线，后面两人在罚球线附近。",
+   "1-3-1四分之三场紧逼：三名队员横向站在中线一带，封住中路。"
+  ],
+  "points": [
+   "A gambling defence: it pays only with continued effort and patience.",
+   "Its biggest value will probably come from demoralising the offence and upsetting its game.",
+   "A press can speed up the game and take the offence out of its normal style of play.",
+   "Force the ball handler to the sideline or the corner, to trap or to run and jump.",
+   "A press need not create a turnover; it makes the offence work to get the ball up the court.",
+   "The key to the man-to-man press is pressure on the ball handler.",
+   "The further the ball is from the player you guard, the further you can be from that player.",
+   "Try to allow only lob or bounce passes forward: passes back toward your offensive basket do not hurt the press, crisp passes forward do.",
+   "Use tight man principles when the attacker in your area has the ball, and floating man principles the further your player is from the ball.",
+   "As soon as the ball passes your line of defence, turn and sprint toward your defensive basket and pick up the most dangerous open attacker; strong-side players may tip the ball from behind or trap, weak-side players may intercept the pass."
+  ],
+  "pointsZh": [
+   "紧逼是一种冒险的防守，只有坚持努力、保持耐心才会有回报。",
+   "紧逼最大的价值多半在于打击对方士气、打乱对方的比赛。",
+   "紧逼可以加快比赛节奏，让对方打不出平常的风格。",
+   "把持球人逼向边线或底角，以便包夹或换位夹击。",
+   "紧逼不一定要造成失误，而是让对方推进得很吃力。",
+   "人盯人紧逼的关键是给持球人施加压力。",
+   "球离你防守的人越远，你离这个人就可以越远。",
+   "尽量只让对方向前传高吊球或击地球：往回传对紧逼没有威胁，向前的快速直传才会让紧逼陷入麻烦。",
+   "你区域里的进攻队员持球时用贴身的人盯人原则；你的人离球越远，越可以放松，按离球远近来站位。",
+   "球一越过你这条防线，立即转身向本方篮下快跑，盯住最有威胁的空位进攻队员；强侧队员可以从后面捅球或包夹，弱侧队员可以抢断传球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.287–289 (PDF pages 145–146). Steps are the skill's bullets in order, points its points of emphasis. Spots ('free throw line', 'top of the key') are kept as the book writes them, without saying which end; 'mid line' = the centre line. The Performance 1-2-1-1 press and its variations are a separate item (team defence 8). Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17), printed p.57–58; suits U16 only because the Guide closes team defence 6 and the zone parts of team offence 6 until U16 (zone defence).",
+  "notDrawn": "The book shows no diagram, and its spots ('free throw line area', 'top of the key') do not say which end — positions are not fixed.",
+  "rungs": [
+   "teamDefence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Defending inbounds plays",
+  "age": "U16",
+  "block": "routine",
+  "type": "defence",
+  "group": "Team defence situations",
+  "kind": "activity",
+  "name": "Defending inbounds plays",
+  "nameZh": "防守掷界外球战术",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.289–290",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.289–290, Advanced Level, Team Defensive Concepts, Skill 8 (the second Skill 8): Defending Inbound Plays (PDF pages 146–147)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Defending an inbounds play starts with knowing where the opponent's best players are in the set. Defend it man-to-man (screens called, switched or fought over), with a zone — often a 2-3 with three across the baseline — or a combination; protect the paint, perhaps guard the inbounder, and be set as soon as the official hands over the ball. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "防守掷界外球战术，首先要清楚对方最好的队员在阵型中的位置。可以用人盯人防守（喊出掩护，换防或从掩护上方追防）、区域防守——通常是2-3，三人横排在底线——或两者结合；守住罚球区，可以派人防守掷界外球的球员，裁判一把球交给对方就要准备好防守。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Recognise and be aware of where the best attackers are in the inbounds set.",
+   "Defend the inbounds play with a zone, man-to-man, or a combination of the two, such as a triangle zone with two defenders guarding a player each.",
+   "Defend the paint well: give no easy basket in the lane.",
+   "In man-to-man, call the screens and either switch or get over the screen to stop an easy basket.",
+   "A zone is common against an inbounds play, to stop easy baskets around the basket and also cover the perimeter shot.",
+   "A defender may guard the inbounder, to add pressure on getting the ball in.",
+   "Set up quickly and be ready to guard as soon as the official hands the ball to the inbounder."
+  ],
+  "stepsZh": [
+   "认清并留意对方最好的队员在掷界外球阵型中的位置。",
+   "防守掷界外球可以用区域防守、人盯人，或两者结合，例如三人区域防守加两名防守人各盯一人。",
+   "守好罚球区：不在罚球区内送给对方容易的得分。",
+   "打人盯人时，要喊出掩护，换防，或者从掩护上方追防，不让对方轻松得分。",
+   "对付掷界外球战术常用区域防守，既能阻止篮下的轻松得分，也能照顾外线投篮。",
+   "可以派一名防守人防守掷界外球的球员，增加对方把球传进场的难度。",
+   "迅速布好防守，裁判一把球交给掷界外球的球员，就要准备好防守。"
+  ],
+  "points": [
+   "Know where the best shooters are in the inbounds set.",
+   "In man-to-man, talk and watch for the screener rolling to the basket after the screen.",
+   "The zone usually takes the form of a 2-3, with the three players across the baseline."
+  ],
+  "pointsZh": [
+   "清楚对方最好的投手在掷界外球阵型中的位置。",
+   "打人盯人时要沟通，留意掩护人掩护后顺下。",
+   "区域防守通常是2-3，三名队员横排在底线一带。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.289–290 (PDF pages 146–147; the book numbers two skills 'Skill 8'). Steps are the skill's bullets in order, points its points of emphasis. 'The triangle zone with two defenders guarding a man' is read as the triangle-and-two (two defenders each guarding one attacker) — a reading. The defence's side of U14-a's 'Inbounds plays from under the basket and the sideline' and of this group's 'Inbounds plays against a zone'. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17), printed p.57–58; suits U16 only because the Guide closes team defence 6 and the zone parts of team offence 6 until U16 (zone defence).",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamDefence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Transition defence and scramble situations",
+  "age": "U16",
+  "block": "routine",
+  "type": "defence",
+  "group": "Team defence situations",
+  "kind": "activity",
+  "name": "Transition defence and scramble situations",
+  "nameZh": "转换防守与混乱局面",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.290–291",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.290–291, Advanced Level, Team Defensive Concepts, Skill 9: Transition Defense with Scramble Situations (PDF page 147)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Transition defence: sprint back to cover the basket and match up in zone or man. The first defender back (usually the point guard) stops the ball, then takes the first pass to the wing; the second goes to the top of the arc, then covers the basket on the pass to the wing. The scramble comes once the ball is stopped and the others are still sprinting back: they cover the ball-side post and the weak-side wing. The book's drill for it is the Laker Drill (a separate library item). A skill description.",
+  "howItRunsZh": "转换防守：快速跑回保护篮下，用区域或人盯人对位。第一个跑回来的防守人（通常是控球后卫）先堵球，然后防守传向侧翼的第一传；第二个回来的跑到三分线弧顶，球传到侧翼时去保护篮下。球被堵住、其他防守人还在快速回防时，就出现混乱局面：他们去守有球一侧的内线和弱侧侧翼。书中用来练习这项内容的是湖人练习（库中另有一项）。这是技术说明。",
+  "steps": [
+   "Sprint back to cover the basket as quickly as possible and match up with the attackers in a zone or man defence.",
+   "The first defender back, usually the point guard, works to stop the ball first, then sprints back to the lane area and guards the first pass to the wing out of the lane area.",
+   "The second defender back goes to the top of the 3-point line, then covers the basket when the pass is made to the wing.",
+   "Know that the real scramble comes when the ball is stopped and the other defenders are still sprinting back.",
+   "Once the ball is stopped, the other defenders cover the ball-side post and the weak-side wing areas."
+  ],
+  "stepsZh": [
+   "尽快跑回保护篮下，用区域或人盯人对位进攻队员。",
+   "第一个跑回来的防守人，通常是控球后卫，先设法堵球，然后快速回到罚球区一带，再离开罚球区去防守传向侧翼的第一传。",
+   "第二个跑回来的防守人先到三分线弧顶，对方把球传到侧翼时去保护篮下。",
+   "要明白：真正的混乱局面出现在球已被堵住、其他防守人还在快速回防的时候。",
+   "球被堵住后，其他防守人去守有球一侧的内线和弱侧侧翼区域。"
+  ],
+  "points": [
+   "Talk and point: communication is needed for great transition defence.",
+   "Stop the ball first in transition, or at least slow it down, to give time for more defensive help.",
+   "The key is to sprint the court and recognise where the open attackers are.",
+   "Tipping the ball from behind while sprinting back on defence should be an option.",
+   "The Laker Drill works defensive transition: talking, sprinting back, stopping the ball and then scrambling to cover the attackers."
+  ],
+  "pointsZh": [
+   "边喊边指：出色的转换防守离不开沟通。",
+   "转换时先堵球，至少让球慢下来，为更多协防争取时间。",
+   "关键是全速跑过全场，看清哪些进攻队员是空位。",
+   "快速回防时可以从后面捅球。",
+   "湖人练习练的就是转换防守：沟通、快速回防、堵球，然后混乱中补位盯人。"
+  ],
+  "variations": [
+   "Play the Laker Drill (the library's Laker Drill item), which the book names here for transition and scramble situations."
+  ],
+  "variationsZh": [
+   "进行湖人练习（库中的湖人练习项目），书中在这里推荐用它来练习转换和混乱局面。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.290–291 (PDF page 147). Steps are the skill's transition bullets in order, points its points of emphasis. The Laker Drill bullets of this skill are NOT copied here: the drill is its own item (games, from p.372–373, with this page's version as its variation), named here as a variation. Not a duplicate of the Jr. NBA 'Line Up Transition Defense Drill' (MVP Plans 2, 10), a 5 on 4 drill already tagged teamDefence.6. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17), printed p.57–58; suits U16 only because the Guide closes team defence 6 and the zone parts of team offence 6 until U16 (zone defence).",
+  "notDrawn": "A skill description; the book shows no diagram and does not fix where the attackers are when the ball is won.",
+  "rungs": [
+   "teamDefence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Help the helper: 3 on 3",
+  "age": "U16",
+  "block": "routine",
+  "type": "defence",
+  "group": "Help defence and closeouts",
+  "kind": "activity",
+  "name": "Help the helper: 3 on 3",
+  "nameZh": "补位（协防协防人）：3对3",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.367–368",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.367–368, Performance Level, Team Defensive Concepts, Skill 1: Help the Helper Situations (PDF pages 185–186)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A rotation has three parts: be in help position off the ball; play off your player to stop a ball handler who has beaten a defender (take a charge or force the pass); cover the player left open by the helper — helping the helper. Drilled 3 on 3 with attackers at both wings and the top: on a drive past a wing defender the opposite wing helps and the top defender drops to the open wing. Often the post defender helps, and a perimeter defender rotates to the post despite the size mismatch. The book shows no diagram.",
+  "howItRunsZh": "轮转分三步：无球时站在协防位置；持球人突破了自己的防守人时，放开自己的人去阻止持球人（制造带球撞人或逼对方传球）；去防守因协防而被放空的进攻队员——这就是补位（协防协防人）。用3对3练习，进攻队员站在两侧侧翼和弧顶：持球人突破一侧侧翼的防守人时，对侧侧翼的防守人协防，弧顶的防守人下撤去防守被放空的侧翼。很多时候协防的是内线防守人，这时一名外线防守人轮转去防内线，即使身高错位也要去。书中没有示意图。",
+  "steps": [
+   "In a rotation, the first part is to be in help position when playing off the ball.",
+   "The second part: when the ball handler gets by their defender and attacks the basket, play off your player to take a charge or force the ball handler to give up the ball.",
+   "The third part, helping the helper: cover the attacker left open by the rotation. If every defender is in position on each pass, this is not a big problem.",
+   "Drill it 3 on 3: one attacker at each wing and one at the top of the key.",
+   "When the ball is passed from the top to a wing, the defenders move to the proper position for the pass.",
+   "If the wing defender is beaten, the opposite wing defender covers the drive to the basket.",
+   "The defender at the top of the key helps the helper: drop down to cover the opposite wing left open by the defender helping on the drive.",
+   "Often the post defender is the one who helps: as the post defender steps out to stop the drive on the perimeter, a perimeter defender rotates to the attacking post player, many times accepting a size mismatch."
+  ],
+  "stepsZh": [
+   "轮转的第一步：无球时站在协防位置。",
+   "第二步：持球人突破了自己的防守人、攻向篮下时，放开自己的人，去制造带球撞人，或逼持球人把球传出。",
+   "第三步，补位（协防协防人）：去防守因轮转而被放空的进攻队员。如果每次传球时每名防守人都站位正确，补位就不难。",
+   "用3对3练习：两侧侧翼各一名进攻队员，弧顶一名。",
+   "球从弧顶传到侧翼时，防守人按这次传球移动到正确位置。",
+   "如果侧翼的防守人被突破，对侧侧翼的防守人去堵向篮下的突破。",
+   "弧顶的防守人去补位：下撤防守对侧侧翼——那名队员因为队友去协防突破而被放空。",
+   "很多时候协防的是内线防守人：内线防守人上前到外线阻止突破时，一名外线防守人轮转去防守对方的内线队员，常常因此出现身高错位。"
+  ],
+  "points": [
+   "All defenders move on pass air time — while the ball is in the air — so they are in position when the pass is caught.",
+   "Be aware of what could happen with each pass and ready to help stop the ball if needed.",
+   "Communication is extremely important when rotations occur."
+  ],
+  "pointsZh": [
+   "球在空中的时候所有防守人都要移动，对方接到球时已经站好位置。",
+   "每次传球都要想到可能发生什么，随时准备协防堵球。",
+   "轮转时沟通极为重要。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.367–368 (PDF pages 185–186). Steps are the skill's bullets in order (the 3 on 3 set-up from the book), points its points of emphasis. Not a duplicate of the Jr. NBA '3 on 3 from Help the Helper' (All-Star Plan 3, U14), which forces the rotation at the start and is then live — the rung map did not choose it; it could be tagged here too (Luther's call). Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only.",
+  "notDrawn": "The book shows no diagram; it places the three attackers (both wings, top of the key) but not the defenders, and not on which side the drive comes.",
+  "rungs": [
+   "teamDefence.7"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Denial to disrupt the offence's flow",
+  "age": "U16",
+  "block": "routine",
+  "type": "defence",
+  "group": "Denying the ball",
+  "kind": "activity",
+  "name": "Denial to disrupt the offence's flow",
+  "nameZh": "用阻绝打乱对方进攻节奏",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.337–338",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.337–338, Performance Level, Passing and Receiving — Defensive Passing and Receiving, Skill 1: Using Denial to Disrupt Offensive Flow (PDF pages 170–171)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Denial can do more than produce a steal. The defence learns how the opponent likes to score — from where, through whom, where the passes come from — and denies that option: the high post that reverses the ball, the catch on the wing at the arc (make it two steps off the line), or, against a driving team, denial further up the line so the floor looks small. A forced bad shot can matter as much as a steal. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "阻绝的作用不只是抢断。防守方要弄清对方喜欢怎样得分——在哪里得分、通过谁、传球从哪里来——然后阻绝这个选择：阻绝负责换边的高位；在三分线外侧翼接球的，逼对方离线两步才接到球；面对擅长突破的球队，就在更靠近持球人的方向阻绝，让场地显得很小。逼出一次不好的投篮，和一次抢断一样有价值。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Find out how the opponent is comfortable scoring: from where on the floor, from which player, where the passes come from.",
+   "If the opponent is highly effective once the ball is reversed through the high post, deny the high post so the ball cannot be reversed.",
+   "If the opponent is effective catching on the wing at the 3-point line, make the catch come two steps off the line, so the timing passes become much harder.",
+   "Against a highly effective dribble-penetrating team, deny further up the line toward the ball, so the floor looks small with few gaps to penetrate.",
+   "Count it a success when the denial forces a bad shot or an outside shot, even without a turnover."
+  ],
+  "stepsZh": [
+   "弄清对方习惯怎样得分：在场上什么位置、通过哪名队员、传球从哪里来。",
+   "如果对方通过高位换边后进攻很有效，就阻绝高位，让对方无法换边。",
+   "如果对方在三分线外侧翼接球很有效，就逼对方离三分线两步才接到球，让需要配合时机的传球变得难得多。",
+   "面对突破很有威胁的球队，在更靠近球的方向阻绝，让场地显得很小，几乎没有空当可以突破。",
+   "阻绝逼出了一次不好的投篮或外线投篮，即使没有造成失误，也算成功。"
+  ],
+  "points": [
+   "Understand how the opposing team is comfortable scoring, and use denial to alter that comfort.",
+   "Use denial to extend the offence beyond its normal spacing or to throw off its timing."
+  ],
+  "pointsZh": [
+   "弄清对方习惯怎样得分，用阻绝打破对方的舒适区。",
+   "用阻绝把对方的进攻拉到正常距离以外，或打乱对方的配合时机。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.337–338 (PDF pages 170–171). The skill is prose; steps are its examples in order in short lines, points its points of emphasis. A player's decision skill rather than a drill, on the precedent of U16-a's 'Understanding good shots'. Placed in team defence 7 by the rung map. 'Up the line' = 朝球方向 (glossary 'up the line'). Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamDefence.7"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Denial by the opponent's personnel",
+  "age": "U16",
+  "block": "routine",
+  "type": "defence",
+  "group": "Denying the ball",
+  "kind": "activity",
+  "name": "Denial by the opponent's personnel",
+  "nameZh": "根据对手人员特点阻绝",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.338–339",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.338–339, Performance Level, Passing and Receiving — Defensive Passing and Receiving, Skill 2: Denial Based on Offensive Personnel (PDF page 171)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Deny each opponent where they are most comfortable catching. On the perimeter: against the leading scorer the offence revolves around, deny all out (face-guard); an all-out overplay against a three-point shooter, a softer denial with a cushion against a driver. In the post: against a player who scores on the right block turning over the left shoulder, deny on the low side and sit on that shoulder on the catch, or make the catch one step off the block. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "在每名对手最舒服的接球位置阻绝。外线：对方进攻围绕的头号得分手，全力阻绝（面对面盯住）；对三分射手全力绕前阻绝，对擅长突破的队员松一些阻绝，留出空间防突破。内线：如果对方在右侧低位接球后从左肩转身得分，就从下方一侧阻绝，接球后贴住那一侧肩膀，或逼对方离低位一步才接到球。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Know where each opponent is most comfortable catching and scoring, and deter the catch there.",
+   "Perimeter: if the leading scorer can penetrate and shoot the three and the whole offence revolves around that player, deny all out — essentially face-guarding, allowing no catch or making every catch as hard as possible.",
+   "Against a three-point shooter, take an all-out overplaying denial position.",
+   "Against a penetrator, use a softer denial, allowing a cushion on the catch to defend the drive.",
+   "Post: against a player who scores well on the right block turning over the left shoulder, deny on the low side so the catch on the preferred side is hard; from the low side, sit on the left shoulder if the ball is caught.",
+   "Use the denial position to make the post's catch come one step off the block, throwing off the player's rhythm."
+  ],
+  "stepsZh": [
+   "弄清每名对手最习惯在哪里接球、得分，就在那里阻止对方接球。",
+   "外线：如果对方头号得分手既能突破又能投三分，整个进攻都围绕这名队员，就全力阻绝——基本上是面对面盯住，不让对方接球，或让每次接球都尽可能困难。",
+   "对三分射手，采取全力绕前的阻绝站位。",
+   "对擅长突破的队员，阻绝松一些，接球时留出距离来防突破。",
+   "内线：如果对方在右侧低位从左肩转身得分很准，就从下方一侧阻绝，让对方在习惯的一侧很难接球；站在下方一侧，对方一旦接球，就贴住其左肩。",
+   "利用阻绝站位，逼内线队员离低位一步才接到球，打乱对方的节奏。"
+  ],
+  "points": [
+   "Denial principles are necessary for team defence.",
+   "Adjusting the principles to the opponent's personnel can affect the game at this level.",
+   "Understand how individual players score and their tendencies, and adjust to disrupt their rhythm."
+  ],
+  "pointsZh": [
+   "阻绝原则是团队防守必不可少的。",
+   "根据对手人员特点调整这些原则，在这个水平上能影响比赛结果。",
+   "了解对方每名队员怎样得分、有什么习惯，相应调整，打乱对方节奏。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.338–339 (PDF page 171). The skill is prose; steps are its examples in order in short lines, points its points of emphasis. The post paragraph's garbled phrase ('a post player that is comfortable with the back to the basket; face up') is left out; step 6 keeps only 'one step off the block … throwing off the rhythm'. Face-guard = 面对面盯住 (glossary). Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamDefence.7"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Denying the perimeter L-cut",
+  "age": "U16",
+  "block": "routine",
+  "type": "defence",
+  "group": "Denying the ball",
+  "kind": "activity",
+  "name": "Denying the perimeter L-cut",
+  "nameZh": "阻绝外线L字切",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.340",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.340, Performance Level, Passing and Receiving — Defensive Passing and Receiving, Skill 3: Denying Perimeter L-Cut (PDF page 172)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "An L-cut is harder to deny than a V-cut: the cutter tries to get a foot higher than the defender's top foot and into the defender's body near the catch spot, then change direction for the entry pass. The defender does the work early — position up the line toward the passer, some space from the cutter — and never lets the cutter win the top foot at the top of the cut. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "L字切比V字切更难阻绝：切入人想把一只脚踩到比防守人上方脚更高的位置，在接球点附近贴住防守人的身体，然后变向接入球传球。防守人要提前做好工作——朝传球人方向上提站位，与切入人保持一点距离——绝不让切入人在切入的最高点抢到上方脚的位置。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Know the cut: the attacker tries to establish a foot higher than the defender's top foot and get into the defender's body near the catch spot on the wing, to change direction and open the entry pass.",
+   "Do the work early: establish position up the line toward the passer.",
+   "Keep some space from the cutter, so you can hold the position at the most critical point.",
+   "Do not let the cutter win the top-foot position at the top of the cut; the cut then ends in a steal, a late pass or a catch further out than the offence wanted."
+  ],
+  "stepsZh": [
+   "了解这种切入：进攻队员想把一只脚踩到比防守人上方脚更高的位置，在侧翼接球点附近贴住防守人的身体，借此变向，打开入球传球的路线。",
+   "提前做好工作：朝传球人方向上提，抢好位置。",
+   "与切入人保持一点距离，才能在最关键的时刻守住位置。",
+   "不让切入人在切入的最高点抢到上方脚的位置；这样切入的结果就是被抢断、传球时机被打乱，或接球点比对方想要的更远。"
+  ],
+  "points": [
+   "Do the work early.",
+   "Establish position and keep space from the cutter.",
+   "Do not allow the attacker to win the top-foot position at the top of the cut."
+  ],
+  "pointsZh": [
+   "提前做好工作。",
+   "抢好位置，与切入人保持距离。",
+   "不让进攻队员在切入的最高点抢到上方脚的位置。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.340 (PDF page 172). The skill is prose; steps are its sentences in order in short lines, points its points of emphasis. Glossary: L字切, 朝球方向上提 (up the line), 上方脚 (top foot). The chapter's Skill 5 (in-game adjustments, p.340–341) is not in the rung map and was not written. Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamDefence.7"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|The 1-2-1-1 press and its variations",
+  "age": "U16",
+  "block": "routine",
+  "type": "defence",
+  "group": "Pressure and zone defence",
+  "kind": "activity",
+  "name": "The 1-2-1-1 press and its variations",
+  "nameZh": "1-2-1-1紧逼及其变化",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.368–369",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.368–369, Performance Level, Team Defensive Concepts, Skill 2: Full Court Defensive Situation (PDF page 186)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The 1-2-1-1 full-court zone press traps the ball in the corner on the first pass: the middle player takes the first pass down the sideline, the opposite defender guards the ball-side elbow, and the back defender comes to the half-court line for the attacker in the middle. Its variations keep the same set with a different point of attack — rotate to a 2-2-1 instead of trapping, stay with the inbounder, cover the inbounder with the opposite defender, 'one and done', or drop the whole press back so the trap comes at the half-court sideline or as the ball crosses half court — each named so the press can change quickly. A skill description; the book gives no drill set-up and no diagram.",
+  "howItRunsZh": "1-2-1-1全场区域紧逼在第一传到底角时包夹：中间的队员封住沿边线的第一传，对侧防守人守住有球一侧的肘区，最后面的防守人上到中线防守中路的进攻队员。它的变化保持同样的阵型，只改变包夹点——不包夹而轮转成2-2-1、紧跟掷界外球的球员、由对侧防守人去防掷界外球的球员、“一次包夹后退守”，或者把整个紧逼往后撤，让包夹出现在中线边线附近或对方过半场时——每种变化都起个名字，便于迅速换紧逼。这是技术说明，书中没有给出练习的站位安排，也没有示意图。",
+  "steps": [
+   "Use the 1-2-1-1 full-court zone press, a basic press, to create turnovers and trapping situations.",
+   "The normal press: trap the ball in the corner on the first pass; the middle player takes the first pass down the sideline, the opposite defender guards the ball-side elbow, and the back defender comes to the half-court line to play the attacker in the middle."
+  ],
+  "stepsZh": [
+   "使用1-2-1-1全场区域紧逼——一种基本的紧逼——来制造失误和包夹机会。",
+   "常规打法：第一传到底角时包夹；中间的队员封住沿边线的第一传，对侧防守人守住有球一侧的肘区，最后面的防守人上到中线，防守中路的进攻队员。"
+  ],
+  "points": [
+   "Every version keeps the same 1-2-1-1 set with a different point of attack, and can be named so the press can be changed quickly and easily.",
+   "All the players in the press move while the pass is in the air, so the coverage is right as the pass is completed.",
+   "Practise the trap repeatedly to ensure proper technique."
+  ],
+  "pointsZh": [
+   "每种变化都保持同样的1-2-1-1阵型，只是包夹点不同；给每种变化起个名字，就能迅速、轻松地换紧逼。",
+   "球在空中时紧逼的所有队员都要移动，对方接到球时防守已经到位。",
+   "包夹的基本功非常重要，要反复练习，保证技术正确。"
+  ],
+  "variations": [
+   "Rotate to a 2-2-1 instead of trapping in the corner: the defender on the ball drops to the free-throw line area, the defender at the free-throw line drops back to the half-court line, the middle defender goes to the ball-side sideline as in the trapping press, and the back defender stays back to cover the long pass.",
+   "Stay with the inbounder: instead of trapping, the defender on the ball stays with the inbounder to the free-throw line so the ball cannot come back to that player, then stays there to form the 2-2-1.",
+   "Cover the inbounder with the opposite defender, who comes over to defend the inbounder while the trap is set in the corner.",
+   "'One and done': one trap in the corner, then retreat to a half-court man-to-man or zone defence.",
+   "Drop the press back: the inbounder's defender starts at the free-throw line, the two wing defenders at the half-court line and the middle defender in the centre circle — the trapping area is now the half-court sideline instead of the corner.",
+   "Drop it to the half-court line: the top defender starts at the centre circle and the others drop back to the defensive end in the same 1-2-1-1 set — the trap comes as the offence crosses the half-court line."
+  ],
+  "variationsZh": [
+   "不在底角包夹，而是轮转成2-2-1：防守持球人的队员撤到罚球线附近，罚球线的防守人退到中线，中间的防守人像包夹紧逼时一样到有球一侧的边线，最后面的防守人留在后面防长传。",
+   "紧跟掷界外球的球员：防守持球人的队员不包夹，而是跟住掷界外球的球员到罚球线，不让球回传给这名队员，然后留在那里组成2-2-1。",
+   "由对侧防守人去防守掷界外球的球员，同时在底角设好包夹。",
+   "“一次包夹后退守”：在底角包夹一次，然后退回半场人盯人或区域防守。",
+   "把紧逼往后撤：防守掷界外球队员的防守人从罚球线开始，两名侧翼防守人在中线，中间的防守人在中圈——包夹区域就从底角变成中线边线附近。",
+   "撤到中线：最前面的防守人从中圈开始，其他人退到防守半场，保持同样的1-2-1-1阵型——对方一过中线就包夹。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.368–369 (PDF page 186). Steps are the press's first two bullets; the book's five adjustments are the variations, in its order; points its points of emphasis. Not a duplicate of the Advanced 'Press defences' item (team defence 6), which introduces every press — this is the Performance level's 1-2-1-1 and its points of attack. Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only.",
+  "notDrawn": "The book shows no diagram; its spots ('free throw line area', 'ball side elbow') do not say which end for every player — positions are not fixed.",
+  "rungs": [
+   "teamDefence.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ }
+]

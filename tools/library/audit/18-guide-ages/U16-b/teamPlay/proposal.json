@@ -1,0 +1,484 @@
+[
+ {
+  "key": "U16|routine|Attacking a zone: zone concepts",
+  "age": "U16",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Attacking zones and presses",
+  "kind": "activity",
+  "name": "Attacking a zone: zone concepts",
+  "nameZh": "进攻区域防守：基本原则",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.299–300",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.299–300, Advanced Level, Team Offensive Concepts, Skill 5: Zone Concepts (PDF pages 151–152)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Basic concepts for attacking any zone, odd or even front: every zone looks like a 2-3 once the ball is on the baseline; dribble into the gaps so two defenders must decide; screen the zone, high or low; advance the ball quickly for a 2 on 1 or 3 on 2; get the ball into the paint to open the perimeter; use a stack; attack the four weak areas — gaps, box areas, the short corner and the rebound areas — and crash the boards, because zone defenders cover areas and block out no one. Skip passes and reversal through the post; move to the gaps as the ball moves. A skill description; the book suggests cones or chairs as zone defenders.",
+  "howItRunsZh": "进攻任何区域防守（单前锋或双前锋站位）的基本原则：球一到底线，任何区域防守都像2-3；运球插进空当，让两名防守人不知道由谁来防；给区域防守做掩护，高位或低位都可以；快速推进，制造2打1或3打2；把球打进罚球区，拉开外线；使用叠站；攻击四个薄弱区域——空当、罚球区两侧的方框区域、短底角和篮板区——并且冲抢篮板，因为区域防守人只负责区域，不卡位。用跨场传球、通过内线换边；球移动时移到空当。这是技术说明，书中建议用标志桶或椅子代表区域防守人。",
+  "steps": [
+   "Know that all zones look alike when the ball goes to the baseline: a 2-3, with a defender on the ball on the baseline, one in the post, one on the help side and the two others at the top.",
+   "Use a dribble into the gaps of the zone, so the defence is unsure who covers the dribbler.",
+   "Screen the zone, high or low: the screen causes indecision for zone defenders just as against man-to-man.",
+   "Advance the ball quickly to create a 2 on 1 or 3 on 2 advantage.",
+   "Make a great effort to get the ball into the paint (the lane area) to open up the perimeter.",
+   "Use a stack: two players at the free-throw line, on the lane line on either side, or in the block area.",
+   "Attack the four vulnerable areas of any zone: the gaps between two defenders; the box areas (the book: 'area on the free-throw line blocks'); the 12-foot (about 3.7 m) short corner on the baseline; and the rebound areas — both blocks and the area in front of the free-throw line.",
+   "Crash the offensive boards: zone defenders are each responsible for an area and do not block out a player."
+  ],
+  "stepsZh": [
+   "要知道球到底线时所有区域防守看起来都一样：变成2-3，底线一名防守人防持球人，一人在内线，一人在协防侧，另外两人在上面。",
+   "运球插进区域防守的空当，让防守方拿不准由谁来防运球人。",
+   "给区域防守做掩护，高位或低位都可以：掩护会让区域防守人犹豫，就像对付人盯人一样。",
+   "快速推进，制造2打1或3打2的优势。",
+   "全力把球打进罚球区（禁区），以拉开外线。",
+   "使用叠站：两名队员站在罚球线、任意一侧的罚球区边线，或低位区域。",
+   "攻击任何区域防守都有的四个薄弱区域：两名防守人之间的空当；方框区域（书中称“罚球区两侧位置的区域”）；底线12英尺（约3.7米）处的短底角；篮板区——两侧低位和罚球线前面的区域。",
+   "冲抢进攻篮板：区域防守人各自负责一块区域，不会对某名队员卡位。"
+  ],
+  "points": [
+   "Stand in the gaps of the zone; cones or chairs as the zone defenders show this easily.",
+   "The ball must move or the players must move to attack a zone, whatever its type.",
+   "The ball must cross the rim line (the imaginary line from rim to rim) to gain an advantage.",
+   "Advancing the ball against a zone, the primary break's lay-up will probably not be there; look for the secondary break ending in jump shots from the wing.",
+   "Skip passes wing to wing or wing to baseline are effective for a shot against a zone.",
+   "Reverse the ball best through the low, mid or high post: the post turns opposite and passes to the open area.",
+   "Move to the gaps while the ball is being passed, so you can set your feet for the shot as you catch."
+  ],
+  "pointsZh": [
+   "站在区域防守的空当里；用标志桶或椅子代表区域防守人，很容易看清空当。",
+   "进攻任何类型的区域防守，要么球动，要么人动。",
+   "球必须越过篮筐线（连接两个篮筐的假想线）才能获得进攻优势。",
+   "对付区域防守推进时，第一波快攻多半打不出上篮；要找第二波快攻，在侧翼跳投。",
+   "从一侧侧翼跨场传到另一侧侧翼，或从侧翼传到底线，是对付区域防守获得投篮机会的有效办法。",
+   "换边最好通过低位、中位或高位：内线队员转向另一侧，把球传到空位区域。",
+   "球在传递时就移到空当里，接球时脚已站好，可以投篮。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.299–300 (PDF pages 151–152). Steps are the skill's bullets in order, points its points of emphasis (continued on p.300). Not a duplicate: no library item covers attacking a zone (U14-a left Skill 5 out — zone closed until U16). 12 feet ≈ 3.7 m. Glossary: 叠站 (stack), 短底角, 跨场传球, 篮筐线. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17), printed p.57–58; suits U16 only because the Guide closes team defence 6 and the zone parts of team offence 6 until U16 (zone defence).",
+  "notDrawn": "A skill description; the book shows no diagram and names areas, not spots.",
+  "rungs": [
+   "teamOffence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Breaking a zone press",
+  "age": "U16",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Attacking zones and presses",
+  "kind": "activity",
+  "name": "Breaking a zone press",
+  "nameZh": "破区域紧逼",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.301–302",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.301–302, Advanced Level, Team Offensive Concepts, Skill 7: Press-Break Concepts — the zone-press parts (PDF pages 152–153)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Against a zone press, dribble very little: look the situation over before putting the ball on the floor and get a quick pass forward; against a passive press such as a 2-2-1 three-quarter-court press, stretch the defence with the best shooter on the baseline at the offensive end; and keep the ball out of the corners, where a trapping zone press is most effective. The rest of the book's press-break concepts (spacing, three passing options, inbounding against pressure) are U14-a's 'Breaking man-to-man pressure' and apply against zone presses too. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "对付区域紧逼要尽量少运球：把球放到地上之前先观察局面，争取快速向前传球；对付比较保守的紧逼，如四分之三场2-2-1紧逼，让最好的投手站在前场底线，把防守拉开；不要让球进入底角——那是包夹型区域紧逼最有效的地方。书中其余的破紧逼原则（拉开间距、三个传球选择、在压迫下掷界外球）见U14-a的“破人盯人紧逼”，对区域紧逼同样适用。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Dribble very little against a zone press; do not waste your dribble.",
+   "Look the situation over before you ever put the ball on the floor, and try to get a quick pass forward.",
+   "Against a passive press such as a 2-2-1 three-quarter-court press, stretch the defence by having your best shooter on the baseline at your offensive end."
+  ],
+  "stepsZh": [
+   "对付区域紧逼要尽量少运球；不要浪费运球。",
+   "把球放到地上之前先观察局面，争取快速向前传球。",
+   "对付比较保守的紧逼，如四分之三场2-2-1紧逼，让本队最好的投手站在前场底线，把防守拉开。"
+  ],
+  "points": [
+   "Keep the ball out of the corners against a trapping zone press: that is the area where the press is most effective."
+  ],
+  "pointsZh": [
+   "面对包夹型区域紧逼，不要让球进入底角：那是紧逼最有效的区域。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.301–302 (PDF pages 152–153): exactly the three zone-press bullets and the one zone-press point that U14-a's 'Breaking man-to-man pressure' left out for U16 (that item's checkNote names them). Thin — three steps and one point — because that is all the book says about zone presses here; the shared press-break bullets were not copied (no duplicate). Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17), printed p.57–58; suits U16 only because the Guide closes team defence 6 and the zone parts of team offence 6 until U16 (zone defence).",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamOffence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Inbounds plays against a zone",
+  "age": "U16",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Attacking zones and presses",
+  "kind": "activity",
+  "name": "Inbounds plays against a zone",
+  "nameZh": "对付区域防守的掷界外球战术",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.302–303",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.302–303, Advanced Level, Team Offensive Concepts, Skill 8: Inbounds Concepts from under the Basket and Sideline — the zone parts (PDF page 153)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Have inbounds plays for both man and zone defence, and one that works against either; against a zone, overload the ball side — three attackers in the area of two zone defenders. Everything else about inbounds plays (the signal, the box set, the best shooter first, the screener rolling back) is U14-a's 'Inbounds plays from under the basket and the sideline'. A skill description; the book gives no play and no drill set-up.",
+  "howItRunsZh": "要准备分别对付人盯人和区域防守的掷界外球战术，以及一套两种防守都能用的战术；对付区域防守时，在有球一侧形成人数优势——两名区域防守人的区域里站三名进攻队员。掷界外球的其他内容（信号、方形站位、首选最好的投手、掩护人回顺）见U14-a的“底线和边线掷界外球战术”。这是技术说明，书中没有给出具体战术或练习的站位安排。",
+  "steps": [
+   "Have inbounds plays for both man and zone defence, and a play that can be used against either defence.",
+   "Against a zone defence, overload the ball side: three attackers in the zone area of two defenders."
+  ],
+  "stepsZh": [
+   "准备分别对付人盯人和区域防守的掷界外球战术，以及一套两种防守都能用的战术。",
+   "对付区域防守时，在有球一侧形成人数优势：两名防守人负责的区域里站三名进攻队员。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.302–303 (PDF page 153): the bullet and the point U14-a's 'Inbounds plays from under the basket and the sideline' left out for U16 (that item's checkNote names them). Very thin — two lines — because that is all the book says about inbounding against a zone; written because the rung map names the zone inbounds part. Luther may prefer it as a line in the slot's text rather than an item. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17), printed p.57–58; suits U16 only because the Guide closes team defence 6 and the zone parts of team offence 6 until U16 (zone defence).",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamOffence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Secondary transition and the extra pass",
+  "age": "U16",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Spacing and transition",
+  "kind": "activity",
+  "name": "Secondary transition and the extra pass",
+  "nameZh": "第二波快攻与多传一次",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.370–371",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.370–371, Performance Level, Team Offensive Concepts, Skill 1: Primary and Secondary Transition (PDF page 187)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "At this level the secondary break scores more often than the primary one, because defenders can stop the first lay-up. The ball is centred between the lane lines as soon as possible; with the rim line as the reference, when the attack goes right the players on the left are ready to catch and shoot when the ball is reversed across it; and one more pass finds the open player as the defence closes out — the defence can guard the first pass across the rim line, not the second. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "这个水平上，第二波快攻比第一波更容易得分，因为防守人能堵住第一次上篮。球要尽快到达两条罚球区边线之间的中路；以篮筐线为参照，进攻走右侧时，左侧的队员要做好准备，球越过篮筐线换过来时接球就投；防守扑过来时再多传一次找到空位队友——防守能守住越过篮筐线的第一传，守不住第二传。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Expect the secondary break, more than the primary, to lead to a basket at this level: defenders can stop the first lay-up.",
+   "In the secondary break, find the open player once the offence is spaced appropriately.",
+   "If the offence attacks the right-hand side, the players on the left-hand side are in position to catch and shoot when the ball is reversed to them across the rim line.",
+   "Often make one more pass to an open teammate as the defence closes out to the ball."
+  ],
+  "stepsZh": [
+   "这个水平上，第二波快攻比第一波更可能得分：防守人能堵住第一次上篮。",
+   "第二波快攻中，进攻拉开合适的间距后，把球传给空位队员。",
+   "如果进攻走右侧，左侧的队员要站好位置，球越过篮筐线换到这一侧时接球就投。",
+   "防守扑向持球人时，常常要再多传一次给空位队友。"
+  ],
+  "points": [
+   "Centre the ball in the middle of the floor, between the free-throw lane lines, as soon as possible.",
+   "Use the rim line as the reference: an imaginary line from basket to basket down the middle of the court, dividing it into two sides.",
+   "One more pass is usually needed: the defence can defend the first pass that crosses the rim line but not the second — for example, making four passes from one baseline to the other."
+  ],
+  "pointsZh": [
+   "尽快把球带到场地中路，两条罚球区边线之间。",
+   "以篮筐线为参照：从一个篮筐到另一个篮筐、沿场地中间的假想线，把场地分成两半。",
+   "通常需要多传一次：防守能守住越过篮筐线的第一传，却守不住第二传——例如从一端底线到另一端底线传四次球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.370–371 (PDF pages 187–188; p.371 is a photograph page). Steps are the skill's bullets in order, points its points of emphasis. Not a duplicate of the Advanced 'Primary and secondary transition' (U10, teamOffence.5, p.292–294): that one fills the lanes and lists the break's options; this one is the Performance level's reversal across the rim line and the extra pass. The two could form a series (Advanced, then Performance) — not proposed, Luther's call. Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamOffence.7",
+   "teamOffence.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Weak-side play on offence",
+  "age": "U16",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Spacing and transition",
+  "kind": "activity",
+  "name": "Weak-side play on offence",
+  "nameZh": "进攻中的弱侧打法",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.373–374",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.373–374, Performance Level, Team Offensive Concepts, Skill 3: Offensive Weak-Side Play (PDF pages 188–189)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Weak-side attackers keep their defenders busy so they cannot help: they read two or three passes ahead, move or space out for a shot, try to make their defender turn their back to the ball, cut after a pass and go opposite the ball when it does not come, and use teammates cutting into their area as screeners — or screen for them. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "弱侧的进攻队员要让自己的防守人忙个不停，无法协防：提前预判两三次传球之后的局面，通过移动或拉开站位准备接球投篮，设法让防守人背对着球，传球后切入，接不到球就往球的反方向走，利用切到自己区域的队友做掩护——或者给队友做掩护。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "On the weak side, stay aware of what may happen and of what will happen two or three passes ahead of the ball.",
+   "Keep your defender busy so they are slower to help stop the ball: by moving, or by spacing out properly to receive a pass for a shot.",
+   "Try to make your defender turn their back to the ball, so they cannot help on the ball handler — and you get open more easily if they find it hard to divide their attention.",
+   "After making a pass, look to cut; if the ball does not come, go opposite the ball, so the cutter is now on the weak side."
+  ],
+  "stepsZh": [
+   "在弱侧要对可能发生的情况保持警觉，预判球再传两三次之后会发生什么。",
+   "让自己的防守人忙个不停，使其不能很快去协防堵球：靠不断移动，或者拉开合适的站位准备接球投篮。",
+   "设法让防守人背对着球，这样就无法协防持球人——防守人顾此失彼时，你也更容易摆脱。",
+   "传球后找机会切入；接不到球就往球的反方向走，切入人就到了弱侧。"
+  ],
+  "points": [
+   "Cutting to the ball on the weak side, or at least making the defender think you will cut, is overall awareness.",
+   "Use your teammates as screens whenever they cut into your territory; if you do not get the ball, make yourself available as a screen for a teammate."
+  ],
+  "pointsZh": [
+   "在弱侧向球切入，或者至少让防守人以为你要切入，这就是全场意识。",
+   "队友切到你的区域时，就利用队友做掩护；如果接不到球，就去给队友做掩护。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.373–374 (PDF pages 188–189). Steps are the skill's bullets in order, points its points of emphasis (p.374). Neutral wording for the defender (their / 防守人). Screens are open at U16. Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamOffence.7",
+   "teamOffence.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|compete|Full-court lay-ups: 50 in a minute",
+  "age": "U16",
+  "block": "compete",
+  "type": "teamPlay",
+  "group": "Competitive warm-ups",
+  "kind": "activity",
+  "name": "Full-court lay-ups: 50 in a minute",
+  "nameZh": "全场上篮：一分钟50个",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.375–377",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.375–377, Performance Level, Team Offensive Concepts, Skill 5: Competitive Warm-Up, full court layups (PDF pages 189–190)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Two lines, one under the basket at each end, the first three in each line with a ball. Speed dribble the length of the court for a lay-up and stay at that end; the next player without a ball takes the made lay-up out of the net and dribbles the other way. Goal: 50 made lay-ups in one minute; right hand one day, left hand the next. The book shows no diagram.",
+  "howItRunsZh": "两列队伍，两端篮下各一列，每列前三人各持一球。快速运球跑过全场上篮，上篮后留在这一端；下一名没有球的队员从篮网下拿起投进的球，向另一端运球上篮。目标：一分钟投进50个上篮；一天用右手，第二天用左手。书中没有示意图。",
+  "steps": [
+   "Two lines, one starting under the basket at each end; the first three players in each line have a ball.",
+   "Speed dribble the full court and make a lay-up at the other end.",
+   "Stay at the end where you shot the lay-up.",
+   "The next player in line without a ball grabs the made lay-up out of the net and dribbles to the other end for a lay-up.",
+   "Goal: 50 made lay-ups in one minute."
+  ],
+  "stepsZh": [
+   "两列队伍，两端篮下各一列；每列前三名队员各持一球。",
+   "快速运球跑过全场，在另一端上篮。",
+   "上篮后留在这一端。",
+   "这一列下一名没有球的队员从篮网下拿起投进的球，运球到另一端上篮。",
+   "目标：一分钟投进50个上篮。"
+  ],
+  "points": [
+   "Do the drill on several days before making it competitive, so the players know the skills and the rotation.",
+   "Use right-handed dribbling and lay-ups one day and left-handed the next.",
+   "Competition — keeping score, using time, or both — adds pressure to execute the warm-up correctly and quickly.",
+   "These drills build a sense of accomplishment; the players encourage one another to reach the goal."
+  ],
+  "pointsZh": [
+   "先练几天再加入比赛，让队员熟悉技术和轮换路线。",
+   "一天用右手运球上篮，第二天用左手。",
+   "加入比赛——计分、计时或两者兼用——能给热身增加压力，要求做得又对又快。",
+   "这些练习能带来成就感；为了完成目标，队员们会互相鼓励。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.375 (points p.376–377) (PDF pages 189–190), one of the four drills of the Performance team chapter's Competitive Warm-Up (one item each — four drills, not merged). Steps are the drill's bullet in order; points are the skill's general points of emphasis plus the drill's own. Filed teamPlay / compete (scored against a one-minute goal) because the rung map names the competitive warm-ups under team offence 7–8. Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only.",
+  "notDrawn": "The book shows no diagram; 'under the basket at each end' does not fix on which side of the rim each line stands.",
+  "rungs": [
+   "teamOffence.7",
+   "teamOffence.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|compete|Full-court jump shots: 22 in a minute",
+  "age": "U16",
+  "block": "compete",
+  "type": "teamPlay",
+  "group": "Competitive warm-ups",
+  "kind": "activity",
+  "name": "Full-court jump shots: 22 in a minute",
+  "nameZh": "全场跳投：一分钟22个",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.375–377",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.375–377, Performance Level, Team Offensive Concepts, Skill 5: Competitive Warm-Up, full court jump shots (PDF pages 189–190)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A line in each corner of the court; the first players in two opposite corners have a ball. Pass straight down the court to the first player in the line without a ball, run for the return pass and shoot a jump shot; the shooter stays at that end and the player who passed for the shot rebounds, passes to the corner line and joins it. Goal: 22 made shots in one minute; a made three may count two. The book shows no diagram.",
+  "howItRunsZh": "球场四个角各一列；两个对角的第一名队员各持一球。把球沿边线方向直传到场地另一端那一列没有球的第一名队员，然后跑过去接回传球跳投；投篮人留在那一端，给投篮人传球的队员抢篮板，把球传给底角那一列的队员并排到那一列。目标：一分钟投进22个；投进三分可以算两个。书中没有示意图。",
+  "steps": [
+   "One line in each corner of the court; the first players in two opposite corners have a ball (the book: 'the first two players in opposite corners with a basketball').",
+   "Pass the ball straight down the court to the first player in the line that does not have a ball.",
+   "Run to receive a pass back from the player you just passed to, and shoot a jump shot.",
+   "The shooter stays in the line they passed to; the player who passed for the shot is the rebounder, passes the ball to the player in the corner line and rotates to that line.",
+   "Goal: 22 made field goals in one minute."
+  ],
+  "stepsZh": [
+   "球场四个角各站一列；两个对角的第一名队员各持一球（书中原文：“对角的头两名队员持球”）。",
+   "把球沿场地纵向直传给场地另一端没有球那一列的第一名队员。",
+   "跑过去接这名队员的回传球，跳投。",
+   "投篮人留在自己传球过去的那一列；给投篮人传球的队员负责抢篮板，把球传给底角那一列的队员，然后排到那一列。",
+   "目标：一分钟投进22个。"
+  ],
+  "points": [
+   "Do the drill on several days before making it competitive, so the players know the skills and the rotation.",
+   "Made three-point shots may count two points.",
+   "Competition — keeping score, using time, or both — adds pressure to execute the warm-up correctly and quickly.",
+   "These drills build a sense of accomplishment; the players encourage one another to reach the goal."
+  ],
+  "pointsZh": [
+   "先练几天再加入比赛，让队员熟悉技术和轮换路线。",
+   "投进三分球可以算两分。",
+   "加入比赛——计分、计时或两者兼用——能给热身增加压力，要求做得又对又快。",
+   "这些练习能带来成就感；为了完成目标，队员们会互相鼓励。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.375 (points p.376–377) (PDF pages 189–190), one of the four drills of the Performance team chapter's Competitive Warm-Up (one item each — four drills, not merged). Steps are the drill's bullet in order; points are the skill's general points of emphasis plus the drill's own. Filed teamPlay / compete (scored against a one-minute goal) because the rung map names the competitive warm-ups under team offence 7–8. Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only. Reading: 'the first two players in opposite corners' = the first player of each of two opposite corners; 'opposite' may mean the two corners at either end of one sideline (passing straight down the court) — the item keeps the book's words.",
+  "notDrawn": "The book shows no diagram, and which two corners start with a ball (and so the passing pattern) is not fixed by the text.",
+  "rungs": [
+   "teamOffence.7",
+   "teamOffence.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|compete|Five-ball shooting: 25 in a minute",
+  "age": "U16",
+  "block": "compete",
+  "type": "teamPlay",
+  "group": "Competitive warm-ups",
+  "kind": "activity",
+  "name": "Five-ball shooting: 25 in a minute",
+  "nameZh": "五球投篮：一分钟25个",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.375–377",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.375–377, Performance Level, Team Offensive Concepts, Skill 5: Competitive Warm-Up, five-ball shooting (PDF pages 189–190)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The four corner lines of the full-court jump shots, the balls with the front players at one end and the second players at the other. A middle player runs the length passing to a corner player, who passes across for a lay-up; then the middle player and the lay-up passer each come off the corners for a jump shot. The lay-up maker becomes the middle player going the other way, shooters rebound their own shot and stay in the lines. Goal: 25 baskets in one minute; a made three may count two. The book shows no diagram.",
+  "howItRunsZh": "用全场跳投的四角四列：一端两列的排头持球，另一端两列的第二名队员持球。中间一名队员跑向另一端，把球传给底角一名队员，这名队员横传给对面底角的队员上篮；然后中间队员和传球上篮的队员分别从底角接球跳投。上篮的队员成为反方向的中间队员，投篮人抢自己的篮板，留在队列里。目标：一分钟投进25个；投进三分可以算两个。书中没有示意图。",
+  "steps": [
+   "Use the same four corners as the full-court jump shots: the balls are with the front players of both lines at one end and the second players of both lines at the other end.",
+   "A middle player passes to a corner player without a ball while running to the opposite end.",
+   "The corner player who received the pass passes to the other corner for a lay-up.",
+   "The middle player goes behind the corner player they passed to and receives a pass from the player in the opposite corner for a jump shot.",
+   "The player who passed for the lay-up goes behind and receives the ball from the other corner for a jump shot.",
+   "The player who just made the lay-up becomes the middle player going the other direction.",
+   "Shooters rebound their own shot, pass the ball to the corner player in front, and stay in the lines.",
+   "The players who just passed for the jump shots now run the opposite direction, receiving and passing for a lay-up and jump shots.",
+   "Goal: 25 baskets in one minute."
+  ],
+  "stepsZh": [
+   "用和全场跳投一样的四角站位：一端两列的排头持球，另一端两列的第二名队员持球。",
+   "中间一名队员边向另一端跑，边把球传给一名没有球的底角队员。",
+   "接到传球的底角队员把球传给另一侧底角的队员上篮。",
+   "中间队员绕到刚才接自己传球的底角队员身后，接对面底角队员的传球跳投。",
+   "传球上篮的队员绕到身后，接另一侧底角的传球跳投。",
+   "刚刚上篮的队员成为反方向的中间队员。",
+   "投篮人抢自己的篮板，把球传给前面的底角队员，留在队列里。",
+   "刚才传球给跳投的队员现在向反方向跑，接球、传球，完成一次上篮和跳投。",
+   "目标：一分钟投进25个。"
+  ],
+  "points": [
+   "Do the drill on several days before making it competitive, so the players know the skills and the rotation.",
+   "Emphasise running hard: the player making the lay-up turns around at once to get the ball out of the net and be the middle player going the opposite direction.",
+   "Made three-point shots may count two points.",
+   "Competition — keeping score, using time, or both — adds pressure to execute the warm-up correctly and quickly.",
+   "These drills build a sense of accomplishment; the players encourage one another to reach the goal."
+  ],
+  "pointsZh": [
+   "先练几天再加入比赛，让队员熟悉技术和轮换路线。",
+   "强调全力奔跑：上篮的队员立刻转身，从篮网下拿球，成为反方向的中间队员。",
+   "投进三分球可以算两分。",
+   "加入比赛——计分、计时或两者兼用——能给热身增加压力，要求做得又对又快。",
+   "这些练习能带来成就感；为了完成目标，队员们会互相鼓励。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.375–376 (points p.376–377) (PDF pages 189–190), one of the four drills of the Performance team chapter's Competitive Warm-Up (one item each — four drills, not merged). Steps are the drill's bullet in order; points are the skill's general points of emphasis plus the drill's own. Filed teamPlay / compete (scored against a one-minute goal) because the rung map names the competitive warm-ups under team offence 7–8. Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only. The book's description is dense; steps follow its sentences one by one without filling gaps (it does not say where the middle player starts).",
+  "notDrawn": "The book shows no diagram, and the description does not fix where the middle player starts or which corners pass to which.",
+  "rungs": [
+   "teamOffence.7",
+   "teamOffence.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|compete|Perfect lay-up drill: 25 points in a minute",
+  "age": "U16",
+  "block": "compete",
+  "type": "teamPlay",
+  "group": "Competitive warm-ups",
+  "kind": "activity",
+  "name": "Perfect lay-up drill: 25 points in a minute",
+  "nameZh": "完美上篮练习：一分钟25分",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.376–377",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.376–377, Performance Level, Team Offensive Concepts, Skill 5: Competitive Warm-Up, perfect layup drill (PDF page 190)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Three lines at one end; the ball goes to the middle, the same side, back to the middle and to the opposite side for a lay-up, a second ball starting when the first reaches half court. The middle player becomes the outlet by the sideline, the player opposite the lay-up takes the ball from the net and throws a two-handed overhead pass to the outlet, who throws a baseball pass to the next player in the corner at the other end to start again from that side. Scoring: 2 when the lay-up does not touch the rim, 1 when it touches the rim and goes in, 0 for a miss. Goal: 25 points in one minute. The book shows no diagram.",
+  "howItRunsZh": "一端站三列；球传到中间，再传回同侧，再传到中间，然后传到另一侧上篮；第一个球到半场时第二个球开始，练习连续进行。中间队员到上篮一侧的边线旁当接应人，上篮另一侧的队员从篮网下拿球，用双手头顶传球传给接应人，接应人用棒球式传球传给另一端底角那一列的下一名队员，从那一侧重新开始。计分：上篮不碰篮筐进算2分，碰篮筐进算1分，不进0分。目标：一分钟25分。书中没有示意图。",
+  "steps": [
+   "Three lines at one end; the first two players on one side have a ball.",
+   "Pass the ball to the middle, then to the same side, back to the middle, then to the opposite side for a lay-up.",
+   "Start the second ball when the first reaches half court, so the drill is continuous.",
+   "The middle player is the outlet on the same side as the lay-up, standing next to the sideline.",
+   "The player opposite the lay-up gets the ball out of the basket and makes a two-handed overhead pass to the outlet.",
+   "The outlet makes a baseball pass to the next player in line in the corner at the other end, who starts the drill from the other side; as soon as that pass is completed the passing to the middle starts.",
+   "Score each lay-up: 2 points when the ball does not touch the rim, 1 point when it touches the rim and goes in, 0 for a miss.",
+   "Goal: 25 points in one minute."
+  ],
+  "stepsZh": [
+   "一端站三列；一侧那一列的头两名队员各持一球。",
+   "把球传到中间，再传回同侧，再传到中间，然后传到另一侧上篮。",
+   "第一个球到达半场时，第二个球开始，让练习连续进行。",
+   "中间的队员到上篮同一侧的边线旁，当接应人。",
+   "上篮另一侧的队员从篮网下拿球，用双手头顶传球传给接应人。",
+   "接应人用棒球式传球，把球传给另一端底角那一列的下一名队员，由这名队员从另一侧开始；这一传一完成，就开始向中间传球。",
+   "每次上篮计分：球没碰篮筐直接进算2分，碰到篮筐后进算1分，不进0分。",
+   "目标：一分钟25分。"
+  ],
+  "points": [
+   "Do the drill on several days before making it competitive, so the players know the skills and the rotation.",
+   "The players touch the baseline before they get back in line.",
+   "Competition — keeping score, using time, or both — adds pressure to execute the warm-up correctly and quickly.",
+   "These drills build a sense of accomplishment; the players encourage one another to reach the goal."
+  ],
+  "pointsZh": [
+   "先练几天再加入比赛，让队员熟悉技术和轮换路线。",
+   "队员回到队列前要先摸一下底线。",
+   "加入比赛——计分、计时或两者兼用——能给热身增加压力，要求做得又对又快。",
+   "这些练习能带来成就感；为了完成目标，队员们会互相鼓励。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.376 (points p.376–377) (PDF page 190), one of the four drills of the Performance team chapter's Competitive Warm-Up (one item each — four drills, not merged). Steps are the drill's bullet in order; points are the skill's general points of emphasis plus the drill's own. Filed teamPlay / compete (scored against a one-minute goal) because the rung map names the competitive warm-ups under team offence 7–8. Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only. Not a duplicate of the library's weave or three-line passing drills: this is the book's scored, continuous two-ball version.",
+  "notDrawn": "The book shows no diagram; the three lines' spots at the baseline and the corner the outlet passes to are not fixed by the text.",
+  "rungs": [
+   "teamOffence.7",
+   "teamOffence.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ }
+]

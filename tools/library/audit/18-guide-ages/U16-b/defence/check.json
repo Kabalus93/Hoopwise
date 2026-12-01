@@ -1,0 +1,124 @@
+{
+ "U16|routine|Run and jump defence": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: 换位夹击 reads as a double team (夹击 = pincer / trap), but the book is explicit that run and jump is a SWITCH — 'also called run and switch defense'; 'the defender that is guarding the dribbler will leave the dribbler' (p.283–284). Only one defender is on the ball at any time. nameZh, howItRunsZh and pointsZh[2] now say 跑动换防, the batch's own glossary entry for run and switch. The U14-a glossary entry 'run-and-jump = 换位夹击' should change to 跑动换防 (and U14-a items using 换位夹击 checked).",
+   "Step 1 said 'Play it in a full-court setting'; the book says it 'is usually performed in a full court defensive setting' (howItRuns already says 'usually')."
+  ],
+  "fixed": {
+   "nameZh": "跑动换防（run-and-jump）",
+   "howItRunsZh": "跑动换防（run-and-jump，英文又称run and switch）通常在全场使用，靠的是出其不意：对方运球推进时，防守运球人附近那名进攻队员的防守人离开自己的人，冲向运球人；原来防守运球人的队员则快跑去防守被放空的进攻队员。在运球人低头或运球失控时使用最有效。教学时用全场2对2：两名防守人从罚球线开始，两名进攻队员设法把球推进。书中没有示意图。",
+   "steps": [
+    "Usually play it in a full-court setting; it relies on surprising the offence.",
+    "As the ball is dribbled up the court, the defender guarding a player close to the dribbler leaves that player and runs to guard the dribbler.",
+    "The defender who was guarding the dribbler leaves the dribbler and sprints to the attacker left open.",
+    "Time it for when the dribbler has the head down or is out of control.",
+    "Teach it with both defenders at the free-throw line in a full-court setting and two attackers working to advance the ball down the court.",
+    "As one attacker dribbles to the middle of the court, the help defender runs to cover the dribbler while the dribbler's defender jumps to cover the open attacker."
+   ],
+   "stepsZh": [
+    "通常在全场使用；它靠的是出其不意。",
+    "对方运球推进时，防守运球人附近那名进攻队员的防守人离开自己的人，跑去防守运球人。",
+    "原来防守运球人的队员离开运球人，快跑去防守被放空的进攻队员。",
+    "在运球人低头或运球失控时发动。",
+    "教学时在全场进行：两名防守人站在罚球线，两名进攻队员设法把球推进到前场。",
+    "一名进攻队员运球到场地中路时，协防的防守人跑去防守运球人，原来防守运球人的队员跳过去防守空位的进攻队员。"
+   ],
+   "pointsZh": [
+    "“跑”指防守人冲向运球人；“跳”指原来防守运球人的队员换去防守空位的进攻队员。",
+    "冲向运球人的防守人要快跑，接近时举起双手，阻止对方传高球。",
+    "冲向运球人的防守人要喊“换”——这一声喊发动跑动换防。"
+   ]
+  }
+ },
+ "U16|routine|Trapping defence: the L trap": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Zone defences: 2-3, 1-3-1, 1-2-2 and 3-2": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Time and score situations on defence": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Press defences: man-to-man and zone presses": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: run and jump rendered 换位夹击 (reads as a double team); the book's run and jump is a switch ('run and switch', p.288 and p.283). howItRunsZh, stepsZh[4] and pointsZh[3] now say 跑动换防. English unchanged — every bullet and point of Skill 8 (p.287–289) is there, in order."
+  ],
+  "fixed": {
+   "howItRunsZh": "紧逼可以在全场或四分之三场进行，要符合球队的人员和打法理念，核心是包夹。人盯人紧逼每人盯一名对手，伺机跑动换防或包夹；区域紧逼有1-2-1-1（在底角包夹，对侧后卫到有球一侧肘区判断下一传，控球后卫封住沿边线的传球路线，中锋上到中线）、比较保守的2-2-1、1-2-2和四分之三场的1-3-1。把球逼向边线或底角，只允许对方向前传高吊球或击地球，球越过自己这条防线后立即快速回防。这是技术说明，书中没有给出练习的站位安排，也没有示意图。",
+   "stepsZh": [
+    "根据球队的人员特点和基本打法理念选择紧逼。",
+    "运用包夹技术：包夹是紧逼的关键部分。",
+    "在全场或四分之三场紧逼，包夹的施压区域可以不同。",
+    "紧逼可以是人盯人，也可以是区域紧逼。",
+    "人盯人紧逼：每名防守人在全场或四分之三场盯防一名进攻队员，伺机跑动换防（run-and-jump）或包夹。",
+    "1-2-1-1全场区域紧逼：一名个子较高的队员防守掷界外球的球员，两名后卫从罚球线附近开始，控球后卫在中间，中锋在最后。",
+    "球传到底角时，防守掷界外球队员的防守人和最近的后卫包夹；对侧后卫移到有球一侧的肘区，判断下一传。",
+    "控球后卫封住沿边线直传的传球路线；中锋上到中线，防守中路的进攻队员。",
+    "2-2-1是比较保守的紧逼：两名后卫在罚球线，两名前锋在中线，中锋在后面的弧顶。引诱对方沿边线推进，在那里可能发动包夹；所有人移动，守住中路、边线传球和篮下。",
+    "1-2-2紧逼，可以是全场也可以是四分之三场：一名防守人在弧顶，两人在中线，后面两人在罚球线附近。",
+    "1-3-1四分之三场紧逼：三名队员横向站在中线一带，封住中路。"
+   ],
+   "pointsZh": [
+    "紧逼是一种冒险的防守，只有坚持努力、保持耐心才会有回报。",
+    "紧逼最大的价值多半在于打击对方士气、打乱对方的比赛。",
+    "紧逼可以加快比赛节奏，让对方打不出平常的风格。",
+    "把持球人逼向边线或底角，以便包夹或跑动换防。",
+    "紧逼不一定要造成失误，而是让对方推进得很吃力。",
+    "人盯人紧逼的关键是给持球人施加压力。",
+    "球离你防守的人越远，你离这个人就可以越远。",
+    "尽量只让对方向前传高吊球或击地球：往回传对紧逼没有威胁，向前的快速直传才会让紧逼陷入麻烦。",
+    "你区域里的进攻队员持球时用贴身的人盯人原则；你的人离球越远，越可以放松，按离球远近来站位。",
+    "球一越过你这条防线，立即转身向本方篮下快跑，盯住最有威胁的空位进攻队员；强侧队员可以从后面捅球或包夹，弱侧队员可以抢断传球。"
+   ]
+  }
+ },
+ "U16|routine|Defending inbounds plays": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Transition defence and scramble situations": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Help the helper: 3 on 3": {
+  "verdict": "fix",
+  "problems": [
+   "The book says the perimeter defender's rotation to the post 'many times causes a size mismatch' (p.368). Step 8 ('accepting a size mismatch'), howItRuns ('despite the size mismatch') and howItRunsZh ('即使身高错位也要去') turned a consequence into an instruction. Restored to the book's meaning; stepsZh[7] already said it right."
+  ],
+  "fixed": {
+   "steps": [
+    "In a rotation, the first part is to be in help position when playing off the ball.",
+    "The second part: when the ball handler gets by their defender and attacks the basket, play off your player to take a charge or force the ball handler to give up the ball.",
+    "The third part, helping the helper: cover the attacker left open by the rotation. If every defender is in position on each pass, this is not a big problem.",
+    "Drill it 3 on 3: one attacker at each wing and one at the top of the key.",
+    "When the ball is passed from the top to a wing, the defenders move to the proper position for the pass.",
+    "If the wing defender is beaten, the opposite wing defender covers the drive to the basket.",
+    "The defender at the top of the key helps the helper: drop down to cover the opposite wing left open by the defender helping on the drive.",
+    "Often the post defender is the one who helps: as the post defender steps out to stop the drive on the perimeter, a perimeter defender rotates to the attacking post player, which many times causes a size mismatch."
+   ],
+   "howItRuns": "A rotation has three parts: be in help position off the ball; play off your player to stop a ball handler who has beaten a defender (take a charge or force the pass); cover the player left open by the helper — helping the helper. Drilled 3 on 3 with attackers at both wings and the top: on a drive past a wing defender the opposite wing helps and the top defender drops to the open wing. Often the post defender helps, and a perimeter defender rotates to the post, which often causes a size mismatch. The book shows no diagram.",
+   "howItRunsZh": "轮转分三步：无球时站在协防位置；持球人突破了自己的防守人时，放开自己的人去阻止持球人（制造带球撞人或逼对方传球）；去防守因协防而被放空的进攻队员——这就是补位（协防协防人）。用3对3练习，进攻队员站在两侧侧翼和弧顶：持球人突破一侧侧翼的防守人时，对侧侧翼的防守人协防，弧顶的防守人下撤去防守被放空的侧翼。很多时候协防的是内线防守人，这时一名外线防守人轮转去防内线，这常常造成身高错位。书中没有示意图。"
+  }
+ },
+ "U16|routine|Denial to disrupt the offence's flow": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Denial by the opponent's personnel": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|Denying the perimeter L-cut": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|routine|The 1-2-1-1 press and its variations": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

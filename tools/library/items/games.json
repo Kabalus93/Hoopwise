@@ -9080,5 +9080,120 @@
    "U16"
   ],
   "status": "draft"
+ },
+ {
+  "key": "U16|smallGames|Laker Drill",
+  "age": "U16",
+  "block": "smallGames",
+  "type": "games",
+  "kind": "game",
+  "name": "Laker Drill",
+  "nameZh": "湖人练习（Laker Drill）",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.372–373",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.372–373, Performance Level, Team Offensive Concepts, Skill 2: Understanding Advantage/Disadvantage — the Laker Drill (PDF page 188)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Two evenly divided teams, each in three lines under one baseline. Play 4 on 4 at one end, the team whose baseline it is on defence. On any change of possession (made basket, rebound or turnover) the defender who gets the ball attacks the other way with three new teammates from the baseline, against the four who were just on offence; the other three defenders go to the end of their lines. Made baskets are not taken out of bounds. Keep score to a number of points or a time. Getting the ball to the middle and thinking two passes ahead against defenders sprinting back is what scores. The book shows no diagram.",
+  "howItRunsZh": "两支人数均等的队伍，各自在一端底线下站成三列。先在一端打4对4，底线在这一端的那一队防守。球权一转换（投篮命中、篮板球或失误），拿到球的那名防守人就和底线上的三名新队友一起向另一端进攻，对手是刚才进攻的那四人；另外三名防守人排到本队队列的末尾。投篮命中后不用掷界外球。计分，打到规定分数或规定时间。得分的关键是尽快把球带到中路，并在对方快速回防时提前预判两次传球。书中没有示意图。",
+  "steps": [
+   "Divide two evenly matched teams; each lines up in three lines under one baseline.",
+   "Start with 4 on 4 at one end of the court; the team on the baseline at that end starts on defence.",
+   "The attackers try to score against the four defenders; on any change of possession — made field goal, rebound or turnover — they become the defence.",
+   "The defender who gets the ball (from a rebound, a made field goal or a turnover) attacks in transition with three new players waiting on the baseline; the other three defenders go to the end of their team's lines.",
+   "The player with the ball and the three new players attack the four players who were on offence and are now on defence.",
+   "Decide quickly, aware of the defenders sprinting back in transition."
+  ],
+  "stepsZh": [
+   "分成实力均衡的两队，各自在一端底线下站成三列。",
+   "先在球场一端打4对4；底线在这一端的那一队先防守。",
+   "进攻方设法攻破四名防守人得分；球权一转换——投篮命中、篮板球或失误——进攻方就转为防守。",
+   "拿到球（通过篮板球、对方投篮命中或失误）的那名防守人，和在底线等候的三名新队员一起发动快攻；另外三名防守人排到本队队列的末尾。",
+   "拿到球的队员和三名新队员一起，进攻刚才进攻、现在转为防守的四人。",
+   "要快速做出决定，同时留意快速回防的防守人。"
+  ],
+  "points": [
+   "Get the ball to the middle of the court, by the dribble or a pass, as soon as possible.",
+   "Keep score so there is a winner: play to a certain number of points or a time.",
+   "After a made basket the defending team does not take the ball out of bounds; it takes the ball and starts the fast break.",
+   "The rotation is always offence to defence, then out to the baseline lines — except the one defender who gets the ball and stays in with the three new players.",
+   "Be aware of where the ball and your teammates are, and think two passes ahead to an easy jump shot."
+  ],
+  "pointsZh": [
+   "尽快把球带到场地中路，运球或传球都可以。",
+   "要计分，分出胜负：打到规定分数或规定时间。",
+   "投篮命中后，防守方不用掷界外球，直接拿球发动快攻。",
+   "轮换顺序始终是：进攻转防守，再回到底线队列——只有拿到球的那名防守人留在场上，和三名新队员一起进攻。",
+   "清楚球和队友的位置，提前预判两次传球，打出轻松的跳投。"
+  ],
+  "variations": [
+   "As a transition-defence drill (Advanced, Team Defense, Skill 9, p.290–291): when the ball is shot, the defence blocks out to get the rebound; the defender who gets the rebound transitions to offence with three new players; made baskets are played as misses, so the defender who takes the ball out of the net stays in. Play to a time or a score."
+  ],
+  "variationsZh": [
+   "作为转换防守练习（高级水平，团队防守，第9项，第290–291页）：对方投篮时，防守方卡位抢篮板；抢到篮板的防守人和三名新队员一起转为进攻；投篮命中按不中处理，从篮网下拿到球的防守人留在场上。按时间或分数进行。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.372–373 (PDF page 188) — the book's own game for advantage and disadvantage at the Performance level; the same drill in the Advanced team defence chapter, p.290–291 (PDF page 147), with the emphasis on blocking out and transition defence, written as the variation. Steps are the skill's Laker Drill bullets in order, points its points of emphasis. Filed games / smallGames (4 a side, scored) as batch 16 filed its games. The rung map's teaching point ('two passes ahead') is the book's. No duplicate: no library item is the Laker Drill; the Jr. NBA transition games (Additive Transition, 3 on 2 2 on 1, Line Up Transition Defense) are other drills. Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only.",
+  "notDrawn": "The book shows no diagram; three lines under each baseline and 4 on 4 at one end, but no spots for the lines or the eight players.",
+  "rungs": [
+   "teamOffence.7",
+   "teamOffence.8"
+  ],
+  "role": "game",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|game|Half-court scrimmage to five lost possessions",
+  "age": "U16",
+  "block": "game",
+  "type": "games",
+  "kind": "game",
+  "name": "Half-court scrimmage to five lost possessions",
+  "nameZh": "半场对抗赛：失去五次球权换攻",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.374–375",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.374–375, Performance Level, Team Offensive Concepts, Skill 4: Scrimmaging — the half court scrimmage game (PDF page 189)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Two teams scrimmage half court. One team stays on offence until it has lost the ball five times, then the other team has the ball for five. Keep score: a score is not a lost possession, a defensive foul gives the offence a point without costing a possession, and an offensive foul counts as a lost possession. The book uses half-court scrimmaging to develop regular team offences and defences, floor balance and timing, and special plays. The book shows no diagram.",
+  "howItRunsZh": "两队进行半场对抗。一队一直进攻，直到失去球权五次，然后换另一队进攻，同样失去五次球权为止。计分：得分不算失去球权；防守犯规给进攻方加一分，不算失去球权；进攻犯规算一次失去球权。书中用半场对抗来练习球队的常规攻防、场上平衡与配合时机，以及特殊战术。书中没有示意图。",
+  "steps": [
+   "One team stays on offence until it has lost the ball five times; then the defensive team takes the ball for five lost possessions.",
+   "Keep score; a score does not count as a lost possession.",
+   "A defensive foul gives a point to the offence without causing a lost possession.",
+   "An offensive foul counts as a lost possession."
+  ],
+  "stepsZh": [
+   "一队一直进攻，直到失去球权五次；然后由防守队拿球进攻，同样到失去五次球权为止。",
+   "要计分；投篮得分不算失去球权。",
+   "防守犯规给进攻方加一分，不算失去球权。",
+   "进攻犯规算一次失去球权。"
+  ],
+  "points": [
+   "Half-court scrimmaging develops regular team offences and defences, floor balance and timing, and special offensive and defensive plays.",
+   "Scrimmaging is the best chance to emphasise teamwork, and that needs to be done continually in practice.",
+   "Both offence and defence are worked on, but put special emphasis on offence one day and defence the next.",
+   "The top eight players spend the most time on offence on a day that emphasises offence, and on defence on a day that emphasises defence."
+  ],
+  "pointsZh": [
+   "半场对抗能练习球队的常规进攻和防守、场上平衡与配合时机，以及进攻和防守的特殊战术。",
+   "对抗赛是强调团队配合的最好机会，训练中要持续这样做。",
+   "进攻和防守都要练，但一天侧重进攻，第二天侧重防守。",
+   "侧重进攻的那天，主力八人把最多时间花在进攻上；侧重防守的那天，花在防守上。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.374–375 (PDF page 189). Steps are the scrimmage game's own sentences; points are the skill's half-court bullets and its points of emphasis that concern the half-court scrimmage (the full-court guidance is left out). The book does not say 5 v 5 in words; 'scrimmage' is the team game. The rung map plays it as team defence 6's game with the coach naming the zone the defence plays (2-3, 1-3-1, 1-2-2, 3-2) — that is the rung map's choice, not the book's, so it is in slots.json's note and not in the item's steps. Filed games / game. No duplicate: the library's Jr. NBA 'Scrimmage Activity' and '5 on 5 With Constraints' are other games. Performance Level = 'Training to Compete' (14–17) and 'Training to Win' (17+), printed p.58: suits U16 only. Checker: nameZh 失误五次换攻: 失误 is a turnover, but the book's count is 'lost the basketball f",
+  "notDrawn": "Free half-court scrimmage — no positions to draw.",
+  "rungs": [
+   "teamDefence.6"
+  ],
+  "role": "game",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
  }
 ]
