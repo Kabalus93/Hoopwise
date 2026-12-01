@@ -12,7 +12,10 @@ final class GuideTests: XCTestCase {
         XCTAssertEqual(guide.ages.groups.map(\.id), ["U6", "U8", "U10", "U12", "U14", "U16"])
         XCTAssertEqual(guide.ages.session.blocks.map(\.minutes).reduce(0, +), 90)
         XCTAssertEqual(guide.ages.sessionsPerPhase, 20)
-        XCTAssertEqual(Set(guide.pathways.map(\.title)), ["U10 C", "U10 B", "U10 A"])
+        // Every age group at every track (U10 Luther's, the rest drafted 2 Dec 2026).
+        let all = Set(guide.ages.groups.flatMap { g in ["C", "B", "A"].map { "\(g.id) \($0)" } })
+        XCTAssertEqual(Set(guide.pathways.map(\.title)), all)
+        XCTAssertEqual(Set(guide.slots.map(\.age)), Set(guide.ages.groups.map(\.id)))
         XCTAssertTrue(guide.source("hoopwise")?.isOriginal == true)
     }
 
@@ -162,6 +165,31 @@ final class GuideTests: XCTestCase {
         XCTAssertEqual(mixedLadder.map(\.key), mixed.technical.libraryKeys)
         XCTAssertEqual(GuideFill.ladderName(mixed, levels: mixedLadder, age: "U10"),
                        guide.rungLabel(GuideRung(area: "ballHandling", stage: 1), age: "U10", chinese: false))
+    }
+
+    /// Every age group with pathways (U10 Luther's; the others drafted on
+    /// 2 Dec 2026): every session of every phase fills. Where the library is
+    /// complete (U8, U10, U12) nothing is empty but a slot the map leaves
+    /// without a game; drafted pathways are marked draft.
+    func testEveryAgeGroupsSessionsFill() throws {
+        let library = ActivityLibrary.shared.items
+        let complete: Set<String> = ["U8", "U10", "U12"]
+        for pathway in guide.pathways {
+            XCTAssertEqual(pathway.isDraft, pathway.age != "U10", "\(pathway.key): drafts are marked, U10 is Luther's")
+            for phase in pathway.phases {
+                for n in 1...guide.ages.sessionsPerPhase {
+                    let plan = try XCTUnwrap(GuideFill.plan(pathway: pathway, phase: phase.phase, session: n, library: library),
+                                             "\(pathway.key) \(phase.phase).\(n)")
+                    guard complete.contains(pathway.age) else { continue }
+                    let empties = plan.blocks.flatMap(\.activities).compactMap { a -> String? in
+                        guard case .empty(let why) = a.content else { return nil }
+                        let gap = a.rung.flatMap { guide.slot(for: $0, age: pathway.age) }.map { $0.game == nil && a.role == "game" } ?? false
+                        return gap ? nil : "\(a.rung?.id ?? "?") \(a.role): \(why)"
+                    }
+                    XCTAssertEqual(empties, [], "\(pathway.key) phase \(phase.phase) session \(n)")
+                }
+            }
+        }
     }
 
     func testLibraryItemsFindTheirRungByAge() throws {

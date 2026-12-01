@@ -48,7 +48,8 @@
    "U8",
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "rungs": [
@@ -114,7 +115,8 @@
    "U8",
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "rungs": [
@@ -1231,10 +1233,12 @@
   "zhReviewed": false,
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
-   "teamDefence.4"
+   "teamDefence.4",
+   "screening.6"
   ],
   "role": "game",
   "status": "draft"
@@ -1517,7 +1521,16 @@
     }
    ]
   },
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "rungs": [
+   "footwork.8"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U14|compete|Ball Up Ball Down Drill",
@@ -1649,7 +1662,8 @@
   "notDrawn": "The plan shows no diagram; pairs pick any open spot.",
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "shooting.4"
@@ -2142,7 +2156,8 @@
   "notDrawn": "The plan shows no diagram; the wing and top spots are not placed precisely.",
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamDefence.1"
@@ -2194,7 +2209,8 @@
   "notDrawn": "The plan shows no diagram; the pairs' paths are free within each half of the court.",
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "footwork.5"
@@ -2694,7 +2710,8 @@
   "notDrawn": "The plan shows no diagram; the five lines are not placed precisely.",
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "rebounding.4"
@@ -2746,7 +2763,8 @@
   "notDrawn": "The plan shows no diagram; three players in the paint, no set spots.",
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "rebounding.3"
@@ -2832,7 +2850,16 @@
   "verification": "verified",
   "checkNote": "Checked against Jr. NBA All-Star Plan 6 (Team Concepts); All-Star Plan 11 and MVP Plan 11 print the same text. The item agrees. Steps and the emphasis line as printed; no diagram.",
   "notDrawn": "The plan shows no diagram; the spots are not placed.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "rungs": [
+   "teamDefence.7"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|compete|3 on 3 from Help the Helper",
@@ -4504,7 +4531,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "footwork.2",
@@ -4575,7 +4603,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "footwork.2",
@@ -4706,7 +4735,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "footwork.5"
@@ -4771,7 +4801,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "footwork.5"
@@ -4837,7 +4868,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4903,7 +4935,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4969,7 +5002,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamDefence.3"
@@ -5037,7 +5071,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamDefence.3"
@@ -5117,7 +5152,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamDefence.3"
@@ -5189,7 +5225,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamDefence.4"
@@ -5253,7 +5290,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamDefence.4"
@@ -5319,7 +5357,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamDefence.4"

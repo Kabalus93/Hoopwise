@@ -233,6 +233,10 @@ def report(g, lib, slot_index):
 
 def write(g):
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    # A slot not yet filled may leave libraryKeys out; the app reads it as none.
+    for s in g["slots"]:
+        for slot in s["slots"]:
+            slot.setdefault("technical", {}).setdefault("libraryKeys", [])
     body = json.dumps(g, ensure_ascii=False, separators=(",", ":"))
     assert '"#####' not in body
     swift = (

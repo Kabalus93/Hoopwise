@@ -86,7 +86,8 @@
   "zhReviewed": false,
   "suits": [
    "U14",
-   "U12"
+   "U12",
+   "U16"
   ],
   "rungs": [
    "passing.6"
@@ -339,7 +340,15 @@
   "verification": "verified",
   "checkNote": "Checked against MVP Plan 4 (Team Concepts): the item agrees. Steps as printed; no key points. Chinese: 补防 → 协防, (slot位) removed.",
   "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16"
+  ],
+  "rungs": [
+   "screening.8"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U16|compete|Pass & Up & Under Drill",
@@ -571,7 +580,15 @@
    "summary": "When the low post is fronted, the weak-side player flashes high and throws the high-low pass: first as a passing drill, then live 2 on 2 for one possession.",
    "summaryZh": "低位被绕前时，弱侧队员闪切到高位，传高低位球：先做传球练习，再打一个回合的实战2对2。"
   },
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16"
+  ],
+  "rungs": [
+   "passing.8"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U16|compete|2 on 2 From High Low Flash",
@@ -615,7 +632,15 @@
    "summary": "When the low post is fronted, the weak-side player flashes high and throws the high-low pass: first as a passing drill, then live 2 on 2 for one possession.",
    "summaryZh": "低位被绕前时，弱侧队员闪切到高位，传高低位球：先做传球练习，再打一个回合的实战2对2。"
   },
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16"
+  ],
+  "rungs": [
+   "passing.8"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U16|compete|Low-post decision 3 on 3",

@@ -255,6 +255,17 @@ nonisolated struct Guide: Codable {
         let sources: [Citation]
         let libraryKeys: [String]
         let gap: String?
+
+        /// A slot whose library items are not written yet may leave
+        /// `libraryKeys` out (the drafted age groups, 2 Dec 2026): it reads as
+        /// none, never as a failure of the whole Guide.
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            text = try c.decode(String.self, forKey: .text)
+            sources = try c.decodeIfPresent([Citation].self, forKey: .sources) ?? []
+            libraryKeys = try c.decodeIfPresent([String].self, forKey: .libraryKeys) ?? []
+            gap = try c.decodeIfPresent(String.self, forKey: .gap)
+        }
     }
 
     struct Game: Codable, Hashable {

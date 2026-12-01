@@ -3360,7 +3360,8 @@
   "zhReviewed": false,
   "suits": [
    "U10",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "footwork.4"
@@ -3561,7 +3562,8 @@
   "zhReviewed": false,
   "suits": [
    "U10",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "ballHandling.1"
@@ -4295,7 +4297,16 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plans 6, 7, 10 and 12 (identical text). The item agrees; steps, the key point and all four loads as printed (the time-limit load was missing from the item's summary and is now a variation).",
   "notDrawn": "The plan shows no diagram; the attacker dribbles freely inside the lane, so there are no fixed paths to draw.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12",
+   "U16"
+  ],
+  "rungs": [
+   "footwork.1"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U12|smallGames|1 on 1 – Cones",
@@ -4333,7 +4344,16 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plan 6 (games to 3); MVP Plan 7 prints the same game to 4. The item agrees; steps as printed. The plan does not say who passes the ball to the attacker (the coach stands at the top with it).",
   "notDrawn": "The plan shows no diagram, and it does not say who gets the coach's ball or where the 1 on 1 is played after the wing.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12",
+   "U16"
+  ],
+  "rungs": [
+   "footwork.8"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U12|smallGames|1 on 1 – Dribble Out",
@@ -4422,7 +4442,8 @@
   "zhReviewed": false,
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "shooting.6"
@@ -4727,7 +4748,8 @@
   "zhReviewed": false,
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "footwork.7"
@@ -5274,7 +5296,8 @@
   "notDrawn": "A tag game anywhere in half court — no positions to draw.",
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "passing.1"
@@ -5332,7 +5355,8 @@
   "notDrawn": "The plan shows no diagram and gives no size or place for the square.",
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "ballHandling.5"
@@ -5390,7 +5414,8 @@
   "notDrawn": "The plan shows no diagram; the trio runs the length of the court passing freely.",
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "passing.4"
@@ -5436,7 +5461,8 @@
   "notDrawn": "The plan does not say where the five shooting spots are.",
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "shooting.1"
@@ -6140,7 +6166,8 @@
   },
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamOffence.3"
@@ -6312,7 +6339,8 @@
   "notDrawn": "A game situation, not a set of positions.",
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamOffence.6"
@@ -6438,7 +6466,8 @@
    "U14"
   ],
   "rungs": [
-   "teamOffence.1"
+   "teamOffence.1",
+   "passing.3"
   ],
   "role": "game",
   "status": "draft"
@@ -6540,7 +6569,15 @@
   "verification": "corrected",
   "checkNote": "Checked against MVP Plan 6. The item agrees; steps and key point as printed. Checker: sourcePage names the wrong part of the plan: in MVP Plan 6 Beating 2 Defenders is under Building Skills – Ball Handling, not Shooting.; Chinese: howItRunsZh says 从半场线中点出发 (midpoint of the halfway line) where the plan and the step say 'the centre of half court' (stepsZh: 从半场中间出发); made the same.",
   "notDrawn": "The plan shows no diagram, and the defenders' spots above the arc are not fixed.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16"
+  ],
+  "rungs": [
+   "ballHandling.8"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U16|game|Additive Transition",
@@ -7065,7 +7102,15 @@
   "verification": "verified",
   "checkNote": "Checked against MVP Plans 6 and 12 (same text). The item agrees; steps as printed. Not a duplicate of defence's \"Full Court Man to Man\" (All-Star Plan 8), a 1 on 1 zig-zag drill in pairs.",
   "notDrawn": "Free full-court 5 on 5; the plan shows no diagram.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16"
+  ],
+  "rungs": [
+   "teamDefence.8"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U10|game|Tower Ball",

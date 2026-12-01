@@ -128,7 +128,8 @@
    "U8",
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "rungs": [
@@ -2052,7 +2053,8 @@
   },
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "passing.5"
@@ -2665,7 +2667,8 @@
    "U8",
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "key": "U8|routine|Catch your own dribble",
@@ -2726,7 +2729,8 @@
    "U8",
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "key": "U8|routine|Bounce pass and chest pass to a coach",
@@ -2799,7 +2803,8 @@
    "U8",
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "key": "U8|routine|Basic passes: against the wall, then in two lines",
@@ -3002,7 +3007,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -3072,7 +3078,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -3140,7 +3147,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -3206,7 +3214,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -3282,7 +3291,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -3345,7 +3355,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -3424,7 +3435,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -3497,7 +3509,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -3570,7 +3583,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -3639,7 +3653,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -3712,7 +3727,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -3777,7 +3793,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -3840,7 +3857,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -3903,7 +3921,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -3970,7 +3989,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -4041,7 +4061,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -4102,7 +4123,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4167,7 +4189,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4232,7 +4255,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4305,7 +4329,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4374,7 +4399,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4444,7 +4470,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4508,7 +4535,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4576,7 +4604,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -4638,7 +4667,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -4700,7 +4730,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -4760,7 +4791,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -4817,7 +4849,8 @@
   "role": "technical",
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -4866,7 +4899,8 @@
   "role": "technical",
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -4927,7 +4961,8 @@
   "role": "technical",
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  }

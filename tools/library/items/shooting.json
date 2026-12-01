@@ -1065,7 +1065,8 @@
    "U8",
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "rungs": [
@@ -1948,7 +1949,16 @@
   "verification": "verified",
   "checkNote": "Checked against Starter Plan 1 (Shoot And Follow): the item agrees.",
   "notDrawn": "The plan shows no diagram; spots change freely.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U10",
+   "U16"
+  ],
+  "rungs": [
+   "shooting.3"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U10|compete|Hit Games (Treff-Spiele)",
@@ -2110,7 +2120,16 @@
   "verification": "verified",
   "checkNote": "Checked against Starter Plan 3 (Free Throw Golf): the item agrees. Chinese howItRuns no longer uses a gendered pronoun.",
   "notDrawn": "Shot from the free-throw line; nothing else to draw.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U10",
+   "U16"
+  ],
+  "rungs": [
+   "shooting.8"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U10|compete|Jump Stop Shooting Game",
@@ -2534,7 +2553,16 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plan 10: the item agrees.",
   "notDrawn": "The plan shows no diagram; the elbows and the line under the hoop are clear, but the defender's starting elbow and the contest path are not drawn in the source.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12",
+   "U16"
+  ],
+  "rungs": [
+   "shooting.8"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U12|compete|Hot Shot Shooting",
@@ -4176,7 +4204,8 @@
    "U8",
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "key": "U8|routine|Shooting form without a ball (B.E.E.F.)",
@@ -4407,7 +4436,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4470,7 +4500,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4531,7 +4562,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4602,7 +4634,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4671,7 +4704,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4734,7 +4768,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -4797,7 +4832,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4872,7 +4908,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -4929,7 +4966,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -5008,7 +5046,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -5075,7 +5114,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -5139,7 +5179,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -5225,7 +5266,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "series": {
@@ -5300,7 +5342,8 @@
   "role": "technical",
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -5371,7 +5414,8 @@
   "role": "technical",
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  },
@@ -5462,7 +5506,8 @@
   "role": "technical",
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft"
  }

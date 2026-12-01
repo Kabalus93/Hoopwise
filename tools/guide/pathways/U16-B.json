@@ -1,0 +1,365 @@
+{
+  "age": "U16",
+  "track": "B",
+  "draft": true,
+  "entry": 6,
+  "target": 7,
+  "summary": "Secures the second Advanced stage — now with passing against a zone, which opens at U16 — and learns to defend screens and to play zone, press and run-and-jump defence; then moves into the first Performance stage: passing out of the double team, the floater and crafty finishes, the step-back, tipping and fighting for the ball in traffic, pivots and cuts at game speed, helping the helper, ending in 5 v 5 with full rules.",
+  "summaryZh": "巩固进阶级第二阶段——包括U16开放的区域防守下的传球——学习防守掩护以及区域、紧逼和换位包夹防守；然后进入高水平级第一阶段：从包夹中传球、抛投和灵巧终结、后撤步、点拨球和在人群中拼抢、比赛速度下的转身和切入、补位，最后进入完整规则的五对五。",
+  "note": "DRAFT, written by Claude on 2 Dec 2026 for Luther's review. U16 B has U14 A's span (stage 6 to 7) and follows its shape. A B player arrives from U14 B (stage 6 introduced, screening to 5, team offence 6 without zone, team defence 5). Zone defence opens at U16, so passing 6 now includes passing against a zone, and team defence 6 (run and jump, traps, zones, presses, inbounds, scramble) and the zone half of team offence 6 are new to everyone. Ball handling 6 and 7 have no game on the source list for this age, so both run as Block 1 series, not Block 2 targets. Screening: 6 (defending screens) is phase 1's target; screening 7 (tactical screens) has no game and is a Block 1 series with a Block 3 teaching point. Phase 2 has only two Block 2 targets (passing 7, shooting 7 part 1), below the template's three to five: an exception, because ball handling 7 and screening 7 have no game and go to Block 1, and moving footwork 7 or rebounding 7 up would leave phase 3 with one game (a question for Luther). Team rungs: team defence 6 (zones), team offence 6 with zone attack, team defence 7 (help the helper, in the shell drill) and team defence 8 (the 1-2-1-1 press, in full-court 5 on 5), team offence 7 to 8 (the Laker drill) — the team areas are not capped by the stage target at U16, where nothing is closed.",
+  "phases": [
+    {
+      "phase": 1,
+      "purpose": "Entry test, then secure stage 6; zone defence; defending screens",
+      "purposeZh": "入学测试，然后巩固第六阶段；区域防守；防守掩护",
+      "entryTest": true,
+      "targets": [
+        {
+          "rungs": [
+            "footwork.6"
+          ],
+          "text": "Footwork 6, in full."
+        },
+        {
+          "rungs": [
+            "passing.6"
+          ],
+          "text": "Passing 6, in full, now with passing against a zone (pass fakes, penetrate and kick, the garden spot)."
+        },
+        {
+          "rungs": [
+            "shooting.6"
+          ],
+          "text": "Shooting 6, in full: the post, range and shooting off screens."
+        },
+        {
+          "rungs": [
+            "screening.6"
+          ],
+          "text": "Screening 6: defending off-ball and on-ball screens."
+        }
+      ],
+      "game": {
+        "text": "Team defence 6: half-court scrimmage to five lost possessions, the defence playing the zone the coach names; Rebounding 6 as a second teaching point",
+        "teamRungs": [
+          "teamDefence.6"
+        ],
+        "teachingPoints": [
+          "rebounding.6"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.6",
+            "rule": "The defence plays a 2-3 zone (later a 1-3-1 or 3-2)"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.6"
+          ],
+          "text": "Ball handling 6, the two-ball series",
+          "reading": "ball handling 6 has no game at U16, so it is secured in Block 1"
+        },
+        {
+          "rungs": [
+            "ballHandling.5",
+            "footwork.5",
+            "passing.5",
+            "shooting.5",
+            "rebounding.5"
+          ],
+          "text": "The stage 5 rungs at the top level of their series",
+          "from": "top"
+        },
+        {
+          "rungs": [
+            "screening.5"
+          ],
+          "text": "Screening 5."
+        }
+      ],
+      "checks": [
+        "Dribbles two balls the length of the court at speed with a crossover, behind the back and between the legs, and dribbles into a pass to a stationary target.",
+        "Pivots front and reverse at game speed and cuts away pushing off the foot opposite the new direction.",
+        "Against a zone, shifts it with a pass fake, penetrates a gap on ball reversal and kicks out, and makes the overhead skip pass to the opposite wing.",
+        "Delivers the ball into a shooter's pocket and to a post's open hand; gives a hand target.",
+        "In the post, catch, chin, check and a drop step, a turn-around or an up and under; shoots from the three-point line (6.75 m) with the same form; comes off a screen into the shot.",
+        "Defends an off-ball screen by going under through the window, chasing, switching or bumping the screener, and a ball screen the way the team has chosen, and calls it.",
+        "In a zone, all five move while the ball is in the air and the zone becomes a 2-3 when the ball goes to the baseline; blocks out from the help side and after a rotation."
+      ],
+      "checksZh": [
+        "双球全场快速运球，做体前变向、背后和胯下运球，运球后传球准确传到固定目标。",
+        "比赛速度下做前转身和后转身，变向切出时用与新方向相反的脚蹬地。",
+        "面对区域防守，用假传球带动防守移动，在转移球时突破空当并分球，并用头上跨场传球传到对侧侧翼。",
+        "把球传到投篮人的投篮位置和内线队员伸出的目标手；伸手做传球目标。",
+        "低位接球、护球到下巴、观察防守，然后做撤步、转身跳投或上下步；在三分线（6.75米）外用不变的动作投篮；借掩护接球投篮。",
+        "防守无球掩护时，从掩护下方让出的空当绕过、紧跟追防、换防或顶住掩护人；按全队选定的方法防守有球掩护，并喊出来。",
+        "区域防守时，球在空中五人一起移动，球到底线时形成2-3站位；从协防侧卡位，轮转后也能卡位。"
+      ]
+    },
+    {
+      "phase": 2,
+      "purpose": "Introduce stage 7; attacking a zone",
+      "purposeZh": "引入第七阶段；进攻区域防守",
+      "targets": [
+        {
+          "rungs": [
+            "passing.7"
+          ],
+          "text": "Passing 7: out of the double team (out of man or zone), attacking the defence's tendencies, the no-look pass."
+        },
+        {
+          "rungs": [
+            "shooting.7"
+          ],
+          "text": "Shooting 7, first half: the floater and crafty finishes (step-through, spin, double pump).",
+          "part": 1,
+          "covers": "The floater and crafty finishes: step-through, spin, double pump."
+        }
+      ],
+      "game": {
+        "text": "Team offence 6: 5 on 5 situational play — time and score, the opponent in a zone, a press to break, inbounds, free throws; Screening 7 as a second teaching point",
+        "teamRungs": [
+          "teamOffence.6"
+        ],
+        "teachingPoints": [
+          "screening.7"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.6",
+            "rule": "Every other situation, the defence plays a zone or picks up in a zone press"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.7"
+          ],
+          "text": "Ball handling 7, the stationary series from its first level",
+          "reading": "ball handling 7 has no game, so it is introduced in Block 1, not as a target",
+          "from": "first"
+        },
+        {
+          "rungs": [
+            "screening.7"
+          ],
+          "text": "Screening 7, tactical screens, from its first level",
+          "reading": "screening 7 has no game, so it is introduced in Block 1 and played as a Block 3 teaching point",
+          "from": "first"
+        },
+        {
+          "rungs": [
+            "ballHandling.6"
+          ],
+          "text": "Ball handling 6."
+        },
+        {
+          "rungs": [
+            "footwork.6"
+          ],
+          "text": "Footwork 6."
+        },
+        {
+          "rungs": [
+            "passing.6"
+          ],
+          "text": "Passing 6."
+        },
+        {
+          "rungs": [
+            "shooting.6"
+          ],
+          "text": "Shooting 6."
+        },
+        {
+          "rungs": [
+            "rebounding.6"
+          ],
+          "text": "Rebounding 6."
+        },
+        {
+          "rungs": [
+            "screening.6"
+          ],
+          "text": "Screening 6."
+        }
+      ],
+      "checks": [
+        "Against a trap, passes out early or splits it, or uses a ball fake and a pivot to open a lane; in the post, catch, chin, check and finds the open side.",
+        "Makes a no-look pass in a 2 on 1 or 3 on 2 that leads to the shot.",
+        "Finishes with a floater over a helping defender with either hand, and with a step-through, a spin or a double pump.",
+        "Tosses and catches a tennis ball overhand with the same hand while making a double crossover, between the legs or behind the back with the basketball.",
+        "Against a zone, stands in the gaps, gets the ball into the paint and reverses it through the post; breaks a zone press with very little dribbling.",
+        "As a screener, slips the screen when the defender cheats or hedges, and sets a flare when the defender is caught on the ball side."
+      ],
+      "checksZh": [
+        "面对包夹，及早传出或从两人中间切开，或用假传球和转身打开传球路线；低位接球、护球到下巴、观察防守，并找到空位一侧。",
+        "在二打一或三打二中做不看人传球，直接形成投篮。",
+        "左右手越过协防人抛投，并能用跨步转身、转身或空中拉杆（二次调整）完成终结。",
+        "用同一只手正手抛接网球，同时用篮球做两次体前变向、胯下或背后运球。",
+        "进攻区域防守时站在防守空当，把球送进禁区，并通过内线转移球；破区域紧逼时尽量少运球。",
+        "做掩护时，防守人抢位或上前延误就提前顺下；防守人被挡在有球侧时做外拉掩护（反向掩护）。"
+      ]
+    },
+    {
+      "phase": 3,
+      "purpose": "Stage 7 against a defender; helping the helper",
+      "purposeZh": "对抗防守运用第七阶段技能；补位",
+      "targets": [
+        {
+          "rungs": [
+            "shooting.7"
+          ],
+          "text": "Shooting 7, second half: the step-back. Block 2 game: none of its own yet (the slot's game serves the finishes).",
+          "part": 2,
+          "covers": "The step-back off the dribble."
+        },
+        {
+          "rungs": [
+            "footwork.7"
+          ],
+          "text": "Footwork 7: pivots in 2 on 2 to 4 on 4 at every position, change of direction and pace at game speed."
+        },
+        {
+          "rungs": [
+            "rebounding.7"
+          ],
+          "text": "Rebounding 7: tipping, getting the ball out of your area, rebounding in traffic."
+        }
+      ],
+      "game": {
+        "text": "Team defence 7: shell drill 5 on 5 with a post. Team defence 8: 5 on 5 full court, the defence picking up in the 1-2-1-1 press after a made basket. Rebounding 7 as a second teaching point.",
+        "teamRungs": [
+          "teamDefence.7",
+          "teamDefence.8"
+        ],
+        "teachingPoints": [
+          "rebounding.7"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.7"
+          },
+          {
+            "rung": "teamDefence.8",
+            "rule": "After a made basket, the defence picks up in the 1-2-1-1 press"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.7"
+          ],
+          "text": "Ball handling 7."
+        },
+        {
+          "rungs": [
+            "passing.7"
+          ],
+          "text": "Passing 7."
+        },
+        {
+          "rungs": [
+            "shooting.7"
+          ],
+          "text": "The floater and crafty finishes from phase 2.",
+          "part": 1
+        },
+        {
+          "rungs": [
+            "screening.7"
+          ],
+          "text": "Screening 7."
+        }
+      ],
+      "checks": [
+        "Makes a step-back off a hard dribble at the rim: plants the inside foot, gathers on a hop, rises straight into the shot.",
+        "Uses front and reverse pivots in 3 on 3 and 4 on 4 to protect the ball, pass or attack, at the post, the wing and the guard spot; changes direction in angles, not arcs.",
+        "Tips a ball it cannot grasp to keep it alive and goes after a rebound that comes off away from it.",
+        "When a teammate helps on a drive, rotates to the player the helper left; the post who steps out to help is covered by a perimeter defender.",
+        "In the 1-2-1-1 press, traps the corner on the first pass and the others take the sideline, the elbow and the middle."
+      ],
+      "checksZh": [
+        "朝篮筐用力运球后做后撤步：内侧脚踩地，小跳步收球，直上投篮。",
+        "在三对三和四对四中，在内线、侧翼和后卫位置用前转身和后转身护球、传球或进攻；变向走折线，不走弧线。",
+        "抓不住的球点拨使其不落地，并去争抢弹向远处的篮板球。",
+        "队友协防突破时，轮转去防协防人放掉的人；内线上提协防时，由外线防守人补防内线。",
+        "1-2-1-1紧逼中，第一传到底角时包夹，其他人分别封堵边线、肘区和中路。"
+      ]
+    },
+    {
+      "phase": 4,
+      "purpose": "Stage 7 in 5 v 5 with full rules, then the exit test",
+      "purposeZh": "在完整规则的五对五中运用第七阶段技能，然后期末测试",
+      "exitTest": true,
+      "targets": [
+        {
+          "rungs": [
+            "passing.7",
+            "shooting.7",
+            "footwork.7",
+            "rebounding.7"
+          ],
+          "text": "The stage 7 games again.",
+          "again": true,
+          "gamesOnly": true,
+          "reading": "the stage 7 targets of phases 2 and 3"
+        }
+      ],
+      "game": {
+        "text": "Team offence 7 to 8: the Laker drill. Then the half-court scrimmage to five lost possessions, 5 v 5, the defence choosing man or zone.",
+        "teamRungs": [
+          "teamOffence.7",
+          "teamOffence.8"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.7"
+          },
+          {
+            "rung": "teamDefence.6",
+            "gameOnly": true
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.7",
+            "footwork.7",
+            "passing.7",
+            "shooting.7",
+            "rebounding.7"
+          ],
+          "text": "All stage 7 rungs",
+          "reading": "ball handling 7 from Block 1 and the stage 7 targets of phases 2 and 3"
+        },
+        {
+          "rungs": [
+            "screening.7"
+          ],
+          "text": "Screening 7."
+        }
+      ],
+      "checks": [
+        "Exit test.",
+        "Keeps the stage 7 skills in 5 v 5 with full rules.",
+        "In transition, gets the ball to the middle and makes the extra pass across the rim line to the open shooter.",
+        "Off the ball on the weak side, keeps the defender busy by cutting or spacing for the shot.",
+        "Plays man or zone as the team calls it, and attacks the opponent's zone and press without hesitation."
+      ],
+      "checksZh": [
+        "期末测试。",
+        "在完整规则的五对五中保持第七阶段技能。",
+        "攻守转换中把球推进到中路，并越过篮筐连线（纵向中轴线）多传一次给空位投手。",
+        "在弱侧无球时用切入或拉开空间牵制防守人。",
+        "按全队要求打人盯人或区域防守，并毫不犹豫地进攻对手的区域防守和紧逼。"
+      ]
+    }
+  ]
+}

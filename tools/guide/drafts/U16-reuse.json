@@ -1,0 +1,902 @@
+{
+ "U8|routine|Holding the ball and triple threat": {
+  "slot": "ballHandling.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U8|compete|First dribble record": {
+  "slot": "ballHandling.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U8|routine|Dribbling in a Linear Path": {
+  "slot": "ballHandling.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|smallGames|The Chase Game": {
+  "slot": "ballHandling.1",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Everyone dribbles; a chaser tries to tag the next player before they reach the far baseline, so the speed dribble at a sprint, under control, is what wins. Coach's loads: off hand …"
+ },
+ "U10|routine|Triple threat with a partner": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Straight-arm taps": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Around the body": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Around the knees, moving the feet": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Figure 8 around the legs, no dribble": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Wall dribbling": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Rhythm dribble": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Figure 8 dribble, standing": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Single-arm pendulum dribble, in front": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Single-arm pendulum dribble, at the side": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Double-arm pendulum dribble": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Behind-the-back dribble, standing": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Speed dribble, baseline to baseline": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Crossover dribble, zigzag": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Retreat-crossover dribble": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Hesitation dribble": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Behind-the-back dribble on the move": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Between-the-legs dribble on the move": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Spin dribble on the move": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|compete|1 on 1 Half-court": {
+  "slot": "ballHandling.4",
+  "role": "game",
+  "why": "The paired game for this rung at U16: The attacker must dribble from half court to the baseline in 8 seconds against live defence, three rounds with the defender starting in front, beside, then behind: speed dribble, …"
+ },
+ "U10|routine|Between the legs, one dribble, standing": {
+  "slot": "ballHandling.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Between the legs, two dribbles, standing": {
+  "slot": "ballHandling.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|In-and-out dribble progression": {
+  "slot": "ballHandling.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Combination dribble moves": {
+  "slot": "ballHandling.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|smallGames|Breakout Dribble": {
+  "slot": "ballHandling.5",
+  "role": "game",
+  "why": "The paired game for this rung at U16: One dribbler breaks out of a square of four defenders who may only slide along its sides, within 5–8 seconds: linked moves (in-and-out, combinations) win …"
+ },
+ "U12|routine|Two-ball speed dribble, baseline to baseline": {
+  "slot": "ballHandling.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Two-ball crossover, zigzag": {
+  "slot": "ballHandling.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Two-ball behind the back and between the legs, zigzag": {
+  "slot": "ballHandling.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Two-ball dribbling into a pass to a stationary target": {
+  "slot": "ballHandling.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|routine|Catch a Second Ball Series": {
+  "slot": "ballHandling.7",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U16|smallGames|Beating 2 Defenders": {
+  "slot": "ballHandling.8",
+  "role": "game",
+  "why": "The paired game for this rung at U16: From half court, one attacker has 10 seconds to get a shot off against two defenders waiting at the three-point line; rotate every possession. The plan's keys — attack the weaker …"
+ },
+ "U8|routine|Running, Pivoting, and Body Control": {
+  "slot": "footwork.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Defensive stance": {
+  "slot": "footwork.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Sliding sideways in the defensive stance": {
+  "slot": "footwork.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U8|compete|Windows Defensive Slide Drill": {
+  "slot": "footwork.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|smallGames|Line Battles": {
+  "slot": "footwork.1",
+  "role": "game",
+  "why": "The paired game for this rung at U16: In the free-throw lane, the attacker tries to dribble from the baseline to the free-throw line as often as possible; the defender stays in front, cutting off angles (the same in …"
+ },
+ "U8|compete|Forward Pivot Basic; Reverse Pivot Drill": {
+  "slot": "footwork.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Front and reverse pivots": {
+  "slot": "footwork.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|compete|Pivot 1 on 1": {
+  "slot": "footwork.3",
+  "role": "game",
+  "why": "The paired game for this rung at U16: No dribble: the attacker must pivot, front or reverse, to make space for the shot against pressure; the coach can name the …"
+ },
+ "U10|routine|Changing direction and speed": {
+  "slot": "footwork.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|smallGames|Team Tag": {
+  "slot": "footwork.4",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Tag between two teams, without a ball: changing direction and speed under control is how a player escapes. The plan's technical load (everyone dribbles) belongs to ball handling, …"
+ },
+ "U10|routine|Defensive stance against the ball handler": {
+  "slot": "footwork.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|360-degree movement: guiding the dribbler": {
+  "slot": "footwork.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|compete|Full Court Man to Man": {
+  "slot": "footwork.5",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Pairs on half the court's width: the defender tries to turn the dribbler as often as possible, sliding and running to get back in front — stance and 360-degree movement win it. …"
+ },
+ "U12|routine|Pivoting at game speed": {
+  "slot": "footwork.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Cutting to change direction and speed": {
+  "slot": "footwork.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|compete|Get Open 1 on 1 from Wing": {
+  "slot": "footwork.6",
+  "role": "game",
+  "why": "The paired game for this rung at U16: The attacker must get open against a denying defender within 5 seconds and catch near the arc, then plays 1 on 1: the cut to change direction and speed is what wins. It serves the …"
+ },
+ "U14|routine|Reverse Pivot Series": {
+  "slot": "footwork.7",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|game|3 on 3 No Dribble Game": {
+  "slot": "footwork.7",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Live 3 on 3 with no dribbling by the offence: a team keeps and moves the ball only by pivoting to open passes and by sharp cuts, which is this rung at team level. The plan's …"
+ },
+ "U14|routine|Zig Zag Defensive Slides – with Dribbler": {
+  "slot": "footwork.8",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|smallGames|1 on 1 – Cones": {
+  "slot": "footwork.8",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Two players sprint from the top to touch a cone on the baseline, then sprint to the wing: the one nearer the wing attacks, the other defends a 1 on 1 with at most three dribbles …"
+ },
+ "U8|routine|Catch your own dribble": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U8|routine|Bounce pass and chest pass to a coach": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U8|compete|Stationary Wall Passing – Chest": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U8|routine|Basic passes: against the wall, then in two lines": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Two-hand bounce pass to a teammate": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|One-hand bounce pass to a teammate": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Two-hand chest pass to a teammate": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|One-hand chest pass to a teammate": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Catching a teammate's bounce and chest passes": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|smallGames|Ball Tag Game": {
+  "slot": "passing.1",
+  "role": "game",
+  "why": "The paired game for this rung at U16: The player holding the ball cannot be tagged, so the team saves a player by passing to them before the tagger arrives: a quick, catchable pass to a teammate is what …"
+ },
+ "U10|routine|Wrap-around bounce pass: the hand motion": {
+  "slot": "passing.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Wrap-around bounce pass: the footwork": {
+  "slot": "passing.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Overhead pass": {
+  "slot": "passing.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Fake pass with three players": {
+  "slot": "passing.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Imperfect pass: block, grab, chin": {
+  "slot": "passing.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U16|smallGames|1st to 50": {
+  "slot": "passing.3",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Five against five with no dribbles and no screens: every completed pass counts towards 50; a steal, deflection or turnover gives the other team the ball (each keeps its count; the …"
+ },
+ "U10|routine|Passing and catching on the move": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Pass into the run behind an obstacle": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Four-corner passing": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Full-court passing lay-ups": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Side-centre-side passing": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Three-player weave": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Half-court two-on-one": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Full-court two-on-one": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Full-court two-on-one blitz": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Half-court three-on-two": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Full-court three-on-two blitz": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|smallGames|Partner Running Pass Drill": {
+  "slot": "passing.4",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Two passers run the length of the court against a live defender between them and must complete a set number of passes (8 the first round) before the lay-up: passing and catching …"
+ },
+ "U10|routine|Two-ball partner passing: one-hand chest and bounce": {
+  "slot": "passing.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Above-shoulder passing with two balls": {
+  "slot": "passing.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Passing off the dribble": {
+  "slot": "passing.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Perimeter entry pass": {
+  "slot": "passing.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Post entry pass": {
+  "slot": "passing.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Front pivot to open a passing lane": {
+  "slot": "passing.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|compete|Pressure Timing Bursts": {
+  "slot": "passing.5",
+  "role": "game",
+  "why": "The paired game for this rung at U16: The passer dribbles under pressure in a set area and must time a pass, away from the defender, to a cutter going to the wing while both defenders go for deflections; points per …"
+ },
+ "U12|routine|Passing to suit the receiver and the shooter's pass": {
+  "slot": "passing.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Giving up position to gain possession": {
+  "slot": "passing.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Hand targets on the perimeter and in the post": {
+  "slot": "passing.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|compete|2 on 1 Post Passing Game": {
+  "slot": "passing.6",
+  "role": "game",
+  "why": "The paired game for this rung at U16: The post gives the target, the passer must read whether the defender plays behind, fronts or denies from the side and deliver the entry three times; then the defender guards the …"
+ },
+ "U16|smallGames|Circle Trap 3 on 3": {
+  "slot": "passing.7",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Three attackers on a circle keep the ball against two trapping defenders and an interceptor (no solo traps): passing out of the double team, with the two off the ball adjusting …"
+ },
+ "U16|compete|High Low Passing Drill": {
+  "slot": "passing.8",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U16|compete|2 on 2 From High Low Flash": {
+  "slot": "passing.8",
+  "role": "game",
+  "why": "The paired game for this rung at U16: The coach on the wing looks into a fronted post; the player on the opposite block flashes to the high post, catches, and the possession is live 2 on 2: the high post reads the …"
+ },
+ "U8|routine|Shooting form without a ball (B.E.E.F.)": {
+  "slot": "shooting.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U8|routine|Form shooting progression": {
+  "slot": "shooting.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|smallGames|Around the World – Makes!": {
+  "slot": "shooting.1",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Teams shoot from five cones until they have five makes at each, then rotate: making shots with the same form is what wins. For beginners the coach sets the cones within their …"
+ },
+ "U10|routine|One-hand form shooting": {
+  "slot": "shooting.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Two-hand form shooting, no jump": {
+  "slot": "shooting.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Two-hand form shooting with a jump": {
+  "slot": "shooting.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Two-hand shooting from a self-pass": {
+  "slot": "shooting.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Two-hand shooting from a hop": {
+  "slot": "shooting.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Five-minute warm-up shooting routine": {
+  "slot": "shooting.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Shoot And Follow": {
+  "slot": "shooting.3",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Groups of three with two balls: shoot, follow the shot, pass to the open player and relocate; the coach sets the depth and the type of shot, and the team with the most makes in …"
+ },
+ "U10|routine|Lay-ups from the strong side": {
+  "slot": "shooting.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Shooting from a pass, standing": {
+  "slot": "shooting.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Shooting off a pass, one-two step": {
+  "slot": "shooting.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Shooting off a pass, on a hop": {
+  "slot": "shooting.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Shooting off one dribble, one-two step": {
+  "slot": "shooting.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Free-throw routine": {
+  "slot": "shooting.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|compete|Partner Closeout Shooting": {
+  "slot": "shooting.4",
+  "role": "game",
+  "why": "The paired game for this rung at U16: The defender passes and closes out; the shooter reads it — shot if there is space, else one or two dribbles into a pull-up or a lay-up. Shooting from a pass and off one dribble is …"
+ },
+ "U10|routine|Finger roll lay-up": {
+  "slot": "shooting.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Reverse lay-up": {
+  "slot": "shooting.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Three-way Mikan drill": {
+  "slot": "shooting.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Finishing a lay-up with contact": {
+  "slot": "shooting.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Shooting off the dribble on a hop": {
+  "slot": "shooting.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Shooting off the dribble, one-two step: open court and half court": {
+  "slot": "shooting.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|1 on 1 Finishing Game": {
+  "slot": "shooting.5",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Two players race to finish first: one dribble only, then on the opposite side of the rim, then without the backboard — the finishes (finger roll, reverse) win it. It serves the …"
+ },
+ "U12|routine|Extending range to the three-point line": {
+  "slot": "shooting.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|compete|Using a Screen Shooting Drill": {
+  "slot": "shooting.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Post shooting off a pass: one-two step, reverse pivot, hop": {
+  "slot": "shooting.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Post move progression on the low block": {
+  "slot": "shooting.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|smallGames|On the Block 1 on 1 Game": {
+  "slot": "shooting.6",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Serves part 2 (the post) only. Part 1 has no game of its own: no game on the source list is won by range shooting; shooting off screens is trained in screening 4's game (Using a …"
+ },
+ "U16|routine|Floater Series": {
+  "slot": "shooting.7",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Open Step Back Breakdown Drill": {
+  "slot": "shooting.7",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|compete|Animal Layups": {
+  "slot": "shooting.7",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Attackers with a ball try to score quickly while defenders without one try to steal, block or rebound and become attackers when they win a ball: finishing over and around a …"
+ },
+ "U12|compete|Contested Shooting Game": {
+  "slot": "shooting.8",
+  "role": "game",
+  "why": "The paired game for this rung at U16: A passer under the hoop, a shooter and a defender at the elbows: the defender sprints to contest as soon as the pass leaves the passer's hands, so only a shot prepared before the …"
+ },
+ "U8|compete|Snatching the Basketball": {
+  "slot": "rebounding.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|After an offensive rebound, score or pass": {
+  "slot": "rebounding.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|compete|Rebound & Score": {
+  "slot": "rebounding.3",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Three players in the paint, the coach shoots: whoever rebounds must score in the paint against the other two; three scores and out. Scoring after the offensive rebound is what …"
+ },
+ "U10|routine|Body positioning and blocking out": {
+  "slot": "rebounding.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|After the rebound, pivot and outlet pass": {
+  "slot": "rebounding.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|compete|4 on 4 Rebounding": {
+  "slot": "rebounding.4",
+  "role": "game",
+  "why": "The paired game for this rung at U16: The defence adjusts to the coach's passes, then boxes out on the shot and must win five rebounds in a row to rotate off: the block-out wins it. The outlet pass is not in the …"
+ },
+ "U10|routine|Understanding the angles of the rebound": {
+  "slot": "rebounding.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Movement for offensive rebounds": {
+  "slot": "rebounding.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Face-to-face block out": {
+  "slot": "rebounding.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Help-side block out": {
+  "slot": "rebounding.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Blocking out in rotation": {
+  "slot": "rebounding.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|routine|Blocking out when outnumbered": {
+  "slot": "rebounding.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|compete|Square Rebounding": {
+  "slot": "rebounding.6",
+  "role": "game",
+  "why": "The paired game for this rung at U16: 4 on 4: the coach calls the rotation (across, up and down, diagonal) before the shot, the defenders rotate and box out a new player — interior box-outs body to body, perimeter …"
+ },
+ "U14|compete|Using a Screen 2 on 1 Game": {
+  "slot": "screening.3",
+  "role": "game",
+  "why": "The paired game for this rung at U16: A screener who may not score sets an off-ball screen; the attacker has five seconds to use it, then plays 1 on 1. Points: an open shot 1, a make 2, a screen that leads to a shot 1 …"
+ },
+ "U16|compete|Curl & Pop Drill": {
+  "slot": "screening.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U16|compete|Pocket Pass & Shoot": {
+  "slot": "screening.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|compete|Screening Reaction Bursts": {
+  "slot": "screening.5",
+  "role": "game",
+  "why": "The paired game for this rung at U16: 3 v 3 (or 3 v 2, 4 v 3) bursts: the screener screens the cutter's defender and the cutter reads it to get open for the shot; points for screen-and-score actions, then the defence …"
+ },
+ "U16|compete|BIGS: Defending Post Cross Screen": {
+  "slot": "screening.6",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|compete|Shell Drill – 4 on 4": {
+  "slot": "screening.6",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Perimeter players only; after five passes the ball is live; switch every possession (MVP Plan 5 plays it to 5 stops). Under the plan's tactical load 'the offence can only score … Also the game of teamDefence.4 at U16."
+ },
+ "U16|compete|Slip Pass Drill": {
+  "slot": "screening.7",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U16|compete|BIGS: Pick & Roll Reads-Rotation": {
+  "slot": "screening.8",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U8|compete|One-on-One Tag Game": {
+  "slot": "teamDefence.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|compete|1 on 1 – 3 Stops": {
+  "slot": "teamDefence.1",
+  "role": "game",
+  "why": "The paired game for this rung at U16: The defender must get a 1 on 1 stop against each attacker in turn — one wing, the top, then the other wing — before rotating: guarding one player between them and the basket is …"
+ },
+ "U10|routine|Full-court defence against a zigzag dribbler": {
+  "slot": "teamDefence.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Alley drill": {
+  "slot": "teamDefence.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|One on one with one or two dribbles": {
+  "slot": "teamDefence.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Cone drill: sprint around and defend the dribbler": {
+  "slot": "teamDefence.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Deny the ball on the wing": {
+  "slot": "teamDefence.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|compete|3 on 3 Deny": {
+  "slot": "teamDefence.3",
+  "role": "game",
+  "why": "The paired game for this rung at U16: The attackers may only dribble around the arc and score only from a backdoor pass, 5–7 seconds a possession; the defence denies every pass. A steal is 1 point, a backdoor lay-up …"
+ },
+ "U10|routine|Help side defence": {
+  "slot": "teamDefence.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Rotation defence: over and down": {
+  "slot": "teamDefence.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Three on two with a trailer": {
+  "slot": "teamDefence.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|compete|Shell Drill 5 On 5 – with Post": {
+  "slot": "teamDefence.7",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Five on five with four perimeter players and one post; pass and cut only, no screens; after five passes the ball is live and the offence tries to score; switch every possession; …"
+ },
+ "U8|compete|Proper Floor and Player Awareness": {
+  "slot": "teamOffence.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U8|compete|Recognizing Spots on the Floor": {
+  "slot": "teamOffence.1",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U12|compete|2 on 1 Bunch Spacing Game": {
+  "slot": "teamOffence.1",
+  "role": "game",
+  "why": "The paired game for this rung at U16: All three start bunched with a hand on the ball; once an attacker grabs it, the two attackers must spread at once and never stand 'three in a row' while they play to score; the …"
+ },
+ "U10|routine|Lane responsibilities in transition": {
+  "slot": "teamOffence.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Advantage opportunities in transition": {
+  "slot": "teamOffence.3",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U14|game|11-Person Transition Drill": {
+  "slot": "teamOffence.3",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Three attack two at one end; whoever wins the ball goes straight back with the two players waiting on that side, 3 on 2 the other way. Using the numbers advantage and filling the …"
+ },
+ "U10|routine|Half-court spacing with basket cuts": {
+  "slot": "teamOffence.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Motion concepts": {
+  "slot": "teamOffence.4",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Cutthroat": {
+  "slot": "teamOffence.4",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Foundational, Team Offensive Concepts, Skill 4. Teams of four: square up on every catch, move after every pass, thank the passer on a score; a team that scores stays on. Moving …"
+ },
+ "U10|routine|Primary and secondary transition": {
+  "slot": "teamOffence.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|compete|Continuous three on two: advantage or disadvantage": {
+  "slot": "teamOffence.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U10|routine|Half-court spacing and motion with screens": {
+  "slot": "teamOffence.5",
+  "role": "technical",
+  "why": "Named as technical work for this rung in the U16 slot map: the same work at this stage, and it suits 14 and 15-year-olds."
+ },
+ "U16|game|Additive Transition": {
+  "slot": "teamOffence.5",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Full court, starting 2 on 1; every shot or turnover adds a player to the side now attacking — 2 on 2, 3 on 2, 3 on 3, 4 on 3, 4 on 4, 5 on 4 — until 5 on 5. Reading the advantage …"
+ },
+ "U14|game|5 on 5 Situational Play": {
+  "slot": "teamOffence.6",
+  "role": "game",
+  "why": "The paired game for this rung at U16: Teams are given a game situation — up 1 with the ball and 45 seconds left, down 2 with 2:30 left — and play it out: managing time and score is what wins (the same in All-Star Plan …"
+ },
+ "U16|game|5 on 5 Full Court Man to Man": {
+  "slot": "teamDefence.8",
+  "role": "game",
+  "why": "The paired game for team defence 8 at U16: full-court 5 on 5 with the 1-2-1-1 press picked up after a made basket (the coach's extension of MVP Plans 6 and 12)."
+ },
+ "U14|compete|Line Up Transition Defense Drill": {
+  "slot": "teamDefence.6",
+  "role": "technical",
+  "why": "Named for team defence 6's transition-scramble part (MVP Plans 2 and 10: stop the ball and match up 5 on 4); the coach's option, not the slot's paired game."
+ },
+ "U10|compete|Free Throw Golf": {
+  "slot": "shooting.8",
+  "role": "game",
+  "why": "Free throws under pressure for shooting 8 part 2 (MVP Plan 2, with its distraction load); named in the target text and the slot note, not the slot's paired game."
+ }
+}

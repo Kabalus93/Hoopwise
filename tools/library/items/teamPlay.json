@@ -52,7 +52,8 @@
    "U8",
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "rungs": [
@@ -123,7 +124,8 @@
    "U8",
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "status": "draft",
   "rungs": [
@@ -3065,7 +3067,8 @@
   "zhReviewed": false,
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "footwork.6"
@@ -3218,7 +3221,8 @@
   "zhReviewed": false,
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamDefence.3"
@@ -3418,7 +3422,16 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plans 5 and 12 and the no-dribble version in All-Star Plan 11: the item agrees. Steps, key point and all the loads as printed (the item had summarised them). No figure in the plans.",
   "notDrawn": "The plans show no diagram; the group starts bunched anywhere.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12",
+   "U16"
+  ],
+  "rungs": [
+   "teamOffence.1"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U12|compete|3 on 1 Drive and Kick Reaction",
@@ -3924,7 +3937,8 @@
   },
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "shooting.6"
@@ -4022,7 +4036,8 @@
   "notDrawn": "The plan shows no diagram; the text names areas, not spots.",
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "screening.3"
@@ -4088,7 +4103,8 @@
   "notDrawn": "The plans show no diagram; where the three attackers stand is left open.",
   "zhReviewed": false,
   "suits": [
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "screening.5"
@@ -6175,7 +6191,16 @@
     }
    ]
   },
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "rungs": [
+   "teamDefence.6"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U16|compete|Curl & Pop Drill",
@@ -6701,7 +6726,15 @@
   "verification": "verified",
   "checkNote": "Checked against MVP Plans 1, 2 and 5, which print the same text: the item agrees. Steps as printed (no key points, loads or diagram).",
   "notDrawn": "The plans show no diagram; the lines are named (top, wing, baseline) but not placed exactly.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16"
+  ],
+  "rungs": [
+   "screening.7"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U16|compete|Side Ball Screen Drill",
@@ -7285,7 +7318,8 @@
   "suits": [
    "U10",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamOffence.3"
@@ -7354,7 +7388,8 @@
   "suits": [
    "U10",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamOffence.3"
@@ -7422,7 +7457,8 @@
    "U10",
    "U12",
    "U8",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamOffence.4"
@@ -7491,7 +7527,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamOffence.4"
@@ -7560,7 +7597,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamOffence.4"
@@ -7625,7 +7663,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamOffence.5"
@@ -7690,7 +7729,8 @@
   "suits": [
    "U10",
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamOffence.5"
@@ -7765,7 +7805,8 @@
   "notDrawn": "The book shows no diagram for this skill; motion has no predetermined movement, so there are no positions to draw.",
   "suits": [
    "U10",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "teamOffence.5"

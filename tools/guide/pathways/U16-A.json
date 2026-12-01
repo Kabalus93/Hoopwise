@@ -1,0 +1,380 @@
+{
+  "age": "U16",
+  "track": "A",
+  "draft": true,
+  "entry": 7,
+  "target": 8,
+  "summary": "Secures the first Performance stage, then moves into the second: dribbling with a purpose against a double team and pressure, the precise transition and high-low pass and the pass off a ball screen, a quicker release and shot selection, Performance-level defensive footwork and block-outs — while learning zone and press defence, attacking zones, tactical screens and helping the helper, ending in 5 v 5 with full rules.",
+  "summaryZh": "巩固高水平级第一阶段，然后进入第二阶段：面对包夹和压迫有目的地运球、精准的转换击地传球和高低位传球以及挡拆后的传球、更快的出手和投篮选择、高水平的防守脚步和卡位——同时学习区域和紧逼防守、进攻区域防守、战术掩护和补位，最后进入完整规则的五对五。",
+  "note": "DRAFT, written by Claude on 2 Dec 2026 for Luther's review. Stage 8 is the USA Basketball Performance level (printed 314–378), read into the ladder's stage 8 entries; footwork 8 and rebounding 8 are readings of single ladder entries (see the slot map). An A player arrives from U14 A (stage 7 introduced, screening to 6, team offence 6 without zone, team defence 5). Zone defence opens at U16, so team defence 6 and the zone half of team offence 6 are new to A as to B, and A's team rungs are B's; A differs only in the individual areas (stage 8) and in screening 8. Ball handling 7, screening 7 and screening 8 have no game on the source list, so they run in Block 1 and as Block 3 teaching points, not as Block 2 targets. Shooting 8's game serves its first half (the quicker release); shot selection and the free throw under pressure have no game of their own. Rebounding 8's game serves its block-out half; the designated offensive rebounding areas are a Block 3 teaching point. Screening 8 is introduced in Block 1 and checked in the same exit phase, as U14 A did with screening 6.",
+  "phases": [
+    {
+      "phase": 1,
+      "purpose": "Entry test, then secure stage 7; zone defence",
+      "purposeZh": "入学测试，然后巩固第七阶段；区域防守",
+      "entryTest": true,
+      "targets": [
+        {
+          "rungs": [
+            "footwork.7"
+          ],
+          "text": "Footwork 7, in full."
+        },
+        {
+          "rungs": [
+            "passing.7"
+          ],
+          "text": "Passing 7, in full: out of the double team (out of man or zone), the defence's tendencies, the no-look pass."
+        },
+        {
+          "rungs": [
+            "shooting.7"
+          ],
+          "text": "Shooting 7, in full: the floater, crafty finishes and the step-back. Block 2 game: the slot's game serves the finishes."
+        },
+        {
+          "rungs": [
+            "rebounding.7"
+          ],
+          "text": "Rebounding 7, in full."
+        }
+      ],
+      "game": {
+        "text": "Team defence 6: half-court scrimmage to five lost possessions, the defence playing the zone the coach names; Rebounding 6 as a second teaching point (a zone blocks out areas, not players)",
+        "teamRungs": [
+          "teamDefence.6"
+        ],
+        "teachingPoints": [
+          "rebounding.6"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.6",
+            "rule": "The defence plays a 2-3 zone (later a 1-3-1 or 3-2)"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.7"
+          ],
+          "text": "Ball handling 7, the stationary series",
+          "reading": "an A player has met it in U14 A's Block 1"
+        },
+        {
+          "rungs": [
+            "screening.7"
+          ],
+          "text": "Screening 7, tactical screens, from its first level",
+          "reading": "screening 7 has no game, so it is introduced in Block 1 and played as a Block 3 teaching point in phase 2, where the defence plays man-to-man every other situation",
+          "from": "first"
+        },
+        {
+          "rungs": [
+            "ballHandling.6",
+            "footwork.6",
+            "passing.6",
+            "shooting.6",
+            "rebounding.6"
+          ],
+          "text": "The stage 6 rungs at the top level of their series, passing 6 now with its zone part",
+          "from": "top"
+        },
+        {
+          "rungs": [
+            "screening.6"
+          ],
+          "text": "Screening 6."
+        }
+      ],
+      "checks": [
+        "Uses front and reverse pivots in 3 on 3 and 4 on 4 to protect the ball, pass or attack at every position; changes direction in angles, not arcs.",
+        "Against a trap, passes out early or splits it, or uses a ball fake and a pivot; makes a no-look pass in a 2 on 1 or 3 on 2 that leads to the shot.",
+        "Finishes with a floater over help with either hand and with a step-through, a spin or a double pump; makes a step-back off a hard dribble at the rim.",
+        "Tips a ball it cannot grasp to keep it alive and goes after a rebound that comes off away from it.",
+        "Against a zone, shifts it with a pass fake, penetrates a gap and kicks out, and finds the garden spot; in a zone, all five move while the ball is in the air.",
+        "As a screener, slips the screen when the defender cheats or hedges and sets a flare when the defender is caught on the ball side."
+      ],
+      "checksZh": [
+        "在三对三和四对四中，在各个位置用前转身和后转身护球、传球或进攻；变向走折线，不走弧线。",
+        "面对包夹，及早传出或从两人中间切开，或用假传球和转身；在二打一或三打二中做不看人传球直接形成投篮。",
+        "左右手越过协防抛投，能用跨步转身、转身或空中拉杆（二次调整）终结；朝篮筐用力运球后做后撤步投篮。",
+        "抓不住的球点拨使其不落地，并去争抢弹向远处的篮板球。",
+        "面对区域防守，用假传球带动防守，突破空当分球，并找到对侧侧翼的空位；区域防守时球在空中五人一起移动。",
+        "做掩护时，防守人抢位或上前延误就提前顺下；防守人被挡在有球侧时做外拉掩护（反向掩护）。"
+      ]
+    },
+    {
+      "phase": 2,
+      "purpose": "Introduce stage 8; attacking a zone",
+      "purposeZh": "引入第八阶段；进攻区域防守",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.8"
+          ],
+          "text": "Ball handling 8: dribbling with a purpose — scoring moves from the team's catches, relieving pressure, splitting the double team, slicing the floor; two-ball full-court combinations and the pass to a moving target."
+        },
+        {
+          "rungs": [
+            "passing.8"
+          ],
+          "text": "Passing 8: the transition bounce pass in stride, the high-low pass, decisions off the ball screen, the square-up that suits the catch."
+        },
+        {
+          "rungs": [
+            "shooting.8"
+          ],
+          "text": "Shooting 8, first half: the quicker release off the pass; becoming a maker.",
+          "part": 1,
+          "covers": "The quicker release off the pass and becoming a maker."
+        }
+      ],
+      "game": {
+        "text": "Team offence 6: 5 on 5 situational play — time and score, the opponent in a zone, a press to break, inbounds, free throws; Screening 7 as a second teaching point (in the man-to-man situations)",
+        "teamRungs": [
+          "teamOffence.6"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.6",
+            "rule": "Every other situation, the defence plays a zone or picks up in a zone press"
+          }
+        ],
+        "teachingPoints": [
+          "screening.7"
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.7"
+          ],
+          "text": "Ball handling 7."
+        },
+        {
+          "rungs": [
+            "footwork.7"
+          ],
+          "text": "Footwork 7."
+        },
+        {
+          "rungs": [
+            "passing.7"
+          ],
+          "text": "Passing 7."
+        },
+        {
+          "rungs": [
+            "shooting.7"
+          ],
+          "text": "Shooting 7."
+        },
+        {
+          "rungs": [
+            "rebounding.7"
+          ],
+          "text": "Rebounding 7."
+        },
+        {
+          "rungs": [
+            "screening.7"
+          ],
+          "text": "Screening 7."
+        }
+      ],
+      "checks": [
+        "Against two defenders, attacks the weaker one or splits them with a low, quick crossover and gets a shot off within 10 seconds.",
+        "Relieves heavy pressure with a hard dribble at the rim and a pull back to create space; uses the dribble to open the wing entry and the backdoor bounce pass.",
+        "Dribbles two balls the length of the court with mixed moves and makes an entry pass to a cutter's outside hand while keeping the second ball alive.",
+        "From the high post against a fronted post, makes the high-low pass over the defender's hand to the target hand; in transition, splits two defenders with a one-hand bounce pass that hits the teammate in stride.",
+        "Coming off a ball screen, looks to score first, then hits the roller, the popper or the shooter relocating behind the roller as the defence plays it.",
+        "Catches and shoots before a sprinting closeout arrives: low catch, feet ready, the shot itself not rushed."
+      ],
+      "checksZh": [
+        "面对两名防守人，攻击较弱的一人或用低而快的体前变向从中间切开，10秒内投篮出手。",
+        "面对紧逼时朝篮筐用力运一两次后急收，拉开空间；用运球打开侧翼接应和反跑击地传球的角度。",
+        "双球全场混合变向运球，在保持另一只球运球的同时把球传到切入者外侧手。",
+        "对方绕前防守内线时，在高位越过防守人的手做高低位传球到目标手；转换中用单手击地球从两名防守人之间传出，队友跑动中接球。",
+        "借有球掩护时先想着得分，再根据防守传给顺下人、外弹人或在顺下人身后移动的投手。",
+        "在扑防的防守人冲到之前接球投篮：低位接球、脚步提前准备好，出手本身不急。"
+      ]
+    },
+    {
+      "phase": 3,
+      "purpose": "Stage 8 against a defender; transition reads",
+      "purposeZh": "对抗防守运用第八阶段技能；攻守转换中的判断",
+      "targets": [
+        {
+          "rungs": [
+            "footwork.8"
+          ],
+          "text": "Footwork 8: Performance-level defensive stance and 360-degree movement, changing the feet to send the ball, contesting without leaving the floor."
+        },
+        {
+          "rungs": [
+            "rebounding.8"
+          ],
+          "text": "Rebounding 8, second half: blocking out at the highest level. Block 2 game: Red-white rebounding; the designated offensive rebounding areas (first half) are a Block 3 teaching point.",
+          "part": 2,
+          "covers": "Blocking out at the highest level."
+        },
+        {
+          "rungs": [
+            "shooting.8"
+          ],
+          "text": "Shooting 8, second half: shot selection, the mindset of a shooter, free throws under pressure. Block 2 game: Free Throw Golf (MVP Plan 2, with its distraction load) for the free throw under pressure; shot selection and the mindset have none (the slot's own game, the Contested Shooting Game, serves the quicker release).",
+          "part": 2,
+          "covers": "Shot selection, the shooter's mindset and free throws under pressure."
+        }
+      ],
+      "game": {
+        "text": "Team offence 7 to 8: the Laker drill; Rebounding 8's designated offensive rebounding areas as a second teaching point",
+        "teamRungs": [
+          "teamOffence.7",
+          "teamOffence.8"
+        ],
+        "teachingPoints": [
+          "rebounding.8"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.7"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "rebounding.8"
+          ],
+          "part": 1,
+          "from": "first",
+          "text": "Rebounding 8, the designated areas",
+          "reading": "the designated offensive rebounding areas have no game, so they are taught in Block 1 and played as phase 3's Block 3 teaching point"
+        },
+        {
+          "rungs": [
+            "ballHandling.8"
+          ],
+          "text": "Ball handling 8."
+        },
+        {
+          "rungs": [
+            "passing.8"
+          ],
+          "text": "Passing 8."
+        },
+        {
+          "rungs": [
+            "shooting.8"
+          ],
+          "text": "The quicker release from phase 2.",
+          "part": 1
+        },
+        {
+          "rungs": [
+            "screening.7"
+          ],
+          "text": "Screening 7."
+        }
+      ],
+      "checks": [
+        "Gets into a stance from a sprint and keeps a three-dribble attacker in front with slides and drop steps; contests with the outside hand without leaving the floor; changes the angle of the feet when the team calls it.",
+        "Blocks out low with the hips on the attacker's legs, hands above the shoulders, and wins the ball against a crashing rebounder.",
+        "As the shot goes up, moves to the designated offensive rebounding spot with hands above the shoulders.",
+        "Takes the shot that comes in the flow of the offence and to the team's strengths; knows the time and the score at any stop of play.",
+        "Makes free throws in practice under a consequence, tired and fresh.",
+        "In the Laker drill, gets the ball to the middle and thinks two passes ahead to the open jump shot."
+      ],
+      "checksZh": [
+        "从冲刺中迅速进入防守姿势，用滑步和撤步把只能运三次球的进攻人挡在身前；用外侧手干扰投篮，双脚不离地；全队要求时改变脚的角度。",
+        "压低重心用臀部顶住进攻人的腿卡位，双手高于肩，在对手冲抢时拿下篮板。",
+        "队友出手时移动到指定的进攻篮板位置，双手高于肩。",
+        "在进攻流程中、按全队长处选择投篮；比赛任何停顿时都知道时间和比分。",
+        "训练中在有后果的压力下罚球，疲劳时和体力充沛时都能投进。",
+        "在湖人练习中把球推进到中路，提前想好两次传球，找到空位跳投。"
+      ]
+    },
+    {
+      "phase": 4,
+      "purpose": "Stage 8 in 5 v 5 with full rules; defending screens as five; then the exit test",
+      "purposeZh": "在完整规则的五对五中运用第八阶段技能；五人一起防守掩护；然后期末测试",
+      "exitTest": true,
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.8",
+            "passing.8",
+            "shooting.8",
+            "footwork.8",
+            "rebounding.8"
+          ],
+          "text": "The stage 8 games again.",
+          "again": true,
+          "gamesOnly": true,
+          "reading": "the stage 8 targets of phases 2 and 3"
+        }
+      ],
+      "game": {
+        "text": "Team defence 7: shell drill 5 on 5 with a post. Team defence 8: 5 on 5 full court, the 1-2-1-1 press after a made basket. Then the half-court scrimmage to five lost possessions, 5 v 5 man-to-man with screens; Screening 8 as a second teaching point.",
+        "teamRungs": [
+          "teamDefence.7",
+          "teamDefence.8"
+        ],
+        "teachingPoints": [
+          "screening.8"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.7"
+          },
+          {
+            "rung": "teamDefence.8",
+            "rule": "After a made basket, the defence picks up in the 1-2-1-1 press"
+          },
+          {
+            "rung": "teamDefence.6",
+            "gameOnly": true,
+            "rule": "The defence plays man-to-man, so screens are defended"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.8",
+            "footwork.8",
+            "passing.8",
+            "shooting.8",
+            "rebounding.8"
+          ],
+          "text": "All stage 8 rungs"
+        },
+        {
+          "rungs": [
+            "screening.8"
+          ],
+          "text": "Screening 8, defending screens as five, from its first level",
+          "reading": "screening 8 has no game, so it is taught in Block 1 and played as the Block 3 teaching point",
+          "from": "first"
+        }
+      ],
+      "checks": [
+        "Exit test.",
+        "Keeps the stage 8 skills in 5 v 5 with full rules.",
+        "Opens to the ball when warned of a blind screen and fights to its ball side; on a hedge, the weak-side defender takes the roller and the hedger recovers; the three not in the screen are ready to rotate.",
+        "When a teammate helps, rotates to the open player and helps the helper; in the 1-2-1-1 press, traps the corner and covers the sideline, the elbow and the middle.",
+        "Plays man or zone as the team calls it, and adjusts when the coach or the game asks."
+      ],
+      "checksZh": [
+        "期末测试。",
+        "在完整规则的五对五中保持第八阶段技能。",
+        "被提醒有背后掩护时打开身体看球，争取到掩护的有球侧；掩护人的防守人上前延误时，弱侧防守人接防顺下人，延误者再回位；不参与掩护的三人准备轮转。",
+        "队友协防时轮转去防空位的人并补位；1-2-1-1紧逼中包夹底角，封堵边线、肘区和中路。",
+        "按全队要求打人盯人或区域防守，并根据教练或比赛的要求随时调整。"
+      ]
+    }
+  ]
+}

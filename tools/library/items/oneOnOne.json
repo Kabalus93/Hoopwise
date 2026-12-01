@@ -878,7 +878,8 @@
   "zhReviewed": false,
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "footwork.6",
@@ -1334,7 +1335,8 @@
   "zhReviewed": false,
   "suits": [
    "U12",
-   "U14"
+   "U14",
+   "U16"
   ],
   "rungs": [
    "ballHandling.4"
