@@ -74,6 +74,80 @@ final class AthleteCardPrintTests: XCTestCase {
         XCTAssertEqual(later.gamesPlayed, 4, "the averages are still over every game")
     }
 
+    // MARK: Who gets a card
+
+    /// The print setup's choices (1 Dec 2026): conditions an athlete must
+    /// ALL meet, names unticked by hand, copies.
+    func testWhoGetsACard() {
+        let november = [session(day: 7), session(day: 14)]
+        var cards = students.indices.map { card($0, now: date(2026, 12, 1), sessions: november) }
+        XCTAssertTrue(cards.allSatisfy { CardPrint.Only.playedGame.passes($0) && CardPrint.Only.attended.passes($0) })
+        XCTAssertTrue(cards.allSatisfy { !CardPrint.Only.hasPhoto.passes($0) }, "no one in the fixture has a photo")
+        XCTAssertTrue(cards.allSatisfy(CardPrint.Only.evaluated.passes))
+
+        // A newcomer: no games, not at class, not rated.
+        let newcomer = Student(name: "New Kid")
+        var roomier = program
+        roomier.enrolledStudentIds.append(newcomer.id)
+        cards.append(AthleteCardFacts.make(student: newcomer, players: players, programs: [roomier], sessions: november,
+                                           drills: [], categoryHex: "#0A84FF", coach: "", academy: "", now: date(2026, 12, 1)))
+        let everyone = CardPrint.Selection.make(cards: cards, only: [], unticked: [], copies: 1)
+        XCTAssertEqual(everyone.ids.count, 11, "no condition on: everyone")
+        XCTAssertEqual(everyone, .everyone(cards))
+
+        let played = CardPrint.Selection.make(cards: cards, only: [.playedGame], unticked: [], copies: 1)
+        XCTAssertEqual(played.ids.count, 10)
+        XCTAssertFalse(played.ids.contains(newcomer.id))
+        XCTAssertEqual(CardPrint.leftOut(cards[10], by: [.attended, .playedGame]), .playedGame, "the first reason in the list's order")
+        XCTAssertNil(CardPrint.leftOut(cards[0], by: [.attended, .playedGame, .evaluated]))
+        XCTAssertTrue(CardPrint.Selection.make(cards: cards, only: [.playedGame, .hasPhoto], unticked: [], copies: 1).ids.isEmpty,
+                      "every condition that is on must be met")
+
+        // Unticked by hand, and copies side by side in the roster's order.
+        let two = CardPrint.Selection.make(cards: cards, only: [.attended], unticked: [students[1].id, students[2].id], copies: 2)
+        XCTAssertEqual(two.ids.count, 8)
+        XCTAssertEqual(two.cardCount, 16)
+        let laid = two.apply(to: cards)
+        XCTAssertEqual(laid.count, 16)
+        XCTAssertEqual(laid.prefix(4).map(\.studentId), [students[0].id, students[0].id, students[3].id, students[3].id])
+        XCTAssertEqual(CardPrint.Selection.make(cards: cards, only: [], unticked: [], copies: 99).copies, CardPrint.maxCopies)
+
+        // The conditions are remembered on the device.
+        let before = CardPrint.only
+        defer { CardPrint.only = before }
+        CardPrint.only = [.attended, .playedGame]
+        XCTAssertEqual(CardPrint.only, [.attended, .playedGame])
+        CardPrint.only = []
+        XCTAssertTrue(CardPrint.only.isEmpty)
+    }
+
+    /// The "who" block as a picture (HOOPWISE_RENDER_CARDS=1 writes it).
+    func testTheWhoBlockDraws() throws {
+        let november = [session(day: 7), session(day: 14)]
+        var cards = students.indices.map { card($0, now: date(2026, 12, 1), sessions: november) }
+        let newcomer = Student(name: "New Kid", chineseName: "新同学")
+        var roomier = program
+        roomier.enrolledStudentIds.append(newcomer.id)
+        cards.append(AthleteCardFacts.make(student: newcomer, players: players, programs: [roomier], sessions: november,
+                                           drills: [], categoryHex: "#0A84FF", coach: "", academy: "", now: date(2026, 12, 1), chinese: true))
+        for (name, open) in [("who", false), ("who-names", true)] {
+            let view = CardPrintWho(cards: cards, only: .constant([.playedGame]), unticked: .constant([students[2].id]),
+                                    copies: .constant(2), namesOpen: open)
+                .padding(20)
+                .frame(width: 390)
+                .background(Color.white)
+                .environment(\.colorScheme, .light)
+            let image = try XCTUnwrap(AthleteCardRenderer.image(view, scale: 2))
+            XCTAssertGreaterThan(image.size.height, open ? 600 : 300)
+            if ProcessInfo.processInfo.environment["HOOPWISE_RENDER_CARDS"] == "1" {
+                let folder = FileManager.default.temporaryDirectory.appendingPathComponent("card-who", isDirectory: true)
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                try image.pngData()?.write(to: folder.appendingPathComponent("\(name).png"))
+                print("CARD WHO: \(folder.path)")
+            }
+        }
+    }
+
     // MARK: The sheet
 
     func testTheSheetIsA4WithBleedRoundEveryCard() {

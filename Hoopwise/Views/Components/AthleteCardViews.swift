@@ -881,6 +881,92 @@ enum CardPrint {
         set { UserDefaults.standard.set(newValue.rawValue, forKey: "cards.print.lighten") }
     }
 
+    // WHO GETS A CARD (1 Dec 2026, Luther, on the class print setup: "let me
+    // select things like: only print for student that have game data, or
+    // that attended at least a session this month, or a couple more option
+    // relevant to convenience when printing"). Four conditions the coach can
+    // switch on — an athlete must meet EVERY one that is on —, then names
+    // unticked by hand, then how many copies of each. The conditions are
+    // remembered on the device (the sheet always shows what is on and how
+    // many cards that leaves, so a remembered condition is never silent); a
+    // hand-picked list and the copies are for that one print.
+
+    /// A condition an athlete must meet to get a card.
+    enum Only: String, CaseIterable, Identifiable {
+        /// Has played a game — the front's numbers are not dashes.
+        case playedGame
+        /// Present at one class or more in the card's month.
+        case attended
+        /// Has a profile photo (else the card shows an initial).
+        case hasPhoto
+        /// Rated by the coach — the back has the octagon against the group.
+        case evaluated
+        var id: String { rawValue }
+
+        func passes(_ card: AthleteCardFacts) -> Bool {
+            switch self {
+            case .playedGame: card.gamesPlayed > 0
+            case .attended: card.classesAttended > 0
+            case .hasPhoto: card.photo != nil
+            case .evaluated: !card.evaluation.isEmpty
+            }
+        }
+        /// "Played a game" — `month` is the card's month in words.
+        func title(month: String, chinese zh: Bool) -> String {
+            switch self {
+            case .playedGame: zh ? "打过比赛（有比赛数据）" : "Have played a game"
+            case .attended: zh ? "\(month)至少到课一次" : "Came to a class in \(month)"
+            case .hasPhoto: zh ? "有头像照片" : "Have a photo"
+            case .evaluated: zh ? "教练已评估技能" : "Have been evaluated"
+            }
+        }
+        /// Why an athlete is left out, beside their name.
+        func reason(month: String, chinese zh: Bool) -> String {
+            switch self {
+            case .playedGame: zh ? "没有比赛数据" : "No games yet"
+            case .attended: zh ? "\(month)没有到课" : "Not at class in \(month)"
+            case .hasPhoto: zh ? "没有照片" : "No photo"
+            case .evaluated: zh ? "尚未评估" : "Not evaluated"
+            }
+        }
+    }
+
+    /// The conditions switched on, remembered on this device.
+    static var only: Set<Only> {
+        get { Set((UserDefaults.standard.stringArray(forKey: "cards.print.only") ?? []).compactMap(Only.init(rawValue:))) }
+        set { UserDefaults.standard.set(newValue.map(\.rawValue).sorted(), forKey: "cards.print.only") }
+    }
+
+    /// The first condition (in the list's order) an athlete fails; nil when
+    /// they meet every one that is on.
+    static func leftOut(_ card: AthleteCardFacts, by only: Set<Only>) -> Only? {
+        Only.allCases.first { only.contains($0) && !$0.passes(card) }
+    }
+
+    /// Who is printed and how many times.
+    struct Selection: Equatable {
+        /// The athletes to print.
+        var ids: Set<UUID>
+        var copies = 1
+
+        static func everyone(_ cards: [AthleteCardFacts]) -> Selection { Selection(ids: Set(cards.map(\.studentId))) }
+
+        /// Those who meet the conditions and were not unticked by hand.
+        static func make(cards: [AthleteCardFacts], only: Set<Only>, unticked: Set<UUID>, copies: Int) -> Selection {
+            let ids = cards.filter { leftOut($0, by: only) == nil && !unticked.contains($0.studentId) }.map(\.studentId)
+            return Selection(ids: Set(ids), copies: min(maxCopies, max(1, copies)))
+        }
+
+        /// The cards to lay out, in the order given, each athlete's copies
+        /// side by side.
+        func apply(to cards: [AthleteCardFacts]) -> [AthleteCardFacts] {
+            cards.filter { ids.contains($0.studentId) }.flatMap { Array(repeating: $0, count: max(1, copies)) }
+        }
+        /// How many cards that is.
+        var cardCount: Int { ids.count * max(1, copies) }
+    }
+    static let maxCopies = 4
+
     /// The two short lines printed in every sheet's bottom margin.
     static func sheetLines(flip: Flip, chinese zh: Bool) -> (String, String) {
         zh ? ("A4 横向 · 实际大小 100%（不要“适合页面”）", "双面打印 · \(flip.title(chinese: true)) · 沿边缘裁切线直切")

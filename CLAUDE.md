@@ -3592,6 +3592,41 @@ front; bleed; no thin border at the edge. THIS REPLACES THE A3 SHEET.
   `…-cut-on-the-marks.png` and `…-MISCUT-1mm-on-purpose.png`. When sending a
   picture that is wrong on purpose, say so in its name.
 
+## Who gets a card: the class print setup (1 Dec 2026, Luther)
+"On the printing setup page let me select things like: only print for student
+that have game data, or that attended at least a session this month, or a
+couple more option relevant to convenience when printing."
+- The class / program print setup (CardBackdropSheet — session ⋯ and program ⋯
+  → Print Player Cards (A4)) now OPENS on `CardPrintWho` (`cardPrint.who`),
+  above the photo background and the print options:
+  · ONLY ATHLETES WHO (`CardPrint.Only`, tick rows `cardPrint.only.<raw>`,
+    each with how many of the roster meet it): have played a game
+    (`gamesPlayed > 0` — the front's numbers are not dashes) · came to a
+    class in the CARD'S month (`classesAttended > 0`; the row names the
+    month) · have a photo · have been evaluated (the back has the octagon).
+    An athlete must meet EVERY condition that is on. REMEMBERED on the device
+    (`cards.print.only`) — the summary always says what that leaves.
+  · CHOOSE BY NAME (`cardPrint.names`, folded): every athlete with a tick
+    (`cardPrint.athlete`); one a condition leaves out is dimmed and says why
+    ("No games yet"); Tick all / Untick all. For that print only.
+  · COPIES OF EACH CARD 1–4 (`cardPrint.copies`, `.less` / `.more`), laid
+    side by side. For that print only.
+  · THE SUMMARY (`cardPrint.summary`): "9 of 11 athletes · 18 cards · 3
+    sheets of A4" (a sheet = eight cards, front and back), red "No one of N
+    meets this" when empty; the Print button reads "Print 18" and is off at
+    zero.
+- `CardPrint.Selection` (ids + copies; `make`, `apply(to:)`, `cardCount`)
+  travels from the sheet to both export paths, which filter the roster's
+  cards with it; `CardPrint.leftOut(_:by:)` = the first condition failed.
+  The single card's own share sheet is unchanged (it prints that card).
+- The block is drawn without system switches or steppers so a test can
+  render it (AthleteCardPrintTests.testTheWhoBlockDraws).
+Tests: AthleteCardPrintTests (testWhoGetsACard), AthleteCardUITests.
+testThePrintSetupChoosesWhoGetsACard — which SKIPPED on both simulators:
+neither demo store had a class to open that day ("sessionPage: no program
+session in the store", the iPad mini too). Seen: the block as a rendered
+picture. NOT seen: the sheet itself in the app.
+
 ## The Mac is a film room (25 Nov 2026, Luther)
 "HoopWise on the Mac (not iPad, not iOS) should feel like a quiet, well-lit
 film room rather than a dashboard … the court is already there, a deep blue

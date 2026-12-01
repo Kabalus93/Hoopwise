@@ -94,4 +94,49 @@ final class AthleteCardUITests: XCTestCase {
         shot.lifetime = .keepAlways
         add(shot)
     }
+
+    /// The class print setup (1 Dec 2026): the session's ⋯ → Print Player
+    /// Cards opens it with who gets a card — conditions, names, copies — and
+    /// says how many cards and sheets that is.
+    func testThePrintSetupChoosesWhoGetsACard() throws {
+        continueAfterFailure = false
+        let app = launch("sessionPage")
+        let more = app.buttons["session.more"].firstMatch
+        try XCTSkipUnless(more.waitForExistence(timeout: 30), "this simulator's demo store has no class to open")
+        more.tap()
+        let print = app.buttons["Print Player Cards (A4)"].firstMatch
+        XCTAssertTrue(print.waitForExistence(timeout: 5), "the menu offers the print sheet")
+        print.tap()
+        let summary = app.staticTexts["cardPrint.summary"].firstMatch
+        XCTAssertTrue(summary.waitForExistence(timeout: 10), "the setup says how many cards and sheets")
+        let before = summary.label
+        try XCTSkipIf(before.hasPrefix("No one"), "the demo class has no athletes on this simulator")
+
+        // Two copies each doubles the cards.
+        app.buttons["cardPrint.copies.more"].firstMatch.tap()
+        XCTAssertEqual(app.staticTexts["cardPrint.copies"].firstMatch.label, "2")
+        XCTAssertNotEqual(summary.label, before)
+        app.buttons["cardPrint.copies.less"].firstMatch.tap()
+        XCTAssertEqual(summary.label, before)
+
+        // A condition and the names.
+        let photo = app.buttons["cardPrint.only.hasPhoto"].firstMatch
+        XCTAssertTrue(photo.exists)
+        photo.tap()
+        XCTAssertTrue(photo.isSelected)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.lifetime = .keepAlways
+        add(shot)
+        photo.tap()   // back off: the condition is remembered on the device
+        XCTAssertEqual(summary.label, before)
+        app.buttons["cardPrint.names"].firstMatch.tap()
+        let first = app.buttons["cardPrint.athlete"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        first.tap()
+        XCTAssertNotEqual(summary.label, before, "unticking a name takes a card off")
+        app.buttons["cardPrint.names.all"].firstMatch.tap()
+        XCTAssertEqual(summary.label, before)
+        XCTAssertTrue(app.buttons["cardBackdrop.print"].firstMatch.isEnabled)
+        app.buttons["Cancel"].firstMatch.tap()
+    }
 }

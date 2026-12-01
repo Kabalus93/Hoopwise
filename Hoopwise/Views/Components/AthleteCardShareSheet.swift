@@ -353,19 +353,31 @@ struct CardPrintOptionsSheet: View {
     }
 }
 
-/// Before a print sheet of many cards: keep everyone's level colour, or one
-/// colour for all.
+/// THE PRINT SETUP for a class's or a program's cards: who gets a card, what
+/// goes behind the cut-out photos, and how the sheet is printed.
 struct CardBackdropSheet: View {
     @Environment(\.dismiss) private var dismiss
-    let onChoose: (CardBackdrop) -> Void
+    /// The roster's cards (the session's or the program's), read when the
+    /// sheet opens — what the "who" choices count.
+    let cards: () -> [AthleteCardFacts]
+    let onChoose: (CardBackdrop, CardPrint.Selection) -> Void
     @State private var backdrop: CardBackdrop = .level
+    @State private var roster: [AthleteCardFacts] = []
+    @State private var only = CardPrint.only
+    @State private var unticked: Set<UUID> = []
+    @State private var copies = 1
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+    private var selection: CardPrint.Selection {
+        CardPrint.Selection.make(cards: roster, only: only, unticked: unticked, copies: copies)
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    CardPrintWho(cards: roster, only: $only, unticked: $unticked, copies: $copies)
+                    Divider()
                     Text(isChinese ? "抠图照片的背景用什么颜色？" : "What colour goes behind the cut-out photos?")
                         .font(.headline)
                     CardBackdropPicker(backdrop: $backdrop, levelHex: nil)
@@ -381,14 +393,198 @@ struct CardBackdropSheet: View {
                     Button(isChinese ? "取消" : "Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(isChinese ? "打印" : "Print") {
-                        onChoose(backdrop)
+                    Button(isChinese ? "打印 \(selection.cardCount) 张" : "Print \(selection.cardCount)") {
+                        onChoose(backdrop, selection)
                         dismiss()
                     }
+                    .disabled(selection.ids.isEmpty)
                     .accessibilityIdentifier("cardBackdrop.print")
                 }
             }
         }
         .presentationDetents([.large])
+        .onAppear { if roster.isEmpty { roster = cards() } }
+        .onChange(of: only) { _, value in CardPrint.only = value }
+    }
+}
+
+/// WHO GETS A CARD (1 Dec 2026, Luther: "only print for student that have
+/// game data, or that attended at least a session this month, or a couple
+/// more option relevant to convenience when printing"): conditions to tick,
+/// the names with a tick each (an athlete a condition leaves out says why),
+/// copies of each card, and what that comes to in cards and A4 sheets.
+/// Drawn without system switches or steppers so it can be looked at as a
+/// picture.
+struct CardPrintWho: View {
+    let cards: [AthleteCardFacts]
+    @Binding var only: Set<CardPrint.Only>
+    @Binding var unticked: Set<UUID>
+    @Binding var copies: Int
+    @State private var showsNames: Bool
+
+    init(cards: [AthleteCardFacts], only: Binding<Set<CardPrint.Only>>, unticked: Binding<Set<UUID>>,
+         copies: Binding<Int>, namesOpen: Bool = false) {
+        self.cards = cards
+        _only = only
+        _unticked = unticked
+        _copies = copies
+        _showsNames = State(initialValue: namesOpen)
+    }
+
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+    private var month: String {
+        guard let first = cards.first else { return "" }
+        let f = DateFormatter()
+        f.locale = Locale(identifier: isChinese ? "zh_CN" : "en_US")
+        f.dateFormat = isChinese ? "M月" : "MMMM"
+        return f.string(from: first.month)
+    }
+    private var selection: CardPrint.Selection {
+        CardPrint.Selection.make(cards: cards, only: only, unticked: unticked, copies: copies)
+    }
+    /// A4 sheets of paper (a front and a back each).
+    private var sheets: Int {
+        #if canImport(UIKit)
+        let perPage = max(1, AthleteCardRenderer.perPage)
+        #else
+        let perPage = 8
+        #endif
+        return (selection.cardCount + perPage - 1) / perPage
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(isChinese ? "给谁打印" : "Who gets a card")
+                    .font(.headline)
+                Text(summary)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(selection.ids.isEmpty ? Color.red : Color.accentColor)
+                    .monospacedDigit()
+                    .accessibilityIdentifier("cardPrint.summary")
+            }
+
+            VStack(alignment: .leading, spacing: 0) {
+                Text(isChinese ? "只打印这些学员" : "Only athletes who")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .padding(.bottom, 4)
+                ForEach(CardPrint.Only.allCases) { condition in
+                    let meeting = cards.filter(condition.passes).count
+                    tickRow(on: only.contains(condition),
+                            title: condition.title(month: month, chinese: isChinese),
+                            trailing: "\(meeting)/\(cards.count)") {
+                        if only.contains(condition) { only.remove(condition) } else { only.insert(condition) }
+                    }
+                    .accessibilityIdentifier("cardPrint.only.\(condition.rawValue)")
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 0) {
+                Button { showsNames.toggle() } label: {
+                    HStack {
+                        Text(isChinese ? "逐个挑选" : "Choose by name")
+                            .font(.footnote.weight(.semibold))
+                        if !unticked.isEmpty {
+                            Text(isChinese ? "已取消 \(unticked.count) 人" : "\(unticked.count) unticked")
+                                .font(.footnote)
+                        }
+                        Spacer()
+                        Image(systemName: showsNames ? "chevron.up" : "chevron.down").font(.footnote.weight(.semibold))
+                    }
+                    .foregroundStyle(.secondary)
+                    .frame(minHeight: 36)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("cardPrint.names")
+                if showsNames {
+                    HStack(spacing: 16) {
+                        Button(isChinese ? "全选" : "Tick all") { unticked = [] }
+                            .accessibilityIdentifier("cardPrint.names.all")
+                        Button(isChinese ? "全不选" : "Untick all") { unticked = Set(cards.map(\.studentId)) }
+                            .accessibilityIdentifier("cardPrint.names.none")
+                    }
+                    .font(.footnote)
+                    .padding(.bottom, 4)
+                    ForEach(cards, id: \.studentId) { card in
+                        let out = CardPrint.leftOut(card, by: only)
+                        tickRow(on: out == nil && !unticked.contains(card.studentId),
+                                title: card.name,
+                                trailing: out?.reason(month: month, chinese: isChinese) ?? "",
+                                dimmed: out != nil) {
+                            if unticked.contains(card.studentId) { unticked.remove(card.studentId) } else { unticked.insert(card.studentId) }
+                        }
+                        .disabled(out != nil)
+                        .accessibilityIdentifier("cardPrint.athlete")
+                    }
+                }
+            }
+
+            HStack(spacing: 12) {
+                Text(isChinese ? "每人份数" : "Copies of each card")
+                    .font(.subheadline)
+                Spacer()
+                stepButton("minus", enabled: copies > 1) { copies -= 1 }
+                    .accessibilityIdentifier("cardPrint.copies.less")
+                Text("\(copies)")
+                    .font(.headline.monospacedDigit())
+                    .frame(minWidth: 22)
+                    .accessibilityIdentifier("cardPrint.copies")
+                stepButton("plus", enabled: copies < CardPrint.maxCopies) { copies += 1 }
+                    .accessibilityIdentifier("cardPrint.copies.more")
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("cardPrint.who")
+    }
+
+    /// "14 of 24 athletes · 14 cards · 2 sheets of A4"
+    private var summary: String {
+        let athletes = selection.ids.count
+        guard athletes > 0 else {
+            return isChinese ? "没有人符合条件（共 \(cards.count) 人）" : "No one of \(cards.count) meets this"
+        }
+        if isChinese {
+            return "\(cards.count) 人中的 \(athletes) 人 · \(selection.cardCount) 张卡 · \(sheets) 张 A4 纸"
+        }
+        return "\(athletes) of \(cards.count) athletes · \(selection.cardCount) \(selection.cardCount == 1 ? "card" : "cards") · \(sheets) \(sheets == 1 ? "sheet" : "sheets") of A4"
+    }
+
+    private func tickRow(on: Bool, title: String, trailing: String, dimmed: Bool = false,
+                         action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: on ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(on ? Color.accentColor : Color.secondary.opacity(0.6))
+                Text(title)
+                    .font(.subheadline)
+                    .foregroundStyle(dimmed ? Color.secondary : Color.primary)
+                    .lineLimit(1)
+                Spacer(minLength: 8)
+                Text(trailing)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+                    .lineLimit(1)
+            }
+            .frame(minHeight: 40)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    private func stepButton(_ symbol: String, enabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.subheadline.weight(.bold))
+                .frame(width: 36, height: 36)
+                .background(Circle().fill(Color.filmCard))
+                .foregroundStyle(enabled ? Color.primary : Color.secondary.opacity(0.4))
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
     }
 }

@@ -376,7 +376,7 @@ struct FlightyProgramDetailView: View {
             Text(dedupeResultMessage ?? "")
         }
         .sheet(isPresented: $choosingCardBackdrop) {
-            CardBackdropSheet { exportPlayerCards(backdrop: $0) }
+            CardBackdropSheet(cards: { dataManager.athleteCards(forProgram: program) }) { exportPlayerCards(backdrop: $0, selection: $1) }
         }
         .sheet(isPresented: $showingCardShareSheet) {
             if let url = exportedCardsURL {
@@ -414,12 +414,12 @@ struct FlightyProgramDetailView: View {
     /// The A4 print sheet of player cards for the program's athletes
     /// (AthleteCardRenderer).
     @MainActor
-    private func exportPlayerCards(backdrop: CardBackdrop) {
+    private func exportPlayerCards(backdrop: CardBackdrop, selection: CardPrint.Selection) {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         isExportingCards = true
         Task { @MainActor in
             defer { isExportingCards = false }
-            let cards = dataManager.athleteCards(forProgram: program, backdrop: backdrop)
+            let cards = selection.apply(to: dataManager.athleteCards(forProgram: program, backdrop: backdrop))
             guard !cards.isEmpty else {
                 cardExportError = isChinese ? "没有可导出的球员" : "No players to export"
                 return

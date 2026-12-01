@@ -561,7 +561,7 @@ struct FlightySessionPageView: View {
         }
         #if os(iOS)
         .sheet(isPresented: $choosingCardBackdrop) {
-            CardBackdropSheet { exportPlayerCards(backdrop: $0) }
+            CardBackdropSheet(cards: { dataManager.athleteCards(forSession: session) }) { exportPlayerCards(backdrop: $0, selection: $1) }
         }
         .sheet(isPresented: $showingCardShareSheet) {
             if let url = exportedCardsURL {
@@ -713,12 +713,12 @@ struct FlightySessionPageView: View {
     /// session's roster — who it expects plus anyone marked; its stored roster
     /// is often empty, so it used to export nobody.
     @MainActor
-    private func exportPlayerCards(backdrop: CardBackdrop) {
+    private func exportPlayerCards(backdrop: CardBackdrop, selection: CardPrint.Selection) {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         isExportingCards = true
         Task { @MainActor in
             defer { isExportingCards = false }
-            let cards = dataManager.athleteCards(forSession: session, backdrop: backdrop)
+            let cards = selection.apply(to: dataManager.athleteCards(forSession: session, backdrop: backdrop))
             guard !cards.isEmpty else {
                 cardExportError = isChinese ? "没有可导出的球员" : "No players to export"
                 return
