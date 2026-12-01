@@ -7209,5 +7209,432 @@
    "teamOffence.1"
   ],
   "role": "game"
+ },
+ {
+  "key": "U10|smallGames|Dribble king",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "kind": "game",
+  "name": "Dribble king",
+  "nameZh": "运球之王",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.40",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.40 in the contents (page 42 of the PDF) — original title: Dribbelkönig (exercise 2 of \"Dribbling in der Gruppe - gegeneinander\")",
+  "howItRuns": "Everyone dribbles in a marked area against everyone else and tries to knock the other players' balls out of it with the free hand.",
+  "howItRunsZh": "所有人在划定的区域里各自运球、互相对抗，设法用空着的手把别人的球打出区域。",
+  "steps": [
+   "Mark out an area with cones.",
+   "Every player dribbles a ball inside the area.",
+   "Everyone plays against everyone: try to knock the other players' balls out with your free hand."
+  ],
+  "stepsZh": [
+   "用标志桶划出一块区域。",
+   "每名队员在区域里运一个球。",
+   "所有人互相对抗：设法用空着的手把别人的球打出去。"
+  ],
+  "variations": [
+   "Work with two balls: carry one and dribble one, dribble both, kick one and dribble one, roll one and dribble one, and so on.",
+   "Use several areas (for example the centre circle and the three-second zone) with moving up and down when you knock a ball out or lose yours — or keep moving up each time you knock a ball out. Who gets through the most areas?"
+  ],
+  "variationsZh": [
+   "用两个球：一个拿着一个运，两个都运，一个踢一个运，一个滚一个运，等等。",
+   "用几块区域（例如中圈和3秒区），把别人的球打出去就升一级、自己的球被打掉就降一级——或者每打出去一个球就往上升一级。谁能升过最多的区域？"
+  ],
+  "points": [
+   "A start game for advanced groups.",
+   "Do not keep the same players in a group: mix the groups often, so everyone can play with everyone."
+  ],
+  "pointsZh": [
+   "适合有一定基础的队伍做开场游戏。",
+   "不要总是同样几个人一组：训练中经常打乱分组，让每个人都能和所有人一起玩。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.40 (contents; page 42 of the PDF), exercise 2 of three on the page (relay dribbling, Dribble king, dribble football). The page's goals: dribble in a group, eyes off the ball, protect your own ball; dribble under time and complexity pressure. The page's harder versions are not tied to an exercise: two balls and several areas fit Dribble king; 'several footballs and/or goals' belongs to dribble football and is left out, as is the relay handicap note. Close relative of the library's U8 Dribble Chaos (Start Coaching), which is played by two teams in the key with substitutes; not a duplicate.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|smallGames|Gate guards",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "kind": "game",
+  "name": "Gate guards",
+  "nameZh": "守门人游戏",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.93",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.93 in the contents (page 95 of the PDF) — original title: Wächterspiel",
+  "howItRuns": "Cone gates 3 m wide stand in a circle, half as many as there are children, each defended by a guard. The other children dribble round the circle and try to get past the guards; a guard scores a point for each ball touched. After three minutes the teams swap, and the team with more points wins.",
+  "howItRunsZh": "场内围成一圈摆放若干个3米宽的标志桶球门，数量是孩子人数的一半，每个门由一名守门人防守。其他孩子绕圈运球，设法突破守门人；守门人每碰到一次球得一分。三分钟后两队交换，得分多的队获胜。",
+  "steps": [
+   "In an area, set up several 3 m wide gates of cones in a circle — half as many gates as children.",
+   "One team guards: each gate is defended by one guard.",
+   "The children of the other team, each with a ball, dribble around the circle and try to beat the guards.",
+   "A guard who touches a ball scores a point; add up the guards' points.",
+   "After three minutes the teams swap.",
+   "The team with more points wins."
+  ],
+  "stepsZh": [
+   "在场地里围成一圈，用标志桶摆出若干个3米宽的球门——球门数量是孩子人数的一半。",
+   "一队当守门人：每个门由一名守门人防守。",
+   "另一队的孩子每人一个球，绕着圈运球，设法突破守门人。",
+   "守门人碰到球就得一分；把守门人的得分加起来。",
+   "三分钟后两队交换。",
+   "得分多的队获胜。"
+  ],
+  "variations": [
+   "Make the gates smaller.",
+   "Only one attempt may be started at each gate.",
+   "Change direction on the whistle."
+  ],
+  "variationsZh": [
+   "把球门缩小。",
+   "每个门只能尝试突破一次。",
+   "听到哨声改变方向。"
+  ],
+  "points": [
+   "A guard who wins a ball must give it back at once, so the circle keeps turning evenly and does not jam.",
+   "Players with a ball should dribble at the gate at fairly high speed.",
+   "Adapt the dribbling rules to the children's level.",
+   "Watch for fair play: touch the ball, not the body."
+  ],
+  "pointsZh": [
+   "守门人抢到球必须马上还回去，让圈里的人均匀地转动，不要堵住。",
+   "持球队员应以较快的速度运球冲向球门。",
+   "根据孩子的水平调整运球规则。",
+   "注意公平竞赛：只能碰球，不能碰身体。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.93 (contents; page 95 of the PDF). The page's goals: keep possession as an individual, get past an opponent, read and anticipate the opponent. 'Half as many gates as children' implies half the children guard while the other half dribble; the page says the teams swap after three minutes.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "ballHandling.4"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|game|Wild boar dribble",
+  "age": "U10",
+  "block": "game",
+  "type": "games",
+  "kind": "game",
+  "name": "Wild boar dribble",
+  "nameZh": "野猪运球",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.92",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.92 in the contents (page 94 of the PDF) — original title: Wildsaudribbeln",
+  "howItRuns": "Two teams of 2 to 4. A player dribbles to a cone and touches it with the ball for a point, then passes to a teammate, who must dribble to a cone before passing on, while the other team tries to steal the ball. Passing or stopping before touching a cone gives the ball away. Always one more cone than defenders.",
+  "howItRunsZh": "两队，每队2到4人。一名队员运球到一个标志桶，用球碰桶得一分，然后传给队友；队友必须运球碰到标志桶后才能再传，对方设法抢断。没碰到标志桶就传球或停球，球权归对方。场上标志桶总比防守人多一个。",
+  "steps": [
+   "Make two teams of 2 to 4 players; place cones in the area, always one more cone than there are defenders.",
+   "A player dribbles to a cone and touches it with the ball: one point.",
+   "Then the player passes to a teammate, who must keep dribbling until touching a cone, then passes on.",
+   "The other team tries to steal the ball from the dribbler.",
+   "Passing or stopping before touching a cone gives the ball to the other team."
+  ],
+  "stepsZh": [
+   "分成两队，每队2到4人；在场地里摆标志桶，桶的数量总比防守人多一个。",
+   "一名队员运球到一个标志桶，用球碰一下桶：得一分。",
+   "然后传给队友，队友必须一直运球直到碰到一个标志桶，再传给下一名队友。",
+   "对方设法抢断运球人的球。",
+   "没碰到标志桶就传球或停球，球权归对方。"
+  ],
+  "variations": [
+   "Touch 2 or more cones.",
+   "Set the dribbling hand (for example left only).",
+   "Possession changes if the attacker changes hands more than twice.",
+   "The smaller the area and the more defenders, the harder the game."
+  ],
+  "variationsZh": [
+   "碰2个或更多标志桶。",
+   "规定运球手（例如只能用左手）。",
+   "进攻人换手超过两次，球权交换。",
+   "场地越小、防守人越多，比赛越难。"
+  ],
+  "points": [
+   "There must always be one more cone than defenders in the area.",
+   "Adapt the size of the area and the number of players to the children's ability: the bigger the area and the fewer the children, the easier.",
+   "Adapt the dribbling rules to the children's level.",
+   "Watch for fair play: touch the ball, not the body."
+  ],
+  "pointsZh": [
+   "场上标志桶必须总比防守人多一个。",
+   "根据孩子的能力调整场地大小和人数：场地越大、人越少越简单。",
+   "根据孩子的水平调整运球规则。",
+   "注意公平竞赛：只能碰球，不能碰身体。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.92 (contents; page 94 of the PDF). The page's goals: keep possession as an individual, get past an opponent, dribble with a purpose, protect the ball from an opponent and dribble past. The page does not say how long a game lasts or who wins; the item adds neither.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "ballHandling.5"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|smallGames|Freeze",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "group": "Technique games",
+  "kind": "game",
+  "name": "Freeze",
+  "nameZh": "冰人",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.42",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.42 in the contents (page 44 of the PDF) — original title: Einfrieren mit Ball (Eismann), exercise 1 of Dribbelstart, Abstoppen, Sternschritt – Spiele",
+  "howItRuns": "One player, the iceman, stands with their back to the group, who dribble towards them. When the iceman turns round, everyone must stop quickly and stand still; anyone still moving goes back to the start. The iceman turns away again and the group dribbles on. The first to reach the iceman becomes the new iceman.",
+  "howItRunsZh": "一名球员当“冰人”，背对大家站着，其他人朝冰人运球前进。冰人一转身，所有人必须迅速急停、站住不动；谁还在动，就回到起点。冰人再转回去，大家继续运球。最先到达冰人身边的人成为新的冰人。",
+  "steps": [
+   "One player, the iceman, stands with their back to the group.",
+   "The group dribbles towards the iceman.",
+   "When the iceman turns round, everyone stops quickly and stands still; anyone still moving goes back to the start.",
+   "The iceman turns away again and the group dribbles on.",
+   "The first to reach the iceman becomes the new iceman."
+  ],
+  "stepsZh": [
+   "一名球员当冰人，背对大家站着。",
+   "其他人朝冰人运球前进。",
+   "冰人一转身，所有人迅速急停、站住不动；谁还在动，就回到起点。",
+   "冰人再转回去，大家继续运球。",
+   "最先到达冰人身边的人成为新的冰人。"
+  ],
+  "variations": [
+   "The iceman may turn round only on the coach's whistle, and the children stop; the coach sets the dribble (left hand) and the stop (two-foot or stride stop); the iceman dribbles too.",
+   "Whoever is caught helps the iceman."
+  ],
+  "variationsZh": [
+   "冰人只能在教练吹哨时转身，孩子们急停；教练规定运球方式（左手）和急停方式（双脚急停或跨步急停）；冰人也要运球。",
+   "被抓到的人帮冰人一起抓。"
+  ],
+  "points": [
+   "Players must learn to accept the iceman's decision; the coach backs the iceman.",
+   "The coach may step in when players take too many steps starting the dribble or double-dribble.",
+   "A player who reaches the iceman first for the second time picks the next iceman; everyone is iceman only once."
+  ],
+  "pointsZh": [
+   "球员要学会接受冰人的判定；教练支持冰人。",
+   "球员起步运球时走步过多或两次运球，教练可以介入。",
+   "第二次最先到达冰人的人，可以指定下一个冰人；每人只当一次冰人。"
+  ],
+  "verification": "verified",
+  "checkNote": "Written from the DBB mini guide p.42 (contents; page 44 of the PDF), exercise 1. The page's goals: quick stops (stride stop and two-foot stop), a quick stable stance, a quick dribble start. Its harder versions are numbered 1, 2 a) and 3 b) without naming the exercise; 1 and 2 a) (the caught help the iceman) are read as this game's, 3 b) (the player in the hoop holds a ball) as Hoop pivot tag's. Not the same game as Jr. NBA 'Freeze Tag' (U8, tag and unfreeze). Guide: footwork.2, game.",
+  "notDrawn": "The group starts anywhere facing the iceman — the source fixes no positions.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "footwork.2"
+  ],
+  "role": "game"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|smallGames|Hoop pivot tag",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "group": "Technique games",
+  "kind": "game",
+  "name": "Hoop pivot tag",
+  "nameZh": "圈内转身捉脚",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.42",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.42 in the contents (page 44 of the PDF) — original title: Sternschritthasche (the rung map's \"Pivot tag\"), exercise 2 of Dribbelstart, Abstoppen, Sternschritt – Spiele",
+  "howItRuns": "In pairs: one player stands with one foot, the pivot foot, fixed in a hoop and pivots with the other foot; the partner tries to touch that free foot. Partners switch after three tries each.",
+  "howItRunsZh": "两人一组：一人把一只脚（轴心脚）固定在圈里，用另一只脚做转身；搭档设法碰到那只活动脚。双方各试三次后交换。",
+  "steps": [
+   "One player puts one foot — the pivot foot — in a hoop and keeps it there.",
+   "That player pivots with the other foot, the free foot.",
+   "The partner tries to touch the free foot."
+  ],
+  "stepsZh": [
+   "一人把一只脚——轴心脚——放进圈里，并固定不动。",
+   "这名球员用另一只脚（活动脚）做转身。",
+   "搭档设法碰到这只活动脚。"
+  ],
+  "variations": [
+   "The player in the hoop also holds a ball and must protect it from the tagger, who may take it only by grabbing it with both hands from the front."
+  ],
+  "variationsZh": [
+   "圈里的球员同时手里拿一个球，要护住球不让捉人者拿走；捉人者只有从正面用双手抓住球时才能拿走。"
+  ],
+  "points": [
+   "Partners switch after three tries by both players."
+  ],
+  "pointsZh": [
+   "双方各试三次后，两人交换。"
+  ],
+  "verification": "verified",
+  "checkNote": "Written from the DBB mini guide p.42 (contents; page 44 of the PDF), exercise 2; the harder version is the page's 3 b) (see Freeze). The page's goals: quick pivots, reacting to the opponent, protecting the ball. Named 'Hoop pivot tag' because the library already has 'Pivot Tag' (BASPO, U10 games: dribble tag where a correct pivot shakes off the catcher) — a different game. Guide: footwork.3, game.",
+  "notDrawn": "Pairs anywhere, each with a hoop — the source fixes no positions.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "footwork.3"
+  ],
+  "role": "game"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|smallGames|Hello-away tag",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "group": "Start games",
+  "kind": "game",
+  "name": "Hello-away tag",
+  "nameZh": "“你好，走开”捉人",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.78",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.78 in the contents (page 80 of the PDF) — original title: Hallo-Weg-Fangen (the rung map's \"Hello, away\" tag), start games",
+  "howItRuns": "Three to five cones in a playing area and two or three taggers, each carrying a foam ball or a coloured bib. Whoever a tagger touches becomes the new tagger and takes the ball or bib. A player standing with one foot on a cone cannot be caught, but when another child says \"Hello, away\", that player must leave the cone and can be caught again. Nobody may stand at the same cone twice in a row.",
+  "howItRunsZh": "在场地里放三到五个标志桶，安排两三名捉人者，每人手里拿一个软球或一件彩色训练背心。被捉人者碰到的人成为新的捉人者，接过软球或背心。一只脚踩在标志桶上的人不能被捉，但另一个孩子一说“你好，走开”，这名球员就必须离开标志桶，又可以被捉。不能连续两次站在同一个标志桶。",
+  "steps": [
+   "Set three to five cones inside the playing area.",
+   "Two or three taggers (depending on the number of children) each carry a foam ball or a coloured bib in the hand.",
+   "Whoever a tagger touches becomes the new tagger and takes the ball or bib.",
+   "A player with one foot on a cone cannot be caught.",
+   "When another child says \"Hello, away\", the player on the cone must leave it and can be caught again.",
+   "Nobody may stand at the same cone twice in a row."
+  ],
+  "stepsZh": [
+   "在场地内放三到五个标志桶。",
+   "两三名捉人者（看孩子人数而定）每人手里拿一个软球或一件彩色训练背心。",
+   "被捉人者碰到的人成为新的捉人者，接过软球或背心。",
+   "一只脚踩在标志桶上的人不能被捉。",
+   "另一个孩子说“你好，走开”时，站在标志桶上的人必须离开，又可以被捉。",
+   "不能连续两次站在同一个标志桶。"
+  ],
+  "variations": [
+   "Every player dribbles a ball; ideally the taggers' balls are a different colour."
+  ],
+  "variationsZh": [
+   "每人运一个球；最好捉人者用不同颜色的球。"
+  ],
+  "points": [
+   "A very good game for mixed-ability groups: even weaker children can catch someone.",
+   "Change taggers often and quickly.",
+   "The game is very quick to set up.",
+   "Example: with about ten players, use the three-point area as the field, with three cones."
+  ],
+  "pointsZh": [
+   "非常适合水平不一的队伍：能力弱一些的孩子也能捉到人。",
+   "捉人者要经常、快速地轮换。",
+   "这个游戏布置起来很快。",
+   "例如：大约十名球员时，用三分线以内的区域做场地，放三个标志桶。"
+  ],
+  "verification": "verified",
+  "checkNote": "Written from the DBB mini guide p.78 (contents; page 80 of the PDF). Its goals: game ability and using the rules, speed, dribbling. 'Mit einem Fuß auf dem Hütchen' is read as one foot ON the cone, as printed. Close to Stop tag (p.77, hoops, a child arriving pushes the one inside out) but a separate game on its own page. The page's note 'compare the dribbling exercises: implicit learning' and 'a very popular game' are left out. Guide: footwork.4, game.",
+  "notDrawn": "Cones spread inside a playing area — the source fixes no positions.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "footwork.4"
+  ],
+  "role": "game"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|smallGames|Team gate dribble",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "group": "Tactics games",
+  "kind": "game",
+  "name": "Team gate dribble",
+  "nameZh": "团队运球过门",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.94",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.94 in the contents (page 96 of the PDF) — original title: Team-Tordribbeln (tactics)",
+  "howItRuns": "Two teams, 2 against 2 (or 3 against 3), each play on two gates of cones, the teams' gates opposite each other. A player scores a point by dribbling through a gate; attackers may also pass to each other. The defenders try to win the ball and then dribble through the opposite gates. As in streetball, the game can also be played on two gates that stand on one side only.",
+  "howItRunsZh": "两队2对2（或3对3），每队攻两个用标志桶摆成的门，两队的门相对。球员运球穿过一个门得一分；进攻人之间也可以传球。防守队员设法抢下球，然后运球穿过对面的门。也可以像街头篮球那样，只在一侧摆两个门来玩。",
+  "steps": [
+   "Two teams, 2 against 2 (or 3 against 3), each play on two gates made of cones; the teams' gates stand opposite each other.",
+   "To score a point, a player must dribble through a gate.",
+   "The attackers may also pass the ball to each other.",
+   "The defenders try to intercept the ball and then dribble through the opposite gates.",
+   "As in streetball, you can also play on two gates that stand on one side only."
+  ],
+  "stepsZh": [
+   "两队2对2（或3对3），每队攻两个用标志桶摆成的门；两队的门相对摆放。",
+   "球员必须运球穿过一个门才能得一分。",
+   "进攻人之间也可以互相传球。",
+   "防守队员设法把球拦截下来，然后运球穿过对面的门。",
+   "也可以像街头篮球那样，只在一侧摆两个门来玩。"
+  ],
+  "variations": [
+   "Make the gates smaller.",
+   "Use only one gate.",
+   "The attackers can also score a point with 10 passes.",
+   "Every attacker must have dribbled at least 5 times before a goal may count."
+  ],
+  "variationsZh": [
+   "把门缩小。",
+   "只用一个门。",
+   "进攻方连续完成10次传球也可以得一分。",
+   "每名进攻人至少运球5次后，过门才算得分。"
+  ],
+  "points": [
+   "Set up several fields; let beginners and more advanced children play on different fields.",
+   "Make the gates so wide that one player alone cannot defend them.",
+   "Add points for passing if the children only stand in the gate and do not defend in the field.",
+   "After a goal the attacker puts the ball on the floor and the new attackers start with a throw-in; variant: dribble off at once."
+  ],
+  "pointsZh": [
+   "多布置几块场地；初学的孩子和水平较高的孩子分在不同场地玩。",
+   "门要宽到一个人守不住。",
+   "如果孩子们只站在门里、不在场内防守，就加上传球得分。",
+   "过门得分后，进攻人把球放在地上，新的进攻方掷界外球开始；变化：立即运球出发。"
+  ],
+  "verification": "verified",
+  "checkNote": "Written from the DBB mini guide p.94 (contents; page 96 of the PDF). Its goals: keep possession individually, beat an opponent, see the gap, protect the ball while dribbling past the defender. 'Auf jeweils 2 gegenüberliegende Tore' is read as each team on two gates, the teams' gates facing each other. The rung map coaches it from the defender's side (footwork.5) and also uses it for team defence 1–2. Not the same as 'The Gates' (J+S, passing) or 'Gates Passing Game' (Jr. NBA). Guide: footwork.5, teamDefence.1, teamDefence.2, game. Checker: suits adds U12, but the brief allows U12 only for USA Basketball Advanced-level (stage 5) work; this is a DBB mini-basketball game (mini guide p.94 contents / PDF p.96), filed U10. The text, steps, variations and points agree with the source; the teamDefence.1 / .2 tags are right (the rung map names this game for both) — the team-defence group must ref",
+  "notDrawn": "Gates anywhere in a field of any size — the source fixes no positions.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "footwork.5",
+   "teamDefence.1",
+   "teamDefence.2"
+  ],
+  "role": "game"
  }
 ]

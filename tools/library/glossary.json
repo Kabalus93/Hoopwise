@@ -1434,5 +1434,141 @@
  "shooter's pocket": {
   "zh": "投篮口袋",
   "source": "Built from the USA Basketball term; not found in an opened official Chinese source."
+ },
+ "straight-arm taps (tap the ball hand to hand, arms straight)": {
+  "zh": "直臂拨球",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+ },
+ "around the body / around the knees (ball wraps, no dribble)": {
+  "zh": "身体绕球 / 绕膝绕球",
+  "source": "Built from 绕球 already in the glossary (wraps); unconfirmed."
+ },
+ "figure 8 around the legs (no dribble)": {
+  "zh": "8字绕球",
+  "source": "Mini CN p.25 (page-027): 球围绕腿部呈8字型移动; the short name is built."
+ },
+ "home base (the starting spot of the feet)": {
+  "zh": "原位",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+ },
+ "front door / back door (through the legs from the front / from behind)": {
+  "zh": "前门 / 后门",
+  "source": "Literal rendering of USA Basketball's terms, kept in quotation marks; unconfirmed."
+ },
+ "wall dribbling": {
+  "zh": "对墙运球",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+ },
+ "rhythm dribble (USA Basketball stationary drill)": {
+  "zh": "节奏运球",
+  "source": "节奏 / 有节奏地运球 from Mini CN p.16 (page-018, items 5 and 7); the drill name is built."
+ },
+ "pendulum dribble (single-arm / double-arm)": {
+  "zh": "钟摆运球（单手 / 双手）",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+ },
+ "speed dribble": {
+  "zh": "快速运球",
+  "source": "Mini CN p.16 (page-018), 时空与动态变化 item 2: 快速运球 (fast dribbling); used here for the speed-dribble drill."
+ },
+ "hesitation dribble": {
+  "zh": "犹豫运球",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+ },
+ "retreat-crossover dribble": {
+  "zh": "后退运球接体前变向",
+  "source": "Built from 后退运球 (Mini CN p.20 item 24) and 体前变向 (Luther's choice); unconfirmed as a compound."
+ },
+ "spin dribble": {
+  "zh": "转身运球",
+  "source": "Built from 转身 (Mini CN p.18 item 11, a turn) + 运球; unconfirmed."
+ },
+ "combination dribble moves": {
+  "zh": "组合运球动作",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+ },
+ "arm bar (forearm held up to protect the ball)": {
+  "zh": "用手臂护球",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+ },
+ "imaginary defender": {
+  "zh": "假想的防守人",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+ },
+ "carry the ball (illegal dribble, hand under the ball)": {
+  "zh": "翻腕（违例）",
+  "source": "Common Chinese coaching usage for carrying; not found in an opened official source."
+ },
+ "trap (a team traps the ball handler; escaping a trap)": {
+  "zh": "包夹",
+  "source": "Already in the glossary as 'trap (two defenders trap the ball handler)'; same term."
+ },
+ "gate (two cones a player must get through)": {
+  "zh": "球门（标志桶门）",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+ },
+ "guard (gate guard, DBB Wächter)": {
+  "zh": "守门人",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+ },
+ "knock the ball out (with the free hand)": {
+  "zh": "把球打出去",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+ },
+ "move up / move down (DBB Auf- und Abstieg between areas)": {
+  "zh": "升一级 / 降一级",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+ },
+ "three-second zone (the painted key)": {
+  "zh": "3秒区",
+  "source": "Already in the glossary under '3-second rule / 3-second zone'."
+ },
+ "Dribble king / Gate guards / Wild boar dribble (DBB game names)": {
+  "zh": "运球之王 / 守门人游戏 / 野猪运球",
+  "source": "Literal translations of the German titles Dribbelkönig, Wächterspiel, Wildsaudribbeln; unconfirmed."
+ },
+ "push off (the foot)": {
+  "zh": "蹬地",
+  "source": "Not in an opened Chinese source; everyday coaching wording (batch 17, USA Basketball 'push off'), unconfirmed"
+ },
+ "ball of the foot": {
+  "zh": "前脚掌",
+  "source": "Not in an opened Chinese source; everyday PE wording, unconfirmed"
+ },
+ "basketball position (USA Basketball)": {
+  "zh": "基本姿势",
+  "source": "Same wording as 'basic stance (BASPO Grundposition)'; not in an opened Chinese source, unconfirmed"
+ },
+ "360-degree movement (USA Basketball defence)": {
+  "zh": "360度移动",
+  "source": "The Guide's own ladder (tools/guide/ladder.json, footwork stages 5–8, learnsZh, unreviewed); not in an opened official Chinese source"
+ },
+ "force baseline (make the dribbler go along the baseline)": {
+  "zh": "逼向底线",
+  "source": "Not in an opened Chinese source; built from 底线 (Mini CN p.18 item 11), unconfirmed"
+ },
+ "top foot (USA Basketball: the defender's foot closest to the rim, set ahead)": {
+  "zh": "上方脚",
+  "source": "Built, literal; not in an opened Chinese source, unconfirmed"
+ },
+ "free foot (non-pivot foot, DBB Spielbein)": {
+  "zh": "活动脚",
+  "source": "Built as the opposite of 轴心脚 (Mini CN p.18 item 11); not in an opened Chinese source, unconfirmed"
+ },
+ "gate (two cones to dribble through)": {
+  "zh": "门",
+  "source": "Not in an opened Chinese source; plain wording, unconfirmed"
+ },
+ "iceman (DBB Eismann, the player who turns round in Freeze)": {
+  "zh": "冰人",
+  "source": "Built, literal; not in an opened Chinese source"
+ },
+ "foam ball (soft ball)": {
+  "zh": "软球",
+  "source": "Not in an opened Chinese source; plain wording (also used in Stop tag, batch 16), unconfirmed"
+ },
+ "streetball": {
+  "zh": "街头篮球",
+  "source": "Common Chinese name; not in an opened official basketball source"
  }
 }

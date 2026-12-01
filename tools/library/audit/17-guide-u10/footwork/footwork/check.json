@@ -1,0 +1,24 @@
+{
+ "U8|compete|Forward Pivot Basic; Reverse Pivot Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Front and reverse pivots": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Changing direction and speed": {
+  "verdict": "fix",
+  "problems": [
+   "steps[3] says 'Push off the right foot quickly'; the source (p.136) says 'push off of the appropriate foot quickly'. In a step about which foot to push off, 'the right foot' reads as the right-hand foot and contradicts step 2 (left foot to go right). stepsZh already says 正确的那只脚."
+  ],
+  "fixed": {
+   "steps": [
+    "Keep proper basketball position: knees bent, hands above the waist.",
+    "To change direction, push off the foot opposite the new direction: the left foot to go right, the right foot to go left, the front foot to go backward, the back foot to go forward.",
+    "As you start to travel the new way, turn the shoulders toward it.",
+    "Push off the correct foot quickly, and change speed when you change direction."
+   ]
+  }
+ }
+}

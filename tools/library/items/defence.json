@@ -41,9 +41,18 @@
    "技术负荷：进攻人不再滚球，而是设法运球穿过窗户，防守人滑步封堵。"
   ],
   "verification": "verified",
-  "checkNote": "Checked against Jr. NBA Rookie Plan 4 (Team Concepts) and Rookie Plan 6, which prints the same drill word for word: the item agrees. Steps, the key point and the technical load as printed. No diagram in either plan.",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 4 (Team Concepts) and Rookie Plan 6, which prints the same drill word for word: the item agrees. Steps, the key point and the technical load as printed. No diagram in either plan. Guide (batch 17): re-opened Rookie Plan 4 (agrees); tagged footwork.2 as technical — a partner drill on the sideways slide USA Basketball introduces at the Introductory Level (ladder: sliding sideways without crossing the feet).",
   "notDrawn": "The plan shows no diagram; pairs set their cones up anywhere on the court.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "footwork.2"
+  ],
+  "role": "technical"
  },
  {
   "key": "U8|compete|One-on-One Tag Game",
@@ -4376,5 +4385,324 @@
    ]
   },
   "zhReviewed": false
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Defensive stance",
+  "age": "U10",
+  "block": "routine",
+  "type": "defence",
+  "group": "Defensive footwork",
+  "kind": "activity",
+  "name": "Defensive stance",
+  "nameZh": "防守姿势",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.72–73",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.72–73, Introductory Level, Footwork and Body Control — Defensive Principles, Skill 1: Proper Stance (general overview p.72)",
+  "howItRuns": "The defensive stance on its own, with no attacker and no ball: feet wider than the shoulders, hands above the waist, chin up and the head above the knees, not leaning forward. The stance is what lets a young defender move in all directions.",
+  "howItRunsZh": "单独练防守姿势，没有进攻人，也没有球：两脚比肩宽，双手高于腰部，抬起下巴，头在膝盖上方，身体不前倾。有了这个姿势，年轻的防守队员才能向各个方向移动。",
+  "steps": [
+   "Set the feet wider than the shoulders.",
+   "Hold the hands above waist level.",
+   "Keep the chin up, with the head above the knees and not leaning forward."
+  ],
+  "stepsZh": [
+   "两脚分开，比肩宽。",
+   "双手保持在腰部以上。",
+   "抬起下巴，头在膝盖上方，身体不要前倾。"
+  ],
+  "points": [
+   "Back straight, chin up.",
+   "Toes pointed straight.",
+   "Hands above the waist.",
+   "Slight knee bend."
+  ],
+  "pointsZh": [
+   "背部挺直，抬起下巴。",
+   "脚尖朝正前方。",
+   "双手高于腰部。",
+   "膝盖微屈。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.72–73 (PDF page 38): the Introductory Level's defensive skill 1. The level's overview (p.72) says only stance and first movement are taught, with no attackers — hence no attacker and no ball here. No library item teaches the stance alone at this level (Windows Defensive Slide Drill starts from a stance it does not describe). Guide: footwork.2, technical.",
+  "notDrawn": "A stance on the spot — no positions to draw.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "footwork.2"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Defensive stance and slides",
+   "nameZh": "防守姿势与滑步",
+   "block": "warmup",
+   "summary": "From the defensive stance and a first sideways slide with no attacker (USA Basketball Introductory), to following an attacker with slides and pivots (Foundational), to the stance against the ball handler and guiding a dribbler (Advanced).",
+   "summaryZh": "从没有进攻人时的防守姿势和第一次侧滑步（美国篮协入门级），到用滑步和转身跟住进攻人（基础级），再到防持球人的姿势和引导运球人（进阶级）。",
+   "level": 1
+  }
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Sliding sideways in the defensive stance",
+  "age": "U10",
+  "block": "routine",
+  "type": "defence",
+  "group": "Defensive footwork",
+  "kind": "activity",
+  "name": "Sliding sideways in the defensive stance",
+  "nameZh": "防守姿势侧滑步",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.73–74",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.73–74, Introductory Level, Footwork and Body Control — Defensive Principles, Skill 2: Introducing Initial Lateral Movement",
+  "howItRuns": "From the defensive stance, players move in a direction the coach names by sliding — not crossing the feet and not running sideways. The foot nearest the direction moves first and the other foot pushes off; the feet do not come together after the slide. Introduce it slowly so the footwork is right.",
+  "howItRunsZh": "从防守姿势开始，球员按教练指定的方向滑步移动——双脚不交叉，也不侧身跑。靠近移动方向的那只脚先动，另一只脚蹬地；滑步后两脚不并拢。要慢慢教，确保步法正确。",
+  "steps": [
+   "Take the defensive stance (Skill 1).",
+   "Move in the direction the coach gives by sliding: do not cross the feet or run sideways.",
+   "Move the foot nearest the direction of the slide first, then push off with the other foot.",
+   "Do not let the feet come together after the slide.",
+   "Point the feet in the direction of the slide."
+  ],
+  "stepsZh": [
+   "做好防守姿势（技能1）。",
+   "按教练指定的方向滑步：双脚不交叉，也不侧身跑。",
+   "靠近滑步方向的那只脚先动，然后另一只脚蹬地。",
+   "滑步后两脚不要并拢。",
+   "脚尖指向滑步的方向。"
+  ],
+  "points": [
+   "Introduce the movement slowly and make sure the footwork is right; a proper stance is what lets the player move quickly and with body control.",
+   "Hands above the waist.",
+   "Slight knee bend.",
+   "Point the foot in the direction of the slide.",
+   "Push with the opposite foot.",
+   "Do not bring the feet together after the slide."
+  ],
+  "pointsZh": [
+   "移动要慢慢教，确保步法正确；有了正确的姿势，才能快速而有控制地移动。",
+   "双手高于腰部。",
+   "膝盖微屈。",
+   "脚尖指向滑步的方向。",
+   "用另一只脚蹬地。",
+   "滑步后两脚不要并拢。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.73–74 (PDF pages 38–39): the Introductory Level's defensive skill 2. The source says both 'feet should be pointed in the direction of the slide' and, in Skill 1, 'toes pointed straight'; both are kept as printed. Windows Defensive Slide Drill (Jr. NBA) is a partner drill on the same slide and is tagged beside it, not merged. Guide: footwork.2, technical.",
+  "notDrawn": "The coach names the direction — no positions are fixed by the text.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "footwork.2"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Defensive stance and slides",
+   "nameZh": "防守姿势与滑步",
+   "block": "warmup",
+   "summary": "From the defensive stance and a first sideways slide with no attacker (USA Basketball Introductory), to following an attacker with slides and pivots (Foundational), to the stance against the ball handler and guiding a dribbler (Advanced).",
+   "summaryZh": "从没有进攻人时的防守姿势和第一次侧滑步（美国篮协入门级），到用滑步和转身跟住进攻人（基础级），再到防持球人的姿势和引导运球人（进阶级）。",
+   "level": 2
+  }
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|360-degree movement: following an attacker",
+  "age": "U10",
+  "block": "routine",
+  "type": "defence",
+  "group": "Defensive footwork",
+  "kind": "activity",
+  "name": "360-degree movement: following an attacker",
+  "nameZh": "360度移动：跟住进攻人",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.137–138",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.137–138, Foundational Level, Footwork and Body Control — Defensive Principles, Skill 2: 360-Degree Movements (general overview and Skill 1: Proper Stance, p.137)",
+  "howItRuns": "A defender in the defensive stance follows an attacker around the court, sliding the same way the attacker goes and pushing off the foot opposite the direction of travel. The defender stays within arm's length, looks at the attacker's waist and does not bring the feet together; when the attacker changes direction, the defender pivots to keep following.",
+  "howItRunsZh": "防守队员保持防守姿势，在场上跟着一名进攻人移动：进攻人往哪边走，就往哪边滑步，用与移动方向相反的那只脚蹬地。防守队员保持一臂距离以内，眼睛看进攻人的腰部，两脚不并拢；进攻人变向时，防守队员转身继续跟住。",
+  "steps": [
+   "Stay in the defensive stance.",
+   "Follow the attacker around the court, sliding in the same direction as the attacker.",
+   "Push off the foot opposite the direction you want to travel.",
+   "Stay within arm's length of the attacker and look at the attacker's waist.",
+   "When the attacker changes direction, pivot to keep following."
+  ],
+  "stepsZh": [
+   "保持防守姿势。",
+   "在场上跟着进攻人移动，向进攻人移动的同一方向滑步。",
+   "用与想去方向相反的那只脚蹬地。",
+   "与进攻人保持一臂距离以内，眼睛看进攻人的腰部。",
+   "进攻人变向时，转身继续跟住。"
+  ],
+  "points": [
+   "Proper defensive stance and footwork.",
+   "Push off the foot opposite the desired direction of travel.",
+   "Feet should not come together after the slide.",
+   "Pivot to change directions."
+  ],
+  "pointsZh": [
+   "防守姿势和步法要正确。",
+   "用与移动方向相反的那只脚蹬地。",
+   "滑步后两脚不要并拢。",
+   "用转身来改变方向。"
+  ],
+  "variations": [
+   "The level's overview: slide drills start with no attacker and no ball, then add an attacker, and in time an attacker with a ball."
+  ],
+  "variationsZh": [
+   "本级别概述：滑步练习先不用进攻人、不用球，再加进攻人，最后加持球的进攻人。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.137–138 (PDF pages 70–71): the Foundational Level's defensive skill 2, which is titled exactly as the rung map's footwork.5 text ('360-degree movement'). The rung map cites the ADVANCED level for footwork.5; this Foundational skill is offered as the step before the Advanced one — Luther's call whether it stays in the slot. Foundational Skill 1 (Proper Stance) repeats the Introductory stance and is not written separately. Guide: footwork.5, technical. Checker: The text agrees with USA Basketball p.137–138 (Foundational, Defensive Principles, Skill 2, and the level's overview), but the rung tag does not: the U10 rung map's footwork.5 technical work cites the ADVANCED level only, and the Foundational level is what footwork.3 / .4 cite. A slot shows what the rung map names, so this item should not be tagged footwork.5 or liste",
+  "notDrawn": "The attacker moves anywhere on the court — no positions are fixed by the text.",
+  "suits": [
+   "U10"
+  ],
+  "series": {
+   "name": "Defensive stance and slides",
+   "nameZh": "防守姿势与滑步",
+   "block": "warmup",
+   "summary": "From the defensive stance and a first sideways slide with no attacker (USA Basketball Introductory), to following an attacker with slides and pivots (Foundational), to the stance against the ball handler and guiding a dribbler (Advanced).",
+   "summaryZh": "从没有进攻人时的防守姿势和第一次侧滑步（美国篮协入门级），到用滑步和转身跟住进攻人（基础级），再到防持球人的姿势和引导运球人（进阶级）。",
+   "level": 3
+  }
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Defensive stance against the ball handler",
+  "age": "U10",
+  "block": "routine",
+  "type": "defence",
+  "group": "Defensive footwork",
+  "kind": "activity",
+  "name": "Defensive stance against the ball handler",
+  "nameZh": "防持球人的防守姿势",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.227",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.227, Advanced Level, Footwork and Body Control — Defensive Principles, general overview and Skill 1: Proper Stance",
+  "howItRuns": "The defensive stance against an attacker with the ball: feet wider than the shoulders, hands above the waist, chin up, head above the knees; one hand down against the crossover dribble and one hand up to deflect a pass, both eyes on the ball handler's midsection. When the attacker drives or cuts, the leg nearest that direction moves first and the other foot slides after it, the feet shoulder-width apart at the end, an arm's length from the attacker.",
+  "howItRunsZh": "防守持球的进攻人时的防守姿势：两脚比肩宽，双手高于腰部，抬起下巴，头在膝盖上方；一只手放低，防体前变向运球，另一只手抬高，去碰传球，两眼盯住持球人的腰腹部。进攻人突破或切入时，靠近那个方向的腿先动，另一只脚随后滑步跟上，移动结束时两脚与肩同宽，与进攻人保持一臂距离。",
+  "steps": [
+   "Set the feet wider than the shoulders, hands above the waist, chin up, the head above the knees and not leaning forward.",
+   "Against the ball handler, keep one hand down to stop the crossover dribble and the other hand up to deflect a pass.",
+   "Keep both eyes on the ball handler's midsection.",
+   "When the attacker drives or cuts to the basket, move the leg nearest that direction first, then slide the other foot until the feet are close again — shoulder-width apart at the end.",
+   "Stay an arm's length from the attacker."
+  ],
+  "stepsZh": [
+   "两脚比肩宽，双手高于腰部，抬起下巴，头在膝盖上方，身体不前倾。",
+   "防持球人时，一只手放低，阻止体前变向运球；另一只手抬高，去碰传球。",
+   "两眼盯住持球人的腰腹部。",
+   "进攻人突破或切入篮下时，靠近那个方向的腿先动，再把另一只脚滑过来，直到两脚重新靠近——移动结束时两脚与肩同宽。",
+   "与进攻人保持一臂距离。"
+  ],
+  "points": [
+   "The back straight with the chin up.",
+   "Feet wider than the shoulders.",
+   "One hand low and one hand high.",
+   "Move the leg in the desired direction of travel first."
+  ],
+  "pointsZh": [
+   "背部挺直，抬起下巴。",
+   "两脚比肩宽。",
+   "一只手低，一只手高。",
+   "向想去的方向，那条腿先动。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.227 (PDF page 115): the Advanced Level's defensive skill 1 and the overview above it (the slide with the leg nearest the direction first, feet shoulder-width apart at the end, an arm's length away). The book describes the skill, not a drill set-up. Guide: footwork.5, technical (Advanced: suits U10 and U12).",
+  "notDrawn": "The source describes a stance and a slide, not a set-up — no positions to draw.",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "rungs": [
+   "footwork.5"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Defensive stance and slides",
+   "nameZh": "防守姿势与滑步",
+   "block": "warmup",
+   "summary": "From the defensive stance and a first sideways slide with no attacker (USA Basketball Introductory), to following an attacker with slides and pivots (Foundational), to the stance against the ball handler and guiding a dribbler (Advanced).",
+   "summaryZh": "从没有进攻人时的防守姿势和第一次侧滑步（美国篮协入门级），到用滑步和转身跟住进攻人（基础级），再到防持球人的姿势和引导运球人（进阶级）。",
+   "level": 4
+  }
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|360-degree movement: guiding the dribbler",
+  "age": "U10",
+  "block": "routine",
+  "type": "defence",
+  "group": "Defensive footwork",
+  "kind": "activity",
+  "name": "360-degree movement: guiding the dribbler",
+  "nameZh": "360度移动：引导运球人",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.228",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.228, Advanced Level, Footwork and Body Control — Defensive Principles, Skill 2: 360-Degree Movement",
+  "howItRuns": "The defender stays in basketball position, pushes off the top foot, slides in the direction of the attacker and stays an arm's length away. Guiding a dribbler around the court, the defender puts the foot closest to the rim ahead of the other, inside the dribbler's foot, to force a baseline dribble; to change direction the defender pivots — a drop step.",
+  "howItRunsZh": "防守队员保持基本姿势，用上方脚蹬地，向进攻人移动的方向滑步，与进攻人保持一臂距离。在场上引导运球人时，防守队员把靠近篮筐的那只脚放在另一只脚前面，并放在运球人那只脚的内侧，逼运球人沿底线运球；需要变向时用转身——撤步。",
+  "steps": [
+   "Stay in basketball position, push off the top foot and slide in the direction of the attacker.",
+   "Stay an arm's length from the attacker.",
+   "Guiding a dribbler, put the foot closest to the rim ahead of the other foot, an arm's length from the dribbler.",
+   "Keep that foot inside the dribbler's foot to force a baseline dribble.",
+   "To change direction, pivot — this is a drop step."
+  ],
+  "stepsZh": [
+   "保持基本姿势，用上方脚蹬地，向进攻人移动的方向滑步。",
+   "与进攻人保持一臂距离。",
+   "引导运球人时，把靠近篮筐的那只脚放在另一只脚前面，与运球人保持一臂距离。",
+   "这只脚放在运球人那只脚的内侧，逼对方沿底线运球。",
+   "需要变向时转身——这就是撤步。"
+  ],
+  "points": [
+   "Knees slightly bent with the hands above the waist.",
+   "Push off the top foot to move in any of the 360-degree movements.",
+   "The top foot on the inside of the attacker's foot to force baseline.",
+   "The head stays over the feet for good balance."
+  ],
+  "pointsZh": [
+   "膝盖微屈，双手高于腰部。",
+   "用上方脚蹬地，向360度任何方向移动。",
+   "上方脚放在进攻人那只脚的内侧，逼向底线。",
+   "头始终在两脚上方，保持良好平衡。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.228 (PDF page 116): the Advanced Level's defensive skill 2, '360-Degree Movement'. 'Top foot' is the book's word; it does not define it beyond the foot closest to the rim placed ahead (kept as printed). The book describes the skill, not a drill set-up. The Advanced footwork section's two offensive skills (pivoting when running and stationary, p.224–225; cuts to change direction, p.225–226) are not written — the slot asks for stance and 360-degree movement. Guide: footwork.5, technical (Advanced: suits U10 and U12).",
+  "notDrawn": "The dribbler goes anywhere on the court — no positions are fixed by the text.",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "rungs": [
+   "footwork.5"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Defensive stance and slides",
+   "nameZh": "防守姿势与滑步",
+   "block": "warmup",
+   "summary": "From the defensive stance and a first sideways slide with no attacker (USA Basketball Introductory), to following an attacker with slides and pivots (Foundational), to the stance against the ball handler and guiding a dribbler (Advanced).",
+   "summaryZh": "从没有进攻人时的防守姿势和第一次侧滑步（美国篮协入门级），到用滑步和转身跟住进攻人（基础级），再到防持球人的姿势和引导运球人（进阶级）。",
+   "level": 5
+  }
  }
 ]

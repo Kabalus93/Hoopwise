@@ -65,14 +65,27 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Triple threat with a partner",
+          "U10|routine|Straight-arm taps",
+          "U10|routine|Around the body",
+          "U10|routine|Around the knees, moving the feet",
+          "U10|routine|Figure 8 around the legs, no dribble",
+          "U10|routine|Wall dribbling",
+          "U10|routine|Rhythm dribble",
+          "U10|routine|Figure 8 dribble, standing",
+          "U10|routine|Single-arm pendulum dribble, in front",
+          "U10|routine|Single-arm pendulum dribble, at the side",
+          "U10|routine|Double-arm pendulum dribble",
+          "U10|routine|Behind-the-back dribble, standing"
+        ]
       },
       "game": {
         "name": "Dribble king",
         "nameSource": "Dribbelkönig",
         "source": "mini2022",
         "page": "40",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Dribble king"
       }
     },
     {
@@ -87,14 +100,22 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Speed dribble, baseline to baseline",
+          "U10|routine|Crossover dribble, zigzag",
+          "U10|routine|Retreat-crossover dribble",
+          "U10|routine|Hesitation dribble",
+          "U10|routine|Behind-the-back dribble on the move",
+          "U10|routine|Between-the-legs dribble on the move",
+          "U10|routine|Spin dribble on the move"
+        ]
       },
       "game": {
         "name": "Gate guards",
         "nameSource": "Wächterspiel",
         "source": "mini2022",
         "page": "93",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Gate guards"
       }
     },
     {
@@ -109,14 +130,19 @@
             "ref": "Advanced"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Between the legs, one dribble, standing",
+          "U10|routine|Between the legs, two dribbles, standing",
+          "U10|routine|In-and-out dribble progression",
+          "U10|routine|Combination dribble moves"
+        ]
       },
       "game": {
         "name": "Wild boar dribble",
         "nameSource": "Wildsaudribbeln",
         "source": "mini2022",
         "page": "92",
-        "libraryKey": null
+        "libraryKey": "U10|game|Wild boar dribble"
       }
     },
     {
@@ -167,14 +193,19 @@
             "ref": "Introductory"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U8|routine|Running, Pivoting, and Body Control",
+          "U10|routine|Defensive stance",
+          "U10|routine|Sliding sideways in the defensive stance",
+          "U8|compete|Windows Defensive Slide Drill"
+        ]
       },
       "game": {
         "name": "Freeze",
         "nameSource": "Einfrieren mit Ball (Eismann)",
         "source": "mini2022",
         "page": "42",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Freeze"
       }
     },
     {
@@ -189,14 +220,17 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U8|compete|Forward Pivot Basic; Reverse Pivot Drill",
+          "U10|routine|Front and reverse pivots"
+        ]
       },
       "game": {
         "name": "Pivot tag",
         "nameSource": "Sternschritthasche",
         "source": "mini2022",
         "page": "42",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Hoop pivot tag"
       }
     },
     {
@@ -211,14 +245,16 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Changing direction and speed"
+        ]
       },
       "game": {
         "name": "\"Hello, away\" tag",
         "nameSource": "Hallo-Weg-Fangen",
         "source": "mini2022",
         "page": "78",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Hello-away tag"
       }
     },
     {
@@ -233,7 +269,10 @@
             "ref": "Advanced"
           }
         ],
-        "libraryKeys": [],
+        "libraryKeys": [
+          "U10|routine|Defensive stance against the ball handler",
+          "U10|routine|360-degree movement: guiding the dribbler"
+        ],
         "gap": "The ladder has only the headings for this rung."
       },
       "game": {
@@ -241,7 +280,7 @@
         "nameSource": "Team-Tordribbeln",
         "source": "mini2022",
         "page": "94",
-        "libraryKey": null,
+        "libraryKey": "U10|smallGames|Team gate dribble",
         "note": "Coached from the defender's side."
       }
     },

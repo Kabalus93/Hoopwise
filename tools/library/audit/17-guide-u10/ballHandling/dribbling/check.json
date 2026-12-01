@@ -1,0 +1,105 @@
+{
+ "U10|routine|Triple threat with a partner": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Straight-arm taps": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Around the body": {
+  "verdict": "fix",
+  "problems": [
+   "The Chinese renders the book's 'elongated stance' (p.109) as 两脚前后拉开站立 (feet staggered front to back) — a stance the book does not describe. The English keeps the book's words; the Chinese must not add a foot position. Fixed to a literal rendering in stepsZh[0] and howItRunsZh."
+  ],
+  "fixed": {
+   "stepsZh": [
+    "身体舒展站立，膝盖微屈。",
+    "把球在两手之间绕腰顺时针转动，不让球掉到地上。",
+    "身体保持不动，不要跟着球转圈。",
+    "然后换成逆时针方向。"
+   ],
+   "howItRunsZh": "不运球。队员身体舒展站立、膝盖微屈，把球在两手之间绕腰转动，先顺时针再逆时针，身体保持不动；然后绕头、绕膝。"
+  }
+ },
+ "U10|routine|Around the knees, moving the feet": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Figure 8 around the legs, no dribble": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Wall dribbling": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Rhythm dribble": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Figure 8 dribble, standing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Single-arm pendulum dribble, in front": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Single-arm pendulum dribble, at the side": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Double-arm pendulum dribble": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Behind-the-back dribble, standing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Speed dribble, baseline to baseline": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Crossover dribble, zigzag": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Retreat-crossover dribble": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Hesitation dribble": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Behind-the-back dribble on the move": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Between-the-legs dribble on the move": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Spin dribble on the move": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Between the legs, one dribble, standing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Between the legs, two dribbles, standing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|In-and-out dribble progression": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Combination dribble moves": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

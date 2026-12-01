@@ -1,0 +1,25 @@
+{
+ "U10|smallGames|Freeze": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Hoop pivot tag": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Hello-away tag": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Team gate dribble": {
+  "verdict": "fix",
+  "problems": [
+   "suits adds U12, but the brief allows U12 only for USA Basketball Advanced-level (stage 5) work; this is a DBB mini-basketball game (mini guide p.94 contents / PDF p.96), filed U10. The text, steps, variations and points agree with the source; the teamDefence.1 / .2 tags are right (the rung map names this game for both) — the team-defence group must reference this key rather than write it again."
+  ],
+  "fixed": {
+   "suits": [
+    "U10"
+   ]
+  }
+ }
+}

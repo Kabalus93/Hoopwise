@@ -1,0 +1,165 @@
+[
+ {
+  "key": "U8|compete|Forward Pivot Basic; Reverse Pivot Drill",
+  "age": "U8",
+  "block": "compete",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "Forward and Reverse Pivot Drill",
+  "nameZh": "前转身与后转身练习",
+  "howItRuns": "Each player holds a ball in a good stance on the baseline. On the coach's \"Pivot!\", players pivot on the left foot in quarter steps; after 4 pivots they face forward again. Relax, then repeat with the right foot as the pivot foot. Forward Pivot Basic uses forward quarter steps and the Reverse Pivot Drill reverse quarter steps.",
+  "source": "[Jr. NBA Rookie Plan 4](https://jr.nba.com/basketball-practice-plans/rookie/page/4/), 7",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/4/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人持球，在底线上保持良好的准备姿势。教练喊“转身！”，球员以左脚为轴心脚，每次转四分之一圈；转4次后重新面向前方。放松，然后换右脚作轴心脚重复。前转身基础练习每次向前转四分之一圈，后转身练习每次向后转四分之一圈。",
+  "seq": 135,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 4; Rookie Practice Plan 7",
+  "sourcePage": "Rookie Plan 4, Footwork and Conditioning: Forward Pivot Basic (4 x each foot); Rookie Plan 7: Reverse Pivot Drill (4 x each foot)",
+  "steps": [
+   "Hold a ball and stand in a good stance on the baseline.",
+   "Keep the left foot on the floor and pivot around in quarter steps on the coach's command \"Pivot!\" — forward quarter steps (Plan 4), reverse quarter steps (Plan 7).",
+   "After 4 pivots you face forward again.",
+   "Relax, then repeat with the other foot as the pivot foot."
+  ],
+  "stepsZh": [
+   "持球，在底线上站好准备姿势。",
+   "左脚踩住地面不动，听教练喊“转身！”，每次转四分之一圈——向前转（第4课），向后转（第7课）。",
+   "转4次后重新面向前方。",
+   "放松，然后换另一只脚作轴心脚重复。"
+  ],
+  "points": [
+   "Help the players understand the basics of pivoting while gaining comfort, confidence and balance; keep them in a good stance while pivoting.",
+   "A pivot needs one pivot foot that stays on the ground at all times; the other foot can move in any direction and as far as wanted, but the pivot foot can never change in the same sequence, or it is a travel (the plan's Fundamentals of Pivoting)."
+  ],
+  "pointsZh": [
+   "帮助球员理解转身的基本要领，在转身中建立舒适感、信心和平衡；转身时保持良好的准备姿势。",
+   "转身时必须有一只轴心脚始终不离开地面；另一只脚可以向任何方向、任意远地移动，但在同一次动作中轴心脚绝不能更换，否则就是走步（本课“转身基础”）。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 4 (Forward Pivot Basic, with Fundamentals of Pivoting) and Rookie Plan 7 (Reverse Pivot Drill): same set-up, forward vs reverse quarter steps; the item agrees. Corrected the name (two drill names joined by a semicolon) to one English name that keeps both; key points and the pivot-foot rule added from the plans. The plans name no progression. Checker: points[1] drops the source's qualifier: Rookie Plan 4 says the pivot foot can never change 'in the same sequence' or it is a travel; 'changing the pivot foot is a travel' is wrong as stated, since the drill itself changes pivot foot between sets.; howItRunsZh (kept from the old text) says 中枢脚 twice while stepsZh and the glossary use 轴心脚 (Mini CN p.18 item 11).; series summary names Diamond Passing as level 3; Diamond Passing is rejected (duplicate), so the summary is cut to the two remaining levels. Guide (batch 17): re-opened Rookie Plans 4 and 7 (agree); tagged footwork.3 as technical — the drill for USA Basketball's Foundational front and reverse pivots (ladder: front and reverse pivots through 180 degrees; four quarter steps make a full turn).",
+  "notDrawn": "Players pivot on the spot along the baseline; the source shows no diagram.",
+  "series": {
+   "name": "Pivoting",
+   "nameZh": "转身",
+   "block": "skills",
+   "summary": "Pivoting with the ball: quarter-step pivots on each foot on the coach's command (Jr. NBA Rookie Plans 4 and 7), then the Coach Says Pivot Game (Rookie Plan 4).",
+   "summaryZh": "持球转身：先听教练口令以每只脚为轴心脚做四分之一圈转身（Jr. NBA Rookie第4、7课），再玩“教练说”转身游戏（Rookie第4课）。",
+   "level": 1
+  },
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "footwork.3"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Front and reverse pivots",
+  "age": "U10",
+  "block": "routine",
+  "type": "footwork",
+  "group": "Pivots and changes of direction",
+  "kind": "activity",
+  "name": "Front and reverse pivots",
+  "nameZh": "前转身与后转身",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.135–136",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.135–136, Foundational Level, Footwork and Body Control, Skill 1: Pivoting",
+  "howItRuns": "From good basketball position, players plant one foot as the pivot foot and spin on its ball while the other foot moves, turning 180 degrees either way: a front pivot turns the body forward, a reverse pivot turns it backward. They stay in good basketball position throughout.",
+  "howItRunsZh": "从良好的基本姿势开始，球员把一只脚固定为轴心脚，用这只脚的前脚掌旋转，另一只脚移动，向任一方向转180度：前转身是身体向前转，后转身是身体向后转。整个过程保持良好的基本姿势。",
+  "steps": [
+   "Start in good basketball position: chin up, hands above the waist, knees slightly bent, feet at least shoulder-width apart.",
+   "Plant one foot so that it does not move forward or backward — this is the pivot foot; the other foot moves so the body can swivel and turn.",
+   "Spin on the ball of the planted foot and stay in good basketball position the whole time.",
+   "Pivot 180 degrees in either direction: a front pivot turns the body forward, a reverse pivot turns it backward."
+  ],
+  "stepsZh": [
+   "从良好的基本姿势开始：抬起下巴，双手高于腰部，膝盖微屈，两脚至少与肩同宽。",
+   "把一只脚固定住，不向前也不向后移动——这就是轴心脚；另一只脚移动，让身体转动。",
+   "用固定那只脚的前脚掌旋转，整个过程保持良好的基本姿势。",
+   "向任一方向转180度：前转身是身体向前转，后转身是身体向后转。"
+  ],
+  "points": [
+   "Maintain good basketball position.",
+   "Keep the chin up.",
+   "Pivot on one foot using a front or reverse pivot."
+  ],
+  "pointsZh": [
+   "保持良好的基本姿势。",
+   "抬起下巴。",
+   "以一只脚为轴心，做前转身或后转身。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.135–136 (PDF pages 69–70): the Foundational Level's footwork skill 1. The book says pivoting correctly is essential to shooting and passing, and that this level works at a tempo closer to a game. It describes the skill, not a drill set-up; the Jr. NBA quarter-step pivot drill is tagged beside it as the drill. Not added to the existing 'Pivoting' (Jr. NBA) or 'Stops and pivots: first steps' series: neither source orders it with them. Guide: footwork.3, technical.",
+  "notDrawn": "Pivots on the spot — no positions to draw.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "footwork.3"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Changing direction and speed",
+  "age": "U10",
+  "block": "routine",
+  "type": "footwork",
+  "group": "Pivots and changes of direction",
+  "kind": "activity",
+  "name": "Changing direction and speed",
+  "nameZh": "变向与变速",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.136",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.136, Foundational Level, Footwork and Body Control, Skill 2: Body Control When Changing Direction/Speed (general overview p.135)",
+  "howItRuns": "In basketball position (knees bent, hands above the waist), players change direction by pushing off the foot opposite the new direction — the left foot to go right, the right foot to go left, the front foot to go backward, the back foot to go forward — turning the shoulders the new way and changing speed as they change direction.",
+  "howItRunsZh": "保持基本姿势（屈膝，双手高于腰部），球员用与新方向相反的那只脚蹬地来变向——向右走用左脚蹬，向左走用右脚蹬，向后走用前面的脚蹬，向前走用后面的脚蹬——同时把肩转向新方向，变向的同时变速。",
+  "steps": [
+   "Keep proper basketball position: knees bent, hands above the waist.",
+   "To change direction, push off the foot opposite the new direction: the left foot to go right, the right foot to go left, the front foot to go backward, the back foot to go forward.",
+   "As you start to travel the new way, turn the shoulders toward it.",
+   "Push off the right foot quickly, and change speed when you change direction."
+  ],
+  "stepsZh": [
+   "保持正确的基本姿势：屈膝，双手高于腰部。",
+   "变向时，用与新方向相反的那只脚蹬地：向右走用左脚，向左走用右脚，向后走用前面的脚，向前走用后面的脚。",
+   "开始向新方向移动时，把肩转向那个方向。",
+   "迅速用正确的那只脚蹬地，变向的同时变速。"
+  ],
+  "points": [
+   "Proper basketball positioning.",
+   "Push off the foot opposite the desired direction.",
+   "Turn the shoulders toward the desired direction.",
+   "Change speed when changing direction."
+  ],
+  "pointsZh": [
+   "基本姿势要正确。",
+   "用与想去方向相反的那只脚蹬地。",
+   "把肩转向想去的方向。",
+   "变向的同时变速。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.136 (PDF page 70); the level's overview (p.135) asks for these skills at a tempo closer to a game, with quicker changes of direction. The book describes the skill, not a drill set-up. The Advanced Level repeats the skill with cuts (p.225–226), not written here. Guide: footwork.4, technical.",
+  "notDrawn": "The source describes footwork, not a set-up — no positions to draw.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "footwork.4"
+  ],
+  "role": "technical"
+ }
+]

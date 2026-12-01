@@ -1,0 +1,32 @@
+{
+ "U10|routine|Defensive stance": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Sliding sideways in the defensive stance": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Windows Defensive Slide Drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|360-degree movement: following an attacker": {
+  "verdict": "fix",
+  "problems": [
+   "The text agrees with USA Basketball p.137–138 (Foundational, Defensive Principles, Skill 2, and the level's overview), but the rung tag does not: the U10 rung map's footwork.5 technical work cites the ADVANCED level only, and the Foundational level is what footwork.3 / .4 cite. A slot shows what the rung map names, so this item should not be tagged footwork.5 or listed in that slot. Kept as a library item (and as level 3 of the 'Defensive stance and slides' series, where it sits in the source's order); rungs and role dropped. If Luther wants it as the step before the Advanced work, the rung map's sources for footwork.5 should first add USA Basketball Foundational."
+  ],
+  "rejectFields": [
+   "rungs",
+   "role"
+  ]
+ },
+ "U10|routine|Defensive stance against the ball handler": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|360-degree movement: guiding the dribbler": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

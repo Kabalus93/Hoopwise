@@ -1,0 +1,35 @@
+{
+  "footwork.2": {
+    "technical": [
+      "U8|routine|Running, Pivoting, and Body Control",
+      "U10|routine|Defensive stance",
+      "U10|routine|Sliding sideways in the defensive stance",
+      "U8|compete|Windows Defensive Slide Drill"
+    ],
+    "game": "U10|smallGames|Freeze",
+    "note": ""
+  },
+  "footwork.3": {
+    "technical": [
+      "U8|compete|Forward Pivot Basic; Reverse Pivot Drill",
+      "U10|routine|Front and reverse pivots"
+    ],
+    "game": "U10|smallGames|Hoop pivot tag",
+    "note": "USA Basketball's Foundational pivoting is a skill description with no drill set-up; the Jr. NBA quarter-step forward and reverse pivot drill is the drill that goes with it."
+  },
+  "footwork.4": {
+    "technical": [
+      "U10|routine|Changing direction and speed"
+    ],
+    "game": "U10|smallGames|Hello-away tag",
+    "note": "USA Basketball's Foundational skill gives the footwork, not a drill set-up; no library drill practises it on its own (the Advanced Level repeats it with cuts, p.225–226, not written)."
+  },
+  "footwork.5": {
+    "technical": [
+      "U10|routine|Defensive stance against the ball handler",
+      "U10|routine|360-degree movement: guiding the dribbler"
+    ],
+    "game": "U10|smallGames|Team gate dribble",
+    "note": "The rung map cites the Advanced Level; its footwork section has the stance against the ball handler (p.227) and 360-degree movement guiding a dribbler (p.228), written here as skills (no drill set-ups). The Foundational '360-Degree Movements' (p.137–138) is put first as the step before — Luther's call. The Advanced offensive footwork skills (pivots when running, cuts) are not written. The Foundational \"360-degree movement: following an attacker\" was taken out of this slot by the checker (the rung map cites only the Advanced level); it stays in the library."
+  }
+}

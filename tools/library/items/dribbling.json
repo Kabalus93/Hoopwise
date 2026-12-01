@@ -3882,5 +3882,1527 @@
    "summaryZh": "从熟悉球到运球通过障碍路线，先原地后行进——两份资料都按这个顺序（德国篮协小篮球指南第34–37页；美国篮协入门级持球与运球技能1–5）。",
    "level": 7
   }
+ },
+ {
+  "key": "U10|routine|Triple threat with a partner",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Triple threat with a partner",
+  "nameZh": "与搭档面对面做三威胁姿势",
+  "source": "USAB Youth Development Guidebook p.107–108",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.107–108, Foundational Level, Ball Handling & Dribbling, Skill 1, Triple-Threat Position with a Teammate",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A warm-up in pairs. Partners face each other across the lane lines in triple threat — shooting foot slightly ahead, ball just above the waist on the finger pads, heads up — and work all three options from the stance: dribbling, passing and shooting, using the partner for the passes and shots. On the dribble the focus is finger-pad control through every bounce.",
+  "howItRunsZh": "两人一组的热身。搭档隔着罚球区两侧的线面对面站成三威胁姿势——投篮脚稍靠前，球放在腰部稍上方、用手指指腹持球，抬头——从这个姿势做全部三种选择：运球、传球和投篮，传球和投篮都利用搭档。运球时重点是每一次拍球都用手指指腹控制。",
+  "steps": [
+   "Pair up and line up across the lane lines, facing your partner.",
+   "Start in triple threat: shooting foot slightly ahead of the other, balanced basketball position.",
+   "Hold the ball just above the waist on the finger pads, not the palm, fingers spread and thumbs forming a large \"T\".",
+   "Keep your head up, looking at your partner.",
+   "From the stance, work all three options: dribbling, passing and shooting; pass and shoot with your partner.",
+   "On the dribble, use the finger pads and control the ball through every bounce."
+  ],
+  "stepsZh": [
+   "两人一组，隔着罚球区两侧的线面对面站好。",
+   "以三威胁姿势开始：投篮脚稍在另一只脚前面，保持平衡的篮球姿势。",
+   "球放在腰部稍上方，用手指指腹而不是手掌持球，手指张开，两个拇指形成一个大大的“T”。",
+   "抬头，看着对面的搭档。",
+   "从这个姿势做全部三种选择：运球、传球和投篮；传球和投篮都和搭档一起做。",
+   "运球时用手指指腹，每一次拍球都控制住球。"
+  ],
+  "points": [
+   "Balanced basketball position.",
+   "Finger pad control.",
+   "Wrist movements.",
+   "Pound the ball.",
+   "Arm bar for protection.",
+   "Carry over the principles from passing and shooting."
+  ],
+  "pointsZh": [
+   "保持平衡的篮球姿势。",
+   "用手指指腹控球。",
+   "手腕动作。",
+   "用力拍球。",
+   "用手臂护球。",
+   "把传球和投篮的要领用进来。"
+  ],
+  "variations": [
+   "Pound the ball into the floor to get a solid feel for it and confidence in the dribble.",
+   "Protect the ball from an imaginary defender: front pivot 90 degrees toward your partner and put an arm bar at chest level.",
+   "Dribble at varying heights to improve control and strengthen finger pads and wrist action."
+  ],
+  "variationsZh": [
+   "用力把球拍向地面，找到扎实的球感，建立运球信心。",
+   "面对一名假想的防守人护球：向搭档方向前转身90度，在胸前抬起手臂护球。",
+   "用不同的高度运球，提高控制力，加强手指指腹和手腕的力量。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.107–108 (PDF page rule: printed 2n−4/2n−3). The text refers to a diagram of the pairs across the lane lines that the book does not print. The three 'coaches can' lines are kept as variations.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Straight-arm taps",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Straight-arm taps",
+  "nameZh": "直臂拨球",
+  "source": "USAB Youth Development Guidebook p.108–109",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.108–109, Foundational Level, Ball Handling & Dribbling, Skill 2, Drill 1: Straight Arm Taps",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Without a dribble. The player taps the ball from hand to hand as close and fast as possible with the arms straight out in front at chest level, using finger pads and wrists, then does the same above the head and at the waist.",
+  "howItRunsZh": "不运球。队员双臂向前伸直，在胸前高度用手指指腹和手腕把球在两手之间尽量贴近、尽量快地来回拨动，然后在头顶上方和腰部高度做同样的动作。",
+  "steps": [
+   "Hold the ball straight out in front at chest level, elbows straight.",
+   "Tap it from one hand to the other as closely and quickly as possible, over and over.",
+   "Use the finger pads and wrist motion to move the ball back and forth without dropping it.",
+   "Then do the same with the ball above your head.",
+   "Then move the ball to the waist."
+  ],
+  "stepsZh": [
+   "双臂伸直，把球举在身体正前方胸部高度，肘关节伸直。",
+   "把球在两只手之间尽量贴近、尽量快地来回拨动，反复进行。",
+   "用手指指腹和手腕动作让球来回移动，不让球掉下来。",
+   "然后把球举到头顶上方做同样的动作。",
+   "然后把球移到腰部高度。"
+  ],
+  "points": [
+   "Finger pad control.",
+   "Wrist action.",
+   "Elbows stay straight in every position.",
+   "Head up.",
+   "Slight knee bend."
+  ],
+  "pointsZh": [
+   "用手指指腹控球。",
+   "手腕动作。",
+   "在每个位置肘关节都保持伸直。",
+   "抬头。",
+   "膝盖微屈。"
+  ],
+  "variations": [
+   "The coach can move the ball to other positions during the drill."
+  ],
+  "variationsZh": [
+   "教练可以在练习中让队员把球换到其他位置。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.108–109 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary ball handling, no dribble",
+   "nameZh": "原地持球练习（不运球）",
+   "level": 1,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary ball-handling drills in the book's order: taps, around the body, around the knees, figure 8 (Youth Development Guidebook, 2nd ed., p.108–111).",
+   "summaryZh": "美国篮协基础级原地持球练习，按书中顺序：拨球、身体绕球、绕膝、8字绕球（《青少年发展指南》第二版第108–111页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Around the body",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Around the body",
+  "nameZh": "身体绕球",
+  "source": "USAB Youth Development Guidebook p.109–110",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.109–110, Foundational Level, Ball Handling & Dribbling, Skill 2, Drill 2: Around the Body",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Without a dribble. From an elongated stance with a slight knee bend, the player moves the ball around the waist from hand to hand, clockwise then counterclockwise, keeping the body still; then around the head and the knees.",
+  "howItRunsZh": "不运球。队员身体舒展站立、膝盖微屈，把球在两手之间绕腰转动，先顺时针再逆时针，身体保持不动；然后绕头、绕膝。",
+  "steps": [
+   "Stand in an elongated stance with a slight knee bend.",
+   "Move the ball around the waist from hand to hand, clockwise, without letting it fall.",
+   "Keep your body still; do not move in a circle with the ball.",
+   "Then switch to counterclockwise."
+  ],
+  "stepsZh": [
+   "身体舒展站立，膝盖微屈。",
+   "把球在两手之间绕腰顺时针转动，不让球掉到地上。",
+   "身体保持不动，不要跟着球转圈。",
+   "然后换成逆时针方向。"
+  ],
+  "points": [
+   "Finger pad control.",
+   "Slight knee bend.",
+   "Head up.",
+   "Learn the mechanics first, speed second.",
+   "Body still."
+  ],
+  "pointsZh": [
+   "用手指指腹控球。",
+   "膝盖微屈。",
+   "抬头。",
+   "先学会动作，再追求速度。",
+   "身体保持不动。"
+  ],
+  "variations": [
+   "Go around the head and the knees — around one knee or both knees together, depending on ability.",
+   "The coach can set a pattern of movements.",
+   "As players improve, increase the speed and keep heads up."
+  ],
+  "variationsZh": [
+   "绕头和绕膝——根据能力，绕一侧膝盖或双膝一起绕。",
+   "教练可以规定一套动作顺序。",
+   "随着进步，加快速度，同时保持抬头。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.109–110 (PDF page rule: printed 2n−4/2n−3). Checker: The Chinese renders the book's 'elongated stance' (p.109) as 两脚前后拉开站立 (feet staggered front to back) — a stance the book does not describe. The English keeps the book's words; the Chinese must not add a foot position. Fixed to a literal rendering in stepsZh[0] and howItRunsZh.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary ball handling, no dribble",
+   "nameZh": "原地持球练习（不运球）",
+   "level": 2,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary ball-handling drills in the book's order: taps, around the body, around the knees, figure 8 (Youth Development Guidebook, 2nd ed., p.108–111).",
+   "summaryZh": "美国篮协基础级原地持球练习，按书中顺序：拨球、身体绕球、绕膝、8字绕球（《青少年发展指南》第二版第108–111页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Around the knees, moving the feet",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Around the knees, moving the feet",
+  "nameZh": "绕膝绕球（双脚移动）",
+  "source": "USAB Youth Development Guidebook p.110",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.110, Foundational Level, Ball Handling & Dribbling, Skill 2, Drill 3: Around the Knees",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Without a dribble. The ball keeps circling the knees while the feet move: around both knees with the feet together on \"home base\", then one foot steps straight back and the ball circles the other knee only, then back to both, then the other knee — the legs move, not the ball.",
+  "howItRunsZh": "不运球。球一直绕着膝盖转，双脚移动：双脚并拢站在“原位”时绕双膝，然后一只脚向正后方撤一步，球只绕另一侧膝盖，再回到绕双膝，再绕另一侧膝盖——动的是腿，不是球的路线。",
+  "steps": [
+   "Stand with both feet together on one spot, \"home base\", slightly bent over with your head up.",
+   "Circle the ball around both knees.",
+   "Move the right foot straight back and circle the ball around the left knee only.",
+   "Bring the right foot back to home base and circle both knees.",
+   "Move the left foot back and circle the right knee only, then bring the left foot back to home base.",
+   "Keep alternating: both knees, one knee, both knees, the other knee; the ball stays on its circular path.",
+   "Keep the upper body still — no bobbing of the back."
+  ],
+  "stepsZh": [
+   "双脚并拢站在一个点上，这个点叫“原位”，上身稍前倾，抬头。",
+   "让球绕双膝转一圈。",
+   "右脚向正后方撤，球只绕左膝转。",
+   "右脚收回原位，球绕双膝转一圈。",
+   "左脚向后撤，球只绕右膝转，然后左脚收回原位。",
+   "这样交替进行：双膝、一侧膝、双膝、另一侧膝；球的路线始终是圆圈。",
+   "上身保持不动——背部不要上下起伏。"
+  ],
+  "points": [
+   "The legs move, not the ball.",
+   "Head up.",
+   "No bobbing motion with the body.",
+   "Finger pad control.",
+   "Learn the skill first, speed second."
+  ],
+  "pointsZh": [
+   "动的是腿，不是球。",
+   "抬头。",
+   "身体不要上下起伏。",
+   "用手指指腹控球。",
+   "先学会动作，再追求速度。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.110 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary ball handling, no dribble",
+   "nameZh": "原地持球练习（不运球）",
+   "level": 3,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary ball-handling drills in the book's order: taps, around the body, around the knees, figure 8 (Youth Development Guidebook, 2nd ed., p.108–111).",
+   "summaryZh": "美国篮协基础级原地持球练习，按书中顺序：拨球、身体绕球、绕膝、8字绕球（《青少年发展指南》第二版第108–111页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Figure 8 around the legs, no dribble",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Figure 8 around the legs, no dribble",
+  "nameZh": "8字绕球（不运球）",
+  "source": "USAB Youth Development Guidebook p.111",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.111, Foundational Level, Ball Handling & Dribbling, Skill 2, Drill 4: Figure-8",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Without a dribble. In a stance like a defensive stance, the player moves the ball through and around the knees in a figure-8 path, first through the \"front door\" (between the legs from front to back).",
+  "howItRunsZh": "不运球。队员采用类似防守姿势的站姿，让球穿过并绕着两膝走8字路线，先从“前门”开始（球从身前穿过两腿之间到身后）。",
+  "steps": [
+   "Get into a position similar to a defensive stance.",
+   "Circle the ball through and around the knees in a figure-8 path.",
+   "Start through the \"front door\": the first move takes the ball between the legs from the front of the body to the back."
+  ],
+  "stepsZh": [
+   "采用类似防守姿势的站姿。",
+   "让球穿过并绕着两膝走8字路线。",
+   "从“前门”开始：第一个动作是让球从身体前面穿过两腿之间到身后。"
+  ],
+  "points": [
+   "Finger pad control.",
+   "Head up.",
+   "No bobbing motion with the body.",
+   "Learn the skill first, speed second."
+  ],
+  "pointsZh": [
+   "用手指指腹控球。",
+   "抬头。",
+   "身体不要上下起伏。",
+   "先学会动作，再追求速度。"
+  ],
+  "variations": [
+   "Reverse through the \"back door\" — harder, because the ball has to be cupped behind the body."
+  ],
+  "variationsZh": [
+   "反过来从“后门”开始——更难，因为要在身后把球兜住。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.111 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary ball handling, no dribble",
+   "nameZh": "原地持球练习（不运球）",
+   "level": 4,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary ball-handling drills in the book's order: taps, around the body, around the knees, figure 8 (Youth Development Guidebook, 2nd ed., p.108–111).",
+   "summaryZh": "美国篮协基础级原地持球练习，按书中顺序：拨球、身体绕球、绕膝、8字绕球（《青少年发展指南》第二版第108–111页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Wall dribbling",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Wall dribbling",
+  "nameZh": "对墙运球",
+  "source": "USAB Youth Development Guidebook p.112–113",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.112–113, Foundational Level, Ball Handling & Dribbling, Skill 3, Drill 1: Wall Dribbling",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The player stands right in front of a wall and dribbles the ball against it as fast as possible, up to shoulder height. Then moves slowly sideways both ways, and draws shapes with the dribble — up to signing a name in cursive on the wall.",
+  "howItRunsZh": "队员正对墙站立，把球对着墙尽量快地运，高度到肩。然后慢慢向两侧移动，再用运球在墙上“画”图形——直到能在墙上连笔“签名”。",
+  "steps": [
+   "Stand directly in front of a wall.",
+   "Dribble the ball against the wall as quickly as possible, up to shoulder height."
+  ],
+  "stepsZh": [
+   "正对墙站立。",
+   "把球对着墙尽量快地运，最高到肩部。"
+  ],
+  "points": [
+   "Keep the elbow directly under the wrist.",
+   "Finger pad and wrist motion.",
+   "Place the hand on the ball so it does not fall to the ground.",
+   "Quick, hard, controlled dribbles.",
+   "On the move, the ball stays close to the wall."
+  ],
+  "pointsZh": [
+   "肘关节保持在手腕正下方。",
+   "手指指腹和手腕动作。",
+   "手放在球上的位置要让球掉不下来。",
+   "快速、有力、可控地运球。",
+   "移动时球贴近墙面。"
+  ],
+  "variations": [
+   "Move slowly sideways in both directions, controlling the ball as you go.",
+   "Draw shapes with the dribble, working up to signing your name in cursive on the wall."
+  ],
+  "variationsZh": [
+   "向两侧慢慢移动，边移动边控制球。",
+   "用运球在墙上画图形，逐步做到在墙上连笔写出自己的名字。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.112–113 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary dribbling",
+   "nameZh": "原地运球",
+   "level": 1,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary drills with a dribble, in the book's order: wall, rhythm, figure 8, pendulums, behind the back (Youth Development Guidebook, 2nd ed., p.112–116).",
+   "summaryZh": "美国篮协基础级原地运球练习，按书中顺序：对墙、节奏、8字、钟摆、背后（《青少年发展指南》第二版第112–116页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Rhythm dribble",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Rhythm dribble",
+  "nameZh": "节奏运球",
+  "source": "USAB Youth Development Guidebook p.113–114",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.113–114, Foundational Level, Ball Handling & Dribbling, Skill 3, Drill 2: Rhythm Dribble",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "In a defensive stance with the ball between the legs, right hand in front and left hand behind, the player lets the ball bounce once while switching hands, then takes it round in a full circle and starts again — a rhythm that can be heard when it is done well.",
+  "howItRunsZh": "防守姿势，球在两腿之间，右手在前、左手在后，队员换手时让球落地弹一次，然后带球转一整圈再重新开始——做对了能听到固定的节奏。",
+  "steps": [
+   "Start in a defensive stance with the ball between the legs, right hand in front and left hand behind (the eggbeater's starting position).",
+   "Drop the ball so it bounces once while you switch hands: now the left hand is in front and the right hand behind.",
+   "Move the ball in a full circle, starting with a backward motion from right to left, without the ball going through the front door.",
+   "When the ball is back at the start, right hand in front and left behind, begin again."
+  ],
+  "stepsZh": [
+   "以防守姿势开始，球在两腿之间，右手在前、左手在后（与“打蛋器”练习的起始姿势相同）。",
+   "松手让球落地弹一次，同时换手：变成左手在前、右手在后。",
+   "让球走一整圈，从右向左先向后运，球不从“前门”穿过。",
+   "球回到起点、右手在前左手在后时，重新开始。"
+  ],
+  "points": [
+   "Establish the rhythm of the skill.",
+   "Control of the ball.",
+   "Body control, no bobbing.",
+   "Head up.",
+   "Learn the drill first, then work for speed."
+  ],
+  "pointsZh": [
+   "先建立动作的节奏。",
+   "控制住球。",
+   "控制身体，不要上下起伏。",
+   "抬头。",
+   "先学会练习，再追求速度。"
+  ],
+  "variations": [
+   "Switch directions once the drill is learned."
+  ],
+  "variationsZh": [
+   "学会后换方向做。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.113–114 (PDF page rule: printed 2n−4/2n−3). The book describes the circle briefly; the steps keep its own words (backward from right to left, not through the front door).",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary dribbling",
+   "nameZh": "原地运球",
+   "level": 2,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary drills with a dribble, in the book's order: wall, rhythm, figure 8, pendulums, behind the back (Youth Development Guidebook, 2nd ed., p.112–116).",
+   "summaryZh": "美国篮协基础级原地运球练习，按书中顺序：对墙、节奏、8字、钟摆、背后（《青少年发展指南》第二版第112–116页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Figure 8 dribble, standing",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Figure 8 dribble, standing",
+  "nameZh": "原地8字形运球",
+  "source": "USAB Youth Development Guidebook p.114",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.114, Foundational Level, Ball Handling & Dribbling, Skill 3, Drill 3: Figure-8 Dribble",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "From a balanced defensive stance the player dribbles the ball in a figure 8 around and between the legs, first through the back door; the coach sets the number of dribbles for one figure 8, from four to as many as the player can fit in.",
+  "howItRunsZh": "队员从平衡的防守姿势开始，绕着并穿过两腿做8字形运球，先从“后门”开始；教练规定完成一个8字用几次运球，从四次到尽可能多次。",
+  "steps": [
+   "Start in a balanced defensive stance.",
+   "Dribble the ball in a figure-8 path around and between the legs.",
+   "Begin through the back of the legs, the \"back door\".",
+   "Use the number of dribbles the coach sets for one figure 8, from four to as many as you can fit in."
+  ],
+  "stepsZh": [
+   "以平衡的防守姿势开始。",
+   "绕着并穿过两腿走8字路线运球。",
+   "从腿的后面，也就是“后门”开始。",
+   "按教练规定的次数完成一个8字，从四次运球到尽可能多次。"
+  ],
+  "points": [
+   "Controlled dribble, close to the legs.",
+   "Finger pad control and wrist movements, especially with few dribbles.",
+   "Head up.",
+   "Body control through the movement, no bobbing."
+  ],
+  "pointsZh": [
+   "控制运球，贴近双腿。",
+   "手指指腹控球和手腕动作，规定运球次数少时尤其重要。",
+   "抬头。",
+   "移动中控制身体，不要上下起伏。"
+  ],
+  "variations": [
+   "Once comfortable through the back door, switch to the front door.",
+   "For players who excel with two hands: the same figure 8 with one hand only, back door first, then front door."
+  ],
+  "variationsZh": [
+   "从“后门”做熟练后，换成从“前门”开始。",
+   "双手做得很好的队员：只用一只手做同样的8字，先从“后门”，再从“前门”。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.114 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary dribbling",
+   "nameZh": "原地运球",
+   "level": 3,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary drills with a dribble, in the book's order: wall, rhythm, figure 8, pendulums, behind the back (Youth Development Guidebook, 2nd ed., p.112–116).",
+   "summaryZh": "美国篮协基础级原地运球练习，按书中顺序：对墙、节奏、8字、钟摆、背后（《青少年发展指南》第二版第112–116页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Single-arm pendulum dribble, in front",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Single-arm pendulum dribble, in front",
+  "nameZh": "单手钟摆运球（体前）",
+  "source": "USAB Youth Development Guidebook p.114–115",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.114–115, Foundational Level, Ball Handling & Dribbling, Skill 3, Drill 4: Single-Arm Pendulum Dribble; Front and Side",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "From a balanced defensive position the player dribbles with one hand in a \"V\" in front of the body, like a pendulum, at least from knee to knee, turning the hand completely over to change the direction of each dribble.",
+  "howItRunsZh": "队员从平衡的防守姿势开始，用一只手在身前以“V”字形像钟摆一样运球，至少从一侧膝盖到另一侧膝盖，每次改变运球方向时手要完全翻过来。",
+  "steps": [
+   "Start in a balanced, comfortable defensive position.",
+   "Dribble with one hand in a \"V\", like a pendulum, in front of the body — at least from knee to knee.",
+   "Turn the hand completely over to catch the ball and change the direction of the dribble.",
+   "Keep a stable base below the waist; do not let the knees buckle as the ball moves."
+  ],
+  "stepsZh": [
+   "以平衡、舒适的防守姿势开始。",
+   "用一只手在身前像钟摆一样走“V”字形运球——至少从一侧膝盖到另一侧膝盖。",
+   "手完全翻过来接住球，改变运球方向。",
+   "腰部以下保持稳定，膝盖不要随球左右晃动。"
+  ],
+  "variations": [
+   "Make one pendulum swing, then cross over to the other hand, and keep the pattern going — both hands and a crossover at the same time.",
+   "Increase the speed as the drill progresses."
+  ],
+  "variationsZh": [
+   "做一次钟摆摆动，然后体前变向换到另一只手，按这个模式继续——同时练双手和体前变向。",
+   "随着练习推进，加快速度。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.114–115 (PDF page rule: printed 2n−4/2n−3). The book's title says 'Front and Side', but this drill is the pendulum in front; the side pendulum is its Drill 5 (its own item). The book prints no points of emphasis for Drills 4 and 5; the box after Drill 6 is kept on that item.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary dribbling",
+   "nameZh": "原地运球",
+   "level": 4,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary drills with a dribble, in the book's order: wall, rhythm, figure 8, pendulums, behind the back (Youth Development Guidebook, 2nd ed., p.112–116).",
+   "summaryZh": "美国篮协基础级原地运球练习，按书中顺序：对墙、节奏、8字、钟摆、背后（《青少年发展指南》第二版第112–116页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Single-arm pendulum dribble, at the side",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Single-arm pendulum dribble, at the side",
+  "nameZh": "单手钟摆运球（体侧）",
+  "source": "USAB Youth Development Guidebook p.115",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.115, Foundational Level, Ball Handling & Dribbling, Skill 3, Drill 5: Single-Arm Pendulum Dribble; Side",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Once the front pendulum is learned: the same one-hand \"V\" along the side of the body, perpendicular to the shoulder line, the hip as the middle of the swing, the hand turning over to reach as far forward and back as possible on a straight line.",
+  "howItRunsZh": "学会体前钟摆后：用一只手在身体侧面做同样的“V”字运球，与两肩连线垂直，以髋部为摆动的中点，手翻转，尽量向前、向后延伸，走一条直线。",
+  "steps": [
+   "Start in a balanced, comfortable defensive position.",
+   "Dribble in a \"V\" beside the body, perpendicular to the shoulder line; the hip is the middle of the pendulum, swinging forward and backward.",
+   "Turn the hand completely over and reach as far as possible to the front and back.",
+   "Keep the dribble on a clean, straight line; use the lines painted on the floor as a guide."
+  ],
+  "stepsZh": [
+   "以平衡、舒适的防守姿势开始。",
+   "在身体侧面走“V”字形运球，与两肩连线垂直；髋部是钟摆的中点，球前后摆动。",
+   "手完全翻过来，尽量向前、向后延伸。",
+   "运球走一条干净的直线；可以沿地板上的场地线做参照。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.115 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary dribbling",
+   "nameZh": "原地运球",
+   "level": 5,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary drills with a dribble, in the book's order: wall, rhythm, figure 8, pendulums, behind the back (Youth Development Guidebook, 2nd ed., p.112–116).",
+   "summaryZh": "美国篮协基础级原地运球练习，按书中顺序：对墙、节奏、8字、钟摆、背后（《青少年发展指南》第二版第112–116页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Double-arm pendulum dribble",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Double-arm pendulum dribble",
+  "nameZh": "双手钟摆运球",
+  "source": "USAB Youth Development Guidebook p.115–116",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.115–116, Foundational Level, Ball Handling & Dribbling, Skill 3, Drill 6: Double-Arm Pendulum Dribble",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "After one hand is learned, the pendulum \"V\" in front goes from hand to hand, making a crossover dribble, pounded harder and faster under control; then the same hard \"V\" between the legs.",
+  "howItRunsZh": "一只手学会后，身前的钟摆“V”字在两手之间来回，形成体前变向运球，在控制下越拍越用力、越来越快；然后在胯下做同样有力的“V”字。",
+  "steps": [
+   "Dribble the same \"V\" in front of the body, from hand to hand, making a crossover dribble.",
+   "As you improve, pound the ball under control at greater speed."
+  ],
+  "stepsZh": [
+   "在身前走同样的“V”字，两手之间来回，形成体前变向运球。",
+   "随着进步，在控制下用力拍球，并加快速度。"
+  ],
+  "points": [
+   "Hard, controlled dribble.",
+   "Turn the hand over from movement to movement.",
+   "Cover distance with the ball.",
+   "Control of the body throughout the motions."
+  ],
+  "pointsZh": [
+   "有力、可控地运球。",
+   "每次换方向手都翻过来。",
+   "球的移动距离要大。",
+   "整个动作过程中控制好身体。"
+  ],
+  "variations": [
+   "Make the same hard \"V\" between the legs: turn so the chest points directly at one knee; to switch direction, turn the chest to point at the other knee."
+  ],
+  "variationsZh": [
+   "在胯下做同样有力的“V”字：转身让胸口正对一侧膝盖；换方向时，把胸口转向另一侧膝盖。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.115–116 (PDF page rule: printed 2n−4/2n−3). The points of emphasis printed after Drill 6 (p.116) are kept here; they read as the box for the pendulum drills.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary dribbling",
+   "nameZh": "原地运球",
+   "level": 6,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary drills with a dribble, in the book's order: wall, rhythm, figure 8, pendulums, behind the back (Youth Development Guidebook, 2nd ed., p.112–116).",
+   "summaryZh": "美国篮协基础级原地运球练习，按书中顺序：对墙、节奏、8字、钟摆、背后（《青少年发展指南》第二版第112–116页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Behind-the-back dribble, standing",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Behind-the-back dribble, standing",
+  "nameZh": "原地背后运球",
+  "source": "USAB Youth Development Guidebook p.116",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.116, Foundational Level, Ball Handling & Dribbling, Skill 3, Drill 7: Behind-the-Back",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Standing, the player dribbles in a \"V\" behind the body, like a crossover, along the shoulder line, using floor lines and looking at the ball's shadow rather than the ball; then pounds it faster, and learns to wrap it: one dribble at the side, then around the back to bounce by the other hip.",
+  "howItRunsZh": "原地，队员在身后沿两肩连线做“V”字运球，像体前变向一样，借助地板上的线，看球在地上的影子而不是看球；然后更用力、更快地拍球，再学绕背：在体侧运一次，再把球从背后绕过去，在另一侧髋部旁落地。",
+  "steps": [
+   "Dribble the ball in a \"V\" behind the body, like a crossover; ideally the dribble follows your shoulder line.",
+   "Use the lines painted on the floor to keep the dribble line clean.",
+   "Look at the shadow the ball casts on the floor rather than at the ball; keep the head up as you improve."
+  ],
+  "stepsZh": [
+   "在身后像体前变向一样走“V”字运球；最好沿着两肩连线运。",
+   "借助地板上的场地线，让运球路线保持干净。",
+   "看球在地上的影子而不是看球；随着进步保持抬头。"
+  ],
+  "points": [
+   "\"V\" motion with the ball.",
+   "Body control.",
+   "Head up.",
+   "Clean lines with the dribble motion.",
+   "Slight knee bend."
+  ],
+  "pointsZh": [
+   "球走“V”字。",
+   "控制身体。",
+   "抬头。",
+   "运球路线干净。",
+   "膝盖微屈。"
+  ],
+  "variations": [
+   "Once learned, pound the dribble and increase the speed.",
+   "Wrap the ball around the back: one dribble at the side of the body, then wrap it around the body so it bounces by the opposite hip."
+  ],
+  "variationsZh": [
+   "学会后，用力拍球并加快速度。",
+   "把球从背后绕过去：在身体一侧运一次，然后把球绕过身体，在另一侧髋部旁落地。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.116 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary dribbling",
+   "nameZh": "原地运球",
+   "level": 7,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary drills with a dribble, in the book's order: wall, rhythm, figure 8, pendulums, behind the back (Youth Development Guidebook, 2nd ed., p.112–116).",
+   "summaryZh": "美国篮协基础级原地运球练习，按书中顺序：对墙、节奏、8字、钟摆、背后（《青少年发展指南》第二版第112–116页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Speed dribble, baseline to baseline",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Speed dribble, baseline to baseline",
+  "nameZh": "快速运球（底线到底线）",
+  "source": "USAB Youth Development Guidebook p.117",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.117, Foundational Level, Ball Handling & Dribbling, Skill 4, Drill 1: Speed Dribble",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Players start on one baseline in triple threat and, on the whistle, dribble straight up the floor with the dominant hand as fast as they can control, pushing the ball out in front, to finish in a jump stop and triple threat on the far baseline. Then the non-dominant hand, then alternating hands.",
+  "howItRunsZh": "队员在一侧底线站成三威胁姿势，听到哨声后用惯用手沿直线向前运球，在能控制的前提下尽量快，把球推在身前，到对面底线以跳步急停接三威胁姿势结束。然后用非惯用手，再交替用手。",
+  "steps": [
+   "Line up at one end of the court in triple threat.",
+   "On the whistle, dribble straight up the floor with the dominant hand as quickly as possible to the other baseline.",
+   "Finish with a jump stop in triple threat.",
+   "Push the ball out in front; keep it a little above waist level, balancing control and speed."
+  ],
+  "stepsZh": [
+   "在球场一端站成一排，三威胁姿势。",
+   "听到哨声，用惯用手沿直线向前尽快运球到对面底线。",
+   "以跳步急停接三威胁姿势结束。",
+   "把球推在身前；球保持在腰部稍上方，兼顾控制和速度。"
+  ],
+  "points": [
+   "Head up.",
+   "Run in a straight line for efficiency.",
+   "Dribble the ball no higher than just above the waist.",
+   "A healthy balance of control and speed.",
+   "Correct dribbling mechanics."
+  ],
+  "pointsZh": [
+   "抬头。",
+   "跑直线，更高效。",
+   "运球不高于腰部稍上方。",
+   "控制和速度兼顾。",
+   "正确的运球技术。"
+  ],
+  "variations": [
+   "When the dominant hand is comfortable, use the non-dominant hand.",
+   "Then go up the floor in a straight line alternating hands."
+  ],
+  "variationsZh": [
+   "惯用手熟练后，换非惯用手。",
+   "然后沿直线向前，交替用手运球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.117 (PDF page rule: printed 2n−4/2n−3). The book notes players will likely dribble the ball at shoulder height at first; the item keeps its target, a little above the waist.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Dribbling on the move",
+   "nameZh": "行进间运球",
+   "level": 1,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational dribbles on the move: speed, crossover, retreat crossover, hesitation, then — once those are comfortable, as the book says — behind the back, between the legs, spin (Youth Development Guidebook, 2nd ed., p.117–123).",
+   "summaryZh": "美国篮协基础级行进间运球：快速、体前变向、后退接变向、犹豫运球；书中说熟练之后再练背后、胯下、转身（《青少年发展指南》第二版第117–123页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Crossover dribble, zigzag",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Crossover dribble, zigzag",
+  "nameZh": "体前变向运球（之字形）",
+  "source": "USAB Youth Development Guidebook p.117–118",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.117–118, Foundational Level, Ball Handling & Dribbling, Skill 4, Drill 2: Crossover Dribble",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "From the baseline in triple threat, players take two dribbles to the right, cross over and go back to the left, zigzagging up the floor: plant the outside foot and push off it, stay low, keep the crossover low and tight, and get the ball to the outside afterwards. Learned without a defender before a live one.",
+  "howItRunsZh": "队员在底线站成三威胁姿势，向右运两次，体前变向后向左，之字形向前推进：外侧脚蹬地变向，重心低，体前变向时球低且贴身，变向后把球放在身体外侧。先在没有防守的情况下学，再面对真人防守。",
+  "steps": [
+   "Start on the baseline in triple threat.",
+   "Take two dribbles to the right, cross over and head back to the left, making a zigzag.",
+   "On the crossover, plant the outside foot in front of the body and push off it to change direction.",
+   "Step in the new direction with the other foot — most effectively near the defender's front foot.",
+   "Stay low throughout so you can explode out of the crossover; keep the crossover dribble low and tight to the body.",
+   "After the crossover, get the ball to the outside of the body to protect it."
+  ],
+  "stepsZh": [
+   "在底线站成三威胁姿势。",
+   "向右运球两次，体前变向后转向左，走之字形。",
+   "体前变向时，外侧脚在身前踏稳并蹬地变向。",
+   "另一只脚向新方向迈出——最好迈到防守人前脚附近。",
+   "全程保持低重心，以便变向后爆发出去；体前变向的运球要低、贴身。",
+   "变向后把球放到身体外侧保护好。"
+  ],
+  "points": [
+   "Low dribble, tight to the body on the crossover.",
+   "Plant the outside foot to push off.",
+   "Efficient footwork coming out of the crossover.",
+   "Change of speed, change of direction.",
+   "Head up."
+  ],
+  "pointsZh": [
+   "体前变向时运球低、贴身。",
+   "外侧脚踏稳蹬地。",
+   "变向后脚步高效。",
+   "变速、变向。",
+   "抬头。"
+  ],
+  "variations": [
+   "Learn it without a defender first, then perform it against a live defender."
+  ],
+  "variationsZh": [
+   "先在没有防守的情况下学，再面对真人防守练。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.117–118 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Dribbling on the move",
+   "nameZh": "行进间运球",
+   "level": 2,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational dribbles on the move: speed, crossover, retreat crossover, hesitation, then — once those are comfortable, as the book says — behind the back, between the legs, spin (Youth Development Guidebook, 2nd ed., p.117–123).",
+   "summaryZh": "美国篮协基础级行进间运球：快速、体前变向、后退接变向、犹豫运球；书中说熟练之后再练背后、胯下、转身（《青少年发展指南》第二版第117–123页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Retreat-crossover dribble",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Retreat-crossover dribble",
+  "nameZh": "后退运球接体前变向",
+  "source": "USAB Youth Development Guidebook p.118–119",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.118–119, Foundational Level, Ball Handling & Dribbling, Skill 4, Drill 3: Retreat-Crossover Dribble",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "For escaping pressure, such as a trap, with a live dribble: from the baseline in triple threat, three dribbles to the right, plant on the back foot protecting the ball, slide straight back with two dribbles, then cross over and go left, out of the imaginary trap.",
+  "howItRunsZh": "用于在还能运球时摆脱压迫，比如被包夹：从底线三威胁姿势开始，向右运三次，后脚踏稳护球，带两次运球向正后方滑步，然后体前变向向左，摆脱假想的包夹。",
+  "steps": [
+   "Start on the baseline in triple threat.",
+   "Take three dribbles to the right, then plant on the back (right) foot with the left foot forward, protecting the ball.",
+   "Slide straight backward, parallel to the sideline, with two dribbles.",
+   "Cross over and head back to the left, out of the imaginary trap.",
+   "Use the same crossover technique as in the crossover dribble."
+  ],
+  "stepsZh": [
+   "在底线站成三威胁姿势。",
+   "向右运球三次，然后后脚（右脚）踏稳、左脚在前，护住球。",
+   "与边线平行向正后方滑步，同时运球两次。",
+   "体前变向转向左，摆脱假想的包夹。",
+   "体前变向的技术和体前变向运球练习相同。"
+  ],
+  "variations": [
+   "Once learned, work on change of speed and change of direction."
+  ],
+  "variationsZh": [
+   "学会后，练习变速和变向。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.118–119 (PDF page rule: printed 2n−4/2n−3). The book prints no points of emphasis for this drill.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Dribbling on the move",
+   "nameZh": "行进间运球",
+   "level": 3,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational dribbles on the move: speed, crossover, retreat crossover, hesitation, then — once those are comfortable, as the book says — behind the back, between the legs, spin (Youth Development Guidebook, 2nd ed., p.117–123).",
+   "summaryZh": "美国篮协基础级行进间运球：快速、体前变向、后退接变向、犹豫运球；书中说熟练之后再练背后、胯下、转身（《青少年发展指南》第二版第117–123页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Hesitation dribble",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Hesitation dribble",
+  "nameZh": "犹豫运球",
+  "source": "USAB Youth Development Guidebook p.119–120",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.119–120, Foundational Level, Ball Handling & Dribbling, Skill 4, Drill 4: Hesitation Dribble",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "From the baseline in triple threat: three speed dribbles in a straight line with the dominant hand, a pause of a second to freeze an imaginary defender, then explode forward with the ball still in the same hand and a direct step out — sprint in, pause, sprint out.",
+  "howItRunsZh": "从底线三威胁姿势开始：用惯用手沿直线快速运球三次，停顿一秒“定住”假想的防守人，然后球仍在同一只手，同侧脚直接迈出，爆发向前——冲刺进入、停顿、冲刺出去。",
+  "steps": [
+   "Start on the baseline in triple threat.",
+   "Take three speed dribbles in a straight line with the dominant hand.",
+   "Imagine a defender in front: hesitate — pause for a second — to freeze the defender.",
+   "Explode forward out of the move, keeping the ball in the dominant hand.",
+   "Step out with the foot on the ball's side: ball in the right hand, right foot first.",
+   "Keep the hand on top of the ball during the move so you do not carry it.",
+   "Approach sprinting, pause, leave sprinting: a clear change of speed."
+  ],
+  "stepsZh": [
+   "在底线站成三威胁姿势。",
+   "用惯用手沿直线快速运球三次。",
+   "想象前面有一名防守人：犹豫一下——停顿一秒——把防守人“定住”。",
+   "从动作中爆发向前，球仍在惯用手。",
+   "用和球同侧的脚迈出：球在右手，就先迈右脚。",
+   "做动作时手放在球的上方，避免翻腕违例。",
+   "冲刺进入、停顿、冲刺出去：速度变化要明显。"
+  ],
+  "points": [
+   "Freeze the defence.",
+   "Change speed into, during and out of the move — most important, explode out.",
+   "Hand on top of the ball.",
+   "Come out of the move in a straight line, the foot right next to the defender."
+  ],
+  "pointsZh": [
+   "定住防守。",
+   "进入、进行和完成动作时都要变速——最重要的是爆发出去。",
+   "手放在球的上方。",
+   "直线完成动作，迈出的脚紧贴防守人。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.119–120 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Dribbling on the move",
+   "nameZh": "行进间运球",
+   "level": 4,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational dribbles on the move: speed, crossover, retreat crossover, hesitation, then — once those are comfortable, as the book says — behind the back, between the legs, spin (Youth Development Guidebook, 2nd ed., p.117–123).",
+   "summaryZh": "美国篮协基础级行进间运球：快速、体前变向、后退接变向、犹豫运球；书中说熟练之后再练背后、胯下、转身（《青少年发展指南》第二版第117–123页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Behind-the-back dribble on the move",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Behind-the-back dribble on the move",
+  "nameZh": "行进间背后运球",
+  "source": "USAB Youth Development Guidebook p.121",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.121, Foundational Level, Ball Handling & Dribbling, Skill 5, Drill 1: Behind the Back",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "In the open court, zigzagging from baseline to baseline: the ball is dribbled next to the hip and wrapped around the body to land beside the other hip, after a hard controlled dribble, staying low, with a one-two step, then kept on the outside and tight to the body.",
+  "howItRunsZh": "在开阔场地从底线到底线之字形推进：在髋部旁运球，然后把球从身后绕到另一侧髋部旁落地；绕之前运一次有力、可控的球，保持低重心，用一二步，完成后把球放在身体外侧贴身保护。",
+  "steps": [
+   "Start on the baseline in triple threat and move forward in a zigzag to the opposite baseline, finishing in triple threat.",
+   "Going into the move, dribble the ball next to the hip, then wrap it around the body so it lands beside the opposite hip.",
+   "Make a hard, controlled dribble just before the wrap to build momentum.",
+   "Stay low going into and coming out of the move.",
+   "Use a one-two step rather than a hop.",
+   "Once the ball is on the other side, keep it on the outside of and tight to the body."
+  ],
+  "stepsZh": [
+   "在底线站成三威胁姿势，之字形向前推进到对面底线，以三威胁姿势结束。",
+   "进入动作时在髋部旁运球，然后把球从身后绕过去，落在另一侧髋部旁。",
+   "绕球前先运一次有力、可控的球，带出动量。",
+   "进入和完成动作时都保持低重心。",
+   "用一二步，而不是跳一下。",
+   "球到了另一侧后，放在身体外侧并贴身保护。"
+  ],
+  "points": [
+   "Hard, controlled dribble leading into the wrap.",
+   "Wrap from one hip to the other.",
+   "Keep the wrap close and tight to the body.",
+   "Head up.",
+   "Protect the ball coming out of the move.",
+   "Change of speed, change of direction."
+  ],
+  "pointsZh": [
+   "绕球前运一次有力、可控的球。",
+   "从一侧髋部绕到另一侧髋部。",
+   "绕球贴近身体。",
+   "抬头。",
+   "完成动作后护好球。",
+   "变速、变向。"
+  ],
+  "variations": [
+   "Once learned, keep the wrap as low and tight to the body as possible."
+  ],
+  "variationsZh": [
+   "学会后，绕球尽量低、尽量贴身。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.121 (PDF page rule: printed 2n−4/2n−3). Skill 5's introduction (p.121) says these moves come after the Skill 4 dribbles are comfortable and are first done baseline to baseline in a zigzag, starting and finishing in triple threat; that is the first step.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Dribbling on the move",
+   "nameZh": "行进间运球",
+   "level": 5,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational dribbles on the move: speed, crossover, retreat crossover, hesitation, then — once those are comfortable, as the book says — behind the back, between the legs, spin (Youth Development Guidebook, 2nd ed., p.117–123).",
+   "summaryZh": "美国篮协基础级行进间运球：快速、体前变向、后退接变向、犹豫运球；书中说熟练之后再练背后、胯下、转身（《青少年发展指南》第二版第117–123页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Between-the-legs dribble on the move",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Between-the-legs dribble on the move",
+  "nameZh": "行进间胯下运球",
+  "source": "USAB Youth Development Guidebook p.122",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.122, Foundational Level, Ball Handling & Dribbling, Skill 5, Drill 2: Between the Legs",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Zigzagging from baseline to baseline: two speed dribbles to the right into a jump stop, turn the chest toward the front knee, dribble between the legs from front to back into the other hand, then step the back foot forward in the new direction and keep the ball outside the body.",
+  "howItRunsZh": "从底线到底线之字形推进：向右快速运球两次接跳步急停，胸口转向前面那侧膝盖，从前往后胯下运球换到另一只手，然后后脚向新方向迈出，球放在身体外侧。",
+  "steps": [
+   "Start on the baseline in triple threat and move forward in a zigzag to the opposite baseline, finishing in triple threat.",
+   "Going right, take two speed dribbles and land in a jump stop, shoulders perpendicular to the direction just travelled.",
+   "Turn the shoulders parallel to the direction just travelled, so the chest points at the front (left) knee.",
+   "Dribble the ball between the legs from the front door to the back door, catching it in the left hand behind the body.",
+   "Keep the front (left) foot planted and move the back (right) foot forward in the new direction.",
+   "Keep the ball on the outside of the body after the move to protect it."
+  ],
+  "stepsZh": [
+   "在底线站成三威胁姿势，之字形向前推进到对面底线，以三威胁姿势结束。",
+   "向右快速运球两次，跳步急停，两肩与刚才的行进方向垂直。",
+   "把两肩转到与刚才的行进方向平行，让胸口正对前面的（左）膝。",
+   "从“前门”到“后门”胯下运球，在身后用左手接住球。",
+   "前脚（左脚）踏住不动，后脚（右脚）向新方向迈出。",
+   "完成动作后把球放在身体外侧保护好。"
+  ],
+  "points": [
+   "Come to a jump stop before starting the move.",
+   "Quick, low and tight on the dribble between the legs.",
+   "Low body position throughout the skill.",
+   "Change of speed, change of direction.",
+   "Head up."
+  ],
+  "pointsZh": [
+   "做动作前先跳步急停。",
+   "胯下运球要快、低、贴身。",
+   "整个动作保持低重心。",
+   "变速、变向。",
+   "抬头。"
+  ],
+  "variations": [
+   "Once learned, keep working on change of speed and direction, with the ball low and tight."
+  ],
+  "variationsZh": [
+   "学会后，继续练习变速和变向，球保持低而贴身。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.122 (PDF page rule: printed 2n−4/2n−3). Skill 5's introduction (p.121) says these moves come after the Skill 4 dribbles are comfortable and are first done baseline to baseline in a zigzag, starting and finishing in triple threat; that is the first step. The book says 'two speed drills' for two speed dribbles.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Dribbling on the move",
+   "nameZh": "行进间运球",
+   "level": 6,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational dribbles on the move: speed, crossover, retreat crossover, hesitation, then — once those are comfortable, as the book says — behind the back, between the legs, spin (Youth Development Guidebook, 2nd ed., p.117–123).",
+   "summaryZh": "美国篮协基础级行进间运球：快速、体前变向、后退接变向、犹豫运球；书中说熟练之后再练背后、胯下、转身（《青少年发展指南》第二版第117–123页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Spin dribble on the move",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Spin dribble on the move",
+  "nameZh": "行进间转身运球",
+  "source": "USAB Youth Development Guidebook p.122–123",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.122–123, Foundational Level, Ball Handling & Dribbling, Skill 5, Drill 3: Spin Dribble",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Zigzagging from baseline to baseline: two speed dribbles into a jump stop, a hard controlled dribble in front, then a quick 180-degree reverse pivot on the front foot with the hand on top of the ball, close to the body; the ball changes hands only when it is put down on the other side, then is kept outside the body.",
+  "howItRunsZh": "从底线到底线之字形推进：快速运球两次接跳步急停，在身前运一次有力、可控的球，然后以前脚为轴快速后转身180度，手保持在球的上方、贴近身体；球放到另一侧地上时才换手，然后放在身体外侧保护。",
+  "steps": [
+   "Start on the baseline in triple threat and move forward in a zigzag to the opposite baseline, finishing in triple threat.",
+   "After two speed dribbles, jump stop with the shoulders perpendicular to the direction just travelled.",
+   "Dribble hard and controlled in front of the body to build momentum into the spin.",
+   "Make a quick 180-degree reverse pivot on the front (left) foot.",
+   "Keep the hand on top of the ball, cupped at waist level, close and tight to the body; the ball stays in the same hand until after the spin.",
+   "Switch hands when you put the ball down in front of the other hand, then keep it on the outside of the body."
+  ],
+  "stepsZh": [
+   "在底线站成三威胁姿势，之字形向前推进到对面底线，以三威胁姿势结束。",
+   "快速运球两次后跳步急停，两肩与刚才的行进方向垂直。",
+   "在身前有力、可控地运一次球，为转身带出动量。",
+   "以前脚（左脚）为轴心脚，快速后转身180度。",
+   "手保持在球的上方，在腰部高度把球兜住，贴近身体；转身完成前球一直在同一只手里。",
+   "把球放到另一只手前面的地上时换手，然后把球放在身体外侧。"
+  ],
+  "points": [
+   "Jump stop leading into the spin dribble.",
+   "Hard, controlled dribble leading into the spin.",
+   "Quick, low pivot, creating the spin motion.",
+   "Keep the hand on top of the ball through the spin.",
+   "Protect the ball with the body coming out of the spin.",
+   "Change of speed, change of direction.",
+   "Head up."
+  ],
+  "pointsZh": [
+   "跳步急停后接转身运球。",
+   "转身前运一次有力、可控的球。",
+   "快速、低重心地转身。",
+   "转身过程中手保持在球的上方。",
+   "转身后用身体护球。",
+   "变速、变向。",
+   "抬头。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.122–123 (PDF page rule: printed 2n−4/2n−3). Skill 5's introduction (p.121) says these moves come after the Skill 4 dribbles are comfortable and are first done baseline to baseline in a zigzag, starting and finishing in triple threat; that is the first step.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Dribbling on the move",
+   "nameZh": "行进间运球",
+   "level": 7,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational dribbles on the move: speed, crossover, retreat crossover, hesitation, then — once those are comfortable, as the book says — behind the back, between the legs, spin (Youth Development Guidebook, 2nd ed., p.117–123).",
+   "summaryZh": "美国篮协基础级行进间运球：快速、体前变向、后退接变向、犹豫运球；书中说熟练之后再练背后、胯下、转身（《青少年发展指南》第二版第117–123页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Between the legs, one dribble, standing",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Between the legs, one dribble, standing",
+  "nameZh": "原地胯下运球：一次运球",
+  "source": "USAB Youth Development Guidebook p.212",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.212, Advanced Level, Ball Handling & Dribbling, Skill 2, Between the Legs: One Dribble",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Standing, the player cups the ball and bounces it between the legs through the back door, catching it in front with the same hand — one dribble around half the body — first with the right hand, then the left; then both hands at once with two balls, then small steps forward and back.",
+  "howItRunsZh": "原地，队员把球兜住，从“后门”胯下运球，在身前用同一只手接住——一次运球绕半个身体——先右手，再左手；然后两只手各一个球同时做，再小步向前、向后移动着做。",
+  "steps": [
+   "Stand balanced, feet shoulder-width apart, with a slight knee bend.",
+   "With the ball in the right hand, cup it and bounce it between the legs through the back door.",
+   "Catch the ball in front of the body with the same (right) hand; it stays in the right hand the whole time.",
+   "One dribble takes the ball around half the body.",
+   "When the right hand is comfortable, do the same with the left hand only."
+  ],
+  "stepsZh": [
+   "两脚与肩同宽站稳，膝盖微屈。",
+   "球在右手，把球兜住，从“后门”胯下运球。",
+   "在身前用同一只手（右手）接住球；球始终在右手。",
+   "一次运球让球绕过半个身体。",
+   "右手熟练后，只用左手做同样的动作。"
+  ],
+  "points": [
+   "Slight knee bend.",
+   "Cup the ball to bring it backward, as in the behind-the-back dribble.",
+   "Efficient with the ball: tight to the body, dribble directly between the legs.",
+   "Head up."
+  ],
+  "pointsZh": [
+   "膝盖微屈。",
+   "把球兜住向后带，和背后运球类似。",
+   "动作高效：球贴身，直接从两腿之间运过。",
+   "抬头。"
+  ],
+  "variations": [
+   "With confidence in both hands, use both hands at the same time with two balls, doing the same dribbles, alternating hands.",
+   "Then take small steps forward and backward, travelling slowly while doing it."
+  ],
+  "variationsZh": [
+   "两只手都有信心后，两手各一个球同时做同样的运球，两手交替。",
+   "然后小步向前、向后，慢慢移动着做。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.212 (PDF page rule: printed 2n−4/2n−3). In the book this sits under Skill 2, Stationary Ball-Handling: Two Basketballs, which says to learn it one hand at a time before dribbling both balls together; the two-ball part is kept as a variation.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Between the legs, standing",
+   "nameZh": "原地胯下运球",
+   "level": 1,
+   "block": "warmup",
+   "summary": "USA Basketball's Advanced stationary between-the-legs work: one dribble around half the body, then two (Youth Development Guidebook, 2nd ed., p.212–213).",
+   "summaryZh": "美国篮协高级原地胯下运球：先一次运球绕半个身体，再两次运球（《青少年发展指南》第二版第212–213页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Between the legs, two dribbles, standing",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Between the legs, two dribbles, standing",
+  "nameZh": "原地胯下运球：两次运球",
+  "source": "USAB Youth Development Guidebook p.212–213",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.212–213, Advanced Level, Ball Handling & Dribbling, Skill 2, Between the Legs: Two Dribbles",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Standing, the player uses two dribbles to circle half the body — one next to the foot, one between the legs — through the back door first, right hand then left; then both hands at once with two balls in opposite directions, then walking forward and back.",
+  "howItRunsZh": "原地，队员用两次运球绕半个身体——一次在脚旁，一次在胯下——先从“后门”，先右手后左手；然后两手各一个球、方向相反同时做，再向前、向后走着做。",
+  "steps": [
+   "Stand balanced, feet shoulder-width apart, with a slight knee bend.",
+   "With the ball in the right hand, take one dribble next to the right foot and the next between the legs: two dribbles to circle half the body.",
+   "Learn it through the back door first.",
+   "When the right hand has it, switch to the left hand."
+  ],
+  "stepsZh": [
+   "两脚与肩同宽站稳，膝盖微屈。",
+   "球在右手，先在右脚旁运一次，再从胯下运一次：两次运球绕半个身体。",
+   "先从“后门”学。",
+   "右手学会后换左手。"
+  ],
+  "points": [
+   "Slight knee bend.",
+   "Hand position on the ball depends on the angle of the next dribble.",
+   "Control the ball, tight to the body.",
+   "Pound the ball.",
+   "Head up."
+  ],
+  "pointsZh": [
+   "膝盖微屈。",
+   "手放在球上的位置取决于下一次运球的角度。",
+   "控制住球，贴近身体。",
+   "用力拍球。",
+   "抬头。"
+  ],
+  "variations": [
+   "When both hands are comfortable, use both at once with two balls, in opposite directions: while the right hand dribbles next to the right foot, the left hand dribbles between the legs.",
+   "Then walk forward and backward once the stationary version is comfortable."
+  ],
+  "variationsZh": [
+   "两只手都熟练后，两手各一个球同时做，方向相反：右手在右脚旁运球时，左手从胯下运球。",
+   "原地熟练后，再向前、向后走着做。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.212–213 (PDF page rule: printed 2n−4/2n−3). Under Skill 2 (Two Basketballs) in the book; the one-ball learning order and the two-ball progression are both kept.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Between the legs, standing",
+   "nameZh": "原地胯下运球",
+   "level": 2,
+   "block": "warmup",
+   "summary": "USA Basketball's Advanced stationary between-the-legs work: one dribble around half the body, then two (Youth Development Guidebook, 2nd ed., p.212–213).",
+   "summaryZh": "美国篮协高级原地胯下运球：先一次运球绕半个身体，再两次运球（《青少年发展指南》第二版第212–213页）。"
+  }
+ },
+ {
+  "key": "U10|routine|In-and-out dribble progression",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "In-and-out dribble progression",
+  "nameZh": "内外运球分解练习",
+  "source": "USAB Youth Development Guidebook p.214–215",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.214–215, Advanced Level, Ball Handling & Dribbling, Skill 3, In-and-Out",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The in-and-out — the counter to the crossover — taught in steps while straddling a painted line: two dribbles each side, one each side, then the ball goes over the line and back without the inside dribble; add head and shoulder motion, then a jab step; then travel up the court on the line, first without, then with a defender.",
+  "howItRunsZh": "内外运球——体前变向的反制动作——跨着地板上的一条线分步教：每侧运两次，每侧运一次，然后球越过线又回来、不在内侧落地；加上头和肩的动作，再加试探步；然后沿着这条线向前推进，先没有防守，再加防守。",
+  "steps": [
+   "Straddle a painted line with the ball in the right hand.",
+   "Dribble twice on the outside (right) of the line, then twice on the inside (left); watch the ball travel over the line.",
+   "Then dribble once outside, once inside.",
+   "Then dribble outside, let the ball travel over the line and back without the inside dribble, and dribble outside again: the in-and-out motion.",
+   "Add a shoulder and head motion as the ball travels over the line.",
+   "Add a left jab step with the shoulder and head motion.",
+   "Do the same travelling up the court on the line, with proper footwork.",
+   "Move up the court doing the dribble without a defender.",
+   "Then move up the court doing it against a defender."
+  ],
+  "stepsZh": [
+   "跨站在地板上的一条线上，球在右手。",
+   "在线的外侧（右侧）运两次，再在内侧（左侧）运两次；看着球越过这条线。",
+   "然后外侧运一次、内侧运一次。",
+   "然后外侧运球，让球越过线再回来、不在内侧落地，再在外侧运球：这就是内外运球的动作。",
+   "球越过线时加上肩和头的动作。",
+   "再加上左脚试探步，配合肩和头的动作。",
+   "沿着这条线向前推进做同样的动作，脚步要正确。",
+   "在没有防守的情况下向前推进完成运球。",
+   "然后面对防守人向前推进完成运球。"
+  ],
+  "points": [
+   "All motions working together: ball, footwork, shoulder and head.",
+   "Ball tight to the body through the move.",
+   "Stay low during the move, explode out.",
+   "Efficient footwork coming out of the move.",
+   "Keep the hand on top of the ball; it travels over the line or the middle of the body."
+  ],
+  "pointsZh": [
+   "所有动作协调配合：球、脚步、肩和头。",
+   "整个动作中球贴身。",
+   "做动作时保持低重心，完成后爆发出去。",
+   "完成动作后脚步高效。",
+   "手保持在球的上方；球越过那条线或身体中线。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.214–215 (PDF page rule: printed 2n−4/2n−3). The book numbers the progression in eight steps; its last line ('with defender') is split from the line before for clarity. Related library items from Jr. NBA (U16 Over the Line Dribble Drill, In & Out Overs Drill) are different drills, not duplicates.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Combination dribble moves",
+  "age": "U10",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Combination dribble moves",
+  "nameZh": "组合运球动作",
+  "source": "USAB Youth Development Guidebook p.215–216",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.215–216, Advanced Level, Ball Handling & Dribbling, Skill 3, Combination Moves",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Dribble moves used in combination, so a move the defender anticipates is countered with another — for example an in-and-out answered by a crossover. The coach first names the combinations (in-and-out crossover, between the legs hesitation …); later players choose their own, reacting to the defence, in full-court dribbling and half-court scoring situations, first without and then with a live defender.",
+  "howItRunsZh": "组合使用运球动作，当防守人预判到一个动作时用另一个动作反制——比如内外运球被防住后接体前变向。教练先规定组合（内外运球接体前变向、胯下运球接犹豫运球……）；之后由队员根据防守自己选择，在全场运球和半场得分情境中练，先没有防守，再加真人防守。",
+  "steps": [
+   "The coach names the moves to use in combination, such as in-and-out to crossover, or between the legs to hesitation.",
+   "Work the combinations in full-court dribbling and in half-court scoring situations.",
+   "Go from moves without a defence to a live defence.",
+   "Work toward choosing the moves yourself, reacting to the defence and its position."
+  ],
+  "stepsZh": [
+   "教练规定组合使用的动作，例如内外运球接体前变向，或胯下运球接犹豫运球。",
+   "在全场运球和半场得分情境中练习这些组合。",
+   "从没有防守过渡到真人防守。",
+   "逐步做到自己选择动作，根据防守和防守人的位置做出反应。"
+  ],
+  "points": [
+   "React to the defence.",
+   "Be patient through the moves.",
+   "Head up.",
+   "Low into the moves, explode out.",
+   "Ball tight to the body."
+  ],
+  "pointsZh": [
+   "根据防守做出反应。",
+   "做动作时要有耐心。",
+   "抬头。",
+   "低重心进入动作，完成后爆发出去。",
+   "球贴近身体。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.215–216 (PDF page rule: printed 2n−4/2n−3). The book gives the idea and the coaching order, not a fixed drill layout; the steps keep only what it says.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "ballHandling.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft"
  }
 ]
