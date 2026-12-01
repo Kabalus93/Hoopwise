@@ -6,17 +6,20 @@
       {
         "id": "routine",
         "title": "Block 1: routine, then small games",
-        "minutes": 30
+        "minutes": 30,
+        "titleZh": "第一段：常规，然后小游戏"
       },
       {
         "id": "target",
         "title": "Block 2: review, new skill, compete",
-        "minutes": 30
+        "minutes": 30,
+        "titleZh": "第二段：复习、新技能、对抗"
       },
       {
         "id": "game",
         "title": "Block 3: game",
-        "minutes": 30
+        "minutes": 30,
+        "titleZh": "第三段：比赛"
       }
     ],
     "note": "90 minutes for every age group in three 30-minute blocks, set by Luther to match the Kuxun class. Under 12 this is above the NBA and USA Basketball practice range, so the time beyond it goes to games and breaks, not more drilling."
@@ -118,7 +121,8 @@
           4,
           5
         ]
-      }
+      },
+      "gameFormatZh": "四对四（德国小篮球规则）"
     },
     {
       "id": "U12",
@@ -265,15 +269,18 @@
   "trackTitles": [
     {
       "id": "C",
-      "meaning": "Beginner"
+      "meaning": "Beginner",
+      "meaningZh": "初级"
     },
     {
       "id": "B",
-      "meaning": "Intermediate"
+      "meaning": "Intermediate",
+      "meaningZh": "中级"
     },
     {
       "id": "A",
-      "meaning": "Elite"
+      "meaning": "Elite",
+      "meaningZh": "精英"
     }
   ],
   "tracksNote": "A track is an entry stage and a season target on the ladder, set by tests. The stages apply to the five individual areas; screening and the team areas go no further than the age rules allow. Level table is Luther's proposal; the pilot corrects it."

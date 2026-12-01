@@ -1,0 +1,179 @@
+import XCTest
+import PDFKit
+import SwiftUI
+@testable import Hoopwise
+
+/// A class following the Guide: what is stored (in existing JSON), which
+/// sessions a phase fills, that a coach's change stays, that a raised series
+/// level reaches the untouched sessions, and the two printed sheets.
+@MainActor
+final class GuideClassTests: XCTestCase {
+    private var dm: SwiftDataManager!
+    private var program: Program!
+    private let now = Date()
+
+    override func setUp() async throws {
+        try await super.setUp()
+        dm = SwiftDataManager.inMemoryForTesting()
+        program = Program(name: "U10 Saturday", ageGroup: .u10)
+        dm.addProgram(program)
+    }
+
+    override func tearDown() async throws {
+        dm = nil; program = nil
+        try await super.tearDown()
+    }
+
+    @discardableResult
+    private func addSession(days: Double, status: SessionEventStatus = .scheduled) -> SessionEvent {
+        let start = now.addingTimeInterval(days * 86_400)
+        let s = SessionEvent(programId: program.id, title: "U10", date: start, startTime: start,
+                             endTime: start.addingTimeInterval(5400), status: status, attendeeIds: [])
+        dm.addSessionEvent(s)
+        return s
+    }
+
+    private func fresh(_ s: SessionEvent) -> SessionEvent { dm.sessionEvents.first { $0.id == s.id }! }
+
+    func testStoredInExistingJSONAndOlderDataStillReads() throws {
+        var targets = ProgramSkillTargets()
+        targets.guide = GuideClass(age: "U10", track: "C", phase: 2, seriesLevel: ["ballHandling.1": 3])
+        let back = try JSONDecoder().decode(ProgramSkillTargets.self, from: JSONEncoder().encode(targets))
+        XCTAssertEqual(back.guide, targets.guide)
+        let plain = try JSONEncoder().encode(ProgramSkillTargets())
+        XCTAssertFalse(String(decoding: plain, as: UTF8.self).contains("guide"), "no guide, no key")
+
+        var c = SessionCurriculum()
+        c.guide = GuideSessionRef(pathway: "U10-C", phase: 1, session: 4, warmupKeys: ["a"])
+        let cBack = try JSONDecoder().decode(SessionCurriculum.self, from: JSONEncoder().encode(c))
+        XCTAssertEqual(cBack.guide, c.guide)
+        XCTAssertEqual(cBack.guide?.age, "U10")
+        XCTAssertEqual(cBack.guide?.track, "C")
+    }
+
+    func testFollowingFillsUpcomingSessionsInOrderAndSkipsWhatWillNotHappen() throws {
+        addSession(days: -3)                                  // already over
+        let skipped = addSession(days: 1, status: .skipped)
+        let first = addSession(days: 2)
+        let second = addSession(days: 5)
+        let result = dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false)
+        XCTAssertEqual(result.filled, 2)
+        XCTAssertEqual(result.emptyPlaces, 0, "U10 C phase 1 is filled in the library")
+        XCTAssertEqual(result.missingSessions, 18)
+        XCTAssertNil(fresh(skipped).curriculum.guide)
+        XCTAssertEqual(fresh(first).curriculum.guide?.session, 1)
+        XCTAssertEqual(fresh(second).curriculum.guide?.session, 2)
+        let c = fresh(first).curriculum
+        XCTAssertEqual(c.skillDrillIds, ["U8|routine|Ball familiarity: toss, around the body, roll", "U8|smallGames|Box ball"]
+            .map(ActivityLibrary.drillId(forKey:)))
+        XCTAssertEqual(c.gameDrillIds, [ActivityLibrary.drillId(forKey: "U8|game|King ball")])
+        XCTAssertEqual([c.warmupMinutes, c.skillsMinutes, c.gameMinutes], [30, 30, 30])
+        XCTAssertTrue(GuideCurriculum.isUntouched(c))
+        XCTAssertEqual(dm.programs.first { $0.id == program.id }?.skillTargets?.guide?.pathwayKey, "U10-C")
+    }
+
+    func testACoachsChangeStaysAndARaisedLevelReachesTheRest() throws {
+        let a = addSession(days: 1), b = addSession(days: 2)
+        dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false)
+        // The coach adds a drill to session 2.
+        var changed = fresh(b)
+        changed.curriculum.warmupDrillIds.append(UUID())
+        dm.updateSessionEvent(changed)
+        XCTAssertFalse(GuideCurriculum.isUntouched(fresh(b).curriculum))
+
+        dm.moveGuideSeries(programId: program.id, rung: GuideRung("ballHandling.1")!, by: 1, levels: 7)
+        XCTAssertEqual(dm.programs.first { $0.id == program.id }?.skillTargets?.guide?.seriesLevel["ballHandling.2"], 2,
+                       "a slot's stages move together")
+        XCTAssertEqual(fresh(a).curriculum.warmupDrillIds.first,
+                       ActivityLibrary.drillId(forKey: "U8|routine|Holding the ball and triple threat"), "level 2 now")
+        XCTAssertEqual(fresh(b).curriculum, changed.curriculum, "the coach's session is left as it is")
+    }
+
+    func testAPlannedSessionIsKeptUnlessReplaced() throws {
+        var s = addSession(days: 1)
+        s.curriculum.warmupDrillIds = [UUID()]
+        dm.updateSessionEvent(s)
+        let kept = dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false)
+        XCTAssertEqual(kept.keptPlanned, 1)
+        XCTAssertNil(fresh(s).curriculum.guide)
+        let replaced = dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: true)
+        XCTAssertEqual(replaced.filled, 1)
+        XCTAssertEqual(fresh(s).curriculum.guide?.session, 1)
+    }
+
+    func testHeldSessionsCountAndTheNextFillStartsAfterThem() throws {
+        let done = addSession(days: 1)
+        dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false)
+        var held = fresh(done)
+        held.status = .completed
+        dm.updateSessionEvent(held)
+        let next = addSession(days: 3)
+        dm.fillGuideSessions(programId: program.id)
+        XCTAssertEqual(fresh(next).curriculum.guide?.session, 2)
+        XCTAssertEqual(GuideCurriculum.heldCount(sessions: dm.sessionEvents, programId: program.id, pathway: "U10-C", phase: 1), 1)
+    }
+
+    func testTheRuleAGameIsPlayedWithIsWrittenOnce() throws {
+        let s = addSession(days: 1)
+        dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 4, replacePlanned: false)
+        dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 4, replacePlanned: true)
+        XCTAssertEqual(fresh(s).curriculum.rules.filter { $0.text == "Shoot only after three passes" }.count, 1)
+    }
+
+    func testBothSheetsRenderAsA4PDFs() throws {
+        let s = addSession(days: 1)
+        dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false)
+        let stored = dm.programs.first { $0.id == program.id }!
+        let guide = try XCTUnwrap(stored.skillTargets?.guide)
+        let phaseFacts = try XCTUnwrap(GuidePhaseSheetFacts.make(program: stored, guide: guide))
+        XCTAssertEqual(phaseFacts.rows.filter { $0.kind.en == "New target" }.count, 4)
+        XCTAssertEqual(phaseFacts.checks.count, 4)
+        XCTAssertNotNil(phaseFacts.checks.first?.zh)
+        let phasePDF = try XCTUnwrap(PDFDocument(data: GuideSheetRenderer.pdf(GuideSheetRenderer.phasePages(phaseFacts))))
+        XCTAssertEqual(phasePDF.pageCount, 1)
+        XCTAssertEqual(phasePDF.page(at: 0)?.bounds(for: .mediaBox).size, CGSize(width: 595, height: 842))
+        XCTAssertTrue(phasePDF.string?.contains("Box ball") == true, "text stays text")
+
+        let session = fresh(s)
+        let ref = try XCTUnwrap(session.curriculum.guide)
+        let pathway = try XCTUnwrap(Guide.shared.pathway(age: ref.age, track: ref.track))
+        let plan = try XCTUnwrap(GuideFill.plan(pathway: pathway, phase: ref.phase, session: ref.session,
+                                                library: ActivityLibrary.shared.items))
+        let facts = GuideSessionSheetFacts.make(session: session, plan: plan, pathway: pathway)
+        XCTAssertEqual(facts.pages.count, 3, "ball familiarity (routine and target), box ball, king ball: one page each")
+        let pdf = try XCTUnwrap(PDFDocument(data: GuideSheetRenderer.pdf(GuideSheetRenderer.sessionPages(facts))))
+        XCTAssertEqual(pdf.pageCount, 1 + facts.pages.count)
+        XCTAssertTrue(pdf.page(at: 0)?.string?.contains("Dose") == true)
+
+        if ProcessInfo.processInfo.environment["HOOPWISE_RENDER_GUIDE"] == "1" {
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("guide-sheets", isDirectory: true)
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try GuideSheetRenderer.pdf(GuideSheetRenderer.phasePages(phaseFacts)).write(to: dir.appendingPathComponent("phase.pdf"))
+            try GuideSheetRenderer.pdf(GuideSheetRenderer.sessionPages(facts)).write(to: dir.appendingPathComponent("session.pdf"))
+            print("GUIDE SHEETS:", dir.path)
+        }
+    }
+
+    func testTheCardsDrawWithAFilledSession() throws {
+        let s = addSession(days: 1)
+        dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false)
+        let session = fresh(s)
+        let card = GuideSessionCard(session: session, canEdit: true)
+            .environmentObject(dm).frame(width: 420).padding().background(Color(white: 0.95))
+        let r1 = ImageRenderer(content: card); r1.scale = 2
+        let image = try XCTUnwrap(r1.uiImage, "the session card draws")
+        XCTAssertGreaterThan(image.size.height, 300)
+        var bound = dm.programs.first { $0.id == program.id }!
+        let programCard = GuideProgramCard(program: Binding(get: { bound }, set: { bound = $0 }))
+            .environmentObject(dm).frame(width: 420).padding().background(Color(white: 0.95))
+        let r2 = ImageRenderer(content: programCard); r2.scale = 2
+        let image2 = try XCTUnwrap(r2.uiImage, "the program card draws")
+        if ProcessInfo.processInfo.environment["HOOPWISE_RENDER_GUIDE"] == "1" {
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("guide-sheets", isDirectory: true)
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try image.pngData()?.write(to: dir.appendingPathComponent("session-card.png"))
+            try image2.pngData()?.write(to: dir.appendingPathComponent("program-card.png"))
+            print("GUIDE CARDS:", dir.path)
+        }
+    }
+}

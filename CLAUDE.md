@@ -2705,7 +2705,55 @@ overlays riding existing JSON — no schema change.
   game; a games-again entry gives each rung in turn, game only); Block 3 the
   forms with team rungs / teaching points as what to look for. A slot naming
   nothing in the library comes back `.empty(reason)`. Tests: GuideFillTests.
-  Code says Pathway / track; the words on screen are still Luther's to choose.
+- PHASES 2–3, A CLASS FOLLOWS THE GUIDE + THE SHEETS (1 Dec 2026, Luther: "go
+  with your suggestions"). Decisions taken: words on screen "Guide" (训练指南),
+  "U10 · C · Beginner" (C级 · 初级) — Pathway / track stay code names; Guide
+  classes do NOT get Generate Plan (the Guide card stands in its place); no
+  dose is invented — until a phase sets one the session sheet says "the coach
+  sets it"; group programs only (private lessons are outside the Guide).
+  STORAGE, no schema change: `ProgramSkillTargets.guide: GuideClass` (age,
+  track, phase, seriesLevel rung → level) and `SessionCurriculum.guide:
+  GuideSessionRef` (pathway "U10-C", phase, session 1–20, the keys it put in
+  per block) — both written only when set (Models/Guide/GuideClass.swift).
+  `GuideCurriculum`: `applying` (the three blocks as library drill ids, block
+  minutes, Block 3 rules once, the ref), `isUntouched` (the coach has not
+  changed it), `assign` (upcoming scheduled, not skipped, in date order,
+  numbered from the held count + 1, ≤ 20), `heldCount`. WRITERS
+  (Managers/SwiftDataManager+Guide.swift): `followGuide` (sets the pathway /
+  phase, then fills), `fillGuideSessions` (refills untouched Guide sessions and
+  empty ones; a planned or coach-changed session is kept unless
+  replacePlanned), `moveGuideSeries` (the group is ready: the slot's series up
+  or down, the untouched upcoming sessions follow), `stopGuide` (plans stay).
+  Plans that move on (SessionPlanShift) carry the ref, so a phase counts held
+  sessions. SCREENS (Views/Guide/GuideViews.swift): `GuideProgramCard` on the
+  program page above Training level (`program.guide`: Follow the Guide →
+  `GuideFollowSheet` age · track · phase · replace toggle; following: pathway,
+  phase, n of 20 held, WHERE THE GROUP IS — each series with − / + —, Phase
+  sheet, ⋯ change / fill again / stop); `GuideSessionCard` at the top of a
+  Guide session's Plan tab in place of Generate Plan (`session.guide`: the
+  three blocks with rung, series level, empty places in orange, "you changed
+  this session", ↑ next level, Session sheet). SHEETS (Views/Guide/
+  GuideSheets.swift), A4, English with Chinese under it, vector (SwiftUI pages
+  through ImageRenderer into the PDF context, text stays text): PHASE SHEET one
+  page — purpose, the age's format, then rows Goal | Items | Details (new
+  targets, routine — "the series above" when it repeats a target —, game), then
+  the phase checks; SESSION SHEET — the session at a glance (blocks, activity,
+  one-line detail, dose, minutes, look-for), then one page per activity (how it
+  runs, steps and key points side by side EN | 中文, harder versions, the
+  diagram when the library has one). Chinese of the Guide's own words (ladder
+  stages 1–5, blocks, tracks, U10 C phases and checks) was added UNREVIEWED
+  (`zhReviewed: false`; every sheet's footer says so). The 16 batch-16 items
+  were rated on the octagon (HOOPWISE_SHOT=rateLibrary on the Mac demo copy →
+  tools/attributes/logs/2026-12-01-guide-u10c.txt). DEBUG
+  HOOPWISE_DEMO_GUIDE=U10-C (demo store only) on programDetail / sessionPage /
+  upcomingSession makes the gallery class follow it. Tests: GuideClassTests
+  (storage, fill order, coach's change kept, level up, held count, rule once,
+  both sheets render as A4 with text, both cards draw; TEST_RUNNER_HOOPWISE_
+  RENDER_GUIDE=1 writes the PDFs and card PNGs). Seen: both sheets rendered,
+  the program card on the iPhone simulator, both cards as renders. NOT seen:
+  the follow sheet on screen, the session card inside the real Plan tab (the
+  demo stores' gallery came up without upcoming classes), anything on paper.
+  Still to build: phase checks as tracked drills (phase 4), MCP tools, U10 B/A.
 Tests: GuideTests.
 
 ## Tracked shooting drills (20 Nov 2026, Luther)

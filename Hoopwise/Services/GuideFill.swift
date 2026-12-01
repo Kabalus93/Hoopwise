@@ -107,7 +107,8 @@ enum GuideFill {
                                 content: .empty(slot.technical.gap ?? "Not in the library yet"), covers: covers)
             }
             let start = from == "top" ? levels.count : 1
-            let level = min(max(state.seriesLevel[rung.id] ?? start, 1), levels.count)
+            let reached = slot.rungs.compactMap { state.seriesLevel[$0] }.first
+            let level = min(max(reached ?? start, 1), levels.count)
             let item = levels[level - 1]
             return Activity(rung: rung, role: "technical", content: .item(key: item.key),
                             seriesName: item.series?.name, seriesLevel: item.series == nil ? nil : level,
@@ -169,5 +170,44 @@ enum GuideFill {
                     ],
                     entryTest: n == 1 && phase.entryTest == true,
                     exitTest: n == total && phase.exitTest == true)
+    }
+}
+
+// MARK: - The series a phase climbs
+
+extension GuideFill {
+    /// One technical series the phase uses, with where the class stands on it.
+    struct SeriesRow: Hashable, Identifiable {
+        var rung: GuideRung
+        var name: String
+        var nameZh: String?
+        var level: Int
+        var levels: Int
+        var id: String { rung.id }
+        func title(chinese: Bool) -> String { chinese ? (nameZh ?? name) : name }
+    }
+
+    /// Every slot series the phase's routine and targets use, once each.
+    static func seriesRows(pathway: Guide.Pathway, phase number: Int, state: ClassState,
+                           guide: Guide = .shared, library: [LibraryActivity]) -> [SeriesRow] {
+        guard let phase = pathway.phases.first(where: { $0.phase == number }) else { return [] }
+        let byKey = Dictionary(library.map { ($0.key, $0) }, uniquingKeysWith: { a, _ in a })
+        var rows: [SeriesRow] = []
+        var seen = Set<[String]>()
+        let entries: [(GuideRung, String?)] =
+            phase.routine.flatMap { r in r.guideRungs.map { ($0, r.from) } }
+            + phase.targets.filter { $0.gamesOnly != true }.compactMap { t in t.guideRungs.first.map { ($0, nil) } }
+        for (rung, from) in entries {
+            guard let slot = guide.slot(for: rung, age: pathway.age), seen.insert(slot.rungs).inserted else { continue }
+            let named = slot.technical.libraryKeys.compactMap { byKey[$0] }
+            guard let first = named.first, let series = first.series else { continue }
+            let levels = named.filter { $0.series?.name == series.name }.count
+            guard levels > 1 else { continue }
+            let key = slot.guideRungs.first ?? rung
+            let start = from == "top" ? levels : 1
+            let level = min(max(slot.rungs.compactMap { state.seriesLevel[$0] }.first ?? start, 1), levels)
+            rows.append(SeriesRow(rung: key, name: series.name, nameZh: series.nameZh, level: level, levels: levels))
+        }
+        return rows
     }
 }

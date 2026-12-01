@@ -1,0 +1,17 @@
+rate U8|routine|Ball familiarity: toss, around the body, roll|3,0,0,0,0,0,0,1
+rate U8|routine|Holding the ball and triple threat|2,0,2,0,0,1,0,1
+rate U8|routine|Drumming|3,0,0,0,0,0,0,1
+rate U8|routine|Seated and standing dribble|3,0,0,0,0,0,0,1
+rate U8|routine|Dribble course, alone|3,0,0,0,0,1,0,2
+rate U8|routine|Near miss|0,0,0,0,0,1,0,3
+rate U8|routine|Change trees|0,0,0,0,0,1,0,3
+rate U8|routine|Catch your own dribble|2,2,0,0,0,1,0,1
+rate U8|routine|Bounce pass and chest pass to a coach|0,3,0,0,0,0,0,1
+rate U8|routine|Basic passes: against the wall, then in two lines|0,3,0,0,0,0,0,1
+rate U8|routine|Feeding|0,3,0,0,0,1,0,1
+rate U8|routine|Shooting form without a ball (B.E.E.F.)|0,0,3,0,0,0,0,2
+rate U8|routine|Shooting course|0,0,3,1,0,1,0,2
+rate U8|smallGames|Box ball|3,0,0,0,0,1,0,2
+rate U8|smallGames|Stop tag|0,0,0,0,0,1,0,3
+rate U8|game|King ball|1,3,2,0,2,2,0,1
+rate finished 16 of 16

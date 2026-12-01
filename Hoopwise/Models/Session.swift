@@ -123,6 +123,10 @@ struct SessionCurriculum: Codable, Hashable {
     /// "add here can be adding a rule or a play"). In the curriculum JSON,
     /// written only when there are some.
     var rules: [SessionRule] = []
+    /// The Guide plan this session was filled from (1 Dec 2026 — GuideClass.
+    /// swift): pathway, phase, session number and the keys it put in. In the
+    /// curriculum JSON, written only when set; plans that move on carry it.
+    var guide: GuideSessionRef? = nil
     
     init(warmupDrillIds: [UUID] = [], skillDrillIds: [UUID] = [], gameDrillIds: [UUID] = [],
          warmupMinutes: Int = 30, skillsMinutes: Int = 30, gameMinutes: Int = 30, notes: String? = nil,
@@ -141,7 +145,7 @@ struct SessionCurriculum: Codable, Hashable {
 
     private enum CodingKeys: String, CodingKey {
         case warmupDrillIds, skillDrillIds, gameDrillIds, warmupMinutes, skillsMinutes, gameMinutes, notes, plays
-        case coachIds, teamId, shooting, tracked, gamePlan, rules
+        case coachIds, teamId, shooting, tracked, gamePlan, rules, guide
     }
 
     init(from decoder: Decoder) throws {
@@ -160,6 +164,7 @@ struct SessionCurriculum: Codable, Hashable {
         tracked = (try? c.decodeIfPresent([TrackedRun].self, forKey: .tracked)) ?? []
         gamePlan = try? c.decodeIfPresent(GamePlan.self, forKey: .gamePlan)
         rules = (try? c.decodeIfPresent([SessionRule].self, forKey: .rules)) ?? []
+        guide = try? c.decodeIfPresent(GuideSessionRef.self, forKey: .guide)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -178,6 +183,7 @@ struct SessionCurriculum: Codable, Hashable {
         try c.encode(tracked, forKey: .tracked)
         try c.encodeIfPresent(gamePlan, forKey: .gamePlan)
         if !rules.isEmpty { try c.encode(rules, forKey: .rules) }
+        try c.encodeIfPresent(guide, forKey: .guide)
     }
     
     var totalDrillCount: Int { warmupDrillIds.count + skillDrillIds.count + gameDrillIds.count }

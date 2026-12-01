@@ -109,6 +109,8 @@ nonisolated struct Guide: Codable {
         let individual: Bool
         let closedUntil: String?
         let entries: [Entry]
+        var titleZh: String? = nil
+        func title(chinese: Bool) -> String { chinese ? (titleZh ?? title) : title }
     }
 
     struct Entry: Codable, Hashable {
@@ -116,6 +118,8 @@ nonisolated struct Guide: Codable {
         let learns: String
         let detailPending: String?
         let empty: Bool?
+        var learnsZh: String? = nil
+        func learns(chinese: Bool) -> String { chinese ? (learnsZh ?? learns) : learns }
     }
 
     // MARK: Ages
@@ -142,6 +146,8 @@ nonisolated struct Guide: Codable {
         let id: String
         let title: String
         let minutes: Int
+        var titleZh: String? = nil
+        func title(chinese: Bool) -> String { chinese ? (titleZh ?? title) : title }
     }
 
     struct AgeGroup: Codable, Hashable {
@@ -155,6 +161,7 @@ nonisolated struct Guide: Codable {
         /// "C" → [entry, target]
         let tracks: [String: [Int]]
         let notes: [String]?
+        var gameFormatZh: String? = nil
     }
 
     struct Tactic: Codable, Hashable {
@@ -166,6 +173,8 @@ nonisolated struct Guide: Codable {
     struct TrackTitle: Codable, Hashable {
         let id: String
         let meaning: String
+        var meaningZh: String? = nil
+        func meaning(chinese: Bool) -> String { chinese ? (meaningZh ?? meaning) : meaning }
     }
 
     struct PhasePurpose: Codable, Hashable {
@@ -264,8 +273,10 @@ nonisolated struct Guide: Codable {
         let summary: String
         let note: String?
         let phases: [Phase]
+        var summaryZh: String? = nil
 
         var title: String { "\(age) \(track)" }
+        var key: String { "\(age)-\(track)" }
     }
 
     struct Phase: Codable, Hashable {
@@ -281,6 +292,13 @@ nonisolated struct Guide: Codable {
         /// Block 1.
         let routine: [Routine]
         let checks: [String]
+        var purposeZh: String? = nil
+        var checksZh: [String]? = nil
+        func purpose(chinese: Bool) -> String { chinese ? (purposeZh ?? purpose) : purpose }
+        func checks(chinese: Bool) -> [String] {
+            if chinese, let checksZh, checksZh.count == checks.count { return checksZh }
+            return checks
+        }
     }
 
     struct Target: Codable, Hashable {
@@ -349,6 +367,19 @@ nonisolated extension Guide {
     }()
 
     func source(_ id: String) -> Source? { sources.first { $0.id == id } }
+
+    /// "Ball handling 1–2" — a rung by its slot's stages at `age`.
+    func rungLabel(_ rung: GuideRung, age: String, chinese: Bool) -> String {
+        let title = area(rung.area)?.title(chinese: chinese) ?? rung.area
+        let stages = (slot(for: rung, age: age)?.guideRungs ?? [rung]).filter { $0.area == rung.area }.map(\.stage).sorted()
+        guard let lo = stages.first, let hi = stages.last, lo != hi else { return "\(title) \(rung.stage)" }
+        return "\(title) \(lo)–\(hi)"
+    }
+
+    func trackTitle(_ track: String, chinese: Bool) -> String {
+        let meaning = ages.trackTitles.first { $0.id == track }?.meaning(chinese: chinese) ?? ""
+        return chinese ? "\(track)级 · \(meaning)" : "\(track) · \(meaning)"
+    }
     func area(_ id: String) -> Area? { ladder.areas.first { $0.id == id } }
     func ageGroup(_ id: String) -> AgeGroup? { ages.groups.first { $0.id == id } }
 

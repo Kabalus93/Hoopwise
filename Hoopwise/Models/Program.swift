@@ -210,6 +210,9 @@ struct ProgramSkillTargets: Codable, Hashable {
     /// data round-trips, read by nothing — they were compared with the
     /// retired six-skill evaluation, so every athlete read as a flat 5.
     var axes: [String: Int] = [:]
+    /// The Guide pathway this class follows and its place in it (1 Dec 2026 —
+    /// GuideClass.swift). In this JSON, so no schema change; nil = not following.
+    var guide: GuideClass? = nil
     
     // Legacy computed properties for backward compatibility
     var shooting: Int { scoring }
@@ -258,12 +261,13 @@ struct ProgramSkillTargets: Codable, Hashable {
         lastUpdatedDate = try container.decodeIfPresent(Date.self, forKey: .lastUpdatedDate)
         level = try container.decodeIfPresent(Int.self, forKey: .level)
         axes = (try? container.decodeIfPresent([String: Int].self, forKey: .axes)) ?? [:]
+        guide = try? container.decodeIfPresent(GuideClass.self, forKey: .guide)
     }
     
     private enum CodingKeys: String, CodingKey {
         case scoring, playmaking, rebounding, defense, athleticism, intangibles
         case shooting, ballHandling, basketballIQ, teamwork, coachability
-        case lastUpdatedDate, level, axes
+        case lastUpdatedDate, level, axes, guide
     }
     
     func encode(to encoder: Encoder) throws {
@@ -277,6 +281,7 @@ struct ProgramSkillTargets: Codable, Hashable {
         try container.encodeIfPresent(lastUpdatedDate, forKey: .lastUpdatedDate)
         try container.encodeIfPresent(level, forKey: .level)
         if !axes.isEmpty { try container.encode(axes, forKey: .axes) }
+        try container.encodeIfPresent(guide, forKey: .guide)
     }
     
     /// True once a coach has set a target on at least one of the eight

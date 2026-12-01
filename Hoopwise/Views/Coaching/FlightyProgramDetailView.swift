@@ -126,6 +126,9 @@ struct FlightyProgramDetailView: View {
         page.environment(\.skillLevelProgram, program.id)
     }
 
+    /// The Guide is for group classes; private lessons are outside it.
+    private var showsGuide: Bool { !SessionPrivacy.isPrivate(program) }
+
     /// The page; its photos show skill levels in this group (SkillTier).
     @ViewBuilder
     private var page: some View {
@@ -140,6 +143,7 @@ struct FlightyProgramDetailView: View {
                     // the people (athletes, who has outgrown the group).
                     HStack(alignment: .top, spacing: 20) {
                         VStack(spacing: 20) {
+                            if showsGuide { GuideProgramCard(program: $program) }
                             phasesSection
                             PhaseCoverageCard(program: program)
                             ProgramLevelCard(program: $program, enrolledStudents: enrolledStudents)
@@ -158,6 +162,10 @@ struct FlightyProgramDetailView: View {
                     .accessibilityIdentifier("program.macLayout")
                 } else {
                 VStack(spacing: 20) {
+                    // The HoopWise Guide (1 Dec 2026): a group class can follow
+                    // a pathway whose phases fill its sessions.
+                    if showsGuide { GuideProgramCard(program: $program) }
+
                     // Training level — read by the session plan generator.
                     ProgramLevelCard(program: $program, enrolledStudents: enrolledStudents)
 

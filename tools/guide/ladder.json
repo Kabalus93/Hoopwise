@@ -2,10 +2,22 @@
   "source": "usab",
   "note": "Eight skill areas, eight stages. Content and order from the four levels of the USA Basketball curriculum (set by mastery, not age). Splitting each level into two stages is Luther's design (Framework v1, 30 Nov 2026).",
   "levels": {
-    "Introductory": [1, 2],
-    "Foundational": [3, 4],
-    "Advanced": [5, 6],
-    "Performance": [7, 8]
+    "Introductory": [
+      1,
+      2
+    ],
+    "Foundational": [
+      3,
+      4
+    ],
+    "Advanced": [
+      5,
+      6
+    ],
+    "Performance": [
+      7,
+      8
+    ]
   },
   "areas": [
     {
@@ -13,70 +25,280 @@
       "title": "Ball handling and dribbling",
       "individual": true,
       "entries": [
-        {"stages": [1], "learns": "Holding the ball. Moving it from hand to hand. Triple-threat position."},
-        {"stages": [2], "learns": "The first dribble on the spot, then dribbling forward at a walk, a jog and a sprint."},
-        {"stages": [3], "learns": "Protecting the ball in triple threat against a partner. Stationary ball handling: taps, around the body, around the knees, figure 8. Stationary dribbles: wall, rhythm, figure 8, pendulum, behind the back."},
-        {"stages": [4], "learns": "Dribbling on the move: speed dribble, crossover, retreat crossover, hesitation. Then behind the back, between the legs and spin."},
-        {"stages": [5], "learns": "Stationary one-dribble and two-dribble work. On the move with one ball: in-and-out dribble, combination moves."},
-        {"stages": [6], "learns": "On the move with two balls: speed dribble, crossover, behind the back, between the legs. Dribbling into a pass to a stationary target."},
-        {"stages": [7], "learns": "Stationary handling with one ball and a tennis ball, hand speed, two-ball figure-8 variations."},
-        {"stages": [8], "learns": "Dribbling with a purpose: scoring by position, relieving pressure, creating passing lanes, splitting double teams. Two-ball full-court combinations. Dribbling into a pass to a moving target."}
-      ]
+        {
+          "stages": [
+            1
+          ],
+          "learns": "Holding the ball. Moving it from hand to hand. Triple-threat position.",
+          "learnsZh": "持球。双手之间传递球。三威胁姿势。"
+        },
+        {
+          "stages": [
+            2
+          ],
+          "learns": "The first dribble on the spot, then dribbling forward at a walk, a jog and a sprint.",
+          "learnsZh": "原地第一次运球，然后在走、慢跑、快跑中向前运球。"
+        },
+        {
+          "stages": [
+            3
+          ],
+          "learns": "Protecting the ball in triple threat against a partner. Stationary ball handling: taps, around the body, around the knees, figure 8. Stationary dribbles: wall, rhythm, figure 8, pendulum, behind the back.",
+          "learnsZh": "在搭档面前以三威胁姿势护球。原地控球：拍球、绕身、绕膝、8字绕球。原地运球：对墙、节奏、8字、钟摆、背后运球。"
+        },
+        {
+          "stages": [
+            4
+          ],
+          "learns": "Dribbling on the move: speed dribble, crossover, retreat crossover, hesitation. Then behind the back, between the legs and spin.",
+          "learnsZh": "行进间运球：快速运球、体前变向、后撤变向、犹豫运球。然后背后、胯下和转身运球。"
+        },
+        {
+          "stages": [
+            5
+          ],
+          "learns": "Stationary one-dribble and two-dribble work. On the move with one ball: in-and-out dribble, combination moves.",
+          "learnsZh": "原地一次和两次运球练习。单球行进间：内外运球、组合动作。"
+        },
+        {
+          "stages": [
+            6
+          ],
+          "learns": "On the move with two balls: speed dribble, crossover, behind the back, between the legs. Dribbling into a pass to a stationary target."
+        },
+        {
+          "stages": [
+            7
+          ],
+          "learns": "Stationary handling with one ball and a tennis ball, hand speed, two-ball figure-8 variations."
+        },
+        {
+          "stages": [
+            8
+          ],
+          "learns": "Dribbling with a purpose: scoring by position, relieving pressure, creating passing lanes, splitting double teams. Two-ball full-court combinations. Dribbling into a pass to a moving target."
+        }
+      ],
+      "titleZh": "运球与控球"
     },
     {
       "id": "footwork",
       "title": "Footwork and body control",
       "individual": true,
       "entries": [
-        {"stages": [1], "learns": "Stopping and landing balanced. Pivoting on one foot."},
-        {"stages": [2], "learns": "Running to a jump stop at a spot. Defensive stance. Sliding sideways without crossing the feet."},
-        {"stages": [3], "learns": "Front and reverse pivots through 180 degrees."},
-        {"stages": [4], "learns": "Changing direction and speed under control, pushing off the foot opposite the new direction."},
-        {"stages": [5, 6, 7, 8], "learns": "The curriculum repeats pivoting and change of direction and speed at both levels, and adds defensive stance and 360-degree movement.", "detailPending": "Only the curriculum's headings were read; these stages still need their detail."}
-      ]
+        {
+          "stages": [
+            1
+          ],
+          "learns": "Stopping and landing balanced. Pivoting on one foot.",
+          "learnsZh": "平衡地急停和落地。单脚转身。"
+        },
+        {
+          "stages": [
+            2
+          ],
+          "learns": "Running to a jump stop at a spot. Defensive stance. Sliding sideways without crossing the feet.",
+          "learnsZh": "跑到指定的点跳步急停。防守姿势。侧滑步，双脚不交叉。"
+        },
+        {
+          "stages": [
+            3
+          ],
+          "learns": "Front and reverse pivots through 180 degrees.",
+          "learnsZh": "180度前转身和后转身。"
+        },
+        {
+          "stages": [
+            4
+          ],
+          "learns": "Changing direction and speed under control, pushing off the foot opposite the new direction.",
+          "learnsZh": "有控制地变向和变速，用与新方向相反的那只脚蹬地。"
+        },
+        {
+          "stages": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "learns": "The curriculum repeats pivoting and change of direction and speed at both levels, and adds defensive stance and 360-degree movement.",
+          "detailPending": "Only the curriculum's headings were read; these stages still need their detail.",
+          "learnsZh": "课程在两个级别重复转身、变向和变速，并加入防守姿势和360度移动。"
+        }
+      ],
+      "titleZh": "步法与身体控制"
     },
     {
       "id": "passing",
       "title": "Passing and receiving",
       "individual": true,
       "entries": [
-        {"stages": [1], "learns": "Two-hand bounce pass and chest pass to the coach or a wall. Catching your own dribble and your own pass off a wall."},
-        {"stages": [2], "learns": "Bounce and chest passes to a teammate, two hands then one. Catching a teammate's pass on a jump stop with a \"W\" hand target, then triple threat."},
-        {"stages": [3], "learns": "Stationary: wrap-around bounce pass, overhead pass, pass fake. Catching as a scoring threat. Stepping to meet the pass. Handling a bad pass."},
-        {"stages": [4], "learns": "One player moving: four-corner passing, full-court passing lay-ups. Two players moving: side-centre-side, three-player and five-player weave. Numbers advantage: 2 on 1, 3 on 2."},
-        {"stages": [5], "learns": "Above-shoulder passing. Entry passes: off the dribble, away from the defence, to the perimeter, to the post. Pivoting to open a passing lane."},
-        {"stages": [6], "learns": "Passing against a zone: pass fakes, penetrate and kick. Passing to suit the receiver: post or guard, the shooter's pass. Giving targets on the perimeter and in the post. Giving up position to gain possession."},
-        {"stages": [7], "learns": "Passing out of a double team. Attacking a defence's tendencies. The no-look pass."},
-        {"stages": [8], "learns": "Timing and precision: the transition bounce pass in stride, the high-low touch pass. Decisions off the on-ball screen. Squaring up on the catch to suit the situation."}
-      ]
+        {
+          "stages": [
+            1
+          ],
+          "learns": "Two-hand bounce pass and chest pass to the coach or a wall. Catching your own dribble and your own pass off a wall.",
+          "learnsZh": "向教练或墙做双手击地传球和胸前传球。接住自己的运球和自己对墙的传球。"
+        },
+        {
+          "stages": [
+            2
+          ],
+          "learns": "Bounce and chest passes to a teammate, two hands then one. Catching a teammate's pass on a jump stop with a \"W\" hand target, then triple threat.",
+          "learnsZh": "向队友做击地和胸前传球，先双手后单手。跳步急停接队友的传球，双手做“W”形目标，然后成三威胁姿势。"
+        },
+        {
+          "stages": [
+            3
+          ],
+          "learns": "Stationary: wrap-around bounce pass, overhead pass, pass fake. Catching as a scoring threat. Stepping to meet the pass. Handling a bad pass.",
+          "learnsZh": "原地：绕身击地传球、头顶传球、传球假动作。以得分威胁的姿势接球。迎球。处理不好的传球。"
+        },
+        {
+          "stages": [
+            4
+          ],
+          "learns": "One player moving: four-corner passing, full-court passing lay-ups. Two players moving: side-centre-side, three-player and five-player weave. Numbers advantage: 2 on 1, 3 on 2.",
+          "learnsZh": "一人移动：四角传球、全场传球上篮。两人移动：边—中—边、三人和五人8字传球。以多打少：二打一、三打二。"
+        },
+        {
+          "stages": [
+            5
+          ],
+          "learns": "Above-shoulder passing. Entry passes: off the dribble, away from the defence, to the perimeter, to the post. Pivoting to open a passing lane.",
+          "learnsZh": "肩上传球。入球传球：运球中传、避开防守、传到外线、传到低位。转身打开传球路线。"
+        },
+        {
+          "stages": [
+            6
+          ],
+          "learns": "Passing against a zone: pass fakes, penetrate and kick. Passing to suit the receiver: post or guard, the shooter's pass. Giving targets on the perimeter and in the post. Giving up position to gain possession."
+        },
+        {
+          "stages": [
+            7
+          ],
+          "learns": "Passing out of a double team. Attacking a defence's tendencies. The no-look pass."
+        },
+        {
+          "stages": [
+            8
+          ],
+          "learns": "Timing and precision: the transition bounce pass in stride, the high-low touch pass. Decisions off the on-ball screen. Squaring up on the catch to suit the situation."
+        }
+      ],
+      "titleZh": "传球与接球"
     },
     {
       "id": "shooting",
       "title": "Shooting and finishing",
       "individual": true,
       "entries": [
-        {"stages": [1], "learns": "Shooting form: balance, elbow, eyes, follow-through. Shooting to yourself from one knee, then standing, then against a wall, one hand then two."},
-        {"stages": [2], "learns": "Shooting at a hoop, lowered if needed, one hand then two."},
-        {"stages": [3], "learns": "One-hand form shooting from one step out. Two-hand form without a jump, then with a jump. Shooting from a self-pass and from a hop. A five-minute warm-up shooting routine."},
-        {"stages": [4], "learns": "Lay-ups from the strong side. Shooting from a pass: standing, then on a one-two step, then on a hop. Shooting off one dribble. A free-throw routine."},
-        {"stages": [5], "learns": "Lay-ups: finger roll, reverse, three-way Mikan, finishing through contact. Shooting off the dribble on a hop and on a one-two step."},
-        {"stages": [6], "learns": "Three-point shooting. Shooting off screens. Post players: shooting off a pass and a progression of post moves."},
-        {"stages": [7], "learns": "The floater. Crafty finishes: step-through, spin, double pump. The step-back."},
-        {"stages": [8], "learns": "A quicker release off the pass. Shot selection. Free throws under pressure."}
-      ]
+        {
+          "stages": [
+            1
+          ],
+          "learns": "Shooting form: balance, elbow, eyes, follow-through. Shooting to yourself from one knee, then standing, then against a wall, one hand then two.",
+          "learnsZh": "投篮动作：平衡、肘部、眼睛、跟随动作。单膝跪地对自己投，然后站立，然后对墙，先单手后双手。"
+        },
+        {
+          "stages": [
+            2
+          ],
+          "learns": "Shooting at a hoop, lowered if needed, one hand then two.",
+          "learnsZh": "对篮筐投篮（必要时降低篮筐），先单手后双手。"
+        },
+        {
+          "stages": [
+            3
+          ],
+          "learns": "One-hand form shooting from one step out. Two-hand form without a jump, then with a jump. Shooting from a self-pass and from a hop. A five-minute warm-up shooting routine.",
+          "learnsZh": "离篮一步单手投篮。双手投篮先不跳后跳。自抛球后和小跳步后投篮。五分钟热身投篮套路。"
+        },
+        {
+          "stages": [
+            4
+          ],
+          "learns": "Lay-ups from the strong side. Shooting from a pass: standing, then on a one-two step, then on a hop. Shooting off one dribble. A free-throw routine.",
+          "learnsZh": "强侧上篮。接传球投篮：站立、一二步、小跳步。一次运球后投篮。罚球套路。"
+        },
+        {
+          "stages": [
+            5
+          ],
+          "learns": "Lay-ups: finger roll, reverse, three-way Mikan, finishing through contact. Shooting off the dribble on a hop and on a one-two step.",
+          "learnsZh": "上篮：挑篮、反手上篮、三向麦肯练习、对抗中终结。小跳步和一二步运球后投篮。"
+        },
+        {
+          "stages": [
+            6
+          ],
+          "learns": "Three-point shooting. Shooting off screens. Post players: shooting off a pass and a progression of post moves."
+        },
+        {
+          "stages": [
+            7
+          ],
+          "learns": "The floater. Crafty finishes: step-through, spin, double pump. The step-back."
+        },
+        {
+          "stages": [
+            8
+          ],
+          "learns": "A quicker release off the pass. Shot selection. Free throws under pressure."
+        }
+      ],
+      "titleZh": "投篮与终结"
     },
     {
       "id": "rebounding",
       "title": "Rebounding",
       "individual": true,
       "entries": [
-        {"stages": [1, 2], "learns": "Jumping, snatching the ball with two hands and pulling it to the chin."},
-        {"stages": [3], "learns": "Offensive: after the rebound, score or pass. Free-throw rebounding."},
-        {"stages": [4], "learns": "Defensive: blocking out with a pivot, then pivot and outlet pass. Free-throw rebounding."},
-        {"stages": [5], "learns": "Offensive: reading the angle of the rebound and moving for it."},
-        {"stages": [6], "learns": "Defensive: face-to-face, help-side block-outs, blocking out in rotation and when outnumbered."},
-        {"stages": [7, 8], "learns": "Tipping the ball. Getting the ball out of the area. Assigned offensive rebounding areas."}
-      ]
+        {
+          "stages": [
+            1,
+            2
+          ],
+          "learns": "Jumping, snatching the ball with two hands and pulling it to the chin.",
+          "learnsZh": "起跳，双手抢球并拉到下巴处。"
+        },
+        {
+          "stages": [
+            3
+          ],
+          "learns": "Offensive: after the rebound, score or pass. Free-throw rebounding.",
+          "learnsZh": "进攻篮板：抢到后得分或传球。罚球篮板。"
+        },
+        {
+          "stages": [
+            4
+          ],
+          "learns": "Defensive: blocking out with a pivot, then pivot and outlet pass. Free-throw rebounding.",
+          "learnsZh": "防守篮板：转身卡位，然后转身传出一传。罚球篮板。"
+        },
+        {
+          "stages": [
+            5
+          ],
+          "learns": "Offensive: reading the angle of the rebound and moving for it.",
+          "learnsZh": "进攻篮板：判断篮板球的反弹角度并移动去抢。"
+        },
+        {
+          "stages": [
+            6
+          ],
+          "learns": "Defensive: face-to-face, help-side block-outs, blocking out in rotation and when outnumbered."
+        },
+        {
+          "stages": [
+            7,
+            8
+          ],
+          "learns": "Tipping the ball. Getting the ball out of the area. Assigned offensive rebounding areas."
+        }
+      ],
+      "titleZh": "篮板球"
     },
     {
       "id": "screening",
@@ -84,41 +306,159 @@
       "individual": false,
       "closedUntil": "U14",
       "entries": [
-        {"stages": [1, 2], "learns": "Nothing. The Introductory level has no screening.", "empty": true},
-        {"stages": [3], "learns": "Setting a screen. Using a screen."},
-        {"stages": [4], "learns": "Cutting off a screen: back, curl, flare, straight. The screener's reaction to each cut. Defending by going over the top and by switching."},
-        {"stages": [5], "learns": "Setting and using off-ball screens according to the defence. Spacing."},
-        {"stages": [6], "learns": "Defending off-ball and on-ball screens."},
-        {"stages": [7], "learns": "Tactical off-ball screens: slip, flare, re-screen, screen the screener. Tactical on-ball screens: slips, side screens, re-screens."},
-        {"stages": [8], "learns": "Defending the blind screen. Rotations against the pick and roll: hedge, recover, help side."}
-      ]
+        {
+          "stages": [
+            1,
+            2
+          ],
+          "learns": "Nothing. The Introductory level has no screening.",
+          "empty": true
+        },
+        {
+          "stages": [
+            3
+          ],
+          "learns": "Setting a screen. Using a screen."
+        },
+        {
+          "stages": [
+            4
+          ],
+          "learns": "Cutting off a screen: back, curl, flare, straight. The screener's reaction to each cut. Defending by going over the top and by switching."
+        },
+        {
+          "stages": [
+            5
+          ],
+          "learns": "Setting and using off-ball screens according to the defence. Spacing."
+        },
+        {
+          "stages": [
+            6
+          ],
+          "learns": "Defending off-ball and on-ball screens."
+        },
+        {
+          "stages": [
+            7
+          ],
+          "learns": "Tactical off-ball screens: slip, flare, re-screen, screen the screener. Tactical on-ball screens: slips, side screens, re-screens."
+        },
+        {
+          "stages": [
+            8
+          ],
+          "learns": "Defending the blind screen. Rotations against the pick and roll: hedge, recover, help side."
+        }
+      ],
+      "titleZh": "掩护"
     },
     {
       "id": "teamDefence",
       "title": "Team defence",
       "individual": false,
       "entries": [
-        {"stages": [1, 2], "learns": "Guarding one player: between the player and the basket, an arm's length away, eyes on the waist."},
-        {"stages": [3], "learns": "On-ball defence, steering the dribbler to the sideline or baseline. Denying the pass."},
-        {"stages": [4], "learns": "Help side. Rotation. Getting back in transition."},
-        {"stages": [5], "learns": "Closeouts. Taking away the middle. Defending the backdoor cut, bumping cutters, post denial. Post and perimeter defence."},
-        {"stages": [6], "learns": "Run and jump, trapping, zone and press defences. Time and score. Defending inbounds plays. Scramble situations. Zone defence stays closed until U16."},
-        {"stages": [7, 8], "learns": "Help the helper. Full-court pressure with 1-2-1-1 press variations and trapping."}
-      ]
+        {
+          "stages": [
+            1,
+            2
+          ],
+          "learns": "Guarding one player: between the player and the basket, an arm's length away, eyes on the waist.",
+          "learnsZh": "盯防一名对手：站在对手和篮筐之间，一臂距离，眼睛看对手腰部。"
+        },
+        {
+          "stages": [
+            3
+          ],
+          "learns": "On-ball defence, steering the dribbler to the sideline or baseline. Denying the pass.",
+          "learnsZh": "有球防守，把运球人逼向边线或底线。封堵传球。"
+        },
+        {
+          "stages": [
+            4
+          ],
+          "learns": "Help side. Rotation. Getting back in transition.",
+          "learnsZh": "协防。轮转。攻防转换中退防。"
+        },
+        {
+          "stages": [
+            5
+          ],
+          "learns": "Closeouts. Taking away the middle. Defending the backdoor cut, bumping cutters, post denial. Post and perimeter defence.",
+          "learnsZh": "补防。封堵中路。防守反跑、撞挡切入者、低位绕前。低位和外线防守。"
+        },
+        {
+          "stages": [
+            6
+          ],
+          "learns": "Run and jump, trapping, zone and press defences. Time and score. Defending inbounds plays. Scramble situations. Zone defence stays closed until U16."
+        },
+        {
+          "stages": [
+            7,
+            8
+          ],
+          "learns": "Help the helper. Full-court pressure with 1-2-1-1 press variations and trapping."
+        }
+      ],
+      "titleZh": "全队防守"
     },
     {
       "id": "teamOffence",
       "title": "Team offence",
       "individual": false,
       "entries": [
-        {"stages": [1], "learns": "Spreading out about 12 feet apart. Knowing the spots on the floor."},
-        {"stages": [2], "learns": "Inbounding the ball. Spacing to markers. Running lanes from defence to offence."},
-        {"stages": [3], "learns": "Using a numbers advantage in transition. Lane responsibilities."},
-        {"stages": [4], "learns": "Half-court spacing with basket cuts. Moving without the ball. Motion concepts, taught from 3 on 3."},
-        {"stages": [5], "learns": "Primary and secondary transition. Reading advantage and disadvantage. Half-court spacing and motion."},
-        {"stages": [6], "learns": "Sets built on personnel. Attacking a zone. Press break. Inbounds plays. Free-throw, jump-ball and time-and-score situations. Team rebounding."},
-        {"stages": [7, 8], "learns": "Primary and secondary transition. Weak-side play. Strategy."}
-      ]
+        {
+          "stages": [
+            1
+          ],
+          "learns": "Spreading out about 12 feet apart. Knowing the spots on the floor.",
+          "learnsZh": "彼此拉开约12英尺（约3.7米）。认识场上的位置。"
+        },
+        {
+          "stages": [
+            2
+          ],
+          "learns": "Inbounding the ball. Spacing to markers. Running lanes from defence to offence.",
+          "learnsZh": "掷界外球。按标志物拉开空间。由守转攻的跑道。"
+        },
+        {
+          "stages": [
+            3
+          ],
+          "learns": "Using a numbers advantage in transition. Lane responsibilities.",
+          "learnsZh": "快攻中利用人数优势。各跑道的职责。"
+        },
+        {
+          "stages": [
+            4
+          ],
+          "learns": "Half-court spacing with basket cuts. Moving without the ball. Motion concepts, taught from 3 on 3.",
+          "learnsZh": "半场拉开空间并空切篮下。无球移动。从三对三教授的移动进攻理念。"
+        },
+        {
+          "stages": [
+            5
+          ],
+          "learns": "Primary and secondary transition. Reading advantage and disadvantage. Half-court spacing and motion.",
+          "learnsZh": "第一和第二波快攻。判断优势和劣势。半场空间与移动进攻。"
+        },
+        {
+          "stages": [
+            6
+          ],
+          "learns": "Sets built on personnel. Attacking a zone. Press break. Inbounds plays. Free-throw, jump-ball and time-and-score situations. Team rebounding."
+        },
+        {
+          "stages": [
+            7,
+            8
+          ],
+          "learns": "Primary and secondary transition. Weak-side play. Strategy."
+        }
+      ],
+      "titleZh": "全队进攻"
     }
-  ]
+  ],
+  "zhReviewed": false
 }

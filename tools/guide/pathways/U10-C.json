@@ -10,44 +10,130 @@
       "phase": 1,
       "purpose": "The ball, the stop, the first pass",
       "targets": [
-        {"rungs": ["ballHandling.1", "ballHandling.2"], "text": "Ball handling 1 to 2."},
-        {"rungs": ["footwork.1"], "text": "Footwork 1."},
-        {"rungs": ["passing.1"], "text": "Passing 1."},
-        {"rungs": ["shooting.1"], "text": "Shooting 1."}
+        {
+          "rungs": [
+            "ballHandling.1",
+            "ballHandling.2"
+          ],
+          "text": "Ball handling 1 to 2."
+        },
+        {
+          "rungs": [
+            "footwork.1"
+          ],
+          "text": "Footwork 1."
+        },
+        {
+          "rungs": [
+            "passing.1"
+          ],
+          "text": "Passing 1."
+        },
+        {
+          "rungs": [
+            "shooting.1"
+          ],
+          "text": "Shooting 1."
+        }
       ],
       "game": {
         "text": "Team offence 1: Königsball/Turmball",
-        "teamRungs": ["teamOffence.1"],
-        "forms": [{"rung": "teamOffence.1"}]
+        "teamRungs": [
+          "teamOffence.1"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.1"
+          }
+        ]
       },
       "routine": [
-        {"rungs": ["ballHandling.1", "ballHandling.2"], "from": "first", "text": "The dribbling series from its first level"}
+        {
+          "rungs": [
+            "ballHandling.1",
+            "ballHandling.2"
+          ],
+          "from": "first",
+          "text": "The dribbling series from its first level"
+        }
       ],
       "checks": [
         "Dribbles on the spot and forward with each hand, head up.",
         "Stops and lands balanced.",
         "Makes a bounce pass and a chest pass with a step.",
         "Shows shooting form without a hoop."
+      ],
+      "purposeZh": "球、急停、第一次传球",
+      "checksZh": [
+        "原地和向前运球，左右手都会，抬头。",
+        "平衡地急停和落地。",
+        "迈步做击地传球和胸前传球。",
+        "无篮筐时展示投篮动作。"
       ]
     },
     {
       "phase": 2,
       "purpose": "Moving, passing to a teammate, the hoop",
       "targets": [
-        {"rungs": ["footwork.2"], "text": "Footwork 2."},
-        {"rungs": ["passing.2"], "text": "Passing 2."},
-        {"rungs": ["shooting.2"], "text": "Shooting 2."},
-        {"rungs": ["rebounding.1", "rebounding.2"], "text": "Rebounding 1 to 2."}
+        {
+          "rungs": [
+            "footwork.2"
+          ],
+          "text": "Footwork 2."
+        },
+        {
+          "rungs": [
+            "passing.2"
+          ],
+          "text": "Passing 2."
+        },
+        {
+          "rungs": [
+            "shooting.2"
+          ],
+          "text": "Shooting 2."
+        },
+        {
+          "rungs": [
+            "rebounding.1",
+            "rebounding.2"
+          ],
+          "text": "Rebounding 1 to 2."
+        }
       ],
       "game": {
         "text": "Team defence 1 to 2: Team-Tordribbeln",
-        "teamRungs": ["teamDefence.1", "teamDefence.2"],
-        "forms": [{"rung": "teamDefence.1"}]
+        "teamRungs": [
+          "teamDefence.1",
+          "teamDefence.2"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.1"
+          }
+        ]
       },
       "routine": [
-        {"rungs": ["ballHandling.1", "ballHandling.2"], "text": "Ball handling 1 to 2, up to the dribble course.", "note": "up to the dribble course"},
-        {"rungs": ["footwork.1"], "text": "Footwork 1."},
-        {"rungs": ["passing.1"], "text": "Passing 1."}
+        {
+          "rungs": [
+            "ballHandling.1",
+            "ballHandling.2"
+          ],
+          "text": "Ball handling 1 to 2, up to the dribble course.",
+          "note": "up to the dribble course"
+        },
+        {
+          "rungs": [
+            "footwork.1"
+          ],
+          "text": "Footwork 1."
+        },
+        {
+          "rungs": [
+            "passing.1"
+          ],
+          "text": "Passing 1."
+        }
       ],
       "checks": [
         "Dribbles at a sprint with each hand.",
@@ -55,26 +141,75 @@
         "Catches a teammate's pass on a jump stop.",
         "Shoots at the hoop with the same form.",
         "Snatches a rebound with two hands."
+      ],
+      "purposeZh": "移动、传给队友、篮筐",
+      "checksZh": [
+        "左右手都能快速运球。",
+        "跑到指定的点跳步急停。",
+        "跳步急停接住队友的传球。",
+        "用同样的动作对篮筐投篮。",
+        "双手抢下篮板球。"
       ]
     },
     {
       "phase": 3,
       "purpose": "The first Foundational stage",
       "targets": [
-        {"rungs": ["ballHandling.3"], "text": "Ball handling 3."},
-        {"rungs": ["footwork.3"], "text": "Footwork 3."},
-        {"rungs": ["passing.3"], "text": "Passing 3."},
-        {"rungs": ["shooting.3"], "text": "Shooting 3."}
+        {
+          "rungs": [
+            "ballHandling.3"
+          ],
+          "text": "Ball handling 3."
+        },
+        {
+          "rungs": [
+            "footwork.3"
+          ],
+          "text": "Footwork 3."
+        },
+        {
+          "rungs": [
+            "passing.3"
+          ],
+          "text": "Passing 3."
+        },
+        {
+          "rungs": [
+            "shooting.3"
+          ],
+          "text": "Shooting 3."
+        }
       ],
       "game": {
         "text": "Team offence 2: Spiele auf einen Korb, 3-3+1",
-        "teamRungs": ["teamOffence.2"],
-        "forms": [{"rung": "teamOffence.2"}]
+        "teamRungs": [
+          "teamOffence.2"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.2"
+          }
+        ]
       },
       "routine": [
-        {"rungs": ["footwork.2"], "text": "Footwork 2."},
-        {"rungs": ["passing.2"], "text": "Passing 2."},
-        {"rungs": ["shooting.2"], "text": "Shooting 2."}
+        {
+          "rungs": [
+            "footwork.2"
+          ],
+          "text": "Footwork 2."
+        },
+        {
+          "rungs": [
+            "passing.2"
+          ],
+          "text": "Passing 2."
+        },
+        {
+          "rungs": [
+            "shooting.2"
+          ],
+          "text": "Shooting 2."
+        }
       ],
       "checks": [
         "Protects the ball in triple threat.",
@@ -82,27 +217,74 @@
         "Throws an overhead pass and a wrap-around bounce pass, and uses a pass fake.",
         "One-hand form from one step out.",
         "Two-hand shot with a jump."
+      ],
+      "purposeZh": "基础级第一阶段",
+      "checksZh": [
+        "以三威胁姿势护球。",
+        "前转身和后转身。",
+        "做头顶传球和绕身击地传球，并会用传球假动作。",
+        "离篮一步单手投篮。",
+        "双手跳投。"
       ]
     },
     {
       "phase": 4,
       "purpose": "Stage 3 against a defender, then in 4 v 4",
       "targets": [
-        {"rungs": ["rebounding.3"], "text": "Rebounding 3."},
-        {"rungs": ["ballHandling.3", "footwork.3", "passing.3", "shooting.3"], "again": true, "gamesOnly": true, "text": "The stage 3 games again in their harder versions.", "reading": "the stage 3 targets of phase 3"}
+        {
+          "rungs": [
+            "rebounding.3"
+          ],
+          "text": "Rebounding 3."
+        },
+        {
+          "rungs": [
+            "ballHandling.3",
+            "footwork.3",
+            "passing.3",
+            "shooting.3"
+          ],
+          "again": true,
+          "gamesOnly": true,
+          "text": "The stage 3 games again in their harder versions.",
+          "reading": "the stage 3 targets of phase 3"
+        }
       ],
       "game": {
         "text": "Team defence 3: Bring den Ball in die Endzone. Then Minispiel 4 v 4 with the rule \"shoot only after three passes\".",
-        "teamRungs": ["teamDefence.3"],
+        "teamRungs": [
+          "teamDefence.3"
+        ],
         "forms": [
-          {"rung": "teamDefence.3"},
-          {"rung": "teamOffence.5", "rule": "Shoot only after three passes", "gameOnly": true}
+          {
+            "rung": "teamDefence.3"
+          },
+          {
+            "rung": "teamOffence.5",
+            "rule": "Shoot only after three passes",
+            "gameOnly": true
+          }
         ]
       },
       "routine": [
-        {"rungs": ["ballHandling.3"], "text": "Ball handling 3."},
-        {"rungs": ["passing.3"], "text": "Passing 3."},
-        {"rungs": ["shooting.3"], "text": "Shooting 3."}
+        {
+          "rungs": [
+            "ballHandling.3"
+          ],
+          "text": "Ball handling 3."
+        },
+        {
+          "rungs": [
+            "passing.3"
+          ],
+          "text": "Passing 3."
+        },
+        {
+          "rungs": [
+            "shooting.3"
+          ],
+          "text": "Shooting 3."
+        }
       ],
       "checks": [
         "Exit test.",
@@ -110,7 +292,16 @@
         "Steers the dribbler to the sideline.",
         "Scores or passes after an offensive rebound."
       ],
-      "exitTest": true
+      "exitTest": true,
+      "purposeZh": "第三阶段技能对抗防守，然后用于四对四",
+      "checksZh": [
+        "期末测试。",
+        "在小篮球比赛中保持第三阶段技能。",
+        "把运球人逼向边线。",
+        "抢到进攻篮板后得分或传球。"
+      ]
     }
-  ]
+  ],
+  "zhReviewed": false,
+  "summaryZh": "带初学者在两个阶段内学完整个入门级，然后进入基础级的第一阶段。"
 }

@@ -1232,6 +1232,11 @@ struct FlightySessionPageView: View {
                         canEdit: accessMode.canEdit,
                         curriculum: $session.curriculum,
                         onChange: saveSession)
+                } else if session.curriculum.guide != nil {
+                    // A class following the Guide plans from its pathway, not
+                    // from Generate Plan (1 Dec 2026).
+                    GuideSessionCard(session: session, canEdit: accessMode.canEdit,
+                                     onChange: refreshSessionFromStore)
                 } else if accessMode.canEdit {
                     generatePlanButton
                 }

@@ -277,13 +277,17 @@ enum SheetGalleryDebug {
             // tab — the roster rows and their swipe actions.
             // HOOPWISE_SESSION_TAB=<0…3> opens another tab; HOOPWISE_SESSION_TODAY=1
             // opens today's session that has games instead.
-            if let program = dm.programs.first,
+            // With HOOPWISE_DEMO_GUIDE: the first GROUP program that has a session.
+            if let program = ProcessInfo.processInfo.environment["HOOPWISE_DEMO_GUIDE"] == nil
+                ? dm.programs.first
+                : dm.programs.first(where: { p in !SessionPrivacy.isPrivate(p) && dm.sessionEvents.contains { $0.programId == p.id } }),
                let session = (ProcessInfo.processInfo.environment["HOOPWISE_SESSION_TODAY"] == "1"
                     ? dm.sessionEvents.first(where: { Calendar.current.isDateInToday($0.startTime) && !$0.games.isEmpty })
                     : nil)
                 ?? dm.sessionEvents
                 .filter({ $0.programId == program.id })
                 .min(by: { $0.startTime < $1.startTime }) {
+                let _ = DemoGuideOnce.fill(session.id, programId: program.id, dm: dm)
                 let env = ProcessInfo.processInfo.environment
                 // HOOPWISE_DEMO_READY_GAMES=1 | clear (demo store only): three
                 // unstarted games on this session, or none — the iPad games
@@ -440,7 +444,10 @@ enum SheetGalleryDebug {
 
         case "programDetail":
             // The first program's page: hero header, mascot/category tile.
+            // HOOPWISE_DEMO_GUIDE=U10-C (demo store only) makes it follow the
+            // Guide first (1 Dec 2026).
             if let program = dm.programs.first {
+                let _ = DemoGuideOnce.follow(program.id, dm: dm)
                 NavigationStack { FlightyProgramDetailView(program: program) }
             } else {
                 missing("programDetail: no program in the store")
@@ -451,8 +458,10 @@ enum SheetGalleryDebug {
             if let next = dm.sessionEvents
                 .filter({ $0.status == .scheduled && $0.startTime > Date() })
                 .min(by: { $0.startTime < $1.startTime }) {
+                let _ = next.programId.map { DemoGuideOnce.follow($0, dm: dm) }
                 NavigationStack {
-                    FlightySessionPageView(session: next, accessMode: .execution)
+                    FlightySessionPageView(session: dm.sessionEvents.first { $0.id == next.id } ?? next,
+                                           accessMode: .execution)
                 }
             } else {
                 missing("upcomingSession: no scheduled session ahead")
@@ -1327,6 +1336,40 @@ enum VideoPostDebug {
         }
         log.log("videoPost done")
         return frames
+    }
+}
+#endif
+
+
+#if DEBUG
+/// HOOPWISE_DEMO_GUIDE=<age>-<track> (demo store only, once per launch): the
+/// gallery's class follows that Guide pathway from phase 1.
+@MainActor
+enum DemoGuideOnce {
+    static var done = false
+    static func follow(_ programId: UUID, dm: SwiftDataManager) {
+        guard ScreenshotStore.isActive, !done,
+              let spec = ProcessInfo.processInfo.environment["HOOPWISE_DEMO_GUIDE"] else { return }
+        done = true
+        let parts = spec.split(separator: "-").map(String.init)
+        guard parts.count == 2 else { return }
+        dm.followGuide(programId: programId, age: parts[0], track: parts[1], phase: 1, replacePlanned: true)
+    }
+
+    /// The same, and `sessionId`'s plan becomes that pathway's phase 1
+    /// session 1 even when the class is past (the demo stores hold no
+    /// upcoming classes).
+    static func fill(_ sessionId: UUID, programId: UUID, dm: SwiftDataManager) {
+        guard ScreenshotStore.isActive, !done,
+              let spec = ProcessInfo.processInfo.environment["HOOPWISE_DEMO_GUIDE"] else { return }
+        follow(programId, dm: dm)
+        let parts = spec.split(separator: "-").map(String.init)
+        guard parts.count == 2, let pathway = Guide.shared.pathway(age: parts[0], track: parts[1]),
+              var session = dm.sessionEvents.first(where: { $0.id == sessionId }),
+              let plan = GuideFill.plan(pathway: pathway, phase: 1, session: 1, library: ActivityLibrary.shared.items)
+        else { return }
+        session.curriculum = GuideCurriculum.applying(plan, pathway: pathway, to: session.curriculum)
+        dm.updateSessionEvent(session)
     }
 }
 #endif
