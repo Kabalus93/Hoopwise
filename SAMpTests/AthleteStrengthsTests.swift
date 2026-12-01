@@ -70,17 +70,44 @@ final class AthleteStrengthsTests: XCTestCase {
 
     func testGameStrengthsAreTheTopOfTheGroupOnly() {
         let mine = strengths(0, sessions: season)
-        XCTAssertEqual(mine.first { $0.family == .rebounding }?.detail, "3.0 rebounds a game · top of the group")
+        let boards = mine.first { $0.family == .rebounding }
+        XCTAssertEqual(boards?.detail, "3.0 rebounds a game")
+        XCTAssertEqual(boards?.figure, "TOP 15%", "first of nine is 11 %, said as the next 5 up")
+        XCTAssertEqual(boards?.figureLabel, "GROUP · REBOUNDS")
+        XCTAssertEqual(boards?.short, "Top 15% of the group in rebounds")
         XCTAssertEqual(mine.first { $0.family == .defense }?.title, "Rim protector")
         XCTAssertEqual(mine.first { $0.family == .passing }?.title, "Court vision")
         XCTAssertNil(mine.first { $0.family == .scoring }, "no points: nothing is said about scoring")
 
         let scorer = strengths(1, sessions: season)
-        XCTAssertEqual(scorer.first { $0.family == .scoring }?.detail, "6.0 points a game · top of the group")
+        XCTAssertEqual(scorer.first { $0.family == .scoring }?.detail, "6.0 points a game")
+        XCTAssertEqual(scorer.first { $0.family == .scoring }?.figure, "TOP 15%")
+        XCTAssertEqual(strengths(1, sessions: season, chinese: true).first { $0.family == .scoring }?.figure, "前15%")
+        XCTAssertEqual(strengths(1, sessions: season, chinese: true).first { $0.family == .scoring }?.figureLabel, "本组 · 得分")
         XCTAssertNil(scorer.first { $0.family == .rebounding }, "level with four others on rebounds is not the top")
 
         // Someone in the middle of everything gets no game line at all.
         XCTAssertTrue(strengths(3, sessions: season).filter { [.scoring, .rebounding, .passing, .defense].contains($0.family) }.isEmpty)
+    }
+
+    /// "Top N%" is the share of the group level with or ahead of them,
+    /// rounded up to the next 5, and only inside the top quarter.
+    func testTheTopPercentNeverFlatters() {
+        XCTAssertEqual(AthleteStrengths.topPercent(level: 1, of: 24), 5)
+        XCTAssertEqual(AthleteStrengths.topPercent(level: 1, of: 9), 15)
+        XCTAssertEqual(AthleteStrengths.topPercent(level: 3, of: 20), 15)
+        XCTAssertEqual(AthleteStrengths.topPercent(level: 6, of: 24), 25)
+        XCTAssertEqual(AthleteStrengths.topPercent(level: 1, of: 4), 25)
+        XCTAssertNil(AthleteStrengths.topPercent(level: 7, of: 24), "outside the top quarter")
+        XCTAssertNil(AthleteStrengths.topPercent(level: 3, of: 9), "three level at the top of nine are a third of the group")
+        XCTAssertNil(AthleteStrengths.topPercent(level: 1, of: 3), "three players are not a group to be top of")
+    }
+
+    /// The front's corner carries the month's number.
+    func testTheCornerIsTheMonth() {
+        let card = AthleteCardFacts.make(student: students[0], players: [], programs: [program], sessions: [], drills: [],
+                                         categoryHex: "#007AFF", coach: "", academy: "", now: now)
+        XCTAssertEqual(card.monthNumber, 12)
     }
 
     func testNothingIsRankedWithoutEnoughGamesOrPlayers() {
@@ -105,7 +132,8 @@ final class AthleteStrengthsTests: XCTestCase {
         }
         let steady = strengths(0, sessions: games).first { $0.family == .scoring }
         XCTAssertEqual(steady?.title, "Consistent scorer")
-        XCTAssertEqual(steady?.detail, "Scored in 5 of 6 games")
+        XCTAssertEqual(steady?.figure, "5/6")
+        XCTAssertEqual(steady?.short, "Scored in 5 of 6 games")
     }
 
     func testRatingsAttendanceAndAwards() {
@@ -115,16 +143,17 @@ final class AthleteStrengthsTests: XCTestCase {
         let classes = (1...9).map { session(day: $0 * 2, lines: [], best: $0 <= 3 ? 0 : nil) }
         let mine = strengths(0, players: players, sessions: classes)
         XCTAssertEqual(mine.first?.title, "Defense stands out", "the bulge on the octagon leads")
-        XCTAssertEqual(mine.first?.detail, "Well above the group's average")
-        XCTAssertEqual(mine.first { $0.family == .award }?.title, "Player of the session ×3")
-        XCTAssertEqual(mine.first { $0.family == .attendance }?.detail, "At 9 of 9 classes")
+        XCTAssertEqual(mine.first?.figure, "TOP 15%")
+        XCTAssertEqual(mine.first?.short, "Top 15% of the group in defense")
+        XCTAssertEqual(mine.first { $0.family == .award }?.figure, "×3")
+        XCTAssertEqual(mine.first { $0.family == .attendance }?.figure, "9/9")
         XCTAssertEqual(mine.map(\.weight), mine.map(\.weight).sorted(by: >), "strongest first")
 
         // Level with the group everywhere, one skill above their own average:
         // their best skill, nothing about the group.
         let level = players.dropLast() + [player(0, [5, 6, 5, 6, 5, 6, 5, 6])]
         XCTAssertNil(strengths(1, players: Array(level), sessions: []).first { $0.family == .skill },
-                     "four skills level at the top are not a best skill")
+                     "level with the whole group, and four skills level at the top: no skill line")
         let own = strengths(1, players: [player(1, [5, 8, 5, 6, 5, 6, 5, 6])] + level.dropFirst(), sessions: [])
         XCTAssertEqual(own.first { $0.family == .skill }?.title, "Passing stands out")
         var flat = Array(level)
@@ -162,7 +191,8 @@ final class AthleteStrengthsTests: XCTestCase {
         p.skills = later
         let grown = strengths(0, players: [p], sessions: []).first { $0.family == .growth }
         XCTAssertEqual(grown?.title, "Most improved: Ball handling")
-        XCTAssertEqual(grown?.detail, "Up 3 points since September")
+        XCTAssertEqual(grown?.figure, "+3")
+        XCTAssertEqual(grown?.short, "Up 3 points since September")
     }
 
     // MARK: The octagon against the group

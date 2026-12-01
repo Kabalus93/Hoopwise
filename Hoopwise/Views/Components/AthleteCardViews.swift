@@ -101,16 +101,17 @@ struct AthleteCardFront: View {
             }
             .padding(.horizontal, 66)
             .padding(.top, 34)
-            if let jersey = card.jersey {
-                Text("\(jersey)")
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundStyle(headerInk)
-                    .frame(width: 44, height: 44)
-                    .overlay(Circle().stroke(headerInk, lineWidth: 2))
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-                    .padding(.trailing, 18)
-                    .padding(.top, 18)
-            }
+            // The month's number (1 Dec 2026, Luther: the card is shared once
+            // a month — 12 on December's). It was the jersey number, on the
+            // few cards that had one.
+            Text("\(card.monthNumber)")
+                .font(.system(size: 20, weight: .bold))
+                .foregroundStyle(headerInk)
+                .frame(width: 44, height: 44)
+                .overlay(Circle().stroke(headerInk, lineWidth: 2))
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .padding(.trailing, 18)
+                .padding(.top, 18)
         }
         .frame(height: Self.headerHeight)
         .clipped()
@@ -263,7 +264,7 @@ struct AthleteCardBack: View {
     private var accent: Color { Color(hex: card.accentHex) }
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: card.strengths.isEmpty ? 12 : 10) {
             VStack(spacing: 2) {
                 Text(w.month(card.month).uppercased())
                     .font(.system(size: 10, weight: .bold, design: .monospaced))
@@ -338,36 +339,34 @@ struct AthleteCardBack: View {
 
             // WHAT THEY ARE GOOD AT (1 Dec 2026, Luther: the empty lower half
             // "can automatically say something about the student's actual
-            // strength … backed by the data"). Two lines; one short line
-            // when the coach also wrote something, so both fit.
+            // strength … backed by the data"). SET LIKE PRINT, not like a
+            // screen (same day: the first version — a rounded panel with
+            // coloured bars — "look[ed] like it's destined for digital UI not
+            // a printed card"): a ruled table in the frame's brown, a heavy
+            // rule above and below and a hairline between the lines, the
+            // strength at the left and its number set large at the right like
+            // the front's stats. Two lines; one line of running text when the
+            // coach also wrote something, so both fit.
             if !card.strengths.isEmpty {
                 if card.coachLine.isEmpty {
                     VStack(spacing: 6) {
                         sectionHeader(w.zh ? "亮点" : "Strengths")
-                        VStack(alignment: .leading, spacing: 8) {
-                            ForEach(AthleteStrengths.lead(card.strengths)) { strength in
-                                HStack(spacing: 9) {
-                                    Capsule().fill(accent).frame(width: 3, height: 28)
-                                    VStack(alignment: .leading, spacing: 1) {
-                                        Text(strength.title)
-                                            .font(.system(size: 14, weight: .bold))
-                                            .foregroundStyle(.black)
-                                        Text(strength.detail)
-                                            .font(.system(size: 11, weight: .medium))
-                                            .foregroundStyle(AthleteCardStyle.label)
-                                    }
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.7)
-                                }
+                        VStack(spacing: 0) {
+                            let shown = AthleteStrengths.lead(card.strengths)
+                            Rectangle().fill(AthleteCardStyle.frame).frame(height: 1.5)
+                            ForEach(Array(shown.enumerated()), id: \.element.id) { index, strength in
+                                if index > 0 { Rectangle().fill(AthleteCardStyle.frame.opacity(0.35)).frame(height: 0.5) }
+                                strengthRow(strength)
                             }
+                            Rectangle().fill(AthleteCardStyle.frame).frame(height: 1.5)
                         }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 10)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color.white.opacity(0.6), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
+                    // Its own height, always: sharing the card's height out,
+                    // the stack offered this block less than it needs and
+                    // the lines shrank to 70 % with room to spare below.
+                    .fixedSize(horizontal: false, vertical: true)
                 } else if let strength = card.strengths.first {
-                    Text("\(Text(strength.title).font(.system(size: 12, weight: .bold)).foregroundStyle(.black))  \(Text(strength.detail).font(.system(size: 11, weight: .medium)).foregroundStyle(AthleteCardStyle.label))")
+                    Text("\(Text(strength.title).font(.system(size: 12, weight: .heavy)).foregroundStyle(.black))  \(Text(strength.short).font(.system(size: 11, weight: .medium)).foregroundStyle(AthleteCardStyle.label))")
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                         .frame(maxWidth: .infinity)
@@ -407,6 +406,44 @@ struct AthleteCardBack: View {
         .overlay(RoundedRectangle(cornerRadius: AthleteCardLayout.corner, style: .continuous)
             .strokeBorder(AthleteCardStyle.frame, lineWidth: AthleteCardStyle.frameWidth))
         .environment(\.colorScheme, .light)
+    }
+
+    /// One strength as a line of a printed table: what it is and the fact
+    /// behind it at the left, its number large at the right over what the
+    /// number counts.
+    private func strengthRow(_ strength: AthleteStrengths.Strength) -> some View {
+        HStack(alignment: .center, spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(strength.title)
+                    .font(.system(size: 14, weight: .heavy))
+                    .foregroundStyle(.black)
+                Text(strength.detail)
+                    .font(.system(size: 10.5, weight: .medium))
+                    .foregroundStyle(AthleteCardStyle.label)
+                    .monospacedDigit()
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if let figure = strength.figure {
+                VStack(alignment: .trailing, spacing: 0) {
+                    Text(figure)
+                        .font(.system(size: 18, weight: .bold, design: .rounded))
+                        .foregroundStyle(.black)
+                        .monospacedDigit()
+                    if let label = strength.figureLabel {
+                        Text(label)
+                            .font(.system(size: 8, weight: .semibold))
+                            .tracking(0.6)
+                            .foregroundStyle(AthleteCardStyle.label)
+                    }
+                }
+                .lineLimit(1)
+                .fixedSize()
+            }
+        }
+        .padding(.vertical, 5)
+        .padding(.horizontal, 2)
     }
 
     private func legendItem(swatch: AnyView, _ label: String) -> some View {

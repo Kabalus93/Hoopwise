@@ -39,6 +39,11 @@ struct AthleteCardFacts: Equatable {
     let accentHex: String
     /// The month on the card (its first day).
     let month: Date
+    /// THE NUMBER IN THE FRONT'S CORNER (1 Dec 2026, Luther: "since this is
+    /// shared once a month, it should be the number of the month"): 12 on
+    /// December's card. It was the jersey number, on the few cards that had
+    /// one.
+    let monthNumber: Int
 
     /// This month: classes where their attendance was TAKEN (present, excused
     /// or absent — AttendanceMath's rule: unmarked is not absent), and how
@@ -170,6 +175,7 @@ struct AthleteCardFacts: Equatable {
         // …and how far its athletes stand from that average at most: the
         // chart's reach, the same on every card of the group.
         var groupEvaluation: [DrillAttribute: Double] = [:]
+        var groupRatings: [DrillAttribute: [Int]] = [:]
         var widest = 0.0
         var mateIds: [UUID] = []
         if let program, program.programType != .privateSessions {
@@ -178,6 +184,7 @@ struct AthleteCardFacts: Equatable {
             let mates = players.filter { members.contains($0.studentId) }
             for axis in DrillAttribute.allCases {
                 let ratings = mates.compactMap { $0.skills.rating(axis) }
+                groupRatings[axis] = ratings
                 guard ratings.count >= 2 else { continue }
                 let average = Double(ratings.reduce(0, +)) / Double(ratings.count)
                 groupEvaluation[axis] = average / 10
@@ -193,7 +200,7 @@ struct AthleteCardFacts: Equatable {
         }
         let strengths = AthleteStrengths.make(
             studentId: student.id, mates: mateIds, skills: player?.skills,
-            groupAverage: groupEvaluation.mapValues { $0 * 10 }, sessions: sessions,
+            groupRatings: groupRatings, sessions: sessions,
             attended: markedEver.filter { $0.actualAttendeeIds.contains(student.id) }.count,
             marked: markedEver.count, chinese: chinese, calendar: calendar)
 
@@ -221,6 +228,7 @@ struct AthleteCardFacts: Equatable {
             backdropHex: photoIsTransparent ? backdropHex : nil,
             accentHex: program?.colorHex ?? categoryHex,
             month: month.lowerBound,
+            monthNumber: calendar.component(.month, from: month.lowerBound),
             classesAttended: attendedThisMonth.count,
             classesExpected: markedThisMonth.count,
             gamesThisMonth: monthGames,

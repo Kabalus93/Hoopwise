@@ -3419,26 +3419,46 @@ strength … backed by the data … seen from numbers and on the oct".
   are unchanged. An athlete below the group everywhere now SHOWS as a small
   shape inside the ring — said to Luther, his call.
 - STRENGTHS (Services/AthleteStrengths.swift, pure; `AthleteCardFacts.
-  strengths`, strongest first, one a family): GAMES against program-mates
-  (≥ 3 games each, ≥ 4 such players; top = 1st of 4–5, top two of 6–8, top
-  three from 9, never on a tie wider than that) — Scorer (ranked on baskets),
-  Strong rebounder, Court vision (assists), Rim protector / Quick hands /
-  Defensive presence; on their own — Efficient scorer (≥ 12 shots, ≥ 50 %,
-  games counting misses), Consistent scorer (scored in ≥ 75 % of ≥ 5 games),
-  Looks for the pass (≥ 4 assists, more than baskets); RATINGS — "<skill>
-  stands out" (≥ 1 point above the group's average; the octagon's bulge, no
-  numbers printed), else "Best skill" (one or two skills clear of their own
-  average), "Most improved" (≥ 2 points since the first evaluation); Player
-  of the session ×N (≥ 2); attendance (≥ 90 % of ≥ 8 marked classes).
-  Nothing negative, nothing without its threshold; an athlete with no line
-  gets none. Bilingual by the Player card language; no level names.
-- ON THE CARD: "STRENGTHS" / 亮点 under This month — two lines
-  (`AthleteStrengths.lead`: the strongest, then the strongest from the other
-  side of the card when there is one, so a games line sits with an octagon
-  line); with a coach's line typed, ONE short line above it.
-- NOT DONE: the corner number is still the jersey number, shown only when
-  one is set (asked Luther what it should be). The back's "This month" is
-  empty on a card made in a month's first days.
+  strengths`, strongest first, one a family). AGAINST THE GROUP IT IS A
+  PERCENTILE (same day, Luther: "in the top whatever percentile of x
+  category"): `topPercent(level:of:)` = the share of the group level with or
+  ahead of the athlete, rounded UP to the next 5 (1st of 9 = 11 % → "TOP
+  15%"), and a line needs the TOP QUARTER of four or more — a tie wider than
+  a quarter is nobody's strength. GAMES against program-mates (≥ 3 games
+  each): Scorer (ranked on baskets), Strong rebounder, Court vision
+  (assists), Rim protector / Quick hands / Defensive presence; on their own —
+  Efficient scorer (≥ 12 shots, ≥ 50 %, games counting misses), Consistent
+  scorer (scored in ≥ 75 % of ≥ 5 games), Looks for the pass (≥ 4 assists,
+  more than baskets); RATINGS — "<skill> stands out" (top quarter of the
+  group's rated athletes on that skill; the octagon's bulge), else "Best
+  skill" (one or two skills clear of their own average), "Most improved"
+  (≥ 2 points since the first evaluation); Player of the session (≥ 2);
+  attendance (≥ 90 % of ≥ 8 marked classes). Each line = title, the fact
+  behind it (`detail`), a `figure` ("TOP 15%" / 前15%, "58%", "5/6", "+3",
+  "×3", "9/9") with its `figureLabel` ("GROUP · REBOUNDS" / 本组 · 篮板), and
+  `short` (the whole line in a few words). Nothing negative, nothing without
+  its threshold; an athlete with no line gets none. Bilingual by the Player
+  card language; no level names.
+- ON THE CARD, SET LIKE PRINT (same day, Luther: the first version — a
+  rounded white panel with coloured bars — "look[s] like it's destined for
+  digital UI not a printed card"): "STRENGTHS" / 亮点 under This month is a
+  RULED TABLE in the frame's brown — a 1.5 pt rule above and below, a
+  hairline between the two lines; each line = title (14 pt heavy) over the
+  fact at the left, the figure (18 pt rounded, like the front's stats) over
+  its label at the right. No panel, no rounded corners, no accent colour.
+  Two lines (`AthleteStrengths.lead`: the strongest, then the strongest from
+  the other side of the card when there is one, so a games line sits with an
+  octagon line); with a coach's line typed, ONE line of running text above
+  it (title + `short`). TRAP: the table needs `.fixedSize(vertical)` — the
+  back's VStack otherwise offers it less than its height and every line with
+  a minimumScaleFactor shrinks to 70 % with room to spare below.
+- THE CORNER NUMBER IS THE MONTH (same day, Luther: "since this is shared
+  once a month, it should be the number of the month"): `monthNumber` — 12
+  on December's card, on EVERY card. It was the jersey number, on the few
+  cards that had one; the jersey is no longer on the card (`jersey` stays in
+  the facts, unread by the card).
+- NOT DONE: the back's "This month" is empty on a card made in a month's
+  first days.
 Tests: AthleteStrengthsTests (TEST_RUNNER_HOOPWISE_RENDER_CARDS=1 writes
 sample spreads and prints the folder). Seen as renders only (made-up group);
 not on his data, not printed.
