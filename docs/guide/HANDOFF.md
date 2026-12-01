@@ -2,6 +2,8 @@
 
 Nov 30, 2026 · @Luther Mutombo
 
+> The words used here (age group, rung, slot, pathway, phase, session, program, dose) are defined in TERMS.md. In the app a "program" is a class; the Guide's program template is called a pathway.
+
 ## What is being handed over
 
 The HoopWise Guide is a training curriculum that lives in two places in the app: the drill library holds every activity, and each age category holds the structure that says which activity goes where. The link between the two is the rung.

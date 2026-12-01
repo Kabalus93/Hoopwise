@@ -10,6 +10,18 @@ import SwiftUI
 
 private var guideChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
+/// A drafted pathway or rung map (2 Dec 2026): not yet reviewed by Luther.
+struct GuideDraftBadge: View {
+    var body: some View {
+        Label(guideChinese ? "草稿 · 尚未审核" : "Draft · not yet reviewed", systemImage: "pencil.and.outline")
+            .font(.caption.weight(.semibold))
+            .padding(.horizontal, 8).padding(.vertical, 3)
+            .background(Color.orange.opacity(0.14), in: Capsule())
+            .foregroundStyle(.orange)
+            .accessibilityIdentifier("guide.draft")
+    }
+}
+
 /// The age groups that have a written pathway.
 private var guideAges: [String] {
     var seen = Set<String>()
@@ -116,6 +128,7 @@ struct GuideProgramCard: View {
             Text("\(guide.age) · \(Guide.shared.trackTitle(guide.track, chinese: zh))")
                 .font(.title3.weight(.bold))
                 .accessibilityIdentifier("guide.pathway")
+            if pathway.isDraft { GuideDraftBadge() }
             Text(zh ? "第 \(guide.phase) 阶段 · \(phase?.purpose(chinese: true) ?? "")"
                     : "Phase \(guide.phase) · \(phase?.purpose(chinese: false) ?? "")")
                 .font(.subheadline)
@@ -214,6 +227,7 @@ struct GuideFollowSheet: View {
                     if let pathway {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(Guide.shared.trackTitle(track, chinese: zh)).font(.headline)
+                            if pathway.isDraft { GuideDraftBadge() }
                             Text(zh ? "从第 \(pathway.entry) 阶段到第 \(pathway.target) 阶段"
                                     : "From stage \(pathway.entry) to stage \(pathway.target)")
                                 .font(.subheadline).foregroundStyle(.secondary)

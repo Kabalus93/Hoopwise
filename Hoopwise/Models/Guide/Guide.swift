@@ -234,6 +234,8 @@ nonisolated struct Guide: Codable {
         let age: String
         let note: String
         let slots: [Slot]
+        /// Drafted (2 Dec 2026), not yet reviewed by Luther.
+        var draft: Bool? = nil
     }
 
     /// One rung (or a range of stages taught together) at one age: its
@@ -278,8 +280,11 @@ nonisolated struct Guide: Codable {
         let note: String?
         let phases: [Phase]
         var summaryZh: String? = nil
+        /// Drafted (2 Dec 2026), not yet reviewed by Luther. U10's are his.
+        var draft: Bool? = nil
 
         var title: String { "\(age) \(track)" }
+        var isDraft: Bool { draft == true }
         var key: String { "\(age)-\(track)" }
     }
 

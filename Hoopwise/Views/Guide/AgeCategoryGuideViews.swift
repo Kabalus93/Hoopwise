@@ -187,9 +187,10 @@ struct AgeCategoryScreen: View {
                 let stages = group.tracks[track] ?? []
                 if let pathway = g.pathway(age: age, track: track) {
                     NavigationLink(destination: GuidePathwayScreen(pathway: pathway)) {
-                        trackRow(track, stages: stages, detail: zhGuide
+                        trackRow(track, stages: stages, detail: (zhGuide
                                  ? "\(pathway.phases.count) 个阶段 · \(pathway.phases.count * g.ages.sessionsPerPhase) 节课"
-                                 : "\(pathway.phases.count) phases · \(pathway.phases.count * g.ages.sessionsPerPhase) sessions",
+                                 : "\(pathway.phases.count) phases · \(pathway.phases.count * g.ages.sessionsPerPhase) sessions")
+                                 + (pathway.isDraft ? (zhGuide ? " · 草稿" : " · draft") : ""),
                                  written: true)
                     }
                     .accessibilityIdentifier("ageCategory.track.\(track)")
@@ -298,6 +299,7 @@ struct GuidePathwayScreen: View {
     var body: some View {
         List {
             Section {
+                if pathway.isDraft { GuideDraftBadge() }
                 Text(zhGuide ? (pathway.summaryZh ?? pathway.summary) : pathway.summary)
                 Text(zhGuide ? "阶梯 \(pathway.entry) → \(pathway.target)" : "Stage \(pathway.entry) → \(pathway.target)")
                     .font(.subheadline.weight(.semibold))
