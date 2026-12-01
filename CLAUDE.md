@@ -2890,6 +2890,36 @@ overlays riding existing JSON — no schema change.
   AgeCategoryGuideUITests (iPad mini). OrganizationUITests fails on the
   mini's demo store at "Main Court" (no such venue there — data, not this).
 Tests: GuideTests.
+- THE OTHER AGE GROUPS, DRAFTED (2 Dec 2026, Luther before going to bed:
+  "Do the other age groups too" → "Yes, draft them"). U6, U8, U12, U14 and U16
+  now have programs C / B / A (tools/guide/pathways/<AGE>-<T>.json) and a rung
+  map (tools/guide/slots/<AGE>.json), each carrying `"draft": true` — the app
+  shows `GuideDraftBadge` ("Draft · not yet reviewed", `guide.draft`) on the
+  class's Guide card, the follow sheet and the age category's pathway page;
+  `Pathway.isDraft`; U10 stays Luther's. Each age: a designer agent following
+  tools/guide/drafts/BRIEF.md (U10's method, the framework, the age rules, only
+  listed sources), an independent reviewer (tools/guide/drafts/<AGE>-review.md),
+  the designer applying it; the write-up for Luther is docs/guide/<AGE>_PROGRAMS
+  .md, ending with "Choices made for Luther to review" (every game–rung pairing,
+  every phase-order decision, the questions). Existing items reused are listed
+  in tools/guide/drafts/<AGE>-reuse.json and tagged by tools/guide/scripts/
+  apply_reuse.py (adds the age to `suits`). Library batch 18
+  (tools/library/audit/18-guide-ages/<AGE>-<group>/, brief BRIEF.md there)
+  wrote what the drafts still needed — U12 stage 6, U14 stage 7 / screening /
+  team offence 6, U16 stage 8 and team slots — writer and independent checker
+  per group as in batch 17; wire_slots.py takes only that age's groups.
+  Decisions taken while Luther slept (all in the docs): rebounding 5 keeps no
+  game at every age (Chaos Rebounding rejected twice); U8 keeps King ball (on
+  Luther's own U8 list); U14 and U16 C merge footwork / passing / shooting 1–2
+  (an exception, with U10's ball handling 1–2 as precedent); U16 splits team
+  defence 7–8 so the 1-2-1-1 press has a full-court game; U6 A is a HoopWise
+  original STRUCTURE (activities still sourced). docs/guide/TERMS.md defines
+  every word (linked from HANDOFF.md).
+  FIXED WITH IT: a slot that names no library item yet may leave
+  `libraryKeys` out — Guide.Technical decodes it as none (it failed the whole
+  Guide: a crash in debug, an EMPTY Guide in release); gen.py also writes [].
+  GuideTests.testEveryAgeGroupsSessionsFill fills every session of all 18
+  pathways (strict for the ages whose libraries are complete).
 
 ## Tracked shooting drills (20 Nov 2026, Luther)
 "Drills that are part of Hoopwise — added to a session they appear as an
