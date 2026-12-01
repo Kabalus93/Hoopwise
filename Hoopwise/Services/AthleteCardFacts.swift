@@ -5,7 +5,7 @@ import ImageIO
 // THE ATHLETE CARD (16 November 2026, Luther: "the student sharable cards …
 // finish this once and for all"; decided: ONE collectible card for the child
 // and the parents, shared any time and labelled with the month, as one image
-// for WeChat AND as A3 print sheets; the back shows what their classes
+// for WeChat AND as print sheets (A4 since 1 Dec 2026); the back shows what their classes
 // trained — the octagon — never a guessed rating).
 //
 // Pure: every number on the card is a fact the app has. Nothing is invented —
@@ -119,6 +119,23 @@ struct AthleteCardFacts: Equatable {
         return (athlete, group)
     }
 
+    /// A card made in a month's first days is LAST month's card (1 Dec 2026,
+    /// Luther, holding cards printed on the 1st: "This month" read "—" and 0,
+    /// and the card said December with nothing of December on it). Through
+    /// the 7th — one full week of the timetable, so every weekly class has
+    /// met once — the card is the month just ended: its name, the corner's
+    /// number and "This month" all say that month. From the 8th it is the
+    /// current month.
+    static let previousMonthThroughDay = 7
+
+    /// The month a card made on `date` is for.
+    static func cardMonth(for date: Date, calendar: Calendar = .current) -> ClosedRange<Date> {
+        let current = monthRange(containing: date, calendar: calendar)
+        guard calendar.component(.day, from: date) <= previousMonthThroughDay,
+              let before = calendar.date(byAdding: .day, value: -1, to: current.lowerBound) else { return current }
+        return monthRange(containing: before, calendar: calendar)
+    }
+
     /// The month containing `date`.
     static func monthRange(containing date: Date, calendar: Calendar = .current) -> ClosedRange<Date> {
         let start = calendar.date(from: calendar.dateComponents([.year, .month], from: date)) ?? date
@@ -131,7 +148,7 @@ struct AthleteCardFacts: Equatable {
                      coachLine: String = "", backdropHex: String? = nil,
                      now: Date = Date(), calendar: Calendar = .current,
                      chinese: Bool = AreaLanguage.isChinese(.playerCard)) -> AthleteCardFacts {
-        let month = monthRange(containing: now, calendar: calendar)
+        let month = cardMonth(for: now, calendar: calendar)
         let player = players.first { $0.studentId == student.id }
         let program = student.programId.flatMap { id in programs.first { $0.id == id } }
             ?? programs.first { $0.enrolledStudentIds.contains(student.id) }

@@ -107,7 +107,10 @@ final class AthleteStrengthsTests: XCTestCase {
     func testTheCornerIsTheMonth() {
         let card = AthleteCardFacts.make(student: students[0], players: [], programs: [program], sessions: [], drills: [],
                                          categoryHex: "#007AFF", coach: "", academy: "", now: now)
-        XCTAssertEqual(card.monthNumber, 12)
+        XCTAssertEqual(card.monthNumber, 11, "made on 1 December, it is November's card")
+        let later = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 8, hour: 12))!
+        XCTAssertEqual(AthleteCardFacts.make(student: students[0], players: [], programs: [program], sessions: [], drills: [],
+                                             categoryHex: "#007AFF", coach: "", academy: "", now: later).monthNumber, 12)
     }
 
     func testNothingIsRankedWithoutEnoughGamesOrPlayers() {

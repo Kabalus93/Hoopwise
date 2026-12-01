@@ -233,7 +233,7 @@ struct FlightyProgramDetailView: View {
 
                     Button(action: { choosingCardBackdrop = true }) {
                         Label(
-                            LocalizationManager.shared.currentLanguage == .chinese ? "打印球员卡（A3）" : "Print Player Cards (A3)",
+                            LocalizationManager.shared.currentLanguage == .chinese ? "打印球员卡（A4）" : "Print Player Cards (A4)",
                             systemImage: "rectangle.stack.badge.person.crop"
                         )
                     }
@@ -403,7 +403,7 @@ struct FlightyProgramDetailView: View {
         }
     }
 
-    /// The A3 print sheet of player cards for the program's athletes
+    /// The A4 print sheet of player cards for the program's athletes
     /// (AthleteCardRenderer).
     @MainActor
     private func exportPlayerCards(backdrop: CardBackdrop) {
@@ -422,7 +422,7 @@ struct FlightyProgramDetailView: View {
             }
             let month = AthleteCardMonth.label(Date(), chinese: isChinese)
             let safeName = program.name.replacingOccurrences(of: "/", with: "-")
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(safeName) - Player cards \(month) - A3.pdf")
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(safeName) - Player cards \(month) - A4.pdf")
             do {
                 try pdfData.write(to: url, options: .atomic)
                 exportedCardsURL = url

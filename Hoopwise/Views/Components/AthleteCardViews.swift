@@ -15,6 +15,41 @@ enum AthleteCardLayout {
     static let corner: CGFloat = 14
 }
 
+/// HOW A CARD'S EDGE IS DRAWN (1 Dec 2026, the print shop's review of the
+/// first run: the cut cards showed the brown border on two sides only and a
+/// white sliver on the others). On SCREEN — the app, the WeChat image — the
+/// card keeps its rounded corners and brown frame. For PRINT it has SQUARE
+/// corners, NO frame (a thin border at the edge is the first thing an off
+/// cut shows) and BLEED: every background runs `bleed` card points past the
+/// cut line on all four sides, so a cut that lands a millimetre off still
+/// lands on the card's own colour. Everything that must be read stays 3 mm
+/// or more inside the cut line.
+enum AthleteCardEdge: Equatable {
+    case screen
+    /// `bleed` in the card's own points (the card is 360 × 504).
+    case print(bleed: CGFloat)
+
+    var bleed: CGFloat {
+        if case .print(let bleed) = self { return bleed }
+        return 0
+    }
+    var isPrint: Bool { self != .screen }
+}
+
+private extension View {
+    /// The card's outline: rounded and framed on screen, left square and
+    /// unframed (its backgrounds running into the bleed) for print.
+    @ViewBuilder func cardOutline(_ edge: AthleteCardEdge) -> some View {
+        if edge.isPrint {
+            self.padding(edge.bleed)
+        } else {
+            self.clipShape(RoundedRectangle(cornerRadius: AthleteCardLayout.corner, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: AthleteCardLayout.corner, style: .continuous)
+                    .strokeBorder(AthleteCardStyle.frame, lineWidth: AthleteCardStyle.frameWidth))
+        }
+    }
+}
+
 private struct AthleteCardWords {
     let zh = AreaLanguage.isChinese(.playerCard)
 
@@ -41,6 +76,7 @@ private enum AthleteCardStyle {
 struct AthleteCardFront: View {
     static let headerHeight: CGFloat = 206
     let card: AthleteCardFacts
+    var edge: AthleteCardEdge = .screen
     private let w = AthleteCardWords()
 
     private var accent: Color { Color(hex: card.accentHex) }
@@ -58,16 +94,17 @@ struct AthleteCardFront: View {
             statsGrid
         }
         .frame(width: AthleteCardLayout.size.width, height: AthleteCardLayout.size.height, alignment: .top)
-        .background(AthleteCardStyle.stock)
-        .clipShape(RoundedRectangle(cornerRadius: AthleteCardLayout.corner, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: AthleteCardLayout.corner, style: .continuous)
-            .strokeBorder(AthleteCardStyle.frame, lineWidth: AthleteCardStyle.frameWidth))
+        .background { AthleteCardStyle.stock.padding(-edge.bleed) }
+        .cardOutline(edge)
         .environment(\.colorScheme, .light)
     }
 
-    // The court in the program's colour, the name over it, the number.
-    private var header: some View {
-        ZStack(alignment: .top) {
+    /// What lies behind the header's words. For print it runs `bleed` past
+    /// the card's top, left and right; the gradient's centre and reach, the
+    /// court and the shade stay exactly where they are on screen.
+    private var headerBackground: some View {
+        let bleed = edge.bleed
+        return ZStack(alignment: .bottom) {
             // A radial gradient from the photo (17 Nov 2026, Luther): clear
             // at the photo, the PHOTO'S OWN BACKGROUND colour at the edges
             // (else the program's), the court over it.
@@ -79,11 +116,24 @@ struct AthleteCardFront: View {
                            center: UnitPoint(x: 0.5, y: 1), startRadius: 0,
                            endRadius: (pow(AthleteCardLayout.size.width / 2, 2) + pow(Self.headerHeight, 2)).squareRoot())
             CourtArtwork(style: .halfCourt)
+                .frame(width: AthleteCardLayout.size.width, height: Self.headerHeight)
+                .clipped()
             // A light shade under the name so white type reads (none behind
             // dark type on a pale background).
             if !headerIsLight {
-                LinearGradient(colors: [.black.opacity(0.22), .clear], startPoint: .top, endPoint: .center)
+                VStack(spacing: 0) {
+                    Color.black.opacity(0.22).frame(height: bleed)
+                    LinearGradient(colors: [.black.opacity(0.22), .clear], startPoint: .top, endPoint: .center)
+                        .frame(height: Self.headerHeight)
+                }
             }
+        }
+        .frame(width: AthleteCardLayout.size.width + 2 * bleed, height: Self.headerHeight + bleed)
+    }
+
+    // The court in the program's colour, the name over it, the number.
+    private var header: some View {
+        ZStack(alignment: .top) {
             VStack(spacing: 4) {
                 Text(card.name.uppercased())
                     .font(.system(size: 24, weight: .heavy))
@@ -113,8 +163,8 @@ struct AthleteCardFront: View {
                 .padding(.trailing, 18)
                 .padding(.top, 18)
         }
-        .frame(height: Self.headerHeight)
-        .clipped()
+        .frame(width: AthleteCardLayout.size.width, height: Self.headerHeight, alignment: .top)
+        .background(alignment: .bottom) { headerBackground }
     }
 
     // The diamond | the photo over the header's edge | age, grade, height.
@@ -213,7 +263,7 @@ struct AthleteCardFront: View {
     // PPG APG RPG / STL BLK GAMES — averages over every game.
     private var statsGrid: some View {
         VStack(spacing: 0) {
-            Rectangle().fill(AthleteCardStyle.rule).frame(height: 1)
+            Rectangle().fill(AthleteCardStyle.rule).frame(height: 1).padding(.horizontal, -edge.bleed)
             HStack(spacing: 0) {
                 statCell(average(.points), w.zh ? "得分" : "PPG")
                 divider
@@ -221,12 +271,12 @@ struct AthleteCardFront: View {
                 divider
                 statCell(average(.rebounds), w.zh ? "篮板" : "RPG")
             }
-            Rectangle().fill(AthleteCardStyle.rule).frame(height: 1)
+            Rectangle().fill(AthleteCardStyle.rule).frame(height: 1).padding(.horizontal, -edge.bleed)
             HStack(spacing: 0) {
                 statCell(average(.steals), w.zh ? "抢断" : "STL")
-                divider
+                lastRowDivider
                 statCell(average(.blocks), w.zh ? "盖帽" : "BLK")
-                divider
+                lastRowDivider
                 statCell("\(card.gamesPlayed)", w.zh ? "比赛" : "GAMES")
             }
         }
@@ -236,6 +286,13 @@ struct AthleteCardFront: View {
 
     private var divider: some View {
         Rectangle().fill(AthleteCardStyle.rule).frame(width: 1)
+    }
+
+    /// The bottom row's dividers run off the card's foot for print (on
+    /// screen they stop at the frame).
+    private var lastRowDivider: some View {
+        Rectangle().fill(AthleteCardStyle.rule).frame(width: 1)
+            .padding(.bottom, edge.isPrint ? -(edge.bleed + AthleteCardStyle.frameWidth) : 0)
     }
 
     private func average(_ metric: GameStatsReport.Metric) -> String {
@@ -259,6 +316,7 @@ struct AthleteCardFront: View {
 
 struct AthleteCardBack: View {
     let card: AthleteCardFacts
+    var edge: AthleteCardEdge = .screen
     private let w = AthleteCardWords()
 
     private var accent: Color { Color(hex: card.accentHex) }
@@ -276,6 +334,10 @@ struct AthleteCardBack: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
+            // Its own height: a long name shrinks to fit the WIDTH, never
+            // because the stack shared the card's height out unevenly (a
+            // short name came out smaller on the cards with two strengths).
+            .fixedSize(horizontal: false, vertical: true)
 
             // THE ATHLETE AGAINST THE GROUP (27 Nov 2026, Luther's markup:
             // "make this a comparison against other players in the group —
@@ -401,10 +463,8 @@ struct AthleteCardBack: View {
         .padding(.top, 20)
         .padding(.bottom, 16)
         .frame(width: AthleteCardLayout.size.width, height: AthleteCardLayout.size.height)
-        .background(AthleteCardStyle.stock)
-        .clipShape(RoundedRectangle(cornerRadius: AthleteCardLayout.corner, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: AthleteCardLayout.corner, style: .continuous)
-            .strokeBorder(AthleteCardStyle.frame, lineWidth: AthleteCardStyle.frameWidth))
+        .background { AthleteCardStyle.stock.padding(-edge.bleed) }
+        .cardOutline(edge)
         .environment(\.colorScheme, .light)
     }
 
@@ -555,14 +615,30 @@ enum AthleteCardRenderer {
         image(AthleteCardSpread(card: card), scale: scale)
     }
 
-    // MARK: A3 print sheets
+    // MARK: A4 print sheets
 
-    /// A3 landscape in points.
-    static let pageSize = CGSize(width: 1190.55, height: 841.89)
-    /// 2.5 × 3.5 inches.
+    // PRINT-READY ON A4 (1 Dec 2026, the print shop's review: square corners,
+    // A4 — the only paper they stock —, each back exactly behind its own
+    // front, bleed, and no thin border at the edge). A4 landscape, EIGHT
+    // cards a sheet (4 × 2). Every card is drawn 3 mm larger on all four
+    // sides than it is cut (the bleed), so neighbouring cut lines are 6 mm
+    // apart and a cut that lands off still lands on the card's own colour.
+    // The cut marks stand in the sheet's margins only, in line with every cut:
+    // the guillotine runs straight across.
+
+    /// A4 landscape in points.
+    static let pageSize = CGSize(width: 841.89, height: 595.28)
+    /// 2.5 × 3.5 inches — where the card is cut.
     static let printSize = CGSize(width: 180, height: 252)
-    static let margin: CGFloat = 36
-    static let gutter: CGFloat = 14
+    /// 3 mm past the cut line on every side.
+    static let bleed: CGFloat = 3 * 72 / 25.4
+    /// Between two cards' cut lines: one card's bleed and its neighbour's.
+    static var gutter: CGFloat { 2 * bleed }
+    /// From the sheet's edge to the outer cut lines, at least: the bleed and
+    /// room for the cut marks, inside what an office laser can print.
+    static let margin: CGFloat = bleed + 18
+    static let markLength: CGFloat = 10
+    static let markGap: CGFloat = 3
 
     static var columns: Int { Int((pageSize.width - 2 * margin + gutter) / (printSize.width + gutter)) }
     static var rows: Int { Int((pageSize.height - 2 * margin + gutter) / (printSize.height + gutter)) }
@@ -598,9 +674,23 @@ enum AthleteCardRenderer {
                       width: printSize.width, height: printSize.height)
     }
 
-    /// Fronts on one page, backs on the next, each back behind its front
-    /// when printed double-sided the way `flip` says. Crop marks at every
-    /// card edge; in the page's spare top and bottom: which side it is, how
+    /// What is PRINTED for a card: its cut rectangle and the bleed round it.
+    static func bleedFrame(index: Int, back: Bool, flip: CardPrint.Flip) -> CGRect {
+        frame(index: index, back: back, flip: flip).insetBy(dx: -bleed, dy: -bleed)
+    }
+
+    /// One side as it is printed: square, unframed, with the bleed round it.
+    static func printPicture(_ card: AthleteCardFacts, back: Bool, lighten: CardPrint.Lighten = .off) -> UIImage? {
+        let printScale = printSize.width / AthleteCardLayout.size.width
+        let edge = AthleteCardEdge.print(bleed: bleed / printScale)
+        let side: AnyView = back ? AnyView(AthleteCardBack(card: card, edge: edge)) : AnyView(AthleteCardFront(card: card, edge: edge))
+        // 4× the print size: about 290 dpi on paper.
+        return image(side, scale: 4 * printScale).map { lighten.applied(to: $0) }
+    }
+
+    /// Fronts on one page, backs on the next, each back behind its own front
+    /// when printed double-sided the way `flip` says. Cut marks in the
+    /// margins in line with every cut; between them: which side it is, how
     /// to print it, a cross to check the two sides against the light, and a
     /// grey and colour bar for the print shop.
     static func printSheet(_ cards: [AthleteCardFacts], flip: CardPrint.Flip = CardPrint.flip,
@@ -608,7 +698,6 @@ enum AthleteCardRenderer {
                            chinese: Bool = AreaLanguage.isChinese(.playerCard)) -> Data? {
         guard !cards.isEmpty else { return nil }
         let renderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: pageSize))
-        let printScale = printSize.width / AthleteCardLayout.size.width
         let sheets = (cards.count + perPage - 1) / perPage
         return renderer.pdfData { context in
             for start in stride(from: 0, to: cards.count, by: perPage) {
@@ -617,104 +706,124 @@ enum AthleteCardRenderer {
                     context.beginPage()
                     let cg = context.cgContext
                     for (i, card) in batch.enumerated() {
-                        let frame = frame(index: i, back: back, flip: flip)
-                        let side: AnyView = back ? AnyView(AthleteCardBack(card: card)) : AnyView(AthleteCardFront(card: card))
-                        // 4× the print size: about 290 dpi on paper.
-                        if let picture = image(side, scale: 4 * printScale).map({ lighten.applied(to: $0) }) {
-                            if back, flip == .longEdge {
-                                cg.saveGState()
-                                cg.translateBy(x: frame.midX, y: frame.midY)
-                                cg.rotate(by: .pi)
-                                picture.draw(in: CGRect(x: -frame.width / 2, y: -frame.height / 2,
-                                                        width: frame.width, height: frame.height))
-                                cg.restoreGState()
-                            } else {
-                                picture.draw(in: frame)
-                            }
+                        let frame = bleedFrame(index: i, back: back, flip: flip)
+                        guard let picture = printPicture(card, back: back, lighten: lighten) else { continue }
+                        if back, flip == .longEdge {
+                            cg.saveGState()
+                            cg.translateBy(x: frame.midX, y: frame.midY)
+                            cg.rotate(by: .pi)
+                            picture.draw(in: CGRect(x: -frame.width / 2, y: -frame.height / 2,
+                                                    width: frame.width, height: frame.height))
+                            cg.restoreGState()
+                        } else {
+                            picture.draw(in: frame)
                         }
-                        cropMarks(around: frame, in: cg)
                     }
+                    cutMarks(in: cg)
                     pageFurniture(in: cg, back: back, sheet: start / perPage + 1, of: sheets, flip: flip, chinese: chinese)
                 }
             }
         }
     }
 
-    /// The words and marks outside the cards.
+    /// Every cut line of the sheet: both sides of each column, top and
+    /// bottom of each row. The same on the front and the back.
+    static var cutLines: (x: [CGFloat], y: [CGFloat]) {
+        let xs = (0..<columns).flatMap { col -> [CGFloat] in
+            let x = gridOrigin.x + CGFloat(col) * (printSize.width + gutter)
+            return [x, x + printSize.width]
+        }
+        let ys = (0..<rows).flatMap { row -> [CGFloat] in
+            let y = gridOrigin.y + CGFloat(row) * (printSize.height + gutter)
+            return [y, y + printSize.height]
+        }
+        return (xs, ys)
+    }
+
+    /// The outer edge of everything printed for the cards (the outer bleed).
+    static var inkBounds: CGRect {
+        let width = CGFloat(columns) * printSize.width + CGFloat(columns - 1) * gutter
+        let height = CGFloat(rows) * printSize.height + CGFloat(rows - 1) * gutter
+        return CGRect(x: gridOrigin.x, y: gridOrigin.y, width: width, height: height).insetBy(dx: -bleed, dy: -bleed)
+    }
+
+    /// A short line in the margin at each end of every cut — outside the
+    /// bleed, never on a card.
+    private static func cutMarks(in context: CGContext) {
+        let ink = inkBounds, lines = cutLines
+        context.saveGState()
+        context.setStrokeColor(UIColor.black.cgColor)
+        context.setLineWidth(0.4)
+        for x in lines.x {
+            context.move(to: CGPoint(x: x, y: ink.minY - markGap - markLength)); context.addLine(to: CGPoint(x: x, y: ink.minY - markGap))
+            context.move(to: CGPoint(x: x, y: ink.maxY + markGap)); context.addLine(to: CGPoint(x: x, y: ink.maxY + markGap + markLength))
+        }
+        for y in lines.y {
+            context.move(to: CGPoint(x: ink.minX - markGap - markLength, y: y)); context.addLine(to: CGPoint(x: ink.minX - markGap, y: y))
+            context.move(to: CGPoint(x: ink.maxX + markGap, y: y)); context.addLine(to: CGPoint(x: ink.maxX + markGap + markLength, y: y))
+        }
+        context.strokePath()
+        context.restoreGState()
+    }
+
+    /// The words and marks in the margins, between the cut marks: over the
+    /// first card which side and sheet it is, under the first two how to
+    /// print it, the same cross top and bottom at the sheet's middle, and
+    /// under the last card the print shop's grey and colour patches.
     private static func pageFurniture(in cg: CGContext, back: Bool, sheet: Int, of sheets: Int,
                                       flip: CardPrint.Flip, chinese zh: Bool) {
-        let grey = UIColor(white: 0.35, alpha: 1)
+        let grey = UIColor(white: 0.3, alpha: 1)
+        let ink = inkBounds
+        let attributes: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 6.5, weight: .semibold), .foregroundColor: grey]
+        let top = ink.minY - markGap - 9, bottom = ink.maxY + markGap + 1
+        func column(_ col: Int) -> CGFloat { gridOrigin.x + CGFloat(col) * (printSize.width + gutter) + 4 }
         let side = back ? (zh ? "背面" : "BACK") : (zh ? "正面" : "FRONT")
-        let title = zh ? "\(side) · 第 \(sheet)/\(sheets) 张 · HoopWise 球员卡"
-                       : "\(side) · sheet \(sheet) of \(sheets) · HoopWise player cards"
-        (title as NSString).draw(at: CGPoint(x: gridOrigin.x, y: 34),
-                                 withAttributes: [.font: UIFont.systemFont(ofSize: 11, weight: .bold), .foregroundColor: grey])
-        let how = CardPrint.oneLine(flip: flip, chinese: zh)
-        (how as NSString).draw(at: CGPoint(x: gridOrigin.x, y: 50),
-                               withAttributes: [.font: UIFont.systemFont(ofSize: 9), .foregroundColor: grey])
+        let title = zh ? "\(side) · 第 \(sheet)/\(sheets) 张 · HoopWise 球员卡" : "\(side) · sheet \(sheet) of \(sheets) · HoopWise player cards"
+        (title as NSString).draw(at: CGPoint(x: column(0), y: top), withAttributes: attributes)
+        let how = CardPrint.sheetLines(flip: flip, chinese: zh)
+        (how.0 as NSString).draw(at: CGPoint(x: column(0), y: bottom), withAttributes: attributes)
+        (how.1 as NSString).draw(at: CGPoint(x: column(1), y: bottom), withAttributes: attributes)
 
-        // The same cross at the page's centre on both sides: held to the
-        // light, the two must sit on each other.
-        let centre = CGPoint(x: pageSize.width / 2, y: gridOrigin.y / 2 + 22)
+        // The same cross at the sheet's middle, top and bottom, on both
+        // sides: held to the light, the two must sit on each other. It
+        // stands between two columns' cut marks.
         cg.saveGState()
         cg.setStrokeColor(grey.cgColor)
-        cg.setLineWidth(0.5)
-        cg.move(to: CGPoint(x: centre.x - 9, y: centre.y)); cg.addLine(to: CGPoint(x: centre.x + 9, y: centre.y))
-        cg.move(to: CGPoint(x: centre.x, y: centre.y - 9)); cg.addLine(to: CGPoint(x: centre.x, y: centre.y + 9))
-        cg.strokePath()
-        cg.strokeEllipse(in: CGRect(x: centre.x - 5, y: centre.y - 5, width: 10, height: 10))
-        let mirrored = CGPoint(x: centre.x, y: pageSize.height - centre.y)
-        cg.move(to: CGPoint(x: mirrored.x - 9, y: mirrored.y)); cg.addLine(to: CGPoint(x: mirrored.x + 9, y: mirrored.y))
-        cg.move(to: CGPoint(x: mirrored.x, y: mirrored.y - 9)); cg.addLine(to: CGPoint(x: mirrored.x, y: mirrored.y + 9))
-        cg.strokePath()
-        cg.strokeEllipse(in: CGRect(x: mirrored.x - 5, y: mirrored.y - 5, width: 10, height: 10))
+        cg.setLineWidth(0.4)
+        for y in [ink.minY - markGap - markLength / 2, ink.maxY + markGap + markLength / 2] {
+            let centre = CGPoint(x: pageSize.width / 2, y: y)
+            cg.move(to: CGPoint(x: centre.x - 5, y: centre.y)); cg.addLine(to: CGPoint(x: centre.x + 5, y: centre.y))
+            cg.move(to: CGPoint(x: centre.x, y: centre.y - 5)); cg.addLine(to: CGPoint(x: centre.x, y: centre.y + 5))
+            cg.strokePath()
+            cg.strokeEllipse(in: CGRect(x: centre.x - 2.5, y: centre.y - 2.5, width: 5, height: 5))
+        }
         cg.restoreGState()
 
         // The print shop's check, on the front only: eleven greys from white
         // to black (each step must be told from the next) and six colours.
         guard !back else { return }
-        let patch: CGFloat = 18, y = pageSize.height - 58
-        var x = gridOrigin.x
+        let patch: CGFloat = 8, y = ink.maxY + markGap + 1
+        let start = column(columns - 1)
+        var x = start
         for step in 0...10 {
             cg.setFillColor(UIColor(white: 1 - CGFloat(step) / 10, alpha: 1).cgColor)
             cg.fill(CGRect(x: x, y: y, width: patch, height: patch))
             x += patch
         }
         cg.setStrokeColor(UIColor(white: 0.6, alpha: 1).cgColor)
-        cg.setLineWidth(0.4)
-        cg.stroke(CGRect(x: gridOrigin.x, y: y, width: patch * 11, height: patch))
-        x += 12
+        cg.setLineWidth(0.3)
+        cg.stroke(CGRect(x: start, y: y, width: patch * 11, height: patch))
+        x += 6
         for colour in [UIColor.red, .green, .blue, .cyan, .magenta, .yellow] {
             cg.setFillColor(colour.cgColor)
             cg.fill(CGRect(x: x, y: y, width: patch, height: patch))
             x += patch
         }
-        let check = zh ? "色彩检查：11 级灰阶应每一级都能分清（最深两级不应糊成一片）；文件为 sRGB。"
-                       : "Colour check: all 11 greys should be told apart (the two darkest must not merge). The file is sRGB."
-        (check as NSString).draw(at: CGPoint(x: x + 12, y: y + 4),
-                                 withAttributes: [.font: UIFont.systemFont(ofSize: 9), .foregroundColor: grey])
-    }
-
-    private static func cropMarks(around frame: CGRect, in context: CGContext) {
-        let length: CGFloat = 7, offset: CGFloat = 3
-        context.saveGState()
-        context.setStrokeColor(UIColor(white: 0.6, alpha: 1).cgColor)
-        context.setLineWidth(0.4)
-        for x in [frame.minX, frame.maxX] {
-            context.move(to: CGPoint(x: x, y: frame.minY - offset - length)); context.addLine(to: CGPoint(x: x, y: frame.minY - offset))
-            context.move(to: CGPoint(x: x, y: frame.maxY + offset)); context.addLine(to: CGPoint(x: x, y: frame.maxY + offset + length))
-        }
-        for y in [frame.minY, frame.maxY] {
-            context.move(to: CGPoint(x: frame.minX - offset - length, y: y)); context.addLine(to: CGPoint(x: frame.minX - offset, y: y))
-            context.move(to: CGPoint(x: frame.maxX + offset, y: y)); context.addLine(to: CGPoint(x: frame.maxX + offset + length, y: y))
-        }
-        context.strokePath()
-        context.restoreGState()
     }
 }
 #endif
 
-/// HOW THE A3 CARD SHEETS ARE PRINTED (27 Nov 2026, Luther: the backs came
+/// HOW THE CARD SHEETS ARE PRINTED (A4 since 1 Dec 2026; they were A3) (27 Nov 2026, Luther: the backs came
 /// out off their fronts and the colours "absolutely dark" — "add
 /// instructions for printing quality and colour calibrating so this process
 /// isn't a headache"). Two device settings and the words for the print shop.
@@ -774,30 +883,32 @@ enum CardPrint {
         set { UserDefaults.standard.set(newValue.rawValue, forKey: "cards.print.lighten") }
     }
 
-    /// The line printed on every sheet.
-    static func oneLine(flip: Flip, chinese zh: Bool) -> String {
-        zh ? "A3 横向 · 实际大小 100%（不要“适合页面”）· 双面打印，\(flip.title(chinese: true)) · 250–300 克铜版纸或哑粉纸 · 先打一张对光检查十字"
-           : "A3 landscape · actual size 100 % (no “fit to page”) · double-sided, flip on the \(flip.title(chinese: false).lowercased()) · 250–300 gsm coated or matte card · print one sheet first and check the crosses against the light"
+    /// The two short lines printed in every sheet's bottom margin.
+    static func sheetLines(flip: Flip, chinese zh: Bool) -> (String, String) {
+        zh ? ("A4 横向 · 实际大小 100%（不要“适合页面”）", "双面打印 · \(flip.title(chinese: true)) · 沿边缘裁切线直切")
+           : ("A4 landscape · actual size 100 %, never “fit to page”", "Double-sided · flip on the \(flip.title(chinese: false).lowercased()) · cut straight across at the marks")
     }
 
     /// The full instructions, to read in the app and to send with the file.
     static func instructions(flip: Flip, chinese zh: Bool) -> [String] {
         zh ? [
-            "纸张：A3，横向。250–300 克铜版纸或哑粉纸（普通 80 克纸会透、会软）。",
+            "纸张：A4，横向，每张 8 张卡。250–300 克铜版纸或哑粉纸（普通 80 克纸会透、会软）。",
             "大小：实际大小 / 100%。不要选“适合页面”或“缩放以适合”——缩小后正反面和裁切线都会错位。",
-            "双面：双面打印，\(flip.title(chinese: true))。如果打印店的机器只能另一种翻法，在这里改成另一种再导出。",
-            "先打一张：对着光看，纸张上下两个十字的正反面应当重合；每张卡四角的裁切线也应正反对齐。对不上就不要整批打。",
+            "双面：双面打印，\(flip.title(chinese: true))。每张背面正好在自己正面的背后。如果打印店的机器只能另一种翻法，在这里改成另一种再导出。",
+            "先打一张：对着光看，纸张上下两个十字的正反面应当重合，边缘的裁切线也应正反对齐。对不上就不要整批打。",
+            "裁切：沿纸张四边的短线直线裁切（切到底）。每张卡四周都有 3 毫米出血，相邻两张卡之间有两条裁切线，相距 6 毫米——两条都要切。成品 63.5 × 88.9 毫米，直角。",
+            "出血：卡片的底色超出裁切线 3 毫米，没有边框，所以裁切偏一点也看不出来。重要内容都在裁切线内 3 毫米以上。",
             "颜色：文件是 sRGB。请用彩色、照片/图像模式打印，关闭“省墨”“鲜艳”“自动增强”。",
-            "偏暗时：看正面底部的灰阶条——11 级应每级都能分清。最深的几级糊在一起，说明机器偏深：请店家调低浓度（密度），或在这里选“稍亮 / 更亮”重新导出。",
-            "裁切：沿每张卡四角的短线裁。卡片是 63.5 × 88.9 毫米（标准球星卡大小）。",
+            "偏暗时：看正面右下角的灰阶条——11 级应每级都能分清。最深的几级糊在一起，说明机器偏深：请店家调低浓度（密度），或在这里选“稍亮 / 更亮”重新导出。",
         ] : [
-            "Paper: A3, landscape. 250–300 gsm coated or matte card (plain 80 gsm paper shows through and goes limp).",
-            "Size: actual size / 100 %. Never “fit to page” or “scale to fit” — a shrunk sheet puts the two sides and the crop marks out of line.",
-            "Two sides: double-sided, flip on the \(flip.title(chinese: false).lowercased()). If the shop’s machine can only turn the other way, change it here and export again.",
-            "One sheet first: hold it to the light. The two crosses at the top and bottom must sit on each other front and back, and so must the crop marks at each card’s corners. If they don’t, don’t print the batch.",
+            "Paper: A4, landscape, eight cards a sheet. 250–300 gsm coated or matte card (plain 80 gsm paper shows through and goes limp).",
+            "Size: actual size / 100 %. Never “fit to page” or “scale to fit” — a shrunk sheet puts the two sides and the cut marks out of line.",
+            "Two sides: double-sided, flip on the \(flip.title(chinese: false).lowercased()). Each back lies exactly behind its own front. If the shop’s machine can only turn the other way, change it here and export again.",
+            "One sheet first: hold it to the light. The two crosses at the top and bottom must sit on each other front and back, and so must the cut marks at the edges. If they don’t, don’t print the batch.",
+            "Cutting: cut straight across the sheet at the short marks on its four edges. Every card has 3 mm of bleed all round, so between two neighbouring cards there are TWO cut lines 6 mm apart — cut both. A finished card is 63.5 × 88.9 mm (2.5 × 3.5 in), square corners.",
+            "Bleed: each card’s background runs 3 mm past its cut line and there is no border, so a cut that lands slightly off does not show. Everything that must be read is 3 mm or more inside the cut.",
             "Colour: the file is sRGB. Print in colour, photo / image mode, with “toner save”, “vivid” and “auto enhance” off.",
-            "If it comes out dark: look at the grey bar under the fronts — all 11 steps should be told apart. If the darkest ones merge, the machine prints heavy: ask the shop to lower the density, or choose “A little lighter / Lighter” here and export again.",
-            "Cutting: cut along the short lines at each card’s corners. A card is 63.5 × 88.9 mm (2.5 × 3.5 in, the standard trading card).",
+            "If it comes out dark: look at the grey bar at the bottom right of the fronts — all 11 steps should be told apart. If the darkest ones merge, the machine prints heavy: ask the shop to lower the density, or choose “A little lighter / Lighter” here and export again.",
         ]
     }
 }

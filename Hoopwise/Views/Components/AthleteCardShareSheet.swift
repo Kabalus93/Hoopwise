@@ -50,7 +50,7 @@ extension DataManager {
 }
 
 /// Share an athlete's card: the card as it will be sent (front and back), a
-/// line from the coach, then Share image (WeChat) or an A3 print sheet.
+/// line from the coach, then Share image (WeChat) or an A4 print sheet.
 struct AthleteCardShareSheet: View {
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
@@ -99,7 +99,7 @@ struct AthleteCardShareSheet: View {
                         .buttonStyle(.glassProminent)
                         .accessibilityIdentifier("athleteCard.shareImage")
                         Button(action: printSheet) {
-                            Label(isChinese ? "A3 打印页" : "A3 print sheet", systemImage: "printer")
+                            Label(isChinese ? "A4 打印页" : "A4 print sheet", systemImage: "printer")
                                 .font(.body.weight(.semibold))
                                 .frame(maxWidth: .infinity, minHeight: 44)
                         }
@@ -193,7 +193,7 @@ struct AthleteCardShareSheet: View {
             problem = isChinese ? "生成 PDF 失败" : "The PDF could not be made."
             return
         }
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(fileStem) - A3.pdf")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(fileStem) - A4.pdf")
         do {
             try pdf.write(to: url, options: .atomic)
             shareItems = [url]
@@ -266,7 +266,7 @@ struct CardBackdropPicker: View {
     }
 }
 
-/// How the A3 sheet is printed (27 Nov 2026): which way the shop's machine
+/// How the A4 sheet is printed (27 Nov 2026): which way the shop's machine
 /// turns the sheet, a lift for a machine that prints dark, and the
 /// instructions for the print shop — to read here and to copy into a message.
 struct CardPrintOptions: View {
@@ -288,8 +288,8 @@ struct CardPrintOptions: View {
                 }
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("cardPrint.flip")
-                Text(isChinese ? "横向 A3 一般选短边翻转。正反面对不上、背面倒过来时，换另一种。"
-                               : "Short edge is the usual one for a landscape A3. If the backs come out on the wrong cards or upside down, choose the other.")
+                Text(isChinese ? "横向 A4 一般选短边翻转。正反面对不上、背面倒过来时，换另一种。"
+                               : "Short edge is the usual one for a landscape A4. If the backs come out on the wrong cards or upside down, choose the other.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             VStack(alignment: .leading, spacing: 6) {

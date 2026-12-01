@@ -2,7 +2,7 @@ import XCTest
 
 /// The player card (16 Nov 2026): the athlete profile and the quick peep both
 /// open the same share sheet — the card as it will be sent, a coach's line,
-/// Share image and A3 print sheet. Demo store.
+/// Share image and A4 print sheet. Demo store.
 final class AthleteCardUITests: XCTestCase {
 
     private func launch(_ shot: String) -> XCUIApplication {

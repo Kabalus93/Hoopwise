@@ -3475,11 +3475,60 @@ strength … backed by the data … seen from numbers and on the oct".
   on December's card, on EVERY card. It was the jersey number, on the few
   cards that had one; the jersey is no longer on the card (`jersey` stays in
   the facts, unread by the card).
-- NOT DONE: the back's "This month" is empty on a card made in a month's
-  first days.
+- A CARD MADE IN A MONTH'S FIRST WEEK IS LAST MONTH'S (same day, Luther:
+  "fix the empty 'this month' on cards made early in the month" — cards
+  printed on 1 December said December with "—" and 0). `AthleteCardFacts.
+  cardMonth(for:)`: through the 7th (`previousMonthThroughDay` — one full
+  week, so every weekly class has met) the card is the month just ended: the
+  month pill, the back's header, the corner number and "This month" all say
+  that month; from the 8th the current month. One rule by DATE for every
+  card, so a class printed together is one month. The in-app card follows.
 Tests: AthleteStrengthsTests (TEST_RUNNER_HOOPWISE_RENDER_CARDS=1 writes
 sample spreads and prints the folder). Seen as renders only (made-up group);
 not on his data, not printed.
+
+## The card sheet is print-ready on A4 (1 Dec 2026, the print shop's review)
+Luther passed on the shop's five points after the first run (cut cards showed
+the brown border on two sides and a white sliver on the others): square
+corners; A4, the only paper they stock; each back exactly behind its own
+front; bleed; no thin border at the edge. THIS REPLACES THE A3 SHEET.
+- ON SCREEN NOTHING CHANGED: the app's card and the WeChat image keep the
+  rounded corners and the brown frame. `AthleteCardEdge` (.screen |
+  .print(bleed:)) on AthleteCardFront / AthleteCardBack; `.cardOutline`.
+- THE PRINTED CARD: SQUARE corners, NO frame, and every background runs
+  3 mm (`AthleteCardRenderer.bleed`) past the cut line on all four sides —
+  the cream stock, the header's gradient and shade (its centre and reach
+  unmoved; the court lines stop at the cut), the stats grid's rules. Nothing
+  that must be read is closer than 3 mm to the cut (the corner number's ring
+  is the nearest, 3.2 mm; the back's academy line 2.8 mm from the foot).
+  `AthleteCardRenderer.printPicture(_:back:)`.
+- THE SHEET: A4 LANDSCAPE, EIGHT cards (4 × 2), cut size still 2.5 × 3.5 in.
+  Cut lines of neighbours are 6 mm apart (each card's own bleed between), so
+  there are two cuts between cards. The grid is centred, so `frame` /
+  `bleedFrame(index:back:flip:)` put each back behind its own front for both
+  flips (short edge = columns swap; long edge = rows swap, back head down).
+  CUT MARKS only in the margins, in line with every cut (`cutLines`, 8 × 4),
+  3 pt outside the bleed, 10 pt long, never on a card — the guillotine runs
+  straight across. Margins beyond the bleed are ~27 pt: the sheet's words
+  are two 6.5 pt lines between the marks (which side and sheet over card 1;
+  A4 · 100 % and double-sided · which flip under cards 1 and 2), the
+  hold-to-the-light cross top and bottom at the sheet's middle, and the grey
+  and colour patches (8 pt) under the last card, fronts only.
+  `CardPrint.sheetLines`, `instructions` (now eight lines: A4, the two cuts
+  6 mm apart, what bleed is). Labels and file names say A4.
+- TRAP FOUND ON THE WAY: moving the header's gradient into a `.background`
+  left the header ZStack only as tall as its words, and `.frame(height:)`
+  centres — the name and corner number slid 60 pt down the card, on screen
+  too. The frame is `alignment: .top`; AthleteCardPrintTests pins the ring's
+  place. Same family as the back's name: it needed `.fixedSize(vertical)`.
+- CHECKED (renders from AthleteCardPrintTests, made-up group): the PDF's
+  pages are A4; ink reaches every corner of each bleed; the colour carries
+  on across all four cut lines, front and back; the back page mirrored over
+  the front puts every back on its own front; a card cut 1 mm off shows no
+  border and no white. TEST_RUNNER_HOOPWISE_RENDER_CARDS=1 writes the PDF,
+  each page, the two sides laid on each other and a card cut 1 mm off, and
+  prints the folder. NOT checked: on paper, on the shop's machine, with real
+  photos, the long-edge flip as a picture.
 
 ## The Mac is a film room (25 Nov 2026, Luther)
 "HoopWise on the Mac (not iPad, not iOS) should feel like a quiet, well-lit

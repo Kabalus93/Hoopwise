@@ -401,7 +401,7 @@ struct FlightySessionPageView: View {
 
                         Button(action: { choosingCardBackdrop = true }) {
                             Label(
-                                LocalizationManager.shared.currentLanguage == .chinese ? "打印球员卡（A3）" : "Print Player Cards (A3)",
+                                LocalizationManager.shared.currentLanguage == .chinese ? "打印球员卡（A4）" : "Print Player Cards (A4)",
                                 systemImage: "rectangle.stack.badge.person.crop"
                             )
                         }
@@ -709,7 +709,7 @@ struct FlightySessionPageView: View {
         session.updatedAt = fresh.updatedAt
     }
 
-    /// The A3 print sheet of player cards (AthleteCardRenderer) for the
+    /// The A4 print sheet of player cards (AthleteCardRenderer) for the
     /// session's roster — who it expects plus anyone marked; its stored roster
     /// is often empty, so it used to export nobody.
     @MainActor
@@ -729,7 +729,7 @@ struct FlightySessionPageView: View {
             }
             let month = AthleteCardMonth.label(Date(), chinese: isChinese)
             let safeName = session.title.replacingOccurrences(of: "/", with: "-")
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(safeName) - Player cards \(month) - A3.pdf")
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(safeName) - Player cards \(month) - A4.pdf")
             do {
                 try pdfData.write(to: url, options: .atomic)
                 exportedCardsURL = url

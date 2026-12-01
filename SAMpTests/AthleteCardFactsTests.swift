@@ -157,7 +157,7 @@ final class AthleteCardFactsTests: XCTestCase {
                                             categoryHex: "#007AFF", coach: "Jordan", academy: "Riverside", now: now).groupEvaluation.isEmpty)
     }
 
-    /// The A3 sheet (27 Nov 2026 — the printed backs sat off their fronts):
+    /// The print sheet (27 Nov 2026 — the printed backs sat off their fronts):
     /// the grid is centred, and each back is where its front lands when the
     /// sheet is turned over, either way.
     @MainActor func testEachBackLiesBehindItsFrontWhicheverWayTheSheetTurns() {
@@ -179,6 +179,6 @@ final class AthleteCardFactsTests: XCTestCase {
         }
         XCTAssertEqual(CardPrint.instructions(flip: .shortEdge, chinese: false).count,
                        CardPrint.instructions(flip: .longEdge, chinese: true).count)
-        XCTAssertTrue(CardPrint.oneLine(flip: .longEdge, chinese: false).contains("long edge"))
+        XCTAssertTrue(CardPrint.sheetLines(flip: .longEdge, chinese: false).1.contains("long edge"))
     }
 }
