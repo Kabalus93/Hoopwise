@@ -1,0 +1,51 @@
+{
+ "U12|routine|Extending range to the three-point line": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: 'receive the ball low' (receive it in a low body position, ready to rise) is rendered 低位接球 in howItRunsZh and stepsZh[1]. 低位 is the glossary's low post / block, so it reads 'catch in the low post' — wrong for a three-point shot. Fixed to 压低身体接球."
+  ],
+  "fixed": {
+   "howItRunsZh": "在不改变投篮动作的前提下，把稳定的投篮距离扩大到三分线：多出来的力量来自双腿，所以三分线外的投篮和罚球线上的投篮看起来应该一样，只是腿用得更多。压低身体接球、正对篮筐，接球后马上起跳。先原地从场上各个位置练，再接传球、在移动中投三分（先一二步，再跳步），最后运球后投三分（先一二步，再跳步）。",
+   "stepsZh": [
+    "先原地投三分球，从场上各个位置投，不加入惯性和移动。",
+    "压低身体接球、正对篮筐，接球后马上起跳投篮，腿比在罚球线投篮时用得更多。",
+    "各个位置都投得顺手后，接传球并在移动中进入三分投篮，用一二步。",
+    "然后用跳步接传球投篮。",
+    "再练运球后投三分：先用一二步，再用跳步。"
+   ]
+  }
+ },
+ "U12|routine|Post shooting off a pass: one-two step, reverse pivot, hop": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|Post move progression on the low block": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: 'spin back' is rendered 转身回拉 (howItRunsZh, stepsZh front e and reverse c). 回拉 is the pull-back (回拉运球) in Chinese coaching, so it reads as a pull-back dribble; the book's move is a spin back the other way after the middle is cut off. Fixed to 回转身 (literal 'spin back', no direction claimed).",
+   "Chinese: 'seal D on rear' (front a) is rendered 用后背封住防守人 ('with your back'); the book's 'rear' is the backside. Fixed to 用臀部封住防守人.",
+   "Checked and right: the book prints front pivots a)–e) then one line 'Repeat a-e (using drop step middle, pivots baseline)', reverse pivots a)–e) then 'Repeat a-e (using reverse pivot baseline, baseline foot pivot foot)', then four detail bullets (the last two kept as variations) — the 16 steps follow that exactly; 'whip base leg' read as the baseline-side leg agrees with 'fake base' in d) and with the spin back toward the baseline."
+  ],
+  "fixed": {
+   "howItRunsZh": "在低位按顺序练进攻动作和反击动作。内线站在低位、位置低但在低位标记上方；双手接球，把球护到下巴处，再观察防守人的位置（接球、护球、观察），然后根据防守人的位置得分。先练前转身的五个动作（撤步、转身跳投或半勾手、上下步、突中路、突中路后回转身），再换方向重复；然后练后转身的五个动作，再换方向重复——两只脚的脚步都要练，两只手都要会终结。脚步熟练后注重细节；再加入身体接触和对投篮的干扰，最后加上真人防守。",
+   "stepsZh": [
+    "在低位站好，位置要低，但在低位标记的上方。",
+    "接球时迅速完成“三个C”：双手接球；把球拿到下巴处护好；观察防守人的位置。",
+    "前转身（向底线撤步，向中路转身）——a）撤步：防守人在上方一侧；脚尖指向篮筐，用臀部封住防守人，双手有力地起跳打板得分。",
+    "b）转身跳投或半勾手：防守人在上方一侧或身后；向底线做撤步假动作，向远离防守人的方向转身，在高点出手。",
+    "c）上下步：步法同b），然后向中路做投篮假动作；防守人起跳后，用身体封住防守人，在外侧护球，打板得分。",
+    "d）突中路：防守人在上方或身后时向底线做假动作，在下方时向中路转身；投篮假动作后运球横穿罚球区，用身体护球。",
+    "e）突中路后回转身：步法同d）；如果防守人堵住突中路，就回转身，在活球运球中甩动靠底线的腿封住防守人，在高点打板得分。",
+    "用向中路撤步、向底线转身，重复a）到e）。",
+    "后转身（向中路后转身，靠中路的脚做轴心脚）——a）跳投：防守人在下方一侧或身后；用后转身拉开空间，球举高，肩膀正对篮筐，在高点出手。",
+    "b）突中路，到另一侧上篮：同a），然后做投篮假动作；防守人开身让出中路时，用身体护球，打板得分。",
+    "c）突中路后回转身：同b）；防守人起跳封突中路时，甩腿封住防守人，球贴近身体，在高点打板得分。",
+    "d）突中路，假转身，中路跳投：同c）；防守人先扑突破、又扑转身时，在高点跳投出手。",
+    "e）突中路，转身/跳投，上下步：同d）；防守人在中路起跳封投篮时，跨步做上下步，轴心脚不离地，护好球，在高点出手。",
+    "用向底线后转身（靠底线的脚做轴心脚），重复a）到e）。",
+    "脚步熟练、会读防守后注重细节：做动作时球保持在高处，脚步干净利落，封位并用好身体，打板时出手柔和，跳投时手感细腻。",
+    "投不进的球要接着投进一个；所有动作都用比赛速度，大量重复。"
+   ]
+  }
+ }
+}

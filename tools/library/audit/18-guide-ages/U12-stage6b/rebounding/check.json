@@ -1,0 +1,18 @@
+{
+ "U12|routine|Face-to-face block out": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|Help-side block out": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|Blocking out in rotation": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|routine|Blocking out when outnumbered": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

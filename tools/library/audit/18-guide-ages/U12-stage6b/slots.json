@@ -1,0 +1,31 @@
+{
+  "shooting.6": {
+    "technical": [
+      "U12|routine|Extending range to the three-point line",
+      "U12|routine|Post shooting off a pass: one-two step, reverse pivot, hop",
+      "U12|routine|Post move progression on the low block"
+    ],
+    "game": "U12|smallGames|On the Block 1 on 1 Game",
+    "note": "USA Basketball Advanced Shooting Skills 6, 8 and 9 (p.268–276): range first, then the post — shooting off a pass, then the move progression. Skill 7 (shooting off screens, p.270–271) is left out: screens are closed at U12. All three are skill descriptions without a drill set-up. The book writes Skill 6 for the three-point line; the age's three-point distance is Luther's call. The game (Jr. NBA On the Block 1 on 1, All-Star Plan 4) serves the post half only; range has no game."
+  },
+  "rebounding.6": {
+    "technical": [
+      "U12|routine|Face-to-face block out",
+      "U12|routine|Help-side block out",
+      "U12|routine|Blocking out in rotation",
+      "U12|routine|Blocking out when outnumbered"
+    ],
+    "game": "U12|compete|Square Rebounding",
+    "note": "USA Basketball Advanced Defensive Rebounding Skills 1–4 (p.249–251) in the book's order; the level's overview (every shot a miss, hands up, play the ball) opens the first item. Double teams, which the book names among the causes of rotation and disadvantage block-outs, are left out. All four are skill descriptions without a drill set-up. Game: the existing Jr. NBA Square Rebounding, already tagged rebounding.6."
+  },
+  "teamDefence.5": {
+    "technical": [
+      "U10|routine|Closeouts: top foot, short and long",
+      "U10|routine|Defending the backdoor cut: open up or flip the head",
+      "U10|routine|Bumping cutters from denial",
+      "U12|routine|Post denial: up the line, X-step or bear hug"
+    ],
+    "game": "U10|game|One-basket game, 3 v 3",
+    "note": "The slot's three U10 items kept in place, post denial (USA Basketball Advanced Passing and Receiving — Defensive Principles, Skill 4, p.242–244) added last, which is also the book's order (closeouts p.219, backdoor and bumping before post denial p.242). 'Taking away the middle', in the slot's text, still has no item of its own (the closeouts item covers the top-foot closeout that keeps the ball out of the middle). Post denial is a skill description without a drill set-up; the book says to drill it in breakdowns, 2 on 2 to 4 on 4 and live play. No double team in it."
+  }
+}

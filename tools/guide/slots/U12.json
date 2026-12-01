@@ -711,7 +711,12 @@
             "page": "274–275"
           }
         ],
-        "gap": "Skill 7, shooting off screens (p.270–271), is left out: screens are closed until U14. USA Basketball writes Skill 6 for the three-point line; under the German mini rules a U12 shot scores three from outside the zone, on a 2.60 m basket, and HoopWise's U12 basket is 9 ft — so 'range' here means the age's own three-point distance (Luther's review). Skills 8 and 9 are written for post players; position-specific training starts at U16 in the German framework, so at U12 every player learns them."
+        "gap": "Skill 7, shooting off screens (p.270–271), is left out: screens are closed until U14. USA Basketball writes Skill 6 for the three-point line; under the German mini rules a U12 shot scores three from outside the zone, on a 2.60 m basket, and HoopWise's U12 basket is 9 ft — so 'range' here means the age's own three-point distance (Luther's review). Skills 8 and 9 are written for post players; position-specific training starts at U16 in the German framework, so at U12 every player learns them.",
+        "libraryKeys": [
+          "U12|routine|Extending range to the three-point line",
+          "U12|routine|Post shooting off a pass: one-two step, reverse pivot, hop",
+          "U12|routine|Post move progression on the low block"
+        ]
       },
       "game": {
         "name": "On the block 1 on 1",
@@ -831,7 +836,13 @@
             "page": "249–251"
           }
         ],
-        "gap": "The book names double teams among the causes of rotation and disadvantage block-outs; double teams are closed until U14, so at U12 these come only from help rotations and players beaten off the dribble."
+        "gap": "The book names double teams among the causes of rotation and disadvantage block-outs; double teams are closed until U14, so at U12 these come only from help rotations and players beaten off the dribble.",
+        "libraryKeys": [
+          "U12|routine|Face-to-face block out",
+          "U12|routine|Help-side block out",
+          "U12|routine|Blocking out in rotation",
+          "U12|routine|Blocking out when outnumbered"
+        ]
       },
       "game": {
         "name": "Square rebounding",
@@ -941,7 +952,8 @@
         "libraryKeys": [
           "U10|routine|Closeouts: top foot, short and long",
           "U10|routine|Defending the backdoor cut: open up or flip the head",
-          "U10|routine|Bumping cutters from denial"
+          "U10|routine|Bumping cutters from denial",
+          "U12|routine|Post denial: up the line, X-step or bear hug"
         ],
         "gap": "Post denial is added at U12 (U10 leaves it out) because U12 A works on post moves in the same phase; it needs its own library item."
       },

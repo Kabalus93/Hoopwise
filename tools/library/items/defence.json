@@ -5450,5 +5450,76 @@
    "teamDefence.5"
   ],
   "role": "technical"
+ },
+ {
+  "key": "U12|routine|Post denial: up the line, X-step or bear hug",
+  "age": "U12",
+  "block": "routine",
+  "type": "defence",
+  "group": "Post defence",
+  "kind": "activity",
+  "name": "Post denial: up the line, X-step or bear hug",
+  "nameZh": "内线阻绝：朝球上提、X字步或熊抱步",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.242–244",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.242–244, Advanced Level, Passing and Receiving — Defensive Principles, Skill 4: Post Denial",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Denying the post depends on where the ball is and where it goes; the book describes it with the post on the right block. Ball at the top: like perimeter denial, step up the line toward the ball. Ball to the right wing: on the flight, straddle the attacker's top foot in a denial position, right foot and arm high, and make contact; keep the attacker low, in the block area — if pushed far out, give up the denial and play behind, pushing the attacker out. Wing to baseline: an X-step (seeing the ball the whole time) or a bear hug (keeping contact the whole time) takes the defender from high-side to low-side denial; reverse the steps for baseline to wing. Baseline to top: go round the attacker's low side with an X-step through, then up the line. Drill it in breakdowns, 2 on 2, 3 on 3, 4 on 4 and live play.",
+  "howItRunsZh": "内线阻绝要看球在哪里、往哪里传；书中以右侧低位的内线为例。球在弧顶：和外线阻绝一样，朝球的方向上提一步。球传到右侧翼：在球飞行时，双脚骑跨在进攻人上方脚的两侧形成阻绝姿势，右脚和右臂在高位，并建立身体接触；尽量让进攻人留在低位区域、位置靠下——如果被顶得太靠外，就放弃阻绝，改为站在身后防守，继续把进攻人往外线推。侧翼到底线：用X字步（全程看得见球）或熊抱步（全程保持身体接触）从上方一侧阻绝换到下方一侧阻绝；底线传回侧翼时反过来做。底线到弧顶：用X字步从进攻人的下方一侧绕过，再朝球方向上提。在分解练习、2对2、3对3、4对4和实战中练。",
+  "steps": [
+   "Set up on the right block (the book's example; mirror it on the left).",
+   "Ball at the top of the key: step up the line toward the ball, as in perimeter denial, keeping space from the attacker.",
+   "Ball passed to the right wing: on the flight of the pass, straddle the attacker's top foot in a denial position, right foot and arm high, to deter an immediate entry pass; now make contact.",
+   "Deny with the attacker in the block area and keep them low; if pushed out significantly, let go of the position and play behind, pushing the attacker out toward the perimeter.",
+   "Wing to baseline, X-step: on the flight, move the bottom (left) foot high, the right foot following behind, into denial on the attacker's low side, seeing the ball the whole time. Reverse the steps for baseline to wing.",
+   "Or wing to baseline, bear hug: keep contact and face the attacker through the whole move — ideally two slides with the right foot leading, from high side to low side — switching arms and flipping the head halfway to find the ball. Reverse the steps for baseline to wing.",
+   "Baseline to top of the key (ball skipped): from low-side denial, X-step the high foot through toward the middle, the low foot following to become the high foot, round the attacker's low side so no seal is possible; then move up the line into denial.",
+   "Drill each through breakdowns, 2 on 2, 3 on 3 and 4 on 4 scenarios, and live play."
+  ],
+  "stepsZh": [
+   "站在右侧低位（书中的例子；左侧对称做）。",
+   "球在弧顶：和外线阻绝一样，朝球的方向上提一步，和进攻人保持一点空间。",
+   "球传到右侧翼：在球飞行时，双脚骑跨在进攻人上方脚的两侧形成阻绝姿势，右脚和右臂在高位，阻止对方马上传入内线；这时建立身体接触。",
+   "尽量在低位区域阻绝，让进攻人的位置靠下；如果被顶得太靠外，就放弃这个位置，改为站在身后防守，把进攻人往外线推。",
+   "侧翼到底线，X字步：在球飞行时，把下方的脚（这里是左脚）移到高位，右脚从后面跟上，到进攻人的下方一侧阻绝，全程看得见球。底线传回侧翼时反过来做。",
+   "或者侧翼到底线，熊抱步：整个过程保持身体接触、面对进攻人——最好右脚领先滑两步，从上方一侧到下方一侧——途中换手臂，并甩头找球。底线传回侧翼时反过来做。",
+   "底线到弧顶（跨场传球）：从下方一侧阻绝开始，上方的脚用X字步朝中路跨过去，下方的脚跟上变成上方的脚，从进攻人的下方一侧绕过，让对方无法封位；再朝球的方向上提，形成阻绝。",
+   "每一种都在分解练习、2对2、3对3、4对4和实战中练。"
+  ],
+  "points": [
+   "Up the line if the ball is at the top of the key.",
+   "Proper footwork.",
+   "Be in position on the catch — urgent movements.",
+   "Proper side based on the location of the ball.",
+   "Proper hand high, head on the proper shoulder.",
+   "Keep the attacker low — if pushed out, move behind."
+  ],
+  "pointsZh": [
+   "球在弧顶时朝球方向上提。",
+   "脚步正确。",
+   "对方接球时你已经到位——动作要急。",
+   "根据球的位置站在正确的一侧。",
+   "正确的那只手在高位，头在正确的那一侧肩膀上。",
+   "让进攻人的位置靠下——被顶出去就改为站在身后。"
+  ],
+  "variations": [
+   "Once the player picks up the X-step or the bear hug, work on speed and efficiency, with different kinds of physicality from the attacker."
+  ],
+  "variationsZh": [
+   "队员掌握X字步或熊抱步后，提高速度和效率，并让进攻人用不同方式进行身体对抗。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.242–244 (PDF pages 123–124). The book offers the X-step and the bear hug as two choices coaches prefer for the same pass; both are kept as alternatives (steps 5 and 6), not split into two items. No double team or screen in the skill. A skill description without a drill set-up beyond the right-block example. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57). Checker: Chinese: 'straddle the offensive player's top foot' is rendered 一只脚跨到进攻人上方脚的前面 ('one foot steps across in front of the top foot'), in howItRunsZh and stepsZh[2]. To straddle is to stand with the attacker's top foot between your feet (right foot and arm high, the other foot below); the Chinese keeps only half of that. Fixed to 双脚骑跨在进攻人上方脚的两侧. The glossary entry 'straddle the top foot (post d",
+  "notDrawn": "The book shows no figure; its example names the block, wing, baseline and top but does not fix the players' positions.",
+  "rungs": [
+   "teamDefence.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
  }
 ]

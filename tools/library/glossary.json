@@ -2058,5 +2058,89 @@
  "Dribble relay with two balls (DBB Staffeldribbel, harder version)": {
   "zh": "双球运球接力赛",
   "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
+ },
+ "range (shooting range) / extend range": {
+  "zh": "投篮射程 / 扩大射程",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, shooting: USAB p.268–270)"
+ },
+ "contest with a broom (USA Basketball: distract the shooter without blocking)": {
+  "zh": "用扫帚干扰",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, shooting: USAB p.269)"
+ },
+ "dual threat (a post player who also shoots from outside)": {
+  "zh": "里外双重威胁",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, shooting: USAB p.272)"
+ },
+ "three C's: catch, chin, check (USA Basketball post catch)": {
+  "zh": "三个C：接球、护球到下巴、观察",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, shooting: USAB p.274); built beside the glossary's 'chin the ball' = 把球护在下巴处"
+ },
+ "moves and countermoves (post)": {
+  "zh": "进攻动作和反击动作",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, shooting: USAB p.274)"
+ },
+ "turn-around jump shot": {
+  "zh": "转身跳投",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, shooting: USAB p.275); everyday coaching wording"
+ },
+ "half hook (shot)": {
+  "zh": "半勾手",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, shooting: USAB p.275); built beside the glossary's 'baby hook' = 小勾手"
+ },
+ "middle drive (from the low post)": {
+  "zh": "突中路",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, shooting: USAB p.275); everyday coaching wording, from 突破 (Mini CN p.39)"
+ },
+ "spin back (post move: spin back toward the baseline after the middle is cut off)": {
+  "zh": "回转身",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, shooting: USAB p.275) Changed from 转身回拉 (回拉 is the pull-back dribble) — checker, batch 18."
+ },
+ "whip the leg to seal (post move)": {
+  "zh": "甩腿封位",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, shooting: USAB p.275); from the glossary's 'seal' = 封位卡住"
+ },
+ "face-to-face block out / face-guard (on a rebound)": {
+  "zh": "面对面卡位 / 面对面盯住",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, rebounding: USAB p.249–250); from the glossary's 'box out' = 卡位"
+ },
+ "help-side block out": {
+  "zh": "协防侧卡位",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, rebounding: USAB p.250); from 协防 and 卡位 (glossary)"
+ },
+ "blocking out in rotation": {
+  "zh": "轮转中卡位",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, rebounding: USAB p.250–251); from 轮转 and 卡位 (glossary)"
+ },
+ "disadvantage block out (more attackers to box out than your own)": {
+  "zh": "人数劣势时卡位",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, rebounding: USAB p.251); from the glossary's 人数劣势 and 卡位"
+ },
+ "scramble defence": {
+  "zh": "混乱防守",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, rebounding: USAB p.251); plain description"
+ },
+ "missed defensive assignment": {
+  "zh": "漏人",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, rebounding: USAB p.251); everyday coaching wording"
+ },
+ "post denial": {
+  "zh": "内线阻绝",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, defence: USAB p.242–244); from 内线 and the glossary's 'deny' = 阻绝"
+ },
+ "X-step (post denial: the bottom foot moves high, the other follows behind)": {
+  "zh": "X字步",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, defence: USAB p.243); literal, as the book explains the name by the steps' shape"
+ },
+ "bear hug (post denial: slide round the post keeping contact, facing them)": {
+  "zh": "熊抱步",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, defence: USAB p.243); literal"
+ },
+ "straddle the top foot (post denial)": {
+  "zh": "双脚骑跨在进攻人上方脚的两侧",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, defence: USAB p.242); kept apart from the closeout sense of straddle = 正对（进攻人的上方脚） Corrected by the checker, batch 18."
+ },
+ "breakdown (drill)": {
+  "zh": "分解练习",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, defence: USAB p.242); everyday coaching wording"
  }
 }

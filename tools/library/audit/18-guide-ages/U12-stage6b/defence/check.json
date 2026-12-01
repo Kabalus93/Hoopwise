@@ -1,0 +1,21 @@
+{
+ "U12|routine|Post denial: up the line, X-step or bear hug": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: 'straddle the offensive player's top foot' is rendered 一只脚跨到进攻人上方脚的前面 ('one foot steps across in front of the top foot'), in howItRunsZh and stepsZh[2]. To straddle is to stand with the attacker's top foot between your feet (right foot and arm high, the other foot below); the Chinese keeps only half of that. Fixed to 双脚骑跨在进攻人上方脚的两侧. The glossary entry 'straddle the top foot (post denial)' should follow."
+  ],
+  "fixed": {
+   "howItRunsZh": "内线阻绝要看球在哪里、往哪里传；书中以右侧低位的内线为例。球在弧顶：和外线阻绝一样，朝球的方向上提一步。球传到右侧翼：在球飞行时，双脚骑跨在进攻人上方脚的两侧形成阻绝姿势，右脚和右臂在高位，并建立身体接触；尽量让进攻人留在低位区域、位置靠下——如果被顶得太靠外，就放弃阻绝，改为站在身后防守，继续把进攻人往外线推。侧翼到底线：用X字步（全程看得见球）或熊抱步（全程保持身体接触）从上方一侧阻绝换到下方一侧阻绝；底线传回侧翼时反过来做。底线到弧顶：用X字步从进攻人的下方一侧绕过，再朝球方向上提。在分解练习、2对2、3对3、4对4和实战中练。",
+   "stepsZh": [
+    "站在右侧低位（书中的例子；左侧对称做）。",
+    "球在弧顶：和外线阻绝一样，朝球的方向上提一步，和进攻人保持一点空间。",
+    "球传到右侧翼：在球飞行时，双脚骑跨在进攻人上方脚的两侧形成阻绝姿势，右脚和右臂在高位，阻止对方马上传入内线；这时建立身体接触。",
+    "尽量在低位区域阻绝，让进攻人的位置靠下；如果被顶得太靠外，就放弃这个位置，改为站在身后防守，把进攻人往外线推。",
+    "侧翼到底线，X字步：在球飞行时，把下方的脚（这里是左脚）移到高位，右脚从后面跟上，到进攻人的下方一侧阻绝，全程看得见球。底线传回侧翼时反过来做。",
+    "或者侧翼到底线，熊抱步：整个过程保持身体接触、面对进攻人——最好右脚领先滑两步，从上方一侧到下方一侧——途中换手臂，并甩头找球。底线传回侧翼时反过来做。",
+    "底线到弧顶（跨场传球）：从下方一侧阻绝开始，上方的脚用X字步朝中路跨过去，下方的脚跟上变成上方的脚，从进攻人的下方一侧绕过，让对方无法封位；再朝球的方向上提，形成阻绝。",
+    "每一种都在分解练习、2对2、3对3、4对4和实战中练。"
+   ]
+  }
+ }
+}

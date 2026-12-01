@@ -554,5 +554,217 @@
    "summaryZh": "美国篮协的进攻篮板球技能，按书中顺序：抢到篮板球后投篮或传出（基础级），然后判断篮板球的反弹角度、不停移动绕过防守人（高级）（《青少年发展指南》第二版第159–160、247–248页）。",
    "level": 3
   }
+ },
+ {
+  "key": "U12|routine|Face-to-face block out",
+  "age": "U12",
+  "block": "routine",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "Face-to-face block out",
+  "nameZh": "面对面卡位",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.249–250",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.249–250, Advanced Level, Rebounding (Defensive Rebounding), Skill 1: Face-to-Face Defensive Rebounding (the level's defensive rebounding overview, p.249)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "At this level every defensive rebound starts from three habits (the level's overview): assume every shot will be missed and rebound your area aggressively; bring the hands to shoulder height, fingers to the ceiling, palms to the basket, as soon as the shot goes up; and play the ball rather than the opponent. Against a very skilled, aggressive offensive rebounder the usual box out may not work, and the aim becomes keeping that player from the missed shot rather than getting the rebound yourself: as the shot goes up the defender does not pivot but faces the attacker for the whole flight of the ball, face-guarding, and does not watch the ball.",
+  "howItRunsZh": "这一阶段每个防守篮板都从三个习惯开始（本级别概述）：假设每一次投篮都不中，积极争抢自己区域的篮板；投篮一出手就把双手举到肩高，手指朝上、掌心朝向篮筐；抢球，而不是只顾对手。遇到技术很好、冲抢很凶的进攻篮板手，普通的卡位可能不管用，这时目标变成不让这名进攻人拿到球，而不是自己抢到篮板：投篮出手时，防守人不转身，在球飞行的整个过程中都面对进攻人，面对面盯住，不看球。",
+  "steps": [
+   "As the shot goes up, first see where your attacker is on the court.",
+   "Do not pivot: face-guard the attacker as if playing defence on them, facing them the whole time the ball is in the air.",
+   "Do not watch the flight of the ball — watch only the attacker you are face-guarding.",
+   "Keep the attacker from getting to the missed shot."
+  ],
+  "stepsZh": [
+   "投篮出手时，先看清自己防的进攻人在场上的位置。",
+   "不要转身：像防守一样面对面盯住进攻人，球在空中的整个过程都面对着这名进攻人。",
+   "不要看球的飞行——只盯着你面对面防守的进攻人。",
+   "不让进攻人拿到投失的球。"
+  ],
+  "points": [
+   "The first movement is to see where your offensive player is on the court.",
+   "Instead of making a pivot, face-guard your opponent as if you were playing defence on them.",
+   "Do not let your opponent get to the missed shot.",
+   "Stay low in basketball position."
+  ],
+  "pointsZh": [
+   "第一个动作是看清自己防的进攻人在场上的位置。",
+   "不转身，像防守一样面对面盯住对手。",
+   "不让对手拿到投失的球。",
+   "保持低重心的基本姿势。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.249 (PDF page 126), points of emphasis p.250 (PDF page 127). The opening of howItRuns is the level's defensive rebounding overview (p.249), which the rung map also names; the steps and points are Skill 1's. The book's example of such a rebounder (a named NBA player) is left out. A skill description without a drill set-up. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "A skill description without a drill set-up; the book shows photographs only — no positions to draw.",
+  "rungs": [
+   "rebounding.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U12|routine|Help-side block out",
+  "age": "U12",
+  "block": "routine",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "Help-side block out",
+  "nameZh": "协防侧卡位",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.250",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.250, Advanced Level, Rebounding (Defensive Rebounding), Skill 2: Help-Side Block Outs",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A help-side defender is usually in the lane when someone else shoots, so the block out is harder: it needs awareness of where the shot was taken and where the attacker is. The first movement is to go out of the lane to the attacker and make contact there with a pivot. A shot from the three-point line will likely come off long, on the side opposite where it was taken.",
+  "howItRunsZh": "协防侧的防守人在别人投篮时通常站在罚球区内，所以卡位更难：要清楚投篮是从哪里出手的、自己防的进攻人在哪里。第一个动作是出罚球区去找进攻人，在罚球区外用转身做身体接触。三分线投篮的篮板球很可能弹得远，落在投篮位置的另一侧。",
+  "steps": [
+   "As the shot goes up, know where it was taken and where your attacker is.",
+   "As the help-side defender in the lane, step out of the lane to meet your attacker.",
+   "Make contact outside the lane with a pivot, keeping your attacker from the rebound.",
+   "On a shot from the three-point line, expect the rebound long, on the side opposite the shot."
+  ],
+  "stepsZh": [
+   "投篮出手时，要知道是从哪里投的、自己防的进攻人在哪里。",
+   "作为站在罚球区内的协防侧防守人，跨出罚球区去迎住你的进攻人。",
+   "在罚球区外用转身做身体接触，不让进攻人拿到篮板。",
+   "三分线投篮时，预判篮板会弹得远，落在投篮位置的另一侧。"
+  ],
+  "points": [
+   "Be aware of where your attacker is when the shot goes up.",
+   "If you are a weak-side defender in the lane, you must step outside the lane to make contact with your attacker.",
+   "Know where the shot was taken; it tells you where to go for the missed shot.",
+   "Stay in great basketball position as you go to meet your attacker and box out."
+  ],
+  "pointsZh": [
+   "投篮出手时，要清楚自己防的进攻人在哪里。",
+   "如果你是站在罚球区内的弱侧防守人，必须跨出罚球区去和进攻人做身体接触。",
+   "知道投篮从哪里出手，就知道该去哪里抢投失的球。",
+   "去迎住进攻人卡位时，保持很好的基本姿势。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.250 (PDF page 127). Text and points from Skill 2; the book's 'man' is written 'attacker'. A skill description without a drill set-up. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "A skill description without a drill set-up; the book shows photographs only — no positions to draw.",
+  "rungs": [
+   "rebounding.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U12|routine|Blocking out in rotation",
+  "age": "U12",
+  "block": "routine",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "Blocking out in rotation",
+  "nameZh": "轮转中卡位",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.250–251",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.250–251, Advanced Level, Rebounding (Defensive Rebounding), Skill 3: Blocking Out in Rotation",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "When defenders rotate — to stop a driver, or to pick up a player who has beaten a defender off the dribble — they rotate to the ball and may have to box out someone other than the player they were guarding. The book's example: the ball is driven to the baseline, the help-side wing leaves their player to stop the driver, and the guard drops into the lane to cover the helper's player — so the guard may be boxing out a stronger, bigger player.",
+  "howItRunsZh": "防守人轮转时——为了堵住突破的人，或者去补防运球突破了队友的进攻人——要朝球的方向轮转，可能需要卡位的并不是自己原来防的人。书中的例子：持球人运球突向底线，协防侧的侧翼防守人离开自己的人去堵突破人，后卫就要下沉到罚球区，补防协防人原来防的进攻人——这名后卫卡位的可能是比自己更强壮、更高大的队员。",
+  "steps": [
+   "Rotate to the ball when a driver must be stopped or a teammate's beaten attacker picked up.",
+   "Example: the ball is driven to the baseline; the help-side wing leaves their player to stop the driver; the guard drops into the lane and covers the helper's player.",
+   "As the rotation happens, know which attacker you now have to box out — even one bigger and stronger than the player you were guarding.",
+   "Make contact outside the lane if possible, then go hard for the missed shot."
+  ],
+  "stepsZh": [
+   "需要堵住突破人、或补防运球突破了队友的进攻人时，朝球的方向轮转。",
+   "例如：持球人运球突向底线；协防侧的侧翼防守人离开自己的人去堵突破人；后卫下沉到罚球区，补防协防人原来防的进攻人。",
+   "轮转时要清楚现在该卡位的是哪名进攻人——即使对方比你原来防的人更高大、更强壮。",
+   "尽量在罚球区外做身体接触，然后积极去抢投失的球。"
+  ],
+  "points": [
+   "Be aware of the player who needs to be blocked out as the defensive rotation takes place.",
+   "Stay low, as you will probably be blocking out a bigger opponent in the rotation.",
+   "Make contact outside the lane if possible.",
+   "After the pivot is made, be aggressive in going for the missed shot with the hands above the shoulders."
+  ],
+  "pointsZh": [
+   "防守轮转时，要清楚需要卡位的是哪名队员。",
+   "保持低重心，因为轮转中你很可能要卡位一名更高大的对手。",
+   "尽量在罚球区外做身体接触。",
+   "转身之后，双手举过肩，积极去抢投失的球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.250–251 (PDF page 127). The book names three causes of rotation: stopping a driver, a double team, and picking up a player who beat a defender off the dribble; the double team is left out (closed until U14), as the U12 rung map asks. The fourth step is the book's points of emphasis, not new text. A skill description without a drill set-up; the baseline-drive example does not fix positions. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "The book shows photographs only, and its baseline-drive example names roles but does not fix positions to draw.",
+  "rungs": [
+   "rebounding.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U12|routine|Blocking out when outnumbered",
+  "age": "U12",
+  "block": "routine",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "Blocking out when outnumbered",
+  "nameZh": "人数劣势时卡位",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.251",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.251, Advanced Level, Rebounding (Defensive Rebounding), Skill 4: Disadvantage Blocking Out",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Sometimes there are more attackers to box out than the player you were guarding — after scramble defence, defensive rotations or missed defensive assignments. Know the opponent (who is the best rebounder) and the angle the shot may come off the rim. Box out the attacker closest to where the ball may come off the rim on a miss; at the very least, make sure to box out one attacker.",
+  "howItRunsZh": "有时需要卡位的进攻人比你自己防的人更多——比如在混乱防守、防守轮转或漏人之后。要了解对手（谁是最好的篮板手），以及球可能从篮筐弹出的角度。卡住离投失后球最可能弹到的位置最近的那名进攻人；至少要确保卡住一名进攻人。",
+  "steps": [
+   "Be aware of where the shot is taken and who the best rebounder is.",
+   "When there are more attackers to box out than your own, box out the one closest to where the ball will most likely come off the rim.",
+   "At the very least, box out one attacker for sure.",
+   "Stay low, and go get the ball off the miss after the box out."
+  ],
+  "stepsZh": [
+   "清楚投篮从哪里出手、谁是最好的篮板手。",
+   "需要卡位的进攻人比你自己防的人多时，卡住离球最可能弹到的位置最近的那一个。",
+   "至少要确保卡住一名进攻人。",
+   "保持低重心，卡位后去拿投失的球。"
+  ],
+  "points": [
+   "Be aware of where the shot is taken.",
+   "Box out the attacker where the ball will most likely come off on the miss.",
+   "Box out one of the attackers for sure.",
+   "Stay low and go get the ball off the miss after the box out."
+  ],
+  "pointsZh": [
+   "清楚投篮从哪里出手。",
+   "卡住球投失后最可能弹到的位置上的进攻人。",
+   "一定要卡住其中一名进攻人。",
+   "保持低重心，卡位后去拿投失的球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.251 (PDF page 127). The book lists scramble defence, defensive rotations, double teams and missed assignments as causes; double teams are left out (closed until U14), as the U12 rung map asks. Name from the rung map ('blocking out when outnumbered'); the book's title is 'Disadvantage Blocking Out'. Steps and points overlap: the book's text is short. A skill description without a drill set-up. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "A skill description without a drill set-up; the book shows photographs only — no positions to draw.",
+  "rungs": [
+   "rebounding.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
  }
 ]

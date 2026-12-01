@@ -5221,5 +5221,234 @@
    "summary": "USA Basketball's shooting off the dribble in the book's order: one dribble into a one-two step (Foundational), then a hop and the one-two step in the open court and the half court (Advanced) (Youth Development Guidebook, 2nd ed., p.180–182, 265–268).",
    "summaryZh": "美国篮协运球后投篮，按书中顺序：一次运球接一二步（基础级），然后跳步，以及全场开放和半场受压下的一二步（高级）（《青少年发展指南》第二版第180–182、265–268页）。"
   }
+ },
+ {
+  "key": "U12|routine|Extending range to the three-point line",
+  "age": "U12",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Extending range to the three-point line",
+  "nameZh": "扩大投篮射程到三分线",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.268–270",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.268–269, Advanced Level, Shooting, Skill 6: Perimeter: Three-Point Shooting (points of emphasis p.270)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Extending consistency out to the three-point line without changing the shooting mechanics: the legs do the extra work, so a shot from behind the three-point line should look the same as one from the free-throw line, only with more legs. Receive the ball low and squared up, ready to rise at once. Learn it stationary from all areas first, then catching off a pass while moving into the shot (a one-two step before a hop), then off the dribble (one-two step, then hop).",
+  "howItRunsZh": "在不改变投篮动作的前提下，把稳定的投篮距离扩大到三分线：多出来的力量来自双腿，所以三分线外的投篮和罚球线上的投篮看起来应该一样，只是腿用得更多。压低身体接球、正对篮筐，接球后马上起跳。先原地从场上各个位置练，再接传球、在移动中投三分（先一二步，再跳步），最后运球后投三分（先一二步，再跳步）。",
+  "steps": [
+   "Shoot three-point shots stationary first, from all areas on the floor, without momentum or movement.",
+   "Receive the ball low and squared up, and rise into the shot at once, using the legs more than from the free-throw line.",
+   "Once this is comfortable from all areas, catch off a pass while moving into the three-point shot, with a one-two step.",
+   "Then catch off the pass on a hop.",
+   "Move on to three-point shots off the dribble: first with a one-two step, then with a hop."
+  ],
+  "stepsZh": [
+   "先原地投三分球，从场上各个位置投，不加入惯性和移动。",
+   "压低身体接球、正对篮筐，接球后马上起跳投篮，腿比在罚球线投篮时用得更多。",
+   "各个位置都投得顺手后，接传球并在移动中进入三分投篮，用一二步。",
+   "然后用跳步接传球投篮。",
+   "再练运球后投三分：先用一二步，再用跳步。"
+  ],
+  "points": [
+   "Do not jeopardize proper shooting mechanics just to move back.",
+   "Use of the legs.",
+   "Begin stationary, then off a pass, then off the dribble.",
+   "Extend consistency in range beyond the three-point line.",
+   "Contest shots as players improve."
+  ],
+  "pointsZh": [
+   "不要为了往后退而破坏正确的投篮动作。",
+   "用好双腿。",
+   "先原地，再接传球，最后运球后投篮。",
+   "把稳定的射程扩大到三分线以外。",
+   "队员进步后，加入对投篮的干扰。"
+  ],
+  "variations": [
+   "Extend range beyond the painted three-point line, so that a catch one step behind the line needs no thought and no dribble to get the shot off.",
+   "As the player improves, shoot under duress: the coach contests and distracts with a broom — not blocking the shot, but giving a harder look than in a game.",
+   "Keep challenging the player to make more shots each time; vary the distance, how the pass is received, the types of cuts and the angles."
+  ],
+  "variationsZh": [
+   "把射程扩大到场上画的三分线以外，这样在比赛中离三分线还有一步远接到球时，不用多想，也不用运一次球就能出手。",
+   "队员进步后，在干扰下投篮：教练用扫帚干扰、分散投篮人的注意力——不是盖帽，而是制造比比赛中更难的出手情况。",
+   "每次都要求队员投进更多球；改变距离、接传球的方式、切入的类型和角度。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.268–269 (PDF page 136), points of emphasis p.270 (PDF page 137). The book writes this skill for the painted three-point line; the U12 rung map reads 'range' as the age's own three-point distance, an open question for Luther — the item keeps the book's words. A skill description without a drill set-up (the book gives none). Skill 7 (shooting off screens, p.270–271) is not used: screens are closed at U12; the variation's 'types of cuts' is the book's wording and names no screen. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57). Checker: Chinese: 'receive the ball low' (receive it in a low body position, ready to rise) is rendered 低位接球 in howItRunsZh and stepsZh[1]. 低位 is the glossary's low post / block, so it reads 'catch in the low post' — wrong for a ",
+  "notDrawn": "A skill description without a drill set-up; the book shows photographs only — no positions to draw.",
+  "rungs": [
+   "shooting.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U12|routine|Post shooting off a pass: one-two step, reverse pivot, hop",
+  "age": "U12",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Post shooting off a pass: one-two step, reverse pivot, hop",
+  "nameZh": "内线接传球投篮：一二步、后转身、跳步",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.272–274",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.272–273, Advanced Level, Shooting, Skill 8: Post Players: Shooting off a Pass (points of emphasis p.274)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A post player becomes a dual threat by shooting from where the ball is received outside — the high post and the short corner — squaring up with three kinds of footwork: a one-two step (inside foot), so the momentum heads toward the rim; a reverse pivot (outside foot as the pivot foot), catching and keeping the ball high and shooting as soon as the front foot lands and the body is square, with the backward momentum controlled; and a hop, catching squared and ready for the immediate shot. Square up this way even when not shooting, so the defence respects the shot.",
+  "howItRunsZh": "内线队员要在外面接球的位置也能投篮，成为里外都能得分的双重威胁——比如高位和短底角——用三种脚步正对篮筐：一二步（内侧脚），让惯性朝向篮筐；后转身（外侧脚做轴心脚），接球后转身时把球保持在高处，前脚一落地、身体正对篮筐就出手，并控制住向后的惯性；跳步，接球时已正对篮筐，马上可以投篮。即使不投，也要这样正对篮筐，让防守尊重投篮威胁。",
+  "steps": [
+   "Work from the high post and the short corner, and from any other area where the player regularly receives the ball.",
+   "One-two step (inside foot): square up so the strength and momentum of the shot head naturally toward the rim — \"ball in the air, feet in the air\" — and rise into the shot.",
+   "Reverse pivot (outside foot is the pivot foot): catch and keep the ball high while pivoting; as soon as the front foot touches the floor and the body is squared, shoot.",
+   "Control the reverse pivot's momentum: gather and go straight up, or just slightly ahead of where you took off.",
+   "Hop: while the ball is in the air, receive it on a quick hop, catch it squared and ready for the immediate shot, controlling the momentum from the cut.",
+   "Cut from various angles and at various speeds, simulating team offence, and catch with each type of footwork into the jump shot.",
+   "Square up this way even when not taking the shot, so the defence respects the shot: anytime the ball is caught, be a threat."
+  ],
+  "stepsZh": [
+   "在高位和短底角练，也在队员平时经常接球的其他位置练。",
+   "一二步（内侧脚）：正对篮筐，让投篮的力量和惯性自然朝向篮筐——“球在空中，脚在空中”——然后起跳投篮。",
+   "后转身（外侧脚做轴心脚）：接球，转身时把球保持在高处；前脚一落地、身体正对篮筐就投篮。",
+   "控制后转身的惯性：收住身体，垂直向上起跳，或比起跳点稍微向前一点。",
+   "跳步：球在空中时用快速的跳步接球，接球时已正对篮筐，马上准备投篮，并控制住切入带来的惯性。",
+   "从不同角度、用不同速度切入，模拟球队的进攻战术，用每一种脚步接球后跳投。",
+   "即使不投篮也要这样正对篮筐，让防守尊重投篮：只要接到球，就要有威胁。"
+  ],
+  "points": [
+   "Do work early: \"ball in the air, feet in the air.\"",
+   "Understand why to use each type of footwork.",
+   "Catch ready to shoot.",
+   "Control momentum to put all energy into the shot.",
+   "Reinforce proper shooting mechanics from start to finish."
+  ],
+  "pointsZh": [
+   "提前做好准备：“球在空中，脚在空中”。",
+   "明白每种脚步为什么用。",
+   "接球时就做好投篮准备。",
+   "控制惯性，把全部力量用在投篮上。",
+   "从头到尾强化正确的投篮动作。"
+  ],
+  "variations": [
+   "Repeat the reverse pivot at game speed in practice to gain confidence.",
+   "Challenge the player to understand when to use each type of footwork, while finishing shots consistently.",
+   "Finish jump shots under duress and distractions."
+  ],
+  "variationsZh": [
+   "在训练中以比赛速度反复练后转身，建立信心。",
+   "要求队员懂得什么时候用哪种脚步，同时稳定地把球投进。",
+   "在干扰和分心的情况下完成跳投。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.272–273 (PDF page 138), points of emphasis p.274 (PDF page 139). The book's introduction says these shots come 'especially against zone defenses'; that clause is left out (zone defence is closed at U12). The book writes it for post players; the U12 rung map has every player learn it (no positions at U12). A skill description without a drill set-up beyond the areas to work from. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "A skill description without a drill set-up; the book shows photographs only — no positions to draw.",
+  "rungs": [
+   "shooting.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U12|routine|Post move progression on the low block",
+  "age": "U12",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Post move progression on the low block",
+  "nameZh": "低位进攻动作进阶",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.274–276",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.274–276, Advanced Level, Shooting, Skill 9: Post Players: Move Progression (Different Types of Finishes)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A progression of moves and countermoves on the low block. The post sets up low but above the block, catches with two hands, brings the ball to the chin and checks where the defender is (catch, chin, check), then scores according to the defender's position. Five moves from front pivots (drop step, turn-around jump shot or half hook, up and under, middle drive, middle drive spin back), repeated the other way; then five from reverse pivots, repeated the other way — footwork with both feet and finishes with both hands. Once the footwork comes, focus on the details; then add contact, contested shots and finally a live defender.",
+  "howItRunsZh": "在低位按顺序练进攻动作和反击动作。内线站在低位、位置低但在低位标记上方；双手接球，把球护到下巴处，再观察防守人的位置（接球、护球、观察），然后根据防守人的位置得分。先练前转身的五个动作（撤步、转身跳投或半勾手、上下步、突中路、突中路后回转身），再换方向重复；然后练后转身的五个动作，再换方向重复——两只脚的脚步都要练，两只手都要会终结。脚步熟练后注重细节；再加入身体接触和对投篮的干扰，最后加上真人防守。",
+  "steps": [
+   "Position low on the block, but above the block.",
+   "On the catch, work through the three C's: catch the ball with two hands, bring it to the chin to secure it, check where the defender is.",
+   "Front pivots (drop step baseline, pivots middle) — a) Drop step: defender on the high side; point the toe to the rim, seal the defender on your rear, go up strong with both hands off the glass.",
+   "b) Turn-around jump shot or half hook: defender on the high side or behind; fake the drop step baseline, pivot away from the defender, finish high.",
+   "c) Up and under: the same steps as b), then a shot fake middle; when the defender jumps, use the body to seal, protect the ball on the outside, finish off the glass.",
+   "d) Middle drive: if the defender is high or behind, fake baseline; if low, pivot middle; shot fake, drive across the lane, protecting the ball with the body.",
+   "e) Middle drive spin back: the same steps as d); if the defender cuts off the middle drive, spin back, whip the baseline leg to seal with a live dribble, finish high off the glass.",
+   "Repeat a)–e) using the drop step middle and pivots baseline.",
+   "Reverse pivots (reverse pivot middle, the middle foot is the pivot foot) — a) Jump shot: defender on the low side or behind; create space with the reverse pivot, ball high, square the shoulders, finish high.",
+   "b) Drive middle, finish with an opposite-side lay-up: as a), then a shot fake; when the defender opens up and gives the middle, protect the ball with the body, finish off the glass.",
+   "c) Drive middle, spin back: as b); when the defender jumps the middle drive, whip the leg to seal, keep the ball close to the body, finish high off the glass.",
+   "d) Drive middle, fake spin, jump shot middle: as c); when the defender jumps the drive and then the spin, finish high with a jump shot.",
+   "e) Drive middle, spin/jump shot, up and under: as d); when the defender jumps the shot in the middle, step through for the up and under, keep the pivot foot down, protect the ball, finish high.",
+   "Repeat a)–e) using the reverse pivot baseline (the baseline foot is the pivot foot).",
+   "As the footwork and the reading come, focus on the details: ball high through the move, clean and efficient footwork, seal and use the body, finish soft off the glass or with touch on the jump shot.",
+   "Follow any missed shot with a made one; do every movement at game speed with many repetitions."
+  ],
+  "stepsZh": [
+   "在低位站好，位置要低，但在低位标记的上方。",
+   "接球时迅速完成“三个C”：双手接球；把球拿到下巴处护好；观察防守人的位置。",
+   "前转身（向底线撤步，向中路转身）——a）撤步：防守人在上方一侧；脚尖指向篮筐，用臀部封住防守人，双手有力地起跳打板得分。",
+   "b）转身跳投或半勾手：防守人在上方一侧或身后；向底线做撤步假动作，向远离防守人的方向转身，在高点出手。",
+   "c）上下步：步法同b），然后向中路做投篮假动作；防守人起跳后，用身体封住防守人，在外侧护球，打板得分。",
+   "d）突中路：防守人在上方或身后时向底线做假动作，在下方时向中路转身；投篮假动作后运球横穿罚球区，用身体护球。",
+   "e）突中路后回转身：步法同d）；如果防守人堵住突中路，就回转身，在活球运球中甩动靠底线的腿封住防守人，在高点打板得分。",
+   "用向中路撤步、向底线转身，重复a）到e）。",
+   "后转身（向中路后转身，靠中路的脚做轴心脚）——a）跳投：防守人在下方一侧或身后；用后转身拉开空间，球举高，肩膀正对篮筐，在高点出手。",
+   "b）突中路，到另一侧上篮：同a），然后做投篮假动作；防守人开身让出中路时，用身体护球，打板得分。",
+   "c）突中路后回转身：同b）；防守人起跳封突中路时，甩腿封住防守人，球贴近身体，在高点打板得分。",
+   "d）突中路，假转身，中路跳投：同c）；防守人先扑突破、又扑转身时，在高点跳投出手。",
+   "e）突中路，转身/跳投，上下步：同d）；防守人在中路起跳封投篮时，跨步做上下步，轴心脚不离地，护好球，在高点出手。",
+   "用向底线后转身（靠底线的脚做轴心脚），重复a）到e）。",
+   "脚步熟练、会读防守后注重细节：做动作时球保持在高处，脚步干净利落，封位并用好身体，打板时出手柔和，跳投时手感细腻。",
+   "投不进的球要接着投进一个；所有动作都用比赛速度，大量重复。"
+  ],
+  "points": [
+   "Three C's: catch, chin, check.",
+   "Love and embrace contact.",
+   "Catch with a low centre of gravity.",
+   "Read the defence to make moves and countermoves.",
+   "Proper footwork without travelling.",
+   "Secure the ball throughout all moves; keep it high.",
+   "Finish high."
+  ],
+  "pointsZh": [
+   "三个C：接球、护球到下巴、观察。",
+   "喜欢并主动迎接身体接触。",
+   "接球时重心要低。",
+   "读懂防守，做出动作和反击动作。",
+   "脚步正确，不走步。",
+   "所有动作中都护好球，把球保持在高处。",
+   "在高点出手。"
+  ],
+  "variations": [
+   "Begin to add contact and contested shots as the player improves.",
+   "Lastly, add a live defender to read the defence, make moves and finish against a live body."
+  ],
+  "variationsZh": [
+   "队员进步后，开始加入身体接触和对投篮的干扰。",
+   "最后加入真人防守，练习读防守、做动作，并在真实对抗中完成得分。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.274–276 (PDF pages 139–140; the list ends and the details and points of emphasis are on p.276). Steps follow the book's lettered lists in order, the book's shorthand ('D high side', 'fake base', 'finish glass') written out. The book writes it for post players; the U12 rung map has every player learn it. Filed under shooting (the book's chapter) rather than the library's post type. Not a duplicate of the Jr. NBA post items (4-5-4 Drop Step Drill, Pass & Up & Under Drill, Spin 5 Series, Drop Step Lay-Up Breakdown Drill): other sources, single moves; this is the book's whole progression. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57). Checker: Chinese: 'spin back' is rendered 转身回拉 (howItRunsZh, stepsZh front e and reverse c). 回拉 is the pull-back (回拉运球)",
+  "notDrawn": "A skill description without a drill set-up; the book shows photographs only — no positions to draw.",
+  "rungs": [
+   "shooting.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
  }
 ]
