@@ -1,0 +1,28 @@
+rate U12|routine|Two-ball speed dribble, baseline to baseline|3,0,0,0,0,1,0,2
+rate U12|routine|Two-ball crossover, zigzag|3,0,0,0,0,1,0,2
+rate U12|routine|Two-ball behind the back and between the legs, zigzag|3,0,0,0,0,1,0,2
+rate U12|routine|Two-ball dribbling into a pass to a stationary target|3,2,0,0,0,1,0,2
+rate U12|routine|Pivoting at game speed|1,2,0,0,0,2,0,3
+rate U12|routine|Passing to suit the receiver and the shooter's pass|0,3,2,1,2,2,0,1
+rate U12|routine|Giving up position to gain possession|0,2,0,1,1,3,0,2
+rate U12|routine|Hand targets on the perimeter and in the post|1,3,1,0,1,2,0,2
+rate U12|routine|Face-to-face block out|0,0,1,0,0,2,3,2
+rate U12|routine|Help-side block out|0,0,1,0,0,3,3,2
+rate U12|routine|Blocking out in rotation|0,0,0,0,0,3,3,2
+rate U12|routine|Blocking out when outnumbered|0,0,0,0,0,3,3,2
+rate U12|routine|Extending range to the three-point line|1,2,3,0,1,1,0,2
+rate U12|routine|Post move progression on the low block|1,1,3,3,1,2,0,3
+rate U12|smallGames|Dribble relay with two balls|3,0,0,0,0,1,0,2
+rate U16|routine|Dribble moves to score from the team's offence|3,2,2,2,2,3,1,2
+rate U16|routine|Relieving pressure with the dribble|3,2,0,0,1,2,1,2
+rate U16|routine|Splitting the double team on the dribble|3,1,0,0,1,2,0,2
+rate U16|routine|Slicing the floor with the dribble in transition|3,2,0,1,3,3,0,2
+rate U16|routine|Two-ball full-court combination moves|3,0,0,0,0,1,0,2
+rate U16|routine|Dribbling two balls into a pass to a moving target|3,3,0,0,1,2,0,2
+rate U16|routine|Designated offensive rebounding areas|0,0,0,0,0,2,3,2
+rate U16|routine|Quicker release off the pass|0,2,3,0,0,2,0,3
+rate U16|routine|Becoming a maker rather than a shooter|1,1,3,0,1,2,0,1
+rate U16|routine|Understanding good shots: shot selection|0,0,2,0,1,3,1,0
+rate U16|routine|Free throws under pressure|0,0,3,0,0,1,0,1
+rate U16|smallGames|1 on 1 Dribble Battle|3,0,0,0,0,1,1,2
+rate U16|compete|Red-White Rebounding|0,0,2,1,0,2,3,2
