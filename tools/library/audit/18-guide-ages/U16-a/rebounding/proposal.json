@@ -1,0 +1,108 @@
+[
+ {
+  "key": "U16|routine|Designated offensive rebounding areas",
+  "age": "U16",
+  "block": "routine",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "Designated offensive rebounding areas",
+  "nameZh": "指定进攻篮板区域",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.344–345",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.344–345, Performance Level, Rebounding (Offensive Rebounding), Skill 3: Designated Offensive Rebounding Areas (the level's offensive rebounding overview, p.342)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "At this level offensive rebounding is tactical positioning, and it relies largely on desire and courage (the level's overview). The book keeps this skill for its level 4 only: it takes time and mature players to get to rebounding areas. As a teammate shoots, every offensive player moves to an assigned spot; even when they do not get there, a player moving to the spot is much harder to block out. There are no special positions on the court, but spots can be assigned for the post, the forward and the wing.",
+  "howItRunsZh": "这一阶段的进攻篮板是战术站位，很大程度上靠的是拼抢的欲望和勇气（本级别概述）。书中把这项技术只放在第4级：要让队员到达指定的篮板区域，需要时间，也需要成熟的队员。队友投篮时，每名进攻队员都移动到分配给自己的位置；即使没能到达，正在向那里移动的队员也更难被卡位挡住。场上没有固定的特别位置，但可以给内线、前锋和侧翼分别指定位置。",
+  "steps": [
+   "Assign designated rebounding spots for the post, the forward and the wing.",
+   "As a teammate releases the shot, move to your designated spot.",
+   "Keep moving to it even if you will not get there — a moving rebounder is much harder to block out.",
+   "Hands above the shoulders, eyes on the ball to watch the angle of the rebound, low in the ready position to jump for the miss."
+  ],
+  "stepsZh": [
+   "给内线、前锋和侧翼分别指定篮板位置。",
+   "队友投篮出手时，移动到自己的指定位置。",
+   "即使到不了也要持续移动——在移动中的篮板手更难被卡位挡住。",
+   "双手高于肩，眼睛看球、判断篮板的反弹角度，保持低重心的准备姿势，随时起跳抢投失的球。"
+  ],
+  "points": [
+   "As the shot is released, the offensive players move to the designated spots on the court for rebounds.",
+   "Hands above the shoulders.",
+   "Eyes try to remain on the ball to watch the angle of the rebound.",
+   "Stay low in the ready basketball position to jump for the missed shot."
+  ],
+  "pointsZh": [
+   "投篮出手时，进攻队员移动到场上指定的篮板位置。",
+   "双手高于肩。",
+   "眼睛尽量盯住球，判断篮板的反弹角度。",
+   "保持低重心的基本姿势，准备起跳抢投失的球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.344–345 (PDF page 174); the overview's 'desire and courage' and 'tactical positioning' are from p.342 (PDF page 173). The book leaves the spots to the coach ('designated spots for the post, forward and wing can be assigned'), so none are named or drawn. A skill description without a drill set-up. Suits U16: the book files its Performance Level under the Training to Compete stage (approximate age 14–17) and Training to Win (17+) (printed p.58).",
+  "notDrawn": "The book names no spots (they are assigned by the coach) and shows no figure — nothing to draw.",
+  "rungs": [
+   "rebounding.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|compete|Red-White Rebounding",
+  "age": "U16",
+  "block": "compete",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "Red-White Rebounding",
+  "nameZh": "红白篮板练习",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.346",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.346, Performance Level, Rebounding (Defensive Rebounding), Skill 2: Red-White Rebounding (the level's defensive rebounding overview, p.345)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A very aggressive rebounding drill for block-outs at the highest level. At this level strength matters, and going up between several players for the ball is crucial (the level's overview). One line at each elbow and one at each baseline corner of the lane. One of the baseline players tosses the ball to either elbow player, who shoots. Made or missed, the ball is rebounded and put back in by whoever gets it. The two losers go to the top lines and the two winners to the bottom lines: if the block-out is done correctly every time, the same two players should always be the ones going to the bottom lines.",
+  "howItRunsZh": "这是一个非常激烈的篮板练习，用来练最高水平的卡位。这一阶段力量很重要，能在几名球员中间起跳抢到篮板至关重要（本级别概述）。两个肘区各站一队，罚球区两个底角各站一队。由一名底线队员把球抛给任意一个肘区的队员，由这名队员投篮。不管投进还是投失，谁抢到球，谁就把球补进。输的两人去上方的队伍，赢的两人去下方的队伍：如果每次卡位都做对了，回到下方队伍的应该一直是那两名卡位的队员。",
+  "steps": [
+   "Form a line at each elbow and a line at each baseline corner of the lane.",
+   "One of the baseline players tosses the ball to either of the players at the elbows.",
+   "That elbow player shoots.",
+   "Made or missed, the ball is rebounded and put back in by the player who gets it.",
+   "The two losers go to the top lines and the two winners go to the bottom lines."
+  ],
+  "stepsZh": [
+   "两个肘区各排一队，罚球区两个底角各排一队。",
+   "由一名底线队员把球抛给任意一个肘区的队员。",
+   "这名肘区队员投篮。",
+   "不管投进还是投失，抢到球的队员把球补进。",
+   "输的两人去上方的队伍，赢的两人去下方的队伍。"
+  ],
+  "points": [
+   "Stay low so you can absorb the contact from the offensive rebounders.",
+   "Hands above the shoulders.",
+   "Knees bent, to get the best height on the jump for the ball.",
+   "Use the rear end to block out the legs of the opponent, so the offensive player has a hard time jumping."
+  ],
+  "pointsZh": [
+   "保持低重心，才能承受进攻篮板手的身体接触。",
+   "双手高于肩。",
+   "屈膝，起跳抢球时才能跳到最高。",
+   "用臀部卡住对手的腿，让进攻队员很难起跳。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.346 (PDF page 175); the overview (strength, going up between several players) is from p.345 (PDF page 174). 'Two lines each at the elbows and the baseline corner of the lane' is read as one line at each of the four spots — four players a round, two against two. The book does not say in words who blocks out whom; its closing line (done correctly, 'those two players should always be the ones that go to the bottom lines') points to the baseline pair blocking out the elbow pair, and the item keeps the book's wording. The game of rebounding 8 (its block-out half). Suits U16: the book files its Performance Level under the Training to Compete stage (approximate age 14–17) and Training to Win (17+) (printed p.58).",
+  "notDrawn": "The book shows no figure; the four line spots are named, but not who blocks out whom, so nothing is drawn.",
+  "rungs": [
+   "rebounding.8"
+  ],
+  "role": "game",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ }
+]

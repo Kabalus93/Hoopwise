@@ -1,0 +1,364 @@
+[
+ {
+  "key": "U16|routine|Dribble moves to score from the team's offence",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Dribble moves to score from the team's offence",
+  "nameZh": "从球队战术中的接球位置运球得分",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.314",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.314, Performance Level, Ball Handling & Dribbling, Skill 3: Dribbling on the Move: One Basketball — Position-Appropriate Scoring; Dribble Moves out of Team Offense",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "At this level, applying the moves to game situations is what separates players and teams. Learning every move is still worth it, but players also need to understand the catches the team's offence gives them: for example, when a set empties one side of the floor for a split second before another player cuts there, the ball handler must see that moment, where the defence is coming from and which move gets there in time. Work on moves to score from the positions players will find themselves in during games: break the offence down to 2 or 3 players, have every player catch the ball at some point and make the appropriate move to score, at game intensity and speed.",
+  "howItRunsZh": "到了这一阶段，能否把运球动作用到比赛情境中，是区分队员和球队的关键。学会尽可能多的动作仍然有价值，但队员还要明白球队战术会让自己在哪些位置接球：例如某个战术让一侧场地空出一瞬间、随后另一名队员才切到那里，持球人就要看清这一瞬间的机会、防守从哪里过来，以及用哪个动作能及时到达。练习得分动作时，要把队员放在比赛中会遇到的位置上：把战术拆成2人或3人的配合，让每名队员都在某个时刻接到球，并做出合适的动作去得分，强度和速度都要像比赛一样。",
+  "steps": [
+   "Put players in the positions and catches they will find themselves in during games, within the team's offence.",
+   "Break the offence down to 2 or 3 players.",
+   "Have every player catch the ball at some point during the work.",
+   "On the catch, read where the defence is coming from and make the appropriate move to score.",
+   "Execute the moves at game intensity and speed."
+  ],
+  "stepsZh": [
+   "把队员放在比赛中、球队战术里他们会接球的位置上。",
+   "把战术拆成2人或3人的配合。",
+   "练习中让每名队员都在某个时刻接到球。",
+   "接球时看清防守从哪里过来，做出合适的得分动作。",
+   "动作的强度和速度都要像比赛一样。"
+  ],
+  "points": [
+   "Make the moves applicable to game situations, based on the offence.",
+   "Game intensity and speed.",
+   "Read the defence within the offence.",
+   "Drill in practice, apply in games — multidimensional learning and teaching."
+  ],
+  "pointsZh": [
+   "根据球队战术，让动作适用于比赛情境。",
+   "比赛强度，比赛速度。",
+   "在战术中阅读防守。",
+   "训练中练，比赛中用——多维度的学与教。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.314 (PDF page 159), the first part of Performance Skill 3. A skill description without a drill set-up: the book says to break the team's own offence down to 2 or 3 players, so the set-up is the coach's offence. Suits U16: the book files its Performance Level under the Training to Compete stage (approximate age 14–17) and Training to Win (17+) (printed p.58).",
+  "notDrawn": "A skill description without a drill set-up; the book shows no figure and fixes no positions.",
+  "rungs": [
+   "ballHandling.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Relieving pressure with the dribble",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Relieving pressure with the dribble",
+  "nameZh": "用运球化解紧逼压力",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.314–315",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.314–315, Performance Level, Ball Handling & Dribbling, Skill 3: Dribbling on the Move: One Basketball — Relieving Pressure at the Right Time (Avoid Five-Second Calls; Use of Dribble to Create Passing Lane)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "There is an art to relieving heavy defensive pressure with the dribble, to make entry passes or tough-angle passes within the offence. First use: the ball should be reversed but the teammate is not open — take a hard dribble or two toward the basket as if driving, then pull back abruptly, so the defender's momentum carries them backward while the ball handler separates and creates space. (The book frames this as resetting the closely guarded five-second count, a US rule, and adds that regardless of the count it keeps the defender off guard.) Second use: create a passing lane — take the defender to one side, change direction quickly and create space the other way to deliver the wing entry pass in stride; for a backdoor layup, dribble to create space, most of the time toward the cutter, so the pass is completed far more often. Understanding the offence and anticipating two or three cuts ahead makes this possible.",
+  "howItRunsZh": "用运球化解对方很强的防守压力是一门学问，目的是在战术中完成入球传球或角度很难的传球。第一种用法：本该转移球，但队友没有空位——朝篮筐用力运一两下，像真的突破一样，然后突然后拉，让防守人的惯性把对方带向后方，持球人借此拉开距离、创造空间。（书中把这说成是为了重置美国规则里被严密防守的5秒计数，并补充说不管计数如何，这样都能让防守人措手不及。）第二种用法：创造传球路线——把防守人带到场地一侧，快速变向，向另一侧拉开空间，把侧翼入球传到正在跑动的队友手中；传背切上篮的球时，先运球拉开空间，大多数时候是朝切入人的方向运，传球成功率会高得多。要做到这一点，就要理解战术，提前预判两三次切入。",
+  "steps": [
+   "When the ball should be reversed and the teammate is not open, take a hard dribble or two toward the basket, simulating a real drive.",
+   "Pull back abruptly, letting the defender's momentum carry them backward while you separate and create space.",
+   "To open a wing entry pass, take the defender to one side of the floor, change direction quickly and create space in the opposite direction.",
+   "Deliver the wing entry pass in stride with the teammate.",
+   "For a backdoor pass, use the dribble — most of the time toward the cutter — to create space before passing.",
+   "Read the offence two or three cuts ahead, so the dribble creates space at the right time."
+  ],
+  "stepsZh": [
+   "本该转移球而队友没有空位时，朝篮筐用力运一两下，像真的突破一样。",
+   "突然后拉，让防守人的惯性把对方带向后方，自己拉开距离、创造空间。",
+   "要打开侧翼入球的路线，先把防守人带到场地一侧，快速变向，向反方向拉开空间。",
+   "把侧翼入球传到正在跑动的队友手中。",
+   "传背切的球时，先用运球拉开空间——大多数时候朝切入人的方向运——再传球。",
+   "提前两三次切入预判战术，让运球在合适的时机创造空间。"
+  ],
+  "points": [
+   "Understand and exploit the defender's momentum.",
+   "Understand the offence and where the next pass is likely to occur.",
+   "Create space at the correct time and angle.",
+   "Use the dribble for a purpose."
+  ],
+  "pointsZh": [
+   "理解并利用防守人的惯性。",
+   "理解战术，知道下一次传球可能在哪里发生。",
+   "在正确的时机和角度创造空间。",
+   "运球要有目的。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.314–315 (PDF page 159), the second part of Performance Skill 3. The book's heading is 'avoid five-second calls': under FIBA rules the closely guarded count applies to a player holding the ball, not dribbling (Art. 27), so the item keeps the book's own remark that the pull-back works regardless of the count. A skill description without a drill set-up. Suits U16: the book files its Performance Level under the Training to Compete stage (approximate age 14–17) and Training to Win (17+) (printed p.58).",
+  "notDrawn": "A skill description without a drill set-up; the book shows no figure and fixes no positions.",
+  "rungs": [
+   "ballHandling.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Splitting the double team on the dribble",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Splitting the double team on the dribble",
+  "nameZh": "运球从夹击中间切出",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.316",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.316, Performance Level, Ball Handling & Dribbling, Skill 3: Dribbling on the Move: One Basketball — Splitting Double-Team",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Splitting a double team with the dribble is tricky and belongs to the right situation: the moment comes when the two defenders are not quite in sync sealing the middle of the trap, or arrive late. The ball handler gets one of the two defenders going one way, usually with a jab or a shoulder movement, then crosses over through the trap and accelerates out of it. It is used most in the backcourt against pressing teams and on on-ball screens against teams that hard hedge; coaches recreate these situations in breakdowns or live play.",
+  "howItRunsZh": "运球从夹击中间切出很有难度，要用在合适的情境：当两名夹击防守人配合不同步、没能封住包夹的中间，或者来得太晚时，机会就出现了。持球人先用试探步或肩部假动作把其中一名防守人引向一个方向，然后用体前变向从包夹中间穿过，加速冲出。最常用在后场对付紧逼的球队，以及有球掩护时对付强力延误的球队；教练可以通过分解练习或实战情境来重现这些情况。",
+  "steps": [
+   "Read the trap: go for the split only when the two defenders are not in sync sealing the middle of the trap, or arrive late.",
+   "Get one of the two defenders moving one way, usually with a jab or a shoulder movement.",
+   "Cross over through the middle of the trap with a quick, low dribble.",
+   "Explode out of the trap."
+  ],
+  "stepsZh": [
+   "阅读包夹：只有当两名防守人配合不同步、没封住包夹中间，或者来晚了，才从中间切出。",
+   "用试探步或肩部假动作把其中一名防守人引向一个方向。",
+   "用快速、低的运球做体前变向，从包夹中间穿过。",
+   "爆发加速，冲出包夹。"
+  ],
+  "points": [
+   "Read when the opportunity is open.",
+   "Use momentum against one defender.",
+   "Quick, low dribble in the middle of the trap.",
+   "Explode out of the trap."
+  ],
+  "pointsZh": [
+   "看准机会出现的时刻。",
+   "利用一名防守人的惯性。",
+   "在包夹中间快速、低运球。",
+   "爆发加速冲出包夹。"
+  ],
+  "variations": [
+   "Recreate it in a breakdown or live: in the backcourt against a pressing defence.",
+   "Recreate it in a breakdown or live: on an on-ball screen against a hard hedge."
+  ],
+  "variationsZh": [
+   "在分解练习或实战中重现：在后场对付紧逼防守。",
+   "在分解练习或实战中重现：有球掩护时对付强力延误。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.316 (PDF page 160), the third part of Performance Skill 3. A skill description without a drill set-up; the two situations the book names (the backcourt against a press, a hard hedge on an on-ball screen) are kept as variations, and the book leaves the set-up to breakdowns or live play. Double teams and screens are open at U16. Suits U16: the book files its Performance Level under the Training to Compete stage (approximate age 14–17) and Training to Win (17+) (printed p.58).",
+  "notDrawn": "A skill description without a drill set-up; the book shows no figure and fixes no positions.",
+  "rungs": [
+   "ballHandling.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Slicing the floor with the dribble in transition",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Slicing the floor with the dribble in transition",
+  "nameZh": "攻守转换中运球横切场地",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.316–317",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.316–317, Performance Level, Ball Handling & Dribbling, Skill 3: Dribbling on the Move: One Basketball — Slicing the Floor – Transition: Advantage Situations and Secondary Advantage Situations; Secondary – Transition",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The dribble can create an advantage that would not otherwise be there. For example, a ball handler running the right lane, with one defender back in that lane and one teammate ahead of the ball in the same lane, slices the floor with the dribble to create a 2 on 1: the lone defender must decide, and a passing lane opens back against the grain. Without the slice, one defender can guard both. In secondary transition, slicing from one side of the floor to the other is hard to defend too: if the post running to the rim has a defender on the ball side, slicing quickly may let the post seal the defender on their back for a layup angle; it may also create a 2 on 1 on the backside and a three for a teammate by penetrating and kicking. Always with a purpose, and quickly.",
+  "howItRunsZh": "运球可以创造原本没有的优势。例如，持球人沿右侧跑道推进，该跑道上只有一名防守人回防，另有一名队友在球前方、同在右侧跑道：持球人运球横切场地，造成2打1，逼这名防守人做出选择，同时打开一条逆向回传的传球路线。如果不横切，一名防守人就能同时防住两个人。在第二波快攻中，从场地一侧运球横切到另一侧同样很难防：如果跑向篮下的内线队员被防守人挡在有球一侧，快速运球横切可以让内线把防守人封在身后，获得很好的上篮角度；也可能在弱侧造成2打1，通过突破分球为队友创造三分机会。横切一定要有目的，而且要快。",
+  "steps": [
+   "Running the right lane with the ball, one defender back and a teammate ahead in the same lane: slice the floor with the dribble.",
+   "Create the 2 on 1 and force the lone defender to make a decision.",
+   "Use the passing lane back against the grain when it opens.",
+   "In secondary transition, if the post running to the rim has a defender on the ball side, slice quickly across with the dribble so the post can seal the defender on their back for a layup angle.",
+   "Or slice to create a 2 on 1 on the backside, then penetrate and kick for a teammate's three-point shot."
+  ],
+  "stepsZh": [
+   "持球沿右侧跑道推进，一名防守人回防，一名队友在同一跑道的前方：运球横切场地。",
+   "造成2打1，逼这名防守人做出选择。",
+   "逆向回传的路线一打开就利用它。",
+   "第二波快攻中，如果跑向篮下的内线被防守人挡在有球一侧，快速运球横切，让内线把防守人封在身后，获得上篮角度。",
+   "或者横切在弱侧造成2打1，再突破分球，给队友投三分。"
+  ],
+  "points": [
+   "Use it for a purpose: create an advantage or a better angle.",
+   "Complete it quickly, or lose the advantage or the angle.",
+   "Be aware of players coming from behind in transition."
+  ],
+  "pointsZh": [
+   "要有目的：创造优势或更好的角度。",
+   "动作要快，否则优势或角度就没了。",
+   "转换中留意从身后追上来的球员。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.316–317 (PDF page 160), the last part of Performance Skill 3. The right-lane example names a lane, not spots, and the secondary example names no positions, so nothing is drawn. A skill description without a drill set-up. Suits U16: the book files its Performance Level under the Training to Compete stage (approximate age 14–17) and Training to Win (17+) (printed p.58).",
+  "notDrawn": "The book shows no figure; its examples name a lane and roles, not positions.",
+  "rungs": [
+   "ballHandling.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Two-ball full-court combination moves",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Two-ball full-court combination moves",
+  "nameZh": "全场双球组合运球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.317",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.317, Performance Level, Ball Handling & Dribbling, Skill 4: Dribbling on the Move: Two Basketballs — Full Court Combination Moves",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Progressing from designated two-ball dribbling moves in the full court, the moves are now mixed within the same work: players are creative as they move up the floor, reading the defence to make the appropriate move, pounding both balls and using both hands for every move while changing speed and direction.",
+  "howItRunsZh": "在全场做指定双球运球动作的基础上，现在把各种动作混在同一组练习里：队员向前场推进时发挥创意，阅读防守，选择合适的动作，两个球都用力拍，所有动作两只手都要用，同时改变速度和方向。",
+  "steps": [
+   "With two balls, dribble up the full court.",
+   "Mix the dribbling moves within the same run instead of one designated move.",
+   "Be creative: read the defence to choose the appropriate move.",
+   "Pound both balls and use both hands for every move, changing speed and direction."
+  ],
+  "stepsZh": [
+   "拿两个球，沿全场运球推进。",
+   "同一趟里混合各种运球动作，而不是只做一个指定动作。",
+   "发挥创意：阅读防守，选择合适的动作。",
+   "两个球都用力拍，所有动作两只手都用，同时改变速度和方向。"
+  ],
+  "points": [
+   "Pound the ball.",
+   "Stay low into the move, explode out of the move.",
+   "Head up.",
+   "Use both hands equally."
+  ],
+  "pointsZh": [
+   "用力拍球。",
+   "压低进入动作，爆发冲出动作。",
+   "抬头。",
+   "两只手用得一样多。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.317 (PDF page 160), the first part of Performance Skill 4. The book gives no lanes, groups or defender for 'reading the defence'; nothing was added. It names its starting point (designated two-ball moves in the full court — the library's U12 Advanced two-ball items), so it is level 5 of their series. Suits U16: the book files its Performance Level under the Training to Compete stage (approximate age 14–17) and Training to Win (17+) (printed p.58).",
+  "notDrawn": "Full-court dribbling with no lanes or positions given — nothing to draw.",
+  "rungs": [
+   "ballHandling.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Two-ball dribbling on the move",
+   "nameZh": "行进间双球运球",
+   "level": 5,
+   "block": "skills",
+   "summary": "USA Basketball's two-ball dribbling on the move, in the book's order: the Advanced speed dribble, crossover, behind the back and between the legs, dribbling into a pass to a stationary target (p.216–218), then the Performance full-court combination moves and dribbling into a pass to a moving target (p.317–318).",
+   "summaryZh": "美国篮协的行进间双球运球，按书中顺序：进阶级的快速运球、体前变向、背后和胯下、运球中传给固定目标（第216–218页），然后是精英级的全场组合动作和运球中传给移动目标（第317–318页）。"
+  }
+ },
+ {
+  "key": "U16|routine|Dribbling two balls into a pass to a moving target",
+  "age": "U16",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Dribbling two balls into a pass to a moving target",
+  "nameZh": "双球运球中传给移动目标",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.317–318",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.317–318, Performance Level, Ball Handling & Dribbling, Skill 4: Dribbling on the Move: Two Basketballs — Dribbling to a Pass (Moving Target) to Move",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Two players: one with two balls just behind half court, the other on the block. The ball handler prepares the entry by dribbling away from the player on the block, makes a move to change direction and comes back toward that side, while the player on the block puts their head under the rim ready for a V-cut or an L-cut. Working on timing, the ball handler breaks the free-throw line plane on the same side as the cut before passing, and the cutter holds the cut until the entry can be made. The entry goes from the passer's outside hand to the cutter's outside hand, ideally at the wing (free-throw line extended at the three-point line), the second ball kept alive. The passer then makes a move at the top of the key to score at the rim or with a pull-up jump shot, and the receiver makes a move off the dribble to score.",
+  "howItRunsZh": "两人一组：一人拿两个球站在中线稍后，另一人站在低位。持球人准备入球：先朝与低位队员相反的方向运球，做一个变向动作，再运回这一侧；同时低位队员把头探到篮筐下，准备做V字切或L字切。两人练习时机配合：持球人在传入球之前，要在与切入同侧运到越过罚球线所在的平面；切入人要等到持球人能传入球时才完成切出。入球从传球人的外侧手传到切入人的外侧手，最好在侧翼（罚球线延长线与三分线相交处），另一个球保持运球不停。然后传球人在弧顶做一个动作，突破上篮或急停跳投；接球人也运球做一个动作去得分。",
+  "steps": [
+   "Pair up: one player with two balls just behind half court, the other on the block.",
+   "The ball handler dribbles in the opposite direction to the player on the block, then makes a move to change direction and heads back toward that side.",
+   "The player on the block puts their head under the rim, ready for a V-cut or an L-cut.",
+   "The ball handler breaks the free-throw line plane on the same side as the cut before making the entry pass; the cutter holds the cut until the ball handler is in position to make the entry.",
+   "Pass with the outside hand to the cutter's outside hand, ideally at the free-throw line extended at the three-point line (the wing), keeping the second ball alive.",
+   "The passer then makes a move at the top of the key to score at the rim or with a pull-up jump shot.",
+   "The receiver on the wing also makes a move off the dribble to score."
+  ],
+  "stepsZh": [
+   "两人一组：一人拿两个球站在中线稍后，另一人站在低位。",
+   "持球人先朝与低位队员相反的方向运球，再做一个变向动作，运回这一侧。",
+   "低位队员把头探到篮筐下，准备做V字切或L字切。",
+   "持球人在传入球之前，在与切入同侧运到越过罚球线所在的平面；切入人等持球人到位、能传入球时才切出。",
+   "用外侧手传到切入人的外侧手，最好在罚球线延长线与三分线相交处（侧翼），另一个球保持运球不停。",
+   "然后传球人在弧顶做一个动作，突破上篮或急停跳投。",
+   "侧翼接球人也运球做一个动作去得分。"
+  ],
+  "points": [
+   "Vary the moves with two balls and with one ball.",
+   "Keep the second ball alive while making the entry pass.",
+   "Pound the ball.",
+   "Stay low going into moves, explode coming out, change of pace.",
+   "Pass to the outside hand of cutters."
+  ],
+  "pointsZh": [
+   "双球和单球的动作都要变化。",
+   "传入球时另一个球保持运球不停。",
+   "用力拍球。",
+   "压低进入动作，爆发冲出，改变节奏。",
+   "传到切入人的外侧手。"
+  ],
+  "variations": [
+   "Make different moves with two balls, or with one ball.",
+   "Use an on-ball screen.",
+   "Use different types of entry: V-cuts, L-cuts, post entry passes.",
+   "Progress to making the correct reads based on how defenders play."
+  ],
+  "variationsZh": [
+   "用双球做不同的动作，或用单球做不同的动作。",
+   "加入有球掩护。",
+   "换不同的入球方式：V字切、L字切、内线入球。",
+   "进一步根据防守人的防法做出正确的判断。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.317–318 (PDF pages 160–161), the second part of Performance Skill 4. The book places the passer 'just behind half court' and the cutter 'on the block' without a side; the coach may set it up elsewhere ('feel free to be creative'). It follows the Advanced pass to a stationary target (U12 item, p.217–218), so it is level 6 of that series. Suits U16: the book files its Performance Level under the Training to Compete stage (approximate age 14–17) and Training to Win (17+) (printed p.58).",
+  "notDrawn": "The book shows no figure and does not fix the side of the floor or the passer's spot behind half court.",
+  "rungs": [
+   "ballHandling.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Two-ball dribbling on the move",
+   "nameZh": "行进间双球运球",
+   "level": 6,
+   "block": "skills",
+   "summary": "USA Basketball's two-ball dribbling on the move, in the book's order: the Advanced speed dribble, crossover, behind the back and between the legs, dribbling into a pass to a stationary target (p.216–218), then the Performance full-court combination moves and dribbling into a pass to a moving target (p.317–318).",
+   "summaryZh": "美国篮协的行进间双球运球，按书中顺序：进阶级的快速运球、体前变向、背后和胯下、运球中传给固定目标（第216–218页），然后是精英级的全场组合动作和运球中传给移动目标（第317–318页）。"
+  }
+ }
+]

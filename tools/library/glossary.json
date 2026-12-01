@@ -2142,5 +2142,229 @@
  "breakdown (drill)": {
   "zh": "分解练习",
   "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6b, defence: USAB p.242); everyday coaching wording"
+ },
+ "closely guarded player (FIBA: holding the ball, 5 seconds)": {
+  "zh": "被严密防守的队员",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 27 被严密防守的队员 (text/rules-cba-rules-2020 page-040–041): only a player holding a live ball is closely guarded"
+ },
+ "slice the floor (dribble across the floor in transition)": {
+  "zh": "运球横切场地 / 横切",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, dribbling: USAB p.316–317), unconfirmed"
+ },
+ "against the grain (a pass back the opposite way to the play)": {
+  "zh": "逆向回传",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, dribbling: USAB p.316), unconfirmed"
+ },
+ "shoulder fake / shoulder movement": {
+  "zh": "肩部假动作",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, dribbling: USAB p.316), unconfirmed"
+ },
+ "head under the rim (a cutter's start before a V- or L-cut)": {
+  "zh": "把头探到篮筐下",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, dribbling: USAB p.318), unconfirmed"
+ },
+ "break the free-throw line plane (dribble level with or past the free-throw line)": {
+  "zh": "越过罚球线所在的平面",
+  "source": "Built from the glossary's 'break the plane' (越过) for batch 18 (U16-a, dribbling: USAB p.318), unconfirmed"
+ },
+ "change of pace": {
+  "zh": "改变节奏",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, dribbling: USAB p.318), unconfirmed; 变速 (change speed, Mini CN p.20) is the nearest confirmed term"
+ },
+ "quicker release (shot)": {
+  "zh": "更快出手",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, shooting: USAB p.364), unconfirmed"
+ },
+ "catch the ball low (ready to shoot)": {
+  "zh": "压低身体接球",
+  "source": "Not in an opened Chinese source; the U12 stage 6b checker's ruling (not 低位, which is the low post), reused for batch 18 (U16-a, shooting: USAB p.364), unconfirmed"
+ },
+ "maker rather than a shooter (makes shots, not just takes them)": {
+  "zh": "从“会投”到“能投进”",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, shooting: USAB p.364–365, the book's 'Marker' read as 'Maker'), unconfirmed"
+ },
+ "game slippage (a lower level in games than in practice)": {
+  "zh": "比赛中的水平下滑",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, shooting: USAB p.365), unconfirmed"
+ },
+ "game-winning shot": {
+  "zh": "绝杀球",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, shooting: USAB p.365), unconfirmed; everyday wording"
+ },
+ "short memory (a shooter forgets the last shot)": {
+  "zh": "短记性",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, shooting: USAB p.359), unconfirmed"
+ },
+ "slump (shooting)": {
+  "zh": "低谷 / 手感不好",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, shooting: USAB p.359), unconfirmed; everyday wording"
+ },
+ "shot selection / good shot / forced shot": {
+  "zh": "投篮选择 / 好的投篮 / 勉强的出手",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, shooting: USAB p.361), unconfirmed"
+ },
+ "extra pass (to the better shooter)": {
+  "zh": "多传一次",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, shooting: USAB p.362), unconfirmed; everyday wording"
+ },
+ "hot (a player scoring well, 'in the zone')": {
+  "zh": "手感正热",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, shooting: USAB p.362), unconfirmed; everyday wording"
+ },
+ "time and score / work the shot clock": {
+  "zh": "时间和比分 / 消耗进攻时间",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, shooting: USAB p.363), unconfirmed; the confirmed rules term for the clock is 进攻计时钟 (glossary)"
+ },
+ "designated offensive rebounding areas / spots": {
+  "zh": "指定进攻篮板区域 / 指定篮板位置",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, rebounding: USAB p.344–345), unconfirmed"
+ },
+ "forward (position)": {
+  "zh": "前锋",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, rebounding: USAB p.345), unconfirmed; everyday position name"
+ },
+ "rear end (block out with the hips and seat)": {
+  "zh": "臀部",
+  "source": "Not in an opened Chinese source; the U12 stage 6b checker's ruling (用臀部, not 用后背), reused for batch 18 (U16-a, rebounding: USAB p.346), unconfirmed"
+ },
+ "Red-White Rebounding (USA Basketball drill name)": {
+  "zh": "红白篮板练习",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, rebounding: USAB p.346), unconfirmed; literal"
+ },
+ "1 on 1 Dribble Battle (Jr. NBA game name)": {
+  "zh": "1对1运球对决",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, games: Jr. NBA All-Star Plan 3), unconfirmed; literal"
+ },
+ "shield (Jr. NBA dribble battle: a player who protects a teammate's knees)": {
+  "zh": "护盾",
+  "source": "Not in an opened Chinese source; built for batch 18 (U16-a, games: Jr. NBA All-Star Plan 3), unconfirmed; literal"
+ },
+ "run-and-jump (defence: a defender leaves their player to jump the dribbler)": {
+  "zh": "换位夹击（run-and-jump）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "split the double team (pass or dribble between the two defenders)": {
+  "zh": "从两名夹击防守人中间穿过（传球或运球）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "garden spot (USA Basketball: the opposite wing, often open after a post double team)": {
+  "zh": "花园位（对侧侧翼）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "stay home (denial defenders stay with their own players)": {
+  "zh": "守住自己的人（不离开）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "clear out a side (empty one side for a cut)": {
+  "zh": "拉空一侧",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "no-look pass": {
+  "zh": "不看人传球",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "high-low seal (post seals, high post passes in)": {
+  "zh": "高低位封位配合",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed; built from 高低位传球 and 封位 in this glossary"
+ },
+ "tip the rebound (wrists and fingers, keep the ball alive)": {
+  "zh": "点拨（篮板球）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed; 点拨 chosen over 拨球, which this glossary uses for ball-handling taps, and over 活球, the rules' 'live ball'"
+ },
+ "getting the ball out of your area (offensive rebounding)": {
+  "zh": "抢落在自己区域以外的篮板球",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "War (USA Basketball rebounding drill, three in the lane)": {
+  "zh": "混战抢篮板（War）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "dead ball (the ball is out of play)": {
+  "zh": "死球",
+  "source": "The usual Chinese rules term (FIBA rules, Status of the ball: 活球和死球); the 中国篮球协会 篮球规则 text was not opened for this batch, unconfirmed"
+ },
+ "straight cut (off a screen, straight out to the wing)": {
+  "zh": "直切",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "illegal screen": {
+  "zh": "非法掩护",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "window (screener's defender steps back so the teammate slides behind the screen)": {
+  "zh": "让出“窗口”",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "outside arm bar (defending a screen: keep the user from pushing off)": {
+  "zh": "外侧手臂横挡",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed; built beside 'bump the cutter' 用手臂横挡 in this glossary"
+ },
+ "mismatch (size or speed)": {
+  "zh": "错位",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "press break / break the press": {
+  "zh": "破紧逼",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed; built from press = 紧逼 in this glossary"
+ },
+ "man-to-man press": {
+  "zh": "人盯人紧逼",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "zone press / trapping zone press": {
+  "zh": "区域紧逼 / 包夹型区域紧逼",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "stack (two or more players lined up together, e.g. at the free-throw line)": {
+  "zh": "叠站",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "box set (out-of-bounds formation)": {
+  "zh": "箱形站位",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "four-player stack (out of bounds, late-game pressure)": {
+  "zh": "四人叠站",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "five-second count (throw-in)": {
+  "zh": "5秒违例（掷界外球）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "staggered double screen": {
+  "zh": "交错双掩护",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "non-shooting foul": {
+  "zh": "非投篮犯规",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "inside-out move (offensive rebounding: step to the baseline, then in front of the defender)": {
+  "zh": "内外假动作",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "crossover swim move (offensive rebounding: step across, elbow above the defender's)": {
+  "zh": "交叉游泳式绕过",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed; built from 'swim move' 游泳式绕过 in this glossary"
+ },
+ "double-team block-out squeeze (free throws: two defenders box one rebounder)": {
+  "zh": "两人夹挤式卡位",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "designated space on the free-throw lane (lane spaces)": {
+  "zh": "罚球区两侧自己的位置",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed; the rules' own term was not opened"
+ },
+ "trapping areas (where a press traps)": {
+  "zh": "包夹区域",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "ball on the back hip (against a trap)": {
+  "zh": "把球放在后侧髋部",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed"
+ },
+ "low-side denial (post defender below the post, ball in the corner)": {
+  "zh": "下方一侧阻绝",
+  "source": "Not in an opened Chinese source; built for batch 18 (U14-a, USA Basketball Performance / Foundational / Advanced), unconfirmed; built from 下方一侧 and 阻绝 in this glossary"
  }
 }

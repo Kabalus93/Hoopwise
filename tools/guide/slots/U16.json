@@ -1,1499 +1,1518 @@
 {
- "age": "U16",
- "draft": true,
- "note": "DRAFT, written by Claude on 2 Dec 2026 for Luther's review, not yet reviewed. The U16 rung map for U16 C, B and A (ages 14 and 15, 5 v 5 with full rules; nothing is closed — zone defence opens here). It rests on the U14 rung map (itself resting on U10 and U12): where U16's rung is the same work, the technical text, sources and library items are reused, with the U14 review's corrections. The DBB mini guide's games, written for U8 to U12, are not stretched to 14 and 15-year-olds: the six U14 kept are replaced by Jr. NBA games or left without a game, with a gap saying why. New at U16: zone passing in passing 6, zone attack in team offence 6, team defence 6 (run and jump, traps, zones, presses), stage 8 (USA Basketball Performance level, printed 314–378), screening 7 and 8 and team defence 7, team defence 8 and team offence 7 to 8. Games come from the Jr. NBA MVP and All-Star plans and the guidebook's own competitive drills; where no listed source has a game the rung wins, the slot keeps none. Screening 4 and team offence 2 and team defence 5 are not used by any U16 program. Which game goes with which rung is Claude's proposal.",
- "slots": [
-  {
-   "rungs": [
-    "ballHandling.1",
-    "ballHandling.2"
-   ],
-   "technical": {
-    "text": "Holding the ball, hand to hand, triple threat, first dribble on the spot, dribbling forward at a walk, a jog, a sprint.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Introductory"
-     }
-    ],
-    "libraryKeys": [
-     "U8|routine|Holding the ball and triple threat",
-     "U8|compete|First dribble record",
-     "U8|routine|Dribbling in a Linear Path"
-    ],
-    "gap": "U10's mini-guide exercises for this rung (ball familiarity, Drumming, the seated dribble, the dribble course, contents p.34–37) are left out at U16: they are made for young children."
-   },
-   "game": {
-    "name": "The chase game",
-    "nameSource": "The Chase Game",
-    "source": "jrnba",
-    "page": "All-Star Plan 5",
-    "libraryKey": "U10|smallGames|The Chase Game",
-    "note": "Everyone dribbles; a chaser tries to tag the next player before they reach the far baseline, so the speed dribble at a sprint, under control, is what wins. Coach's loads: off hand only."
-   }
-  },
-  {
-   "rungs": [
-    "ballHandling.3"
-   ],
-   "technical": {
-    "text": "Triple threat against a partner. Straight-arm taps, around the body, around the knees, figure 8. Wall dribble, rhythm dribble, figure-8 dribble, pendulum, behind the back.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Triple threat with a partner",
-     "U10|routine|Straight-arm taps",
-     "U10|routine|Around the body",
-     "U10|routine|Around the knees, moving the feet",
-     "U10|routine|Figure 8 around the legs, no dribble",
-     "U10|routine|Wall dribbling",
-     "U10|routine|Rhythm dribble",
-     "U10|routine|Figure 8 dribble, standing",
-     "U10|routine|Single-arm pendulum dribble, in front",
-     "U10|routine|Single-arm pendulum dribble, at the side",
-     "U10|routine|Double-arm pendulum dribble",
-     "U10|routine|Behind-the-back dribble, standing"
-    ]
-   },
-   "game": {
-    "name": "1 on 1 dribble battle",
-    "nameSource": "1 on 1 Dribble Battle",
-    "source": "jrnba",
-    "page": "All-Star Plan 3",
-    "note": "Every player dribbles a ball and tries to touch the partner's knees while keeping their own out of reach; a point per touch, new partner every minute (the same in All-Star Plan 12, and in Starter Plans 7, 9 and 12, ≈U10 — a game played across ages, not one made for young children). Keeping a low, controlled dribble going with the head up and the body between partner and ball is what wins. The plan's loads: weaker hand only; a crossover, between-the-legs or behind-the-back move before each tag. Replaces U14's Dribble king (mini guide p.40). Not in the library yet."
-   }
-  },
-  {
-   "rungs": [
-    "ballHandling.4"
-   ],
-   "technical": {
-    "text": "Speed dribble, crossover, retreat crossover, hesitation. Then behind the back, between the legs, spin.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Speed dribble, baseline to baseline",
-     "U10|routine|Crossover dribble, zigzag",
-     "U10|routine|Retreat-crossover dribble",
-     "U10|routine|Hesitation dribble",
-     "U10|routine|Behind-the-back dribble on the move",
-     "U10|routine|Between-the-legs dribble on the move",
-     "U10|routine|Spin dribble on the move"
-    ]
-   },
-   "game": {
-    "name": "1 on 1 half-court",
-    "nameSource": "1 on 1 Half-court",
-    "source": "jrnba",
-    "page": "All-Star Plan 2",
-    "libraryKey": "U12|compete|1 on 1 Half-court",
-    "note": "The attacker must dribble from half court to the baseline in 8 seconds against live defence, three rounds with the defender starting in front, beside, then behind: speed dribble, crossover, retreat and hesitation win it."
-   }
-  },
-  {
-   "rungs": [
-    "ballHandling.5"
-   ],
-   "technical": {
-    "text": "Stationary one-dribble and two-dribble work, in-and-out dribble, combination moves.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Between the legs, one dribble, standing",
-     "U10|routine|Between the legs, two dribbles, standing",
-     "U10|routine|In-and-out dribble progression",
-     "U10|routine|Combination dribble moves"
-    ]
-   },
-   "game": {
-    "name": "Breakout dribble",
-    "nameSource": "Breakout Dribble",
-    "source": "jrnba",
-    "page": "All-Star Plan 8",
-    "libraryKey": "U14|smallGames|Breakout Dribble",
-    "note": "One dribbler breaks out of a square of four defenders who may only slide along its sides, within 5–8 seconds: linked moves (in-and-out, combinations) win it."
-   }
-  },
-  {
-   "rungs": [
-    "ballHandling.6"
-   ],
-   "technical": {
-    "text": "Dribbling on the move with two balls, baseline to baseline: speed dribble (both balls together, then alternating), crossover in a zigzag, behind the back and between the legs in a zigzag. Then dribbling the two-ball moves into a pass to a stationary target at the far free-throw line.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced, Ball Handling & Dribbling, Skill 4: Dribbling on the Move: Two Basketballs (speed dribble, crossover, behind the back and between the legs, dribbling to passing to stationary target)",
-      "page": "216–218"
-     }
-    ],
-    "libraryKeys": [
-     "U12|routine|Two-ball speed dribble, baseline to baseline",
-     "U12|routine|Two-ball crossover, zigzag",
-     "U12|routine|Two-ball behind the back and between the legs, zigzag",
-     "U12|routine|Two-ball dribbling into a pass to a stationary target"
-    ]
-   },
-   "game": null,
-   "gap": "No game on the source list for this age is won by dribbling two balls on the move: the guidebook gives drills only, and the MVP and All-Star ball-handling games use one ball. U12 and U14 used the mini guide's two-ball relay (Staffeldribbel, p.40), written for U8 to U12 and not stretched to 14 and 15-year-olds. So ball handling 6 is a Block 1 series at U16, not a Block 2 target."
-  },
-  {
-   "rungs": [
-    "ballHandling.7"
-   ],
-   "technical": {
-    "text": "Stationary handling, one ball: one basketball and one tennis ball — toss, dribble, catch, now with double moves (double crossover, between the legs, behind the back), the same hand tossing and catching overhand, then slow movement forward and back; hand speed — keep a dribble move going while tapping the partner's raised hand (same side, opposite, high, low). Two balls: figure 8 with both balls through the back door at the same time, then the front door; front door / back door at once, one ball each way.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Ball Handling & Dribbling, Skill 1: Stationary Ball-Handling: One Basketball (Drill 1: One Basketball, One Tennis Ball; Drill 2: Hand Speed); Skill 2: Stationary Ball-Handling: Two Basketballs (Figure 8)",
-      "page": "311–313"
-     }
-    ],
-    "libraryKeys": [
-     "U14|routine|Catch a Second Ball Series"
-    ]
-   },
-   "game": null,
-   "gap": "No game on the source list is won by stationary handling with a tennis ball or two-ball figure 8s: the guidebook gives drills only, and the MVP and All-Star ball-handling games are won on the move. So ball handling 7 is a Block 1 series, not a Block 2 target."
-  },
-  {
-   "rungs": [
-    "ballHandling.8"
-   ],
-   "technical": {
-    "text": "Dribbling with a purpose, one ball: moves to score from the catches the team's offence gives each position, at game speed, reading the defence; relieving pressure at the right time — a hard dribble or two at the rim, then pull back abruptly to relieve heavy pressure and create space (the book speaks of resetting the five-second count, a US rule; under FIBA the closely-guarded count applies to a player holding the ball, so it is the space that matters), and the dribble taken one way then back to open the entry pass to the wing or the bounce pass for a backdoor cut; splitting a double team that is late or out of sync — a jab or shoulder fake to move one defender, a quick low crossover through the middle of the trap, explode out (against a press, against a hard hedge on a ball screen); slicing the floor in transition to turn one defender into a 2 on 1 and, in secondary transition, to seal for the post or open a penetrate-and-kick. Two balls: full-court combination moves, changing speed and direction, both hands; then dribbling two balls into an entry pass to a moving target (a V or L cut on the wing, outside hand to outside hand, the second ball kept alive), then a move to score.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Ball Handling & Dribbling, Skill 3: Dribbling on the Move: One Basketball (position-appropriate scoring; relieving pressure at the right time; splitting the double-team; slicing the floor in transition); Skill 4: Dribbling on the Move: Two Basketballs (full-court combination moves; dribbling to a pass to a moving target)",
-      "page": "314–318"
-     }
-    ],
-    "gap": "The technical work of this rung is new library work (no item yet)."
-   },
-   "game": {
-    "name": "Beating two defenders",
-    "nameSource": "Beating 2 Defenders",
-    "source": "jrnba",
-    "page": "MVP Plan 6",
-    "libraryKey": "U16|smallGames|Beating 2 Defenders",
-    "note": "From half court, one attacker has 10 seconds to get a shot off against two defenders waiting at the three-point line; rotate every possession. The plan's keys — attack the weaker defender, split them if they leave space, create space — are the purposeful dribble of this rung: splitting the double team and relieving pressure win it. It covers the one-ball half; the two-ball work and the pass to a moving target are Block 1 and technical work."
-   }
-  },
-  {
-   "rungs": [
-    "footwork.1",
-    "footwork.2"
-   ],
-   "technical": {
-    "text": "Stopping and landing balanced, pivoting on one foot. Running to a jump stop at a spot, defensive stance, sliding sideways.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Introductory"
-     }
-    ],
-    "libraryKeys": [
-     "U8|routine|Running, Pivoting, and Body Control",
-     "U10|routine|Defensive stance",
-     "U10|routine|Sliding sideways in the defensive stance",
-     "U8|compete|Windows Defensive Slide Drill"
-    ],
-    "gap": "Footwork 1 and 2 are one slot at U16 C, as at U14 C: the one-new-rung rule is relaxed for the Introductory level, as Luther relaxed it for ball handling 1 to 2 at U10, so that stage 4 keeps its two phases. U10's mini-guide exercises (Near miss, Change trees, contents p.41) are left out: made for young children."
-   },
-   "game": {
-    "name": "Line battles",
-    "nameSource": "Line Battles",
-    "source": "jrnba",
-    "page": "All-Star Plan 6",
-    "libraryKey": "U12|smallGames|Line Battles",
-    "note": "In the free-throw lane, the attacker tries to dribble from the baseline to the free-throw line as often as possible; the defender stays in front, cutting off angles (the same in All-Star Plans 7, 10 and 12). Coached and scored from the defender's side — trips stopped — the stance and the slide without crossing the feet win it, as Luther coached Team-Tordribbeln from the defender's side at U10. It covers the stance-and-slide half; stopping, landing and pivoting are the technical work. Replaces U14's Freeze (mini guide p.42)."
-   }
-  },
-  {
-   "rungs": [
-    "footwork.3"
-   ],
-   "technical": {
-    "text": "Front and reverse pivots.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     }
-    ],
-    "libraryKeys": [
-     "U8|compete|Forward Pivot Basic; Reverse Pivot Drill",
-     "U10|routine|Front and reverse pivots"
-    ]
-   },
-   "game": {
-    "name": "Pivot 1 on 1",
-    "nameSource": "Pivot 1 on 1",
-    "source": "jrnba",
-    "page": "All-Star Plan 2",
-    "libraryKey": "U12|compete|Pivot 1 on 1",
-    "note": "No dribble: the attacker must pivot, front or reverse, to make space for the shot against pressure; the coach can name the pivot."
-   }
-  },
-  {
-   "rungs": [
-    "footwork.4"
-   ],
-   "technical": {
-    "text": "Changing direction and speed under control.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Changing direction and speed"
-    ]
-   },
-   "game": {
-    "name": "Team tag",
-    "nameSource": "Team Tag",
-    "source": "jrnba",
-    "page": "All-Star Plan 5",
-    "libraryKey": "U10|smallGames|Team Tag",
-    "note": "Tag between two teams, without a ball: changing direction and speed under control is how a player escapes. The plan's technical load (everyone dribbles) belongs to ball handling, not this rung."
-   }
-  },
-  {
-   "rungs": [
-    "footwork.5"
-   ],
-   "technical": {
-    "text": "Defensive stance, 360-degree movement.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced, Footwork and Body Control — Defensive Principles, Skill 1: Proper Stance; Skill 2: 360-Degree Movement",
-      "page": "227–228"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Defensive stance against the ball handler",
-     "U10|routine|360-degree movement: guiding the dribbler"
-    ],
-    "gap": "The ladder gives footwork 5 to 8 one entry, with headings only. As at U10, stage 5 is read as the Advanced level's defensive footwork (p.227–228); stage 6 takes its offensive footwork (p.224–226)."
-   },
-   "game": {
-    "name": "Full court man to man",
-    "nameSource": "Full Court Man to Man",
-    "source": "jrnba",
-    "page": "All-Star Plan 8",
-    "libraryKey": "U14|compete|Full Court Man to Man",
-    "note": "Pairs on half the court's width: the defender tries to turn the dribbler as often as possible, sliding and running to get back in front — stance and 360-degree movement win it. Coached from the defender's side."
-   }
-  },
-  {
-   "rungs": [
-    "footwork.6"
-   ],
-   "technical": {
-    "text": "Pivoting at game speed, front and reverse, from basketball position with the knees bent and hands above the waist: pivoting while running and while stationary, pivoting into a crossover with the ball, pivoting into a V-cut without it, and when a pivot protects the ball, opens a pass or moves toward the basket. Then cutting to change direction: a shortened last stride, push off the foot opposite the new direction, shoulders and foot turned, and a change of speed with the change of direction.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced, Footwork and Body Control, Skill 1: Pivoting; Skill 2: Body Control When Changing Direction/Speed",
-      "page": "224–226"
-     }
-    ],
-    "gap": "The ladder gives footwork 5 to 8 one entry, with headings only. This draft reads stage 6 as the offensive half of the Advanced footwork chapter (pivoting and cuts, p.224–226), stage 5 being its defensive half (stance and 360-degree movement, p.227–228) as U10 teaches it. A reading, not a stage the ladder spells out (Luther's review).",
-    "libraryKeys": [
-     "U12|routine|Pivoting at game speed",
-     "U12|routine|Cutting to change direction and speed"
-    ]
-   },
-   "game": {
-    "name": "Get open 1 on 1 from the wing",
-    "nameSource": "Get Open 1 on 1 from Wing",
-    "source": "jrnba",
-    "page": "All-Star Plan 4",
-    "libraryKey": "U12|compete|Get Open 1 on 1 from Wing",
-    "note": "The attacker must get open against a denying defender within 5 seconds and catch near the arc, then plays 1 on 1: the cut to change direction and speed is what wins. It serves the cutting half; footwork 3's Pivot 1 on 1 already trains the pivots."
-   }
-  },
-  {
-   "rungs": [
-    "footwork.7"
-   ],
-   "technical": {
-    "text": "Pivoting used in team offence: front and reverse pivots through 180 degrees after a catch, to protect the ball, pass or attack, now in 2 on 2, 3 on 3 and 4 on 4 and at every position — the post, the wing after the catch, the guard spot; staying low, ball close, body between ball and defender, head up. Changing direction and speed at game speed: angles, not arcs; push off the foot opposite the new direction; shoulders and feet turned; head over the feet; short, choppy steps; a change of pace with a hesitation or a head fake and a quick push off the back foot.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Footwork and Body Control — Offensive Principles, Skill 1: Pivoting; Skill 2: Changing Direction/Speed and Body Control",
-      "page": "322–324"
-     }
-    ],
-    "libraryKeys": [
-     "U14|routine|Reverse Pivot Series"
-    ],
-    "gap": "The ladder gives footwork 5 to 8 one entry, with headings only. Stage 7 is read as the Performance chapter's offensive half (p.322–324) and stage 8 as its defensive half (p.325–326): the defensive pages repeat the Advanced ones, while the offensive pages add pivots inside 2 on 2 to 4 on 4 at every position, so the new work comes first. A reading (Luther's review)."
-   },
-   "game": {
-    "name": "3 on 3 no dribble game",
-    "nameSource": "3 on 3 No Dribble Game",
-    "source": "jrnba",
-    "page": "All-Star Plan 1",
-    "libraryKey": "U12|game|3 on 3 No Dribble Game",
-    "note": "Live 3 on 3 with no dribbling by the offence: a team keeps and moves the ball only by pivoting to open passes and by sharp cuts, which is this rung at team level. The plan's 30-second shot clock and its 'no switching off-ball screens' rule stay as written."
-   }
-  },
-  {
-   "rungs": [
-    "footwork.8"
-   ],
-   "technical": {
-    "text": "Defensive footwork at the Performance level: the stance (feet wider than the shoulders, weight even, head level over the midpoint of the feet, hands above the waist — one low against the crossover, one up in the passing lane), sliding without crossing the feet, the distance judged from where the player and the ball are; 360-degree movement — push off the top foot, drop steps to change direction, turning a dribbler up the floor with the foot nearest the rim line inside the dribbler's foot, and the off-ball stance pointing one hand at the ball and one at the player. On the ball, applied in play: changing the angle of the feet mid-play to send the ball handler where the team's coverage wants (most often into a ball screen), then urgent recovery; discipline — contest the shot with the outside hand without leaving the feet, no reaching; using one's own strengths and the team's help against a quicker attacker.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Footwork and Body Control — Defensive Principles, Skill 1: Proper Stance; Skill 2: 360-Degree Movements",
-      "page": "325–326"
-     },
-     {
-      "source": "usab",
-      "ref": "Performance, Ball Handling & Dribbling — Defensive Principles, Skill 1: Changing Feet; Skill 2: Personal Strengths/Weaknesses vs Opponents; Discipline",
-      "page": "318–320"
-     }
-    ],
-    "libraryKeys": [
-     "U14|routine|Zig Zag Defensive Slides – with Dribbler"
-    ],
-    "gap": "The ladder gives footwork 5 to 8 one entry. Stage 8 is read as the Performance footwork chapter's defensive half (p.325–326), with the on-ball defensive principles the book prints in its Performance ball-handling chapter (p.318–320; Skill 3, in-game adjustments, is left out), which no ladder rung names. A reading (Luther's review)."
-   },
-   "game": {
-    "name": "1 on 1 — cones",
-    "nameSource": "1 on 1 – Cones",
-    "source": "jrnba",
-    "page": "MVP Plan 7",
-    "libraryKey": "U12|smallGames|1 on 1 – Cones",
-    "note": "Two players sprint from the top to touch a cone on the baseline, then sprint to the wing: the one nearer the wing attacks, the other defends a 1 on 1 with at most three dribbles (also All-Star Plan 6). Coached and scored from the defender's side, the stop is won by getting into a stance from a sprint, sliding and drop-stepping to keep the attacker in front, and contesting without leaving the feet."
-   }
-  },
-  {
-   "rungs": [
-    "passing.1",
-    "passing.2"
-   ],
-   "technical": {
-    "text": "Bounce and chest pass to the coach or a wall, catching your own dribble and your own wall pass. Then bounce and chest pass to a teammate, catching on a jump stop with a \"W\" hand target.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Introductory"
-     },
-     {
-      "source": "mini2022",
-      "ref": "Passen an die Wand · Wall passing",
-      "page": "45"
-     },
-     {
-      "source": "mini2022",
-      "ref": "Gassenaufstellung · Two lines",
-      "page": "45"
-     }
-    ],
-    "libraryKeys": [
-     "U8|routine|Catch your own dribble",
-     "U8|routine|Bounce pass and chest pass to a coach",
-     "U8|compete|Stationary Wall Passing – Chest",
-     "U8|routine|Basic passes: against the wall, then in two lines",
-     "U10|routine|Two-hand bounce pass to a teammate",
-     "U10|routine|One-hand bounce pass to a teammate",
-     "U10|routine|Two-hand chest pass to a teammate",
-     "U10|routine|One-hand chest pass to a teammate",
-     "U10|routine|Catching a teammate's bounce and chest passes"
-    ],
-    "gap": "Passing 1 and 2 are one slot at U16 C: an exception to the one-new-rung rule, for the same reason as footwork 1 to 2."
-   },
-   "game": {
-    "name": "Ball tag",
-    "nameSource": "Ball Tag Game",
-    "source": "jrnba",
-    "page": "All-Star Plan 12",
-    "libraryKey": "U14|smallGames|Ball Tag Game",
-    "note": "The player holding the ball cannot be tagged, so the team saves a player by passing to them before the tagger arrives: a quick, catchable pass to a teammate is what wins."
-   }
-  },
-  {
-   "rungs": [
-    "passing.3"
-   ],
-   "technical": {
-    "text": "Wrap-around bounce pass, overhead pass, pass fake, stepping to meet the pass, the imperfect-pass drill.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Wrap-around bounce pass: the hand motion",
-     "U10|routine|Wrap-around bounce pass: the footwork",
-     "U10|routine|Overhead pass",
-     "U10|routine|Fake pass with three players",
-     "U10|routine|Imperfect pass: block, grab, chin"
-    ]
-   },
-   "game": {
-    "name": "1st to 50",
-    "nameSource": "1st to 50",
-    "source": "jrnba",
-    "page": "MVP Plan 6",
-    "libraryKey": "U16|smallGames|1st to 50",
-    "note": "Five against five with no dribbles and no screens: every completed pass counts towards 50; a steal, deflection or turnover gives the other team the ball (each keeps its count; the same in MVP Plan 12). The plan: the defence pressures the ball, so passes past a defender — overhead, wrap-around bounce, after a pass fake — and receivers stepping to meet the ball are what keep the count. U14 used it for team offence 1; at U16 it is passing 3's game and team offence 1 has its own. Replaces U14's Tiger ball (mini guide p.53)."
-   }
-  },
-  {
-   "rungs": [
-    "passing.4"
-   ],
-   "technical": {
-    "text": "Four-corner passing, full-court passing lay-ups, side-centre-side, three-player weave, 2 on 1, 3 on 2.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     },
-     {
-      "source": "mini2022",
-      "ref": "Passen in der Bewegung · Passing on the move",
-      "page": "48"
-     },
-     {
-      "source": "mini2022",
-      "ref": "In den Lauf passen · Pass into the run",
-      "page": "51"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Passing and catching on the move",
-     "U10|routine|Pass into the run behind an obstacle",
-     "U10|routine|Four-corner passing",
-     "U10|routine|Full-court passing lay-ups",
-     "U10|routine|Side-centre-side passing",
-     "U10|routine|Three-player weave",
-     "U10|compete|Half-court two-on-one",
-     "U10|compete|Full-court two-on-one",
-     "U10|compete|Full-court two-on-one blitz",
-     "U10|compete|Half-court three-on-two",
-     "U10|compete|Full-court three-on-two blitz"
-    ]
-   },
-   "game": {
-    "name": "Partner running pass",
-    "nameSource": "Partner Running Pass Drill",
-    "source": "jrnba",
-    "page": "All-Star Plan 9",
-    "libraryKey": "U14|smallGames|Partner Running Pass Drill",
-    "note": "Two passers run the length of the court against a live defender between them and must complete a set number of passes (8 the first round) before the lay-up: passing and catching on the move wins it."
-   }
-  },
-  {
-   "rungs": [
-    "passing.5"
-   ],
-   "technical": {
-    "text": "Above-shoulder passing, entry passes off the dribble and away from the defence, pivoting to open a passing lane.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Two-ball partner passing: one-hand chest and bounce",
-     "U10|routine|Above-shoulder passing with two balls",
-     "U10|routine|Passing off the dribble",
-     "U10|routine|Perimeter entry pass",
-     "U10|routine|Post entry pass",
-     "U10|routine|Front pivot to open a passing lane"
-    ]
-   },
-   "game": {
-    "name": "Pressure timing bursts",
-    "nameSource": "Pressure Timing Bursts",
-    "source": "jrnba",
-    "page": "All-Star Plan 9",
-    "libraryKey": "U14|compete|Pressure Timing Bursts",
-    "note": "The passer dribbles under pressure in a set area and must time a pass, away from the defender, to a cutter going to the wing while both defenders go for deflections; points per burst. Passing off the dribble and away from the defence is what wins."
-   }
-  },
-  {
-   "rungs": [
-    "passing.6"
-   ],
-   "technical": {
-    "text": "Passing against a zone: pass fakes to shift a zone that moves on the flight of the ball; penetrating a gap (best on ball reversal, while the zone is rotating) and kicking to the open teammate; the overhead pass to the garden spot, the opposite wing, when the zone has flattened or collapsed; anticipating seals and cuts. Passing to suit the receiver: knowing who catches (a guard popping out for the shot, a post sealing at the rim) and waiting for the moment that suits them; the shooter's pass, crisp, in the air, into the shooting pocket. Receiving: giving a target, on the perimeter an open outside hand on a V-cut, a closed fist before a backdoor cut, both hands for the shot; in the post an open hand where the ball should go. Giving up position to gain possession when a pass goes behind the seal.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced, Passing and Receiving, Skill 4: Zone Passing (effective pass fakes; penetrate and kick; garden spot; understanding team offense)",
-      "page": "234–235"
-     },
-     {
-      "source": "usab",
-      "ref": "Advanced, Passing and Receiving, Skill 5: Understanding Personnel and How to Deliver Passes to Teammates",
-      "page": "235–236"
-     },
-     {
-      "source": "usab",
-      "ref": "Advanced, Passing and Receiving — Receiving, Skill 1: Give Up Position to Gain Possession; Skill 2: Importance of Targets",
-      "page": "236–238"
-     }
-    ],
-    "gap": "At U16 zone defence opens, so the zone part U12 and U14 left out (Skill 4) is taught. It is new library work (no item yet).",
-    "libraryKeys": [
-     "U12|routine|Passing to suit the receiver and the shooter's pass",
-     "U12|routine|Giving up position to gain possession",
-     "U12|routine|Hand targets on the perimeter and in the post"
-    ]
-   },
-   "game": {
-    "name": "2 on 1 post passing game",
-    "nameSource": "2 on 1 Post Passing Game",
-    "source": "jrnba",
-    "page": "All-Star Plan 6",
-    "libraryKey": "U14|compete|2 on 1 Post Passing Game",
-    "note": "The post gives the target, the passer must read whether the defender plays behind, fronts or denies from the side and deliver the entry three times; then the defender guards the passer. It serves the entry and personnel part; the new zone part has no Block 2 game and is played in B and A phase 1's Block 3, where the attack faces the named zone."
-   }
-  },
-  {
-   "rungs": [
-    "passing.7"
-   ],
-   "technical": {
-    "text": "Passing out of the double team. Perimeter: the timing and place of the trap and where teammates stand; a late trap is split with a quick pass off the dribble to the middle; otherwise a ball fake (sideline, then middle) and a pivot between the two defenders, or a front pivot around one of them and a one-hand chest pass, the body protecting the ball; patience and poise. Post: catch, chin, check; feel where the help comes from, a quick move away from a late double, else protect the ball, a reverse pivot to buy time and space, and an overhead pass to the open side (often the opposite wing). Attacking the defence's tendencies: a backdoor bounce pass against over-denial, the high-low pass when a post defender does not adjust, a lob or backdoor when a defender neglects help side. The no-look pass in an advantage situation: sell one direction with eyes, body and momentum, then a crisp pass across the body that leads to the shot.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Passing and Receiving — Offensive Principles, Skill 1: Passing out of the Double-Team; Skill 2: Attack Defense Based on Team/Personnel Tendencies; Skill 3: Art of No-Look Pass",
-      "page": "327–332"
-     }
-    ],
-    "gap": "The book's post example includes a double team out of a zone; at U16 zones are open, so the doubles come from man-to-man and from zones."
-   },
-   "game": {
-    "name": "Circle trap 3 on 3",
-    "nameSource": "Circle Trap 3 on 3",
-    "source": "jrnba",
-    "page": "All-Star Plan 8",
-    "libraryKey": "U16|smallGames|Circle Trap 3 on 3",
-    "note": "Three attackers on a circle keep the ball against two trapping defenders and an interceptor (no solo traps): passing out of the double team, with the two off the ball adjusting their spacing, is what wins."
-   }
-  },
-  {
-   "rungs": [
-    "passing.8"
-   ],
-   "technical": {
-    "text": "Timing and precision. Perimeter: in transition with a teammate ahead and two defenders, the long one-hand bounce pass splitting them, bouncing near the defender's feet, hitting the teammate at the waist in stride into the lay-up — not the lob. Post: the high-low pass — knowing which side each teammate seals, squaring up at the high post in attack mode so the defence cannot read it, a pass with some air on it (over the defender's hand, not out of bounds or under the rim) to the target hand, away from the help. Decisions off the on-ball screen: score first; the read starts as shoulders meet the screener — hit the roller with a bounce pass when the defence switches, hit the popper with a crisp overhead pass off the dribble (or after a pivot when trapped) when both defenders go with the ball, kick to the teammate relocating behind the roller when the corner defender helps. Receiving: the square-up that suits the situation — a front pivot on the wing to attack, a reverse pivot when the denial defender overplays; in the post, catch, chin, check, a reverse pivot for a turn-around or to buy time from a double team, a front pivot into a short jump shot at the high post or short corner.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Passing and Receiving, Skill 4: Timing and Precision Passing; Skill 5: Decision Making and Passing Using On-Ball Screen; Skill 6: Receiving: Types of Square Up Based on Situation",
-      "page": "332–337"
-     }
-    ],
-    "libraryKeys": [
-     "U16|compete|High Low Passing Drill"
-    ],
-    "gap": "The chapter's defensive half (denial, p.337–340) has no passing rung on the ladder; it is placed in team defence 7, as the Advanced post denial went into team defence 5."
-   },
-   "game": {
-    "name": "2 on 2 from the high-low flash",
-    "nameSource": "2 on 2 From High Low Flash",
-    "source": "jrnba",
-    "page": "MVP Plan 5",
-    "libraryKey": "U16|compete|2 on 2 From High Low Flash",
-    "note": "The coach on the wing looks into a fronted post; the player on the opposite block flashes to the high post, catches, and the possession is live 2 on 2: the high post reads the defence to shoot, drive or make the high-low pass. The timing and touch of that pass and the square-up on the catch win it. It covers the post half; the transition bounce pass and the passes off a ball screen are technical work."
-   }
-  },
-  {
-   "rungs": [
-    "shooting.1",
-    "shooting.2"
-   ],
-   "technical": {
-    "text": "Form (balance, elbow, eyes, follow-through). Shooting to yourself from one knee, then standing, then against a wall. Then shooting at a hoop, one hand then two.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Introductory"
-     }
-    ],
-    "libraryKeys": [
-     "U8|routine|Shooting form without a ball (B.E.E.F.)",
-     "U8|routine|Form shooting progression"
-    ],
-    "gap": "Shooting 1 and 2 are one slot at U16 C, as at U14 C (the one-new-rung rule relaxed for the Introductory level, as for footwork 1 to 2). U10's mini-guide shooting set-up for beginners (contents p.58) is left out: made for young children."
-   },
-   "game": {
-    "name": "Around the world — makes!",
-    "nameSource": "Around the World – Makes!",
-    "source": "jrnba",
-    "page": "MVP Plan 8",
-    "libraryKey": "U14|smallGames|Around the World – Makes!",
-    "note": "Teams shoot from five cones until they have five makes at each, then rotate: making shots with the same form is what wins. For beginners the coach sets the cones within their range. The plan's other version, Around the World Plus, ends with a half-court shot; use the Makes! version."
-   }
-  },
-  {
-   "rungs": [
-    "shooting.3"
-   ],
-   "technical": {
-    "text": "One-hand form from one step out, two-hand form without then with a jump, shooting from a self-pass and from a hop, the five-minute warm-up routine.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|One-hand form shooting",
-     "U10|routine|Two-hand form shooting, no jump",
-     "U10|routine|Two-hand form shooting with a jump",
-     "U10|routine|Two-hand shooting from a self-pass",
-     "U10|routine|Two-hand shooting from a hop",
-     "U10|routine|Five-minute warm-up shooting routine"
-    ]
-   },
-   "game": {
-    "name": "Shoot and follow",
-    "nameSource": "Shoot And Follow",
-    "source": "jrnba",
-    "page": "All-Star Plan 9",
-    "libraryKey": "U10|compete|Shoot And Follow",
-    "note": "Groups of three with two balls: shoot, follow the shot, pass to the open player and relocate; the coach sets the depth and the type of shot, and the team with the most makes in the time wins (also All-Star Plan 11 and Starter Plan 1). Set at one step out, one-hand form, from a hop or a self-pass, making that shot is what wins. Replaces U14's Bump (mini guide p.61)."
-   }
-  },
-  {
-   "rungs": [
-    "shooting.4"
-   ],
-   "technical": {
-    "text": "Strong-side lay-ups. Shooting from a pass standing, on a one-two step, on a hop. Shooting off one dribble. A free-throw routine.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Lay-ups from the strong side",
-     "U10|routine|Shooting from a pass, standing",
-     "U10|routine|Shooting off a pass, one-two step",
-     "U10|routine|Shooting off a pass, on a hop",
-     "U10|routine|Shooting off one dribble, one-two step",
-     "U10|routine|Free-throw routine"
-    ]
-   },
-   "game": {
-    "name": "Partner closeout shooting",
-    "nameSource": "Partner Closeout Shooting",
-    "source": "jrnba",
-    "page": "All-Star Plan 8",
-    "libraryKey": "U14|compete|Partner Closeout Shooting",
-    "note": "The defender passes and closes out; the shooter reads it — shot if there is space, else one or two dribbles into a pull-up or a lay-up. Shooting from a pass and off one dribble is what wins; it does not train the free-throw routine."
-   }
-  },
-  {
-   "rungs": [
-    "shooting.5"
-   ],
-   "technical": {
-    "text": "Finger roll, reverse lay-up, three-way Mikan, finishing through contact. Shooting off the dribble on a hop and on a one-two step.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Finger roll lay-up",
-     "U10|routine|Reverse lay-up",
-     "U10|routine|Three-way Mikan drill",
-     "U10|routine|Finishing a lay-up with contact",
-     "U10|routine|Shooting off the dribble on a hop",
-     "U10|routine|Shooting off the dribble, one-two step: open court and half court"
-    ]
-   },
-   "game": {
-    "name": "1 on 1 finishing game",
-    "nameSource": "1 on 1 Finishing Game",
-    "source": "jrnba",
-    "page": "All-Star Plan 10",
-    "libraryKey": "U12|routine|1 on 1 Finishing Game",
-    "note": "Two players race to finish first: one dribble only, then on the opposite side of the rim, then without the backboard — the finishes (finger roll, reverse) win it. It serves the finishing half, not shooting off the dribble."
-   }
-  },
-  {
-   "rungs": [
-    "shooting.6"
-   ],
-   "technical": {
-    "text": "Part 1, the perimeter: extending range without changing the form, the legs doing the extra work; catching low and rising at once. Stationary first from every spot, then off a pass on a one-two step, then on a hop, then off the dribble (one-two step, then hop); finally under a contest. Then shooting off screens: read the defender at the screen to choose the cut, give the passer a target, step into the defender's path on the approach, catch low on a one-two step or a hop, rise straight into the shot; off a flare screen, stop the fade and turn the momentum back to the rim. Part 2, the post: shooting off a pass and squaring up (one-two step, reverse pivot with the ball high, hop), then the low-block move progression after catch, chin, check: drop step, turn-around jump shot or half hook, up and under, middle drive, spin back, each from front and from reverse pivots and with both hands.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced, Shooting, Skill 6: Perimeter: Three-Point Shooting",
-      "page": "268–269"
-     },
-     {
-      "source": "usab",
-      "ref": "Advanced, Shooting, Skill 7: Perimeter: Shooting off of Screens (Drill 1: Shooting off of Flare Screens)",
-      "page": "270–272"
-     },
-     {
-      "source": "usab",
-      "ref": "Advanced, Shooting, Skill 8: Post Players: Shooting off a Pass",
-      "page": "272–273"
-     },
-     {
-      "source": "usab",
-      "ref": "Advanced, Shooting, Skill 9: Post Players: Move Progression",
-      "page": "274–275"
-     }
-    ],
-    "gap": "USA Basketball writes Skill 6 for the three-point line; at U16 that is the FIBA line, 6.75 m, with the full rules. Skills 8 and 9 are written for post players; the DBB framework (2016, p.9) asks for position-specific technique at U15/U16, and every player learns them here.",
-    "libraryKeys": [
-     "U12|routine|Extending range to the three-point line",
-     "U14|compete|Using a Screen Shooting Drill",
-     "U12|routine|Post shooting off a pass: one-two step, reverse pivot, hop",
-     "U12|routine|Post move progression on the low block"
-    ]
-   },
-   "game": {
-    "name": "On the block 1 on 1",
-    "nameSource": "On the Block 1 on 1 Game",
-    "source": "jrnba",
-    "page": "All-Star Plan 4",
-    "libraryKey": "U12|smallGames|On the Block 1 on 1 Game",
-    "note": "Serves part 2 (the post) only. Part 1 has no game of its own: no game on the source list is won by range shooting; shooting off screens is trained in screening 4's game (Using a Screen Shooting Game)."
-   }
-  },
-  {
-   "rungs": [
-    "shooting.7"
-   ],
-   "technical": {
-    "text": "Part 1, finishes: the floater — lay-up footwork off one foot, the shooting hand extended straight up, an overhand shot arcing high over a helping defender, both hands, from different angles with help stepping in. Crafty finishes: the step-through (shot fake, front pivot through the defender, seal with the hips, ball high, quick lay-up), the spin (jump stop with one hard dribble, tight spin on the inside foot, eyes to the rim), the double pump or clutch (pull the ball back to the shoulder in the air to change direction or absorb contact, then finish), practised against help from different angles and timings. Part 2, the step-back: a hard dribble or two at the rim to put the defender on their heels, plant the inside foot and push back, gather on a hop, control the momentum, rise straight into the shot.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Shooting, Skill 1: Layups: Floater; Skill 2: Layups: Crafty Finishes (Step-Through, Spin, Double-Pump/Clutch)",
-      "page": "354–358"
-     },
-     {
-      "source": "usab",
-      "ref": "Performance, Shooting, Skill 4: Shooting off the Dribble: Step Back",
-      "page": "360–361"
-     }
-    ],
-    "libraryKeys": [
-     "U16|routine|Floater Series",
-     "U12|routine|Open Step Back Breakdown Drill"
-    ],
-    "gap": "The book's other Performance shooting skills (the mindset of a shooter, understanding good shots, a quicker release, free throws under pressure) are shooting 8."
-   },
-   "game": {
-    "name": "Animal lay-ups",
-    "nameSource": "Animal Layups",
-    "source": "jrnba",
-    "page": "All-Star Plan 3",
-    "libraryKey": "U12|compete|Animal Layups",
-    "note": "Attackers with a ball try to score quickly while defenders without one try to steal, block or rebound and become attackers when they win a ball: finishing over and around a shot-blocker is what wins. The plan's technical load names the finish. Serves part 1 only. Slide to Open Step Back (MVP Plan 9, two lines race to 4 makes each side) is part 2's game once a part can carry its own; it is a lateral (slide-dribble) step-back, not the book's step-back off a drive."
-   }
-  },
-  {
-   "rungs": [
-    "shooting.8"
-   ],
-   "technical": {
-    "text": "Part 1, the quicker release off the pass: angles and spacing that make the closing defender cover more ground; the work done before the catch — quick feet, catching low, ready to shoot — so the shot is only the rise, never rushed; at game speed and very often; becoming a maker, not a shooter: every repetition competitive, makes counted, a record to beat, a higher percentage in practice than in games. Part 2, shot selection and the free throw under pressure: good shots in the flow of the offence (on a zone, the shot that comes after the defence has rotated), to the team's strengths (the extra pass to the better shooter), to whoever is hot, against the defence's tendencies, and by time and score (work the clock when a lead is shrinking); the mindset of a shooter — confidence earned in practice, a short memory; free throws every day, and free throws in practice under pressure with a consequence, tired and fresh.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Shooting, Skill 4 (second of that number): Shooting off the Pass: Developing Quicker Release; Skill 7: Become a Marker Rather than a Shooter",
-      "page": "364–365"
-     },
-     {
-      "source": "usab",
-      "ref": "Performance, Shooting, Skill 3: Mindset of a Shooter; Skill 5: Understand Good Shots",
-      "page": "359–363"
-     },
-     {
-      "source": "usab",
-      "ref": "Performance, Shooting, Skill 8: Free Throws: Pressure Situations",
-      "page": "365–366"
-     }
-    ],
-    "gap": "The technical work of this rung is new library work (no item yet). The book numbers two Performance shooting skills '4' (the step-back, p.360, and the quicker release, p.364)."
-   },
-   "game": {
-    "name": "Contested shooting game",
-    "nameSource": "Contested Shooting Game",
-    "source": "jrnba",
-    "page": "All-Star Plan 10",
-    "libraryKey": "U12|compete|Contested Shooting Game",
-    "note": "A passer under the hoop, a shooter and a defender at the elbows: the defender sprints to contest as soon as the pass leaves the passer's hands, so only a shot prepared before the catch gets off cleanly; makes are counted, individually or by team, for a time or to a number. Then the plan's harder versions (one dribble first, contests from the baseline, new spots). It serves part 1. Part 2's free throw under pressure has its own game: Free Throw Golf (MVP Plan 2; library U10|compete|Free Throw Golf) — ten free throws each, −2 nothing but net, −1 a make, +1 a miss, lowest wins, with the plan's competitive load that partners may distract the shooter without touching or blocking. Shot selection and the shooter's mindset have no game; the target text names Free Throw Golf for part 2 because a slot carries one game."
-   }
-  },
-  {
-   "rungs": [
-    "rebounding.1",
-    "rebounding.2"
-   ],
-   "technical": {
-    "text": "Jumping, snatching the ball with two hands, pulling it to the chin.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Introductory"
-     }
-    ],
-    "libraryKeys": [
-     "U8|compete|Snatching the Basketball"
-    ]
-   },
-   "game": null,
-   "gap": "No game on the source list for this age is won by the jump, the two-hand snatch and the pull to the chin alone: the Jr. NBA rebounding games (3 on 3 Rebounding Battle, 4 on 4 Rebounding, Chaos Rebounding) are won by blocking out, and War is rebounding 7's. U10 and U14 used the mini guide's Follow your shot (Nachsetzen, p.62), written for U8 to U12 and not stretched to 14 and 15-year-olds. So at U16 it is a teaching point."
-  },
-  {
-   "rungs": [
-    "rebounding.3"
-   ],
-   "technical": {
-    "text": "After an offensive rebound, score or pass.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|After an offensive rebound, score or pass"
-    ]
-   },
-   "game": {
-    "name": "Rebound and score",
-    "nameSource": "Rebound & Score",
-    "source": "jrnba",
-    "page": "MVP Plan 2",
-    "libraryKey": "U14|compete|Rebound & Score",
-    "note": "Three players in the paint, the coach shoots: whoever rebounds must score in the paint against the other two; three scores and out. Scoring after the offensive rebound is what wins."
-   }
-  },
-  {
-   "rungs": [
-    "rebounding.4"
-   ],
-   "technical": {
-    "text": "Blocking out with a pivot, then pivot and outlet pass.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Body positioning and blocking out",
-     "U10|routine|After the rebound, pivot and outlet pass"
-    ]
-   },
-   "game": {
-    "name": "4 on 4 rebounding",
-    "nameSource": "4 on 4 Rebounding",
-    "source": "jrnba",
-    "page": "MVP Plan 1",
-    "libraryKey": "U14|compete|4 on 4 Rebounding",
-    "note": "The defence adjusts to the coach's passes, then boxes out on the shot and must win five rebounds in a row to rotate off: the block-out wins it. The outlet pass is not in the game."
-   }
-  },
-  {
-   "rungs": [
-    "rebounding.5"
-   ],
-   "technical": {
-    "text": "Reading the angle of the rebound and moving for it.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced, Rebounding (Offensive Rebounding), Skill 1: Understanding Angles of the Rebound; Skill 2: Movement for Offensive Rebounds",
-      "page": "247–248"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Understanding the angles of the rebound",
-     "U10|routine|Movement for offensive rebounds"
-    ]
-   },
-   "game": null,
-   "gap": "No game on the source list isolates reading the angle of the rebound (the U10 and U12 reviews rejected Chaos Rebounding: general rebounding wins it). It stays a teaching point."
-  },
-  {
-   "rungs": [
-    "rebounding.6"
-   ],
-   "technical": {
-    "text": "Defensive rebounding: assume every shot misses, hands up at shoulder height as the shot goes up, play the ball. Face-to-face block-out on a strong offensive rebounder (face-guard, no pivot, do not watch the ball). Help-side block-outs: from the lane, step out to make contact outside it, knowing a shot from range comes off long on the far side. Blocking out in rotation: after a help rotation or a double team, box out whoever is nearest, even a bigger player. Blocking out when outnumbered: box out the player nearest where the ball will come off, and at least one player for sure.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced, Rebounding (Defensive Rebounding), overview; Skill 1: Face-to-Face Defensive Rebounding; Skill 2: Help-Side Block Outs; Skill 3: Blocking Out in Rotation; Skill 4: Disadvantage Blocking Out",
-      "page": "249–251"
-     }
-    ],
-    "gap": "Double teams are open at U16 (as at U14): the book's double teams are a cause of rotation and disadvantage block-outs.",
-    "libraryKeys": [
-     "U12|routine|Face-to-face block out",
-     "U12|routine|Help-side block out",
-     "U12|routine|Blocking out in rotation",
-     "U12|routine|Blocking out when outnumbered"
-    ]
-   },
-   "game": {
-    "name": "Square rebounding",
-    "nameSource": "Square Rebounding",
-    "source": "jrnba",
-    "page": "All-Star Plan 8",
-    "libraryKey": "U12|compete|Square Rebounding",
-    "note": "4 on 4: the coach calls the rotation (across, up and down, diagonal) before the shot, the defenders rotate and box out a new player — interior box-outs body to body, perimeter box-outs face to face — then play live. Smaller than the 5 v 5 format, as Block 2 games are."
-   }
-  },
-  {
-   "rungs": [
-    "rebounding.7"
-   ],
-   "technical": {
-    "text": "Offensive rebounding, tactical: tipping the ball — wrists and fingers, not batting, palms to the basket, jumping again and again to keep it alive or tip it to a teammate or in; getting the ball out of your area — moving as the shot is taken, knowing the angle (long and opposite on long shots), hands above the shoulders, tipping when it cannot be grasped with two hands. Defensive rebounding in traffic: going up between several players and catching cleanly.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Rebounding — Offensive Rebounding, Skill 1: Tipping the Basketball; Skill 2: Getting the Basketball out of the Area; Defensive Rebounding, overview",
-      "page": "342–345"
-     }
-    ]
-   },
-   "game": {
-    "name": "War",
-    "nameSource": "War",
-    "source": "usab",
-    "page": "345–346",
-    "note": "Performance, Defensive Rebounding, Skill 1 — the book files War under defensive rebounding, while this slot's tipping is offensive. Three players fight for the coach's miss in the lane; the one who gets it scores while the other two contest; a ball that touches the floor or leaves the lane is dead and the coach shoots again, so tipping it alive and getting it out of traffic win. Play to 3. The book's 'being fouled' by the other two is read for 14 and 15-year-olds as contesting with limited contact. Not in the library yet. It is close to Rebound and Score (rebounding 3); the dead-ball rule is the difference."
-   },
-   "gap": "The ladder gives rebounding 7 and 8 one entry. Stage 7 is read as tipping and getting the ball out of the area (with War, the book's first Performance defensive rebounding drill, as its game) and stage 8 as the designated offensive rebounding areas, which the book keeps for its fourth level 'as it takes time and mature basketball players' (p.344), with Red-White Rebounding. A reading (Luther's review)."
-  },
-  {
-   "rungs": [
-    "rebounding.8"
-   ],
-   "technical": {
-    "text": "Part 1, designated offensive rebounding areas: as a teammate's shot is released, each player moves to the spot assigned to the post, the forward and the wing (no special positions, designated spots), hands above the shoulders, eyes on the ball to read the angle, low and ready to jump — a moving rebounder is much harder to block out. Part 2, blocking out at the highest level: stay low to absorb the contact, hands above the shoulders, knees bent, the hips blocking the legs of the opponent so they cannot jump, then go up and get the ball in traffic.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Rebounding — Offensive Rebounding, Skill 3: Designated Offensive Rebounding Areas",
-      "page": "344–345"
-     },
-     {
-      "source": "usab",
-      "ref": "Performance, Rebounding — Defensive Rebounding, overview; Skill 2: Red-White Rebounding",
-      "page": "345–346"
-     }
-    ],
-    "gap": "The technical work of this rung is new library work (no item yet)."
-   },
-   "game": {
-    "name": "Red-white rebounding",
-    "nameSource": "Red-White Rebounding",
-    "source": "usab",
-    "page": "346",
-    "note": "Performance, Defensive Rebounding, Skill 2. Lines at the elbows and at the baseline corners of the lane: a baseline player passes to an elbow player who shoots; made or missed, whoever gets the ball puts it back; the two who lose go to the top lines and the two who win to the bottom lines — 'if the block out is done correctly each time, those two players should always be the ones that go to the bottom lines'. Blocking out wins it. It serves part 2; the designated areas (part 1) have no game on the list and are a Block 3 teaching point. Not in the library yet."
-   }
-  },
-  {
-   "rungs": [
-    "screening.3"
-   ],
-   "technical": {
-    "text": "Setting a screen: a jump stop with knees slightly bent, feet wider than the shoulders, knees in line with hips and feet, head up, arms crossed at the chest or the hips; the user brings the defender into it. Using the screen: a jab step the opposite way first, stay low with the shoulder at the screener's hip, hands up as a target, ready to shoot. Taught 2 on 2 with the screener going away from the ball (top to opposite wing, wing to block, a cross screen on the blocks), then 3 on 3; in the cutthroat drill the passer screens away after every pass.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational, Screening — Offensive Principles, Skill 1: Setting a Screen; Skill 2: Using the Screen",
-      "page": "164–166"
-     },
-     {
-      "source": "usab",
-      "ref": "Foundational, Team Offensive Concepts, Skill 5: On-Ball Screening (the book's 2 on 2 and 3 on 3 screen-away progression)",
-      "page": "201–202"
-     }
-    ]
-   },
-   "game": {
-    "name": "Using a screen 2 on 1 game",
-    "nameSource": "Using a Screen 2 on 1 Game",
-    "source": "jrnba",
-    "page": "Starter Plan 5",
-    "libraryKey": "U14|compete|Using a Screen 2 on 1 Game",
-    "note": "A screener who may not score sets an off-ball screen; the attacker has five seconds to use it, then plays 1 on 1. Points: an open shot 1, a make 2, a screen that leads to a shot 1 — setting and using the screen is what scores. From the Starter plans (≈U10) kept at U16 for the beginner class, which meets screens for the first time; the MVP screening games all assume the screen is known."
-   }
-  },
-  {
-   "rungs": [
-    "screening.5"
-   ],
-   "technical": {
-    "text": "Off-ball screens read from the defence: the screener hunts the defender and makes contact (too much room lets him over the top) and runs to set it; the user steps the other way first, stays low, watches the defender, not the ball — curl if the defender goes over (the screener pops back), back cut if the curl is taken away, straight cut to the wing on a down screen, flare if the defender is on the ball side. On-ball screens: run to set it so the screener's defender cannot hedge or double; contact on the ball's defender; the dribbler stays low shoulder to hip, eyes to the net, two dribbles past the screen, shoulders squared to shoot or pass; the screener pivots to see the dribbler and rolls, usually for a bounce pass. Spacing: the others 12–15 feet away, one in each corner, the player nearest the drive creating space for the kick-out, the lane cleared for the roll.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced, Screening — Offensive Principles, Skill 1: Setting and Using Off-Ball Screens Based on the Defense; Skill 2: Techniques of Using Screens; Skill 3: Spacing of Players",
-      "page": "252–256"
-     }
-    ],
-    "libraryKeys": [
-     "U16|compete|Curl & Pop Drill",
-     "U16|compete|Pocket Pass & Shoot"
-    ]
-   },
-   "game": {
-    "name": "Screening reaction bursts",
-    "nameSource": "Screening Reaction Bursts",
-    "source": "jrnba",
-    "page": "All-Star Plan 5",
-    "libraryKey": "U14|compete|Screening Reaction Bursts",
-    "note": "3 v 3 (or 3 v 2, 4 v 3) bursts: the screener screens the cutter's defender and the cutter reads it to get open for the shot; points for screen-and-score actions, then the defence may switch or trail. Reading the defence off the screen is what scores. It covers off-ball screens only; the on-ball screen and roll are taught in Block 2's technical work but have no game here (as at U14); at U16 B the on-ball screen is played in screening 6's game in phase 1."
-   }
-  },
-  {
-   "rungs": [
-    "screening.6"
-   ],
-   "technical": {
-    "text": "Defending off-ball screens: awareness — the screener's defender warns early, the defender who may be screened feels with a hand toward the screen, both stay in help-side position; going under (the screener's defender opens a window, never under both), chasing round it (the screener's defender steps up to take away the curl), switching (called loud and clear), bumping the screener so he cannot roll. Defending on-ball screens: the screener's defender calls it; switch as the dribbler comes off (the switcher gets to the ball side of the screener); go under through the window; go over the top (lead foot over, hips in, the screener's defender shows); trap (show, then both hands up and feet moving); hedge (show the number, then slide back as the teammate catches up); push the screener up and go under both. No indecision; the other three in help position.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced, Screening — Defending Screens, Skill 1: Defending Off-Ball Screens; Skill 2: Defending On-Ball Screens",
-      "page": "256–259"
-     }
-    ],
-    "libraryKeys": [
-     "U16|compete|BIGS: Defending Post Cross Screen"
-    ],
-    "gap": "The trap on the ball screen is a double team, open at U16."
-   },
-   "game": {
-    "name": "Shell drill — 4 on 4, scoring only off a screen",
-    "nameSource": "Shell Drill – 4 on 4",
-    "source": "jrnba",
-    "page": "All-Star Plan 5",
-    "libraryKey": "U12|compete|Shell Drill – 4 on 4",
-    "note": "Perimeter players only; after five passes the ball is live; switch every possession (MVP Plan 5 plays it to 5 stops). Under the plan's tactical load 'the offence can only score off a screening action' a stop can only come from defending the screen with the other defenders in help — this rung. The coach sets which coverage (switch, under, over, hedge, trap). The same game as U16's team defence 4 under its other load. Follows the U14 review (2 Dec 2026), which rejected 3 on 3 Dictated – Pick & Roll for this rung."
-   }
-  },
-  {
-   "rungs": [
-    "screening.7"
-   ],
-   "technical": {
-    "text": "Tactical off-ball screens, screener and user creating indecision together: the screener's eyes on the defender and the teammate — go opposite a curl or step up for the pass; the slip (plant the top foot and cut to the basket) when the defender cheats over the top or the screener's defender hedges; the flare, the screener turning to screen the defender caught on the ball side, set up by faking the curl; the re-screen (a down screen, then a back screen for the same player); on a post-to-post screen the screener turns back to the ball opposite the cutter; screening more than one player; screening the screener. The user watches the defender, not the ball; clears the screen for spacing; the two talk by voice or signal. Tactical on-ball screens: the slip two steps before the screen when the defender starts to hedge; on side screens, pop back or roll baseline against a hedge or a double team; the dribbler splitting a hedge, low; the re-screen ('twist') when the dribbler's defender gets over the top; the screener runs to set it.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Screening — Offensive Principles, Skill 1: Tactical Use of Off-Ball Screens; Skill 2: Tactical Use of On-Ball Screens",
-      "page": "347–349"
-     }
-    ],
-    "libraryKeys": [
-     "U16|compete|Slip Pass Drill"
-    ],
-    "gap": "Further technical items are new library work."
-   },
-   "game": null,
-   "gap": "No game on the source list is won by the tactical screen. The MVP 3 on 3 Dictated – Screen the Screener starts each possession with that action and is live after it, so general 3 v 3 play wins it — the U14 review rejected the same format for screening 6. Slip Pass Drill (MVP Plan 1) reads the defence but keeps no score; Side Ball Screen Drill (MVP Plan 9) is one possession of 2 on 2 without a score. So screening 7 is a Block 1 series and a Block 3 teaching point, not a Block 2 target."
-  },
-  {
-   "rungs": [
-    "screening.8"
-   ],
-   "technical": {
-    "text": "Defending screens as five: one general method for the team (switch, hedge, double the screen, or over the top), changed for particular match-ups, so the defence stays intact and never scrambles. Off the ball: the defender of a player moving away from the ball is alert for the slip, warns the teammates in that direction, stays in a flat help stance seeing ball and player. A screener coming from the side: open toward the screener (drop the foot nearest the screener) and take one step the other way, which avoids the screen and makes an easy switch. The blind screen: the screener's defender calls it loudly; the screened defender drops the baseline foot, pivots open to see the ball, works to the ball side and keeps the hands high; 'tag' a key scorer on the hip; drive the user into the help. Rotations on the pick and roll: on a hedge, the weak-side defender drops to take the roller and the hedging defender scrambles back; on a side screen with a baseline roll, the weak-side post takes the roller and the hedger takes the weak-side post; baseline defenders open to the ball against a middle screen; the three not in the action ready to rotate to the ball; guard-to-guard and post-to-post screens switched (post to post: switch if the user goes under, stay if over).",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Screening — Defending Screens, overview; Skill 1: Defending Offensive Player Movement Away from Basketball; Skill 2: Defending a Screener Advancing from Side; Skill 3: Defending the Blind Screen; Skill 4: Rotations When Defending Pick and Rolls",
-      "page": "350–353"
-     }
-    ],
-    "libraryKeys": [
-     "U16|compete|BIGS: Pick & Roll Reads-Rotation"
-    ],
-    "gap": "Further technical items are new library work. 'BIGS: Pick & Roll Reads-Rotation' (MVP Plan 4) trains the roller's read of the rotating help defender — the other side of this rung."
-   },
-   "game": null,
-   "gap": "No game on the source list isolates the blind screen or the five-player rotation against a pick and roll: screening 6's game (Shell drill — 4 on 4 scoring only off a screen) has four defenders and no post, and the 3 on 3 dictated games are live after the first action. So screening 8 is a Block 3 teaching point in 5 v 5, not a Block 2 target."
-  },
-  {
-   "rungs": [
-    "teamDefence.1",
-    "teamDefence.2"
-   ],
-   "technical": {
-    "text": "Guarding one player, with its one-on-one tag game and full-court V-cut drill.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Introductory"
-     }
-    ],
-    "libraryKeys": [
-     "U8|compete|One-on-One Tag Game"
-    ]
-   },
-   "game": {
-    "name": "1 on 1 — 3 stops",
-    "nameSource": "1 on 1 – 3 Stops",
-    "source": "jrnba",
-    "page": "MVP Plan 1",
-    "libraryKey": "U14|compete|1 on 1 – 3 Stops",
-    "note": "The defender must get a 1 on 1 stop against each attacker in turn — one wing, the top, then the other wing — before rotating: guarding one player between them and the basket is what wins."
-   }
-  },
-  {
-   "rungs": [
-    "teamDefence.3"
-   ],
-   "technical": {
-    "text": "On-ball defence to the sideline or baseline, denying the pass.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Full-court defence against a zigzag dribbler",
-     "U10|compete|Alley drill",
-     "U10|compete|One on one with one or two dribbles",
-     "U10|compete|Cone drill: sprint around and defend the dribbler",
-     "U10|compete|Deny the ball on the wing"
-    ]
-   },
-   "game": {
-    "name": "3 on 3 deny",
-    "nameSource": "3 on 3 Deny",
-    "source": "jrnba",
-    "page": "All-Star Plan 4",
-    "libraryKey": "U12|compete|3 on 3 Deny",
-    "note": "The attackers may only dribble around the arc and score only from a backdoor pass, 5–7 seconds a possession; the defence denies every pass. A steal is 1 point, a backdoor lay-up 2. Denying the pass wins it; steering the dribbler is trained in Block 2's technical work."
-   }
-  },
-  {
-   "rungs": [
-    "teamDefence.4"
-   ],
-   "technical": {
-    "text": "Help side, rotation, getting back in transition.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Help side defence",
-     "U10|routine|Rotation defence: over and down",
-     "U10|compete|Three on two with a trailer"
-    ]
-   },
-   "game": {
-    "name": "Shell drill — 4 on 4",
-    "nameSource": "Shell Drill – 4 on 4",
-    "source": "jrnba",
-    "page": "All-Star Plan 5",
-    "libraryKey": "U12|compete|Shell Drill – 4 on 4",
-    "note": "After five passes the ball is live; switch every possession (MVP Plan 5 plays it to 5 stops). With the plan's tactical load (the offence scores only from a drive and kick-out) help and rotation decide it. Four a side, smaller than the format; MVP Plan 5 has the same drill."
-   }
-  },
-  {
-   "rungs": [
-    "teamDefence.6"
-   ],
-   "technical": {
-    "text": "Run and jump (run and switch): in the full court the defender near the dribbler runs at the ball, calls 'switch', hands up against the high pass, and the dribbler's defender jumps to the open player — when the dribbler's head is down or out of control. Trapping: the L trap on the sideline or in the corner, feet in an L, hands up, no split; the turnover comes on the pass out. Zone defences — 2-3, 1-3-1, 1-2-2, 3-2 — chosen for the opponent (2-3 against size, 1-3-1 or 3-2 against shooters); with the ball on the baseline every zone becomes a 2-3; man principles inside the zone, all five moving while the ball is in the air, communication when two attackers are in one area, hands high and wide. Time and score: fouls to give, whom to foul, fouling up three, a tip or a catch-and-shoot under one second, man to zone late to rebound, pressing when behind. Press defences: man press with run and jump or traps, the 1-2-1-1 zone press (trap the corner, the middle player takes the sideline, the opposite guard reads the next pass), the 2-2-1, 1-2-2 and the 3/4-court 1-3-1; force to the sideline, permit only lob or bounce passes forward, sprint back once the ball passes your line. Defending inbounds plays: know where the shooters are, protect the paint, man with screens called or a zone (often a 2-3), pressure on the inbounder. Transition defence and scramble: stop the ball first, the first back guards the first pass to the wing, the second takes the basket, then cover the ball-side post and the weak-side wing; talk and point.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced, Team Defensive Concepts, Skill 4: Run and Jump Defense; Skill 5: Trapping Defenses; Skill 6: Zone Defenses; Skill 7: Time and Score Situations; Skill 8: Press Defenses; Skill 8 (second of that number): Defending Inbound Plays; Skill 9: Transition Defense with Scramble Situations",
-      "page": "283–291"
-     }
-    ],
-    "gap": "Zone defence opens at U16 (FIBA; the German framework introduces it only at U18). The technical work of this rung is new library work (no item yet).",
-    "libraryKeys": [
-     "U14|compete|Line Up Transition Defense Drill"
-    ]
-   },
-   "game": {
-    "name": "Half-court scrimmage to five lost possessions",
-    "nameSource": "Scrimmaging (half court scrimmage game)",
-    "source": "usab",
-    "page": "374–375",
-    "note": "Performance, Team Offensive Concepts, Skill 4. One team stays on offence until it has lost the ball five times, then the other team has five; score kept, a score is not a lost possession, a defensive foul gives the offence a point, an offensive foul is a lost possession. The book uses half-court scrimmaging to develop 'regular team offenses and defenses'. Here the coach names the zone the defence plays (2-3, 1-3-1, 1-2-2, 3-2), and half-court traps from it: stops, and so the score, are won by playing that zone well. Presses and run and jump need the full court (p.283, p.287–288) and are played as team defence 8's game (5 on 5 full court with the 1-2-1-1 rule) or in the book's full-court scrimmage (p.374). For the transition-scramble part, the coach may use Line Up Transition Defense Drill (MVP Plans 2 and 10: the defence starts 5 on 4 until a player sprints back; the first team to a set number of stops wins). No game on the list isolates zone defence; this is the book's own scrimmage and the weakest pairing in the map. Not in the library yet."
-   }
-  },
-  {
-   "rungs": [
-    "teamDefence.7"
-   ],
-   "technical": {
-    "text": "Help the helper: in help position off the ball; playing off one's player to stop a drive that beats its defender (a charge or a forced pass); the third part, covering the player left open by the helper. Taught 3 on 3 (top and two wings): on a drive past the wing defender the opposite wing helps and the top drops to the open wing; often the post defender helps, and a perimeter defender rotates to the post, accepting a size mismatch. Everyone moves on the pass's air time, aware of what each pass could bring, and talks. Denial at the Performance level: denying where the opponent is comfortable (the high post that reverses the ball, the catch two steps off the arc, up the line against a driving team), denial by personnel (face-guarding the scorer who shoots, a softer denial on a driver, low-side post denial against a favourite move), denying the L-cut (do the work early, win the top foot).",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Team Defensive Concepts, Skill 1: Help the Helper Situations",
-      "page": "367–368"
-     },
-     {
-      "source": "usab",
-      "ref": "Performance, Passing and Receiving — Defensive Passing and Receiving, Skill 1: Using Denial to Disrupt Offensive Flow; Skill 2: Denial Based on Offensive Personnel; Skill 3: Denying Perimeter L-Cut",
-      "page": "337–340"
-     }
-    ],
-    "gap": "The ladder gives team defence 7 and 8 one entry; this draft splits it as U14 split rebounding 7 and 8: help the helper at 7, the full-court press at 8. The Performance passing chapter's denial skills (p.337–340), which no ladder rung names, are placed here, as U12 and U14 placed the Advanced post denial in team defence 5. A reading (Luther's review). The technical work is new library work (no item yet)."
-   },
-   "game": {
-    "name": "Shell drill 5 on 5 with a post",
-    "nameSource": "Shell Drill 5 On 5 – with Post",
-    "source": "jrnba",
-    "page": "All-Star Plan 6",
-    "libraryKey": "U14|compete|Shell Drill 5 On 5 – with Post",
-    "note": "Five on five with four perimeter players and one post; pass and cut only, no screens; after five passes the ball is live and the offence tries to score; switch every possession; the plan emphasises 'post defense and how to help with a post player' (the same in All-Star Plan 11 and MVP Plan 11). No forced action; with no screens, a stop comes from help and from helping the helper — the book's own example is the post helping and a perimeter defender rotating to the post — though all team defence counts. Close to team defence 4's 4-on-4 shell with a post added. The MVP '3 on 3 from Help the Helper' forces the rotation at the start and is live after it, so it was not chosen."
-   }
-  },
-  {
-   "rungs": [
-    "teamDefence.8"
-   ],
-   "technical": {
-    "text": "Full-court defence: the 1-2-1-1 zone press — trap in the corner on the first pass, the middle player takes the sideline pass, the opposite defender the ball-side elbow, the back defender the middle at half court — and its variations: rotating to a 2-2-1 instead of trapping, staying with the inbounder, a different player covering the inbounder, 'one and done' (one trap then half-court man or zone), and the same set dropped back to trap at the half-court sideline or as the ball crosses half court; named so the press can change quickly; all moving while the pass is in the air; the trap practised for technique.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Team Defensive Concepts, Skill 2: Full Court Defensive Situation",
-      "page": "368–369"
-     }
-    ],
-    "gap": "Team defence 7 and 8 are one ladder entry, split here (see team defence 7). The technical work is new library work (no item yet)."
-   },
-   "game": {
-    "name": "5 on 5 full court man to man, pressing after a score",
-    "nameSource": "5 on 5 Full Court Man to Man",
-    "source": "jrnba",
-    "page": "MVP Plan 6",
-    "libraryKey": "U16|game|5 on 5 Full Court Man to Man",
-    "note": "Balanced teams of five play full court, games to 5, the coach stressing full-court pressure with the off-ball players on the line of the ball (the same in MVP Plan 12). With the Block 3 rule 'after a made basket, the defence picks up in the 1-2-1-1 press' — the coach's extension of the plan — the press decides whether the ball gets up the floor. No game on the list is a zone press game."
-   }
-  },
-  {
-   "rungs": [
-    "teamOffence.1"
-   ],
-   "technical": {
-    "text": "Spreading out, knowing the spots on the floor.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Introductory"
-     }
-    ],
-    "libraryKeys": [
-     "U8|compete|Proper Floor and Player Awareness",
-     "U8|compete|Recognizing Spots on the Floor"
-    ]
-   },
-   "game": {
-    "name": "2 on 1 bunch spacing game",
-    "nameSource": "2 on 1 Bunch Spacing Game",
-    "source": "jrnba",
-    "page": "All-Star Plan 5",
-    "libraryKey": "U12|compete|2 on 1 Bunch Spacing Game",
-    "note": "All three start bunched with a hand on the ball; once an attacker grabs it, the two attackers must spread at once and never stand 'three in a row' while they play to score; the plan's loads give points for keeping the spacing and switch possession at once if they bunch up again (the same in All-Star Plan 12). Spreading out is what scores and keeps the ball. Scales to 3 on 2. U14 used 1st to 50 here; at U16 that is passing 3's game."
-   }
-  },
-  {
-   "rungs": [
-    "teamOffence.3"
-   ],
-   "technical": {
-    "text": "Using a numbers advantage in transition, lane responsibilities.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Lane responsibilities in transition",
-     "U10|compete|Advantage opportunities in transition"
-    ]
-   },
-   "game": {
-    "name": "11-person transition",
-    "nameSource": "11-Person Transition Drill",
-    "source": "jrnba",
-    "page": "All-Star Plan 7",
-    "libraryKey": "U14|game|11-Person Transition Drill",
-    "note": "Three attack two at one end; whoever wins the ball goes straight back with the two players waiting on that side, 3 on 2 the other way. Using the numbers advantage and filling the lanes is what scores."
-   }
-  },
-  {
-   "rungs": [
-    "teamOffence.4"
-   ],
-   "technical": {
-    "text": "Half-court spacing with basket cuts — at U16 the five-player version with wings screening for the baseline players as well as exchanging — moving without the ball, motion taught from 3 on 3.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Foundational, Team Offensive Concepts, Skill 3: Half-Court Spacing; Skill 6: Motion Concepts",
-      "page": "198–199, 202–203"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Half-court spacing with basket cuts",
-     "U10|routine|Motion concepts"
-    ]
-   },
-   "game": {
-    "name": "Cutthroat",
-    "nameSource": "Cutthroat",
-    "source": "usab",
-    "page": "199–201",
-    "libraryKey": "U10|compete|Cutthroat",
-    "note": "Foundational, Team Offensive Concepts, Skill 4. Teams of four: square up on every catch, move after every pass, thank the passer on a score; a team that scores stays on. Moving without the ball is what keeps a team on. The book's own rule options include 'after every pass, go screen a teammate off the ball' (p.201–202), open at U16 once screening 3 is taught."
-   }
-  },
-  {
-   "rungs": [
-    "teamOffence.5"
-   ],
-   "technical": {
-    "text": "Primary and secondary transition, reading advantage and disadvantage, half-court spacing and motion — at U16 with screens: screen the passer's defender, screen the nearest teammate, run to screen and walk to set it.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced"
-     },
-     {
-      "source": "usab",
-      "ref": "Advanced, Team Offensive Concepts, Skill 3: Half-Court Spacing and Motion",
-      "page": "296–297"
-     }
-    ],
-    "libraryKeys": [
-     "U10|routine|Primary and secondary transition",
-     "U10|compete|Continuous three on two: advantage or disadvantage",
-     "U10|routine|Half-court spacing and motion with screens"
-    ]
-   },
-   "game": {
-    "name": "Additive transition",
-    "nameSource": "Additive Transition",
-    "source": "jrnba",
-    "page": "MVP Plan 9",
-    "libraryKey": "U16|game|Additive Transition",
-    "note": "Full court, starting 2 on 1; every shot or turnover adds a player to the side now attacking — 2 on 2, 3 on 2, 3 on 3, 4 on 3, 4 on 4, 5 on 4 — until 5 on 5. Reading the advantage or disadvantage in transition is what scores; it ends in the 5 v 5 format, in the half court with screens."
-   }
-  },
-  {
-   "rungs": [
-    "teamOffence.6"
-   ],
-   "technical": {
-    "text": "Sets built on personnel or on an advantage against this opponent (size, speed, experience). Free-throw situations. Press-break concepts: keep the floor spread, give and go, look for the return pass. Inbounds from under the basket and the sideline. Jump-ball situations. Time and score: everyone alert to the clock and the score. Team rebounding. Handling a trap. Attacking a zone: every zone looks like a 2-3 once the ball is on the baseline; dribble into the gaps to make two defenders decide; screen the zone, high or low; advance the ball quickly for a 2 on 1 or 3 on 2 before the zone sets, and look for the secondary break's wing jump shot; get the ball to the paint to open the perimeter; stand in the gaps, the box areas, the short corner and the rebound areas; skip passes wing to wing or wing to baseline; reverse the ball through the post, which turns and passes to the open area; move to a gap as the ball moves so the feet are set on the catch; crash the boards, because a zone blocks out areas, not players. At U16 the press break and the inbounds plays also face zone presses and zone inbounds defences.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Advanced, Team Offensive Concepts, Skill 4: Specific Sets Based on Personnel or Advantage Opportunities Based on Opponent",
-      "page": "297–298"
-     },
-     {
-      "source": "usab",
-      "ref": "Advanced, Team Offensive Concepts, Skill 5: Zone Concepts",
-      "page": "299–300"
-     },
-     {
-      "source": "usab",
-      "ref": "Advanced, Team Offensive Concepts, Skill 6: Free-Throw Situations; Skill 7: Press-Break Concepts",
-      "page": "300–301"
-     },
-     {
-      "source": "usab",
-      "ref": "Advanced, Team Offensive Concepts, Skill 8: Inbounds Concepts from under the Basket and Sideline; Skill 9: Jump-Ball Situations; Skill 10: Time and Score Situations; Skill 11: Team Rebounding",
-      "page": "302–305"
-     },
-     {
-      "source": "usab",
-      "ref": "Advanced, Team Offensive Concepts, Skill 12: Trapping Concepts",
-      "page": "306–307"
-     }
-    ],
-    "gap": "At U16 zone defence opens, so the zone concepts U14 left out are taught, with the book's zone-press break and zone inbounds parts. The technical work of this rung is new library work (no item yet)."
-   },
-   "game": {
-    "name": "5 on 5 situational play",
-    "nameSource": "5 on 5 Situational Play",
-    "source": "jrnba",
-    "page": "All-Star Plan 3",
-    "libraryKey": "U14|game|5 on 5 Situational Play",
-    "note": "Teams are given a game situation — up 1 with the ball and 45 seconds left, down 2 with 2:30 left — and play it out: managing time and score is what wins (the same in All-Star Plan 6 and MVP Plan 8). Setting other situations — the opponent in a zone, a press to break, an inbounds play, a free throw — is the coach's extension of the plan."
-   }
-  },
-  {
-   "rungs": [
-    "teamOffence.7",
-    "teamOffence.8"
-   ],
-   "technical": {
-    "text": "Primary and secondary transition at the Performance level: the secondary break scores more often than the primary; the ball centred between the lane lines as soon as possible; the rim line as reference — when the attack goes right, the left side is ready to catch and shoot when the ball is reversed across it; one more pass, because the defence can guard the first pass across the rim line but not the second. Advantage and disadvantage read quicker against bigger, faster defenders: the ball to the middle, thinking two passes ahead to the easy jump shot. Weak-side play: keep the defenders busy by cutting or spacing for the shot so they cannot help, make the defender turn the head, cut after a pass and go opposite the ball when it does not come, use teammates who cut into your area as screeners and be available as one. Scrimmaging, half and full court, for team offence and defence, floor balance and timing, special plays and changing situations; competitive warm-ups (full-court lay-ups to 50 in a minute, full-court jump shots, five-ball shooting, the perfect lay-up drill); strategy — tempo, press or not, a set play after a time-out, more screens against tight man-to-man, playing to the team's strengths.",
-    "sources": [
-     {
-      "source": "usab",
-      "ref": "Performance, Team Offensive Concepts, Skill 1: Primary and Secondary Transition; Skill 2: Understanding Advantage/Disadvantage; Skill 3: Offensive Weak-Side Play; Skill 4: Scrimmaging; Skill 5: Competitive Warm-Up; Skill 6: Strategy",
-      "page": "370–378"
-     }
-    ],
-    "gap": "The ladder gives team offence 7 and 8 one entry, so they are one slot here. The technical work is new library work (no item yet)."
-   },
-   "game": {
-    "name": "Laker drill",
-    "nameSource": "Laker Drill",
-    "source": "usab",
-    "page": "372–373",
-    "note": "Performance, Team Offensive Concepts, Skill 2, the book's own game for advantage and disadvantage at this level (also Advanced team defence, Skill 9, p.290–291). Two teams in three lines under each baseline; 4 on 4 at one end; on any change of possession the player who gets the ball attacks the other way with three new teammates from the baseline against the four who were on offence; made baskets are not inbounded; score kept to a number or a time. Getting the ball to the middle and thinking two passes ahead against defenders sprinting back is what scores. Four a side, smaller than the format, as Block 2 games are. Not in the library yet."
-   }
-  }
- ]
+  "age": "U16",
+  "draft": true,
+  "note": "DRAFT, written by Claude on 2 Dec 2026 for Luther's review, not yet reviewed. The U16 rung map for U16 C, B and A (ages 14 and 15, 5 v 5 with full rules; nothing is closed — zone defence opens here). It rests on the U14 rung map (itself resting on U10 and U12): where U16's rung is the same work, the technical text, sources and library items are reused, with the U14 review's corrections. The DBB mini guide's games, written for U8 to U12, are not stretched to 14 and 15-year-olds: the six U14 kept are replaced by Jr. NBA games or left without a game, with a gap saying why. New at U16: zone passing in passing 6, zone attack in team offence 6, team defence 6 (run and jump, traps, zones, presses), stage 8 (USA Basketball Performance level, printed 314–378), screening 7 and 8 and team defence 7, team defence 8 and team offence 7 to 8. Games come from the Jr. NBA MVP and All-Star plans and the guidebook's own competitive drills; where no listed source has a game the rung wins, the slot keeps none. Screening 4 and team offence 2 and team defence 5 are not used by any U16 program. Which game goes with which rung is Claude's proposal.",
+  "slots": [
+    {
+      "rungs": [
+        "ballHandling.1",
+        "ballHandling.2"
+      ],
+      "technical": {
+        "text": "Holding the ball, hand to hand, triple threat, first dribble on the spot, dribbling forward at a walk, a jog, a sprint.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Holding the ball and triple threat",
+          "U8|compete|First dribble record",
+          "U8|routine|Dribbling in a Linear Path"
+        ],
+        "gap": "U10's mini-guide exercises for this rung (ball familiarity, Drumming, the seated dribble, the dribble course, contents p.34–37) are left out at U16: they are made for young children."
+      },
+      "game": {
+        "name": "The chase game",
+        "nameSource": "The Chase Game",
+        "source": "jrnba",
+        "page": "All-Star Plan 5",
+        "libraryKey": "U10|smallGames|The Chase Game",
+        "note": "Everyone dribbles; a chaser tries to tag the next player before they reach the far baseline, so the speed dribble at a sprint, under control, is what wins. Coach's loads: off hand only."
+      }
+    },
+    {
+      "rungs": [
+        "ballHandling.3"
+      ],
+      "technical": {
+        "text": "Triple threat against a partner. Straight-arm taps, around the body, around the knees, figure 8. Wall dribble, rhythm dribble, figure-8 dribble, pendulum, behind the back.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Triple threat with a partner",
+          "U10|routine|Straight-arm taps",
+          "U10|routine|Around the body",
+          "U10|routine|Around the knees, moving the feet",
+          "U10|routine|Figure 8 around the legs, no dribble",
+          "U10|routine|Wall dribbling",
+          "U10|routine|Rhythm dribble",
+          "U10|routine|Figure 8 dribble, standing",
+          "U10|routine|Single-arm pendulum dribble, in front",
+          "U10|routine|Single-arm pendulum dribble, at the side",
+          "U10|routine|Double-arm pendulum dribble",
+          "U10|routine|Behind-the-back dribble, standing"
+        ]
+      },
+      "game": {
+        "name": "1 on 1 dribble battle",
+        "nameSource": "1 on 1 Dribble Battle",
+        "source": "jrnba",
+        "page": "All-Star Plan 3",
+        "note": "Every player dribbles a ball and tries to touch the partner's knees while keeping their own out of reach; a point per touch, new partner every minute (the same in All-Star Plan 12, and in Starter Plans 7, 9 and 12, ≈U10 — a game played across ages, not one made for young children). Keeping a low, controlled dribble going with the head up and the body between partner and ball is what wins. The plan's loads: weaker hand only; a crossover, between-the-legs or behind-the-back move before each tag. Replaces U14's Dribble king (mini guide p.40). Not in the library yet.",
+        "libraryKey": "U16|smallGames|1 on 1 Dribble Battle"
+      }
+    },
+    {
+      "rungs": [
+        "ballHandling.4"
+      ],
+      "technical": {
+        "text": "Speed dribble, crossover, retreat crossover, hesitation. Then behind the back, between the legs, spin.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Speed dribble, baseline to baseline",
+          "U10|routine|Crossover dribble, zigzag",
+          "U10|routine|Retreat-crossover dribble",
+          "U10|routine|Hesitation dribble",
+          "U10|routine|Behind-the-back dribble on the move",
+          "U10|routine|Between-the-legs dribble on the move",
+          "U10|routine|Spin dribble on the move"
+        ]
+      },
+      "game": {
+        "name": "1 on 1 half-court",
+        "nameSource": "1 on 1 Half-court",
+        "source": "jrnba",
+        "page": "All-Star Plan 2",
+        "libraryKey": "U12|compete|1 on 1 Half-court",
+        "note": "The attacker must dribble from half court to the baseline in 8 seconds against live defence, three rounds with the defender starting in front, beside, then behind: speed dribble, crossover, retreat and hesitation win it."
+      }
+    },
+    {
+      "rungs": [
+        "ballHandling.5"
+      ],
+      "technical": {
+        "text": "Stationary one-dribble and two-dribble work, in-and-out dribble, combination moves.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Between the legs, one dribble, standing",
+          "U10|routine|Between the legs, two dribbles, standing",
+          "U10|routine|In-and-out dribble progression",
+          "U10|routine|Combination dribble moves"
+        ]
+      },
+      "game": {
+        "name": "Breakout dribble",
+        "nameSource": "Breakout Dribble",
+        "source": "jrnba",
+        "page": "All-Star Plan 8",
+        "libraryKey": "U14|smallGames|Breakout Dribble",
+        "note": "One dribbler breaks out of a square of four defenders who may only slide along its sides, within 5–8 seconds: linked moves (in-and-out, combinations) win it."
+      }
+    },
+    {
+      "rungs": [
+        "ballHandling.6"
+      ],
+      "technical": {
+        "text": "Dribbling on the move with two balls, baseline to baseline: speed dribble (both balls together, then alternating), crossover in a zigzag, behind the back and between the legs in a zigzag. Then dribbling the two-ball moves into a pass to a stationary target at the far free-throw line.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced, Ball Handling & Dribbling, Skill 4: Dribbling on the Move: Two Basketballs (speed dribble, crossover, behind the back and between the legs, dribbling to passing to stationary target)",
+            "page": "216–218"
+          }
+        ],
+        "libraryKeys": [
+          "U12|routine|Two-ball speed dribble, baseline to baseline",
+          "U12|routine|Two-ball crossover, zigzag",
+          "U12|routine|Two-ball behind the back and between the legs, zigzag",
+          "U12|routine|Two-ball dribbling into a pass to a stationary target"
+        ]
+      },
+      "game": null,
+      "gap": "No game on the source list for this age is won by dribbling two balls on the move: the guidebook gives drills only, and the MVP and All-Star ball-handling games use one ball. U12 and U14 used the mini guide's two-ball relay (Staffeldribbel, p.40), written for U8 to U12 and not stretched to 14 and 15-year-olds. So ball handling 6 is a Block 1 series at U16, not a Block 2 target."
+    },
+    {
+      "rungs": [
+        "ballHandling.7"
+      ],
+      "technical": {
+        "text": "Stationary handling, one ball: one basketball and one tennis ball — toss, dribble, catch, now with double moves (double crossover, between the legs, behind the back), the same hand tossing and catching overhand, then slow movement forward and back; hand speed — keep a dribble move going while tapping the partner's raised hand (same side, opposite, high, low). Two balls: figure 8 with both balls through the back door at the same time, then the front door; front door / back door at once, one ball each way.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Ball Handling & Dribbling, Skill 1: Stationary Ball-Handling: One Basketball (Drill 1: One Basketball, One Tennis Ball; Drill 2: Hand Speed); Skill 2: Stationary Ball-Handling: Two Basketballs (Figure 8)",
+            "page": "311–313"
+          }
+        ],
+        "libraryKeys": [
+          "U14|routine|Catch a Second Ball Series"
+        ]
+      },
+      "game": null,
+      "gap": "No game on the source list is won by stationary handling with a tennis ball or two-ball figure 8s: the guidebook gives drills only, and the MVP and All-Star ball-handling games are won on the move. So ball handling 7 is a Block 1 series, not a Block 2 target."
+    },
+    {
+      "rungs": [
+        "ballHandling.8"
+      ],
+      "technical": {
+        "text": "Dribbling with a purpose, one ball: moves to score from the catches the team's offence gives each position, at game speed, reading the defence; relieving pressure at the right time — a hard dribble or two at the rim, then pull back abruptly to relieve heavy pressure and create space (the book speaks of resetting the five-second count, a US rule; under FIBA the closely-guarded count applies to a player holding the ball, so it is the space that matters), and the dribble taken one way then back to open the entry pass to the wing or the bounce pass for a backdoor cut; splitting a double team that is late or out of sync — a jab or shoulder fake to move one defender, a quick low crossover through the middle of the trap, explode out (against a press, against a hard hedge on a ball screen); slicing the floor in transition to turn one defender into a 2 on 1 and, in secondary transition, to seal for the post or open a penetrate-and-kick. Two balls: full-court combination moves, changing speed and direction, both hands; then dribbling two balls into an entry pass to a moving target (a V or L cut on the wing, outside hand to outside hand, the second ball kept alive), then a move to score.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Ball Handling & Dribbling, Skill 3: Dribbling on the Move: One Basketball (position-appropriate scoring; relieving pressure at the right time; splitting the double-team; slicing the floor in transition); Skill 4: Dribbling on the Move: Two Basketballs (full-court combination moves; dribbling to a pass to a moving target)",
+            "page": "314–318"
+          }
+        ],
+        "gap": "The technical work of this rung is new library work (no item yet).",
+        "libraryKeys": [
+          "U16|routine|Dribble moves to score from the team's offence",
+          "U16|routine|Relieving pressure with the dribble",
+          "U16|routine|Splitting the double team on the dribble",
+          "U16|routine|Slicing the floor with the dribble in transition",
+          "U16|routine|Two-ball full-court combination moves",
+          "U16|routine|Dribbling two balls into a pass to a moving target"
+        ]
+      },
+      "game": {
+        "name": "Beating two defenders",
+        "nameSource": "Beating 2 Defenders",
+        "source": "jrnba",
+        "page": "MVP Plan 6",
+        "libraryKey": "U16|smallGames|Beating 2 Defenders",
+        "note": "From half court, one attacker has 10 seconds to get a shot off against two defenders waiting at the three-point line; rotate every possession. The plan's keys — attack the weaker defender, split them if they leave space, create space — are the purposeful dribble of this rung: splitting the double team and relieving pressure win it. It covers the one-ball half; the two-ball work and the pass to a moving target are Block 1 and technical work."
+      }
+    },
+    {
+      "rungs": [
+        "footwork.1",
+        "footwork.2"
+      ],
+      "technical": {
+        "text": "Stopping and landing balanced, pivoting on one foot. Running to a jump stop at a spot, defensive stance, sliding sideways.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Running, Pivoting, and Body Control",
+          "U10|routine|Defensive stance",
+          "U10|routine|Sliding sideways in the defensive stance",
+          "U8|compete|Windows Defensive Slide Drill"
+        ],
+        "gap": "Footwork 1 and 2 are one slot at U16 C, as at U14 C: the one-new-rung rule is relaxed for the Introductory level, as Luther relaxed it for ball handling 1 to 2 at U10, so that stage 4 keeps its two phases. U10's mini-guide exercises (Near miss, Change trees, contents p.41) are left out: made for young children."
+      },
+      "game": {
+        "name": "Line battles",
+        "nameSource": "Line Battles",
+        "source": "jrnba",
+        "page": "All-Star Plan 6",
+        "libraryKey": "U12|smallGames|Line Battles",
+        "note": "In the free-throw lane, the attacker tries to dribble from the baseline to the free-throw line as often as possible; the defender stays in front, cutting off angles (the same in All-Star Plans 7, 10 and 12). Coached and scored from the defender's side — trips stopped — the stance and the slide without crossing the feet win it, as Luther coached Team-Tordribbeln from the defender's side at U10. It covers the stance-and-slide half; stopping, landing and pivoting are the technical work. Replaces U14's Freeze (mini guide p.42)."
+      }
+    },
+    {
+      "rungs": [
+        "footwork.3"
+      ],
+      "technical": {
+        "text": "Front and reverse pivots.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U8|compete|Forward Pivot Basic; Reverse Pivot Drill",
+          "U10|routine|Front and reverse pivots"
+        ]
+      },
+      "game": {
+        "name": "Pivot 1 on 1",
+        "nameSource": "Pivot 1 on 1",
+        "source": "jrnba",
+        "page": "All-Star Plan 2",
+        "libraryKey": "U12|compete|Pivot 1 on 1",
+        "note": "No dribble: the attacker must pivot, front or reverse, to make space for the shot against pressure; the coach can name the pivot."
+      }
+    },
+    {
+      "rungs": [
+        "footwork.4"
+      ],
+      "technical": {
+        "text": "Changing direction and speed under control.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Changing direction and speed"
+        ]
+      },
+      "game": {
+        "name": "Team tag",
+        "nameSource": "Team Tag",
+        "source": "jrnba",
+        "page": "All-Star Plan 5",
+        "libraryKey": "U10|smallGames|Team Tag",
+        "note": "Tag between two teams, without a ball: changing direction and speed under control is how a player escapes. The plan's technical load (everyone dribbles) belongs to ball handling, not this rung."
+      }
+    },
+    {
+      "rungs": [
+        "footwork.5"
+      ],
+      "technical": {
+        "text": "Defensive stance, 360-degree movement.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced, Footwork and Body Control — Defensive Principles, Skill 1: Proper Stance; Skill 2: 360-Degree Movement",
+            "page": "227–228"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Defensive stance against the ball handler",
+          "U10|routine|360-degree movement: guiding the dribbler"
+        ],
+        "gap": "The ladder gives footwork 5 to 8 one entry, with headings only. As at U10, stage 5 is read as the Advanced level's defensive footwork (p.227–228); stage 6 takes its offensive footwork (p.224–226)."
+      },
+      "game": {
+        "name": "Full court man to man",
+        "nameSource": "Full Court Man to Man",
+        "source": "jrnba",
+        "page": "All-Star Plan 8",
+        "libraryKey": "U14|compete|Full Court Man to Man",
+        "note": "Pairs on half the court's width: the defender tries to turn the dribbler as often as possible, sliding and running to get back in front — stance and 360-degree movement win it. Coached from the defender's side."
+      }
+    },
+    {
+      "rungs": [
+        "footwork.6"
+      ],
+      "technical": {
+        "text": "Pivoting at game speed, front and reverse, from basketball position with the knees bent and hands above the waist: pivoting while running and while stationary, pivoting into a crossover with the ball, pivoting into a V-cut without it, and when a pivot protects the ball, opens a pass or moves toward the basket. Then cutting to change direction: a shortened last stride, push off the foot opposite the new direction, shoulders and foot turned, and a change of speed with the change of direction.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced, Footwork and Body Control, Skill 1: Pivoting; Skill 2: Body Control When Changing Direction/Speed",
+            "page": "224–226"
+          }
+        ],
+        "gap": "The ladder gives footwork 5 to 8 one entry, with headings only. This draft reads stage 6 as the offensive half of the Advanced footwork chapter (pivoting and cuts, p.224–226), stage 5 being its defensive half (stance and 360-degree movement, p.227–228) as U10 teaches it. A reading, not a stage the ladder spells out (Luther's review).",
+        "libraryKeys": [
+          "U12|routine|Pivoting at game speed",
+          "U12|routine|Cutting to change direction and speed"
+        ]
+      },
+      "game": {
+        "name": "Get open 1 on 1 from the wing",
+        "nameSource": "Get Open 1 on 1 from Wing",
+        "source": "jrnba",
+        "page": "All-Star Plan 4",
+        "libraryKey": "U12|compete|Get Open 1 on 1 from Wing",
+        "note": "The attacker must get open against a denying defender within 5 seconds and catch near the arc, then plays 1 on 1: the cut to change direction and speed is what wins. It serves the cutting half; footwork 3's Pivot 1 on 1 already trains the pivots."
+      }
+    },
+    {
+      "rungs": [
+        "footwork.7"
+      ],
+      "technical": {
+        "text": "Pivoting used in team offence: front and reverse pivots through 180 degrees after a catch, to protect the ball, pass or attack, now in 2 on 2, 3 on 3 and 4 on 4 and at every position — the post, the wing after the catch, the guard spot; staying low, ball close, body between ball and defender, head up. Changing direction and speed at game speed: angles, not arcs; push off the foot opposite the new direction; shoulders and feet turned; head over the feet; short, choppy steps; a change of pace with a hesitation or a head fake and a quick push off the back foot.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Footwork and Body Control — Offensive Principles, Skill 1: Pivoting; Skill 2: Changing Direction/Speed and Body Control",
+            "page": "322–324"
+          }
+        ],
+        "libraryKeys": [
+          "U14|routine|Reverse Pivot Series"
+        ],
+        "gap": "The ladder gives footwork 5 to 8 one entry, with headings only. Stage 7 is read as the Performance chapter's offensive half (p.322–324) and stage 8 as its defensive half (p.325–326): the defensive pages repeat the Advanced ones, while the offensive pages add pivots inside 2 on 2 to 4 on 4 at every position, so the new work comes first. A reading (Luther's review)."
+      },
+      "game": {
+        "name": "3 on 3 no dribble game",
+        "nameSource": "3 on 3 No Dribble Game",
+        "source": "jrnba",
+        "page": "All-Star Plan 1",
+        "libraryKey": "U12|game|3 on 3 No Dribble Game",
+        "note": "Live 3 on 3 with no dribbling by the offence: a team keeps and moves the ball only by pivoting to open passes and by sharp cuts, which is this rung at team level. The plan's 30-second shot clock and its 'no switching off-ball screens' rule stay as written."
+      }
+    },
+    {
+      "rungs": [
+        "footwork.8"
+      ],
+      "technical": {
+        "text": "Defensive footwork at the Performance level: the stance (feet wider than the shoulders, weight even, head level over the midpoint of the feet, hands above the waist — one low against the crossover, one up in the passing lane), sliding without crossing the feet, the distance judged from where the player and the ball are; 360-degree movement — push off the top foot, drop steps to change direction, turning a dribbler up the floor with the foot nearest the rim line inside the dribbler's foot, and the off-ball stance pointing one hand at the ball and one at the player. On the ball, applied in play: changing the angle of the feet mid-play to send the ball handler where the team's coverage wants (most often into a ball screen), then urgent recovery; discipline — contest the shot with the outside hand without leaving the feet, no reaching; using one's own strengths and the team's help against a quicker attacker.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Footwork and Body Control — Defensive Principles, Skill 1: Proper Stance; Skill 2: 360-Degree Movements",
+            "page": "325–326"
+          },
+          {
+            "source": "usab",
+            "ref": "Performance, Ball Handling & Dribbling — Defensive Principles, Skill 1: Changing Feet; Skill 2: Personal Strengths/Weaknesses vs Opponents; Discipline",
+            "page": "318–320"
+          }
+        ],
+        "libraryKeys": [
+          "U14|routine|Zig Zag Defensive Slides – with Dribbler"
+        ],
+        "gap": "The ladder gives footwork 5 to 8 one entry. Stage 8 is read as the Performance footwork chapter's defensive half (p.325–326), with the on-ball defensive principles the book prints in its Performance ball-handling chapter (p.318–320; Skill 3, in-game adjustments, is left out), which no ladder rung names. A reading (Luther's review)."
+      },
+      "game": {
+        "name": "1 on 1 — cones",
+        "nameSource": "1 on 1 – Cones",
+        "source": "jrnba",
+        "page": "MVP Plan 7",
+        "libraryKey": "U12|smallGames|1 on 1 – Cones",
+        "note": "Two players sprint from the top to touch a cone on the baseline, then sprint to the wing: the one nearer the wing attacks, the other defends a 1 on 1 with at most three dribbles (also All-Star Plan 6). Coached and scored from the defender's side, the stop is won by getting into a stance from a sprint, sliding and drop-stepping to keep the attacker in front, and contesting without leaving the feet."
+      }
+    },
+    {
+      "rungs": [
+        "passing.1",
+        "passing.2"
+      ],
+      "technical": {
+        "text": "Bounce and chest pass to the coach or a wall, catching your own dribble and your own wall pass. Then bounce and chest pass to a teammate, catching on a jump stop with a \"W\" hand target.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Passen an die Wand · Wall passing",
+            "page": "45"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Gassenaufstellung · Two lines",
+            "page": "45"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Catch your own dribble",
+          "U8|routine|Bounce pass and chest pass to a coach",
+          "U8|compete|Stationary Wall Passing – Chest",
+          "U8|routine|Basic passes: against the wall, then in two lines",
+          "U10|routine|Two-hand bounce pass to a teammate",
+          "U10|routine|One-hand bounce pass to a teammate",
+          "U10|routine|Two-hand chest pass to a teammate",
+          "U10|routine|One-hand chest pass to a teammate",
+          "U10|routine|Catching a teammate's bounce and chest passes"
+        ],
+        "gap": "Passing 1 and 2 are one slot at U16 C: an exception to the one-new-rung rule, for the same reason as footwork 1 to 2."
+      },
+      "game": {
+        "name": "Ball tag",
+        "nameSource": "Ball Tag Game",
+        "source": "jrnba",
+        "page": "All-Star Plan 12",
+        "libraryKey": "U14|smallGames|Ball Tag Game",
+        "note": "The player holding the ball cannot be tagged, so the team saves a player by passing to them before the tagger arrives: a quick, catchable pass to a teammate is what wins."
+      }
+    },
+    {
+      "rungs": [
+        "passing.3"
+      ],
+      "technical": {
+        "text": "Wrap-around bounce pass, overhead pass, pass fake, stepping to meet the pass, the imperfect-pass drill.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Wrap-around bounce pass: the hand motion",
+          "U10|routine|Wrap-around bounce pass: the footwork",
+          "U10|routine|Overhead pass",
+          "U10|routine|Fake pass with three players",
+          "U10|routine|Imperfect pass: block, grab, chin"
+        ]
+      },
+      "game": {
+        "name": "1st to 50",
+        "nameSource": "1st to 50",
+        "source": "jrnba",
+        "page": "MVP Plan 6",
+        "libraryKey": "U16|smallGames|1st to 50",
+        "note": "Five against five with no dribbles and no screens: every completed pass counts towards 50; a steal, deflection or turnover gives the other team the ball (each keeps its count; the same in MVP Plan 12). The plan: the defence pressures the ball, so passes past a defender — overhead, wrap-around bounce, after a pass fake — and receivers stepping to meet the ball are what keep the count. U14 used it for team offence 1; at U16 it is passing 3's game and team offence 1 has its own. Replaces U14's Tiger ball (mini guide p.53)."
+      }
+    },
+    {
+      "rungs": [
+        "passing.4"
+      ],
+      "technical": {
+        "text": "Four-corner passing, full-court passing lay-ups, side-centre-side, three-player weave, 2 on 1, 3 on 2.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Passen in der Bewegung · Passing on the move",
+            "page": "48"
+          },
+          {
+            "source": "mini2022",
+            "ref": "In den Lauf passen · Pass into the run",
+            "page": "51"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Passing and catching on the move",
+          "U10|routine|Pass into the run behind an obstacle",
+          "U10|routine|Four-corner passing",
+          "U10|routine|Full-court passing lay-ups",
+          "U10|routine|Side-centre-side passing",
+          "U10|routine|Three-player weave",
+          "U10|compete|Half-court two-on-one",
+          "U10|compete|Full-court two-on-one",
+          "U10|compete|Full-court two-on-one blitz",
+          "U10|compete|Half-court three-on-two",
+          "U10|compete|Full-court three-on-two blitz"
+        ]
+      },
+      "game": {
+        "name": "Partner running pass",
+        "nameSource": "Partner Running Pass Drill",
+        "source": "jrnba",
+        "page": "All-Star Plan 9",
+        "libraryKey": "U14|smallGames|Partner Running Pass Drill",
+        "note": "Two passers run the length of the court against a live defender between them and must complete a set number of passes (8 the first round) before the lay-up: passing and catching on the move wins it."
+      }
+    },
+    {
+      "rungs": [
+        "passing.5"
+      ],
+      "technical": {
+        "text": "Above-shoulder passing, entry passes off the dribble and away from the defence, pivoting to open a passing lane.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Two-ball partner passing: one-hand chest and bounce",
+          "U10|routine|Above-shoulder passing with two balls",
+          "U10|routine|Passing off the dribble",
+          "U10|routine|Perimeter entry pass",
+          "U10|routine|Post entry pass",
+          "U10|routine|Front pivot to open a passing lane"
+        ]
+      },
+      "game": {
+        "name": "Pressure timing bursts",
+        "nameSource": "Pressure Timing Bursts",
+        "source": "jrnba",
+        "page": "All-Star Plan 9",
+        "libraryKey": "U14|compete|Pressure Timing Bursts",
+        "note": "The passer dribbles under pressure in a set area and must time a pass, away from the defender, to a cutter going to the wing while both defenders go for deflections; points per burst. Passing off the dribble and away from the defence is what wins."
+      }
+    },
+    {
+      "rungs": [
+        "passing.6"
+      ],
+      "technical": {
+        "text": "Passing against a zone: pass fakes to shift a zone that moves on the flight of the ball; penetrating a gap (best on ball reversal, while the zone is rotating) and kicking to the open teammate; the overhead pass to the garden spot, the opposite wing, when the zone has flattened or collapsed; anticipating seals and cuts. Passing to suit the receiver: knowing who catches (a guard popping out for the shot, a post sealing at the rim) and waiting for the moment that suits them; the shooter's pass, crisp, in the air, into the shooting pocket. Receiving: giving a target, on the perimeter an open outside hand on a V-cut, a closed fist before a backdoor cut, both hands for the shot; in the post an open hand where the ball should go. Giving up position to gain possession when a pass goes behind the seal.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced, Passing and Receiving, Skill 4: Zone Passing (effective pass fakes; penetrate and kick; garden spot; understanding team offense)",
+            "page": "234–235"
+          },
+          {
+            "source": "usab",
+            "ref": "Advanced, Passing and Receiving, Skill 5: Understanding Personnel and How to Deliver Passes to Teammates",
+            "page": "235–236"
+          },
+          {
+            "source": "usab",
+            "ref": "Advanced, Passing and Receiving — Receiving, Skill 1: Give Up Position to Gain Possession; Skill 2: Importance of Targets",
+            "page": "236–238"
+          }
+        ],
+        "gap": "At U16 zone defence opens, so the zone part U12 and U14 left out (Skill 4) is taught. It is new library work (no item yet).",
+        "libraryKeys": [
+          "U12|routine|Passing to suit the receiver and the shooter's pass",
+          "U12|routine|Giving up position to gain possession",
+          "U12|routine|Hand targets on the perimeter and in the post"
+        ]
+      },
+      "game": {
+        "name": "2 on 1 post passing game",
+        "nameSource": "2 on 1 Post Passing Game",
+        "source": "jrnba",
+        "page": "All-Star Plan 6",
+        "libraryKey": "U14|compete|2 on 1 Post Passing Game",
+        "note": "The post gives the target, the passer must read whether the defender plays behind, fronts or denies from the side and deliver the entry three times; then the defender guards the passer. It serves the entry and personnel part; the new zone part has no Block 2 game and is played in B and A phase 1's Block 3, where the attack faces the named zone."
+      }
+    },
+    {
+      "rungs": [
+        "passing.7"
+      ],
+      "technical": {
+        "text": "Passing out of the double team. Perimeter: the timing and place of the trap and where teammates stand; a late trap is split with a quick pass off the dribble to the middle; otherwise a ball fake (sideline, then middle) and a pivot between the two defenders, or a front pivot around one of them and a one-hand chest pass, the body protecting the ball; patience and poise. Post: catch, chin, check; feel where the help comes from, a quick move away from a late double, else protect the ball, a reverse pivot to buy time and space, and an overhead pass to the open side (often the opposite wing). Attacking the defence's tendencies: a backdoor bounce pass against over-denial, the high-low pass when a post defender does not adjust, a lob or backdoor when a defender neglects help side. The no-look pass in an advantage situation: sell one direction with eyes, body and momentum, then a crisp pass across the body that leads to the shot.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Passing and Receiving — Offensive Principles, Skill 1: Passing out of the Double-Team; Skill 2: Attack Defense Based on Team/Personnel Tendencies; Skill 3: Art of No-Look Pass",
+            "page": "327–332"
+          }
+        ],
+        "gap": "The book's post example includes a double team out of a zone; at U16 zones are open, so the doubles come from man-to-man and from zones."
+      },
+      "game": {
+        "name": "Circle trap 3 on 3",
+        "nameSource": "Circle Trap 3 on 3",
+        "source": "jrnba",
+        "page": "All-Star Plan 8",
+        "libraryKey": "U16|smallGames|Circle Trap 3 on 3",
+        "note": "Three attackers on a circle keep the ball against two trapping defenders and an interceptor (no solo traps): passing out of the double team, with the two off the ball adjusting their spacing, is what wins."
+      }
+    },
+    {
+      "rungs": [
+        "passing.8"
+      ],
+      "technical": {
+        "text": "Timing and precision. Perimeter: in transition with a teammate ahead and two defenders, the long one-hand bounce pass splitting them, bouncing near the defender's feet, hitting the teammate at the waist in stride into the lay-up — not the lob. Post: the high-low pass — knowing which side each teammate seals, squaring up at the high post in attack mode so the defence cannot read it, a pass with some air on it (over the defender's hand, not out of bounds or under the rim) to the target hand, away from the help. Decisions off the on-ball screen: score first; the read starts as shoulders meet the screener — hit the roller with a bounce pass when the defence switches, hit the popper with a crisp overhead pass off the dribble (or after a pivot when trapped) when both defenders go with the ball, kick to the teammate relocating behind the roller when the corner defender helps. Receiving: the square-up that suits the situation — a front pivot on the wing to attack, a reverse pivot when the denial defender overplays; in the post, catch, chin, check, a reverse pivot for a turn-around or to buy time from a double team, a front pivot into a short jump shot at the high post or short corner.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Passing and Receiving, Skill 4: Timing and Precision Passing; Skill 5: Decision Making and Passing Using On-Ball Screen; Skill 6: Receiving: Types of Square Up Based on Situation",
+            "page": "332–337"
+          }
+        ],
+        "libraryKeys": [
+          "U16|compete|High Low Passing Drill"
+        ],
+        "gap": "The chapter's defensive half (denial, p.337–340) has no passing rung on the ladder; it is placed in team defence 7, as the Advanced post denial went into team defence 5."
+      },
+      "game": {
+        "name": "2 on 2 from the high-low flash",
+        "nameSource": "2 on 2 From High Low Flash",
+        "source": "jrnba",
+        "page": "MVP Plan 5",
+        "libraryKey": "U16|compete|2 on 2 From High Low Flash",
+        "note": "The coach on the wing looks into a fronted post; the player on the opposite block flashes to the high post, catches, and the possession is live 2 on 2: the high post reads the defence to shoot, drive or make the high-low pass. The timing and touch of that pass and the square-up on the catch win it. It covers the post half; the transition bounce pass and the passes off a ball screen are technical work."
+      }
+    },
+    {
+      "rungs": [
+        "shooting.1",
+        "shooting.2"
+      ],
+      "technical": {
+        "text": "Form (balance, elbow, eyes, follow-through). Shooting to yourself from one knee, then standing, then against a wall. Then shooting at a hoop, one hand then two.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Shooting form without a ball (B.E.E.F.)",
+          "U8|routine|Form shooting progression"
+        ],
+        "gap": "Shooting 1 and 2 are one slot at U16 C, as at U14 C (the one-new-rung rule relaxed for the Introductory level, as for footwork 1 to 2). U10's mini-guide shooting set-up for beginners (contents p.58) is left out: made for young children."
+      },
+      "game": {
+        "name": "Around the world — makes!",
+        "nameSource": "Around the World – Makes!",
+        "source": "jrnba",
+        "page": "MVP Plan 8",
+        "libraryKey": "U14|smallGames|Around the World – Makes!",
+        "note": "Teams shoot from five cones until they have five makes at each, then rotate: making shots with the same form is what wins. For beginners the coach sets the cones within their range. The plan's other version, Around the World Plus, ends with a half-court shot; use the Makes! version."
+      }
+    },
+    {
+      "rungs": [
+        "shooting.3"
+      ],
+      "technical": {
+        "text": "One-hand form from one step out, two-hand form without then with a jump, shooting from a self-pass and from a hop, the five-minute warm-up routine.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|One-hand form shooting",
+          "U10|routine|Two-hand form shooting, no jump",
+          "U10|routine|Two-hand form shooting with a jump",
+          "U10|routine|Two-hand shooting from a self-pass",
+          "U10|routine|Two-hand shooting from a hop",
+          "U10|routine|Five-minute warm-up shooting routine"
+        ]
+      },
+      "game": {
+        "name": "Shoot and follow",
+        "nameSource": "Shoot And Follow",
+        "source": "jrnba",
+        "page": "All-Star Plan 9",
+        "libraryKey": "U10|compete|Shoot And Follow",
+        "note": "Groups of three with two balls: shoot, follow the shot, pass to the open player and relocate; the coach sets the depth and the type of shot, and the team with the most makes in the time wins (also All-Star Plan 11 and Starter Plan 1). Set at one step out, one-hand form, from a hop or a self-pass, making that shot is what wins. Replaces U14's Bump (mini guide p.61)."
+      }
+    },
+    {
+      "rungs": [
+        "shooting.4"
+      ],
+      "technical": {
+        "text": "Strong-side lay-ups. Shooting from a pass standing, on a one-two step, on a hop. Shooting off one dribble. A free-throw routine.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Lay-ups from the strong side",
+          "U10|routine|Shooting from a pass, standing",
+          "U10|routine|Shooting off a pass, one-two step",
+          "U10|routine|Shooting off a pass, on a hop",
+          "U10|routine|Shooting off one dribble, one-two step",
+          "U10|routine|Free-throw routine"
+        ]
+      },
+      "game": {
+        "name": "Partner closeout shooting",
+        "nameSource": "Partner Closeout Shooting",
+        "source": "jrnba",
+        "page": "All-Star Plan 8",
+        "libraryKey": "U14|compete|Partner Closeout Shooting",
+        "note": "The defender passes and closes out; the shooter reads it — shot if there is space, else one or two dribbles into a pull-up or a lay-up. Shooting from a pass and off one dribble is what wins; it does not train the free-throw routine."
+      }
+    },
+    {
+      "rungs": [
+        "shooting.5"
+      ],
+      "technical": {
+        "text": "Finger roll, reverse lay-up, three-way Mikan, finishing through contact. Shooting off the dribble on a hop and on a one-two step.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Finger roll lay-up",
+          "U10|routine|Reverse lay-up",
+          "U10|routine|Three-way Mikan drill",
+          "U10|routine|Finishing a lay-up with contact",
+          "U10|routine|Shooting off the dribble on a hop",
+          "U10|routine|Shooting off the dribble, one-two step: open court and half court"
+        ]
+      },
+      "game": {
+        "name": "1 on 1 finishing game",
+        "nameSource": "1 on 1 Finishing Game",
+        "source": "jrnba",
+        "page": "All-Star Plan 10",
+        "libraryKey": "U12|routine|1 on 1 Finishing Game",
+        "note": "Two players race to finish first: one dribble only, then on the opposite side of the rim, then without the backboard — the finishes (finger roll, reverse) win it. It serves the finishing half, not shooting off the dribble."
+      }
+    },
+    {
+      "rungs": [
+        "shooting.6"
+      ],
+      "technical": {
+        "text": "Part 1, the perimeter: extending range without changing the form, the legs doing the extra work; catching low and rising at once. Stationary first from every spot, then off a pass on a one-two step, then on a hop, then off the dribble (one-two step, then hop); finally under a contest. Then shooting off screens: read the defender at the screen to choose the cut, give the passer a target, step into the defender's path on the approach, catch low on a one-two step or a hop, rise straight into the shot; off a flare screen, stop the fade and turn the momentum back to the rim. Part 2, the post: shooting off a pass and squaring up (one-two step, reverse pivot with the ball high, hop), then the low-block move progression after catch, chin, check: drop step, turn-around jump shot or half hook, up and under, middle drive, spin back, each from front and from reverse pivots and with both hands.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced, Shooting, Skill 6: Perimeter: Three-Point Shooting",
+            "page": "268–269"
+          },
+          {
+            "source": "usab",
+            "ref": "Advanced, Shooting, Skill 7: Perimeter: Shooting off of Screens (Drill 1: Shooting off of Flare Screens)",
+            "page": "270–272"
+          },
+          {
+            "source": "usab",
+            "ref": "Advanced, Shooting, Skill 8: Post Players: Shooting off a Pass",
+            "page": "272–273"
+          },
+          {
+            "source": "usab",
+            "ref": "Advanced, Shooting, Skill 9: Post Players: Move Progression",
+            "page": "274–275"
+          }
+        ],
+        "gap": "USA Basketball writes Skill 6 for the three-point line; at U16 that is the FIBA line, 6.75 m, with the full rules. Skills 8 and 9 are written for post players; the DBB framework (2016, p.9) asks for position-specific technique at U15/U16, and every player learns them here.",
+        "libraryKeys": [
+          "U12|routine|Extending range to the three-point line",
+          "U14|compete|Using a Screen Shooting Drill",
+          "U12|routine|Post shooting off a pass: one-two step, reverse pivot, hop",
+          "U12|routine|Post move progression on the low block"
+        ]
+      },
+      "game": {
+        "name": "On the block 1 on 1",
+        "nameSource": "On the Block 1 on 1 Game",
+        "source": "jrnba",
+        "page": "All-Star Plan 4",
+        "libraryKey": "U12|smallGames|On the Block 1 on 1 Game",
+        "note": "Serves part 2 (the post) only. Part 1 has no game of its own: no game on the source list is won by range shooting; shooting off screens is trained in screening 4's game (Using a Screen Shooting Game)."
+      }
+    },
+    {
+      "rungs": [
+        "shooting.7"
+      ],
+      "technical": {
+        "text": "Part 1, finishes: the floater — lay-up footwork off one foot, the shooting hand extended straight up, an overhand shot arcing high over a helping defender, both hands, from different angles with help stepping in. Crafty finishes: the step-through (shot fake, front pivot through the defender, seal with the hips, ball high, quick lay-up), the spin (jump stop with one hard dribble, tight spin on the inside foot, eyes to the rim), the double pump or clutch (pull the ball back to the shoulder in the air to change direction or absorb contact, then finish), practised against help from different angles and timings. Part 2, the step-back: a hard dribble or two at the rim to put the defender on their heels, plant the inside foot and push back, gather on a hop, control the momentum, rise straight into the shot.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Shooting, Skill 1: Layups: Floater; Skill 2: Layups: Crafty Finishes (Step-Through, Spin, Double-Pump/Clutch)",
+            "page": "354–358"
+          },
+          {
+            "source": "usab",
+            "ref": "Performance, Shooting, Skill 4: Shooting off the Dribble: Step Back",
+            "page": "360–361"
+          }
+        ],
+        "libraryKeys": [
+          "U16|routine|Floater Series",
+          "U12|routine|Open Step Back Breakdown Drill"
+        ],
+        "gap": "The book's other Performance shooting skills (the mindset of a shooter, understanding good shots, a quicker release, free throws under pressure) are shooting 8."
+      },
+      "game": {
+        "name": "Animal lay-ups",
+        "nameSource": "Animal Layups",
+        "source": "jrnba",
+        "page": "All-Star Plan 3",
+        "libraryKey": "U12|compete|Animal Layups",
+        "note": "Attackers with a ball try to score quickly while defenders without one try to steal, block or rebound and become attackers when they win a ball: finishing over and around a shot-blocker is what wins. The plan's technical load names the finish. Serves part 1 only. Slide to Open Step Back (MVP Plan 9, two lines race to 4 makes each side) is part 2's game once a part can carry its own; it is a lateral (slide-dribble) step-back, not the book's step-back off a drive."
+      }
+    },
+    {
+      "rungs": [
+        "shooting.8"
+      ],
+      "technical": {
+        "text": "Part 1, the quicker release off the pass: angles and spacing that make the closing defender cover more ground; the work done before the catch — quick feet, catching low, ready to shoot — so the shot is only the rise, never rushed; at game speed and very often; becoming a maker, not a shooter: every repetition competitive, makes counted, a record to beat, a higher percentage in practice than in games. Part 2, shot selection and the free throw under pressure: good shots in the flow of the offence (on a zone, the shot that comes after the defence has rotated), to the team's strengths (the extra pass to the better shooter), to whoever is hot, against the defence's tendencies, and by time and score (work the clock when a lead is shrinking); the mindset of a shooter — confidence earned in practice, a short memory; free throws every day, and free throws in practice under pressure with a consequence, tired and fresh.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Shooting, Skill 4 (second of that number): Shooting off the Pass: Developing Quicker Release; Skill 7: Become a Marker Rather than a Shooter",
+            "page": "364–365"
+          },
+          {
+            "source": "usab",
+            "ref": "Performance, Shooting, Skill 3: Mindset of a Shooter; Skill 5: Understand Good Shots",
+            "page": "359–363"
+          },
+          {
+            "source": "usab",
+            "ref": "Performance, Shooting, Skill 8: Free Throws: Pressure Situations",
+            "page": "365–366"
+          }
+        ],
+        "gap": "The technical work of this rung is new library work (no item yet). The book numbers two Performance shooting skills '4' (the step-back, p.360, and the quicker release, p.364).",
+        "libraryKeys": [
+          "U16|routine|Quicker release off the pass",
+          "U16|routine|Becoming a maker rather than a shooter",
+          "U16|routine|Understanding good shots: shot selection",
+          "U16|routine|Free throws under pressure"
+        ]
+      },
+      "game": {
+        "name": "Contested shooting game",
+        "nameSource": "Contested Shooting Game",
+        "source": "jrnba",
+        "page": "All-Star Plan 10",
+        "libraryKey": "U12|compete|Contested Shooting Game",
+        "note": "A passer under the hoop, a shooter and a defender at the elbows: the defender sprints to contest as soon as the pass leaves the passer's hands, so only a shot prepared before the catch gets off cleanly; makes are counted, individually or by team, for a time or to a number. Then the plan's harder versions (one dribble first, contests from the baseline, new spots). It serves part 1. Part 2's free throw under pressure has its own game: Free Throw Golf (MVP Plan 2; library U10|compete|Free Throw Golf) — ten free throws each, −2 nothing but net, −1 a make, +1 a miss, lowest wins, with the plan's competitive load that partners may distract the shooter without touching or blocking. Shot selection and the shooter's mindset have no game; the target text names Free Throw Golf for part 2 because a slot carries one game."
+      }
+    },
+    {
+      "rungs": [
+        "rebounding.1",
+        "rebounding.2"
+      ],
+      "technical": {
+        "text": "Jumping, snatching the ball with two hands, pulling it to the chin.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          }
+        ],
+        "libraryKeys": [
+          "U8|compete|Snatching the Basketball"
+        ]
+      },
+      "game": null,
+      "gap": "No game on the source list for this age is won by the jump, the two-hand snatch and the pull to the chin alone: the Jr. NBA rebounding games (3 on 3 Rebounding Battle, 4 on 4 Rebounding, Chaos Rebounding) are won by blocking out, and War is rebounding 7's. U10 and U14 used the mini guide's Follow your shot (Nachsetzen, p.62), written for U8 to U12 and not stretched to 14 and 15-year-olds. So at U16 it is a teaching point."
+    },
+    {
+      "rungs": [
+        "rebounding.3"
+      ],
+      "technical": {
+        "text": "After an offensive rebound, score or pass.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|After an offensive rebound, score or pass"
+        ]
+      },
+      "game": {
+        "name": "Rebound and score",
+        "nameSource": "Rebound & Score",
+        "source": "jrnba",
+        "page": "MVP Plan 2",
+        "libraryKey": "U14|compete|Rebound & Score",
+        "note": "Three players in the paint, the coach shoots: whoever rebounds must score in the paint against the other two; three scores and out. Scoring after the offensive rebound is what wins."
+      }
+    },
+    {
+      "rungs": [
+        "rebounding.4"
+      ],
+      "technical": {
+        "text": "Blocking out with a pivot, then pivot and outlet pass.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Body positioning and blocking out",
+          "U10|routine|After the rebound, pivot and outlet pass"
+        ]
+      },
+      "game": {
+        "name": "4 on 4 rebounding",
+        "nameSource": "4 on 4 Rebounding",
+        "source": "jrnba",
+        "page": "MVP Plan 1",
+        "libraryKey": "U14|compete|4 on 4 Rebounding",
+        "note": "The defence adjusts to the coach's passes, then boxes out on the shot and must win five rebounds in a row to rotate off: the block-out wins it. The outlet pass is not in the game."
+      }
+    },
+    {
+      "rungs": [
+        "rebounding.5"
+      ],
+      "technical": {
+        "text": "Reading the angle of the rebound and moving for it.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced, Rebounding (Offensive Rebounding), Skill 1: Understanding Angles of the Rebound; Skill 2: Movement for Offensive Rebounds",
+            "page": "247–248"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Understanding the angles of the rebound",
+          "U10|routine|Movement for offensive rebounds"
+        ]
+      },
+      "game": null,
+      "gap": "No game on the source list isolates reading the angle of the rebound (the U10 and U12 reviews rejected Chaos Rebounding: general rebounding wins it). It stays a teaching point."
+    },
+    {
+      "rungs": [
+        "rebounding.6"
+      ],
+      "technical": {
+        "text": "Defensive rebounding: assume every shot misses, hands up at shoulder height as the shot goes up, play the ball. Face-to-face block-out on a strong offensive rebounder (face-guard, no pivot, do not watch the ball). Help-side block-outs: from the lane, step out to make contact outside it, knowing a shot from range comes off long on the far side. Blocking out in rotation: after a help rotation or a double team, box out whoever is nearest, even a bigger player. Blocking out when outnumbered: box out the player nearest where the ball will come off, and at least one player for sure.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced, Rebounding (Defensive Rebounding), overview; Skill 1: Face-to-Face Defensive Rebounding; Skill 2: Help-Side Block Outs; Skill 3: Blocking Out in Rotation; Skill 4: Disadvantage Blocking Out",
+            "page": "249–251"
+          }
+        ],
+        "gap": "Double teams are open at U16 (as at U14): the book's double teams are a cause of rotation and disadvantage block-outs.",
+        "libraryKeys": [
+          "U12|routine|Face-to-face block out",
+          "U12|routine|Help-side block out",
+          "U12|routine|Blocking out in rotation",
+          "U12|routine|Blocking out when outnumbered"
+        ]
+      },
+      "game": {
+        "name": "Square rebounding",
+        "nameSource": "Square Rebounding",
+        "source": "jrnba",
+        "page": "All-Star Plan 8",
+        "libraryKey": "U12|compete|Square Rebounding",
+        "note": "4 on 4: the coach calls the rotation (across, up and down, diagonal) before the shot, the defenders rotate and box out a new player — interior box-outs body to body, perimeter box-outs face to face — then play live. Smaller than the 5 v 5 format, as Block 2 games are."
+      }
+    },
+    {
+      "rungs": [
+        "rebounding.7"
+      ],
+      "technical": {
+        "text": "Offensive rebounding, tactical: tipping the ball — wrists and fingers, not batting, palms to the basket, jumping again and again to keep it alive or tip it to a teammate or in; getting the ball out of your area — moving as the shot is taken, knowing the angle (long and opposite on long shots), hands above the shoulders, tipping when it cannot be grasped with two hands. Defensive rebounding in traffic: going up between several players and catching cleanly.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Rebounding — Offensive Rebounding, Skill 1: Tipping the Basketball; Skill 2: Getting the Basketball out of the Area; Defensive Rebounding, overview",
+            "page": "342–345"
+          }
+        ]
+      },
+      "game": {
+        "name": "War",
+        "nameSource": "War",
+        "source": "usab",
+        "page": "345–346",
+        "note": "Performance, Defensive Rebounding, Skill 1 — the book files War under defensive rebounding, while this slot's tipping is offensive. Three players fight for the coach's miss in the lane; the one who gets it scores while the other two contest; a ball that touches the floor or leaves the lane is dead and the coach shoots again, so tipping it alive and getting it out of traffic win. Play to 3. The book's 'being fouled' by the other two is read for 14 and 15-year-olds as contesting with limited contact. Not in the library yet. It is close to Rebound and Score (rebounding 3); the dead-ball rule is the difference."
+      },
+      "gap": "The ladder gives rebounding 7 and 8 one entry. Stage 7 is read as tipping and getting the ball out of the area (with War, the book's first Performance defensive rebounding drill, as its game) and stage 8 as the designated offensive rebounding areas, which the book keeps for its fourth level 'as it takes time and mature basketball players' (p.344), with Red-White Rebounding. A reading (Luther's review)."
+    },
+    {
+      "rungs": [
+        "rebounding.8"
+      ],
+      "technical": {
+        "text": "Part 1, designated offensive rebounding areas: as a teammate's shot is released, each player moves to the spot assigned to the post, the forward and the wing (no special positions, designated spots), hands above the shoulders, eyes on the ball to read the angle, low and ready to jump — a moving rebounder is much harder to block out. Part 2, blocking out at the highest level: stay low to absorb the contact, hands above the shoulders, knees bent, the hips blocking the legs of the opponent so they cannot jump, then go up and get the ball in traffic.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Rebounding — Offensive Rebounding, Skill 3: Designated Offensive Rebounding Areas",
+            "page": "344–345"
+          },
+          {
+            "source": "usab",
+            "ref": "Performance, Rebounding — Defensive Rebounding, overview; Skill 2: Red-White Rebounding",
+            "page": "345–346"
+          }
+        ],
+        "gap": "The technical work of this rung is new library work (no item yet).",
+        "libraryKeys": [
+          "U16|routine|Designated offensive rebounding areas"
+        ]
+      },
+      "game": {
+        "name": "Red-white rebounding",
+        "nameSource": "Red-White Rebounding",
+        "source": "usab",
+        "page": "346",
+        "note": "Performance, Defensive Rebounding, Skill 2. Lines at the elbows and at the baseline corners of the lane: a baseline player passes to an elbow player who shoots; made or missed, whoever gets the ball puts it back; the two who lose go to the top lines and the two who win to the bottom lines — 'if the block out is done correctly each time, those two players should always be the ones that go to the bottom lines'. Blocking out wins it. It serves part 2; the designated areas (part 1) have no game on the list and are a Block 3 teaching point. Not in the library yet.",
+        "libraryKey": "U16|compete|Red-White Rebounding"
+      }
+    },
+    {
+      "rungs": [
+        "screening.3"
+      ],
+      "technical": {
+        "text": "Setting a screen: a jump stop with knees slightly bent, feet wider than the shoulders, knees in line with hips and feet, head up, arms crossed at the chest or the hips; the user brings the defender into it. Using the screen: a jab step the opposite way first, stay low with the shoulder at the screener's hip, hands up as a target, ready to shoot. Taught 2 on 2 with the screener going away from the ball (top to opposite wing, wing to block, a cross screen on the blocks), then 3 on 3; in the cutthroat drill the passer screens away after every pass.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational, Screening — Offensive Principles, Skill 1: Setting a Screen; Skill 2: Using the Screen",
+            "page": "164–166"
+          },
+          {
+            "source": "usab",
+            "ref": "Foundational, Team Offensive Concepts, Skill 5: On-Ball Screening (the book's 2 on 2 and 3 on 3 screen-away progression)",
+            "page": "201–202"
+          }
+        ]
+      },
+      "game": {
+        "name": "Using a screen 2 on 1 game",
+        "nameSource": "Using a Screen 2 on 1 Game",
+        "source": "jrnba",
+        "page": "Starter Plan 5",
+        "libraryKey": "U14|compete|Using a Screen 2 on 1 Game",
+        "note": "A screener who may not score sets an off-ball screen; the attacker has five seconds to use it, then plays 1 on 1. Points: an open shot 1, a make 2, a screen that leads to a shot 1 — setting and using the screen is what scores. From the Starter plans (≈U10) kept at U16 for the beginner class, which meets screens for the first time; the MVP screening games all assume the screen is known."
+      }
+    },
+    {
+      "rungs": [
+        "screening.5"
+      ],
+      "technical": {
+        "text": "Off-ball screens read from the defence: the screener hunts the defender and makes contact (too much room lets him over the top) and runs to set it; the user steps the other way first, stays low, watches the defender, not the ball — curl if the defender goes over (the screener pops back), back cut if the curl is taken away, straight cut to the wing on a down screen, flare if the defender is on the ball side. On-ball screens: run to set it so the screener's defender cannot hedge or double; contact on the ball's defender; the dribbler stays low shoulder to hip, eyes to the net, two dribbles past the screen, shoulders squared to shoot or pass; the screener pivots to see the dribbler and rolls, usually for a bounce pass. Spacing: the others 12–15 feet away, one in each corner, the player nearest the drive creating space for the kick-out, the lane cleared for the roll.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced, Screening — Offensive Principles, Skill 1: Setting and Using Off-Ball Screens Based on the Defense; Skill 2: Techniques of Using Screens; Skill 3: Spacing of Players",
+            "page": "252–256"
+          }
+        ],
+        "libraryKeys": [
+          "U16|compete|Curl & Pop Drill",
+          "U16|compete|Pocket Pass & Shoot"
+        ]
+      },
+      "game": {
+        "name": "Screening reaction bursts",
+        "nameSource": "Screening Reaction Bursts",
+        "source": "jrnba",
+        "page": "All-Star Plan 5",
+        "libraryKey": "U14|compete|Screening Reaction Bursts",
+        "note": "3 v 3 (or 3 v 2, 4 v 3) bursts: the screener screens the cutter's defender and the cutter reads it to get open for the shot; points for screen-and-score actions, then the defence may switch or trail. Reading the defence off the screen is what scores. It covers off-ball screens only; the on-ball screen and roll are taught in Block 2's technical work but have no game here (as at U14); at U16 B the on-ball screen is played in screening 6's game in phase 1."
+      }
+    },
+    {
+      "rungs": [
+        "screening.6"
+      ],
+      "technical": {
+        "text": "Defending off-ball screens: awareness — the screener's defender warns early, the defender who may be screened feels with a hand toward the screen, both stay in help-side position; going under (the screener's defender opens a window, never under both), chasing round it (the screener's defender steps up to take away the curl), switching (called loud and clear), bumping the screener so he cannot roll. Defending on-ball screens: the screener's defender calls it; switch as the dribbler comes off (the switcher gets to the ball side of the screener); go under through the window; go over the top (lead foot over, hips in, the screener's defender shows); trap (show, then both hands up and feet moving); hedge (show the number, then slide back as the teammate catches up); push the screener up and go under both. No indecision; the other three in help position.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced, Screening — Defending Screens, Skill 1: Defending Off-Ball Screens; Skill 2: Defending On-Ball Screens",
+            "page": "256–259"
+          }
+        ],
+        "libraryKeys": [
+          "U16|compete|BIGS: Defending Post Cross Screen"
+        ],
+        "gap": "The trap on the ball screen is a double team, open at U16."
+      },
+      "game": {
+        "name": "Shell drill — 4 on 4, scoring only off a screen",
+        "nameSource": "Shell Drill – 4 on 4",
+        "source": "jrnba",
+        "page": "All-Star Plan 5",
+        "libraryKey": "U12|compete|Shell Drill – 4 on 4",
+        "note": "Perimeter players only; after five passes the ball is live; switch every possession (MVP Plan 5 plays it to 5 stops). Under the plan's tactical load 'the offence can only score off a screening action' a stop can only come from defending the screen with the other defenders in help — this rung. The coach sets which coverage (switch, under, over, hedge, trap). The same game as U16's team defence 4 under its other load. Follows the U14 review (2 Dec 2026), which rejected 3 on 3 Dictated – Pick & Roll for this rung."
+      }
+    },
+    {
+      "rungs": [
+        "screening.7"
+      ],
+      "technical": {
+        "text": "Tactical off-ball screens, screener and user creating indecision together: the screener's eyes on the defender and the teammate — go opposite a curl or step up for the pass; the slip (plant the top foot and cut to the basket) when the defender cheats over the top or the screener's defender hedges; the flare, the screener turning to screen the defender caught on the ball side, set up by faking the curl; the re-screen (a down screen, then a back screen for the same player); on a post-to-post screen the screener turns back to the ball opposite the cutter; screening more than one player; screening the screener. The user watches the defender, not the ball; clears the screen for spacing; the two talk by voice or signal. Tactical on-ball screens: the slip two steps before the screen when the defender starts to hedge; on side screens, pop back or roll baseline against a hedge or a double team; the dribbler splitting a hedge, low; the re-screen ('twist') when the dribbler's defender gets over the top; the screener runs to set it.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Screening — Offensive Principles, Skill 1: Tactical Use of Off-Ball Screens; Skill 2: Tactical Use of On-Ball Screens",
+            "page": "347–349"
+          }
+        ],
+        "libraryKeys": [
+          "U16|compete|Slip Pass Drill"
+        ],
+        "gap": "Further technical items are new library work."
+      },
+      "game": null,
+      "gap": "No game on the source list is won by the tactical screen. The MVP 3 on 3 Dictated – Screen the Screener starts each possession with that action and is live after it, so general 3 v 3 play wins it — the U14 review rejected the same format for screening 6. Slip Pass Drill (MVP Plan 1) reads the defence but keeps no score; Side Ball Screen Drill (MVP Plan 9) is one possession of 2 on 2 without a score. So screening 7 is a Block 1 series and a Block 3 teaching point, not a Block 2 target."
+    },
+    {
+      "rungs": [
+        "screening.8"
+      ],
+      "technical": {
+        "text": "Defending screens as five: one general method for the team (switch, hedge, double the screen, or over the top), changed for particular match-ups, so the defence stays intact and never scrambles. Off the ball: the defender of a player moving away from the ball is alert for the slip, warns the teammates in that direction, stays in a flat help stance seeing ball and player. A screener coming from the side: open toward the screener (drop the foot nearest the screener) and take one step the other way, which avoids the screen and makes an easy switch. The blind screen: the screener's defender calls it loudly; the screened defender drops the baseline foot, pivots open to see the ball, works to the ball side and keeps the hands high; 'tag' a key scorer on the hip; drive the user into the help. Rotations on the pick and roll: on a hedge, the weak-side defender drops to take the roller and the hedging defender scrambles back; on a side screen with a baseline roll, the weak-side post takes the roller and the hedger takes the weak-side post; baseline defenders open to the ball against a middle screen; the three not in the action ready to rotate to the ball; guard-to-guard and post-to-post screens switched (post to post: switch if the user goes under, stay if over).",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Screening — Defending Screens, overview; Skill 1: Defending Offensive Player Movement Away from Basketball; Skill 2: Defending a Screener Advancing from Side; Skill 3: Defending the Blind Screen; Skill 4: Rotations When Defending Pick and Rolls",
+            "page": "350–353"
+          }
+        ],
+        "libraryKeys": [
+          "U16|compete|BIGS: Pick & Roll Reads-Rotation"
+        ],
+        "gap": "Further technical items are new library work. 'BIGS: Pick & Roll Reads-Rotation' (MVP Plan 4) trains the roller's read of the rotating help defender — the other side of this rung."
+      },
+      "game": null,
+      "gap": "No game on the source list isolates the blind screen or the five-player rotation against a pick and roll: screening 6's game (Shell drill — 4 on 4 scoring only off a screen) has four defenders and no post, and the 3 on 3 dictated games are live after the first action. So screening 8 is a Block 3 teaching point in 5 v 5, not a Block 2 target."
+    },
+    {
+      "rungs": [
+        "teamDefence.1",
+        "teamDefence.2"
+      ],
+      "technical": {
+        "text": "Guarding one player, with its one-on-one tag game and full-court V-cut drill.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          }
+        ],
+        "libraryKeys": [
+          "U8|compete|One-on-One Tag Game"
+        ]
+      },
+      "game": {
+        "name": "1 on 1 — 3 stops",
+        "nameSource": "1 on 1 – 3 Stops",
+        "source": "jrnba",
+        "page": "MVP Plan 1",
+        "libraryKey": "U14|compete|1 on 1 – 3 Stops",
+        "note": "The defender must get a 1 on 1 stop against each attacker in turn — one wing, the top, then the other wing — before rotating: guarding one player between them and the basket is what wins."
+      }
+    },
+    {
+      "rungs": [
+        "teamDefence.3"
+      ],
+      "technical": {
+        "text": "On-ball defence to the sideline or baseline, denying the pass.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Full-court defence against a zigzag dribbler",
+          "U10|compete|Alley drill",
+          "U10|compete|One on one with one or two dribbles",
+          "U10|compete|Cone drill: sprint around and defend the dribbler",
+          "U10|compete|Deny the ball on the wing"
+        ]
+      },
+      "game": {
+        "name": "3 on 3 deny",
+        "nameSource": "3 on 3 Deny",
+        "source": "jrnba",
+        "page": "All-Star Plan 4",
+        "libraryKey": "U12|compete|3 on 3 Deny",
+        "note": "The attackers may only dribble around the arc and score only from a backdoor pass, 5–7 seconds a possession; the defence denies every pass. A steal is 1 point, a backdoor lay-up 2. Denying the pass wins it; steering the dribbler is trained in Block 2's technical work."
+      }
+    },
+    {
+      "rungs": [
+        "teamDefence.4"
+      ],
+      "technical": {
+        "text": "Help side, rotation, getting back in transition.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Help side defence",
+          "U10|routine|Rotation defence: over and down",
+          "U10|compete|Three on two with a trailer"
+        ]
+      },
+      "game": {
+        "name": "Shell drill — 4 on 4",
+        "nameSource": "Shell Drill – 4 on 4",
+        "source": "jrnba",
+        "page": "All-Star Plan 5",
+        "libraryKey": "U12|compete|Shell Drill – 4 on 4",
+        "note": "After five passes the ball is live; switch every possession (MVP Plan 5 plays it to 5 stops). With the plan's tactical load (the offence scores only from a drive and kick-out) help and rotation decide it. Four a side, smaller than the format; MVP Plan 5 has the same drill."
+      }
+    },
+    {
+      "rungs": [
+        "teamDefence.6"
+      ],
+      "technical": {
+        "text": "Run and jump (run and switch): in the full court the defender near the dribbler runs at the ball, calls 'switch', hands up against the high pass, and the dribbler's defender jumps to the open player — when the dribbler's head is down or out of control. Trapping: the L trap on the sideline or in the corner, feet in an L, hands up, no split; the turnover comes on the pass out. Zone defences — 2-3, 1-3-1, 1-2-2, 3-2 — chosen for the opponent (2-3 against size, 1-3-1 or 3-2 against shooters); with the ball on the baseline every zone becomes a 2-3; man principles inside the zone, all five moving while the ball is in the air, communication when two attackers are in one area, hands high and wide. Time and score: fouls to give, whom to foul, fouling up three, a tip or a catch-and-shoot under one second, man to zone late to rebound, pressing when behind. Press defences: man press with run and jump or traps, the 1-2-1-1 zone press (trap the corner, the middle player takes the sideline, the opposite guard reads the next pass), the 2-2-1, 1-2-2 and the 3/4-court 1-3-1; force to the sideline, permit only lob or bounce passes forward, sprint back once the ball passes your line. Defending inbounds plays: know where the shooters are, protect the paint, man with screens called or a zone (often a 2-3), pressure on the inbounder. Transition defence and scramble: stop the ball first, the first back guards the first pass to the wing, the second takes the basket, then cover the ball-side post and the weak-side wing; talk and point.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced, Team Defensive Concepts, Skill 4: Run and Jump Defense; Skill 5: Trapping Defenses; Skill 6: Zone Defenses; Skill 7: Time and Score Situations; Skill 8: Press Defenses; Skill 8 (second of that number): Defending Inbound Plays; Skill 9: Transition Defense with Scramble Situations",
+            "page": "283–291"
+          }
+        ],
+        "gap": "Zone defence opens at U16 (FIBA; the German framework introduces it only at U18). The technical work of this rung is new library work (no item yet).",
+        "libraryKeys": [
+          "U14|compete|Line Up Transition Defense Drill"
+        ]
+      },
+      "game": {
+        "name": "Half-court scrimmage to five lost possessions",
+        "nameSource": "Scrimmaging (half court scrimmage game)",
+        "source": "usab",
+        "page": "374–375",
+        "note": "Performance, Team Offensive Concepts, Skill 4. One team stays on offence until it has lost the ball five times, then the other team has five; score kept, a score is not a lost possession, a defensive foul gives the offence a point, an offensive foul is a lost possession. The book uses half-court scrimmaging to develop 'regular team offenses and defenses'. Here the coach names the zone the defence plays (2-3, 1-3-1, 1-2-2, 3-2), and half-court traps from it: stops, and so the score, are won by playing that zone well. Presses and run and jump need the full court (p.283, p.287–288) and are played as team defence 8's game (5 on 5 full court with the 1-2-1-1 rule) or in the book's full-court scrimmage (p.374). For the transition-scramble part, the coach may use Line Up Transition Defense Drill (MVP Plans 2 and 10: the defence starts 5 on 4 until a player sprints back; the first team to a set number of stops wins). No game on the list isolates zone defence; this is the book's own scrimmage and the weakest pairing in the map. Not in the library yet."
+      }
+    },
+    {
+      "rungs": [
+        "teamDefence.7"
+      ],
+      "technical": {
+        "text": "Help the helper: in help position off the ball; playing off one's player to stop a drive that beats its defender (a charge or a forced pass); the third part, covering the player left open by the helper. Taught 3 on 3 (top and two wings): on a drive past the wing defender the opposite wing helps and the top drops to the open wing; often the post defender helps, and a perimeter defender rotates to the post, accepting a size mismatch. Everyone moves on the pass's air time, aware of what each pass could bring, and talks. Denial at the Performance level: denying where the opponent is comfortable (the high post that reverses the ball, the catch two steps off the arc, up the line against a driving team), denial by personnel (face-guarding the scorer who shoots, a softer denial on a driver, low-side post denial against a favourite move), denying the L-cut (do the work early, win the top foot).",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Team Defensive Concepts, Skill 1: Help the Helper Situations",
+            "page": "367–368"
+          },
+          {
+            "source": "usab",
+            "ref": "Performance, Passing and Receiving — Defensive Passing and Receiving, Skill 1: Using Denial to Disrupt Offensive Flow; Skill 2: Denial Based on Offensive Personnel; Skill 3: Denying Perimeter L-Cut",
+            "page": "337–340"
+          }
+        ],
+        "gap": "The ladder gives team defence 7 and 8 one entry; this draft splits it as U14 split rebounding 7 and 8: help the helper at 7, the full-court press at 8. The Performance passing chapter's denial skills (p.337–340), which no ladder rung names, are placed here, as U12 and U14 placed the Advanced post denial in team defence 5. A reading (Luther's review). The technical work is new library work (no item yet)."
+      },
+      "game": {
+        "name": "Shell drill 5 on 5 with a post",
+        "nameSource": "Shell Drill 5 On 5 – with Post",
+        "source": "jrnba",
+        "page": "All-Star Plan 6",
+        "libraryKey": "U14|compete|Shell Drill 5 On 5 – with Post",
+        "note": "Five on five with four perimeter players and one post; pass and cut only, no screens; after five passes the ball is live and the offence tries to score; switch every possession; the plan emphasises 'post defense and how to help with a post player' (the same in All-Star Plan 11 and MVP Plan 11). No forced action; with no screens, a stop comes from help and from helping the helper — the book's own example is the post helping and a perimeter defender rotating to the post — though all team defence counts. Close to team defence 4's 4-on-4 shell with a post added. The MVP '3 on 3 from Help the Helper' forces the rotation at the start and is live after it, so it was not chosen."
+      }
+    },
+    {
+      "rungs": [
+        "teamDefence.8"
+      ],
+      "technical": {
+        "text": "Full-court defence: the 1-2-1-1 zone press — trap in the corner on the first pass, the middle player takes the sideline pass, the opposite defender the ball-side elbow, the back defender the middle at half court — and its variations: rotating to a 2-2-1 instead of trapping, staying with the inbounder, a different player covering the inbounder, 'one and done' (one trap then half-court man or zone), and the same set dropped back to trap at the half-court sideline or as the ball crosses half court; named so the press can change quickly; all moving while the pass is in the air; the trap practised for technique.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Team Defensive Concepts, Skill 2: Full Court Defensive Situation",
+            "page": "368–369"
+          }
+        ],
+        "gap": "Team defence 7 and 8 are one ladder entry, split here (see team defence 7). The technical work is new library work (no item yet)."
+      },
+      "game": {
+        "name": "5 on 5 full court man to man, pressing after a score",
+        "nameSource": "5 on 5 Full Court Man to Man",
+        "source": "jrnba",
+        "page": "MVP Plan 6",
+        "libraryKey": "U16|game|5 on 5 Full Court Man to Man",
+        "note": "Balanced teams of five play full court, games to 5, the coach stressing full-court pressure with the off-ball players on the line of the ball (the same in MVP Plan 12). With the Block 3 rule 'after a made basket, the defence picks up in the 1-2-1-1 press' — the coach's extension of the plan — the press decides whether the ball gets up the floor. No game on the list is a zone press game."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.1"
+      ],
+      "technical": {
+        "text": "Spreading out, knowing the spots on the floor.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          }
+        ],
+        "libraryKeys": [
+          "U8|compete|Proper Floor and Player Awareness",
+          "U8|compete|Recognizing Spots on the Floor"
+        ]
+      },
+      "game": {
+        "name": "2 on 1 bunch spacing game",
+        "nameSource": "2 on 1 Bunch Spacing Game",
+        "source": "jrnba",
+        "page": "All-Star Plan 5",
+        "libraryKey": "U12|compete|2 on 1 Bunch Spacing Game",
+        "note": "All three start bunched with a hand on the ball; once an attacker grabs it, the two attackers must spread at once and never stand 'three in a row' while they play to score; the plan's loads give points for keeping the spacing and switch possession at once if they bunch up again (the same in All-Star Plan 12). Spreading out is what scores and keeps the ball. Scales to 3 on 2. U14 used 1st to 50 here; at U16 that is passing 3's game."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.3"
+      ],
+      "technical": {
+        "text": "Using a numbers advantage in transition, lane responsibilities.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Lane responsibilities in transition",
+          "U10|compete|Advantage opportunities in transition"
+        ]
+      },
+      "game": {
+        "name": "11-person transition",
+        "nameSource": "11-Person Transition Drill",
+        "source": "jrnba",
+        "page": "All-Star Plan 7",
+        "libraryKey": "U14|game|11-Person Transition Drill",
+        "note": "Three attack two at one end; whoever wins the ball goes straight back with the two players waiting on that side, 3 on 2 the other way. Using the numbers advantage and filling the lanes is what scores."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.4"
+      ],
+      "technical": {
+        "text": "Half-court spacing with basket cuts — at U16 the five-player version with wings screening for the baseline players as well as exchanging — moving without the ball, motion taught from 3 on 3.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational, Team Offensive Concepts, Skill 3: Half-Court Spacing; Skill 6: Motion Concepts",
+            "page": "198–199, 202–203"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Half-court spacing with basket cuts",
+          "U10|routine|Motion concepts"
+        ]
+      },
+      "game": {
+        "name": "Cutthroat",
+        "nameSource": "Cutthroat",
+        "source": "usab",
+        "page": "199–201",
+        "libraryKey": "U10|compete|Cutthroat",
+        "note": "Foundational, Team Offensive Concepts, Skill 4. Teams of four: square up on every catch, move after every pass, thank the passer on a score; a team that scores stays on. Moving without the ball is what keeps a team on. The book's own rule options include 'after every pass, go screen a teammate off the ball' (p.201–202), open at U16 once screening 3 is taught."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.5"
+      ],
+      "technical": {
+        "text": "Primary and secondary transition, reading advantage and disadvantage, half-court spacing and motion — at U16 with screens: screen the passer's defender, screen the nearest teammate, run to screen and walk to set it.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced"
+          },
+          {
+            "source": "usab",
+            "ref": "Advanced, Team Offensive Concepts, Skill 3: Half-Court Spacing and Motion",
+            "page": "296–297"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Primary and secondary transition",
+          "U10|compete|Continuous three on two: advantage or disadvantage",
+          "U10|routine|Half-court spacing and motion with screens"
+        ]
+      },
+      "game": {
+        "name": "Additive transition",
+        "nameSource": "Additive Transition",
+        "source": "jrnba",
+        "page": "MVP Plan 9",
+        "libraryKey": "U16|game|Additive Transition",
+        "note": "Full court, starting 2 on 1; every shot or turnover adds a player to the side now attacking — 2 on 2, 3 on 2, 3 on 3, 4 on 3, 4 on 4, 5 on 4 — until 5 on 5. Reading the advantage or disadvantage in transition is what scores; it ends in the 5 v 5 format, in the half court with screens."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.6"
+      ],
+      "technical": {
+        "text": "Sets built on personnel or on an advantage against this opponent (size, speed, experience). Free-throw situations. Press-break concepts: keep the floor spread, give and go, look for the return pass. Inbounds from under the basket and the sideline. Jump-ball situations. Time and score: everyone alert to the clock and the score. Team rebounding. Handling a trap. Attacking a zone: every zone looks like a 2-3 once the ball is on the baseline; dribble into the gaps to make two defenders decide; screen the zone, high or low; advance the ball quickly for a 2 on 1 or 3 on 2 before the zone sets, and look for the secondary break's wing jump shot; get the ball to the paint to open the perimeter; stand in the gaps, the box areas, the short corner and the rebound areas; skip passes wing to wing or wing to baseline; reverse the ball through the post, which turns and passes to the open area; move to a gap as the ball moves so the feet are set on the catch; crash the boards, because a zone blocks out areas, not players. At U16 the press break and the inbounds plays also face zone presses and zone inbounds defences.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Advanced, Team Offensive Concepts, Skill 4: Specific Sets Based on Personnel or Advantage Opportunities Based on Opponent",
+            "page": "297–298"
+          },
+          {
+            "source": "usab",
+            "ref": "Advanced, Team Offensive Concepts, Skill 5: Zone Concepts",
+            "page": "299–300"
+          },
+          {
+            "source": "usab",
+            "ref": "Advanced, Team Offensive Concepts, Skill 6: Free-Throw Situations; Skill 7: Press-Break Concepts",
+            "page": "300–301"
+          },
+          {
+            "source": "usab",
+            "ref": "Advanced, Team Offensive Concepts, Skill 8: Inbounds Concepts from under the Basket and Sideline; Skill 9: Jump-Ball Situations; Skill 10: Time and Score Situations; Skill 11: Team Rebounding",
+            "page": "302–305"
+          },
+          {
+            "source": "usab",
+            "ref": "Advanced, Team Offensive Concepts, Skill 12: Trapping Concepts",
+            "page": "306–307"
+          }
+        ],
+        "gap": "At U16 zone defence opens, so the zone concepts U14 left out are taught, with the book's zone-press break and zone inbounds parts. The technical work of this rung is new library work (no item yet)."
+      },
+      "game": {
+        "name": "5 on 5 situational play",
+        "nameSource": "5 on 5 Situational Play",
+        "source": "jrnba",
+        "page": "All-Star Plan 3",
+        "libraryKey": "U14|game|5 on 5 Situational Play",
+        "note": "Teams are given a game situation — up 1 with the ball and 45 seconds left, down 2 with 2:30 left — and play it out: managing time and score is what wins (the same in All-Star Plan 6 and MVP Plan 8). Setting other situations — the opponent in a zone, a press to break, an inbounds play, a free throw — is the coach's extension of the plan."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.7",
+        "teamOffence.8"
+      ],
+      "technical": {
+        "text": "Primary and secondary transition at the Performance level: the secondary break scores more often than the primary; the ball centred between the lane lines as soon as possible; the rim line as reference — when the attack goes right, the left side is ready to catch and shoot when the ball is reversed across it; one more pass, because the defence can guard the first pass across the rim line but not the second. Advantage and disadvantage read quicker against bigger, faster defenders: the ball to the middle, thinking two passes ahead to the easy jump shot. Weak-side play: keep the defenders busy by cutting or spacing for the shot so they cannot help, make the defender turn the head, cut after a pass and go opposite the ball when it does not come, use teammates who cut into your area as screeners and be available as one. Scrimmaging, half and full court, for team offence and defence, floor balance and timing, special plays and changing situations; competitive warm-ups (full-court lay-ups to 50 in a minute, full-court jump shots, five-ball shooting, the perfect lay-up drill); strategy — tempo, press or not, a set play after a time-out, more screens against tight man-to-man, playing to the team's strengths.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Performance, Team Offensive Concepts, Skill 1: Primary and Secondary Transition; Skill 2: Understanding Advantage/Disadvantage; Skill 3: Offensive Weak-Side Play; Skill 4: Scrimmaging; Skill 5: Competitive Warm-Up; Skill 6: Strategy",
+            "page": "370–378"
+          }
+        ],
+        "gap": "The ladder gives team offence 7 and 8 one entry, so they are one slot here. The technical work is new library work (no item yet)."
+      },
+      "game": {
+        "name": "Laker drill",
+        "nameSource": "Laker Drill",
+        "source": "usab",
+        "page": "372–373",
+        "note": "Performance, Team Offensive Concepts, Skill 2, the book's own game for advantage and disadvantage at this level (also Advanced team defence, Skill 9, p.290–291). Two teams in three lines under each baseline; 4 on 4 at one end; on any change of possession the player who gets the ball attacks the other way with three new teammates from the baseline against the four who were on offence; made baskets are not inbounded; score kept to a number or a time. Getting the ball to the middle and thinking two passes ahead against defenders sprinting back is what scores. Four a side, smaller than the format, as Block 2 games are. Not in the library yet."
+      }
+    }
+  ]
 }

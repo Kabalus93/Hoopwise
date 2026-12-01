@@ -5536,5 +5536,221 @@
    "U16"
   ],
   "status": "draft"
+ },
+ {
+  "key": "U16|routine|Quicker release off the pass",
+  "age": "U16",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Quicker release off the pass",
+  "nameZh": "接传球后更快出手",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.364",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.364, Performance Level, Shooting, Skill 4 (the second skill of that number): Shooting off the Pass: Developing Quicker Release",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "As defenders get better, shooters must get the shot off more quickly. One way is angles and spacing: they make the defender cover more ground recovering to the shooter, and even one extra step buys a valuable second. The other is a quicker release, mostly built before the catch — quick footwork, catching the ball low and being ready to shoot at once — so that all that is left is to rise into the shot. Be quick in the preparation and the footwork, never in the shot itself. Practise at game speed and very often.",
+  "howItRunsZh": "防守人越来越强，投手就要更快地出手。一个办法是利用角度和拉开空间：让补防投手的防守人要跑更多距离，哪怕多跑一步，也能多出宝贵的一秒。另一个办法是更快的出手，这主要靠接球之前就做好准备——脚步快、压低身体接球、接球后马上能投——这样接到球只需要起身投篮。快的是准备和脚步，投篮动作本身不要快。要用比赛速度练习，而且要经常反复练。",
+  "steps": [
+   "Use angles and spacing so that the defender recovering to you has more ground to cover.",
+   "Do the work before the catch: quick footwork, catch the ball low, be ready to shoot immediately.",
+   "On the catch, simply rise up into the shot.",
+   "Keep the shot itself unhurried — only the preparation leading into it is quick.",
+   "Practise at game speed and repeat it very often."
+  ],
+  "stepsZh": [
+   "利用角度和空间，让补防你的防守人要跑更多距离。",
+   "接球前做好准备：脚步快，压低身体接球，接球后马上能投。",
+   "接到球只需起身投篮。",
+   "投篮动作本身不要急——只有之前的准备是快的。",
+   "用比赛速度练习，经常反复练。"
+  ],
+  "points": [
+   "Quick preparation.",
+   "Efficient, quick movements leading to the actual shot.",
+   "Once into the shot, do not rush.",
+   "Practise at game speed."
+  ],
+  "pointsZh": [
+   "准备要快。",
+   "投篮之前的动作高效、快速。",
+   "进入投篮动作后不要急。",
+   "用比赛速度练习。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.364 (PDF page 184). The book numbers two Performance shooting skills '4' (the step-back on p.360 and this one); the item cites this one by its title. A skill description without a drill set-up. 'Catching the ball low' is written 压低身体接球, not 低位 (the low post), as the U12 checker ruled. Suits U16: the book files its Performance Level under the Training to Compete stage (approximate age 14–17) and Training to Win (17+) (printed p.58).",
+  "notDrawn": "A skill description without a drill set-up; the book shows no figure and fixes no positions.",
+  "rungs": [
+   "shooting.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Becoming a maker rather than a shooter",
+  "age": "U16",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Becoming a maker rather than a shooter",
+  "nameZh": "从“会投”到“能投进”",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.364–365",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.364–365, Performance Level, Shooting, Skill 7: Become a Marker [sic] Rather than a Shooter — Developing Quicker Release",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The expectation at this level is to make shots consistently, not just to take them; it is built in practice and carried into games. Every drill and every repetition is competitive: shooting the perfect shot, beating a previous record or reaching a new goal before moving on, with pressure at game speed. Because of game slippage, the aim is a much higher percentage in practice than the one wanted in games — and higher still on drills with less movement. Put players in high-pressure situations in practice, such as taking the game-winning shot, so they want that shot and have already been there.",
+  "howItRunsZh": "这一阶段的要求是稳定地把球投进，而不只是出手；这种能力要在训练中养成，再带到比赛里。每个练习、每一次重复都要有竞争：投出完美的一球、打破之前的纪录，或者先达到新目标再换练习，并且在比赛速度下给投手施加压力。由于比赛中水平会下滑，训练中的命中率目标要比比赛中想要的高得多——移动少的投篮练习还要更高。在训练中把队员放进高压情境，比如投绝杀球，让他们愿意承担这样的投篮，而且已经经历过。",
+  "steps": [
+   "Make every shooting drill and every repetition competitive — against yourself or the team.",
+   "Document makes and misses.",
+   "Set a target before moving on: a perfect shot, a previous record or a new goal.",
+   "Put pressure on the shooter at game speed.",
+   "Expect a much higher percentage in practice than in games, and higher still on drills with less movement.",
+   "Put the player in high-pressure situations in practice, such as taking the game-winning shot."
+  ],
+  "stepsZh": [
+   "每个投篮练习、每一次重复都要有竞争——和自己比或和全队比。",
+   "记录投中和投失。",
+   "换练习之前先定目标：一个完美的投篮、之前的纪录或新的目标。",
+   "在比赛速度下给投手施加压力。",
+   "训练中的命中率要比比赛中高得多，移动少的练习还要更高。",
+   "在训练中把队员放进高压情境，比如投绝杀球。"
+  ],
+  "points": [
+   "Document makes and misses; everything competitive, with yourself or the team.",
+   "Game speed.",
+   "High repetitions; gain consistency within the repetitions.",
+   "Strive for a much higher percentage in practice to account for game slippage."
+  ],
+  "pointsZh": [
+   "记录投中和投失；一切都要有竞争，和自己比或和全队比。",
+   "比赛速度。",
+   "大量重复；在重复中求稳定。",
+   "训练中追求高得多的命中率，以抵消比赛中的水平下滑。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.364–365 (PDF pages 184–185), Performance Shooting Skill 7. The book's heading prints 'Marker', plainly meaning 'Maker' (its text: 'make shots consistently, rather than just attempt shots'); the item uses 'maker'. Its subtitle repeats 'Developing Quicker Release' from Skill 4. A skill description without a drill set-up: it applies to every shooting drill. Suits U16: the book files its Performance Level under the Training to Compete stage (approximate age 14–17) and Training to Win (17+) (printed p.58).",
+  "notDrawn": "A skill description without a drill set-up; the book shows no figure and fixes no positions.",
+  "rungs": [
+   "shooting.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Understanding good shots: shot selection",
+  "age": "U16",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Understanding good shots: shot selection",
+  "nameZh": "理解好的投篮：投篮选择",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.361–363",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.361–363, Performance Level, Shooting, Skill 5: Understand Good Shots",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Part of being a great shooter or scorer is knowing the difference between a good shot and a forced shot. No list covers every game situation: it is partly a feel the player develops through the coach's guidance, conversation and review, within the team's offensive goals. The book gives five things to start the thinking: the flow of the offence; the strengths of the personnel; who is hot; the defence's tendencies; and time and score.",
+  "howItRunsZh": "成为出色的投手或得分手，一部分在于分清好的投篮和勉强的出手。没有哪份清单能涵盖比赛中的所有情况：这在一定程度上是一种球感，要在教练的指导、交流和回顾中，在球队进攻目标的框架内慢慢培养。书中给出五个方面作为思考的起点：进攻的流畅性；队员的特长；谁手感正热；防守的习惯；时间和比分。",
+  "steps": [
+   "Flow of the offence: know the whole offence — where the ball is, the timing of cuts and screens — and take the shots that come in its flow; against a zone, a shooter open on the first pass will be more open, in rhythm, after the defence has rotated, and the whole team is ready for the offensive rebound.",
+   "Personnel strengths: when two teammates are both open for the same shot, the ball goes to the better shooter for it — make the extra pass.",
+   "Who is hot: keep track of who is scoring; get the ball to the hot player, and if you are the hot player and open, shoot.",
+   "Defensive tendencies: use what defenders tend to do — for example, drive at a defender who over-helps to free a shooter, or slip to the opposite three-point line when backside zone defenders turn their heads on an inbounds play.",
+   "Time and score: know the clock and the score at every moment, and let them shape shot selection — up big late with the lead shrinking, work the clock rather than take the first open shot.",
+   "In practice, stop play at any moment and ask any player the time and the score."
+  ],
+  "stepsZh": [
+   "进攻的流畅性：了解整套进攻——球在哪里、切入和掩护的时机——投在进攻流程中出现的机会；进攻区域联防时，第一传就有空位的投手，在防守轮转之后会更空、更有节奏，全队也都准备好抢进攻篮板。",
+   "队员的特长：两名队友同时有同一种投篮的空位时，把球给更擅长这种投篮的人——多传一次。",
+   "谁手感正热：留意谁在得分；把球给手感正热的队员，如果你自己手感正热又有空位，就投。",
+   "防守的习惯：利用防守人的习惯——例如朝爱过度协防的防守人突破，为投手创造空位；或者在掷界外球时，弱侧的区域防守人转头看球，就溜到另一侧三分线。",
+   "时间和比分：时刻清楚比赛时间和比分，并据此选择投篮——比赛末段大比分领先、领先优势在缩小时，要消耗进攻时间，而不是投第一个空位球。",
+   "训练中随时叫停，问任何一名队员现在的时间和比分。"
+  ],
+  "points": [
+   "Constant conversation to increase knowledge and understanding of in-game situations.",
+   "Empower and build trust with players.",
+   "Drill various situations in practice often."
+  ],
+  "pointsZh": [
+   "不断交流，增加对比赛情境的认识和理解。",
+   "给队员赋权，建立信任。",
+   "训练中经常演练各种情境。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.361–363 (PDF pages 182–183), Performance Shooting Skill 5. Coaching content with examples rather than a drill; the five steps are the book's five headings with its own examples (the book's 'seventh pass' against a zone is written as 'after the defence has rotated'), and the last step is its 'stop play at any moment' line. 'Work the shot clock' is written 消耗进攻时间 (run down the attack's time) in Chinese. Zone defence is open at U16. Suits U16: the book files its Performance Level under the Training to Compete stage (approximate age 14–17) and Training to Win (17+) (printed p.58). Checker: stepsZh[0] 打区域防守时 can read 'when PLAYING zone defence'; the book means attacking a zone. Fixed to 进攻区域联防时.; stepsZh[3] 发界外球: the glossary's term for inbounding is 掷界外球 (throw in / inbound the ball). Fixed.",
+  "notDrawn": "Coaching guidance with no drill — nothing to draw.",
+  "rungs": [
+   "shooting.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U16|routine|Free throws under pressure",
+  "age": "U16",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Free throws under pressure",
+  "nameZh": "压力下的罚球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.365–366",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.365–366, Performance Level, Shooting, Skill 8: Free Throws: Pressure Situations (Mentality: Wanting Game Winner)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A free throw in the last two minutes of a close game is a great deal of pressure. Much of it is mentality: wanting to be the one at the line, a calm confidence and trust in the preparation — perhaps more important than the physical act. So put players into high-pressure free throws with a consequence, whether the shot goes in or not, before it happens in a game: in drills, standing in front of the team having to make one, tired, fresh. They will miss some; help them recover and want the shot again until they make it. And drill free throws every day, at high repetition with correct form — at this level they are often neglected for team play. Fit them in.",
+  "howItRunsZh": "在比分接近的比赛最后两分钟罚球，压力非常大。很大程度上这是心态问题：愿意站上罚球线、平静的自信、相信自己的准备——这可能比罚球动作本身更重要。所以要在比赛中遇到之前，就让队员在训练中经历高压罚球，进与不进都有相应的结果：放在练习里，站在全队面前必须罚进一球，累的时候、体力充沛的时候。队员会罚丢一些；要帮助对方调整过来，重新愿意站上去投，直到罚进。此外每天都要练罚球，保持正确的动作、大量重复——在这个阶段，罚球常常因为全队战术训练而被忽视。一定要挤出时间练。",
+  "steps": [
+   "Put the player in a high-pressure free-throw situation in practice, with a consequence whether the shot goes in or not.",
+   "Vary it: within drills, standing in front of the team having to make one, while tired and while fresh.",
+   "After a miss, help the player recover and want to take the shot again, until they are successful.",
+   "Shoot free throws every day, at high repetition, keeping the focus on correct shooting form."
+  ],
+  "stepsZh": [
+   "在训练中让队员经历高压罚球，进与不进都有相应的结果。",
+   "变换情境：放在练习里，站在全队面前必须罚进一球，累的时候和体力充沛的时候。",
+   "罚丢后帮助队员调整过来，重新愿意去投，直到罚进为止。",
+   "每天都练罚球，大量重复，注意保持正确的投篮动作。"
+  ],
+  "points": [
+   "Drill situations; high pressure within practice.",
+   "Help players develop a calm, confident mentality.",
+   "Continue to focus on shooting mechanics from the free-throw line.",
+   "Repetitions are always important."
+  ],
+  "pointsZh": [
+   "演练各种情境；在训练中制造高压。",
+   "帮助队员养成平静、自信的心态。",
+   "继续注意罚球线上的投篮技术。",
+   "重复练习永远重要。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.365–366 (PDF pages 184–185), Performance Shooting Skill 8. The book names no consequence or format; the rung map pairs this half of the slot with Free Throw Golf (MVP Plan 2) for a game. A skill description without a drill set-up. Suits U16: the book files its Performance Level under the Training to Compete stage (approximate age 14–17) and Training to Win (17+) (printed p.58).",
+  "notDrawn": "The free-throw line is the only spot and the book shows no figure — nothing to draw.",
+  "rungs": [
+   "shooting.8"
+  ],
+  "role": "technical",
+  "suits": [
+   "U16"
+  ],
+  "status": "draft"
  }
 ]

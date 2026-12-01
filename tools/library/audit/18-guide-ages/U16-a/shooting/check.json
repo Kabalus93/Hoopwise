@@ -1,0 +1,42 @@
+{
+ "U16|routine|Quicker release off the pass": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Agrees with p.364 (PDF 184), the second 'Skill 4'. 压低身体接球 follows the U12 ruling."
+ },
+ "U16|routine|Becoming a maker rather than a shooter": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Agrees with p.364–365. 'Marker' is plainly a misprint for 'Maker' — the first sentence is 'make shots consistently, rather than just attempt shots'. Its 'Developing Quicker Release' subtitle is a layout carry-over, rightly kept only in sourcePage. Accepted as a practice item: it gives concrete things to do in a session (count makes, a target before moving on, pressure at game speed, game-winning-shot situations)."
+ },
+ "U16|routine|The mindset of a shooter": {
+  "verdict": "reject",
+  "problems": [
+   "Not a library activity. WRITER.md / BRIEF rule 4: write an item ONLY where the source describes something you can write up with steps; library items are seeded as plannable drills (8 minutes in a plan). Skill 3 (p.359–360) is coaching psychology: what a shooter believes, and what the COACH does (understand the player's mentality, conversation, praise, steer a slumping shooter to the rim or a defensive job). Step 4 is addressed to the coach; no step is something players practise in a block of a session. The writer's own checkNote says 'coaching guidance, not a drill'.",
+   "U16_PROGRAMS.md's list of new technical items for Shooting 8 (p.186 table: quicker release, becoming a maker, shot selection, free throws under pressure) does not name it; only the rung map's target text mentions the mindset. Its content belongs in the slot's teaching text (Block 3 look-fors / coach notes) — Luther's call. The text itself agrees with the book."
+  ]
+ },
+ "U16|routine|Understanding good shots: shot selection": {
+  "verdict": "fix",
+  "problems": [
+   "stepsZh[0] 打区域防守时 can read 'when PLAYING zone defence'; the book means attacking a zone. Fixed to 进攻区域联防时.",
+   "stepsZh[3] 发界外球: the glossary's term for inbounding is 掷界外球 (throw in / inbound the ball). Fixed."
+  ],
+  "fixed": {
+   "stepsZh": [
+    "进攻的流畅性：了解整套进攻——球在哪里、切入和掩护的时机——投在进攻流程中出现的机会；进攻区域联防时，第一传就有空位的投手，在防守轮转之后会更空、更有节奏，全队也都准备好抢进攻篮板。",
+    "队员的特长：两名队友同时有同一种投篮的空位时，把球给更擅长这种投篮的人——多传一次。",
+    "谁手感正热：留意谁在得分；把球给手感正热的队员，如果你自己手感正热又有空位，就投。",
+    "防守的习惯：利用防守人的习惯——例如朝爱过度协防的防守人突破，为投手创造空位；或者在掷界外球时，弱侧的区域防守人转头看球，就溜到另一侧三分线。",
+    "时间和比分：时刻清楚比赛时间和比分，并据此选择投篮——比赛末段大比分领先、领先优势在缩小时，要消耗进攻时间，而不是投第一个空位球。",
+    "训练中随时叫停，问任何一名队员现在的时间和比分。"
+   ]
+  },
+  "note": "English agrees with p.361–363: the five headings with the book's own examples ('seventh pass' fairly rendered 'after the defence has rotated'), the stop-play line, points verbatim. Borderline on the activity question (decision knowledge, no set-up), but unlike the mindset it is a player's decision skill with a practice action (stop play and ask time and score; 'drill various situations in practice often') — accepted on the precedent of the 'read the defence' skill items. Overlaps in part the U14 group's 'Time and score situations' (Advanced Team Offensive Concepts Skill 10, p.304–305): different section and broader here; not a duplicate."
+ },
+ "U16|routine|Free throws under pressure": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Agrees with p.365–366 (PDF 184–185); nothing added to 'a consequence' — no format invented."
+ }
+}

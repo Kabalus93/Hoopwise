@@ -1,0 +1,13 @@
+{
+ "U16|smallGames|1 on 1 Dribble Battle": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage (and checkNote) put the game under All-Star Plan 3's 'Cultivating Values & Developing Wellness'. That section is the PCA Leadership talk; the game is under Building Skills — Ball Handling (all-star-3.txt lines 27–31; the same section in All-Star 12 and Starter 7, 9, 12). Fixed."
+  ],
+  "fixed": {
+   "sourcePage": "All-Star Plan 3, Building Skills — Ball Handling: 1 on 1 Dribble Battle; the same in All-Star Plan 12 and Starter Plans 7, 9 and 12",
+   "checkNote": "New, from Jr. NBA All-Star Plan 3 (Building Skills — Ball Handling); the text is word for word the same in All-Star Plan 12 and Starter Plans 7, 9 and 12 (Starter adds '3 games'). No key points and no diagram in any of the five. Not a duplicate: the library's Knee Tag (U8, oneOnOne, Rookie Plan 1) has one ball, one tagger and a dribbler limited to 3 steps — this game is its second technical load made the game, with pair changes and the shield; the Mini 'Touch game' (U6) touches ball, knee or back; Dribble king (U10, DBB) knocks balls out of an area. Filed U16 as the U16 slot's game (the rung map's choice); Jr. NBA's All-Star level is otherwise placed at U12–U14 in the library, and the game is played across levels, so it suits U14 too."
+  },
+  "note": "Text is word for word the plan's (steps, both technical loads, the tactical load). Not a duplicate: Knee Tag (U8, one ball, a 3-step limit) and the Mini Touch game (ball, knee or back) are different games; this one has pair changes every minute and the shield. Filed U16 because the rung map pairs it with U16 ballHandling.3 (BRIEF rule 3); suits U14 rests on All-Star = U12–U14 in the library, U16 on the rung map — Jr. NBA does not run it at MVP. Acceptable."
+ }
+}

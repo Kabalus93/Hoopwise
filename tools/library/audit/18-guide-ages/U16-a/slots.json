@@ -1,0 +1,49 @@
+{
+  "ballHandling.8": {
+    "technical": [
+      "U16|routine|Dribble moves to score from the team's offence",
+      "U16|routine|Relieving pressure with the dribble",
+      "U16|routine|Splitting the double team on the dribble",
+      "U16|routine|Slicing the floor with the dribble in transition",
+      "U16|routine|Two-ball full-court combination moves",
+      "U16|routine|Dribbling two balls into a pass to a moving target"
+    ],
+    "game": "U16|smallGames|Beating 2 Defenders",
+    "note": "USA Basketball Performance Ball Handling & Dribbling, Skill 3 (one ball: scoring moves from the team's offence, relieving pressure, splitting the double team, slicing the floor, p.314–317) and Skill 4 (two balls: full-court combination moves, dribbling into a pass to a moving target, p.317–318), in the book's order. The book's 'avoid five-second calls' is a US rule (FIBA's closely guarded count is for a player holding the ball); the pull-back item keeps the book's 'regardless of the count'. Only the moving-target item has a set-up; the other five are skill descriptions. The two two-ball items continue the U12 series 'Two-ball dribbling on the move' as levels 5 and 6. Game unchanged (Jr. NBA MVP Plan 6, already tagged)."
+  },
+  "shooting.8": {
+    "technical": [
+      "U16|routine|Quicker release off the pass",
+      "U16|routine|Becoming a maker rather than a shooter",
+      "U16|routine|Understanding good shots: shot selection",
+      "U16|routine|Free throws under pressure"
+    ],
+    "game": "U12|compete|Contested Shooting Game",
+    "note": "USA Basketball Performance Shooting: part 1 = the quicker release (Skill 4, the second of that number, p.364) and becoming a maker (Skill 7, p.364–365); part 2 = shot selection (Skill 5, p.361–363), the shooter's mindset (Skill 3, p.359–360) and free throws under pressure (Skill 8, p.365–366). None has a drill set-up; the mindset and shot-selection items are coaching guidance (conversation, review, situations in practice), written as the book gives them. Game unchanged (Jr. NBA All-Star Plan 10, part 1); part 2's free throw has Free Throw Golf (U10|compete|Free Throw Golf, already tagged shooting.8) — the slot carries one game. The mindset of a shooter (p.359–360) was rejected by the checker: coaching psychology, not a library activity — Luther may put its content in the slot's teaching text."
+  },
+  "rebounding.8": {
+    "technical": [
+      "U16|routine|Designated offensive rebounding areas"
+    ],
+    "game": "U16|compete|Red-White Rebounding",
+    "note": "Part 1, USA Basketball Performance Offensive Rebounding Skill 3 (p.344–345): the spots are assigned by the coach — the book names none. Part 2's block-out teaching at the Performance level is the defensive overview (p.345) and Red-White Rebounding's points of emphasis (p.346); the book has no separate block-out skill there, so part 2 has no technical item of its own beyond the game (the Advanced block-outs are the U12 items of rebounding 6). Red-White is the game (block-out half); War (p.345–346) is written by the U14 group for rebounding 7."
+  },
+  "ballHandling.3": {
+    "technical": [
+      "U10|routine|Triple threat with a partner",
+      "U10|routine|Straight-arm taps",
+      "U10|routine|Around the body",
+      "U10|routine|Around the knees, moving the feet",
+      "U10|routine|Figure 8 around the legs, no dribble",
+      "U10|routine|Wall dribbling",
+      "U10|routine|Rhythm dribble",
+      "U10|routine|Figure 8 dribble, standing",
+      "U10|routine|Single-arm pendulum dribble, in front",
+      "U10|routine|Single-arm pendulum dribble, at the side",
+      "U10|routine|Double-arm pendulum dribble",
+      "U10|routine|Behind-the-back dribble, standing"
+    ],
+    "game": "U16|smallGames|1 on 1 Dribble Battle",
+    "note": "Technical work unchanged (the rung map's twelve U10 items, in its order). Game: the new 1 on 1 Dribble Battle (Jr. NBA All-Star Plan 3; the same in All-Star 12 and Starter 7, 9, 12), replacing U14's Dribble king. The plans give no key points, so the rung map's 'low, controlled dribble, head up, body between partner and ball' is not in the item."
+  }
+}

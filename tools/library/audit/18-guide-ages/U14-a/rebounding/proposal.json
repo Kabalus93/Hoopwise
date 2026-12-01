@@ -1,0 +1,106 @@
+[
+ {
+  "key": "U14|routine|Tipping the basketball",
+  "age": "U14",
+  "block": "routine",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "Tipping the basketball",
+  "nameZh": "篮板球点拨",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.342–344",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.342 (text) and p.344 (points of emphasis), Performance Level, Rebounding — Offensive Rebounding, Skill 1: Tipping the Basketball (the level's offensive rebounding overview, p.342) (PDF pages 173–174)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "At this level offensive rebounding is tactical positioning: tipping the ball, getting the ball out of your area and designated rebounding areas (the level's overview). An offensive rebounder who is not in position for a tip-in or a clear possession may tip the ball away from the board to keep possession. The rebounder stays alive for the second and third effort: many baskets come from refusing to give up. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "这个级别的进攻篮板强调战术位置：点拨球、抢落在自己区域以外的球，以及指定的进攻篮板区域（本级别概述）。进攻篮板手没有位置把球点进或稳稳抢到时，可以把球从篮板附近点拨出去，保住球权。篮板手要随时准备第二次、第三次努力：很多进攻得分就来自不放弃。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "When you are not in position for a tip-in or a clear possession, tip the ball away from the board to keep possession.",
+   "Tip with the wrists and fingers; do not bat at the ball.",
+   "Keep the palms of the hands toward the basket for better control of the tip.",
+   "Stay alive for the second and third effort: keep going until the basket is made."
+  ],
+  "stepsZh": [
+   "没有位置把球点进或稳稳抢到时，把球从篮板附近点拨出去，保住球权。",
+   "用手腕和手指点拨，不要用手拍打球。",
+   "掌心朝向篮筐，更好地控制点拨方向。",
+   "随时准备第二次、第三次努力：一直争抢，直到球进。"
+  ],
+  "points": [
+   "Use the wrists and fingers to tip the ball.",
+   "Use the tip to keep the ball alive if it cannot be grasped with both hands.",
+   "Be ready to jump several times to tip the ball into the basket or to a teammate.",
+   "Jump quickly to tip the ball."
+  ],
+  "pointsZh": [
+   "用手腕和手指点拨球。",
+   "双手抓不住球时，用点拨让球继续在争抢中。",
+   "随时准备连续起跳几次，把球点进篮筐或点给队友。",
+   "起跳要快。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.342 (PDF page 173; p.343 is a photograph) with points of emphasis on p.344 (PDF page 174). Steps are the skill's text in order, points its points of emphasis; the level's overview opens howItRuns. 'Keep the ball alive' is rendered 让球继续在争抢中, not 活球 (the rules' 'live ball'). Performance Level = 'Training to Compete' (approximate age 14–17, found in the Advanced and Performance levels) and 'Training to Win' (17+), printed p.58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "rebounding.7"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Getting the rebound out of your area",
+  "age": "U14",
+  "block": "routine",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "Getting the rebound out of your area",
+  "nameZh": "抢落在自己区域以外的篮板球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.344",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.344, Performance Level, Rebounding — Offensive Rebounding, Skill 2: Getting the Basketball out of the Area (PDF page 174)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Moving for offensive rebounds is the key to getting misses that come off out of your area. Few master it: it needs determination, the desire to get the ball, quickness to it and a keen understanding of the angles of missed shots, taught at the level before. A player who keeps moving with the hands above the shoulders has a good chance at a ball that comes off out of their area. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "抢进攻篮板时的移动，是抢到落在自己区域以外的投失球的关键。真正掌握的人很少：它需要决心、想要球的欲望、冲向球的速度，以及对投失球反弹角度的深刻理解（上一级别讲过）。一直移动、双手保持在肩部以上的队员，很有机会抢到落在自己区域以外的球。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Keep moving for the offensive rebound, so you can get misses that come off out of your area.",
+   "Use what you know about the angles of missed shots to get to the ball quickly.",
+   "Keep the hands above the shoulders as you move."
+  ],
+  "stepsZh": [
+   "抢进攻篮板时要一直移动，才能抢到落在自己区域以外的投失球。",
+   "利用你对投失球反弹角度的了解，快速冲向球。",
+   "移动时双手保持在肩部以上。"
+  ],
+  "points": [
+   "Movement as the shot is taken is a key to rebounding.",
+   "Know the angle of missed shots — opposite and long for long shots.",
+   "Be quick to react to the miss and jump to get the ball.",
+   "If you cannot grab the ball with both hands, tip it to a teammate or to the basket."
+  ],
+  "pointsZh": [
+   "投篮出手时就开始移动，是抢篮板的关键。",
+   "清楚投失球的反弹角度——远投的球会弹得远、落向对侧。",
+   "对投失的球反应要快，起跳抢球。",
+   "双手抓不住球时，把球点拨给队友或点向篮筐。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.344 (PDF page 174). The skill is one paragraph and four points of emphasis: the steps are the paragraph's content (no new facts), the points as printed. 'The angles … talked about in the previous level' points to the Advanced offensive rebounding the library has as U10 'Movement for offensive rebounds' (p.248). Skill 3, designated offensive rebounding areas (p.344–345), is left to stage 8 as the rung map reads it and was not written. Performance Level = 'Training to Compete' (approximate age 14–17, found in the Advanced and Performance levels) and 'Training to Win' (17+), printed p.58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "rebounding.7"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ }
+]

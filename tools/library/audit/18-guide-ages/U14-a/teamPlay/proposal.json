@@ -1,0 +1,934 @@
+[
+ {
+  "key": "U14|routine|Setting a screen",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Using screens",
+  "kind": "activity",
+  "name": "Setting a screen",
+  "nameZh": "做掩护",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.164–166",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.164–166, Foundational Level, Screening — Offensive Principles, Skill 1: Setting a Screen (the level's screening overview, p.164) (PDF pages 84–85)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "At this level the young player learns to set a proper screen to get a teammate open for a pass, then how to react to the teammate who uses it (the level's overview). The mechanics come from running and stopping under control: a screen is a jump stop with the knees slightly bent, feet wider than the shoulders, head and chin up, hands and arms crossed at the chest or at the hips for protection. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "这个级别的小队员要学会做一个合格的掩护，帮队友摆脱接球，再学会根据使用掩护的队友做出反应（本级别概述）。动作基础来自有控制地跑动和急停：掩护就是一个跳步急停——膝盖微屈，两脚比肩宽，抬头、下巴抬起，双手双臂交叉护在胸前或髋部。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Set the screen with a jump stop, knees slightly bent.",
+   "Feet wider than the shoulders, head and chin up.",
+   "Cross the hands and arms at the chest or at the hips for protection.",
+   "Keep the knees in a straight line from the hips to the feet, not out to the side.",
+   "The teammate using the screen comes close enough that their defender runs into it."
+  ],
+  "stepsZh": [
+   "用跳步急停站好掩护，膝盖微屈。",
+   "两脚比肩宽，抬头、下巴抬起。",
+   "双手双臂交叉护在胸前或髋部。",
+   "膝盖要和髋、脚在一条直线上，不能向外撇。",
+   "使用掩护的队友要靠得足够近，让自己的防守人撞上掩护。"
+  ],
+  "points": [
+   "Feet wider than the shoulders.",
+   "Hands and arms inside the body.",
+   "Knees in a direct line with the hips and feet."
+  ],
+  "pointsZh": [
+   "两脚比肩宽。",
+   "手和手臂收在身体内侧。",
+   "膝盖和髋、脚在一条直线上。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.164–165 (PDF page 84) with points of emphasis on p.166 (PDF page 85). Steps are the skill's three bullets split into their parts, in order; points its points of emphasis. The first screening items the library has from the book's screening chapters. Foundational Level = 'Learning to Train' (approximate age 8–12, printed p.57); filed U14 because the Guide opens screens at U14, and suits U14 only (the book does not place this level at 15–16).",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "screening.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Using the screen",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Using screens",
+  "kind": "activity",
+  "name": "Using the screen",
+  "nameZh": "利用掩护",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.166",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.166, Foundational Level, Screening — Offensive Principles, Skill 2: Using the Screen (PDF page 85)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Using a screen to get open may look easy but takes repetition and an understanding of where the defender is. Step the other way first, stay low with the shoulder at the screener's hip, and bring the hands up coming off the screen, ready to shoot. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "利用掩护摆脱看起来容易，但需要反复练习，并且要清楚防守人在哪里。先向反方向迈步，身体要低、肩膀贴着掩护人的髋部，绕出掩护时抬起双手，准备投篮。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "First take a jab step in the direction opposite to the way you want to use the screen.",
+   "To go over the top of the screen, take a step the opposite way first, then cut over the screen.",
+   "Stay low as you use the screen, your shoulder at the screener's hip: it makes it hard for the defender to guard over the screen.",
+   "Bring the hands up as you come off the screen, to give a good target and be ready to shoot."
+  ],
+  "stepsZh": [
+   "先向与打算利用掩护相反的方向做一个试探步。",
+   "想从掩护上方走，先向相反方向迈一步，再从掩护上方切出。",
+   "利用掩护时身体要低，肩膀贴着掩护人的髋部：这样防守人很难从掩护上方跟防。",
+   "绕出掩护时抬起双手，给出好的传球目标，准备好投篮。"
+  ],
+  "points": [
+   "Step opposite to the direction you intend to use the screen.",
+   "Stay low.",
+   "Hands in a ready position."
+  ],
+  "pointsZh": [
+   "先向打算利用掩护的反方向迈步。",
+   "身体要低。",
+   "双手处于准备姿势。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.166 (PDF page 85). Steps are the skill's four bullets in order, points its points of emphasis. Foundational Level = 'Learning to Train' (approximate age 8–12, printed p.57); filed U14 because the Guide opens screens at U14, and suits U14 only (the book does not place this level at 15–16).",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "screening.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Screening away from the ball: 2 on 2, then 3 on 3",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Using screens",
+  "kind": "activity",
+  "name": "Screening away from the ball: 2 on 2, then 3 on 3",
+  "nameZh": "无球掩护：先2对2，再3对3",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.201–202",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.201–202, Foundational Level, Team Offensive Concepts, Skill 5: On-Ball Screening (the book's title; its text teaches off-ball screens) (PDF pages 102–103)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Off-ball screening is best started 2 on 2 with the screener going away from the ball to set the screen: a player passes to the coach, then screens for a teammate, who sets the defender up with a V-cut and uses the screen while watching the defender. Run it from several spots, then expand to 3 on 3 with the pass to a defended teammate. Cutthroat with the rule 'after every pass, screen a teammate off the ball' teaches it too. The book titles the skill 'On-Ball Screening' though it describes off-ball screens, and shows no diagram.",
+  "howItRunsZh": "无球掩护最好从2对2开始，掩护人离开球去做掩护：一名队员传球给教练，然后给队友做掩护，队友先做V字切引防守人上当，再盯着防守人利用掩护。从不同位置练习，再扩展到3对3，球传给有人防守的队友。Cutthroat得分留场赛加上“每次传球后都要给无球队友做掩护”的规则，也能练这项技术。书中这一节的标题是“有球掩护”，但内容讲的是无球掩护，书中没有示意图。",
+  "steps": [
+   "Start 2 on 2, the screener going away from the ball to set the screen.",
+   "As the screen is set, the player using it keeps their eye on the defender, which dictates the movement.",
+   "A player at the top of the key passes to the coach at the wing, then sets a screen for the teammate at the opposite wing.",
+   "The player using the screen takes a V-cut in the opposite direction to set the defender up to run into the screen.",
+   "Run it from other spots: the passer at the wing and the coach at the top of the key, the screen set for a teammate at the block.",
+   "The passer in the post (the block) passes to the coach at the wing and sets a screen across the lane for a teammate on the opposite block.",
+   "Expand to 3 on 3: the pass now goes to a defended teammate instead of the coach. Three on three builds the skills before 4 on 4 or 5 on 5."
+  ],
+  "stepsZh": [
+   "从2对2开始，掩护人离开球去做掩护。",
+   "掩护做好时，利用掩护的队员眼睛盯着防守人，根据防守人决定怎么移动。",
+   "弧顶的队员传球给侧翼的教练，然后给对侧侧翼的队友做掩护。",
+   "利用掩护的队员先向相反方向做V字切，引防守人撞上掩护。",
+   "换到其他位置练习：传球人在侧翼，教练在弧顶，给低位的队友做掩护。",
+   "传球人在内线（低位）传球给侧翼的教练，然后横过罚球区给对侧低位的队友做掩护。",
+   "扩展到3对3：球不再传给教练，而是传给有人防守的队友。先用3对3练好技术，再进入4对4或5对5。"
+  ],
+  "points": [
+   "The screener always gets a good base: feet wider than the shoulders, a slight knee bend, arms and elbows inside the body to avoid illegal screens.",
+   "The player using the screen does not watch the ball but keeps their eye on the defender.",
+   "The player using the screen makes a good V-cut and keeps hands and fingers up while using it, already in position to catch and shoot or make a quick move.",
+   "Using the screen means changing direction and speed, so the user is hard to guard."
+  ],
+  "pointsZh": [
+   "掩护人始终站稳底盘：两脚比肩宽，膝盖微屈，手臂和肘部收在身体内侧，避免非法掩护。",
+   "利用掩护的队员不要看球，眼睛盯着防守人。",
+   "利用掩护的队员要做好V字切，利用掩护时手和手指举起，做好接球就投或快速做动作的准备。",
+   "利用掩护时要变向、变速，让对方难以防守。"
+  ],
+  "variations": [
+   "Cutthroat (the library's Cutthroat item): add the rule that after every pass the passer must go and screen a teammate off the ball.",
+   "Cutthroat may start with a down screen on each wing to the block area, the coach (the referee) passing to the player using the down screen."
+  ],
+  "variationsZh": [
+   "Cutthroat得分留场赛（库中的Cutthroat项目）：加上规则——每次传球后，传球人都必须去给一名无球队友做掩护。",
+   "Cutthroat也可以从两侧侧翼各做一个下掩护到低位开始，由教练（裁判）把球传给利用下掩护的队员。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.201–202 (PDF pages 102–103). Steps are the skill's bullets in order; the two Cutthroat bullets are variations (the library already has Cutthroat, U10 teamPlay, p.199–201); points its points of emphasis. The book's heading says 'On-Ball Screening' while its first line and every example are off-ball screens away from the ball — named for what it teaches, the book's heading kept in sourcePage. Foundational Level = 'Learning to Train' (approximate age 8–12, printed p.57); filed U14 because the Guide opens screens at U14, and suits U14 only (the book does not place this level at 15–16).",
+  "notDrawn": "The book shows no diagram; it names spots (top of the key, wing, block) but not the defenders' places or where the screen is set.",
+  "rungs": [
+   "screening.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Cuts off a screen: back, curl, flare, straight",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Using screens",
+  "kind": "activity",
+  "name": "Cuts off a screen: back, curl, flare, straight",
+  "nameZh": "利用掩护的四种切入：背切、绕切、外飘、直切",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.166–167",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.166–167, Foundational Level, Screening — Offensive Principles, Skill 3: Types of Cuts (PDF page 85)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Which cut to make off a screen is decided by the defender; at this level the cuts are learned without a defender, each introduced and repeated until the footwork is familiar. Four cuts: the back cut (on a back screen, or when refusing the screen — a hard cut to the basket), the curl (a tight cut around the screen), the flare (stepping back from the screener, flaring out to the sideline) and the straight cut (straight out to the wing for the pass). A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "利用掩护时做哪种切入由防守人决定；这个级别先在没有防守人的情况下学习切入，逐一介绍、反复练习，直到熟悉脚步。四种切入：背切（遇到背掩护或拒绝使用掩护时，用力切向篮下）、绕切（紧贴掩护绕过去）、外飘（从掩护人身边向后退，飘向边线）和直切（直接切出到侧翼接球）。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Work on the cuts without a defender; introduce each one and repeat it until the footwork is familiar.",
+   "Back cut: on a back screen, or when refusing the screen — simply a hard cut to the basket.",
+   "Curl cut: a tight cut around the screen.",
+   "Flare cut: step back from the screener, flaring out to the sideline.",
+   "Straight cut: come straight out to the wing to receive the pass.",
+   "Whatever the cut, stay low, your shoulders at the screener's hip.",
+   "Footwork: step high and go low, or step low and go high.",
+   "Hands up, ready to catch the ball, as you cut."
+  ],
+  "stepsZh": [
+   "先在没有防守人的情况下练习切入；逐一介绍每种切入并反复练习，直到熟悉脚步。",
+   "背切：遇到背掩护时，或拒绝使用掩护时，用力切向篮下。",
+   "绕切：紧贴掩护绕过去。",
+   "外飘：从掩护人身边向后退，飘向边线。",
+   "直切：直接切出到侧翼接球。",
+   "不管哪种切入，身体都要低，肩膀贴着掩护人的髋部。",
+   "脚步：先向高处迈步再从低处走，或先向低处迈步再从高处走。",
+   "切入时双手举起，准备接球。"
+  ],
+  "points": [
+   "Stay low.",
+   "Proper footwork.",
+   "Cutters keep hands ready."
+  ],
+  "pointsZh": [
+   "身体要低。",
+   "脚步正确。",
+   "切入人双手做好准备。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.166–167 (PDF page 85). Steps are the skill's bullets in order (the four cuts listed, then each described), points its points of emphasis. 'Flare' is rendered 外飘, as the glossary has it for a cut away from a screen (外弹 is the screener's pop). Foundational Level = 'Learning to Train' (approximate age 8–12, printed p.57); filed U14 because the Guide opens screens at U14, and suits U14 only (the book does not place this level at 15–16).",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "screening.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|The screener reacts to the cut",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Using screens",
+  "kind": "activity",
+  "name": "The screener reacts to the cut",
+  "nameZh": "掩护人根据切入做出反应",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.167–168",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.167–168, Foundational Level, Screening — Offensive Principles, Skill 4: Screener Reacting to the Cuts (PDF pages 85–86)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The screener's main job is to get set and let a teammate use the screen, then react to the cut: watch the teammate, travel opposite the cut — pop out on a curl, roll to the basket on a flare or a straight cut — with hands ready, because the screener is often the most open player. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "掩护人的主要任务是站好掩护，让队友利用，然后根据切入做出反应：看着队友，向切入的相反方向移动——队友绕切时外弹，队友外飘或直切时顺下——双手准备接球，因为最空的往往是掩护人。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Get set and let the teammate use the screen: feet wider than the shoulders, elbows inside the body.",
+   "Watch the teammate to see which cut is made.",
+   "Once the teammate cuts off the screen, react by travelling in the opposite direction of the cut.",
+   "On a curl cut, pop out to create proper spacing.",
+   "On a flare cut or a straight cut, roll to the basket.",
+   "Keep the hands ready to catch: the screener is often the most open player.",
+   "Coaches drill the footwork frequently."
+  ],
+  "stepsZh": [
+   "站好掩护，让队友利用：两脚比肩宽，肘部收在身体内侧。",
+   "看着队友，判断队友做哪种切入。",
+   "队友绕出掩护后，掩护人向切入的相反方向移动。",
+   "队友绕切时，掩护人外弹拉开，保持合理间距。",
+   "队友外飘或直切时，掩护人顺下切向篮下。",
+   "双手准备接球：最空的往往是掩护人。",
+   "教练要经常安排这些脚步练习。"
+  ],
+  "points": [
+   "The screener watches the teammate to see the cut that is made.",
+   "The screener travels opposite the cut.",
+   "The screener has hands ready to catch the ball.",
+   "Repetition."
+  ],
+  "pointsZh": [
+   "掩护人看着队友，判断切入方式。",
+   "掩护人向切入的反方向移动。",
+   "掩护人双手准备接球。",
+   "反复练习。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.167–168 (PDF pages 85–86). Steps are the skill's bullets in order, points its points of emphasis. Foundational Level = 'Learning to Train' (approximate age 8–12, printed p.57); filed U14 because the Guide opens screens at U14, and suits U14 only (the book does not place this level at 15–16).",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "screening.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Going over the top of a screen",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Using screens",
+  "kind": "activity",
+  "name": "Going over the top of a screen",
+  "nameZh": "从掩护上方追防",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.168–169",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.168–169, Foundational Level, Screening — Defensive Principles, Skill 1: Going over the Top of a Screen (the level's defensive overview, p.168) (PDF page 86)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Defending screens may be new at this level, so teaching is slow and awareness of screens matters most; screens are defended in one of two ways, going over the top or switching (the level's overview). Going over the top starts from good help-side position, which makes a good screen harder to set. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "防掩护对这个级别的队员可能是全新的内容，所以要慢慢教，最重要的是意识到掩护；防掩护有两种方法：从上方追防或换防（本级别概述）。从上方追防要从良好的协防位置开始，这样对方更难做出好的掩护。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Be in proper help-side position, so the screener has a much harder time setting a good screen.",
+   "Get the top (inside) foot on top of the screener: it makes it hard for the attacker to use the screen.",
+   "As the inside foot goes over the top, the knees straighten to get over the screen.",
+   "Keep the inside arm up to deflect passes.",
+   "An outside arm bar may stop the attacker pushing off into you."
+  ],
+  "stepsZh": [
+   "站好协防位置，让掩护人更难做出好的掩护。",
+   "把上方脚（内侧脚）跨到掩护人上方：这样进攻人很难利用掩护。",
+   "内侧脚跨过去时，膝盖伸直，挤过掩护。",
+   "内侧手臂举起，准备碰断传球。",
+   "可以用外侧手臂横挡，防止进攻人借力推开你。"
+  ],
+  "points": [
+   "Start in good help-side position.",
+   "Inside foot goes on top of the screen.",
+   "Knees must straighten.",
+   "Raise the inside arm to deflect the pass."
+  ],
+  "pointsZh": [
+   "从良好的协防位置开始。",
+   "内侧脚跨到掩护上方。",
+   "膝盖要伸直。",
+   "举起内侧手臂碰断传球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.168–169 (PDF page 86). Steps are the skill's bullets in order, points its points of emphasis; the level's defensive overview opens howItRuns. Foundational Level = 'Learning to Train' (approximate age 8–12, printed p.57); filed U14 because the Guide opens screens at U14, and suits U14 only (the book does not place this level at 15–16).",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "screening.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Switching on a screen",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Using screens",
+  "kind": "activity",
+  "name": "Switching on a screen",
+  "nameZh": "掩护换防",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.169",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.169, Foundational Level, Screening — Defensive Principles, Skill 2: Switching (PDF page 86)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Probably the easiest way to start teaching how to defend off-ball screens. Both defenders must be aware of the screen and talk: the one who first sees the need calls it loudly and clearly, the other answers and completes the switch; the defender on the screener takes the cutter, the defender on the cutter takes the screener from the ball side. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "这大概是开始教防无球掩护最容易的方法。两名防守人都要意识到掩护并互相喊话：先看出需要换防的人大声清楚地喊出来，另一人回应并完成换防；防掩护人的防守人接过切入人，防切入人的防守人从有球一侧接过掩护人。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "As the attacker uses the screen, both defenders talk; the one who first sees the need calls it loudly and clearly, and the other answers and completes the switch.",
+   "Both defenders stay aware of the screen.",
+   "The defender on the screener calls 'switch' and takes the cutter.",
+   "The defender on the cutter switches to the screener and gets on the ball side of the screener, into a passing lane."
+  ],
+  "stepsZh": [
+   "进攻人利用掩护时，两名防守人互相喊话；先看出需要换防的人大声清楚地喊出来，另一人回应并完成换防。",
+   "两名防守人都要注意到掩护。",
+   "防掩护人的防守人喊“换”，接过切入人。",
+   "防切入人的防守人换去防掩护人，站到掩护人有球的一侧，卡住传球路线。"
+  ],
+  "points": [
+   "Communicate.",
+   "Both defenders must be aware of the screen.",
+   "Get into passing lanes."
+  ],
+  "pointsZh": [
+   "互相沟通。",
+   "两名防守人都要注意到掩护。",
+   "站到传球路线上。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.169 (PDF page 86). Steps are the skill's bullets in order, points its points of emphasis. Foundational Level = 'Learning to Train' (approximate age 8–12, printed p.57); filed U14 because the Guide opens screens at U14, and suits U14 only (the book does not place this level at 15–16).",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "screening.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Defending off-ball screens: the window, the switch, over the top",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Using screens",
+  "kind": "activity",
+  "name": "Defending off-ball screens: the window, the switch, over the top",
+  "nameZh": "防无球掩护：让出“窗口”、换防、从上方追防",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.191–192",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.191–192, Foundational Level, Team Defensive Concepts, Skill 5: Defending the Ball Screens (the book's title; its text is about off-ball screens) (PDF pages 97–98)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Team defence against off-ball screens, which often happen on the help side: communication, a stance in proper help-side ball-you-man position, and three answers — the screener's defender steps back to open a 'window' for the teammate to slide behind the screen; or a switch called by the screener's defender; or going over the top with the lead foot. The book titles it 'Defending the Ball Screens' but describes off-ball screens. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "全队防无球掩护（无球掩护常常发生在弱侧）：互相沟通，保持防守姿势、站在正确的协防位置形成“球-我-人”三角，有三种应对——防掩护人的防守人向后退一步，让出“窗口”，让队友从掩护后面滑过去；或者由防掩护人的防守人喊换防；或者用前脚从掩护上方追防。书中这一节的标题是“防有球掩护”，内容讲的却是无球掩护。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Off-ball screen defenders stay in a stance, in proper help-side ball-you-man position.",
+   "As the screen is set, the defender guarding the screener steps back to create a 'window' for the teammate guarding the user to slide behind the screen and keep guarding their player.",
+   "Stay wide in good basketball position with the arms out, to adjust to the screener.",
+   "Or switch: the screener's defender calls out 'screen' and then 'switch', to say they will take the player using the screen.",
+   "After the switch, the defender now on the screener is quick to get on the ball side of the screener if they roll.",
+   "Or the user's defender gets over the top of the screen by getting the lead foot on top of the screener, staying with their player as they use it."
+  ],
+  "stepsZh": [
+   "防无球掩护的防守人保持防守姿势，站在正确的协防位置，形成“球-我-人”三角。",
+   "掩护做好时，防掩护人的防守人向后退一步，让出一个“窗口”，让防利用掩护者的队友从掩护后面滑过去，继续盯住自己的人。",
+   "身体张开，保持良好的篮球姿势，手臂张开，以便根据掩护人调整位置。",
+   "或者换防：防掩护人的防守人先喊“掩护”，再喊“换”，表示自己接过利用掩护的人。",
+   "换防后，换去防掩护人的防守人，在掩护人顺下时要迅速站到掩护人有球的一侧。",
+   "或者防利用掩护者的防守人把前脚跨到掩护人上方，从掩护上方追防，继续跟住自己的人。"
+  ],
+  "points": [
+   "In proper help-side position, it is much harder for the attack to set the screen.",
+   "Help-side defenders always see the ball and their player, to get through the off-ball screen.",
+   "With a 'window', the user's defender can easily avoid the screen.",
+   "Communicate: the defender whose player is setting the screen calls out 'screen'.",
+   "The switch is very good to stop a good shooter getting the ball: the shooter is then guarded by the screener's defender, who jumps into the passing lane.",
+   "Going over the top, push the chest into the player using the screen and bring the hips in, to make the body as 'thin' as possible.",
+   "The screener may roll or pop to get open for a pass after the screen.",
+   "The keys: communicate, stay in defensive position, and be aware of what the attack can do."
+  ],
+  "pointsZh": [
+   "站好协防位置，进攻方就很难做出掩护。",
+   "协防的防守人要始终看到球和自己的人，才能穿过无球掩护。",
+   "让出“窗口”，防利用掩护者的防守人就能轻松避开掩护。",
+   "关键是沟通：自己防的人去做掩护时，要喊出“掩护”。",
+   "换防很适合阻止好射手接到球：射手改由防掩护人的防守人盯防，这名防守人要跳到传球路线上。",
+   "从上方追防时，胸口贴向利用掩护的人，收臀，让身体尽量“变薄”，挤过掩护。",
+   "掩护后，掩护人可能顺下或外弹寻找接球机会。",
+   "防无球掩护的关键是沟通、保持防守位置，并清楚进攻方可能做什么。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.191 (PDF page 97) continuing on p.192 (PDF page 98), where the over-the-top bullet and the points of emphasis are printed. The rung map cites p.190–191; Skill 5 starts on p.191 (p.190 is Skill 4, Rotation Defense, already the library's U10 'Rotation defence: over and down'). The book's heading says 'Defending the Ball Screens' while every bullet is about off-ball screens — named for what it teaches. Kept as its own item, not merged into 'Switching on a screen' (another skill of the book). Foundational Level = 'Learning to Train' (approximate age 8–12, printed p.57); filed U14 because the Guide opens screens at U14, and suits U14 only (the book does not place this level at 15–16).",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "screening.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Sets for personnel and matchups",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Special situations",
+  "kind": "activity",
+  "name": "Sets for personnel and matchups",
+  "nameZh": "根据人员和对位优势进攻",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.297–298",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.297–298, Advanced Level, Team Offensive Concepts, Skill 4: Specific Sets Based on Personnel or Advantage Opportunities Based on Opponent (PDF pages 150–151)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "When two teams match up, one often has an advantage in size, speed or experience and should use it, on offence or defence — remembering that an advantage on offence may be a disadvantage on defence. The book's examples: post a size mismatch; attack a slower defender after a switch; space and cut through when the post is double teamed; reverse quickly against hard hedges; cross screens for two big posts; fewer screens and more basket cuts for a small, quick team. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "两队对阵时，常常有一方在身高、速度或经验上占优，应该在进攻或防守中加以利用——同时要记住，进攻端的优势可能是防守端的劣势。书中的例子：身高错位就打内线；换防后攻击慢的防守人；内线被夹击时拉开空间、切到对侧；对方强力上前延误时快速换边；两名高大内线打横掩护；矮小快速的队少做掩护、多切向篮下。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "With a size mismatch, pass the ball into the post, where size can make the difference.",
+   "When the defence switches screens and a bigger, slower defender ends up on a smaller, quicker attacker, that attacker immediately tries to get to the basket around the slower defender.",
+   "If a smaller, quicker team double teams the big post player on the catch, the passer cuts through to the opposite side and gets good spacing for a pass if the ball is reversed.",
+   "If the defence hedges hard on ball screens, reverse the ball quickly to a player who looks for the screener, who should be open at the basket because their defender hedged.",
+   "With two big post players, put one on each block and cross-screen when the ball goes to the wing; the post screener opens up to the ball after the screen.",
+   "A smaller, quicker lineup sets fewer screens and makes more basket cuts against slower, bigger defenders, and spreads the court with proper spacing."
+  ],
+  "stepsZh": [
+   "有身高错位时，把球传进内线，让身高发挥作用。",
+   "对方换防后，如果变成高大、慢的防守人防矮小、快的进攻人，进攻人要立刻设法绕过慢的防守人冲向篮下。",
+   "如果矮小、快的队在内线大个子接球时夹击，传球人要切到对侧，拉开空间，准备在换边传球时接球。",
+   "如果对方防有球掩护时强力上前延误，就快速换边传给能找到掩护人的队员；掩护人的防守人上前延误了，掩护人应该在篮下有空位。",
+   "有两名高大内线时，一人站一侧低位，球传到侧翼时做横掩护；内线掩护人掩护后要转身朝向球。",
+   "矮小、快的阵容对高大、慢的防守人，少做掩护、多切向篮下，并合理拉开空间。"
+  ],
+  "points": [
+   "If a size advantage is evident, run the player into the post and swing the ball to them.",
+   "Spacing matters when the defence traps the post player: properly spaced players will be open for a shot when the ball is passed quickly.",
+   "Recognise differences in size, speed and quickness and use them in games, always with proper spacing.",
+   "Quick ball reversal beats defensive double teams and hedges on ball screens.",
+   "Make hard, direct cuts to the basket, not cuts in an arc."
+  ],
+  "pointsZh": [
+   "身高优势明显时，让这名队员进内线，把球转移给内线。",
+   "对方包夹内线时，间距很重要：站位合理的队员在球快速传出时会有投篮空位。",
+   "要看出身高、速度和灵敏度上的差别，并在比赛中利用，始终保持合理间距。",
+   "快速换边传球能破解夹击和对有球掩护的上前延误。",
+   "切向篮下要果断、走直线，不要绕弧线。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.297–298 (PDF pages 150–151). Steps are the skill's examples in the book's order (its opening two bullets in howItRuns), points its points of emphasis. Screens and double teams are open at U14; nothing in it is zone. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17, found in the Advanced and Performance levels), printed p.57–58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamOffence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Free-throw situations on offence",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Special situations",
+  "kind": "activity",
+  "name": "Free-throw situations on offence",
+  "nameZh": "罚球时的进攻站位与拼抢",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.300–301",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.300–301, Advanced Level, Team Offensive Concepts, Skill 6: Free-Throw Situations (PDF page 152)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "What the offence should know on a free throw: line up in your space on the lane as far from the defender as possible, put the best rebounder on the right side of the lane as you face the basket (the book says studies show most misses go there), and move hard the moment the ball touches the rim. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "罚球时进攻方要知道的事：站在罚球区两侧自己的位置上，尽量离防守人远；把最好的篮板手放在面向篮筐时罚球区的右侧（书中说研究表明大多数投失的球落在这一侧）；球一碰篮圈就用力移动。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Line up in your designated space on the free-throw lane, as far away from the defender as possible, so a good block out is harder.",
+   "Put the best offensive rebounder on the right-hand side of the lane as you look at the basket — the book says studies show most misses go to this side.",
+   "When the ball touches the rim, step hard and quickly to the opposite block, to avoid the defenders' double-team block-out squeeze.",
+   "The rebounder on one side may roll baseline on contact by the defender to get the rebound.",
+   "If you cannot grab the ball with both hands, tip it to the free-throw line area, where the shooter will be.",
+   "Rebounders may try to cross the lane as the ball hits the rim, which makes them harder to block out."
+  ],
+  "stepsZh": [
+   "站在罚球区两侧指定给自己的位置上，尽量离防守人远一些，让对方难以卡好位。",
+   "把最好的进攻篮板手放在面向篮筐时罚球区的右侧——书中说研究表明大多数投失的球会落到这一侧。",
+   "球一碰篮圈，就用力快速跨向对侧低位，避开防守人两人夹挤式的卡位。",
+   "一侧的进攻篮板手在防守人碰到自己时，可以沿底线转身绕过去抢篮板。",
+   "双手抓不住球时，把球点拨到罚球线附近，罚球人会在那里。",
+   "球碰篮圈时，进攻篮板手可以尝试横穿罚球区，让防守人更难卡住。"
+  ],
+  "points": [
+   "Do not let the defender get their elbow and forearm on top.",
+   "Start with the hands above the shoulders, so the arms cannot be pinned down.",
+   "The shooter stays at the free-throw line area after the ball hits the rim, for long rebounds and teammates' tips.",
+   "Move as soon as the ball hits the rim, to be harder to block out."
+  ],
+  "pointsZh": [
+   "不要让防守人把肘部和前臂压在你上面。",
+   "开始时双手举过肩，避免手臂被压住。",
+   "球碰篮圈后，罚球人留在罚球线附近，抢长篮板或接队友点拨的球。",
+   "球一碰篮圈就移动，让对方更难卡位。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.300–301 (PDF page 152). Steps are the skill's bullets in order, points its points of emphasis. The 'studies' claim about the right side is the book's and is attributed to it. The 'double-team block out squeeze' is two defenders boxing one rebounder, not a double team on the ball. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17, found in the Advanced and Performance levels), printed p.57–58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamOffence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Breaking man-to-man pressure",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Special situations",
+  "kind": "activity",
+  "name": "Breaking man-to-man pressure",
+  "nameZh": "破人盯人紧逼",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.301–302",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.301–302, Advanced Level, Team Offensive Concepts, Skill 7: Press-Break Concepts — the man-to-man parts (PDF pages 152–153)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Breaking pressure: keep the floor spread, give and go and look for the return pass, give a good dribbler room against a man-to-man press, always offer the ball handler three passing options, and get the ball in quickly before the press sets up. The book's zone-press advice (very little dribbling against a zone press; stretching a passive 2-2-1 three-quarter press with a shooter on the baseline; keeping the ball out of the corners against a trapping zone press) is left out: zone defence waits for U16. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "破紧逼：拉开场地，多打传切、找回传球，对付人盯人紧逼时给好的运球人留出空间，持球人始终要有三个传球选择，在紧逼布置好之前尽快把球掷进场。书中关于区域紧逼的部分（对区域紧逼尽量少运球；用底线射手拉开消极的2-2-1四分之三场紧逼；对包夹型区域紧逼不要把球带到角落）没有写进来：区域防守要到U16才开放。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Keep the floor spread without getting bunched; give and go a lot, looking for the return pass.",
+   "Give a good dribbler some room to work, especially against a man-to-man press.",
+   "Put the centre or another taller player at the centre circle, then break back to form an outlet in the middle of the floor.",
+   "Always have three players in position to catch: one in the middle, one a step behind the ball, and one on the strong side at the half line — three passing options for the ball handler.",
+   "When the ball reaches the middle of the floor, or is reversed to the player behind it, the next pass goes to the opposite side of the floor.",
+   "Against good pressure on the inbound pass, start with two players stacked at the free-throw line area; one breaks one way and the other the other way, for the pass from the inbounder.",
+   "Or screen to get the ball in: one player at each free-throw elbow, the ball-side player screens for the other and rolls back to the ball after the teammate has cut to the ball off the screen."
+  ],
+  "stepsZh": [
+   "拉开场地，不要挤在一起；多打传切，找回传球。",
+   "给好的运球人留出空间，尤其是对付人盯人紧逼时。",
+   "让中锋或另一名高个子站到中圈，再回接，在场地中路形成接应点。",
+   "始终有三名队员处在可以接球的位置：一人在中路，一人在球后方一步，一人在强侧中线附近——持球人始终有三个传球选择。",
+   "球到中路，或回传给球后方的队员后，下一传要传到场地另一侧。",
+   "对方紧逼掷界外球时，两名队员在罚球线附近叠站开始；一人向一个方向摆脱，另一人向另一个方向摆脱，接掷界外球的人的传球。",
+   "也可以用掩护把球掷进场：两侧肘区各站一人，有球一侧的队员给另一人做掩护，队友绕掩护切向球后，掩护人转身回接。"
+  ],
+  "points": [
+   "After a made basket the inbounder may run the baseline, which gives some relief against a good trapping press.",
+   "Receiving the ball in the middle of the floor, look opposite or down the court to attack the press.",
+   "Once the offence has an advantage, such as 3 on 2, it must try to score.",
+   "A good dribbler reads the defence, does not pick the ball up in trapping areas, and can back the ball up to relieve the pressure.",
+   "Rebounding areas are more open against a press: attack the glass on a missed shot.",
+   "Inbound the ball as quickly as possible, to attack the press before it has a chance to set up."
+  ],
+  "pointsZh": [
+   "投中后，掷界外球的人可以沿底线移动，对付积极包夹的紧逼时能减轻压力。",
+   "在中路接球时，看向对侧或前场，攻击紧逼。",
+   "一旦形成人数优势，比如3打2，就要力争得分。",
+   "好的运球人要读懂防守，不在包夹区域收球，能向后运球缓解压力。",
+   "对方紧逼时篮板区域更空：投失后要冲抢篮板。",
+   "尽快掷界外球，在紧逼布置好之前发起进攻。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.301–302 (PDF pages 152–153). Steps are the skill's bullets in order and points its points of emphasis, WITHOUT the zone-press bullets (very little dribbling against a zone press; the passive 2-2-1 three-quarter press) and the zone-press point (keep the ball out of the corners against a trapping zone press) — the rung map says the zone parts wait for U16; howItRuns says what was left out. 'A good trapping press' (made-basket point) names no zone and is kept. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17, found in the Advanced and Performance levels), printed p.57–58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamOffence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Inbounds plays from under the basket and the sideline",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Special situations",
+  "kind": "activity",
+  "name": "Inbounds plays from under the basket and the sideline",
+  "nameZh": "底线与边线掷界外球战术",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.302–303",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.302–303, Advanced Level, Team Offensive Concepts, Skill 8: Inbounds Concepts from under the Basket and Sideline — the man-to-man parts (PDF page 153)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The player taking the ball out takes their time while the other four hurry to their spots for the called play; the inbounder starts it on a signal. The best shooter is generally the first option off a screen or two, the screener rolling back to the ball the second. A box set works from the baseline or the sideline, a four-player stack against late-game pressure. The book's parts on plays against a zone (and its zone overload point) are left out: zone defence waits for U16. A skill description; the book gives no drill set-up or play.",
+  "howItRunsZh": "掷界外球的人慢慢走到球的位置，其余四人迅速跑到所叫战术的位置；掷界外球的人发信号开始。一般第一选择是借一到两个掩护摆脱的最好射手，第二选择是转身回接的掩护人。箱形站位适合底线和边线，四人叠站适合对付比赛末段的紧逼。书中关于对付区域防守的战术部分（以及对区域防守以多打少的要点）没有写进来：区域防守要到U16才开放。这是技术说明，书中没有给出练习安排或具体战术。",
+  "steps": [
+   "The player taking the ball out of bounds takes their time getting to the ball while the other four hurry to their positions for the play called.",
+   "When everyone is in position, the inbounder starts the play with a signal: calling out a name or number, slapping the ball, or raising it above the head.",
+   "The inbounder stands about three feet back from the boundary line, perfectly balanced, without leaning.",
+   "The best shooter is generally the first option, coming off a screen or two; the second look is the screener rolling back to the ball.",
+   "A box set is a good formation for plays from the baseline or the sideline.",
+   "Have a set ready from any out-of-bounds spot against late-game pressure on the pass and the players: a four-player stack is good against it.",
+   "A good secondary pass is to the player — usually the post — who set the screen and is rolling back to the ball.",
+   "Often the inbounder, stepping onto the court, is the player open for a shot."
+  ],
+  "stepsZh": [
+   "掷界外球的队员慢慢走到球的位置，其余四人迅速跑到所叫战术的位置。",
+   "大家站好后，掷界外球的人发出信号开始战术：喊名字或号码、拍球，或把球举过头顶。",
+   "掷界外球的人站在界线后约三英尺（约0.9米）处，身体保持平衡，不要前倾。",
+   "一般第一选择是最好的射手，借一到两个掩护摆脱；第二选择是掩护后转身回接的掩护人。",
+   "箱形站位是底线或边线掷界外球的好阵型。",
+   "准备一个在任何界外位置都能用的战术，对付比赛末段对传球和接球队员的紧逼：四人叠站很适合对付这种紧逼。",
+   "很好的第二传是传给做完掩护、转身回接的队员——通常是内线大个子。",
+   "很多时候，掷完界外球踏进场内的人就是有投篮空位的人。"
+  ],
+  "points": [
+   "Practise the inbounds plays from both sides of the court.",
+   "The player chosen to throw the ball in must be the most alert, with a lot of poise.",
+   "The first priority is to get the ball inbounds, then look to score.",
+   "The inbounder may not move from the spot, or it is a violation (the book: a travelling call); they may move only after a made basket.",
+   "Know the time-out situation and, if needed, call time-out before the official reaches the four count.",
+   "A five-second count is better than an intercepted pass: at least the team can set its defence instead of giving up an easy basket."
+  ],
+  "pointsZh": [
+   "两侧都要练习掷界外球战术。",
+   "选来掷界外球的队员要最机警、最沉着。",
+   "第一要务是把球掷进场，然后再找得分机会。",
+   "掷界外球的人不能离开原位，否则违例（书中称为带球走）；只有在对方投中后才可以移动。",
+   "要清楚暂停情况，需要时在裁判数到四之前叫暂停。",
+   "宁可被判5秒违例，也不要把球传出去被抢断：至少全队还能布置防守，而不是让对方轻松得分。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.302–303 (PDF page 153). Steps are the skill's bullets in order and points its points of emphasis, WITHOUT the bullet 'plays should be run for both man and zone defense and a play that can be used against either' and the point on overloading a zone — the zone parts wait for U16; howItRuns says so. 'Three feet' = about 0.9 m. The book calls moving from the spot 'a traveling call'; under FIBA rules it is a throw-in violation, so the step says 'a violation' and quotes the book. The book's throw-in rules are its own (US); a FIBA team's coach checks the class's rules. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17, found in the Advanced and Performance levels), printed p.57–58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamOffence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Jump-ball situations",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Special situations",
+  "kind": "activity",
+  "name": "Jump-ball situations",
+  "nameZh": "跳球时的全队站位",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.304",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.304, Advanced Level, Team Offensive Concepts, Skill 9: Jump-Ball Situations (PDF page 154)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "There are not many jump balls — the book names the start of the game and any overtime — but the possession is an extra one, and all five players must be alert. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "跳球的机会不多——书中提到比赛开始和每个决胜期——但赢得跳球就多一次球权，五名队员都要保持警觉。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "All five players stay alert: a jump ball is a team affair.",
+   "The jumper times the jump with the ball, neither jumping too soon nor caught waiting.",
+   "Go straight up and extend the tipping arm to its full length.",
+   "Do not slap or bat the ball: tip it with a flick of the wrist and fingers.",
+   "If the opponent will have the advantage, cover every player but one, in front of or beside their jumper; their tip is then encouraged to the open player, and one of your players behind the jumper times a step in front of that player to steal the tip."
+  ],
+  "stepsZh": [
+   "五名队员都要保持警觉：跳球是全队的事。",
+   "跳球队员要掌握起跳时机，既不能跳早，也不能等着不动。",
+   "垂直向上起跳，把拨球的手臂完全伸直。",
+   "不要拍打球，用手腕和手指一抖把球拨出去。",
+   "如果对方会占优，就除一人外盯住对方所有队员，站在对方跳球队员的前面或旁边；这样对方会把球拨给那个空着的人，我方一名在跳球队员身后的队员算好时机，插到这名队员前面抢断。"
+  ],
+  "points": [
+   "Jumpers have different stances; each uses what feels most comfortable, as long as it gets the most height.",
+   "Crowd the opposing jumper as much as possible if they look likely to win the tip; avoid being crowded if control looks like being yours or even.",
+   "Land in good balance with the hands up, alert to move into the play on offence or defence.",
+   "Do not foul the opponent on the jump, but protect the area that belongs to you."
+  ],
+  "pointsZh": [
+   "每个跳球队员的站姿不同，只要能跳到最高，用最舒服的姿势即可。",
+   "如果看起来对方要赢得跳球，尽量贴近对方跳球队员；如果看起来我方能控制或势均力敌，就不要让自己被挤。",
+   "落地保持平衡，双手举起，随时准备投入进攻或防守。",
+   "跳球时不要对对手犯规，但要守住属于自己的区域。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.304 (PDF page 154). Steps are the skill's bullets in order (its opening sentence in howItRuns), points its points of emphasis. Note for Luther: the book says jump balls start the game and each overtime; under FIBA rules only the first period starts with a jump ball (alternating possession after), so at a FIBA game this applies to the opening tip. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17, found in the Advanced and Performance levels), printed p.57–58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamOffence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Time and score situations",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Special situations",
+  "kind": "activity",
+  "name": "Time and score situations",
+  "nameZh": "时间和比分的处理",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.304–305",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.304–305, Advanced Level, Team Offensive Concepts, Skill 10: Time and Score Situations (PDF page 154)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Every player is alert to the time and the score all game, which allows good play in the last seconds. The book's guidelines: ahead by three at the end, using the clock, being behind, the late three, the screener stepping back, extending the game by fouling, shooting with seconds left, crashing the boards. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "整场比赛每名队员都要清楚比赛时间和比分，这样最后几秒才能打好。书中的要点：最后领先3分怎么办、利用时间、落后时怎么打、最后的三分球、掩护人后撤、犯规延长比赛、剩几秒时出手、冲抢篮板。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Be alert to the time and the score all through the game.",
+   "Ahead by three in the closing seconds, there are two thoughts: make a non-shooting foul so they shoot only two free throws, or do not foul and make them hit a guarded three-point shot to tie at best.",
+   "Use as many dribbles as there are seconds on the clock: four seconds to go means four dribbles and a shot.",
+   "Behind in the closing seconds, be the more aggressive team: the defence will not want to foul.",
+   "For a late three, run the best three-point shooter off a staggered double screen.",
+   "After setting a ball screen, the screener steps back and may be open for a shot.",
+   "To extend the game, foul — but foul the weakest free-throw shooter, and do not let the best free-throw shooter receive the pass."
+  ],
+  "stepsZh": [
+   "整场比赛都要清楚比赛时间和比分。",
+   "最后几秒领先3分时，有两种思路：犯一次非投篮犯规，让对方只罚两次；或者不犯规，让对方在有人防守的情况下投三分，最多只能追平。",
+   "运球次数和剩余秒数一样：剩4秒就运4次球然后投篮。",
+   "最后几秒落后时，要打得更积极：防守方不想犯规。",
+   "最后要投三分时，让最好的三分射手借交错双掩护摆脱。",
+   "做完有球掩护后，掩护人向后撤一步，可能会有投篮空位。",
+   "要延长比赛就犯规——但要犯在罚球最差的队员身上，不要让罚球最好的队员接到球。"
+  ],
+  "points": [
+   "Shoot with a few seconds to go, so there may be a chance for an offensive rebound and put-back.",
+   "Behind in the closing seconds, all five crash the boards for the offensive rebound (the book: officials rarely call fouls then).",
+   "Attacking the basket in the closing seconds, get the ball to the lane and then take a balanced shot.",
+   "A time-out may be called after your team has scored, to set up the defence."
+  ],
+  "pointsZh": [
+   "在还剩几秒时出手，这样还有抢进攻篮板补篮的机会。",
+   "最后几秒落后时，五个人都冲抢进攻篮板（书中说这时裁判很少吹犯规）。",
+   "最后几秒攻篮时，先把球带进罚球区，再做平衡的投篮。",
+   "我方投中后可以叫暂停，布置防守。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.304–305 (PDF page 154). Steps are the skill's bullets in order, points its points of emphasis. Two of the book's lines are the defence's (fouling when three ahead, fouling to extend the game); they are kept as printed — whether 12 and 13-year-olds are taught to foul on purpose is Luther's call. Under FIBA rules a time-out after a basket goes to the team that conceded it; the book's last point says the scoring team may call one — kept as printed, flagged. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17, found in the Advanced and Performance levels), printed p.57–58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamOffence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Team offensive rebounding",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Special situations",
+  "kind": "activity",
+  "name": "Team offensive rebounding",
+  "nameZh": "全队冲抢进攻篮板",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.305–306",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.305–306, Advanced Level, Team Offensive Concepts, Skill 11: Team Rebounding (PDF pages 154–155)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Assign an area to each attacker on the shot: the post in front of the rim, one player to each block, one guard to the free-throw line area, the other guard back on defence. Going to an area on the shot makes a player much harder to screen off; moves (the crossover swim, the spin, the inside-out) beat the block out; and the ball usually comes off opposite the shooter, longer on a longer shot. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "投篮时给每名进攻队员分配一个区域：内线负责篮筐前，两人各去一侧低位，一名后卫去罚球线附近，另一名后卫回防。投篮时跑向指定区域，对方就很难把你卡在外面；用动作（交叉游泳式绕过、转身绕过、内外假动作）摆脱卡位；投失的球通常落在投篮人的对侧，投得越远弹得越远。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Assign areas: the post to the area in front of the rim, one player to the block on one side, another to the block on the other side, one guard to the free-throw line area, the other guard sprinting back in defensive transition.",
+   "On the shot, move to your area: it makes you much harder to screen off.",
+   "Use a move to get a better chance at the rebound: a crossover swim move, a spin move or an inside-out move.",
+   "Know where a miss is most likely to come off the rim: usually opposite the shooter.",
+   "Be aware of the shot's distance: a longer shot gives a longer rebound."
+  ],
+  "stepsZh": [
+   "分配区域：内线负责篮筐前，一人去一侧低位，另一人去另一侧低位，一名后卫去罚球线附近，另一名后卫快速回防。",
+   "投篮出手时跑向自己的区域：这样对方很难把你卡在外面。",
+   "用动作争取更好的篮板机会：交叉游泳式绕过、转身绕过或内外假动作。",
+   "清楚投失的球最可能从篮圈弹向哪里：通常在投篮人的对侧。",
+   "注意投篮距离：投得越远，篮板球弹得越远。"
+  ],
+  "points": [
+   "Crossover swim move: step across the defender and try to get your elbow above the defender's elbow.",
+   "Spin move: a full pivot on the defender's contact, making it hard to be screened out.",
+   "Inside-out move: a hard step to the baseline, then a move in front of the defender trying to screen out — a V-cut with the cut to the baseline first.",
+   "The hands go above the shoulders as you move for the offensive rebound.",
+   "If you cannot grab the rebound with both hands, tip it to the free-throw line area, where the guards can get the long rebound."
+  ],
+  "pointsZh": [
+   "交叉游泳式绕过：跨步越过防守人，设法把自己的肘部压过防守人的肘部。",
+   "转身绕过：防守人碰到你时做一个完整的转身，让对方难以卡住。",
+   "内外假动作：先向底线用力迈一步，再切到正在卡位的防守人前面——就是先切向底线的V字切。",
+   "移动抢进攻篮板时双手举过肩。",
+   "双手抓不住篮板球时，把球点拨到罚球线附近，后卫可以在那里抢到长篮板。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.305–306 (PDF pages 154–155). Steps are the skill's bullets in order, points its points of emphasis. Close to the Performance level's 'designated offensive rebounding areas' (p.344–345, rebounding 8, not written), which the rung map leaves to stage 8; this is the team concept the rung map names under team offence 6. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17, found in the Advanced and Performance levels), printed p.57–58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamOffence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Handling a trap",
+  "age": "U14",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Special situations",
+  "kind": "activity",
+  "name": "Handling a trap",
+  "nameZh": "破解包夹",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.306–308",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.306–308, Advanced Level, Team Offensive Concepts, Skill 12: Trapping Concepts (PDF pages 155–156)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Against two defenders coming to trap, keep the dribble, the ball on the back hip and the other forearm up, and dribble straight back to release the pressure and find the pass — or split the double team on the dribble. When the double team comes before the dribble (as on a full-court press), pass before it arrives. After the pass out, make the extra pass and score quickly against the scrambling defence. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "两名防守人过来包夹时，保持运球，把球放在后侧髋部、另一只手前臂抬起，向正后方运球摆脱压力再找传球——或者运球从两人中间突破。还没运球就遭遇夹击时（比如对方全场紧逼），在夹击形成之前把球传出。球传出后要多传一次，趁对方防守混乱快速得分。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "When you see two defenders coming to trap, keep your dribble; do not pick the ball up.",
+   "As they come, keep the ball on the back hip away from the defenders, the other forearm up to protect it.",
+   "Take several dribbles straight back, ball on the back hip and forearm up, to release the pressure and make a pass.",
+   "If you see the chance, split the double team on the dribble, which throws the defence into a scramble.",
+   "Do not stop the dribble and put the ball above your head as the double team comes.",
+   "Coming off a ball screen, know where the screener will be so you can pass to them.",
+   "If the double team comes before you have dribbled, as on a full-court press, know where your teammates are and try to pass before it is made.",
+   "Once the ball is out of the double team, make the extra pass for an easy score against the scrambling defence."
+  ],
+  "stepsZh": [
+   "看到两名防守人过来包夹时，保持运球，不要收球。",
+   "防守人逼近时，把球放在远离防守人的后侧髋部，另一只手的前臂抬起护球。",
+   "球护在后侧髋部、前臂抬起，向正后方运几次球，摆脱压力后再传球。",
+   "如果看到机会，就运球从两名包夹的防守人中间突破，让对方陷入混乱防守。",
+   "包夹过来时，不要停球把球举过头顶。",
+   "利用有球掩护运球出来时，要知道掩护人会去哪里，以便把球传给掩护人。",
+   "如果还没运球就遭遇夹击，比如对方全场紧逼时，要清楚队友的位置，设法在夹击形成之前把球传出去。",
+   "球从夹击中传出后，要多传一次，趁对方混乱轻松得分。"
+  ],
+  "points": [
+   "Keeping the dribble alive, the chin is up and the eyes search for the open teammate.",
+   "Stay low as you dribble: your head lower than the defender's shoulders.",
+   "After picking up the dribble, pass quickly to an open teammate rather than holding the ball to find one.",
+   "The on-ball screener sees the possible double team coming as the dribbler comes off the screen, then rolls to the open area and calls for the ball with voice and hands up.",
+   "When the double team comes before the dribble, protect the ball and make a quick pass to a teammate.",
+   "A key to breaking the double team is to try to score quickly after passing out of it."
+  ],
+  "pointsZh": [
+   "保持运球时，抬头、眼睛寻找空位队友。",
+   "运球时身体要低：头要低于防守人的肩膀。",
+   "收球后要快速传给空位队友，不要拿着球找人。",
+   "运球人借有球掩护出来时，掩护人要看到可能过来的夹击，然后顺下到空位，喊话并举手要球。",
+   "还没运球就遭遇夹击时，要护好球，快速传给队友。",
+   "破解夹击的关键是把球从夹击中传出后迅速得分。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.306–308 (PDF pages 155–156; the rung map cites p.306–307, the skill's last two points are printed on p.308). Steps are the skill's bullets in order, points its points of emphasis. Nothing in it is zone: the full-court press named is any press. Close to passing 7's 'Passing out of the double team: perimeter' (Performance) — this one is the Advanced team concept (keep the dribble, retreat dribble, split), that one the pass out of the trap; both the book's, not duplicates. Advanced Level = 'Training to Train' (12–15) and 'Training to Compete' (14–17, found in the Advanced and Performance levels), printed p.57–58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "teamOffence.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ }
+]

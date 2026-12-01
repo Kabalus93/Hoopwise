@@ -1,0 +1,37 @@
+{
+ "U16|routine|Dribble moves to score from the team's offence": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Agrees with p.314 (PDF 159). A skill description without a set-up, accepted on the batch's precedent for USA Basketball skill items."
+ },
+ "U16|routine|Relieving pressure with the dribble": {
+  "verdict": "fix",
+  "problems": [
+   "nameZh 用运球化解紧逼压力: 紧逼 is the glossary's PRESS (as ruled for this batch); the book speaks of heavy on-ball defensive pressure, not a press — the name read 'relieving the press'. Fixed to 防守压力 (howItRunsZh already says 很强的防守压力)."
+  ],
+  "fixed": {
+   "nameZh": "用运球化解防守压力"
+  },
+  "note": "English agrees with p.314–315. The five-second handling is sound: the steps carry no count; howItRuns keeps the book's frame in a parenthesis and its own 'regardless of the count'. FIBA Art. 27 (CBA 篮球规则 2020 p.40–41, checked) counts only a player holding a live ball. 'A US rule' is the writer's gloss (strictly a US high-school rule); harmless."
+ },
+ "U16|routine|Splitting the double team on the dribble": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Agrees with p.316 (PDF 160). Double teams and hedges are open at U16."
+ },
+ "U16|routine|Slicing the floor with the dribble in transition": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Agrees with p.316–317. 第二波快攻 and 封在身后 match the glossary (secondary break, seal)."
+ },
+ "U16|routine|Two-ball full-court combination moves": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Agrees with p.317. Series level 5 is right by the book: Performance Skill 4 opens 'Progressing from designated dribbling moves in the full court with two basketballs' = levels 1–3 (U12, p.216–217). Those U12 items already suit U12–U16, so extending the series is coherent. BUT the new summary in levels 5–6 is never shown: ActivityLibrary.series takes the summary of the FIRST level that has one (level 1), so the series card keeps saying 'Advanced … then a pass to a stationary target'. The applier should copy this summary/summaryZh onto levels 1–4 (U12 items, outside this proposal) — the new text is accurate."
+ },
+ "U16|routine|Dribbling two balls into a pass to a moving target": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Agrees with p.317–318 (PDF 160–161), every step, point and variation. Level 6: the book does not say in words that it follows the stationary-target pass (U12 level 4), but both are its Skill 4 two-ball strand, stationary (Advanced) then moving (Performance) — an obvious order. Same summary caveat as level 5."
+ }
+}

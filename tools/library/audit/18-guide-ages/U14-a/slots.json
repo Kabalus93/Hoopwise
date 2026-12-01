@@ -1,0 +1,54 @@
+{
+ "passing.7": {
+  "technical": [
+   "U14|routine|Passing out of the double team: perimeter",
+   "U14|routine|Passing out of the double team: post",
+   "U14|routine|Passing to attack the defence's tendencies",
+   "U14|routine|The no-look pass"
+  ],
+  "game": "U16|smallGames|Circle Trap 3 on 3",
+  "note": "USA Basketball Performance, Passing and Receiving — Offensive Principles, Skills 1–3 (p.327–332) in the book's order: the double team (its perimeter part, then its post part — one skill in the book, two items because each part has its own text and points), the defence's tendencies, the no-look pass. All four are skill descriptions without a drill set-up. The post part's 'out of man or zone defense' is left out (zone closed until U16). Skill 4 (timing and precision passing) is not in the rung map. Game: the existing Jr. NBA Circle Trap 3 on 3, already tagged passing.7."
+ },
+ "rebounding.7": {
+  "technical": [
+   "U14|routine|Tipping the basketball",
+   "U14|routine|Getting the rebound out of your area"
+  ],
+  "game": "U14|compete|War",
+  "note": "USA Basketball Performance, Offensive Rebounding Skills 1–2 (p.342–344) in the book's order; Skill 3, designated areas, is left to stage 8 as the rung map reads it. Both are skill descriptions without a drill set-up. Game: War (p.345–346), new — the book's own drill, filed by the book under defensive rebounding; it has the other two players foul the scorer, which the rung map reads as contesting with limited contact (Luther's call)."
+ },
+ "screening.3": {
+  "technical": [
+   "U14|routine|Setting a screen",
+   "U14|routine|Using the screen",
+   "U14|routine|Screening away from the ball: 2 on 2, then 3 on 3"
+  ],
+  "game": "U14|compete|Using a Screen 2 on 1 Game",
+  "note": "USA Basketball Foundational Screening Skills 1–2 (p.164–166), then the Foundational team concept's 2 on 2 / 3 on 3 screen-away progression (p.201–202, headed 'On-Ball Screening' in the book though it teaches off-ball screens). The first two are skill descriptions without a set-up; the third has the book's 2 on 2 set-up (top, wing, opposite wing, block) and Cutthroat with a screen-away rule as variations. Game: the existing Jr. NBA Using a Screen 2 on 1 Game, already tagged screening.3."
+ },
+ "screening.4": {
+  "technical": [
+   "U14|routine|Cuts off a screen: back, curl, flare, straight",
+   "U14|routine|The screener reacts to the cut",
+   "U14|routine|Going over the top of a screen",
+   "U14|routine|Switching on a screen",
+   "U14|routine|Defending off-ball screens: the window, the switch, over the top"
+  ],
+  "game": "U14|compete|Using a Screen Shooting Game",
+  "note": "USA Basketball Foundational Screening: offensive Skills 3–4 (the four cuts, the screener's reaction, p.166–168), defensive Skills 1–2 (over the top, switching, p.168–169), then the Foundational team concept that adds the window (p.191–192 — the rung map cites p.190–191; the skill starts on p.191 and ends on p.192). The book teaches the cuts without a defender first. All are skill descriptions without a drill set-up. Game: the existing Jr. NBA Using a Screen Shooting Game, already tagged screening.4."
+ },
+ "teamOffence.6": {
+  "technical": [
+   "U14|routine|Sets for personnel and matchups",
+   "U14|routine|Free-throw situations on offence",
+   "U14|routine|Breaking man-to-man pressure",
+   "U14|routine|Inbounds plays from under the basket and the sideline",
+   "U14|routine|Jump-ball situations",
+   "U14|routine|Time and score situations",
+   "U14|routine|Team offensive rebounding",
+   "U14|routine|Handling a trap"
+  ],
+  "game": "U14|game|5 on 5 Situational Play",
+  "note": "USA Basketball Advanced Team Offensive Concepts Skills 4 and 6–12 (p.297–308) in the book's order; Skill 5 (zone concepts) is left out, and so are the zone-press parts of Skill 7 and the zone parts of Skill 8 (zone defence waits for U16). All eight are skill descriptions without a drill set-up; the book gives no inbounds or press-break play. Game: the existing Jr. NBA 5 on 5 Situational Play, already tagged teamOffence.6."
+ }
+}

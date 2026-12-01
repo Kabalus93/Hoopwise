@@ -8975,5 +8975,55 @@
    "U14"
   ],
   "status": "draft"
+ },
+ {
+  "key": "U16|smallGames|1 on 1 Dribble Battle",
+  "age": "U16",
+  "block": "smallGames",
+  "type": "games",
+  "kind": "game",
+  "name": "1 on 1 Dribble Battle",
+  "nameZh": "1对1运球对决",
+  "source": "[Jr. NBA All-Star Plan 3](https://jr.nba.com/basketball-practice-plans/all-star/page/3/), 12; Starter Plans 7, 9, 12",
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plan 3",
+  "sourcePage": "All-Star Plan 3, Building Skills — Ball Handling: 1 on 1 Dribble Battle; the same in All-Star Plan 12 and Starter Plans 7, 9 and 12",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/3/",
+  "howItRuns": "Every player has a ball and a partner. Both dribble and try to touch the partner's knees; a point for each touch. The coach blows the whistle to change pairs every minute. Harder: dribble with the weaker hand only, or make a change-of-direction move (crossover, between the legs or behind the back) before each attempt to tag a knee. Tactical version: groups of three, one player a shield who protects a teammate's knees; change roles every 30 seconds.",
+  "howItRunsZh": "每名队员一个球，两人一组。两人都运球，设法触碰搭档的膝盖；每碰到一次得1分。教练每分钟吹哨换一次搭档。加难：只用非惯用手运球；或者每次去碰膝盖之前，先做一个变向动作（体前变向、胯下或背后运球）。战术版：三人一组，其中一人当“护盾”，保护队友的膝盖不被碰到；每30秒交换角色。",
+  "steps": [
+   "Every player has a ball and gets a partner.",
+   "Both players dribble and try to touch their partner's knees.",
+   "Score a point each time you touch your partner's knees.",
+   "The coach blows the whistle to change pairs every minute."
+  ],
+  "stepsZh": [
+   "每名队员拿一个球，找一名搭档。",
+   "两人都运球，设法触碰搭档的膝盖。",
+   "每碰到搭档的膝盖一次得1分。",
+   "教练每分钟吹哨，换一次搭档。"
+  ],
+  "variations": [
+   "Technical load: dribble with the weaker hand only.",
+   "Technical load: complete a change-of-direction move (crossover, between the legs or behind the back) before trying to tag the partner's knee.",
+   "Tactical load: compete in groups of three — one player is the shield and protects a teammate from having their knee tagged; change roles every 30 seconds."
+  ],
+  "variationsZh": [
+   "技术负荷：只用非惯用手运球。",
+   "技术负荷：每次去碰搭档的膝盖之前，先做一个变向动作（体前变向、胯下或背后运球）。",
+   "战术负荷：三人一组比赛——一人当“护盾”，保护队友的膝盖不被碰到；每30秒交换角色。"
+  ],
+  "verification": "corrected",
+  "zhReviewed": false,
+  "checkNote": "New, from Jr. NBA All-Star Plan 3 (Building Skills — Ball Handling); the text is word for word the same in All-Star Plan 12 and Starter Plans 7, 9 and 12 (Starter adds '3 games'). No key points and no diagram in any of the five. Not a duplicate: the library's Knee Tag (U8, oneOnOne, Rookie Plan 1) has one ball, one tagger and a dribbler limited to 3 steps — this game is its second technical load made the game, with pair changes and the shield; the Mini 'Touch game' (U6) touches ball, knee or back; Dribble king (U10, DBB) knocks balls out of an area. Filed U16 as the U16 slot's game (the rung map's choice); Jr. NBA's All-Star level is otherwise placed at U12–U14 in the library, and the game is played across levels, so it suits U14 too. Checker: sourcePage (and checkNote) put the game under All-Star Plan 3's 'Cultivating Values & Developing Wellness'. That section is the PCA Leadership tal",
+  "notDrawn": "Pairs anywhere on the floor — no positions to draw.",
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "game",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
  }
 ]

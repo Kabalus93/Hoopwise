@@ -1,0 +1,17 @@
+{
+ "U16|routine|Designated offensive rebounding areas": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Agrees with p.344–345 (PDF 174), overview p.342 (PDF 173). No spots named — right not to draw or invent them."
+ },
+ "U16|compete|Red-White Rebounding": {
+  "verdict": "fix",
+  "problems": [
+   "howItRunsZh ends 回到下方队伍的应该一直是那两名卡位的队员 ('the two players who block out') — the English (like the book) says only 'the same two players'; the Chinese settled who blocks out whom, which the item deliberately leaves unsaid. Fixed to 去下方队伍的应该一直是同样的两名队员."
+  ],
+  "fixed": {
+   "howItRunsZh": "这是一个非常激烈的篮板练习，用来练最高水平的卡位。这一阶段力量很重要，能在几名球员中间起跳抢到篮板至关重要（本级别概述）。两个肘区各站一队，罚球区两个底角各站一队。由一名底线队员把球抛给任意一个肘区的队员，由这名队员投篮。不管投进还是投失，谁抢到球，谁就把球补进。输的两人去上方的队伍，赢的两人去下方的队伍：如果每次卡位都做对了，去下方队伍的应该一直是同样的两名队员。"
+  },
+  "note": "English agrees with p.346 (PDF 175, page image looked at: no figure). 'Two lines each at the elbows and the baseline corner of the lane' read as one line at each of the four spots is the natural reading; the pairing (baseline pair boxing out the elbow pair) is implied by 'those two players should always be the ones that go to the bottom lines' and is kept out of the steps — honest. Losers/winners as printed (the book does not define a pair's win beyond 'the player who gets the basketball')."
+ }
+}
