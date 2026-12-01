@@ -90,15 +90,7 @@ enum GuideFill {
         func minutes(_ id: String) -> Int { guide.ages.session.blocks.first { $0.id == id }?.minutes ?? 30 }
         func title(_ id: String) -> String { guide.ages.session.blocks.first { $0.id == id }?.title ?? id }
 
-        /// The slot's technical series in level order (items named by the slot
-        /// that share the first named item's series; a slot without a series
-        /// gives its first item alone).
-        func series(_ slot: Guide.Slot) -> [LibraryActivity] {
-            let named = slot.technical.libraryKeys.compactMap { byKey[$0] }
-            guard let first = named.first else { return [] }
-            guard let name = first.series?.name else { return [first] }
-            return named.filter { $0.series?.name == name }.sorted { ($0.series?.level ?? 0) < ($1.series?.level ?? 0) }
-        }
+        func series(_ slot: Guide.Slot) -> [LibraryActivity] { GuideFill.ladder(slot, byKey: byKey) }
 
         func technical(_ rung: GuideRung, from: String?, covers: String?) -> Activity {
             guard let slot = guide.slot(for: rung, age: age) else {
@@ -113,9 +105,10 @@ enum GuideFill {
             let reached = slot.rungs.compactMap { state.seriesLevel[$0] }.first
             let level = min(max(reached ?? start, 1), levels.count)
             let item = levels[level - 1]
+            let one = levels.count > 1
             return Activity(rung: rung, role: "technical", content: .item(key: item.key),
-                            seriesName: item.series?.name, seriesLevel: item.series == nil ? nil : level,
-                            seriesLevels: item.series == nil ? nil : levels.count, covers: covers)
+                            seriesName: one ? GuideFill.ladderName(slot, levels: levels, age: age, guide: guide) : nil,
+                            seriesLevel: one ? level : nil, seriesLevels: one ? levels.count : nil, covers: covers)
         }
 
         func game(_ rung: GuideRung, rule: String? = nil) -> Activity {
@@ -204,15 +197,36 @@ extension GuideFill {
             + phase.targets.filter { $0.gamesOnly != true }.compactMap { t in t.guideRungs.first.map { ($0, nil) } }
         for (rung, from) in entries {
             guard let slot = guide.slot(for: rung, age: pathway.age), seen.insert(slot.rungs).inserted else { continue }
-            let named = slot.technical.libraryKeys.compactMap { byKey[$0] }
-            guard let first = named.first, let series = first.series else { continue }
-            let levels = named.filter { $0.series?.name == series.name }.count
+            let ladder = ladder(slot, byKey: byKey)
+            let levels = ladder.count
             guard levels > 1 else { continue }
             let key = slot.guideRungs.first ?? rung
             let start = from == "top" ? levels : 1
             let level = min(max(slot.rungs.compactMap { state.seriesLevel[$0] }.first ?? start, 1), levels)
-            rows.append(SeriesRow(rung: key, name: series.name, nameZh: series.nameZh, level: level, levels: levels))
+            rows.append(SeriesRow(rung: key, name: ladderName(slot, levels: ladder, age: pathway.age, guide: guide),
+                                  nameZh: ladderName(slot, levels: ladder, age: pathway.age, guide: guide, chinese: true),
+                                  level: level, levels: levels))
         }
         return rows
+    }
+
+    /// A slot's technical LADDER: every item it names, in the slot's order —
+    /// the order a class climbs (one step a level; "a series climbs only when
+    /// the coach says so"). A slot naming one library series in level order
+    /// (batch 16) reads exactly as that series did.
+    static func ladder(_ slot: Guide.Slot, byKey: [String: LibraryActivity]) -> [LibraryActivity] {
+        slot.technical.libraryKeys.compactMap { byKey[$0] }.filter { !$0.isRemoved }
+    }
+
+    /// What the ladder is called: its library series when every step is one
+    /// series, else the rung ("Ball handling and dribbling 3").
+    static func ladderName(_ slot: Guide.Slot, levels: [LibraryActivity], age: String, guide: Guide = .shared,
+                           chinese: Bool = false) -> String {
+        let names = Set(levels.compactMap { $0.series?.name })
+        if names.count == 1, levels.allSatisfy({ $0.series != nil }), let s = levels.first?.series {
+            return chinese ? (s.nameZh ?? s.name) : s.name
+        }
+        guard let rung = slot.guideRungs.first else { return "" }
+        return guide.rungLabel(rung, age: age, chinese: chinese)
     }
 }

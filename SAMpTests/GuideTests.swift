@@ -107,6 +107,31 @@ final class GuideTests: XCTestCase {
         XCTAssertEqual(series.map { $0.series!.level }.sorted(), Array(1...7))
     }
 
+    /// A slot's whole technical list, in the slot's order, is the ladder a
+    /// class climbs; a slot naming one series reads as that series did.
+    func testASlotsListIsTheLadderInItsOrder() throws {
+        let library = ActivityLibrary.shared.items
+        let byKey = Dictionary(library.map { ($0.key, $0) }, uniquingKeysWith: { a, _ in a })
+        let slot = try XCTUnwrap(guide.slot(for: GuideRung(area: "ballHandling", stage: 1), age: "U10"))
+        let ladder = GuideFill.ladder(slot, byKey: byKey)
+        XCTAssertEqual(ladder.map(\.key), slot.technical.libraryKeys)
+        XCTAssertEqual(ladder.compactMap { $0.series?.level }, Array(1...ladder.count), "batch 16's slot is one series in level order")
+        XCTAssertEqual(GuideFill.ladderName(slot, levels: ladder, age: "U10"), "Ball handling and the first dribble")
+
+        // A mixed slot (a lone drill, then a series) climbs in the slot's order
+        // and is named after its rung.
+        let lone = try XCTUnwrap(library.first { $0.series == nil && $0.rungs == nil && !$0.isRule })
+        let json = """
+        {"rungs": ["ballHandling.1", "ballHandling.2"], "technical": {"text": "t", "sources": [],
+         "libraryKeys": ["\(lone.key)", "\(slot.technical.libraryKeys[0])", "\(slot.technical.libraryKeys[1])"]}}
+        """
+        let mixed = try JSONDecoder().decode(Guide.Slot.self, from: Data(json.utf8))
+        let mixedLadder = GuideFill.ladder(mixed, byKey: byKey)
+        XCTAssertEqual(mixedLadder.map(\.key), mixed.technical.libraryKeys)
+        XCTAssertEqual(GuideFill.ladderName(mixed, levels: mixedLadder, age: "U10"),
+                       guide.rungLabel(GuideRung(area: "ballHandling", stage: 1), age: "U10", chinese: false))
+    }
+
     func testLibraryItemsFindTheirRungByAge() throws {
         let library = ActivityLibrary.shared.items
         // Every rung tag in the library names a real rung.
