@@ -1,0 +1,280 @@
+{
+  "note": "Age sets the equipment, the game format, the load and which tactics are open. It never sets the skill stage. Ball and basket stay editable per age category in the app; these are the Guide's references (Framework v1, age rules).",
+  "session": {
+    "minutes": 90,
+    "blocks": [
+      {
+        "id": "routine",
+        "title": "Block 1: routine, then small games",
+        "minutes": 30
+      },
+      {
+        "id": "target",
+        "title": "Block 2: review, new skill, compete",
+        "minutes": 30
+      },
+      {
+        "id": "game",
+        "title": "Block 3: game",
+        "minutes": 30
+      }
+    ],
+    "note": "90 minutes for every age group in three 30-minute blocks, set by Luther to match the Kuxun class. Under 12 this is above the NBA and USA Basketball practice range, so the time beyond it goes to games and breaks, not more drilling."
+  },
+  "groups": [
+    {
+      "id": "U6",
+      "ages": [
+        4,
+        5
+      ],
+      "hoopwiseEquipment": "Size 5, 8 ft",
+      "federation": "FIBA: size 3 ball, 6 ft basket",
+      "gameFormat": "Played across the court (FIBA, under 8)",
+      "closed": [
+        "zone",
+        "doubleTeam",
+        "screen",
+        "shotClock"
+      ],
+      "benchmark": null,
+      "tracks": {
+        "C": [
+          1,
+          1
+        ],
+        "B": [
+          1,
+          2
+        ],
+        "A": [
+          2,
+          3
+        ]
+      },
+      "notes": [
+        "U6 A is kept for structure, marked HoopWise original, and built last."
+      ]
+    },
+    {
+      "id": "U8",
+      "ages": [
+        5,
+        7
+      ],
+      "hoopwiseEquipment": "Size 5, 8 ft",
+      "federation": "FIBA: a softer size 5 ball. German mini rules: 2.60 m basket",
+      "gameFormat": "3 v 3 (German mini rules)",
+      "closed": [
+        "zone",
+        "doubleTeam",
+        "screen",
+        "handoff",
+        "shotClock"
+      ],
+      "benchmark": "CBA skill level 3 to enter the 2026 national mini-basketball finals",
+      "tracks": {
+        "C": [
+          1,
+          2
+        ],
+        "B": [
+          2,
+          3
+        ],
+        "A": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "U10",
+      "ages": [
+        8,
+        9
+      ],
+      "hoopwiseEquipment": "Size 5, 9 ft",
+      "federation": "FIBA: 8 ft basket; travel and dribble violations called sparingly. German mini rules: 2.60 m basket",
+      "gameFormat": "4 v 4 (German mini rules)",
+      "closed": [
+        "zone",
+        "doubleTeam",
+        "screen",
+        "handoff",
+        "shotClock"
+      ],
+      "benchmark": "CBA skill level 4",
+      "tracks": {
+        "C": [
+          1,
+          3
+        ],
+        "B": [
+          3,
+          4
+        ],
+        "A": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "U12",
+      "ages": [
+        10,
+        11
+      ],
+      "hoopwiseEquipment": "Size 6, 9 ft",
+      "federation": "FIBA: size 5 ball",
+      "gameFormat": "4 v 4 (German mini rules)",
+      "closed": [
+        "zone",
+        "doubleTeam",
+        "screen",
+        "handoff",
+        "shotClock"
+      ],
+      "benchmark": "CBA skill level 5",
+      "tracks": {
+        "C": [
+          1,
+          3
+        ],
+        "B": [
+          4,
+          5
+        ],
+        "A": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "U14",
+      "ages": [
+        12,
+        13
+      ],
+      "hoopwiseEquipment": "Size 6, 10 ft",
+      "federation": "FIBA: shot clock from here, started once the offence is in its front court, 32 seconds at most",
+      "gameFormat": "5 v 5. Screens open here.",
+      "closed": [
+        "zone"
+      ],
+      "benchmark": null,
+      "tracks": {
+        "C": [
+          1,
+          4
+        ],
+        "B": [
+          5,
+          6
+        ],
+        "A": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "U16",
+      "ages": [
+        14,
+        15
+      ],
+      "hoopwiseEquipment": "Size 7, 10 ft",
+      "federation": "FIBA: zone defence allowed from U16",
+      "gameFormat": "5 v 5, full rules",
+      "closed": [],
+      "benchmark": null,
+      "tracks": {
+        "C": [
+          1,
+          4
+        ],
+        "B": [
+          6,
+          7
+        ],
+        "A": [
+          7,
+          8
+        ]
+      }
+    }
+  ],
+  "closedTactics": {
+    "zone": {
+      "title": "Zone defence",
+      "area": "teamDefence",
+      "fromStage": 6
+    },
+    "doubleTeam": {
+      "title": "Double teams"
+    },
+    "screen": {
+      "title": "Screens",
+      "area": "screening"
+    },
+    "handoff": {
+      "title": "Hand-offs"
+    },
+    "shotClock": {
+      "title": "Shot clock"
+    }
+  },
+  "phaseTemplate": [
+    {
+      "phase": 1,
+      "sessions": [
+        1,
+        20
+      ],
+      "purpose": "Entry test, then secure the entry stage in every individual area"
+    },
+    {
+      "phase": 2,
+      "sessions": [
+        21,
+        40
+      ],
+      "purpose": "Introduce the target stage, one area at a time"
+    },
+    {
+      "phase": 3,
+      "sessions": [
+        41,
+        60
+      ],
+      "purpose": "Use the target-stage skills against a defender and in small-sided games"
+    },
+    {
+      "phase": 4,
+      "sessions": [
+        61,
+        80
+      ],
+      "purpose": "Use them in the age group's full game format, then the exit test"
+    }
+  ],
+  "sessionsPerPhase": 20,
+  "trackTitles": [
+    {
+      "id": "C",
+      "meaning": "Beginner"
+    },
+    {
+      "id": "B",
+      "meaning": "Intermediate"
+    },
+    {
+      "id": "A",
+      "meaning": "Elite"
+    }
+  ],
+  "tracksNote": "A track is an entry stage and a season target on the ladder, set by tests. The stages apply to the five individual areas; screening and the team areas go no further than the age rules allow. Level table is Luther's proposal; the pilot corrects it."
+}

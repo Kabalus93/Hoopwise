@@ -1,0 +1,106 @@
+import XCTest
+@testable import Hoopwise
+
+/// The HoopWise Guide's bundled content (tools/guide/ → GuideData.swift).
+/// tools/guide/gen.py validates the content before it writes; these pin that
+/// what the app decodes is whole and that the lookups answer from it.
+final class GuideTests: XCTestCase {
+    private var guide: Guide { Guide.shared }
+
+    func testTheGuideDecodesWhole() {
+        XCTAssertEqual(guide.ladder.areas.map(\.id), Guide.areaOrder)
+        XCTAssertEqual(guide.ages.groups.map(\.id), ["U6", "U8", "U10", "U12", "U14", "U16"])
+        XCTAssertEqual(guide.ages.session.blocks.map(\.minutes).reduce(0, +), 90)
+        XCTAssertEqual(guide.ages.sessionsPerPhase, 20)
+        XCTAssertEqual(Set(guide.pathways.map(\.title)), ["U10 C", "U10 B", "U10 A"])
+        XCTAssertTrue(guide.source("hoopwise")?.isOriginal == true)
+    }
+
+    func testEveryAreaCoversEveryStageOnce() {
+        for area in guide.ladder.areas {
+            XCTAssertEqual(area.entries.flatMap(\.stages).sorted(), Array(1...8), area.id)
+        }
+        XCTAssertEqual(guide.entry(for: GuideRung("passing.3")!)?.learns.hasPrefix("Stationary: wrap-around"), true)
+        XCTAssertEqual(guide.entry(for: GuideRung("rebounding.2")!), guide.entry(for: GuideRung("rebounding.1")!),
+                       "stages taught together share one entry")
+    }
+
+    func testRungsParse() {
+        XCTAssertEqual(GuideRung("ballHandling.4"), GuideRung(area: "ballHandling", stage: 4))
+        XCTAssertNil(GuideRung("ballHandling.9"))
+        XCTAssertNil(GuideRung("ballHandling"))
+        XCTAssertLessThan(GuideRung("ballHandling.5")!, GuideRung("footwork.1")!, "ladder order, then stage")
+    }
+
+    func testEveryRungAPathwayUsesHasASlotAndEverySourceIsListed() {
+        let ids = Set(guide.sources.map(\.id))
+        for p in guide.pathways {
+            XCTAssertEqual([p.entry, p.target], guide.ageGroup(p.age)?.tracks[p.track], p.title)
+            for phase in p.phases {
+                for rung in guide.rungs(in: phase) {
+                    XCTAssertNotNil(guide.slot(for: rung, age: p.age), "\(p.title) phase \(phase.phase): \(rung)")
+                    XCTAssertNil(guide.closedTactic(for: rung, age: p.age), "\(p.title): \(rung) is closed")
+                }
+            }
+        }
+        for map in guide.slots {
+            for slot in map.slots {
+                XCTAssertTrue(slot.technical.sources.allSatisfy { ids.contains($0.source) }, slot.rungs.description)
+                if let game = slot.game {
+                    XCTAssertTrue(ids.contains(game.source), game.name)
+                } else {
+                    XCTAssertNotNil(slot.gap, "a missing game says why: \(slot.rungs)")
+                }
+            }
+        }
+    }
+
+    func testTheU10CFirstPhaseIsAsWritten() throws {
+        let phase = try XCTUnwrap(guide.pathway(age: "U10", track: "C")?.phases.first)
+        XCTAssertEqual(phase.targets.map(\.rungs), [["ballHandling.1", "ballHandling.2"], ["footwork.1"], ["passing.1"], ["shooting.1"]])
+        XCTAssertEqual(phase.game.teamRungs, ["teamOffence.1"])
+        XCTAssertEqual(guide.slot(for: GuideRung("teamOffence.1")!, age: "U10")?.game?.nameSource, "Königsball/Turmball")
+        XCTAssertEqual(guide.slot(for: GuideRung("ballHandling.2")!, age: "U10")?.game?.page, "70")
+        XCTAssertEqual(phase.checks.count, 4)
+    }
+
+    func testClosedTacticsFollowTheAge() {
+        XCTAssertEqual(guide.closedTactic(for: GuideRung("screening.3")!, age: "U10"), "Screens")
+        XCTAssertNil(guide.closedTactic(for: GuideRung("screening.3")!, age: "U14"))
+        XCTAssertEqual(guide.closedTactic(for: GuideRung("teamDefence.6")!, age: "U14"), "Zone defence")
+        XCTAssertNil(guide.closedTactic(for: GuideRung("teamDefence.5")!, age: "U14"))
+        XCTAssertNil(guide.closedTactic(for: GuideRung("teamDefence.6")!, age: "U16"))
+    }
+
+    func testRebounding5IsAnHonestGap() {
+        let slot = guide.slot(for: GuideRung("rebounding.5")!, age: "U10")
+        XCTAssertNotNil(slot)
+        XCTAssertNil(slot?.game)
+        XCTAssertNotNil(slot?.gap)
+    }
+
+    func testDosesRead() {
+        XCTAssertEqual(GuideDose(sets: 1, seconds: 45).line(chinese: false), "1 × 45 seconds")
+        XCTAssertEqual(GuideDose(sets: 3, reps: 10, unit: "passes", unitZh: "次传球").line(chinese: false), "3 × 10 passes")
+        XCTAssertEqual(GuideDose(sets: 3, reps: 10, unit: "passes", unitZh: "次传球").line(chinese: true), "3 × 10次传球")
+        XCTAssertEqual(GuideDose(seconds: 120).line(chinese: false), "1 × 2 min")
+        XCTAssertEqual(GuideDose(text: "2 games to 8 makes").line(chinese: true), "2 games to 8 makes")
+    }
+
+    func testLibraryItemsFindTheirRungByAge() throws {
+        let library = ActivityLibrary.shared.items
+        // Every rung tag in the library names a real rung.
+        for item in library {
+            for r in item.rungs ?? [] { XCTAssertNotNil(GuideRung(r), "\(item.key): \(r)") }
+        }
+        // The lookup reads `suits`, else the age the item is filed under.
+        var a = try XCTUnwrap(library.first { $0.age == .u8 })
+        a.rungs = ["passing.1"]; a.role = "game"
+        var b = try XCTUnwrap(library.first { $0.age == .u12 })
+        b.rungs = ["passing.1"]; b.role = "technical"; b.suits = ["U10", "U12"]
+        let rung = GuideRung("passing.1")!
+        XCTAssertEqual(guide.libraryItems(for: rung, age: "U10", in: [a, b]).map(\.key), [b.key])
+        XCTAssertEqual(guide.libraryItems(for: rung, age: "U8", in: [a, b]).map(\.key), [a.key])
+        XCTAssertEqual(guide.libraryItems(for: rung, age: "U10", role: "game", in: [a, b]), [])
+    }
+}

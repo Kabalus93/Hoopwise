@@ -1,0 +1,22 @@
+{
+  "note": "The Guide's three kinds of check (Handoff, Tests). None has a pass mark yet: pass marks are set after the pilot's first test week, and until then results are recorded without pass or fail.",
+  "phaseChecks": [
+    {"area": "ballHandling", "measure": "timeToFinish", "what": "Time to finish a cone course using the rung's dribbles, once with each hand. Each error adds 2 seconds.", "source": "hoopwise", "borrowed": {"source": "cbaReport", "what": "The 2-second penalty per error"}},
+    {"area": "footwork", "measure": "madeOf", "amount": 10, "what": "Correct stops or pivots out of 10 called by the coach.", "source": "hoopwise"},
+    {"area": "passing", "measure": "inTime", "amount": 20, "unit": "passes", "what": "Passes completed in 20 seconds with the rung's pass: against a wall at stages 1 to 3, with a moving partner at stages 4 and 5.", "source": "hoopwise", "borrowed": {"source": "mini2022", "page": "45", "what": "Counting passes in 20 seconds against your own score"}},
+    {"area": "shooting", "measure": "madeOf", "amount": 10, "what": "Makes out of 10 with the rung's shot from the rung's spot. For lay-ups, makes out of 10 with each hand.", "source": "hoopwise"},
+    {"area": "rebounding", "measure": "rating", "what": "Coach rating.", "source": "hoopwise"}
+  ],
+  "teamRating": {
+    "scale": ["notYet", "sometimes", "mostOfTheTime"],
+    "titles": ["Not yet", "Sometimes", "Most of the time"],
+    "what": "In the Block 3 game the coach rates each player on the phase's team rung.",
+    "source": "hoopwise"
+  },
+  "benchmark": {
+    "what": "CBA skill level: level 3 at U8, level 4 at U10, level 5 at U12 for the national mini-basketball finals. The items are in the China Basketball app; they go into the library as tracked drills when Luther supplies them.",
+    "levels": {"U8": 3, "U10": 4, "U12": 5},
+    "source": "xinhua2026"
+  },
+  "testEveryWeeks": 10
+}

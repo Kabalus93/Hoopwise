@@ -1,0 +1,116 @@
+{
+  "age": "U10",
+  "track": "C",
+  "entry": 1,
+  "target": 3,
+  "summary": "Takes a beginner through the whole Introductory level in two phases, then into the first Foundational stage.",
+  "note": "C covers two stages in one season, so its phases do not follow the framework's four purposes one for one. Phases 1 and 2 are the Introductory level, phase 3 introduces stage 3, and phase 4 applies it.",
+  "phases": [
+    {
+      "phase": 1,
+      "purpose": "The ball, the stop, the first pass",
+      "targets": [
+        {"rungs": ["ballHandling.1", "ballHandling.2"], "text": "Ball handling 1 to 2."},
+        {"rungs": ["footwork.1"], "text": "Footwork 1."},
+        {"rungs": ["passing.1"], "text": "Passing 1."},
+        {"rungs": ["shooting.1"], "text": "Shooting 1."}
+      ],
+      "game": {
+        "text": "Team offence 1: Königsball/Turmball",
+        "teamRungs": ["teamOffence.1"],
+        "forms": [{"rung": "teamOffence.1"}]
+      },
+      "routine": [
+        {"rungs": ["ballHandling.1", "ballHandling.2"], "from": "first", "text": "The dribbling series from its first level"}
+      ],
+      "checks": [
+        "Dribbles on the spot and forward with each hand, head up.",
+        "Stops and lands balanced.",
+        "Makes a bounce pass and a chest pass with a step.",
+        "Shows shooting form without a hoop."
+      ]
+    },
+    {
+      "phase": 2,
+      "purpose": "Moving, passing to a teammate, the hoop",
+      "targets": [
+        {"rungs": ["footwork.2"], "text": "Footwork 2."},
+        {"rungs": ["passing.2"], "text": "Passing 2."},
+        {"rungs": ["shooting.2"], "text": "Shooting 2."},
+        {"rungs": ["rebounding.1", "rebounding.2"], "text": "Rebounding 1 to 2."}
+      ],
+      "game": {
+        "text": "Team defence 1 to 2: Team-Tordribbeln",
+        "teamRungs": ["teamDefence.1", "teamDefence.2"],
+        "forms": [{"rung": "teamDefence.1"}]
+      },
+      "routine": [
+        {"rungs": ["ballHandling.1", "ballHandling.2"], "text": "Ball handling 1 to 2, up to the dribble course.", "note": "up to the dribble course"},
+        {"rungs": ["footwork.1"], "text": "Footwork 1."},
+        {"rungs": ["passing.1"], "text": "Passing 1."}
+      ],
+      "checks": [
+        "Dribbles at a sprint with each hand.",
+        "Runs to a jump stop on a spot.",
+        "Catches a teammate's pass on a jump stop.",
+        "Shoots at the hoop with the same form.",
+        "Snatches a rebound with two hands."
+      ]
+    },
+    {
+      "phase": 3,
+      "purpose": "The first Foundational stage",
+      "targets": [
+        {"rungs": ["ballHandling.3"], "text": "Ball handling 3."},
+        {"rungs": ["footwork.3"], "text": "Footwork 3."},
+        {"rungs": ["passing.3"], "text": "Passing 3."},
+        {"rungs": ["shooting.3"], "text": "Shooting 3."}
+      ],
+      "game": {
+        "text": "Team offence 2: Spiele auf einen Korb, 3-3+1",
+        "teamRungs": ["teamOffence.2"],
+        "forms": [{"rung": "teamOffence.2"}]
+      },
+      "routine": [
+        {"rungs": ["footwork.2"], "text": "Footwork 2."},
+        {"rungs": ["passing.2"], "text": "Passing 2."},
+        {"rungs": ["shooting.2"], "text": "Shooting 2."}
+      ],
+      "checks": [
+        "Protects the ball in triple threat.",
+        "Pivots front and reverse.",
+        "Throws an overhead pass and a wrap-around bounce pass, and uses a pass fake.",
+        "One-hand form from one step out.",
+        "Two-hand shot with a jump."
+      ]
+    },
+    {
+      "phase": 4,
+      "purpose": "Stage 3 against a defender, then in 4 v 4",
+      "targets": [
+        {"rungs": ["rebounding.3"], "text": "Rebounding 3."},
+        {"rungs": ["ballHandling.3", "footwork.3", "passing.3", "shooting.3"], "again": true, "gamesOnly": true, "text": "The stage 3 games again in their harder versions.", "reading": "the stage 3 targets of phase 3"}
+      ],
+      "game": {
+        "text": "Team defence 3: Bring den Ball in die Endzone. Then Minispiel 4 v 4 with the rule \"shoot only after three passes\".",
+        "teamRungs": ["teamDefence.3"],
+        "forms": [
+          {"rung": "teamDefence.3"},
+          {"rung": "teamOffence.5", "rule": "Shoot only after three passes", "gameOnly": true}
+        ]
+      },
+      "routine": [
+        {"rungs": ["ballHandling.3"], "text": "Ball handling 3."},
+        {"rungs": ["passing.3"], "text": "Passing 3."},
+        {"rungs": ["shooting.3"], "text": "Shooting 3."}
+      ],
+      "checks": [
+        "Exit test.",
+        "Keeps the stage 3 skills in the mini game.",
+        "Steers the dribbler to the sideline.",
+        "Scores or passes after an offensive rebound."
+      ],
+      "exitTest": true
+    }
+  ]
+}

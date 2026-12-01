@@ -2667,6 +2667,29 @@ Plan and batch reports: the side-session notes folder (drill-library-plan.md).
   drillDetail opens a library drill. Batch 01 dribbling done 30 Nov 2026.
 Tests: LibraryAuditTests.
 
+## The HoopWise Guide (from 1 Dec 2026, Luther)
+A curriculum: a skill LADDER (8 areas × 8 stages, USA Basketball), age rules
+with three TRACKS per age (C / B / A), and per age and track a PATHWAY — four
+phases of 20 held sessions. A phase names RUNGS ("passing.3"), never drills;
+the age's SLOTS (rung map) say which technical work and which game teach a
+rung; library items tagged for the rung are what a session shows, and an
+empty slot is shown empty, never guessed. Documents: docs/guide/ (HANDOFF.md
+first). Architecture chosen (Luther's go, 1 Dec 2026): BUNDLED content + synced
+overlays riding existing JSON — no schema change.
+- PHASE 0 DONE: tools/guide/ is the source of truth (sources, ladder, ages,
+  checks, slots/<AGE>.json, pathways/<AGE>-<T>.json); `python3 tools/guide/
+  gen.py` validates and writes Hoopwise/Models/Guide/GuideData.swift (`--check`,
+  `--report` = slots filled / to write). Models/Guide/Guide.swift decodes it
+  (`Guide.shared`, `slot(for:age:)`, `pathway(age:track:)`, `closedTactic`,
+  `libraryItems(for:age:role:in:)`). Library items gained optional `rungs`,
+  `role` (technical | game), `suits` (Guide ages), `status` (draft | piloted |
+  confirmed — not `verification`) and `dose` (GuideDose), checked by
+  tools/library/gen.py against the ladder. Where a program's words took reading
+  into rungs, the pathway entry says so in `reading`. U10 C/B/A loaded; 0 of 32
+  U10 slots filled (none of the German mini guide games are in the library yet).
+  Code says Pathway / track; the words on screen are still Luther's to choose.
+Tests: GuideTests.
+
 ## Tracked shooting drills (20 Nov 2026, Luther)
 "Drills that are part of Hoopwise — added to a session they appear as an
 add-on in the plan with a functioning mechanism … made vs miss or made in a

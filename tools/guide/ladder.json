@@ -1,0 +1,124 @@
+{
+  "source": "usab",
+  "note": "Eight skill areas, eight stages. Content and order from the four levels of the USA Basketball curriculum (set by mastery, not age). Splitting each level into two stages is Luther's design (Framework v1, 30 Nov 2026).",
+  "levels": {
+    "Introductory": [1, 2],
+    "Foundational": [3, 4],
+    "Advanced": [5, 6],
+    "Performance": [7, 8]
+  },
+  "areas": [
+    {
+      "id": "ballHandling",
+      "title": "Ball handling and dribbling",
+      "individual": true,
+      "entries": [
+        {"stages": [1], "learns": "Holding the ball. Moving it from hand to hand. Triple-threat position."},
+        {"stages": [2], "learns": "The first dribble on the spot, then dribbling forward at a walk, a jog and a sprint."},
+        {"stages": [3], "learns": "Protecting the ball in triple threat against a partner. Stationary ball handling: taps, around the body, around the knees, figure 8. Stationary dribbles: wall, rhythm, figure 8, pendulum, behind the back."},
+        {"stages": [4], "learns": "Dribbling on the move: speed dribble, crossover, retreat crossover, hesitation. Then behind the back, between the legs and spin."},
+        {"stages": [5], "learns": "Stationary one-dribble and two-dribble work. On the move with one ball: in-and-out dribble, combination moves."},
+        {"stages": [6], "learns": "On the move with two balls: speed dribble, crossover, behind the back, between the legs. Dribbling into a pass to a stationary target."},
+        {"stages": [7], "learns": "Stationary handling with one ball and a tennis ball, hand speed, two-ball figure-8 variations."},
+        {"stages": [8], "learns": "Dribbling with a purpose: scoring by position, relieving pressure, creating passing lanes, splitting double teams. Two-ball full-court combinations. Dribbling into a pass to a moving target."}
+      ]
+    },
+    {
+      "id": "footwork",
+      "title": "Footwork and body control",
+      "individual": true,
+      "entries": [
+        {"stages": [1], "learns": "Stopping and landing balanced. Pivoting on one foot."},
+        {"stages": [2], "learns": "Running to a jump stop at a spot. Defensive stance. Sliding sideways without crossing the feet."},
+        {"stages": [3], "learns": "Front and reverse pivots through 180 degrees."},
+        {"stages": [4], "learns": "Changing direction and speed under control, pushing off the foot opposite the new direction."},
+        {"stages": [5, 6, 7, 8], "learns": "The curriculum repeats pivoting and change of direction and speed at both levels, and adds defensive stance and 360-degree movement.", "detailPending": "Only the curriculum's headings were read; these stages still need their detail."}
+      ]
+    },
+    {
+      "id": "passing",
+      "title": "Passing and receiving",
+      "individual": true,
+      "entries": [
+        {"stages": [1], "learns": "Two-hand bounce pass and chest pass to the coach or a wall. Catching your own dribble and your own pass off a wall."},
+        {"stages": [2], "learns": "Bounce and chest passes to a teammate, two hands then one. Catching a teammate's pass on a jump stop with a \"W\" hand target, then triple threat."},
+        {"stages": [3], "learns": "Stationary: wrap-around bounce pass, overhead pass, pass fake. Catching as a scoring threat. Stepping to meet the pass. Handling a bad pass."},
+        {"stages": [4], "learns": "One player moving: four-corner passing, full-court passing lay-ups. Two players moving: side-centre-side, three-player and five-player weave. Numbers advantage: 2 on 1, 3 on 2."},
+        {"stages": [5], "learns": "Above-shoulder passing. Entry passes: off the dribble, away from the defence, to the perimeter, to the post. Pivoting to open a passing lane."},
+        {"stages": [6], "learns": "Passing against a zone: pass fakes, penetrate and kick. Passing to suit the receiver: post or guard, the shooter's pass. Giving targets on the perimeter and in the post. Giving up position to gain possession."},
+        {"stages": [7], "learns": "Passing out of a double team. Attacking a defence's tendencies. The no-look pass."},
+        {"stages": [8], "learns": "Timing and precision: the transition bounce pass in stride, the high-low touch pass. Decisions off the on-ball screen. Squaring up on the catch to suit the situation."}
+      ]
+    },
+    {
+      "id": "shooting",
+      "title": "Shooting and finishing",
+      "individual": true,
+      "entries": [
+        {"stages": [1], "learns": "Shooting form: balance, elbow, eyes, follow-through. Shooting to yourself from one knee, then standing, then against a wall, one hand then two."},
+        {"stages": [2], "learns": "Shooting at a hoop, lowered if needed, one hand then two."},
+        {"stages": [3], "learns": "One-hand form shooting from one step out. Two-hand form without a jump, then with a jump. Shooting from a self-pass and from a hop. A five-minute warm-up shooting routine."},
+        {"stages": [4], "learns": "Lay-ups from the strong side. Shooting from a pass: standing, then on a one-two step, then on a hop. Shooting off one dribble. A free-throw routine."},
+        {"stages": [5], "learns": "Lay-ups: finger roll, reverse, three-way Mikan, finishing through contact. Shooting off the dribble on a hop and on a one-two step."},
+        {"stages": [6], "learns": "Three-point shooting. Shooting off screens. Post players: shooting off a pass and a progression of post moves."},
+        {"stages": [7], "learns": "The floater. Crafty finishes: step-through, spin, double pump. The step-back."},
+        {"stages": [8], "learns": "A quicker release off the pass. Shot selection. Free throws under pressure."}
+      ]
+    },
+    {
+      "id": "rebounding",
+      "title": "Rebounding",
+      "individual": true,
+      "entries": [
+        {"stages": [1, 2], "learns": "Jumping, snatching the ball with two hands and pulling it to the chin."},
+        {"stages": [3], "learns": "Offensive: after the rebound, score or pass. Free-throw rebounding."},
+        {"stages": [4], "learns": "Defensive: blocking out with a pivot, then pivot and outlet pass. Free-throw rebounding."},
+        {"stages": [5], "learns": "Offensive: reading the angle of the rebound and moving for it."},
+        {"stages": [6], "learns": "Defensive: face-to-face, help-side block-outs, blocking out in rotation and when outnumbered."},
+        {"stages": [7, 8], "learns": "Tipping the ball. Getting the ball out of the area. Assigned offensive rebounding areas."}
+      ]
+    },
+    {
+      "id": "screening",
+      "title": "Screening",
+      "individual": false,
+      "closedUntil": "U14",
+      "entries": [
+        {"stages": [1, 2], "learns": "Nothing. The Introductory level has no screening.", "empty": true},
+        {"stages": [3], "learns": "Setting a screen. Using a screen."},
+        {"stages": [4], "learns": "Cutting off a screen: back, curl, flare, straight. The screener's reaction to each cut. Defending by going over the top and by switching."},
+        {"stages": [5], "learns": "Setting and using off-ball screens according to the defence. Spacing."},
+        {"stages": [6], "learns": "Defending off-ball and on-ball screens."},
+        {"stages": [7], "learns": "Tactical off-ball screens: slip, flare, re-screen, screen the screener. Tactical on-ball screens: slips, side screens, re-screens."},
+        {"stages": [8], "learns": "Defending the blind screen. Rotations against the pick and roll: hedge, recover, help side."}
+      ]
+    },
+    {
+      "id": "teamDefence",
+      "title": "Team defence",
+      "individual": false,
+      "entries": [
+        {"stages": [1, 2], "learns": "Guarding one player: between the player and the basket, an arm's length away, eyes on the waist."},
+        {"stages": [3], "learns": "On-ball defence, steering the dribbler to the sideline or baseline. Denying the pass."},
+        {"stages": [4], "learns": "Help side. Rotation. Getting back in transition."},
+        {"stages": [5], "learns": "Closeouts. Taking away the middle. Defending the backdoor cut, bumping cutters, post denial. Post and perimeter defence."},
+        {"stages": [6], "learns": "Run and jump, trapping, zone and press defences. Time and score. Defending inbounds plays. Scramble situations. Zone defence stays closed until U16."},
+        {"stages": [7, 8], "learns": "Help the helper. Full-court pressure with 1-2-1-1 press variations and trapping."}
+      ]
+    },
+    {
+      "id": "teamOffence",
+      "title": "Team offence",
+      "individual": false,
+      "entries": [
+        {"stages": [1], "learns": "Spreading out about 12 feet apart. Knowing the spots on the floor."},
+        {"stages": [2], "learns": "Inbounding the ball. Spacing to markers. Running lanes from defence to offence."},
+        {"stages": [3], "learns": "Using a numbers advantage in transition. Lane responsibilities."},
+        {"stages": [4], "learns": "Half-court spacing with basket cuts. Moving without the ball. Motion concepts, taught from 3 on 3."},
+        {"stages": [5], "learns": "Primary and secondary transition. Reading advantage and disadvantage. Half-court spacing and motion."},
+        {"stages": [6], "learns": "Sets built on personnel. Attacking a zone. Press break. Inbounds plays. Free-throw, jump-ball and time-and-score situations. Team rebounding."},
+        {"stages": [7, 8], "learns": "Primary and secondary transition. Weak-side play. Strategy."}
+      ]
+    }
+  ]
+}

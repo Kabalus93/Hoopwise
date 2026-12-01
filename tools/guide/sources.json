@@ -1,0 +1,63 @@
+[
+  {
+    "id": "usab",
+    "title": "USA Basketball Youth Development Guidebook, Second Edition",
+    "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+    "use": "The skill ladder; technical drills for every rung",
+    "note": "This copy sits on a club's website; the book is published by USA Basketball."
+  },
+  {
+    "id": "mini2022",
+    "title": "DBB Mini-Basketball Guide (Minileitfaden), 2022",
+    "url": "https://basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+    "use": "Games and exercises for U8 to U12; mini rules"
+  },
+  {
+    "id": "dbbFramework2016",
+    "title": "DBB Guide for Training Children and Young People (framework training plan), 2016",
+    "url": "https://basketball-bund.de/wp-content/uploads/sites/2/2021/10/1.10-Leitfaden-fuer-das-Training-mit-Kindern-und-Jugendlichen.pdf",
+    "use": "When each skill is introduced, U10 to U20"
+  },
+  {
+    "id": "fibaMiniZh",
+    "title": "FIBA Mini-Basketball Coaching Manual, Chinese edition",
+    "url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-mini-basketball-chn.pdf",
+    "use": "Games for the youngest groups; the official Chinese terms"
+  },
+  {
+    "id": "jrnba",
+    "title": "Jr. NBA practice plans",
+    "url": "https://jr.nba.com/jr-nba-practice-plans",
+    "use": "Extra games where a slot is still empty"
+  },
+  {
+    "id": "nbaYouth",
+    "title": "NBA and USA Basketball Youth Guidelines",
+    "url": "https://youthguidelines.nba.com",
+    "use": "Load and rest limits"
+  },
+  {
+    "id": "fibaRules",
+    "title": "FIBA coaches' site, mini-basketball rule changes",
+    "url": "https://wabc.fiba.com/?p=187",
+    "use": "Ball and basket for U6 to U12; no zone before U16; shot clock from U14"
+  },
+  {
+    "id": "cbaReport",
+    "title": "China Youth Daily report on the CBA skill-level tests (2024)",
+    "url": "http://sports.youth.cn/basketball/202407/t20240715_15382088.htm",
+    "use": "The 2-second error penalty; what CBA levels 1 and 5 include"
+  },
+  {
+    "id": "xinhua2026",
+    "title": "Xinhua report on the 2026 national mini-basketball finals",
+    "url": "https://news.ifeng.com/c/8vNZAG2WJDi",
+    "use": "The CBA skill level required at U8, U10 and U12"
+  },
+  {
+    "id": "hoopwise",
+    "title": "HoopWise original",
+    "url": null,
+    "use": "Luther's own design, marked as such"
+  }
+]

@@ -45,6 +45,45 @@ def load():
     return tabs, items
 
 
+GUIDE_AGES = ["U6", "U8", "U10", "U12", "U14", "U16"]
+GUIDE_STATUS = ["draft", "piloted", "confirmed"]
+_LADDER = json.load(open(os.path.join(ROOT, "tools", "guide", "ladder.json")))
+GUIDE_AREAS = {a["id"] for a in _LADDER["areas"]}
+
+
+def guide_fields(i, where):
+    """The HoopWise Guide's fields (1 Dec 2026), all optional:
+    rungs     ["passing.3", …]: the rungs this item serves (tools/guide/ladder.json);
+    role      technical | game: what it is in a rung's slot;
+    suits     ["U8", "U10"]: the Guide age groups it suits (the library's own
+              `age` stays where it is filed; U7 is not a Guide age);
+    status    draft | piloted | confirmed: proven in use (not `verification`,
+              which is checked against the source);
+    dose      {"sets": 3, "reps": 10, "unit": "passes"} | {"sets": 1, "seconds": 45}
+              | {"text": "2 games to 8 makes"}: the default dose a phase can change."""
+    errors = []
+    for r in i.get("rungs") or []:
+        area, _, stage = r.partition(".")
+        if area not in GUIDE_AREAS or stage not in [str(n) for n in range(1, 9)]:
+            errors.append(f"{where}: rung {r}")
+    if i.get("rungs") and i.get("role") not in ("technical", "game"):
+        errors.append(f"{where}: an item with rungs needs role technical|game")
+    if i.get("role") is not None and i.get("role") not in ("technical", "game"):
+        errors.append(f"{where}: role {i.get('role')}")
+    for a in i.get("suits") or []:
+        if a not in GUIDE_AGES: errors.append(f"{where}: suits {a}")
+    if i.get("status") is not None and i["status"] not in GUIDE_STATUS:
+        errors.append(f"{where}: status {i['status']}")
+    d = i.get("dose")
+    if d is not None:
+        kinds = [k for k in ("seconds", "reps", "text") if d.get(k) is not None]
+        if len(kinds) != 1:
+            errors.append(f"{where}: dose needs exactly one of seconds, reps, text")
+        if kinds and kinds[0] != "text" and not isinstance(d.get("sets", 1), int):
+            errors.append(f"{where}: dose sets must be a whole number")
+    return errors
+
+
 def validate(items):
     errors = []
     keys = set()
@@ -77,6 +116,7 @@ def validate(items):
         s = i.get("series")
         if s is not None and (not s.get("name") or not isinstance(s.get("level"), int)):
             errors.append(f"{where}: series needs name and an integer level")
+        errors += guide_fields(i, where)
         if "seq" not in i:
             top += 1
             i["seq"] = top

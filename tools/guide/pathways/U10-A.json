@@ -1,0 +1,107 @@
+{
+  "age": "U10",
+  "track": "A",
+  "entry": 4,
+  "target": 5,
+  "summary": "Secures the whole Foundational level, then moves into the first Advanced stage: combination dribbles, entry passes and a range of finishes.",
+  "note": "Two things A cannot use at this age, whatever the stage: screens and zone defence. The age rules close both. The German framework introduces the stage 5 skills at 12 to 13; watch how the A group copes when phase 2 starts.",
+  "phases": [
+    {
+      "phase": 1,
+      "purpose": "Entry test, then secure stage 4",
+      "entryTest": true,
+      "targets": [
+        {"rungs": ["ballHandling.4"], "text": "Ball handling 4, in full."},
+        {"rungs": ["footwork.4"], "text": "Footwork 4, in full."},
+        {"rungs": ["passing.4"], "text": "Passing 4, in full."},
+        {"rungs": ["shooting.4"], "text": "Shooting 4, in full."}
+      ],
+      "game": {
+        "text": "Team offence 3: Kontinuum, with Rebounding 4 as a second teaching point",
+        "teamRungs": ["teamOffence.3"],
+        "teachingPoints": ["rebounding.4"],
+        "forms": [{"rung": "teamOffence.3"}]
+      },
+      "routine": [
+        {"rungs": ["ballHandling.3", "footwork.3", "passing.3", "shooting.3"], "from": "top", "text": "The stage 3 rungs at the top level of their series", "reading": "the four stage 3 targets of U10 B phase 1"}
+      ],
+      "checks": [
+        "Uses every stage 4 dribble move on the move.",
+        "Completes a three-player weave, a 2 on 1 and a 3 on 2.",
+        "Shoots off a pass on the move and off one dribble.",
+        "Blocks out, then makes an outlet pass."
+      ]
+    },
+    {
+      "phase": 2,
+      "purpose": "Introduce stage 5",
+      "targets": [
+        {"rungs": ["ballHandling.5"], "text": "Ball handling 5."},
+        {"rungs": ["passing.5"], "text": "Passing 5."},
+        {"rungs": ["shooting.5"], "part": 1, "covers": "Finger roll, reverse lay-up, three-way Mikan, finishing through contact.", "text": "Shooting 5, first half: finger roll, reverse lay-up, three-way Mikan, finishing through contact."}
+      ],
+      "game": {
+        "text": "Team defence 4: Transition-Kontinuum",
+        "teamRungs": ["teamDefence.4"],
+        "forms": [{"rung": "teamDefence.4"}]
+      },
+      "routine": [
+        {"rungs": ["ballHandling.4"], "text": "Ball handling 4."},
+        {"rungs": ["passing.4"], "text": "Passing 4."},
+        {"rungs": ["shooting.4"], "text": "Shooting 4."}
+      ],
+      "checks": [
+        "Links two dribble moves without stopping.",
+        "Uses an in-and-out dribble.",
+        "Makes an entry pass off the dribble and away from the defender.",
+        "Finishes with a finger roll and a reverse lay-up."
+      ]
+    },
+    {
+      "phase": 3,
+      "purpose": "Stage 5 against a defender",
+      "targets": [
+        {"rungs": ["shooting.5"], "part": 2, "covers": "Off the dribble on a hop and on a one-two step.", "text": "Shooting 5, second half: off the dribble on a hop and on a one-two step."},
+        {"rungs": ["footwork.5"], "text": "Footwork 5."}
+      ],
+      "game": {
+        "text": "Team offence 4: 3-3(+2) on two baskets. Team defence 5: 3 v 3 on one basket without the neutral passer.",
+        "teamRungs": ["teamOffence.4", "teamDefence.5"],
+        "forms": [{"rung": "teamOffence.4"}, {"rung": "teamDefence.5"}]
+      },
+      "routine": [
+        {"rungs": ["ballHandling.5"], "text": "Ball handling 5."},
+        {"rungs": ["passing.5"], "text": "Passing 5."},
+        {"rungs": ["shooting.5"], "part": 1, "text": "The finishes from phase 2."}
+      ],
+      "checks": [
+        "Shoots off the dribble on a hop and on a one-two step.",
+        "Closes out on a shooter and takes away the middle.",
+        "Stays in a stance while moving in any direction."
+      ]
+    },
+    {
+      "phase": 4,
+      "purpose": "Stage 5 in 4 v 4, then the exit test",
+      "targets": [],
+      "targetsNote": "No new individual rung. Rebounding 5 as a teaching point in the game.",
+      "game": {
+        "text": "Team offence 5: Minispiel 4 v 4",
+        "teamRungs": ["teamOffence.5"],
+        "teachingPoints": ["rebounding.5"],
+        "forms": [{"rung": "teamOffence.5"}]
+      },
+      "routine": [
+        {"rungs": ["ballHandling.5", "footwork.5", "passing.5", "shooting.5"], "text": "All stage 5 rungs", "reading": "the stage 5 targets of phases 2 and 3"}
+      ],
+      "checks": [
+        "Exit test.",
+        "Keeps the stage 5 skills in 4 v 4.",
+        "Reads a numbers advantage and a disadvantage in transition.",
+        "Moves for the offensive rebound.",
+        "Outside check: CBA skill level 4."
+      ],
+      "exitTest": true
+    }
+  ]
+}

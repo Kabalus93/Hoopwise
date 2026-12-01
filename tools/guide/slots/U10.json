@@ -1,0 +1,319 @@
+{
+  "age": "U10",
+  "note": "The U10 rung map (U10 Programs C, B and A, 30 Nov 2026). Every rung used at U10 has one set of technical work and one game. Technical work from the USA Basketball curriculum and the German mini guide; every game from the mini guide, with its page. Which game goes with which rung is Luther's choice. libraryKeys / libraryKey name the library items once they are written; until then the slot is pending.",
+  "slots": [
+    {
+      "rungs": ["ballHandling.1", "ballHandling.2"],
+      "technical": {
+        "text": "Holding the ball, hand to hand, triple threat, first dribble on the spot, dribbling forward at a walk, a jog, a sprint.",
+        "sources": [
+          {"source": "usab", "ref": "Introductory"},
+          {"source": "mini2022", "ref": "Ballhandling · Ball handling", "page": "34"},
+          {"source": "mini2022", "ref": "Trommeln · Drumming", "page": "35"},
+          {"source": "mini2022", "ref": "Dribbling im Stand/Sitz · Seated and standing dribble", "page": "36"},
+          {"source": "mini2022", "ref": "Dribbling im Parcours · Dribble course, alone", "page": "37"}
+        ],
+        "libraryKeys": []
+      },
+      "game": {"name": "Box ball", "nameSource": "Kastenball", "source": "mini2022", "page": "70", "libraryKey": null}
+    },
+    {
+      "rungs": ["ballHandling.3"],
+      "technical": {
+        "text": "Triple threat against a partner. Straight-arm taps, around the body, around the knees, figure 8. Wall dribble, rhythm dribble, figure-8 dribble, pendulum, behind the back.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Dribble king", "nameSource": "Dribbelkönig", "source": "mini2022", "page": "40", "libraryKey": null}
+    },
+    {
+      "rungs": ["ballHandling.4"],
+      "technical": {
+        "text": "Speed dribble, crossover, retreat crossover, hesitation. Then behind the back, between the legs, spin.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Gate guards", "nameSource": "Wächterspiel", "source": "mini2022", "page": "93", "libraryKey": null}
+    },
+    {
+      "rungs": ["ballHandling.5"],
+      "technical": {
+        "text": "Stationary one-dribble and two-dribble work, in-and-out dribble, combination moves.",
+        "sources": [{"source": "usab", "ref": "Advanced"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Wild boar dribble", "nameSource": "Wildsaudribbeln", "source": "mini2022", "page": "92", "libraryKey": null}
+    },
+    {
+      "rungs": ["footwork.1"],
+      "technical": {
+        "text": "Stopping and landing balanced, pivoting on one foot.",
+        "sources": [
+          {"source": "usab", "ref": "Introductory"},
+          {"source": "mini2022", "ref": "Verhinderter Zusammenstoß · Near miss", "page": "41"},
+          {"source": "mini2022", "ref": "Bäumchen wechsel dich · Change trees", "page": "41"}
+        ],
+        "libraryKeys": []
+      },
+      "game": {"name": "Stop tag", "nameSource": "Abstoppen-Fangspiel", "source": "mini2022", "page": "77", "libraryKey": null}
+    },
+    {
+      "rungs": ["footwork.2"],
+      "technical": {
+        "text": "Running to a jump stop at a spot, defensive stance, sliding sideways.",
+        "sources": [{"source": "usab", "ref": "Introductory"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Freeze", "nameSource": "Einfrieren mit Ball (Eismann)", "source": "mini2022", "page": "42", "libraryKey": null}
+    },
+    {
+      "rungs": ["footwork.3"],
+      "technical": {
+        "text": "Front and reverse pivots.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Pivot tag", "nameSource": "Sternschritthasche", "source": "mini2022", "page": "42", "libraryKey": null}
+    },
+    {
+      "rungs": ["footwork.4"],
+      "technical": {
+        "text": "Changing direction and speed under control.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "\"Hello, away\" tag", "nameSource": "Hallo-Weg-Fangen", "source": "mini2022", "page": "78", "libraryKey": null}
+    },
+    {
+      "rungs": ["footwork.5"],
+      "technical": {
+        "text": "Defensive stance, 360-degree movement.",
+        "sources": [{"source": "usab", "ref": "Advanced"}],
+        "libraryKeys": [],
+        "gap": "The ladder has only the headings for this rung."
+      },
+      "game": {"name": "Team gate dribble", "nameSource": "Team-Tordribbeln", "source": "mini2022", "page": "94", "libraryKey": null, "note": "Coached from the defender's side."}
+    },
+    {
+      "rungs": ["passing.1"],
+      "technical": {
+        "text": "Bounce and chest pass to the coach or a wall, catching your own dribble and your own wall pass.",
+        "sources": [
+          {"source": "usab", "ref": "Introductory"},
+          {"source": "mini2022", "ref": "Passen an die Wand · Wall passing", "page": "45"}
+        ],
+        "libraryKeys": []
+      },
+      "game": {"name": "Feeding", "nameSource": "Ballfüttern", "source": "mini2022", "page": "46", "libraryKey": null}
+    },
+    {
+      "rungs": ["passing.2"],
+      "technical": {
+        "text": "Bounce and chest pass to a teammate, catching on a jump stop with a \"W\" hand target.",
+        "sources": [
+          {"source": "usab", "ref": "Introductory"},
+          {"source": "mini2022", "ref": "Gassenaufstellung · Two lines", "page": "45"}
+        ],
+        "libraryKeys": []
+      },
+      "game": {"name": "Number passing", "nameSource": "Zahlenpassen", "source": "mini2022", "page": "54", "libraryKey": null}
+    },
+    {
+      "rungs": ["passing.3"],
+      "technical": {
+        "text": "Wrap-around bounce pass, overhead pass, pass fake, stepping to meet the pass, the imperfect-pass drill.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Tiger ball", "nameSource": "Tigerball", "source": "mini2022", "page": "53", "libraryKey": null}
+    },
+    {
+      "rungs": ["passing.4"],
+      "technical": {
+        "text": "Four-corner passing, full-court passing lay-ups, side-centre-side, three-player weave, 2 on 1, 3 on 2.",
+        "sources": [
+          {"source": "usab", "ref": "Foundational"},
+          {"source": "mini2022", "ref": "Passen in der Bewegung · Passing on the move", "page": "48"},
+          {"source": "mini2022", "ref": "In den Lauf passen · Pass into the run", "page": "51"}
+        ],
+        "libraryKeys": []
+      },
+      "game": {"name": "Give-and-go game", "nameSource": "Doppelpass", "source": "mini2022", "page": "84", "libraryKey": null}
+    },
+    {
+      "rungs": ["passing.5"],
+      "technical": {
+        "text": "Above-shoulder passing, entry passes off the dribble and away from the defence, pivoting to open a passing lane.",
+        "sources": [{"source": "usab", "ref": "Advanced"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Through the middle", "nameSource": "Durch die Mitte", "source": "mini2022", "page": "91", "libraryKey": null}
+    },
+    {
+      "rungs": ["shooting.1"],
+      "technical": {
+        "text": "Form (balance, elbow, eyes, follow-through). Shooting to yourself from one knee, then standing, then against a wall.",
+        "sources": [{"source": "usab", "ref": "Introductory"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Shooting course", "nameSource": "Wurfparcours", "source": "mini2022", "page": "59", "libraryKey": null}
+    },
+    {
+      "rungs": ["shooting.2"],
+      "technical": {
+        "text": "Shooting at a hoop, one hand then two.",
+        "sources": [
+          {"source": "usab", "ref": "Introductory"},
+          {"source": "mini2022", "ref": "Wurfideen · Shooting ideas", "page": "58"}
+        ],
+        "libraryKeys": []
+      },
+      "game": {"name": "Around the world", "nameSource": "Around the world", "source": "mini2022", "page": "60", "libraryKey": null}
+    },
+    {
+      "rungs": ["shooting.3"],
+      "technical": {
+        "text": "One-hand form from one step out, two-hand form without then with a jump, shooting from a self-pass and from a hop, the five-minute warm-up routine.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Bump", "nameSource": "Bump", "source": "mini2022", "page": "61", "libraryKey": null, "note": "The version without elimination."}
+    },
+    {
+      "rungs": ["shooting.4"],
+      "technical": {
+        "text": "Strong-side lay-ups. Shooting from a pass standing, on a one-two step, on a hop. Shooting off one dribble. A free-throw routine.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Lay-up ball", "nameSource": "Korblegerball", "source": "mini2022", "page": "101", "libraryKey": null, "note": "Check page 101 for what the players shoot at."}
+    },
+    {
+      "rungs": ["shooting.5"],
+      "technical": {
+        "text": "Finger roll, reverse lay-up, three-way Mikan, finishing through contact. Shooting off the dribble on a hop and on a one-two step.",
+        "sources": [{"source": "usab", "ref": "Advanced"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Cone shooting game", "nameSource": "Hütchen-Wurfspiel", "source": "mini2022", "page": "63", "libraryKey": null}
+    },
+    {
+      "rungs": ["rebounding.1", "rebounding.2"],
+      "technical": {
+        "text": "Jumping, snatching the ball with two hands, pulling it to the chin.",
+        "sources": [{"source": "usab", "ref": "Introductory"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Follow your shot", "nameSource": "Nachsetzen", "source": "mini2022", "page": "62", "libraryKey": null}
+    },
+    {
+      "rungs": ["rebounding.3"],
+      "technical": {
+        "text": "After an offensive rebound, score or pass.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Touchball", "nameSource": "Touchball", "source": "mini2022", "page": "63", "libraryKey": null}
+    },
+    {
+      "rungs": ["rebounding.4"],
+      "technical": {
+        "text": "Blocking out with a pivot, then pivot and outlet pass.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Continuous game, three teams", "nameSource": "Kontinuum", "source": "mini2022", "page": "105", "libraryKey": null, "note": "As a teaching point in Block 3."}
+    },
+    {
+      "rungs": ["rebounding.5"],
+      "technical": {
+        "text": "Reading the angle of the rebound and moving for it.",
+        "sources": [{"source": "usab", "ref": "Advanced"}],
+        "libraryKeys": []
+      },
+      "game": null,
+      "gap": "No game in the mini guide isolates it. It needs one from another source on the list, or it stays a teaching point."
+    },
+    {
+      "rungs": ["teamDefence.1", "teamDefence.2"],
+      "technical": {
+        "text": "Guarding one player, with its one-on-one tag game and full-court V-cut drill.",
+        "sources": [{"source": "usab", "ref": "Introductory"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Team gate dribble", "nameSource": "Team-Tordribbeln", "source": "mini2022", "page": "94", "libraryKey": null}
+    },
+    {
+      "rungs": ["teamDefence.3"],
+      "technical": {
+        "text": "On-ball defence to the sideline or baseline, denying the pass.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Ball into the end zone", "nameSource": "Bring den Ball in die Endzone", "source": "mini2022", "page": "95", "libraryKey": null}
+    },
+    {
+      "rungs": ["teamDefence.4"],
+      "technical": {
+        "text": "Help side, rotation, getting back in transition.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Transition game, four teams", "nameSource": "Transition-Kontinuum", "source": "mini2022", "page": "106", "libraryKey": null}
+    },
+    {
+      "rungs": ["teamDefence.5"],
+      "technical": {
+        "text": "Closeouts, taking away the middle, defending the backdoor cut, bumping cutters.",
+        "sources": [{"source": "usab", "ref": "Advanced"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "One-basket game, 3 v 3", "nameSource": "Spiele auf einen Korb", "source": "mini2022", "page": "103", "libraryKey": null, "note": "Without the neutral passer."}
+    },
+    {
+      "rungs": ["teamOffence.1"],
+      "technical": {
+        "text": "Spreading out, knowing the spots on the floor.",
+        "sources": [{"source": "usab", "ref": "Introductory"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "King ball", "nameSource": "Königsball/Turmball", "source": "mini2022", "page": "102", "libraryKey": null}
+    },
+    {
+      "rungs": ["teamOffence.2"],
+      "technical": {
+        "text": "Inbounding, spacing to markers, running lanes.",
+        "sources": [{"source": "usab", "ref": "Introductory"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "One-basket game with a neutral passer, 3-3+1", "nameSource": "Spiele auf einen Korb, 3-3+1", "source": "mini2022", "page": "103", "libraryKey": null}
+    },
+    {
+      "rungs": ["teamOffence.3"],
+      "technical": {
+        "text": "Using a numbers advantage in transition, lane responsibilities.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Continuous game, three teams", "nameSource": "Kontinuum", "source": "mini2022", "page": "105", "libraryKey": null}
+    },
+    {
+      "rungs": ["teamOffence.4"],
+      "technical": {
+        "text": "Half-court spacing with basket cuts, moving without the ball (the cutthroat drill), motion taught from 3 on 3.",
+        "sources": [{"source": "usab", "ref": "Foundational"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Two baskets with sideline passers, 3-3(+2)", "nameSource": "3-3(+2)", "source": "mini2022", "page": "104", "libraryKey": null}
+    },
+    {
+      "rungs": ["teamOffence.5"],
+      "technical": {
+        "text": "Primary and secondary transition, reading advantage and disadvantage, half-court spacing and motion.",
+        "sources": [{"source": "usab", "ref": "Advanced"}],
+        "libraryKeys": []
+      },
+      "game": {"name": "Mini game 4 v 4", "nameSource": "Minispiel 4-4", "source": "mini2022", "page": "98", "libraryKey": null}
+    }
+  ]
+}

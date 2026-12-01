@@ -184,6 +184,20 @@ struct LibraryActivity: Codable, Identifiable, Hashable {
     var series: LibrarySeriesRef? = nil
     /// Dropped from the library; the key stays so old plans still resolve.
     var removed: Bool? = nil
+
+    // MARK: The HoopWise Guide (1 Dec 2026). All optional; checked by
+    // tools/library/gen.py against tools/guide/ladder.json.
+
+    /// The rungs this item serves ("passing.3").
+    var rungs: [String]? = nil
+    /// technical | game — its part in a rung's slot.
+    var role: String? = nil
+    /// The Guide age groups it suits (the library `age` is where it is filed).
+    var suits: [String]? = nil
+    /// draft | piloted | confirmed — proven in use (not `verification`).
+    var status: String? = nil
+    /// The default dose; a phase can change it.
+    var dose: GuideDose? = nil
     /// The reviewed edit laid over this row (`LibraryEdit`), never in the
     /// bundled JSON.
     var edit: LibraryEdit? = nil
