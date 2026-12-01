@@ -40,7 +40,6 @@ rate U10|routine|Overhead pass|0,3,0,0,0,1,0,2
 rate U10|routine|Fake pass with three players|0,3,0,0,1,2,0,1
 rate U10|routine|Imperfect pass: block, grab, chin|1,3,0,0,0,1,0,2
 rate U10|routine|Passing and catching on the move|1,3,0,0,2,2,0,2
-rate U10|routine|Full-court passing lay-ups|0,0,0,0,0,0,0,0
 rate U10|routine|Three-player weave|1,3,0,2,1,2,0,2
 rate U10|routine|Two-ball partner passing: one-hand chest and bounce|0,3,0,0,0,1,0,1
 rate U10|routine|Above-shoulder passing with two balls|1,3,0,0,0,1,0,2

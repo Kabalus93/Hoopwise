@@ -1,0 +1,38 @@
+{
+ "U10|game|One-basket game with a neutral passer, 3 v 3 + 1": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|Two baskets with sideline passers, 3 v 3 (+2)": {
+  "verdict": "fix",
+  "problems": [
+   "pointsZh[3] '允许出现一次两次运球违例' reads as 'one or two double-dribble violations'; the page allows ONE double dribble (Doppeldribbling ist einmal erlaubt). Quoted the term: 一次“两次运球”违例."
+  ],
+  "fixed": {
+   "pointsZh": [
+    "犯规，按书中“单篮筐比赛”的教学提示（目录第103页）：有争议时，教练把情况重演一遍，解释为什么是或不是犯规。第一条简单规则：防守人站定、进攻人撞上去，是进攻犯规；防守人妨碍进攻人动作的其他任何身体接触，都是防守犯规。",
+    "如果之前已经在游戏和练习中介绍并练过两次运球违例，就在比赛中引入，由传球人监督。",
+    "走步（急停和开始运球时）开始时从宽判罚，专门练过几次之后再严格判罚；比赛的流畅性优先。",
+    "初学者和较弱的球员在运球违例和走步上可以放宽，例如允许出现一次“两次运球”违例，或开始、结束运球时可以多走一步。要让较好的球员明白，对他们判得更严是一种认可。"
+   ]
+  }
+ },
+ "U10|game|Mini game 4 v 4": {
+  "verdict": "fix",
+  "problems": [
+   "'Zone' reading is right (DBB Miniregeln 2024 p.2: 'Drei-Punkte-Wurf außerhalb der Zone'; the guide p.101 names 'außerhalb der Zone oder außerhalb der Dreipunktlinie' as two different lines, so Zone is the restricted area, not a three-point line or a zone defence). In English 'the zone' alone can be misread as zone defence: added '(the key)' in steps[6] and howItRuns; the Chinese 限制区 already says it."
+  ],
+  "fixed": {
+   "steps": [
+    "Play 4 against 4 (3 against 3 at U8); in training the coaches are the referees.",
+    "Penalise all violations, especially the time rules, generously and in line with each child's obvious technical ability; when in doubt, explain decisions and penalties briefly.",
+    "Play an almost contact-free game (recommended especially at U8): slapping or ripping the ball out of the hands is not allowed, nor is clutching the player with the ball, even without touching them.",
+    "On the technical rules, step in when the violation gave too big an advantage; set individual standards rather than treating all children the same, especially in very mixed groups.",
+    "Defend man-to-man without double teams; match the intensity (e.g. full or half court) to the other team's level; between teams of equal strength, full-court defence makes sense.",
+    "On offence there are no screens at all (hand-offs included): teamwork, finding the open player and give-and-go are the ways to score.",
+    "Ideally play with a (lighter) mini ball or a size-4 ball. Every basket counts two points; a shot from outside the zone (the key) counts three."
+   ],
+   "howItRuns": "The target game of mini-basketball, 4 against 4 (3 against 3 at U8), with the coach as referee in training. Teaching the basics and every child's development come before winning. Calls are generous and suited to each child, play is almost without contact, the defence is man-to-man without double teams, and on offence there are no screens or hand-offs at all: teamwork, finding the open player and give-and-go. A basket counts two, a shot from outside the zone (the key) three. The game is varied by numbers and by dribbling and passing rules."
+  }
+ }
+}

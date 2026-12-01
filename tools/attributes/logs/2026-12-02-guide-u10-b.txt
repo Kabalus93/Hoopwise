@@ -1,0 +1,32 @@
+rate U10|routine|Full-court defence against a zigzag dribbler|2,0,0,0,0,1,3,3
+rate U10|routine|Help side defence|1,1,0,0,0,3,3,2
+rate U10|routine|Rotation defence: over and down|1,0,0,0,0,3,3,2
+rate U10|routine|Closeouts: top foot, short and long|0,0,0,0,0,2,3,2
+rate U10|routine|Defending the backdoor cut: open up or flip the head|0,0,0,0,0,2,3,2
+rate U10|routine|Bumping cutters from denial|0,1,0,0,0,2,3,2
+rate U10|routine|Lay-ups from the strong side|1,0,1,3,0,1,0,3
+rate U10|routine|Finger roll lay-up|0,0,0,3,0,1,0,2
+rate U10|routine|Finishing a lay-up with contact|2,0,0,3,0,1,0,2
+rate U10|routine|Two-hand bounce pass to a teammate|0,3,0,0,0,1,0,2
+rate U10|routine|Pass into the run behind an obstacle|0,3,0,2,1,1,0,2
+rate U10|routine|Four-corner passing|1,3,0,0,1,2,0,2
+rate U10|routine|Side-centre-side passing|0,3,0,2,1,1,0,2
+rate U10|routine|Inbounding the basketball|0,3,0,0,1,3,0,2
+rate U10|routine|Lane responsibilities in transition|2,2,0,3,2,3,0,2
+rate U10|routine|Half-court spacing with basket cuts|1,3,0,0,2,3,1,2
+rate U10|routine|Motion concepts|0,2,0,0,2,3,0,1
+rate U10|routine|Primary and secondary transition|1,2,1,2,2,3,1,2
+rate U10|routine|Half-court spacing and motion with screens|1,2,0,0,3,3,1,2
+rate U10|smallGames|Ball into the end zone|2,2,0,0,2,2,2,2
+rate U10|compete|Alley drill|2,0,1,2,0,1,3,2
+rate U10|compete|Cone drill: sprint around and defend the dribbler|2,0,0,0,0,1,3,3
+rate U10|compete|Deny the ball on the wing|1,1,0,1,1,2,3,2
+rate U10|compete|Three on two with a trailer|1,2,1,2,2,3,3,3
+rate U10|compete|Advantage opportunities in transition|1,3,1,2,3,3,1,2
+rate U10|compete|Cutthroat|0,2,1,1,1,3,2,1
+rate U10|compete|Continuous three on two: advantage or disadvantage|1,2,1,2,3,3,2,1
+rate U10|game|Transition game, four teams|1,2,1,2,3,3,2,2
+rate U10|game|One-basket game, 3 v 3|2,2,2,2,3,3,3,2
+rate U10|game|One-basket game with a neutral passer, 3 v 3 + 1|2,3,1,2,3,3,2,1
+rate U10|game|Two baskets with sideline passers, 3 v 3 (+2)|2,3,2,2,2,3,2,2
+rate U10|game|Mini game 4 v 4|2,3,2,2,3,3,2,2

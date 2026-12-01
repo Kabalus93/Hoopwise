@@ -833,14 +833,18 @@
             "ref": "Introductory"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Inbounding the basketball",
+          "U8|compete|Spacing",
+          "U8|compete|Transition from Defense to Offense"
+        ]
       },
       "game": {
         "name": "One-basket game with a neutral passer, 3-3+1",
         "nameSource": "Spiele auf einen Korb, 3-3+1",
         "source": "mini2022",
         "page": "103",
-        "libraryKey": null
+        "libraryKey": "U10|game|One-basket game with a neutral passer, 3 v 3 + 1"
       }
     },
     {
@@ -855,14 +859,17 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Lane responsibilities in transition",
+          "U10|compete|Advantage opportunities in transition"
+        ]
       },
       "game": {
         "name": "Continuous game, three teams",
         "nameSource": "Kontinuum",
         "source": "mini2022",
         "page": "105",
-        "libraryKey": null
+        "libraryKey": "U10|game|Continuous game, three teams"
       }
     },
     {
@@ -877,14 +884,18 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Half-court spacing with basket cuts",
+          "U10|compete|Cutthroat",
+          "U10|routine|Motion concepts"
+        ]
       },
       "game": {
         "name": "Two baskets with sideline passers, 3-3(+2)",
         "nameSource": "3-3(+2)",
         "source": "mini2022",
         "page": "104",
-        "libraryKey": null
+        "libraryKey": "U10|game|Two baskets with sideline passers, 3 v 3 (+2)"
       }
     },
     {
@@ -899,14 +910,18 @@
             "ref": "Advanced"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Primary and secondary transition",
+          "U10|compete|Continuous three on two: advantage or disadvantage",
+          "U10|routine|Half-court spacing and motion with screens"
+        ]
       },
       "game": {
         "name": "Mini game 4 v 4",
         "nameSource": "Minispiel 4-4",
         "source": "mini2022",
         "page": "98",
-        "libraryKey": null
+        "libraryKey": "U10|game|Mini game 4 v 4"
       }
     }
   ]

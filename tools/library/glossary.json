@@ -1504,12 +1504,12 @@
   "source": "Already in the glossary as 'trap (two defenders trap the ball handler)'; same term."
  },
  "gate (two cones a player must get through)": {
-  "zh": "球门（标志桶门）",
-  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+  "zh": "门（标志桶门）",
+  "source": "Not found in an opened official Chinese source; built for batch 17 (DBB mini guide games and USA Basketball drills), unconfirmed. Batch 17 items say both 球门 (ball-handling group) and 门 (footwork group) — to settle in Luther's review."
  },
  "guard (gate guard, DBB Wächter)": {
   "zh": "守门人",
-  "source": "Not found in an opened official Chinese source; built for batch 17 (USA Basketball Foundational/Advanced ball handling), unconfirmed."
+  "source": "Not found in an opened official Chinese source; built for batch 17 from the DBB mini guide's Wächterspiel (Gate guards), unconfirmed."
  },
  "knock the ball out (with the free hand)": {
   "zh": "把球打出去",
@@ -1547,17 +1547,9 @@
   "zh": "逼向底线",
   "source": "Not in an opened Chinese source; built from 底线 (Mini CN p.18 item 11), unconfirmed"
  },
- "top foot (USA Basketball: the defender's foot closest to the rim, set ahead)": {
-  "zh": "上方脚",
-  "source": "Built, literal; not in an opened Chinese source, unconfirmed"
- },
  "free foot (non-pivot foot, DBB Spielbein)": {
   "zh": "活动脚",
   "source": "Built as the opposite of 轴心脚 (Mini CN p.18 item 11); not in an opened Chinese source, unconfirmed"
- },
- "gate (two cones to dribble through)": {
-  "zh": "门",
-  "source": "Not in an opened Chinese source; plain wording, unconfirmed"
  },
  "iceman (DBB Eismann, the player who turns round in Freeze)": {
   "zh": "冰人",
@@ -1913,6 +1905,90 @@
  },
  "cone catcher (DBB Hütchenfänger)": {
   "zh": "标志桶接球器",
-  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed The rebounding group's entry for the same list says 锥形接球筐 — to settle in Luther's review."
+ },
+ "basket cut (cut to the basket after a pass)": {
+  "zh": "切向篮下",
+  "source": "Built from the glossary's 'cut (to the basket)' (切入, Mini CN p.37) and 篮下; batch 17 (team offence), unconfirmed"
+ },
+ "direct cut (straight to the ball, e.g. to the free-throw line)": {
+  "zh": "直切要球",
+  "source": "Not in an opened Chinese source; built for batch 17 (team offence), unconfirmed"
+ },
+ "inbounder (the player making the throw-in)": {
+  "zh": "掷界外球的球员",
+  "source": "Built from the glossary's 'throw in / inbound the ball' (掷界外球, Shaanxi 竞赛规程 九（一）5); batch 17 (team offence), unconfirmed"
+ },
+ "outlet player (receives the outlet pass from the rebounder)": {
+  "zh": "接应人",
+  "source": "Not in an opened Chinese source; built for batch 17 (team offence), unconfirmed; 接应 is everyday fast-break wording. Kept apart from 'outlet = 出球点'"
+ },
+ "Cutthroat (USA Basketball team drill: a team that scores stays on offence)": {
+  "zh": "Cutthroat得分留场赛",
+  "source": "Batch 17 (team offence): the English name kept (a literal 割喉 is not wanted for children), with a plain description; unconfirmed"
+ },
+ "primary break / secondary break (transition)": {
+  "zh": "第一波快攻 / 第二波快攻",
+  "source": "Built from 快攻 (Mini CN p.34); batch 17 (team offence), unconfirmed"
+ },
+ "motion offence / motion concepts": {
+  "zh": "移动进攻 / 移动进攻的原则",
+  "source": "Not in an opened Chinese source; built for batch 17 (team offence), unconfirmed"
+ },
+ "advantage / disadvantage (in numbers)": {
+  "zh": "人数优势 / 人数劣势",
+  "source": "Built beside the glossary's overload = 以多打少; batch 17 (team offence), unconfirmed"
+ },
+ "five on zero (5 on 0, no defenders)": {
+  "zh": "5打0",
+  "source": "Built from the glossary's 2 on 1 / 3 on 2 = 2打1 / 3打2; batch 17 (team offence), unconfirmed"
+ },
+ "fill the lanes (fast break)": {
+  "zh": "跑满各条跑道",
+  "source": "Built from the glossary's running lanes = 跑道; batch 17 (team offence), unconfirmed"
+ },
+ "trailer (fast break: the player a step or two behind the ball for a reversal)": {
+  "zh": "拖后跟进的球员",
+  "source": "Not in an opened Chinese source; built for batch 17 (team offence), unconfirmed; not the defensive 'trailer' (回防人)"
+ },
+ "bank shot (jump shot off the glass)": {
+  "zh": "打板跳投 / 打板投篮",
+  "source": "Built from the glossary's 'toss the ball off the backboard' (把球打板); batch 17 (team offence), unconfirmed"
+ },
+ "re-screen (screen again: a back screen into a down screen)": {
+  "zh": "再掩护",
+  "source": "Built from 掩护 (the glossary's screen); batch 17 (team offence), unconfirmed"
+ },
+ "flare (reject a screen by drifting away from it)": {
+  "zh": "外飘",
+  "source": "Same wording as the glossary's 'fade' (外飘); batch 17 (team offence), unconfirmed"
+ },
+ "the point (the top position of a motion set)": {
+  "zh": "顶端（控球位置）",
+  "source": "Not in an opened Chinese source; built for batch 17 (team offence), unconfirmed"
+ },
+ "jump ball": {
+  "zh": "跳球",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 12 (跳球和交替拥有)"
+ },
+ "sideline and end-line passers (DBB Passgeber an den Seiten- und Endlinien)": {
+  "zh": "边线和底线上的传球人",
+  "source": "Built from 边线 / 底线 (Mini CN p.18 item 11) and the glossary's neutral passer; batch 17 (team offence), unconfirmed"
+ },
+ "Mini game (DBB Minispiel, the target game 4 v 4)": {
+  "zh": "小篮球比赛（目标比赛）",
+  "source": "Built for the DBB mini guide p.98 (8.3 Das Minispiel); 小篮球 as in 中国小篮球联赛; unconfirmed"
+ },
+ "experience before result (DBB Erlebnis vor Ergebnis)": {
+  "zh": "体验先于结果",
+  "source": "Literal translation of the DBB mini guide p.98; batch 17 (team offence), unconfirmed"
+ },
+ "One-basket game with a neutral passer / Two baskets with sideline passers (DBB game names)": {
+  "zh": "一个篮筐上的3对3加中立传球人 / 两个篮筐、边线传球人的3对3（+2）",
+  "source": "Descriptive names for 'Spiele auf einen Korb' (3-3+1, p.103) and '3-3(+2)' (p.104) of the DBB mini guide; batch 17 (team offence), unconfirmed"
+ },
+ "top foot (USA Basketball: the forward, higher foot of the stance — the defender's, or on a closeout the attacker's)": {
+  "zh": "上方脚",
+  "source": "Built, literal; not in an opened Chinese source, unconfirmed. The book never defines it; it uses it for the defender's forward foot (p.98, 187, 282) and the attacker's (p.219, 241, 242). The foot nearer the rim line is the book's INSIDE foot (p.186) — the earlier entry had confused the two (team-defence checker, batch 17)."
  }
 }

@@ -1,0 +1,37 @@
+{
+  "teamOffence.2": {
+    "technical": [
+      "U10|routine|Inbounding the basketball",
+      "U8|compete|Spacing",
+      "U8|compete|Transition from Defense to Offense"
+    ],
+    "game": "U10|game|One-basket game with a neutral passer, 3 v 3 + 1",
+    "note": "USA Basketball Introductory Team Offensive Concepts Skills 3–5 in the book's order (2nd ed. p.101–103), the rung map's order too: inbounding (new, a skill description without a set-up), spacing to markers and running lanes (both already in the library and tagged in batch 16; re-read against the second edition, unchanged). The game is only the 3-3+1 form with the neutral passer; the 3 v 3 without the passer is the team-defence group's."
+  },
+  "teamOffence.3": {
+    "technical": [
+      "U10|routine|Lane responsibilities in transition",
+      "U10|compete|Advantage opportunities in transition"
+    ],
+    "game": "U10|game|Continuous game, three teams",
+    "note": "Foundational Team Offensive Concepts Skills 1 and 2 (p.195–198). Lane responsibilities first because it is unopposed and drills the lane filling Skill 1 relies on; the book prints Skill 1 first. The game is the existing Kontinuum item, already tagged teamOffence.3. The passing group's 2-on-1 / 3-on-2 series (passing.4) are close relatives and were not tagged."
+  },
+  "teamOffence.4": {
+    "technical": [
+      "U10|routine|Half-court spacing with basket cuts",
+      "U10|compete|Cutthroat",
+      "U10|routine|Motion concepts"
+    ],
+    "game": "U10|game|Two baskets with sideline passers, 3 v 3 (+2)",
+    "note": "Foundational Skills 3, 4 and 6 (p.198–203) in the book's order. Motion concepts is a skill description without a drill set-up; 'taught from 3 on 3' is one of its points. Skill 5 (off-ball screening, p.201–202, headed 'On-ball screening' in print) is not in the rung map and was not written."
+  },
+  "teamOffence.5": {
+    "technical": [
+      "U10|routine|Primary and secondary transition",
+      "U10|compete|Continuous three on two: advantage or disadvantage",
+      "U10|routine|Half-court spacing and motion with screens"
+    ],
+    "game": "U10|game|Mini game 4 v 4",
+    "note": "Advanced Skills 1–3 (p.292–297) in the book's order; all suit U10 and U12. Primary and secondary transition is a skill description without a set-up. The continuous three on two has the same organisation as the team-defence group's 'Three on two with a trailer' (teamDefence.4): see the writer report. The game (DBB 4 v 4) bans screens and hand-offs in mini games, while the third technical item teaches them."
+  }
+}

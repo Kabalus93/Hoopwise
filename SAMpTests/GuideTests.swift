@@ -107,6 +107,38 @@ final class GuideTests: XCTestCase {
         XCTAssertEqual(series.map { $0.series!.level }.sorted(), Array(1...7))
     }
 
+    /// The U10 rung map is filled (batch 17): every slot names its technical
+    /// work and its game, every key is in the library, and every session of
+    /// U10 C, B and A fills with nothing empty except a slot the map itself
+    /// leaves without a game (an honest gap, never a guess).
+    func testTheU10RungMapIsFilledAndEverySessionFills() throws {
+        let library = ActivityLibrary.shared.items
+        let keys = Set(library.filter { !$0.isRemoved }.map(\.key))
+        let map = try XCTUnwrap(guide.slots.first { $0.age == "U10" })
+        for slot in map.slots {
+            XCTAssertFalse(slot.technical.libraryKeys.isEmpty, "\(slot.rungs) has no technical work")
+            for k in slot.technical.libraryKeys { XCTAssertTrue(keys.contains(k), "\(slot.rungs): \(k)") }
+            if let game = slot.game {
+                let key = try XCTUnwrap(game.libraryKey, "\(slot.rungs) game \(game.name) not in the library")
+                XCTAssertTrue(keys.contains(key), "\(slot.rungs): \(key)")
+            }
+        }
+        for track in ["C", "B", "A"] {
+            let pathway = try XCTUnwrap(guide.pathway(age: "U10", track: track))
+            for phase in pathway.phases {
+                for n in 1...guide.ages.sessionsPerPhase {
+                    let plan = try XCTUnwrap(GuideFill.plan(pathway: pathway, phase: phase.phase, session: n, library: library))
+                    let empties = plan.blocks.flatMap(\.activities).compactMap { a -> String? in
+                        guard case .empty(let why) = a.content else { return nil }
+                        let gap = a.rung.flatMap { guide.slot(for: $0, age: "U10") }.map { $0.game == nil && a.role == "game" } ?? false
+                        return gap ? nil : "\(a.rung?.id ?? "?") \(a.role): \(why)"
+                    }
+                    XCTAssertEqual(empties, [], "U10 \(track) phase \(phase.phase) session \(n)")
+                }
+            }
+        }
+    }
+
     /// A slot's whole technical list, in the slot's order, is the ladder a
     /// class climbs; a slot naming one series reads as that series did.
     func testASlotsListIsTheLadderInItsOrder() throws {

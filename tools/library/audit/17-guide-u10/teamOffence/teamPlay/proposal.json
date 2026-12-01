@@ -1,0 +1,592 @@
+[
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Inbounding the basketball",
+  "age": "U10",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Team play: spots, spacing and cutting",
+  "kind": "activity",
+  "name": "Inbounding the basketball",
+  "nameZh": "掷界外球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.101",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.101, Introductory Level, Team Offensive Concepts, Skill 3: Inbounding the Basketball (PDF page 52); the same text in Part 2 (Youth Coaching Guide) p.79",
+  "howItRuns": "On a throw-in at this level the passer passes only to a player moving toward the ball, never to one moving away. To avoid crowding, spacing is balanced: two players move to the ball and two move away from it. Players move and exchange places with a player in another area to get open. The passer starts the movement with a cue: slapping the ball or shouting \"go\". The book gives the skill without a set-up.",
+  "howItRunsZh": "这一级别掷界外球时，掷球的球员只传给向球移动的队友，不传给离球而去的队友。为避免挤在一起，要保持均衡的间距：两名队员向球移动，两名队员离球移动。队员通过移动、与另一区域的队友换位来摆脱接球。掷球的球员用一个信号启动队友的移动：拍球或喊“走”。书中只讲技术，没有给出练习的站位安排。",
+  "steps": [
+   "The passer makes the throw-in to a player moving to the ball; do not pass to players moving away from the ball.",
+   "Keep balanced spacing to avoid crowding: two players move to the ball and two players move away from it.",
+   "Players move and exchange places with a player in another area to become an open receiver for the passer.",
+   "The passer starts the other players' movement with a cue: slap the ball or shout \"go\"."
+  ],
+  "stepsZh": [
+   "掷球的球员把球传给向球移动的队友；不传给离球而去的队友。",
+   "保持均衡的间距，避免挤在一起：两名队员向球移动，两名队员离球移动。",
+   "队员移动，与另一区域的队友换位，成为掷球人可以传的空位接球人。",
+   "掷球的球员用信号启动其他队员的移动：拍球或喊“走”。"
+  ],
+  "points": [
+   "Slap the ball or shout \"go\" to start the movement.",
+   "Keep proper spacing; avoid crowding.",
+   "Receiving players must come to the ball.",
+   "All players have their hands ready to receive."
+  ],
+  "pointsZh": [
+   "拍球或喊“走”来启动移动。",
+   "保持合适的间距，避免挤在一起。",
+   "接球的队员必须迎向球。",
+   "所有队员双手做好接球准备。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.101 (PDF page 52), checked on the rendered page; the Part 2 extract earlier batches cite has the same text on p.79. A skill description with no set-up: the steps are the book's four bullets in order, the points its points of emphasis. 'Shout go' is written as the book has it. No library item covers the throw-in. Guide: teamOffence.2, technical (the rung map's 'inbounding').",
+  "notDrawn": "The book shows no diagram for this skill and gives no set-up, so there are no positions to draw.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamOffence.2"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Lane responsibilities in transition",
+  "age": "U10",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Spacing and transition",
+  "kind": "activity",
+  "name": "Lane responsibilities in transition",
+  "nameZh": "快攻中的跑道分工",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.197–198",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.197–198, Foundational Level, Team Offensive Concepts, Skill 2: Lane Responsibilities in Transition (PDF pages 100–101)",
+  "howItRuns": "An unopposed fast-break drill that builds from two lines to all five lanes (two outside, two inside, the middle). A player at the baseline throws the ball off the backboard and rebounds it; the outlet at the wing calls \"outlet\", receives an overhead pass and dribbles to the middle while the rebounder sprints the outside lane for a lay-up at the far basket. Then three lines (two wings and a baseline), a fourth player filling an inside lane and stopping at the top of the key for a reversal pass, and a fifth running the rim line.",
+  "howItRunsZh": "这是一个无防守的快攻练习，从两路纵队逐步发展到全部五条跑道（两条外道、两条内道和中道）。底线的球员把球抛向篮板，自己抢下篮板球；侧翼的接应人喊“出球”，接双手头顶传球后运球到中路，篮板手沿外道冲刺，到对面篮筐上篮。随后改为三路纵队（两路侧翼、一路底线），再加第四人跑内道、停在弧顶准备接换边传球，最后加第五人跑篮筐线。",
+  "steps": [
+   "Start with two lines: one on the baseline and one at the wing on the same side.",
+   "The first player in the baseline line faces the basket, throws the ball up on the backboard, jumps and reaches to secure the rebound.",
+   "The first player in the wing line is the outlet: call \"outlet\" as the ball is secured, hands up, back parallel to the sideline.",
+   "The rebounder throws an overhead pass to the outlet and sprints to the outside lane for a lay-up at the opposite basket.",
+   "The outlet dribbles to the middle of the floor, dribbles hard to the free-throw line elbow area and passes to the rebounder for the lay-up.",
+   "Switch positions and come back the same way: the rebounder is now the outlet and the outlet the rebounder.",
+   "Continue with three lines, two wing lines and one baseline line: the rebounder throws the ball off the backboard, passes to the outlet on that side and follows the pass to fill the outside lane.",
+   "The outlet dribbles to the middle and passes to the opposite wing, who has filled the outside lane, for a lay-up; the rebounder is in position for a rebound and the dribbler stops at the free-throw line for a possible pass back.",
+   "Add another baseline line: four players, the baseline player (not rebounding) fills an inside lane opposite the dribbler and stops at the top of the key opposite the dribbler for a reversal pass.",
+   "Add a fifth line: this player runs the rim line, from rim to rim, looking for a pass from the middle player or the wing player."
+  ],
+  "stepsZh": [
+   "先排两路纵队：一路在底线，一路在同侧侧翼。",
+   "底线一路的排头面向篮筐，把球抛向篮板，起跳伸手抢下篮板球。",
+   "侧翼一路的排头是接应人：篮板球一抢到就喊“出球”，双手举起，背部与边线平行。",
+   "篮板手用双手头顶传球传给接应人，然后沿外道冲刺，到对面篮筐上篮。",
+   "接应人运球到场地中路，快速运球到罚球线肘区附近，传给篮板手上篮。",
+   "交换位置，用同样的方法回来：篮板手变成接应人，接应人变成篮板手。",
+   "接着改为三路纵队，两路在侧翼、一路在底线：篮板手把球打板，传给本侧的接应人，并跟着传球去跑外道。",
+   "接应人运球到中路，传给已跑到对侧外道的侧翼球员上篮；篮板手处在抢篮板球的好位置，运球人停在罚球线，准备接回传。",
+   "再加一路底线纵队：四人进行，底线球员不抢篮板，跑运球人对侧的内道，停在运球人对侧的弧顶处，准备接换边传球。",
+   "加第五路纵队：这名球员沿篮筐线（从一个篮筐到另一个篮筐的连线）跑，寻找中路球员或侧翼球员的传球。"
+  ],
+  "points": [
+   "As the ball is shot, all five players must be in rebounding position to gain possession and start the transition.",
+   "The outlet calls out \"outlet\" so the rebounder knows where to make the outlet pass.",
+   "All players rotate to each spot in the drill, so they know every transition lane.",
+   "Instead of an outlet pass, the rebounder may dribble the ball away from the basket first and then make the outlet pass off the dribble.",
+   "When a player runs the rim line, the dribbler may pass to them for an easy basket, or the ball may go from the dribbler to the outside lane and then to the player running the rim line."
+  ],
+  "pointsZh": [
+   "投篮出手时，五名队员都必须站在抢篮板球的位置，抢到球权才能开始转换。",
+   "接应人要喊“出球”，让篮板手知道出球传球该传到哪里。",
+   "所有队员在练习中轮换每个位置，熟悉所有快攻跑道。",
+   "篮板手也可以不直接出球传球，而是先运球离开篮下，再在运球中出球传球。",
+   "有队员跑篮筐线时，运球人可以直接传给这名队员轻松得分，也可以先传给外道球员，再由外道球员传给跑篮筐线的队员。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.197–198 (PDF pages 100–101), checked on the rendered pages. Steps are the skill's bullets in order (the first bullet, which names the five lanes, is in howItRuns); points are the points of emphasis printed after it. It builds on the library's Introductory 'Transition from Defense to Offense' (lanes without a rebound), which stays in teamOffence.2. Not the Jr. NBA '3-Line Layups Add Variations' or '5 on 0 Fast Break' (other sources, other set-ups). Guide: teamOffence.3, technical ('lane responsibilities').",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only); the lines are named (baseline, wing) but their spots are not fixed.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamOffence.3"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|compete|Advantage opportunities in transition",
+  "age": "U10",
+  "block": "compete",
+  "type": "teamPlay",
+  "group": "2 on 1 and 3 on 2",
+  "kind": "activity",
+  "name": "Advantage opportunities in transition",
+  "nameZh": "快攻中的以多打少",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.195–196",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.195–196, Foundational Level, Team Offensive Concepts, Skill 1: Advantage Opportunities in Transition (PDF pages 99–100)",
+  "howItRuns": "How to use a numbers advantage on the break. The transition starts with an outlet pass or a dribble by the rebounder; the ball is centred at once, one cutter fills each outside lane, and the middle player passes ahead to a cutter and fills the nearest free-throw line elbow, while the other two run to the low and high post. Make only as many passes as there are defenders: one in a 2 on 1, two in a 3 on 2. It is drilled from half court: 2 on 1 against one defender in the lane, then three lines against two defenders in tandem.",
+  "howItRunsZh": "如何在快攻中利用人数优势。由篮板手出球传球或运球开始转换；球立即推到中路，两侧各有一名切入人跑外道，中路球员向前传给一名切入人后，跑到最近的罚球线肘区，另外两人跑向低位和高位。传球次数不超过防守人数：2打1传一次，3打2传两次。练习从半场开始：先2打1对罚球区内的一名防守人，再三路纵队对前后站位的两名防守人。",
+  "steps": [
+   "Start the transition with an outlet pass from the rebounder to a teammate downcourt, or with a dribble by the rebounder.",
+   "Once the guard has the ball from the outlet pass, centre it as quickly as possible at the midpoint between the two sidelines.",
+   "As the transition begins, one cutter on each side of the ball fills the outside lanes.",
+   "The player with the ball in the middle makes the decision. Make only as many passes for the transition basket as there are defenders: in a 2 on 1, shoot after one pass; in a 3 on 2, shoot after two passes.",
+   "The middle player advances the ball to a sideline cutter as soon as possible, then fills the free-throw line elbow closest to that cutter, to get the ball back for a shot or a pass to the opposite cutter.",
+   "As the ball is advanced, the remaining two players run to the low post and the high post opposite the middle player.",
+   "Drill it from half court: two attackers start at half court with one defender in the lane; one dribbles at the defender and passes or shoots depending on the defender's reaction.",
+   "Then start three lines at half court against two defenders in tandem, one at the free-throw line area and one under the basket. On the pass to the cutter the bottom defender guards the first pass and the top defender drops under the basket to take away the wing-to-wing pass, which leaves the passer open at the free-throw line elbow."
+  ],
+  "stepsZh": [
+   "由篮板手出球传球给前场的队友，或由篮板手运球，开始转换。",
+   "后卫接到出球传球后，尽快把球推到两条边线之间的中点。",
+   "转换开始时，球的两侧各有一名切入人跑外道。",
+   "由中路持球的球员作出决定。快攻得分前的传球次数不超过防守人数：2打1传一次就投篮；3打2传两次就投篮。",
+   "中路球员尽快把球传给边路的切入人，然后跑到离这名切入人最近的罚球线肘区，接回传投篮，或传给对侧的切入人。",
+   "球向前推进时，另外两名队员跑到中路球员对侧的低位和高位。",
+   "从半场开始练习：两名进攻人从半场出发，罚球区内有一名防守人；其中一人运球攻向防守人，根据防守人的反应决定传球还是投篮。",
+   "然后三路纵队从半场出发，对两名前后站位的防守人：一人在罚球线附近，一人在篮下。球传给切入人时，后面的防守人防第一传，前面的防守人退到篮下，封住侧翼到侧翼的传球，这样传球人在罚球线肘区就空出来了。"
+  ],
+  "points": [
+   "The fast break does not start until the team gains possession; players must not anticipate possession and start the transition early.",
+   "The pass is the best option to start the transition, because it moves the ball downcourt faster.",
+   "It helps to have the cutter on one side slightly ahead of the cutter on the other side.",
+   "Do not pass from sideline cutter to sideline cutter: the defender should drop to stop that pass.",
+   "The best pass from a sideline is to the middle player who passed the ball and is now at the free-throw line area.",
+   "In a 2 on 1, the best pass is the bounce pass when the defender stops the dribble.",
+   "In a 3 on 2, the second pass goes to the middle player at the free-throw line elbow; there may be a third pass if the bottom defender rushes to close out on the middle player and leaves the opposite wing open."
+  ],
+  "pointsZh": [
+   "抢到球权后才开始快攻；不能预判球权、提前开始转换。",
+   "传球是开始转换的最好选择，因为传球推进比运球快。",
+   "一侧的切入人最好比另一侧的切入人稍稍靠前。",
+   "不要从一侧边路的切入人传给另一侧边路的切入人：防守人会退下来封住这种传球。",
+   "从边路最好的传球是传给刚才传球、现在到了罚球线附近的中路球员。",
+   "2打1时，防守人堵住运球时，最好的传球是击地传球。",
+   "3打2时，第二传传给罚球线肘区的中路球员；如果后面的防守人冲上去扑防中路球员、让对侧侧翼空出来，还可以有第三传。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.195–196 (PDF pages 99–100), checked on the rendered pages. The skill's bullets are the steps in order (its last two bullets are its two half-court drills), the points of emphasis the points. 'Tandum' in the book is written tandem. OVERLAP to note: the passing group's 'Half-court two-on-one' and 'Half-court three-on-two' (Passing Skill 4, p.147–150, passing.4) are close relatives of the two half-court drills here; this item is the team-offence chapter's own write-up (lane filling, the elbow fill, the tandem's rotation, the pass rule) and does not replace them. Not the Jr. NBA '2-on-1 Fast Break Game' / '3 On 2 Advantage' (other source). Guide: teamOffence.3, technical ('using a numbers advantage in transition').",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamOffence.3"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Half-court spacing with basket cuts",
+  "age": "U10",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Moving without the ball",
+  "kind": "activity",
+  "name": "Half-court spacing with basket cuts",
+  "nameZh": "半场间距与切向篮下",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.198–199",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.198–199, Foundational Level, Team Offensive Concepts, Skill 3: Half-Court Spacing (PDF page 101)",
+  "howItRuns": "Three players, one at the top of the key and one on each wing at the free-throw line extended. The top passes to a wing and makes a basket cut; the opposite wing cuts straight to the free-throw line for the ball and, without it, replaces at the top; the basket cutter goes opposite the ball to the empty wing. The pattern continues as the ball goes back to the top and to the other wing. Then five players, with two more on the baseline.",
+  "howItRunsZh": "三名球员，一人在弧顶，两人分别在罚球线延长线上的两侧侧翼。弧顶球员传给一侧侧翼后切向篮下；对侧侧翼直切到罚球线要球，接不到就补到弧顶；切向篮下的球员到球的对侧，补空出的侧翼。球回到弧顶、再传到另一侧侧翼时，依此继续。之后加两名底线球员，变成五人练习。",
+  "steps": [
+   "Start with three players: one at the top of the key and one on each wing at the free-throw line extended.",
+   "The top player starts with the ball and passes to one of the wings, then makes a basket cut.",
+   "The opposite wing makes a direct cut to the free-throw line and looks for the pass; without a pass, that player goes to the top of the key, replacing the basket cutter, to keep the spacing.",
+   "The basket cutter goes opposite the ball to the wing, replacing the player who made the direct cut.",
+   "As the ball is passed from the wing to the top of the key, the wing who passed it cuts to get open for a possible pass back.",
+   "The ball is passed from the top to the opposite wing and a basket cut is made; the wing who first caught the ball is now the direct cutter to the free-throw line and pops out to the top of the key if no pass comes.",
+   "Expand to five players with two more on the baseline, filling five positions: start with the wing and baseline players exchanging positions, or the wings screening for the baseline players.",
+   "Start as before, the top player making a basket cut after the pass to the wing; the baseline player moves to the wing after the wing has made the direct cut to the ball and filled the top of the key, and the cutter now goes baseline opposite the ball."
+  ],
+  "stepsZh": [
+   "先用三名球员：一人在弧顶，两人分别在罚球线延长线上的两侧侧翼。",
+   "弧顶球员持球，传给一侧侧翼，然后切向篮下。",
+   "对侧侧翼直切到罚球线要球；接不到球就到弧顶，补上切向篮下的球员的位置，保持间距。",
+   "切向篮下的球员到球的对侧侧翼，补上直切球员的位置。",
+   "球从侧翼传回弧顶时，传球的侧翼球员做切出动作摆脱，准备接回传。",
+   "球从弧顶传到对侧侧翼，有人切向篮下；最先接球的那名侧翼现在直切到罚球线要球，接不到就外弹到弧顶。",
+   "扩展为五人练习，再加两名底线球员，占满五个位置：先让侧翼与底线球员换位，或由侧翼给底线球员做掩护。",
+   "像前面一样开始，弧顶球员传给侧翼后切向篮下；侧翼直切要球并补到弧顶后，底线球员移到侧翼，切向篮下的球员这时到球对侧的底线。"
+  ],
+  "points": [
+   "Wing players move to get open for a pass with one of the cuts: V-cut, L-cut or seal cut.",
+   "On a basket cut, take a jab step in the opposite direction first to set up the defender.",
+   "The wing making the direct cut to the ball has hands up ready to catch; on the pass, pivot on the inside foot and square up to the basket in triple threat for a shot or a drive.",
+   "Proper spacing after cuts is sometimes difficult; tape X's on the floor to show the spots at half court.",
+   "Change speed and direction to be hard to guard.",
+   "Hands up, ready to catch, when cutting to the ball."
+  ],
+  "pointsZh": [
+   "侧翼球员用一种切出方式摆脱接球：V字切、L字切或封位切。",
+   "切向篮下时，先向反方向做一个试探步，骗开防守人。",
+   "直切要球的侧翼球员双手举起准备接球；接到传球后以内侧脚为轴转身，正对篮筐，做三威胁姿势，准备投篮或突破。",
+   "切入后保持合适的间距有时很难；可以在半场地上贴“X”标记，帮助球员找到位置。",
+   "改变速度和方向，让防守人难以防守。",
+   "向球切入时双手举起，准备接球。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.198–199 (PDF page 101), checked on the rendered page. Steps are the skill's bullets in order, points its points of emphasis. Kept as loosely as printed: the five-player bullet ('the baseline player moves to the wing after the wing makes his direct cut to the basketball and fills the top of the key') is read as the wing filling the top. The wings' 'screening for the baseline players' is the book's own option in the five-player start. Guide: teamOffence.4, technical ('half-court spacing with basket cuts').",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only); the top of the key and 'the wing at the free-throw line extended' are not fixed points.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamOffence.4"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|compete|Cutthroat",
+  "age": "U10",
+  "block": "compete",
+  "type": "teamPlay",
+  "group": "Moving without the ball",
+  "kind": "activity",
+  "name": "Cutthroat",
+  "nameZh": "Cutthroat得分留场赛",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.199–201",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.199–201, Foundational Level, Team Offensive Concepts, Skill 4: Attacking and Movement Without a Basketball — the drill \"Cutthroat\" (PDF pages 101–102)",
+  "howItRuns": "A fast team game for moving without the ball. Teams of four wait on the baseline; the coach at the half-court circle is the only referee and starts every possession with a pass. The attack must square up on every catch, move after every pass and, after a made basket, point to the passer and say thank you. A team that scores stays on offence; if it misses or breaks a rule, the defence goes to offence and a new team comes on to defend. Three or more teams; keep wins and losses.",
+  "howItRunsZh": "这是一个练无球移动的快节奏团队比赛。四人一队在底线等候；教练站在中圈附近，是唯一的裁判，每个回合由教练传球开始。进攻方每次接球都要正对篮筐，每次传球后都要移动，投中后得分人要转身指向传球人并大声说“谢谢”。得分的队继续进攻；没有得分或违反规则，防守队转为进攻，新上场的队防守。三队或更多队进行，记录胜负。",
+  "steps": [
+   "Line teams of four up side by side on the baseline, each team in a different colour of jersey.",
+   "The coach stands near the half-court circle as the Cutthroat referee and makes every call; a second coach, if available, stands on the baseline to send the next team on at the right time.",
+   "The offence has three rules: square up to the basket on every catch; move after every pass; after a made basket, the scorer turns, points to the passer and yells \"thank you\".",
+   "The offence works to score within the rules and stays on offence if it scores.",
+   "If the offence does not score, or exits for not doing one of the rules, the defence goes to offence; the new team on the court is always on defence.",
+   "After a score or a change of possession, pass the ball quickly to the coach out front, who passes to the offence to start the new possession.",
+   "Play with three or more teams, and keep track of each team's wins and losses from day to day.",
+   "Change the teams each day so players do not always play with the same teammates."
+  ],
+  "stepsZh": [
+   "四人一队，在底线并排站好，每队穿不同颜色的训练背心。",
+   "教练站在中圈附近担任裁判，所有判罚由教练作出；如果有第二名教练，就站在底线，负责让下一队按时上场。",
+   "进攻方有三条规则：每次接球都要正对篮筐；每次传球后都要移动；投中后，得分人要转身指向传球人，大声说“谢谢”。",
+   "进攻方在遵守规则的前提下设法得分，得分就继续进攻。",
+   "进攻方没有得分，或因没做到某条规则而下场，防守队就转为进攻；新上场的队总是防守。",
+   "得分或球权转换后，把球迅速传给前场的教练，由教练传给进攻队，开始新的回合。",
+   "三队或更多队进行，并逐日记录每队的胜负。",
+   "每天重新分队，让球员不总是和同样的队友一起。"
+  ],
+  "points": [
+   "A team must come onto the court very quickly, or the coach may send it back to the end of the line.",
+   "The referee coach may take points away, or make a team skip a turn, for poor body language on a call or for leaving the court too slowly.",
+   "If a rule is not done in time, the basket does not count and the team is told to leave the court: for example, a scorer too slow to point and thank the passer.",
+   "Catching the ball and dribbling at once breaks the squaring-up rule: the player must first catch and square up before putting the ball on the floor."
+  ],
+  "pointsZh": [
+   "上场必须非常迅速，否则教练可以让这一队回到队尾。",
+   "担任裁判的教练可以因对判罚表现出不好的肢体语言或下场太慢而扣分，或让该队轮空一次。",
+   "如果某条规则没有及时做到，进球不算，该队下场：例如得分人指向传球人、说“谢谢”太慢。",
+   "接球后马上运球，就违反了正对篮筐的规则：必须先接球、正对篮筐，再开始运球。"
+  ],
+  "variations": [
+   "As the game becomes familiar, add rules: limit dribbles to one or two; every player must touch the ball before a shot; the ball must be passed from the strong side to the help side before a shot; or any other rule the coach wants to help the offence."
+  ],
+  "variationsZh": [
+   "熟悉比赛后可以增加规则：限制只能运球一两次；投篮前每名队员都必须触球；投篮前必须把球从强侧传到弱侧；或教练想用来帮助进攻的任何其他规则。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.199–201 (PDF pages 101–102), checked on the rendered pages. The book calls it the best drill for attacking and moving without the ball; steps are its bullets in order, points the points of emphasis (the boxed note on p.201 included), variations the added rules it lists. Left out: the book's two screening versions of Cutthroat (after every pass go screen a teammate; start with a down screen on each wing), which belong to Skill 5, off-ball screening (p.201–202), not named by the rung map. 'Yell thank you' kept as printed. Not the Jr. NBA '3 on 3 Kings Court' (U14) or any 'winner stays' game in the library (other sources, other rules). Guide: teamOffence.4, technical ('the cutthroat drill').",
+  "notDrawn": "The book shows no diagram (text and photographs only); teams play freely on the half court, so there are no fixed positions to draw.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamOffence.4"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Motion concepts",
+  "age": "U10",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Moving without the ball",
+  "kind": "activity",
+  "name": "Motion concepts",
+  "nameZh": "移动进攻的原则",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.202–203",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.202–203, Foundational Level, Team Offensive Concepts, Skill 6: Motion Concepts (PDF pages 102–103)",
+  "howItRuns": "The principles of a simple motion offence: start from a set (a point guard, two wings and two baseline players; or two guards, two wings and one player inside), keep the floor balanced with 12 to 15 feet between players, keep the middle open for cutters, and after a cut fill the open spot on the side with fewer players while the next player moves into the space left. The book says motion is easier to teach from 3 on 3 before 5 on 5. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "简单移动进攻的原则：从一个阵型开始（一名控球后卫、两名侧翼和两名底线球员；或两名后卫、两名侧翼和一名内线球员），保持场上平衡，队员之间相距12–15英尺，中路留空给切入的人，切入后到人少的一侧补空位，下一名队员补上空出的位置。书中指出移动进攻先从3对3教起，再到5对5。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Start a simple motion offence from a set with a point guard, two wings and two baseline players, the most common way to start.",
+   "Or start with two guards on top, two wings and a single player in the post or on the baseline.",
+   "A smaller, quicker team spreads the court to create drives to the basket: a five-out keeps the middle open for drives.",
+   "Keep court balance so the offence can pass and cut; players stay 12 to 15 feet apart.",
+   "Keep the middle (the lane) open so cutters can cut through it and receive the ball without much defensive traffic.",
+   "A player who cuts to the basket and does not get the ball continues through and fills an open spot on the side with fewer players, usually the side opposite where the cut started.",
+   "When a player cuts, the next player away from the cutter moves quickly into the space left.",
+   "A player replacing at the point fills wide above the three-point line for a better passing angle: a chance to reverse the ball to the other side and make a basket cut."
+  ],
+  "stepsZh": [
+   "简单的移动进攻最常见的开始方式：一名控球后卫、两名侧翼和两名底线球员。",
+   "也可以从两名后卫在上、两名侧翼、一名队员在内线或底线的阵型开始。",
+   "个子小、速度快的队要拉开场地，制造突破上篮的机会：5外站位让中路空出来，便于突破。",
+   "保持场上平衡，进攻才能传球和切入；队员之间相距12–15英尺。",
+   "中路（罚球区）留空，切入的人才能穿过中路接球，不受太多防守干扰。",
+   "切向篮下没有接到球的队员要继续跑过去，补到人少一侧的空位，通常是切入开始时的对侧。",
+   "有人切入时，离切入人最近的下一名队员迅速补上空出的位置。",
+   "补到顶端（控球位置）的队员要拉开到三分线外，传球角度更好：这是把球换边传到另一侧、再切向篮下的好机会。"
+  ],
+  "points": [
+   "Spacing the court can become an offence: it gives players freedom to move, with some structure.",
+   "Spacing of 12 to 15 feet makes it harder for defenders to double team and gives better chances for screens and cuts.",
+   "Space high at the top, wide on the wings, and at the midpoints between the basket and the corners on the baseline.",
+   "Motion concepts are easier to teach from 3 on 3 before moving on to 5 on 5.",
+   "Do not stay in the post area (high, mid or low post) for more than three seconds: it is a violation, and the middle gets crowded.",
+   "Moving into a vacated spot matters when a player cuts from the top of the key, because floor balance is needed for rebounding and defensive transition.",
+   "Different players cover the top of the key, as players move to different spots in response to the defence."
+  ],
+  "pointsZh": [
+   "拉开场地本身就可以成为一种进攻：队员可以自由移动，同时又有一定的章法。",
+   "12–15英尺的间距让防守人更难夹击，也给掩护和切入创造更好的机会。",
+   "站位：弧顶要高，侧翼要宽，底线站在篮筐与底角之间的中点。",
+   "移动进攻的原则先从3对3教起，再到5对5。",
+   "不要在内线区域（高位、中位或低位）停留超过3秒：这是违例，而且会让中路拥挤。",
+   "从弧顶切出时，有人补上空位尤其重要，因为抢篮板球和防守转换都需要场上平衡。",
+   "弧顶位置要由不同的队员轮流占据，因为队员会根据防守的移动跑到不同的位置。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.202–203 (PDF pages 102–103), checked on the rendered pages. A skill description without a drill set-up: the steps are the skill's bullets in order (the opening 'motion concepts are the basis for most offenses' is left to howItRuns), the points its points of emphasis — among them 'easier taught from a three on three situation', which is the rung map's 'motion taught from 3 on 3'. 12 to 15 feet = about 3.7 to 4.6 m. Guide: teamOffence.4, technical ('motion taught from 3 on 3').",
+  "notDrawn": "The book shows no diagram for this skill and gives no set-up to draw; the sets it names have no fixed spots.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamOffence.4"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Primary and secondary transition",
+  "age": "U10",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Spacing and transition",
+  "kind": "activity",
+  "name": "Primary and secondary transition",
+  "nameZh": "第一波与第二波快攻",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.292–294",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.292–294, Advanced Level, Team Offensive Concepts, Skill 1: Primary and Secondary Transition (PDF pages 148–149)",
+  "howItRuns": "At this level the secondary break matters as much as the primary one. The break follows the same idea however the ball is won: the outside lanes and the middle lane are filled, the ball goes to the middle as fast as possible, a trailer stays a step or two behind the ball for a reversal and the post runs the rim line. Drilled from five on zero, so players know the lanes, up to five on five. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "这一级别第二波快攻和第一波快攻同样重要。不论怎样获得球权，快攻都遵循同样的思路：跑满两条外道和中道，球尽快到中路，一名拖后跟进的球员留在持球人身后一两步准备换边，内线球员沿篮筐线快跑。练习从5打0开始，让球员熟悉跑道，逐步发展到5对5。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Run the fast break on the same basic idea however possession is gained: defensive rebound, made basket, interception, jump ball or backcourt out of bounds.",
+   "Have different options to advance the ball quickly to the desired area, since a good defence soon blocks any one method.",
+   "Start drilling the secondary and the primary break with five players against no defenders, so players know how to fill the lanes.",
+   "Always fill the outside lanes and the middle lane, and pass or dribble the ball to the middle as quickly as possible.",
+   "A trailer, usually the bigger player or the player who took the ball out of bounds, stays a step or two behind the ball for a reversal; the post runs the rim line as quickly as possible.",
+   "Finish with one of the options: a lay-up by the cutter on either side; a bank shot by a cutter; a jump shot by the middle player after a pass back at the free-throw line elbow; a shot or lay-up off the dribble by the middle player; a jump shot by the trailer; or a pass to the post, on the primary break or from the cutter.",
+   "Progress from five on zero to five on five, so the players know their positions."
+  ],
+  "stepsZh": [
+   "不论通过防守篮板球、对方投中、抢断、跳球还是后场界外球获得球权，快攻都按同样的基本思路进行。",
+   "要有不同的推进方式，把球快速送到想要的区域，因为好的防守很快就能封住任何单一的方法。",
+   "练习第二波和第一波快攻都先从5打0（没有防守）开始，让球员学会跑满各条跑道。",
+   "始终跑满两条外道和中道，尽快把球传或运到中路。",
+   "一名拖后跟进的球员（通常是个子较大的球员，或刚才掷界外球的球员）留在持球人身后一两步，准备换边；内线球员尽快沿篮筐线跑。",
+   "用以下一种方式终结：任一侧切入人上篮；切入人打板跳投；切入人把球回传到罚球线肘区，中路球员跳投；中路球员运球后投篮或上篮；拖后球员跳投；或在第一波快攻中、或由切入人传给内线球员投篮。",
+   "从5打0逐步发展到5对5，让球员熟悉各自的位置。"
+  ],
+  "points": [
+   "As soon as possession is gained, players fill the lanes by instinct, with the ball getting to the middle of the court.",
+   "If players hesitate to think about what to do, they have not been drilled enough, and chances may be lost.",
+   "Encourage the post player to run in a straight line from rim to rim, which can give a quick primary-break basket.",
+   "Cut to the basket at sharp angles, not in arcs.",
+   "Keep the head and eyes up, and get the ball down the floor to the teammate in the best position as quickly as possible.",
+   "The player with the ball looks to pass quickly and safely to a teammate down the floor, or drives hard on the dribble if no one is open."
+  ],
+  "pointsZh": [
+   "一获得球权，队员就要本能地跑满各条跑道，球尽快到场地中路。",
+   "如果队员还要犹豫想该做什么，说明练得还不够，机会可能就此错过。",
+   "鼓励内线球员从一个篮筐到另一个篮筐直线快跑，这样可能打成快速的第一波快攻。",
+   "切向篮下要切得干脆、走出明显的角度，不要走弧线。",
+   "始终抬头、眼睛看前方，尽快把球送到场上位置最好的队友手中。",
+   "持球人先找机会快速、安全地传给前场的队友；没有空位的队友就用运球强行推进。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.292–294 (PDF pages 148–149; p.293 is a photograph), checked on the rendered pages. A skill description: the steps are the skill's bullets from 'the fast break should be attempted…' on, in order (the opening two, on why the secondary break matters and why it must be drilled, are in howItRuns); the points its points of emphasis. The trailer sentence is loose in print ('a trailer who is usually the bigger player and the player who takes the basketball out of bounds who stays a step or two behind…'); written with 'or'. 'Jump shot off the glass' = bank shot. Advanced level, so it suits U10 and U12. Guide: teamOffence.5, technical.",
+  "notDrawn": "The book shows no diagram for this skill and gives no set-up; lanes are named, not placed.",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "rungs": [
+   "teamOffence.5"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|compete|Continuous three on two: advantage or disadvantage",
+  "age": "U10",
+  "block": "compete",
+  "type": "teamPlay",
+  "group": "2 on 1 and 3 on 2",
+  "kind": "activity",
+  "name": "Continuous three on two: advantage or disadvantage",
+  "nameZh": "连续3打2：人数优势还是劣势",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.294–296",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.294–296, Advanced Level, Team Offensive Concepts, Skill 2: Understanding Advantage/Disadvantage — the \"Continuous Three-on-Two Drill\" (PDF pages 149–150)",
+  "howItRuns": "A continuous, scored drill for reading whether the attack has an advantage. Two teams line up on the sidelines. Three attackers bring the ball against two defenders; when the ball crosses half court a third defender touches the centre circle and joins, so an attack that has not scored now plays 3 on 3 and must screen, cut and move without the ball. Two players from the attacking team's line touch the circle and go to defend the other end, where the three defenders now attack.",
+  "howItRunsZh": "这是一个连续进行、计分的练习，练习判断进攻方是否有人数优势。两队分别站在两侧边线。三名进攻人推进对两名防守人；球过中线时，第三名防守人摸中圈后加入，所以还没得分的进攻就变成3对3，必须用掩护、切入和无球移动来进攻。进攻队那一侧的两名队员摸中圈后，跑到另一端防守，原来的三名防守人在那里转为进攻。",
+  "steps": [
+   "Two teams line up on the sidelines, the first player in each line at the half-court line.",
+   "Start with three players in the backcourt, the ball in the middle, and two defenders in the frontcourt waiting for the ball to be advanced: a three-on-two.",
+   "As the ball crosses the half-court line, a third defender runs in to touch the half-court circle; if the offence has not scored before the third defender gets into the play, it is now three on three.",
+   "At the same time, two players from the offensive team's sideline run to touch the circle and go to the opposite end to be the two defenders.",
+   "After a shot or a turnover, the offensive team goes to the end of its sideline line; the three defenders go on offence and attack the two defenders in a fast break. Every time the ball crosses half court, the third defender runs to touch the circle.",
+   "The offence may advance the ball across half court by the dribble, or with a pass to the outside-lane player, which puts pressure on the two defenders.",
+   "If there is no three-on-two advantage, the offence must now screen, cut and move without the ball in the three on three to try to score."
+  ],
+  "stepsZh": [
+   "两队分别站在两侧边线，每队排头站在中线处。",
+   "开始时三名球员在后场，球在中路；两名防守人在前场等球推进过来，形成3打2。",
+   "球过中线时，第三名防守人跑去摸中圈；如果进攻方在第三名防守人加入之前还没得分，就变成3对3。",
+   "同时，进攻队那一侧边线的两名队员跑去摸中圈，再跑到另一端担任两名防守人。",
+   "投篮或失误后，进攻队回到本队边线队尾；三名防守人转为进攻，以快攻攻向那两名防守人。每次球过中线，第三名防守人都跑去摸中圈。",
+   "进攻方可以运球过中线，也可以传给外道的球员过中线，给两名防守人施加压力。",
+   "如果没有形成3打2的优势，进攻方就要在3对3中用掩护、切入和无球移动来设法得分。"
+  ],
+  "points": [
+   "As the ball crosses half court, players fill the lanes, making it hard for the defenders to guard all three attackers.",
+   "Get the ball to the middle of the court, by the dribble or a pass, as soon as possible.",
+   "Keep score so there is a winner: play to a set number of points or for a set time.",
+   "After a made basket the defending team does not take the ball out of bounds; it just takes the ball and starts the fast break.",
+   "On a turnover, the drill continues with the defenders who have just turned to offence attacking the two new defenders at the other end.",
+   "The first option is a lay-up or a jump shot by the outside cutters; the second option is a ball reversal against the three defenders."
+  ],
+  "pointsZh": [
+   "球过中线时，队员要跑满各条跑道，让防守人难以同时防住三名进攻人。",
+   "尽快把球运或传到场地中路。",
+   "要计分，分出胜负：打到规定分数或规定时间。",
+   "投中后，防守队不用掷界外球，直接拿球开始快攻。",
+   "出现失误时练习继续进行，刚转为进攻的原防守人攻向另一端的两名新防守人。",
+   "第一选择是外线切入人上篮或跳投；第二选择是对三名防守人换边传球。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.294–296 (PDF pages 149–150), checked on the rendered pages. Steps are the drill's bullets in order, points its points of emphasis (continued on p.296). OVERLAP — please decide: the team-defence group's 'Three on two with a trailer' (Foundational Defensive Transition, p.192–193, teamDefence.4) is the same organisation (sideline lines, a third defender touching the circle, two from the other side going back). This Advanced write-up is kept as its own item because the book prints it as a different drill with an offensive purpose: an attack that has not scored plays the 3 on 3 out with screens and cuts, the game is scored, and there is no inbound after a make. If one item is preferred, drop this one and add teamOffence.5 to that item. Not the Jr. NBA '3 on 2 Trailer Game' (U14). Advanced level, so it suits U10 and U12. Guide: teamOffence.5, technical ('reading advantage and disadvantage').",
+  "notDrawn": "The book shows no diagram (text and photographs only); players are placed by lines and areas, not fixed spots.",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "rungs": [
+   "teamOffence.5"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Half-court spacing and motion with screens",
+  "age": "U10",
+  "block": "routine",
+  "type": "teamPlay",
+  "group": "Using screens",
+  "kind": "activity",
+  "name": "Half-court spacing and motion with screens",
+  "nameZh": "半场间距与带掩护的移动进攻",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.296–297",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.296–297, Advanced Level, Team Offensive Concepts, Skill 3: Half-Court Spacing and Motion (PDF page 150)",
+  "howItRuns": "Half-court motion with no set pattern: players read the spacing and the defence. Screen the passer's defender (a back screen), screen the nearest teammate, run to screen and walk to set it, and use the passer's, the screener's and the receiver's options. Breakdown drills: two on zero with a pass to the coach and a screen for a teammate, then two on two, then three on three with the pass to a defended teammate.",
+  "howItRunsZh": "没有固定路线的半场移动进攻：队员根据间距和防守位置作出判断。给传球人的防守人做掩护（背掩护），给最近的队友做掩护，跑过去做掩护、慢下来站好掩护，并运用传球人、掩护人和接掩护人的各种选择。分解练习：先2打0，传给教练后给队友做掩护；再2对2；然后3对3，传给有人防守的队友。",
+  "steps": [
+   "There is no predetermined movement: it depends on the spacing and on how and where the defenders are.",
+   "Look to screen the passer's defender: this always gives your team a back screen, which is basic to the motion offence.",
+   "Work with a partner: one player has the ball and the other four pair up and set screens.",
+   "Never run by or bypass a player when screening: set a screen for the nearest teammate and keep screening.",
+   "Run to screen but walk to set up the screen; cutters should be late rather than early using it.",
+   "On down screens the screener's back faces the ball; on back screens the screener's back faces the basket.",
+   "After a pass, the passer can basket cut, screen, fill a vacant spot, or wait to use a screen, which sets up the back screen.",
+   "After setting a screen, the screener can keep screening toward the baseline when starting at the point, re-screen (a back screen into a down screen), slip the screen, step back to the ball, or fill a space on the court.",
+   "After receiving a screen, the player can accept it, or reject it with a back cut or a flare.",
+   "Breakdown drills: two on zero, a player starting by passing to the coach and then setting a screen for a teammate, who has the options above.",
+   "Progress to two on two, so players read the defender and make the right cuts after passing to the coach.",
+   "From two on two, progress to three on three, the pass now going to a teammate who is being defended."
+  ],
+  "stepsZh": [
+   "没有预先设定的路线：一切取决于间距，以及防守人怎样站、站在哪里。",
+   "设法给传球人的防守人做掩护：这样总能得到一个背掩护，这是移动进攻的基础。",
+   "两人一组练习：一人持球，其余四人两两一组做掩护。",
+   "做掩护时不要越过或绕开队友：给最近的队友做掩护，并继续做掩护。",
+   "跑过去做掩护，但慢下来站好掩护；利用掩护的人宁晚勿早。",
+   "做下掩护时，掩护人背对球；做背掩护时，掩护人背对篮筐。",
+   "传球后，传球人可以切向篮下、做掩护、补空位，或等着利用掩护，从而形成背掩护。",
+   "做完掩护后，掩护人可以：从顶端开始时继续向底线做掩护；再掩护（背掩护后接下掩护）；提前顺下；退回来接球；或补到场上的空位。",
+   "接到掩护后，队员可以利用掩护，也可以拒绝掩护，做背切或外飘。",
+   "分解练习：2打0，一名队员先传给教练，然后给队友做掩护，这名队友可以用上面的各种选择。",
+   "进阶到2对2，让队员观察防守人，传给教练后做出正确的切入。",
+   "从2对2进阶到3对3，这时球传给有人防守的队友。"
+  ],
+  "points": [
+   "When using the screen, watch the defender, not the ball.",
+   "After setting a screen, the screener reacts and goes opposite the teammate: if the player curls around the screen, the screener steps out.",
+   "The screener is usually the one open for a pass, so step toward the ball after the screen.",
+   "Change of speed and direction helps the cutter get open.",
+   "Use the screen low, shoulder to hip of the screener, so the defender cannot get between the screen and the cutter.",
+   "A slip screen: the screener starts the screen but at the last second cuts to the rim, when the defender hedges or a double team comes.",
+   "Spacing must follow a screen away from the ball: always be ready to fill a spot on the floor."
+  ],
+  "pointsZh": [
+   "利用掩护时，看防守人，不要看球。",
+   "做完掩护后，掩护人要作出反应，往队友的反方向走：如果队友绕着掩护弧线切入，掩护人就外弹。",
+   "掩护人往往是能接到传球的空位，所以掩护后要向球的方向迎一步。",
+   "改变速度和方向帮助切入人摆脱。",
+   "利用掩护时要贴紧，肩膀擦着掩护人的髋部过，防守人就很难从掩护人和切入人之间穿过。",
+   "提前顺下：掩护人开始做掩护，但在最后一刻切向篮筐；在防守人上前延误或对方夹击时使用。",
+   "做无球掩护后必须保持间距：随时准备补上场上的空位。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.296–297 (PDF page 150), checked on the rendered page. Steps are the skill's bullets in order, the three breakdown drills last as printed; points its points of emphasis. The book's bullet 'the cutthroat drill … is one of the best to teach the motion game' points to the library's new Cutthroat (teamOffence.4); it is not repeated here. Advanced level, so it suits U10 and U12. Note: the DBB mini guide's 4 v 4 (this slot's game) bans screens and hand-offs in mini games; the book teaches them at this level. Guide: teamOffence.5, technical ('half-court spacing and motion').",
+  "notDrawn": "The book shows no diagram for this skill; motion has no predetermined movement, so there are no positions to draw.",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "rungs": [
+   "teamOffence.5"
+  ],
+  "role": "technical"
+ }
+]

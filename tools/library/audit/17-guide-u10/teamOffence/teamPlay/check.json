@@ -1,0 +1,84 @@
+{
+ "U10|routine|Inbounding the basketball": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Lane responsibilities in transition": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Advantage opportunities in transition": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Half-court spacing with basket cuts": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Cutthroat": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Motion concepts": {
+  "verdict": "fix",
+  "problems": [
+   "sourcePage gives PDF pages 102–103; printed p.202–203 are both on PDF page 103 (PDF 102 holds p.200–201, checked on the rendered page). Text, steps, points and Chinese agree with the book."
+  ],
+  "fixed": {
+   "sourcePage": "p.202–203, Foundational Level, Team Offensive Concepts, Skill 6: Motion Concepts (PDF page 103)"
+  }
+ },
+ "U10|routine|Primary and secondary transition": {
+  "verdict": "fix",
+  "problems": [
+   "steps[4] (and stepsZh[4]) turned the book's 'usually the bigger player AND the player who takes the basketball out of bounds' into 'or', which makes the trailer one of two different players; the book names one player who is both. Kept as printed (and)."
+  ],
+  "fixed": {
+   "steps": [
+    "Run the fast break on the same basic idea however possession is gained: defensive rebound, made basket, interception, jump ball or backcourt out of bounds.",
+    "Have different options to advance the ball quickly to the desired area, since a good defence soon blocks any one method.",
+    "Start drilling the secondary and the primary break with five players against no defenders, so players know how to fill the lanes.",
+    "Always fill the outside lanes and the middle lane, and pass or dribble the ball to the middle as quickly as possible.",
+    "A trailer, usually the bigger player and the player who took the ball out of bounds, stays a step or two behind the ball for a reversal; the post runs the rim line as quickly as possible.",
+    "Finish with one of the options: a lay-up by the cutter on either side; a bank shot by a cutter; a jump shot by the middle player after a pass back at the free-throw line elbow; a shot or lay-up off the dribble by the middle player; a jump shot by the trailer; or a pass to the post, on the primary break or from the cutter.",
+    "Progress from five on zero to five on five, so the players know their positions."
+   ],
+   "stepsZh": [
+    "不论通过防守篮板球、对方投中、抢断、跳球还是后场界外球获得球权，快攻都按同样的基本思路进行。",
+    "要有不同的推进方式，把球快速送到想要的区域，因为好的防守很快就能封住任何单一的方法。",
+    "练习第二波和第一波快攻都先从5打0（没有防守）开始，让球员学会跑满各条跑道。",
+    "始终跑满两条外道和中道，尽快把球传或运到中路。",
+    "一名拖后跟进的球员（通常是个子较大、刚才掷界外球的那名球员）留在持球人身后一两步，准备换边；内线球员尽快沿篮筐线跑。",
+    "用以下一种方式终结：任一侧切入人上篮；切入人打板跳投；切入人把球回传到罚球线肘区，中路球员跳投；中路球员运球后投篮或上篮；拖后球员跳投；或在第一波快攻中、或由切入人传给内线球员投篮。",
+    "从5打0逐步发展到5对5，让球员熟悉各自的位置。"
+   ],
+   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.292–294 (PDF pages 148–149; p.293 is a photograph), checked on the rendered pages. A skill description: the steps are the skill's bullets from 'the fast break should be attempted…' on, in order (the opening two, on why the secondary break matters and why it must be drilled, are in howItRuns); the points its points of emphasis. The trailer sentence is loose in print ('a trailer who is usually the bigger player and the player who takes the basketball out of bounds who stays a step or two behind…'); kept with 'and' as printed (the checker changed the writer's 'or', which made two possible players of one). 'Jump shot off the glass' = bank shot. Advanced level, so it suits U10 and U12. Guide: teamOffence.5, technical."
+  }
+ },
+ "U10|compete|Continuous three on two: advantage or disadvantage": {
+  "verdict": "fix",
+  "problems": [
+   "Text, steps, points and Chinese agree with p.294–296. The checkNote asked a reviewer to decide the overlap with 'Three on two with a trailer'; decided (kept as a separate entry, see the report) and the note rewritten so the library does not carry an open question."
+  ],
+  "fixed": {
+   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.294–296 (PDF pages 149–150), checked on the rendered pages. Steps are the drill's bullets in order, points its points of emphasis (continued on p.296). The book prints the same organisation earlier as the Foundational defensive drill '3 on 2 with trailer' (p.192–193, the library's 'Three on two with a trailer', teamDefence.4); this is its Advanced, offensive version and a separate entry: a different level and chapter, a scored game (to points or time), no inbound after a make, and an attack that has not scored plays the 3 on 3 out with screens and cuts. Kept apart on the checker's decision. Not the Jr. NBA '3 on 2 Trailer Game' (U14). Advanced level, so it suits U10 and U12. Guide: teamOffence.5, technical ('reading advantage and disadvantage')."
+  }
+ },
+ "U10|routine|Half-court spacing and motion with screens": {
+  "verdict": "fix",
+  "problems": [
+   "pointsZh[4] dropped 'low' (the book: 'should be low – shoulder to hip of screener'); added 身体要低."
+  ],
+  "fixed": {
+   "pointsZh": [
+    "利用掩护时，看防守人，不要看球。",
+    "做完掩护后，掩护人要作出反应，往队友的反方向走：如果队友绕着掩护弧线切入，掩护人就外弹。",
+    "掩护人往往是能接到传球的空位，所以掩护后要向球的方向迎一步。",
+    "改变速度和方向帮助切入人摆脱。",
+    "利用掩护时身体要低、贴紧，肩膀贴着掩护人的髋部过，防守人就很难从掩护人和切入人之间穿过。",
+    "提前顺下：掩护人开始做掩护，但在最后一刻切向篮筐；在防守人上前延误或对方夹击时使用。",
+    "做无球掩护后必须保持间距：随时准备补上场上的空位。"
+   ]
+  }
+ }
+}

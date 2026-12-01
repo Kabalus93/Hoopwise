@@ -49,12 +49,17 @@ final class GuideFillTests: XCTestCase {
         XCTAssertEqual(try plan(session: 1, state: state).blocks[0].activities[0].key, "U8|routine|Dribble course, alone")
     }
 
-    func testAnUnfilledPhaseShowsItsEmptySlotsWithTheReason() throws {
-        let p = try plan(phase: 2, session: 1)
+    /// A slot whose item is missing from the library shows empty with the
+    /// source's name and page — never a substitute. (Since batch 17 every U10
+    /// slot is filled, so the item is taken out of the library here.)
+    func testAMissingItemShowsItsSlotEmptyWithTheReason() throws {
+        let without = library.filter { $0.key != "U10|smallGames|Team gate dribble" }
+        let p = try XCTUnwrap(GuideFill.plan(pathway: c, phase: 2, session: 1, library: without))
         XCTAssertGreaterThan(p.emptyCount, 0)
         let game = try XCTUnwrap(p.blocks[2].activities.first)
-        guard case .empty(let why) = game.content else { return XCTFail("Team gate dribble is not in the library yet") }
+        guard case .empty(let why) = game.content else { return XCTFail("Team gate dribble should show empty") }
         XCTAssertTrue(why.contains("Team-Tordribbeln"), why)
+        XCTAssertEqual(try plan(phase: 2, session: 1).emptyCount, 0, "with the full library nothing is empty")
     }
 
     func testGamesAgainTakesEachRungInTurnAndSessionsClamp() throws {

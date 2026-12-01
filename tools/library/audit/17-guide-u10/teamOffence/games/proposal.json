@@ -1,0 +1,213 @@
+[
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|game|One-basket game with a neutral passer, 3 v 3 + 1",
+  "age": "U10",
+  "block": "game",
+  "type": "games",
+  "group": "Small-sided games",
+  "kind": "game",
+  "name": "One-basket game with a neutral passer, 3 v 3 + 1",
+  "nameZh": "一个篮筐上的3对3加中立传球人",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.103",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.103 in the contents (page 105 of the PDF) — original title: Spiele auf einen Korb (Kleinfeldspiele), the base game in its 3-3+1 form (with the neutral passer)",
+  "howItRuns": "Three against three on one basket, with an extra passer who helps whichever team is attacking and may not score. After a change of possession (basket, rebound or steal) the team that was defending must dribble or pass the ball behind a set line, such as the three-point line, before it may attack. A fouled player calls \"foul\" and that team gets the ball behind the three-point line; in a dispute the coach steps in or the neutral passer decides. Possession changes after a basket. The page's aims: teamwork, getting open, passing and catching on the move; attacking the basket with the dribble, lay-ups and shots; rebounding. One ball, bibs in different colours, a basket or a substitute.",
+  "howItRunsZh": "一个篮筐上的三对三，另有一名传球人，帮助正在进攻的一方，自己不能得分。球权转换后（进球、篮板或抢断），原来防守的一队必须先把球运到或传到指定的线（如三分线）后面，才能进攻。被犯规的球员喊“犯规”，本队在三分线外得球；有争议时由教练介入或由中立传球人裁决。进球后交换球权。本页的学习目标：配合、摆脱、移动中传接球；用运球、上篮和投篮攻击篮筐；篮板球。需要一个篮球、不同颜色的训练背心、一个篮筐或替代篮筐。",
+  "steps": [
+   "Play three against three on one basket, with one extra passer.",
+   "After a change of possession (basket, rebound or steal), the team that was defending dribbles or passes the ball behind a set line (e.g. the three-point line) before it may attack again.",
+   "The extra passer, who may not score, helps both teams on offence.",
+   "If a foul happens, the fouled player says \"foul\" and that team gets the ball behind the three-point line.",
+   "In a dispute the coach steps in, or the neutral passer decides; everyone must accept the decision.",
+   "After a basket, possession changes."
+  ],
+  "stepsZh": [
+   "一个篮筐上的三对三，另加一名传球人。",
+   "球权转换后（进球、篮板或抢断），原来防守的一队先把球运到或传到指定的线（如三分线）后面，才能再进攻。",
+   "这名额外的传球人不能得分，帮助两队进攻。",
+   "发生犯规时，被犯规的球员喊“犯规”，本队在三分线外得球。",
+   "有争议时由教练介入，或由中立传球人裁决；所有人都要接受裁决。",
+   "进球后交换球权。"
+  ],
+  "variations": [
+   "Only passing, no dribbling.",
+   "Make it take it: after a basket the scoring team keeps the ball.",
+   "A set number of passes (2–3) must be played before anyone may dribble."
+  ],
+  "variationsZh": [
+   "只能传球，不能运球。",
+   "进球方继续控球：进球后得分的一队继续拥有球权。",
+   "必须先完成规定次数（2–3次）的传球，才可以运球。"
+  ],
+  "points": [
+   "The extra passer can be the coach or a player; with complete beginners it works better with the coach.",
+   "In a foul dispute, the coach should replay the situation and explain why it was or was not a foul.",
+   "A first simple rule: it is the attacker's foul when the defender is standing and the attacker runs into the defender; any other contact by the defender that hinders the attacker's action is the defender's foul.",
+   "A basket or a substitute will do (a cone catcher, a korbball basket, a soft mat stood on its edge across, a raised box)."
+  ],
+  "pointsZh": [
+   "额外的传球人可以是教练，也可以是一名球员；完全的初学者由教练来当更好。",
+   "发生犯规争议时，教练应把情况重演一遍，解释为什么是或不是犯规。",
+   "第一条简单规则：防守人站定、进攻人撞上去，是进攻犯规；防守人妨碍进攻人动作的其他任何身体接触，都是防守犯规。",
+   "有篮筐最好，也可以用替代物（标志桶接球器、立柱小篮筐、横着竖起来的大软垫、垫高的跳箱）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Written from the DBB mini guide p.103 (contents; page 105 of the PDF), text and rendered page — a photograph, no figure. This item is ONLY the page's base game in its 3-3+1 form, with the neutral passer, as the rung map names it; the page's 2-2+1 is the same game for two a side and is not written. The harder version '2-2 oder 3-3 auf einen Korb' (without the passer) is the team-defence group's 'One-basket game, 3 v 3' and is left out of the variations here; the other three harder versions are the variations, the three methodical hints the points, the material in howItRuns and the last point. Not the BASPO 'Game on One Basket (Auf einen Korb)' (U12). Guide: teamOffence.2, game.",
+  "notDrawn": "One basket, a set line and a free game — no positions to draw.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamOffence.2"
+  ],
+  "role": "game"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|game|Two baskets with sideline passers, 3 v 3 (+2)",
+  "age": "U10",
+  "block": "game",
+  "type": "games",
+  "group": "Small-sided games",
+  "kind": "game",
+  "name": "Two baskets with sideline passers, 3 v 3 (+2)",
+  "nameZh": "两个篮筐、边线传球人的3对3（+2）",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.104",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.104 in the contents (page 106 of the PDF) — original title: 2-2(+2) oder 3-3(+2) (Kleinfeldspiele), in its 3-3(+2) form",
+  "howItRuns": "Two teams play 3 against 3 on two baskets while a further team stands on the sidelines and end lines as extra passers for whichever team is attacking; the passers move freely along the lines, may only pass and never shoot. A fouled player calls \"foul\" and that team gets the ball at the sideline; in a dispute the coach steps in or the passers decide. The teams change after a set time or number of baskets. The page's aims: teamwork, getting open, passing and catching on the move; attacking the basket with the dribble, lay-ups and shots; transition from attack to defence and back. One ball, bibs, two baskets or substitutes.",
+  "howItRunsZh": "两队在两个篮筐上打3对3，另一队站在边线和底线上，当正在进攻一方的额外传球人；传球人可以沿线自由移动，只能传球，不能投篮。被犯规的球员喊“犯规”，本队在边线得球；有争议时由教练介入或由传球人裁决。经过规定时间或规定进球数后各队轮换。本页的学习目标：配合、摆脱、移动中传接球；用运球、上篮和投篮攻击篮筐；攻守转换。需要一个篮球、训练背心、两个篮筐或替代篮筐。",
+  "steps": [
+   "Two teams play 3 against 3 on two baskets.",
+   "A further team acts as extra passers for the attacking team on the sidelines and end lines; the passers may move freely along the lines.",
+   "The passers may only pass, not shoot at the basket.",
+   "If a foul happens, the fouled player says \"foul\" and that team gets the ball at the sideline.",
+   "In a dispute the coach steps in, or the neutral passers decide; everyone must accept the decision.",
+   "After a set time or number of baskets, the teams change."
+  ],
+  "stepsZh": [
+   "两队在两个篮筐上进行3对3。",
+   "另一队站在边线和底线上，当进攻队的额外传球人；传球人可以沿线自由移动。",
+   "传球人只能传球，不能投篮。",
+   "发生犯规时，被犯规的球员喊“犯规”，本队在边线得球。",
+   "有争议时由教练介入，或由中立传球人裁决；所有人都要接受裁决。",
+   "经过规定时间或规定进球数后，各队轮换。"
+  ],
+  "variations": [
+   "Only passing, no dribbling.",
+   "3 v 3 without extra passers: the passers then act only as referees.",
+   "A set number of passes (2–3) must be played before anyone may dribble, or two passes must be played to the passers."
+  ],
+  "variationsZh": [
+   "只能传球，不能运球。",
+   "不设额外传球人的3对3：传球人这时只当裁判。",
+   "必须先完成规定次数（2–3次）的传球才可以运球，或者必须先传给传球人两次。"
+  ],
+  "points": [
+   "Fouls, as in the guide's hints for games on one basket (p.103 in the contents): in a dispute the coach replays the situation and explains why it was or was not a foul. A first simple rule: it is the attacker's foul when the defender is standing and the attacker runs into the defender; any other contact by the defender that hinders the attacker's action is the defender's foul.",
+   "Introduce the dribbling fault (double dribble), watched by the passers, once it has been introduced and practised in games and drills before.",
+   "Call travelling (on stopping and starting the dribble) generously at first, and more strictly only after several sessions on it; the flow of the game comes first.",
+   "Beginners and weaker players get more leeway with dribbling and travelling faults, e.g. one double dribble allowed, or an extra step when starting and ending the dribble. Make clear to the better players that being called more strictly is a distinction."
+  ],
+  "pointsZh": [
+   "犯规，按书中“单篮筐比赛”的教学提示（目录第103页）：有争议时，教练把情况重演一遍，解释为什么是或不是犯规。第一条简单规则：防守人站定、进攻人撞上去，是进攻犯规；防守人妨碍进攻人动作的其他任何身体接触，都是防守犯规。",
+   "如果之前已经在游戏和练习中介绍并练过两次运球违例，就在比赛中引入，由传球人监督。",
+   "走步（急停和开始运球时）开始时从宽判罚，专门练过几次之后再严格判罚；比赛的流畅性优先。",
+   "初学者和较弱的球员在运球违例和走步上可以放宽，例如允许出现一次两次运球违例，或开始、结束运球时可以多走一步。要让较好的球员明白，对他们判得更严是一种认可。"
+  ],
+  "verification": "verified",
+  "checkNote": "Written from the DBB mini guide p.104 (contents; page 106 of the PDF), text and rendered page — a photograph, no figure. Written in its 3-3(+2) form as the rung map names it; the page's 2-2(+2) is the same game for two a side and is not written. The page says only 'a further team' acts as the passers; the '(+2)' of its title is kept in the name. The page sends its foul hints to the one-basket page, written as the first point from there. The library's 'Continuous game, three teams' quotes this page's travelling hints too; it is a different game (no passers). No library item is this game. Guide: teamOffence.4, game.",
+  "notDrawn": "Two baskets, passers free along the lines and a free game — no positions to draw.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamOffence.4"
+  ],
+  "role": "game"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|game|Mini game 4 v 4",
+  "age": "U10",
+  "block": "game",
+  "type": "games",
+  "group": "Game forms",
+  "kind": "game",
+  "name": "Mini game 4 v 4",
+  "nameZh": "小篮球比赛4对4",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.98",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.98 in the contents (page 100 of the PDF) — original title: 8.3 Das Minispiel (Zielspiel 4 gegen 4)",
+  "howItRuns": "The target game of mini-basketball, 4 against 4 (3 against 3 at U8), with the coach as referee in training. Teaching the basics and every child's development come before winning. Calls are generous and suited to each child, play is almost without contact, the defence is man-to-man without double teams, and on offence there are no screens or hand-offs at all: teamwork, finding the open player and give-and-go. A basket counts two, a shot from outside the zone three. The game is varied by numbers and by dribbling and passing rules.",
+  "howItRunsZh": "小篮球的目标比赛：4对4（U8为3对3），训练中由教练当裁判。教授基础和每个孩子的发展比赢球更重要。判罚从宽、因人而异，比赛几乎没有身体接触，防守采用不夹击的人盯人，进攻中完全不用掩护和手递手：靠配合、找空位队友和传切得分。进球得2分，限制区外投中得3分。可以通过人数以及运球、传球的规则变化比赛。",
+  "steps": [
+   "Play 4 against 4 (3 against 3 at U8); in training the coaches are the referees.",
+   "Penalise all violations, especially the time rules, generously and in line with each child's obvious technical ability; when in doubt, explain decisions and penalties briefly.",
+   "Play an almost contact-free game (recommended especially at U8): slapping or ripping the ball out of the hands is not allowed, nor is clutching the player with the ball, even without touching them.",
+   "On the technical rules, step in when the violation gave too big an advantage; set individual standards rather than treating all children the same, especially in very mixed groups.",
+   "Defend man-to-man without double teams; match the intensity (e.g. full or half court) to the other team's level; between teams of equal strength, full-court defence makes sense.",
+   "On offence there are no screens at all (hand-offs included): teamwork, finding the open player and give-and-go are the ways to score.",
+   "Ideally play with a (lighter) mini ball or a size-4 ball. Every basket counts two points; a shot from outside the zone counts three."
+  ],
+  "stepsZh": [
+   "进行4对4（U8为3对3）；训练中由教练当裁判。",
+   "对所有违例，尤其是时间规则，从宽判罚，并与每个孩子明显的技术水平相符；有疑问时，简短解释判罚和处罚。",
+   "比赛几乎没有身体接触（尤其建议U8这样做）：不允许把球从对方手中打掉或抢走，也不允许抱住持球人，哪怕没有碰到对方。",
+   "执行技术规则时，看违例是否带来了太大的利益，太大就要干预；要因人而异地掌握尺度，不要对所有孩子一视同仁，水平差异很大的组更是如此。",
+   "采用不夹击的人盯人防守；防守强度（例如全场或半场）要根据对方的水平来定；两队实力相当时，全场防守是合理的。",
+   "进攻中完全不用掩护（包括手递手）：靠配合、找到空位的队友和传切得分。",
+   "最好使用（较轻的）小篮球或4号球。每个进球得2分；限制区外投中得3分。"
+  ],
+  "variations": [
+   "3 v 3 up to 10 v 10 with 2–3 balls on two baskets.",
+   "3 v 3 or 4 v 4 without dribbling.",
+   "3 v 3 or 4 v 4, dribbling allowed only in the backcourt.",
+   "3 v 3 or 4 v 4, dribbling allowed only in the frontcourt.",
+   "3 v 3 or 4 v 4, dribbling allowed only after three passes.",
+   "3 v 3 or 4 v 4, shooting at the basket allowed only after three passes."
+  ],
+  "variationsZh": [
+   "3对3到10对10，两个篮筐，用2–3个球。",
+   "3对3或4对4，不准运球。",
+   "3对3或4对4，只允许在后场运球。",
+   "3对3或4对4，只允许在前场运球。",
+   "3对3或4对4，完成三次传球后才允许运球。",
+   "3对3或4对4，完成三次传球后才允许投篮。"
+  ],
+  "points": [
+   "Experience before result: teaching the basics and the individual development of every child come before winning games or competitions.",
+   "Every child who trains should also get a fair chance to take part and play in competition; the mini rules make sure of this.",
+   "Slapping and ripping the ball are still very uncoordinated at this age and often hit hands, arms or other body parts by accident.",
+   "Success through passes that arrive and good teamwork matters more than aggressive defending; the aim is that all children take part positively, not only the better ones.",
+   "Full-court defence between equal teams makes players work hard to get open, raises the intensity and practises switching quickly between defence and attack."
+  ],
+  "pointsZh": [
+   "体验先于结果：教授基础和每个孩子的个人发展，比赢得比赛更重要。",
+   "每个参加训练的孩子也都应该得到参加比赛、上场打球的合理机会；小篮球规则保证了这一点。",
+   "这个年龄打球、抢球的动作还很不协调，常常无意中打到手、手臂或身体其他部位。",
+   "靠传到位的球和良好配合获得成功，比激进的防守更重要；目标是所有孩子都积极参与比赛，而不只是水平较好的孩子。",
+   "两队实力相当时打全场防守，球员必须努力摆脱接球，比赛强度提高，也练习了攻守之间的快速转换。"
+  ],
+  "verification": "verified",
+  "checkNote": "Written from the DBB mini guide p.98 (contents; page 100 of the PDF, section 8.3 'Das Minispiel'), text and rendered page. The section is prose, not a game card: its instructions are the steps in the order printed, its reasons the points, its list of training variations the variations. 'Zone' is kept as 'the zone' (German basketball usage for the restricted area, the key); the Chinese says 限制区. 'Erlebnis vor Ergebnis' = experience before result. Not the library's FIBA '3 on 3 or 4 on 4 across the court' (U7), '4 on 4 alignments' (U12) or the Jr. NBA 4 on 4 games (other sources, other rules). Guide: teamOffence.5, game.",
+  "notDrawn": "A full game — the source fixes no positions to draw.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamOffence.5"
+  ],
+  "role": "game"
+ }
+]
