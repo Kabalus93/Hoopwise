@@ -326,6 +326,7 @@ struct GuideSessionCard: View {
                           systemImage: "pencil.circle")
                         .font(.footnote).foregroundStyle(.orange)
                 }
+                checksView(ref: ctx.ref, pathway: ctx.pathway)
                 ForEach(ctx.plan.blocks, id: \.id) { block in
                     blockView(block, age: ctx.pathway.age, programId: ctx.programId)
                 }
@@ -339,6 +340,59 @@ struct GuideSessionCard: View {
                 GuideSessionSheetShare(session: session, plan: ctx.plan, pathway: ctx.pathway)
                     .environmentObject(dataManager)
             }
+        }
+    }
+
+    /// PHASE CHECKS: the tracked check drills this session takes (a test
+    /// day), each at its rung; the coach can put them in or take them out.
+    @ViewBuilder
+    private func checksView(ref: GuideSessionRef, pathway: Guide.Pathway) -> some View {
+        let areas = ref.checkAreas ?? []
+        let phase = pathway.phases.first { $0.phase == ref.phase }
+        let rungs = phase.map(GuideCheck.rungs(for:)) ?? []
+        if !areas.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Label(zh ? "阶段测试" : "Phase checks", systemImage: "checklist")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(.orange)
+                    Spacer()
+                    if canEdit {
+                        Button(zh ? "移除" : "Remove") {
+                            dataManager.setGuideChecks(sessionId: session.id, on: false); onChange()
+                        }
+                        .font(.caption.weight(.semibold))
+                        .accessibilityIdentifier("guide.checks.remove")
+                    }
+                }
+                ForEach(rungs.filter { areas.contains($0.area) }, id: \.id) { rung in
+                    if let check = GuideCheck.forArea(rung.area) {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(Guide.shared.rungLabel(rung, age: pathway.age, chinese: zh))
+                                .font(.subheadline)
+                            Text(check.tracking.summary(chinese: zh))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        .accessibilityIdentifier("guide.check.row")
+                    }
+                }
+                Text(zh ? "暂无及格线：在下面的计划里记录每个学员的成绩，成绩会保存到学员档案。"
+                        : "No pass mark yet: log each athlete's result on the plan below; it is kept on their profile.")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(10)
+            .background(Color.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("guide.checks")
+        } else if canEdit, !rungs.isEmpty {
+            Button {
+                dataManager.setGuideChecks(sessionId: session.id, on: true); onChange()
+            } label: {
+                Label(zh ? "加入阶段测试" : "Add the phase checks", systemImage: "checklist")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("guide.checks.add")
         }
     }
 

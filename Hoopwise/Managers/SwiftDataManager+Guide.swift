@@ -89,6 +89,17 @@ extension SwiftDataManager {
         fillGuideSessions(programId: programId)
     }
 
+    /// The phase checks into this Guide session (first in Skills) or out.
+    /// They are tracked drills, so each athlete's results are logged on the
+    /// session's plan and kept on the athlete.
+    func setGuideChecks(sessionId: UUID, on: Bool) {
+        guard var stored = sessionEvents.first(where: { $0.id == sessionId }),
+              let next = GuideCurriculum.settingChecks(on, in: stored.curriculum),
+              next != stored.curriculum else { return }
+        stored.curriculum = next
+        updateSessionEvent(stored)
+    }
+
     /// The class stops following the Guide. Plans already filled stay.
     func stopGuide(programId: UUID) {
         guard var program = programs.first(where: { $0.id == programId }),

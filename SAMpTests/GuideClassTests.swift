@@ -157,6 +157,7 @@ final class GuideClassTests: XCTestCase {
     func testTheCardsDrawWithAFilledSession() throws {
         let s = addSession(days: 1)
         dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false)
+        dm.setGuideChecks(sessionId: s.id, on: true)
         let session = fresh(s)
         let card = GuideSessionCard(session: session, canEdit: true)
             .environmentObject(dm).frame(width: 420).padding().background(Color(white: 0.95))
@@ -174,6 +175,76 @@ final class GuideClassTests: XCTestCase {
             try image.pngData()?.write(to: dir.appendingPathComponent("session-card.png"))
             try image2.pngData()?.write(to: dir.appendingPathComponent("program-card.png"))
             print("GUIDE CARDS:", dir.path)
+        }
+    }
+
+    // MARK: Phase checks (phase 4)
+
+    func testTheCheckDrillsAreTrackedAndHaveNoPassMark() throws {
+        XCTAssertEqual(GuideCheck.allCases.count, 4, "rebounding is a coach rating, not a drill")
+        for check in GuideCheck.allCases {
+            let d = check.drillItem
+            XCTAssertEqual(d.guideCheck, check)
+            XCTAssertEqual(d.tracking, check.tracking, "the definition rides the drill's track: tag")
+            XCTAssertTrue(d.description.contains("HoopWise original"))
+            XCTAssertTrue(d.description.contains("No pass mark"))
+            XCTAssertFalse(check.description(chinese: true).isEmpty)
+        }
+        XCTAssertEqual(GuideCheck.ballHandling.tracking.measure, .timeToFinish)
+        XCTAssertEqual(GuideCheck.ballHandling.tracking.spots.count, 2, "once with each hand")
+        XCTAssertEqual(GuideCheck.passing.tracking.measure, .inTime)
+        XCTAssertEqual(GuideCheck.passing.tracking.amount, 20)
+        XCTAssertEqual(GuideCheck.shooting.tracking.amount, 10)
+        XCTAssertTrue(GuideCheck.passing.drillItem.description.contains("20 seconds is from"), "the borrowed part is credited")
+    }
+
+    func testTheExitTestPutsTheChecksFirstInSkills() throws {
+        let pathway = try XCTUnwrap(Guide.shared.pathway(age: "U10", track: "C"))
+        let plan = try XCTUnwrap(GuideFill.plan(pathway: pathway, phase: 4, session: 20, library: ActivityLibrary.shared.items))
+        XCTAssertTrue(plan.exitTest)
+        XCTAssertEqual(plan.checks.map(\.id), ["ballHandling.3", "footwork.3", "passing.3", "shooting.3"])
+        let c = GuideCurriculum.applying(plan, pathway: pathway, to: SessionCurriculum())
+        XCTAssertEqual(Array(c.skillDrillIds.prefix(4)), GuideCheck.allCases.map(\.drillId))
+        XCTAssertEqual(c.guide?.checkAreas, GuideCheck.allCases.map(\.rawValue))
+        XCTAssertTrue(GuideCurriculum.isUntouched(c))
+        let ordinary = try XCTUnwrap(GuideFill.plan(pathway: pathway, phase: 4, session: 3, library: ActivityLibrary.shared.items))
+        XCTAssertTrue(ordinary.checks.isEmpty)
+    }
+
+    func testTheCoachPutsChecksInAndTheyStayThroughARefill() throws {
+        let s = addSession(days: 1)
+        dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false)
+        dm.setGuideChecks(sessionId: s.id, on: true)
+        var c = fresh(s).curriculum
+        XCTAssertEqual(c.guide?.checkAreas, ["ballHandling", "footwork", "passing", "shooting"])
+        XCTAssertEqual(Array(c.skillDrillIds.prefix(4)), GuideCheck.allCases.map(\.drillId))
+        XCTAssertTrue(GuideCurriculum.isUntouched(c), "checks the coach put in are the Guide's own")
+        dm.setGuideChecks(sessionId: s.id, on: true)
+        XCTAssertEqual(fresh(s).curriculum.skillDrillIds.filter { id in GuideCheck.allCases.contains { $0.drillId == id } }.count, 4,
+                       "never doubled")
+
+        dm.moveGuideSeries(programId: program.id, rung: GuideRung("ballHandling.1")!, by: 1, levels: 7)
+        c = fresh(s).curriculum
+        XCTAssertEqual(c.guide?.checkAreas?.count, 4, "a refill keeps them")
+        XCTAssertEqual(Array(c.skillDrillIds.prefix(4)), GuideCheck.allCases.map(\.drillId))
+
+        let pathway = try XCTUnwrap(Guide.shared.pathway(age: "U10", track: "C"))
+        let plan = try XCTUnwrap(GuideFill.plan(pathway: pathway, phase: 1, session: 1, library: ActivityLibrary.shared.items))
+        let facts = GuideSessionSheetFacts.make(session: fresh(s), plan: plan, pathway: pathway)
+        XCTAssertEqual(facts.blocks.first?.title.en, "Phase checks")
+        XCTAssertEqual(facts.blocks.first?.activities.first?.name.en, "Ball handling and dribbling 1–2")
+        XCTAssertNotNil(PDFDocument(data: GuideSheetRenderer.pdf(GuideSheetRenderer.sessionPages(facts))))
+
+        dm.setGuideChecks(sessionId: s.id, on: false)
+        c = fresh(s).curriculum
+        XCTAssertNil(c.guide?.checkAreas)
+        XCTAssertFalse(c.skillDrillIds.contains { id in GuideCheck.allCases.contains { $0.drillId == id } })
+    }
+
+    func testTheChecksAreSeeded() throws {
+        dm.syncActivityLibrary()
+        for check in GuideCheck.allCases {
+            XCTAssertNotNil(dm.drills.first { $0.id == check.drillId }, "\(check) seeded")
         }
     }
 }

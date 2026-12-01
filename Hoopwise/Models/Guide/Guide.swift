@@ -200,8 +200,12 @@ nonisolated struct Guide: Codable {
         let amount: Int?
         let unit: String?
         let what: String
+        /// Unreviewed Chinese (1 Dec 2026).
+        var whatZh: String? = nil
         let source: String
         let borrowed: Borrowed?
+
+        func what(chinese: Bool) -> String { chinese ? (whatZh ?? what) : what }
     }
 
     struct Borrowed: Codable, Hashable {

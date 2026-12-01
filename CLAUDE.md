@@ -2753,7 +2753,28 @@ overlays riding existing JSON — no schema change.
   the program card on the iPhone simulator, both cards as renders. NOT seen:
   the follow sheet on screen, the session card inside the real Plan tab (the
   demo stores' gallery came up without upcoming classes), anything on paper.
-  Still to build: phase checks as tracked drills (phase 4), MCP tools, U10 B/A.
+- PHASE 4, THE PHASE CHECKS (1 Dec 2026): the handoff's measured checks are
+  FOUR BUILT-IN TRACKED DRILLS (Models/Guide/GuideCheck.swift — ball handling:
+  time to finish, right / left hand; footwork: made of 10; passing: passes in
+  20 s; shooting: made of 10), fixed ids, the definition in the `track:` tag,
+  seeded by syncActivityLibrary beside the tracked shooting drills, text from
+  checks.json (+ unreviewed `whatZh`), "HoopWise original", the borrowed parts
+  credited, NO PASS MARK anywhere. Rebounding's check is a coach rating — no
+  drill. Results use everything CustomTracking already does (station on the
+  plan row, athlete profile, same-grade standing). `GuideCheck.rungs(for:)` =
+  one rung per measured area the phase works on, at its highest stage. A
+  pathway's entry / exit test session gets them first in Skills
+  (`GuideFill.Plan.checks`); the coach can add or remove them on ANY Guide
+  session (Guide card → "Add the phase checks" / Remove,
+  `setGuideChecks` → `GuideCurriculum.settingChecks`); `GuideSessionRef.
+  checkAreas` records them, so isUntouched still holds and a refill keeps
+  them. The session sheet opens with a "Phase checks" block. Library: a
+  "Guide checks" section (`library.guideCheck`); kept out of Personal, My
+  tracked drills and the plan engine. NOTE: what a check is run WITH is the
+  rung's (its dribbles, its shot) — results under one definition compare
+  across rungs. Tests: GuideClassTests. Seen: the session card as a render.
+  NOT seen: the checks on the real Plan tab, logging a result.
+  Still to build: MCP tools, U10 B/A, the team-rung coach rating.
 Tests: GuideTests.
 
 ## Tracked shooting drills (20 Nov 2026, Luther)

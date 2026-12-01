@@ -242,6 +242,20 @@ struct GuideSessionSheetFacts {
             }
             return Block(title: line(meta?.title ?? b.title, meta?.titleZh), minutes: b.minutes, activities: acts, lookFor: look)
         }
+        // The phase checks this session takes, as their own block first.
+        var allBlocks = blocks
+        let areas = session.curriculum.guide?.checkAreas ?? []
+        if !areas.isEmpty, let phase = pathway.phases.first(where: { $0.phase == plan.phase }) {
+            let checks: [Activity] = GuideCheck.rungs(for: phase).filter { areas.contains($0.area) }.compactMap { r in
+                guard let check = GuideCheck.forArea(r.area) else { return nil }
+                return Activity(key: nil, role: line("Check", "测试"),
+                                name: line(g.rungLabel(r, age: age, chinese: false), g.rungLabel(r, age: age, chinese: true)),
+                                detail: check.row.map { line($0.what, $0.whatZh) },
+                                dose: line("Log each athlete's result · no pass mark yet", "记录每个学员的成绩 · 暂无及格线"),
+                                rung: nil, empty: false)
+            }
+            allBlocks.insert(Block(title: line("Phase checks", "阶段测试"), minutes: 0, activities: checks, lookFor: []), at: 0)
+        }
         let dayStem = DateFormatter()
         dayStem.dateFormat = "yyyy-MM-dd"
         return GuideSessionSheetFacts(
@@ -251,7 +265,7 @@ struct GuideSessionSheetFacts {
             venue: session.location,
             title: line("\(age) \(pathway.track) · Phase \(plan.phase) · Session \(plan.session) of \(plan.sessions)",
                         "\(age) \(pathway.track)级 · 第 \(plan.phase) 阶段 · 第 \(plan.session)/\(plan.sessions) 节"),
-            blocks: blocks,
+            blocks: allBlocks,
             pages: pages,
             fileStem: "Guide_Session_\(dayStem.string(from: session.startTime))")
     }
@@ -406,7 +420,7 @@ struct GuideSessionOverviewPage: View {
                         HStack(alignment: .firstTextBaseline) {
                             Bilingual(l: b.title, size: 11, weight: .bold)
                             Spacer()
-                            Text("\(b.minutes) min · \(b.minutes) 分钟").font(.system(size: 9, weight: .semibold)).foregroundStyle(ink)
+                            if b.minutes > 0 { Text("\(b.minutes) min · \(b.minutes) 分钟").font(.system(size: 9, weight: .semibold)).foregroundStyle(ink) }
                         }
                         .padding(.bottom, 2)
                         .overlay(alignment: .bottom) { Rectangle().fill(ink).frame(height: 1).offset(y: 3) }

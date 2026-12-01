@@ -40,6 +40,9 @@ struct GuideSessionRef: Codable, Hashable {
     var warmupKeys: [String] = []
     var skillKeys: [String] = []
     var gameKeys: [String] = []
+    /// The phase checks this session takes (GuideCheck raw values), first in
+    /// Skills: put in by the Guide on a test day, or by the coach. Nil = none.
+    var checkAreas: [String]? = nil
 
     var age: String { String(pathway.split(separator: "-").first ?? "") }
     var track: String { String(pathway.split(separator: "-").last ?? "") }
@@ -68,7 +71,13 @@ enum GuideCurriculum {
         var c = base
         let keys = plan.keys
         c.warmupDrillIds = keys.warmup.map(ActivityLibrary.drillId(forKey:))
-        c.skillDrillIds = keys.skills.map(ActivityLibrary.drillId(forKey:))
+        // Checks the coach put in on this same session stay through a refill.
+        let kept: [String] = {
+            guard let ref = base.guide, ref.phase == plan.phase, ref.session == plan.session else { return [] }
+            return ref.checkAreas ?? []
+        }()
+        let areas = orderedChecks(plan.checks.map(\.area) + kept)
+        c.skillDrillIds = checkIds(areas) + keys.skills.map(ActivityLibrary.drillId(forKey:))
         c.gameDrillIds = keys.game.map(ActivityLibrary.drillId(forKey:))
         for block in plan.blocks {
             switch block.id {
@@ -84,8 +93,37 @@ enum GuideCurriculum {
             c.rules.append(SessionRule(text: text))
         }
         c.guide = GuideSessionRef(pathway: pathway.age + "-" + pathway.track, phase: plan.phase, session: plan.session,
-                                  warmupKeys: keys.warmup, skillKeys: keys.skills, gameKeys: keys.game)
+                                  warmupKeys: keys.warmup, skillKeys: keys.skills, gameKeys: keys.game,
+                                  checkAreas: areas.isEmpty ? nil : areas)
         return c
+    }
+
+    /// Check areas once each, in the checks' order, measured areas only.
+    static func orderedChecks(_ areas: [String]) -> [String] {
+        let set = Set(areas)
+        return GuideCheck.allCases.map(\.rawValue).filter(set.contains)
+    }
+
+    /// The check drills' ids for these areas.
+    static func checkIds(_ areas: [String]) -> [UUID] {
+        orderedChecks(areas).compactMap(GuideCheck.init(rawValue:)).map(\.drillId)
+    }
+
+    /// `c` with the phase checks in (first in Skills) or out — every check
+    /// drill leaves both blocks first, so they are never doubled.
+    static func settingChecks(_ on: Bool, in c: SessionCurriculum) -> SessionCurriculum? {
+        guard var ref = c.guide,
+              let pathway = Guide.shared.pathway(age: ref.age, track: ref.track),
+              let phase = pathway.phases.first(where: { $0.phase == ref.phase }) else { return nil }
+        var out = c
+        let all = Set(GuideCheck.allCases.map(\.drillId))
+        out.warmupDrillIds.removeAll(where: all.contains)
+        out.skillDrillIds.removeAll(where: all.contains)
+        let areas = on ? orderedChecks(GuideCheck.rungs(for: phase).map(\.area)) : []
+        out.skillDrillIds = checkIds(areas) + out.skillDrillIds
+        ref.checkAreas = areas.isEmpty ? nil : areas
+        out.guide = ref
+        return out
     }
 
     /// The rule texts a Guide fill writes (Block 3 forms' rules of its phase).
@@ -101,7 +139,7 @@ enum GuideCurriculum {
     static func isUntouched(_ c: SessionCurriculum) -> Bool {
         guard let ref = c.guide else { return false }
         return c.warmupDrillIds == ref.warmupKeys.map(ActivityLibrary.drillId(forKey:))
-            && c.skillDrillIds == ref.skillKeys.map(ActivityLibrary.drillId(forKey:))
+            && c.skillDrillIds == checkIds(ref.checkAreas ?? []) + ref.skillKeys.map(ActivityLibrary.drillId(forKey:))
             && c.gameDrillIds == ref.gameKeys.map(ActivityLibrary.drillId(forKey:))
     }
 

@@ -249,6 +249,9 @@ extension DrillItem {
         if let tracked = trackedShooting, name == tracked.englishName {
             return tracked.title(chinese: LocalizationManager.shared.currentLanguage == .chinese)
         }
+        if let check = guideCheck, name == check.englishName {
+            return check.title(chinese: LocalizationManager.shared.currentLanguage == .chinese)
+        }
         return DrillLocalization.localizedDrillName(name)
     }
     
@@ -384,6 +387,9 @@ extension DrillItem {
         if isLibraryDrill { return description }
         if let tracked = trackedShooting, description == tracked.englishDescription {
             return tracked.description(chinese: LocalizationManager.shared.currentLanguage == .chinese)
+        }
+        if let check = guideCheck, description == check.englishDescription {
+            return check.description(chinese: LocalizationManager.shared.currentLanguage == .chinese)
         }
         return DrillContentLocalization.localizedDescription(for: name) ?? description
     }

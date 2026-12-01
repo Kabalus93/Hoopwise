@@ -64,6 +64,9 @@ enum GuideFill {
         var blocks: [Block]
         var entryTest: Bool
         var exitTest: Bool
+        /// The phase checks this session takes (an entry or exit test day):
+        /// one rung per measured area, run with the GuideCheck drills.
+        var checks: [GuideRung] = []
 
         var emptyCount: Int { blocks.flatMap(\.activities).filter(\.isEmpty).count }
     }
@@ -162,14 +165,16 @@ enum GuideFill {
         let forms = phase.game.forms.compactMap { f in GuideRung(f.rung).map { game($0, rule: f.rule) } }
         let points = (phase.game.teamRungs + (phase.game.teachingPoints ?? [])).compactMap(GuideRung.init)
 
+        let entry = n == 1 && phase.entryTest == true
+        let exit = n == total && phase.exitTest == true
         return Plan(pathway: pathway.title, phase: number, session: n, sessions: total,
                     blocks: [
                         Block(id: "routine", title: title("routine"), minutes: minutes("routine"), activities: routine),
                         Block(id: "target", title: title("target"), minutes: minutes("target"), activities: target),
                         Block(id: "game", title: title("game"), minutes: minutes("game"), activities: forms, teachingPoints: points),
                     ],
-                    entryTest: n == 1 && phase.entryTest == true,
-                    exitTest: n == total && phase.exitTest == true)
+                    entryTest: entry, exitTest: exit,
+                    checks: entry || exit ? GuideCheck.rungs(for: phase) : [])
     }
 }
 

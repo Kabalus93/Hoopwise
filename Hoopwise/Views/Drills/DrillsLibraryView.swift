@@ -119,7 +119,7 @@ struct DrillsLibraryView: View {
     /// Personal drills have no age or block, so those filters leave them out.
     private var personalEntries: [Entry] {
         guard source != .library, age == nil, block == nil, type == nil else { return [] }
-        return visibleDrills.filter { !$0.isLibraryDrill && $0.trackedShooting == nil }.map { Entry(drill: $0, activity: nil, order: -1) }
+        return visibleDrills.filter { !$0.isLibraryDrill && $0.trackedShooting == nil && $0.guideCheck == nil }.map { Entry(drill: $0, activity: nil, order: -1) }
     }
 
     /// The list: every filter, then the order.
@@ -193,7 +193,7 @@ struct DrillsLibraryView: View {
     }
 
     private var personalHits: [DrillItem] {
-        visibleDrills.filter { !$0.isLibraryDrill }
+        visibleDrills.filter { !$0.isLibraryDrill && $0.guideCheck == nil }
             .filter { DrillFinder.typedMatch(query, in: [$0.name, $0.localizedName, $0.description] + $0.instructions) }
             .sorted { $0.localizedName.localizedCaseInsensitiveCompare($1.localizedName) == .orderedAscending }
     }
@@ -332,9 +332,35 @@ struct DrillsLibraryView: View {
                 Text(isChinese ? "投篮测试 · 自动记录" : "Tracked shooting")
             }
         }
+        // The Guide's phase checks (1 Dec 2026).
+        let checks = GuideCheck.allCases
+            .compactMap { c in dataManager.drills.first { $0.id == c.drillId } }
+            .filter { skill == nil || $0.attributes[skill!] >= 2 }
+        if !checks.isEmpty {
+            Section {
+                ForEach(checks) { drill in
+                    drillLink(drill) {
+                        HStack(spacing: 12) {
+                            Image(systemName: "checklist")
+                                .font(.title3)
+                                .foregroundStyle(Color.orange)
+                                .frame(width: 30)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(drill.localizedName).font(.body.weight(.semibold))
+                                Text(drill.tracking?.summary(chinese: isChinese) ?? "")
+                                    .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                            }
+                        }
+                    }
+                    .accessibilityIdentifier("library.guideCheck")
+                }
+            } header: {
+                Text(isChinese ? "训练指南测试 · 自动记录" : "Guide checks")
+            }
+        }
         // The coach's own tracked drills (24 Nov 2026).
         let mine = visibleDrills
-            .filter { $0.tracking != nil && $0.trackedShooting == nil }
+            .filter { $0.tracking != nil && $0.trackedShooting == nil && $0.guideCheck == nil }
             .filter { skill == nil || ($0.tracking?.weight(for: skill!) ?? 0) > 0 || $0.attributes[skill!] >= 2 }
             .sorted { $0.localizedName.localizedCaseInsensitiveCompare($1.localizedName) == .orderedAscending }
         if !mine.isEmpty {

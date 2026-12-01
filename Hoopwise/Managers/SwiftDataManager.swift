@@ -2787,6 +2787,24 @@ class SwiftDataManager: ObservableObject {
                 }
             }
 
+            // The Guide's phase checks (1 Dec 2026) — built in the same way.
+            for check in GuideCheck.allCases {
+                let fresh = check.drillItem
+                if let sd = existing[check.drillId] {
+                    let keep = sd.tags.filter { $0.hasPrefix(DrillItem.preferencePrefix) }
+                    if sd.lastModifiedAt == nil, sd.tags.filter({ !$0.hasPrefix(DrillItem.preferencePrefix) }) != fresh.tags
+                        || sd.drillDescription != fresh.description || sd.name != fresh.name {
+                        sd.name = fresh.name
+                        sd.drillDescription = fresh.description
+                        sd.tags = fresh.tags + keep
+                        updated += 1
+                    }
+                } else {
+                    modelContext.insert(SDDrill.from(fresh))
+                    added += 1
+                }
+            }
+
             if removed + added + updated > 0 {
                 try modelContext.save()
                 cachedDrills = try modelContext.fetch(FetchDescriptor<SDDrill>()).map { $0.toStruct() }

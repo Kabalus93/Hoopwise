@@ -501,7 +501,7 @@ struct DrillPlanGenerator {
     private static func candidates(drills: [DrillItem], window: [ActivityAge: Double], age: ActivityAge, level: Int) -> [Candidate] {
         drills.compactMap { drill in
             // A series is not a drill; a drill the coach never uses is never planned.
-            guard !drill.isHiddenFromLibrary, drill.preference != .never else { return nil }
+            guard !drill.isHiddenFromLibrary, drill.preference != .never, drill.guideCheck == nil else { return nil }
             // "Use less" follows its reason at this level (too easy / too hard).
             let preference = drill.preference(atLevel: level)
             if let a = drill.libraryActivity {
