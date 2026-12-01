@@ -26,7 +26,7 @@ private struct OrgChevron: View {
     }
 }
 
-private struct OrgInactiveTag: View {
+struct OrgInactiveTag: View {
     var body: some View {
         Text(LocalizationManager.shared.currentLanguage == .chinese ? "停用" : "Inactive")
             .font(.caption2.weight(.semibold))
@@ -196,37 +196,6 @@ struct OrgSchoolRow: View {
                 }
                 Text(isChinese ? "\(programs.count) 个项目 · \(students) 名学员"
                      : "\(programs.count) \(programs.count == 1 ? "program" : "programs") · \(students) \(students == 1 ? "athlete" : "athletes")")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 6)
-            OrgChevron()
-        }
-        .contentShape(.rect)
-    }
-}
-
-// MARK: - Age category
-
-struct OrgCategoryRow: View {
-    let category: CustomAgeCategory
-    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
-
-    var body: some View {
-        HStack(spacing: 12) {
-            AgeBadge(shortName: category.shortName, tint: category.color, size: .medium, filled: true)
-                .frame(width: 40)
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    Text(category.name)
-                        .font(.body.weight(.medium))
-                        .foregroundStyle(.primary)
-                        .lineLimit(1)
-                    if !category.isActive { OrgInactiveTag() }
-                }
-                Text(isChinese ? "\(category.minAge)–\(category.maxAge) 岁 · \(category.ballSize.displayName) · \(category.rimHeight.displayName)"
-                     : "Ages \(category.minAge)–\(category.maxAge) · \(category.ballSize.displayName) · \(category.rimHeight.displayName)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)

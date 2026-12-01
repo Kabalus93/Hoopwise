@@ -367,6 +367,21 @@ struct FlightyHubView: View {
                 }
                 if !wide { boardLink(wide: false) }
             }
+
+            // Age categories (2 Dec 2026, Luther: "Move Age category here"),
+            // each holding its part of the HoopWise Guide.
+            VStack(alignment: .leading, spacing: 10) {
+                sectionLabel(isChinese ? "训练指南" : "GUIDE")
+                if wide {
+                    HStack(spacing: 12) {
+                        ageCategoriesLink(wide: true)
+                        Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
+                        Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
+                    }
+                } else {
+                    ageCategoriesLink(wide: false)
+                }
+            }
         }
         .frame(maxWidth: 1100, alignment: .leading)
         .frame(maxWidth: .infinity)
@@ -392,6 +407,25 @@ struct FlightyHubView: View {
         .buttonStyle(.plain)
         .filmGlass(.regular.interactive(), in: .rect(cornerRadius: 20))
         .accessibilityIdentifier("hub.board")
+    }
+
+    private func ageCategoriesLink(wide: Bool) -> some View {
+        let count = dataManager.ageCategories.count
+        let pathways = Guide.shared.pathways.count
+        let title = isChinese ? "年龄组" : "Age categories"
+        return NavigationLink(destination: AgeCategoriesScreen()) {
+            if wide {
+                hubTile(.ages, title: title, count: "\(count)",
+                        unit: isChinese ? "个年龄组 · \(pathways) 条路径" : "categories · \(pathways) pathways")
+            } else {
+                hubWideTile(.ages, title: title,
+                            detail: isChinese ? "\(count) 个年龄组 · 训练指南的路径和阶段"
+                                              : "\(count) categories · the Guide's pathways and phases")
+            }
+        }
+        .buttonStyle(.plain)
+        .filmGlass(.regular.interactive(), in: .rect(cornerRadius: 20))
+        .accessibilityIdentifier("hub.ages")
     }
 
     private func playsLink(_ count: Int) -> some View {

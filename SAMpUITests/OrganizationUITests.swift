@@ -1,7 +1,7 @@
 import XCTest
 
 /// Hub → Organization, redesigned November 2026: one grouped page (coaches,
-/// venues, schools, age categories, share & import) with one search.
+/// venues, schools, share & import) with one search.
 /// Demo store only.
 final class OrganizationUITests: XCTestCase {
 

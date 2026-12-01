@@ -71,9 +71,11 @@ struct OrganizationView: View {
     // feels like it's not from the app"). It was two cards of numbers, a
     // segmented control and a card list per tab. Now it reads like the rest
     // of the app: a large title, a strip of what the organization holds (tap
-    // to jump), then native grouped sections — Coaches, Venues, Schools, Age
-    // categories, Share & import — on one page with one search. Each row
-    // opens the same editor or profile as before.
+    // to jump), then native grouped sections — Coaches, Venues, Schools,
+    // Share & import — on one page with one search. Each row opens the same
+    // editor or profile as before. AGE CATEGORIES MOVED to their own Hub tile
+    // (2 Dec 2026, Luther: "Move Age category here"), where each opens with
+    // its part of the Guide (AgeCategoriesScreen).
 
     @State private var searchText = ""
     @State private var showingAddCoach = false
@@ -82,8 +84,6 @@ struct OrganizationView: View {
     @State private var selectedLocation: Location?
     @State private var showingAddSchool = false
     @State private var editingSchool: School?
-    @State private var showingAddCategory = false
-    @State private var selectedCategory: CustomAgeCategory?
     @State private var pageWidth: CGFloat = 0
 
     private var query: String { searchText.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -116,13 +116,7 @@ struct OrganizationView: View {
             .sorted { $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending }
     }
 
-    private var categories: [CustomAgeCategory] {
-        dataManager.ageCategories
-            .filter { matches($0.name, $0.shortName) }
-            .sorted { $0.minAge < $1.minAge }
-    }
-
-    private enum Anchor: Hashable { case coaches, venues, schools, categories }
+    private enum Anchor: Hashable { case coaches, venues, schools }
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -137,9 +131,8 @@ struct OrganizationView: View {
                 coachesSection.id(Anchor.coaches)
                 venuesSection.id(Anchor.venues)
                 schoolsSection.id(Anchor.schools)
-                categoriesSection.id(Anchor.categories)
                 if query.isEmpty { shareSection }
-                if !query.isEmpty && coaches.isEmpty && venues.isEmpty && schools.isEmpty && categories.isEmpty {
+                if !query.isEmpty && coaches.isEmpty && venues.isEmpty && schools.isEmpty {
                     ContentUnavailableView.search(text: query)
                         .listRowBackground(Color.clear)
                 }
@@ -162,8 +155,6 @@ struct OrganizationView: View {
         .sheet(item: $selectedLocation) { LocationDetailView(location: $0) }
         .sheet(isPresented: $showingAddSchool) { AddEditSchoolView(school: nil) }
         .sheet(item: $editingSchool) { AddEditSchoolView(school: $0) }
-        .sheet(isPresented: $showingAddCategory) { AddEditCategoryView(category: nil) }
-        .sheet(item: $selectedCategory) { AddEditCategoryView(category: $0) }
         .sheet(item: $pendingShare) { handle in
             #if os(iOS)
             ActivityShareSheet(activityItems: [handle.url]) {
@@ -230,7 +221,7 @@ struct OrganizationView: View {
 
     // MARK: Summary
 
-    /// What the organization holds, four tiles; a tap scrolls to the section.
+    /// What the organization holds, three tiles; a tap scrolls to the section.
     private func summaryStrip(_ proxy: ScrollViewProxy) -> some View {
         HStack(spacing: 10) {
             summaryTile(dataManager.staffCoaches.count, isChinese ? "教练" : "Coaches", "person.2.fill", .accentColor) {
@@ -241,9 +232,6 @@ struct OrganizationView: View {
             }
             summaryTile(dataManager.schools.count, isChinese ? "学校" : "Schools", "building.columns.fill", SessionFormat.school.tint) {
                 withAnimation { proxy.scrollTo(Anchor.schools, anchor: .top) }
-            }
-            summaryTile(dataManager.ageCategories.count, isChinese ? "年龄组" : "Ages", "person.3.sequence.fill", .green) {
-                withAnimation { proxy.scrollTo(Anchor.categories, anchor: .top) }
             }
         }
     }
@@ -332,21 +320,6 @@ struct OrganizationView: View {
                 if query.isEmpty && schools.isEmpty {
                     Text(isChinese ? "合作学校用于校园合作项目。" : "Partner schools, for school-collaboration programs.")
                 }
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var categoriesSection: some View {
-        if query.isEmpty || !categories.isEmpty {
-            Section {
-                ForEach(categories) { category in
-                    Button { selectedCategory = category } label: { OrgCategoryRow(category: category) }
-                        .buttonStyle(.plain)
-                }
-                if query.isEmpty { addRow(isChinese ? "添加年龄组" : "Add Age Category") { showingAddCategory = true } }
-            } header: {
-                header(isChinese ? "年龄组" : "Age categories", categories.count)
             }
         }
     }

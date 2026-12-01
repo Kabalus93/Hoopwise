@@ -1742,7 +1742,8 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   venues, schools, age categories — a tap scrolls to the section), then ONE
   inset-grouped List: Coaches (you first, head coaches next; avatar, Chinese
   name first in Chinese, role · programs), Venues, Schools, Age categories,
-  each with its Add row, then Share & import (two rows; what leaves the
+  each with its Add row (AGE CATEGORIES MOVED to the Hub, 2 Dec 2026 — see
+  the Guide section), then Share & import (two rows; what leaves the
   device in the subtitle, private athletes in the footer). One `.searchable`
   filters every section. Wide windows read as a centred ≤ 860 pt column
   (contentMargins; ≥ 20 pt on the phone). Rows are Views/Hub/
@@ -2796,6 +2797,27 @@ overlays riding existing JSON — no schema change.
   writes (the Mac demo store has only private programs and no tool creates a
   group program); the writers themselves are covered by GuideClassTests.
   Still to build: U10 B/A, the team-rung coach rating.
+- AGE CATEGORIES HOLD THE GUIDE (2 Dec 2026, Luther, two iPad markups: "put
+  the Guide, the path and phase into the Age category so it can be navigated,
+  edited from here" and, on the Hub, "Move Age category here"). Age categories
+  LEFT Organization (its section and its "Ages" tile are gone) for their own
+  Hub tile, a GUIDE section under PEOPLE (`hub.ages`, glyph `.ages` — steps
+  with an O on top; a wide tile on the phone). Views/Guide/
+  AgeCategoryGuideViews.swift: AgeCategoriesScreen (rows say how many
+  pathways the age has; Add) → AgeCategoryScreen (header, Edit → the same
+  AddEditCategoryView; GUIDE · <age> PATHWAYS: C · B · A with stages and the
+  pathway, "not written yet" when none; AGE RULES; the RUNG MAP; classes
+  following it) → GuidePathwayScreen (summary, phases with tests and targets)
+  → GuidePhaseScreen (Block 2 targets, Block 1 routine, Block 3 game, phase
+  checks; toolbar Phase sheet — `GuidePhaseSheetShare(pathway:phase:)`, no
+  class) → GuideRungScreen (what the player learns, closed tactics, the
+  slot's technical work with citations and library items — tap opens the
+  drill —, the game, other tagged items, what is still empty).
+  `Guide.ageId(for: CustomAgeCategory)` = short name, else "Under N", else the
+  same ages; U18 / Adult have none. READ-ONLY: what "edit" should cover was
+  asked of Luther, not built. HOOPWISE_SHOT=ageCategories. Tests:
+  AgeCategoryGuideUITests (iPad mini). OrganizationUITests fails on the
+  mini's demo store at "Main Court" (no such venue there — data, not this).
 Tests: GuideTests.
 
 ## Tracked shooting drills (20 Nov 2026, Luther)

@@ -8,7 +8,7 @@ import SwiftUI
 /// player's ring in blue. A play, a cone, a book, a jersey, an org chart, a
 /// board.
 struct HubGlyph: View {
-    enum Kind { case plays, teams, lexicon, drills, organization, board }
+    enum Kind { case plays, teams, lexicon, drills, organization, board, ages }
 
     let kind: Kind
     var tint: Color = .primary
@@ -123,6 +123,18 @@ struct HubGlyph: View {
                 links.move(to: p(0.21, 0.70)); links.addLine(to: p(0.21, 0.50))
                 links.addLine(to: p(0.79, 0.50)); links.addLine(to: p(0.79, 0.70))
                 context.stroke(links, with: ink, style: stroke)
+
+            case .ages:
+                // Age categories (2 Dec 2026): steps climbing to the right —
+                // the Guide's pathway — and an O on the top step.
+                var steps = Path()
+                steps.move(to: p(0.10, 0.88))
+                steps.addLine(to: p(0.10, 0.68)); steps.addLine(to: p(0.36, 0.68))
+                steps.addLine(to: p(0.36, 0.50)); steps.addLine(to: p(0.62, 0.50))
+                steps.addLine(to: p(0.62, 0.32)); steps.addLine(to: p(0.90, 0.32))
+                steps.addLine(to: p(0.90, 0.88)); steps.closeSubpath()
+                context.stroke(steps, with: ink, style: stroke)
+                context.stroke(circle(p(0.76, 0.16), 0.08), with: blue, style: stroke)
 
             case .board:
                 // A coach's board: the frame and its clip, an O, a dashed pass, an X.

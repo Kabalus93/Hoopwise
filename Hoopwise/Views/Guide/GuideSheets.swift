@@ -62,7 +62,13 @@ struct GuidePhaseSheetFacts {
     var fileStem: String
 
     static func make(program: Program, guide: GuideClass) -> GuidePhaseSheetFacts? {
+        make(age: guide.age, track: guide.track, phaseNumber: guide.phase, className: program.displayName)
+    }
+
+    /// A phase as the Guide writes it, with no class (the age category page).
+    static func make(age ageId: String, track: String, phaseNumber: Int, className: String) -> GuidePhaseSheetFacts? {
         let g = Guide.shared
+        let guide = (age: ageId, track: track, phase: phaseNumber)
         guard let pathway = g.pathway(age: guide.age, track: guide.track),
               let phase = pathway.phases.first(where: { $0.phase == guide.phase }) else { return nil }
         let age = pathway.age
@@ -153,7 +159,6 @@ struct GuidePhaseSheetFacts {
         let group = g.ageGroup(age)
         let zhChecks = phase.checks(chinese: true)
         let checks = phase.checks.enumerated().map { i, c in line(c, zhChecks[i] == c ? nil : zhChecks[i]) }
-        let className = program.displayName
         return GuidePhaseSheetFacts(
             className: className,
             academy: ProgramGuideStore.academyName,
@@ -608,12 +613,21 @@ private struct GuideSheetShare: View {
 }
 
 struct GuidePhaseSheetShare: View {
-    let program: Program
-    let guide: GuideClass
+    private let facts: GuidePhaseSheetFacts?
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
+    init(program: Program, guide: GuideClass) {
+        facts = GuidePhaseSheetFacts.make(program: program, guide: guide)
+    }
+
+    /// The pathway's own phase, no class (the age category page).
+    init(pathway: Guide.Pathway, phase: Int) {
+        facts = GuidePhaseSheetFacts.make(age: pathway.age, track: pathway.track, phaseNumber: phase,
+                                          className: "\(pathway.age) \(pathway.track)")
+    }
+
     var body: some View {
-        if let facts = GuidePhaseSheetFacts.make(program: program, guide: guide) {
+        if let facts {
             GuideSheetShare(title: zh ? "阶段计划单" : "Phase sheet", fileStem: facts.fileStem,
                             pages: GuideSheetRenderer.phasePages(facts), previewId: "guideSheet.phase")
         }

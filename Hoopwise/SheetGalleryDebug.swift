@@ -707,6 +707,10 @@ enum SheetGalleryDebug {
         case "hub":
             FlightyHubView()
 
+        case "ageCategories":
+            // Hub → Age categories, each with its part of the Guide.
+            NavigationStack { AgeCategoriesScreen() }
+
         case "gameRecap":
             // A finished 2-team game over the demo roster, with a basket log
             // (scratch, never saved) — the Game Recap sheet.
