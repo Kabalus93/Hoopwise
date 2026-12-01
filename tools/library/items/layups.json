@@ -570,7 +570,8 @@
    "U10",
    "U12",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "rungs": [
@@ -627,7 +628,16 @@
   "verification": "verified",
   "checkNote": "Checked against Rookie Plans 9 and 11 (the same text) and Mini p.22 item 18 (EN and CN, PDF page 24): the item agrees. Steps, the key point and both loads from Rookie Plan 9; the physical load was missing and is added as a variation.",
   "notDrawn": "The source shows no diagram (the plan has only a video), and positions in the paint are not fixed.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U6"
+  ],
+  "rungs": [
+   "rebounding.1"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U8|compete|Lay-Up Bowling",

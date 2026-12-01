@@ -123,7 +123,16 @@
   "verification": "verified",
   "checkNote": "Checked against Mini p.18 item 11: the item agrees. Chinese: “中枢脚” changed to the Mini manual's “轴心脚”. The Chinese Mini edition renders forward/reverse pivot as 左转身/右转身, a mistranslation; 前转身/后转身 is used here (Mini CN p.29 uses 前转/后转).",
   "notDrawn": "Free dribbling in open space — no positions to draw.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U6"
+  ],
+  "rungs": [
+   "footwork.3"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U7|routine|Ball swap",
@@ -1021,7 +1030,8 @@
    "U10",
    "U12",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "rungs": [
@@ -1158,7 +1168,8 @@
    "U10",
    "U12",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "rungs": [
@@ -3631,7 +3642,8 @@
    "U10",
    "U12",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "key": "U8|routine|Holding the ball and triple threat",
@@ -3990,7 +4002,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft"
  },
@@ -4056,7 +4069,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4132,7 +4146,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4204,7 +4219,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4272,7 +4288,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4342,7 +4359,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4414,7 +4432,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4486,7 +4505,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4546,7 +4566,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4598,7 +4619,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4664,7 +4686,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4736,7 +4759,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {

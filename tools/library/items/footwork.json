@@ -33,7 +33,16 @@
   "verification": "verified",
   "checkNote": "Checked against Mini p.25 item 2 (EN and CN, PDF page 27): the item agrees, including the misprinted title. Steps taken from the same item; the source gives no coaching points or progression for it (item 3, groups of up to five, is a separate activity).",
   "notDrawn": "The source shows no figure and does not fix positions.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U6"
+  ],
+  "rungs": [
+   "passing.2"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U7|compete|Dribble, stop, pivot, pass",
@@ -323,7 +332,8 @@
    "U10",
    "U12",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "rungs": [
@@ -850,7 +860,8 @@
    "U10",
    "U12",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "rungs": [
@@ -1051,7 +1062,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "rungs": [
    "footwork.3"

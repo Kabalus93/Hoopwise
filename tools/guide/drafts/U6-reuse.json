@@ -1,0 +1,457 @@
+{
+  "U6|routine|Walks and runs with the ball": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "FIBA mini / Jr. NBA ball familiarity and USA Basketball Introductory skills 1–3 (Active Start, ages 0–6, sits in the Introductory level): U6 ballHandling.1, used by U6 C, B, A."
+  },
+  "U6|routine|Ball around the body": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "FIBA mini / Jr. NBA ball familiarity and USA Basketball Introductory skills 1–3 (Active Start, ages 0–6, sits in the Introductory level): U6 ballHandling.1, used by U6 C, B, A."
+  },
+  "U6|routine|Ball between the ankles": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "FIBA mini / Jr. NBA ball familiarity and USA Basketball Introductory skills 1–3 (Active Start, ages 0–6, sits in the Introductory level): U6 ballHandling.1, used by U6 C, B, A."
+  },
+  "U6|routine|Hot Ball (Taps) and Around The World Wraps": {
+    "slot": "ballHandling.1",
+    "role": "game",
+    "why": "Jr. NBA Rookie Plan 1: technical work of U6 ballHandling.1, and its competitive load (the wraps race) is also the slot's game. Library writers may want the race as its own item."
+  },
+  "U8|routine|Holding the ball and triple threat": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "FIBA mini / Jr. NBA ball familiarity and USA Basketball Introductory skills 1–3 (Active Start, ages 0–6, sits in the Introductory level): U6 ballHandling.1, used by U6 C, B, A."
+  },
+  "U6|routine|Which part of the hand?": {
+    "slot": "ballHandling.2",
+    "role": "technical",
+    "why": "USA Basketball Introductory skills 4–5 and FIBA mini dribbling activities: U6 ballHandling.2, used by U6 B and A."
+  },
+  "U8|compete|First dribble record": {
+    "slot": "ballHandling.2",
+    "role": "technical",
+    "why": "USA Basketball Introductory skills 4–5 and FIBA mini dribbling activities: U6 ballHandling.2, used by U6 B and A."
+  },
+  "U6|routine|High and low": {
+    "slot": "ballHandling.2",
+    "role": "technical",
+    "why": "USA Basketball Introductory skills 4–5 and FIBA mini dribbling activities: U6 ballHandling.2, used by U6 B and A."
+  },
+  "U6|routine|Music stop": {
+    "slot": "ballHandling.2",
+    "role": "technical",
+    "why": "USA Basketball Introductory skills 4–5 and FIBA mini dribbling activities: U6 ballHandling.2, used by U6 B and A."
+  },
+  "U6|routine|Jack-Hammer Game": {
+    "slot": "ballHandling.2",
+    "role": "technical",
+    "why": "USA Basketball Introductory skills 4–5 and FIBA mini dribbling activities: U6 ballHandling.2, used by U6 B and A."
+  },
+  "U8|routine|Dribbling in a Linear Path": {
+    "slot": "ballHandling.2",
+    "role": "technical",
+    "why": "USA Basketball Introductory skills 4–5 and FIBA mini dribbling activities: U6 ballHandling.2, used by U6 B and A."
+  },
+  "U6|routine|Car Game": {
+    "slot": "ballHandling.2",
+    "role": "technical",
+    "why": "USA Basketball Introductory skills 4–5 and FIBA mini dribbling activities: U6 ballHandling.2, used by U6 B and A."
+  },
+  "U8|smallGames|Box ball": {
+    "slot": "ballHandling.2",
+    "role": "game",
+    "why": "DBB mini guide p.70 says Kastenball is very good for very young children and absolute beginners: U6 ballHandling.2's game, as at U8 and U10."
+  },
+  "U10|routine|Triple threat with a partner": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 (USA Basketball Foundational), reached at U6 only by U6 A."
+  },
+  "U10|routine|Straight-arm taps": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 (USA Basketball Foundational), reached at U6 only by U6 A."
+  },
+  "U10|routine|Around the body": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 (USA Basketball Foundational), reached at U6 only by U6 A."
+  },
+  "U10|routine|Around the knees, moving the feet": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 (USA Basketball Foundational), reached at U6 only by U6 A."
+  },
+  "U10|routine|Figure 8 around the legs, no dribble": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 (USA Basketball Foundational), reached at U6 only by U6 A."
+  },
+  "U10|routine|Wall dribbling": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 (USA Basketball Foundational), reached at U6 only by U6 A."
+  },
+  "U10|routine|Rhythm dribble": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 (USA Basketball Foundational), reached at U6 only by U6 A."
+  },
+  "U10|routine|Figure 8 dribble, standing": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 (USA Basketball Foundational), reached at U6 only by U6 A."
+  },
+  "U10|routine|Single-arm pendulum dribble, in front": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 (USA Basketball Foundational), reached at U6 only by U6 A."
+  },
+  "U10|routine|Single-arm pendulum dribble, at the side": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 (USA Basketball Foundational), reached at U6 only by U6 A."
+  },
+  "U10|routine|Double-arm pendulum dribble": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 (USA Basketball Foundational), reached at U6 only by U6 A."
+  },
+  "U10|routine|Behind-the-back dribble, standing": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 (USA Basketball Foundational), reached at U6 only by U6 A."
+  },
+  "U6|compete|Touch game": {
+    "slot": "ballHandling.3",
+    "role": "game",
+    "why": "FIBA mini p.13 item 4 / p.16 item 3: U6 ballHandling.3's game (U6 A)."
+  },
+  "U6|compete|Stop on the signal": {
+    "slot": "footwork.1",
+    "role": "technical",
+    "why": "FIBA mini balance items and USA Basketball Introductory footwork skill 3: U6 footwork.1, used by U6 C and B."
+  },
+  "U8|routine|Running, Pivoting, and Body Control": {
+    "slot": "footwork.2",
+    "role": "technical",
+    "why": "USA Basketball Introductory footwork and defensive principles: U6 footwork.2, used by U6 B and A."
+  },
+  "U6|compete|Jump Stop Game": {
+    "slot": "footwork.1",
+    "role": "game",
+    "why": "Jr. NBA Rookie Plan 1: U6 footwork.1's game."
+  },
+  "U10|routine|Defensive stance": {
+    "slot": "footwork.2",
+    "role": "technical",
+    "why": "USA Basketball Introductory footwork and defensive principles: U6 footwork.2, used by U6 B and A."
+  },
+  "U10|routine|Sliding sideways in the defensive stance": {
+    "slot": "footwork.2",
+    "role": "technical",
+    "why": "USA Basketball Introductory footwork and defensive principles: U6 footwork.2, used by U6 B and A."
+  },
+  "U6|smallGames|1-2-3 Stop": {
+    "slot": "footwork.2",
+    "role": "game",
+    "why": "FIBA mini p.19 item 17: U6 footwork.2's game."
+  },
+  "U8|compete|Forward Pivot Basic; Reverse Pivot Drill": {
+    "slot": "footwork.3",
+    "role": "technical",
+    "why": "Same work as U10's footwork.3 (USA Basketball Foundational) plus FIBA mini p.18 item 11; U6 A only."
+  },
+  "U10|routine|Front and reverse pivots": {
+    "slot": "footwork.3",
+    "role": "technical",
+    "why": "Same work as U10's footwork.3 (USA Basketball Foundational) plus FIBA mini p.18 item 11; U6 A only."
+  },
+  "U7|routine|Stop and face": {
+    "slot": "footwork.3",
+    "role": "technical",
+    "why": "Same work as U10's footwork.3 (USA Basketball Foundational) plus FIBA mini p.18 item 11; U6 A only."
+  },
+  "U8|game|5 Pass Knockout": {
+    "slot": "footwork.3",
+    "role": "game",
+    "why": "Jr. NBA Rookie Plan 7 with its deload scoring (a pass off a pivot = 2 points), 3 v 3 with FIBA's No grab rule: U6 footwork.3's game (U6 A only)."
+  },
+  "U8|routine|Bounce pass and chest pass to a coach": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "USA Basketball Introductory passing skill 1 and receiving skills 1–2, FIBA mini partner activities: U6 passing.1, used by U6 C and B."
+  },
+  "U6|compete|Partner swaps": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "USA Basketball Introductory passing skill 1 and receiving skills 1–2, FIBA mini partner activities: U6 passing.1, used by U6 C and B."
+  },
+  "U8|compete|Stationary Wall Passing – Chest": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "USA Basketball Introductory passing skill 1 and receiving skills 1–2, FIBA mini partner activities: U6 passing.1, used by U6 C and B."
+  },
+  "U6|compete|Clap before the catch": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "USA Basketball Introductory passing skill 1 and receiving skills 1–2, FIBA mini partner activities: U6 passing.1, used by U6 C and B."
+  },
+  "U8|routine|Catch your own dribble": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "USA Basketball Introductory passing skill 1 and receiving skills 1–2, FIBA mini partner activities: U6 passing.1, used by U6 C and B."
+  },
+  "U6|compete|Knock the coin": {
+    "slot": "passing.1",
+    "role": "game",
+    "why": "FIBA mini p.14 item 18: U6 passing.1's game."
+  },
+  "U10|routine|Two-hand bounce pass to a teammate": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as U10's passing.2 (USA Basketball Introductory) plus FIBA mini pairs passing: U6 passing.2, used by U6 B and A."
+  },
+  "U10|routine|One-hand bounce pass to a teammate": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as U10's passing.2 (USA Basketball Introductory) plus FIBA mini pairs passing: U6 passing.2, used by U6 B and A."
+  },
+  "U10|routine|Two-hand chest pass to a teammate": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as U10's passing.2 (USA Basketball Introductory) plus FIBA mini pairs passing: U6 passing.2, used by U6 B and A."
+  },
+  "U10|routine|One-hand chest pass to a teammate": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as U10's passing.2 (USA Basketball Introductory) plus FIBA mini pairs passing: U6 passing.2, used by U6 B and A."
+  },
+  "U10|routine|Catching a teammate's bounce and chest passes": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as U10's passing.2 (USA Basketball Introductory) plus FIBA mini pairs passing: U6 passing.2, used by U6 B and A."
+  },
+  "U7|compete|Pairs Passing": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as U10's passing.2 (USA Basketball Introductory) plus FIBA mini pairs passing: U6 passing.2, used by U6 B and A."
+  },
+  "U7|compete|Timed passing": {
+    "slot": "passing.2",
+    "role": "game",
+    "why": "FIBA mini p.15 item 6: U6 passing.2's game, played without defence."
+  },
+  "U10|routine|Wrap-around bounce pass: the hand motion": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as U10's passing.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|routine|Wrap-around bounce pass: the footwork": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as U10's passing.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|routine|Overhead pass": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as U10's passing.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|routine|Fake pass with three players": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as U10's passing.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|routine|Imperfect pass: block, grab, chin": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as U10's passing.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U7|compete|Defender in the middle": {
+    "slot": "passing.3",
+    "role": "game",
+    "why": "FIBA mini p.16 item 1: U6 passing.3's game (U6 A)."
+  },
+  "U8|routine|Shooting form without a ball (B.E.E.F.)": {
+    "slot": "shooting.1",
+    "role": "technical",
+    "why": "Same work as U10's shooting.1 (USA Basketball Introductory) plus FIBA mini's upward target: U6 shooting.1, used by U6 C and B."
+  },
+  "U8|routine|Form shooting progression": {
+    "slot": "shooting.2",
+    "role": "technical",
+    "why": "Same work as U10's shooting.2 (USA Basketball Introductory): U6 shooting.2, used by U6 B and A."
+  },
+  "U6|compete|Throw up to a target": {
+    "slot": "shooting.1",
+    "role": "technical",
+    "why": "Same work as U10's shooting.1 (USA Basketball Introductory) plus FIBA mini's upward target: U6 shooting.1, used by U6 C and B."
+  },
+  "U6|compete|Target throw": {
+    "slot": "shooting.1",
+    "role": "game",
+    "why": "FIBA mini p.21 activities 1, 3, 4 (targets above the player): U6 shooting.1's game."
+  },
+  "U6|compete|Every touch scores": {
+    "slot": "shooting.2",
+    "role": "game",
+    "why": "FIBA mini p.21 activities 2 and 6: U6 shooting.2's game."
+  },
+  "U10|routine|One-hand form shooting": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as U10's shooting.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|routine|Two-hand form shooting, no jump": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as U10's shooting.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|routine|Two-hand form shooting with a jump": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as U10's shooting.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|routine|Two-hand shooting from a self-pass": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as U10's shooting.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|routine|Two-hand shooting from a hop": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as U10's shooting.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|routine|Five-minute warm-up shooting routine": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as U10's shooting.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U6|compete|Crocodile": {
+    "slot": "shooting.3",
+    "role": "game",
+    "why": "FIBA mini p.22 item 9: U6 shooting.3's game (U6 A)."
+  },
+  "U8|compete|Snatching the Basketball": {
+    "slot": "rebounding.1",
+    "role": "technical",
+    "why": "Same work as U10's rebounding.1/rebounding.2 (USA Basketball Introductory): U6 rebounding.1–2, used by U6 C, B, A."
+  },
+  "U8|compete|Toss & Get It Drill": {
+    "slot": "rebounding.1",
+    "role": "technical",
+    "why": "Same work as U10's rebounding.1/rebounding.2 (USA Basketball Introductory): U6 rebounding.1–2, used by U6 C, B, A."
+  },
+  "U8|routine|Self-Toss Rebound Drill": {
+    "slot": "rebounding.1",
+    "role": "game",
+    "why": "Jr. NBA Rookie Plan 5 (competitive load): U6 rebounding.1–2's game."
+  },
+  "U10|routine|After an offensive rebound, score or pass": {
+    "slot": "rebounding.3",
+    "role": "technical",
+    "why": "Same work as U10's rebounding.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|compete|21": {
+    "slot": "rebounding.3",
+    "role": "game",
+    "why": "FIBA mini p.22 item 10: U6 rebounding.3's game (U6 A)."
+  },
+  "U8|compete|One-on-One Tag Game": {
+    "slot": "teamDefence.1",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.1/teamDefence.2 (USA Basketball Introductory): U6 teamDefence.1–2, used by U6 C and B."
+  },
+  "U6|smallGames|Fisherman": {
+    "slot": "teamDefence.1",
+    "role": "game",
+    "why": "FIBA mini p.19 item 14: U6 teamDefence.1–2's game."
+  },
+  "U10|routine|Full-court defence against a zigzag dribbler": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|compete|Alley drill": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|compete|One on one with one or two dribbles": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|compete|Cone drill: sprint around and defend the dribbler": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U10|compete|Deny the ball on the wing": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.3 (USA Basketball Foundational); U6 A only."
+  },
+  "U8|compete|Defense Wins Championships!": {
+    "slot": "teamDefence.3",
+    "role": "game",
+    "why": "Jr. NBA Rookie Plan 6 with FIBA's No grab rule (p.34): U6 teamDefence.3's game, as at U8 (U6 A only)."
+  },
+  "U8|compete|Proper Floor and Player Awareness": {
+    "slot": "teamOffence.1",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.1 (USA Basketball Introductory) plus FIBA mini line exploring: U6 teamOffence.1, used by U6 C and B."
+  },
+  "U8|compete|Recognizing Spots on the Floor": {
+    "slot": "teamOffence.1",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.1 (USA Basketball Introductory) plus FIBA mini line exploring: U6 teamOffence.1, used by U6 C and B."
+  },
+  "U6|routine|Line explorers": {
+    "slot": "teamOffence.1",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.1 (USA Basketball Introductory) plus FIBA mini line exploring: U6 teamOffence.1, used by U6 C and B."
+  },
+  "U6|game|Hoop Ball": {
+    "slot": "teamOffence.1",
+    "role": "game",
+    "why": "FIBA mini p.31: U6 teamOffence.1's game."
+  },
+  "U10|routine|Inbounding the basketball": {
+    "slot": "teamOffence.2",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.2 (USA Basketball Introductory): U6 teamOffence.2, used by U6 B and A."
+  },
+  "U8|compete|Spacing": {
+    "slot": "teamOffence.2",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.2 (USA Basketball Introductory): U6 teamOffence.2, used by U6 B and A."
+  },
+  "U8|compete|Transition from Defense to Offense": {
+    "slot": "teamOffence.2",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.2 (USA Basketball Introductory): U6 teamOffence.2, used by U6 B and A."
+  },
+  "U7|game|Munnsy Hoops": {
+    "slot": "teamOffence.2",
+    "role": "game",
+    "why": "FIBA mini p.31: U6 teamOffence.2's game."
+  },
+  "U10|routine|Lane responsibilities in transition": {
+    "slot": "teamOffence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.3 (USA Basketball Foundational) plus FIBA mini p.41: U6 teamOffence.3, used by U6 A."
+  },
+  "U10|compete|Advantage opportunities in transition": {
+    "slot": "teamOffence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.3 (USA Basketball Foundational) plus FIBA mini p.41: U6 teamOffence.3, used by U6 A."
+  },
+  "U6|game|3 on 3 across the court": {
+    "slot": "teamOffence.3",
+    "role": "game",
+    "why": "FIBA mini p.33 and p.41: U6's game format (3 on 3 across the court); U6 teamOffence.3's game."
+  }
+}

@@ -116,7 +116,8 @@
    "U10",
    "U12",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "rungs": [
@@ -4240,7 +4241,8 @@
   "notDrawn": "The plan shows no diagram; 2 on 2 is played freely in a half court.",
   "zhReviewed": false,
   "suits": [
-   "U8"
+   "U8",
+   "U6"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4532,7 +4534,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "rungs": [
    "footwork.2",
@@ -4604,7 +4607,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "rungs": [
    "footwork.2",
@@ -4869,7 +4873,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4936,7 +4941,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "rungs": [
    "teamDefence.3"
@@ -5003,7 +5009,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "rungs": [
    "teamDefence.3"
@@ -5072,7 +5079,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "rungs": [
    "teamDefence.3"
@@ -5153,7 +5161,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "rungs": [
    "teamDefence.3"

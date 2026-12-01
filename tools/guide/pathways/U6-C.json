@@ -1,0 +1,284 @@
+{
+  "age": "U6",
+  "track": "C",
+  "entry": 1,
+  "target": 1,
+  "draft": true,
+  "summary": "Keeps a 4 or 5-year-old beginner on stage 1 for the whole season: the ball and the stop, then the pass and the shot, then the same skills with a chaser, then the game across the court.",
+  "summaryZh": "整个赛季让4至5岁的初学者停留在第一阶段：先是球和急停，然后是传球和投篮，再在有人追赶时运用，最后用于横场比赛。",
+  "note": "DRAFT for Luther's review. The level table keeps U6 C on stage 1 all season (entry 1, target 1), so the framework's four purposes cannot apply one for one: there is no new stage to introduce. Phases 1 and 2 share stage 1's five individual rungs between them (the ball, the stop and the first pass; then the shot and the rebound), phase 3 plays the same rungs in harder games with a chaser or a defender, and phase 4 in the age's game across the court. U10 C bends the template the other way, covering two stages; U6 C stretches one. No dribbling target: the ladder puts the first dribble at stage 2, although the FIBA manual has 4 and 5-year-olds dribble freely, one hand or two (p.10) — children will dribble in the games anyway.",
+  "phases": [
+    {
+      "phase": 1,
+      "purpose": "Entry test, then the ball, the stop and the first pass",
+      "purposeZh": "入门测试，然后：球、急停、第一次传球",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.1"
+          ],
+          "text": "Ball handling 1."
+        },
+        {
+          "rungs": [
+            "footwork.1"
+          ],
+          "text": "Footwork 1."
+        },
+        {
+          "rungs": [
+            "passing.1"
+          ],
+          "text": "Passing 1."
+        }
+      ],
+      "game": {
+        "text": "Team offence 1: Hoop ball",
+        "teamRungs": [
+          "teamOffence.1"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.1"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.1"
+          ],
+          "text": "Ball handling 1 from its first level",
+          "from": "first"
+        }
+      ],
+      "checks": [
+        "Moves the ball round the head, body and legs, and from hand to hand, without dropping it.",
+        "Holds the ball in triple threat.",
+        "Runs and stops at once on a signal, landing balanced, and pivots on one foot.",
+        "Makes a bounce pass and a chest pass to the coach or a wall and catches it back.",
+        "Spreads out from teammates in Hoop ball instead of crowding the ball."
+      ],
+      "checksZh": [
+        "球绕头、绕身体、绕腿转动，并在两手之间传递，不掉球。",
+        "以三威胁姿势持球。",
+        "听信号立即停下，平衡落地，并能单脚转身。",
+        "对教练或墙做击地传球和胸前传球，并接回来球。",
+        "篮圈球游戏中与队友拉开距离，不挤在球周围。"
+      ],
+      "entryTest": true
+    },
+    {
+      "phase": 2,
+      "purpose": "The shot and the rebound, still stage 1",
+      "purposeZh": "投篮与篮板球，仍在第一阶段",
+      "targets": [
+        {
+          "rungs": [
+            "shooting.1"
+          ],
+          "text": "Shooting 1."
+        },
+        {
+          "rungs": [
+            "rebounding.1"
+          ],
+          "text": "Rebounding 1: snatching the ball with two hands."
+        },
+        {
+          "rungs": [
+            "ballHandling.1",
+            "footwork.1",
+            "passing.1"
+          ],
+          "text": "The phase 1 games again.",
+          "again": true,
+          "gamesOnly": true,
+          "reading": "the stage 1 targets of phase 1"
+        }
+      ],
+      "game": {
+        "text": "Team defence 1: Fisherman",
+        "teamRungs": [
+          "teamDefence.1"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.1"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.1"
+          ],
+          "text": "Ball handling 1."
+        },
+        {
+          "rungs": [
+            "footwork.1"
+          ],
+          "text": "Footwork 1."
+        },
+        {
+          "rungs": [
+            "passing.1"
+          ],
+          "text": "Passing 1."
+        }
+      ],
+      "checks": [
+        "Shows shooting form (balance, elbow, eyes, follow-through), throwing the ball up to a target above them.",
+        "Jumps and snatches the ball with two hands, pulling it to the chin.",
+        "Keeps the ball, the stop and the pass of phase 1.",
+        "As a fisherman, gets between a runner and the far line."
+      ],
+      "checksZh": [
+        "展示投篮动作（平衡、肘部、眼睛、跟随动作），把球向上投向高于自己的目标。",
+        "跳起双手抢球，并把球收到下巴处。",
+        "保持第一期的控球、急停和传球。",
+        "当“渔夫”时，能站到跑动者和对面底线之间。"
+      ]
+    },
+    {
+      "phase": 3,
+      "purpose": "Stage 1 with a chaser and in small games",
+      "purposeZh": "有人追赶时运用第一阶段技能，并用于小场游戏",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.1",
+            "footwork.1",
+            "passing.1",
+            "shooting.1",
+            "rebounding.1"
+          ],
+          "text": "The stage 1 games again, with more players and less room.",
+          "again": true,
+          "gamesOnly": true,
+          "reading": "every stage 1 target of phases 1 and 2"
+        }
+      ],
+      "targetsNote": "No new individual rung: stage 1 is the season's target.",
+      "game": {
+        "text": "Team offence 1: Hoop ball, with the No grab rule",
+        "teamRungs": [
+          "teamOffence.1"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.1",
+            "rule": "No grab: defenders may intercept passes but never take the ball from a player's hands (FIBA p.34)"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.1"
+          ],
+          "text": "Ball handling 1 at the top level of its series",
+          "from": "top"
+        },
+        {
+          "rungs": [
+            "footwork.1"
+          ],
+          "text": "Footwork 1."
+        },
+        {
+          "rungs": [
+            "passing.1"
+          ],
+          "text": "Passing 1."
+        },
+        {
+          "rungs": [
+            "shooting.1"
+          ],
+          "text": "Shooting 1."
+        }
+      ],
+      "checks": [
+        "Keeps the ball, the stop and the pass when someone is chasing or in front.",
+        "Moves to an open space to receive in Hoop ball.",
+        "Goes for the ball when it comes off a target or the backboard and catches it with two hands."
+      ],
+      "checksZh": [
+        "有人追赶或在前面阻挡时，保持控球、急停和传球。",
+        "篮圈球游戏中跑到空位接球。",
+        "球从目标或篮板弹回时主动去抢，并用双手接住。"
+      ]
+    },
+    {
+      "phase": 4,
+      "purpose": "Stage 1 in the game across the court, then the exit test",
+      "purposeZh": "第一阶段技能用于横场比赛，然后期末测试",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.1",
+            "passing.1",
+            "shooting.1",
+            "rebounding.1"
+          ],
+          "text": "The stage 1 games again.",
+          "again": true,
+          "gamesOnly": true,
+          "reading": "the stage 1 targets of phases 1 and 2"
+        }
+      ],
+      "game": {
+        "text": "Team defence 1: Fisherman, then 3 on 3 across the court with the U6 rules.",
+        "teamRungs": [
+          "teamDefence.1"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.1"
+          },
+          {
+            "rung": "teamOffence.3",
+            "rule": "The age's full game, without the fast-break rule. U6 rules: ring, net or backboard scores (FIBA p.33), No grab (p.34), everyone plays (p.33)",
+            "gameOnly": true
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.1"
+          ],
+          "text": "Ball handling 1."
+        },
+        {
+          "rungs": [
+            "passing.1"
+          ],
+          "text": "Passing 1."
+        },
+        {
+          "rungs": [
+            "shooting.1"
+          ],
+          "text": "Shooting 1."
+        }
+      ],
+      "checks": [
+        "Exit test.",
+        "Keeps the stage 1 skills in the game across the court.",
+        "Stays in front of their player, between the player and the basket, without reaching for the ball.",
+        "Shoots up at the basket in the game, one hand or two (two-hand shots are accepted in games at U6)."
+      ],
+      "checksZh": [
+        "期末测试。",
+        "在横场比赛中保持第一阶段技能。",
+        "站在自己防守的对手前面，在对手和篮筐之间，不伸手抢球。",
+        "比赛中单手或双手向上投篮（U6比赛中允许双手投篮）。"
+      ],
+      "exitTest": true
+    }
+  ],
+  "zhReviewed": false
+}

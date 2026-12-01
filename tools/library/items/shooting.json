@@ -809,7 +809,16 @@
   "verification": "verified",
   "checkNote": "Checked against Rookie Plan 5 (same text in Rookie Plan 7): the item agrees. Steps, the key point, the social and competitive loads from the plan.",
   "notDrawn": "The plan shows no diagram and does not fix where the three lines stand.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U6"
+  ],
+  "rungs": [
+   "rebounding.1"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U8|routine|Shooting Line Game",
@@ -1066,7 +1075,8 @@
    "U10",
    "U12",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "rungs": [
@@ -2042,7 +2052,16 @@
   "verification": "verified",
   "checkNote": "Checked against Mini p.22 item 10: the item agrees with the English. The Chinese edition prints 1 point for the first basket (投中一球就能得到一分); the English 2 points is kept.",
   "notDrawn": "The source shows no figure; the spot is the coach's choice.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U10",
+   "U6"
+  ],
+  "rungs": [
+   "rebounding.3"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U10|compete|Pressure Shot",
@@ -4205,7 +4224,8 @@
    "U10",
    "U12",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "key": "U8|routine|Shooting form without a ball (B.E.E.F.)",
@@ -4437,7 +4457,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4501,7 +4522,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4563,7 +4585,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4635,7 +4658,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4705,7 +4729,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -4769,7 +4794,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft"
  },

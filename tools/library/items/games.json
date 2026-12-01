@@ -181,7 +181,15 @@
   "verification": "verified",
   "checkNote": "Checked against Mini p.19 item 17 (EN and CN): the item agrees. Steps as printed. The Chinese edition adds that each number must be said aloud; the English text is followed.",
   "notDrawn": "The players dribble straight up the court from the baseline — the source shows no figure and the line-up is free.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U6"
+  ],
+  "rungs": [
+   "footwork.2"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U6|smallGames|Wolf and Sheep",
@@ -253,7 +261,15 @@
   "verification": "verified",
   "checkNote": "Checked against Mini p.19 item 14 (EN and CN): the item agrees. Steps as printed.",
   "notDrawn": "The fish dribble anywhere across the court — the source shows no figure and fixes no positions.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U6"
+  ],
+  "rungs": [
+   "teamDefence.1"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U6|smallGames|Four Corners",
@@ -555,7 +571,15 @@
   "verification": "verified",
   "checkNote": "Checked against Mini p.13 Coordination item 4 (pairs, touch back, knees, ball; most touches in a set time wins) and p.16 Speed item 3 (the same while dribbling, plus shoelaces), EN and CN: the item agrees. Steps as printed. oneOnOne's \"Knee Tag\" is a related game — noted for Luther.",
   "notDrawn": "Pairs play anywhere on the court — the source shows no figure and fixes no positions.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U6"
+  ],
+  "rungs": [
+   "ballHandling.3"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U6|compete|Dribble races",
@@ -637,7 +661,15 @@
   "verification": "verified",
   "checkNote": "Checked against Mini p.22 item 9 (EN and CN) and Start Coaching Plan #1 p.14 (Plan #2 p.19 is identical). howItRuns combines the two (close to the basket from Start Coaching, the baseline from Mini) and agrees with them. Steps follow Mini; Start Coaching's version, its teaching points and Mini's team version added.",
   "notDrawn": "One line shooting from a spot near the basket — the sources show no figure for it and do not fix the spot.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U6"
+  ],
+  "rungs": [
+   "shooting.3"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U6|compete|All Together to the Basket",
@@ -878,7 +910,15 @@
    "summaryZh": "FIBA小篮球教练手册第31页的无篮筐游戏：先玩圈中接球（传给站在圈里的队友得分），再玩三圈传球赛——与前者类似，但有三个圈，每人在圈里最多站2秒，得分的队继续控球。",
    "level": 1
   },
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U6"
+  ],
+  "rungs": [
+   "teamOffence.1"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U6|game|More attackers than defenders",
@@ -960,7 +1000,15 @@
   "verification": "verified",
   "checkNote": "Checked against Mini p.33 (court across with side baskets), p.35 (3x3 benefits) and p.41 (transition across a half court; the half-court rule), EN and CN: the item agrees. Steps, point and variation from those pages. Side baskets as 边筐 (Mini CN p.41).",
   "notDrawn": "Free 3 on 3 play — the p.41 figures show principles, not a set-up to copy, and the source fixes no positions.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U6"
+  ],
+  "rungs": [
+   "teamOffence.3"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U7|smallGames|Dribble Gang",
@@ -1780,7 +1828,16 @@
    "summaryZh": "FIBA小篮球教练手册第31页的无篮筐游戏：先玩圈中接球（传给站在圈里的队友得分），再玩三圈传球赛——与前者类似，但有三个圈，每人在圈里最多站2秒，得分的队继续控球。",
    "level": 2
   },
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U6"
+  ],
+  "rungs": [
+   "teamOffence.2"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U7|game|5 Point Passing",
@@ -2918,7 +2975,16 @@
   "verification": "verified",
   "checkNote": "Checked against Jr. NBA Rookie Plan 7 (the only plan that prints it): the item agrees. Steps and all loads as printed. Chinese: 限制区 → 罚球区 (keyway, Mini CN p.17), as in the steps.",
   "notDrawn": "Free passing play in an area marked by court lines — the plan has no diagram.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U6"
+  ],
+  "rungs": [
+   "footwork.3"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U8|game|Advantage Numbers Game",
@@ -7184,7 +7250,8 @@
   "suits": [
    "U8",
    "U10",
-   "U12"
+   "U12",
+   "U6"
   ],
   "status": "draft",
   "key": "U8|smallGames|Box ball",

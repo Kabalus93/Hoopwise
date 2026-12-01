@@ -31,7 +31,16 @@
   "verification": "verified",
   "checkNote": "Checked against Mini p.16, 3.5 Anticipation and Choice item 1 (EN and CN): the item agrees. Steps and the progression taken from the same line.",
   "notDrawn": "The source shows no figure and does not fix positions.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U6"
+  ],
+  "rungs": [
+   "passing.3"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U7|compete|Timed passing",
@@ -67,7 +76,16 @@
   "verification": "verified",
   "checkNote": "Checked against Mini p.15, 3.3 Endurance item 6 (EN and CN): the item agrees.",
   "notDrawn": "The source shows no figure and does not fix positions.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U6"
+  ],
+  "rungs": [
+   "passing.2"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U8|compete|Stationary Wall Passing – Chest",
@@ -129,7 +147,8 @@
    "U10",
    "U12",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "rungs": [
@@ -2668,7 +2687,8 @@
    "U10",
    "U12",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "key": "U8|routine|Catch your own dribble",
@@ -2730,7 +2750,8 @@
    "U10",
    "U12",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "key": "U8|routine|Bounce pass and chest pass to a coach",
@@ -3008,7 +3029,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -3079,7 +3101,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -3148,7 +3171,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -3215,7 +3239,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -3292,7 +3317,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -3356,7 +3382,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -3436,7 +3463,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -3510,7 +3538,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -3584,7 +3613,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft",
   "series": {
@@ -3654,7 +3684,8 @@
    "U12",
    "U8",
    "U14",
-   "U16"
+   "U16",
+   "U6"
   ],
   "status": "draft"
  },

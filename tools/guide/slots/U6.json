@@ -1,0 +1,663 @@
+{
+  "age": "U6",
+  "draft": true,
+  "note": "DRAFT, written by Claude on 2 Dec 2026 for Luther's review (docs/guide/U6_PROGRAMS.md). The U6 rung map: one slot for every rung U6 C, B or A uses (stages 1 to 3). It rests on the FIBA mini-basketball manual (the source the handoff names for the youngest groups) for the games and the age's activities, and on USA Basketball's Introductory level, which holds its Active Start stage (approximate age 0 to 6, p.56), for the technical work. Where a rung is the same work as U8's and U10's, their text, sources and library items are kept; the DBB mini guide's items are kept only where the guide says they suit very young children (Kastenball, p.70). Ball handling 1 and 2 are two slots here, not one, because U6 C stays at stage 1. Which game goes with which rung is a draft choice for Luther.",
+  "slots": [
+    {
+      "rungs": [
+        "ballHandling.1"
+      ],
+      "technical": {
+        "text": "Holding the ball, moving it from hand to hand, triple threat. At this age through the FIBA manual's ball-control play: the ball round the head, body and legs while walking, the ball between the ankles, quick hand-to-hand taps and wraps.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory · Ball handling, skills 1–3: how to hold the ball, familiarity, triple threat",
+            "page": "64–67"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "3.1 General movement and ball control, items 1–2, 5, 8 · 一般运动和控球",
+            "page": "10"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "3.1 General movement and ball control, items 9–10, 22 · 一般运动和控球",
+            "page": "11"
+          },
+          {
+            "source": "jrnba",
+            "ref": "Rookie Practice Plan 1 · Hot Ball (Taps) and Around The World Wraps"
+          }
+        ],
+        "libraryKeys": [
+          "U6|routine|Walks and runs with the ball",
+          "U6|routine|Ball around the body",
+          "U6|routine|Ball between the ankles",
+          "U6|routine|Hot Ball (Taps) and Around The World Wraps",
+          "U8|routine|Holding the ball and triple threat"
+        ],
+        "note": "U8 and U10 teach ball handling 1 and 2 as one slot. U6 C stays at stage 1 all season, so U6 divides it by stage: the same USA Basketball work, split at the first dribble. Active Start (approximate age 0 to 6) is found in the Introductory level (USA Basketball p.56). The FIBA manual asks that children of 5 to 7 discover the skill through play rather than be drilled (p.2–3): describe the task and let them explore."
+      },
+      "game": {
+        "name": "Wraps race",
+        "nameSource": "Around The World Wraps (competitive load)",
+        "source": "jrnba",
+        "page": "Rookie Practice Plan 1",
+        "libraryKey": "U6|routine|Hot Ball (Taps) and Around The World Wraps",
+        "note": "Pairs race to complete 10 wraps of the ball round the waist, head and knees first: moving the ball from hand to hand without dropping it is what wins. No dribble. The competitive load of the plan's wraps drill (the library item's variation). A team option for Block 1: the FIBA manual's hand-back relay (4.4 Passing, activity 5, p.25), in which the ball goes back down the line hand to hand — its last player dribbles to the front, and it has no library item."
+      }
+    },
+    {
+      "rungs": [
+        "ballHandling.2"
+      ],
+      "technical": {
+        "text": "The first dribble on the spot, then dribbling forward at a walk, a jog and a sprint. At this age through the FIBA manual: which part of the hand controls the ball best, dribbling high and low, the Jack-hammer and Car games, dribbling to music.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory · Ball handling, skills 4–5: the first dribble, dribbling in a linear path",
+            "page": "67–69"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "3.1 General movement and ball control, items 7, 26 · 一般运动和控球",
+            "page": "10–11"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "3.2 Balance and coordination, body orientation items 10–11 · 平衡与协调",
+            "page": "12"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "4.1 Dribbling, items 8–9: Jack-hammer game, Car game · 气锤游戏，汽车游戏",
+            "page": "17"
+          }
+        ],
+        "libraryKeys": [
+          "U6|routine|Which part of the hand?",
+          "U8|compete|First dribble record",
+          "U6|routine|High and low",
+          "U6|routine|Music stop",
+          "U6|routine|Jack-Hammer Game",
+          "U8|routine|Dribbling in a Linear Path",
+          "U6|routine|Car Game"
+        ],
+        "note": "The stage 2 half of U8's and U10's ball handling 1 to 2 slot. The FIBA manual lets beginners of this age dribble with one hand or two; better players are encouraged to use one (p.10, item 7)."
+      },
+      "game": {
+        "name": "Box ball",
+        "nameSource": "Kastenball",
+        "source": "mini2022",
+        "page": "70",
+        "libraryKey": "U8|smallGames|Box ball",
+        "note": "The one DBB game this map uses at U6: the guide calls it a very good game for very young children and absolute beginners (p.70, methodical notes). Two teams dribble balls one at a time into the other team's box; no knocking away or intercepting. Dribbling forward is what wins. FIBA alternative: Dribble races (p.15)."
+      }
+    },
+    {
+      "rungs": [
+        "ballHandling.3"
+      ],
+      "technical": {
+        "text": "Triple threat against a partner. Straight-arm taps, around the body, around the knees, figure 8. Wall dribble, rhythm dribble, figure-8 dribble, pendulum, behind the back.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Triple threat with a partner",
+          "U10|routine|Straight-arm taps",
+          "U10|routine|Around the body",
+          "U10|routine|Around the knees, moving the feet",
+          "U10|routine|Figure 8 around the legs, no dribble",
+          "U10|routine|Wall dribbling",
+          "U10|routine|Rhythm dribble",
+          "U10|routine|Figure 8 dribble, standing",
+          "U10|routine|Single-arm pendulum dribble, in front",
+          "U10|routine|Single-arm pendulum dribble, at the side",
+          "U10|routine|Double-arm pendulum dribble",
+          "U10|routine|Behind-the-back dribble, standing"
+        ],
+        "gap": "USA Basketball's Foundational level holds its Fundamentals (about 6 to 9) and Learning to Train (8 to 12) stages (p.56–57): older than U6. Only U6 A reaches this rung; the work is U10's, unchanged."
+      },
+      "game": {
+        "name": "Touch game",
+        "nameSource": "Touch game (3.2 Coordination, item 4; 3.4 Speed, item 3) · 3.4 速度，第3项",
+        "source": "fibaMiniZh",
+        "page": "13, 16",
+        "libraryKey": "U6|compete|Touch game",
+        "note": "Pairs, a ball each, dribble and try to touch the partner's ball, knee or back; most touches in a set time wins. Keeping the dribble under control, head up, while protecting the ball is what wins. The winning rule (most touches in a set time) is p.13, 3.2 Coordination item 4; the dribbling version p.16, 3.4 Speed item 3. U8 and U10 use the DBB's Dribbelkönig (p.40), which the guide gives for advanced groups, not for the youngest."
+      }
+    },
+    {
+      "rungs": [
+        "footwork.1"
+      ],
+      "technical": {
+        "text": "Stopping and landing balanced, pivoting on one foot. At this age through the FIBA manual: run and stop at once on a signal, then stop standing on one foot.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory · Footwork and body control, skills 1–3: stopping and landing, pivoting, running, pivoting and body control",
+            "page": "70–72"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "3.2 Balance and coordination, balance items 5 and 8 · 平衡",
+            "page": "13"
+          }
+        ],
+        "libraryKeys": [
+          "U6|compete|Stop on the signal",
+          "U8|routine|Running, Pivoting, and Body Control"
+        ],
+        "note": "USA Basketball says footwork and body control should be emphasised especially at this level for the younger player (p.70). U8's DBB exercises (Near miss, Change trees, p.41) are left out at U6."
+      },
+      "game": {
+        "name": "Jump stop game",
+        "nameSource": "Jump Stop Game",
+        "source": "jrnba",
+        "page": "Rookie Practice Plan 1",
+        "libraryKey": "U6|compete|Jump Stop Game",
+        "note": "Players move forward on the coach's raised arm and jump stop in balance when it drops; anyone off balance, out of position or late takes three steps back. First across the far baseline wins, so the balanced stop is what wins. Play it without a ball first; the plan's technical load (dribble and pick up the ball on the stop) belongs with ball handling 2."
+      }
+    },
+    {
+      "rungs": [
+        "footwork.2"
+      ],
+      "technical": {
+        "text": "Running to a jump stop at a spot, the defensive stance, sliding sideways without crossing the feet.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory · Footwork and body control, skill 3; defensive principles, skills 1–2: proper stance, initial lateral movement",
+            "page": "72–74"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Running, Pivoting, and Body Control",
+          "U10|routine|Defensive stance",
+          "U10|routine|Sliding sideways in the defensive stance"
+        ],
+        "note": "USA Basketball introduces only the stance and the first sideways movement at this level, with no attacker (p.72)."
+      },
+      "game": {
+        "name": "1-2-3 stop",
+        "nameSource": "1-2-3 Stop · 1-2-3停",
+        "source": "fibaMiniZh",
+        "page": "19",
+        "libraryKey": "U6|smallGames|1-2-3 Stop",
+        "note": "The caller at half court turns on \"Stop\"; anyone still moving goes back to the baseline. Stopping dead at once is what wins. It pairs the stop; the sideways slide has no game of its own at this age. Alternative: the Statue Game (FIBA p.17, item 6), where the coach names a jump stop or a stride stop and the wrong stop loses a point, so the stop this rung names is what wins. U8 and U10 use the DBB's Einfrieren (p.42), not marked for the youngest."
+      }
+    },
+    {
+      "rungs": [
+        "footwork.3"
+      ],
+      "technical": {
+        "text": "Front and reverse pivots.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "4.1 Dribbling, item 11: stop and turn to face a basket, front or reverse pivot · 运球",
+            "page": "18"
+          }
+        ],
+        "libraryKeys": [
+          "U8|compete|Forward Pivot Basic; Reverse Pivot Drill",
+          "U10|routine|Front and reverse pivots",
+          "U7|routine|Stop and face"
+        ],
+        "gap": "USA Basketball Foundational; only U6 A reaches it. The FIBA manual's stop-and-face activity (p.18, item 11) is the same work at this age."
+      },
+      "game": {
+        "name": "5 Pass Knockout, pivot scoring",
+        "nameSource": "5 Pass Knockout (deload: passes off a pivot worth 2 points)",
+        "source": "jrnba",
+        "page": "Rookie Practice Plan 7",
+        "libraryKey": "U8|game|5 Pass Knockout",
+        "note": "3 v 3, no dribbling. A pass made off a pivot scores 2, any other pass 1 (the plan's own deload scoring), so pivoting front and reverse to open a passing lane is what wins. The plan lets defenders tap the ball; at U6 play FIBA's No grab rule (p.34): passes intercepted, never the ball taken from hands. The Rookie plans are written for older children (about U8); kept for U6 A, whose structure is a HoopWise original."
+      }
+    },
+    {
+      "rungs": [
+        "passing.1"
+      ],
+      "technical": {
+        "text": "Two-hand bounce pass and chest pass to the coach or a wall; catching your own dribble and your own pass off a wall. At this age also the FIBA manual's partner play: swapping balls by rolling, bouncing and throwing, clapping before the catch.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory · Passing, skill 1: bounce and chest pass to the coach; receiving, skills 1–2",
+            "page": "74–76, 80–82"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "3.2 Balance and coordination, coordination items 21, 25 · 协调",
+            "page": "14"
+          },
+          {
+            "source": "jrnba",
+            "ref": "Rookie Practice Plan 3 · Stationary Wall Passing – Chest"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Bounce pass and chest pass to a coach",
+          "U6|compete|Partner swaps",
+          "U8|compete|Stationary Wall Passing – Chest",
+          "U6|compete|Clap before the catch",
+          "U8|routine|Catch your own dribble"
+        ],
+        "note": "USA Basketball: start close to the coach or a wall, not a teammate (p.74); defending the pass is neither applicable nor recommended at this level (p.84). U8's DBB items (wall passing, two lines) are left out at U6."
+      },
+      "game": {
+        "name": "Knock the coin",
+        "nameSource": "3.2 Coordination, item 18 · 协调，第18项",
+        "source": "fibaMiniZh",
+        "page": "14",
+        "libraryKey": "U6|compete|Knock the coin",
+        "note": "Pairs bounce-pass to each other, trying to hit a coin on the floor between them and knock it toward the partner. An accurate bounce pass is what wins. The partner stands in for the coach or wall of this rung."
+      }
+    },
+    {
+      "rungs": [
+        "passing.2"
+      ],
+      "technical": {
+        "text": "Bounce and chest pass to a teammate, two hands then one; catching a teammate's pass on a jump stop with a \"W\" hand target. At this age also the FIBA manual's pairs passing: step away, come back, catch with a stop.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory · Passing, skills 2–3: bounce and chest pass to a teammate; receiving, skill 3",
+            "page": "76–79, 82–83"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "4.4 Passing, item 2: pairs passing · 传球",
+            "page": "25"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Two-hand bounce pass to a teammate",
+          "U10|routine|One-hand bounce pass to a teammate",
+          "U10|routine|Two-hand chest pass to a teammate",
+          "U10|routine|One-hand chest pass to a teammate",
+          "U10|routine|Catching a teammate's bounce and chest passes",
+          "U7|compete|Pairs Passing"
+        ],
+        "note": "U10's USA Basketball items, unchanged; the DBB's two-line exercise (p.45) is left out at U6."
+      },
+      "game": {
+        "name": "Timed passing",
+        "nameSource": "3.3 Endurance, item 6 · 定时传球",
+        "source": "fibaMiniZh",
+        "page": "15",
+        "libraryKey": "U7|compete|Timed passing",
+        "note": "Teams of 2 to 5 count the passes they complete in a set time, stopping as they catch. Passing and catching cleanly is what wins. At U6 play the manual's first form, without defence; the version against a defending team belongs to passing 3. U8 and U10 use the DBB's Zahlenpassen (p.54)."
+      }
+    },
+    {
+      "rungs": [
+        "passing.3"
+      ],
+      "technical": {
+        "text": "Wrap-around bounce pass, overhead pass, pass fake, stepping to meet the pass, the imperfect-pass drill.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Wrap-around bounce pass: the hand motion",
+          "U10|routine|Wrap-around bounce pass: the footwork",
+          "U10|routine|Overhead pass",
+          "U10|routine|Fake pass with three players",
+          "U10|routine|Imperfect pass: block, grab, chin"
+        ],
+        "gap": "USA Basketball Foundational; only U6 A reaches it. The work is U10's, unchanged."
+      },
+      "game": {
+        "name": "Defender in the middle",
+        "nameSource": "3.5 Anticipation and choice, item 1 · 预期与选择，第1项",
+        "source": "fibaMiniZh",
+        "page": "16",
+        "libraryKey": "U7|compete|Defender in the middle",
+        "note": "Two players pass with a defender between them; then threes and fives with one or two defenders. Getting the pass past a defender, with a fake, an overhead or a bounce pass, is what wins. The FIBA manual names passing past a defender as a barrier for young players (p.25). Defenders intercept only, never take the ball from hands (No grab, p.34). U8 and U10 use the DBB's Tigerball (p.53)."
+      }
+    },
+    {
+      "rungs": [
+        "shooting.1"
+      ],
+      "technical": {
+        "text": "Shooting form: balance, elbow, eyes, follow-through. Shooting to yourself from one knee, then standing, then against a wall, one hand then two. The FIBA manual: throw the ball up at targets above the player, as high as possible (p.2, p.21).",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory · Shooting, skills 1–4: basic mechanics (B.E.E.F.), from the knees, standing, on the ground",
+            "page": "86–95"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "4.2 Shooting: Fun matters more than form; Vary the target · 投篮",
+            "page": "21"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Shooting form without a ball (B.E.E.F.)",
+          "U8|routine|Form shooting progression",
+          "U6|compete|Throw up to a target"
+        ],
+        "note": "Two pulls to know: USA Basketball calls this the most important level for shooting mechanics (p.86); the FIBA manual says not to be overly concerned with technique at this age and to keep the target above the child (p.21). The framework's decision (one-hand form, two-hand shots accepted in games at U6) sits between them."
+      },
+      "game": {
+        "name": "Target throw",
+        "nameSource": "4.2 Shooting, activities 1, 3, 4 · 投篮，第1、3、4项",
+        "source": "fibaMiniZh",
+        "page": "21",
+        "libraryKey": "U6|compete|Target throw",
+        "note": "Throw at bins, circles, spots on a wall, pins. For this rung use only targets above the players, as the manual asks (p.21): targets at their own height practise passing and do not make them push up. The manual gives no scoring; count hits. U8 and U10 use the DBB's Wurfparcours (p.59)."
+      }
+    },
+    {
+      "rungs": [
+        "shooting.2"
+      ],
+      "technical": {
+        "text": "Shooting at a hoop, lowered if possible, one hand then two; good habits, not makes. The FIBA manual: keep young players close, inside the key (p.21).",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory · Shooting, skill 5: shooting on a basketball hoop",
+            "page": "95–96"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "4.2 Shooting: Keep them close; activity 2 · 投篮",
+            "page": "21"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Form shooting progression"
+        ],
+        "note": "FIBA's U6 basket is 6 ft (p.33); HoopWise's U6 basket is 8 ft. The DBB's shooting ideas (p.58), used at U10, are left out at U6."
+      },
+      "game": {
+        "name": "Every touch scores",
+        "nameSource": "4.2 Shooting, activities 2 and 6 · 投篮，第2、6项",
+        "source": "fibaMiniZh",
+        "page": "21",
+        "libraryKey": "U6|compete|Every touch scores",
+        "note": "Team shooting where a basket is 2 points, the ring 1, the backboard half a point; first team to a set score wins. Shooting at the hoop is what wins, and the scoring suits an 8 ft basket the children cannot yet reach often (the manual: when the basket cannot be lowered, count the ring, net and backboard, p.33). U8 and U10 use Around the world."
+      }
+    },
+    {
+      "rungs": [
+        "shooting.3"
+      ],
+      "technical": {
+        "text": "One-hand form from one step out, two-hand form without then with a jump, shooting from a self-pass and from a hop, the five-minute warm-up routine.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|One-hand form shooting",
+          "U10|routine|Two-hand form shooting, no jump",
+          "U10|routine|Two-hand form shooting with a jump",
+          "U10|routine|Two-hand shooting from a self-pass",
+          "U10|routine|Two-hand shooting from a hop",
+          "U10|routine|Five-minute warm-up shooting routine"
+        ],
+        "gap": "USA Basketball Foundational; only U6 A reaches it. The work is U10's, unchanged."
+      },
+      "game": {
+        "name": "Crocodile",
+        "nameSource": "Crocodile · 鳄鱼游戏",
+        "source": "fibaMiniZh",
+        "page": "22",
+        "libraryKey": "U6|compete|Crocodile",
+        "note": "Players shoot from one spot; a miss sends the shooter to the baseline, a make rescues one player from it; if everyone ends on the baseline the crocodile wins. Making the shot from a set spot is what wins, and nobody is out for good. Keep the spot close (p.21). U8 and U10 use the DBB's Bump (p.61)."
+      }
+    },
+    {
+      "rungs": [
+        "rebounding.1",
+        "rebounding.2"
+      ],
+      "technical": {
+        "text": "Jumping, snatching the ball with two hands at full stretch, pulling it to the chin; from a standing jump, then one step and jump. USA Basketball teaches nothing else of rebounding at this level (p.84).",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory · Rebounding, skill 1: snatching the basketball",
+            "page": "84"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "4.2 Shooting, item 18: a teammate throws the ball against the backboard, the player jumps, rebounds, lands, shoots · 投篮",
+            "page": "22"
+          }
+        ],
+        "libraryKeys": [
+          "U8|compete|Snatching the Basketball",
+          "U8|compete|Toss & Get It Drill"
+        ]
+      },
+      "game": {
+        "name": "Self-toss rebound, the competitive form",
+        "nameSource": "Self-Toss Rebound Drill (competitive load)",
+        "source": "jrnba",
+        "page": "Rookie Practice Plan 5",
+        "libraryKey": "U8|routine|Self-Toss Rebound Drill",
+        "note": "The coach shoots off the backboard and the first three in line go for the rebound; whoever gets it takes a shot without defence. Getting the rebound is what wins. The plan's form is three at a time; with 4 and 5-year-olds watch the contact. The FIBA manual has no rebounding game; U8 and U10 use the DBB's Nachsetzen (p.62)."
+      }
+    },
+    {
+      "rungs": [
+        "rebounding.3"
+      ],
+      "technical": {
+        "text": "After an offensive rebound, score or pass.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|After an offensive rebound, score or pass"
+        ],
+        "gap": "USA Basketball Foundational; only U6 A reaches it. The work is U10's, unchanged."
+      },
+      "game": {
+        "name": "21",
+        "nameSource": "21 · 21分游戏",
+        "source": "fibaMiniZh",
+        "page": "22",
+        "libraryKey": "U10|compete|21",
+        "note": "Two teams shoot from a set spot: a basket is 2 points, and a player who catches the rebound before it bounces takes a second shot worth 1. Rebounding a miss and scoring is what the second shot rewards. U8 and U10 use the DBB's Touchball (p.63)."
+      }
+    },
+    {
+      "rungs": [
+        "teamDefence.1",
+        "teamDefence.2"
+      ],
+      "technical": {
+        "text": "Guarding one player: between the player and the basket, an arm's length away, eyes on the waist, no reaching for the ball; with its one-on-one tag game. The FIBA manual: at this age the emphasis is simply staying in front of the player (p.30).",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory · Team defensive concepts, skill 1: defending one offensive player",
+            "page": "96–98"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "4.6 Adding defence · 添加防守",
+            "page": "30"
+          }
+        ],
+        "libraryKeys": [
+          "U8|compete|One-on-One Tag Game"
+        ],
+        "gap": "USA Basketball extends the drill to full-court V-cuts; at U6 keep it inside the across-court space."
+      },
+      "game": {
+        "name": "Fisherman",
+        "nameSource": "The Fisherman Game · 渔夫游戏",
+        "source": "fibaMiniZh",
+        "page": "19",
+        "libraryKey": "U6|smallGames|Fisherman",
+        "note": "The fish dribble from one baseline to the other past a fisherman at half court; anyone tagged becomes a fisherman. For the fishermen, getting and staying between a fish and the far line is what wins. Everyone dribbles as printed, one hand or two at this age (p.10, item 7). U8 and U10 use the DBB's Team-Tordribbeln (p.94)."
+      }
+    },
+    {
+      "rungs": [
+        "teamDefence.3"
+      ],
+      "technical": {
+        "text": "On-ball defence to the sideline or baseline, denying the pass.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "5.3 Using 3x3 with transition: turning or channelling the dribbler · 三人篮球赛",
+            "page": "41"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Full-court defence against a zigzag dribbler",
+          "U10|compete|Alley drill",
+          "U10|compete|One on one with one or two dribbles",
+          "U10|compete|Cone drill: sprint around and defend the dribbler",
+          "U10|compete|Deny the ball on the wing"
+        ],
+        "gap": "USA Basketball Foundational; only U6 A reaches it. The FIBA manual names channelling the dribbler as a principle of the across-court game for under-8s (p.41). Full-court defence against a zigzag dribbler is played across the court at U6 (FIBA p.33)."
+      },
+      "game": {
+        "name": "Defence wins championships",
+        "nameSource": "Defense Wins Championships!",
+        "source": "jrnba",
+        "page": "Rookie Practice Plan 6",
+        "libraryKey": "U8|compete|Defense Wins Championships!",
+        "note": "2 v 2 in a half court, the coach as a passing outlet; only the defence scores, with a steal or a defensive rebound. At U6 play it with FIBA's No grab rule: steals by interception only, never taking the ball from a player's hands (p.34). The Rookie plans are written for older children (about U8); kept for U6 A, whose structure is a HoopWise original."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.1"
+      ],
+      "technical": {
+        "text": "Spreading out about 12 feet apart and knowing the spots and lines of the floor. Young players move toward the ball instead of spacing out (FIBA manual p.39). At this age also the FIBA manual's line exploring.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory · Team offensive concepts, skills 1–2: floor and player awareness, spots on the floor",
+            "page": "98–101"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "5.3 Small sided games – 3x3: spacing · 三人篮球赛，间隔",
+            "page": "39"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "3.2 Balance and coordination, body orientation items 1, 4 · 平衡与协调",
+            "page": "12"
+          }
+        ],
+        "libraryKeys": [
+          "U8|compete|Proper Floor and Player Awareness",
+          "U8|compete|Recognizing Spots on the Floor",
+          "U6|routine|Line explorers"
+        ],
+        "gap": "USA Basketball's drills build from three players to five; at U6 stop at three."
+      },
+      "game": {
+        "name": "Hoop ball",
+        "nameSource": "Hoop Ball · 篮圈球",
+        "source": "fibaMiniZh",
+        "page": "31",
+        "libraryKey": "U6|game|Hoop Ball",
+        "note": "Two small teams (3 to 7 a side) score by getting the ball to a teammate standing in a floor hoop at their end; dribbling and passing allowed; change who stands in the hoop often. Spreading out to get open, instead of crowding the ball, is what wins. No basket needed. U8 and U10 use the DBB's Königsball (p.102), not marked for the youngest."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.2"
+      ],
+      "technical": {
+        "text": "Inbounding, spacing to markers, running lanes.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory · Team offensive concepts, skills 3–5: inbounding, spacing, transition from defence to offence",
+            "page": "100–103"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Inbounding the basketball",
+          "U8|compete|Spacing",
+          "U8|compete|Transition from Defense to Offense"
+        ],
+        "gap": "USA Basketball's transition drill starts in five lanes; at U6 use only its three-player step (a dribbler in the middle lane, two runners wide)."
+      },
+      "game": {
+        "name": "Munnsy hoops",
+        "nameSource": "Munnsy Hoops · Munnsy（穆尼西）篮圈",
+        "source": "fibaMiniZh",
+        "page": "31",
+        "libraryKey": "U7|game|Munnsy Hoops",
+        "note": "Teams of 3 to 5 and three floor hoops; a team scores by passing to a teammate standing in any hoop, and no one may stay in a hoop more than 2 seconds; the scorers keep the ball. Moving to a marker (the hoops) to get open is what wins. Defenders intercept or steal from a dribbler, never from hands (the manual's own start). U8 and U10 use the DBB's one-basket game 3-3+1 (p.103)."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.3"
+      ],
+      "technical": {
+        "text": "Using a numbers advantage in transition, lane responsibilities.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "5.3 Using 3x3 with transition: pass ahead, run wide lanes, 2 v 1 · 三人篮球赛",
+            "page": "41"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Lane responsibilities in transition",
+          "U10|compete|Advantage opportunities in transition"
+        ],
+        "gap": "USA Basketball Foundational; only U6 A reaches it. Lane responsibilities builds from two lines to five lanes; at U6 stop at three lines (two wings and the middle). Advantage opportunities in transition: at U6 its 2 on 1 and the 3 on 2 tandem only, not the runs to the high and low post, which assume five players."
+      },
+      "game": {
+        "name": "3 on 3 across the court",
+        "nameSource": "Court (under 8: across the court); Using 3x3 with transition · 球场；三人篮球赛",
+        "source": "fibaMiniZh",
+        "page": "33, 41",
+        "libraryKey": "U6|game|3 on 3 across the court",
+        "note": "U6's game format: 3 on 3 across a half court on side baskets, attacking and defending at both ends. For this rung add FIBA's rule \"Fast break and possession\" (p.34): a basket scored on a fast break also wins the ball back at half way, so using a numbers advantage in transition is what wins. Without the rule it is the age's full game, played by every track in phase 4, with the U6 rules: ring, net or backboard scores (p.33), No grab (p.34), everyone plays (p.33). The manual's p.41 also lists trapping as an across-court principle: closed (no double teams before U14)."
+      }
+    }
+  ]
+}
