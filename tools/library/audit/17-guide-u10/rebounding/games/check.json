@@ -1,0 +1,28 @@
+{
+ "U10|smallGames|Follow your shot": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U10|smallGames|Touchball": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U10|game|Continuous game, three teams": {
+  "verdict": "fix",
+  "problems": [
+   "pointsZh[2]: '例如允许一次两次运球' reads as 'one or two dribbles are allowed'; the source (p.104 contents / PDF 106) says one double dribble is allowed ('Doppeldribbling ist einmal erlaubt'). 两次运球 is the rules' term for the violation (glossary, CBA rules 2020), so it needs 违例 to be read as the fault."
+  ],
+  "fixed": {
+   "pointsZh": [
+    "临时以多打少（2打1+1、3打2+1）、人数相等（2对2、3对3）以及防守到中线，只适合水平较高的球员。",
+    "犯规（书中“单篮筐比赛”的教学提示，目录第103页）：发生争执时，教练把情况重演一遍，解释为什么是或不是犯规。最初的简单规则：防守人站定不动、进攻人撞上去，是进攻犯规；防守人妨碍进攻人动作的其他任何接触，都是防守犯规。",
+    "走步（书中2对2(+2)和3对3(+2)的教学提示，目录第104页）：开始时对走步从宽，专门练过几次之后再严格判罚——比赛的流畅性优先。初学者和较弱的球员在运球违例和走步上可以放宽（例如允许出现一次两次运球违例，或开始、结束运球时可以多走一步）；要让较好的球员明白，对他们判得更严是一种认可。"
+   ]
+  },
+  "rejectFields": []
+ }
+}

@@ -8066,5 +8066,185 @@
    "U10"
   ],
   "status": "draft"
+ },
+ {
+  "key": "U10|smallGames|Follow your shot",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "group": "Technique games",
+  "kind": "game",
+  "name": "Follow your shot",
+  "nameZh": "跟进补篮赛",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.62",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.62 in the contents (page 64 of the PDF) — original title: Werfen - Wurfspiel: Nachsetzen (exercise 2 of \"Roulette, Nachsetzen\")",
+  "howItRuns": "The children shoot one after another from one spot. After a miss, the shooter may follow the shot, take the rebound and shoot again from there. A direct make scores 2 points, a make on the follow-up 1; the first to 10 points wins. Balls and several baskets.",
+  "howItRunsZh": "孩子们轮流从同一个位置投篮。投失后可以跟进抢篮板球，并从抢到球的地方再投一次。直接投进得2分，补篮投进得1分；先得10分者获胜。需要篮球和几个篮筐。",
+  "steps": [
+   "The children shoot one after another from one spot.",
+   "A child who misses may follow the shot, get the rebound and shoot again from where they got it.",
+   "A direct make scores 2 points; a make on the follow-up scores 1 point.",
+   "The first to 10 points wins."
+  ],
+  "stepsZh": [
+   "孩子们轮流从同一个位置投篮。",
+   "投失的孩子可以跟进抢篮板球，并从抢到球的地方再投一次。",
+   "直接投进得2分；补篮投进得1分。",
+   "先得10分者获胜。"
+  ],
+  "variations": [
+   "Two or more groups play against each other.",
+   "In teams of two: one child shoots, the other follows up, rebounds and then shoots; then they swap."
+  ],
+  "variationsZh": [
+   "两组或多组之间比赛。",
+   "两人一队：一人投篮，另一人跟进抢篮板球后投篮；然后交换。"
+  ],
+  "points": [
+   "The winning teams must shoot from further away or score more points in the next round: every team must have a chance to win."
+  ],
+  "pointsZh": [
+   "获胜的队下一轮要拉远投篮距离或得更多分：每个队都要有赢的机会。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.62 (contents; page 64 of the PDF, whose printed footer reads 64), text and rendered page — a photograph, no figure. The page has two games (Roulette, then this one); Roulette is not written. Its three teaching hints are not labelled: the first two are about Roulette (guessing, the extra task); the third speaks of winning teams, which only this game's group version has, so it is kept here as a point. The page's goals: concentrated shooting without time or opponent pressure, coordinating the force from the legs and arms, learning to win and lose. Close to the library's FIBA '21' (U10; a team game to 21 where only a rebound caught before it bounces earns the 1-point second shot) but not the same game.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "rebounding.1",
+   "rebounding.2"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|smallGames|Touchball",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "group": "Technique games",
+  "kind": "game",
+  "name": "Touchball",
+  "nameZh": "Touchball（摸球抢投）",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.63",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.63 in the contents (page 65 of the PDF) — original title: Werfen - Wurfspiel: Touchball (exercise 1 of \"Touchball, Hütchen-Wurfspiel\")",
+  "howItRuns": "Two players, each with a ball, stand at one shooting spot. They touch the balls, then each tries to score as quickly as possible, following up, rebounding and shooting again after a miss; the first to score wins. Match players of equal strength — first to score 6 times. Several balls and several baskets.",
+  "howItRunsZh": "两名球员各持一球，站在同一个投篮位置。两人先摸球，然后各自尽快投篮得分，投失就跟进抢篮板球再投；先投进者获胜。让实力相当的球员对抗——先投进6次者获胜。需要多个篮球和几个篮筐。",
+  "steps": [
+   "Two players, each with a ball, stand at one shooting spot.",
+   "They touch the balls, then each tries to score as quickly as possible.",
+   "After a miss, follow up, take the rebound and shoot again.",
+   "The first to score wins."
+  ],
+  "stepsZh": [
+   "两名球员各持一球，站在同一个投篮位置。",
+   "两人先摸球，然后各自尽快投篮得分。",
+   "投失后跟进，抢下篮板球再投。",
+   "先投进者获胜。"
+  ],
+  "variations": [
+   "After touching the ball, players must do an extra task before they may shoot (pass the ball through the legs, a pivot all the way round on the spot, etc.).",
+   "Set the type of shot: a lay-up or a shot.",
+   "The winner may move on to the next basket."
+  ],
+  "variationsZh": [
+   "摸球后，球员必须先完成一个附加任务才能投篮（球从胯下传过、原地转身一整圈等）。",
+   "规定投篮方式：上篮或投篮。",
+   "获胜者可以去下一个篮筐。"
+  ],
+  "points": [
+   "A player who starts on the left must start dribbling with the left hand.",
+   "The loser always starts on the right, the winner on the left; with left-handers, the loser chooses where to start.",
+   "Match players of equal strength: who is first to score 6 times?",
+   "Strong players get an extra task when they play weaker ones."
+  ],
+  "pointsZh": [
+   "从左边出发的球员，开始运球时必须用左手。",
+   "输的人总是从右边出发，赢的人从左边出发；左撇子由输的人决定从哪边出发。",
+   "让实力相当的球员对抗：谁先投进6次？",
+   "强的球员对弱的球员时，要加一个附加任务。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.63 (contents; page 65 of the PDF, whose printed footer reads 65), text and rendered page — a photograph, no figure. The page has two games (this one, then the Hütchen-Wurfspiel, already in the library as Cone shooting game). 'Sie berühren die Bälle' is kept as 'they touch the balls': the page does not say how or where; the hints show that players may dribble before shooting. The page's goals: shooting under time and opponent pressure, quick shooting and reacting, following up, rebounding and scoring, an endurance game. No existing library item is this game.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "rebounding.3"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|game|Continuous game, three teams",
+  "age": "U10",
+  "block": "game",
+  "type": "games",
+  "group": "Game forms",
+  "kind": "game",
+  "name": "Continuous game, three teams",
+  "nameZh": "三队连续攻防赛",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.105",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.105 in the contents (page 107 of the PDF) — original title: Kontinuum 2-2-2 oder 3-3-3 (Kleinfeldspiele)",
+  "howItRuns": "2 on 2 or 3 on 3 played without a break on two baskets, three teams on the court: the team that has just attacked stays at that basket and defends, the team that was defending attacks the other basket, where the third team waits. At first the defence plays with one player only (2 on 1, 3 on 1), so the attack has a numbers advantage. (The page's sentence on where the other defenders wait breaks off.) One ball, bibs in different colours, two baskets or basket substitutes.",
+  "howItRunsZh": "两个篮筐、三个队在场上，2对2或3对3连续进行：刚进攻完的队留在这个篮筐防守，原来防守的队转向另一个篮筐进攻，第三个队在那边防守等候。开始时防守队只派一人防守（2打1、3打1），进攻方以多打少。（书中说明其他防守人站在哪里的那句话没有印完。）需要一个篮球、不同颜色的训练背心、两个篮筐或替代篮筐。",
+  "steps": [
+   "Play 2 on 2 or 3 on 3 as a continuous game on two baskets, with three teams on the court.",
+   "When its attack is over, the attacking team stays at the same basket and becomes the defending team.",
+   "The team that was defending attacks the opposite basket, where the third team is waiting on defence; and so on.",
+   "At first the defending team may defend with only one player (2 on 1 or 3 on 1)."
+  ],
+  "stepsZh": [
+   "两个篮筐、三个队在场上，连续进行2对2或3对3。",
+   "进攻结束后，进攻队留在同一个篮筐，变成防守队。",
+   "原来防守的队转向对面的篮筐进攻，第三个队在那里防守等候；依此循环。",
+   "开始时防守队只能派一名队员防守（2打1或3打1）。"
+  ],
+  "variations": [
+   "Passing only, no dribbling.",
+   "2 on 1 + 1 or 3 on 2 + 1: the second or third defender joins later, so the numbers advantage lasts only a short time. That defender waits level with the half-court line and runs through the centre circle into defence as soon as all the attackers have crossed the half-court line.",
+   "2 on 2 or 3 on 3.",
+   "After a change of possession, the team that was attacking may defend up to the half-court line; if it wins the ball back, it attacks the other basket."
+  ],
+  "variationsZh": [
+   "只准传球，不准运球。",
+   "2打1+1或3打2+1：第二或第三名防守人晚一些加入，以多打少只持续一小段时间。这名防守人站在中线位置，等全部进攻人都过了中线，就穿过中圈回防。",
+   "2对2或3对3。",
+   "球权转换后，原来进攻的队可以一直防守到中线；如果抢回球，就向另一个篮筐进攻。"
+  ],
+  "points": [
+   "The temporary advantage (2 on 1 + 1, 3 on 2 + 1), equal numbers (2 on 2, 3 on 3) and defending up to the half-court line are for advanced players only.",
+   "Fouls (the guide's hints for games on one basket, p.103 in the contents): if there is an argument, the coach re-creates the situation and explains why it was or was not a foul. A first simple rule: it is the attacker's foul when the defender is standing still and the attacker runs into them; any other contact by the defender that hinders the attacker is the defender's foul.",
+   "Travelling (the guide's hints for 2 on 2 (+2) and 3 on 3 (+2), p.104 in the contents): be generous with travelling at first, and stricter only after several sessions on it — the flow of the game comes first. Beginners and weaker players get more leeway with dribbling and travelling faults (for example one double dribble allowed, or an extra step when starting or ending the dribble); tell the better players that being called more strictly is a distinction."
+  ],
+  "pointsZh": [
+   "临时以多打少（2打1+1、3打2+1）、人数相等（2对2、3对3）以及防守到中线，只适合水平较高的球员。",
+   "犯规（书中“单篮筐比赛”的教学提示，目录第103页）：发生争执时，教练把情况重演一遍，解释为什么是或不是犯规。最初的简单规则：防守人站定不动、进攻人撞上去，是进攻犯规；防守人妨碍进攻人动作的其他任何接触，都是防守犯规。",
+   "走步（书中2对2(+2)和3对3(+2)的教学提示，目录第104页）：开始时对走步从宽，专门练过几次之后再严格判罚——比赛的流畅性优先。初学者和较弱的球员在运球违例和走步上可以放宽（例如允许出现一次两次运球违例，或开始、结束运球时可以多走一步）；要让较好的球员明白，对他们判得更严是一种认可。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.105 (contents; page 107 of the PDF, whose printed footer reads 107), text and rendered page — a photograph, no figure. The page's own text breaks off ('Der zweite oder dritte Verteidiger steht an'), so where the waiting defenders stand in the base form is not known; the harder 2 on 1 + 1 / 3 on 2 + 1 version places that defender at the half-court line. The page refers its fouls and travelling hints to two other pages; they are written as points from those pages (contents 103 = PDF 105, 'Spiele auf einen Korb'; contents 104 = PDF 106, '2-2(+2) oder 3-3(+2)'), leaving out that page's double-dribble rule for its outside passers. Rebounding is one of the page's goals but it sets no rebounding rule: blocking out (rebounding.4) is the coach's teaching point in it, as the rung map says. Material: one ball, bibs in different colours, two baskets or substitutes (",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "rebounding.4",
+   "teamOffence.3"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
  }
 ]

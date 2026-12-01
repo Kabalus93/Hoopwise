@@ -1,0 +1,48 @@
+{
+ "U10|routine|After an offensive rebound, score or pass": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U10|routine|Body positioning and blocking out": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U10|routine|After the rebound, pivot and outlet pass": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U10|routine|Understanding the angles of the rebound": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U10|routine|Movement for offensive rebounds": {
+  "verdict": "accept",
+  "problems": [
+   "Nit, not fixed: stepsZh[2] '或者用转身做转身绕过、游泳式绕过防守人' repeats 转身; clearer: '或者借助转身，做转身绕过或游泳式绕过'. Meaning is right."
+  ],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U12|compete|Chaos Rebounding": {
+  "verdict": "reject",
+  "problems": [
+   "The Guide tag (rungs rebounding.5, role game, suits, status) is rejected. The rung map's rebounding.5 game must teach 'reading the angle of the rebound'; Chaos Rebounding (Jr. NBA All-Star Plans 7 and 11, checked in the cache) is live 2 on 2 / 3 on 3 rebounding after one uncontested shot. Angles appear only in one of its eight optional loads ('Randomized Shots: coach varies shot location … to teach players to track rebounds from different angles'), which the item does not make the game. It does not isolate the skill, so it is not the game the rung map asks for; the writer's own checkNote says as much. The item keeps its HEAD text and no Guide fields; rebounding.5's game stays empty (a teaching point) until a source on the list has a game that isolates the angle."
+  ],
+  "fixed": {},
+  "rejectFields": [
+   "rungs",
+   "role",
+   "suits",
+   "status",
+   "checkNote"
+  ]
+ }
+}

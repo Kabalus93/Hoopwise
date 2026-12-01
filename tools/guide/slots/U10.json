@@ -608,14 +608,16 @@
             "ref": "Introductory"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U8|compete|Snatching the Basketball"
+        ]
       },
       "game": {
         "name": "Follow your shot",
         "nameSource": "Nachsetzen",
         "source": "mini2022",
         "page": "62",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Follow your shot"
       }
     },
     {
@@ -630,14 +632,16 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|After an offensive rebound, score or pass"
+        ]
       },
       "game": {
         "name": "Touchball",
         "nameSource": "Touchball",
         "source": "mini2022",
         "page": "63",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Touchball"
       }
     },
     {
@@ -652,14 +656,17 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Body positioning and blocking out",
+          "U10|routine|After the rebound, pivot and outlet pass"
+        ]
       },
       "game": {
         "name": "Continuous game, three teams",
         "nameSource": "Kontinuum",
         "source": "mini2022",
         "page": "105",
-        "libraryKey": null,
+        "libraryKey": "U10|game|Continuous game, three teams",
         "note": "As a teaching point in Block 3."
       }
     },
@@ -675,7 +682,10 @@
             "ref": "Advanced"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Understanding the angles of the rebound",
+          "U10|routine|Movement for offensive rebounds"
+        ]
       },
       "game": null,
       "gap": "No game in the mini guide isolates it. It needs one from another source on the list, or it stays a teaching point."
@@ -693,14 +703,16 @@
             "ref": "Introductory"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U8|compete|One-on-One Tag Game"
+        ]
       },
       "game": {
         "name": "Team gate dribble",
         "nameSource": "Team-Tordribbeln",
         "source": "mini2022",
         "page": "94",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Team gate dribble"
       }
     },
     {

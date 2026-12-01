@@ -1,0 +1,32 @@
+{
+  "rebounding.1": {
+    "technical": [
+      "U8|compete|Snatching the Basketball"
+    ],
+    "game": "U10|smallGames|Follow your shot",
+    "note": "USA Basketball's Introductory rebounding has one skill, Snatching the Basketball (2nd ed. p.84 = Part 2 p.63), already in the library and tagged in batch 16; re-read against the second edition, unchanged. The book says rebounding proper is not taught at this level."
+  },
+  "rebounding.3": {
+    "technical": [
+      "U10|routine|After an offensive rebound, score or pass"
+    ],
+    "game": "U10|smallGames|Touchball",
+    "note": "Foundational Offensive Rebounding Skill 1 (p.159–160), a skill description without a set-up. The book's Skill 2, offensive free-throw rebounding (p.160), is not named by the rung map and was not written."
+  },
+  "rebounding.4": {
+    "technical": [
+      "U10|routine|Body positioning and blocking out",
+      "U10|routine|After the rebound, pivot and outlet pass"
+    ],
+    "game": "U10|game|Continuous game, three teams",
+    "note": "Foundational Defensive Rebounding Skills 1 and 2 (p.161–162), skill descriptions without a set-up, in the book's order. Defensive free-throw rebounding (Skill 3, p.162–163) is not named and was not written. The game sets no rebounding rule; blocking out is a teaching point in it, as the rung map says."
+  },
+  "rebounding.5": {
+    "technical": [
+      "U10|routine|Understanding the angles of the rebound",
+      "U10|routine|Movement for offensive rebounds"
+    ],
+    "game": null,
+    "note": "No game in the sources isolates reading the angle of the rebound (the checker rejected Jr. NBA Chaos Rebounding, a live 2 v 2 / 3 v 3 game where angles are one optional load); it stays a teaching point, as the rung map says."
+  }
+}

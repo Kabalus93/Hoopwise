@@ -64,7 +64,10 @@ for p in proposal:
             entry.pop(f, None)
             if existing and f in old_by_key[key]: entry[f] = old_by_key[key][f]
         log["fixed"].append(key)
-    elif verdict == "accept" and v.get("rejectFields"):
+    elif v.get("rejectFields") and (verdict == "accept" or (verdict == "reject" and existing)):
+        # A rejected TAG on an existing item (batch 17: a Guide tag that did
+        # not fit): only those fields fall back; the item itself is not marked
+        # unchecked.
         for f in v["rejectFields"]:
             entry.pop(f, None)
             if existing and f in old_by_key[key]: entry[f] = old_by_key[key][f]

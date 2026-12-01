@@ -1,0 +1,381 @@
+[
+ {
+  "key": "U10|routine|After an offensive rebound, score or pass",
+  "age": "U10",
+  "block": "routine",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "After an offensive rebound, score or pass",
+  "nameZh": "抢到进攻篮板球后投篮或传出",
+  "source": "USAB Youth Development Guidebook p.159–160",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.159–160, Foundational Level, Rebounding (Offensive Rebounding), Skill 1: After Rebound, Score or Pass",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "From the ready position — arms fully up, knees slightly bent — the player snatches the offensive rebound with both hands at the peak of the jump, head and chin up to see the floor, then decides: shoot if a shot is there, otherwise pass the ball out from under the basket to a teammate on the perimeter. The book gives the skill without a set-up.",
+  "howItRunsZh": "球员从准备姿势出发——双臂完全上举、膝盖微屈——在起跳最高点用双手抢下进攻篮板球，抬头、抬下巴观察场上情况，然后作出判断：有投篮机会就投，没有就把球从篮下传给外围的队友。书中只讲技术，没有给出练习的站位安排。",
+  "steps": [
+   "Rebound from the ready position: hands and arms fully extended above the head, knees slightly bent to jump as high as possible.",
+   "Snatch the ball with both hands at the peak of the jump; do not let it come down to you.",
+   "Keep the head and chin up as you snatch the ball, so you can see what is happening on the floor.",
+   "Decide whether a shot is available: if it is, shoot; if not, pass the ball out from under the basket to a teammate on the perimeter."
+  ],
+  "stepsZh": [
+   "从准备姿势抢篮板球：双手双臂在头顶完全伸直，膝盖微屈，以便跳到最高。",
+   "在起跳最高点用双手把球抢下来，不要等球落下来。",
+   "抢球时抬头、抬下巴，看清场上的情况。",
+   "判断有没有投篮机会：有就投篮；没有就把球从篮下传给外围的队友。"
+  ],
+  "points": [
+   "Rebound from the proper ready position.",
+   "Snatch the ball to the chin with both hands.",
+   "Determine whether to shoot or pass."
+  ],
+  "pointsZh": [
+   "从正确的准备姿势抢篮板球。",
+   "用双手把球抢到下巴处。",
+   "判断是投篮还是传球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.159–160 (PDF pages 81–82; printed 2n−4/2n−3), checked on the rendered page. A skill description: the book calls it a drill but gives no set-up, so the steps are its bullets in order. The ready position is the book's own wording here ('taught in the Introductory Level').",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and gives no set-up, so there are no positions to draw.",
+  "rungs": [
+   "rebounding.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Offensive rebounding",
+   "nameZh": "进攻篮板球进阶",
+   "block": "skills",
+   "summary": "USA Basketball's offensive rebounding skills in the book's order: snatch the rebound and score or pass it out (Foundational), then read the angle of the rebound and keep moving to get round the defender (Advanced) (Youth Development Guidebook, 2nd ed., p.159–160, 247–248).",
+   "summaryZh": "美国篮协的进攻篮板球技能，按书中顺序：抢到篮板球后投篮或传出（基础级），然后判断篮板球的反弹角度、不停移动绕过防守人（高级）（《青少年发展指南》第二版第159–160、247–248页）。",
+   "level": 1
+  }
+ },
+ {
+  "key": "U10|routine|Body positioning and blocking out",
+  "age": "U10",
+  "block": "routine",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "Body positioning and blocking out",
+  "nameZh": "抢占位置与卡位",
+  "source": "USAB Youth Development Guidebook p.161",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.161, Foundational Level, Rebounding (Defensive Rebounding), Skill 1: Body Positioning and Blocking Out",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "As the shot goes up, the defender first finds the opponent, steps toward them and uses a front or rear pivot to get between them and the basket, rear in contact, so the opponent is behind and the flight of the ball can be seen; the contact is kept until the defender releases to jump for the rebound. A front pivot keeps the opponent in sight; a rear pivot steps into their path without that view — use whichever gets you in front. The book gives the skill without a set-up.",
+  "howItRunsZh": "投篮出手时，防守人先找到对手，向对手上一步，用前转身或后转身插到对手和篮筐之间，用臀部顶住对手，让对手在自己身后，同时能看到球的飞行；一直保持接触，直到放开对手起跳抢篮板球。前转身能一直看着对手；后转身直接插到对手的移动路线上，但看不到对手——哪种方法能挡到对手前面就用哪种。书中只讲技术，没有给出练习的站位安排。",
+  "steps": [
+   "As the shot goes up, first see where your offensive player is.",
+   "Step toward the offensive player as the shot is attempted.",
+   "Pivot into a position between the opponent and the basket: a front pivot lets you turn while watching the player move toward the rebound; a rear pivot moves you into their path without the same view. Use whichever gets you in front, sealing the player away from the basket.",
+   "Put your rear in contact with the opponent, so they are behind you and you can see the flight of the ball.",
+   "Keep the contact until you release to jump for the rebound."
+  ],
+  "stepsZh": [
+   "投篮出手时，先看清自己防守的进攻人在哪里。",
+   "对方出手时，向进攻人上一步。",
+   "转身插到对手和篮筐之间：前转身可以一边转一边看着进攻人冲向篮板球；后转身直接插到进攻人的移动路线上，但看不到对手。哪种方法能挡到进攻人前面就用哪种，把进攻人挡在远离篮筐的一侧。",
+   "用臀部顶住对手，让对手在你身后，你能看到球的飞行。",
+   "保持接触，直到放开对手起跳抢篮板球。"
+  ],
+  "points": [
+   "Keep hands up.",
+   "Get the ball quickly once it is shot.",
+   "Keep eyes on the ball as it is shot.",
+   "Secure the ball.",
+   "Look for an outlet pass or dribble out."
+  ],
+  "pointsZh": [
+   "双手举起。",
+   "球一出手就迅速去抢。",
+   "对方投篮时眼睛盯住球。",
+   "把球护稳。",
+   "寻找出球传球的机会，或者运球推出。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.161 (PDF page 82), checked on the rendered page. A skill description with no set-up; the steps are the book's opening paragraph and bullets in order. The rung map's 'blocking out with a pivot' is this skill; its outlet half is the next item (Skill 2).",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and gives no set-up, so there are no positions to draw.",
+  "rungs": [
+   "rebounding.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Defensive rebounding",
+   "nameZh": "防守篮板球进阶",
+   "block": "skills",
+   "summary": "USA Basketball's first defensive rebounding skills in the book's order: body position and blocking out with a front or rear pivot, then securing the rebound, pivoting and making the outlet pass (Youth Development Guidebook, 2nd ed., Foundational Level, p.161–162).",
+   "summaryZh": "美国篮协最初的防守篮板球技能，按书中顺序：用前转身或后转身抢占位置、卡位，然后护好篮板球、转身、出球传球（《青少年发展指南》第二版，基础级，第161–162页）。",
+   "level": 1
+  }
+ },
+ {
+  "key": "U10|routine|After the rebound, pivot and outlet pass",
+  "age": "U10",
+  "block": "routine",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "After the rebound, pivot and outlet pass",
+  "nameZh": "抢到篮板球后转身出球传球",
+  "source": "USAB Youth Development Guidebook p.162",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.162, Foundational Level, Rebounding (Defensive Rebounding), Skill 2: After Rebound, Pivot and Outlet Pass",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The defensive rebounder takes the ball at the peak of the jump, brings it hard to the chest (top of the ball at chin height, elbows wide), lands wide and on balance, protects it close to the body, then looks away from the crowded lane for the outlet player — and only once that player is found pivots and passes to the perimeter to start the offensive transition. The book gives the skill without a set-up.",
+  "howItRunsZh": "防守方抢篮板球的人在起跳最高点拿球，迅速有力地把球拉到胸前（球的上沿在下巴高度，两肘张开），两脚分开、平衡落地，把球护在身体近处，然后把视线移开人多的罚球区，寻找接应出球的队友——找到之后再转身，把球传给外围队员，开始由守转攻。书中只讲技术，没有给出练习的站位安排。",
+  "steps": [
+   "Get the rebound at the peak of the jump, hands and arms straight.",
+   "Bring the ball quickly and forcefully to the chest, the top of the ball at chin height.",
+   "Turn the head over the shoulder toward the best outlet area, elbows spread wide.",
+   "Protect the ball: keep it close to the body at chest height, elbows out, one hand on each side of the ball.",
+   "Land wide and on balance, both feet spread.",
+   "Look away from the lane, where most of the players are, to find the outlet player.",
+   "Once you have found the outlet player, pivot and pass to the perimeter player to start the offensive transition."
+  ],
+  "stepsZh": [
+   "在起跳最高点抢到篮板球，双手双臂伸直。",
+   "迅速有力地把球拉到胸前，球的上沿在下巴高度。",
+   "头转过肩膀，看向最好的出球区域，两肘张开。",
+   "护好球：球贴近身体放在胸前高度，两肘向外，两手各放在球的一侧。",
+   "两脚分开，平衡落地。",
+   "视线移开罚球区（大多数球员都在那里），寻找接应出球的队友。",
+   "找到接应的队友后，再转身把球传给外围队员，开始由守转攻。"
+  ],
+  "points": [
+   "Encourage proper rebound form with the arms, head and eyes.",
+   "Look away from the lane for the outlet.",
+   "Make a pivot to pass to the outlet player."
+  ],
+  "pointsZh": [
+   "强调正确的抢篮板动作：手臂、头部和视线。",
+   "视线移开罚球区，寻找出球传球的对象。",
+   "转身后把球传给接应的队友。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.162 (PDF page 83), checked on the rendered page. A skill description with no set-up; the steps follow the book's bullets in order (its opening sentence 'land wide with the legs' is kept in the landing step). The book's Skill 3 (defensive free-throw rebounding) is printed with the same three points of emphasis as this skill; it is not written here.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and gives no set-up, so there are no positions to draw.",
+  "rungs": [
+   "rebounding.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Defensive rebounding",
+   "nameZh": "防守篮板球进阶",
+   "block": "skills",
+   "summary": "USA Basketball's first defensive rebounding skills in the book's order: body position and blocking out with a front or rear pivot, then securing the rebound, pivoting and making the outlet pass (Youth Development Guidebook, 2nd ed., Foundational Level, p.161–162).",
+   "summaryZh": "美国篮协最初的防守篮板球技能，按书中顺序：用前转身或后转身抢占位置、卡位，然后护好篮板球、转身、出球传球（《青少年发展指南》第二版，基础级，第161–162页）。",
+   "level": 2
+  }
+ },
+ {
+  "key": "U10|routine|Understanding the angles of the rebound",
+  "age": "U10",
+  "block": "routine",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "Understanding the angles of the rebound",
+  "nameZh": "判断篮板球的反弹角度",
+  "source": "USAB Youth Development Guidebook p.247–248",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.247–248, Advanced Level, Rebounding (Offensive Rebounding), Skill 1: Understanding Angles of the Rebound",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The offensive rebounder waits in the ready position (hands above the shoulders, knees slightly bent) and reads where the shot came from: a shot from the side is likely to rebound to the opposite side, so rather than watching the ball in flight, look for an opening on that side and get there; a shot from the front usually comes straight back out from the rim. Time the jump as the ball comes off the rim. The book gives the skill without a set-up.",
+  "howItRunsZh": "进攻方抢篮板球的人保持准备姿势（双手高于肩，膝盖微屈），判断球是从哪里投出的：从侧面投篮，球多半会弹向篮筐的另一侧，所以不要盯着空中的球，而要在另一侧找空当、抢先站过去；从正面投篮，球通常会从篮筐正面弹出来。在球离开篮筐时掌握好起跳时机。书中只讲技术，没有给出练习的站位安排。",
+  "steps": [
+   "Get into the ready position: hands above the shoulders, knees slightly bent so you can jump as high as possible.",
+   "Know where on the court the shot was taken.",
+   "On a shot from the side, expect the ball to rebound to the opposite side of the basket: do not watch the ball in flight, look for an opening on the opposite side and position yourself there.",
+   "On a shot from the front, expect the ball to rebound straight out from the rim, and go for it in the same way."
+  ],
+  "stepsZh": [
+   "做好准备姿势：双手高于肩，膝盖微屈，以便跳到最高。",
+   "清楚投篮是在场上哪个位置出手的。",
+   "侧面投篮时，预判球会弹向篮筐的另一侧：不要盯着空中的球，而要在另一侧找空当，抢先站好位置。",
+   "正面投篮时，预判球会从篮筐正面弹出来，用同样的方法去抢。"
+  ],
+  "points": [
+   "Knees bent for maximum height on the jump.",
+   "Know where the shot was taken on the court.",
+   "Hands above the shoulders.",
+   "Move to the correct angle for a rebound.",
+   "Work to time your jump as the ball comes off the rim.",
+   "From the level's overview: do not charge over the top of the defender, and keep the hands at shoulder height — using the body with the hands up is not called as often as using the hands."
+  ],
+  "pointsZh": [
+   "屈膝，跳得最高。",
+   "清楚投篮是在场上哪个位置出手的。",
+   "双手高于肩。",
+   "移动到抢篮板球的正确角度。",
+   "努力在球离开篮筐时掌握好起跳时机。",
+   "本级概述中的提醒：不要从防守人身上压过去，双手保持在肩的高度——双手举起、用身体争抢，比用手推拉更少被判犯规。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.247 (text, PDF page 125) and p.248 (points of emphasis, PDF page 126), checked on the rendered page (p.246 is a photograph). A skill description with no set-up. The last point is the Advanced offensive-rebounding overview on p.247, not the skill's own list; the timing of the jump is a point of emphasis, kept there and not repeated as a step.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and gives no set-up, so there are no positions to draw.",
+  "rungs": [
+   "rebounding.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Offensive rebounding",
+   "nameZh": "进攻篮板球进阶",
+   "block": "skills",
+   "summary": "USA Basketball's offensive rebounding skills in the book's order: snatch the rebound and score or pass it out (Foundational), then read the angle of the rebound and keep moving to get round the defender (Advanced) (Youth Development Guidebook, 2nd ed., p.159–160, 247–248).",
+   "summaryZh": "美国篮协的进攻篮板球技能，按书中顺序：抢到篮板球后投篮或传出（基础级），然后判断篮板球的反弹角度、不停移动绕过防守人（高级）（《青少年发展指南》第二版第159–160、247–248页）。",
+   "level": 2
+  }
+ },
+ {
+  "key": "U10|routine|Movement for offensive rebounds",
+  "age": "U10",
+  "block": "routine",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "Movement for offensive rebounds",
+  "nameZh": "抢进攻篮板球的移动",
+  "source": "USAB Youth Development Guidebook p.248",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.248, Advanced Level, Rebounding (Offensive Rebounding), Skill 2: Movement for Offensive Rebounds",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The offensive rebounder keeps moving as the shot goes up, so the defender cannot box out: a V-cut toward the baseline for inside position, a pivot into a spin move or a swim move round the defender (on the swim the inside arm goes over the top), a step-through — a crossover step to the defender's side — or, once the defender has made contact, a 360-degree pivot. The book gives the skill without a set-up.",
+  "howItRunsZh": "投篮出手时，进攻方抢篮板球的人不停移动，让防守人卡不住位：向底线做V字切抢内侧位置；或用转身做转身绕过、游泳式绕过（游泳式：内侧手臂从防守人上方划过）；或用跨步绕过——向防守人一侧做交叉步；防守人已经顶住自己时，可以做一个360度转身。书中只讲技术，没有给出练习的站位安排。",
+  "steps": [
+   "Start moving as the shot is taken and keep moving: a rebounder who keeps moving is much harder to box out.",
+   "Take a V-cut toward the baseline to get inside position on the defender.",
+   "Or use a pivot to make a spin move or a swim move around the defender; on the swim move the inside arm goes over the top of the defender.",
+   "Or use a step-through move — a crossover step to the side of the defensive rebounder — to get around the defender.",
+   "When the defender makes contact to box you out, a 360-degree pivot can gain you the advantage."
+  ],
+  "stepsZh": [
+   "投篮一出手就开始移动，并且不停地动：不停移动的人很难被卡住位。",
+   "向底线做V字切，抢到防守人内侧的位置。",
+   "或者用转身做转身绕过、游泳式绕过防守人；游泳式绕过时，内侧手臂从防守人上方划过。",
+   "或者用跨步绕过——向防守人一侧做交叉步——绕过防守人。",
+   "防守人顶住你卡位时，做一个360度转身可以占到优势。"
+  ],
+  "points": [
+   "Movement as the shot is taken is a key to rebounding.",
+   "Make a V-cut toward the baseline to get inside position on the defender.",
+   "A swim move is made with the inside arm moving over the top of the defender to get inside position.",
+   "When the defender makes contact to box out the offensive player, a 360-degree pivot can be done to gain an advantage."
+  ],
+  "pointsZh": [
+   "投篮出手时的移动是抢篮板球的关键。",
+   "向底线做V字切，抢到防守人内侧的位置。",
+   "游泳式绕过：内侧手臂从防守人上方划过，抢到内侧位置。",
+   "防守人顶住进攻人卡位时，可以做360度转身来占得优势。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.248 (PDF page 126), checked on the rendered page. A skill description with no set-up; the book's 'screen out' is written as box out. The V-cut and the pivot are taught earlier in the book, as it says. The rung map's 'and moving for it' is read as this skill, which follows Skill 1 in the book.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and gives no set-up, so there are no positions to draw.",
+  "rungs": [
+   "rebounding.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Offensive rebounding",
+   "nameZh": "进攻篮板球进阶",
+   "block": "skills",
+   "summary": "USA Basketball's offensive rebounding skills in the book's order: snatch the rebound and score or pass it out (Foundational), then read the angle of the rebound and keep moving to get round the defender (Advanced) (Youth Development Guidebook, 2nd ed., p.159–160, 247–248).",
+   "summaryZh": "美国篮协的进攻篮板球技能，按书中顺序：抢到篮板球后投篮或传出（基础级），然后判断篮板球的反弹角度、不停移动绕过防守人（高级）（《青少年发展指南》第二版第159–160、247–248页）。",
+   "level": 3
+  }
+ },
+ {
+  "key": "U12|compete|Chaos Rebounding",
+  "age": "U12",
+  "block": "compete",
+  "type": "rebounding",
+  "group": "Rebounding",
+  "kind": "activity",
+  "name": "Chaos Rebounding",
+  "nameZh": "混战篮板",
+  "howItRuns": "2 on 2 or 3 on 3 in the half court, with extra players on the sideline to rotate in. The coach shoots, or passes to a player who must shoot at once; the defence does not contest this first shot. Once the shot goes up, play is live, and either team can rebound and try to score. Play to a score, or stay live on every rebound until a target such as the first team to two baskets. Next step: a 5-second shot clock, a pass before scoring, or the first shot from outside the lane. Competitive version: bonus points for offensive rebounds that lead straight to a basket.",
+  "source": "[Jr. NBA All-Star Plan 7](https://jr.nba.com/basketball-practice-plans/all-star/page/7/), 11",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/all-star/page/7/",
+  "fibaNameZh": null,
+  "howItRunsZh": "半场2对2或3对3，其余球员在边线等候轮换上场。教练投篮，或传给一名必须立即出手的球员；防守方不干扰这第一次投篮。球一出手就进入实战，双方都可以抢篮板并尝试得分。打到得分为止，或每个篮板后都继续实战，直到达成目标，例如先投进两球的队获胜。进阶：5秒进攻时限、得分前必须传一次球，或第一次投篮必须在罚球区外。比赛版：抢到进攻篮板后直接得分，额外加分。",
+  "seq": 322,
+  "sourceTitle": "Jr. NBA Practice Plans – All-Star Practice Plans 7 and 11",
+  "sourcePage": "All-Star Plan 7 and All-Star Plan 11, Building Skills – Rebounding: Chaos Rebounding (the same text in both)",
+  "steps": [
+   "Play 2 on 2 or 3 on 3 in the half court; extra players from each team wait on the sideline to rotate in.",
+   "The coach takes a shot, or passes to a player who must shoot at once; the defense does not contest this first shot.",
+   "Once the shot is taken, play is live and either team can rebound and try to score.",
+   "Play until a team scores, or stay live on every rebound (make or miss) until a set goal, e.g. the first team to two baskets.",
+   "After each possession or rebound, reset quickly or rotate to keep the intensity."
+  ],
+  "stepsZh": [
+   "半场打2对2或3对3；每队其余队员在边线等候轮换上场。",
+   "教练投篮，或传给一名必须立即出手的队员；防守方不干扰这第一次投篮。",
+   "球一出手就进入实战，双方都可以抢篮板球并设法得分。",
+   "打到一队得分为止，或者每个篮板球后（不论投进还是投失）都继续实战，直到达成规定目标，例如先投进两球的队获胜。",
+   "每个回合或每个篮板球后，迅速重新站位或轮换，保持强度。"
+  ],
+  "variations": [
+   "Technical load — shot clock: a 5-second shot clock, for quick decisions and more rebounds.",
+   "Technical load — dribble limit: limit dribbles after a rebound, so players shoot or pass quickly.",
+   "Technical load — pass requirement: at least one pass before scoring.",
+   "Technical load — shot location: the first shot must come from outside the lane or beyond the three-point line, for long rebounds and box outs.",
+   "Technical load — player positions: keep certain players inside or outside the key, for chosen rebounding matchups.",
+   "Competitive load — score multipliers: bonus points for an offensive rebound that leads straight to a basket.",
+   "Competitive load — physicality: allow controlled contact, as in real rebounding battles.",
+   "Competitive load — random shots: the coach shoots from different spots (wing, corner, top of the key) so players learn to track rebounds from different angles."
+  ],
+  "variationsZh": [
+   "技术负荷——进攻时限：设5秒进攻时限，促使队员快速决策，增加抢篮板球的机会。",
+   "技术负荷——限制运球：抢到篮板球后限制运球次数，让队员尽快投篮或传球。",
+   "技术负荷——必须传球：得分前至少传一次球。",
+   "技术负荷——投篮位置：第一次投篮必须在罚球区外或三分线外，制造长篮板球和卡位的机会。",
+   "技术负荷——限定位置：规定某些队员只能在罚球区内或罚球区外，形成指定的篮板球对位。",
+   "竞赛负荷——加分：抢到进攻篮板球后直接得分，额外加分。",
+   "竞赛负荷——身体对抗：允许有控制的身体接触，模拟比赛中的篮板球争夺。",
+   "竞赛负荷——随机投篮：教练在不同位置投篮（侧翼、底角、弧顶），让队员学会从不同角度判断篮板球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against All-Star Plans 7 and 11 (identical): the item agrees; its 'outside the lane' shortens the plan's 'outside the lane or beyond the three-point line', which the variation now states in full. Steps and all eight loads added. Checker: howItRunsZh (unchanged from the library) uses 限制区外 for 'outside the lane', while the glossary (lane = 罚球区) and this entry's own variationsZh use 罚球区; and 5秒进攻计时 where the glossary and variationsZh say 进攻时限. Guide (batch 17): tagged rebounding.5 as its game, played with the competitive load 'random shots' (the coach shoots from different spots so players learn to track rebounds from different angles) — the rung map had no game for this rung; this Jr. NBA game (a source on the handoff's list for empty slots) is the closest found, though it does not isolate the angle; text unchanged.",
+  "notDrawn": "The plans show no diagram for this drill, and the players are not placed.",
+  "zhReviewed": false,
+  "rungs": [
+   "rebounding.5"
+  ],
+  "role": "game",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft"
+ }
+]

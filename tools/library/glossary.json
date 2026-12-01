@@ -1762,5 +1762,157 @@
  "Bump / Lay-up ball / Cone shooting game (DBB game names)": {
   "zh": "Bump投篮 / 上篮球 / 标志桶投篮赛",
   "source": "Bump kept as the game's English name; 上篮球 literal for Korblegerball; 标志桶投篮赛 for Hütchen-Wurfspiel (标志桶 already in the glossary). Built, unconfirmed."
+ },
+ "pass out (the rebound, to a teammate)": {
+  "zh": "（把球）传出",
+  "source": "Mini CN p.29, 4.5 item 8 (抢篮板球并将球传出)"
+ },
+ "front pivot / rear pivot (USAB blocking out)": {
+  "zh": "前转身 / 后转身",
+  "source": "Same as the glossary's 'forward pivot / reverse pivot' (Mini CN p.29 item 7: 前转或后转); USA Basketball's front / rear pivot are those two turns. Built for batch 17 (rebounding), unconfirmed as wording."
+ },
+ "inside position (between the opponent and the basket)": {
+  "zh": "内侧位置",
+  "source": "Not in an opened Chinese source; built for batch 17 (rebounding), unconfirmed; plain description."
+ },
+ "offensive transition (start the attack after a defensive rebound)": {
+  "zh": "由守转攻",
+  "source": "Built from 攻守转换 (Mini CN p.41, the glossary's 'transition' entry) for the one direction; batch 17 (rebounding), unconfirmed."
+ },
+ "angle of the rebound": {
+  "zh": "篮板球的反弹角度",
+  "source": "Built from 篮板球 (Mini CN p.29) and 角度; batch 17 (rebounding), unconfirmed."
+ },
+ "swim move (offensive rebounding: the inside arm over the top of the defender)": {
+  "zh": "游泳式绕过",
+  "source": "Not in an opened Chinese source; built for batch 17 (rebounding), unconfirmed; literal rendering of USA Basketball's 'swim move', explained in the text."
+ },
+ "spin move (round a defender, offensive rebounding)": {
+  "zh": "转身绕过",
+  "source": "Built from 转身 (Mini CN p.18 item 11); batch 17 (rebounding), unconfirmed."
+ },
+ "step-through move (offensive rebounding: a crossover step to the defender's side)": {
+  "zh": "跨步绕过",
+  "source": "Built from the glossary's step-through pivot (跨步转身) and 交叉步; batch 17 (rebounding), unconfirmed; the text explains it as 向防守人一侧做交叉步."
+ },
+ "360-degree pivot": {
+  "zh": "360度转身",
+  "source": "Built from 转身 (Mini CN p.18 item 11); batch 17 (rebounding), unconfirmed."
+ },
+ "charge over the top (of the defender, on a rebound)": {
+  "zh": "从防守人身上压过去（犯规）",
+  "source": "Not in an opened Chinese source; plain description for batch 17 (rebounding), unconfirmed. Not 带球撞人 (CBA 篮球规则 2020, the rules' charging foul with the ball): the rebounder has no ball."
+ },
+ "2 on 1 + 1 / 3 on 2 + 1 (DBB: a late defender ends the advantage)": {
+  "zh": "2打1+1 / 3打2+1",
+  "source": "Built from 2打1 / 3打2 (the glossary's blitz entry) for the DBB mini guide p.105 (Kontinuum); batch 17 (rebounding), unconfirmed."
+ },
+ "basket substitutes (DBB Korbersatz: cone catcher, korbball basket, crash mat on its side, raised box)": {
+  "zh": "替代篮筐（锥形接球筐、立柱小篮筐、竖起的大软垫、垫高的跳箱）",
+  "source": "Built for the DBB mini guide p.105 (Kontinuum) from the glossary's korbball stand (立柱小篮筐), soft landing mat (大软垫) and vaulting box (跳箱); 锥形接球筐 for Hütchenfänger is a plain description; batch 17 (rebounding), unconfirmed."
+ },
+ "Follow your shot / Touchball / Continuous game, three teams (DBB game names)": {
+  "zh": "跟进补篮赛 / Touchball（摸球抢投） / 三队连续攻防赛",
+  "source": "Nachsetzen (p.62), Touchball (p.63), Kontinuum 2-2-2 oder 3-3-3 (p.105); 跟进补篮 from the glossary's follow-up entry; Touchball kept as the game's name, as Bump was; built for batch 17 (rebounding), unconfirmed."
+ },
+ "on-ball defence (guarding the player with the ball)": {
+  "zh": "持球防守 / 防持球人",
+  "source": "Built from the glossary's 'on-ball defender = 持球防守人'; unconfirmed"
+ },
+ "rim line (USA Basketball: imaginary line from rim to rim)": {
+  "zh": "篮筐线",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "ball line (USA Basketball: the path of a pass from the attacker on one side to the attacker on the other)": {
+  "zh": "传球连线",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed; chosen so as not to clash with the library's 球线 (= line of the ball, off-ball defenders level with the ball)"
+ },
+ "ball-you-man triangle": {
+  "zh": "“球-我-人”三角",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "staggered stance (one foot ahead of the other)": {
+  "zh": "前后脚错开的姿势",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "tandem (two defenders one behind the other)": {
+  "zh": "前后站位",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "trailer (USA Basketball '3 on 2 with trailer': the third defender who arrives late)": {
+  "zh": "回防人",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "point guard": {
+  "zh": "控球后卫",
+  "source": "Everyday Chinese basketball term (position name); not in an opened official source, unconfirmed"
+ },
+ "L-cut / seal cut": {
+  "zh": "L字切 / 封位切",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed; 封位 follows the glossary's 'seal = 封位卡住'"
+ },
+ "alley drill (USA Basketball: the attacker kept in an alley of cones)": {
+  "zh": "通道练习",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed; 通道 follows the glossary's 'corridor = 通道'"
+ },
+ "up the line (move toward the ball into denial)": {
+  "zh": "朝球方向上提",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "one pass away": {
+  "zh": "离球一传",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "open up (USA Basketball: reverse pivot to see the ball when beaten backdoor)": {
+  "zh": "开身",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "flip the head (USA Basketball: turn the head to the other shoulder and switch the denying hand)": {
+  "zh": "甩头换侧",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "face cut (cut across the front of the defender)": {
+  "zh": "从防守人面前切入 / 面前切入",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "bump the cutter (defender, arm bar on the cutter's hip)": {
+  "zh": "阻挡切入人（用手臂横挡）",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed; the glossary's 顶开 is the attacker's bump"
+ },
+ "low side / high side (of the attacker)": {
+  "zh": "下方一侧 / 上方一侧",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "bottom foot (USA Basketball closeouts: the defender's foot nearer the baseline)": {
+  "zh": "下方脚",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed; the book does not define it, read from the context (forcing baseline)"
+ },
+ "short closeout / long closeout": {
+  "zh": "短扑 / 长扑",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed; 扑防 follows the glossary's 'close out'"
+ },
+ "straddle (the attacker's top foot, on a closeout)": {
+  "zh": "正对（进攻人的上方脚）",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "end zone (DBB Endzone)": {
+  "zh": "得分区",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "neutral passer (DBB neutraler / zusätzlicher Passgeber)": {
+  "zh": "中立传球人",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "make it take it (the scoring team keeps the ball)": {
+  "zh": "进球方继续控球",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed; compare the glossary's 'Winners' ball = 赢者控球' (Jr. NBA)"
+ },
+ "overload / outnumbering (DBB Überzahl) / equal numbers (Gleichzahl)": {
+  "zh": "以多打少 / 人数相等",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
+ },
+ "cone catcher (DBB Hütchenfänger)": {
+  "zh": "标志桶接球器",
+  "source": "Built for batch 17 (team defence); not in an opened Chinese source, unconfirmed"
  }
 }
