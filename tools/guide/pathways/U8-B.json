@@ -1,0 +1,311 @@
+{
+  "age": "U8",
+  "track": "B",
+  "entry": 2,
+  "target": 3,
+  "draft": true,
+  "summary": "Secures the Introductory level, then the first Foundational stage: stationary ball handling, pivots, the overhead and wrap-around passes, one-hand form from one step out.",
+  "summaryZh": "巩固入门级，然后学习基础级第一阶段：原地控球、转身、头顶传球和外绕击地传球、离篮一步单手投篮。",
+  "note": "DRAFT for Luther's review. Stage 3 holds more than one phase can teach 6 and 7-year-olds, so Ball handling 3, Passing 3 and Shooting 3 are each split across phases 2 and 3, as U10 B splits stage 4. The team areas go to stage 3.",
+  "phases": [
+    {
+      "phase": 1,
+      "purpose": "Entry test, then secure stage 2",
+      "purposeZh": "入门测试，然后巩固第二阶段",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.1",
+            "ballHandling.2"
+          ],
+          "text": "Ball handling 1 to 2."
+        },
+        {
+          "rungs": [
+            "footwork.2"
+          ],
+          "text": "Footwork 2."
+        },
+        {
+          "rungs": [
+            "passing.2"
+          ],
+          "text": "Passing 2."
+        },
+        {
+          "rungs": [
+            "shooting.2"
+          ],
+          "text": "Shooting 2."
+        },
+        {
+          "rungs": [
+            "rebounding.1",
+            "rebounding.2"
+          ],
+          "text": "Rebounding 1 to 2."
+        }
+      ],
+      "game": {
+        "text": "Team offence 2: one-basket game with a neutral passer, 3-3+1",
+        "teamRungs": [
+          "teamOffence.2"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.2"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "footwork.1",
+            "passing.1",
+            "shooting.1"
+          ],
+          "text": "Footwork 1, Passing 1 and Shooting 1 at the top level of their series",
+          "from": "top"
+        }
+      ],
+      "checks": [
+        "Dribbles at a sprint with each hand, head up.",
+        "Runs to a jump stop on a spot, and slides sideways in a defensive stance.",
+        "Catches a teammate's pass on a jump stop, showing a \"W\" target.",
+        "Shoots at the hoop with one-hand form.",
+        "Snatches a rebound with two hands."
+      ],
+      "checksZh": [
+        "左右手都能快速运球，抬头。",
+        "跑到指定的点跳步急停，并以防守姿势侧滑步。",
+        "用“W”手型跳步急停接住队友的传球。",
+        "用单手投篮动作对篮筐投篮。",
+        "双手抢下篮板球。"
+      ]
+    },
+    {
+      "phase": 2,
+      "purpose": "Introduce stage 3",
+      "purposeZh": "引入第三阶段",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.3"
+          ],
+          "text": "Ball handling 3, first half: triple threat against a partner, taps, around the body, around the knees, figure 8.",
+          "part": 1,
+          "covers": "Triple threat against a partner. Straight-arm taps, around the body, around the knees, figure 8."
+        },
+        {
+          "rungs": [
+            "footwork.3"
+          ],
+          "text": "Footwork 3."
+        },
+        {
+          "rungs": [
+            "passing.3"
+          ],
+          "text": "Passing 3, first half: wrap-around bounce pass, overhead pass, pass fake.",
+          "part": 1,
+          "covers": "Wrap-around bounce pass, overhead pass, pass fake."
+        },
+        {
+          "rungs": [
+            "shooting.3"
+          ],
+          "text": "Shooting 3, first half: one-hand form from one step out, two-hand form without a jump.",
+          "part": 1,
+          "covers": "One-hand form from one step out, two-hand form without a jump."
+        }
+      ],
+      "game": {
+        "text": "Team offence 3: Continuous game, three teams, 3-3-3",
+        "teamRungs": [
+          "teamOffence.3"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.3"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.1",
+            "ballHandling.2"
+          ],
+          "text": "Ball handling 1 to 2."
+        },
+        {
+          "rungs": [
+            "passing.2"
+          ],
+          "text": "Passing 2."
+        },
+        {
+          "rungs": [
+            "shooting.2"
+          ],
+          "text": "Shooting 2."
+        }
+      ],
+      "checks": [
+        "Protects the ball in triple threat against a partner.",
+        "Moves the ball round the body, round the knees and in a figure 8.",
+        "Pivots front and reverse.",
+        "Throws an overhead pass and a wrap-around bounce pass, and uses a pass fake.",
+        "One-hand form from one step out."
+      ],
+      "checksZh": [
+        "面对搭档以三威胁姿势护球。",
+        "球绕身体、绕膝、做8字绕球。",
+        "前转身和后转身。",
+        "做双手头顶传球和外绕击地传球，并会用假传球。",
+        "离篮一步单手投篮。"
+      ]
+    },
+    {
+      "phase": 3,
+      "purpose": "Stage 3 against a defender and in small-sided games",
+      "purposeZh": "第三阶段技能对抗防守，并用于小场比赛",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.3"
+          ],
+          "text": "Ball handling 3, second half: wall, rhythm, figure-8, pendulum and behind-the-back dribbles.",
+          "part": 2,
+          "covers": "Wall dribble, rhythm dribble, figure-8 dribble, pendulum, behind the back."
+        },
+        {
+          "rungs": [
+            "passing.3"
+          ],
+          "text": "Passing 3, second half: stepping to meet the pass, catching an imperfect pass.",
+          "part": 2,
+          "covers": "Stepping to meet the pass, the imperfect-pass drill."
+        },
+        {
+          "rungs": [
+            "shooting.3"
+          ],
+          "text": "Shooting 3, second half: two-hand form with a jump, from a self-pass and a hop, the five-minute warm-up routine.",
+          "part": 2,
+          "covers": "Two-hand form with a jump, shooting from a self-pass and from a hop, the five-minute warm-up routine."
+        },
+        {
+          "rungs": [
+            "rebounding.3"
+          ],
+          "text": "Rebounding 3."
+        }
+      ],
+      "game": {
+        "text": "Team defence 3: Defence wins championships, 2 v 2",
+        "teamRungs": [
+          "teamDefence.3"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.3"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "footwork.3"
+          ],
+          "text": "Footwork 3."
+        },
+        {
+          "rungs": [
+            "ballHandling.3"
+          ],
+          "text": "Ball handling 3, first half (from phase 2).",
+          "part": 1
+        },
+        {
+          "rungs": [
+            "passing.3"
+          ],
+          "text": "Passing 3, first half (from phase 2).",
+          "part": 1
+        },
+        {
+          "rungs": [
+            "shooting.3"
+          ],
+          "text": "Shooting 3, first half (from phase 2).",
+          "part": 1
+        }
+      ],
+      "checks": [
+        "Dribbles on the spot with rhythm, figure-8, pendulum and behind-the-back dribbles.",
+        "Steps to meet a pass and catches a bad one.",
+        "Two-hand shot with a jump; shoots from a self-pass and from a hop.",
+        "Scores or passes after an offensive rebound.",
+        "Steers the dribbler toward the sideline."
+      ],
+      "checksZh": [
+        "原地做节奏运球、8字运球、钟摆运球和背后运球。",
+        "迎球接传球，也能接住不到位的传球。",
+        "双手跳投；能自抛自接后投篮和跳步投篮。",
+        "抢到进攻篮板后得分或传球。",
+        "把运球人逼向边线。"
+      ]
+    },
+    {
+      "phase": 4,
+      "purpose": "Stage 3 in 3 v 3, then the exit test",
+      "purposeZh": "第三阶段技能用于三对三，然后期末测试",
+      "targets": [],
+      "targetsNote": "No new individual rung.",
+      "game": {
+        "text": "Team defence 3 in the full format: the continuous game with equal numbers, then 3 v 3 on two baskets with no sideline passers.",
+        "teamRungs": [
+          "teamDefence.3"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.3",
+            "rule": "The guide's harder form: equal numbers, 3 v 3",
+            "gameOnly": true
+          },
+          {
+            "rung": "teamOffence.4",
+            "rule": "The guide's harder form: 3 v 3 with no sideline passers, who only referee (the mini game's format)",
+            "gameOnly": true
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.3",
+            "footwork.3",
+            "passing.3",
+            "shooting.3"
+          ],
+          "text": "All four stage 3 rungs"
+        }
+      ],
+      "checks": [
+        "Exit test.",
+        "Keeps the stage 3 skills in 3 v 3.",
+        "Steers the dribbler toward the sideline and denies the pass.",
+        "Gets between the attacker and the basket and stays there when the continuous game is played 3 v 3."
+      ],
+      "checksZh": [
+        "期末测试。",
+        "在三对三中保持第三阶段技能。",
+        "把运球人逼向边线，并阻绝传球。",
+        "在三对三的连续比赛中，站到进攻人和篮筐之间并保持住。"
+      ],
+      "exitTest": true
+    }
+  ],
+  "zhReviewed": false
+}

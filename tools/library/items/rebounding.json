@@ -282,7 +282,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft",
   "series": {
@@ -347,7 +348,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft",
   "series": {
@@ -412,7 +414,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft",
   "series": {

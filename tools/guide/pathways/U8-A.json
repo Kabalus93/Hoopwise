@@ -1,0 +1,309 @@
+{
+  "age": "U8",
+  "track": "A",
+  "entry": 3,
+  "target": 4,
+  "draft": true,
+  "summary": "Secures the first Foundational stage, then adds dribble moves on the move, passing on the move, lay-ups and shooting off a pass, all in 3 v 3.",
+  "summaryZh": "巩固基础级第一阶段，然后学习行进间变向运球、行进间传球、上篮和接传球投篮，全部用于三对三。",
+  "note": "DRAFT for Luther's review. Stage 4 holds more than one phase can teach, so Ball handling 4, Passing 4 and Shooting 4 are each split across phases 2 and 3, as in U10 B. The team areas go to stage 4. The German federation introduces most stage 4 skills at 9 to 11 (U10 second year to U12 second year): watch how 6 and 7-year-olds cope, and treat the A group's pace as the pilot's question.",
+  "phases": [
+    {
+      "phase": 1,
+      "purpose": "Entry test, then secure stage 3",
+      "purposeZh": "入门测试，然后巩固第三阶段",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.3"
+          ],
+          "text": "Ball handling 3, in full."
+        },
+        {
+          "rungs": [
+            "footwork.3"
+          ],
+          "text": "Footwork 3, in full."
+        },
+        {
+          "rungs": [
+            "passing.3"
+          ],
+          "text": "Passing 3, in full."
+        },
+        {
+          "rungs": [
+            "shooting.3"
+          ],
+          "text": "Shooting 3, in full."
+        },
+        {
+          "rungs": [
+            "rebounding.3"
+          ],
+          "text": "Rebounding 3."
+        }
+      ],
+      "game": {
+        "text": "Team offence 3: Continuous game, three teams, 3-3-3",
+        "teamRungs": [
+          "teamOffence.3"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.3"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.1",
+            "ballHandling.2",
+            "footwork.2",
+            "passing.2",
+            "shooting.2"
+          ],
+          "text": "The stage 2 rungs at the top level of their series",
+          "from": "top",
+          "reading": "the stage 2 targets of U8 B phase 1"
+        }
+      ],
+      "checks": [
+        "Protects the ball in triple threat and uses every stage 3 stationary dribble.",
+        "Pivots front and reverse.",
+        "Throws an overhead pass and a wrap-around bounce pass, uses a pass fake and steps to meet the pass.",
+        "One-hand form from one step out; two-hand shot with a jump.",
+        "Scores or passes after an offensive rebound."
+      ],
+      "checksZh": [
+        "以三威胁姿势护球，并会第三阶段的全部原地运球。",
+        "前转身和后转身。",
+        "做双手头顶传球和外绕击地传球，会用假传球，并迎球接球。",
+        "离篮一步单手投篮；双手跳投。",
+        "抢到进攻篮板后得分或传球。"
+      ]
+    },
+    {
+      "phase": 2,
+      "purpose": "Introduce stage 4",
+      "purposeZh": "引入第四阶段",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.4"
+          ],
+          "text": "Ball handling 4, first half: speed dribble, crossover, retreat crossover, hesitation.",
+          "part": 1,
+          "covers": "Speed dribble, crossover, retreat crossover, hesitation."
+        },
+        {
+          "rungs": [
+            "footwork.4"
+          ],
+          "text": "Footwork 4."
+        },
+        {
+          "rungs": [
+            "passing.4"
+          ],
+          "text": "Passing 4, first half: four-corner passing, full-court passing lay-ups.",
+          "part": 1,
+          "covers": "Four-corner passing, full-court passing lay-ups."
+        },
+        {
+          "rungs": [
+            "shooting.4"
+          ],
+          "text": "Shooting 4, first half: strong-side lay-ups, shooting from a pass while standing.",
+          "part": 1,
+          "covers": "Strong-side lay-ups, shooting from a pass while standing."
+        }
+      ],
+      "game": {
+        "text": "Team defence 3: Defence wins championships, 2 v 2",
+        "teamRungs": [
+          "teamDefence.3"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.3"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.3"
+          ],
+          "text": "Ball handling 3."
+        },
+        {
+          "rungs": [
+            "passing.3"
+          ],
+          "text": "Passing 3."
+        },
+        {
+          "rungs": [
+            "shooting.3"
+          ],
+          "text": "Shooting 3."
+        }
+      ],
+      "checks": [
+        "Changes direction with a crossover and a retreat crossover on the move.",
+        "Changes speed and direction under control.",
+        "Passes to a moving teammate.",
+        "Makes a strong-side lay-up with the two-count.",
+        "Steers the dribbler toward the sideline."
+      ],
+      "checksZh": [
+        "行进间用体前变向和后退运球接体前变向改变方向。",
+        "有控制地变速和变向。",
+        "传球给移动中的队友。",
+        "用两步节奏完成强侧上篮。",
+        "把运球人逼向边线。"
+      ]
+    },
+    {
+      "phase": 3,
+      "purpose": "Stage 4 against a defender and in small-sided games",
+      "purposeZh": "第四阶段技能对抗防守，并用于小场比赛",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.4"
+          ],
+          "text": "Ball handling 4, second half: behind the back, between the legs, spin.",
+          "part": 2,
+          "covers": "Behind the back, between the legs, spin."
+        },
+        {
+          "rungs": [
+            "passing.4"
+          ],
+          "text": "Passing 4, second half: side-centre-side, three-player weave, 2 on 1, 3 on 2.",
+          "part": 2,
+          "covers": "Side-centre-side, three-player weave, 2 on 1, 3 on 2."
+        },
+        {
+          "rungs": [
+            "shooting.4"
+          ],
+          "text": "Shooting 4, second half: off a pass on the move, off one dribble, a free-throw routine.",
+          "part": 2,
+          "covers": "Off a pass on the move, off one dribble, a free-throw routine."
+        }
+      ],
+      "game": {
+        "text": "Team defence 4: Transition game, four teams, 3-3-3-3. Rebounding 4 as a teaching point inside Kontinuum 3-3-3.",
+        "teamRungs": [
+          "teamDefence.4"
+        ],
+        "teachingPoints": [
+          "rebounding.4"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.4"
+          },
+          {
+            "rung": "rebounding.4"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "footwork.4"
+          ],
+          "text": "Footwork 4."
+        },
+        {
+          "rungs": [
+            "ballHandling.4"
+          ],
+          "text": "Ball handling 4, first half (from phase 2).",
+          "part": 1
+        },
+        {
+          "rungs": [
+            "passing.4"
+          ],
+          "text": "Passing 4, first half (from phase 2).",
+          "part": 1
+        },
+        {
+          "rungs": [
+            "shooting.4"
+          ],
+          "text": "Shooting 4, first half (from phase 2).",
+          "part": 1
+        }
+      ],
+      "checks": [
+        "Uses a dribble move to get past a guard.",
+        "Completes a 2 on 1 and a 3 on 2.",
+        "Shoots off a pass on the move and off one dribble.",
+        "Blocks out, then makes an outlet pass.",
+        "Gets back on defence and helps from the weak side."
+      ],
+      "checksZh": [
+        "用变向运球突破防守人。",
+        "完成2打1和3打2。",
+        "行进间接传球投篮和一次运球后投篮。",
+        "卡位，然后把篮板球传出。",
+        "及时回防，并在弱侧协防。"
+      ]
+    },
+    {
+      "phase": 4,
+      "purpose": "Stage 4 in 3 v 3, then the exit test",
+      "purposeZh": "第四阶段技能用于三对三，然后期末测试",
+      "targets": [],
+      "targetsNote": "No new individual rung.",
+      "game": {
+        "text": "Team offence 4: two baskets with sideline passers, 3-3(+2), then 3 v 3 with no sideline passers.",
+        "teamRungs": [
+          "teamOffence.4"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.4"
+          },
+          {
+            "rung": "teamOffence.4",
+            "rule": "The guide's harder form: 3 v 3 with no sideline passers, who only referee (the mini game's format)",
+            "gameOnly": true
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.4",
+            "footwork.4",
+            "passing.4",
+            "shooting.4"
+          ],
+          "text": "All four stage 4 rungs"
+        }
+      ],
+      "checks": [
+        "Exit test.",
+        "Keeps the stage 4 skills in 3 v 3.",
+        "Cuts to the basket after passing and fills the spot a cutter left.",
+        "Outside check: CBA skill level 3."
+      ],
+      "checksZh": [
+        "期末测试。",
+        "在三对三中保持第四阶段技能。",
+        "传球后切向篮下，并补上切入者留下的位置。",
+        "外部对照：中国篮协技能等级3级。"
+      ],
+      "exitTest": true
+    }
+  ],
+  "zhReviewed": false
+}

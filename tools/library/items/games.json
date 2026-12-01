@@ -7271,7 +7271,8 @@
   "role": "game",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft"
  },
@@ -7337,7 +7338,8 @@
   "role": "game",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft"
  },
@@ -7462,7 +7464,8 @@
   "notDrawn": "The group starts anywhere facing the iceman — the source fixes no positions.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "footwork.2"
@@ -7514,7 +7517,8 @@
   "notDrawn": "Pairs anywhere, each with a hoop — the source fixes no positions.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "footwork.3"
@@ -7578,7 +7582,8 @@
   "notDrawn": "Cones spread inside a playing area — the source fixes no positions.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "footwork.4"
@@ -7646,7 +7651,8 @@
   "notDrawn": "Gates anywhere in a field of any size — the source fixes no positions.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "footwork.5",
@@ -7716,7 +7722,8 @@
   "role": "game",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft"
  },
@@ -7900,7 +7907,8 @@
   "role": "game",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft"
  },
@@ -7964,7 +7972,8 @@
   "role": "game",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft"
  },
@@ -8026,7 +8035,8 @@
   "role": "game",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft"
  },
@@ -8144,7 +8154,8 @@
   "role": "game",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft"
  },
@@ -8207,7 +8218,8 @@
   "role": "game",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft"
  },
@@ -8271,7 +8283,8 @@
   "role": "game",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft"
  },
@@ -8404,7 +8417,8 @@
   "notDrawn": "Two baskets and teams behind the end lines — no positions fixed beyond the spread behind the end line.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamDefence.4"
@@ -8536,7 +8550,8 @@
   "notDrawn": "One basket, a set line and a free game — no positions to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamOffence.2"
@@ -8604,7 +8619,8 @@
   "notDrawn": "Two baskets, passers free along the lines and a free game — no positions to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamOffence.4"

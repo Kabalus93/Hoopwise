@@ -4150,7 +4150,15 @@
   "verification": "verified",
   "checkNote": "New item from Jr. NBA Rookie Plan 6 (Competing): steps and key points as printed. Closest existing item: games \"3 on 3 – Defense Wins\" (All-Star Plan 4, U12), the same idea for older players as 3 on 3 without the coach as an outlet; this is the Rookie version, 2 on 2 with the coach as a third attacker. kind \"game\" because teams keep score.",
   "notDrawn": "The plan shows no diagram; 2 on 2 is played freely in a half court.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8"
+  ],
+  "rungs": [
+   "teamDefence.3"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|compete|1 v 1 against a player without the ball",
@@ -4433,7 +4441,8 @@
   "notDrawn": "A stance on the spot — no positions to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "footwork.2"
@@ -4501,7 +4510,8 @@
   "notDrawn": "The coach names the direction — no positions are fixed by the text.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "footwork.2"
@@ -4758,7 +4768,8 @@
   "notDrawn": "The dribbler zigzags anywhere in a third of the court — no positions to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4822,7 +4833,8 @@
   "notDrawn": "Only the start (the wing) and the target (the basket) are given; the alley's width and cones are not fixed.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4886,7 +4898,8 @@
   "notDrawn": "Any position on the half court — no positions to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4952,7 +4965,8 @@
   "notDrawn": "'Several steps' in front of the half-court line and the side of the court are not fixed.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamDefence.3"
@@ -5030,7 +5044,8 @@
   "notDrawn": "Only 'the wing' and 'the top of the key' are given — no positions fixed.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamDefence.3"
@@ -5100,7 +5115,8 @@
   "notDrawn": "The book names sides of the court, the baseline and the wing, not fixed positions.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamDefence.4"
@@ -5162,7 +5178,8 @@
   "notDrawn": "Only 'the wing', 'the rim line' and the lane are named — no positions fixed.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamDefence.4"
@@ -5226,7 +5243,8 @@
   "notDrawn": "Players' places are named only as lines, the lane and the centre line; not fixed enough to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamDefence.4"

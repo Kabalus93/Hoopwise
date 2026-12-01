@@ -1044,7 +1044,8 @@
   "notDrawn": "Pivots on the spot — no positions to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "footwork.3"
@@ -1098,7 +1099,8 @@
   "notDrawn": "The source describes footwork, not a set-up — no positions to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "footwork.4"

@@ -1,0 +1,602 @@
+{
+  "U8|routine|Ball familiarity: toss, around the body, roll": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.1/ballHandling.2 slot (USA Basketball Introductory); used in U8 C, B, A. Already suits U8."
+  },
+  "U8|routine|Holding the ball and triple threat": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.1/ballHandling.2 slot (USA Basketball Introductory); used in U8 C, B, A. Already suits U8."
+  },
+  "U8|compete|First dribble record": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.1/ballHandling.2 slot (USA Basketball Introductory); used in U8 C, B, A. Already suits U8."
+  },
+  "U8|routine|Drumming": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.1/ballHandling.2 slot (USA Basketball Introductory); used in U8 C, B, A. Already suits U8."
+  },
+  "U8|routine|Seated and standing dribble": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.1/ballHandling.2 slot (USA Basketball Introductory); used in U8 C, B, A. Already suits U8."
+  },
+  "U8|routine|Dribbling in a Linear Path": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.1/ballHandling.2 slot (USA Basketball Introductory); used in U8 C, B, A. Already suits U8."
+  },
+  "U8|routine|Dribble course, alone": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.1/ballHandling.2 slot (USA Basketball Introductory); used in U8 C, B, A. Already suits U8."
+  },
+  "U8|smallGames|Box ball": {
+    "slot": "ballHandling.1",
+    "role": "game",
+    "why": "ballHandling.1/ballHandling.2's game, as at U10; the mini guide marks it for young children or beginners (U8 list), used in U8 C, B, A. Already suits U8."
+  },
+  "U10|routine|Triple threat with a partner": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Straight-arm taps": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Around the body": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Around the knees, moving the feet": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Figure 8 around the legs, no dribble": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Wall dribbling": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Rhythm dribble": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Figure 8 dribble, standing": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Single-arm pendulum dribble, in front": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Single-arm pendulum dribble, at the side": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Double-arm pendulum dribble": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Behind-the-back dribble, standing": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|smallGames|Dribble king": {
+    "slot": "ballHandling.3",
+    "role": "game",
+    "why": "Ball handling 3's game, as at U10; the guide's start game for advanced groups (p.40), which U8 B and A are at stage 3."
+  },
+  "U10|routine|Speed dribble, baseline to baseline": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Crossover dribble, zigzag": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Retreat-crossover dribble": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Hesitation dribble": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Behind-the-back dribble on the move": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Between-the-legs dribble on the move": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Spin dribble on the move": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as U10's ballHandling.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|smallGames|Gate guards": {
+    "slot": "ballHandling.4",
+    "role": "game",
+    "why": "ballHandling.4's game, as at U10; the mini guide marks it for young children or beginners (U8 list), used in U8 A."
+  },
+  "U8|routine|Near miss": {
+    "slot": "footwork.1",
+    "role": "technical",
+    "why": "Same work as U10's footwork.1 slot (USA Basketball Introductory); used in U8 C, B. Already suits U8."
+  },
+  "U8|routine|Change trees": {
+    "slot": "footwork.1",
+    "role": "technical",
+    "why": "Same work as U10's footwork.1 slot (USA Basketball Introductory); used in U8 C, B. Already suits U8."
+  },
+  "U8|routine|Running, Pivoting, and Body Control": {
+    "slot": "footwork.1",
+    "role": "technical",
+    "why": "Same work as U10's footwork.1 slot (USA Basketball Introductory); used in U8 C, B. Also named in the footwork.2 slot. Already suits U8."
+  },
+  "U8|smallGames|Stop tag": {
+    "slot": "footwork.1",
+    "role": "game",
+    "why": "footwork.1's game, as at U10; the mini guide marks it for young children or beginners (U8 list), used in U8 C, B. Already suits U8."
+  },
+  "U10|routine|Defensive stance": {
+    "slot": "footwork.2",
+    "role": "technical",
+    "why": "Same work as U10's footwork.2 slot (USA Basketball Introductory); used in U8 C, B, A."
+  },
+  "U10|routine|Sliding sideways in the defensive stance": {
+    "slot": "footwork.2",
+    "role": "technical",
+    "why": "Same work as U10's footwork.2 slot (USA Basketball Introductory); used in U8 C, B, A."
+  },
+  "U8|compete|Windows Defensive Slide Drill": {
+    "slot": "footwork.2",
+    "role": "technical",
+    "why": "Same work as U10's footwork.2 slot (USA Basketball Introductory); used in U8 C, B, A. Already suits U8."
+  },
+  "U10|smallGames|Freeze": {
+    "slot": "footwork.2",
+    "role": "game",
+    "why": "footwork.2's game, as at U10; the mini guide marks it for young children or beginners (U8 list), used in U8 C, B, A."
+  },
+  "U8|compete|Forward Pivot Basic; Reverse Pivot Drill": {
+    "slot": "footwork.3",
+    "role": "technical",
+    "why": "Same work as U10's footwork.3 slot (USA Basketball Foundational); used in U8 B, A. Already suits U8."
+  },
+  "U10|routine|Front and reverse pivots": {
+    "slot": "footwork.3",
+    "role": "technical",
+    "why": "Same work as U10's footwork.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|smallGames|Hoop pivot tag": {
+    "slot": "footwork.3",
+    "role": "game",
+    "why": "footwork.3's game, as at U10; the mini guide marks it for young children or beginners (U8 list), used in U8 B, A."
+  },
+  "U10|routine|Changing direction and speed": {
+    "slot": "footwork.4",
+    "role": "technical",
+    "why": "Same work as U10's footwork.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|smallGames|Hello-away tag": {
+    "slot": "footwork.4",
+    "role": "game",
+    "why": "footwork.4's game, as at U10; the mini guide marks it for young children or beginners (U8 list), used in U8 A."
+  },
+  "U8|routine|Catch your own dribble": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "Same work as U10's passing.1 slot (USA Basketball Introductory); used in U8 C, B. Already suits U8."
+  },
+  "U8|routine|Bounce pass and chest pass to a coach": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "Same work as U10's passing.1 slot (USA Basketball Introductory); used in U8 C, B. Already suits U8."
+  },
+  "U8|compete|Stationary Wall Passing – Chest": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "Same work as U10's passing.1 slot (USA Basketball Introductory); used in U8 C, B. Already suits U8."
+  },
+  "U8|routine|Basic passes: against the wall, then in two lines": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "Same work as U10's passing.1 slot (USA Basketball Introductory); used in U8 C, B. Also named in the passing.2 slot. Already suits U8."
+  },
+  "U8|routine|Feeding": {
+    "slot": "passing.1",
+    "role": "game",
+    "why": "passing.1's game, as at U10; the mini guide marks it for young children or beginners (U8 list), used in U8 C, B. Already suits U8."
+  },
+  "U10|routine|Two-hand bounce pass to a teammate": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as U10's passing.2 slot (USA Basketball Introductory); used in U8 C, B, A."
+  },
+  "U10|routine|One-hand bounce pass to a teammate": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as U10's passing.2 slot (USA Basketball Introductory); used in U8 C, B, A."
+  },
+  "U10|routine|Two-hand chest pass to a teammate": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as U10's passing.2 slot (USA Basketball Introductory); used in U8 C, B, A."
+  },
+  "U10|routine|One-hand chest pass to a teammate": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as U10's passing.2 slot (USA Basketball Introductory); used in U8 C, B, A."
+  },
+  "U10|routine|Catching a teammate's bounce and chest passes": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as U10's passing.2 slot (USA Basketball Introductory); used in U8 C, B, A."
+  },
+  "U10|smallGames|Number passing": {
+    "slot": "passing.2",
+    "role": "game",
+    "why": "passing.2's game, as at U10; the mini guide marks it for young children or beginners (U8 list), used in U8 C, B, A."
+  },
+  "U10|routine|Wrap-around bounce pass: the hand motion": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as U10's passing.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Wrap-around bounce pass: the footwork": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as U10's passing.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Overhead pass": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as U10's passing.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Fake pass with three players": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as U10's passing.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Imperfect pass: block, grab, chin": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as U10's passing.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|smallGames|Tiger ball": {
+    "slot": "passing.3",
+    "role": "game",
+    "why": "Passing 3's game, as at U10; three passers and one defender (p.53) suit U8 B and A at stage 3."
+  },
+  "U10|routine|Passing and catching on the move": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as U10's passing.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Pass into the run behind an obstacle": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as U10's passing.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Four-corner passing": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as U10's passing.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Full-court passing lay-ups": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as U10's passing.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Side-centre-side passing": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as U10's passing.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Three-player weave": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as U10's passing.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|compete|Half-court two-on-one": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as U10's passing.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|compete|Full-court two-on-one": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as U10's passing.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|compete|Full-court two-on-one blitz": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as U10's passing.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|compete|Half-court three-on-two": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as U10's passing.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|compete|Full-court three-on-two blitz": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as U10's passing.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|game|Give-and-go game": {
+    "slot": "passing.4",
+    "role": "game",
+    "why": "Passing 4's game, as at U10; the guide gives 3 to 5 a side (p.84): three a side at U8."
+  },
+  "U8|routine|Shooting form without a ball (B.E.E.F.)": {
+    "slot": "shooting.1",
+    "role": "technical",
+    "why": "Same work as U10's shooting.1 slot (USA Basketball Introductory); used in U8 C, B. Already suits U8."
+  },
+  "U8|routine|Form shooting progression": {
+    "slot": "shooting.1",
+    "role": "technical",
+    "why": "Same work as U10's shooting.1 slot (USA Basketball Introductory); used in U8 C, B. Also named in the shooting.2 slot. Already suits U8."
+  },
+  "U8|routine|Shooting course": {
+    "slot": "shooting.1",
+    "role": "game",
+    "why": "shooting.1's game, as at U10; the mini guide marks it for young children or beginners (U8 list), used in U8 C, B. Already suits U8."
+  },
+  "U10|routine|Shooting ideas for beginners": {
+    "slot": "shooting.2",
+    "role": "technical",
+    "why": "Same work as U10's shooting.2 slot (USA Basketball Introductory); used in U8 C, B, A."
+  },
+  "U7|routine|Around the World": {
+    "slot": "shooting.2",
+    "role": "game",
+    "why": "shooting.2's game, as at U10; the mini guide marks it for young children or beginners (U8 list), used in U8 C, B, A."
+  },
+  "U10|routine|One-hand form shooting": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as U10's shooting.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Two-hand form shooting, no jump": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as U10's shooting.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Two-hand form shooting with a jump": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as U10's shooting.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Two-hand shooting from a self-pass": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as U10's shooting.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Two-hand shooting from a hop": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as U10's shooting.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Five-minute warm-up shooting routine": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as U10's shooting.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|smallGames|Bump, no one out": {
+    "slot": "shooting.3",
+    "role": "game",
+    "why": "Shooting 3's game, as at U10; the version without elimination (p.61) keeps every child shooting."
+  },
+  "U10|routine|Lay-ups from the strong side": {
+    "slot": "shooting.4",
+    "role": "technical",
+    "why": "Same work as U10's shooting.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Shooting from a pass, standing": {
+    "slot": "shooting.4",
+    "role": "technical",
+    "why": "Same work as U10's shooting.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Shooting off a pass, one-two step": {
+    "slot": "shooting.4",
+    "role": "technical",
+    "why": "Same work as U10's shooting.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Shooting off a pass, on a hop": {
+    "slot": "shooting.4",
+    "role": "technical",
+    "why": "Same work as U10's shooting.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Shooting off one dribble, one-two step": {
+    "slot": "shooting.4",
+    "role": "technical",
+    "why": "Same work as U10's shooting.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Free-throw routine": {
+    "slot": "shooting.4",
+    "role": "technical",
+    "why": "Same work as U10's shooting.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U8|compete|Rock, Paper, Scissors Game": {
+    "slot": "shooting.4",
+    "role": "game",
+    "why": "Shooting 4's game at U8 (Jr. NBA Rookie Plan 10): a lay-up under a chasing player scores the point; replaces U10's Korblegerball, played 4 to 7 a side."
+  },
+  "U8|compete|Snatching the Basketball": {
+    "slot": "rebounding.1",
+    "role": "technical",
+    "why": "Same work as U10's rebounding.1/rebounding.2 slot (USA Basketball Introductory); used in U8 C, B. Already suits U8."
+  },
+  "U10|smallGames|Follow your shot": {
+    "slot": "rebounding.1",
+    "role": "game",
+    "why": "rebounding.1/rebounding.2's game, as at U10; the mini guide marks it for young children or beginners (U8 list), used in U8 C, B."
+  },
+  "U10|routine|After an offensive rebound, score or pass": {
+    "slot": "rebounding.3",
+    "role": "technical",
+    "why": "Same work as U10's rebounding.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|smallGames|Touchball": {
+    "slot": "rebounding.3",
+    "role": "game",
+    "why": "Rebounding 3's game, as at U10; two players race at one spot (p.63)."
+  },
+  "U10|routine|Body positioning and blocking out": {
+    "slot": "rebounding.4",
+    "role": "technical",
+    "why": "Same work as U10's rebounding.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|After the rebound, pivot and outlet pass": {
+    "slot": "rebounding.4",
+    "role": "technical",
+    "why": "Same work as U10's rebounding.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|game|Continuous game, three teams": {
+    "slot": "rebounding.4",
+    "role": "game",
+    "why": "Team offence 3's game and Rebounding 4's teaching point, as at U10; the mini guide gives 2-2-2 or 3-3-3 (p.105), so the 3-3-3 form fits U8. Also the game of the teamOffence.3 slot."
+  },
+  "U8|compete|One-on-One Tag Game": {
+    "slot": "teamDefence.1",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.1/teamDefence.2 slot (USA Basketball Introductory); used in U8 C. Already suits U8."
+  },
+  "U10|smallGames|Team gate dribble": {
+    "slot": "teamDefence.1",
+    "role": "game",
+    "why": "Team defence 1 to 2's game, as at U10; the guide plays it 2 v 2 or 3 v 3 (p.94)."
+  },
+  "U10|routine|Full-court defence against a zigzag dribbler": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|compete|Alley drill": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|compete|One on one with one or two dribbles": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|compete|Cone drill: sprint around and defend the dribbler": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|compete|Deny the ball on the wing": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U8|compete|Defense Wins Championships!": {
+    "slot": "teamDefence.3",
+    "role": "game",
+    "why": "Team defence 3's game at U8 (Jr. NBA Rookie Plan 6): only the defence scores, so on-ball defence wins it; 2 v 2 fits the 3 v 3 age (U10's Endzone game needs 4 to 8 a side)."
+  },
+  "U10|routine|Help side defence": {
+    "slot": "teamDefence.4",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|routine|Rotation defence: over and down": {
+    "slot": "teamDefence.4",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|compete|Three on two with a trailer": {
+    "slot": "teamDefence.4",
+    "role": "technical",
+    "why": "Same work as U10's teamDefence.4 slot (USA Basketball Foundational); used in U8 A."
+  },
+  "U10|game|Transition game, four teams": {
+    "slot": "teamDefence.4",
+    "role": "game",
+    "why": "Team defence 4's game, as at U10; the 3-3-3-3 form (p.106) fits U8."
+  },
+  "U8|compete|Proper Floor and Player Awareness": {
+    "slot": "teamOffence.1",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.1 slot (USA Basketball Introductory); used in U8 C. Already suits U8."
+  },
+  "U8|compete|Recognizing Spots on the Floor": {
+    "slot": "teamOffence.1",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.1 slot (USA Basketball Introductory); used in U8 C. Already suits U8."
+  },
+  "U10|routine|Inbounding the basketball": {
+    "slot": "teamOffence.2",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.2 slot (USA Basketball Introductory); used in U8 C, B."
+  },
+  "U8|compete|Spacing": {
+    "slot": "teamOffence.2",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.2 slot (USA Basketball Introductory); used in U8 C, B. Already suits U8."
+  },
+  "U8|compete|Transition from Defense to Offense": {
+    "slot": "teamOffence.2",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.2 slot (USA Basketball Introductory); used in U8 C, B. Already suits U8."
+  },
+  "U10|game|One-basket game with a neutral passer, 3 v 3 + 1": {
+    "slot": "teamOffence.2",
+    "role": "game",
+    "why": "Team offence 2's game, as at U10; 3-3+1 (p.103) is U8's format plus a neutral passer."
+  },
+  "U10|routine|Lane responsibilities in transition": {
+    "slot": "teamOffence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|compete|Advantage opportunities in transition": {
+    "slot": "teamOffence.3",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.3 slot (USA Basketball Foundational); used in U8 B, A."
+  },
+  "U10|routine|Half-court spacing with basket cuts": {
+    "slot": "teamOffence.4",
+    "role": "technical",
+    "why": "Same work as U10's teamOffence.4 slot (USA Basketball Foundational); taught in U8 A (C and B play only its game, in its harder 3 v 3 form). Screens in its five-player options are left out at U8."
+  },
+  "U10|game|Two baskets with sideline passers, 3 v 3 (+2)": {
+    "slot": "teamOffence.4",
+    "role": "game",
+    "why": "Team offence 4's game, as at U10; the guide's 3-3(+2) form (p.104) fits U8, and its harder form without passers is U8's full 3 v 3."
+  },
+  "U8|game|King ball": {
+    "slot": "teamOffence.1",
+    "role": "game",
+    "why": "Team offence 1's game, as at U10 and on Luther's U8 list (mini guide p.102, a precursor game). Teams of 4 to 7, larger than U8's 3 v 3: kept at Luther's word. Already suits U8."
+  }
+}

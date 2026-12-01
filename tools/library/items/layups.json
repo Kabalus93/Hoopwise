@@ -1013,7 +1013,15 @@
   "verification": "corrected",
   "checkNote": "Checked against Rookie Plan 10 (Rock, Paper, Scissors Game): the item agrees. Steps and the key point from the plan; it gives no loads or diagram. Checker: howItRuns ends 'In the key, players may jump stop and shoot', dropping the plan's condition 'If there are players in the key when going for the layup' (kept correctly in howItRunsZh and in the point), so the English and Chinese disagree.",
   "notDrawn": "The source shows no diagram; the line spacing is not fixed.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8"
+  ],
+  "rungs": [
+   "shooting.4"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U8|compete|Chase lay-ups",
@@ -2702,7 +2710,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "status": "draft",
   "series": {

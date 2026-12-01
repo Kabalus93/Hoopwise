@@ -1,0 +1,777 @@
+{
+  "age": "U8",
+  "draft": true,
+  "note": "DRAFT, written by Claude on 2 Dec 2026 for Luther's review (docs/guide/U8_PROGRAMS.md). The U8 rung map: one slot for every rung U8 C, B or A uses (stages 1 to 4; team areas to stage 4). It rests on Luther's U10 rung map: where U8's rung is the same work at the same stage, the technical text, sources and library items are U10's. Games must fit U8's 3 v 3 format and 5 to 7-year-olds: U10's games are kept where the source gives a three-a-side or individual form, and replaced where it does not (Team defence 3, Shooting 4) by games from Jr. NBA Rookie plans. Team offence 1 keeps Königsball (teams of 4 to 7) because it is on Luther's own U8 list. Reviewed independently on 2 Dec 2026 (drafts/U8-review.md) and corrected. Which game goes with which rung is a draft choice for Luther.",
+  "slots": [
+    {
+      "rungs": [
+        "ballHandling.1",
+        "ballHandling.2"
+      ],
+      "technical": {
+        "text": "Holding the ball, hand to hand, triple threat, first dribble on the spot, dribbling forward at a walk, a jog, a sprint.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Ballhandling · Ball handling",
+            "page": "34"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Trommeln · Drumming",
+            "page": "35"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Dribbling im Stand/Sitz · Seated and standing dribble",
+            "page": "36"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Dribbling im Parcours · Dribble course, alone",
+            "page": "37"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Ball familiarity: toss, around the body, roll",
+          "U8|routine|Holding the ball and triple threat",
+          "U8|compete|First dribble record",
+          "U8|routine|Drumming",
+          "U8|routine|Seated and standing dribble",
+          "U8|routine|Dribbling in a Linear Path",
+          "U8|routine|Dribble course, alone"
+        ]
+      },
+      "game": {
+        "name": "Box ball",
+        "nameSource": "Kastenball",
+        "source": "mini2022",
+        "page": "70",
+        "libraryKey": "U8|smallGames|Box ball"
+      }
+    },
+    {
+      "rungs": [
+        "ballHandling.3"
+      ],
+      "technical": {
+        "text": "Triple threat against a partner. Straight-arm taps, around the body, around the knees, figure 8. Wall dribble, rhythm dribble, figure-8 dribble, pendulum, behind the back.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Triple threat with a partner",
+          "U10|routine|Straight-arm taps",
+          "U10|routine|Around the body",
+          "U10|routine|Around the knees, moving the feet",
+          "U10|routine|Figure 8 around the legs, no dribble",
+          "U10|routine|Wall dribbling",
+          "U10|routine|Rhythm dribble",
+          "U10|routine|Figure 8 dribble, standing",
+          "U10|routine|Single-arm pendulum dribble, in front",
+          "U10|routine|Single-arm pendulum dribble, at the side",
+          "U10|routine|Double-arm pendulum dribble",
+          "U10|routine|Behind-the-back dribble, standing"
+        ]
+      },
+      "game": {
+        "name": "Dribble king",
+        "nameSource": "Dribbelkönig",
+        "source": "mini2022",
+        "page": "40",
+        "libraryKey": "U10|smallGames|Dribble king",
+        "note": "The mini guide's start game for advanced groups (p.40): suits U8 B and A, who come to it at stage 3. The guide gives no elimination; play without it."
+      }
+    },
+    {
+      "rungs": [
+        "ballHandling.4"
+      ],
+      "technical": {
+        "text": "Speed dribble, crossover, retreat crossover, hesitation. Then behind the back, between the legs, spin.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Speed dribble, baseline to baseline",
+          "U10|routine|Crossover dribble, zigzag",
+          "U10|routine|Retreat-crossover dribble",
+          "U10|routine|Hesitation dribble",
+          "U10|routine|Behind-the-back dribble on the move",
+          "U10|routine|Between-the-legs dribble on the move",
+          "U10|routine|Spin dribble on the move"
+        ]
+      },
+      "game": {
+        "name": "Gate guards",
+        "nameSource": "Wächterspiel",
+        "source": "mini2022",
+        "page": "93",
+        "libraryKey": "U10|smallGames|Gate guards"
+      }
+    },
+    {
+      "rungs": [
+        "footwork.1"
+      ],
+      "technical": {
+        "text": "Stopping and landing balanced, pivoting on one foot.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Verhinderter Zusammenstoß · Near miss",
+            "page": "41"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Bäumchen wechsel dich · Change trees",
+            "page": "41"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Near miss",
+          "U8|routine|Change trees",
+          "U8|routine|Running, Pivoting, and Body Control"
+        ]
+      },
+      "game": {
+        "name": "Stop tag",
+        "nameSource": "Abstoppen-Fangspiel",
+        "source": "mini2022",
+        "page": "77",
+        "libraryKey": "U8|smallGames|Stop tag"
+      }
+    },
+    {
+      "rungs": [
+        "footwork.2"
+      ],
+      "technical": {
+        "text": "Running to a jump stop at a spot, defensive stance, sliding sideways.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Running, Pivoting, and Body Control",
+          "U10|routine|Defensive stance",
+          "U10|routine|Sliding sideways in the defensive stance",
+          "U8|compete|Windows Defensive Slide Drill"
+        ]
+      },
+      "game": {
+        "name": "Freeze",
+        "nameSource": "Einfrieren mit Ball (Eismann)",
+        "source": "mini2022",
+        "page": "42",
+        "libraryKey": "U10|smallGames|Freeze"
+      }
+    },
+    {
+      "rungs": [
+        "footwork.3"
+      ],
+      "technical": {
+        "text": "Front and reverse pivots.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U8|compete|Forward Pivot Basic; Reverse Pivot Drill",
+          "U10|routine|Front and reverse pivots"
+        ]
+      },
+      "game": {
+        "name": "Pivot tag",
+        "nameSource": "Sternschritthasche",
+        "source": "mini2022",
+        "page": "42",
+        "libraryKey": "U10|smallGames|Hoop pivot tag"
+      }
+    },
+    {
+      "rungs": [
+        "footwork.4"
+      ],
+      "technical": {
+        "text": "Changing direction and speed under control.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Changing direction and speed"
+        ]
+      },
+      "game": {
+        "name": "\"Hello, away\" tag",
+        "nameSource": "Hallo-Weg-Fangen",
+        "source": "mini2022",
+        "page": "78",
+        "libraryKey": "U10|smallGames|Hello-away tag"
+      }
+    },
+    {
+      "rungs": [
+        "passing.1"
+      ],
+      "technical": {
+        "text": "Bounce and chest pass to the coach or a wall, catching your own dribble and your own wall pass.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Passen an die Wand · Wall passing",
+            "page": "45"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Catch your own dribble",
+          "U8|routine|Bounce pass and chest pass to a coach",
+          "U8|compete|Stationary Wall Passing – Chest",
+          "U8|routine|Basic passes: against the wall, then in two lines"
+        ]
+      },
+      "game": {
+        "name": "Feeding",
+        "nameSource": "Ballfüttern",
+        "source": "mini2022",
+        "page": "46",
+        "libraryKey": "U8|routine|Feeding"
+      }
+    },
+    {
+      "rungs": [
+        "passing.2"
+      ],
+      "technical": {
+        "text": "Bounce and chest pass to a teammate, catching on a jump stop with a \"W\" hand target.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Gassenaufstellung · Two lines",
+            "page": "45"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Basic passes: against the wall, then in two lines",
+          "U10|routine|Two-hand bounce pass to a teammate",
+          "U10|routine|One-hand bounce pass to a teammate",
+          "U10|routine|Two-hand chest pass to a teammate",
+          "U10|routine|One-hand chest pass to a teammate",
+          "U10|routine|Catching a teammate's bounce and chest passes"
+        ]
+      },
+      "game": {
+        "name": "Number passing",
+        "nameSource": "Zahlenpassen",
+        "source": "mini2022",
+        "page": "54",
+        "libraryKey": "U10|smallGames|Number passing"
+      }
+    },
+    {
+      "rungs": [
+        "passing.3"
+      ],
+      "technical": {
+        "text": "Wrap-around bounce pass, overhead pass, pass fake, stepping to meet the pass, the imperfect-pass drill.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Wrap-around bounce pass: the hand motion",
+          "U10|routine|Wrap-around bounce pass: the footwork",
+          "U10|routine|Overhead pass",
+          "U10|routine|Fake pass with three players",
+          "U10|routine|Imperfect pass: block, grab, chin"
+        ]
+      },
+      "game": {
+        "name": "Tiger ball",
+        "nameSource": "Tigerball",
+        "source": "mini2022",
+        "page": "53",
+        "libraryKey": "U10|smallGames|Tiger ball",
+        "note": "Three passers and one defender; at U8 start with soft balls and the version without shooting."
+      }
+    },
+    {
+      "rungs": [
+        "passing.4"
+      ],
+      "technical": {
+        "text": "Four-corner passing, full-court passing lay-ups, side-centre-side, three-player weave, 2 on 1, 3 on 2.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Passen in der Bewegung · Passing on the move",
+            "page": "48"
+          },
+          {
+            "source": "mini2022",
+            "ref": "In den Lauf passen · Pass into the run",
+            "page": "51"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Passing and catching on the move",
+          "U10|routine|Pass into the run behind an obstacle",
+          "U10|routine|Four-corner passing",
+          "U10|routine|Full-court passing lay-ups",
+          "U10|routine|Side-centre-side passing",
+          "U10|routine|Three-player weave",
+          "U10|compete|Half-court two-on-one",
+          "U10|compete|Full-court two-on-one",
+          "U10|compete|Full-court two-on-one blitz",
+          "U10|compete|Half-court three-on-two",
+          "U10|compete|Full-court three-on-two blitz"
+        ],
+        "gap": "The five-player weave is not in this rung's U10 work and stays out; the three-player weave, 2 on 1 and 3 on 2 fit three a side."
+      },
+      "game": {
+        "name": "Give-and-go game",
+        "nameSource": "Doppelpass",
+        "source": "mini2022",
+        "page": "84",
+        "libraryKey": "U10|game|Give-and-go game",
+        "note": "The guide gives teams of 3 to 5; at U8 play three a side."
+      }
+    },
+    {
+      "rungs": [
+        "shooting.1"
+      ],
+      "technical": {
+        "text": "Form (balance, elbow, eyes, follow-through). Shooting to yourself from one knee, then standing, then against a wall.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          }
+        ],
+        "libraryKeys": [
+          "U8|routine|Shooting form without a ball (B.E.E.F.)",
+          "U8|routine|Form shooting progression"
+        ]
+      },
+      "game": {
+        "name": "Shooting course",
+        "nameSource": "Wurfparcours",
+        "source": "mini2022",
+        "page": "59",
+        "libraryKey": "U8|routine|Shooting course"
+      }
+    },
+    {
+      "rungs": [
+        "shooting.2"
+      ],
+      "technical": {
+        "text": "Shooting at a hoop, one hand then two.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Wurfideen · Shooting ideas",
+            "page": "58"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Shooting ideas for beginners",
+          "U8|routine|Form shooting progression"
+        ]
+      },
+      "game": {
+        "name": "Around the world",
+        "nameSource": "Around the world",
+        "source": "mini2022",
+        "page": "60",
+        "libraryKey": "U7|routine|Around the World"
+      }
+    },
+    {
+      "rungs": [
+        "shooting.3"
+      ],
+      "technical": {
+        "text": "One-hand form from one step out, two-hand form without then with a jump, shooting from a self-pass and from a hop, the five-minute warm-up routine.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|One-hand form shooting",
+          "U10|routine|Two-hand form shooting, no jump",
+          "U10|routine|Two-hand form shooting with a jump",
+          "U10|routine|Two-hand shooting from a self-pass",
+          "U10|routine|Two-hand shooting from a hop",
+          "U10|routine|Five-minute warm-up shooting routine"
+        ]
+      },
+      "game": {
+        "name": "Bump",
+        "nameSource": "Bump",
+        "source": "mini2022",
+        "page": "61",
+        "libraryKey": "U10|smallGames|Bump, no one out",
+        "note": "The version without elimination (p.61), so every child keeps shooting."
+      }
+    },
+    {
+      "rungs": [
+        "shooting.4"
+      ],
+      "technical": {
+        "text": "Strong-side lay-ups, the two-count first learned off the box (mini guide p.64, the guide's basic lay-up form from age seven). Shooting from a pass standing, on a one-two step, on a hop. Shooting off one dribble. A free-throw routine.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          },
+          {
+            "source": "mini2022",
+            "ref": "Korbleger · Lay-up off the box",
+            "page": "64"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Lay-ups from the strong side",
+          "U10|routine|Shooting from a pass, standing",
+          "U10|routine|Shooting off a pass, one-two step",
+          "U10|routine|Shooting off a pass, on a hop",
+          "U10|routine|Shooting off one dribble, one-two step",
+          "U10|routine|Free-throw routine"
+        ]
+      },
+      "game": {
+        "name": "Rock, paper, scissors lay-ups",
+        "nameSource": "Rock, Paper, Scissors Game",
+        "source": "jrnba",
+        "page": "Rookie Practice Plan 10",
+        "libraryKey": "U8|compete|Rock, Paper, Scissors Game",
+        "note": "The winner of rock, paper, scissors dribbles in for a lay-up with the loser chasing; a made lay-up scores. U10's Korblegerball (p.101) is played with teams of 4 to 7 and does not fit a 3 v 3 age."
+      }
+    },
+    {
+      "rungs": [
+        "rebounding.1",
+        "rebounding.2"
+      ],
+      "technical": {
+        "text": "Jumping, snatching the ball with two hands, pulling it to the chin.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          }
+        ],
+        "libraryKeys": [
+          "U8|compete|Snatching the Basketball"
+        ]
+      },
+      "game": {
+        "name": "Follow your shot",
+        "nameSource": "Nachsetzen",
+        "source": "mini2022",
+        "page": "62",
+        "libraryKey": "U10|smallGames|Follow your shot"
+      }
+    },
+    {
+      "rungs": [
+        "rebounding.3"
+      ],
+      "technical": {
+        "text": "After an offensive rebound, score or pass.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|After an offensive rebound, score or pass"
+        ]
+      },
+      "game": {
+        "name": "Touchball",
+        "nameSource": "Touchball",
+        "source": "mini2022",
+        "page": "63",
+        "libraryKey": "U10|smallGames|Touchball",
+        "note": "Two players race to score from one spot, rebounding their own misses; first to six."
+      }
+    },
+    {
+      "rungs": [
+        "rebounding.4"
+      ],
+      "technical": {
+        "text": "Blocking out with a pivot, then pivot and outlet pass.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Body positioning and blocking out",
+          "U10|routine|After the rebound, pivot and outlet pass"
+        ]
+      },
+      "game": {
+        "name": "Continuous game, three teams",
+        "nameSource": "Kontinuum",
+        "source": "mini2022",
+        "page": "105",
+        "libraryKey": "U10|game|Continuous game, three teams",
+        "note": "As a teaching point in Block 3. The guide gives 2-2-2 or 3-3-3; at U8 play 3-3-3."
+      }
+    },
+    {
+      "rungs": [
+        "teamDefence.1",
+        "teamDefence.2"
+      ],
+      "technical": {
+        "text": "Guarding one player, with its one-on-one tag game and full-court V-cut drill.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          }
+        ],
+        "libraryKeys": [
+          "U8|compete|One-on-One Tag Game"
+        ]
+      },
+      "game": {
+        "name": "Team gate dribble",
+        "nameSource": "Team-Tordribbeln",
+        "source": "mini2022",
+        "page": "94",
+        "libraryKey": "U10|smallGames|Team gate dribble",
+        "note": "The guide gives 2 v 2 (3 v 3); both fit U8."
+      }
+    },
+    {
+      "rungs": [
+        "teamDefence.3"
+      ],
+      "technical": {
+        "text": "On-ball defence to the sideline or baseline, denying the pass.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Full-court defence against a zigzag dribbler",
+          "U10|compete|Alley drill",
+          "U10|compete|One on one with one or two dribbles",
+          "U10|compete|Cone drill: sprint around and defend the dribbler",
+          "U10|compete|Deny the ball on the wing"
+        ]
+      },
+      "game": {
+        "name": "Defence wins championships",
+        "nameSource": "Defense Wins Championships!",
+        "source": "jrnba",
+        "page": "Rookie Practice Plan 6",
+        "libraryKey": "U8|compete|Defense Wins Championships!",
+        "note": "2 v 2 in a half court, the coach as a passing outlet; only the defence can score, with a steal or a defensive rebound. U10's Bring den Ball in die Endzone (p.95) is played with teams of 4 to 8 and does not fit a 3 v 3 age. At U8: steals by interception only; no slapping or ripping the ball from hands (mini guide p.98)."
+      }
+    },
+    {
+      "rungs": [
+        "teamDefence.4"
+      ],
+      "technical": {
+        "text": "Help side, rotation, getting back in transition.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Help side defence",
+          "U10|routine|Rotation defence: over and down",
+          "U10|compete|Three on two with a trailer"
+        ],
+        "gap": "Rotation defence is taught from 2 on 2, then 3 on 3 and 4 on 4; at U8 stop at 3 on 3, the age's format (draft reading)."
+      },
+      "game": {
+        "name": "Transition game, four teams",
+        "nameSource": "Transition-Kontinuum",
+        "source": "mini2022",
+        "page": "106",
+        "libraryKey": "U10|game|Transition game, four teams",
+        "note": "The guide gives 2-2-2-2 or 3-3-3-3; at U8 play 3-3-3-3."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.1"
+      ],
+      "technical": {
+        "text": "Spreading out, knowing the spots on the floor. In 3 v 3, young players move toward the ball instead of spacing out (FIBA manual p.39).",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "5.3 Small sided games – 3x3: spacing · 三人篮球赛，间隔",
+            "page": "39"
+          }
+        ],
+        "libraryKeys": [
+          "U8|compete|Proper Floor and Player Awareness",
+          "U8|compete|Recognizing Spots on the Floor"
+        ]
+      },
+      "game": {
+        "name": "King ball",
+        "nameSource": "Königsball/Turmball",
+        "source": "mini2022",
+        "page": "102",
+        "libraryKey": "U8|game|King ball",
+        "note": "As at U10, and on Luther's U8 list (a precursor game, G). The guide gives teams of 4 to 7, larger than U8's 3 v 3; kept at Luther's word (2 Dec 2026). FIBA's Hoop ball (p.31, 3 to 7 a side) was drafted and is not used."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.2"
+      ],
+      "technical": {
+        "text": "Inbounding, spacing to markers, running lanes.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Introductory"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Inbounding the basketball",
+          "U8|compete|Spacing",
+          "U8|compete|Transition from Defense to Offense"
+        ]
+      },
+      "game": {
+        "name": "One-basket game with a neutral passer, 3-3+1",
+        "nameSource": "Spiele auf einen Korb, 3-3+1",
+        "source": "mini2022",
+        "page": "103",
+        "libraryKey": "U10|game|One-basket game with a neutral passer, 3 v 3 + 1",
+        "note": "3-3+1: the U8 format plus the neutral passer (the coach, with total beginners)."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.3"
+      ],
+      "technical": {
+        "text": "Using a numbers advantage in transition, lane responsibilities.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Lane responsibilities in transition",
+          "U10|compete|Advantage opportunities in transition"
+        ],
+        "gap": "Lane responsibilities builds from two lines to all five lanes; at U8 stop at three lines (two wings and a baseline), the age's format (draft reading)."
+      },
+      "game": {
+        "name": "Continuous game, three teams",
+        "nameSource": "Kontinuum",
+        "source": "mini2022",
+        "page": "105",
+        "libraryKey": "U10|game|Continuous game, three teams",
+        "note": "The guide gives 2-2-2 or 3-3-3; at U8 play 3-3-3, the attack starting with a numbers advantage."
+      }
+    },
+    {
+      "rungs": [
+        "teamOffence.4"
+      ],
+      "technical": {
+        "text": "Half-court spacing with basket cuts, three players: top and two wings. Motion taught from 3 on 3: pass and cut, pass, cut and replace, flash cut, back cut when overplayed, from the FIBA manual's 3x3 alignments.",
+        "sources": [
+          {
+            "source": "usab",
+            "ref": "Foundational"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "5.3 Small sided games – 3x3: space and movement · 三人篮球赛，空间与运动",
+            "page": "38"
+          },
+          {
+            "source": "fibaMiniZh",
+            "ref": "5.3 Small sided games – 3x3: alignments · 三人篮球赛，阵型",
+            "page": "39"
+          }
+        ],
+        "libraryKeys": [
+          "U10|routine|Half-court spacing with basket cuts"
+        ],
+        "gap": "Half-court spacing with basket cuts starts with three players (top and two wings) and expands to five, with the baseline players exchanging or the wings screening for them; at U8 stop at three — the screen is closed before U14. The FIBA manual's 3x3 pages also show a player screening after a post entry (p.43); not used at U8. USA Basketball's Cutthroat (teams of four) and Motion concepts (five-player sets, no drill) are left out of this slot at U8."
+      },
+      "game": {
+        "name": "Two baskets with sideline passers, 3-3(+2)",
+        "nameSource": "3-3(+2)",
+        "source": "mini2022",
+        "page": "104",
+        "libraryKey": "U10|game|Two baskets with sideline passers, 3 v 3 (+2)",
+        "note": "The 3-3(+2) form. The guide's harder form — 3 v 3 with no sideline passers, who only referee — is the mini game's format and is how phase 4 plays the full 3 v 3."
+      }
+    }
+  ]
+}

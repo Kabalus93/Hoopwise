@@ -7145,7 +7145,8 @@
   "notDrawn": "The book shows no diagram for this skill and gives no set-up, so there are no positions to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamOffence.2"
@@ -7212,7 +7213,8 @@
   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.197–198 (PDF pages 100–101), checked on the rendered pages. Steps are the skill's bullets in order (the first bullet, which names the five lanes, is in howItRuns); points are the points of emphasis printed after it. It builds on the library's Introductory 'Transition from Defense to Offense' (lanes without a rebound), which stays in teamOffence.2. Not the Jr. NBA '3-Line Layups Add Variations' or '5 on 0 Fast Break' (other sources, other set-ups). Guide: teamOffence.3, technical ('lane responsibilities').",
   "notDrawn": "The book shows no diagram for this skill (text and photographs only); the lines are named (baseline, wing) but their spots are not fixed.",
   "suits": [
-   "U10"
+   "U10",
+   "U8"
   ],
   "rungs": [
    "teamOffence.3"
@@ -7279,7 +7281,8 @@
   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.195–196 (PDF pages 99–100), checked on the rendered pages. The skill's bullets are the steps in order (its last two bullets are its two half-court drills), the points of emphasis the points. 'Tandum' in the book is written tandem. OVERLAP to note: the passing group's 'Half-court two-on-one' and 'Half-court three-on-two' (Passing Skill 4, p.147–150, passing.4) are close relatives of the two half-court drills here; this item is the team-offence chapter's own write-up (lane filling, the elbow fill, the tandem's rotation, the pass rule) and does not replace them. Not the Jr. NBA '2-on-1 Fast Break Game' / '3 On 2 Advantage' (other source). Guide: teamOffence.3, technical ('using a numbers advantage in transition').",
   "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
   "suits": [
-   "U10"
+   "U10",
+   "U8"
   ],
   "rungs": [
    "teamOffence.3"
@@ -7345,7 +7348,8 @@
   "notDrawn": "The book shows no diagram for this skill (text and photographs only); the top of the key and 'the wing at the free-throw line extended' are not fixed points.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U8"
   ],
   "rungs": [
    "teamOffence.4"
