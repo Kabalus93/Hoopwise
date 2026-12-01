@@ -1302,5 +1302,105 @@
  "5-out / 4-out 1-in / staggered spacing (alignments)": {
   "zh": "5外 / 4外1内 / 交错站位",
   "source": "Not in an opened Chinese source (Mini CN p.47 writes “4出” for 4 Out); everyday coaching wording kept from the existing library Chinese, unconfirmed"
+ },
+ "quarter (period of play)": {
+  "zh": "节",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 8.1 (比赛应由4节组成，每节10分钟); Mini CN p.33 (每节比赛进行一半时)"
+ },
+ "overtime / extra period": {
+  "zh": "决胜期",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 8 (比赛时间、比分相等和决胜期)"
+ },
+ "shot clock (official rules term)": {
+  "zh": "进攻计时钟 / 进攻计时",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 3 (器材) and Art. 29 (24秒钟); 进攻计时 is the short form used in the rule text here"
+ },
+ "14-second reset": {
+  "zh": "复位到14秒",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 29.2.6 (进攻计时钟应复位到……14秒)"
+ },
+ "8-second rule / violation": {
+  "zh": "8秒违例",
+  "source": "Mini CN p.34 (“无8秒违例”); 中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 28 (8秒钟)"
+ },
+ "5-second rule / violation": {
+  "zh": "5秒违例",
+  "source": "Mini CN p.34 (“无5秒违例”); 中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 27 (被严密防守的队员)"
+ },
+ "throw-in (official rules term)": {
+  "zh": "掷球入界 (coaching wording 掷界外球)",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 17 (掷球入界); 掷界外球 is printed in the 2026 China Junior High League (Shaanxi) 竞赛规程 九（一）5"
+ },
+ "backcourt / frontcourt": {
+  "zh": "后场 / 前场",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 2.2 (后场), 2.3 (前场); Mini CN p.34 (前场控球)"
+ },
+ "half-court line (official rules term)": {
+  "zh": "中线",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 2.2 (中线) and diagram 1"
+ },
+ "restricted area (FIBA: the painted key)": {
+  "zh": "限制区",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 2.4.3 and Art. 26.1.1 (不得在对方队的限制区内停留超过持续的3秒); 2018 中国小篮球联赛 U8 规程 六（四）2 (限制区内). For coaching text the library uses 罚球区 (Mini CN keyway); 限制区 only where a source says it."
+ },
+ "illegal dribble / double dribble": {
+  "zh": "非法运球 / 两次运球",
+  "source": "Mini CN p.34 (走步与非法运球规则); 中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 24.2 (两次运球之间) and the signals page (非法运球：两次运球); 2018 U8 规程 (两次运球)"
+ },
+ "travelling (official rules term)": {
+  "zh": "带球走",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 25 (带球走); 2018 U8 规程 (带球走); CBA 小篮球规则 2017 (Sohu repost: 带球走规则)"
+ },
+ "time-out": {
+  "zh": "暂停",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 18 (暂停); CBA 小篮球规则 2017 Art. 7 (Sohu repost: 可登记的暂停)"
+ },
+ "substitution": {
+  "zh": "换人 / 替换",
+  "source": "Mini CN p.33 (换人); 中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 19 (替换)"
+ },
+ "foul out (5 fouls)": {
+  "zh": "犯满离场 / 队员5次犯规",
+  "source": "Mini CN p.33 (“犯满离场”); 中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 40 (队员5次犯规)"
+ },
+ "player-to-player defence": {
+  "zh": "人盯人防守",
+  "source": "CBA 小篮球规则 2017 Art. 7, read in a Sohu repost (人盯人防守是小篮球比赛中唯一的防守方式) — confirms 人盯人 used in the library; the CBA original was not opened"
+ },
+ "double team (short form)": {
+  "zh": "夹击",
+  "source": "Mini CN p.34 (“无夹击球队”); p.44 双人夹击"
+ },
+ "press / pressing defence": {
+  "zh": "紧逼 / 紧逼防守",
+  "source": "Not in an opened official Chinese source (the FIBA rules have no press rule; Mini CN has none); everyday coaching wording, unconfirmed"
+ },
+ "defensive 3 seconds": {
+  "zh": "防守3秒",
+  "source": "Not in an opened Chinese source (FIBA rules have no defensive 3-second rule; Basketball Ireland's own rule); everyday wording, unconfirmed"
+ },
+ "hand-off": {
+  "zh": "手递手",
+  "source": "Not in an opened Chinese source; everyday coaching wording (as in the existing 运球手递手 entry), unconfirmed"
+ },
+ "China Mini-Basketball League / rules": {
+  "zh": "中国小篮球联赛 / 《小篮球规则》",
+  "source": "2018年中国小篮球联赛 U8组 竞赛规程 (CBA), title and 六"
+ },
+ "China Junior High School Basketball League": {
+  "zh": "中国初中篮球联赛",
+  "source": "陕西省教育厅 notice, 20 May 2026 (2026赛季中国初中篮球联赛（陕西赛区）)"
+ },
+ "German Basketball Federation / Basketball Ireland / Basketball New Zealand (federation names)": {
+  "zh": "德国篮球协会 / 爱尔兰篮球协会 / 新西兰篮球协会",
+  "source": "Plain translations of the federations' names (Deutscher Basketball Bund, Basketball Ireland, Basketball New Zealand); not from a Chinese source"
+ },
+ "ring (of the basket) / net": {
+  "zh": "篮圈 / 篮网",
+  "source": "Mini CN p.33 (球碰到篮圈、篮板和/或篮网也能得分)"
+ },
+ "ball returned to the backcourt (backcourt rule)": {
+  "zh": "球回后场",
+  "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 30 (球回后场)"
  }
 }

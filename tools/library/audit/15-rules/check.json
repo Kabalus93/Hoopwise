@@ -1,0 +1,336 @@
+{
+ "U6|game|No grab": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|game|No double team": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|game|Ring, net or backboard scores": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|game|Everyone plays": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U6|game|Light whistle on travels": {
+  "verdict": "fix",
+  "problems": [
+   "howItRunsZh says 暂停比赛 for 'stop play'; 暂停 is the glossary's word for a time-out (CBA rules Art. 18), so it can read as calling a time-out. Mini CN p.34 and this batch's U10 'Travel called lightly' say 停下比赛."
+  ],
+  "fixed": {
+   "howItRunsZh": "停下比赛，告诉队员发生了什么违例，然后把球权还给该队。FIBA这条是针对U10写的；用于U10以下是本库编者的判断。"
+  }
+ },
+ "U7|game|Pass before a shot": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|game|Points for a pass": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|game|Inside counts more": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|game|Limit dribbles": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|game|Ball into the key first": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|game|No zone defence": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|game|Travel leeway": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|Four 6-minute quarters": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|Outside shots count 2": {
+  "verdict": "fix",
+  "problems": [
+   "'FIBA adds that it could count 1 point or nothing' reads as a FIBA rule; it is the FIBA Mini manual's suggestion (p.33, 'rules that should be considered'). Say it is the manual."
+  ],
+  "fixed": {
+   "howItRuns": "A shot from outside the 3-point line is worth 2 points, not 3. The FIBA Mini manual adds that it could count 1 point or nothing, to discourage these shots further.",
+   "howItRunsZh": "三分线外投篮计2分，而不是3分。FIBA小篮球教练手册补充说，也可以计1分或不计分，以进一步减少这类投篮。",
+   "verification": "corrected"
+  }
+ },
+ "U8|game|Five passes, three points": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|Free throws for non-scorers": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|Pass out after an offensive rebound": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|Fouled shooter": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|Substitution options": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|10-point substitution": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|No foul-out": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|Play 2 periods, sit 2": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|No visible score": {
+  "verdict": "fix",
+  "problems": [
+   "The ADM (printed p.32, PDF p.36) says 'Coaches must use creative scoring principles … for example, a team scores a point for every pass completed'; the item softens 'must' to 'suggests'. The visible-score half ('It is not recommended …') is right."
+  ],
+  "fixed": {
+   "howItRuns": "Canada Basketball does not recommend a visible score at this stage, and says coaches must use creative scoring, such as a point for every completed pass.",
+   "howItRunsZh": "Canada Basketball（加拿大篮协）不建议在这一阶段显示比分，并要求教练采用有创意的计分方式，例如每完成一次传球得1分。",
+   "verification": "corrected"
+  }
+ },
+ "U8|game|No throw-in": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|Don't guard the throw-in": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|Four 6-minute quarters": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|Equal time for three periods": {
+  "verdict": "fix",
+  "problems": [
+   "RULES.md asks for the federation to be named in howItRuns when the rule is one body's; this item states USA Basketball / NBA (ages 9–11, Game Tactics – Playing Time)'s rule without naming it, so it reads as universal (the writer named it on U10 Two different fives and the DBB items, but not here)."
+  ],
+  "fixed": {
+   "howItRuns": "USA Basketball / NBA guideline for ages 9–11: equal playing time in periods 1 to 3; the coach decides in the 4th period and extra periods.",
+   "howItRunsZh": "USA Basketball与NBA对9–11岁的指南：第1至第3节上场时间均等；第4节和决胜期由教练决定。",
+   "verification": "corrected"
+  }
+ },
+ "U10|game|Two different fives": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|Full-court defence in the last period only": {
+  "verdict": "fix",
+  "problems": [
+   "RULES.md asks for the federation to be named in howItRuns when the rule is one body's; this item states USA Basketball / NBA (ages 9–11, Pressing Defense)'s rule without naming it, so it reads as universal (the writer named it on U10 Two different fives and the DBB items, but not here)."
+  ],
+  "fixed": {
+   "howItRuns": "USA Basketball / NBA guideline for ages 9–11: player-to-player defence may extend full court only in the 4th period and extra periods. A team leading by 25 or more may not defend beyond half court.",
+   "howItRunsZh": "USA Basketball与NBA对9–11岁的指南：人盯人防守只有在第4节和决胜期中才可以扩展到全场。领先25分或以上的队不得把防守扩展到中线以外。",
+   "verification": "corrected"
+  }
+ },
+ "U10|game|All field goals count 2": {
+  "verdict": "fix",
+  "problems": [
+   "Numbers agree with both sources (USA Basketball 7–8 and 9–11: all field goals 2, a shot behind the arc may be attempted but counts 2; Basketball Ireland U11 and U12: a score outside the line is recorded as 2), but howItRuns names neither body, so two bodies' rules read as universal (RULES.md)."
+  ],
+  "fixed": {
+   "howItRuns": "USA Basketball / NBA guidelines (ages 7–8 and 9–11) and Basketball Ireland's U11 and U12 rules: no 3-point basket; a basket from outside the line counts 2.",
+   "howItRunsZh": "USA Basketball与NBA指南（7–8岁和9–11岁）以及爱尔兰篮球协会U11、U12规则：不设三分球；在三分线外投进也计2分。",
+   "verification": "corrected"
+  }
+ },
+ "U10|game|Travel called lightly": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|Fast break and possession": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|No 8 second": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|Free-throw line 1 m closer": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|Keep score late in the stage": {
+  "verdict": "fix",
+  "problems": [
+   "'Canada' — name the body: Canada Basketball (as the U8 'No visible score' item does). Content agrees with ADM printed p.37."
+  ],
+  "fixed": {
+   "howItRuns": "Canada Basketball does not recommend a visible score early in Learn to Train and suggests keeping score towards the end of the stage.",
+   "howItRunsZh": "Canada Basketball（加拿大篮协）不建议在“学习训练”（Learn to Train）阶段初期公开记分，建议到该阶段后期再开始记分。",
+   "verification": "corrected"
+  }
+ },
+ "U12|game|8-minute quarters": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U12|game|Every player plays a full quarter": {
+  "verdict": "fix",
+  "problems": [
+   "RULES.md asks for the federation to be named in howItRuns when the rule is one body's; this item states Basketball Ireland (U12, Rotation of players, p.2)'s rule without naming it, so it reads as universal (the writer named it on U10 Two different fives and the DBB items, but not here)."
+  ],
+  "fixed": {
+   "howItRuns": "Basketball Ireland's U12 rule: each player plays at least one full continuous quarter and at most two; five play the 1st quarter and a different five the 2nd.",
+   "howItRunsZh": "爱尔兰篮球协会U12规则：每名队员至少连续打满完整的一节，最多打两节；第1节由五人上场，第2节换另外五人上场。",
+   "verification": "corrected"
+  }
+ },
+ "U12|game|Press in the 4th quarter only": {
+  "verdict": "fix",
+  "problems": [
+   "RULES.md asks for the federation to be named in howItRuns when the rule is one body's; this item states Basketball Ireland (U12, Rule Constraints, p.2)'s rule without naming it, so it reads as universal (the writer named it on U10 Two different fives and the DBB items, but not here)."
+  ],
+  "fixed": {
+   "howItRuns": "Basketball Ireland's U12 rule: pressing only in the 4th quarter, and not by a team leading by 15 points or more.",
+   "howItRunsZh": "爱尔兰篮球协会U12规则：只有第4节允许紧逼防守，且领先15分及以上的球队不得紧逼。",
+   "verification": "corrected"
+  }
+ },
+ "U12|game|Score gap capped": {
+  "verdict": "fix",
+  "problems": [
+   "RULES.md asks for the federation to be named in howItRuns when the rule is one body's; this item states Basketball Ireland (U12, Rule Constraints, p.2 — also U13 and U14)'s rule without naming it, so it reads as universal (the writer named it on U10 Two different fives and the DBB items, but not here)."
+  ],
+  "fixed": {
+   "howItRuns": "Basketball Ireland's U12 rule: the scoreboard does not show a difference of more than 20 points.",
+   "howItRunsZh": "爱尔兰篮球协会U12规则：记分牌显示的分差最多为20分。",
+   "verification": "corrected"
+  }
+ },
+ "U12|game|Help defence, defensive 3 seconds": {
+  "verdict": "fix",
+  "problems": [
+   "RULES.md asks for the federation to be named in howItRuns when the rule is one body's; this item states Basketball Ireland (U12, Rule Constraints, p.2)'s rule without naming it, so it reads as universal (the writer named it on U10 Two different fives and the DBB items, but not here)."
+  ],
+  "fixed": {
+   "howItRuns": "Basketball Ireland's U12 rule: help defence is allowed; the defensive 3-second rule applies; player-to-player only, no double-teams.",
+   "howItRunsZh": "爱尔兰篮球协会U12规则：允许协防；执行防守3秒规则；只能人盯人防守，不得夹击。",
+   "verification": "corrected"
+  }
+ },
+ "U12|game|No 3-point basket": {
+  "verdict": "fix",
+  "problems": [
+   "RULES.md asks for the federation to be named in howItRuns when the rule is one body's; this item states Basketball Ireland (U12, Rule Constraints, p.2)'s rule without naming it, so it reads as universal (the writer named it on U10 Two different fives and the DBB items, but not here)."
+  ],
+  "fixed": {
+   "howItRuns": "Basketball Ireland's U12 rule: a score from outside the 3-point line counts 2.",
+   "howItRunsZh": "爱尔兰篮球协会U12规则：在三分线外投进计2分。",
+   "verification": "corrected"
+  }
+ },
+ "U12|game|Bring in 3 seconds and backcourt step by step": {
+  "verdict": "fix",
+  "problems": [
+   "Numbers agree with BASPO p.12 (row 'Ab 12': 3.05 m, size 5 or 6, team size 3–5, 3-second and Rückpass rule introduced progressively), but (a) 'for the basic 3 on 3 school game' is not in the source: the table heads the whole 'Spiel- und Wettkampfformen' section, and the 'Grundspiel 3 gegen 3 «Easy-Basket»' under it is written for children of about 6 to 9; (b) howItRuns does not say whose recommendation it is (a Swiss Federal Office of Sport school guide, not a federation rule — RULES.md)."
+  ],
+  "fixed": {
+   "howItRuns": "The Swiss Federal Office of Sport (BASPO) school guide: from age 12, introduce the 3-second rule and the backcourt rule progressively, with a 3.05 m basket, a size 5 or 6 ball and teams of 3 to 5.",
+   "howItRunsZh": "瑞士联邦体育局（BASPO）校园篮球指南：从12岁起，逐步引入3秒规则和球回后场规则，使用3.05米篮筐、5号或6号球，每队3–5人。",
+   "verification": "corrected"
+  }
+ },
+ "U12|game|Performance-league U12": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|game|Shot clock from the front court": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|game|30-second shot clock": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|game|No zone": {
+  "verdict": "fix",
+  "problems": [
+   "Agrees with all three sources (Basketball Ireland U14: No Zone Defence, M2M only; BBNZ Book 3 f.iii: zone banned in Under 14 games; FIBA Mini p.34: zone not until U16, a suggestion), but howItRuns names none of them: two federations' rules plus a manual's suggestion read as one universal rule (RULES.md)."
+  ],
+  "fixed": {
+   "howItRuns": "Player-to-player defence only: the U14 rule of Basketball Ireland and of Basketball New Zealand (in its competitions); the FIBA Mini manual suggests no zone defence until the U16 age group.",
+   "howItRunsZh": "只允许人盯人防守：爱尔兰篮球协会和新西兰篮球协会（其主办的比赛）的U14规则；FIBA小篮球教练手册建议U16年龄组之前不打区域防守。",
+   "verification": "corrected"
+  }
+ },
+ "U14|game|No double-teams": {
+  "verdict": "fix",
+  "problems": [
+   "RULES.md asks for the federation to be named in howItRuns when the rule is one body's; this item states Basketball Ireland (U14, Rule Constraints, p.4)'s rule without naming it, so it reads as universal (the writer named it on U10 Two different fives and the DBB items, but not here)."
+  ],
+  "fixed": {
+   "howItRuns": "Basketball Ireland's U14 rule: help defence allowed, double-teaming not.",
+   "howItRunsZh": "爱尔兰篮球协会U14规则：允许协防，不允许夹击。",
+   "verification": "corrected"
+  }
+ },
+ "U14|game|Press, but not when far ahead": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|game|Groups A and B": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U14|game|Everyone plays a full quarter": {
+  "verdict": "fix",
+  "problems": [
+   "RULES.md asks for the federation to be named in howItRuns when the rule is one body's; this item states Basketball Ireland (U13 and U14, Rotation of players, pp.3–4)'s rule without naming it, so it reads as universal (the writer named it on U10 Two different fives and the DBB items, but not here)."
+  ],
+  "fixed": {
+   "howItRuns": "Basketball Ireland's U13 and U14 rule: each player plays at least one full continuous quarter and at most three.",
+   "howItRunsZh": "爱尔兰篮球协会U13和U14规则：每名队员至少连续打满一整节，最多打三节。",
+   "verification": "corrected"
+  }
+ },
+ "U14|game|Four 8-minute quarters": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|game|24-second clock, 14 on a rebound": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|game|Zone allowed, or not": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U16|game|Four 8-minute quarters": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|No stealing from the dribbler": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|No screens": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

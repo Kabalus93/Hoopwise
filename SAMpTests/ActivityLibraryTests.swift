@@ -19,7 +19,7 @@ final class ActivityLibraryTests: XCTestCase {
         // 476 at first; the audit (30 Nov 2026) adds sourced drills.
         XCTAssertGreaterThanOrEqual(lib.items.count, 476)
         XCTAssertEqual(lib.tabs.map(\.age), ActivityAge.allCases)
-        XCTAssertEqual(lib.items.filter(\.isRule).count, 54)
+        XCTAssertGreaterThanOrEqual(lib.items.filter(\.isRule).count, 54)  // 56 since Batch 15
         XCTAssertEqual(lib.plannable.count, lib.items.filter { !$0.isRule && !$0.isRemoved }.count)
         XCTAssertEqual(Set(lib.items.map(\.key)).count, lib.items.count, "keys are unique")
     }
