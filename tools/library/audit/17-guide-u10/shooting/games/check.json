@@ -1,0 +1,14 @@
+{
+ "U10|smallGames|Bump, no one out": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|Lay-up ball": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Cone shooting game": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

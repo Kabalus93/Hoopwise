@@ -1,0 +1,958 @@
+[
+ {
+  "key": "U10|routine|Shooting ideas for beginners",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Shooting ideas for beginners",
+  "nameZh": "初学者投篮布置",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.58",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.58 in the contents (page 60 of the PDF) — original title: Werfen - Anfänger, Wurfideen",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "howItRuns": "Shooting set-ups for beginners, with many targets and many balls so children succeed often: a big box about 3–4 m in front of the basket with a bench leading up to it and a big mat behind it, or a big mat covered with balls and surrounded by korbball stands and tall boxes. Children shoot at the basket and other targets, with lighter balls first, always throwing the ball high.",
+  "howItRunsZh": "给初学者的投篮布置，目标多、球多，让孩子们常常投中：在篮筐前约3–4米放一个大跳箱，用长凳通到箱上，箱后放大软垫；或者铺一块放满各种球的大软垫，周围放立柱小篮筐和高跳箱。孩子们向篮筐和其他目标投，先用较轻的球，球总是向高处投。",
+  "steps": [
+   "Set-up 1: a big box (3 or 4 sections high) about 3–4 m in front of the basket, a gym bench leading up to it, and a big mat directly behind it, secured with a small mat.",
+   "Set-up 2: a big mat with many different balls on it; around the mat, several korbball stands and big boxes (5 or 6 sections high) with an upturned small box.",
+   "Shoot at: the basket, korbball stands, boxes, wall bars, a soft mat, a football goal, targets on the wall, over a tape or rope, and so on.",
+   "Shoot with lighter balls: a size-4 ball, a volleyball, a gymnastics ball, and so on."
+  ],
+  "stepsZh": [
+   "布置1：在篮筐前约3–4米放一个大跳箱（3节或4节高），用一条体操长凳通到箱上，箱后紧接着放一块大软垫，用小垫子固定。",
+   "布置2：铺一块大软垫，上面放很多不同的球；软垫周围放几个立柱小篮筐和大跳箱（5节或6节高），上面倒扣一个小跳箱。",
+   "投向：篮筐、立柱小篮筐、跳箱、肋木、大软垫、足球门、墙上的目标、越过一条带子或绳子，等等。",
+   "用较轻的球投：4号球、排球、体操球，等等。"
+  ],
+  "points": [
+   "Use different balls — lighter rather than too heavy at first. The ball should always be thrown high, which is not possible when it is too heavy.",
+   "Children should have many successes: use several different targets.",
+   "Many repetitions matter; get them through many targets and many balls."
+  ],
+  "pointsZh": [
+   "用不同的球——开始时宁可轻一些，也不要太重。球应该总是向高处投，球太重就做不到。",
+   "让孩子们多体验成功：用几种不同的目标。",
+   "重复次数多很重要，可以靠多设目标、多准备球来做到。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.58 (contents; page 60 of the PDF). The page's goals: develop a feel for the shot, combine power from the legs and arms, create successes. The page gives no harder version ('keine'). It says 'mit umgedrehten kleinen Kasten' without saying where the small box goes; the item keeps that. Not a duplicate of the Shooting course (p.59, a different page with its own targets, places and balls). The page does not mention one hand or two.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "shooting.2"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|One-hand form shooting",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "One-hand form shooting",
+  "nameZh": "单手投篮动作练习",
+  "source": "USAB Youth Development Guidebook p.170–172",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.170–172, Foundational Level, Shooting, Skill 1: One-Hand Form Shooting",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "One step from the front of the rim, square and balanced, the player shoots with the shooting hand only, the guide hand behind the back: the ball goes from the waist to the shoulder, a pause to correct, then the shot with arm and legs together and a held follow-through. Mechanics count, not makes.",
+  "howItRunsZh": "站在篮筐正前方一步远，身体平衡、正对篮筐，只用投篮手投，辅助手放在背后：把球从腰部举到肩部，停顿纠正，然后手臂和腿一起发力投出，保持跟随动作。重要的是动作，不是投进多少。",
+  "steps": [
+   "Stand one step from the front of the rim, feet balanced, knees slightly bent, square to the rim.",
+   "Hold the ball at waist level with one hand underneath it, palm up, on the finger pads with a little light between the ball and the thumb; put the guide hand behind your back.",
+   "Move the ball from the waist to the shoulder: elbow in a \"U\", wrist cocked back, elbow in line with the knee on the shooting-hand side. Pause briefly so the coach can correct.",
+   "Shoot upward using the shooting arm and the legs together; finish with the elbow slightly ahead of the ear, the middle finger guiding the follow-through, four fingers pointing to the floor, as if grabbing a cookie out of a jar above your head.",
+   "Keep your eyes on the rim until the ball hits the ground; with the right backspin, and if the ball does not touch the rim, it spins back to you off the bounce."
+  ],
+  "stepsZh": [
+   "站在篮筐正前方一步远，两脚平衡，膝盖微屈，正对篮筐。",
+   "用一只手在腰部高度托住球，手掌向上，球放在手指指腹上，球和拇指之间留一点缝隙；辅助手放在背后。",
+   "把球从腰部举到肩部：肘部成“U”形，手腕向后屈，肘部与投篮手一侧的膝盖在一条线上。短暂停顿，让教练纠正。",
+   "投篮手臂和腿一起发力向上投出；结束时肘部略高于耳朵前方，中指引导跟随动作，四指指向地面，就像伸手去拿头顶上饼干罐里的饼干。",
+   "眼睛盯住篮筐，直到球落地；后旋正确、球又没碰到篮筐时，球落地后会旋转着弹回到你手里。"
+  ],
+  "points": [
+   "Focus on details of mechanics from beginning to end.",
+   "Encourage proper mechanics rather than makes/misses.",
+   "Upper and lower body work together."
+  ],
+  "pointsZh": [
+   "从头到尾注重动作细节。",
+   "鼓励规范的动作，而不是投进与否。",
+   "上下肢协调用力。"
+  ],
+  "variations": [
+   "As the player becomes comfortable, change the spot on the floor and the distance — careful not to move too far out."
+  ],
+  "variationsZh": [
+   "队员熟练后，改变投篮的位置和距离——注意不要离得太远。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.170–172 (PDF page rule: printed 2n−4/2n−3). The book's text sits on p.170 and continues on p.172 (p.171 is a photograph).",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Form shooting near the rim",
+   "nameZh": "近筐投篮动作进阶",
+   "level": 1,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational shooting skills in the book's order: one-hand form one step from the rim, two-hand form without then with a jump, then catching a self-pass on a one-two step and on a hop (Youth Development Guidebook, 2nd ed., p.170–175).",
+   "summaryZh": "美国篮协基础级投篮技能，按书中顺序：离篮筐一步的单手投篮动作，加辅助手先不跳、再加小跳，然后自抛球后用一二步接球、用跳步接球投篮（《青少年发展指南》第二版第170–175页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Two-hand form shooting, no jump",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Two-hand form shooting, no jump",
+  "nameZh": "加辅助手投篮动作（不跳）",
+  "source": "USAB Youth Development Guidebook p.172–173",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.172–173, Foundational Level, Shooting, Skill 2: Two-Hand Form Shooting, Drill 1: Shooting Without Jumping",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Back at one step from the front of the rim, the same form shot with the guide hand added: the thumbs make a wide \"T\", the guide hand stays with the ball until just above the head and then lets the shooting hand finish. No jump yet.",
+  "howItRunsZh": "回到篮筐正前方一步远，用同样的投篮动作，加上辅助手：两手拇指成一个张开的“T”字，辅助手随球到头顶稍上方就停住，让投篮手完成出手。这一步还不跳。",
+  "steps": [
+   "Go back to one step from the front of the rim, with the same stance and mechanics as one-hand form shooting.",
+   "Add the guide hand: the thumbs of both hands make a large, spread-out \"T\" on the ball.",
+   "The guide hand stays with the ball until just above the head, then stops and lets the shooting hand complete the shot.",
+   "Do not push through the ball with the guide hand."
+  ],
+  "stepsZh": [
+   "回到篮筐正前方一步远，站姿和动作与单手投篮动作练习相同。",
+   "加上辅助手：两手拇指在球上成一个张开的大“T”字。",
+   "辅助手随球到头顶稍上方，然后停住，让投篮手完成投篮动作。",
+   "不要用辅助手推球。"
+  ],
+  "points": [
+   "Reinforce correct shooting mechanics.",
+   "Make sure the guide hand is a guide.",
+   "Hold the follow-through.",
+   "Mechanics over makes and misses: a consistent shot comes from repeating the proper technique."
+  ],
+  "pointsZh": [
+   "强化正确的投篮动作。",
+   "确保辅助手只起辅助作用。",
+   "保持跟随动作。",
+   "动作比投进与否更重要：稳定的投篮来自反复练习正确的技术。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.172–173 (PDF page rule: printed 2n−4/2n−3). Skill 2's points of emphasis are printed once after Drill 2; the three that do not concern the jump are kept here, the fourth line is from the drill's own text.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Form shooting near the rim",
+   "nameZh": "近筐投篮动作进阶",
+   "level": 2,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational shooting skills in the book's order: one-hand form one step from the rim, two-hand form without then with a jump, then catching a self-pass on a one-two step and on a hop (Youth Development Guidebook, 2nd ed., p.170–175).",
+   "summaryZh": "美国篮协基础级投篮技能，按书中顺序：离篮筐一步的单手投篮动作，加辅助手先不跳、再加小跳，然后自抛球后用一二步接球、用跳步接球投篮（《青少年发展指南》第二版第170–175页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Two-hand form shooting with a jump",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Two-hand form shooting with a jump",
+  "nameZh": "加辅助手投篮动作（加小跳）",
+  "source": "USAB Youth Development Guidebook p.173",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.173, Foundational Level, Shooting, Skill 2: Two-Hand Form Shooting, Drill 2: Shooting With a Jump",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The same two-hand form shot from the same distance with a small jump added, so the upper and lower body learn to work together; the player takes off and lands in the same spot or slightly forward.",
+  "howItRunsZh": "在同样的距离用同样的加辅助手投篮动作，加上一个小跳，让上下肢学会协调配合；起跳和落地在同一个位置或稍微靠前。",
+  "steps": [
+   "Once two-hand form shooting is comfortable, add a small jump without moving further from the rim.",
+   "Stay on balance: take off from and land in the same spot or slightly forward.",
+   "The coach corrects any jump whose momentum carries the player to the side or backward."
+  ],
+  "stepsZh": [
+   "加辅助手的投篮动作熟练后，加上一个小跳，但不要离篮筐更远。",
+   "保持平衡：在同一个位置或稍微靠前的位置起跳和落地。",
+   "如果跳起的惯性把队员带向侧面或后方，教练要纠正。"
+  ],
+  "points": [
+   "Reinforce correct shooting mechanics.",
+   "Make sure the guide hand is a guide.",
+   "Hold the follow-through.",
+   "When adding the jump, pay special attention to momentum."
+  ],
+  "pointsZh": [
+   "强化正确的投篮动作。",
+   "确保辅助手只起辅助作用。",
+   "保持跟随动作。",
+   "加上跳起后，特别注意控制惯性。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.173 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Form shooting near the rim",
+   "nameZh": "近筐投篮动作进阶",
+   "level": 3,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational shooting skills in the book's order: one-hand form one step from the rim, two-hand form without then with a jump, then catching a self-pass on a one-two step and on a hop (Youth Development Guidebook, 2nd ed., p.170–175).",
+   "summaryZh": "美国篮协基础级投篮技能，按书中顺序：离篮筐一步的单手投篮动作，加辅助手先不跳、再加小跳，然后自抛球后用一二步接球、用跳步接球投篮（《青少年发展指南》第二版第170–175页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Two-hand shooting from a self-pass",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Two-hand shooting from a self-pass",
+  "nameZh": "自抛球一二步接球投篮",
+  "source": "USAB Youth Development Guidebook p.173–174",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.173–174, Foundational Level, Shooting, Skill 3: Two-Hand Shooting From a Self-Pass",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The footwork to shoot after a catch, learned on the player's own pass: from triple threat about five feet (1.5 m) from the rim, the player tosses the ball out with backspin, steps into it on a one-two step (\"ball in the air, feet in the air\"), catches low on the inside foot and shoots. A self-pass comes more slowly than a teammate's, so the footwork is not rushed.",
+  "howItRunsZh": "学习接球后投篮的脚步，先用自己抛的球：在离篮筐约1.5米处成三威胁姿势，把球带后旋向前抛出，球回来时用一二步迎上去（“球在空中，脚在空中”），屈膝在内侧脚上低位接球，然后投篮。自抛的球比队友传的慢，脚步不会被打乱。",
+  "steps": [
+   "Start in a triple-threat stance about five feet (1.5 m) from the front of the rim.",
+   "Pass to yourself: toss the ball directly in front of you with backspin so it comes back after the bounce.",
+   "As it comes back, step toward it with one foot, then the other — a one-two step (\"ball in the air, feet in the air\"). A right-hander leads with the left foot, the inside foot.",
+   "Catch the ball low, knees bent, on the inside foot.",
+   "Go into the shooting motion: control the movement and finish the shot as practised."
+  ],
+  "stepsZh": [
+   "在离篮筐正前方约1.5米处成三威胁姿势。",
+   "传给自己：把球带后旋向身体正前方抛出，球落地后会弹回来。",
+   "球弹回来时，先迈一只脚、再迈另一只脚迎上去——这就是一二步（“球在空中，脚在空中”）。右手投篮的队员先迈左脚，也就是内侧脚。",
+   "屈膝低位接球，接球时落在内侧脚上。",
+   "接着做投篮动作：控制好身体，按练过的动作完成投篮。"
+  ],
+  "points": [
+   "Receive low.",
+   "\"Ball in the air, feet in the air.\"",
+   "Control the movement.",
+   "Continue to encourage and reinforce proper shooting mechanics."
+  ],
+  "pointsZh": [
+   "低位接球。",
+   "“球在空中，脚在空中。”",
+   "控制好身体。",
+   "继续鼓励并强化规范的投篮动作。"
+  ],
+  "variations": [
+   "Once the footwork is right, receive the ball leading with the other foot."
+  ],
+  "variationsZh": [
+   "脚步正确后，改为另一只脚先迈接球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.173–174 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Form shooting near the rim",
+   "nameZh": "近筐投篮动作进阶",
+   "level": 4,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational shooting skills in the book's order: one-hand form one step from the rim, two-hand form without then with a jump, then catching a self-pass on a one-two step and on a hop (Youth Development Guidebook, 2nd ed., p.170–175).",
+   "summaryZh": "美国篮协基础级投篮技能，按书中顺序：离篮筐一步的单手投篮动作，加辅助手先不跳、再加小跳，然后自抛球后用一二步接球、用跳步接球投篮（《青少年发展指南》第二版第170–175页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Two-hand shooting from a hop",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Two-hand shooting from a hop",
+  "nameZh": "自抛球跳步接球投篮",
+  "source": "USAB Youth Development Guidebook p.175",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.175, Foundational Level, Shooting, Skill 4: Two-Hand Shooting From a Hop",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The self-pass shot again, but the player catches on a hop — both feet moving at once, a quick low jump stop — and then shoots. Harder to control than the one-two step, so mechanics come first.",
+  "howItRunsZh": "仍是自抛球后投篮，但用跳步接球——两脚同时移动，快速低重心的跳步急停——然后投篮。跳步比一二步更难控制，所以动作规范放在第一位。",
+  "steps": [
+   "Set up as for the self-pass: triple threat about five feet (1.5 m) from the front of the rim, toss the ball out in front with backspin.",
+   "As it comes back, move both feet at the same time (\"ball in the air, feet in the air\") and catch on a hop.",
+   "Catch low with a quick, low jump stop, and control the momentum.",
+   "Go into the shooting motion as practised."
+  ],
+  "stepsZh": [
+   "准备与自抛球练习相同：在离篮筐正前方约1.5米处成三威胁姿势，把球带后旋向前抛出。",
+   "球弹回来时，两脚同时移动（“球在空中，脚在空中”），用跳步接球。",
+   "用快速、低重心的跳步急停低位接球，控制好惯性。",
+   "按练过的动作投篮。"
+  ],
+  "points": [
+   "Receive low.",
+   "\"Ball in the air, feet in the air.\"",
+   "Control momentum during the movement.",
+   "Continue to encourage and reinforce proper shooting mechanics."
+  ],
+  "pointsZh": [
+   "低位接球。",
+   "“球在空中，脚在空中。”",
+   "移动中控制好惯性。",
+   "继续鼓励并强化规范的投篮动作。"
+  ],
+  "variations": [
+   "As the player improves, change the spot on the floor, the distance from the hoop and the angle at which the ball is received."
+  ],
+  "variationsZh": [
+   "队员进步后，改变投篮位置、离篮筐的距离和接球的角度。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.175 (PDF page rule: printed 2n−4/2n−3). The book warns not to compromise mechanics to teach the hop; kept in howItRuns.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Form shooting near the rim",
+   "nameZh": "近筐投篮动作进阶",
+   "level": 5,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational shooting skills in the book's order: one-hand form one step from the rim, two-hand form without then with a jump, then catching a self-pass on a one-two step and on a hop (Youth Development Guidebook, 2nd ed., p.170–175).",
+   "summaryZh": "美国篮协基础级投篮技能，按书中顺序：离篮筐一步的单手投篮动作，加辅助手先不跳、再加小跳，然后自抛球后用一二步接球、用跳步接球投篮（《青少年发展指南》第二版第170–175页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Five-minute warm-up shooting routine",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Five-minute warm-up shooting routine",
+  "nameZh": "五分钟热身投篮程序",
+  "source": "USAB Youth Development Guidebook p.175–176",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.175–176, Foundational Level, Shooting, Skill 5: Five-Minute Warm-Up Shooting Routine",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A routine to do every time players walk into a gym, instead of starting at the three-point line: the level's earlier skills in succession — one-hand form, two-hand form without and with a jump, then shooting from a self-pass — moving out as they go.",
+  "howItRunsZh": "每次走进球馆都做的一套热身投篮程序，而不是一上来就在三分线投：把本级前面的技能连起来做——单手投篮动作、加辅助手不跳和加小跳，再到自抛球接球投篮——边做边往外移。",
+  "steps": [
+   "One-hand form shooting, one to two steps from the rim.",
+   "Two-hand form shooting without jumping, one to two steps from the rim.",
+   "Two-hand form shooting with a jump, four to five steps from the rim.",
+   "Two-hand shooting from a self-pass, six to seven steps from the rim at first, then increase the distance.",
+   "Vary the spots on the court and the distances, as long as form, mechanics and technique hold."
+  ],
+  "stepsZh": [
+   "单手投篮动作，离篮筐一到两步。",
+   "加辅助手投篮动作（不跳），离篮筐一到两步。",
+   "加辅助手投篮动作（加小跳），离篮筐四到五步。",
+   "自抛球接球投篮，开始时离篮筐六到七步，然后逐渐拉远。",
+   "变换投篮位置和距离，前提是姿势、动作和技术都保持住。"
+  ],
+  "points": [
+   "Use this routine every time you enter the gym, to warm up and to build good habits.",
+   "Reinforce all the technical concepts above.",
+   "Encourage mechanics rather than makes and misses."
+  ],
+  "pointsZh": [
+   "每次进球馆都做这套程序，用来热身和养成好习惯。",
+   "强化以上所有技术要点。",
+   "鼓励规范的动作，而不是投进与否。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.175–176 (PDF page rule: printed 2n−4/2n−3). The book gives the sequence as an example ('may be as simple as'); its 'one two two steps' is read as one to two steps, as in the next line.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Shooting from a pass, standing",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Shooting from a pass, standing",
+  "nameZh": "原地接传球投篮",
+  "source": "USAB Youth Development Guidebook p.177",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.177, Foundational Level, Shooting, Skill 7: Shooting From a Pass While Stationary",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Like the self-pass shot, but the ball comes from a teammate or coach passing from under the rim: the shooter steps into the catch on a one-two step, inside foot first, receives low and rises into the shot; later the catch is on a hop.",
+  "howItRunsZh": "与自抛球投篮相似，但球由队友或教练在篮下传来：投篮人用一二步、内侧脚先迈迎球，低位接球，再向上投篮；之后改为跳步接球。",
+  "steps": [
+   "Square yourself to the basket, standing about six to 10 inches away, as the book prints it.",
+   "A teammate or coach passes from under the rim, so you stay square to the basket.",
+   "As the pass is made, step one foot at a time, inside foot first — the one-two step, \"ball in the air, feet in the air\".",
+   "Receive the ball low and move up into the shot.",
+   "Practise with one foot leading first, then switch feet."
+  ],
+  "stepsZh": [
+   "正对篮筐站好，按书中所写，距离约6到10英寸。",
+   "队友或教练从篮下传球，这样你始终正对篮筐。",
+   "传球一出手，就一只脚一只脚地迈步，内侧脚先迈——这就是一二步，“球在空中，脚在空中”。",
+   "低位接球，然后向上衔接投篮。",
+   "先用一只脚先迈练习，再换另一只脚。"
+  ],
+  "points": [
+   "\"Ball in the air, feet in the air.\"",
+   "Receive low.",
+   "Control momentum.",
+   "Reinforce correct shooting mechanics over makes/misses."
+  ],
+  "pointsZh": [
+   "“球在空中，脚在空中。”",
+   "低位接球。",
+   "控制好惯性。",
+   "强化正确的投篮动作，而不是投进与否。"
+  ],
+  "variations": [
+   "Once the one-two step is comfortable, receive the ball on a hop."
+  ],
+  "variationsZh": [
+   "一二步熟练后，改为跳步接球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.177 (PDF page rule: printed 2n−4/2n−3). The book prints the distance as 'approximately six to 10 inches away' — kept as printed and flagged: it may mean feet.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Shooting off a pass",
+   "nameZh": "接传球投篮",
+   "level": 1,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational catch-and-shoot skills in the book's order: from a pass while stationary, then off a cut on a one-two step, then on a hop (Youth Development Guidebook, 2nd ed., p.177–180).",
+   "summaryZh": "美国篮协基础级接球投篮技能，按书中顺序：原地接传球投篮，再到切入后一二步接球、跳步接球投篮（《青少年发展指南》第二版第177–180页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Shooting off a pass, one-two step",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Shooting off a pass, one-two step",
+  "nameZh": "切入接球一二步投篮",
+  "source": "USAB Youth Development Guidebook p.178",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.178, Foundational Level, Shooting, Skill 8: Shooting Off a Pass; Receiving in the One-Two Step Pattern",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A cut into a catch-and-shoot from a natural angle: the shooter cuts straight from the wing to the elbow, the pass from the opposite elbow arrives with the shooter, who plants the inside foot, squares up with the outside foot, catches low and turns the cut's momentum into a shot straight up or slightly forward.",
+  "howItRunsZh": "从顺手的角度切入后接球投篮：投篮人从侧翼直线切向肘区，从另一侧肘区传来的球与投篮人同时到达；投篮人内侧脚落地，外侧脚跟上正对篮筐，低位接球，把切入的惯性转为垂直向上或略向前的投篮。",
+  "steps": [
+   "Start on the wing; the passer stands at the opposite elbow.",
+   "Cut straight toward the elbow; the pass arrives at the same time as you do.",
+   "Plant the inside foot and square up with the outside foot, catching the ball low.",
+   "Change the momentum of the cut into the shot: rise straight up or slightly forward from the take-off point."
+  ],
+  "stepsZh": [
+   "从侧翼开始；传球人站在另一侧的肘区。",
+   "直线切向肘区；球和你同时到达。",
+   "内侧脚落地，外侧脚跟上正对篮筐，低位接球。",
+   "把切入的惯性转为投篮：从起跳点垂直向上或略向前跳起。"
+  ],
+  "points": [
+   "\"Ball in the air, feet in the air.\"",
+   "Timing of the footwork.",
+   "Square all the way to the rim with the shoulders.",
+   "Catch low.",
+   "Control and change the momentum of the cut to help the shot.",
+   "Reinforce proper mechanics with the shot."
+  ],
+  "pointsZh": [
+   "“球在空中，脚在空中。”",
+   "脚步的时机。",
+   "双肩完全正对篮筐。",
+   "低位接球。",
+   "控制并转化切入的惯性来帮助投篮。",
+   "投篮时强化规范的动作。"
+  ],
+  "variations": [
+   "Move to the other side of the court to use the other foot as the inside foot.",
+   "As confidence grows on both sides, change the angle the ball comes from, making some harder than others."
+  ],
+  "variationsZh": [
+   "换到球场另一侧，用另一只脚作内侧脚。",
+   "两侧都有信心后，改变来球的角度，有些角度更难一些。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.178 (PDF page rule: printed 2n−4/2n−3). The wing and the passer's elbow are named, but no exact spot is fixed for the wing, so nothing is drawn.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Shooting off a pass",
+   "nameZh": "接传球投篮",
+   "level": 2,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational catch-and-shoot skills in the book's order: from a pass while stationary, then off a cut on a one-two step, then on a hop (Youth Development Guidebook, 2nd ed., p.177–180).",
+   "summaryZh": "美国篮协基础级接球投篮技能，按书中顺序：原地接传球投篮，再到切入后一二步接球、跳步接球投篮（《青少年发展指南》第二版第177–180页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Shooting off a pass, on a hop",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Shooting off a pass, on a hop",
+  "nameZh": "切入接球跳步投篮",
+  "source": "USAB Youth Development Guidebook p.180",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.180, Foundational Level, Shooting, Skill 9: Shooting Off a Pass; Receiving on a Hop",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The same cut from the wing to the elbow with the pass from the opposite elbow, but the shooter catches on a hop, both feet in the air. Learned properly, the hop gets a shot off more quickly than a one-two step.",
+  "howItRunsZh": "同样从侧翼切向肘区、从另一侧肘区传球，但投篮人用跳步接球，两脚同时离地。学得正确的话，跳步比一二步出手更快。",
+  "steps": [
+   "Set up as for the one-two step: cut from the wing toward the elbow, with the pass from the opposite elbow.",
+   "Catch the ball on a hop, with both feet in the air.",
+   "Catch low and control the momentum of the cut: go straight up or slightly forward, never fading to the side or backward."
+  ],
+  "stepsZh": [
+   "准备与一二步练习相同：从侧翼切向肘区，球从另一侧肘区传来。",
+   "用跳步接球，两脚同时离地。",
+   "低位接球，控制切入的惯性：垂直向上或略向前，不要向侧面或后方飘。"
+  ],
+  "points": [
+   "All the points of shooting off a pass on a one-two step.",
+   "Special emphasis on catching low and controlling the momentum of the cut."
+  ],
+  "pointsZh": [
+   "一二步接球投篮的所有要点。",
+   "特别强调低位接球和控制切入的惯性。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.180 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Shooting off a pass",
+   "nameZh": "接传球投篮",
+   "level": 3,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational catch-and-shoot skills in the book's order: from a pass while stationary, then off a cut on a one-two step, then on a hop (Youth Development Guidebook, 2nd ed., p.177–180).",
+   "summaryZh": "美国篮协基础级接球投篮技能，按书中顺序：原地接传球投篮，再到切入后一二步接球、跳步接球投篮（《青少年发展指南》第二版第177–180页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Shooting off one dribble, one-two step",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Shooting off one dribble, one-two step",
+  "nameZh": "一次运球接一二步投篮",
+  "source": "USAB Youth Development Guidebook p.180–182",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.180–182, Foundational Level, Shooting, Skill 10: Shooting Off of the Dribble in the One-Two Step Pattern",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "From the free-throw line, one dribble at an easy angle toward the shooting hand, then the inside foot and the outside foot all the way round to square up, the ball from the floor straight into the shooting pocket, and the shot. Then the weak side, shifting the ball to the shooting hand in the air without a crossover.",
+  "howItRunsZh": "从罚球线出发，向投篮手一侧以顺手的角度运一次球，然后内侧脚落地、外侧脚绕过来完全正对篮筐，球从地面直接收到投篮口袋，接着投篮。然后练弱侧：不用体前变向，在空中把球换到投篮手。",
+  "steps": [
+   "Start at the free-throw line and take one dribble at an easy angle toward the shooting hand (to the right for a right-hander).",
+   "As you dribble, plant the inside foot (here the left), then bring the outside foot (the right) all the way round to square fully to the rim.",
+   "Go into the footwork low, control the momentum, and land where the shot started or just ahead.",
+   "Take the ball from the floor straight into the shooting pocket during the footwork; once fully square, rise and shoot.",
+   "Then go to the weak side: dribble to the left, plant the right (inside) foot, then the left (outside) foot.",
+   "Dribble with the left hand and shift the ball to the right hand in the air, without a crossover and without an extra dribble; pounding the last dribble into the floor helps.",
+   "Once the ball is in the shooting pocket and you are square, rise up and shoot."
+  ],
+  "stepsZh": [
+   "从罚球线出发，以顺手的角度向投篮手一侧运一次球（右手投篮的队员向右）。",
+   "运球的同时，内侧脚（这里是左脚）落地，然后外侧脚（右脚）完全绕过来，彻底正对篮筐。",
+   "低重心进入脚步，控制好惯性，落在起跳的位置或稍微靠前。",
+   "做脚步的同时，把球从地面直接收到投篮口袋；完全正对篮筐后，起身投篮。",
+   "然后练弱侧：向左运球，先落右脚（内侧脚），再落左脚（外侧脚）。",
+   "用左手运球，在空中把球换到右手，不用体前变向，也不多运一次；最后一次运球用力砸地会有帮助。",
+   "球到投篮口袋、身体正对篮筐后，起身投篮。"
+  ],
+  "points": [
+   "Full square-up to the rim.",
+   "Start low into the square-up.",
+   "Control momentum for strength.",
+   "Get the ball from the floor to the shooting pocket as quickly as possible.",
+   "No extra dribbles.",
+   "Reinforce proper shooting mechanics."
+  ],
+  "pointsZh": [
+   "完全正对篮筐。",
+   "低重心进入正对动作。",
+   "控制惯性，保证力量。",
+   "尽快把球从地面收到投篮口袋。",
+   "不要多运球。",
+   "强化规范的投篮动作。"
+  ],
+  "variations": [
+   "As players improve, use harder shooting angles and add dribbles."
+  ],
+  "variationsZh": [
+   "队员进步后，用更难的投篮角度，并增加运球次数。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.180–182 (PDF page rule: printed 2n−4/2n−3). The skill's points of emphasis are printed at the top of p.182. The book explains why not to cross over (a live defender would steal it); kept as the instruction only.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Shooting off the dribble",
+   "nameZh": "运球后投篮",
+   "level": 1,
+   "block": "skills",
+   "summary": "USA Basketball's shooting off the dribble in the book's order: one dribble into a one-two step (Foundational), then a hop and the one-two step in the open court and the half court (Advanced) (Youth Development Guidebook, 2nd ed., p.180–182, 265–268).",
+   "summaryZh": "美国篮协运球后投篮，按书中顺序：一次运球接一二步（基础级），然后跳步，以及全场开放和半场受压下的一二步（高级）（《青少年发展指南》第二版第180–182、265–268页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Free-throw routine",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Free-throw routine",
+  "nameZh": "罚球固定程序",
+  "source": "USAB Youth Development Guidebook p.182–183",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.182–183, Foundational Level, Shooting, Skill 11: Free Throws",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Jumping or not, a long or a short routine: consistency matters more than the approach. Each player builds a routine of their own, short enough to catch the ball, complete it and release within 10 seconds, shoots it with the level's mechanics and repeats it — also while others watch.",
+  "howItRunsZh": "跳不跳、程序长还是短都不是最重要的，稳定才是。每名队员建立自己的罚球程序，要短到能在10秒内接球、做完程序并出手；用本级的投篮动作完成，并反复练习——也要在别人看着的时候练。",
+  "steps": [
+   "Each player develops a routine that is comfortable and commits to completing it on every single free throw.",
+   "Keep it short: catch the ball from the official, complete the routine and release the ball within 10 seconds.",
+   "Shoot with the same mechanics as the whole level, ending with a solid follow-through, the middle finger over the centre of the rim.",
+   "Repeat the chosen routine to build consistency.",
+   "Practise the routine at the free-throw line while others are watching, as in a game."
+  ],
+  "stepsZh": [
+   "每名队员建立一套自己觉得舒服的程序，并保证每一次罚球都完整地做。",
+   "程序要短：从裁判手中接球、做完程序、把球投出，都在10秒内完成。",
+   "用本级所学的同样动作投篮，最后做好跟随动作，中指对准篮筐中心。",
+   "反复练习选定的程序，提高稳定性。",
+   "在别人看着的时候站上罚球线练习，就像比赛中一样。"
+  ],
+  "points": [
+   "Develop a routine.",
+   "Execute the same routine consistently; repetition.",
+   "Encourage focus and concentration at the free-throw line.",
+   "Encourage carry-over from all the shooting fundamentals and mechanics.",
+   "Focus on technique rather than makes/misses."
+  ],
+  "pointsZh": [
+   "建立固定程序。",
+   "稳定地执行同一套程序；反复练习。",
+   "在罚球线上鼓励专注和集中注意力。",
+   "鼓励把所有投篮基本功和动作用到罚球上。",
+   "注重技术，而不是投进与否。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.182–183 (PDF page rule: printed 2n−4/2n−3).",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Shooting off the dribble on a hop",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Shooting off the dribble on a hop",
+  "nameZh": "运球后跳步投篮",
+  "source": "USAB Youth Development Guidebook p.265–266",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.265–266, Advanced Level, Shooting, Skill 4: Shooting Off the Dribble: Hop",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "From the top of the key, one dribble toward the elbow on the shooting-hand side into a subtle two-foot hop, landing low and square, then straight up into the shot without fading. Then from the weak hand, getting the ball to the shooting hand without a crossover.",
+  "howItRunsZh": "从弧顶出发，向投篮手一侧的肘区运一次球，接一个轻巧的双脚跳步，低重心落地并正对篮筐，然后垂直向上投篮，不要飘。然后用弱侧手运球，不用体前变向把球换到投篮手。",
+  "steps": [
+   "Start at the top of the key and take one dribble toward the elbow on your shooting-hand side.",
+   "End on a subtle two-foot hop, landing low and square to the rim.",
+   "From that low, square position rise straight up into the shot, with no wasted motion.",
+   "Control the momentum: land at or just in front of where you took off, without fading to either side or backward.",
+   "Then dribble with the weak hand and get the ball to the shooting hand without a crossover: a hard, powerful last dribble moves it across quickly, close to the body. Practise this transfer on its own first if needed."
+  ],
+  "stepsZh": [
+   "从弧顶出发，向投篮手一侧的肘区运一次球。",
+   "接一个轻巧的双脚跳步，低重心落地，正对篮筐。",
+   "从这个低重心、正对篮筐的姿势直接向上起跳投篮，没有多余动作。",
+   "控制惯性：落在起跳点或稍前，不要向两侧或后方飘。",
+   "然后用弱侧手运球，不用体前变向把球换到投篮手：最后一次运球用力、有力，让球贴近身体快速换过去。需要的话先单独练这个换手。"
+  ],
+  "points": [
+   "Square to the rim.",
+   "Control momentum.",
+   "Get the ball from the dribble to the shooting hand quickly and efficiently.",
+   "Land the hop low and ready to rise.",
+   "Reinforce proper shooting mechanics from start to finish."
+  ],
+  "pointsZh": [
+   "正对篮筐。",
+   "控制惯性。",
+   "快速、高效地把球从运球转到投篮手。",
+   "跳步落地时重心低，随时准备起跳。",
+   "从头到尾强化规范的投篮动作。"
+  ],
+  "variations": [
+   "Penetrate from harder angles that need a concentrated square-up to the rim; vary the distance and the number of dribbles."
+  ],
+  "variationsZh": [
+   "从更难的角度突破，需要专注地正对篮筐；变换距离和运球次数。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.265–266 (PDF page rule: printed 2n−4/2n−3). 'Top of the key' and 'the elbow' are named but the book shows no figure; not drawn.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Shooting off the dribble",
+   "nameZh": "运球后投篮",
+   "level": 2,
+   "block": "skills",
+   "summary": "USA Basketball's shooting off the dribble in the book's order: one dribble into a one-two step (Foundational), then a hop and the one-two step in the open court and the half court (Advanced) (Youth Development Guidebook, 2nd ed., p.180–182, 265–268).",
+   "summaryZh": "美国篮协运球后投篮，按书中顺序：一次运球接一二步（基础级），然后跳步，以及全场开放和半场受压下的一二步（高级）（《青少年发展指南》第二版第180–182、265–268页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Shooting off the dribble, one-two step: open court and half court",
+  "age": "U10",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Shooting off the dribble, one-two step: open court and half court",
+  "nameZh": "运球后一二步投篮：全场开放与半场受压",
+  "source": "USAB Youth Development Guidebook p.266–268",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.266–268, Advanced Level, Shooting, Skill 5: Shooting Off the Dribble: One-Two Step Pattern (Half Court vs Open Floor)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The one-two step jump shot off the dribble practised two ways: in the open court at full, game-like speed, turning the forward momentum upward and finishing tall; and in the half court against pressure, where an urgent dribble or two at the rim makes the defender retreat before a quick stop and pull-up.",
+  "howItRunsZh": "运球后一二步跳投分两种情况练：全场开放时用比赛速度，把向前的惯性转为向上，高高出手；半场受压时，向篮筐急速运球一两次，逼防守人后撤，然后迅速急停跳投。",
+  "steps": [
+   "Open court: approach at full, game-like speed — a speed dribble, or sprinting the wing to receive a pass in transition.",
+   "Corral the forward energy and turn it into an upward motion to rise into the jump shot.",
+   "Move the ball quickly and under control from the dribble to the shooting hand; be quick with the feet, not with the shot, and finish tall.",
+   "Half court: make a strong, quick, convincing dribble (or two) at the rim, so the defender retreats, drop-steps or slides.",
+   "Stay lower than in the open court (the book's picture is the inside shoulder into the defender's belly — a picture only; never shoulder a defender).",
+   "With natural, quick inside-foot (one-two step) footwork, bring the ball from the outside of the body into the shooting pocket and rise straight into the shot, finishing tall."
+  ],
+  "stepsZh": [
+   "全场开放：以比赛的全速接近——快速运球，或在转换中沿侧翼冲刺接球。",
+   "收住向前的冲劲，把它转为向上的动作，起跳跳投。",
+   "在控制下快速把球从运球转到投篮手；脚要快，出手不要急，高高出手。",
+   "半场：向篮筐做一次（或两次）有力、快速、逼真的运球，让防守人后撤、撤步或滑步。",
+   "重心比全场开放时更低（书中的比喻是内侧肩顶向防守人的腹部——只是比喻，绝不能用肩撞防守人）。",
+   "用自然、快速的内侧脚（一二步）脚步，把球从身体外侧收到投篮口袋，直接起跳投篮，高高出手。"
+  ],
+  "points": [
+   "Open court: practise at full, game-like speed.",
+   "Control speed and momentum.",
+   "A hard dribble before picking up the ball; get it from the dribble to the shooting hand quickly.",
+   "Quick with the feet, not with the shot.",
+   "Finish tall.",
+   "Half court: an urgent dribble to the rim — make it believable.",
+   "Low, forceful body movements on penetration.",
+   "Force the defender to retreat.",
+   "Protect the ball on the outside of the body.",
+   "Rise up on a dime.",
+   "Reinforce proper shooting mechanics from start to finish."
+  ],
+  "pointsZh": [
+   "全场开放：用比赛的全速练习。",
+   "控制速度和惯性。",
+   "收球前用力运一次；快速把球从运球转到投篮手。",
+   "脚要快，出手不要急。",
+   "高高出手。",
+   "半场：向篮筐急速运球——要逼真。",
+   "突破时身体低而有力。",
+   "逼防守人后撤。",
+   "在身体外侧保护球。",
+   "说起就起，干脆利落。",
+   "从头到尾强化规范的投篮动作。"
+  ],
+  "variations": [
+   "Work on different angles and numbers of dribbles against various types of defenders."
+  ],
+  "variationsZh": [
+   "面对不同类型的防守人，练习不同角度和不同运球次数。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.266–268 (PDF page rule: printed 2n−4/2n−3). One skill in the book with two parts (open court, half court), each with its own points of emphasis; both kept, the shared lines once. The half-court text's 'belly of the offensive player' is read as the defender's (the book adds that players should not shoulder defenders).",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Shooting off the dribble",
+   "nameZh": "运球后投篮",
+   "level": 3,
+   "block": "skills",
+   "summary": "USA Basketball's shooting off the dribble in the book's order: one dribble into a one-two step (Foundational), then a hop and the one-two step in the open court and the half court (Advanced) (Youth Development Guidebook, 2nd ed., p.180–182, 265–268).",
+   "summaryZh": "美国篮协运球后投篮，按书中顺序：一次运球接一二步（基础级），然后跳步，以及全场开放和半场受压下的一二步（高级）（《青少年发展指南》第二版第180–182、265–268页）。"
+  }
+ },
+ {
+  "key": "U7|routine|Around the World",
+  "age": "U7",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Around the World",
+  "nameZh": "环游世界游戏",
+  "howItRuns": "The coach sets 6 to 10 spots inside the players' range. Players shoot in turn. A make moves the shooter to the next spot; a miss passes the turn to the next player. After three misses at one spot the shooter moves on anyway. First to make one from every spot wins. Give every player a ball to cut waiting.",
+  "source": "Mini p.22, item 11; Start Coaching, Plan 3",
+  "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "教练在队员投篮范围内设6到10个投篮点。队员轮流投篮。投进就移到下一个点；投失就轮到下一名队员。在同一个点投失三次后，也照样移到下一个点。最先在每个点都投进一球者获胜。每人一球可以减少等待。",
+  "seq": 58,
+  "sourceTitle": "Start Coaching – Practice Plans (FIBA World Association of Basketball Coaches); Mini-Basketball Coaches Manual (FIBA World Association of Basketball Coaches)",
+  "sourcePage": "Start Coaching Practice Plan #3, Contested Activities, p.24: Around the World (repeated in later plans); Mini p.22, 4.2 Shooting, item 11",
+  "steps": [
+   "Choose 6–10 shooting positions within the players' range.",
+   "Players start at the first spot and shoot in turn.",
+   "A player who makes the basket moves to the next position; after a miss, the next player in line shoots.",
+   "A player who misses three shots from a position still moves on to the next position.",
+   "The first player to make one from each spot wins.",
+   "Give every player a ball to reduce waiting time."
+  ],
+  "stepsZh": [
+   "选6–10个在队员投篮范围内的投篮位置。",
+   "队员从第一个投篮位置开始，轮流投篮。",
+   "投中就移到下一个投篮位置；投失则由队列中的下一名队员投篮。",
+   "在一个投篮位置投失三次的队员，仍然移到下一个投篮位置。",
+   "最先在每个投篮位置都投中一球者获胜。",
+   "每人一球，可以减少等待。"
+  ],
+  "points": [
+   "Be balanced before shooting.",
+   "Push up as high as possible (reward hitting the net or ring with very young players)."
+  ],
+  "pointsZh": [
+   "投篮前身体保持平衡。",
+   "尽量向上推球出手（对很小的队员，碰到篮网或篮圈也给予奖励）。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Start Coaching Plan #3 p.24 and Mini p.22 item 11: the item agrees (\"within the players' range\" and \"a ball each\" are Start Coaching's). Steps and the two teaching points from Start Coaching. Guide (batch 17): tagged shooting.2 as the game. The DBB mini guide p.60 (contents; page 62 of the PDF, 'Werfen - Wurfspiel: Around the world, Jackpot') prints the same game (spots round the basket, a make shoots again from the next spot, a miss passes the turn, first to score from every spot wins); its harder version (back to the previous spot after 2–3 misses in a row) and its hints (teams needing 2–3 makes a spot, fewest attempts wins; move up to the next free spot) are not in this item.",
+  "notDrawn": "The source shows no figure; the coach chooses the spots.",
+  "zhReviewed": false,
+  "rungs": [
+   "shooting.2"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ }
+]

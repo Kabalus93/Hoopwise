@@ -1,0 +1,43 @@
+{
+ "U10|routine|Lay-ups from the strong side": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Finger roll lay-up": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Reverse lay-up": {
+  "verdict": "fix",
+  "problems": [
+   "howItRuns adds 'finished on the other side': the book (p.262) says only that the difference from the underhand lay-up is 'the angle of the approach from underneath the rim'; and it leaves out that the reverse lay-up cuts the defender off. Rewritten from the book's words (EN and ZH).",
+   "steps[2] 'Shoot underhand' turns into an instruction what the book gives as likely: 'The shot itself will most likely be shot underhand'. Fixed (EN and ZH)."
+  ],
+  "fixed": {
+   "howItRuns": "Similar to the underhand lay-up, but approached from underneath the rim; used when a defender comes from behind, it cuts the defender off and uses the rim as protection. Two ways — back to the middle of the court (preferred, the body protects the ball) or back to the baseline — and both are learned.",
+   "howItRunsZh": "与低手上篮相似，但从篮筐下方的角度接近；用于防守人从身后追来时，可以切断防守人，并利用篮筐作保护。有两种方式——背对球场中间（首选，用身体护球）或背对底线——两种都要学。",
+   "steps": [
+    "Take two steps before the shot, as in any lay-up.",
+    "Raise the arm and the knee on the shooting side at the same time.",
+    "The shot will most likely be underhand, with the spin that makes the ball come back toward the rim off the backboard.",
+    "Back to the middle of the court (the preferred way): use the body to protect the ball and create space, extending the arms out and away from the body.",
+    "Back to the baseline: the same principles; put on the spin that makes the ball bounce back toward the rim."
+   ],
+   "stepsZh": [
+    "和所有上篮一样，出手前迈两步。",
+    "投篮一侧的手臂和膝盖同时上提。",
+    "出手多半是低手，给球加上旋转，让球打板后弹回篮筐。",
+    "背对球场中间（首选方式）：用身体护球、创造空间，手臂向外伸、远离身体。",
+    "背对底线：原则相同；加上让球弹回篮筐的旋转。"
+   ]
+  }
+ },
+ "U10|routine|Three-way Mikan drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Finishing a lay-up with contact": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

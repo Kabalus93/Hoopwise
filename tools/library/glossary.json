@@ -1570,5 +1570,197 @@
  "streetball": {
   "zh": "街头篮球",
   "source": "Common Chinese name; not in an opened official basketball source"
+ },
+ "wrap-around bounce pass": {
+  "zh": "外绕击地传球",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed — 击地传球 per Mini CN p.14; 外绕 describes releasing the ball outside the defender (USAB 2nd ed. p.139–141)."
+ },
+ "direct jab step / crossover jab step": {
+  "zh": "同侧试探步 / 交叉试探步",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed — built from the glossary's 试探步 (jab step)."
+ },
+ "one-hand bounce pass / one-hand chest pass": {
+  "zh": "单手击地传球 / 单手胸前传球",
+  "source": "Built from 单手传球 (glossary) and 击地传球 / 胸前传球 (Mini CN p.14); unconfirmed as terms."
+ },
+ "\"W\" target (the catching hands)": {
+  "zh": "“W”形手型（做目标）",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; the library's existing items already write “W”形."
+ },
+ "T formation (the thumbs, one-hand pass)": {
+  "zh": "两拇指成“T”字形",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; plain description of USAB p.78."
+ },
+ "four-corner passing": {
+  "zh": "四角传球",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; literal."
+ },
+ "side-centre-side passing": {
+  "zh": "边-中-边传球",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; literal."
+ },
+ "full-court passing lay-ups": {
+  "zh": "全场传球上篮",
+  "source": "Built from 全场 / 传球 / 上篮 (Mini CN p.29); unconfirmed as a drill name."
+ },
+ "blitz (USAB: continuous 2 on 1 / 3 on 2 with outlet lines)": {
+  "zh": "连续2打1 / 连续3打2",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; 2打1 / 3打2 per the glossary."
+ },
+ "outlet line": {
+  "zh": "出球队列",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; built from the glossary's outlet / 出球点."
+ },
+ "block, grab, chin (USAB, catching an imperfect pass)": {
+  "zh": "挡、抓、护",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; 护 = 把球护在下巴处 (glossary: chin the ball)."
+ },
+ "imperfect (errant) pass": {
+  "zh": "不到位的传球",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; plain description."
+ },
+ "meet the pass": {
+  "zh": "迎球",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; everyday coaching wording."
+ },
+ "two-ball partner passing": {
+  "zh": "双球对传",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; literal."
+ },
+ "above-shoulder passing (one hand)": {
+  "zh": "肩上高度单手传球",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; plain description of USAB p.230 (not the overhand pass 肩上传球)."
+ },
+ "passing off the dribble": {
+  "zh": "运球中传球",
+  "source": "Built from 运球 and 传球 (Mini CN p.14 and passim); unconfirmed as a term."
+ },
+ "live dribble": {
+  "zh": "活球运球",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; plain description (the player has not yet used the dribble)."
+ },
+ "perimeter entry pass": {
+  "zh": "外线入球",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; built as the counterpart of 内线入球 (post entry pass, glossary)."
+ },
+ "pass by the ear": {
+  "zh": "从耳边传过",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; plain description of USAB p.232."
+ },
+ "outside hand": {
+  "zh": "外侧手",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; plain description."
+ },
+ "pass into the run (lead the receiver)": {
+  "zh": "把球传到跑动路线上（传提前量）",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; plain description of DBB \"in den Lauf passen\" / USAB \"lead the teammate\"."
+ },
+ "give-and-go pass (DBB Doppelpass: A to B and straight back)": {
+  "zh": "二过一",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; the usual Chinese word for a one-two. The glossary's give and go = 传切 is a pass and cut; Doppelpass is the return pass, hence 二过一."
+ },
+ "hands like a net (DBB Netzhaltung)": {
+  "zh": "双手成网状",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; the batch-16 item Basic passes says 双手成“W”形（一张网）."
+ },
+ "mat trolley (DBB Mattenwagen)": {
+  "zh": "垫子车",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; usual PE wording."
+ },
+ "gymnastics ball": {
+  "zh": "体操球",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; usual PE wording."
+ },
+ "break the plane (of the lane line)": {
+  "zh": "越过（罚球区边线）",
+  "source": "Not in an opened Chinese source; built for batch 17 (passing), unconfirmed; plain description; 罚球区 per Mini CN p.17."
+ },
+ "Number passing / Tiger ball / Give-and-go game / Through the middle (DBB game names)": {
+  "zh": "数字传球 / 老虎球 / 二过一游戏 / 中路穿越",
+  "source": "Literal translations of the German titles Zahlenpassen, Tigerball, Doppelpass, Durch die Mitte; not in an opened Chinese source."
+ },
+ "form shooting (one-hand / two-hand, USA Basketball)": {
+  "zh": "投篮动作练习（单手 / 加辅助手）",
+  "source": "Not in an opened Chinese source; built for batch 17 (shooting group, USA Basketball Guidebook 2nd ed.); 'two-hand' in the book means the one-hand shot with the guide hand added, hence 加辅助手. Unconfirmed."
+ },
+ "self-pass (toss the ball to yourself with backspin)": {
+  "zh": "自抛球",
+  "source": "Not in an opened Chinese source; built for batch 17 (shooting group, USA Basketball Guidebook 2nd ed.); plain description, unconfirmed."
+ },
+ "hop (catch on two feet at once, USA Basketball)": {
+  "zh": "跳步（跳步接球）",
+  "source": "Built from 跳步急停 (Mini CN p.17, page-019 item 6: 跳步急停). Not the same as 'hop (on one foot)' = 单脚跳."
+ },
+ "outside foot": {
+  "zh": "外侧脚",
+  "source": "Not in an opened Chinese source; built for batch 17 (shooting group, USA Basketball Guidebook 2nd ed.); the pair of 内侧脚 (already in the glossary), unconfirmed."
+ },
+ "square up (to the rim)": {
+  "zh": "正对篮筐",
+  "source": "Built from 面向篮筐 (Mini CN p.47); plain wording, unconfirmed."
+ },
+ "ball in the air, feet in the air (USA Basketball cue)": {
+  "zh": "球在空中，脚在空中",
+  "source": "Not in an opened Chinese source; built for batch 17 (shooting group, USA Basketball Guidebook 2nd ed.); literal translation of the cue, unconfirmed."
+ },
+ "five-minute warm-up shooting routine": {
+  "zh": "五分钟热身投篮程序",
+  "source": "Not in an opened Chinese source; built for batch 17 (shooting group, USA Basketball Guidebook 2nd ed.); plain description, unconfirmed."
+ },
+ "free-throw routine": {
+  "zh": "罚球固定程序",
+  "source": "Built from 罚球 (Mini CN p.22, 4.2 item 8); 固定程序 is plain wording, unconfirmed."
+ },
+ "overhand lay-up": {
+  "zh": "高手上篮",
+  "source": "Built from 上篮 (Mini CN p.29); 高手 as the opposite of 低手 (低手上篮 already in the glossary). Unconfirmed."
+ },
+ "finger roll (underhand lay-up off the fingertips)": {
+  "zh": "挑篮",
+  "source": "Not in an opened Chinese source; everyday Chinese coaching word for the finger roll, unconfirmed."
+ },
+ "reverse lay-up": {
+  "zh": "反手上篮",
+  "source": "Not in an opened Chinese source; everyday Chinese coaching word, unconfirmed."
+ },
+ "overhead lay-up / baby hook": {
+  "zh": "头上方上篮 / 小勾手",
+  "source": "Not in an opened Chinese source; built for batch 17 (shooting group, USA Basketball Guidebook 2nd ed.); 勾手 as in 勾手传球 (already in the glossary). Unconfirmed."
+ },
+ "Mikan drill (three-way Mikan)": {
+  "zh": "麦肯练习（三种方式）",
+  "source": "Not in an opened Chinese source; transliteration of George Mikan's name as commonly written (麦肯), unconfirmed."
+ },
+ "lane line": {
+  "zh": "罚球区边线",
+  "source": "Built from 罚球区 (Mini CN p.17 item 9) and 边线 (Mini CN p.18 item 11); same wording as the 'break the plane (of the lane line)' entry. Unconfirmed."
+ },
+ "short-arm (not extending the arm on the shot)": {
+  "zh": "缩手",
+  "source": "Not in an opened Chinese source; built for batch 17 (shooting group, USA Basketball Guidebook 2nd ed.); everyday coaching wording, unconfirmed."
+ },
+ "open court / half court (shooting off the dribble)": {
+  "zh": "全场开放 / 半场",
+  "source": "半场 from Mini CN (半场 for half court); 全场开放 plain description, unconfirmed."
+ },
+ "follow up (a missed shot) / put-back": {
+  "zh": "跟进补篮",
+  "source": "Built for the DBB Bump game (Nachsetzen); 补篮 is everyday coaching wording, not found in an opened official source."
+ },
+ "korbball stand (a basket on a pole, DBB Korbballständer)": {
+  "zh": "立柱小篮筐",
+  "source": "Built for the DBB mini guide p.58 (Korbballständer); plain description, unconfirmed. The earlier Shooting course item says 篮球架 for the same German word."
+ },
+ "size-4 ball (DBB 4er Ball)": {
+  "zh": "4号球",
+  "source": "Standard ball-size wording; not found in an opened basketball source."
+ },
+ "two-step rhythm (of the lay-up, DBB 2er-Rhythmus)": {
+  "zh": "（上篮的）两步节奏",
+  "source": "Built from 上篮 (Mini CN p.29) and 节奏 (Mini CN p.13 item 12); unconfirmed."
+ },
+ "Bump / Lay-up ball / Cone shooting game (DBB game names)": {
+  "zh": "Bump投篮 / 上篮球 / 标志桶投篮赛",
+  "source": "Bump kept as the game's English name; 上篮球 literal for Korblegerball; 标志桶投篮赛 for Hütchen-Wurfspiel (标志桶 already in the glossary). Built, unconfirmed."
  }
 }

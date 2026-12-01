@@ -1,0 +1,46 @@
+{
+  "shooting.2": {
+    "technical": [
+      "U10|routine|Shooting ideas for beginners",
+      "U8|routine|Form shooting progression"
+    ],
+    "game": "U7|routine|Around the World",
+    "note": "Shooting at a hoop, one hand then two, is the last stage of the existing Form shooting progression (USA Basketball Introductory Skill 5, re-checked against the second edition p.95–96; tagged in batch 16, unchanged). The DBB p.58 shooting set-ups are added as varied beginners' practice; that page does not speak of one hand or two. The game is the library's existing Around the World (FIBA Mini / Start Coaching), which the DBB p.60 prints as the same game; its DBB-only harder versions are not in the library. Order swapped on the checker's advice: the DBB beginners' page first, then the USA Basketball form progression. Around the World: the library item moves a player on after three misses at a spot; the DBB page has no such rule (its harder version sends the player back after 2–3 misses)."
+  },
+  "shooting.3": {
+    "technical": [
+      "U10|routine|One-hand form shooting",
+      "U10|routine|Two-hand form shooting, no jump",
+      "U10|routine|Two-hand form shooting with a jump",
+      "U10|routine|Two-hand shooting from a self-pass",
+      "U10|routine|Two-hand shooting from a hop",
+      "U10|routine|Five-minute warm-up shooting routine"
+    ],
+    "game": "U10|smallGames|Bump, no one out",
+    "note": "The rung map's list is USA Basketball Foundational Shooting Skills 1–5 in the book's order; the five-minute routine strings the first four together, so it comes last."
+  },
+  "shooting.4": {
+    "technical": [
+      "U10|routine|Lay-ups from the strong side",
+      "U10|routine|Shooting from a pass, standing",
+      "U10|routine|Shooting off a pass, one-two step",
+      "U10|routine|Shooting off a pass, on a hop",
+      "U10|routine|Shooting off one dribble, one-two step",
+      "U10|routine|Free-throw routine"
+    ],
+    "game": "U10|game|Lay-up ball",
+    "note": "'Shooting from a pass standing, on a one-two step, on a hop' is read as Foundational Skills 7, 8 and 9 (the book's titles); Skill 7 itself also moves from a one-two step to a hop. The weak-side lay-up drill (p.179) is not in the slot — the rung map names the strong side."
+  },
+  "shooting.5": {
+    "technical": [
+      "U10|routine|Finger roll lay-up",
+      "U10|routine|Reverse lay-up",
+      "U10|routine|Three-way Mikan drill",
+      "U10|routine|Finishing a lay-up with contact",
+      "U10|routine|Shooting off the dribble on a hop",
+      "U10|routine|Shooting off the dribble, one-two step: open court and half court"
+    ],
+    "game": "U10|smallGames|Cone shooting game",
+    "note": "USA Basketball Advanced Shooting Skills 1–5 in the book's order (finishes, then off the dribble). Finger roll and reverse lay-up are skill descriptions without a drill set-up; the reverse lay-up's drill is the Three-way Mikan. The book's Skill 6 (three-point shooting) is not named by the rung map and was not written."
+  }
+}

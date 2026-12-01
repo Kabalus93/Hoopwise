@@ -2635,5 +2635,373 @@
   "notDrawn": "Players start anywhere around the paint — no positions to draw.",
   "fibaNameZh": null,
   "zhReviewed": false
+ },
+ {
+  "key": "U10|routine|Lay-ups from the strong side",
+  "age": "U10",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Lay-ups from the strong side",
+  "nameZh": "强侧上篮",
+  "source": "USAB Youth Development Guidebook p.176–177, 179",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.176–177 and 179, Foundational Level, Shooting, Skill 6: Layups, Drill 1: From the Strong Side",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Lay-up footwork first without a dribble: at a 45-degree angle two steps from the basket on the strong side (here the right), step with the right foot, plant the left, drive the right knee and the right elbow up together and shoot off the square on the backboard. Then a step further back with one dribble, later two.",
+  "howItRunsZh": "先不运球学上篮脚步：在强侧（这里是右侧）与篮板成45度、离篮筐两步远的位置，右脚迈出，左脚踏地，右膝和右肘一起上提，打板上方的小方框上篮。然后后退一步加一次运球，再到两次。",
+  "steps": [
+   "Begin without a dribble, on the strong side (described here for the right side).",
+   "Stand at a 45-degree angle on the right side of the basket, two steps away, holding the ball at waist level.",
+   "Take one step with the right foot, then plant the left foot and drive the right knee upward.",
+   "The right knee and right elbow rise together (picture a string tying them): drive upward, jump toward the backboard and shoot with the right hand.",
+   "Follow through as in the shooting skills, and aim for the square on the backboard.",
+   "Let the momentum of the steps take you straight up or slightly ahead of the take-off spot — more upward than out toward the baseline.",
+   "Once the footwork is comfortable, move back a step and add a dribble, still ending right-then-left and driving the right knee up."
+  ],
+  "stepsZh": [
+   "先不运球，从强侧开始（这里以右侧为例）。",
+   "站在篮筐右侧、与篮板成45度、离篮筐两步远的位置，把球拿在腰部高度。",
+   "右脚迈一步，然后左脚踏地，右膝向上提。",
+   "右膝和右肘一起上提（想象有一根绳子把它们连在一起）：向上发力，朝篮板跳起，用右手投篮。",
+   "像投篮练习一样做跟随动作，瞄准篮板上的小方框。",
+   "让迈步的惯性把你带向正上方或起跳点稍前——向上为主，而不是向底线冲出去。",
+   "脚步熟练后，后退一步加一次运球，最后仍是先右后左的脚步，右膝上提上篮。"
+  ],
+  "points": [
+   "Develop correct footwork and proper knee drive.",
+   "Use both hands.",
+   "Control momentum.",
+   "Use the backboard properly.",
+   "Develop a comfort level using a dribble into the footwork.",
+   "Keep the 45-degree angle: it is the ideal angle in a game and makes the backboard easier to use."
+  ],
+  "pointsZh": [
+   "练好正确的脚步和膝盖上提。",
+   "两只手都要用。",
+   "控制好惯性。",
+   "正确利用篮板。",
+   "熟练运球接上篮脚步。",
+   "保持45度角：这是比赛中最理想的上篮角度，更容易利用篮板。"
+  ],
+  "variations": [
+   "As the player improves, add two dribbles, and so on."
+  ],
+  "variationsZh": [
+   "队员进步后，增加到两次运球，依此类推。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.176–177, 179 (PDF page rule: printed 2n−4/2n−3). The page layout is split: the drill starts on p.176, its points of emphasis are on p.177 and the rest is on p.179. The book's next drill, From the Weak Side (p.179), is not in this item — the rung map names the strong side.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Lay-up finishes",
+   "nameZh": "上篮终结进阶",
+   "level": 1,
+   "block": "skills",
+   "summary": "USA Basketball's lay-ups in the book's order: the strong-side overhand lay-up (Foundational), then the finger roll, the reverse lay-up, the three-way Mikan drill and finishing with contact (Advanced) (Youth Development Guidebook, 2nd ed., p.176–179, 260–265).",
+   "summaryZh": "美国篮协上篮，按书中顺序：强侧高手上篮（基础级），然后挑篮、反手上篮、三种方式麦肯练习和对抗中上篮（高级）（《青少年发展指南》第二版第176–179、260–265页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Finger roll lay-up",
+  "age": "U10",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Finger roll lay-up",
+  "nameZh": "挑篮",
+  "source": "USAB Youth Development Guidebook p.260–262",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.260 and 262, Advanced Level, Shooting, Skill 1: Layups: Finger Roll",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The next step after the overhand lay-up: the same footwork and mechanics, but the ball rolls off the fingertips with the palm up, an underhand lay-up that reaches beyond or under a defender and gives a quicker, softer release off the backboard.",
+  "howItRunsZh": "高手上篮之后的下一步：脚步和动作相同，但球从指尖滚出、手掌向上，是一种低手上篮，可以伸到防守人够不到的地方或从下方出手，出手更快、更柔和，打板更容易。",
+  "steps": [
+   "Use the same footwork and mechanics as the overhand lay-up.",
+   "Extend upward with the ball in both hands, the shooting hand underneath it.",
+   "As the arm extends, roll the ball off the fingertips, palm up, fingers reaching toward the square on the backboard.",
+   "The middle finger touches the ball last, like the follow-through of a jump shot.",
+   "Get a feel for how the ball leaves the hand and what spin the backboard needs at each angle."
+  ],
+  "stepsZh": [
+   "脚步和动作与高手上篮相同。",
+   "双手持球向上伸展，投篮手在球的下方。",
+   "手臂伸展时，让球从指尖滚出，手掌向上，手指伸向篮板上的小方框。",
+   "中指最后离球，就像跳投的跟随动作。",
+   "体会球离手的感觉，以及不同角度打板需要怎样的旋转。"
+  ],
+  "points": [
+   "Same footwork and mechanics as the overhand lay-up.",
+   "Extend the shooting arm (do not short-arm it).",
+   "Follow through with the palm facing upward.",
+   "Learn the spin the backboard needs for the angle of the lay-up."
+  ],
+  "pointsZh": [
+   "脚步和动作与高手上篮相同。",
+   "投篮手臂伸直（不要缩手）。",
+   "跟随动作时手掌向上。",
+   "根据上篮角度，学会打板需要的旋转。"
+  ],
+  "variations": [
+   "Once the strong side (shooting hand) is comfortable, move to the weak side."
+  ],
+  "variationsZh": [
+   "强侧（投篮手）熟练后，换到弱侧。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.260–262 (PDF page rule: printed 2n−4/2n−3). The skill's text is on p.260 (p.261 is a photograph) and its points of emphasis on p.262. A skill description: the book gives no drill set-up.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Lay-up finishes",
+   "nameZh": "上篮终结进阶",
+   "level": 2,
+   "block": "skills",
+   "summary": "USA Basketball's lay-ups in the book's order: the strong-side overhand lay-up (Foundational), then the finger roll, the reverse lay-up, the three-way Mikan drill and finishing with contact (Advanced) (Youth Development Guidebook, 2nd ed., p.176–179, 260–265).",
+   "summaryZh": "美国篮协上篮，按书中顺序：强侧高手上篮（基础级），然后挑篮、反手上篮、三种方式麦肯练习和对抗中上篮（高级）（《青少年发展指南》第二版第176–179、260–265页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Reverse lay-up",
+  "age": "U10",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Reverse lay-up",
+  "nameZh": "反手上篮",
+  "source": "USAB Youth Development Guidebook p.262",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.262, Advanced Level, Shooting, Skill 2: Layups: Reverse Layup",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Similar to the underhand lay-up, but approached from underneath the rim; used when a defender comes from behind, it cuts the defender off and uses the rim as protection. Two ways — back to the middle of the court (preferred, the body protects the ball) or back to the baseline — and both are learned.",
+  "howItRunsZh": "与低手上篮相似，但从篮筐下方的角度接近；用于防守人从身后追来时，可以切断防守人，并利用篮筐作保护。有两种方式——背对球场中间（首选，用身体护球）或背对底线——两种都要学。",
+  "steps": [
+   "Take two steps before the shot, as in any lay-up.",
+   "Raise the arm and the knee on the shooting side at the same time.",
+   "The shot will most likely be underhand, with the spin that makes the ball come back toward the rim off the backboard.",
+   "Back to the middle of the court (the preferred way): use the body to protect the ball and create space, extending the arms out and away from the body.",
+   "Back to the baseline: the same principles; put on the spin that makes the ball bounce back toward the rim."
+  ],
+  "stepsZh": [
+   "和所有上篮一样，出手前迈两步。",
+   "投篮一侧的手臂和膝盖同时上提。",
+   "出手多半是低手，给球加上旋转，让球打板后弹回篮筐。",
+   "背对球场中间（首选方式）：用身体护球、创造空间，手臂向外伸、远离身体。",
+   "背对底线：原则相同；加上让球弹回篮筐的旋转。"
+  ],
+  "points": [
+   "Proper footwork and mechanics of a lay-up.",
+   "Underhand lay-up.",
+   "Understand which way the ball must spin.",
+   "Extend the arm fully.",
+   "Use the body when able."
+  ],
+  "pointsZh": [
+   "上篮的脚步和动作要正确。",
+   "低手上篮。",
+   "明白球应该向哪个方向旋转。",
+   "手臂完全伸直。",
+   "能用身体时就用身体。"
+  ],
+  "verification": "corrected",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.262 (PDF page rule: printed 2n−4/2n−3). A skill description: the book gives no set-up for it; its drill is the Three-way Mikan (written separately). Checker: howItRuns adds 'finished on the other side': the book (p.262) says only that the difference from the underhand lay-up is 'the angle of the approach from underneath the rim'; and it leaves out that the reverse lay-up cuts the defender off. Rewritten from the book's words (EN and ZH).; steps[2] 'Shoot underhand' turns into an instruction what the book gives as likely: 'The shot itself will most likely be shot underhand'. Fixed (EN and ZH).",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Lay-up finishes",
+   "nameZh": "上篮终结进阶",
+   "level": 3,
+   "block": "skills",
+   "summary": "USA Basketball's lay-ups in the book's order: the strong-side overhand lay-up (Foundational), then the finger roll, the reverse lay-up, the three-way Mikan drill and finishing with contact (Advanced) (Youth Development Guidebook, 2nd ed., p.176–179, 260–265).",
+   "summaryZh": "美国篮协上篮，按书中顺序：强侧高手上篮（基础级），然后挑篮、反手上篮、三种方式麦肯练习和对抗中上篮（高级）（《青少年发展指南》第二版第176–179、260–265页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Three-way Mikan drill",
+  "age": "U10",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Three-way Mikan drill",
+  "nameZh": "三种方式麦肯练习",
+  "source": "USAB Youth Development Guidebook p.263–264",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.263–264, Advanced Level, Shooting, Skill 2: Layups: Reverse Layup, Drill 1: Layups; Three-Way Mikan",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Continuous lay-ups alternating from one side of the rim to the other, with three finishes: overhand tight from the shoulder, overhead out wide like a baby hook (both back to the middle), and underhand out wide (back to the baseline). The feet move while the ball comes through the net and the ball stays high.",
+  "howItRunsZh": "在篮筐两侧连续交替上篮，有三种终结方式：贴近肩部的高手上篮、远离肩部像小勾手一样的头上方上篮（这两种背对球场中间），以及远离肩部的低手上篮（背对底线）。球穿过篮网时脚已经在动，球始终保持在高处。",
+  "steps": [
+   "Shoot continuous lay-ups, alternating from one side of the rim to the other.",
+   "Finish 1: overhand lay-up, tight, from the shoulder, back facing the middle of the court.",
+   "Finish 2: overhead lay-up, out wide away from the shoulder (similar to a baby hook), back facing the middle of the court.",
+   "Finish 3: underhand lay-up, out wide away from the shoulder, back facing the baseline.",
+   "Keep the same footwork: the knee and the shooting hand rise together.",
+   "Get your feet moving while the ball is coming through the net, so the next lay-up goes up at once.",
+   "Keep the ball high through the whole drill; never bring it down.",
+   "End the drill with a time limit, a number of shots, or a target number of makes for each player."
+  ],
+  "stepsZh": [
+   "在篮筐两侧连续交替上篮。",
+   "方式1：高手上篮，贴近肩部出手，背对球场中间。",
+   "方式2：头上方上篮，远离肩部向外出手（类似小勾手），背对球场中间。",
+   "方式3：低手上篮，远离肩部向外出手，背对底线。",
+   "脚步不变：膝盖和投篮手同时上提。",
+   "球穿过篮网时脚就要动起来，这样接住球就能马上再上篮。",
+   "整个练习中球都保持在高处，不要放低。",
+   "用限定时间、限定投篮次数或每人要投进的目标数来结束练习。"
+  ],
+  "points": [
+   "Proper, quick, efficient footwork.",
+   "Jump up, not out; control momentum and body.",
+   "Move while the ball is in the air, for speed.",
+   "The correct type of finish with the proper spin.",
+   "Extended arm.",
+   "Finish off the backboard.",
+   "Master every type of finish — any of them may be needed in a game."
+  ],
+  "pointsZh": [
+   "脚步正确、快速、高效。",
+   "向上跳，不要向外冲；控制好惯性和身体。",
+   "球在空中时就移动，提高速度。",
+   "终结方式正确，旋转合适。",
+   "手臂伸直。",
+   "打板终结。",
+   "每种终结方式都要掌握——比赛中哪一种都可能用到。"
+  ],
+  "variations": [
+   "Raise the target number of makes in a set time, to fit the player's ability and the type of finish."
+  ],
+  "variationsZh": [
+   "根据队员能力和终结方式，提高限定时间内要投进的数量。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.263–264 (PDF page rule: printed 2n−4/2n−3). The book lists three ways to end the drill; kept as one step. 'Overhead layup (… similar to baby hook)' kept as printed.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Lay-up finishes",
+   "nameZh": "上篮终结进阶",
+   "level": 4,
+   "block": "skills",
+   "summary": "USA Basketball's lay-ups in the book's order: the strong-side overhand lay-up (Foundational), then the finger roll, the reverse lay-up, the three-way Mikan drill and finishing with contact (Advanced) (Youth Development Guidebook, 2nd ed., p.176–179, 260–265).",
+   "summaryZh": "美国篮协上篮，按书中顺序：强侧高手上篮（基础级），然后挑篮、反手上篮、三种方式麦肯练习和对抗中上篮（高级）（《青少年发展指南》第二版第176–179、260–265页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Finishing a lay-up with contact",
+  "age": "U10",
+  "block": "routine",
+  "type": "layups",
+  "group": "Lay-ups and finishing",
+  "kind": "activity",
+  "name": "Finishing a lay-up with contact",
+  "nameZh": "对抗中上篮",
+  "source": "USAB Youth Development Guidebook p.264–265",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.264–265, Advanced Level, Shooting, Skill 3: Layups: Finishing With Contact",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A coach with a blocking pad gives the contact. From the elbow the player takes two dribbles down the lane line, turns 90° at the block straight at the rim off two feet, leads with the shoulder parallel to the baseline so the body takes the contact, and finishes with the outside hand, the ball kept on the outside shoulder.",
+  "howItRunsZh": "由教练拿护垫给出身体接触。队员从肘区沿罚球区边线运球两次，到低位时双脚蹬地转90度直冲篮筐，双肩与底线平行、肩部领先，用身体承受接触，球放在外侧肩上，用外侧手完成上篮。",
+  "steps": [
+   "A coach holds a blocking pad and gives the contact — on the shoulders and body, never the knee area or the head.",
+   "Start at the elbow and take two dribbles down the lane line toward the rim.",
+   "At the block, change direction and go straight at the rim instead of toward the baseline — a 90° turn.",
+   "As you change direction, plant the outside foot and push off it toward the rim, changing direction off two feet.",
+   "Keep the shoulders parallel to the baseline and lead with the shoulder, so the body protects the ball; the lead shoulder takes the contact.",
+   "Keep the ball on the outside shoulder and finish with an overhand lay-up; if the defender takes the inside hand away, finish with the outside hand."
+  ],
+  "stepsZh": [
+   "教练拿护垫给出接触——只碰肩部和身体，绝不碰膝盖或头部。",
+   "从肘区出发，沿罚球区边线向篮筐运球两次。",
+   "到低位时变向，直接冲向篮筐，而不是冲向底线——转90度。",
+   "变向时外侧脚踏地并蹬向篮筐，用双脚完成变向。",
+   "双肩与底线保持平行，用肩部领先，让身体保护球；领先的肩承受接触。",
+   "球放在外侧肩上，用高手上篮完成；如果防守人封住内侧手，就用外侧手完成。"
+  ],
+  "points": [
+   "A coach should hold the pad, for safety.",
+   "Use the body to absorb contact; keep the ball away.",
+   "Finish on the outside of the body; extend the arm.",
+   "Take off from two feet; change direction to absorb contact.",
+   "Don't anticipate contact; be able to finish if not hit.",
+   "Embrace contact."
+  ],
+  "pointsZh": [
+   "为了安全，由教练拿护垫。",
+   "用身体承受接触；把球护在远处。",
+   "在身体外侧完成上篮；手臂伸直。",
+   "双脚起跳；通过变向来承受接触。",
+   "不要预判接触；没被碰到也要能完成上篮。",
+   "勇于接受身体接触。"
+  ],
+  "variations": [
+   "Finish on both sides of the court while absorbing contact.",
+   "Change when the contact comes and from which angle (never the head or knees), and finish from different angles with different finishes."
+  ],
+  "variationsZh": [
+   "在球场两侧都练习承受接触完成上篮。",
+   "改变接触的时机和角度（绝不碰头部和膝盖），并从不同角度、用不同方式完成上篮。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.264–265 (PDF page rule: printed 2n−4/2n−3). The book names the elbow, the lane line and the block but not the side, and the coach's spot is not fixed; not drawn. Named apart from the library's Jr. NBA 'Finishing Through Contact' (U16), a different drill.",
+  "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
+  "rungs": [
+   "shooting.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Lay-up finishes",
+   "nameZh": "上篮终结进阶",
+   "level": 5,
+   "block": "skills",
+   "summary": "USA Basketball's lay-ups in the book's order: the strong-side overhand lay-up (Foundational), then the finger roll, the reverse lay-up, the three-way Mikan drill and finishing with contact (Advanced) (Youth Development Guidebook, 2nd ed., p.176–179, 260–265).",
+   "summaryZh": "美国篮协上篮，按书中顺序：强侧高手上篮（基础级），然后挑篮、反手上篮、三种方式麦肯练习和对抗中上篮（高级）（《青少年发展指南》第二版第176–179、260–265页）。"
+  }
  }
 ]

@@ -1,0 +1,253 @@
+[
+ {
+  "key": "U10|smallGames|Number passing",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "kind": "game",
+  "name": "Number passing",
+  "nameZh": "数字传球",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.54",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.54 in the contents (page 56 of the PDF) — original title: Zahlenpassen (exercise 1 of \"Passen und Fangen - Zahlenpassen, Fangspiel\"; exercise 2, the tag version, is a variation)",
+  "howItRuns": "Every player gets a number. Moving freely around the court, the players pass the ball in number order. In the tag version one or more taggers chase the others, who may pass one or more balls to each other; whoever holds a ball cannot be tagged.",
+  "howItRunsZh": "每名队员分到一个号码。队员在场地内自由移动，按号码顺序传球。捉人版本：一名或几名捉人者追其他人，被追的人可以互相传一个或几个球；手里有球的人不能被捉。",
+  "steps": [
+   "Give every player a number from 1 upwards.",
+   "Move freely around the court.",
+   "Pass the ball in number order: 1 to 2, 2 to 3, and so on."
+  ],
+  "stepsZh": [
+   "给每名队员一个号码，从1开始往上排。",
+   "在场地内自由移动。",
+   "按号码顺序传球：1传2，2传3，依此类推。"
+  ],
+  "variations": [
+   "Tag version: one or more taggers try to touch the other players; whoever is touched becomes a new tagger. The players being chased have one or more balls they may pass to each other, and whoever has a ball in their hands cannot be tagged.",
+   "Several teams move in the same court.",
+   "Say which kinds of pass may be used.",
+   "After their pass, everyone must do a task (for example touch a cone at the edge of the court).",
+   "When a number is called, the player with that number on the other team tries to steal the ball, or that player must score a basket as fast as possible."
+  ],
+  "variationsZh": [
+   "捉人版本：一名或几名捉人者设法触碰其他队员，被碰到的人成为新的捉人者。被追的人有一个或几个球，可以互相传，手里拿着球的人不能被捉。",
+   "几支队伍在同一块场地里移动。",
+   "规定可以使用哪些传球方式。",
+   "每人传球后都要完成一项任务（例如去摸一下场边的标志桶）。",
+   "叫到一个号码时，对方队伍中这个号码的队员设法抢球，或者这名队员要尽快投中一球。"
+  ],
+  "points": [
+   "Watch that there is no travelling when catching and passing, but take the children's level into account.",
+   "Players must watch their teammates and opponents and get out of the way, so there are no collisions.",
+   "In the tag version use soft balls at first, because at the start players do not always watch the passer.",
+   "Eye contact when passing and catching.",
+   "A good game to start a practice."
+  ],
+  "pointsZh": [
+   "注意传接球时不要走步，但要考虑孩子们的水平。",
+   "队员要观察队友和对手并及时避让，避免相撞。",
+   "捉人版本开始时用软球，因为一开始队员不一定会看着传球人。",
+   "传接球时要有眼神交流。",
+   "很好的开场游戏！"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.54 (contents; page 56 of the PDF), \"Zahlenpassen, Fangspiel\". The page's two exercises are number passing and number passing as a tag game; the second is kept as the first variation. Goals on the page: fast and accurate passing and catching, seeing teammates and opponents, peripheral vision, readiness to pass and catch on the move and under pressure. The last harder version (a called number) is translated as printed. Material: several basketballs or soft balls, cones. Guide: passing.2, game.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "passing.2"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|smallGames|Tiger ball",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "kind": "game",
+  "name": "Tiger ball",
+  "nameZh": "老虎球",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.53",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.53 in the contents (page 55 of the PDF) — original title: Tigerball (mit Werfen) (both exercises of \"Passen und Fangen - Tigerball (mit Werfen)\")",
+  "howItRuns": "Three players stand in a triangle or round a circle and pass; a defender in the middle tries to intercept. When the defender succeeds, the passer goes into the middle and the defender becomes a passer. With shooting, the triangle stands in front of a basket and may also shoot; a miss or a blocked shot means a change.",
+  "howItRunsZh": "三名队员站成三角形或围成一个圈互相传球，中间一名防守人设法拦截。防守人拦截成功，传球人就换到中间，防守人变成传球人。投篮版本：三角形站在篮前，还可以投篮；投篮不中或被防守人盖帽，就换人。",
+  "steps": [
+   "Three players stand in a triangle or around a circle and pass the ball to each other.",
+   "One defender in the middle tries to intercept the passes.",
+   "When the defender intercepts, the passer goes into the middle and the defender becomes a passer.",
+   "Tiger ball with shooting: the three stand in a triangle in front of a basket and may also shoot; if the shot misses or the defender blocks it, change."
+  ],
+  "stepsZh": [
+   "三名队员站成三角形或围成一个圈，互相传球。",
+   "中间一名防守人设法拦截传球。",
+   "防守人拦截成功时，传球人换到中间，防守人变成传球人。",
+   "投篮版老虎球：三人站成三角形在篮前，还可以投篮；投篮不中或被防守人盖帽，就换人。"
+  ],
+  "variations": [
+   "Also change when the defender touches the ball in the passer's hands, or (harder) touches the player with the ball.",
+   "Set the kind of pass: for example only bounce passes, only direct passes, only one-hand passes.",
+   "One foot is the pivot foot and may not move.",
+   "When a player scores, the defender has to do something (run round the group, a squat, a jump, and so on)."
+  ],
+  "variationsZh": [
+   "防守人碰到传球人手中的球，或者（更难）碰到持球队员时，也要换人。",
+   "规定传球方式：例如只能击地传球、只能直接传球、只能单手传球。",
+   "一只脚是轴心脚，不能移动。",
+   "有队员投中时，防守人要完成一项任务（绕小组跑一圈、深蹲、跳一下等）。"
+  ],
+  "points": [
+   "Space the passers so the defender has a realistic chance of intercepting. Do not allow lob passes.",
+   "In Tiger ball with shooting, the attackers may make at most three passes and must shoot by then, so the defender does not tire and defends hard. Attackers must be ready to shoot quickly.",
+   "Give tips on pass fakes and shot fakes.",
+   "Give tips on using the pivot to help the pass."
+  ],
+  "pointsZh": [
+   "传球人之间的距离要让防守人有真实的机会拦截。不允许抛高球。",
+   "投篮版老虎球中，进攻方最多传三次球，到第三次必须投篮，这样防守人不会累，会积极防守。进攻队员要随时准备快速投篮。",
+   "讲解传球假动作和投篮假动作的要点。",
+   "讲解如何利用转身帮助传球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.53 (contents; page 55 of the PDF), both exercises of the page (Tiger ball, Tiger ball with shooting). Goals on the page: fast, accurate passing, seeing the free teammate and the passing gap, deciding between pass and shot. Material: several basketballs or soft balls, cones. Close relative of the library's U7 \"Defender in the middle\" (Mini p.16) and U8 \"Keep Away Game\" (Jr. NBA); not a duplicate. Guide: passing.3, game.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "passing.3"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|game|Give-and-go game",
+  "age": "U10",
+  "block": "game",
+  "type": "games",
+  "kind": "game",
+  "name": "Give-and-go game",
+  "nameZh": "二过一游戏",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.84",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.84 in the contents (page 86 of the PDF) — original title: Doppelpass",
+  "howItRuns": "Two teams of three to five. A team scores a point when it completes two give-and-gos — player A to B, back to A, to B again. Passing only, no running with the ball, and only passes may be intercepted. After a point the ball is put down on the floor.",
+  "howItRunsZh": "两队，每队3–5人。一队完成两次二过一——A传B、B回传A、A再传B——得一分。只能传球，不能持球跑，防守只能拦截传球。得分后把球放在地上。",
+  "steps": [
+   "Make two teams of three to five children each.",
+   "A team scores a point when it completes two give-and-gos: player A to player B, back to A, and to B again.",
+   "Only passing is allowed — no running with the ball.",
+   "After a successful sequence, the ball must be put down on the floor."
+  ],
+  "stepsZh": [
+   "分成两队，每队3–5名孩子。",
+   "一队完成两次二过一得一分：A传给B，B回传A，A再传给B。",
+   "只允许传球——不能持球跑。",
+   "传球成功得分后，必须把球放在地上。"
+  ],
+  "variations": [
+   "Two balls.",
+   "Use a gymnastics ball or a basketball instead of a soft ball.",
+   "No putting the ball down after a point: pass straight on to another teammate.",
+   "Three teams."
+  ],
+  "variationsZh": [
+   "用两个球。",
+   "用体操球或篮球代替软球。",
+   "得分后不放下球，直接传给另一名队友。",
+   "三支队伍。"
+  ],
+  "points": [
+   "Start with a rather small court.",
+   "No knocking or taking the ball out of the ball holder's hands — only intercepting passes is allowed.",
+   "With two balls, counting is very hard and no player can keep count; exact points do not matter, and the coach can count along to help."
+  ],
+  "pointsZh": [
+   "开始时场地小一些。",
+   "不能把球从持球人手中打掉或抢走——只允许拦截传球。",
+   "用两个球时很难计分，队员自己无法计数；准确的分数不重要，教练可以帮忙计数。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.84 (contents; page 86 of the PDF), \"Doppelpass\" — a pass and return pass between the same two players (a one-two), named Give-and-go game in the rung map. Goals on the page: offering and orienting, playing together, using an advantage, switching quickly between attack and defence, player-to-player defence, passing learned implicitly. Material: one or two balls, markers for the court. The page does not say how the other team gets the ball after it is put down. Guide: passing.4, game.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|smallGames|Through the middle",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "kind": "game",
+  "name": "Through the middle",
+  "nameZh": "中路穿越",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.91",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.91 in the contents (page 93 of the PDF) — original title: Durch die Mitte",
+  "howItRuns": "A court of about 9 × 3 m in three equal fields, an upturned bench along each side of the middle field, two or three children in each field. The two outer teams pass balls to each other through the middle team, never above head height; the coach feeds balls in from one side. Balls the middle team intercepts go into the other bench; balls not caught that leave the court are lost.",
+  "howItRunsZh": "场地约9×3米，分成三个同样大小的区域，中间区域两侧各放一条倒扣的体操长凳，每个区域2–3名孩子。两侧的队伍隔着中间的队伍互相传球，传球不能高过头顶；教练从一侧把球给到外侧的队伍。中间队伍拦截到的球放进另一条长凳；没接住、出了场地的球就丢了。",
+  "steps": [
+   "Mark a court of about 9 × 3 m and divide it into three equal fields.",
+   "Put an upturned gymnastics bench along each side of the middle field.",
+   "Put two or three children in each field.",
+   "The two outer teams try to pass balls to each other through the middle team; no pass may go above head height.",
+   "The coach feeds balls in from one side to the outer teams.",
+   "Balls the middle team intercepts go into the other bench; balls not caught that leave the court are lost."
+  ],
+  "stepsZh": [
+   "划出约9×3米的场地，分成三个同样大小的区域。",
+   "在中间区域两侧各放一条倒扣的体操长凳。",
+   "每个区域站2–3名孩子。",
+   "两侧的队伍设法隔着中间的队伍互相传球；传球不能高过头顶。",
+   "教练从一侧把球给到外侧的队伍。",
+   "中间队伍拦截到的球放进另一条长凳；没接住、出了场地的球就丢了。"
+  ],
+  "variations": [
+   "The width of the court sets the difficulty.",
+   "The outer teams must pass to each other before they pass through the gap."
+  ],
+  "variationsZh": [
+   "场地的宽度决定难度。",
+   "外侧队伍必须先互相传一次，再从空隙中穿过去。"
+  ],
+  "points": [
+   "Several balls may be in play at once.",
+   "Two courts can easily be set up side by side and run by one coach standing in the middle between the benches.",
+   "Plays very well with both large and small groups."
+  ],
+  "pointsZh": [
+   "可以同时有几个球在场上。",
+   "两块场地可以并排摆放，由一名教练站在中间的长凳之间照看。",
+   "人多人少都很好玩。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.91 (contents; page 93 of the PDF). Goals on the page: recognising the gap, reading and anticipating opponents, learning to fake, passing learned implicitly. Material: two to four gymnastics benches, many different balls, cones, and a long rope clamped under the benches to mark the lines of the middle field. \"Kommen in die andere Bank\" is rendered literally (the intercepted balls are put into the other upturned bench); the page does not say more. Guide: passing.5, game; suits U10 and U12 as stage-5 work.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "passing.5"
+  ],
+  "role": "game",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft"
+ }
+]

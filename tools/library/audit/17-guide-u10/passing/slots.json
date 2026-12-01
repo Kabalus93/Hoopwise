@@ -1,0 +1,54 @@
+{
+ "passing.2": {
+  "technical": [
+   "U8|routine|Basic passes: against the wall, then in two lines",
+   "U10|routine|Two-hand bounce pass to a teammate",
+   "U10|routine|One-hand bounce pass to a teammate",
+   "U10|routine|Two-hand chest pass to a teammate",
+   "U10|routine|One-hand chest pass to a teammate",
+   "U10|routine|Catching a teammate's bounce and chest passes"
+  ],
+  "game": "U10|smallGames|Number passing",
+  "note": "Basic passes (DBB p.45, batch 16) is already tagged passing.1 and passing.2 and is not in this proposal; it opens the ladder because it is the wall-then-pairs introduction. The USA Basketball Introductory items are cited from the second edition (p.77–83)."
+ },
+ "passing.3": {
+  "technical": [
+   "U10|routine|Wrap-around bounce pass: the hand motion",
+   "U10|routine|Wrap-around bounce pass: the footwork",
+   "U10|routine|Overhead pass",
+   "U10|routine|Fake pass with three players",
+   "U10|routine|Imperfect pass: block, grab, chin"
+  ],
+  "game": "U10|smallGames|Tiger ball",
+  "note": "\"Stepping to meet the pass\" is a concept in the book (Meeting a Pass, p.151–152) that it reinforces inside every passing drill; there is no drill to write, so it has no item of its own (Catching a teammate's passes in passing.2 and Imperfect pass carry its first stage and its use)."
+ },
+ "passing.4": {
+  "technical": [
+   "U10|routine|Passing and catching on the move",
+   "U10|routine|Pass into the run behind an obstacle",
+   "U10|routine|Four-corner passing",
+   "U10|routine|Full-court passing lay-ups",
+   "U10|routine|Side-centre-side passing",
+   "U10|routine|Three-player weave",
+   "U10|compete|Half-court two-on-one",
+   "U10|compete|Full-court two-on-one",
+   "U10|compete|Full-court two-on-one blitz",
+   "U10|compete|Half-court three-on-two",
+   "U10|compete|Full-court three-on-two blitz"
+  ],
+  "game": "U10|game|Give-and-go game",
+  "note": "Full-court passing lay-ups refers to an alignment diagram the book does not print, so where the passers stand is left to the coach. Not written: the five-player weave (p.146–147) and the stand-alone Two-on-One and Three-on-Two principle drills (Drills 1 and 5), whose rules are folded into the half-court items' steps as the book's Drills 2 and 6 ask."
+ },
+ "passing.5": {
+  "technical": [
+   "U10|routine|Two-ball partner passing: one-hand chest and bounce",
+   "U10|routine|Above-shoulder passing with two balls",
+   "U10|routine|Passing off the dribble",
+   "U10|routine|Perimeter entry pass",
+   "U10|routine|Post entry pass",
+   "U10|routine|Front pivot to open a passing lane"
+  ],
+  "game": "U10|smallGames|Through the middle",
+  "note": "The book describes perimeter and post entry and the front pivot as skills, not drills with a set-up; the items keep its description as steps. \"Passing away from the defence\" (p.231) is a placement concept with no drill of its own; its words are used in the two entry items."
+ }
+}

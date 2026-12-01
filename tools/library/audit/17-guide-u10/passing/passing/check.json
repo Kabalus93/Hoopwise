@@ -1,0 +1,154 @@
+{
+ "U10|routine|Two-hand bounce pass to a teammate": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|One-hand bounce pass to a teammate": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Two-hand chest pass to a teammate": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|One-hand chest pass to a teammate": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Catching a teammate's bounce and chest passes": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Wrap-around bounce pass: the hand motion": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese: the book's 'painted line' is rendered 地线, which reads as 'ground wire' (electrical earth) — use 地上画的线 (howItRunsZh and stepsZh[5]). English is right."
+  ],
+  "fixed": {
+   "howItRunsZh": "两名队员，都站在原地。外绕击地传球多用于外线队员给内线传球，先学手部动作，并做得夸张一些：球放在一只手的手指指腹上，掌心向上，手翻转180度，把球击地传给队友。体会旋转让球怎样弹起，再加上辅助手，然后让球落在直线传球路线旁边的一条地上画的线的外侧，靠旋转把球带回队友那里。",
+   "stepsZh": [
+    "与一名队友一组，两人都站在原地。",
+    "把球放在一只手的手指指腹上，掌心向上。",
+    "手翻转180度，掌心向下，把球击地传给队友。",
+    "体会手翻转带来的旋转会让球怎样弹起。",
+    "加上辅助手，只用来控制和保护球。",
+    "让球落在直线传球路线旁边那条地上画的线的外侧，靠旋转把球带回队友那里。"
+   ]
+  }
+ },
+ "U10|routine|Wrap-around bounce pass: the footwork": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Overhead pass": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Fake pass with three players": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Imperfect pass: block, grab, chin": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Passing and catching on the move": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Pass into the run behind an obstacle": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Four-corner passing": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese pointsZh[1] '传到跑动中的队员脚下' says 'pass to the moving player's feet' — the book's point is 'hit player in stride, pass ahead of current location if in movement' (p.144). Corrected. English is right."
+  ],
+  "fixed": {
+   "pointsZh": [
+    "传球干脆。",
+    "传球不打断跑动队员的步伐：队员在移动时，把球传到其当前位置的前方。",
+    "击中目标。",
+    "接球人示意目标。",
+    "接球和传球之间不要走步。"
+   ]
+  }
+ },
+ "U10|routine|Full-court passing lay-ups": {
+  "verdict": "fix",
+  "problems": [
+   "Step 1 'Line players up along the floor' adds a placement the book does not give: p.144 says only 'with players aligned as depicted in the diagram', and no diagram is printed (rendered PDF page 74 checked — none on the page). Step 1 now says so (stepsZh[0] likewise). Everything else agrees with p.144. Note for Luther: without the alignment the drill cannot be set up exactly as the book means; it is usable only with the coach choosing where the passers stand."
+  ],
+  "fixed": {
+   "steps": [
+    "Set up stationary passers and players on the move who shoot the lay-ups; the book places them by a diagram it does not print, so where the passers stand is the coach's choice.",
+    "Complete three passes before the lay-up at one end of the floor.",
+    "The pass that leads to the lay-up is a bounce pass; every other pass is a chest pass.",
+    "The lay-up shooters keep going for the allotted time.",
+    "When the time is up, the stationary players become the shooters, and the shooters stationary.",
+    "Do not travel between the catch and the pass."
+   ],
+   "stepsZh": [
+    "安排原地传球人和跑动上篮的队员；书中按一张没有印出的站位图排位，传球人站在哪里由教练决定。",
+    "在场地一端上篮之前完成三次传球。",
+    "形成上篮的那一传是击地传球，其余都是胸前传球。",
+    "上篮队员在规定时间内一直练。",
+    "时间到后，原地传球人变成上篮队员，上篮队员变成原地传球人。",
+    "接球和传球之间不要走步。"
+   ]
+  }
+ },
+ "U10|routine|Side-centre-side passing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Three-player weave": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Half-court two-on-one": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Full-court two-on-one": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Full-court two-on-one blitz": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Half-court three-on-two": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Full-court three-on-two blitz": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Two-ball partner passing: one-hand chest and bounce": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Above-shoulder passing with two balls": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Passing off the dribble": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Perimeter entry pass": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Post entry pass": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Front pivot to open a passing lane": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

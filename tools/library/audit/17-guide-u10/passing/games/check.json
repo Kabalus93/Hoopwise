@@ -1,0 +1,25 @@
+{
+ "U10|smallGames|Number passing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Tiger ball": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|game|Give-and-go game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|smallGames|Through the middle": {
+  "verdict": "fix",
+  "problems": [
+   "suits lists U10 and U12; in this batch U12 is added only for USA Basketball Advanced-level work (the footwork checker fixed Team gate dribble the same way), and this is a DBB mini-guide game. Fixed to U10. Text agrees with DBB p.91 (PDF 93)."
+  ],
+  "fixed": {
+   "suits": [
+    "U10"
+   ]
+  }
+ }
+}

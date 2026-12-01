@@ -1,0 +1,1752 @@
+[
+ {
+  "key": "U10|routine|Two-hand bounce pass to a teammate",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Two-hand bounce pass to a teammate",
+  "nameZh": "双手击地传球给队友",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.77–78",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.77–78, Introductory Level, Passing and Receiving, Skill 2: Bounce Pass to Teammate, Drill 1: Two-Hand Bounce Pass",
+  "howItRuns": "Once players use proper passing technique consistently with a coach or a wall, they make the two-hand bounce pass to a teammate. The passer starts in triple threat facing the teammate; the receiver gives a two-hand target at waist level, catches on a two-foot jump stop and goes straight into triple threat. Then they switch roles.",
+  "howItRunsZh": "队员向教练或墙传球时能稳定使用正确技术后，开始把双手击地传球传给队友。传球人以三威胁姿势面对队友开始；接球人在腰部高度用双手做目标，双脚跳步急停接球，立即做成三威胁姿势。然后交换角色。",
+  "steps": [
+   "Start in triple-threat position, facing a teammate.",
+   "Make the two-hand bounce pass with the teammate as the target.",
+   "Receiver: give a two-hand target around waist level for the pass.",
+   "Receiver: catch the ball on a two-foot jump stop and get straight into triple-threat position.",
+   "Switch passing and receiving roles."
+  ],
+  "stepsZh": [
+   "以三威胁姿势开始，面对一名队友。",
+   "以队友为目标做双手击地传球。",
+   "接球人：在腰部高度用双手做传球目标。",
+   "接球人：双脚跳步急停接球，立即做成三威胁姿势。",
+   "传球人和接球人交换角色。"
+  ],
+  "points": [
+   "Triple-threat position to start and finish.",
+   "Step into the pass, toward the receiver.",
+   "Push the pass from waist level (strong passes as the skill is learned).",
+   "Proper follow-through, toward the line on the floor.",
+   "The receiver gives a two-hand target and catches on a jump stop."
+  ],
+  "pointsZh": [
+   "以三威胁姿势开始和结束。",
+   "向接球人方向迈步传球。",
+   "从腰部高度推送传球（技术掌握后传得更有力）。",
+   "跟随动作正确，指向地上的线。",
+   "接球人用双手做目标，跳步急停接球。"
+  ],
+  "variations": [
+   "Players can begin to talk to each other: call for the ball and say whom it is being passed to."
+  ],
+  "variationsZh": [
+   "队员可以开始互相交流：要球，并说出要传给谁。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.77–78 (PDF pages 40–41). The two-hand bounce pass itself is the Introductory Skill 1 drill (p.75–76), which the library already has as \"Bounce pass and chest pass to a coach\" (USAB Part 2). Guide: passing.2, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.2"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Passing to a teammate",
+   "nameZh": "传球给队友",
+   "level": 1,
+   "block": "warmup",
+   "summary": "USA Basketball's Introductory passing to a teammate in the book's order: the two-hand and then the one-hand bounce pass, the two-hand and then the one-hand chest pass, then catching a teammate's passes with a \"W\" target on a jump stop (Youth Development Guidebook, 2nd ed., p.77–83).",
+   "summaryZh": "美国篮协入门级传球给队友，按书中顺序：双手击地传球、单手击地传球、双手胸前传球、单手胸前传球，然后用“W”形手型做目标、跳步急停接队友的传球（《青少年发展指南》第二版第77–83页）。"
+  }
+ },
+ {
+  "key": "U10|routine|One-hand bounce pass to a teammate",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "One-hand bounce pass to a teammate",
+  "nameZh": "单手击地传球给队友",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.78",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.78, Introductory Level, Passing and Receiving, Skill 2: Bounce Pass to Teammate, Drill 2: One-Hand Bounce Pass",
+  "howItRuns": "Once the two-hand bounce pass is comfortable, the same pass with one hand: triple threat and a step toward the target as before, the passing hand moved directly behind the ball (wrist flexed back, the thumbs forming a T), the guide hand on the side, pushing through so the fingers point at the floor. Both hands are practised; the receiver catches as before.",
+  "howItRunsZh": "双手击地传球熟练后，用单手做同样的传球：和前面一样从三威胁姿势开始、向目标迈步；传球手移到球的正后方（手腕后屈，两拇指成“T”字形），辅助手放在球侧，推送球，结束时手指指向地面。左右手都练；接球人和前面一样接球。",
+  "steps": [
+   "Start in triple-threat position facing your teammate, ready to step toward the target as before.",
+   "Move the passing hand from the side of the ball to directly behind it, the wrist flexed back, so the thumbs form a T.",
+   "Keep the other hand — the guide hand — on the side of the ball for control.",
+   "Step forward and push through the ball with the hand behind it, the four fingers finishing pointed at the floor.",
+   "Step into the pass with one foot and keep the pivot foot still; pass with each hand.",
+   "Receiver: give a two-hand target and catch on a jump stop, as before."
+  ],
+  "stepsZh": [
+   "以三威胁姿势面对队友开始，像前面一样准备向目标迈步。",
+   "把传球手从球侧移到球的正后方，手腕后屈，两拇指成“T”字形。",
+   "另一只手——辅助手——放在球侧控制球。",
+   "向前迈步，用球后的那只手推送球，结束时四指指向地面。",
+   "一只脚迈步传球，轴心脚不动；左右手都要练。",
+   "接球人：和前面一样用双手做目标，跳步急停接球。"
+  ],
+  "points": [
+   "Triple-threat position to start and finish.",
+   "Step into the pass, toward the receiver.",
+   "Push the pass from waist level (strong passes as the skill is learned).",
+   "Proper follow-through, toward the line on the floor.",
+   "The receiver gives a two-hand target and catches on a jump stop."
+  ],
+  "pointsZh": [
+   "以三威胁姿势开始和结束。",
+   "向接球人方向迈步传球。",
+   "从腰部高度推送传球（技术掌握后传得更有力）。",
+   "跟随动作正确，指向地上的线。",
+   "接球人用双手做目标，跳步急停接球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.78 (PDF page 41). \"Encourage players to use both hands to pass\" is read as practising with each hand. Guide: passing.2, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.2"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Passing to a teammate",
+   "nameZh": "传球给队友",
+   "level": 2,
+   "block": "warmup",
+   "summary": "USA Basketball's Introductory passing to a teammate in the book's order: the two-hand and then the one-hand bounce pass, the two-hand and then the one-hand chest pass, then catching a teammate's passes with a \"W\" target on a jump stop (Youth Development Guidebook, 2nd ed., p.77–83).",
+   "summaryZh": "美国篮协入门级传球给队友，按书中顺序：双手击地传球、单手击地传球、双手胸前传球、单手胸前传球，然后用“W”形手型做目标、跳步急停接队友的传球（《青少年发展指南》第二版第77–83页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Two-hand chest pass to a teammate",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Two-hand chest pass to a teammate",
+  "nameZh": "双手胸前传球给队友",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.79",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.79, Introductory Level, Passing and Receiving, Skill 3: Chest Pass to Teammate, Drill 1: Two-Hand Chest Pass",
+  "howItRuns": "The two-hand chest pass to a teammate, with the mechanics of the two-hand bounce pass: start in triple threat facing the teammate, far enough apart to complete the pass with proper technique; the receiver gives a two-hand target at waist level, catches on a two-foot jump stop and goes straight into triple threat. The two talk to each other.",
+  "howItRunsZh": "双手胸前传球给队友，动作要领与双手击地传球相近：以三威胁姿势面对队友开始，两人之间的距离以能用正确技术完成传球为准；接球人在腰部高度用双手做目标，双脚跳步急停接球，立即做成三威胁姿势。两人互相交流。",
+  "steps": [
+   "Start in triple-threat position facing a teammate, at a distance that lets you complete a two-hand chest pass with proper technique.",
+   "Step toward the receiver and push the ball through the air from waist level with both hands, as in the two-hand bounce pass.",
+   "Receiver: give a two-hand target around waist level.",
+   "Receiver: catch on a two-foot jump stop and get straight into triple-threat position.",
+   "Talk to each other."
+  ],
+  "stepsZh": [
+   "以三威胁姿势面对一名队友开始，距离以能用正确技术完成双手胸前传球为准。",
+   "向接球人迈步，像双手击地传球一样，从腰部高度双手把球从空中推送出去。",
+   "接球人：在腰部高度用双手做目标。",
+   "接球人：双脚跳步急停接球，立即做成三威胁姿势。",
+   "两人互相交流。"
+  ],
+  "points": [
+   "Triple-threat position to start and finish.",
+   "Step into the pass, toward the receiver.",
+   "Push the pass from waist level (strong passes as the skill is learned, no lobs).",
+   "Proper follow-through, toward the teammate.",
+   "The receiver gives a two-hand target and catches on a jump stop."
+  ],
+  "pointsZh": [
+   "以三威胁姿势开始和结束。",
+   "向接球人方向迈步传球。",
+   "从腰部高度推送传球（技术掌握后传得更有力，不要抛高球）。",
+   "跟随动作正确，指向队友。",
+   "接球人用双手做目标，跳步急停接球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.79 (PDF page 41). Guide: passing.2, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.2"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Passing to a teammate",
+   "nameZh": "传球给队友",
+   "level": 3,
+   "block": "warmup",
+   "summary": "USA Basketball's Introductory passing to a teammate in the book's order: the two-hand and then the one-hand bounce pass, the two-hand and then the one-hand chest pass, then catching a teammate's passes with a \"W\" target on a jump stop (Youth Development Guidebook, 2nd ed., p.77–83).",
+   "summaryZh": "美国篮协入门级传球给队友，按书中顺序：双手击地传球、单手击地传球、双手胸前传球、单手胸前传球，然后用“W”形手型做目标、跳步急停接队友的传球（《青少年发展指南》第二版第77–83页）。"
+  }
+ },
+ {
+  "key": "U10|routine|One-hand chest pass to a teammate",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "One-hand chest pass to a teammate",
+  "nameZh": "单手胸前传球给队友",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.79–80",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.79–80, Introductory Level, Passing and Receiving, Skill 3: Chest Pass to Teammate, Drill 2: One-Hand Chest Pass",
+  "howItRuns": "The chest pass with one hand: the passing hand directly behind the ball (wrist flexed back, the guide hand on the side, the thumbs forming a T), a step toward the target, a push through the ball and a snap of the wrist so the follow-through points straight at the teammate. Strong passes, no lobs, both hands practised.",
+  "howItRunsZh": "单手胸前传球：传球手在球的正后方（手腕后屈，辅助手在球侧，两拇指成“T”字形），向目标迈步，推送球并抖腕，跟随动作直指队友。传球有力，不要抛高球，左右手都练。",
+  "steps": [
+   "Start in triple-threat position facing your teammate.",
+   "Shift the passing hand directly behind the ball, wrist flexed back, with the guide hand on the side, so the thumbs form a T.",
+   "Step toward the target and push through the ball, snapping the wrist so the follow-through points straight at your teammate.",
+   "Make strong passes without lobs; pass with each hand, stepping into the pass with one foot and keeping the pivot foot still."
+  ],
+  "stepsZh": [
+   "以三威胁姿势面对队友开始。",
+   "把传球手移到球的正后方，手腕后屈，辅助手在球侧，两拇指成“T”字形。",
+   "向目标迈步，推送球并抖腕，跟随动作直指队友。",
+   "传球要有力，不要抛高球；左右手都要练，一只脚迈步传球，轴心脚不动。"
+  ],
+  "points": [
+   "Triple-threat position to start and finish.",
+   "Step into the pass, toward the receiver.",
+   "Push the pass from waist level (strong passes as the skill is learned, no lobs).",
+   "Proper follow-through, toward the teammate.",
+   "The receiver gives a two-hand target and catches on a jump stop."
+  ],
+  "pointsZh": [
+   "以三威胁姿势开始和结束。",
+   "向接球人方向迈步传球。",
+   "从腰部高度推送传球（技术掌握后传得更有力，不要抛高球）。",
+   "跟随动作正确，指向队友。",
+   "接球人用双手做目标，跳步急停接球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.79–80 (PDF pages 41–42). The receiver's part is in the drill's points of emphasis only. Guide: passing.2, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.2"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Passing to a teammate",
+   "nameZh": "传球给队友",
+   "level": 4,
+   "block": "warmup",
+   "summary": "USA Basketball's Introductory passing to a teammate in the book's order: the two-hand and then the one-hand bounce pass, the two-hand and then the one-hand chest pass, then catching a teammate's passes with a \"W\" target on a jump stop (Youth Development Guidebook, 2nd ed., p.77–83).",
+   "summaryZh": "美国篮协入门级传球给队友，按书中顺序：双手击地传球、单手击地传球、双手胸前传球、单手胸前传球，然后用“W”形手型做目标、跳步急停接队友的传球（《青少年发展指南》第二版第77–83页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Catching a teammate's bounce and chest passes",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Catching a teammate's bounce and chest passes",
+  "nameZh": "接队友的击地传球和胸前传球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.83",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.83, Introductory Level, Passing and Receiving, Offensive Principles: Receiving, Skill 3: Catch Bounce Pass and Chest Pass from Teammate",
+  "howItRuns": "After catching passes from a coach, two teammates pass bounce and chest passes to each other. The receiver gives a two-hand \"W\" target at waist level, catches on a two-foot jump stop and goes straight into triple threat. Later in the level: vary the tempo, talk to each other, and move in front of a pass thrown outside the body.",
+  "howItRunsZh": "能接住教练的传球后，两名队友互相传击地球和胸前球。接球人在腰部高度用双手做“W”形目标，双脚跳步急停接球，立即做成三威胁姿势。本级别后期：变换传球节奏，互相交流，传球偏离身体时移动到球的前面。",
+  "steps": [
+   "Pair up with a teammate and pass bounce passes and chest passes to each other.",
+   "Receiver: knees slightly bent, give a two-hand \"W\" target at waist level.",
+   "Catch with two hands on a two-foot jump stop and control the ball.",
+   "Get straight into triple-threat position."
+  ],
+  "stepsZh": [
+   "与一名队友一组，互相传击地球和胸前球。",
+   "接球人：膝盖微屈，在腰部高度用双手做“W”形目标。",
+   "双脚跳步急停，双手接球，控制住球。",
+   "立即做成三威胁姿势。"
+  ],
+  "points": [
+   "Slight knee bend.",
+   "Create a \"W\" target with the hands.",
+   "Catch with two hands.",
+   "Control the ball on the catch.",
+   "Triple-threat position after the catch."
+  ],
+  "pointsZh": [
+   "膝盖微屈。",
+   "双手做“W”形目标。",
+   "双手接球。",
+   "接球时控制住球。",
+   "接球后做成三威胁姿势。"
+  ],
+  "variations": [
+   "Later in the level: vary the tempo of the passes back and forth.",
+   "Later in the level: talk to each other as you pass and receive.",
+   "Later in the level: when a pass comes outside the frame of the body, move the body in front of the ball — the first stage of moving to meet a pass."
+  ],
+  "variationsZh": [
+   "本级别后期：变换来回传球的节奏。",
+   "本级别后期：传接球时互相交流。",
+   "本级别后期：传球偏离身体范围时，移动身体到球的前面——这是学习迎球的第一步。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.83 (PDF page 43). The book gives this skill as bullets without a numbered drill; the \"W\" is described on p.81 (Receiving Skill 1, Drill 2). Guide: passing.2, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.2"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Passing to a teammate",
+   "nameZh": "传球给队友",
+   "level": 5,
+   "block": "warmup",
+   "summary": "USA Basketball's Introductory passing to a teammate in the book's order: the two-hand and then the one-hand bounce pass, the two-hand and then the one-hand chest pass, then catching a teammate's passes with a \"W\" target on a jump stop (Youth Development Guidebook, 2nd ed., p.77–83).",
+   "summaryZh": "美国篮协入门级传球给队友，按书中顺序：双手击地传球、单手击地传球、双手胸前传球、单手胸前传球，然后用“W”形手型做目标、跳步急停接队友的传球（《青少年发展指南》第二版第77–83页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Wrap-around bounce pass: the hand motion",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Wrap-around bounce pass: the hand motion",
+  "nameZh": "外绕击地传球：手部动作",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.139–140",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.139–140, Foundational Level, Passing and Receiving, Skill 1: Stationary Passing, Drill 1: Wrap-Around Bounce Pass",
+  "howItRuns": "Two teammates, both stationary. The wrap-around bounce pass — most used by perimeter players for a post entry — starts with the hand motion, exaggerated: the ball rests on the finger pads of one hand, palm up, and the hand turns over 180 degrees to bounce it to the teammate. Players feel how the spin makes the ball bounce, add the guide hand, then bounce it outside a painted line next to the direct line so the spin brings it back.",
+  "howItRunsZh": "两名队员，都站在原地。外绕击地传球多用于外线队员给内线传球，先学手部动作，并做得夸张一些：球放在一只手的手指指腹上，掌心向上，手翻转180度，把球击地传给队友。体会旋转让球怎样弹起，再加上辅助手，然后让球落在直线传球路线旁边的一条地线外侧，靠旋转把球带回队友那里。",
+  "steps": [
+   "Pair up with a teammate; both of you stand still.",
+   "Rest the ball on the finger pads of one hand, palm facing up.",
+   "Turn the hand over, 180 degrees, so the palm faces down, passing the ball on the bounce to your teammate.",
+   "Experiment with how the ball bounces because of the spin the turning hand puts on it.",
+   "Add the guide hand, used only for control and protection.",
+   "Bounce the ball outside a painted line just outside the direct line to your teammate, so the spin has to bring it back to them."
+  ],
+  "stepsZh": [
+   "与一名队友一组，两人都站在原地。",
+   "把球放在一只手的手指指腹上，掌心向上。",
+   "手翻转180度，掌心向下，把球击地传给队友。",
+   "体会手翻转带来的旋转会让球怎样弹起。",
+   "加上辅助手，只用来控制和保护球。",
+   "让球落在直线传球路线旁边那条地线的外侧，靠旋转把球带回队友那里。"
+  ],
+  "variations": [
+   "A coach stands directly in front of the passer, so the ball has to be released outside the body, again using the spin to execute the pass.",
+   "As players improve, challenge them to increase the tempo, make crisp passes and hit the target perfectly."
+  ],
+  "variationsZh": [
+   "教练站在传球人正前方，传球人必须在身体外侧出手，同样靠旋转完成传球。",
+   "队员进步后，要求加快节奏、传球干脆利落、准确击中目标。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.139–140 (PDF pages 71–72). The Skill 1 introduction says these drills can first be taught with two teammates passing to each other, both stationary. The points of emphasis printed after Drill 2 cover both wrap-around drills; they are kept on Drill 2. Guide: passing.3, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary passing: new passes",
+   "nameZh": "原地传球：新传球方式",
+   "level": 1,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary passing drills in the book's order: the wrap-around bounce pass (the hand motion, then the footwork), the overhead pass, the pass fake (Youth Development Guidebook, 2nd ed., p.139–143).",
+   "summaryZh": "美国篮协基础级原地传球练习，按书中顺序：外绕击地传球（先手部动作，再脚步）、双手头顶传球、假传球（《青少年发展指南》第二版第139–143页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Wrap-around bounce pass: the footwork",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Wrap-around bounce pass: the footwork",
+  "nameZh": "外绕击地传球：脚步",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.140–141",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.140–141, Foundational Level, Passing and Receiving, Skill 1: Stationary Passing, Drill 2: Wrap-Around Bounce Pass (Footwork)",
+  "howItRuns": "Once the hand motion is learned, the footwork, with a non-live defender standing in front: from triple threat a direct jab step (passing with the right hand, the right foot next to the defender's left foot), the ball released low and as far from the body as possible, the hand turning over to spin the bounce pass back into the teammate's target. Body low throughout; later a crossover jab step.",
+  "howItRunsZh": "学会手部动作后再学脚步，前面站一名不动的防守人：从三威胁姿势做同侧试探步（右手传球时，右脚踩到防守人左脚旁边），在低处、离身体尽量远的地方出手，手翻转让击地球旋转着回到队友的目标。全程身体保持低重心；之后改用交叉试探步。",
+  "steps": [
+   "Set up with a non-live defender standing in front of you and a teammate as the target.",
+   "From triple-threat position, make a direct jab: passing with the right hand, step with the right foot directly next to the defender's left foot.",
+   "Move the ball so it is released as far away from your body as possible, away from the defender.",
+   "Release the ball low, turning the hand over, so the bounce pass spins back into your teammate's target; hold the follow-through, pointing at the target.",
+   "Keep your body low throughout the passing motion.",
+   "Receiver: catch with two hands on a jump stop and get straight into triple-threat position."
+  ],
+  "stepsZh": [
+   "前面站一名不动的防守人，一名队友做目标。",
+   "从三威胁姿势做同侧试探步：右手传球时，右脚迈到防守人左脚旁边。",
+   "把球移到离身体尽量远的地方出手，远离防守人。",
+   "在低处出手，手翻转，让击地球旋转着回到队友的目标；保持跟随动作，指向目标。",
+   "整个传球过程身体保持低重心。",
+   "接球人：跳步急停双手接球，立即做成三威胁姿势。"
+  ],
+  "points": [
+   "Triple threat.",
+   "Proper hand motion, creating proper spin back to the teammate.",
+   "Proper footwork.",
+   "Stay low throughout the pass.",
+   "Follow-through.",
+   "The receiver catches with two hands."
+  ],
+  "pointsZh": [
+   "三威胁姿势。",
+   "手部动作正确，让球正确旋转回到队友那里。",
+   "脚步正确。",
+   "整个传球过程保持低重心。",
+   "跟随动作。",
+   "接球人双手接球。"
+  ],
+  "variations": [
+   "Use both hands and both feet equally in the footwork.",
+   "Move on to a crossover jab step to make the pass, focusing on protecting the ball with the body."
+  ],
+  "variationsZh": [
+   "脚步练习中左右手、左右脚都要均衡使用。",
+   "进阶为用交叉试探步完成传球，重点体会用身体保护球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.140–141 (PDF page 72). Guide: passing.3, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary passing: new passes",
+   "nameZh": "原地传球：新传球方式",
+   "level": 2,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary passing drills in the book's order: the wrap-around bounce pass (the hand motion, then the footwork), the overhead pass, the pass fake (Youth Development Guidebook, 2nd ed., p.139–143).",
+   "summaryZh": "美国篮协基础级原地传球练习，按书中顺序：外绕击地传球（先手部动作，再脚步）、双手头顶传球、假传球（《青少年发展指南》第二版第139–143页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Overhead pass",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Overhead pass",
+  "nameZh": "双手头顶传球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.141–142",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.141–142, Foundational Level, Passing and Receiving, Skill 1: Stationary Passing, Drill 3: Overhead Pass",
+  "howItRuns": "The two-hand overhead pass, used to skip the ball across the court, against a zone or in the open court: from triple threat the ball comes quickly above the head, hands on its sides, elbows out; a step toward the target and both hands pass it from just above the head — never behind it — with the thumbs turning down. Crisp, just over the defence, no lob; the receiver catches on a two-foot jump stop.",
+  "howItRunsZh": "双手头顶传球，用于快速把球转移到场地另一侧、对付区域防守或在开阔场地上传球：从三威胁姿势迅速把球举过头顶，双手扶在球的两侧，肘部向外；向目标迈步，双手从头顶稍上方把球传出——不要放到脑后——拇指向下翻。传球干脆，刚好越过防守，不要抛高球；接球人双脚跳步急停接球。",
+  "steps": [
+   "Start in triple-threat position.",
+   "Quickly bring the ball above your head, one hand on each side, gripping it firmly with the elbows out.",
+   "Step toward the target and pass with both hands equally.",
+   "Do not take the hands back behind the head: the ball leaves from just above the head, for strength and a quick release.",
+   "Rotate the hands through the ball and follow through, thumbs turning down and pointing directly at the target.",
+   "Make the pass crisp, just over the defence, without lobbing it, and keep working on accuracy.",
+   "Receiver: catch with two hands on a two-foot jump stop, into triple-threat position."
+  ],
+  "stepsZh": [
+   "以三威胁姿势开始。",
+   "迅速把球举过头顶，双手扶在球的两侧，紧握球，肘部向外。",
+   "向目标迈步，双手均衡用力传球。",
+   "双手不要往脑后引：球从头顶稍上方出手，有力且出手快。",
+   "双手翻腕推送球，跟随动作中拇指向下、直指目标。",
+   "传球要干脆，刚好越过防守，不要抛高球，并不断提高准确性。",
+   "接球人：双脚跳步急停双手接球，做成三威胁姿势。"
+  ],
+  "points": [
+   "Triple threat.",
+   "Ball just above the head, not behind.",
+   "Quick release.",
+   "Thumbs up, thumbs down.",
+   "Step toward the target, follow through directly at the target.",
+   "The receiver catches with two hands on a two-foot jump stop."
+  ],
+  "pointsZh": [
+   "三威胁姿势。",
+   "球在头顶稍上方，不要放到脑后。",
+   "出手快。",
+   "拇指从向上到向下。",
+   "向目标迈步，跟随动作直指目标。",
+   "接球人双脚跳步急停，双手接球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.141–142 (PDF pages 72–73). The library's \"Basic passes: against the wall, then in two lines\" (DBB) names the overhead pass among four passes; this is USA Basketball's own drill for it. Guide: passing.3, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary passing: new passes",
+   "nameZh": "原地传球：新传球方式",
+   "level": 3,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary passing drills in the book's order: the wrap-around bounce pass (the hand motion, then the footwork), the overhead pass, the pass fake (Youth Development Guidebook, 2nd ed., p.139–143).",
+   "summaryZh": "美国篮协基础级原地传球练习，按书中顺序：外绕击地传球（先手部动作，再脚步）、双手头顶传球、假传球（《青少年发展指南》第二版第139–143页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Fake pass with three players",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Fake pass with three players",
+  "nameZh": "三人假传球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.142–143",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.142–143, Foundational Level, Passing and Receiving, Skill 1: Stationary Passing, Drill 4: Fake Pass",
+  "howItRuns": "\"Fake a pass to make a pass\": in threes, the passer starts an overhead pass toward one teammate realistically enough for a defender to react — the ball moving forward, eyes on that target — pulls it back, then steps toward the other teammate and passes. Then every type of pass, a bounce-pass fake made low, and fakes without a third teammate.",
+  "howItRunsZh": "“假传是为了真传”：三人一组，传球人向一名队友做头顶传球的动作，做得足以让防守人做出反应——球向前移、眼睛看着这个目标——再把球收回，然后向另一名队友迈步传球。之后用各种传球方式练习，击地传球的假动作要做低，也可以不用第三名队友练习。",
+  "steps": [
+   "Work in threes: the passer and two teammates who are the targets.",
+   "From triple-threat position, bring the ball just above your head and begin the motion of an overhead pass toward one teammate.",
+   "Make the fake look real enough for a defender to react: move the ball forward with your eyes on that target, then pull the ball back to where it started.",
+   "Once the fake is complete, step toward the other teammate and make the pass."
+  ],
+  "stepsZh": [
+   "三人一组：传球人和两名做目标的队友。",
+   "从三威胁姿势把球举到头顶稍上方，开始向一名队友做头顶传球的动作。",
+   "假动作要逼真，足以让防守人做出反应：球向前移，眼睛看着这个目标，然后把球收回原位。",
+   "假动作做完后，向另一名队友迈步传球。"
+  ],
+  "points": [
+   "Realistic pass fakes.",
+   "Eyes on the target.",
+   "Motion with the ball.",
+   "Quick transition from the fake to the actual pass."
+  ],
+  "pointsZh": [
+   "假传球要逼真。",
+   "眼睛看着目标。",
+   "球要有动作。",
+   "从假动作到真传球要转换快。"
+  ],
+  "variations": [
+   "Practise pass fakes with every type of pass.",
+   "To fake a bounce pass, fake low, at the same height as a real bounce pass.",
+   "Fake without a third teammate: for example, for a post entry pass, fake an overhead pass and then make a bounce pass."
+  ],
+  "variationsZh": [
+   "用各种传球方式练习假传球。",
+   "做击地传球的假动作时要做低，和真正的击地传球一样高。",
+   "不用第三名队友练习假传：例如给内线传球时，先做头顶传球的假动作，再传击地球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.142–143 (PDF page 73). Named \"with three players\" so it is not confused with the library's Jr. NBA Pass Fake Breakdown Drill (U10), a different drill (each player alone, spinning the ball to themselves). Guide: passing.3, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Stationary passing: new passes",
+   "nameZh": "原地传球：新传球方式",
+   "level": 4,
+   "block": "warmup",
+   "summary": "USA Basketball's Foundational stationary passing drills in the book's order: the wrap-around bounce pass (the hand motion, then the footwork), the overhead pass, the pass fake (Youth Development Guidebook, 2nd ed., p.139–143).",
+   "summaryZh": "美国篮协基础级原地传球练习，按书中顺序：外绕击地传球（先手部动作，再脚步）、双手头顶传球、假传球（《青少年发展指南》第二版第139–143页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Imperfect pass: block, grab, chin",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Imperfect pass: block, grab, chin",
+  "nameZh": "不到位的传球：挡、抓、护",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.152–153",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.152–153, Foundational Level, Passing and Receiving, Offensive Principles: Receiving, Drill 1: Imperfect Pass",
+  "howItRuns": "In passing lines the passer (or the coach) throws errant passes that make the receiver leave their spot to get the ball — with two hands whenever possible, otherwise \"block, grab, chin\": stop the ball with one hand, grab it into the other hand and chin it at once. Vary where, how high and how hard the passes come.",
+  "howItRunsZh": "在传球队列中，传球人（或教练）故意传出偏的球，迫使接球人离开原位去拿球——能用双手就用双手，否则用“挡、抓、护”：用一只手挡住球，把球抓到另一只手里，立即把球护在下巴处。变换传球的位置、高度和力量。",
+  "steps": [
+   "Set up passing lines; the passer (or a coach) makes an errant pass that forces the receiver to leave their position to get it.",
+   "Go and get the ball with two hands whenever you can.",
+   "When only one hand can reach it: block the ball with that hand to stop its momentum.",
+   "Grab the ball and bring it into the other hand.",
+   "Immediately chin the ball to secure it and gain control, and/or get into triple-threat position."
+  ],
+  "stepsZh": [
+   "排成传球队列；传球人（或教练）故意传偏，迫使接球人离开原位去拿球。",
+   "能用双手拿球时就用双手。",
+   "只有一只手够得着时：用这只手挡住球，让球停下来。",
+   "抓住球，把球拿到另一只手里。",
+   "立即把球护在下巴处，保护并控制住球，和/或做成三威胁姿势。"
+  ],
+  "points": [
+   "Always try to get the ball with two hands first.",
+   "Block, grab, chin.",
+   "Secure and control possession."
+  ],
+  "pointsZh": [
+   "总是先尝试用双手拿球。",
+   "挡、抓、护。",
+   "保护并控制住球权。"
+  ],
+  "variations": [
+   "Change the location, height and speed of the passes, so the receiver has to decide whether one or two hands are needed."
+  ],
+  "variationsZh": [
+   "变换传球的位置、高度和速度，让接球人判断需要用一只手还是两只手接球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.152–153 (PDF pages 78–79). It follows the concept \"Meeting a Pass\" (p.151–152) under Receiving, which the book teaches inside other passing drills rather than as a drill of its own. Guide: passing.3, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.3"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Passing and catching on the move",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "kind": "activity",
+  "group": "Passing",
+  "name": "Passing and catching on the move",
+  "nameZh": "移动中传接球",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.48",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.48 in the contents (page 50 of the PDF) — original title: Passen und Fangen - in der Bewegung",
+  "howItRuns": "Five forms of passing and catching while moving: off the wall alone, two groups passing across on the move, passing into a teammate's run (catch and stop, or catch and pass on while moving), and give-and-go passes on the run. Accurate passes into the run, the speed of ball and partner judged right.",
+  "howItRunsZh": "移动中传接球的五种练习：独自对墙传接、两队面对面在移动中传球、把球传到队友的跑动路线上（接球后急停，或接球后在移动中继续传），以及跑动中的二过一传球。准确地把球传到跑动路线上，正确判断球和搭档的速度。",
+  "steps": [
+   "Alone: pass the ball against the wall and catch it moving forward or in the air; stop with a stride stop or a jump stop.",
+   "Two teams face each other, pass a ball to each other on the move, and after the pass join the other side.",
+   "Pass into your teammate's run; the teammate catches, stops and passes on.",
+   "Pass into the run; the teammate catches and passes on while still moving.",
+   "Give-and-go passes on the run, with a partner or against the wall."
+  ],
+  "stepsZh": [
+   "独自：对墙传球，在向前移动中或跳起来接球；用跨步急停或跳步急停停住。",
+   "两队面对面站，在移动中互相传一个球，传球后排到对面队尾。",
+   "把球传到队友的跑动路线上；队友接球、急停，再传出。",
+   "把球传到跑动路线上；队友接球后在移动中继续传出。",
+   "跑动中的二过一传球，和搭档一起或对墙练。"
+  ],
+  "variations": [
+   "Increase the distance — more powerful passing.",
+   "Reduce the distance — faster reaction when catching.",
+   "Pass after only one step — quicker catching and passing.",
+   "Use different passes, building up from bounce to chest to one-hand passes."
+  ],
+  "variationsZh": [
+   "拉大距离——传球更有力。",
+   "缩短距离——接球反应更快。",
+   "只走一步就传球——接球和传球更快。",
+   "使用不同的传球方式，从击地传球到胸前传球再到单手传球逐步提高。"
+  ],
+  "points": [
+   "Always be ready to catch, hands held like a net.",
+   "Show your teammate a target with one hand.",
+   "Secure the ball with both hands in front of the body so you can pass it on quickly.",
+   "Accurate passes make quick passing on possible.",
+   "After the catch, take at most two steps before passing on.",
+   "Run forwards, no side steps."
+  ],
+  "pointsZh": [
+   "随时准备接球，双手成网状。",
+   "用一只手给队友示意传球目标。",
+   "双手把球护在身体前面，以便快速传出。",
+   "传球准确才能快速传递。",
+   "接球后最多走两步就要传出。",
+   "向前跑，不要侧滑步。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.48 (contents; page 50 of the PDF), the page's five exercises in its order. Goals: passing and catching on the move from the front and from the side (\"Doppelpässe\", rendered give-and-go passes), judging the speed of ball and partner, accurate passes into the run. Material: several basketballs, cones. Guide: passing.4, technical.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Pass into the run behind an obstacle",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "kind": "activity",
+  "group": "Passing",
+  "name": "Pass into the run behind an obstacle",
+  "nameZh": "绕过障碍物把球传到跑动路线上",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.51",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.51 in the contents (page 53 of the PDF) — original title: Passen und Fangen - in den Lauf passen",
+  "howItRuns": "A big obstacle (a high vaulting box or a mat trolley) stands at right angles to the three-point line as a sight screen. A runner starts at half court by the sideline, runs behind the obstacle, and the passer at the top of the arc passes the ball into the run for a lay-up. Start with the bounce pass; passer and runner swap.",
+  "howItRunsZh": "一个大障碍物（高跳箱或垫子车）垂直于三分线放在线上，挡住视线。跑动队员从中线靠边线处出发，从障碍物后面跑过，站在三分线弧顶的传球人把球传到跑动路线上，跑动队员上篮。先用击地传球；传球人和跑动队员互换。",
+  "steps": [
+   "Stand a high vaulting box, or a mat trolley loaded with mats, at the three-point line and at right angles to it, as a sight screen.",
+   "The passer stands with a ball where the line from basket to basket crosses the three-point line.",
+   "A runner starts at the half-court line, out by the sideline, runs behind the obstacle and gets the ball passed into the run to finish at the basket.",
+   "The passer keeps eye contact with the runner.",
+   "Start with the bounce pass.",
+   "The passer becomes the runner and the runner the passer."
+  ],
+  "stepsZh": [
+   "把一个高跳箱或一辆装着垫子的垫子车放在三分线上，与三分线垂直，用来挡住视线。",
+   "传球人持球站在两个篮筐连线与三分线的交点上。",
+   "跑动队员从中线靠边线外侧出发，从障碍物后面跑过，传球人把球传到跑动路线上，跑动队员完成上篮。",
+   "传球人与跑动队员保持眼神交流。",
+   "先用击地传球。",
+   "传球人变成跑动队员，跑动队员变成传球人。"
+  ],
+  "variations": [
+   "Set different passes.",
+   "Put a second sight obstacle in the row, leaving a gap of 2–3 metres between the two; the ball must be played through this gap."
+  ],
+  "variationsZh": [
+   "规定不同的传球方式。",
+   "在同一排再放一个挡视线的障碍物，两个之间留出2–3米的空隙；球必须从这个空隙传过去。"
+  ],
+  "points": [
+   "It leads on to the tactical game \"Sprinter abwerfen\" (hit the sprinter).",
+   "Six to eight children per set-up is ideal.",
+   "Useful when you have two groups and want to split them."
+  ],
+  "pointsZh": [
+   "之后可以进阶到战术游戏“Sprinter abwerfen”（击中冲刺者）。",
+   "每个场地6–8名孩子最理想。",
+   "有两组人想分开练时很好用。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.51 (contents; page 53 of the PDF). Goals: bounce and push passes, the tactical skill \"pass into the run\", the lay-up on the run. Material: one or two big obstacles (vaulting boxes or mat trolleys), basketballs, marker cones. The obstacle's side of the court and the runner's path behind it are not fixed by the text, so nothing is drawn. The page's \"Sprinter abwerfen\" is not in the library. Guide: passing.4, technical.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Four-corner passing",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Four-corner passing",
+  "nameZh": "四角传球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.143–144",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.143–144, Foundational Level, Passing and Receiving, Skill 2: Passing with One Player on the Move, Drill 1: Four-Corner Passing",
+  "howItRuns": "Four lines, one in each corner of half the court (closer together at this level, so the chest passes keep good technique), two balls. Each player only uses two lines — their own and the one diagonal from it — and looks right while running diagonally: receive, pass to the player cutting across the middle, cut across the middle, receive, pass to the line you are running toward and join it. Then switch to the left.",
+  "howItRunsZh": "在半场的四个角各站一队（本级别各队站得近一些，以保证胸前传球的技术），用两个球。每名队员只用两个队列——自己所在的队和斜对面的队——斜线跑动时向右看：接球，传给从中间横切的队员，自己从中间横切，接球，传给跑向的那一队，排到该队队尾。然后换成向左。",
+  "steps": [
+   "Using half the court, form four lines, one in each corner — closer together at this level so the chest passes keep good technique. Use two balls.",
+   "You only use two lines: the one you stand in and the one diagonal from it.",
+   "Everyone looks to their right when running diagonally toward the other line.",
+   "Receive the ball and pass to the player cutting across the middle of the floor.",
+   "After your pass, cut across the middle looking right, receive the ball, then pass to the line you are running toward and join the end of that line.",
+   "Once the drill is picked up, switch directions to the left.",
+   "Once the drill is learned, make the next pass immediately instead of travelling with the ball."
+  ],
+  "stepsZh": [
+   "在半场的四个角各站一队——本级别各队站得近一些，以保证胸前传球的技术。用两个球。",
+   "你只用两个队列：自己所在的队和斜对面的队。",
+   "斜线跑向另一队时，所有人都向右看。",
+   "接球，传给从场地中间横切的队员。",
+   "传球后从中间横切，向右看，接球，再传给你跑向的那一队，排到该队队尾。",
+   "熟悉练习后，换成向左。",
+   "练熟以后，接球后立即再传，不要带球走。"
+  ],
+  "points": [
+   "Crisp passing.",
+   "Hit the player in stride: pass ahead of where they are if they are moving.",
+   "Hit the target.",
+   "The receiver shows a target.",
+   "Do not travel between the catch and the pass."
+  ],
+  "pointsZh": [
+   "传球干脆。",
+   "传到跑动中的队员脚下：队员在移动时把球传到其前方。",
+   "击中目标。",
+   "接球人示意目标。",
+   "接球和传球之间不要走步。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.143–144 (PDF pages 73–74). The book says receivers catch with two hands and talk throughout. No diagram is printed and the lines' places are left to the coach. Guide: passing.4, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Full-court passing lay-ups",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Full-court passing lay-ups",
+  "nameZh": "全场传球上篮",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.144",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.144, Foundational Level, Passing and Receiving, Skill 2: Passing with One Player on the Move, Drill 2: Full Court Passing Layups",
+  "howItRuns": "Stationary passers and moving players combine over shorter passes: three passes before a lay-up at one end of the floor, the last a bounce pass and the others chest passes. The shooters keep going for the allotted time, then the stationary players and the shooters swap.",
+  "howItRunsZh": "原地传球人和跑动队员配合，传球距离更短：在场地一端上篮之前传三次球，最后一传是击地传球，其余都是胸前传球。上篮队员在规定时间内一直练，然后原地传球人和上篮队员互换。",
+  "steps": [
+   "Line players up along the floor: stationary passers, and players who run and shoot the lay-ups.",
+   "Complete three passes before the lay-up at one end of the floor.",
+   "The pass that leads to the lay-up is a bounce pass; every other pass is a chest pass.",
+   "The lay-up shooters keep going for the allotted time.",
+   "When the time is up, the stationary players become the shooters, and the shooters stationary.",
+   "Do not travel between the catch and the pass."
+  ],
+  "stepsZh": [
+   "队员沿场地排开：原地传球人，以及跑动上篮的队员。",
+   "在场地一端上篮之前完成三次传球。",
+   "形成上篮的那一传是击地传球，其余都是胸前传球。",
+   "上篮队员在规定时间内一直练。",
+   "时间到后，原地传球人变成上篮队员，上篮队员变成原地传球人。",
+   "接球和传球之间不要走步。"
+  ],
+  "points": [
+   "Crisp, accurate passes.",
+   "Hit the target.",
+   "A bounce pass leads to the lay-up.",
+   "Catch with two hands.",
+   "Clean catch, quick transition to the pass.",
+   "Reinforce the points of emphasis from the lay-up section."
+  ],
+  "pointsZh": [
+   "传球干脆准确。",
+   "击中目标。",
+   "用击地传球形成上篮。",
+   "双手接球。",
+   "接球干净，迅速转为传球。",
+   "强化上篮部分的技术要点。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.144 (PDF page 74). The book says players are aligned \"as depicted in the diagram\", but no diagram is printed, so where the passers stand is not known; the steps keep only what the text says. Guide: passing.4, technical.",
+  "notDrawn": "The book refers to a diagram of the alignment that is not printed, and the text does not fix positions.",
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Side-centre-side passing",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Side-centre-side passing",
+  "nameZh": "边-中-边传球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.145–146",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.145–146, Foundational Level, Passing and Receiving, Skill 3: Passing with Two Players on the Move, Drill 1: Side-Center-Side Passing",
+  "howItRuns": "Three lines on the baseline; three players at a time run up the floor in straight lines, level with each other, chest-passing centre to side, back to the centre, to the other side and back to the centre, the length of the floor. Beginners stop at the far baseline; later the middle player jump-stops at the free-throw line and bounce-passes for a lay-up.",
+  "howItRunsZh": "底线站三路纵队；每次三人沿直线向前场跑，彼此保持齐平，用胸前传球从中间传到一侧、回到中间、传到另一侧、再回到中间，一直传到场地另一端。初学时传到对面底线即可；熟练后中间队员在罚球线跳步急停，击地传球给队友上篮。",
+  "steps": [
+   "Form three lines on the baseline; three players at a time move up the floor using the chest pass.",
+   "Run in a straight line, staying even with one another.",
+   "Pass from the centre to a side, back to the centre, over to the other side and back to the centre.",
+   "Continue this pattern the length of the floor.",
+   "Lead your teammate and do not travel between the catch and the pass."
+  ],
+  "stepsZh": [
+   "在底线站成三路纵队；每次三人用胸前传球向前场推进。",
+   "沿直线跑，三人保持齐平。",
+   "从中间传到一侧，回传中间，再传到另一侧，再回传中间。",
+   "按这个顺序一直传到场地另一端。",
+   "传球要有提前量，接球和传球之间不要走步。"
+  ],
+  "points": [
+   "Crisp pass, no lobs.",
+   "Hit the target.",
+   "Lead the teammate; do not break stride.",
+   "Do not travel between the catch and the pass."
+  ],
+  "pointsZh": [
+   "传球干脆，不要抛高球。",
+   "击中目标。",
+   "传球要有提前量，不打乱队友的步伐。",
+   "接球和传球之间不要走步。"
+  ],
+  "variations": [
+   "When players are just learning the drill, only pass down to the opposite baseline.",
+   "When they are comfortable, add a lay-up at the far end: the middle player jump-stops at the free-throw line and makes a bounce pass for the lay-up.",
+   "Depending on the number of players, each group comes back before the next goes, or everyone goes to the far end before returning."
+  ],
+  "variationsZh": [
+   "刚学这个练习时，只传到对面底线。",
+   "熟练后在另一端加上篮：中间队员在罚球线跳步急停，击地传球给队友上篮。",
+   "根据人数，每组可以回来后下一组再出发，也可以所有人都到另一端后再返回。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.145–146 (PDF pages 74–75). Guide: passing.4, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Three-player weave",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Three-player weave",
+  "nameZh": "三人八字传球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.146",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.146, Foundational Level, Passing and Receiving, Skill 3: Passing with Two Players on the Move, Drill 2: Three Player Weave",
+  "howItRuns": "Three lines on the baseline, the ball in the middle. The middle player chest-passes to a wing and runs behind the receiver; the receiver passes across to the opposite player and runs behind that receiver; the three pass and cut like this the whole length of the court, to the far baseline or a lay-up, moving up the floor together.",
+  "howItRunsZh": "底线站三路纵队，球在中路。中间队员胸前传球给一侧，然后从接球人身后跑过；接球人传给对面一侧的队员，再从这名接球人身后跑过；三人这样边传边切，一直到场地另一端底线或上篮，三人一起向前推进。",
+  "steps": [
+   "Start in three lines on the baseline; three players move up the floor together, the ball in the middle line.",
+   "The middle player makes a chest pass to one of the wings.",
+   "After a pass, follow it at once and run behind the player who received it.",
+   "The receiver passes across the floor to the opposite player and again follows the pass, behind the receiver.",
+   "Keep passing and cutting like this the whole length of the court, to the opposite baseline or to a lay-up.",
+   "Make crisp passes that lead the teammate; the receiver takes care not to travel between the catch and the pass.",
+   "Move up the floor together — beginners tend to drift in the wrong direction."
+  ],
+  "stepsZh": [
+   "在底线站成三路纵队；三人一起向前场推进，球在中路队员手里。",
+   "中间队员胸前传球给一侧的队员。",
+   "传球后立即跟着球跑，从接球人身后跑过。",
+   "接球人把球传给对面一侧的队员，同样跟着球从接球人身后跑过。",
+   "这样边传边切，一直到对面底线或上篮。",
+   "传球干脆、有提前量；接球人注意接球和传球之间不要走步。",
+   "三人一起向前推进——初学者常常跑偏方向。"
+  ],
+  "points": [
+   "Crisp pass, no lobs.",
+   "Hit the target.",
+   "Lead the teammate; do not break stride.",
+   "Do not travel between the catch and the pass."
+  ],
+  "pointsZh": [
+   "传球干脆，不要抛高球。",
+   "击中目标。",
+   "传球要有提前量，不打乱队友的步伐。",
+   "接球和传球之间不要走步。"
+  ],
+  "variations": [
+   "End at the opposite baseline, or keep going back without a break in the pattern — especially fluid after a lay-up.",
+   "The coach sets how spread out the lines are, changing the length of the passes to suit the players.",
+   "The coach can walk behind the group to show how they should move up the floor."
+  ],
+  "variationsZh": [
+   "可以在对面底线结束，也可以不中断地继续传回来——上篮后接着回来尤其流畅。",
+   "教练决定三路之间拉开多远，根据队员水平改变传球距离。",
+   "教练可以走在小组后面，让队员看到应该怎样向前推进。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.146 (PDF page 75). The points of emphasis are printed after Drill 3 (the five-player weave, not named by the rung map and not written) and are the same as Drill 1's. The library's \"Weaves\" (Mini p.27, U10 team play) is FIBA Mini's version of the same pattern, a different source's drill, not tagged. Guide: passing.4, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|compete|Half-court two-on-one",
+  "age": "U10",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Half-court two-on-one",
+  "nameZh": "半场2打1",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.147–148",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.147–148, Foundational Level, Passing and Receiving, Skill 4: Passing in Advantage Situations, Drill 2: Half Court Two-on-One (with Drill 1: Two-on-One)",
+  "howItRuns": "Two lines at half court; one side starts with the ball and dribbles at the defender, a coach at first, then a teammate. The two attackers spread wide into the outside lanes; the dribbler attacks the basket until the defender commits — a lay-up if never stopped, a bounce pass to the teammate for the lay-up if stopped. Ideally a lay-up with one pass or none. Switch sides of the floor.",
+  "howItRunsZh": "中线处站两路纵队；一侧持球，运球攻向防守人，防守人开始时由教练担任，之后换成队友。两名进攻队员拉开到两侧外道；运球人攻向篮筐，直到防守人上前堵截——防守人一直不堵就自己上篮，堵了就击地传球给队友上篮。理想情况是不传或只传一次就上篮。换到场地另一侧练。",
+  "steps": [
+   "Form two lines at half court; one side starts with the ball. At first a coach is the defender.",
+   "Spread wide at once: one attacker in each lane on the outside third of the floor.",
+   "The player with the ball dribbles at the defender, attacking the basket until the defence commits to stop them.",
+   "If the defender never stops the ball, shoot the lay-up.",
+   "If the defender commits to the ball, make a bounce pass to your teammate, who scores the lay-up.",
+   "Once the drill is learned, a teammate is the defender. Switch sides of the floor so you dribble and pass with both hands."
+  ],
+  "stepsZh": [
+   "在中线处站成两路纵队；一侧持球。开始时由教练做防守人。",
+   "立即拉开：两名进攻队员各占场地外侧三分之一的一条路线。",
+   "持球队员运球攻向防守人，向篮筐进攻，直到防守人上前堵截。",
+   "防守人一直不堵球，就自己上篮。",
+   "防守人上前堵球，就击地传球给队友，由队友上篮得分。",
+   "练熟以后由队友做防守人。换到场地另一侧，左右手都要运球和传球。"
+  ],
+  "points": [
+   "Create spacing, fill the lanes.",
+   "The player with the ball attacks the defence.",
+   "Score the lay-up in one pass.",
+   "The pass should not break the teammate's stride.",
+   "Hit the target."
+  ],
+  "pointsZh": [
+   "拉开空间，跑满路线。",
+   "持球队员要攻击防守。",
+   "一次传球完成上篮得分。",
+   "传球不要打乱队友的步伐。",
+   "击中目标。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.147–148 (PDF pages 75–76). Drill 2 says the pair \"executes a two-on-one situation\" as Drill 1 describes it (wide lanes, attack until the defender commits, lay-up or bounce pass), so Drill 1's rules are its steps 2–5. The points of emphasis printed after Drill 4 cover the two-on-one drills. The library's Jr. NBA \"2-on-1 Fast Break Game\" (U10 team play) is a different source's drill, not tagged. Guide: passing.4, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Two on one",
+   "nameZh": "2打1",
+   "level": 1,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational two-on-one drills in the book's order: in the half court (a coach, then a teammate, defending), the full court, then the continuous full-court blitz with outlets (Youth Development Guidebook, 2nd ed., p.147–149).",
+   "summaryZh": "美国篮协基础级2打1练习，按书中顺序：半场（先由教练、再由队友防守）、全场，然后是带出球点的全场连续2打1（《青少年发展指南》第二版第147–149页）。"
+  }
+ },
+ {
+  "key": "U10|compete|Full-court two-on-one",
+  "age": "U10",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Full-court two-on-one",
+  "nameZh": "全场2打1",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.148",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.148, Foundational Level, Passing and Receiving, Skill 4: Passing in Advantage Situations, Drill 3: Full Court Two-on-One",
+  "howItRuns": "Two lines on the baseline and one defender at the far end. The ball handler dribbles the length of the floor in one lane while the teammate runs wide in the other, and together they play the two-on-one against the defender. Whoever shoots, or turns the ball over, becomes the defender for the next pair.",
+  "howItRunsZh": "底线站两路纵队，另一端有一名防守人。持球人在一条路线上运球推进全场，队友在另一条路线上拉开跑，两人一起对防守人打2打1。投篮的人（或失误的人）成为下一组的防守人。",
+  "steps": [
+   "Form two lines on the baseline, with one defender at the opposite end.",
+   "The player with the ball dribbles the length of the floor in one lane; the teammate runs wide in the other lane.",
+   "Together attack the defender and play the two-on-one: attack until the defender commits, then the lay-up or the bounce pass to your teammate.",
+   "The player who shoots (or turns the ball over) becomes the defender for the next two players."
+  ],
+  "stepsZh": [
+   "底线站两路纵队，另一端站一名防守人。",
+   "持球队员在一条路线上运球推进全场；队友在另一条路线上拉开跑。",
+   "两人一起攻向防守人打2打1：一直进攻到防守人上前堵截，然后自己上篮或击地传球给队友。",
+   "投篮（或失误）的队员成为下两名队员的防守人。"
+  ],
+  "points": [
+   "Create spacing, fill the lanes.",
+   "The player with the ball attacks the defence.",
+   "Score the lay-up in one pass.",
+   "The pass should not break the teammate's stride.",
+   "Hit the target."
+  ],
+  "pointsZh": [
+   "拉开空间，跑满路线。",
+   "持球队员要攻击防守。",
+   "一次传球完成上篮得分。",
+   "传球不要打乱队友的步伐。",
+   "击中目标。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.148 (PDF page 76). The book notes that set up this way the two-on-one happens at one end of the floor only (the blitz adds the other end). Guide: passing.4, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Two on one",
+   "nameZh": "2打1",
+   "level": 2,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational two-on-one drills in the book's order: in the half court (a coach, then a teammate, defending), the full court, then the continuous full-court blitz with outlets (Youth Development Guidebook, 2nd ed., p.147–149).",
+   "summaryZh": "美国篮协基础级2打1练习，按书中顺序：半场（先由教练、再由队友防守）、全场，然后是带出球点的全场连续2打1（《青少年发展指南》第二版第147–149页）。"
+  }
+ },
+ {
+  "key": "U10|compete|Full-court two-on-one blitz",
+  "age": "U10",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Full-court two-on-one blitz",
+  "nameZh": "全场连续2打1",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.148–149",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.148–149, Foundational Level, Passing and Receiving, Skill 4: Passing in Advantage Situations, Drill 4: Full Court Two-on-One Blitz",
+  "howItRuns": "The full-court two-on-one made continuous with outlet lines on both sides of the floor: after a two-on-one, the defender makes an outlet pass to the player in line and two players fill their lanes to the other end to play a two-on-one against the defender there. More players are involved at once.",
+  "howItRunsZh": "在场地两侧设出球队列，让全场2打1连续进行：一次2打1结束后，防守人把球传给出球队列中的队员，两名队员跑满各自的路线攻向另一端，对那里的防守人打2打1。同时参与的人更多。",
+  "steps": [
+   "Put an outlet line on each side of the floor.",
+   "Play a two-on-one advantage situation.",
+   "The defender makes an outlet pass to the player in line.",
+   "Two players fill their lanes heading to the other end of the floor and play a two-on-one against the defender there."
+  ],
+  "stepsZh": [
+   "在场地两侧各设一个出球队列。",
+   "打一次2打1以多打少。",
+   "防守人把球传给出球队列中的队员。",
+   "两名队员跑满各自的路线攻向场地另一端，对那里的防守人打2打1。"
+  ],
+  "points": [
+   "Create spacing, fill the lanes.",
+   "The player with the ball attacks the defence.",
+   "Score the lay-up in one pass.",
+   "The pass should not break the teammate's stride.",
+   "Hit the target."
+  ],
+  "pointsZh": [
+   "拉开空间，跑满路线。",
+   "持球队员要攻击防守。",
+   "一次传球完成上篮得分。",
+   "传球不要打乱队友的步伐。",
+   "击中目标。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.148–149 (PDF page 76). The book says \"two players\" fill the lanes after the outlet without naming them (read: the outlet receiver and a partner); the steps keep its words. Guide: passing.4, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Two on one",
+   "nameZh": "2打1",
+   "level": 3,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational two-on-one drills in the book's order: in the half court (a coach, then a teammate, defending), the full court, then the continuous full-court blitz with outlets (Youth Development Guidebook, 2nd ed., p.147–149).",
+   "summaryZh": "美国篮协基础级2打1练习，按书中顺序：半场（先由教练、再由队友防守）、全场，然后是带出球点的全场连续2打1（《青少年发展指南》第二版第147–149页）。"
+  }
+ },
+ {
+  "key": "U10|compete|Half-court three-on-two",
+  "age": "U10",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Half-court three-on-two",
+  "nameZh": "半场3打2",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.149–150",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.149–150, Foundational Level, Passing and Receiving, Skill 4: Passing in Advantage Situations, Drill 6: Half Court Three-on-Two (with Drill 5: Three-on-Two)",
+  "howItRuns": "Three attackers against two defenders in the half court. The three space the floor at once — two wide, one in the middle lane, the ball in the middle. If the top defender stops the ball, the first pass usually goes to a wing, the next back to the top or across for a lay-up, depending on the defence; the goal is a lay-up or short jump shot in two passes or fewer. Players rotate into defence.",
+  "howItRunsZh": "半场3打2。三名进攻队员立即拉开空间——两人在两侧，一人在中路，球在中路。如果上面的防守人堵住持球人，第一传通常传给一侧，第二传根据防守的反应传回上面或传给另一侧上篮；目标是两次或更少的传球打出上篮或近距离跳投。队员轮换到防守。",
+  "steps": [
+   "Three attackers play against two defenders in the half court.",
+   "Space the floor at once: two players wide and one in the middle lane, with the ball in the middle (by dribble or pass).",
+   "If the top defender stops the ball, the first pass usually goes to one of the wings.",
+   "The next pass usually goes back to the top or to the opposite player for a lay-up, depending on how the defence reacts.",
+   "Work toward a good shot — a lay-up or a short jump shot — in two passes or fewer.",
+   "Rotate players into defence to keep the drill going."
+  ],
+  "stepsZh": [
+   "半场三名进攻队员对两名防守队员。",
+   "立即拉开空间：两人在两侧，一人在中路，球在中路（运球或传球过去）。",
+   "如果上面的防守人堵住持球人，第一传通常传给一侧的队员。",
+   "下一传通常根据防守的反应，传回上面，或传给另一侧的队员上篮。",
+   "争取两次或更少的传球打出好的投篮——上篮或近距离跳投。",
+   "队员轮换到防守，让练习持续进行。"
+  ],
+  "points": [
+   "Create spacing, fill the lanes.",
+   "A quality shot in two passes or fewer.",
+   "The pass should not break the teammate's stride; hit the target, leading to the shot.",
+   "A chance to use pass fakes."
+  ],
+  "pointsZh": [
+   "拉开空间，跑满路线。",
+   "两次或更少的传球打出好的投篮机会。",
+   "传球不要打乱队友的步伐；击中目标，直接形成投篮。",
+   "可以运用传球假动作。"
+  ],
+  "variations": [
+   "Once the players are confident in the half court, move to the full court."
+  ],
+  "variationsZh": [
+   "队员在半场练得有信心后，改到全场进行。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.149–150 (PDF pages 76–77). Drill 6 introduces Drill 5's three-on-two rules in the half court; those rules are its steps 2–5. More than two passes give the defence time to recover (Drill 5). The points of emphasis printed after Drill 7 cover both drills. The library's Jr. NBA \"3 On 2 Advantage\" (U10 team play) is a different drill, not tagged. Guide: passing.4, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Three on two",
+   "nameZh": "3打2",
+   "level": 1,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational three-on-two drills in the book's order: in the half court first, then the continuous full-court blitz with outlets and, later, a shot clock (Youth Development Guidebook, 2nd ed., p.149–150).",
+   "summaryZh": "美国篮协基础级3打2练习，按书中顺序：先在半场，然后是带出球点的全场连续3打2，之后加进攻时限（《青少年发展指南》第二版第149–150页）。"
+  }
+ },
+ {
+  "key": "U10|compete|Full-court three-on-two blitz",
+  "age": "U10",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Full-court three-on-two blitz",
+  "nameZh": "全场连续3打2",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.150",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.150, Foundational Level, Passing and Receiving, Skill 4: Passing in Advantage Situations, Drill 7: Full Court Three-on-Two Blitz",
+  "howItRuns": "Like the two-on-one blitz, continuous with an outlet line on each side of the floor: three attackers play two defenders; when the play is over, the two defenders outlet and go up the floor in their lanes against the two defenders at the other end. Later: a quality shot in two passes or fewer, then a 12-second shot clock from the moment a defender secures the ball.",
+  "howItRunsZh": "和连续2打1一样，在场地两侧各设一个出球队列，连续进行：三名进攻队员对两名防守队员；一个回合结束后，两名防守队员把球传出，沿各自路线推进，对另一端的两名防守队员进攻。之后：要求两次或更少的传球打出好的投篮，再加12秒进攻时限，从防守队员拿到球时开始计时。",
+  "steps": [
+   "Put an outlet line on each side of the floor; three attackers work to score against two defenders.",
+   "When the play is over, the two defenders outlet the ball and go up the floor in their lanes to play against the two defenders at the opposite end.",
+   "Keep the drill going in this way."
+  ],
+  "stepsZh": [
+   "在场地两侧各设一个出球队列；三名进攻队员设法对两名防守队员得分。",
+   "一个回合结束后，两名防守队员把球传出，沿各自路线推进，对另一端的两名防守队员进攻。",
+   "按这种方式连续进行。"
+  ],
+  "points": [
+   "Create spacing, fill the lanes.",
+   "A quality shot in two passes or fewer.",
+   "The pass should not break the teammate's stride; hit the target, leading to the shot.",
+   "A chance to use pass fakes."
+  ],
+  "pointsZh": [
+   "拉开空间，跑满路线。",
+   "两次或更少的传球打出好的投篮机会。",
+   "传球不要打乱队友的步伐；击中目标，直接形成投篮。",
+   "可以运用传球假动作。"
+  ],
+  "variations": [
+   "Once players pick up the drill, challenge the attackers to get a quality shot in two passes or fewer.",
+   "Then put a shot clock on them: 12 seconds to begin, starting when a defender secures the ball; decrease it as players improve."
+  ],
+  "variationsZh": [
+   "队员熟悉练习后，要求进攻方在两次或更少的传球内打出好的投篮。",
+   "然后加进攻时限：开始时12秒，从防守队员拿到球时开始计时；队员进步后缩短时间。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.150 (PDF page 77). As in the two-on-one blitz, the book does not say who joins the two defenders as the third attacker after the outlet; the steps keep its words. Guide: passing.4, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Three on two",
+   "nameZh": "3打2",
+   "level": 2,
+   "block": "skills",
+   "summary": "USA Basketball's Foundational three-on-two drills in the book's order: in the half court first, then the continuous full-court blitz with outlets and, later, a shot clock (Youth Development Guidebook, 2nd ed., p.149–150).",
+   "summaryZh": "美国篮协基础级3打2练习，按书中顺序：先在半场，然后是带出球点的全场连续3打2，之后加进攻时限（《青少年发展指南》第二版第149–150页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Two-ball partner passing: one-hand chest and bounce",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Two-ball partner passing: one-hand chest and bounce",
+  "nameZh": "双球对传：单手胸前与击地传球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.229",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.229, Advanced Level, Passing and Receiving, Skill 1: Stationary Passing, Drill 1: Hand Chest and Bounce Pass (and Alternate Two Hand Chest and Bounce Pass)",
+  "howItRuns": "A warm-up for accuracy and confidence: partners face each other, each with a ball, and both make a right-hand chest pass at the same moment, aiming at the other's left hand so the balls do not collide; a faster tempo once learned, then the other hand and the bounce pass. Then one partner chest-passes while the other bounce-passes.",
+  "howItRunsZh": "提高准确性和信心的热身练习：两人面对面，每人一球，同时用右手做胸前传球，瞄准对方的左手，避免两球在空中相撞；掌握后加快节奏，然后换手、改为击地传球。之后一人胸前传球、另一人击地传球交替进行。",
+  "steps": [
+   "Line up across from your partner, each of you with a ball.",
+   "At the same moment, both make a right-hand chest pass, aiming for the other player's left hand so the balls do not collide in flight.",
+   "Place the ball accurately; work to a faster tempo once the skill is learned.",
+   "Switch hands, then progress to the bounce pass."
+  ],
+  "stepsZh": [
+   "与搭档面对面站，每人一球。",
+   "两人同时用右手做胸前传球，瞄准对方的左手，避免两球在空中相撞。",
+   "传球位置要准确；掌握后加快节奏。",
+   "换手，然后进阶为击地传球。"
+  ],
+  "points": [
+   "Continue to reinforce the concepts from previous levels.",
+   "Crisp passing.",
+   "Accuracy of location — hit the target.",
+   "Gain speed as the skill is learned."
+  ],
+  "pointsZh": [
+   "继续强化前面级别的要点。",
+   "传球干脆。",
+   "位置准确——击中目标。",
+   "技术掌握后加快速度。"
+  ],
+  "variations": [
+   "Alternate two-hand chest and bounce pass: one player chest-passes and the other bounce-passes, concentrating on crisp passes and accurate location.",
+   "The coach can have players switch directions on the whistle."
+  ],
+  "variationsZh": [
+   "双手胸前与击地交替传球：一人胸前传球，另一人击地传球，注意传球干脆、位置准确。",
+   "教练可以吹哨让队员交换方向。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.229 (PDF page 116). The drill's printed title is \"Hand Chest and Bounce Pass\"; its text is a one-hand (right-hand) pass. The points of emphasis are printed once, after above-shoulder passing, for the whole of Skill 1; kept on both items. The library's \"2 Ball Square Passing\" (Mini p.26) and the DBB two-ball page are other sources' drills, not tagged. Guide: passing.5, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Two-ball partner passing",
+   "nameZh": "双球对传",
+   "level": 1,
+   "block": "warmup",
+   "summary": "USA Basketball's Advanced stationary passing warm-up in the book's order: two-ball one-hand chest and bounce passes (and alternating), then above-shoulder passing (Youth Development Guidebook, 2nd ed., p.229–230).",
+   "summaryZh": "美国篮协高级原地传球热身，按书中顺序：双球单手胸前与击地传球（及交替传球），然后是肩上高度单手传球（《青少年发展指南》第二版第229–230页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Above-shoulder passing with two balls",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Above-shoulder passing with two balls",
+  "nameZh": "双球肩上高度单手传球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.230",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.230, Advanced Level, Passing and Receiving, Skill 1: Stationary Passing, Above Shoulder Passing",
+  "howItRuns": "Two-ball partner passing for one-hand ball control: the balls are kept at or just above shoulder level, one hand used and both balls kept on one side, and the partners pass them back and forth. Each ball must arrive at or above shoulder level, or the one-hand catch is very hard; once learned, the passes go on a straighter line instead of a lob.",
+  "howItRunsZh": "双球对传，练习单手控球：球保持在肩部高度或稍高，用一只手，两个球都在身体同一侧，两人来回传。每个球都要传到肩部或更高的位置，否则单手很难接住；掌握后传球线路更平直，不要抛高。",
+  "steps": [
+   "Face your partner, each of you with a ball.",
+   "Keep the balls at or just above shoulder level, use one hand and keep both balls on one side.",
+   "Pass the balls back and forth to each other.",
+   "Deliver the ball to your partner at or above shoulder level — lower, the one-hand catch is quite challenging.",
+   "Once the skill is learned, pass on more of a straight line; players tend to lob this pass at first."
+  ],
+  "stepsZh": [
+   "与搭档面对面，每人一球。",
+   "球保持在肩部高度或稍高，只用一只手，两个球都在身体同一侧。",
+   "两人来回传球。",
+   "把球传到搭档肩部或更高的位置——太低的话单手很难接住。",
+   "掌握后传球线路更平直；初学时队员往往会把球抛高。"
+  ],
+  "points": [
+   "Continue to reinforce the concepts from previous levels.",
+   "Crisp passing.",
+   "Accuracy of location — hit the target.",
+   "Gain speed as the skill is learned."
+  ],
+  "pointsZh": [
+   "继续强化前面级别的要点。",
+   "传球干脆。",
+   "位置准确——击中目标。",
+   "技术掌握后加快速度。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.230 (PDF page 117). The book does not say to switch to the other hand. Guide: passing.5, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Two-ball partner passing",
+   "nameZh": "双球对传",
+   "level": 2,
+   "block": "warmup",
+   "summary": "USA Basketball's Advanced stationary passing warm-up in the book's order: two-ball one-hand chest and bounce passes (and alternating), then above-shoulder passing (Youth Development Guidebook, 2nd ed., p.229–230).",
+   "summaryZh": "美国篮协高级原地传球热身，按书中顺序：双球单手胸前与击地传球（及交替传球），然后是肩上高度单手传球（《青少年发展指南》第二版第229–230页）。"
+  }
+ },
+ {
+  "key": "U10|routine|Passing off the dribble",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Passing off the dribble",
+  "nameZh": "运球中传球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.230–231",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.230–231, Advanced Level, Passing and Receiving, Skill 2: Entry Passing — Passing off the Dribble and away from the Defense: Passing off the Dribble",
+  "howItRuns": "For every position: a teammate is open while the dribble is being used, and the pass must come before the lane closes. Passing to a partner or a wall: one dribble, then at once a two-hand chest pass; both hands, bounce passes and one-hand passes with the guide hand; then on the move to stationary and moving targets; finally the one-hand pass without the guide hand, for special situations, through the same progression.",
+  "howItRunsZh": "所有位置都要学：运球时有队友空位，必须在传球路线消失前立即传出。对搭档或墙传球：运一次球后立即双手胸前传球；左右手都练，包括击地传球和用辅助手的单手传球；然后在移动中传给原地和移动的目标；最后练不用辅助手的单手传球（用于特殊情况），按同样的顺序进阶。",
+  "steps": [
+   "Pass to a partner or against a wall.",
+   "Dribble once, then immediately make a two-hand chest pass, working on a quick change from dribble to pass.",
+   "Work with both hands, including bounce passes and one-hand passes that use the guide hand.",
+   "Once this is comfortable, pass on the move, to both a stationary and a moving target.",
+   "Finally, pass off the dribble with one hand and no guide hand, the hand directly behind the ball for strength and control; work through the same progression."
+  ],
+  "stepsZh": [
+   "对搭档或对墙传球。",
+   "运一次球后立即双手胸前传球，练习从运球到传球的快速衔接。",
+   "左右手都要练，包括击地传球和用辅助手的单手传球。",
+   "熟练后在移动中传球，传给原地的目标，也传给移动的目标。",
+   "最后练不用辅助手的单手运球中传球，手放在球的正后方，既有力又能控制球；按同样的顺序进阶。"
+  ],
+  "points": [
+   "Quick transition from dribble to pass.",
+   "Head up.",
+   "Accuracy hitting the target.",
+   "Crisp passes.",
+   "Work on all types of passes off the dribble with two hands.",
+   "Work on all types of passes off the dribble with one hand — used for special situations."
+  ],
+  "pointsZh": [
+   "从运球到传球衔接要快。",
+   "抬头。",
+   "准确击中目标。",
+   "传球干脆。",
+   "练习各种双手运球中传球。",
+   "练习各种单手运球中传球——用于特殊情况。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.230–231 (PDF page 117). Guide: passing.5, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Perimeter entry pass",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Perimeter entry pass",
+  "nameZh": "外线入球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.231–232",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.231–232, Advanced Level, Passing and Receiving, Skill 2: Entry Passing — Perimeter Entry (with Passing Away from the Defense, p.231)",
+  "howItRuns": "The wing entry that starts an offence, which the defence expects. With a live dribble, the dribble takes the defender one way and a quick change of direction opens the passing lane; passing from the top of the key, the passer breaks the plane of the lane line nearest the wing so the pass is short; the pass comes off the dribble into the teammate's outside hand, away from the defender, at the moment both are ready.",
+  "howItRunsZh": "开始一次进攻时向侧翼的入球，防守方会预判这一传。有活球运球时，先用运球把防守人带向一边，再迅速变向打开传球路线；从弧顶传向侧翼时，传球人要越过靠近侧翼那一侧的罚球区边线，让传球距离足够短；运球中把球传到队友的外侧手，远离防守人，并在两人都准备好的同一时刻传出。",
+  "steps": [
+   "With a live dribble, use the dribble to take your defender one way, then quickly change direction so a passing lane opens.",
+   "Passing from the top of the key to the wing: break the plane of the free-throw lane line closest to the wing, so the pass is short enough to complete.",
+   "Pass off the dribble, with two hands if possible.",
+   "Place the ball in your teammate's outside hand, away from the body — a pass delivered at the chest can be deflected.",
+   "Time it with your teammate: one in position to pass while the other is in position to receive, at the same moment."
+  ],
+  "stepsZh": [
+   "有活球运球时，先用运球把防守人带向一边，再迅速变向，打开传球路线。",
+   "从弧顶传向侧翼：越过靠近侧翼那一侧的罚球区边线，让传球距离短到能传成功。",
+   "运球中传球，尽量用双手。",
+   "把球传到队友的外侧手，远离身体——传到胸前容易被防守人碰到。",
+   "与队友把握好时机：一人准备好传、另一人准备好接，同时到位。"
+  ],
+  "points": [
+   "Create a passing lane at the right time (a change of direction, or space made with the dribble).",
+   "Pass off the dribble (two hands if possible).",
+   "Pass away from the defender.",
+   "Crisp pass."
+  ],
+  "pointsZh": [
+   "在恰当的时机打开传球路线（变向，或用运球拉开空间）。",
+   "运球中传球（尽量用双手）。",
+   "传球远离防守人。",
+   "传球干脆。"
+  ],
+  "variations": [
+   "Work on placing the pass away from the defence in entry passing against live defence, or inside team drills such as 5 on 0."
+  ],
+  "variationsZh": [
+   "在有真实防守的入球练习中，或在5打0等全队练习中，练习把球传到远离防守的位置。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.231–232 (PDF pages 117–118). The book describes the skill, not a drill set-up; the outside-hand placement is from its \"Passing Away from the Defense\" paragraph (p.231), which names the perimeter entry, and the variation is that paragraph's own suggestion. Guide: passing.5, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Post entry pass",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Post entry pass",
+  "nameZh": "内线入球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.232–233",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.232–233, Advanced Level, Passing and Receiving, Skill 2: Entry Passing — Post Entry (with Passing Away from the Defense, p.231)",
+  "howItRuns": "The pass into the post, made when the lane is open and the post player is ready: fake a pass to make a pass, pass by the defender's ear when delivering high (the arms rise outside the body), deliver when the post player is on balance with a seal, and place the ball away from the defender — high or low where the post gives a target — leading to a score when possible.",
+  "howItRunsZh": "给内线的传球，要在传球路线打开、内线队员准备好时传出：假传是为了真传；高传时从防守人耳边传过（手臂自然会举在身体两侧）；在内线队员站稳并卡住位置时传出；把球传到远离防守人的位置——根据内线队员给的目标传高或传低——尽可能直接形成得分。",
+  "steps": [
+   "Create the passing lane at the exact moment the post player is ready to receive.",
+   "Fake a pass to make a pass, to open the passing lane.",
+   "If you deliver the pass high, pass it by the defender's ear: the arms naturally rise outside the body, so a pass by the ear gets past before a hand can deflect it.",
+   "Deliver the pass when the post player is on balance with a seal and ready to receive.",
+   "Place the ball away from the defender, high or low depending on the defence's position and where the post player gives a target — leading straight to a score when possible."
+  ],
+  "stepsZh": [
+   "在内线队员准备好接球的那一刻打开传球路线。",
+   "假传是为了真传，用传球假动作打开传球路线。",
+   "如果传高球，就从防守人耳边传过：手臂自然会举在身体两侧，从耳边传过的球能在手伸过来之前传过去。",
+   "在内线队员站稳、卡住位置、准备好接球时传出。",
+   "把球传到远离防守人的位置，根据防守的站位和内线队员给的目标传高或传低——尽可能直接形成得分。"
+  ],
+  "points": [
+   "Use ball fakes to create the passing lane.",
+   "Use pivots and step through to create the passing lane.",
+   "Pass by the ear if delivering high.",
+   "Deliver when the post has a balanced seal.",
+   "Pass away from the defender; lead to a score if possible.",
+   "Crisp passes.",
+   "Hit the target."
+  ],
+  "pointsZh": [
+   "用球的假动作打开传球路线。",
+   "用转身和跨步打开传球路线。",
+   "传高球时从耳边传过。",
+   "在内线队员站稳卡住位置时传出。",
+   "传球远离防守人；尽可能直接形成得分。",
+   "传球干脆。",
+   "击中目标。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.232–233 (PDF page 118). The book describes the skill, not a drill set-up; \"high or low, depending on positioning and where the teammate gives a target\" is from its Passing Away from the Defense paragraph (p.231), which names post entries. Guide: passing.5, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|routine|Front pivot to open a passing lane",
+  "age": "U10",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Front pivot to open a passing lane",
+  "nameZh": "前转身打开传球路线",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.233",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.233, Advanced Level, Passing and Receiving, Skill 3: Use of Pivots to Create Passing Lanes",
+  "howItRuns": "A front pivot opens a lane to reverse the ball under pressure. The book's example, on the right side of the floor reversing toward the middle: rip the ball from the right hip to the left hip (over the head or below the knees), pivot on the left foot and step through with the right, putting the defender on your back, and pass with the left hand. A front pivot, never a reverse pivot, so the back is not turned on the floor.",
+  "howItRunsZh": "在压迫下想把球转移到另一侧时，前转身可以打开传球路线。书中的例子是在场地右侧向中路转移：把球从右髋扫到左髋（从头顶上方或膝盖以下），以左脚为轴心脚做前转身，右脚跨步，把防守人挡在身后，用左手传球。要做前转身，不做后转身，以免背对场地。",
+  "steps": [
+   "Example: you are on the right side of the floor and need to reverse the ball toward the middle under pressure.",
+   "Rip the ball from the right hip to the left hip, either over the head or below the knees.",
+   "With the left foot as the pivot foot, make a front pivot, stepping through with the right foot.",
+   "This puts the defender on your back and creates a passing lane back toward the middle: pass with the left (outside) hand.",
+   "Make a front pivot, not a reverse pivot, so you do not turn your back on the floor in case a defender jumps into the passing lane."
+  ],
+  "stepsZh": [
+   "例如：你在场地右侧，需要在压迫下把球转移到中路。",
+   "把球从右髋扫到左髋，从头顶上方或膝盖以下扫过。",
+   "以左脚为轴心脚做前转身，右脚跨步。",
+   "这样防守人就在你身后，打开了回传中路的传球路线：用左手（外侧手）传球。",
+   "要做前转身，不做后转身，以免背对场地，万一有防守人插入传球路线。"
+  ],
+  "points": [
+   "Front pivot.",
+   "Hip to hip with the ball (high or low).",
+   "Use the body to create the passing lane on the step through.",
+   "Pass with the outside hand.",
+   "Crisp passes.",
+   "Hit the target."
+  ],
+  "pointsZh": [
+   "前转身。",
+   "球从一侧髋部到另一侧髋部（高或低）。",
+   "跨步时用身体打开传球路线。",
+   "用外侧手传球。",
+   "传球干脆。",
+   "击中目标。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.233 (PDF page 118). The book gives the move through one example on the right side and no drill set-up; the steps keep that example and add no mirrored version. Guide: passing.5, technical.",
+  "notDrawn": "The book shows no diagram for this drill (text and photographs only) and the text fixes no positions.",
+  "rungs": [
+   "passing.5"
+  ],
+  "role": "technical",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "status": "draft"
+ }
+]

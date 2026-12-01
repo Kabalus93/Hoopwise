@@ -1,0 +1,182 @@
+[
+ {
+  "key": "U10|smallGames|Bump, no one out",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "group": "Technique games",
+  "kind": "game",
+  "name": "Bump, no one out",
+  "nameZh": "Bump投篮（不淘汰）",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.61",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.61 in the contents (page 63 of the PDF) — original title: Werfen - Wurfspiel: Bump (with the hint \"Bump ohne Ausscheiden\")",
+  "howItRuns": "One line at the free-throw line, the first two players with a ball; each tries to score before the player in front, following up their own misses. In this version nobody is out: a player who is bumped swaps places with the one who bumped them and both go to the back, so the loser can get revenge at once. Whoever overtakes the most players in a set time wins.",
+  "howItRunsZh": "所有人在罚球线排成一路纵队，排头两人各持一球；每人都要争取比前面的人先投进，投失就自己补篮。这个版本没有人被淘汰：被超越的人和超越者交换位置，两人都回到队尾，输的人可以马上报仇。在规定时间内超越人数最多者获胜。",
+  "steps": [
+   "All players stand in one line at the free-throw line; the first two have a ball.",
+   "The aim is to score before the player in front of you. As soon as the first player has shot, the next player may shoot too.",
+   "After a miss, follow the shot, rebound and try to score as quickly as possible.",
+   "If the player in front scores first, they pass the ball straight to the next player in line and go to the back; the game goes on.",
+   "If you score before the player in front, they are bumped. In this version nobody is out: both of you go to the back of the line and swap places, so the bumped player can get revenge straight away.",
+   "Whoever has overtaken the most players in a set time wins."
+  ],
+  "stepsZh": [
+   "所有人在罚球线排成一路纵队；排头两人各持一球。",
+   "目标是比前面的人先投进。第一人一出手，第二人也可以投。",
+   "投失后自己跟进抢篮板，尽快补投。",
+   "如果前面的人先投进，就马上把球传给队列中的下一人，然后回到队尾；比赛继续。",
+   "如果你比前面的人先投进，前面的人就被超越了。这个版本没有人被淘汰：你们两人都回到队尾并交换位置，被超越的人可以马上报仇。",
+   "在规定时间内超越人数最多者获胜。"
+  ],
+  "variations": [
+   "Shoot from further away.",
+   "Bump with 3 balls: both players in front can be bumped.",
+   "Bump around the world: play at several baskets at once; nobody is out. Score before the player in front and you move on to the next basket; the first to have been at every basket wins.",
+   "Zombie Bump: a bumped player may come back in when the player who bumped them is bumped. There is usually no winner, as players keep coming back; the children cheer each other on, because they want to get back in.",
+   "The original game: a bumped player is out. The game stops briefly, the two players at the front get the balls and play goes on; the last player left wins."
+  ],
+  "variationsZh": [
+   "拉远投篮距离。",
+   "用3个球玩：前面的两人都可能被超越。",
+   "环游世界版：同时在几个篮筐玩，没有人被淘汰。比前面的人先投进，就可以去下一个篮筐；最先到过所有篮筐者获胜。",
+   "僵尸版：被超越的人，等超越自己的人也被超越时，可以重新加入。因为不断有人回来，通常没有赢家；孩子们会互相加油，因为自己也想回到比赛中。",
+   "原版游戏：被超越的人出局。比赛短暂停下，排头两人拿球后继续；最后剩下的一人获胜。"
+  ],
+  "points": [
+   "Without anyone out, no child has to watch: everyone plays the whole time."
+  ],
+  "pointsZh": [
+   "没有人出局，就没有孩子需要在旁边看：所有人全程参与。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.61 (contents; page 63 of the PDF). The rung map asks for the version without elimination, which the page gives as a teaching hint ('Bump ohne Ausscheiden'); the steps follow it and the page's main game (elimination) is kept as a variation, with the three harder versions and Zombie Bump. The page's goals: shooting under time and opponent pressure, quick shooting, following up, rebounding and scoring. The library's Jr. NBA Knockout (U10) is the elimination game; its source has no version without elimination, so this is written from the DBB page and named apart.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "shooting.3"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|game|Lay-up ball",
+  "age": "U10",
+  "block": "game",
+  "type": "games",
+  "group": "Game forms",
+  "kind": "game",
+  "name": "Lay-up ball",
+  "nameZh": "上篮球",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.101",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.101 in the contents (page 103 of the PDF) — original title: Korblegerball (Verwandte Spielformen)",
+  "howItRuns": "Two teams of 4 to 7 on the basketball court, with 1 or 2 balls and no dribbling. A team scores only when a player catches the ball on the run and throws it against the backboard after the two-step lay-up rhythm.",
+  "howItRunsZh": "两队各4到7人，在篮球场上用1到2个球比赛，不能运球。只有当队员在跑动中接球、用上篮的两步节奏把球投向篮板时，才得分。",
+  "steps": [
+   "Two teams of 4 to 7 children play on the basketball court with 1 or 2 balls.",
+   "No dribbling.",
+   "A team scores only when a player catches the ball on the run and, after the two-step lay-up rhythm, throws it at the backboard."
+  ],
+  "stepsZh": [
+   "两队，每队4到7个孩子，在篮球场上用1或2个球比赛。",
+   "不能运球。",
+   "只有当队员在跑动中接球，并按上篮的两步节奏把球投向篮板时，这一队才得分。"
+  ],
+  "variations": [
+   "Two balls.",
+   "A point counts only if the player takes off outside the key.",
+   "Allow dribbling: one dribble, two dribbles, or free."
+  ],
+  "variationsZh": [
+   "用两个球。",
+   "只有在3秒区外起跳才算得分。",
+   "允许运球：一次运球、两次运球或不限。"
+  ],
+  "points": [
+   "Defend without contact; the ball may not be knocked out of a player's hands.",
+   "The coach watches the step sequence on every scoring attempt.",
+   "Best to start with a gymnastics ball or a soft ball.",
+   "Explain at the very start that the two-step rhythm is needed only when throwing at the backboard, not on every catch and pass — otherwise the start is very chaotic."
+  ],
+  "pointsZh": [
+   "无身体接触防守，不能把球从对方手中打掉。",
+   "每次得分尝试，教练都要注意脚步顺序。",
+   "最好先用体操球或软球开始。",
+   "一开始就讲清楚：只有向篮板投球时才需要两步节奏，不是每次接球和传球都要——否则开头会很混乱。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.101 (contents; page 103 of the PDF). What the players shoot at (the rung map's question): the BACKBOARD — the page says a point is scored when the ball, caught on the run, is thrown 'auf das Basketballbrett' after the two-step rhythm; it does not say the ball must go in, and no more is added. 'Zone' in the harder version is read as the key. The page's goals: playing together, getting open and orienting, playing out an advantage, the two-step lay-up rhythm. Filed under the game block as a team game (as batch 16 filed King ball).",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "shooting.4"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U10|smallGames|Cone shooting game",
+  "age": "U10",
+  "block": "smallGames",
+  "type": "games",
+  "group": "Technique games",
+  "kind": "game",
+  "name": "Cone shooting game",
+  "nameZh": "标志桶投篮赛",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.63",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.63 in the contents (page 65 of the PDF) — original title: Werfen - Wurfspiel: Hütchen-Wurfspiel (exercise 2 of \"Touchball, Hütchen-Wurfspiel\")",
+  "howItRuns": "Two teams, a ball each, 6–8 cones in a semicircle in front of each basket. Players shoot from the cones; whoever scores carries the cone to the other basket, puts it in the semicircle there, runs back to their own basket and shoots on. The first team with no cones left wins.",
+  "howItRunsZh": "两队，每人一球，每个篮筐前摆6–8个标志桶成半圆。队员从标志桶处投篮；投进的人拿起自己的标志桶送到另一个篮筐，放进那里的半圆，然后跑回自己的篮筐继续投。最先没有标志桶的队获胜。",
+  "steps": [
+   "Two teams of several players; every player has a ball.",
+   "Put several cones (6–8) in a semicircle in front of each basket.",
+   "Players shoot from the cones.",
+   "Whoever scores takes their cone, carries it to the other basket and puts it down in the semicircle there, then runs back to their own basket and shoots again.",
+   "The first team with no cones left wins."
+  ],
+  "stepsZh": [
+   "两队，每队若干人；每人一个球。",
+   "在每个篮筐前摆几个标志桶（6–8个）成半圆。",
+   "队员从标志桶处投篮。",
+   "投进的人拿起自己的标志桶，送到另一个篮筐，放进那里的半圆，然后跑回自己的篮筐继续投。",
+   "最先没有标志桶的队获胜。"
+  ],
+  "variations": [
+   "Shoot from further away.",
+   "When carrying a cone away, set a way of running (skipping, slide steps, etc.) or of dribbling (weak hand only)."
+  ],
+  "variationsZh": [
+   "拉远投篮距离。",
+   "送标志桶时规定跑法（垫步跳、滑步等）或运球方式（只用弱侧手）。"
+  ],
+  "points": [
+   "For several short games use only 2–4 cones; for longer games (good for endurance) use 6–8."
+  ],
+  "pointsZh": [
+   "想多玩几局短的，只用2–4个标志桶；想玩得长一些（有利于耐力），用6–8个。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.63 (contents; page 65 of the PDF). The page has two exercises (Touchball, then this game); Touchball and its hints are not written. The page's goals: shooting under time and opponent pressure, quick shooting and reacting, following up, rebounding and scoring, an endurance game. Not the library's BASPO 'Cone Game (Hütchen-Spiel)' (cones fetched after press lay-ups) — a different game.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "shooting.5"
+  ],
+  "role": "game",
+  "suits": [
+   "U10"
+  ],
+  "status": "draft"
+ }
+]

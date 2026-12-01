@@ -1,0 +1,97 @@
+{
+ "U10|routine|Shooting ideas for beginners": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|One-hand form shooting": {
+  "verdict": "fix",
+  "problems": [
+   "stepsZh[3]: '肘部略高于耳朵前方' says the elbow ends slightly HIGHER than the front of the ear; the book (p.172) says 'slightly ahead of the ear'. Fixed to 肘部略在耳朵前方. The English agrees with p.170 and 172."
+  ],
+  "fixed": {
+   "stepsZh": [
+    "站在篮筐正前方一步远，两脚平衡，膝盖微屈，正对篮筐。",
+    "用一只手在腰部高度托住球，手掌向上，球放在手指指腹上，球和拇指之间留一点缝隙；辅助手放在背后。",
+    "把球从腰部举到肩部：肘部成“U”形，手腕向后屈，肘部与投篮手一侧的膝盖在一条线上。短暂停顿，让教练纠正。",
+    "投篮手臂和腿一起发力向上投出；结束时肘部略在耳朵前方，中指引导跟随动作，四指指向地面，就像伸手去拿头顶上饼干罐里的饼干。",
+    "眼睛盯住篮筐，直到球落地；后旋正确、球又没碰到篮筐时，球落地后会旋转着弹回到你手里。"
+   ]
+  }
+ },
+ "U10|routine|Two-hand form shooting, no jump": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Two-hand form shooting with a jump": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Two-hand shooting from a self-pass": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Two-hand shooting from a hop": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Five-minute warm-up shooting routine": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Shooting from a pass, standing": {
+  "verdict": "fix",
+  "problems": [
+   "steps[0] tells the coach to stand the child 'about six to 10 inches away, as the book prints it'. The book does print 'six to 10 inches' (p.177, checked on the rendered page), but it is a misprint — inches put the shooter under the rim, where the passer stands — and a step a coach reads must not carry a distance known to be wrong. The right value is not certain (feet is likely, not proven), so the number is dropped from the step (EN and ZH) and explained in checkNote. Everything else agrees with p.177."
+  ],
+  "fixed": {
+   "steps": [
+    "Stand square to the basket.",
+    "A teammate or coach passes from under the rim, so you stay square to the basket.",
+    "As the pass is made, step one foot at a time, inside foot first — the one-two step, \"ball in the air, feet in the air\".",
+    "Receive the ball low and move up into the shot.",
+    "Practise with one foot leading first, then switch feet."
+   ],
+   "stepsZh": [
+    "正对篮筐站好。",
+    "队友或教练从篮下传球，这样你始终正对篮筐。",
+    "传球一出手，就一只脚一只脚地迈步，内侧脚先迈——这就是一二步，“球在空中，脚在空中”。",
+    "低位接球，然后向上衔接投篮。",
+    "先用一只脚先迈练习，再换另一只脚。"
+   ],
+   "checkNote": "Written from the USA Basketball Youth Development Guidebook, 2nd edition, p.177 (PDF page rule: printed 2n−4/2n−3). The book prints the distance as 'approximately six to 10 inches away' (checked on the rendered page: the misprint is the book's). Inches would put the shooter under the rim, where the passer stands, so the number cannot be right; the right one (feet?) is not certain, so the steps give no distance. Skill 7 says it is 'similar to Skill 3', which starts about five feet out."
+  }
+ },
+ "U10|routine|Shooting off a pass, one-two step": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Shooting off a pass, on a hop": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Shooting off one dribble, one-two step": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Free-throw routine": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Shooting off the dribble on a hop": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Shooting off the dribble, one-two step: open court and half court": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U7|routine|Around the World": {
+  "verdict": "fix",
+  "problems": [
+   "Text unchanged from HEAD and still agrees with Start Coaching / Mini; only rungs, role, suits, status and a checkNote line were added. The tag is right: the DBB p.60 game the rung map names is this game. But the new checkNote calls the DBB game 'the same game' without naming the one rule difference that matters on court: this item moves a player on after three misses at a spot (step 4); the DBB page has no such rule, and its harder version sends the player BACK after 2–3 misses. checkNote rewritten to say so; nothing else changed."
+  ],
+  "fixed": {
+   "checkNote": "Checked against Start Coaching Plan #3 p.24 and Mini p.22 item 11: the item agrees (\"within the players' range\" and \"a ball each\" are Start Coaching's). Steps and the two teaching points from Start Coaching. Guide (batch 17): tagged shooting.2 as the game. The DBB mini guide p.60 (contents; page 62 of the PDF, 'Werfen - Wurfspiel: Around the world, Jackpot') prints the same core game: spots round the basket, a make shoots again at once from the next spot, a miss passes the turn, first to score from every spot wins. Differences: the DBB page has NO 'move on after three misses' rule (this item's step 4, from FIBA Mini / Start Coaching) — its harder version does the opposite, back to the previous spot after 2–3 misses in a row; its hints (teams needing 2–3 makes a spot, fewest attempts wins; move up to the next free spot) are not in this item either. The tag stands: the same game, in a slightly gentler version."
+  }
+ }
+}

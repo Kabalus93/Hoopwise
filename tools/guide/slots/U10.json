@@ -333,14 +333,21 @@
             "page": "45"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U8|routine|Basic passes: against the wall, then in two lines",
+          "U10|routine|Two-hand bounce pass to a teammate",
+          "U10|routine|One-hand bounce pass to a teammate",
+          "U10|routine|Two-hand chest pass to a teammate",
+          "U10|routine|One-hand chest pass to a teammate",
+          "U10|routine|Catching a teammate's bounce and chest passes"
+        ]
       },
       "game": {
         "name": "Number passing",
         "nameSource": "Zahlenpassen",
         "source": "mini2022",
         "page": "54",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Number passing"
       }
     },
     {
@@ -355,14 +362,20 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Wrap-around bounce pass: the hand motion",
+          "U10|routine|Wrap-around bounce pass: the footwork",
+          "U10|routine|Overhead pass",
+          "U10|routine|Fake pass with three players",
+          "U10|routine|Imperfect pass: block, grab, chin"
+        ]
       },
       "game": {
         "name": "Tiger ball",
         "nameSource": "Tigerball",
         "source": "mini2022",
         "page": "53",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Tiger ball"
       }
     },
     {
@@ -387,14 +400,26 @@
             "page": "51"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Passing and catching on the move",
+          "U10|routine|Pass into the run behind an obstacle",
+          "U10|routine|Four-corner passing",
+          "U10|routine|Full-court passing lay-ups",
+          "U10|routine|Side-centre-side passing",
+          "U10|routine|Three-player weave",
+          "U10|compete|Half-court two-on-one",
+          "U10|compete|Full-court two-on-one",
+          "U10|compete|Full-court two-on-one blitz",
+          "U10|compete|Half-court three-on-two",
+          "U10|compete|Full-court three-on-two blitz"
+        ]
       },
       "game": {
         "name": "Give-and-go game",
         "nameSource": "Doppelpass",
         "source": "mini2022",
         "page": "84",
-        "libraryKey": null
+        "libraryKey": "U10|game|Give-and-go game"
       }
     },
     {
@@ -409,14 +434,21 @@
             "ref": "Advanced"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Two-ball partner passing: one-hand chest and bounce",
+          "U10|routine|Above-shoulder passing with two balls",
+          "U10|routine|Passing off the dribble",
+          "U10|routine|Perimeter entry pass",
+          "U10|routine|Post entry pass",
+          "U10|routine|Front pivot to open a passing lane"
+        ]
       },
       "game": {
         "name": "Through the middle",
         "nameSource": "Durch die Mitte",
         "source": "mini2022",
         "page": "91",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Through the middle"
       }
     },
     {
@@ -461,14 +493,17 @@
             "page": "58"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Shooting ideas for beginners",
+          "U8|routine|Form shooting progression"
+        ]
       },
       "game": {
         "name": "Around the world",
         "nameSource": "Around the world",
         "source": "mini2022",
         "page": "60",
-        "libraryKey": null
+        "libraryKey": "U7|routine|Around the World"
       }
     },
     {
@@ -483,14 +518,21 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|One-hand form shooting",
+          "U10|routine|Two-hand form shooting, no jump",
+          "U10|routine|Two-hand form shooting with a jump",
+          "U10|routine|Two-hand shooting from a self-pass",
+          "U10|routine|Two-hand shooting from a hop",
+          "U10|routine|Five-minute warm-up shooting routine"
+        ]
       },
       "game": {
         "name": "Bump",
         "nameSource": "Bump",
         "source": "mini2022",
         "page": "61",
-        "libraryKey": null,
+        "libraryKey": "U10|smallGames|Bump, no one out",
         "note": "The version without elimination."
       }
     },
@@ -506,14 +548,21 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Lay-ups from the strong side",
+          "U10|routine|Shooting from a pass, standing",
+          "U10|routine|Shooting off a pass, one-two step",
+          "U10|routine|Shooting off a pass, on a hop",
+          "U10|routine|Shooting off one dribble, one-two step",
+          "U10|routine|Free-throw routine"
+        ]
       },
       "game": {
         "name": "Lay-up ball",
         "nameSource": "Korblegerball",
         "source": "mini2022",
         "page": "101",
-        "libraryKey": null,
+        "libraryKey": "U10|game|Lay-up ball",
         "note": "Check page 101 for what the players shoot at."
       }
     },
@@ -529,14 +578,21 @@
             "ref": "Advanced"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Finger roll lay-up",
+          "U10|routine|Reverse lay-up",
+          "U10|routine|Three-way Mikan drill",
+          "U10|routine|Finishing a lay-up with contact",
+          "U10|routine|Shooting off the dribble on a hop",
+          "U10|routine|Shooting off the dribble, one-two step: open court and half court"
+        ]
       },
       "game": {
         "name": "Cone shooting game",
         "nameSource": "Hütchen-Wurfspiel",
         "source": "mini2022",
         "page": "63",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Cone shooting game"
       }
     },
     {
