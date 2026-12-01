@@ -1,0 +1,26 @@
+rate U12|routine|Post denial: up the line, X-step or bear hug|0,0,0,0,0,2,3,3
+rate U12|routine|Cutting to change direction and speed|1,1,0,0,0,2,0,3
+rate U12|routine|Post shooting off a pass: one-two step, reverse pivot, hop|0,2,3,0,0,1,0,3
+rate U14|routine|Passing out of the double team: perimeter|1,3,0,0,2,3,1,1
+rate U14|routine|Passing out of the double team: post|1,3,0,1,2,3,1,1
+rate U14|routine|Passing to attack the defence's tendencies|1,3,1,1,3,3,1,1
+rate U14|routine|The no-look pass|1,3,0,1,2,3,1,1
+rate U14|routine|Tipping the basketball|0,0,0,1,0,2,3,2
+rate U14|routine|Getting the rebound out of your area|0,0,0,1,0,2,3,2
+rate U14|routine|Setting a screen|0,1,0,0,1,2,0,3
+rate U14|routine|Using the screen|1,1,2,1,1,3,1,2
+rate U14|routine|Screening away from the ball: 2 on 2, then 3 on 3|0,2,1,0,3,3,2,2
+rate U14|routine|Cuts off a screen: back, curl, flare, straight|1,2,1,1,1,2,0,3
+rate U14|routine|The screener reacts to the cut|0,1,0,2,2,3,0,2
+rate U14|routine|Going over the top of a screen|0,0,0,0,0,2,3,2
+rate U14|routine|Switching on a screen|0,0,0,0,0,3,3,1
+rate U14|routine|Defending off-ball screens: the window, the switch, over the top|0,0,0,0,0,2,3,1
+rate U14|routine|Sets for personnel and matchups|0,1,0,1,3,3,1,0
+rate U14|routine|Free-throw situations on offence|0,0,1,0,0,3,1,1
+rate U14|routine|Breaking man-to-man pressure|1,3,0,0,2,3,1,1
+rate U14|routine|Inbounds plays from under the basket and the sideline|1,2,2,1,2,3,0,1
+rate U14|routine|Jump-ball situations|0,0,0,0,0,3,1,2
+rate U14|routine|Time and score situations|0,1,1,0,2,3,1,0
+rate U14|routine|Team offensive rebounding|0,0,0,1,0,3,2,2
+rate U14|routine|Handling a trap|3,3,0,1,2,3,1,2
+rate U14|compete|War|0,0,0,3,0,1,3,2
