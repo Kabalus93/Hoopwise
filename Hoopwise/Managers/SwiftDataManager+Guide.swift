@@ -100,6 +100,14 @@ extension SwiftDataManager {
         updateSessionEvent(stored)
     }
 
+    /// THE writer of a session's Guide ratings (live data: whole-session saves
+    /// keep the stored ones). No revision — a rating is one tap.
+    func setGuideRatings(sessionId: UUID, ratings: [GuideRating]) {
+        guard let stored = sessionEvents.first(where: { $0.id == sessionId }),
+              stored.curriculum.guideRatings != ratings else { return }
+        setGuideRatingsField(sessionId: sessionId, ratings: ratings)
+    }
+
     /// The class stops following the Guide. Plans already filled stay.
     func stopGuide(programId: UUID) {
         guard var program = programs.first(where: { $0.id == programId }),

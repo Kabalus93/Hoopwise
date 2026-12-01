@@ -247,4 +247,94 @@ final class GuideClassTests: XCTestCase {
             XCTAssertNotNil(dm.drills.first { $0.id == check.drillId }, "\(check) seeded")
         }
     }
+
+    // MARK: The coach's rating (2 Dec 2026)
+
+    func testTheRatingCoversTheTeamRungAndRebounding() throws {
+        let path = try XCTUnwrap(Guide.shared.pathway(age: "U10", track: "C"))
+        XCTAssertEqual(GuideRatings.rungs(for: path.phases[0], age: "U10").map(\.id), ["teamOffence.1"])
+        XCTAssertEqual(GuideRatings.rungs(for: path.phases[1], age: "U10").map(\.id), ["teamDefence.2", "rebounding.2"],
+                       "one slot rated once at its higher stage; rebounding at the highest stage the phase works on")
+        XCTAssertEqual(GuideRatings.rungs(for: path.phases[3], age: "U10").map(\.id), ["teamDefence.3", "rebounding.3"])
+        XCTAssertEqual(GuideRatingValue.allCases.map { $0.title(chinese: false) }, ["Not yet", "Sometimes", "Most of the time"])
+    }
+
+    func testRatingsAreStoredOnlyWhenGivenAndSetOrClear() throws {
+        let kid = UUID()
+        var r = GuideRatings.setting(.sometimes, athlete: kid, rung: "teamOffence.1", in: [])
+        r = GuideRatings.setting(.mostOfTheTime, athlete: kid, rung: "teamOffence.1", in: r)
+        XCTAssertEqual(r.count, 1)
+        XCTAssertEqual(GuideRatings.value(r, athlete: kid, rung: "teamOffence.1"), .mostOfTheTime)
+        XCTAssertTrue(GuideRatings.setting(nil, athlete: kid, rung: "teamOffence.1", in: r).isEmpty)
+
+        let plain = try JSONEncoder().encode(SessionCurriculum())
+        XCTAssertFalse(String(decoding: plain, as: UTF8.self).contains("guideRatings"), "no ratings, no key")
+        var c = SessionCurriculum(); c.guideRatings = r
+        XCTAssertEqual(try JSONDecoder().decode(SessionCurriculum.self, from: JSONEncoder().encode(c)).guideRatings, r)
+    }
+
+    func testRatingsSurviveAStaleSaveAndARefill() throws {
+        let s = addSession(days: 1)
+        dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false)
+        let stale = fresh(s)                         // a page's copy, before the rating
+        let kid = UUID()
+        let ratings = [GuideRating(athleteId: kid, rung: "teamOffence.1", value: .sometimes)]
+        dm.setGuideRatings(sessionId: s.id, ratings: ratings)
+        XCTAssertEqual(fresh(s).curriculum.guideRatings, ratings)
+
+        var copy = stale; copy.notes = "edited elsewhere"
+        dm.updateSessionEvent(copy)
+        XCTAssertEqual(fresh(s).curriculum.guideRatings, ratings, "a whole-session save keeps the stored ratings")
+
+        dm.fillGuideSessions(programId: program.id, replacePlanned: true)
+        XCTAssertEqual(fresh(s).curriculum.guideRatings, ratings, "a refill keeps them")
+        XCTAssertTrue(GuideCurriculum.isUntouched(fresh(s).curriculum), "rating is not changing the plan")
+    }
+
+    func testTheProfileReadsTheLatestWordPerRungAndLeavesSkippedClassesOut() throws {
+        let kid = UUID()
+        let older = addSession(days: -10)
+        let newer = addSession(days: -3)
+        let skipped = addSession(days: -1, status: .skipped)
+        dm.setGuideRatings(sessionId: older.id, ratings: [GuideRating(athleteId: kid, rung: "teamOffence.1", value: .notYet)])
+        dm.setGuideRatings(sessionId: newer.id, ratings: [GuideRating(athleteId: kid, rung: "teamOffence.1", value: .sometimes),
+                                                          GuideRating(athleteId: kid, rung: "rebounding.2", value: .mostOfTheTime)])
+        dm.setGuideRatings(sessionId: skipped.id, ratings: [GuideRating(athleteId: kid, rung: "teamOffence.1", value: .mostOfTheTime)])
+        let rows = GuideRatings.latest(of: kid, sessions: dm.sessionEvents)
+        XCTAssertEqual(rows.map(\.rung.id), ["rebounding.2", "teamOffence.1"], "ladder order")
+        let offence = try XCTUnwrap(rows.first { $0.rung.id == "teamOffence.1" })
+        XCTAssertEqual(offence.entries.map(\.value), [.sometimes, .notYet], "newest first, skipped class left out")
+    }
+
+    func testTheRatingSummaryAndSheetDraw() throws {
+        let kids = (0..<3).map { Student(name: "Kid \($0)") }
+        kids.forEach { dm.addStudent($0) }
+        let start = now.addingTimeInterval(86_400)
+        let s = SessionEvent(programId: program.id, title: "U10", date: start, startTime: start,
+                             endTime: start.addingTimeInterval(5400), status: .scheduled, attendeeIds: kids.map(\.id))
+        dm.addSessionEvent(s)
+        dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 2, replacePlanned: false)
+        dm.setGuideRatings(sessionId: s.id, ratings: [GuideRating(athleteId: kids[0].id, rung: "teamDefence.2", value: .sometimes)])
+        let card = GuideSessionCard(session: fresh(s), canEdit: true)
+            .environmentObject(dm).frame(width: 420).padding().background(Color(white: 0.95))
+        let r1 = ImageRenderer(content: card); r1.scale = 2
+        XCTAssertNotNil(r1.uiImage)
+        let path = try XCTUnwrap(Guide.shared.pathway(age: "U10", track: "C"))
+        let sheet = GuideRatingSheet(sessionId: s.id, pathway: path, phase: 2)
+            .environmentObject(dm).frame(width: 420, height: 900)
+        let r2 = ImageRenderer(content: sheet); r2.scale = 2
+        XCTAssertNotNil(r2.uiImage)
+        let profile = GuideRatingsProfileSection(studentId: kids[0].id)
+            .environmentObject(dm).frame(width: 420).padding()
+        let r3 = ImageRenderer(content: profile); r3.scale = 2
+        let image3 = try XCTUnwrap(r3.uiImage)
+        XCTAssertGreaterThan(image3.size.height, 100, "the profile section shows once there is a rating")
+        if ProcessInfo.processInfo.environment["HOOPWISE_RENDER_GUIDE"] == "1" {
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("guide-sheets", isDirectory: true)
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try r1.uiImage?.pngData()?.write(to: dir.appendingPathComponent("rating-card.png"))
+            try image3.pngData()?.write(to: dir.appendingPathComponent("rating-profile.png"))
+            print("GUIDE CARDS:", dir.path)
+        }
+    }
 }

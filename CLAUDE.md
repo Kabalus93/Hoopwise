@@ -2796,7 +2796,29 @@ overlays riding existing JSON — no schema change.
   unknown pathway, session 25), get_drill by key. NOT run over HTTP: the five
   writes (the Mac demo store has only private programs and no tool creates a
   group program); the writers themselves are covered by GuideClassTests.
-  Still to build: U10 B/A, the team-rung coach rating.
+- THE COACH'S RATING (2 Dec 2026, the handoff's second kind of check: "in
+  the Block 3 game the coach rates each player on the phase's team rung: not
+  yet, sometimes, most of the time"). Models/Guide/GuideRating.swift:
+  `GuideRatings.rungs(for:age:)` = the phase's team rungs, then rebounding at
+  the highest stage the phase works on (its check is a coach rating, no
+  measure); rungs one slot teaches together are rated ONCE at the higher stage
+  (U10 C phase 2 = teamDefence.2 + rebounding.2). Stored on the SESSION:
+  `SessionCurriculum.guideRatings` (athlete, rung, value; its own key, written
+  only when there are some — no schema change). THE writer is
+  `setGuideRatings` (no revision — one tap; the ten revisions are for games
+  and attendance); whole-session saves (keepLiveFields), the page refresh,
+  Regenerate and a Guide refill keep the stored ratings; rating does not make
+  the plan "changed by the coach". Who is rated: present once roll call
+  started, else expected. Session's Guide card → "Coach rating" (rungs, "n of
+  N athletes rated", `guide.rating.open`) → GuideRatingSheet (per rung, each
+  athlete, three words; tap the chosen word again to clear;
+  `guide.rating.<notYet|sometimes|mostOfTheTime>`). Athlete profile →
+  GuideRatingsProfileSection (`athlete.guideRatings`: per rung the latest
+  word, date, dots of the last six; skipped classes out). No pass mark. The
+  card's "Look for" line no longer repeats a slot's label. Tests:
+  GuideClassTests (rungs, set/clear, storage, stale save + refill, profile
+  history, renders). Seen as renders only.
+  Still to build: U10 B/A.
 - AGE CATEGORIES HOLD THE GUIDE (2 Dec 2026, Luther, two iPad markups: "put
   the Guide, the path and phase into the Age category so it can be navigated,
   edited from here" and, on the Hub, "Move Age category here"). Age categories

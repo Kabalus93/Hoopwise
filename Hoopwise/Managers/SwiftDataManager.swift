@@ -2132,6 +2132,7 @@ class SwiftDataManager: ObservableObject {
                     // 2026): only setSessionShooting writes them.
                     event.curriculum.shooting = sdSession.curriculum.shooting
                     event.curriculum.tracked = sdSession.curriculum.tracked
+                    event.curriculum.guideRatings = sdSession.curriculum.guideRatings
                     event.games = sdSession.games
                     event.actualAttendeeIds = sdSession.actualAttendeeIds
                     event.excusedAbsences = sdSession.excusedAbsences
@@ -2277,6 +2278,23 @@ class SwiftDataManager: ObservableObject {
             var c = sd.curriculum
             c.tracked = runs
             sd.curriculum = c
+        }
+    }
+
+    /// Field-level write of a session's Guide ratings (setGuideRatings).
+    /// No revision, like the notes: a rating is one tap, and the ten kept
+    /// revisions are the restore points for games and attendance.
+    func setGuideRatingsField(sessionId: UUID, ratings: [GuideRating]) {
+        do {
+            let descriptor = FetchDescriptor<SDSessionEvent>(predicate: #Predicate { $0.id == sessionId })
+            guard let sd = try modelContext.fetch(descriptor).first, sd.curriculum.guideRatings != ratings else { return }
+            var c = sd.curriculum
+            c.guideRatings = ratings
+            sd.curriculum = c
+            sd.updatedAt = Date()
+            saveAndRefresh()
+        } catch {
+            debugLog("❌ setGuideRatings failed: \(error)")
         }
     }
 

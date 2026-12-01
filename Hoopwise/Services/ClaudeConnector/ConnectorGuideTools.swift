@@ -329,7 +329,7 @@ extension ConnectorToolRegistry {
                         }
                         out["team_rating"] = ["scale": guide.checks.teamRating.scale, "titles": guide.checks.teamRating.titles,
                                               "what": guide.checks.teamRating.what, "source": guide.checks.teamRating.source,
-                                              "built": false] as [String: Any]
+                                              "built": true, "rated_in_phase": "GuideRatings: the phase's team rungs (one per slot) and rebounding at its highest stage; stored per session"] as [String: Any]
                         out["benchmark"] = ["what": guide.checks.benchmark.what, "levels": guide.checks.benchmark.levels,
                                             "source": guide.checks.benchmark.source] as [String: Any]
                     default:

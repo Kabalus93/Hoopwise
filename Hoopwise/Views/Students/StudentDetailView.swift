@@ -94,6 +94,8 @@ struct StudentDetailView: View {
                     AthleteGameShootingCard(studentId: student.id)
                     ShootingProfileSection(studentId: student.id)
                     CustomTrackProfileSection(student: student)
+                    // The coach's Guide ratings (2 Dec 2026).
+                    GuideRatingsProfileSection(studentId: student.id)
 
                     // The media vault (26 Nov 2026).
                     AthleteMediaCard(studentId: student.id)

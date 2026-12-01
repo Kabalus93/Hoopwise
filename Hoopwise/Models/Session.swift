@@ -127,6 +127,10 @@ struct SessionCurriculum: Codable, Hashable {
     /// swift): pathway, phase, session number and the keys it put in. In the
     /// curriculum JSON, written only when set; plans that move on carry it.
     var guide: GuideSessionRef? = nil
+    /// The coach's Guide ratings in this session (2 Dec 2026 — GuideRating.
+    /// swift): athlete × rung → not yet / sometimes / most of the time. Its
+    /// own key, written only when there are some; setGuideRatings writes it.
+    var guideRatings: [GuideRating] = []
     
     init(warmupDrillIds: [UUID] = [], skillDrillIds: [UUID] = [], gameDrillIds: [UUID] = [],
          warmupMinutes: Int = 30, skillsMinutes: Int = 30, gameMinutes: Int = 30, notes: String? = nil,
@@ -145,7 +149,7 @@ struct SessionCurriculum: Codable, Hashable {
 
     private enum CodingKeys: String, CodingKey {
         case warmupDrillIds, skillDrillIds, gameDrillIds, warmupMinutes, skillsMinutes, gameMinutes, notes, plays
-        case coachIds, teamId, shooting, tracked, gamePlan, rules, guide
+        case coachIds, teamId, shooting, tracked, gamePlan, rules, guide, guideRatings
     }
 
     init(from decoder: Decoder) throws {
@@ -165,6 +169,7 @@ struct SessionCurriculum: Codable, Hashable {
         gamePlan = try? c.decodeIfPresent(GamePlan.self, forKey: .gamePlan)
         rules = (try? c.decodeIfPresent([SessionRule].self, forKey: .rules)) ?? []
         guide = try? c.decodeIfPresent(GuideSessionRef.self, forKey: .guide)
+        guideRatings = (try? c.decodeIfPresent([GuideRating].self, forKey: .guideRatings)) ?? []
     }
 
     func encode(to encoder: Encoder) throws {
@@ -184,6 +189,7 @@ struct SessionCurriculum: Codable, Hashable {
         try c.encodeIfPresent(gamePlan, forKey: .gamePlan)
         if !rules.isEmpty { try c.encode(rules, forKey: .rules) }
         try c.encodeIfPresent(guide, forKey: .guide)
+        if !guideRatings.isEmpty { try c.encode(guideRatings, forKey: .guideRatings) }
     }
     
     var totalDrillCount: Int { warmupDrillIds.count + skillDrillIds.count + gameDrillIds.count }

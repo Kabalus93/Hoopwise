@@ -288,6 +288,7 @@ struct GuideSessionCard: View {
     let canEdit: Bool
     var onChange: () -> Void = {}
     @State private var showingSheet = false
+    @State private var showingRatings = false
 
     private var zh: Bool { guideChinese }
 
@@ -330,6 +331,7 @@ struct GuideSessionCard: View {
                 ForEach(ctx.plan.blocks, id: \.id) { block in
                     blockView(block, age: ctx.pathway.age, programId: ctx.programId)
                 }
+                ratingsView(ref: ctx.ref, pathway: ctx.pathway)
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -338,6 +340,10 @@ struct GuideSessionCard: View {
             .accessibilityIdentifier("session.guide")
             .sheet(isPresented: $showingSheet) {
                 GuideSessionSheetShare(session: session, plan: ctx.plan, pathway: ctx.pathway)
+                    .environmentObject(dataManager)
+            }
+            .sheet(isPresented: $showingRatings, onDismiss: onChange) {
+                GuideRatingSheet(sessionId: session.id, pathway: ctx.pathway, phase: ctx.ref.phase)
                     .environmentObject(dataManager)
             }
         }
@@ -396,6 +402,45 @@ struct GuideSessionCard: View {
         }
     }
 
+    /// THE COACH'S RATING: each player on the phase's team rung (and
+    /// rebounding), not yet / sometimes / most of the time, given in the
+    /// Block 3 game. A summary here; the sheet rates.
+    @ViewBuilder
+    private func ratingsView(ref: GuideSessionRef, pathway: Guide.Pathway) -> some View {
+        if let phase = pathway.phases.first(where: { $0.phase == ref.phase }) {
+            let rungs = GuideRatings.rungs(for: phase, age: pathway.age)
+            let athletes = GuideRatings.athletes(of: session, programs: dataManager.programs)
+            let ratings = session.curriculum.guideRatings
+            if !rungs.isEmpty, !athletes.isEmpty, canEdit || !ratings.isEmpty {
+                let rated = Set(ratings.filter { athletes.contains($0.athleteId) }.map(\.athleteId)).count
+                HStack(alignment: .center, spacing: 10) {
+                    Image(systemName: "person.3.sequence")
+                        .foregroundStyle(.green)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(zh ? "教练评分" : "Coach rating").font(.subheadline.weight(.semibold))
+                        Text(rungs.map { Guide.shared.rungLabel($0, age: pathway.age, chinese: zh) }.joined(separator: " · "))
+                            .font(.caption).foregroundStyle(.secondary)
+                        Text(zh ? "已评 \(rated)/\(athletes.count) 名学员 · 暂无及格线"
+                                : "\(rated) of \(athletes.count) athletes rated · no pass mark yet")
+                            .font(.caption).foregroundStyle(.secondary)
+                            .accessibilityIdentifier("guide.rating.count")
+                    }
+                    Spacer(minLength: 0)
+                    if canEdit {
+                        Button(zh ? "评分" : "Rate") { showingRatings = true }
+                            .buttonStyle(.bordered)
+                            .font(.subheadline.weight(.semibold))
+                            .accessibilityIdentifier("guide.rating.open")
+                    }
+                }
+                .padding(10)
+                .background(Color.green.opacity(0.07), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("guide.rating")
+            }
+        }
+    }
+
     private func blockView(_ block: GuideFill.Block, age: String, programId: UUID?) -> some View {
         let title = Guide.shared.ages.session.blocks.first { $0.id == block.id }?.title(chinese: zh) ?? block.title
         return VStack(alignment: .leading, spacing: 6) {
@@ -409,6 +454,7 @@ struct GuideSessionCard: View {
             }
             if !block.teachingPoints.isEmpty {
                 let points = block.teachingPoints.map { Guide.shared.rungLabel($0, age: age, chinese: zh) }
+                    .reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
                 Text((zh ? "观察重点：" : "Look for: ") + points.joined(separator: " · "))
                     .font(.caption).foregroundStyle(.secondary)
             }
@@ -477,6 +523,184 @@ struct GuideSessionCard: View {
         case "technical": return .blue
         case "game": return .green
         default: return .secondary
+        }
+    }
+}
+
+// MARK: - Rating sheet
+
+/// Rates each player on the phase's team rung(s) and rebounding. A tap writes
+/// at once (setGuideRatings); tapping the word already chosen clears it.
+struct GuideRatingSheet: View {
+    @EnvironmentObject private var dataManager: DataManager
+    @Environment(\.dismiss) private var dismiss
+    let sessionId: UUID
+    let pathway: Guide.Pathway
+    let phase: Int
+    @State private var ratings: [GuideRating] = []
+    @State private var loaded = false
+
+    private var zh: Bool { guideChinese }
+
+    private var session: SessionEvent? { dataManager.sessionEvents.first { $0.id == sessionId } }
+
+    private var rungs: [GuideRung] {
+        pathway.phases.first { $0.phase == phase }.map { GuideRatings.rungs(for: $0, age: pathway.age) } ?? []
+    }
+
+    private var athletes: [Student] {
+        guard let session else { return [] }
+        let ids = GuideRatings.athletes(of: session, programs: dataManager.programs)
+        return ids.compactMap { id in dataManager.students.first { $0.id == id } }
+            .sorted { $0.primaryDisplayName.localizedStandardCompare($1.primaryDisplayName) == .orderedAscending }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Text(zh ? "在第三部分的比赛里观察每个学员，选一个词。再点一次已选的词可清除。没有及格线：只记录，不判定通过与否。"
+                            : "Watch each player in the Block 3 game and pick a word. Tap the chosen word again to clear it. No pass mark: the words are recorded, never marked pass or fail.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                ForEach(rungs, id: \.id) { rung in
+                    Section {
+                        ForEach(athletes, id: \.id) { student in
+                            row(student, rung: rung)
+                        }
+                    } header: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(Guide.shared.rungLabel(rung, age: pathway.age, chinese: zh))
+                            if let learns = Guide.shared.entry(for: rung)?.learns(chinese: zh) {
+                                Text(learns).font(.caption).textCase(nil).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle(zh ? "教练评分" : "Coach rating")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(zh ? "完成" : "Done") { dismiss() }
+                        .accessibilityIdentifier("guide.rating.done")
+                }
+            }
+        }
+        .onAppear {
+            guard !loaded else { return }
+            ratings = session?.curriculum.guideRatings ?? []
+            loaded = true
+        }
+    }
+
+    private func row(_ student: Student, rung: GuideRung) -> some View {
+        let current = GuideRatings.value(ratings, athlete: student.id, rung: rung.id)
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                StudentAvatarView(student: student, size: 32)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(student.primaryDisplayName).font(.subheadline.weight(.medium))
+                    if let second = student.secondaryNameLine {
+                        Text(second).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            HStack(spacing: 6) {
+                ForEach(GuideRatingValue.allCases, id: \.self) { value in
+                    let on = current == value
+                    Button {
+                        let next: GuideRatingValue? = on ? nil : value
+                        ratings = GuideRatings.setting(next, athlete: student.id, rung: rung.id, in: ratings)
+                        dataManager.setGuideRatings(sessionId: sessionId, ratings: ratings)
+                        HapticFeedback.impact(.light)
+                    } label: {
+                        Text(value.title(chinese: zh))
+                            .font(.caption.weight(.semibold))
+                            .lineLimit(1).minimumScaleFactor(0.8)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 7)
+                            .background(on ? tint(value) : Color.primary.opacity(0.06),
+                                        in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            .foregroundStyle(on ? Color.white : Color.primary)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("guide.rating.\(value.key)")
+                    .accessibilityAddTraits(on ? .isSelected : [])
+                }
+            }
+        }
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("guide.rating.row")
+    }
+
+    private func tint(_ v: GuideRatingValue) -> Color {
+        switch v {
+        case .notYet: return .orange
+        case .sometimes: return .blue
+        case .mostOfTheTime: return .green
+        }
+    }
+}
+
+// MARK: - On the athlete's profile
+
+/// The athlete's Guide ratings (2 Dec 2026): per rung, the latest word, when,
+/// and the words before it as dots. Hidden until there is one.
+struct GuideRatingsProfileSection: View {
+    @EnvironmentObject private var dataManager: DataManager
+    let studentId: UUID
+    private var zh: Bool { guideChinese }
+
+    var body: some View {
+        let rows = GuideRatings.latest(of: studentId, sessions: dataManager.sessionEvents)
+        if !rows.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                Label(zh ? "训练指南评分" : "Guide ratings", systemImage: "person.3.sequence")
+                    .font(.headline)
+                ForEach(rows, id: \.rung) { row in
+                    if let latest = row.entries.first {
+                        HStack(alignment: .firstTextBaseline) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(label(row.rung, pathway: latest.pathway)).font(.subheadline.weight(.semibold))
+                                Text(latest.date.formatted(date: .abbreviated, time: .omitted)
+                                     + (row.entries.count > 1 ? (zh ? " · 共 \(row.entries.count) 次" : " · \(row.entries.count) ratings") : ""))
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            HStack(spacing: 3) {
+                                ForEach(Array(row.entries.prefix(6).reversed().enumerated()), id: \.offset) { _, e in
+                                    Circle().fill(color(e.value)).frame(width: 7, height: 7)
+                                }
+                            }
+                            Text(latest.value.title(chinese: zh))
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(color(latest.value))
+                        }
+                    }
+                }
+                Text(zh ? "第三部分比赛中的教练观察，没有及格线。" : "The coach's word from the Block 3 game. No pass mark.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.filmCard))
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("athlete.guideRatings")
+        }
+    }
+
+    private func label(_ rung: GuideRung, pathway: String) -> String {
+        let age = String(pathway.split(separator: "-").first ?? "")
+        return Guide.shared.rungLabel(rung, age: age, chinese: zh)
+    }
+
+    private func color(_ v: GuideRatingValue) -> Color {
+        switch v {
+        case .notYet: return .orange
+        case .sometimes: return .blue
+        case .mostOfTheTime: return .green
         }
     }
 }
