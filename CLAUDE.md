@@ -3398,6 +3398,51 @@ and the game stats can work together." Decided: keep 1–10, START FRESH.
   on screen (the demo store has no rated group). Test: AthleteCardFactsTests.
 Tests: SkillIntegrationTests, PlanGeneratorTests.
 
+## The card's back: a visible octagon, and strengths in words (1 Dec 2026, Luther)
+Holding the printed cards: "every session seems to have a pretty similar
+balanced oct diagram … the variation is imperceptible", and of the empty
+lower half: "can it automatically say something about the student's actual
+strength … backed by the data … seen from numbers and on the oct".
+- WHY THEY ALL LOOKED ALIKE: the octagon drew rating ÷ 10 on the whole 0–10
+  scale. A coach's ratings sit in a narrow band (5–7), so one rating point
+  was a tenth of the radius — under a millimetre on the 2.5 in card — and
+  the group's average, by construction, is a smooth shape in the same band.
+  The octagon is the coach's RATINGS only; game stats never enter it.
+- NOW (`AthleteCardFacts.comparison`): the group's average is the even
+  MIDDLE RING on every skill and the athlete is drawn by their distance from
+  it — outside where above the group, inside where below. The edge is
+  `groupSpread` rating points away: the widest any rated athlete of the
+  group stands from its average, held to 1.5…3 (`spreadRange`), the SAME for
+  every card of a group. Used only when the group has an average on every
+  skill the athlete is rated on; otherwise (a private client, one rated
+  athlete) the ratings are drawn as before. `evaluation` / `groupEvaluation`
+  are unchanged. An athlete below the group everywhere now SHOWS as a small
+  shape inside the ring — said to Luther, his call.
+- STRENGTHS (Services/AthleteStrengths.swift, pure; `AthleteCardFacts.
+  strengths`, strongest first, one a family): GAMES against program-mates
+  (≥ 3 games each, ≥ 4 such players; top = 1st of 4–5, top two of 6–8, top
+  three from 9, never on a tie wider than that) — Scorer (ranked on baskets),
+  Strong rebounder, Court vision (assists), Rim protector / Quick hands /
+  Defensive presence; on their own — Efficient scorer (≥ 12 shots, ≥ 50 %,
+  games counting misses), Consistent scorer (scored in ≥ 75 % of ≥ 5 games),
+  Looks for the pass (≥ 4 assists, more than baskets); RATINGS — "<skill>
+  stands out" (≥ 1 point above the group's average; the octagon's bulge, no
+  numbers printed), else "Best skill" (one or two skills clear of their own
+  average), "Most improved" (≥ 2 points since the first evaluation); Player
+  of the session ×N (≥ 2); attendance (≥ 90 % of ≥ 8 marked classes).
+  Nothing negative, nothing without its threshold; an athlete with no line
+  gets none. Bilingual by the Player card language; no level names.
+- ON THE CARD: "STRENGTHS" / 亮点 under This month — two lines
+  (`AthleteStrengths.lead`: the strongest, then the strongest from the other
+  side of the card when there is one, so a games line sits with an octagon
+  line); with a coach's line typed, ONE short line above it.
+- NOT DONE: the corner number is still the jersey number, shown only when
+  one is set (asked Luther what it should be). The back's "This month" is
+  empty on a card made in a month's first days.
+Tests: AthleteStrengthsTests (TEST_RUNNER_HOOPWISE_RENDER_CARDS=1 writes
+sample spreads and prints the folder). Seen as renders only (made-up group);
+not on his data, not printed.
+
 ## The Mac is a film room (25 Nov 2026, Luther)
 "HoopWise on the Mac (not iPad, not iOS) should feel like a quiet, well-lit
 film room rather than a dashboard … the court is already there, a deep blue

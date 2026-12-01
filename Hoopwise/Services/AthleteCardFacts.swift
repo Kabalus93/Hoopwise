@@ -68,6 +68,13 @@ struct AthleteCardFacts: Equatable {
     /// on each skill at least two of them are rated on. Empty without a
     /// group program or ratings.
     let groupEvaluation: [DrillAttribute: Double]
+    /// How far (in rating points) the chart reaches either side of the
+    /// group's average — the same for every card of a group, so two cards
+    /// can be held side by side. See `comparison`.
+    let groupSpread: Double
+    /// What the athlete is good at, in words, strongest first
+    /// (Services/AthleteStrengths.swift). Empty when no fact crossed a line.
+    let strengths: [AthleteStrengths.Strength]
 
     /// A line from the coach, typed when sharing (never stored).
     let coachLine: String
@@ -75,6 +82,37 @@ struct AthleteCardFacts: Equatable {
     let academy: String
 
     enum TrainedScope: Equatable { case month, allTime, none }
+
+    /// The chart never reaches less than this far either side of the average
+    /// (a group rated almost alike would otherwise turn a rounding
+    /// difference into a spike), nor more (one far outlier would flatten
+    /// everyone else back into the middle; the outlier sits on the edge).
+    static let spreadRange: ClosedRange<Double> = 1.5...3
+
+    /// THE OCTAGON AGAINST THE GROUP (1 Dec 2026, Luther, holding the printed
+    /// cards: "the diagram has the same shape for everyone it seems … the
+    /// variation is imperceptible"). The ratings were drawn on the whole
+    /// 0–10 scale: a coach's ratings sit in a narrow band, so one rating
+    /// point was a tenth of the radius — under a millimetre on the printed
+    /// card — and every card was the same blob over the same blob.
+    /// Now the GROUP'S AVERAGE is the middle ring on every skill (an even
+    /// octagon) and the athlete is drawn by their distance from it: outside
+    /// the ring where they are above the group, inside where below, the edge
+    /// `groupSpread` points away. Nil unless the group has an average on
+    /// every skill the athlete is rated on — then the card draws the ratings
+    /// as they are.
+    var comparison: (athlete: [DrillAttribute: Double], group: [DrillAttribute: Double])? {
+        guard !evaluation.isEmpty, groupSpread > 0,
+              evaluation.keys.allSatisfy({ groupEvaluation[$0] != nil }) else { return nil }
+        var athlete: [DrillAttribute: Double] = [:]
+        var group: [DrillAttribute: Double] = [:]
+        for (axis, share) in evaluation {
+            let apart = (share - (groupEvaluation[axis] ?? share)) * 10
+            athlete[axis] = min(1, max(0.04, 0.5 + 0.5 * apart / groupSpread))
+        }
+        for axis in groupEvaluation.keys { group[axis] = 0.5 }
+        return (athlete, group)
+    }
 
     /// The month containing `date`.
     static func monthRange(containing date: Date, calendar: Calendar = .current) -> ClosedRange<Date> {
@@ -129,15 +167,35 @@ struct AthleteCardFacts: Equatable {
         }
 
         // The group's average on each skill (two rated athletes or more).
+        // …and how far its athletes stand from that average at most: the
+        // chart's reach, the same on every card of the group.
         var groupEvaluation: [DrillAttribute: Double] = [:]
+        var widest = 0.0
+        var mateIds: [UUID] = []
         if let program, program.programType != .privateSessions {
+            mateIds = program.enrolledStudentIds
             let members = Set(program.enrolledStudentIds)
             let mates = players.filter { members.contains($0.studentId) }
             for axis in DrillAttribute.allCases {
                 let ratings = mates.compactMap { $0.skills.rating(axis) }
-                if ratings.count >= 2 { groupEvaluation[axis] = Double(ratings.reduce(0, +)) / Double(ratings.count) / 10 }
+                guard ratings.count >= 2 else { continue }
+                let average = Double(ratings.reduce(0, +)) / Double(ratings.count)
+                groupEvaluation[axis] = average / 10
+                for rating in ratings { widest = max(widest, abs(Double(rating) - average)) }
             }
         }
+        let groupSpread = groupEvaluation.isEmpty ? 0 : min(spreadRange.upperBound, max(spreadRange.lowerBound, widest))
+
+        // Every class of theirs where attendance was taken, for the strengths.
+        let markedEver = theirs.filter { session in
+            session.actualAttendeeIds.contains(student.id) || session.excusedAbsences.contains(student.id)
+                || session.unexcusedAbsences.contains(student.id)
+        }
+        let strengths = AthleteStrengths.make(
+            studentId: student.id, mates: mateIds, skills: player?.skills,
+            groupAverage: groupEvaluation.mapValues { $0 * 10 }, sessions: sessions,
+            attended: markedEver.filter { $0.actualAttendeeIds.contains(student.id) }.count,
+            marked: markedEver.count, chinese: chinese, calendar: calendar)
 
         let photoIsTransparent = student.profileImageData.map(ProfilePhotoEncoding.isTransparent(data:)) ?? false
         let report = GameStatsReport.player(student.id, sessions: sessions)
@@ -173,6 +231,8 @@ struct AthleteCardFacts: Equatable {
             trainedClasses: trained.count,
             evaluation: player?.skills.axisShares ?? [:],
             groupEvaluation: groupEvaluation,
+            groupSpread: groupSpread,
+            strengths: strengths,
             coachLine: coachLine.trimmingCharacters(in: .whitespacesAndNewlines),
             coach: coach,
             academy: academy)

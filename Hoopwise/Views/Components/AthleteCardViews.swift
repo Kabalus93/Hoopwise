@@ -286,8 +286,13 @@ struct AthleteCardBack: View {
             VStack(spacing: 2) {
                 if !card.evaluation.isEmpty {
                     sectionHeader(w.zh ? "技能" : "Skills")
-                    AttributeOctagon(values: card.evaluation, tint: accent,
-                                     standing: card.groupEvaluation.isEmpty ? nil : card.groupEvaluation,
+                    // Against the group (1 Dec 2026): the group's average is
+                    // the even middle ring and the athlete is drawn by their
+                    // distance from it — on the whole 0–10 scale every card
+                    // was the same shape (AthleteCardFacts.comparison).
+                    let compared = card.comparison
+                    AttributeOctagon(values: compared?.athlete ?? card.evaluation, tint: accent,
+                                     standing: compared?.group ?? (card.groupEvaluation.isEmpty ? nil : card.groupEvaluation),
                                      standingColor: Color.black.opacity(0.75),
                                      chineseLabels: w.zh)
                         .frame(height: card.groupEvaluation.isEmpty ? 178 : 160)
@@ -329,6 +334,44 @@ struct AthleteCardBack: View {
                 }
                 .padding(.vertical, 8)
                 .background(Color.white.opacity(0.6), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            }
+
+            // WHAT THEY ARE GOOD AT (1 Dec 2026, Luther: the empty lower half
+            // "can automatically say something about the student's actual
+            // strength … backed by the data"). Two lines; one short line
+            // when the coach also wrote something, so both fit.
+            if !card.strengths.isEmpty {
+                if card.coachLine.isEmpty {
+                    VStack(spacing: 6) {
+                        sectionHeader(w.zh ? "亮点" : "Strengths")
+                        VStack(alignment: .leading, spacing: 8) {
+                            ForEach(AthleteStrengths.lead(card.strengths)) { strength in
+                                HStack(spacing: 9) {
+                                    Capsule().fill(accent).frame(width: 3, height: 28)
+                                    VStack(alignment: .leading, spacing: 1) {
+                                        Text(strength.title)
+                                            .font(.system(size: 14, weight: .bold))
+                                            .foregroundStyle(.black)
+                                        Text(strength.detail)
+                                            .font(.system(size: 11, weight: .medium))
+                                            .foregroundStyle(AthleteCardStyle.label)
+                                    }
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.7)
+                                }
+                            }
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 10)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.white.opacity(0.6), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    }
+                } else if let strength = card.strengths.first {
+                    Text("\(Text(strength.title).font(.system(size: 12, weight: .bold)).foregroundStyle(.black))  \(Text(strength.detail).font(.system(size: 11, weight: .medium)).foregroundStyle(AthleteCardStyle.label))")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity)
+                }
             }
 
             if !card.coachLine.isEmpty {
