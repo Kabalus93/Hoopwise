@@ -3492,9 +3492,15 @@ Luther passed on the shop's five points after the first run (cut cards showed
 the brown border on two sides and a white sliver on the others): square
 corners; A4, the only paper they stock; each back exactly behind its own
 front; bleed; no thin border at the edge. THIS REPLACES THE A3 SHEET.
-- ON SCREEN NOTHING CHANGED: the app's card and the WeChat image keep the
-  rounded corners and the brown frame. `AthleteCardEdge` (.screen |
-  .print(bleed:)) on AthleteCardFront / AthleteCardBack; `.cardOutline`.
+- THE SCREEN CARD MATCHES THE PRINTED ONE (same day, Luther: "make the
+  screen card match the printed one"; for a few hours the app's card and the
+  WeChat image kept the rounded corners and the brown frame): SQUARE, NO
+  frame, everywhere — the profile, the Quick Peep, the share sheet's
+  preview, the WeChat image. The saddle-brown frame is gone from the card
+  for good (the photo's ring and the strengths table's rules keep the
+  brown). `AthleteCardEdge` (.screen | .print(bleed:)) on AthleteCardFront /
+  AthleteCardBack differs only in the BLEED now; `.cardOutline` clips the
+  screen card to its rectangle. `AthleteCardLayout.corner` is deleted.
 - THE PRINTED CARD: SQUARE corners, NO frame, and every background runs
   3 mm (`AthleteCardRenderer.bleed`) past the cut line on all four sides —
   the cream stock, the header's gradient and shade (its centre and reach
@@ -3529,6 +3535,14 @@ front; bleed; no thin border at the edge. THIS REPLACES THE A3 SHEET.
   each page, the two sides laid on each other and a card cut 1 mm off, and
   prints the folder. NOT checked: on paper, on the shop's machine, with real
   photos, the long-edge flip as a picture.
+- THE CONTENT IS CENTRED IN THE CUT (same day: Luther measured the back in
+  one of the sample pictures and found more room on the right than the
+  left — that picture was the DELIBERATE 1 mm mis-cut, sent without saying
+  so clearly enough). AthleteCardPrintTests.testTheContentIsCentredInTheCut
+  measures the back's table rules: 20 card points of room each side. The
+  render now writes each sample card twice, named for what it is:
+  `…-cut-on-the-marks.png` and `…-MISCUT-1mm-on-purpose.png`. When sending a
+  picture that is wrong on purpose, say so in its name.
 
 ## The Mac is a film room (25 Nov 2026, Luther)
 "HoopWise on the Mac (not iPad, not iOS) should feel like a quiet, well-lit

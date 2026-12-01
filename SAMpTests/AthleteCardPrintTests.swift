@@ -180,13 +180,61 @@ final class AthleteCardPrintTests: XCTestCase {
         // when its background moved out from under it).
         let ring = shown(320, 18)
         XCTAssertTrue(ring.r > 225 && ring.g > 225 && ring.b > 225, "the corner ring's top is at the card's top right: \(ring)")
-        // On screen the card is as it was: rounded (its corner is clear) and framed.
-        let screen = try XCTUnwrap(AthleteCardRenderer.image(AthleteCardFront(card: facts), scale: 2))
-        XCTAssertEqual(screen.size, size)
-        let onScreen = try sampler(screen)
-        XCTAssertEqual(onScreen(0.5, 0.5).a, 0, "the screen card keeps its rounded corners")
-        let frame = onScreen(2, size.height / 2), stock = onScreen(size.width / 2, size.height - 20)
-        XCTAssertFalse(near(frame, stock), "and its brown frame")
+        // THE SCREEN CARD IS THE PRINTED ONE without the bleed: square (its
+        // very corner is the card's colour, not clear) and unframed (its edge
+        // is the same colour as a few points in), front and back.
+        for back in [false, true] {
+            let side: AnyView = back ? AnyView(AthleteCardBack(card: facts)) : AnyView(AthleteCardFront(card: facts))
+            let screen = try XCTUnwrap(AthleteCardRenderer.image(side, scale: 2))
+            XCTAssertEqual(screen.size, size)
+            let onScreen = try sampler(screen)
+            let printedSide = try sampler(try XCTUnwrap(AthleteCardRenderer.printPicture(facts, back: back)))
+            for corner in [(0.5, 0.5), (size.width - 1, 0.5), (0.5, size.height - 1), (size.width - 1, size.height - 1)] {
+                XCTAssertEqual(onScreen(corner.0, corner.1).a, 255, "\(back ? "back" : "front") \(corner): square on screen")
+                XCTAssertTrue(near(onScreen(corner.0, corner.1), printedSide(b + corner.0, b + corner.1), 6), "the same as print at \(corner)")
+            }
+            let y = size.height * 0.62
+            XCTAssertTrue(near(onScreen(1, y), onScreen(8, y)), "no frame at the left edge")
+            XCTAssertTrue(near(onScreen(size.width - 1.5, y), onScreen(size.width - 8, y)), "no frame at the right edge")
+        }
+    }
+
+    /// The card's content sits in the MIDDLE of its cut: as much room left
+    /// of it as right (1 Dec 2026, Luther measured a sample that was a
+    /// DELIBERATE 1 mm mis-cut and read it as an offset — this pins the true
+    /// position). Measured on the back's strengths table, whose rules run
+    /// the content's full width.
+    func testTheContentIsCentredInTheCut() throws {
+        let facts = card(0, now: date(2026, 12, 1), sessions: [session(day: 7), session(day: 14), session(day: 21)])
+        XCTAssertFalse(facts.strengths.isEmpty, "the table whose rules are measured")
+        let size = AthleteCardLayout.size
+        let b = AthleteCardRenderer.bleed * size.width / AthleteCardRenderer.printSize.width
+        let picture = try XCTUnwrap(AthleteCardRenderer.printPicture(facts, back: true))
+        let at = try sampler(picture)
+        let stock = at(2, 2)
+        func inked(_ x: CGFloat, _ y: CGFloat) -> Bool {
+            let p = at(x, y)
+            return abs(p.r - stock.r) > 50 || abs(p.g - stock.g) > 50 || abs(p.b - stock.b) > 50
+        }
+        // The widest run of ink on any row of the lower half: a table rule.
+        var best: (left: CGFloat, right: CGFloat) = (0, 0)
+        var y = b + size.height * 0.55
+        while y < b + size.height - 30 {
+            var left: CGFloat?, right: CGFloat = 0
+            var x: CGFloat = 0
+            // (Short of the picture's last column: the bleed's outer edge
+            // ends on a part pixel there, well outside the cut.)
+            while x < picture.size.width - 2 {
+                if inked(x, y) { if left == nil { left = x }; right = x }
+                x += 0.5
+            }
+            if let left, right - left > best.right - best.left { best = (left, right) }
+            y += 0.5
+        }
+        XCTAssertGreaterThan(best.right - best.left, size.width * 0.8, "found a rule")
+        let roomLeft = best.left - b, roomRight = (b + size.width) - best.right
+        XCTAssertEqual(roomLeft, roomRight, accuracy: 1.5, "as much room left of the content as right: \(roomLeft) v \(roomRight)")
+        XCTAssertEqual(roomLeft, 20, accuracy: 1.5, "the back's 20-point margin")
     }
 
     /// The PDF itself: fronts then backs, A4 pages. HOOPWISE_RENDER_CARDS=1
@@ -243,16 +291,19 @@ final class AthleteCardPrintTests: XCTestCase {
             }
         }
         try light.pngData()?.write(to: folder.appendingPathComponent("sheet1-held-to-the-light.png"))
-        // The second card cut 1 mm to the right and 1 mm low, front and back.
+        // The second card cut exactly on its marks, and — to show what the
+        // bleed is for — cut 1 mm to the right and 1 mm low, front and back.
         let off: CGFloat = 72 / 25.4
         for (name, sheet, isBack) in [("front", front, false), ("back", back, true)] {
-            let cut = AthleteCardRenderer.frame(index: 1, back: isBack, flip: .shortEdge).offsetBy(dx: off, dy: off)
-            let format = UIGraphicsImageRendererFormat()
-            format.scale = 3
-            let piece = UIGraphicsImageRenderer(size: cut.size, format: format).image { _ in
-                sheet.draw(in: CGRect(x: -cut.minX, y: -cut.minY, width: page.width, height: page.height))
+            for (label, shift) in [("cut-on-the-marks", CGFloat(0)), ("MISCUT-1mm-on-purpose", off)] {
+                let cut = AthleteCardRenderer.frame(index: 1, back: isBack, flip: .shortEdge).offsetBy(dx: shift, dy: shift)
+                let format = UIGraphicsImageRendererFormat()
+                format.scale = 3
+                let piece = UIGraphicsImageRenderer(size: cut.size, format: format).image { _ in
+                    sheet.draw(in: CGRect(x: -cut.minX, y: -cut.minY, width: page.width, height: page.height))
+                }
+                try piece.pngData()?.write(to: folder.appendingPathComponent("card2-\(name)-\(label).png"))
             }
-            try piece.pngData()?.write(to: folder.appendingPathComponent("card2-\(name)-cut-1mm-off.png"))
         }
         print("CARD PRINT: \(folder.path)")
     }

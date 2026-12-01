@@ -12,18 +12,18 @@ import UIKit
 enum AthleteCardLayout {
     /// The card in points (5 : 7). Printed at 2.5 × 3.5 inches.
     static let size = CGSize(width: 360, height: 504)
-    static let corner: CGFloat = 14
 }
 
 /// HOW A CARD'S EDGE IS DRAWN (1 Dec 2026, the print shop's review of the
 /// first run: the cut cards showed the brown border on two sides only and a
-/// white sliver on the others). On SCREEN — the app, the WeChat image — the
-/// card keeps its rounded corners and brown frame. For PRINT it has SQUARE
-/// corners, NO frame (a thin border at the edge is the first thing an off
-/// cut shows) and BLEED: every background runs `bleed` card points past the
-/// cut line on all four sides, so a cut that lands a millimetre off still
-/// lands on the card's own colour. Everything that must be read stays 3 mm
-/// or more inside the cut line.
+/// white sliver on the others). The card has SQUARE corners and NO frame (a
+/// thin border at the edge is the first thing an off cut shows) — ON SCREEN
+/// TOO (same day, Luther: "make the screen card match the printed one"; it
+/// kept rounded corners and the brown frame for a few hours). The one
+/// difference left is BLEED, which only paper needs: for print every
+/// background runs `bleed` card points past the cut line on all four sides,
+/// so a cut that lands a millimetre off still lands on the card's own colour.
+/// Everything that must be read stays 3 mm or more inside the cut line.
 enum AthleteCardEdge: Equatable {
     case screen
     /// `bleed` in the card's own points (the card is 360 × 504).
@@ -37,15 +37,13 @@ enum AthleteCardEdge: Equatable {
 }
 
 private extension View {
-    /// The card's outline: rounded and framed on screen, left square and
-    /// unframed (its backgrounds running into the bleed) for print.
+    /// The card's outline: square and unframed everywhere. On screen it
+    /// ends at the cut line; for print its backgrounds run into the bleed.
     @ViewBuilder func cardOutline(_ edge: AthleteCardEdge) -> some View {
         if edge.isPrint {
             self.padding(edge.bleed)
         } else {
-            self.clipShape(RoundedRectangle(cornerRadius: AthleteCardLayout.corner, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: AthleteCardLayout.corner, style: .continuous)
-                    .strokeBorder(AthleteCardStyle.frame, lineWidth: AthleteCardStyle.frameWidth))
+            self.clipped()
         }
     }
 }
@@ -288,11 +286,11 @@ struct AthleteCardFront: View {
         Rectangle().fill(AthleteCardStyle.rule).frame(width: 1)
     }
 
-    /// The bottom row's dividers run off the card's foot for print (on
-    /// screen they stop at the frame).
+    /// The bottom row's dividers run to the card's foot — and off it, into
+    /// the bleed, for print.
     private var lastRowDivider: some View {
         Rectangle().fill(AthleteCardStyle.rule).frame(width: 1)
-            .padding(.bottom, edge.isPrint ? -(edge.bleed + AthleteCardStyle.frameWidth) : 0)
+            .padding(.bottom, -(edge.bleed + AthleteCardStyle.frameWidth))
     }
 
     private func average(_ metric: GameStatsReport.Metric) -> String {
