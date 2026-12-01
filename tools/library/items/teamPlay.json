@@ -50,7 +50,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
@@ -119,7 +120,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
@@ -186,7 +188,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
@@ -811,7 +814,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
@@ -7140,7 +7144,8 @@
   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.101 (PDF page 52), checked on the rendered page; the Part 2 extract earlier batches cite has the same text on p.79. A skill description with no set-up: the steps are the book's four bullets in order, the points its points of emphasis. 'Shout go' is written as the book has it. No library item covers the throw-in. Guide: teamOffence.2, technical (the rung map's 'inbounding').",
   "notDrawn": "The book shows no diagram for this skill and gives no set-up, so there are no positions to draw.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "teamOffence.2"
@@ -7339,7 +7344,8 @@
   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.198–199 (PDF page 101), checked on the rendered page. Steps are the skill's bullets in order, points its points of emphasis. Kept as loosely as printed: the five-player bullet ('the baseline player moves to the wing after the wing makes his direct cut to the basketball and fills the top of the key') is read as the wing filling the top. The wings' 'screening for the baseline players' is the book's own option in the five-player start. Guide: teamOffence.4, technical ('half-court spacing with basket cuts').",
   "notDrawn": "The book shows no diagram for this skill (text and photographs only); the top of the key and 'the wing at the free-throw line extended' are not fixed points.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "teamOffence.4"
@@ -7406,7 +7412,8 @@
   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.199–201 (PDF pages 101–102), checked on the rendered pages. The book calls it the best drill for attacking and moving without the ball; steps are its bullets in order, points the points of emphasis (the boxed note on p.201 included), variations the added rules it lists. Left out: the book's two screening versions of Cutthroat (after every pass go screen a teammate; start with a down screen on each wing), which belong to Skill 5, off-ball screening (p.201–202), not named by the rung map. 'Yell thank you' kept as printed. Not the Jr. NBA '3 on 3 Kings Court' (U14) or any 'winner stays' game in the library (other sources, other rules). Guide: teamOffence.4, technical ('the cutthroat drill').",
   "notDrawn": "The book shows no diagram (text and photographs only); teams play freely on the half court, so there are no fixed positions to draw.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "teamOffence.4"
@@ -7473,7 +7480,8 @@
   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.202–203 (PDF pages 102–103), checked on the rendered pages. A skill description without a drill set-up: the steps are the skill's bullets in order (the opening 'motion concepts are the basis for most offenses' is left to howItRuns), the points its points of emphasis — among them 'easier taught from a three on three situation', which is the rung map's 'motion taught from 3 on 3'. 12 to 15 feet = about 3.7 to 4.6 m. Guide: teamOffence.4, technical ('motion taught from 3 on 3'). Checker: sourcePage gives PDF pages 102–103; printed p.202–203 are both on PDF page 103 (PDF 102 holds p.200–201, checked on the rendered page). Text, steps, points and Chinese agree with the book.",
   "notDrawn": "The book shows no diagram for this skill and gives no set-up to draw; the sets it names have no fixed spots.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "teamOffence.4"

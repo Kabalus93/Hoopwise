@@ -87,7 +87,8 @@
   ],
   "role": "game",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft"
  },
@@ -1061,7 +1062,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
@@ -4170,7 +4172,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Shooting form without a ball (B.E.E.F.)",
@@ -4231,7 +4234,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Shooting course",
@@ -4337,7 +4341,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft"
  },
@@ -4395,7 +4400,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4455,7 +4461,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4513,7 +4520,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4581,7 +4589,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4647,7 +4656,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4707,7 +4717,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft"
  },
@@ -4767,7 +4778,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4839,7 +4851,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4893,7 +4906,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4969,7 +4983,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -5033,7 +5048,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft"
  },

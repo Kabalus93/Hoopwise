@@ -46,7 +46,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
@@ -109,7 +110,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
@@ -4430,7 +4432,8 @@
   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.72–73 (PDF page 38): the Introductory Level's defensive skill 1. The level's overview (p.72) says only stance and first movement are taught, with no attackers — hence no attacker and no ball here. No library item teaches the stance alone at this level (Windows Defensive Slide Drill starts from a stance it does not describe). Guide: footwork.2, technical.",
   "notDrawn": "A stance on the spot — no positions to draw.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "footwork.2"
@@ -4497,7 +4500,8 @@
   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.73–74 (PDF pages 38–39): the Introductory Level's defensive skill 2. The source says both 'feet should be pointed in the direction of the slide' and, in Skill 1, 'toes pointed straight'; both are kept as printed. Windows Defensive Slide Drill (Jr. NBA) is a partner drill on the same slide and is tagged beside it, not merged. Guide: footwork.2, technical.",
   "notDrawn": "The coach names the direction — no positions are fixed by the text.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "footwork.2"
@@ -4753,7 +4757,8 @@
   "checkNote": "New, from the second edition, printed p.185 (PDF page 94; p.184 is a photograph) and the points of emphasis on p.186: the book's first on-ball drill ('the best drill for this on ball defense'). The points are the skill's description and its points of emphasis, which are printed once for all the Skill 1 drills; 'finish with hand up, shot, box out' is left out here (no shot in this drill). Not the Jr. NBA 'Zig Zag Defensive Slides – with Dribbler' (U14, another source). Guide: teamDefence.3, technical.",
   "notDrawn": "The dribbler zigzags anywhere in a third of the court — no positions to draw.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4816,7 +4821,8 @@
   "checkNote": "New, from the second edition, printed p.185 (PDF page 94), the third bullet of Foundational Team Defensive Concepts Skill 1, with the skill's description and the points of emphasis printed once for all its drills (p.186). The book gives the alley's start (the wing) and its end (the basket) only; its width and the cones' places are left to the coach. Filed compete: live one on one to the basket. Guide: teamDefence.3, technical.",
   "notDrawn": "Only the start (the wing) and the target (the basket) are given; the alley's width and cones are not fixed.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4879,7 +4885,8 @@
   "checkNote": "New, from the second edition, printed p.185 (PDF page 94), the fourth bullet of Foundational Team Defensive Concepts Skill 1; points from the skill's description and its points of emphasis (p.186). The hand-up / 'shot' / box-out finish is in the drill's own text, so it is a step here rather than a point. Guide: teamDefence.3, technical.",
   "notDrawn": "Any position on the half court — no positions to draw.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4944,7 +4951,8 @@
   "checkNote": "New, from the second edition, printed p.185–186 (PDF pages 94–95): the fifth bullet of Foundational Team Defensive Concepts Skill 1, continued at the top of p.186; points as for the other Skill 1 drills. The book does not say how the play ends after the defender arrives; 'finish every one-on-one drill' is its point of emphasis. 'Six feet' is kept, with about 1.8 m in the Chinese. The Advanced Level's cone drill (p.282–283, different cone places, attack between the cones) is another drill and not this slot's. Guide: teamDefence.3, technical.",
   "notDrawn": "'Several steps' in front of the half-court line and the side of the court are not fixed.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "teamDefence.3"
@@ -5021,7 +5029,8 @@
   "checkNote": "New, from the second edition, printed p.186–187 (PDF page 95), Foundational Team Defensive Concepts Skill 2. Steps are the drill; its 2 v 2 and 3 v 3 progressions are variations; the deny position and the points of emphasis are points. 'Seal cut' is the book's word for a cut that seals the defender. '3–4 feet' kept, about 1–1.2 m in the Chinese. Guide: teamDefence.3, technical.",
   "notDrawn": "Only 'the wing' and 'the top of the key' are given — no positions fixed.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "teamDefence.3"
@@ -5090,7 +5099,8 @@
   "checkNote": "New, from the second edition, printed p.188–189 (PDF page 96), Foundational Team Defensive Concepts Skill 3. Steps are the introductory drill; the book's three progressions are variations; points are its points of emphasis. The book's 'ball line' (the path of a pass from one side to the other) is not the library's 'line of the ball', so the Chinese says 传球连线. Filed routine: positioning against a coach, no live play in the base drill. Guide: teamDefence.4, technical.",
   "notDrawn": "The book names sides of the court, the baseline and the wing, not fixed positions.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "teamDefence.4"
@@ -5151,7 +5161,8 @@
   "checkNote": "New, from the second edition, printed p.190–191 (PDF page 97; the skill is on p.190, its points of emphasis on p.191). Steps are the two-on-two teaching drill; the 3 v 3 and 4 v 4 are variations, worded as printed ('slides/run over', 'a trap situation or just a ball stop'). Not the Jr. NBA '3 on 3 from Help the Helper' (U14), a game from another source. Guide: teamDefence.4, technical.",
   "notDrawn": "Only 'the wing', 'the rim line' and the lane are named — no positions fixed.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "teamDefence.4"
@@ -5214,7 +5225,8 @@
   "checkNote": "New, from the second edition, printed p.192–193 (PDF page 98), Foundational Team Defensive Concepts Skill 6: the steps are the drill '3 on 2 with trailer' as printed on p.193; the points are the skill's own bullets (no points-of-emphasis box). 'The offensive tries…' read as 'the offence'. Not the Jr. NBA '3 on 2 Trailer Game' (U14): there each team keeps two players on defence at one basket. 'Trailer' = the third defender who arrives late. Guide: teamDefence.4, technical. Checker: 'Two defenders from the other team' made explicit: the book makes it certain they come from the attackers' team (the three defenders go on offence against them; the three attackers go to the back of their line).",
   "notDrawn": "Players' places are named only as lines, the lane and the centre line; not fixed enough to draw.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "teamDefence.4"

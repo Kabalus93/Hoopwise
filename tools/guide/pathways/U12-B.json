@@ -1,0 +1,278 @@
+{
+  "age": "U12",
+  "track": "B",
+  "draft": true,
+  "entry": 4,
+  "target": 5,
+  "summary": "Secures the whole Foundational level, then moves into the first Advanced stage: combination dribbles, entry passes, a range of finishes and moving for the offensive rebound.",
+  "summaryZh": "巩固整个基础级，然后进入进阶级的第一阶段：组合运球、入球传球、多种终结方式和拼抢进攻篮板。",
+  "note": "DRAFT, written by Claude on 2 Dec 2026 for Luther's review. U12 B covers the same stages as U10 A (4 to 5) and follows its phases, with one change: the Block 3 team rungs start at team offence 4, because a B player arrives from U10 B, whose last phase already played Kontinuum's successors (3-3(+2), Transition-Kontinuum). Rebounding 5 has no game on the source list (as at U10), so it is a teaching point in Block 3 of phase 3, not a target; phase 3 therefore has two targets, exactly as U10 A phase 3. Screens and zone defence stay closed at this age. The German framework introduces the stage 5 skills at 12 to 13 (U14, first year), one year after this program: watch the group when phase 2 starts.",
+  "phases": [
+    {
+      "phase": 1,
+      "purpose": "Entry test, then secure stage 4",
+      "purposeZh": "入学测试，然后巩固第四阶段",
+      "entryTest": true,
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.4"
+          ],
+          "text": "Ball handling 4, in full."
+        },
+        {
+          "rungs": [
+            "footwork.4"
+          ],
+          "text": "Footwork 4, in full."
+        },
+        {
+          "rungs": [
+            "passing.4"
+          ],
+          "text": "Passing 4, in full."
+        },
+        {
+          "rungs": [
+            "shooting.4"
+          ],
+          "text": "Shooting 4, in full."
+        }
+      ],
+      "game": {
+        "text": "Team offence 4: 3-3(+2) on two baskets, with Rebounding 4 as a second teaching point",
+        "teamRungs": [
+          "teamOffence.4"
+        ],
+        "teachingPoints": [
+          "rebounding.4"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.4"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.3",
+            "footwork.3",
+            "passing.3",
+            "shooting.3"
+          ],
+          "from": "top",
+          "text": "The stage 3 rungs at the top level of their series",
+          "reading": "the four stage 3 targets of U12 C phase 3 and U10 B phase 1"
+        }
+      ],
+      "checks": [
+        "Uses every stage 4 dribble move on the move.",
+        "Completes a three-player weave, a 2 on 1 and a 3 on 2.",
+        "Shoots off a pass on the move and off one dribble.",
+        "Blocks out, then makes an outlet pass.",
+        "Cuts to the basket after passing."
+      ],
+      "checksZh": [
+        "行进间会用第四阶段的每一种运球动作。",
+        "完成三人八字传球、2打1和3打2。",
+        "行进间接球投篮，以及一次运球后投篮。",
+        "卡位，然后出球传球。",
+        "传球后切向篮下。"
+      ]
+    },
+    {
+      "phase": 2,
+      "purpose": "Introduce stage 5",
+      "purposeZh": "引入第五阶段",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.5"
+          ],
+          "text": "Ball handling 5."
+        },
+        {
+          "rungs": [
+            "passing.5"
+          ],
+          "text": "Passing 5."
+        },
+        {
+          "rungs": [
+            "shooting.5"
+          ],
+          "part": 1,
+          "covers": "Finger roll, reverse lay-up, three-way Mikan, finishing through contact.",
+          "text": "Shooting 5, first half: finger roll, reverse lay-up, three-way Mikan, finishing through contact."
+        }
+      ],
+      "game": {
+        "text": "Team defence 4: Transition-Kontinuum",
+        "teamRungs": [
+          "teamDefence.4"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.4"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.4"
+          ],
+          "text": "Ball handling 4."
+        },
+        {
+          "rungs": [
+            "footwork.4"
+          ],
+          "text": "Footwork 4."
+        },
+        {
+          "rungs": [
+            "passing.4"
+          ],
+          "text": "Passing 4."
+        },
+        {
+          "rungs": [
+            "shooting.4"
+          ],
+          "text": "Shooting 4."
+        }
+      ],
+      "checks": [
+        "Links two dribble moves without stopping.",
+        "Uses an in-and-out dribble.",
+        "Makes an entry pass off the dribble and away from the defender.",
+        "Finishes with a finger roll and a reverse lay-up.",
+        "Gets back on defence and helps from the weak side."
+      ],
+      "checksZh": [
+        "连续做两个运球动作，中间不停。",
+        "会用内外运球。",
+        "运球中做入球传球，传向远离防守人的一侧。",
+        "用挑篮和反手上篮完成终结。",
+        "及时退防，并在弱侧协防。"
+      ]
+    },
+    {
+      "phase": 3,
+      "purpose": "Stage 5 against a defender",
+      "purposeZh": "对抗防守运用第五阶段技能",
+      "targets": [
+        {
+          "rungs": [
+            "shooting.5"
+          ],
+          "part": 2,
+          "covers": "Off the dribble on a hop and on a one-two step.",
+          "text": "Shooting 5, second half: off the dribble on a hop and on a one-two step."
+        },
+        {
+          "rungs": [
+            "footwork.5"
+          ],
+          "text": "Footwork 5."
+        }
+      ],
+      "game": {
+        "text": "Team defence 5: 3 v 3 on one basket without the neutral passer, with Rebounding 5 as a second teaching point",
+        "teamRungs": [
+          "teamDefence.5"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.5"
+          }
+        ],
+        "teachingPoints": [
+          "rebounding.5"
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.5"
+          ],
+          "text": "Ball handling 5."
+        },
+        {
+          "rungs": [
+            "passing.5"
+          ],
+          "text": "Passing 5."
+        },
+        {
+          "rungs": [
+            "shooting.5"
+          ],
+          "part": 1,
+          "text": "The finishes from phase 2."
+        }
+      ],
+      "checks": [
+        "Shoots off the dribble on a hop and on a one-two step.",
+        "Closes out on a shooter and takes away the middle.",
+        "Stays in a stance while moving in any direction.",
+        "Reads where a shot will come off the rim and moves for the offensive rebound."
+      ],
+      "checksZh": [
+        "运球后小跳步投篮和一二步投篮。",
+        "扑防投篮人并封堵中路。",
+        "向任何方向移动时保持防守姿势。",
+        "判断投篮的反弹方向，并移动拼抢进攻篮板。"
+      ]
+    },
+    {
+      "phase": 4,
+      "purpose": "Stage 5 in 4 v 4, then the exit test",
+      "purposeZh": "在四对四中运用第五阶段技能，然后期末测试",
+      "targets": [],
+      "targetsNote": "No new individual rung. Rebounding 5 as a teaching point in the game.",
+      "game": {
+        "text": "Team offence 5: Minispiel 4 v 4",
+        "teamRungs": [
+          "teamOffence.5"
+        ],
+        "teachingPoints": [
+          "rebounding.5"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.5"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.5",
+            "footwork.5",
+            "passing.5",
+            "shooting.5",
+            "rebounding.5"
+          ],
+          "text": "All stage 5 rungs",
+          "reading": "the stage 5 targets of phases 2 and 3"
+        }
+      ],
+      "checks": [
+        "Exit test.",
+        "Keeps the stage 5 skills in 4 v 4.",
+        "Reads a numbers advantage and a disadvantage in transition.",
+        "Moves for the offensive rebound."
+      ],
+      "checksZh": [
+        "期末测试。",
+        "在四对四中保持第五阶段技能。",
+        "在攻守转换中判断人数优势和劣势。",
+        "移动拼抢进攻篮板。"
+      ],
+      "exitTest": true
+    }
+  ]
+}

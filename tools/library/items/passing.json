@@ -126,7 +126,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
@@ -2653,7 +2654,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Catch your own dribble",
@@ -2712,7 +2714,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Bounce pass and chest pass to a coach",
@@ -2783,7 +2786,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Basic passes: against the wall, then in two lines",
@@ -2867,7 +2871,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Feeding",
@@ -2981,7 +2986,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -3047,7 +3053,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -3111,7 +3118,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -3173,7 +3181,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -3245,7 +3254,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -3305,7 +3315,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -3381,7 +3392,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -3451,7 +3463,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -3521,7 +3534,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -3587,7 +3601,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft"
  },
@@ -3657,7 +3672,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft"
  },
@@ -3719,7 +3735,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft"
  },
@@ -3779,7 +3796,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft"
  },
@@ -3839,7 +3857,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft"
  },
@@ -3903,7 +3922,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft"
  },
@@ -3971,7 +3991,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft"
  },
@@ -4029,7 +4050,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4091,7 +4113,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4153,7 +4176,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4223,7 +4247,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4289,7 +4314,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {

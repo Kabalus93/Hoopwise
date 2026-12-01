@@ -1,0 +1,772 @@
+{
+  "U8|routine|Ball familiarity: toss, around the body, roll": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.1/ballHandling.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|routine|Holding the ball and triple threat": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.1/ballHandling.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|compete|First dribble record": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.1/ballHandling.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|routine|Drumming": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.1/ballHandling.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|routine|Seated and standing dribble": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.1/ballHandling.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|routine|Dribbling in a Linear Path": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.1/ballHandling.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|routine|Dribble course, alone": {
+    "slot": "ballHandling.1",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.1/ballHandling.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|smallGames|Box ball": {
+    "slot": "ballHandling.1",
+    "role": "game",
+    "why": "Same game as the U10 ballHandling.1/ballHandling.2 slot (Kastenball, mini guide p.70); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Triple threat with a partner": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Straight-arm taps": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Around the body": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Around the knees, moving the feet": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Figure 8 around the legs, no dribble": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Wall dribbling": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Rhythm dribble": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Figure 8 dribble, standing": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Single-arm pendulum dribble, in front": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Single-arm pendulum dribble, at the side": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Double-arm pendulum dribble": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Behind-the-back dribble, standing": {
+    "slot": "ballHandling.3",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Dribble king": {
+    "slot": "ballHandling.3",
+    "role": "game",
+    "why": "Same game as the U10 ballHandling.3 slot (Dribbelkönig, mini guide p.40); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Speed dribble, baseline to baseline": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Crossover dribble, zigzag": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Retreat-crossover dribble": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Hesitation dribble": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Behind-the-back dribble on the move": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Between-the-legs dribble on the move": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Spin dribble on the move": {
+    "slot": "ballHandling.4",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Gate guards": {
+    "slot": "ballHandling.4",
+    "role": "game",
+    "why": "Same game as the U10 ballHandling.4 slot (Wächterspiel, mini guide p.93); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Between the legs, one dribble, standing": {
+    "slot": "ballHandling.5",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Between the legs, two dribbles, standing": {
+    "slot": "ballHandling.5",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|In-and-out dribble progression": {
+    "slot": "ballHandling.5",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Combination dribble moves": {
+    "slot": "ballHandling.5",
+    "role": "technical",
+    "why": "Same work as the U10 ballHandling.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|game|Wild boar dribble": {
+    "slot": "ballHandling.5",
+    "role": "game",
+    "why": "Same game as the U10 ballHandling.5 slot (Wildsaudribbeln, mini guide p.92); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U8|routine|Near miss": {
+    "slot": "footwork.1",
+    "role": "technical",
+    "why": "Same work as the U10 footwork.1 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|routine|Change trees": {
+    "slot": "footwork.1",
+    "role": "technical",
+    "why": "Same work as the U10 footwork.1 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|routine|Running, Pivoting, and Body Control": {
+    "slot": "footwork.1",
+    "role": "technical",
+    "why": "Same work as the U10 footwork.1 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage. Also named in the footwork.2 slot."
+  },
+  "U8|smallGames|Stop tag": {
+    "slot": "footwork.1",
+    "role": "game",
+    "why": "Same game as the U10 footwork.1 slot (Abstoppen-Fangspiel, mini guide p.77); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Defensive stance": {
+    "slot": "footwork.2",
+    "role": "technical",
+    "why": "Same work as the U10 footwork.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Sliding sideways in the defensive stance": {
+    "slot": "footwork.2",
+    "role": "technical",
+    "why": "Same work as the U10 footwork.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|compete|Windows Defensive Slide Drill": {
+    "slot": "footwork.2",
+    "role": "technical",
+    "why": "Same work as the U10 footwork.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Freeze": {
+    "slot": "footwork.2",
+    "role": "game",
+    "why": "Same game as the U10 footwork.2 slot (Einfrieren mit Ball (Eismann), mini guide p.42); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U8|compete|Forward Pivot Basic; Reverse Pivot Drill": {
+    "slot": "footwork.3",
+    "role": "technical",
+    "why": "Same work as the U10 footwork.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Front and reverse pivots": {
+    "slot": "footwork.3",
+    "role": "technical",
+    "why": "Same work as the U10 footwork.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Hoop pivot tag": {
+    "slot": "footwork.3",
+    "role": "game",
+    "why": "Same game as the U10 footwork.3 slot (Sternschritthasche, mini guide p.42); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Changing direction and speed": {
+    "slot": "footwork.4",
+    "role": "technical",
+    "why": "Same work as the U10 footwork.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Hello-away tag": {
+    "slot": "footwork.4",
+    "role": "game",
+    "why": "Same game as the U10 footwork.4 slot (Hallo-Weg-Fangen, mini guide p.78); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Defensive stance against the ball handler": {
+    "slot": "footwork.5",
+    "role": "technical",
+    "why": "Same work as the U10 footwork.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|360-degree movement: guiding the dribbler": {
+    "slot": "footwork.5",
+    "role": "technical",
+    "why": "Same work as the U10 footwork.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Team gate dribble": {
+    "slot": "footwork.5",
+    "role": "game",
+    "why": "Same game as the U10 footwork.5 slot (Team-Tordribbeln, mini guide p.94); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4. Also named in the teamDefence.1 slot."
+  },
+  "U12|compete|Pivot 1 on 1": {
+    "slot": "footwork.6",
+    "role": "game",
+    "why": "Jr. NBA All-Star Plan 2: no dribble, the attacker must pivot to make space for the shot — footwork 6 (pivoting at game speed) against a defender."
+  },
+  "U8|routine|Catch your own dribble": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "Same work as the U10 passing.1 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|routine|Bounce pass and chest pass to a coach": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "Same work as the U10 passing.1 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|compete|Stationary Wall Passing – Chest": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "Same work as the U10 passing.1 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|routine|Basic passes: against the wall, then in two lines": {
+    "slot": "passing.1",
+    "role": "technical",
+    "why": "Same work as the U10 passing.1 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage. Also named in the passing.2 slot."
+  },
+  "U8|routine|Feeding": {
+    "slot": "passing.1",
+    "role": "game",
+    "why": "Same game as the U10 passing.1 slot (Ballfüttern, mini guide p.46); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Two-hand bounce pass to a teammate": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as the U10 passing.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|One-hand bounce pass to a teammate": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as the U10 passing.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Two-hand chest pass to a teammate": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as the U10 passing.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|One-hand chest pass to a teammate": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as the U10 passing.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Catching a teammate's bounce and chest passes": {
+    "slot": "passing.2",
+    "role": "technical",
+    "why": "Same work as the U10 passing.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Number passing": {
+    "slot": "passing.2",
+    "role": "game",
+    "why": "Same game as the U10 passing.2 slot (Zahlenpassen, mini guide p.54); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Wrap-around bounce pass: the hand motion": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as the U10 passing.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Wrap-around bounce pass: the footwork": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as the U10 passing.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Overhead pass": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as the U10 passing.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Fake pass with three players": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as the U10 passing.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Imperfect pass: block, grab, chin": {
+    "slot": "passing.3",
+    "role": "technical",
+    "why": "Same work as the U10 passing.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Tiger ball": {
+    "slot": "passing.3",
+    "role": "game",
+    "why": "Same game as the U10 passing.3 slot (Tigerball, mini guide p.53); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Passing and catching on the move": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as the U10 passing.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Pass into the run behind an obstacle": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as the U10 passing.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Four-corner passing": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as the U10 passing.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Full-court passing lay-ups": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as the U10 passing.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Side-centre-side passing": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as the U10 passing.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Three-player weave": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as the U10 passing.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|compete|Half-court two-on-one": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as the U10 passing.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|compete|Full-court two-on-one": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as the U10 passing.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|compete|Full-court two-on-one blitz": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as the U10 passing.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|compete|Half-court three-on-two": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as the U10 passing.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|compete|Full-court three-on-two blitz": {
+    "slot": "passing.4",
+    "role": "technical",
+    "why": "Same work as the U10 passing.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|game|Give-and-go game": {
+    "slot": "passing.4",
+    "role": "game",
+    "why": "Same game as the U10 passing.4 slot (Doppelpass, mini guide p.84); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Two-ball partner passing: one-hand chest and bounce": {
+    "slot": "passing.5",
+    "role": "technical",
+    "why": "Same work as the U10 passing.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Above-shoulder passing with two balls": {
+    "slot": "passing.5",
+    "role": "technical",
+    "why": "Same work as the U10 passing.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Passing off the dribble": {
+    "slot": "passing.5",
+    "role": "technical",
+    "why": "Same work as the U10 passing.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Perimeter entry pass": {
+    "slot": "passing.5",
+    "role": "technical",
+    "why": "Same work as the U10 passing.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Post entry pass": {
+    "slot": "passing.5",
+    "role": "technical",
+    "why": "Same work as the U10 passing.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Front pivot to open a passing lane": {
+    "slot": "passing.5",
+    "role": "technical",
+    "why": "Same work as the U10 passing.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Through the middle": {
+    "slot": "passing.5",
+    "role": "game",
+    "why": "Same game as the U10 passing.5 slot (Durch die Mitte, mini guide p.91); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U14|compete|2 on 1 Post Passing Game": {
+    "slot": "passing.6",
+    "role": "game",
+    "why": "Jr. NBA All-Star Plan 6: the passer must read the post defence and hit the post's target three times — passing 6 (passing to suit the receiver, post targets). No screens or double teams."
+  },
+  "U8|routine|Shooting form without a ball (B.E.E.F.)": {
+    "slot": "shooting.1",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.1 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|routine|Form shooting progression": {
+    "slot": "shooting.1",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.1 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage. Also named in the shooting.2 slot."
+  },
+  "U8|routine|Shooting course": {
+    "slot": "shooting.1",
+    "role": "game",
+    "why": "Same game as the U10 shooting.1 slot (Wurfparcours, mini guide p.59); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Shooting ideas for beginners": {
+    "slot": "shooting.2",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U7|routine|Around the World": {
+    "slot": "shooting.2",
+    "role": "game",
+    "why": "Same game as the U10 shooting.2 slot (Around the world, mini guide p.60); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|One-hand form shooting": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Two-hand form shooting, no jump": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Two-hand form shooting with a jump": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Two-hand shooting from a self-pass": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Two-hand shooting from a hop": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Five-minute warm-up shooting routine": {
+    "slot": "shooting.3",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Bump, no one out": {
+    "slot": "shooting.3",
+    "role": "game",
+    "why": "Same game as the U10 shooting.3 slot (Bump, mini guide p.61); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Lay-ups from the strong side": {
+    "slot": "shooting.4",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Shooting from a pass, standing": {
+    "slot": "shooting.4",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Shooting off a pass, one-two step": {
+    "slot": "shooting.4",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Shooting off a pass, on a hop": {
+    "slot": "shooting.4",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Shooting off one dribble, one-two step": {
+    "slot": "shooting.4",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Free-throw routine": {
+    "slot": "shooting.4",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|game|Lay-up ball": {
+    "slot": "shooting.4",
+    "role": "game",
+    "why": "Same game as the U10 shooting.4 slot (Korblegerball, mini guide p.101); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Finger roll lay-up": {
+    "slot": "shooting.5",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Reverse lay-up": {
+    "slot": "shooting.5",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Three-way Mikan drill": {
+    "slot": "shooting.5",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Finishing a lay-up with contact": {
+    "slot": "shooting.5",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Shooting off the dribble on a hop": {
+    "slot": "shooting.5",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Shooting off the dribble, one-two step: open court and half court": {
+    "slot": "shooting.5",
+    "role": "technical",
+    "why": "Same work as the U10 shooting.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Cone shooting game": {
+    "slot": "shooting.5",
+    "role": "game",
+    "why": "Same game as the U10 shooting.5 slot (Hütchen-Wurfspiel, mini guide p.63); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U12|smallGames|On the Block 1 on 1 Game": {
+    "slot": "shooting.6",
+    "role": "game",
+    "why": "Jr. NBA (Starter Plans 7, 10; All-Star Plan 4): 1 on 1 from the block off a pass, at most one dribble — the post half of shooting 6 against a defender."
+  },
+  "U8|compete|Snatching the Basketball": {
+    "slot": "rebounding.1",
+    "role": "technical",
+    "why": "Same work as the U10 rebounding.1/rebounding.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Follow your shot": {
+    "slot": "rebounding.1",
+    "role": "game",
+    "why": "Same game as the U10 rebounding.1/rebounding.2 slot (Nachsetzen, mini guide p.62); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|After an offensive rebound, score or pass": {
+    "slot": "rebounding.3",
+    "role": "technical",
+    "why": "Same work as the U10 rebounding.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Touchball": {
+    "slot": "rebounding.3",
+    "role": "game",
+    "why": "Same game as the U10 rebounding.3 slot (Touchball, mini guide p.63); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Body positioning and blocking out": {
+    "slot": "rebounding.4",
+    "role": "technical",
+    "why": "Same work as the U10 rebounding.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|After the rebound, pivot and outlet pass": {
+    "slot": "rebounding.4",
+    "role": "technical",
+    "why": "Same work as the U10 rebounding.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|game|Continuous game, three teams": {
+    "slot": "rebounding.4",
+    "role": "game",
+    "why": "Same game as the U10 rebounding.4 slot (Kontinuum, mini guide p.105); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Understanding the angles of the rebound": {
+    "slot": "rebounding.5",
+    "role": "technical",
+    "why": "Same work as the U10 rebounding.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Movement for offensive rebounds": {
+    "slot": "rebounding.5",
+    "role": "technical",
+    "why": "Same work as the U10 rebounding.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U12|compete|Square Rebounding": {
+    "slot": "rebounding.6",
+    "role": "game",
+    "why": "Jr. NBA All-Star Plan 8: 4 on 4 (the U12 format), defenders rotate and box out a new player, face to face on the perimeter — rebounding 6 (blocking out in rotation, face to face)."
+  },
+  "U8|compete|One-on-One Tag Game": {
+    "slot": "teamDefence.1",
+    "role": "technical",
+    "why": "Same work as the U10 teamDefence.1/teamDefence.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Full-court defence against a zigzag dribbler": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as the U10 teamDefence.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|compete|Alley drill": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as the U10 teamDefence.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|compete|One on one with one or two dribbles": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as the U10 teamDefence.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|compete|Cone drill: sprint around and defend the dribbler": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as the U10 teamDefence.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|compete|Deny the ball on the wing": {
+    "slot": "teamDefence.3",
+    "role": "technical",
+    "why": "Same work as the U10 teamDefence.3 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|smallGames|Ball into the end zone": {
+    "slot": "teamDefence.3",
+    "role": "game",
+    "why": "Same game as the U10 teamDefence.3 slot (Bring den Ball in die Endzone, mini guide p.95); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Help side defence": {
+    "slot": "teamDefence.4",
+    "role": "technical",
+    "why": "Same work as the U10 teamDefence.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Rotation defence: over and down": {
+    "slot": "teamDefence.4",
+    "role": "technical",
+    "why": "Same work as the U10 teamDefence.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|compete|Three on two with a trailer": {
+    "slot": "teamDefence.4",
+    "role": "technical",
+    "why": "Same work as the U10 teamDefence.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|game|Transition game, four teams": {
+    "slot": "teamDefence.4",
+    "role": "game",
+    "why": "Same game as the U10 teamDefence.4 slot (Transition-Kontinuum, mini guide p.106); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Closeouts: top foot, short and long": {
+    "slot": "teamDefence.5",
+    "role": "technical",
+    "why": "Same work as the U10 teamDefence.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Defending the backdoor cut: open up or flip the head": {
+    "slot": "teamDefence.5",
+    "role": "technical",
+    "why": "Same work as the U10 teamDefence.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Bumping cutters from denial": {
+    "slot": "teamDefence.5",
+    "role": "technical",
+    "why": "Same work as the U10 teamDefence.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|game|One-basket game, 3 v 3": {
+    "slot": "teamDefence.5",
+    "role": "game",
+    "why": "Same game as the U10 teamDefence.5 slot (Spiele auf einen Korb, mini guide p.103); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U8|compete|Proper Floor and Player Awareness": {
+    "slot": "teamOffence.1",
+    "role": "technical",
+    "why": "Same work as the U10 teamOffence.1 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|compete|Recognizing Spots on the Floor": {
+    "slot": "teamOffence.1",
+    "role": "technical",
+    "why": "Same work as the U10 teamOffence.1 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|game|King ball": {
+    "slot": "teamOffence.1",
+    "role": "game",
+    "why": "Same game as the U10 teamOffence.1 slot (Königsball/Turmball, mini guide p.102); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Inbounding the basketball": {
+    "slot": "teamOffence.2",
+    "role": "technical",
+    "why": "Same work as the U10 teamOffence.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|compete|Spacing": {
+    "slot": "teamOffence.2",
+    "role": "technical",
+    "why": "Same work as the U10 teamOffence.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U8|compete|Transition from Defense to Offense": {
+    "slot": "teamOffence.2",
+    "role": "technical",
+    "why": "Same work as the U10 teamOffence.2 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|game|One-basket game with a neutral passer, 3 v 3 + 1": {
+    "slot": "teamOffence.2",
+    "role": "game",
+    "why": "Same game as the U10 teamOffence.2 slot (Spiele auf einen Korb, 3-3+1, mini guide p.103); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Half-court spacing with basket cuts": {
+    "slot": "teamOffence.4",
+    "role": "technical",
+    "why": "Same work as the U10 teamOffence.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|compete|Cutthroat": {
+    "slot": "teamOffence.4",
+    "role": "technical",
+    "why": "Same work as the U10 teamOffence.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|routine|Motion concepts": {
+    "slot": "teamOffence.4",
+    "role": "technical",
+    "why": "Same work as the U10 teamOffence.4 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|game|Two baskets with sideline passers, 3 v 3 (+2)": {
+    "slot": "teamOffence.4",
+    "role": "game",
+    "why": "Same game as the U10 teamOffence.4 slot (3-3(+2), mini guide p.104); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  },
+  "U10|routine|Primary and secondary transition": {
+    "slot": "teamOffence.5",
+    "role": "technical",
+    "why": "Same work as the U10 teamOffence.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|compete|Continuous three on two: advantage or disadvantage": {
+    "slot": "teamOffence.5",
+    "role": "technical",
+    "why": "Same work as the U10 teamOffence.5 slot, reused as it is: U12 covers the same stage, and the source sorts children by experience, not age, so it suits a 10 or 11-year-old at this stage."
+  },
+  "U10|game|Mini game 4 v 4": {
+    "slot": "teamOffence.5",
+    "role": "game",
+    "why": "Same game as the U10 teamOffence.5 slot (Minispiel 4-4, mini guide p.98); the mini guide is written for U8 to U12, and the U12 format is the same 4 v 4."
+  }
+}

@@ -875,7 +875,15 @@
   "verification": "verified",
   "checkNote": "Checked against Jr. NBA All-Star Plan 2 (Ball Handling): the item agrees. Steps as printed; the tactical, competitive and technical loads as variations. No diagram in the plan.",
   "notDrawn": "The plan shows no diagram; pairs find their own space inside the arc.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12"
+  ],
+  "rungs": [
+   "footwork.6"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U12|compete|Three-quarter 1 on 1 (Dreiviertel 1 gegen 1)",

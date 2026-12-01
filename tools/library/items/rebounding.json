@@ -169,7 +169,15 @@
   "verification": "corrected",
   "checkNote": "Checked against All-Star Plan 8: the item agrees. Steps and the plan's two key points (interior and perimeter box outs) added. Checker: points[0]: the plan says 'Create contact early to LIMIT offensive momentum'; the entry says 'stop' (EN) / 阻止 (ZH), which is stronger than the source. It also drops 'and physicality' from 'Accept losing vision to gain position and physicality'.; howItRunsZh (unchanged from the library): 两侧低位卡位点 calls the block a 'box-out spot' — the glossary's term for the block is 低位, and 卡位 means box out, so it reads as a box-out instruction; and 攻防转换 differs from the glossary's 攻守转换 used in this entry's own stepsZh.",
   "notDrawn": "The plan shows no diagram. The square (blocks and elbows) is fixed by the text, but where the defenders stand and which way each rotation goes are not, so it is not drawn.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12"
+  ],
+  "rungs": [
+   "rebounding.6"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U12|compete|Chaos Rebounding",
@@ -273,7 +281,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -337,7 +346,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -401,7 +411,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {

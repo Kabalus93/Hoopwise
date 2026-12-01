@@ -1018,11 +1018,13 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
-   "ballHandling.2"
+   "ballHandling.2",
+   "ballHandling.1"
   ],
   "role": "technical",
   "series": {
@@ -1151,11 +1153,13 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
-   "ballHandling.2"
+   "ballHandling.2",
+   "ballHandling.1"
   ],
   "role": "technical",
   "series": {
@@ -3531,7 +3535,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Ball familiarity: toss, around the body, roll",
@@ -3600,7 +3605,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Holding the ball and triple threat",
@@ -3665,7 +3671,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Drumming",
@@ -3719,7 +3726,8 @@
   "checkNote": "Written from the DBB mini guide p.35 (contents; page 37 of the PDF). The page's first coaching note also says the ball is caught and thrown; that half is left out as unclear.",
   "notDrawn": "Each child works on the spot or in open space — no positions to draw.",
   "rungs": [
-   "ballHandling.2"
+   "ballHandling.2",
+   "ballHandling.1"
   ],
   "role": "technical",
   "series": {
@@ -3736,7 +3744,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Seated and standing dribble",
@@ -3794,7 +3803,8 @@
   "checkNote": "Written from the DBB mini guide p.36 (contents; page 38 of the PDF). Checker: pointsZh[0] refers to the children as 他们; players must be referred to neutrally — use 孩子们.",
   "notDrawn": "Each child works on the spot — no positions to draw.",
   "rungs": [
-   "ballHandling.2"
+   "ballHandling.2",
+   "ballHandling.1"
   ],
   "role": "technical",
   "series": {
@@ -3811,7 +3821,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Dribble course, alone",
@@ -3871,7 +3882,8 @@
   "checkNote": "Written from the DBB mini guide p.37 (contents; page 39 of the PDF).",
   "notDrawn": "The course is built from whatever equipment is at hand — the source fixes no positions.",
   "rungs": [
-   "ballHandling.2"
+   "ballHandling.2",
+   "ballHandling.1"
   ],
   "role": "technical",
   "series": {
@@ -3949,7 +3961,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft"
  },
@@ -4011,7 +4024,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4083,7 +4097,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4151,7 +4166,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4215,7 +4231,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4281,7 +4298,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4349,7 +4367,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4417,7 +4436,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4473,7 +4493,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4521,7 +4542,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4583,7 +4605,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4651,7 +4674,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4721,7 +4745,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4793,7 +4818,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4849,7 +4875,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4915,7 +4942,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -4989,7 +5017,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -5061,7 +5090,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {
@@ -5131,7 +5161,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {

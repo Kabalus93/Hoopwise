@@ -320,7 +320,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
@@ -844,7 +845,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
@@ -866,7 +868,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Near miss",
@@ -935,7 +938,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "key": "U8|routine|Change trees",
@@ -1039,7 +1043,8 @@
   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.135–136 (PDF pages 69–70): the Foundational Level's footwork skill 1. The book says pivoting correctly is essential to shooting and passing, and that this level works at a tempo closer to a game. It describes the skill, not a drill set-up; the Jr. NBA quarter-step pivot drill is tagged beside it as the drill. Not added to the existing 'Pivoting' (Jr. NBA) or 'Stops and pivots: first steps' series: neither source orders it with them. Guide: footwork.3, technical.",
   "notDrawn": "Pivots on the spot — no positions to draw.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "footwork.3"
@@ -1092,7 +1097,8 @@
   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.136 (PDF page 70); the level's overview (p.135) asks for these skills at a tempo closer to a game, with quicker changes of direction. The book describes the skill, not a drill set-up. The Advanced Level repeats the skill with cuts (p.225–226), not written here. Guide: footwork.4, technical. Checker: steps[3] says 'Push off the right foot quickly'; the source (p.136) says 'push off of the appropriate foot quickly'. In a step about which foot to push off, 'the right foot' reads as the right-hand foot and contradicts step 2 (left foot to go right). stepsZh already says 正确的那只脚.",
   "notDrawn": "The source describes footwork, not a set-up — no positions to draw.",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "rungs": [
    "footwork.4"

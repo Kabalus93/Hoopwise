@@ -567,7 +567,8 @@
   "zhReviewed": false,
   "suits": [
    "U8",
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "rungs": [
@@ -2700,7 +2701,8 @@
   ],
   "role": "technical",
   "suits": [
-   "U10"
+   "U10",
+   "U12"
   ],
   "status": "draft",
   "series": {

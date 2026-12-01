@@ -83,7 +83,16 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plan 6 (printed under Ball Handling, before the Passing heading): the item agrees. Steps as printed; the plan has no key points or loads. Chinese: 绕后防守 → 站在身后防守 (the plan means playing behind, not going around).",
   "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14",
+   "U12"
+  ],
+  "rungs": [
+   "passing.6"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|compete|2 on 2 With a Post",
