@@ -12,6 +12,8 @@ import UIKit
 enum AthleteCardLayout {
     /// The card in points (5 : 7). Printed at 2.5 × 3.5 inches.
     static let size = CGSize(width: 360, height: 504)
+    /// From the back's side edges to its content (see AthleteCardBack).
+    static let backInset: CGFloat = 26
 }
 
 /// HOW A CARD'S EDGE IS DRAWN (1 Dec 2026, the print shop's review of the
@@ -393,7 +395,7 @@ struct AthleteCardBack: View {
                     Rectangle().fill(AthleteCardStyle.rule).frame(width: 1, height: 34)
                     figure("\(card.gamesThisMonth)", w.zh ? "比赛" : "GAMES")
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, 6)
                 .background(Color.white.opacity(0.6), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             }
 
@@ -445,10 +447,14 @@ struct AthleteCardBack: View {
                     .background(Color.white.opacity(0.6), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             }
 
-            Spacer(minLength: 0)
-
-            // The academy alone (17 Nov 2026, Luther: no coach name, no
-            // HoopWise credit).
+        }
+        // The academy stands at the card's foot on its own (17 Nov 2026,
+        // Luther: no coach name, no HoopWise credit) — not as the stack's
+        // last line: there a spacer and two gaps came with it, and a card
+        // with two strengths ran 16 points past its margins.
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .padding(.bottom, card.academy.isEmpty ? 0 : 18)
+        .overlay(alignment: .bottom) {
             if !card.academy.isEmpty {
                 Text(card.academy)
                     .font(.system(size: 10, weight: .semibold))
@@ -457,9 +463,14 @@ struct AthleteCardBack: View {
                     .frame(maxWidth: .infinity)
             }
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 20)
-        .padding(.bottom, 16)
+        // ROOM AT THE EDGES (2 Dec 2026): a duplex machine prints the back a
+        // millimetre or so off its front, and the card is cut by its front.
+        // The back's content therefore stays 4.6 mm (26 points) inside the
+        // cut at the sides and top and 4.2 mm at the foot — it was 3.5 and
+        // 2.8 — so a back that sits off keeps a margin all round.
+        .padding(.horizontal, AthleteCardLayout.backInset)
+        .padding(.top, 24)
+        .padding(.bottom, 24)
         .frame(width: AthleteCardLayout.size.width, height: AthleteCardLayout.size.height)
         .background { AthleteCardStyle.stock.padding(-edge.bleed) }
         .cardOutline(edge)
@@ -615,51 +626,51 @@ enum AthleteCardRenderer {
 
     // MARK: A4 print sheets
 
-    // PRINT-READY ON A4 (1 Dec 2026, the print shop's review: square corners,
-    // A4 — the only paper they stock —, each back exactly behind its own
-    // front, bleed, and no thin border at the edge). A4 landscape, EIGHT
-    // cards a sheet (4 × 2). Every card is drawn 3 mm larger on all four
-    // sides than it is cut (the bleed), so neighbouring cut lines are 6 mm
-    // apart and a cut that lands off still lands on the card's own colour.
-    // The cut marks stand in the sheet's margins only, in line with every cut:
-    // the guillotine runs straight across.
+    // EDGE TO EDGE, ONE CUT BETWEEN CARDS (2 Dec 2026, Luther after the first
+    // A4 run: "the double bleed lines / marks were not appreciated by the
+    // printer employee … cards be one next to the other with one single cut
+    // line in between each. maybe try dashed lines that run edge to edge").
+    // A4 landscape, EIGHT cards a sheet (4 × 2), the cards touching: five
+    // cuts down the sheet and three across. It was a 6 mm gutter (each
+    // card's own 3 mm of bleed) and two cuts between neighbours.
+    // · BLEED only round the OUTSIDE of the block (and beside an empty
+    //   place): between two cards the neighbour is the bleed.
+    // · THE SECOND ROW IS PRINTED HEAD DOWN, front and back: the cut between
+    //   the rows then runs foot to foot through the same plain stock on both
+    //   cards, instead of one card's cream foot against the next one's
+    //   coloured header, where a cut half a millimetre off would show.
+    // · THE CUT LINES are dashed and run from one edge of the sheet to the
+    //   other; on the FRONT they cross the cards (the cutter works from the
+    //   front). On the BACK they stop at the cards: a machine never lays the
+    //   back exactly behind the front, and a line printed there would land
+    //   INSIDE a card.
 
-    /// A4 landscape in points.
-    static let pageSize = CGSize(width: 841.89, height: 595.28)
+    /// A4 landscape in points — 297 × 210 mm exactly (841.89 × 595.28).
+    static let pageSize = CGSize(width: 297.0 * 72 / 25.4, height: 210.0 * 72 / 25.4)
     /// 2.5 × 3.5 inches — where the card is cut.
     static let printSize = CGSize(width: 180, height: 252)
-    /// 3 mm past the cut line on every side.
+    /// 3 mm past the outer cut lines.
     static let bleed: CGFloat = 3 * 72 / 25.4
-    /// Between two cards' cut lines: one card's bleed and its neighbour's.
-    static var gutter: CGFloat { 2 * bleed }
     /// From the sheet's edge to the outer cut lines, at least: the bleed and
-    /// room for the cut marks, inside what an office laser can print.
+    /// room for the sheet's words, inside what an office laser can print.
     static let margin: CGFloat = bleed + 18
-    static let markLength: CGFloat = 10
-    static let markGap: CGFloat = 3
 
-    static var columns: Int { Int((pageSize.width - 2 * margin + gutter) / (printSize.width + gutter)) }
-    static var rows: Int { Int((pageSize.height - 2 * margin + gutter) / (printSize.height + gutter)) }
+    static var columns: Int { Int((pageSize.width - 2 * margin) / printSize.width) }
+    static var rows: Int { Int((pageSize.height - 2 * margin) / printSize.height) }
     static var perPage: Int { columns * rows }
 
-    /// The grid is CENTRED on the page (27 Nov 2026, Luther: the printed
-    /// backs sat "on the opposite end of the back page, making it impossible
-    /// to cut the cards"). It used to start at the left and top margins with
-    /// the spare 57 mm on the right and 89 mm at the bottom, so a sheet turned
-    /// over put every back that far from its front. Centred, the card places
-    /// are the same on both sides whichever way the sheet is turned.
+    /// The block of cards is CENTRED on the page (27 Nov 2026, Luther: the
+    /// printed backs sat "on the opposite end of the back page"), so the card
+    /// places are the same on both sides whichever way the sheet is turned.
     static var gridOrigin: CGPoint {
-        let width = CGFloat(columns) * printSize.width + CGFloat(columns - 1) * gutter
-        let height = CGFloat(rows) * printSize.height + CGFloat(rows - 1) * gutter
-        return CGPoint(x: (pageSize.width - width) / 2, y: (pageSize.height - height) / 2)
+        CGPoint(x: (pageSize.width - CGFloat(columns) * printSize.width) / 2,
+                y: (pageSize.height - CGFloat(rows) * printSize.height) / 2)
     }
 
-    /// Where card `index` of a page goes, front or back. The back takes the
-    /// place that lies BEHIND its front once the sheet is turned: across the
-    /// short edge the columns swap (the back stays upright); across the long
-    /// edge the rows swap and the back is printed head down, so that the cut
-    /// card still turns over like a page.
-    static func frame(index: Int, back: Bool, flip: CardPrint.Flip) -> CGRect {
+    /// The row and column card `index` of a page is printed in. The back
+    /// takes the place that lies BEHIND its front once the sheet is turned:
+    /// across the short edge the columns swap, across the long edge the rows.
+    static func cell(index: Int, back: Bool, flip: CardPrint.Flip) -> (row: Int, col: Int) {
         var row = index / columns, col = index % columns
         if back {
             switch flip {
@@ -667,14 +678,49 @@ enum AthleteCardRenderer {
             case .longEdge: row = rows - 1 - row
             }
         }
-        return CGRect(x: gridOrigin.x + CGFloat(col) * (printSize.width + gutter),
-                      y: gridOrigin.y + CGFloat(row) * (printSize.height + gutter),
+        return (row, col)
+    }
+
+    /// Where card `index` of a page is CUT, front or back.
+    static func frame(index: Int, back: Bool, flip: CardPrint.Flip) -> CGRect {
+        let place = cell(index: index, back: back, flip: flip)
+        return CGRect(x: gridOrigin.x + CGFloat(place.col) * printSize.width,
+                      y: gridOrigin.y + CGFloat(place.row) * printSize.height,
                       width: printSize.width, height: printSize.height)
     }
 
-    /// What is PRINTED for a card: its cut rectangle and the bleed round it.
+    /// Every odd row is printed head down — on the fronts AND the backs,
+    /// whichever way the sheet turns: turned on the short edge a back keeps
+    /// its row and its front's direction; turned on the long edge it changes
+    /// row and is printed the other way up, which is again "odd rows head
+    /// down". So the cut card always turns over like a page.
+    static func isHeadDown(index: Int, back: Bool, flip: CardPrint.Flip) -> Bool {
+        cell(index: index, back: back, flip: flip).row % 2 == 1
+    }
+
+    /// The card's whole picture on the page: its cut rectangle and 3 mm
+    /// round it. Only the part inside `printedFrame` is printed.
     static func bleedFrame(index: Int, back: Bool, flip: CardPrint.Flip) -> CGRect {
         frame(index: index, back: back, flip: flip).insetBy(dx: -bleed, dy: -bleed)
+    }
+
+    /// What is PRINTED for card `index` on a page of `count` cards: its cut
+    /// rectangle, and the bleed on every side where no other card touches it.
+    static func printedFrame(index: Int, count: Int, back: Bool, flip: CardPrint.Flip) -> CGRect {
+        let place = cell(index: index, back: back, flip: flip)
+        let taken = Set((0..<count).map { i -> Int in
+            let other = cell(index: i, back: back, flip: flip)
+            return other.row * columns + other.col
+        })
+        func free(_ row: Int, _ col: Int) -> Bool {
+            row < 0 || col < 0 || row >= rows || col >= columns || !taken.contains(row * columns + col)
+        }
+        var rect = frame(index: index, back: back, flip: flip)
+        if free(place.row, place.col - 1) { rect.origin.x -= bleed; rect.size.width += bleed }
+        if free(place.row, place.col + 1) { rect.size.width += bleed }
+        if free(place.row - 1, place.col) { rect.origin.y -= bleed; rect.size.height += bleed }
+        if free(place.row + 1, place.col) { rect.size.height += bleed }
+        return rect
     }
 
     /// One side as it is printed: square, unframed, with the bleed round it.
@@ -687,12 +733,13 @@ enum AthleteCardRenderer {
     }
 
     /// Fronts on one page, backs on the next, each back behind its own front
-    /// when printed double-sided the way `flip` says. Cut marks in the
-    /// margins in line with every cut; between them: which side it is, how
-    /// to print it, a cross to check the two sides against the light, and a
-    /// grey and colour bar for the print shop.
+    /// when printed double-sided the way `flip` says. `backShift` (in
+    /// millimetres, right and down as the back page is looked at) moves
+    /// everything on the back pages, to take out a machine's own shift.
     static func printSheet(_ cards: [AthleteCardFacts], flip: CardPrint.Flip = CardPrint.flip,
                            lighten: CardPrint.Lighten = CardPrint.lighten,
+                           guide: CardPrint.CutGuide = CardPrint.cutGuide,
+                           backShift: CGSize = CardPrint.backShift,
                            chinese: Bool = AreaLanguage.isChinese(.playerCard)) -> Data? {
         guard !cards.isEmpty else { return nil }
         let renderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: pageSize))
@@ -703,104 +750,169 @@ enum AthleteCardRenderer {
                 for back in [false, true] {
                     context.beginPage()
                     let cg = context.cgContext
+                    cg.saveGState()
+                    if back { cg.translateBy(x: backShift.width * 72 / 25.4, y: backShift.height * 72 / 25.4) }
                     for (i, card) in batch.enumerated() {
-                        let frame = bleedFrame(index: i, back: back, flip: flip)
                         guard let picture = printPicture(card, back: back, lighten: lighten) else { continue }
-                        if back, flip == .longEdge {
-                            cg.saveGState()
-                            cg.translateBy(x: frame.midX, y: frame.midY)
+                        let whole = bleedFrame(index: i, back: back, flip: flip)
+                        cg.saveGState()
+                        cg.clip(to: printedFrame(index: i, count: batch.count, back: back, flip: flip))
+                        if isHeadDown(index: i, back: back, flip: flip) {
+                            cg.translateBy(x: whole.midX, y: whole.midY)
                             cg.rotate(by: .pi)
-                            picture.draw(in: CGRect(x: -frame.width / 2, y: -frame.height / 2,
-                                                    width: frame.width, height: frame.height))
-                            cg.restoreGState()
+                            picture.draw(in: CGRect(x: -whole.width / 2, y: -whole.height / 2,
+                                                    width: whole.width, height: whole.height))
                         } else {
-                            picture.draw(in: frame)
+                            picture.draw(in: whole)
                         }
+                        cg.restoreGState()
                     }
-                    cutMarks(in: cg)
-                    pageFurniture(in: cg, back: back, sheet: start / perPage + 1, of: sheets, flip: flip, chinese: chinese)
+                    cutGuides(in: cg, count: batch.count, back: back, flip: flip, guide: guide)
+                    pageFurniture(in: cg, back: back, sheet: start / perPage + 1, of: sheets, flip: flip,
+                                  guide: guide, backShift: back ? backShift : .zero, chinese: chinese)
+                    cg.restoreGState()
                 }
             }
         }
     }
 
-    /// Every cut line of the sheet: both sides of each column, top and
-    /// bottom of each row. The same on the front and the back.
-    static var cutLines: (x: [CGFloat], y: [CGFloat]) {
-        let xs = (0..<columns).flatMap { col -> [CGFloat] in
-            let x = gridOrigin.x + CGFloat(col) * (printSize.width + gutter)
-            return [x, x + printSize.width]
+    /// Every cut of a page of `count` cards: the edges of the places that
+    /// hold a card, each ONCE — neighbours share theirs. A full sheet has
+    /// five down and three across; the back's are the front's, mirrored.
+    static func cutLines(count: Int? = nil, back: Bool = false, flip: CardPrint.Flip = .shortEdge) -> (x: [CGFloat], y: [CGFloat]) {
+        let count = count ?? perPage
+        var xs: [CGFloat] = [], ys: [CGFloat] = []
+        func add(_ value: CGFloat, to list: inout [CGFloat]) {
+            if !list.contains(where: { abs($0 - value) < 0.01 }) { list.append(value) }
         }
-        let ys = (0..<rows).flatMap { row -> [CGFloat] in
-            let y = gridOrigin.y + CGFloat(row) * (printSize.height + gutter)
-            return [y, y + printSize.height]
+        for index in 0..<min(count, perPage) {
+            let rect = frame(index: index, back: back, flip: flip)
+            add(rect.minX, to: &xs); add(rect.maxX, to: &xs)
+            add(rect.minY, to: &ys); add(rect.maxY, to: &ys)
         }
-        return (xs, ys)
+        return (xs.sorted(), ys.sorted())
     }
 
-    /// The outer edge of everything printed for the cards (the outer bleed).
+    /// The outer edge of everything printed for a full sheet's cards.
     static var inkBounds: CGRect {
-        let width = CGFloat(columns) * printSize.width + CGFloat(columns - 1) * gutter
-        let height = CGFloat(rows) * printSize.height + CGFloat(rows - 1) * gutter
-        return CGRect(x: gridOrigin.x, y: gridOrigin.y, width: width, height: height).insetBy(dx: -bleed, dy: -bleed)
+        CGRect(x: gridOrigin.x, y: gridOrigin.y, width: CGFloat(columns) * printSize.width,
+               height: CGFloat(rows) * printSize.height).insetBy(dx: -bleed, dy: -bleed)
     }
 
-    /// A short line in the margin at each end of every cut — outside the
-    /// bleed, never on a card.
-    private static func cutMarks(in context: CGContext) {
-        let ink = inkBounds, lines = cutLines
+    /// The four crosses for checking the two sides against the light: in
+    /// the sheet's corners, clear of every cut line, and the same places
+    /// whichever way the sheet is turned over.
+    static var registrationCrosses: [CGPoint] {
+        let x: CGFloat = 30, y: CGFloat = 22
+        return [CGPoint(x: x, y: y), CGPoint(x: pageSize.width - x, y: y),
+                CGPoint(x: x, y: pageSize.height - y), CGPoint(x: pageSize.width - x, y: pageSize.height - y)]
+    }
+
+    /// The dashed cut lines, from one edge of the sheet to the other. Over
+    /// the cards only on the front and only when the coach wants them
+    /// there; otherwise they stop at the printed block.
+    private static func cutGuides(in context: CGContext, count: Int, back: Bool, flip: CardPrint.Flip, guide: CardPrint.CutGuide) {
+        let lines = cutLines(count: count, back: back, flip: flip)
+        let printed = (0..<count).map { printedFrame(index: $0, count: count, back: back, flip: flip) }
+        let page = CGRect(origin: .zero, size: pageSize)
+        let overCards = guide == .dashed && !back
+        func path() -> CGMutablePath {
+            let path = CGMutablePath()
+            for x in lines.x { path.move(to: CGPoint(x: x, y: 0)); path.addLine(to: CGPoint(x: x, y: page.height)) }
+            for y in lines.y { path.move(to: CGPoint(x: 0, y: y)); path.addLine(to: CGPoint(x: page.width, y: y)) }
+            return path
+        }
         context.saveGState()
-        context.setStrokeColor(UIColor.black.cgColor)
         context.setLineWidth(0.4)
-        for x in lines.x {
-            context.move(to: CGPoint(x: x, y: ink.minY - markGap - markLength)); context.addLine(to: CGPoint(x: x, y: ink.minY - markGap))
-            context.move(to: CGPoint(x: x, y: ink.maxY + markGap)); context.addLine(to: CGPoint(x: x, y: ink.maxY + markGap + markLength))
+        if overCards {
+            // White in the gaps of the black dashes, on the cards only: the
+            // line is seen on the dark header as well as on the pale stock.
+            context.saveGState()
+            context.clip(to: printed)
+            context.setStrokeColor(UIColor.white.cgColor)
+            context.setLineDash(phase: 4, lengths: [4, 4])
+            context.addPath(path())
+            context.strokePath()
+            context.restoreGState()
+        } else {
+            // Everywhere but on the cards — one card at a time: taken out
+            // together, two neighbours' overlap (exactly where the cut line
+            // runs) would count as outside again.
+            for rect in printed {
+                context.addRect(page)
+                context.addRect(rect.insetBy(dx: -markGap, dy: -markGap))
+                context.clip(using: .evenOdd)
+            }
         }
-        for y in lines.y {
-            context.move(to: CGPoint(x: ink.minX - markGap - markLength, y: y)); context.addLine(to: CGPoint(x: ink.minX - markGap, y: y))
-            context.move(to: CGPoint(x: ink.maxX + markGap, y: y)); context.addLine(to: CGPoint(x: ink.maxX + markGap + markLength, y: y))
-        }
+        context.setStrokeColor(UIColor.black.cgColor)
+        context.setLineDash(phase: 0, lengths: [4, 4])
+        context.addPath(path())
         context.strokePath()
         context.restoreGState()
     }
+    /// Between the printed block and where a cut line starts, off the cards.
+    static let markGap: CGFloat = 3
 
-    /// The words and marks in the margins, between the cut marks: over the
-    /// first card which side and sheet it is, under the first two how to
-    /// print it, the same cross top and bottom at the sheet's middle, and
-    /// under the last card the print shop's grey and colour patches.
+    /// The words and marks in the margins, each between two cut lines: over
+    /// the first card which side and sheet it is, over the last a 50 mm
+    /// rule to check the sheet was not scaled, under the cards how to print
+    /// and cut it, and in the corners four crosses for the light.
     private static func pageFurniture(in cg: CGContext, back: Bool, sheet: Int, of sheets: Int,
-                                      flip: CardPrint.Flip, chinese zh: Bool) {
+                                      flip: CardPrint.Flip, guide: CardPrint.CutGuide, backShift: CGSize, chinese zh: Bool) {
         let grey = UIColor(white: 0.3, alpha: 1)
         let ink = inkBounds
-        let attributes: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 6.5, weight: .semibold), .foregroundColor: grey]
-        let top = ink.minY - markGap - 9, bottom = ink.maxY + markGap + 1
-        func column(_ col: Int) -> CGFloat { gridOrigin.x + CGFloat(col) * (printSize.width + gutter) + 4 }
+        let top = ink.minY - 16, bottom = ink.maxY + 6
+        func column(_ col: Int) -> CGFloat { gridOrigin.x + CGFloat(col) * printSize.width + 5 }
+        /// One line that stays between its column's two cut lines.
+        func write(_ text: String, column col: Int, y: CGFloat) {
+            var size: CGFloat = 6.5
+            var attributes: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: size, weight: .semibold), .foregroundColor: grey]
+            while size > 4.5, (text as NSString).size(withAttributes: attributes).width > printSize.width - 10 {
+                size -= 0.25
+                attributes[.font] = UIFont.systemFont(ofSize: size, weight: .semibold)
+            }
+            (text as NSString).draw(at: CGPoint(x: column(col), y: y), withAttributes: attributes)
+        }
         let side = back ? (zh ? "背面" : "BACK") : (zh ? "正面" : "FRONT")
-        let title = zh ? "\(side) · 第 \(sheet)/\(sheets) 张 · HoopWise 球员卡" : "\(side) · sheet \(sheet) of \(sheets) · HoopWise player cards"
-        (title as NSString).draw(at: CGPoint(x: column(0), y: top), withAttributes: attributes)
-        let how = CardPrint.sheetLines(flip: flip, chinese: zh)
-        (how.0 as NSString).draw(at: CGPoint(x: column(0), y: bottom), withAttributes: attributes)
-        (how.1 as NSString).draw(at: CGPoint(x: column(1), y: bottom), withAttributes: attributes)
+        write(zh ? "\(side) · 第 \(sheet)/\(sheets) 张 · HoopWise 球员卡" : "\(side) · sheet \(sheet) of \(sheets) · HoopWise player cards",
+              column: 0, y: top)
+        for (col, line) in CardPrint.sheetLines(flip: flip, guide: guide, chinese: zh).enumerated() {
+            write(line, column: col, y: bottom)
+        }
+        // A moved back says so, so a remembered setting is never silent.
+        let moves = [(backShift.width, true), (backShift.height, false)].filter { abs($0.0) >= CardPrint.shiftStep / 2 }
+            .map { CardPrint.shiftWords(Double($0.0), horizontal: $0.1, chinese: zh) }
+        if !moves.isEmpty {
+            write((zh ? "背面已移动：" : "Backs moved: ") + moves.joined(separator: zh ? "，" : ", "), column: 1, y: top)
+        }
 
-        // The same cross at the sheet's middle, top and bottom, on both
-        // sides: held to the light, the two must sit on each other. It
-        // stands between two columns' cut marks.
         cg.saveGState()
         cg.setStrokeColor(grey.cgColor)
         cg.setLineWidth(0.4)
-        for y in [ink.minY - markGap - markLength / 2, ink.maxY + markGap + markLength / 2] {
-            let centre = CGPoint(x: pageSize.width / 2, y: y)
+        // Held to the light, the four crosses of the two sides must sit on
+        // each other.
+        for centre in registrationCrosses {
             cg.move(to: CGPoint(x: centre.x - 5, y: centre.y)); cg.addLine(to: CGPoint(x: centre.x + 5, y: centre.y))
             cg.move(to: CGPoint(x: centre.x, y: centre.y - 5)); cg.addLine(to: CGPoint(x: centre.x, y: centre.y + 5))
             cg.strokePath()
             cg.strokeEllipse(in: CGRect(x: centre.x - 2.5, y: centre.y - 2.5, width: 5, height: 5))
         }
+        // 50 mm, to be measured: shorter or longer and the sheet was scaled.
+        let rule = scaleRule
+        cg.move(to: rule.start); cg.addLine(to: rule.end)
+        for x in [rule.start.x, rule.end.x] {
+            cg.move(to: CGPoint(x: x, y: rule.start.y - 3)); cg.addLine(to: CGPoint(x: x, y: rule.start.y + 3))
+        }
+        cg.strokePath()
         cg.restoreGState()
+        let label = zh ? "这条线应为 50 毫米" : "This line is 50 mm"
+        (label as NSString).draw(at: CGPoint(x: rule.start.x + 4, y: rule.start.y - 10),
+                                 withAttributes: [.font: UIFont.systemFont(ofSize: 6, weight: .semibold), .foregroundColor: grey])
 
         // The print shop's check, on the front only: eleven greys from white
         // to black (each step must be told from the next) and six colours.
         guard !back else { return }
-        let patch: CGFloat = 8, y = ink.maxY + markGap + 1
+        let patch: CGFloat = 8, y = bottom
         let start = column(columns - 1)
         var x = start
         for step in 0...10 {
@@ -817,6 +929,13 @@ enum AthleteCardRenderer {
             cg.fill(CGRect(x: x, y: y, width: patch, height: patch))
             x += patch
         }
+    }
+
+    /// A line exactly 50 mm long over the last column, on both sides.
+    static var scaleRule: (start: CGPoint, end: CGPoint) {
+        let x = gridOrigin.x + CGFloat(columns - 1) * printSize.width + 18
+        let y = inkBounds.minY - 9
+        return (CGPoint(x: x, y: y), CGPoint(x: x + 50 * 72 / 25.4, y: y))
     }
 }
 #endif
@@ -879,6 +998,64 @@ enum CardPrint {
     static var lighten: Lighten {
         get { Lighten(rawValue: UserDefaults.standard.string(forKey: "cards.print.lighten") ?? "") ?? .off }
         set { UserDefaults.standard.set(newValue.rawValue, forKey: "cards.print.lighten") }
+    }
+
+    /// How the cut lines are shown (2 Dec 2026, the print shop: one cut line
+    /// between cards; Luther: "maybe try dashed lines that run edge to edge").
+    enum CutGuide: String, CaseIterable, Identifiable {
+        /// Dashed lines from one edge of the sheet to the other, across the
+        /// fronts. (Never across the backs: a back is always printed a
+        /// little off its front, so a line there would land inside a card.)
+        case dashed
+        /// The same lines in the margins only, nothing printed on a card.
+        case marks
+        var id: String { rawValue }
+        func title(chinese zh: Bool) -> String {
+            switch self {
+            case .dashed: zh ? "虚线贯穿整张" : "Dashed, across the sheet"
+            case .marks: zh ? "只在页边" : "In the margins only"
+            }
+        }
+    }
+    static var cutGuide: CutGuide {
+        get { CutGuide(rawValue: UserDefaults.standard.string(forKey: "cards.print.cutGuide") ?? "") ?? .dashed }
+        set { UserDefaults.standard.set(newValue.rawValue, forKey: "cards.print.cutGuide") }
+    }
+
+    // MOVE THE BACKS (2 Dec 2026, Luther after the A4 run: "there was still
+    // a bit of an offset between front and back. check accurate a4
+    // measurements"). The page IS A4 to the hundredth of a point and every
+    // back's place is its front's, mirrored about the sheet's middle — what
+    // is left is the MACHINE: no duplex printer lays the second side exactly
+    // behind the first, and each is off by much the same amount every time.
+    // So the coach measures it once at the corner crosses and the app prints
+    // the backs that far the other way.
+
+    /// How far everything on the back pages is moved, in millimetres: right
+    /// (+) or left, down (+) or up, as the BACK page is looked at.
+    static var backShift: CGSize {
+        get {
+            CGSize(width: clampedShift(UserDefaults.standard.double(forKey: "cards.print.backShiftX")),
+                   height: clampedShift(UserDefaults.standard.double(forKey: "cards.print.backShiftY")))
+        }
+        set {
+            UserDefaults.standard.set(clampedShift(newValue.width), forKey: "cards.print.backShiftX")
+            UserDefaults.standard.set(clampedShift(newValue.height), forKey: "cards.print.backShiftY")
+        }
+    }
+    static let shiftStep = 0.5
+    static let maxShift = 5.0
+    /// To the half millimetre, never past what a sheet could need.
+    static func clampedShift(_ mm: Double) -> Double {
+        min(maxShift, max(-maxShift, (mm / shiftStep).rounded() * shiftStep))
+    }
+    /// "1.5 mm right" / "0.5 mm up" / "Not moved".
+    static func shiftWords(_ mm: Double, horizontal: Bool, chinese zh: Bool) -> String {
+        guard abs(mm) >= shiftStep / 2 else { return zh ? "不移动" : "Not moved" }
+        let amount = String(format: "%.1f", abs(mm))
+        let way = horizontal ? (mm > 0 ? (zh ? "向右" : "right") : (zh ? "向左" : "left"))
+                             : (mm > 0 ? (zh ? "向下" : "down") : (zh ? "向上" : "up"))
+        return zh ? "\(way) \(amount) 毫米" : "\(amount) mm \(way)"
     }
 
     // WHO GETS A CARD (1 Dec 2026, Luther, on the class print setup: "let me
@@ -967,30 +1144,35 @@ enum CardPrint {
     }
     static let maxCopies = 4
 
-    /// The two short lines printed in every sheet's bottom margin.
-    static func sheetLines(flip: Flip, chinese zh: Bool) -> (String, String) {
-        zh ? ("A4 横向 · 实际大小 100%（不要“适合页面”）", "双面打印 · \(flip.title(chinese: true)) · 沿边缘裁切线直切")
-           : ("A4 landscape · actual size 100 %, never “fit to page”", "Double-sided · flip on the \(flip.title(chinese: false).lowercased()) · cut straight across at the marks")
+    /// The three short lines printed under the cards, one a column.
+    static func sheetLines(flip: Flip, guide: CutGuide = .dashed, chinese zh: Bool) -> [String] {
+        let cut = guide == .dashed ? (zh ? "沿每条虚线直切一刀" : "One straight cut along each dashed line")
+                                   : (zh ? "对准页边的虚线，每条直切一刀" : "One straight cut at each dashed mark")
+        return zh ? ["A4 横向 · 实际大小 100%（不要“适合页面”）", "双面打印 · \(flip.title(chinese: true))", cut]
+                  : ["A4 landscape · actual size 100 %, never “fit to page”",
+                     "Double-sided · flip on the \(flip.title(chinese: false).lowercased())", cut]
     }
 
     /// The full instructions, to read in the app and to send with the file.
     static func instructions(flip: Flip, chinese zh: Bool) -> [String] {
         zh ? [
             "纸张：A4，横向，每张 8 张卡。250–300 克铜版纸或哑粉纸（普通 80 克纸会透、会软）。",
-            "大小：实际大小 / 100%。不要选“适合页面”或“缩放以适合”——缩小后正反面和裁切线都会错位。",
+            "大小：实际大小 / 100%。不要选“适合页面”或“缩放以适合”。每张纸右上方有一条线，量出来应当正好 50 毫米——不是 50 毫米就说明被缩放了。",
             "双面：双面打印，\(flip.title(chinese: true))。每张背面正好在自己正面的背后。如果打印店的机器只能另一种翻法，在这里改成另一种再导出。",
-            "先打一张：对着光看，纸张上下两个十字的正反面应当重合，边缘的裁切线也应正反对齐。对不上就不要整批打。",
-            "裁切：沿纸张四边的短线直线裁切（切到底）。每张卡四周都有 3 毫米出血，相邻两张卡之间有两条裁切线，相距 6 毫米——两条都要切。成品 63.5 × 88.9 毫米，直角。",
-            "出血：卡片的底色超出裁切线 3 毫米，没有边框，所以裁切偏一点也看不出来。重要内容都在裁切线内 3 毫米以上。",
+            "先打一张：对着光看，四个角上的十字正反面应当重合。每次都偏同样的距离，是机器本身的偏移：量一下偏多少，在这里的“移动背面”里填上，再导出。",
+            "裁切：卡片一张挨一张，两张之间只有一条裁切线。沿每条虚线直切一刀（切到底）：竖 5 刀，横 3 刀。成品 63.5 × 88.9 毫米，直角。",
+            "下面一排是倒着印的，这是有意的：两排之间那一刀切在两张卡同样的浅色底上，切偏一点也看不出来。",
+            "出血：整版四周超出裁切线 3 毫米；卡片没有边框。背面四周都是同一种底色，所以背面略有偏移时，只是内容稍微偏一点，不会露出别的颜色。",
             "颜色：文件是 sRGB。请用彩色、照片/图像模式打印，关闭“省墨”“鲜艳”“自动增强”。",
             "偏暗时：看正面右下角的灰阶条——11 级应每级都能分清。最深的几级糊在一起，说明机器偏深：请店家调低浓度（密度），或在这里选“稍亮 / 更亮”重新导出。",
         ] : [
             "Paper: A4, landscape, eight cards a sheet. 250–300 gsm coated or matte card (plain 80 gsm paper shows through and goes limp).",
-            "Size: actual size / 100 %. Never “fit to page” or “scale to fit” — a shrunk sheet puts the two sides and the cut marks out of line.",
+            "Size: actual size / 100 %. Never “fit to page” or “scale to fit”. The line at the top right of every sheet must measure exactly 50 mm — if it does not, the sheet was scaled.",
             "Two sides: double-sided, flip on the \(flip.title(chinese: false).lowercased()). Each back lies exactly behind its own front. If the shop’s machine can only turn the other way, change it here and export again.",
-            "One sheet first: hold it to the light. The two crosses at the top and bottom must sit on each other front and back, and so must the cut marks at the edges. If they don’t, don’t print the batch.",
-            "Cutting: cut straight across the sheet at the short marks on its four edges. Every card has 3 mm of bleed all round, so between two neighbouring cards there are TWO cut lines 6 mm apart — cut both. A finished card is 63.5 × 88.9 mm (2.5 × 3.5 in), square corners.",
-            "Bleed: each card’s background runs 3 mm past its cut line and there is no border, so a cut that lands slightly off does not show. Everything that must be read is 3 mm or more inside the cut.",
+            "One sheet first: hold it to the light. The crosses in the four corners must sit on each other, front and back. If they are off by the same amount every time, that is the machine’s own shift: measure it, enter it under “Move the backs” here, and export again.",
+            "Cutting: the cards sit edge to edge with ONE cut line between them. One straight cut along each dashed line, right across the sheet: five down, three across. A finished card is 63.5 × 88.9 mm (2.5 × 3.5 in), square corners.",
+            "The bottom row is printed head down on purpose: the cut between the two rows then runs through the same pale stock on both cards, so a cut that lands slightly off does not show.",
+            "Bleed: the block of cards runs 3 mm past its outer cut lines, and the cards have no border. The backs are the same plain colour on every edge, so a back that sits slightly off only moves its content a little — no other colour shows.",
             "Colour: the file is sRGB. Print in colour, photo / image mode, with “toner save”, “vivid” and “auto enhance” off.",
             "If it comes out dark: look at the grey bar at the bottom right of the fronts — all 11 steps should be told apart. If the darkest ones merge, the machine prints heavy: ask the shop to lower the density, or choose “A little lighter / Lighter” here and export again.",
         ]

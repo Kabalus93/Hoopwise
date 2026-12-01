@@ -3634,6 +3634,73 @@ front; bleed; no thin border at the edge. THIS REPLACES THE A3 SHEET.
   `…-cut-on-the-marks.png` and `…-MISCUT-1mm-on-purpose.png`. When sending a
   picture that is wrong on purpose, say so in its name.
 
+## The card sheet: edge to edge, one dashed cut line (2 Dec 2026, Luther)
+After the first A4 run: "there was still a bit of an offset between front and
+back. check accurate a4 measurements" and "the double bleed lines / marks were
+not appreciated by the printer employee … cards be one next to the other with
+one single cut line in between each. maybe try dashed lines that run edge to
+edge … make sure that offsets are avoided with the back side." THIS REPLACES
+the 6 mm gutter, the two cuts between cards and the short margin marks of the
+section above; the rest of it (square, unframed, A4, eight a sheet) stands.
+- MEASUREMENTS CHECKED: the PDF's page box was 841.89 × 595.28 pt (A4 to
+  0.005 pt) and each back's place is its front's mirrored about the sheet's
+  middle. `pageSize` is now exact (297 × 210 mm in points). What is left is
+  the MACHINE's own duplex shift, which no layout removes — so the sheet is
+  made to tolerate it and the coach can cancel it (below).
+- THE CARDS TOUCH: grid 720 × 504 pt centred (21.5 mm left / right, 16.1 mm
+  top / bottom), no gutter. `cutLines(count:back:flip:)` = each occupied
+  place's edges ONCE: five down, three across on a full sheet. BLEED (3 mm)
+  only round the OUTSIDE of the block and beside an empty place
+  (`printedFrame(index:count:back:flip:)` clips each card's bleed picture;
+  `bleedFrame` is the whole picture).
+- THE SECOND ROW IS HEAD DOWN (`isHeadDown` = odd row, on fronts AND backs,
+  both flips — worked out so a cut card still turns like a page): the cut
+  between the rows runs foot to foot through the same stock on both cards. It
+  was one card's cream foot against the next one's coloured header.
+- DASHED CUT LINES (`cutGuides`, 0.4 pt, dash 4-4) from one edge of the sheet
+  to the other. On the FRONT they cross the cards (white in the gaps of the
+  black dashes so they read on the header too); on the BACK they stop 3 pt
+  short of the cards — a back is always a little off its front, and a line
+  there would land INSIDE a card. `CardPrint.cutGuide` (.dashed | .marks =
+  margins only on both sides; device setting `cards.print.cutGuide`,
+  `cardPrint.cutGuide` in the print options). TRAP: taking the cards out of
+  the clip with ONE even-odd path let the lines through exactly where two
+  neighbours' rectangles overlap — the cut lines; they are taken out one at a
+  time.
+- IN THE MARGINS, each between two cut lines: which side and sheet (and
+  "Backs moved: …" when they are), a rule that must measure 50 mm
+  (`scaleRule` — "fit to page" shows at once), three short lines under the
+  cards (`CardPrint.sheetLines` is now an ARRAY of three), the grey and colour
+  patches (fronts), and FOUR crosses in the sheet's corners
+  (`registrationCrosses`, the same places whichever way the sheet turns)
+  instead of the two that stood on what is now the middle cut line.
+- MOVE THE BACKS: `CardPrint.backShift` (mm, right / down as the BACK page is
+  looked at; half-millimetre steps to ± 5; `cards.print.backShiftX` / `Y`)
+  moves everything on the back pages. `CardPrintBackShift` in the print
+  options (`cardPrint.shift`, `.x.less` / `.x.more` / `.y.less` / `.y.more`,
+  `.reset`): print one sheet, hold it to the light with the back facing you,
+  move the backs by what the corner crosses are off.
+- THE BACK KEEPS MORE ROOM: its content is 26 points (4.6 mm) inside the cut
+  at the sides (`AthleteCardLayout.backInset`) and 24 top and bottom — it was
+  20 / 20 / 16 — on screen too. FOUND WITH IT: a back with two strengths ran
+  16 points past its margins (the stack's spacer and its two gaps) and sat
+  higher than its neighbours; the academy line is now an overlay at the foot,
+  not the stack's last line (testTheBackKeepsItsMarginsWhateverItHolds).
+- `CardPrint.instructions` is nine lines (the 50 mm rule, one cut per dashed
+  line, the head-down row, Move the backs).
+- CHECKED on rendered sheets (made-up group): page is A4; every cut line
+  drawn in the margins on both sides, across the cards on the front, nothing
+  but stock on the back; the same colour above and below the middle cut;
+  bleed round the outside; the back mirrored over the front puts each back on
+  its own front and the crosses on each other; a 2 mm shift moves the back
+  pages only. NOT checked: on paper, the long-edge flip as a picture, a class
+  whose cards have DIFFERENT header colours (two such neighbours share a cut
+  line with no bleed — a cut that lands off shows a sliver of the other's
+  colour in the header), the print options sheet on screen.
+- AthleteCardUITests could not run: both simulators' demo stores came up
+  empty that day ("studentProfile: no enrolled student").
+Tests: AthleteCardPrintTests.
+
 ## Who gets a card: the class print setup (1 Dec 2026, Luther)
 "On the printing setup page let me select things like: only print for student
 that have game data, or that attended at least a session this month, or a

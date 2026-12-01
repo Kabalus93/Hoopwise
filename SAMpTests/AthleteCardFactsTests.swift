@@ -179,6 +179,6 @@ final class AthleteCardFactsTests: XCTestCase {
         }
         XCTAssertEqual(CardPrint.instructions(flip: .shortEdge, chinese: false).count,
                        CardPrint.instructions(flip: .longEdge, chinese: true).count)
-        XCTAssertTrue(CardPrint.sheetLines(flip: .longEdge, chinese: false).1.contains("long edge"))
+        XCTAssertTrue(CardPrint.sheetLines(flip: .longEdge, chinese: false)[1].contains("long edge"))
     }
 }

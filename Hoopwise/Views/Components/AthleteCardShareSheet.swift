@@ -272,6 +272,8 @@ struct CardBackdropPicker: View {
 struct CardPrintOptions: View {
     @State private var flip = CardPrint.flip
     @State private var lighten = CardPrint.lighten
+    @State private var guide = CardPrint.cutGuide
+    @State private var shift = CardPrint.backShift
     @State private var copied = false
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
@@ -292,6 +294,19 @@ struct CardPrintOptions: View {
                                : "Short edge is the usual one for a landscape A4. If the backs come out on the wrong cards or upside down, choose the other.")
                     .font(.caption).foregroundStyle(.secondary)
             }
+            VStack(alignment: .leading, spacing: 6) {
+                Text(isChinese ? "裁切线" : "Cut lines")
+                    .font(.subheadline.weight(.semibold))
+                Picker("", selection: $guide) {
+                    ForEach(CardPrint.CutGuide.allCases) { Text($0.title(chinese: isChinese)).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("cardPrint.cutGuide")
+                Text(isChinese ? "卡片一张挨一张，两张之间只切一刀。虚线只印在正面的卡片上；背面的线停在卡片外。"
+                               : "The cards sit edge to edge, with one cut between them. The dashed lines cross the cards on the front only; on the back they stop short of the cards.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            CardPrintBackShift(shift: $shift)
             VStack(alignment: .leading, spacing: 6) {
                 Text(isChinese ? "打印偏暗时" : "If the print comes out dark")
                     .font(.subheadline.weight(.semibold))
@@ -329,6 +344,75 @@ struct CardPrintOptions: View {
         }
         .onChange(of: flip) { _, value in CardPrint.flip = value; copied = false }
         .onChange(of: lighten) { _, value in CardPrint.lighten = value }
+        .onChange(of: guide) { _, value in CardPrint.cutGuide = value }
+        .onChange(of: shift) { _, value in CardPrint.backShift = value }
+    }
+}
+
+/// MOVE THE BACKS: takes out the print shop machine's own front-to-back
+/// shift (see `CardPrint.backShift`). Two rows of arrows in half
+/// millimetres; drawn without system controls so a test can render it.
+struct CardPrintBackShift: View {
+    @Binding var shift: CGSize
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(isChinese ? "移动背面" : "Move the backs")
+                    .font(.subheadline.weight(.semibold))
+                Spacer()
+                if shift != .zero {
+                    Button(isChinese ? "归零" : "Reset") { shift = .zero }
+                        .font(.subheadline)
+                        .accessibilityIdentifier("cardPrint.shift.reset")
+                }
+            }
+            row(horizontal: true)
+            row(horizontal: false)
+            Text(isChinese
+                 ? "没有哪台机器能把背面正好印在正面的背后，而且每次偏的距离差不多。先打一张，背面朝自己、对着光看四角的十字：背面的十字在正面十字的左边多少，就把背面向右移多少（上下同理）。只记在这台设备上。"
+                 : "No machine prints the back exactly behind the front, and each is off by much the same amount every time. Print one sheet and hold it to the light with the BACK facing you: if the back’s corner crosses sit left of the front’s, move the backs right by that much (the same for up and down). Remembered on this device.")
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("cardPrint.shift")
+    }
+
+    private func row(horizontal: Bool) -> some View {
+        let value = Double(horizontal ? shift.width : shift.height)
+        let key = horizontal ? "x" : "y"
+        func move(_ by: Double) {
+            let next = CardPrint.clampedShift(value + by)
+            if horizontal { shift.width = next } else { shift.height = next }
+        }
+        return HStack(spacing: 10) {
+            Text(horizontal ? (isChinese ? "左右" : "Sideways") : (isChinese ? "上下" : "Up or down"))
+                .font(.subheadline)
+            Spacer()
+            arrow(horizontal ? "arrow.left" : "arrow.up", disabled: value <= -CardPrint.maxShift) { move(-CardPrint.shiftStep) }
+                .accessibilityIdentifier("cardPrint.shift.\(key).less")
+            Text(CardPrint.shiftWords(value, horizontal: horizontal, chinese: isChinese))
+                .font(.subheadline.weight(.semibold).monospacedDigit())
+                .foregroundStyle(abs(value) < 0.01 ? Color.secondary : Color.primary)
+                .frame(minWidth: 104)
+                .accessibilityIdentifier("cardPrint.shift.\(key)")
+            arrow(horizontal ? "arrow.right" : "arrow.down", disabled: value >= CardPrint.maxShift) { move(CardPrint.shiftStep) }
+                .accessibilityIdentifier("cardPrint.shift.\(key).more")
+        }
+    }
+
+    private func arrow(_ symbol: String, disabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.subheadline.weight(.semibold))
+                .frame(width: 40, height: 34)
+                .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .disabled(disabled)
+        .opacity(disabled ? 0.35 : 1)
     }
 }
 
