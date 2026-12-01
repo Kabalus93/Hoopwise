@@ -359,8 +359,17 @@ struct GuideSessionCard: View {
         if !areas.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
-                    Label(zh ? "阶段测试" : "Phase checks", systemImage: "checklist")
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(.orange)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Label(zh ? "阶段测试" : "Phase checks", systemImage: "checklist")
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(.orange)
+                        if ref.calendarTest == true {
+                            Text(zh ? "测试周：每 \(Guide.shared.checks.testEveryWeeks) 周一次，不论进行到阶段的哪一节"
+                                    : "Test week: every \(Guide.shared.checks.testEveryWeeks) weeks, wherever the class is in its phase")
+                                .font(.caption).foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("guide.checks.calendar")
+                        }
+                    }
                     Spacer()
                     if canEdit {
                         Button(zh ? "移除" : "Remove") {

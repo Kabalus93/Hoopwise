@@ -2818,7 +2818,56 @@ overlays riding existing JSON — no schema change.
   card's "Look for" line no longer repeats a slot's label. Tests:
   GuideClassTests (rungs, set/clear, storage, stale save + refill, profile
   history, renders). Seen as renders only.
-  Still to build: U10 B/A.
+- THE U10 RUNG MAP IS FILLED (2 Dec 2026, library batch 17 —
+  tools/library/audit/17-guide-u10/, one folder per GROUP of slots:
+  ballHandling, footwork, passing, shooting, rebounding, teamDefence,
+  teamOffence; BRIEF.md = the writer brief on top of WRITER.md). Source: the
+  WHOLE USA Basketball guidebook, second edition (cached build/library-sources/
+  pdf/usab-ltad/, text/usab-ltad; PDF page n = printed 2n−4 and 2n−3; Intro
+  63–104, Foundational 105–204, Advanced 205–308) + the DBB mini guide. Seven
+  writers and seven independent checkers (never more than two agents at once):
+  ~120 items, every one accepted or fixed by its checker, none of the new ones
+  rejected; a Jr. NBA tag for rebounding.5's game was rejected (it does not
+  isolate the skill), so that slot keeps NO game, as the rung map says. All 32
+  U10 slots name their technical work and game (`gen.py --report`: 32 filled);
+  GuideTests.testTheU10RungMapIsFilledAndEverySessionFills fills every session
+  of U10 C, B and A with nothing empty but that honest gap. Many USA Basketball
+  items are skill DESCRIPTIONS without a drill set-up (the book gives none) —
+  said in their checkNotes. Nothing drawn (photographs only). Octagon ratings:
+  tools/attributes/logs/0000-base-2026-12-02.txt holds every rating before this
+  batch (the earlier logs were not kept), so `merge.py $(ls logs/*.txt | sort)`
+  reproduces the file; then 2026-12-02-guide-u10-a/b/c. Tools:
+  tools/guide/scripts/wire_slots.py <batch> <AGE> writes each group's checked
+  slots.json into the rung map (only keys that exist after apply); apply_batch
+  now drops only `rejectFields` when a checker rejects a TAG on an existing item
+  (it used to mark the whole item unchecked).
+  A SLOT'S LADDER: GuideFill.ladder = every item the slot names, in the slot's
+  order, is what a class climbs one level at a time ("Ball handling and
+  dribbling 3 · level 4 of 12"; a slot of one library series is named after it).
+  It used to show only the first item's series.
+  CLOSED TACTICS: "Half-court spacing and motion with screens" (Advanced) is NOT
+  in teamOffence.5 — screens are closed before U14; its Guide tags were taken
+  off. teamOffence.4 / .5 carry a `technical.gap` note: two drills mention
+  screening in passing; at U10 play them without screens (Luther's review).
+  TESTS FOLLOW THE CALENDAR (handoff): `fillGuideSessions` gives the phase
+  checks to the first session at least `testEveryWeeks` (10) after the class's
+  last test (a held session with checks, else GuideClass.startedAt), then every
+  10 weeks from it (`GuideCurriculum.calendarTests` / `lastTest`). A pathway's
+  own test day and checks the coach put in restart the clock.
+  `GuideSessionRef.calendarTest`: true = put in by the calendar (a refill works
+  it out again); false = the coach took them out (never put back; the test
+  falls to the next class); the card says "Test week: every 10 weeks …"
+  (`guide.checks.calendar`), the connector `test_week`.
+  FIXED ON THE WAY: the library sync deleted the library's own series record
+  "Stationary dribbling" as an old sample (same name) and re-created it on
+  every sync — it now never deletes a record tagged `library`; the tracking tag
+  encodes with sorted keys, so the four check drills are no longer rewritten
+  on every launch.
+  Open for Luther (writer/checker reports): long ladders (passing.4 has 11
+  steps), skill-only items, the Chinese (all unreviewed; two renderings noted
+  in the glossary for "gate" and the DBB basket substitutes), Cutthroat's
+  Chinese name, whether to add the drills the rung map does not name
+  (Eggbeater, weak-side lay-up, free-throw rebounding …).
 - AGE CATEGORIES HOLD THE GUIDE (2 Dec 2026, Luther, two iPad markups: "put
   the Guide, the path and phase into the Age category so it can be navigated,
   edited from here" and, on the Hub, "Move Age category here"). Age categories

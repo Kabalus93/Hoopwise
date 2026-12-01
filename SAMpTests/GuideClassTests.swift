@@ -257,6 +257,42 @@ final class GuideClassTests: XCTestCase {
         }
     }
 
+    // MARK: Tests follow the calendar (2 Dec 2026)
+
+    /// Weekly classes from day 2: day 72 is the first at least 10 weeks after
+    /// the class started following the Guide (today).
+    private func weekly(_ count: Int) -> [SessionEvent] { (0..<count).map { addSession(days: 2 + 7 * Double($0)) } }
+
+    private func tested(_ s: SessionEvent) -> Bool { !(fresh(s).curriculum.guide?.checkAreas ?? []).isEmpty }
+
+    func testTheClassIsTestedEveryTenWeeksWhereverItIsInItsPhase() throws {
+        let sessions = weekly(13)
+        dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false)
+        let due = sessions[10]                              // day 72
+        XCTAssertTrue(tested(due))
+        XCTAssertEqual(fresh(due).curriculum.guide?.calendarTest, true)
+        XCTAssertEqual(sessions.filter(tested).map(\.id), [due.id], "only the test week")
+        XCTAssertTrue(GuideCurriculum.isUntouched(fresh(due).curriculum))
+
+        // The coach takes the checks out: a refill leaves them out, and the
+        // test falls to the next class.
+        dm.setGuideChecks(sessionId: due.id, on: false)
+        dm.fillGuideSessions(programId: program.id)
+        XCTAssertFalse(tested(due))
+        XCTAssertEqual(fresh(due).curriculum.guide?.calendarTest, false)
+        XCTAssertTrue(tested(sessions[11]), "the test moves to the next class")
+    }
+
+    func testChecksTheCoachPutsInRestartTheClock() throws {
+        let sessions = weekly(13)
+        dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false)
+        dm.setGuideChecks(sessionId: sessions[4].id, on: true)      // day 30
+        dm.fillGuideSessions(programId: program.id)
+        XCTAssertTrue(tested(sessions[4]))
+        XCTAssertNil(fresh(sessions[4]).curriculum.guide?.calendarTest, "the coach's own")
+        XCTAssertEqual(sessions.filter(tested).map(\.id), [sessions[4].id], "next due day 100, past these classes")
+    }
+
     // MARK: The coach's rating (2 Dec 2026)
 
     func testTheRatingCoversTheTeamRungAndRebounding() throws {

@@ -52,6 +52,23 @@ extension SwiftDataManager {
                                               firstNumber: held + 1, now: now)
         var result = GuideFillResult()
         result.missingSessions = max(0, Guide.shared.ages.sessionsPerPhase - held - assigned.count)
+        // Tests follow the calendar: every 10 weeks, wherever the class is in
+        // its phase. A pathway's own test day, or checks the coach put in,
+        // restart the clock.
+        let numbers = Dictionary(assigned.map { ($0.0.id, $0.1) }, uniquingKeysWith: { a, _ in a })
+        let phase = pathway.phases.first { $0.phase == guide.phase }
+        let calendar = GuideCurriculum.calendarTests(
+            upcoming: assigned.map(\.0),
+            lastTest: GuideCurriculum.lastTest(sessions: sessionEvents, programId: programId,
+                                               startedAt: guide.startedAt, now: now),
+            weeks: Guide.shared.checks.testEveryWeeks,
+            testsAnyway: { s in
+                let n = numbers[s.id] ?? 0
+                if (n == 1 && phase?.entryTest == true) || (n == Guide.shared.ages.sessionsPerPhase && phase?.exitTest == true) { return true }
+                guard let ref = s.curriculum.guide, ref.calendarTest == nil else { return false }
+                return !(ref.checkAreas ?? []).isEmpty
+            },
+            declined: { $0.curriculum.guide?.calendarTest == false })
         for (session, number) in assigned {
             guard var stored = sessionEvents.first(where: { $0.id == session.id }) else { continue }
             let c = stored.curriculum
@@ -59,7 +76,8 @@ extension SwiftDataManager {
             guard mayWrite else { result.keptPlanned += 1; continue }
             guard let plan = GuideFill.plan(pathway: pathway, phase: guide.phase, session: number,
                                             state: guide.state, library: library) else { continue }
-            let next = GuideCurriculum.applying(plan, pathway: pathway, to: c)
+            let next = GuideCurriculum.applying(plan, pathway: pathway, to: c,
+                                                calendarTest: calendar.contains(session.id))
             result.emptyPlaces += plan.emptyCount
             guard next != c else { result.filled += 1; continue }
             stored.curriculum = next

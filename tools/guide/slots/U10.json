@@ -888,7 +888,8 @@
           "U10|routine|Half-court spacing with basket cuts",
           "U10|compete|Cutthroat",
           "U10|routine|Motion concepts"
-        ]
+        ],
+        "gap": "Half-court spacing with basket cuts lists, among its five-player options, wings screening for the baseline players; at U10 use the exchanges only (screens are closed before U14) — Luther's review."
       },
       "game": {
         "name": "Two baskets with sideline passers, 3-3(+2)",
@@ -912,9 +913,9 @@
         ],
         "libraryKeys": [
           "U10|routine|Primary and secondary transition",
-          "U10|compete|Continuous three on two: advantage or disadvantage",
-          "U10|routine|Half-court spacing and motion with screens"
-        ]
+          "U10|compete|Continuous three on two: advantage or disadvantage"
+        ],
+        "gap": "Advanced Skill 3 (half-court spacing and motion with screens, p.296–297) is not used at U10: screens are closed before U14. The Continuous three on two says an attack without an advantage 'must screen, cut and move' in the 3 v 3, and the slot's 4 v 4 game bans screens — play it without screens at U10 (Luther's review)."
       },
       "game": {
         "name": "Mini game 4 v 4",

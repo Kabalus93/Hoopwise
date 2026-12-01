@@ -7610,7 +7610,6 @@
  },
  {
   "zhReviewed": false,
-  "status": "draft",
   "fibaNameZh": null,
   "key": "U10|routine|Half-court spacing and motion with screens",
   "age": "U10",
@@ -7673,15 +7672,7 @@
    "做无球掩护后必须保持间距：随时准备补上场上的空位。"
   ],
   "verification": "verified",
-  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.296–297 (PDF page 150), checked on the rendered page. Steps are the skill's bullets in order, the three breakdown drills last as printed; points its points of emphasis. The book's bullet 'the cutthroat drill … is one of the best to teach the motion game' points to the library's new Cutthroat (teamOffence.4); it is not repeated here. Advanced level, so it suits U10 and U12. Note: the DBB mini guide's 4 v 4 (this slot's game) bans screens and hand-offs in mini games; the book teaches them at this level. Guide: teamOffence.5, technical ('half-court spacing and motion'). Checker: pointsZh[4] dropped 'low' (the book: 'should be low – shoulder to hip of screener'); added 身体要低.",
-  "notDrawn": "The book shows no diagram for this skill; motion has no predetermined movement, so there are no positions to draw.",
-  "suits": [
-   "U10",
-   "U12"
-  ],
-  "rungs": [
-   "teamOffence.5"
-  ],
-  "role": "technical"
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.296–297 (PDF page 150), checked on the rendered page. Steps are the skill's bullets in order, the three breakdown drills last as printed; points its points of emphasis. The book's bullet 'the cutthroat drill … is one of the best to teach the motion game' points to the library's new Cutthroat (teamOffence.4); it is not repeated here. Advanced level, so it suits U10 and U12. Note: the DBB mini guide's 4 v 4 (this slot's game) bans screens and hand-offs in mini games; the book teaches them at this level. Guide: teamOffence.5, technical ('half-court spacing and motion'). Checker: pointsZh[4] dropped 'low' (the book: 'should be low – shoulder to hip of screener'); added 身体要低. Guide: taken out of the U10 rung map (teamOffence.5) because it teaches screens, which the Guide closes before U14 (handoff, closed tactics); kept in the library.",
+  "notDrawn": "The book shows no diagram for this skill; motion has no predetermined movement, so there are no positions to draw."
  }
 ]

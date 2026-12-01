@@ -43,6 +43,12 @@ struct GuideSessionRef: Codable, Hashable {
     /// The phase checks this session takes (GuideCheck raw values), first in
     /// Skills: put in by the Guide on a test day, or by the coach. Nil = none.
     var checkAreas: [String]? = nil
+    /// true: the checks are there because the class was due its test (every
+    /// 10 weeks, wherever it is in its phase — handoff, "Tests follow the
+    /// calendar"); a refill works this out again. false: the coach took the
+    /// checks out of this session, so the calendar does not put them back
+    /// (the test moves to the next class). nil: neither.
+    var calendarTest: Bool? = nil
 
     var age: String { String(pathway.split(separator: "-").first ?? "") }
     var track: String { String(pathway.split(separator: "-").last ?? "") }
@@ -67,16 +73,22 @@ enum GuideCurriculum {
     /// `base` with the plan's three blocks in place: the library drills by
     /// their deterministic ids, the blocks' minutes, the Block 3 rules (kept
     /// once), and the ref. Plays, notes, results, coaches and other rules stay.
-    static func applying(_ plan: GuideFill.Plan, pathway: Guide.Pathway, to base: SessionCurriculum) -> SessionCurriculum {
+    static func applying(_ plan: GuideFill.Plan, pathway: Guide.Pathway, to base: SessionCurriculum,
+                         calendarTest: Bool = false) -> SessionCurriculum {
         var c = base
         let keys = plan.keys
         c.warmupDrillIds = keys.warmup.map(ActivityLibrary.drillId(forKey:))
         // Checks the coach put in on this same session stay through a refill.
         let kept: [String] = {
-            guard let ref = base.guide, ref.phase == plan.phase, ref.session == plan.session else { return [] }
+            guard let ref = base.guide, ref.phase == plan.phase, ref.session == plan.session,
+                  ref.calendarTest != true else { return [] }
             return ref.checkAreas ?? []
         }()
-        let areas = orderedChecks(plan.checks.map(\.area) + kept)
+        let declined = base.guide.map { $0.phase == plan.phase && $0.session == plan.session && $0.calendarTest == false } ?? false
+        let due: [String] = calendarTest && !declined
+            ? (pathway.phases.first { $0.phase == plan.phase }.map { GuideCheck.rungs(for: $0).map(\.area) } ?? [])
+            : []
+        let areas = orderedChecks(plan.checks.map(\.area) + kept + due)
         c.skillDrillIds = checkIds(areas) + keys.skills.map(ActivityLibrary.drillId(forKey:))
         c.gameDrillIds = keys.game.map(ActivityLibrary.drillId(forKey:))
         for block in plan.blocks {
@@ -94,7 +106,8 @@ enum GuideCurriculum {
         }
         c.guide = GuideSessionRef(pathway: pathway.age + "-" + pathway.track, phase: plan.phase, session: plan.session,
                                   warmupKeys: keys.warmup, skillKeys: keys.skills, gameKeys: keys.game,
-                                  checkAreas: areas.isEmpty ? nil : areas)
+                                  checkAreas: areas.isEmpty ? nil : areas,
+                                  calendarTest: declined ? false : (calendarTest && !due.isEmpty ? true : nil))
         return c
     }
 
@@ -122,6 +135,9 @@ enum GuideCurriculum {
         let areas = on ? orderedChecks(GuideCheck.rungs(for: phase).map(\.area)) : []
         out.skillDrillIds = checkIds(areas) + out.skillDrillIds
         ref.checkAreas = areas.isEmpty ? nil : areas
+        // The coach decided: put in = theirs (kept through refills); taken out
+        // = the calendar does not put them back on this session.
+        ref.calendarTest = on ? nil : false
         out.guide = ref
         return out
     }
@@ -155,6 +171,40 @@ enum GuideCurriculum {
             .sorted { $0.startTime < $1.startTime }
         let room = max(0, total - firstNumber + 1)
         return Array(upcoming.prefix(room)).enumerated().map { ($0.element, firstNumber + $0.offset) }
+    }
+
+    /// When the class was last tested: the latest held session of the program
+    /// that took the phase checks, else when it started following the Guide.
+    static func lastTest(sessions: [SessionEvent], programId: UUID, startedAt: Date, now: Date = Date()) -> Date {
+        sessions
+            .filter { $0.programId == programId && !SessionLifecycle.didNotHappen($0)
+                && ($0.status == .completed || $0.status == .inProgress || $0.endTime <= now)
+                && !($0.curriculum.guide?.checkAreas ?? []).isEmpty }
+            .map(\.startTime)
+            .max() ?? startedAt
+    }
+
+    /// Which of `upcoming` (date order) are due their test: the first session
+    /// at least `weeks` after the last test, then every `weeks` after that one.
+    /// A session that tests anyway (`testsAnyway`: a pathway's entry or exit
+    /// test, or checks the coach put in) restarts the clock.
+    /// A session where the coach took the checks out (`declined`) is passed
+    /// over: the test falls to the next class.
+    static func calendarTests(upcoming: [SessionEvent], lastTest: Date, weeks: Int,
+                              testsAnyway: (SessionEvent) -> Bool,
+                              declined: (SessionEvent) -> Bool = { _ in false }) -> Set<UUID> {
+        var due = lastTest.addingTimeInterval(TimeInterval(weeks) * 7 * 86_400)
+        var out = Set<UUID>()
+        for s in upcoming.sorted(by: { $0.startTime < $1.startTime }) {
+            if declined(s) { continue }
+            if testsAnyway(s) {
+                due = s.startTime.addingTimeInterval(TimeInterval(weeks) * 7 * 86_400)
+            } else if s.startTime >= due {
+                out.insert(s.id)
+                due = s.startTime.addingTimeInterval(TimeInterval(weeks) * 7 * 86_400)
+            }
+        }
+        return out
     }
 
     /// The highest session number of `phase` the class has already HELD

@@ -233,6 +233,8 @@ extension ConnectorToolRegistry {
                     row["guide_session"] = "\(ref.pathway) phase \(ref.phase) · \(ref.session)/\(guide.ages.sessionsPerPhase)"
                     row["changed_by_coach"] = !GuideCurriculum.isUntouched(c)
                     if let areas = ref.checkAreas, !areas.isEmpty { row["phase_checks"] = areas }
+                    if ref.calendarTest == true { row["test_week"] = "every \(guide.checks.testEveryWeeks) weeks" }
+                    if ref.calendarTest == false { row["test_declined_by_coach"] = true }
                     if let p = pathway.phases.first(where: { $0.phase == ref.phase }),
                        let plan = GuideFill.plan(pathway: pathway, phase: p.phase, session: ref.session,
                                                  state: g.state, library: library) {
