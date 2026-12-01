@@ -1,0 +1,64 @@
+{
+ "U12|routine|Passing to suit the receiver and the shooter's pass": {
+  "verdict": "fix",
+  "problems": [
+   "The Chinese renders the post SEAL as 卡住位置 / 卡位; the glossary has seal = 封位卡住 and box out = 卡位, so 卡位 here reads as a box-out. Fixed to 封位 (and 卡好位置 for 'establish position' to 占好位置)."
+  ],
+  "fixed": {
+   "howItRunsZh": "要知道谁在接球、接球后擅长什么，把球传到对方能成功的位置：等矮个后卫拉出来接球跳投，等高个内线在篮下封位。给投手的传球要干脆、走空中、球缝朝上、传到投篮口袋——不要传到膝盖高度，也不要让投手横移去接。",
+   "stepsZh": [
+    "了解你的队友：清楚谁在接球，接球后擅长什么。",
+    "不要把球传给篮下被两名高个防守的矮个控球后卫，也不要在攻防转换中传给周围有两名矮个后卫、还得运球的高个内线（书中的例子：1.65米和1.96米）。",
+    "等适合接球人的时机——等后卫拉出来接球跳投，等内线在篮下封位。多等两秒，就能让队友处在有利的位置。",
+    "给投手的传球：传到膝盖高度，或者投手得横移才能接到，都会影响投篮动作。",
+    "给投手的传球要干脆、走空中、传到投篮口袋，球缝朝上——每次都要这样。比赛最后阶段需要快速出手时，这一点最重要。",
+    "这些可以在技术练习中练（例如在出球队列中，让后卫挥手示意内线不要接，自己沿跑道推进），但多半要在实战比赛中体会。"
+   ]
+  },
+  "rejectFields": []
+ },
+ "U12|routine|Giving up position to gain possession": {
+  "verdict": "fix",
+  "problems": [
+   "The Chinese renders the post SEAL as 卡住位置 / 卡位; the glossary has seal = 封位卡住 and box out = 卡位, so 卡位 here reads as a box-out. Fixed to 封位 (and 卡好位置 for 'establish position' to 占好位置)."
+  ],
+  "fixed": {
+   "howItRunsZh": "接球人要努力占好位置，但也要知道什么时候放弃位置去拿球：内线封位等高低位传球，队友却把球传到身后时，就放弃封位，去把球拿到手，为球队保住球权。球是比赛中最重要、最要拿到的东西。",
+   "stepsZh": [
+    "占好接球的位置。",
+    "要知道什么时候必须放弃位置去拿球——例如，内线封位等高低位传球，队友却把球传到封位队员的身后。",
+    "放弃位置，去把球抢到手，为球队保住球权。",
+    "在练习中体会什么时候该放弃、什么时候不该放弃辛苦占到的位置：球是比赛中最重要、最要拿到的东西。"
+   ]
+  },
+  "rejectFields": []
+ },
+ "U12|routine|Hand targets on the perimeter and in the post": {
+  "verdict": "fix",
+  "problems": [
+   "The Chinese renders the post SEAL as 卡住位置 / 卡位; the glossary has seal = 封位卡住 and box out = 卡位, so 卡位 here reads as a box-out. Fixed to 封位 (and 卡好位置 for 'establish position' to 占好位置).",
+   "'Overplayed' is rendered 紧逼, the glossary's word for a press (紧逼 / 紧逼防守); being overplayed on a cut is denial — glossary deny = 阻绝. Fixed to 被防守人阻绝时.",
+   "The post's call \"top\" (= the top of the key) is rendered 喊“上面”, which can be read as the 'top side' of the seal in the same sentence; glossary top of the key = 弧顶. Fixed to 喊“弧顶”."
+  ],
+  "fixed": {
+   "howItRunsZh": "手势目标是接球人和传球人之间的无声交流。外线：做V字切到侧翼接球时，外侧手张开直直伸出；被防守人阻绝时，切到三分线并把外侧手握拳，示意接下来要背切；有投篮空位时，双手做目标，要球传到投篮口袋，同时出声要球。内线：站稳准备好接球时，在希望球到的地方张开一只手，并占好位置让防守人碰不到传球；球在侧翼、从上方封住防守人时，向上沿罚球区推挤，指向弧顶并喊“弧顶”，球转到弧顶后再完成封位，伸出张开的手。",
+   "stepsZh": [
+    "外线，做V字切到侧翼接球：切的同时把外侧手张开直直伸出——传球人把球传到这只手。",
+    "外线，被防守人阻绝时：切到三分线，外侧手握拳，示意传球人接下来要背切。",
+    "外线，切出时有投篮空位：双手给传球人做目标，要球传到投篮口袋，同时出声要球。",
+    "内线，不需要再转移就能接球时：在希望球到的地方张开一只手——根据防守的位置，传低或传高，传向中路或传向底线。",
+    "内线：占好位置，让防守人碰不到你要球的那个位置的传球。",
+    "内线，球在侧翼、你从上方封住防守人时：提前做好——向上沿罚球区推挤，指向弧顶并喊“弧顶”；球转到弧顶后，完成封位，用张开的手做目标。",
+    "内线：不要怕指挥球该传到哪里，可以用手指、张开的手和喊话告诉队友。"
+   ],
+   "pointsZh": [
+    "张开的手和握拳的区别。",
+    "投篮口袋。",
+    "高或低。",
+    "直接入球和转移后再封位的区别（张开的手和用手指）。",
+    "出声要球。"
+   ]
+  },
+  "rejectFields": []
+ }
+}

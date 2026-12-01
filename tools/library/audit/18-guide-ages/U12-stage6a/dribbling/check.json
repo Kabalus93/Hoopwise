@@ -1,0 +1,26 @@
+{
+ "U12|routine|Two-ball speed dribble, baseline to baseline": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U12|routine|Two-ball crossover, zigzag": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U12|routine|Two-ball behind the back and between the legs, zigzag": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U12|routine|Two-ball dribbling into a pass to a stationary target": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ }
+}

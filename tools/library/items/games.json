@@ -8704,5 +8704,54 @@
    "teamOffence.5"
   ],
   "role": "game"
+ },
+ {
+  "key": "U12|smallGames|Dribble relay with two balls",
+  "age": "U12",
+  "block": "smallGames",
+  "type": "games",
+  "kind": "game",
+  "name": "Dribble relay with two balls",
+  "nameZh": "双球运球接力赛",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.40",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.40 in the contents (page 42 of the PDF) — original title: Staffeldribbel (exercise 1 of \"Dribbling in der Gruppe - gegeneinander\"), with the harder version \"Mit zwei Bällen arbeiten\"",
+  "howItRuns": "Several relay teams race against each other with the speed dribble, left and right, with hand changes and ball-handling tasks built in; the harder version works with two balls (carry one and dribble one, dribble both, kick one and dribble one, roll one and dribble one, and so on).",
+  "howItRunsZh": "几支接力队互相比赛，左右手快速运球，中间加入换手和控球任务；加难版本用两个球（一个拿着一个运、两个都运、一个踢一个运、一个滚一个运，等等）。",
+  "steps": [
+   "Form several relay teams that race against each other.",
+   "Speed dribble with the left and the right hand.",
+   "Build in hand changes and ball-handling tasks.",
+   "Harder version: work with two balls — carry one and dribble one, dribble both balls, kick one and dribble one, roll one and dribble one, and so on."
+  ],
+  "stepsZh": [
+   "分成几支接力队，互相比赛。",
+   "用左手和右手快速运球。",
+   "中间加入换手和控球任务。",
+   "加难版本：用两个球——一个拿着一个运，两个都运，一个踢一个运，一个滚一个运，等等。"
+  ],
+  "points": [
+   "Winning relays get a handicap (a longer distance to dribble, an extra task, and so on) to even out the chances; this way the strongest and the weakest players can also race each other.",
+   "Children should cheer each other on.",
+   "Do not keep the same players in a group: mix the groups often, so everyone can play with everyone."
+  ],
+  "pointsZh": [
+   "获胜的接力队要增加难度（运更远的距离、加一项任务等），让各队机会均等；这样最强和最弱的队员也可以互相比。",
+   "孩子们要互相加油。",
+   "不要总是同样几个人一组：训练中经常打乱分组，让每个人都能和所有人一起玩。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "Written from the DBB mini guide p.40 (contents; page 42 of the PDF), exercise 1 of three on the page (relay dribbling, Dribble king, dribble football). The page's goals: dribble in a group with the eyes off the ball and protect your own ball; dribble under time and complexity pressure; learn to win and lose in a group and support teammates. The page's three harder versions are numbered 1–3 in step with the three exercises (2, moving up and down between fields when a ball is knocked out, is Dribble king's; 3, more footballs or goals, is dribble football's), so harder version 1 — working with two balls — is the relay's own; it is step 4 here, the version this rung plays. (The library's Dribble king, U10, carries this two-ball line as a variation too.) The page gives no distance, course or hand-over rule; nothing was added. Not a duplicate of the library's other relays (Mini Dribble races, ",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix positions.",
+  "rungs": [
+   "ballHandling.6"
+  ],
+  "role": "game",
+  "suits": [
+   "U12"
+  ],
+  "status": "draft"
  }
 ]

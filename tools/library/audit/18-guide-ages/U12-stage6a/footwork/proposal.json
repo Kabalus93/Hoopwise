@@ -1,0 +1,112 @@
+[
+ {
+  "key": "U12|routine|Pivoting at game speed",
+  "age": "U12",
+  "block": "routine",
+  "type": "footwork",
+  "group": "Pivots and changes of direction",
+  "kind": "activity",
+  "name": "Pivoting at game speed",
+  "nameZh": "比赛速度下的转身",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.225–226",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.225–226, Advanced Level, Footwork and Body Control, Skill 1: Pivoting (general overview p.225)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "The Advanced pivot: keep proper basketball position (knees bent, hands above the waist) on front and reverse pivots, and pivot when running as well as when stationary. With the ball a pivot can go into a crossover dribble; without it, pivots make a V-cut to get open for a pass. Players learn when a pivot helps in a game: to protect the ball, to make a pass, to move toward the basket.",
+  "howItRunsZh": "进阶级的转身：做前转身和后转身时都保持正确的基本姿势（屈膝，双手高于腰部），跑动中和原地都会转身。有球时，转身可以接体前变向运球；无球时，用转身做V字切，摆脱接球。队员要学会比赛中什么时候转身有用：护球、传球、向篮筐推进。",
+  "steps": [
+   "Keep proper mechanics on every pivot: basketball position with the knees bent and the hands above the waist, whether it is a front or a reverse pivot.",
+   "With the ball, use a pivot to go into a crossover dribble.",
+   "Without the ball, use pivots to make a V-cut to get open for a pass.",
+   "Pivot when running and when stationary.",
+   "Learn when a pivot is valuable in a game: to protect the ball from defenders, to pass to teammates and to move effectively toward the basket."
+  ],
+  "stepsZh": [
+   "每次转身动作都要正确：保持基本姿势，屈膝，双手高于腰部，前转身和后转身都一样。",
+   "有球时，用转身接体前变向运球。",
+   "无球时，用转身做V字切，摆脱接球。",
+   "跑动中和原地都要会转身。",
+   "学会比赛中什么时候转身有用：护球不让防守人碰到、传球给队友、有效地向篮筐推进。"
+  ],
+  "points": [
+   "Proper basketball position.",
+   "Keep the chin up.",
+   "Pivot when running and when stationary.",
+   "Use front and reverse pivots."
+  ],
+  "pointsZh": [
+   "正确的基本姿势。",
+   "抬起下巴。",
+   "跑动中和原地都要转身。",
+   "前转身和后转身都要用。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.225–226 (PDF pages 114–115). The book says this skill advances the pivot taught earlier, and its overview says Advanced footwork 'now involves more game speed action with quick change of directions' — hence the name. It describes the skill, not a drill set-up. It builds on the library's U10 'Front and reverse pivots' (Foundational, p.135–136), which is not changed here. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "Pivots, described without a set-up — no positions to draw.",
+  "rungs": [
+   "footwork.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U12|routine|Cutting to change direction and speed",
+  "age": "U12",
+  "block": "routine",
+  "type": "footwork",
+  "group": "Pivots and changes of direction",
+  "kind": "activity",
+  "name": "Cutting to change direction and speed",
+  "nameZh": "切入变向与变速",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.226",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.226, Advanced Level, Footwork and Body Control, Skill 2: Body Control When Changing Direction/Speed",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Players change direction quickly with a cut, creating space while keeping their balance to get open for a pass or a shot: plant one foot at the end of a slightly shortened stride and push off it the other way, knees slightly bent and head over the feet. Push off the foot opposite the new direction (the left foot to cut right, with the right foot and both shoulders turned right), and change speed with the change of direction.",
+  "howItRunsZh": "队员用切入快速变向，在保持平衡的同时拉开空间，摆脱防守接球或投篮：最后一步稍微缩短，一只脚踏稳，再用这只脚蹬地转向另一个方向，膝盖微屈，头在两脚上方。用与新方向相反的那只脚蹬地（向右切用左脚蹬，右脚和两肩转向右边），变向的同时变速。",
+  "steps": [
+   "Use cuts to change direction quickly: a cut creates space while you keep your balance, to get away from a defender and get open for a pass or a shot.",
+   "Plant one foot on the court at the end of a slightly shortened stride.",
+   "Push off that foot to start travelling in another direction, with the knees slightly bent and the head over the feet.",
+   "Push off the foot opposite the direction you want to go: to cut to the right, plant and push off the left foot.",
+   "Turn the right foot and both shoulders to the right."
+  ],
+  "stepsZh": [
+   "用切入快速变向：切入能在保持平衡的同时拉开空间，摆脱防守人，空出来接球或投篮。",
+   "最后一步稍微缩短，在这一步结束时把一只脚踏稳。",
+   "用这只脚蹬地，开始向另一个方向移动，膝盖微屈，头在两脚上方。",
+   "用与想去方向相反的那只脚蹬地：向右切，就用左脚踏稳并蹬地。",
+   "右脚和两肩都转向右边。"
+  ],
+  "points": [
+   "Keep the knees bent and the head over the feet.",
+   "Push off the foot opposite the desired direction.",
+   "Turn the shoulders and the foot in the desired direction.",
+   "Change speed when changing direction."
+  ],
+  "pointsZh": [
+   "保持屈膝，头在两脚上方。",
+   "用与想去方向相反的那只脚蹬地。",
+   "把两肩和脚转向想去的方向。",
+   "变向的同时变速。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.226 (PDF page 115). It repeats the Foundational skill (the library's U10 'Changing direction and speed', p.136) with cuts; the U10 item is not changed. It describes the skill, not a drill set-up. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "Footwork described without a set-up — no positions to draw.",
+  "rungs": [
+   "footwork.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
+ }
+]

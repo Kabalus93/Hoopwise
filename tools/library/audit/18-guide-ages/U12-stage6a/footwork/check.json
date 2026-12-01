@@ -1,0 +1,14 @@
+{
+ "U12|routine|Pivoting at game speed": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ },
+ "U12|routine|Cutting to change direction and speed": {
+  "verdict": "accept",
+  "problems": [],
+  "fixed": {},
+  "rejectFields": []
+ }
+}

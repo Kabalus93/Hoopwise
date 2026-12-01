@@ -1,0 +1,169 @@
+[
+ {
+  "key": "U12|routine|Passing to suit the receiver and the shooter's pass",
+  "age": "U12",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Passing to suit the receiver and the shooter's pass",
+  "nameZh": "根据接球人传球与给投手的传球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.235–236",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.235–236, Advanced Level, Passing and Receiving, Skill 5: Understanding Personnel and How to Deliver Passes to Teammates (Post vs. Guard; Shooters Pass)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Know who is catching and what they do well on the catch, and deliver the ball where they can succeed: wait for the small guard to pop out for a jump shot, wait for the tall post player to seal at the rim. For a shooter, the pass arrives crisp, in the air, in the shooting pocket with the laces up — not at the knees, and not where the shooter has to move sideways.",
+  "howItRunsZh": "要知道谁在接球、接球后擅长什么，把球传到对方能成功的位置：等矮个后卫拉出来接球跳投，等高个内线在篮下卡住位置。给投手的传球要干脆、走空中、球缝朝上、传到投篮口袋——不要传到膝盖高度，也不要让投手横移去接。",
+  "steps": [
+   "Know your teammates: understand who is receiving the pass and the strengths they have on the catch.",
+   "Do not pass to a small point guard under the basket with two tall players defending, or to a tall post player in transition who would have to put the ball on the floor with two small guards around them (the book's example: 5 ft 5 in and 6 ft 5 in).",
+   "Wait for the moment that suits the receiver — for the guard to pop out for a jump shot, for the post player to seal at the rim. Waiting two extra seconds can put a teammate in a good situation.",
+   "For a shooter: a pass at the knees, or one the shooter has to move sideways to catch, affects the shooting mechanics.",
+   "Deliver the shooter's pass crisp, in the air, into the shooting pocket, with the laces up — every time. It matters most late in a game, when the shot has to go up quickly.",
+   "These ideas can be practised in skill work (for example, have a guard wave off a post player in an outlet line and run the lane instead), but they will mostly come up in live game action."
+  ],
+  "stepsZh": [
+   "了解你的队友：清楚谁在接球，接球后擅长什么。",
+   "不要把球传给篮下被两名高个防守的矮个控球后卫，也不要在攻防转换中传给周围有两名矮个后卫、还得运球的高个内线（书中的例子：1.65米和1.96米）。",
+   "等适合接球人的时机——等后卫拉出来接球跳投，等内线在篮下卡住位置。多等两秒，就能让队友处在有利的位置。",
+   "给投手的传球：传到膝盖高度，或者投手得横移才能接到，都会影响投篮动作。",
+   "给投手的传球要干脆、走空中、传到投篮口袋，球缝朝上——每次都要这样。比赛最后阶段需要快速出手时，这一点最重要。",
+   "这些可以在技术练习中练（例如在出球队列中，让后卫挥手示意内线不要接，自己沿跑道推进），但多半要在实战比赛中体会。"
+  ],
+  "points": [
+   "Know your teammates.",
+   "Deliver the ball to suit the position and the situation.",
+   "Lead teammates into positions where they can succeed.",
+   "Strive for the perfect shooter's pass."
+  ],
+  "pointsZh": [
+   "了解你的队友。",
+   "根据位置和情况传球。",
+   "把队友引到能成功的位置。",
+   "力求给投手完美的传球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.235–236 (PDF pages 119–120). It describes the skill, not a drill set-up; the only practice idea the book gives (the outlet-line example) is kept as the last step, as printed. The heights in the book's example are given in feet and inches; the Chinese gives the metric equivalent. Skill 4 on the page before (passing against a zone) is not written: zone defence is closed at U12. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "A principle of passing, described without a set-up — no positions to draw.",
+  "rungs": [
+   "passing.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U12|routine|Giving up position to gain possession",
+  "age": "U12",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Giving up position to gain possession",
+  "nameZh": "放弃位置去拿球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.236",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.236, Advanced Level, Passing and Receiving — Receiving, Skill 1: Give Up Position to Gain Possession",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Receivers work to establish position, but must know when to give it up to get the ball: a post player who has sealed for a high-low pass and sees the pass go behind them leaves the seal and goes to get the ball, keeping possession for the team. The ball is the most important thing in the game to possess.",
+  "howItRunsZh": "接球人要努力卡好位置，但也要知道什么时候放弃位置去拿球：内线卡住位置等高低位传球，队友却把球传到身后时，就放弃卡位，去把球拿到手，为球队保住球权。球是比赛中最重要、最要拿到的东西。",
+  "steps": [
+   "Establish proper position to receive the ball.",
+   "Know when you must give up that position to gain possession — for example, a post player has sealed for a high-low pass and the teammate passes the ball behind the player sealing.",
+   "Give up the position and go grab the ball, keeping possession for the team.",
+   "Work through when and when not to give up the position you earned: the ball is the most important thing in the game to possess."
+  ],
+  "stepsZh": [
+   "卡好接球的位置。",
+   "要知道什么时候必须放弃位置去拿球——例如，内线卡住位置等高低位传球，队友却把球传到卡位队员的身后。",
+   "放弃位置，去把球抢到手，为球队保住球权。",
+   "在练习中体会什么时候该放弃、什么时候不该放弃辛苦卡到的位置：球是比赛中最重要、最要拿到的东西。"
+  ],
+  "points": [
+   "Coaches give feedback in practice and games, so players get a better feel for the decision.",
+   "The ball is most important — go after it if you give up position."
+  ],
+  "pointsZh": [
+   "教练在训练和比赛中给出反馈，让队员更好地体会如何做决定。",
+   "球最重要——放弃位置后就要去追球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.236 (PDF page 120). The book describes the decision, not a drill set-up; its only example is a post seal for a high-low pass (no screen or double team is involved). Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "A decision, described without a set-up — no positions to draw.",
+  "rungs": [
+   "passing.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U12|routine|Hand targets on the perimeter and in the post",
+  "age": "U12",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Hand targets on the perimeter and in the post",
+  "nameZh": "外线与内线的手势目标",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.237–238",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.237–238, Advanced Level, Passing and Receiving — Receiving, Skill 2: Importance of Targets (Perimeter Targets; Post Targets)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "A hand target is non-verbal communication from the receiver to the passer. On the perimeter: on a V-cut to the wing, the outside hand open straight out; when overplayed, a cut to the three-point line with a closed fist on the outside hand, signalling that a backdoor cut follows; open for a shot, both hands for a pass to the shooting pocket, and call for the ball too. In the post: when ready and on balance, an open hand where the ball should go, with position so the defender cannot reach the pass; sealing on the top side with the ball on the wing, push up the lane, point to the top of the key and call 'top', then seal and show the open hand once the ball is there.",
+  "howItRunsZh": "手势目标是接球人和传球人之间的无声交流。外线：做V字切到侧翼接球时，外侧手张开直直伸出；被紧逼时，切到三分线并把外侧手握拳，示意接下来要背切；有投篮空位时，双手做目标，要球传到投篮口袋，同时出声要球。内线：站稳准备好接球时，在希望球到的地方张开一只手，并卡好位置让防守人碰不到传球；球在侧翼、从上方卡住防守人时，向上沿罚球区推挤，指向弧顶并喊“上面”，球转到弧顶后再卡好位置，伸出张开的手。",
+  "steps": [
+   "Perimeter, V-cut to receive on the wing: while making the cut, put the outside hand (open) straight out — the passer delivers to that hand.",
+   "Perimeter, overplayed by the defender: cut to the three-point line with a fist (closed) on the outside hand, signalling to the passer that a backdoor cut will follow.",
+   "Perimeter, open for a shot while cutting: give the passer a target with both hands for a pass to your shooting pocket, and call for the ball as well.",
+   "Post, ready to receive without another pass: show an open hand where the ball should be delivered — low or high, toward the middle or toward the baseline, depending on the defence.",
+   "Post: establish the position so the defender cannot get a hand on the pass where you ask for it.",
+   "Post, sealing the defender on the top side with the ball on the wing: do the work early — push up the lane, point to the top of the key and call 'top'; once the ball goes to the top, complete the seal and use an open hand as the target.",
+   "Post: do not be afraid to direct where the ball should go, by pointing, using an open hand and calling to teammates."
+  ],
+  "stepsZh": [
+   "外线，做V字切到侧翼接球：切的同时把外侧手张开直直伸出——传球人把球传到这只手。",
+   "外线，被防守人紧逼时：切到三分线，外侧手握拳，示意传球人接下来要背切。",
+   "外线，切出时有投篮空位：双手给传球人做目标，要球传到投篮口袋，同时出声要球。",
+   "内线，不需要再转移就能接球时：在希望球到的地方张开一只手——根据防守的位置，传低或传高，传向中路或传向底线。",
+   "内线：卡好位置，让防守人碰不到你要球的那个位置的传球。",
+   "内线，球在侧翼、你从上方卡住防守人时：提前做好——向上沿罚球区推挤，指向弧顶并喊“上面”；球转到弧顶后，完成卡位，用张开的手做目标。",
+   "内线：不要怕指挥球该传到哪里，可以用手指、张开的手和喊话告诉队友。"
+  ],
+  "points": [
+   "Open hand vs. closed hand.",
+   "Shooting pocket.",
+   "High or low.",
+   "Direct entry vs. reversal for the seal (open hand vs. pointing).",
+   "Call for the ball."
+  ],
+  "pointsZh": [
+   "张开的手和握拳的区别。",
+   "投篮口袋。",
+   "高或低。",
+   "直接入球和转移后再卡位的区别（张开的手和用手指）。",
+   "出声要球。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.237–238 (PDF pages 120–121). The book says both kinds of target should be reinforced in breakdown work and in games, but gives no drill set-up. Point 4 is printed 'Direct entry vs. reverse for seal'; read as reversing the ball (to the top) for the seal, as the post paragraph describes. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "Hand signals, described without a set-up — no positions to draw.",
+  "rungs": [
+   "passing.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft"
+ }
+]

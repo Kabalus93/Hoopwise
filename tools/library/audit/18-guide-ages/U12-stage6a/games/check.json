@@ -1,0 +1,12 @@
+{
+ "U12|smallGames|Dribble relay with two balls": {
+  "verdict": "fix",
+  "problems": [
+   "checkNote says the page prints its harder versions 'for the page as a whole, not per exercise'. The page (PDF 42, rendered) numbers them 1–3 in parallel with exercises 1–3, and versions 2 and 3 only make sense for Dribble king and dribble football — so version 1 (two balls) belongs to Staffeldribbel. The item's content is right; the note's reasoning is corrected."
+  ],
+  "fixed": {
+   "checkNote": "Written from the DBB mini guide p.40 (contents; page 42 of the PDF), exercise 1 of three on the page (relay dribbling, Dribble king, dribble football). The page's goals: dribble in a group with the eyes off the ball and protect your own ball; dribble under time and complexity pressure; learn to win and lose in a group and support teammates. The page's three harder versions are numbered 1–3 in step with the three exercises (2, moving up and down between fields when a ball is knocked out, is Dribble king's; 3, more footballs or goals, is dribble football's), so harder version 1 — working with two balls — is the relay's own; it is step 4 here, the version this rung plays. (The library's Dribble king, U10, carries this two-ball line as a variation too.) The page gives no distance, course or hand-over rule; nothing was added. Not a duplicate of the library's other relays (Mini Dribble races, Relay Race with Pins, Over/Under Relay, Relay past standing opponents — other sources, one ball). Suits U12 only, as the slot."
+  },
+  "rejectFields": []
+ }
+}

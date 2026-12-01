@@ -1,0 +1,5 @@
+# Wired into tools/guide/slots/U12.json
+
+- U12-stage6a ballHandling.6: technical 4, game U12|smallGames|Dribble relay with two balls — USA Basketball Advanced Ball Handling Skill 4 (p.216–218) in the book's order. The game covers the two-ball dribbling only; nothing in it trains the pass to a target (as the rung map says).
+- U12-stage6a footwork.6: technical 2, game U12|compete|Pivot 1 on 1 — USA Basketball Advanced Footwork Skills 1 and 2 (p.225–226). Both are skill descriptions without a drill set-up; the book gives no drill for them. Game: the existing Jr. NBA Pivot 1 on 1 (All-Star Plan 2), already tagged footwork.6.
+- U12-stage6a passing.6: technical 3, game U14|compete|2 on 1 Post Passing Game — USA Basketball Advanced Passing Skill 5 and Receiving Skills 1–2 (p.235–238), passing first, then receiving. All three are skill descriptions without a drill set-up. Skill 4 (passing against a zone, p.234–235) is left out: zone defence is closed at U12. Game: the existing Jr. NBA 2 on 1 Post Passing Game (All-Star Plan 6, filed U14).

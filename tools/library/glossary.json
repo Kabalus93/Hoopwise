@@ -1990,5 +1990,73 @@
  "top foot (USA Basketball: the forward, higher foot of the stance — the defender's, or on a closeout the attacker's)": {
   "zh": "上方脚",
   "source": "Built, literal; not in an opened Chinese source, unconfirmed. The book never defines it; it uses it for the defender's forward foot (p.98, 187, 282) and the attacker's (p.219, 241, 242). The foot nearer the rim line is the book's INSIDE foot (p.186) — the earlier entry had confused the two (team-defence checker, batch 17)."
+ },
+ "two-ball dribbling on the move": {
+  "zh": "行进间双球运球",
+  "source": "Built from the glossary's 'two balls (dribbling)' (双球运球) and 行进间 as in the library's 'Dribbling on the move' series (行进间运球); batch 18, unconfirmed."
+ },
+ "zigzag (pattern up the floor)": {
+  "zh": "之字形",
+  "source": "Kept from the existing library Chinese (U10 'Crossover dribble, zigzag' — 体前变向运球（之字形）); Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
+ },
+ "pound (the dribble, push the ball hard into the floor)": {
+  "zh": "用力拍球 / 用力运球",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
+ },
+ "stationary target (pass)": {
+  "zh": "固定目标",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
+ },
+ "keep the (other) ball alive (keep dribbling it)": {
+  "zh": "保持运球不停",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
+ },
+ "game speed": {
+  "zh": "比赛速度",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
+ },
+ "shortened stride (the last stride of a cut)": {
+  "zh": "稍微缩短的最后一步",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
+ },
+ "pop out (a guard moves out for a jump shot)": {
+  "zh": "拉出来（接球跳投）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed. Kept apart from the glossary's 'pop (screener steps out after the screen)' = 外弹."
+ },
+ "laces up (the ball's seams up on the catch, shooter's pass)": {
+  "zh": "球缝朝上",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
+ },
+ "give up position to gain possession (USA Basketball receiving)": {
+  "zh": "放弃位置去拿球",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
+ },
+ "closed fist (receiver's signal that a backdoor cut follows)": {
+  "zh": "握拳（示意要背切）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
+ },
+ "open hand (receiver's target)": {
+  "zh": "张开的手（做目标）",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed. Matches the glossary's 'target hand' (目标手)."
+ },
+ "overplay (a defender playing the passing lane hard)": {
+  "zh": "阻绝",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed. Changed from 紧逼 (a press in this glossary) to 阻绝, matching \"deny\" (checker, batch 18)."
+ },
+ "run the lane (fast break)": {
+  "zh": "沿跑道推进",
+  "source": "Built from the glossary's 'running lanes (fast-break lanes)' (跑道); batch 18, unconfirmed."
+ },
+ "handicap (for a winning relay team, DBB Handicap)": {
+  "zh": "增加难度",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
+ },
+ "ball-handling tasks (DBB Ballhandling-Aufgaben)": {
+  "zh": "控球任务",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
+ },
+ "Dribble relay with two balls (DBB Staffeldribbel, harder version)": {
+  "zh": "双球运球接力赛",
+  "source": "Not in an opened Chinese source; built for batch 18 (U12 stage 6, group a), unconfirmed."
  }
 }

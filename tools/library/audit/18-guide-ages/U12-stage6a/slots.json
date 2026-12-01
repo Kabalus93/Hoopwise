@@ -1,0 +1,29 @@
+{
+  "ballHandling.6": {
+    "technical": [
+      "U12|routine|Two-ball speed dribble, baseline to baseline",
+      "U12|routine|Two-ball crossover, zigzag",
+      "U12|routine|Two-ball behind the back and between the legs, zigzag",
+      "U12|routine|Two-ball dribbling into a pass to a stationary target"
+    ],
+    "game": "U12|smallGames|Dribble relay with two balls",
+    "note": "USA Basketball Advanced Ball Handling Skill 4 (p.216–218) in the book's order. The game covers the two-ball dribbling only; nothing in it trains the pass to a target (as the rung map says)."
+  },
+  "footwork.6": {
+    "technical": [
+      "U12|routine|Pivoting at game speed",
+      "U12|routine|Cutting to change direction and speed"
+    ],
+    "game": "U12|compete|Pivot 1 on 1",
+    "note": "USA Basketball Advanced Footwork Skills 1 and 2 (p.225–226). Both are skill descriptions without a drill set-up; the book gives no drill for them. Game: the existing Jr. NBA Pivot 1 on 1 (All-Star Plan 2), already tagged footwork.6."
+  },
+  "passing.6": {
+    "technical": [
+      "U12|routine|Passing to suit the receiver and the shooter's pass",
+      "U12|routine|Giving up position to gain possession",
+      "U12|routine|Hand targets on the perimeter and in the post"
+    ],
+    "game": "U14|compete|2 on 1 Post Passing Game",
+    "note": "USA Basketball Advanced Passing Skill 5 and Receiving Skills 1–2 (p.235–238), passing first, then receiving. All three are skill descriptions without a drill set-up. Skill 4 (passing against a zone, p.234–235) is left out: zone defence is closed at U12. Game: the existing Jr. NBA 2 on 1 Post Passing Game (All-Star Plan 6, filed U14)."
+  }
+}

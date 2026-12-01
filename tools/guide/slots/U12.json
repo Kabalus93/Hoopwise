@@ -158,6 +158,12 @@
             "ref": "Advanced, Ball Handling & Dribbling, Skill 4: Dribbling on the Move: Two Basketballs (speed dribble, crossover, behind the back and between the legs, dribbling to passing to stationary target)",
             "page": "216–218"
           }
+        ],
+        "libraryKeys": [
+          "U12|routine|Two-ball speed dribble, baseline to baseline",
+          "U12|routine|Two-ball crossover, zigzag",
+          "U12|routine|Two-ball behind the back and between the legs, zigzag",
+          "U12|routine|Two-ball dribbling into a pass to a stationary target"
         ]
       },
       "game": {
@@ -165,7 +171,8 @@
         "nameSource": "Staffeldribbel (erschwerte Variante: mit zwei Bällen)",
         "source": "mini2022",
         "page": "40",
-        "note": "Relay teams race with the speed dribble, hand changes and ball-handling tasks; the harder version dribbles two balls. It covers the two-ball dribbling, not the pass to a target. Not yet in the library."
+        "note": "Relay teams race with the speed dribble, hand changes and ball-handling tasks; the harder version dribbles two balls. It covers the two-ball dribbling, not the pass to a target. Not yet in the library.",
+        "libraryKey": "U12|smallGames|Dribble relay with two balls"
       }
     },
     {
@@ -321,7 +328,11 @@
             "page": "224–226"
           }
         ],
-        "gap": "The ladder gives footwork 5 to 8 one entry, with headings only. This draft reads stage 6 as the offensive half of the Advanced footwork chapter (pivoting and cuts, p.224–226), stage 5 being its defensive half (stance and 360-degree movement, p.227–228) as U10 teaches it. A reading, not a stage the ladder spells out (Luther's review)."
+        "gap": "The ladder gives footwork 5 to 8 one entry, with headings only. This draft reads stage 6 as the offensive half of the Advanced footwork chapter (pivoting and cuts, p.224–226), stage 5 being its defensive half (stance and 360-degree movement, p.227–228) as U10 teaches it. A reading, not a stage the ladder spells out (Luther's review).",
+        "libraryKeys": [
+          "U12|routine|Pivoting at game speed",
+          "U12|routine|Cutting to change direction and speed"
+        ]
       },
       "game": {
         "name": "Pivot 1 on 1",
@@ -517,7 +528,12 @@
             "page": "236–238"
           }
         ],
-        "gap": "The ladder's first part of passing 6, passing against a zone (Skill 4, p.234–235: pass fakes, penetrate and kick, the garden spot), is left out: zone defence is closed until U16, so there is no zone to pass against at U12. The pass fake itself is already in passing 3."
+        "gap": "The ladder's first part of passing 6, passing against a zone (Skill 4, p.234–235: pass fakes, penetrate and kick, the garden spot), is left out: zone defence is closed until U16, so there is no zone to pass against at U12. The pass fake itself is already in passing 3.",
+        "libraryKeys": [
+          "U12|routine|Passing to suit the receiver and the shooter's pass",
+          "U12|routine|Giving up position to gain possession",
+          "U12|routine|Hand targets on the perimeter and in the post"
+        ]
       },
       "game": {
         "name": "2 on 1 post passing game",

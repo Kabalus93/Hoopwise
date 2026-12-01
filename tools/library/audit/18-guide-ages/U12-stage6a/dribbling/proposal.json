@@ -1,0 +1,256 @@
+[
+ {
+  "key": "U12|routine|Two-ball speed dribble, baseline to baseline",
+  "age": "U12",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Two-ball speed dribble, baseline to baseline",
+  "nameZh": "双球快速运球（底线到底线）",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.216",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.216, Advanced Level, Ball Handling & Dribbling, Skill 4: Dribbling on the Move: Two Basketballs — Speed Dribble",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Players sprint from baseline to baseline doing the speed dribble with two balls at once: first with both balls hitting the floor at the same time, then alternating, one ball on the floor while the other is at waist level. Head up, even pounding, speed with the run.",
+  "howItRunsZh": "队员从底线冲刺到对面底线，同时运两个球做快速运球：先两个球同时落地，再交替运球，一个球落地时另一个球在腰部高度。抬头，两个球用力均匀，跑动保持速度。",
+  "steps": [
+   "Sprint from baseline to baseline, speed-dribbling two balls at the same time.",
+   "Begin with both balls hitting the floor at the same time.",
+   "Keep the head up, pound both balls evenly and keep the speed of the run.",
+   "Then alternate the dribble: one ball hits the floor while the other is at waist level."
+  ],
+  "stepsZh": [
+   "从底线冲刺到对面底线，同时运两个球做快速运球。",
+   "先让两个球同时落地。",
+   "抬头，两个球拍得一样有力，跑动保持速度。",
+   "然后交替运球：一个球落地时，另一个球在腰部高度。"
+  ],
+  "points": [
+   "Waist-level dribble.",
+   "Control, pound, the finger pads on the ball.",
+   "Head up.",
+   "Speed with control."
+  ],
+  "pointsZh": [
+   "运球在腰部高度。",
+   "控制住球，用力拍球，用手指指腹触球。",
+   "抬头。",
+   "在控制中求速度。"
+  ],
+  "variations": [
+   "Move forward and backward, make jump stops, pivots and so on — be creative."
+  ],
+  "variationsZh": [
+   "向前、向后移动，做跳步急停、转身等——发挥创意。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.216 (PDF page 110), the first part of Advanced Skill 4. The book's aim for the skill: become so comfortable that the ball is an extension of the hand, so players think less in a live game. It gives no set-up beyond baseline to baseline (no lanes, no groups). Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "Baseline to baseline with no lanes or positions given — nothing to draw.",
+  "rungs": [
+   "ballHandling.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Two-ball dribbling on the move",
+   "nameZh": "行进间双球运球",
+   "level": 1,
+   "block": "skills",
+   "summary": "USA Basketball's Advanced two-ball dribbling on the move, in the book's order: speed dribble, crossover, behind the back and between the legs, then dribbling into a pass to a stationary target (Youth Development Guidebook, 2nd ed., p.216–218).",
+   "summaryZh": "美国篮协进阶级行进间双球运球，按书中顺序：快速运球、体前变向、背后和胯下，最后运球中传给固定目标（《青少年发展指南》第二版第216–218页）。"
+  }
+ },
+ {
+  "key": "U12|routine|Two-ball crossover, zigzag",
+  "age": "U12",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Two-ball crossover, zigzag",
+  "nameZh": "双球体前变向运球（之字形）",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.216–217",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.216–217, Advanced Level, Ball Handling & Dribbling, Skill 4: Dribbling on the Move: Two Basketballs — Crossover",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "With two balls the player crosses over in a zigzag, as with one ball. The hand doing the crossover keeps its ball closest to the body: going right, cross over with the right hand, ball close; the left-hand ball does a lighter crossover, left almost in the middle of the body on the outside of the other ball. Then change hands, go left and cross over with the left hand.",
+  "howItRunsZh": "队员运两个球走之字形做体前变向，和单球一样。做体前变向的那只手把球运得最贴近身体：向右走时用右手做体前变向，球贴身；左手的球做一个幅度小一些的体前变向，几乎停在身体正中、另一个球的外侧。然后换手向左走，用左手做体前变向。",
+  "steps": [
+   "Dribble two balls in a zigzag, as for the crossover with one ball.",
+   "The side doing the crossover dribbles closest to the body, so no bad habits form.",
+   "Moving to the right: cross over with the right hand, keeping that ball close to the body.",
+   "The ball in the left hand does a lighter crossover, left almost in the middle of the body, on the outside of the other ball.",
+   "Change hands and move to the left; now cross over with the left hand, keeping that ball closest to the body."
+  ],
+  "stepsZh": [
+   "运两个球走之字形，和单球体前变向一样。",
+   "做体前变向的一侧把球运得最贴近身体，以免养成坏习惯。",
+   "向右移动时：用右手做体前变向，这个球贴近身体。",
+   "左手的球做一个幅度小一些的体前变向，几乎停在身体正中、另一个球的外侧。",
+   "换手向左移动；这时用左手做体前变向，这个球贴近身体。"
+  ],
+  "points": [
+   "Zigzag motion.",
+   "Control and proper footwork, then speed.",
+   "The crossover side keeps its ball closest to the body.",
+   "Head up."
+  ],
+  "pointsZh": [
+   "之字形移动。",
+   "先控制和正确的脚步，再求速度。",
+   "做体前变向的一侧把球贴近身体。",
+   "抬头。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.216–217 (PDF page 110). The book describes the movement, not a set-up; it does not say where the zigzag starts or ends (the drill that follows, p.217–218, goes baseline to baseline). Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "The source shows no diagram and does not fix positions.",
+  "rungs": [
+   "ballHandling.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Two-ball dribbling on the move",
+   "nameZh": "行进间双球运球",
+   "level": 2,
+   "block": "skills",
+   "summary": "USA Basketball's Advanced two-ball dribbling on the move, in the book's order: speed dribble, crossover, behind the back and between the legs, then dribbling into a pass to a stationary target (Youth Development Guidebook, 2nd ed., p.216–218).",
+   "summaryZh": "美国篮协进阶级行进间双球运球，按书中顺序：快速运球、体前变向、背后和胯下，最后运球中传给固定目标（《青少年发展指南》第二版第216–218页）。"
+  }
+ },
+ {
+  "key": "U12|routine|Two-ball behind the back and between the legs, zigzag",
+  "age": "U12",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Two-ball behind the back and between the legs, zigzag",
+  "nameZh": "双球背后运球与胯下运球（之字形）",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.217",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.217, Advanced Level, Ball Handling & Dribbling, Skill 4: Dribbling on the Move: Two Basketballs — Behind the Back and Between the Legs",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Both skills with two balls at once, again moving in a zigzag: going right, the right hand does the skill (for example the behind-the-back dribble) while the left-hand ball is left out in front of the body so the player can switch hands and balls; then going left, the left hand does it.",
+  "howItRunsZh": "同时运两个球做这两个动作，同样走之字形：向右走时由右手完成动作（例如右手背后运球），左手的球留在身体前面，便于换手、换球；然后向左走，由左手完成动作。",
+  "steps": [
+   "Do both skills — behind the back and between the legs — with two balls while moving in a zigzag.",
+   "Moving to the right, do the skill with the right hand: for example, the behind-the-back dribble with the right hand.",
+   "Leave the ball in the left hand out in front of the body, so you can switch hands and balls.",
+   "Then go to the left and do the skill with the left hand."
+  ],
+  "stepsZh": [
+   "运两个球、走之字形，练背后运球和胯下运球这两个动作。",
+   "向右移动时用右手完成动作：例如右手背后运球。",
+   "左手的球留在身体前面，便于换手、换球。",
+   "然后向左走，用左手完成动作。"
+  ],
+  "points": [
+   "Zigzag motion.",
+   "Control and proper footwork, then speed.",
+   "Head up."
+  ],
+  "pointsZh": [
+   "之字形移动。",
+   "先控制和正确的脚步，再求速度。",
+   "抬头。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.217 (PDF page 110). The book treats the two skills as one paragraph with one list of points, so they stay one item. It describes the movement, not a set-up. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "The source shows no diagram and does not fix positions.",
+  "rungs": [
+   "ballHandling.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Two-ball dribbling on the move",
+   "nameZh": "行进间双球运球",
+   "level": 3,
+   "block": "skills",
+   "summary": "USA Basketball's Advanced two-ball dribbling on the move, in the book's order: speed dribble, crossover, behind the back and between the legs, then dribbling into a pass to a stationary target (Youth Development Guidebook, 2nd ed., p.216–218).",
+   "summaryZh": "美国篮协进阶级行进间双球运球，按书中顺序：快速运球、体前变向、背后和胯下，最后运球中传给固定目标（《青少年发展指南》第二版第216–218页）。"
+  }
+ },
+ {
+  "key": "U12|routine|Two-ball dribbling into a pass to a stationary target",
+  "age": "U12",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Two-ball dribbling into a pass to a stationary target",
+  "nameZh": "双球运球中传给固定目标",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.217–218",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.217–218, Advanced Level, Ball Handling & Dribbling, Skill 4: Dribbling on the Move: Two Basketballs — Dribbling to Passing to Stationary Target",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Players start on one baseline with two balls each and dribble toward the other end using the two-ball moves; at the opposite free-throw line they pass one ball with one hand to a stationary target while keeping the other ball alive with the dribble.",
+  "howItRunsZh": "队员每人两个球，从一侧底线出发，用上面的双球动作向另一端推进；到对面罚球线时，用一只手把一个球传给固定目标，另一个球保持运球不停。",
+  "steps": [
+   "Line up on one baseline, each player with two balls.",
+   "Dribble toward the opposite baseline, doing the two-ball moves above.",
+   "At the opposite free-throw line, pass one ball with one hand to the stationary target while keeping the other ball alive with the dribble."
+  ],
+  "stepsZh": [
+   "在一侧底线站成一排，每人两个球。",
+   "向对面底线运球推进，做上面的双球运球动作。",
+   "到对面罚球线时，用一只手把一个球传给固定目标，另一个球保持运球不停。"
+  ],
+  "points": [
+   "Zigzag motion.",
+   "Control and proper footwork, then speed.",
+   "Head up.",
+   "Pass properly; keep the other ball alive with the dribble."
+  ],
+  "pointsZh": [
+   "之字形移动。",
+   "先控制和正确的脚步，再求速度。",
+   "抬头。",
+   "传球动作正确；另一个球保持运球不停。"
+  ],
+  "variations": [
+   "Work on different moves down the court before the pass, using both hands."
+  ],
+  "variationsZh": [
+   "在传球前沿全场练不同的运球动作，两只手都要练。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.217–218 (PDF pages 110–111). The book does not say what the stationary target is (a coach, a partner or a mark on the wall) or where it stands; nothing was added. Suits U12 and U14: the book files its Advanced Level as the Training to Train stage, approximate age 12–15 (printed p.57).",
+  "notDrawn": "The book shows no diagram; the target's position is not given, so the set-up cannot be drawn.",
+  "rungs": [
+   "ballHandling.6"
+  ],
+  "role": "technical",
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "status": "draft",
+  "series": {
+   "name": "Two-ball dribbling on the move",
+   "nameZh": "行进间双球运球",
+   "level": 4,
+   "block": "skills",
+   "summary": "USA Basketball's Advanced two-ball dribbling on the move, in the book's order: speed dribble, crossover, behind the back and between the legs, then dribbling into a pass to a stationary target (Youth Development Guidebook, 2nd ed., p.216–218).",
+   "summaryZh": "美国篮协进阶级行进间双球运球，按书中顺序：快速运球、体前变向、背后和胯下，最后运球中传给固定目标（《青少年发展指南》第二版第216–218页）。"
+  }
+ }
+]
