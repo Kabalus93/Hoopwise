@@ -2774,7 +2774,28 @@ overlays riding existing JSON — no schema change.
   rung's (its dribbles, its shot) — results under one definition compare
   across rungs. Tests: GuideClassTests. Seen: the session card as a render.
   NOT seen: the checks on the real Plan tab, logging a result.
-  Still to build: MCP tools, U10 B/A, the team-rung coach rating.
+- PHASE 5, THE CONNECTOR (1 Dec 2026, the handoff's step 8: "so Claude in
+  chat can review the content independently"). Services/ClaudeConnector/
+  ConnectorGuideTools.swift (Mac). READ (the Guide is bundled — corrections go
+  back into tools/guide/ by hand, nothing edits it here): get_guide (part
+  overview | ladder | ages | checks; overview = sources, tracks, blocks,
+  pathways, each age's rung-map report), get_guide_pathway (phases with every
+  rung resolved — label, what it learns, closed tactics; `reading` notes),
+  get_guide_slots (an age's slots: technical text + cited pages, the library
+  items named with status / verification / drill_id, the game with its source
+  page, gaps, `tagged_not_named`; filters rung, only_empty),
+  get_guide_session_plan (GuideFill for one session 1–20, optional
+  series_levels), get_guide_class (a program's pathway, phase, held, series,
+  upcoming sessions with their Guide number / changed / empty places / checks).
+  WRITE, through the writers the screens use, group programs only (a private
+  program is refused): follow_guide, fill_guide_sessions, move_guide_series
+  (± 1, refused past the series' ends), set_guide_checks, stop_guide.
+  get_drill now also takes a library KEY. 64 tools. Verified over HTTP on the
+  Mac demo copy: tools/list, every read tool, the refusals (private program,
+  unknown pathway, session 25), get_drill by key. NOT run over HTTP: the five
+  writes (the Mac demo store has only private programs and no tool creates a
+  group program); the writers themselves are covered by GuideClassTests.
+  Still to build: U10 B/A, the team-rung coach rating.
 Tests: GuideTests.
 
 ## Tracked shooting drills (20 Nov 2026, Luther)

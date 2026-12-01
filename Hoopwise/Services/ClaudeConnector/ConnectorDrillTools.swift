@@ -71,6 +71,8 @@ extension ConnectorToolRegistry {
         }
         let pool = dataManager.drills.filter { !personalOnly || !$0.isLibraryDrill }
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        // A library key ("U8|compete|The Ball Thief (Der Balldieb)"), as the Guide tools return.
+        if let byKey = pool.first(where: { $0.libraryActivity?.key == text }) { return byKey }
         let key = text.lowercased().replacingOccurrences(of: "-", with: "")
         if key.count >= 6 {
             let hits = pool.filter { $0.id.uuidString.lowercased().replacingOccurrences(of: "-", with: "").hasPrefix(key) }

@@ -171,7 +171,10 @@ final class ConnectorServer {
                 DRILLS: a new drill the coach describes goes in his PERSONAL drills with create_drill \
                 (check list_drills first; update_drill rather than duplicate); a series of progressions of \
                 one exercise is ONE drill with one instruction per progression. add_drill_to_session puts a \
-                drill in a session's Warm-up or Skills.
+                drill in a session's Warm-up or Skills. \
+                GUIDE: the HoopWise Guide is a bundled curriculum (get_guide, get_guide_pathway, get_guide_slots, \
+                get_guide_session_plan) — review it against its cited sources and report problems; never invent \
+                content. A group class follows it with follow_guide; get_guide_class shows where it stands.
                 """,
             ])
         case "ping":
