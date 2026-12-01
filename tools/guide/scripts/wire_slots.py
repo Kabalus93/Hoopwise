@@ -25,7 +25,11 @@ for f in glob.glob(os.path.join(ROOT, "tools", "library", "items", "*.json")):
 
 rung_map = json.load(open(slots_path))
 log = []
-for path in sorted(glob.glob(os.path.join(batch_dir, "*", "slots.json"))):
+paths = sorted(glob.glob(os.path.join(batch_dir, "*", "slots.json")))
+# A batch that holds several ages names its groups "<AGE>-<group>": take only this age's.
+if any(os.path.basename(os.path.dirname(p)).startswith(("U6-", "U8-", "U10-", "U12-", "U14-", "U16-")) for p in paths):
+    paths = [p for p in paths if os.path.basename(os.path.dirname(p)).startswith(age + "-")]
+for path in paths:
     group = os.path.basename(os.path.dirname(path))
     for rung, want in json.load(open(path)).items():
         slot = next((s for s in rung_map["slots"] if rung in s["rungs"]), None)
@@ -48,5 +52,5 @@ if not dry:
     with open(slots_path, "w") as f:
         json.dump(rung_map, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    with open(os.path.join(batch_dir, "wired.md"), "w") as f:
+    with open(os.path.join(batch_dir, f"wired-{age}.md"), "w") as f:
         f.write(f"# Wired into tools/guide/slots/{age}.json\n\n" + "\n".join(log) + "\n")
