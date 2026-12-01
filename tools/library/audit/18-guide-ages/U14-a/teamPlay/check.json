@@ -1,0 +1,152 @@
+{
+ "U14|routine|Setting a screen": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.164 (overview + Skill 1; PDF 84 — p.165 is a photograph) and p.166 (points; PDF 85). Three bullets split into five steps, nothing added."
+ },
+ "U14|routine|Using the screen": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.166 (PDF 85): four bullets, three points, faithful."
+ },
+ "U14|routine|Screening away from the ball: 2 on 2, then 3 on 3": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.201–202 (PDF 102–103). The heading really is 'On-Ball Screening' while the first line says 'off basketball screening' and every example screens away from the ball — the rename is right and the heading is kept in sourcePage. Seven steps in the book's order (top→opposite wing; wing→block with the coach at the top; block→cross screen on the opposite block; 3 on 3), the two Cutthroat bullets as variations, four points verbatim. No defender positions are given, so notDrawn is right."
+ },
+ "U14|routine|Cuts off a screen: back, curl, flare, straight": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.166–167 (PDF 85): the four cuts and each description, stay low, step high/go low, hands up; points verbatim. 外飘 for the flare cut matches the glossary (the older 'flare screen' = 外弹掩护 entry is a separate, pre-existing inconsistency)."
+ },
+ "U14|routine|The screener reacts to the cut": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.167–168 (PDF 85–86). All bullets present; the 'most open player — hands ready' bullet, printed before the curl/flare bullets, is moved after them. Harmless. Points verbatim; 外弹 / 顺下 match the glossary."
+ },
+ "U14|routine|Going over the top of a screen": {
+  "verdict": "fix",
+  "problems": [
+   "English faithful to p.168–169 (PDF 86). Chinese: 'deflect passes' rendered 碰断传球 — 碰断 is not used in the library or the glossary (deflection = 碰到球; the defence items say 碰掉传球). Changed to 碰掉 in stepsZh[3] and pointsZh[3]."
+  ],
+  "fixed": {
+   "stepsZh": [
+    "站好协防位置，让掩护人更难做出好的掩护。",
+    "把上方脚（内侧脚）跨到掩护人上方：这样进攻人很难利用掩护。",
+    "内侧脚跨过去时，膝盖伸直，挤过掩护。",
+    "内侧手臂举起，准备碰掉传球。",
+    "可以用外侧手臂横挡，防止进攻人借力推开你。"
+   ],
+   "pointsZh": [
+    "从良好的协防位置开始。",
+    "内侧脚跨到掩护上方。",
+    "膝盖要伸直。",
+    "举起内侧手臂碰掉传球。"
+   ]
+  }
+ },
+ "U14|routine|Switching on a screen": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.169 (PDF 86): four bullets, three points; 'the defender on the screen' correctly read as the screener's defender."
+ },
+ "U14|routine|Defending off-ball screens: the window, the switch, over the top": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.191–192 (PDF 97–98). The page correction is right: p.190 is Skill 4 Rotation Defense (its points run onto p.190–191); Skill 5 'Defending the Ball Screens' starts on p.191 and its over-the-top bullet and all points are on p.192. Heading says ball screens, text is all off-ball — renamed for what it teaches, heading kept. Six steps and eight points as printed ('bring the rear end in' → 'bring the hips in', 收臀: fine). Kept apart from 'Switching on a screen' (another skill of the book): right."
+ },
+ "U14|routine|Sets for personnel and matchups": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.297–298 (PDF 150–151): the two opening bullets in howItRuns, six examples and five points in order. The book's slip 'a smaller and quicker defender' is rightly read as attacker. Nothing zone."
+ },
+ "U14|routine|Free-throw situations on offence": {
+  "verdict": "fix",
+  "problems": [
+   "English faithful to p.300–301 (PDF 152), the 'studies' claim attributed to the book. Chinese: the lane spaces have an official rules term, 分位区 (中国篮球协会 篮球规则 2020, Art. 43.2.4–43.2.5, cached text/rules-cba-rules-2020 page-065–066); stepsZh[0] now uses it ('罚球区两侧指定给自己的分位区内'). The glossary entry 'designated space on the free-throw lane' should say 分位区 too."
+  ],
+  "fixed": {
+   "stepsZh": [
+    "站在罚球区两侧指定给自己的分位区内，尽量离防守人远一些，让对方难以卡好位。",
+    "把最好的进攻篮板手放在面向篮筐时罚球区的右侧——书中说研究表明大多数投失的球会落到这一侧。",
+    "球一碰篮圈，就用力快速跨向对侧低位，避开防守人两人夹挤式的卡位。",
+    "一侧的进攻篮板手在防守人碰到自己时，可以沿底线转身绕过去抢篮板。",
+    "双手抓不住球时，把球点拨到罚球线附近，罚球人会在那里。",
+    "球碰篮圈时，进攻篮板手可以尝试横穿罚球区，让防守人更难卡住。"
+   ]
+  }
+ },
+ "U14|routine|Breaking man-to-man pressure": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.301–302 (PDF 152–153). Exactly three things are left out — the zone-press dribbling bullet, the passive 2-2-1 three-quarter press bullet and the 'keep it out of the corners against a trapping zone press' point — and howItRuns says so; every other bullet and point is there, in order, unchanged ('a good trapping press' in the made-basket point names no zone and is rightly kept). 'Rebounding areas are more vulnerable' → 'more open': same meaning."
+ },
+ "U14|routine|Inbounds plays from under the basket and the sideline": {
+  "verdict": "fix",
+  "problems": [
+   "Checked against p.302–303 (PDF 153). Only 'plays should be run for both man and zone defense and a play that can be used against either' and the zone-overload point are left out, and howItRuns says so; every other bullet and point is there, in order. The travelling line is honestly handled ('a violation (the book: a travelling call)' — FIBA Art. 17.3.1 makes moving from the throw-in place a violation).",
+   "A second US-rule line was not flagged: 'call time-out before the official gets to the four count'. Under FIBA (the rules this coach plays — CBA/FIBA Official Basketball Rules 2020, Art. 18.2.4, cached page-032) a time-out opportunity ENDS when the ball is at the disposal of the thrower, so it cannot be called during the count. Since the item already marks the book's US throw-in rule once, the same short marker is added to points[4] / pointsZh[4], keeping the book's words."
+  ],
+  "fixed": {
+   "points": [
+    "Practise the inbounds plays from both sides of the court.",
+    "The player chosen to throw the ball in must be the most alert, with a lot of poise.",
+    "The first priority is to get the ball inbounds, then look to score.",
+    "The inbounder may not move from the spot, or it is a violation (the book: a travelling call); they may move only after a made basket.",
+    "Know the time-out situation and, if needed, call time-out before the official reaches the four count (the book's US rules; under FIBA rules a time-out can no longer be granted once the ball is at the inbounder's disposal, Art. 18.2.4 — so ask for it before the throw-in starts).",
+    "A five-second count is better than an intercepted pass: at least the team can set its defence instead of giving up an easy basket."
+   ],
+   "pointsZh": [
+    "两侧都要练习掷界外球战术。",
+    "选来掷界外球的队员要最机警、最沉着。",
+    "第一要务是把球掷进场，然后再找得分机会。",
+    "掷界外球的人不能离开原位，否则违例（书中称为带球走）；只有在对方投中后才可以移动。",
+    "要清楚暂停情况，需要时在裁判数到四之前叫暂停（这是书中的美国规则；按FIBA规则，掷球入界队员可处理球后就不能再准予暂停，第18.2.4条——所以要在掷球入界开始之前请求暂停）。",
+    "宁可被判5秒违例，也不要把球传出去被抢断：至少全队还能布置防守，而不是让对方轻松得分。"
+   ]
+  }
+ },
+ "U14|routine|Jump-ball situations": {
+  "verdict": "fix",
+  "problems": [
+   "English faithful to p.304 (PDF 154). The book's 'to start the game and in any overtime periods' is a US rule; under FIBA (Art. 12.3–12.5, 9.1; cached CBA rules 2020 page-022, 025–026) only the first quarter begins with a jump ball and overtimes begin with an alternating-possession throw-in. The writer flagged it only in checkNote, which the coach never sees; a short marker is added to howItRuns / howItRunsZh, the book's words kept.",
+   "Nit, not changed: the rules' Chinese for the jumper's legal tap is 拍击 (Art. 12.2.4), while the item says 不要拍打球 … 拨出去 for 'not slapped or batted but tipped' — readable, but a coach comparing with the rulebook may stumble."
+  ],
+  "fixed": {
+   "howItRuns": "There are not many jump balls — the book names the start of the game and any overtime (US rules; under FIBA rules only the first quarter starts with a jump ball, every later quarter and overtime with an alternating-possession throw-in, Art. 12) — but the possession is an extra one, and all five players must be alert. A skill description; the book gives no drill set-up.",
+   "howItRunsZh": "跳球的机会不多——书中提到比赛开始和每个决胜期（这是美国规则；按FIBA规则，只有第1节以跳球开始，之后各节和决胜期都以交替拥有掷球入界开始，第12条）——但赢得跳球就多一次球权，五名队员都要保持警觉。这是技术说明，书中没有给出练习的站位安排。"
+  }
+ },
+ "U14|routine|Time and score situations": {
+  "verdict": "fix",
+  "problems": [
+   "Checked against p.304–305 (PDF 154): seven bullets and four points in order, faithful.",
+   "The last point (time-out after your own basket) is wrong under FIBA: Art. 18.2.3 gives the time-out opportunity after a field goal to the NON-scoring team only, and Art. 18.2.8 expressly refuses it to the scoring team in the last 2:00 of the fourth quarter and overtime — exactly the closing seconds this item is about (cached CBA rules 2020 page-032). The writer's checkNote states this correctly but the coach-facing text did not. Marker added to points[3] / pointsZh[3], the book's words kept.",
+   "FOR LUTHER, not fixable from the source: two lines teach DELIBERATE FOULING (a non-shooting foul when three ahead; fouling to extend the game). They are the book's (Advanced level, 12–15), kept as printed and not invented. Whether 12–13-year-olds are taught to foul on purpose is his call. Also: 'a non-shooting foul … only two free throws' assumes the team is in the penalty (FIBA: from the fifth team foul in the quarter; before that it is a throw-in) — the book does not say so; not changed."
+  ],
+  "fixed": {
+   "points": [
+    "Shoot with a few seconds to go, so there may be a chance for an offensive rebound and put-back.",
+    "Behind in the closing seconds, all five crash the boards for the offensive rebound (the book: officials rarely call fouls then).",
+    "Attacking the basket in the closing seconds, get the ball to the lane and then take a balanced shot.",
+    "A time-out may be called after your team has scored, to set up the defence (the book's US rules; under FIBA rules only the team that conceded the basket may be granted a time-out after it, and in the last two minutes of the fourth quarter and overtime the scoring team is expressly refused one, Art. 18.2.3 and 18.2.8)."
+   ],
+   "pointsZh": [
+    "在还剩几秒时出手，这样还有抢进攻篮板补篮的机会。",
+    "最后几秒落后时，五个人都冲抢进攻篮板（书中说这时裁判很少吹犯规）。",
+    "最后几秒攻篮时，先把球带进罚球区，再做平衡的投篮。",
+    "我方投中后可以叫暂停，布置防守（这是书中的美国规则；按FIBA规则，投篮得分后只有失分队可以被准予暂停，第4节和决胜期最后两分钟内得分队明确不得暂停，第18.2.3条和第18.2.8条）。"
+   ]
+  }
+ },
+ "U14|routine|Team offensive rebounding": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.305–306 (PDF 154–155): five bullets, five points, faithful. Close to the U16 group's 'Designated offensive rebounding areas' (Performance p.344–345) in idea, but a different skill of the book (the Advanced team concept); not a duplicate. Glossary nit: 内外假动作 calls the inside-out move a fake; the book describes a V-cut to the baseline first, not a fake."
+ },
+ "U14|routine|Handling a trap": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.306–308 (PDF 155–156; the last two points on p.308 — the page range is right). Eight bullets, six points, faithful. Overlaps in content with the U16 group's 'Relieving pressure with the dribble' and 'Splitting the double team on the dribble' (Performance dribbling, p.314–316) and with 'Passing out of the double team: perimeter', but each is its own skill in the book; not duplicates."
+ }
+}

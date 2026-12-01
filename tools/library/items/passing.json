@@ -4996,5 +4996,239 @@
    "U16"
   ],
   "status": "draft"
+ },
+ {
+  "key": "U14|routine|Passing out of the double team: perimeter",
+  "age": "U14",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Passing out of the double team: perimeter",
+  "nameZh": "摆脱夹击传球：外线",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.327–329",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.327–329, Performance Level, Passing and Receiving — Offensive Principles, Skill 1: Passing out of the Double-Team, the PERIMETER part (PDF pages 165–166)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Passing out of a double team depends on many things: the timing of the trap and where the defenders come from, the place on the floor, which defenders trap, where teammates are spaced, the time and score. For perimeter players double teams come most often in the backcourt, in a half-court trap or in run-and-jump situations, so the trap often comes from behind. The book's example: a trap on the sideline, the defender forcing it coming from the middle of the floor. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "从夹击中传球出来要考虑很多因素：包夹的时机和防守人从哪里来、在场上的位置、由哪两名防守人夹击、队友的站位、比赛时间和比分。外线球员最常在后场、半场包夹或换位夹击（run-and-jump）中遇到夹击，所以夹击常常从身后过来。书中的例子：在边线附近被包夹，逼出包夹的防守人从场地中路过来。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Read the timing of the trap, your place on the floor and where your teammates are.",
+   "If the defender forcing the trap is late, pass off the dribble at once, splitting the double team, to an open teammate in the middle of the floor — with proper spacing and timing no ball fake is needed.",
+   "Drawing two defenders creates an advantage when the spacing is right: move the ball out of the trap quickly.",
+   "To open a passing angle toward the middle, ball fake to the sideline or back toward the middle; when a defender jumps to block the pass, pivot in between the two defenders and pass through the lane that opens.",
+   "Pivot through the double team quickly and make a crisp pass: the window of opportunity is small.",
+   "When the double team comes from the middle with its momentum toward the sideline, front pivot completely around one defender, the body protecting the ball, and make a one-hand chest pass back to the teammate.",
+   "Prefer the front pivot, which lets you see the rotating defenders; after a reverse pivot a defender can rotate and steal the pass without being seen.",
+   "Stay patient and poised."
+  ],
+  "stepsZh": [
+   "观察包夹的时机、自己在场上的位置和队友的位置。",
+   "如果逼出包夹的防守人到得晚，立刻在运球中传球，从两名防守人中间传出，传给中路空位的队友——间距和时机合适时，不需要假传球。",
+   "间距合适时，吸引两名防守人就能形成优势：快速把球从包夹中传出。",
+   "想打开向中路的传球角度，先向边线或向中路做假传球；防守人跳起封传球时，转身插到两名防守人之间，从打开的传球路线传出。",
+   "迅速转身穿过夹击，传球要干脆有力：机会窗口很小。",
+   "夹击从中路过来、冲向边线时，用前转身完全绕过其中一名防守人，用身体护住球，单手胸前传球回给队友。",
+   "优先用前转身，这样能看到轮转的防守人；后转身时，防守人可能在你看不到的地方轮转过来抢断。",
+   "保持耐心和镇定。"
+  ],
+  "points": [
+   "Be aware of where and when the double team is coming.",
+   "Vision of defenders and teammates — make the early pass if possible.",
+   "Drawing two defenders creates an advantage to attack from if the pass is completed properly.",
+   "Use the right ball fakes and pivots to create passing lanes and protect the ball.",
+   "Complete a crisp pass out of the double team.",
+   "Patience and poise."
+  ],
+  "pointsZh": [
+   "清楚夹击从哪里、什么时候过来。",
+   "看清防守人和队友——能早传就早传。",
+   "吸引两名防守人，只要传球到位，就能形成进攻优势。",
+   "用合适的假传球和转身打开传球路线、保护球。",
+   "从夹击中传出干脆有力的球。",
+   "耐心、镇定。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.327–329 (PDF pages 165–166). The book's Skill 1 has a PERIMETER and a POST part, each with its own text and points of emphasis; this is the perimeter part (the post part is its own item). Steps are the part's bullets in order, points its points of emphasis. Double teams are open at U14. Performance Level = 'Training to Compete' (approximate age 14–17, found in the Advanced and Performance levels) and 'Training to Win' (17+), printed p.58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "passing.7"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Passing out of the double team: post",
+  "age": "U14",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Passing out of the double team: post",
+  "nameZh": "摆脱夹击传球：内线",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.329–330",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.329–330, Performance Level, Passing and Receiving — Offensive Principles, Skill 1: Passing out of the Double-Team, the POST part (PDF pages 166–167)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "In the post, double teams come in many ways: on the catch, after a dribble, from the middle of the floor or from the top. The first thing is the three C's — catch, chin, check — to find where the double team is coming from. The book's example: the double team comes from the top of the key while the ball-side denial defenders stay home. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "在内线，夹击的方式很多：接球时、运一次球后、从中路或从弧顶过来。首先要做到三个C——接球、护球到下巴、观察——判断夹击从哪里来。书中的例子：夹击从弧顶过来，有球一侧阻绝的防守人守住自己的人不离开。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Catch, chin, check.",
+   "Feel where the post defender is: it tells you which way the double team may come from, or at least which way to make your post move.",
+   "If the double-teaming defender has space to cover because the entry pass was not anticipated, make a quick move toward the side the double team is coming from.",
+   "If that defender is not late, protect the ball while you look over the court to see the rotating defenders.",
+   "A reverse pivot can buy time and create space to pass out; often the opposite wing (the 'garden spot') is open after all the rotations.",
+   "With the double team coming from the top, a quick pass to the top before the rotation can also work — see the defenders rotating.",
+   "Use a pivot, a ball fake or, rarely, a dribble to make space for an overhead pass out of the double team, so the team attacks the back side of the defence.",
+   "Stay patient and poised."
+  ],
+  "stepsZh": [
+   "接球、护球到下巴、观察。",
+   "感觉内线防守人在哪里：这能告诉你夹击可能从哪个方向来，至少告诉你往哪个方向做内线进攻动作。",
+   "如果对方没有预料到内线入球，来夹击的防守人还有一段距离要跑，就迅速向夹击过来的方向做一个动作。",
+   "如果这名防守人没有来晚，就护好球，同时观察全场，看清轮转的防守人。",
+   "后转身可以争取时间、拉开空间把球传出；所有轮转之后，对侧侧翼（“花园位”）往往是空的。",
+   "夹击从弧顶过来时，在轮转到位之前快速回传弧顶也很有效——要看清防守人的轮转。",
+   "用转身、假传球，或少数情况下运一次球，创造空间，用双手头顶传球把球从夹击中传出，让全队攻击防守的背后一侧。",
+   "保持耐心和镇定。"
+  ],
+  "points": [
+   "Catch, chin, check.",
+   "See where the double team is coming from, and whether it arrives late or not.",
+   "See the defenders rotating.",
+   "Use a pivot, a ball fake or a rare dribble to make space for an overhead pass that attacks the back side.",
+   "Patience and poise."
+  ],
+  "pointsZh": [
+   "接球、护球到下巴、观察。",
+   "看清夹击从哪里来，是否来晚。",
+   "看清轮转的防守人。",
+   "用转身、假传球或偶尔运一次球创造空间，用头顶传球攻击防守的背后一侧。",
+   "耐心、镇定。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.329 (text) and p.330 (points of emphasis), PDF pages 166–167: the post part of Skill 1. Steps are the part's bullets in order, opening with its 'three C's'; points its points of emphasis. Left out: 'out of man or zone defense' in the list of where doubles come from (zone defence is closed until U16 — at U14 doubles come from man-to-man, as the rung map's gap says). Performance Level = 'Training to Compete' (approximate age 14–17, found in the Advanced and Performance levels) and 'Training to Win' (17+), printed p.58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "passing.7"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|Passing to attack the defence's tendencies",
+  "age": "U14",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Passing to attack the defence's tendencies",
+  "nameZh": "根据防守习惯传球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.330–331",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.330–331, Performance Level, Passing and Receiving — Offensive Principles, Skill 2: Attack Defense Based on Team/Personnel Tendencies (PDF page 167)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Knowing how a defender and a team tend to defend lets a passer use the right pass to score. The book's examples: against an over-aggressive team denying every catch, clear a side for a backdoor cut and make the bounce pass off the defender's back side at the right time; against a post defender in low-side denial (ball in the ball-side corner) who does not adjust to the basket side on ball reversal, a high-low pass to the sealing post; against a defender who neglects help side, a post lob or a backdoor cut. The book says to set these situations up in practice, keep them in games and go back over them after games or on film. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "了解单个防守人和全队的防守习惯，传球人就能用合适的传球得分。书中的例子：对方防守过于积极、每次接球都阻绝时，拉空一侧打背切，在恰当的时机从防守人背后传击地球；内线防守人在下方一侧阻绝（球在强侧底角），换边传球时不向篮下一侧调整，就传高低位球给封位的内线；某个防守人不站协防位置时，打内线高吊传球或背切。书中要求在训练中设置这些情境，在比赛中继续运用，赛后或看录像时再回顾。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Against a team that over-denies every catch, clear out a side to set up a backdoor cut.",
+   "As the passer, sell the entry pass and make the angle for a bounce pass off the defender's back side, arriving at the right time — without that angle at the right moment the pass will likely fail at this level.",
+   "Read individual defenders too: if a post defender in low-side denial, with the ball in the ball-side corner, keeps failing to adjust to the basket side on ball reversal, go for a high-low seal.",
+   "The player at the top of the key sees the chance before it happens, and the baseline player sees that the ball must be reversed for the seal, so the pass into the sealing post is quick and on time — if the chance is not seen, the lane closes before the pass can be made.",
+   "If a defender routinely neglects help-side position, look for a post lob or a backdoor cut.",
+   "Set these situations up in practice; keep them going in games through adjustments, and go back over them after games or in film sessions."
+  ],
+  "stepsZh": [
+   "对方每次接球都过度阻绝时，拉空一侧，为背切创造机会。",
+   "作为传球人，先做出要传入的样子，找好角度，从防守人背后传击地球，球要在恰当的时间到——这个级别如果没有在恰当时机找好角度，传球很可能失败。",
+   "也要读懂单个防守人：球在强侧底角，内线防守人在下方一侧阻绝，换边传球时总是不向篮下一侧调整，就打高低位封位配合。",
+   "弧顶的队员要提前看到机会，底线的队员要意识到需要换边传球来封位，这样才能快速、及时地把球传给封位的内线——如果看不到机会，传球路线会在传球之前就关上。",
+   "如果某个防守人经常不站协防位置，就找内线高吊传球或背切的机会。",
+   "在训练中设置这些情境；在比赛中通过调整继续运用，赛后或看录像时再回顾。"
+  ],
+  "points": [
+   "Observe the defence's and the defenders' tendencies in live play and attack accordingly.",
+   "Create passing angles to take advantage of defenders and defences out of position.",
+   "Recognise where the ball needs to be passed to take advantage of how the defenders are positioned."
+  ],
+  "pointsZh": [
+   "在比赛中观察对方全队和防守人的习惯，据此进攻。",
+   "创造传球角度，利用位置不对的防守人和防守。",
+   "判断球需要传到哪里，才能利用防守人的站位。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.330–331 (PDF page 167). Steps are the skill's examples in the book's order, the last its closing paragraph (set up in practice, keep in games, review after games or on film); points its points of emphasis. Performance Level = 'Training to Compete' (approximate age 14–17, found in the Advanced and Performance levels) and 'Training to Win' (17+), printed p.58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "passing.7"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
+ },
+ {
+  "key": "U14|routine|The no-look pass",
+  "age": "U14",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "The no-look pass",
+  "nameZh": "不看人传球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.331–332",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.331–332, Performance Level, Passing and Receiving — Offensive Principles, Skill 3: Art of No-Look Pass (PDF pages 167–168)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "At this level the no-look pass can be mastered. It needs complete awareness of the court, including the speed and place of the teammate receiving it. The ideal moment is often an advantage situation such as transition: looking one way makes the defender think and freeze, or even move that way, which opens a passing lane the other way; a believable no-look pass can lead straight to a lay-up. A skill description; the book gives no drill set-up.",
+  "howItRunsZh": "到这个级别可以练到熟练掌握不看人传球。它需要对全场有完整的感知，包括知道接球队友的速度和位置。最理想的时机常常是人数优势的时候，比如攻守转换中：看向一个方向，让防守人犹豫、停住，甚至往那个方向移动，另一个方向的传球路线就打开了；逼真的不看人传球往往能直接形成上篮。这是技术说明，书中没有给出练习的站位安排。",
+  "steps": [
+   "Look for it in an advantage situation, such as in transition.",
+   "Make it look as if you are really passing to one player: eyes on that target, body language and momentum going that way.",
+   "When the player opposite comes open (seen out of your peripheral vision), make a crisp pass across the body to the newly open teammate.",
+   "Lead the teammate to the open spot with a crisp pass that leads straight to the shot."
+  ],
+  "stepsZh": [
+   "在人数优势时寻找机会，比如攻守转换中。",
+   "让人看起来你真的要传给某一名队员：眼睛看着这个目标，身体姿态和冲劲也朝向这个方向。",
+   "对面的队员一出现空位（用余光看到），就横过身体传出一个干脆有力的球，传给刚刚空出来的队友。",
+   "把队友引向空位，传球干脆有力，接球就能直接投篮。"
+  ],
+  "points": [
+   "Complete floor awareness.",
+   "Sell the defender in one direction with eyes, body and momentum.",
+   "A crisp pass back across the body leading straight to the shot."
+  ],
+  "pointsZh": [
+   "对全场有完整的感知。",
+   "用眼睛、身体和冲劲把防守人骗向一个方向。",
+   "横过身体回传，干脆有力，直接形成投篮。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.331–332 (PDF pages 167–168). Steps follow the skill's two paragraphs in order; points its points of emphasis. Skill 4 (timing and precision passing, p.332–333) is not in the rung map's passing 7 and was not written. Performance Level = 'Training to Compete' (approximate age 14–17, found in the Advanced and Performance levels) and 'Training to Win' (17+), printed p.58: suits U14 and U16.",
+  "notDrawn": "A skill description without a drill set-up; the book shows text and photographs only — no positions to draw.",
+  "rungs": [
+   "passing.7"
+  ],
+  "role": "technical",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
  }
 ]

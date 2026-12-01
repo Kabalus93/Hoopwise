@@ -9025,5 +9025,60 @@
    "U16"
   ],
   "status": "draft"
+ },
+ {
+  "key": "U14|compete|War",
+  "age": "U14",
+  "block": "compete",
+  "type": "games",
+  "group": "Compete",
+  "kind": "game",
+  "name": "War",
+  "nameZh": "混战抢篮板（War）",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.345–346",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.345–346, Performance Level, Rebounding — Defensive Rebounding, Skill 1: War (the level's defensive rebounding overview, p.345) (PDF pages 174–175)",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "howItRuns": "Three players in the lane fight for the coach's missed shot. The one who gets the ball goes up and tries to score while the other two try to stop the shot (the book: the scorer goes up 'while being fouled' by them). A ball that hits the floor or goes outside the lane is dead and the coach shoots again; a made shot by the coach is played as a miss. Play to 3 baskets, then a new player comes in. The book files it under defensive rebounding, whose overview at this level asks for going up between several players to get the rebound, with strong wrists, hands and fingers.",
+  "howItRunsZh": "三名队员在罚球区内争抢教练投失的球。抢到球的队员起跳设法得分，另外两人设法阻止投篮（书中写的是：抢到球的人在被另外两人犯规的情况下起跳投篮）。球落地或出了罚球区就算死球，教练重新投篮；教练投中也当作投失处理。打到有人投进3球，然后换一名新队员进来。书中把它放在防守篮板一节，这个级别的防守篮板概述要求能在几名队员中间起跳抢到篮板，手腕、手掌和手指要有力。",
+  "steps": [
+   "Put three players in the lane area.",
+   "The coach shoots and the three fight for the rebound; play a made basket as a missed shot.",
+   "The player who gets the ball goes up and tries to score; the other two try to stop the shot — the book has the scorer go up 'while being fouled' by them.",
+   "If the ball hits the floor or goes outside the lane, it is dead and the coach shoots again.",
+   "Play to 3 baskets; then a new player comes into the drill."
+  ],
+  "stepsZh": [
+   "三名队员站在罚球区内。",
+   "教练投篮，三人争抢篮板球；教练投中也当作投失处理。",
+   "抢到球的队员起跳设法得分；另外两人设法阻止投篮——书中写的是抢到球的人在被另外两人犯规的情况下起跳投篮。",
+   "球落地或出了罚球区就算死球，教练重新投篮。",
+   "打到有人投进3球，然后换一名新队员进来。"
+  ],
+  "points": [
+   "Be very aggressive to get the missed shot.",
+   "Get the ball in traffic using good basketball position.",
+   "The players who do not get the ball try to stop the offensive player's shot.",
+   "Catch the ball cleanly and shoot."
+  ],
+  "pointsZh": [
+   "抢篮板一定要非常积极。",
+   "要用正确的篮球姿势在人群中抢到球。",
+   "没抢到球的队员设法阻止进攻人投篮。",
+   "要能稳稳接住球再投篮。"
+  ],
+  "verification": "verified",
+  "zhReviewed": false,
+  "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.345 (PDF page 174) with points of emphasis on p.346 (PDF page 175); the book calls it a drill and files it as Defensive Rebounding Skill 1, and the Guide's rung map pairs it with rebounding 7 (tipping and getting the ball out of the area win it because a ball on the floor or outside the lane is dead). Written as a scored game (play to 3 baskets), filed under games / compete. The book's 'while being fouled by the other two players' is kept as the book's words; the rung map reads it for 12 and 13-year-olds as contesting with limited contact — Luther's call. 'Then a new player will come into the drill' does not say who leaves (presumably the winner); kept as printed. No library item is War (Rebound & Score, Jr. NBA MVP Plan 2, is the closest: a different source, and no dead-ball rule). Performance Level = 'Training to Compete' (approximate age 14–17, found in the Advanced and Performance levels) and 'Training to Win' (17+), printed p.58: suits U14 and U16.",
+  "notDrawn": "Three players anywhere in the lane and a coach who shoots from an unstated spot — the book shows no figure and fixes no positions.",
+  "rungs": [
+   "rebounding.7"
+  ],
+  "role": "game",
+  "suits": [
+   "U14",
+   "U16"
+  ],
+  "status": "draft"
  }
 ]

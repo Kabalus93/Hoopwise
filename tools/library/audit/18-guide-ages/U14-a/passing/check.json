@@ -1,0 +1,22 @@
+{
+ "U14|routine|Passing out of the double team: perimeter": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against printed p.327–329 (PDF 165–166): the eight steps are the perimeter part's bullets in order, the six points its points of emphasis; 'one-hand chest pass back to the offensive player' correctly read as back to the teammate. Chinese faithful."
+ },
+ "U14|routine|Passing out of the double team: post": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.329 (text) and p.330 (points), PDF 166–167. Only 'out of man or zone defense' left out of the list of where doubles come from (and 'once a dribble is made' kept as 'after a dribble'); nothing else changed. 'Catch, chin, check' opening the steps is the part's own lead-in. Writing the perimeter and post parts as two items is fair: each has its own text and its own points of emphasis in the book."
+ },
+ "U14|routine|Passing to attack the defence's tendencies": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.330–331 (PDF 167): the three examples and the closing paragraph in order, points verbatim. 强侧底角 for ball-side corner and 下方一侧阻绝 for low-side denial agree with the glossary."
+ },
+ "U14|routine|The no-look pass": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Checked against p.331–332 (PDF 167–168): two paragraphs and three points, faithful. Skill 4 rightly not written (not in the rung map)."
+ }
+}

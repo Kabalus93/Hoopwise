@@ -599,7 +599,13 @@
             "page": "327–332"
           }
         ],
-        "gap": "The book's post example includes a double team out of a zone; at U16 zones are open, so the doubles come from man-to-man and from zones."
+        "gap": "The book's post example includes a double team out of a zone; at U16 zones are open, so the doubles come from man-to-man and from zones.",
+        "libraryKeys": [
+          "U14|routine|Passing out of the double team: perimeter",
+          "U14|routine|Passing out of the double team: post",
+          "U14|routine|Passing to attack the defence's tendencies",
+          "U14|routine|The no-look pass"
+        ]
       },
       "game": {
         "name": "Circle trap 3 on 3",
@@ -1007,6 +1013,10 @@
             "ref": "Performance, Rebounding — Offensive Rebounding, Skill 1: Tipping the Basketball; Skill 2: Getting the Basketball out of the Area; Defensive Rebounding, overview",
             "page": "342–345"
           }
+        ],
+        "libraryKeys": [
+          "U14|routine|Tipping the basketball",
+          "U14|routine|Getting the rebound out of your area"
         ]
       },
       "game": {
@@ -1014,7 +1024,8 @@
         "nameSource": "War",
         "source": "usab",
         "page": "345–346",
-        "note": "Performance, Defensive Rebounding, Skill 1 — the book files War under defensive rebounding, while this slot's tipping is offensive. Three players fight for the coach's miss in the lane; the one who gets it scores while the other two contest; a ball that touches the floor or leaves the lane is dead and the coach shoots again, so tipping it alive and getting it out of traffic win. Play to 3. The book's 'being fouled' by the other two is read for 14 and 15-year-olds as contesting with limited contact. Not in the library yet. It is close to Rebound and Score (rebounding 3); the dead-ball rule is the difference."
+        "note": "Performance, Defensive Rebounding, Skill 1 — the book files War under defensive rebounding, while this slot's tipping is offensive. Three players fight for the coach's miss in the lane; the one who gets it scores while the other two contest; a ball that touches the floor or leaves the lane is dead and the coach shoots again, so tipping it alive and getting it out of traffic win. Play to 3. The book's 'being fouled' by the other two is read for 14 and 15-year-olds as contesting with limited contact. Not in the library yet. It is close to Rebound and Score (rebounding 3); the dead-ball rule is the difference.",
+        "libraryKey": "U14|compete|War"
       },
       "gap": "The ladder gives rebounding 7 and 8 one entry. Stage 7 is read as tipping and getting the ball out of the area (with War, the book's first Performance defensive rebounding drill, as its game) and stage 8 as the designated offensive rebounding areas, which the book keeps for its fourth level 'as it takes time and mature basketball players' (p.344), with Red-White Rebounding. A reading (Luther's review)."
     },
@@ -1067,6 +1078,11 @@
             "ref": "Foundational, Team Offensive Concepts, Skill 5: On-Ball Screening (the book's 2 on 2 and 3 on 3 screen-away progression)",
             "page": "201–202"
           }
+        ],
+        "libraryKeys": [
+          "U14|routine|Setting a screen",
+          "U14|routine|Using the screen",
+          "U14|routine|Screening away from the ball: 2 on 2, then 3 on 3"
         ]
       },
       "game": {
@@ -1479,7 +1495,17 @@
             "page": "306–307"
           }
         ],
-        "gap": "At U16 zone defence opens, so the zone concepts U14 left out are taught, with the book's zone-press break and zone inbounds parts. The technical work of this rung is new library work (no item yet)."
+        "gap": "At U16 zone defence opens, so the zone concepts U14 left out are taught, with the book's zone-press break and zone inbounds parts. The technical work of this rung is new library work (no item yet).",
+        "libraryKeys": [
+          "U14|routine|Sets for personnel and matchups",
+          "U14|routine|Free-throw situations on offence",
+          "U14|routine|Breaking man-to-man pressure",
+          "U14|routine|Inbounds plays from under the basket and the sideline",
+          "U14|routine|Jump-ball situations",
+          "U14|routine|Time and score situations",
+          "U14|routine|Team offensive rebounding",
+          "U14|routine|Handling a trap"
+        ]
       },
       "game": {
         "name": "5 on 5 situational play",
