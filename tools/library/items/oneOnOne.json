@@ -877,10 +877,12 @@
   "notDrawn": "The plan shows no diagram; pairs find their own space inside the arc.",
   "zhReviewed": false,
   "suits": [
-   "U12"
+   "U12",
+   "U14"
   ],
   "rungs": [
-   "footwork.6"
+   "footwork.6",
+   "footwork.3"
   ],
   "role": "game",
   "status": "draft"
@@ -1329,7 +1331,16 @@
   "verification": "verified",
   "checkNote": "Checked against Jr. NBA All-Star Plan 2 (Ball Handling): the item agrees. Steps as printed; no key points or loads, no diagram. Proposed as level 1 of a series with All-Star Plan 3's 1 on 1+1 Half-court, which repeats this drill with a second defender.",
   "notDrawn": "The plan shows no diagram and does not fix where along half court the pairs start.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "rungs": [
+   "ballHandling.4"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U12|compete|1 on 1+1 Half-court",

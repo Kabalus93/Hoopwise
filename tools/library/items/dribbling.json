@@ -1019,7 +1019,8 @@
   "suits": [
    "U8",
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "rungs": [
@@ -1154,7 +1155,8 @@
   "suits": [
    "U8",
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "rungs": [
@@ -2976,7 +2978,16 @@
   "verification": "verified",
   "checkNote": "Checked against Jr. NBA MVP Plan 9: the item agrees (3 minutes). The steps add the direction the plan gives (off the left foot, to the right).",
   "notDrawn": "The plan shows no diagram for this drill and does not fix positions.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "rungs": [
+   "shooting.7"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U14|routine|Contact Dribble",
@@ -3068,7 +3079,15 @@
   "verification": "verified",
   "checkNote": "Checked against Jr. NBA MVP Plans 2 and 10 (same text): the item agrees (4 minutes).",
   "notDrawn": "Free dribbling in open space — no positions to draw.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "ballHandling.7"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U14|routine|Rhythm Dribbling",
@@ -3606,7 +3625,8 @@
   "suits": [
    "U8",
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "key": "U8|routine|Holding the ball and triple threat",
@@ -3963,7 +3983,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft"
  },
@@ -4027,7 +4048,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4101,7 +4123,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4171,7 +4194,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4237,7 +4261,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4305,7 +4330,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4375,7 +4401,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4445,7 +4472,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4503,7 +4531,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4553,7 +4582,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4617,7 +4647,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4687,7 +4718,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4759,7 +4791,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4833,7 +4866,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4891,7 +4925,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4959,7 +4994,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -5035,7 +5071,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -5109,7 +5146,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -5181,7 +5219,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -5252,7 +5291,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -5323,7 +5363,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -5396,7 +5437,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft"
  },
@@ -5451,7 +5493,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft"
  },

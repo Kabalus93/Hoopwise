@@ -1064,7 +1064,8 @@
   "suits": [
    "U8",
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "rungs": [
@@ -4174,7 +4175,8 @@
   "suits": [
    "U8",
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "key": "U8|routine|Shooting form without a ball (B.E.E.F.)",
@@ -4404,7 +4406,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4466,7 +4469,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4526,7 +4530,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4596,7 +4601,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4664,7 +4670,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4726,7 +4733,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft"
  },
@@ -4788,7 +4796,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4862,7 +4871,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4918,7 +4928,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -4996,7 +5007,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -5062,7 +5074,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft"
  },
@@ -5125,7 +5138,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -5210,7 +5224,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "series": {

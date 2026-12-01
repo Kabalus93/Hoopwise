@@ -171,7 +171,8 @@
   "notDrawn": "The plan shows no diagram. The square (blocks and elbows) is fixed by the text, but where the defenders stand and which way each rotation goes are not, so it is not drawn.",
   "zhReviewed": false,
   "suits": [
-   "U12"
+   "U12",
+   "U14"
   ],
   "rungs": [
    "rebounding.6"
@@ -283,7 +284,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -349,7 +351,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -415,7 +418,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -480,7 +484,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -543,7 +548,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "series": {

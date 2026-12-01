@@ -568,7 +568,8 @@
   "suits": [
    "U8",
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "rungs": [
@@ -1560,7 +1561,16 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plan 10 (1 on 1 Finishing Game): the item agrees. Steps from the plan; the three phases are its progression. No key points or diagram.",
   "notDrawn": "The source shows no diagram; 'either side of the hoop' does not fix the spots.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "rungs": [
+   "shooting.5"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|routine|Backdoor Pass Lay-Up Drill",
@@ -1920,7 +1930,15 @@
   "verification": "verified",
   "checkNote": "Checked against MVP Plan 7 (Reverse Pivot Series): the item agrees, including the eight moves. Steps from the plan (its eighth line misprints 'Opposite foot opposite foot'); no key points, loads or diagram. Chinese terms aligned with the glossary (扫球 for rip, 低位 for block).",
   "notDrawn": "The source shows no diagram; 'wide off the block' and 'on the wings' do not fix the spots.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "footwork.7"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U16|routine|In & Out Around the Lane",
@@ -2221,7 +2239,16 @@
   "verification": "verified",
   "checkNote": "Checked against MVP Plans 2 and 10 (the same text): the item agrees. Steps from the plan; no key points, loads or diagram.",
   "notDrawn": "The source shows no diagram and fixes no spots.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16",
+   "U14"
+  ],
+  "rungs": [
+   "shooting.7"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U16|routine|Jump Through the Hips & Finish",
@@ -2643,7 +2670,16 @@
   "checkNote": "New, from All-Star Plans 3 and 10 (the same text). Checked against every library item: Chaos Layups (All-Star Plan 1) has everyone with a ball and only optional defenders who pressure; Chaos Rebounding (rebounding) is a rebounding game; no item has ball-less defenders who turn into attackers when they win a ball.",
   "notDrawn": "Players start anywhere around the paint — no positions to draw.",
   "fibaNameZh": null,
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "rungs": [
+   "shooting.7"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U10|routine|Lay-ups from the strong side",
@@ -2711,7 +2747,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -2780,7 +2817,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -2845,7 +2883,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -2926,7 +2965,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "series": {
@@ -3003,7 +3043,8 @@
   "role": "technical",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "series": {

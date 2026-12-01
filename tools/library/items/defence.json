@@ -47,11 +47,13 @@
   "suits": [
    "U8",
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "rungs": [
-   "footwork.2"
+   "footwork.2",
+   "footwork.1"
   ],
   "role": "technical"
  },
@@ -111,7 +113,8 @@
   "suits": [
    "U8",
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "rungs": [
@@ -1225,7 +1228,16 @@
   "verification": "corrected",
   "checkNote": "Checked against Jr. NBA All-Star Plan 5 (Team Concepts); MVP Plan 5 prints the same drill. The plan has two tactical loads; the item named only the drive and kick-out, so the screening-action load is added to howItRuns and the variations. The Chinese name drops the English \"(Shell)\". No diagram in either plan.",
   "notDrawn": "The plan shows no diagram; four perimeter spots are not placed.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "rungs": [
+   "teamDefence.4"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|routine|Closeout, Slide & Backpedal Drill",
@@ -1635,7 +1647,15 @@
   "verification": "verified",
   "checkNote": "Checked against Jr. NBA All-Star Plan 8 (Shooting): the item agrees. Steps and the \"next\" step as printed; no key points or diagram. Chinese: crossover is 体前变向 (Luther's choice); the bracketed 交叉运球 is dropped.",
   "notDrawn": "The plan shows no diagram; pairs pick any open spot.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "shooting.4"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|compete|Timing the Dribble",
@@ -2120,7 +2140,15 @@
   "verification": "verified",
   "checkNote": "Checked against Jr. NBA MVP Plan 1 (Team Concepts); MVP Plan 10 prints the same text. The item agrees. Steps as printed; no key points, loads or diagram.",
   "notDrawn": "The plan shows no diagram; the wing and top spots are not placed precisely.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "teamDefence.1"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|compete|Full Court Man to Man",
@@ -2164,7 +2192,15 @@
   "verification": "verified",
   "checkNote": "Checked against Jr. NBA All-Star Plan 8 (Team Concepts): the item agrees. Steps and key point as printed. No diagram in the plan.",
   "notDrawn": "The plan shows no diagram; the pairs' paths are free within each half of the court.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "footwork.5"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|compete|2 v 2 and 3 v 3 without dribbling (2:2 und 3:3 ohne Dribbling)",
@@ -2656,7 +2692,15 @@
   "verification": "corrected",
   "checkNote": "Checked against Jr. NBA MVP Plan 1 (Rebounding) and MVP Plan 6, which print the same text. The item agrees. The plan lists four perimeter lines plus a post line for a 4 on 4, and its \"The coach will or pass the ball\" is garbled; steps follow the plan without filling either gap. No key points or diagram. Checker: howItRuns says \"The coach passes or shoots so the defenders adjust to the ball\" (howItRunsZh 教练传球或投篮). The plan's garbled line is \"The coach will or pass the ball to make sure the defenders adjust to where the ball is and they will pass back to coach\"; the shot comes only \"after a short period\". \"or shoots\" fills the gap with a guess, which the checkNote says was not done. Reduced to passing, as the steps have it.",
   "notDrawn": "The plan shows no diagram; the five lines are not placed precisely.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "rebounding.4"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|compete|Rebound & Score",
@@ -2700,7 +2744,15 @@
   "verification": "verified",
   "checkNote": "Checked against Jr. NBA MVP Plan 2 (Rebounding): the item agrees. Steps as printed; the plan's closing sentence is used as the point. No diagram.",
   "notDrawn": "The plan shows no diagram; three players in the paint, no set spots.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "rebounding.3"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|compete|4 on 4 Shell to Rebound",
@@ -4107,7 +4159,16 @@
    "summary": "The coach passes to the perimeter, defenders sprint from the baseline to close out, and it is played live with one shot: first 2 on 2, then 3 on 3.",
    "summaryZh": "教练把球传到外线，防守人从底线冲出扑防，随后打实战、每队一次投篮：先2对2，再3对3。"
   },
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16",
+   "U14"
+  ],
+  "rungs": [
+   "teamDefence.5"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U8|compete|Defense Wins Championships!",
@@ -4442,10 +4503,12 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
-   "footwork.2"
+   "footwork.2",
+   "footwork.1"
   ],
   "role": "technical",
   "series": {
@@ -4511,10 +4574,12 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
-   "footwork.2"
+   "footwork.2",
+   "footwork.1"
   ],
   "role": "technical",
   "series": {
@@ -4640,7 +4705,8 @@
   "notDrawn": "The source describes a stance and a slide, not a set-up — no positions to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "rungs": [
    "footwork.5"
@@ -4704,7 +4770,8 @@
   "notDrawn": "The dribbler goes anywhere on the court — no positions are fixed by the text.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "rungs": [
    "footwork.5"
@@ -4769,7 +4836,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4834,7 +4902,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4899,7 +4968,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
    "teamDefence.3"
@@ -4966,7 +5036,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
    "teamDefence.3"
@@ -5045,7 +5116,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
    "teamDefence.3"
@@ -5116,7 +5188,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
    "teamDefence.4"
@@ -5179,7 +5252,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
    "teamDefence.4"
@@ -5244,7 +5318,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
    "teamDefence.4"
@@ -5310,7 +5385,8 @@
   "notDrawn": "The source gives no set-up beyond 'a wing or baseline position' — no positions to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "rungs": [
    "teamDefence.5"
@@ -5372,7 +5448,8 @@
   "notDrawn": "The source gives no set-up — no positions to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "rungs": [
    "teamDefence.5"
@@ -5444,7 +5521,8 @@
   "notDrawn": "Only 'the right wing' and 'the top of the key' are named — no positions fixed.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "rungs": [
    "teamDefence.5"

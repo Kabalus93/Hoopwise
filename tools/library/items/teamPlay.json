@@ -51,7 +51,8 @@
   "suits": [
    "U8",
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "rungs": [
@@ -121,7 +122,8 @@
   "suits": [
    "U8",
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft",
   "rungs": [
@@ -3060,7 +3062,16 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plan 4: the item agrees. Steps and the two constraints as printed. No diagram in the plan.",
   "notDrawn": "The plan shows no diagram; the text names areas, not spots.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "rungs": [
+   "footwork.6"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U12|compete|3-Second Deny 1 on 1",
@@ -3204,7 +3215,16 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plans 4 and 10, which print the same text: the item agrees. Steps and scoring as printed. No figure is marked in either plan.",
   "notDrawn": "The plans show no diagram; the players start anywhere outside the 3-point line.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "rungs": [
+   "teamDefence.3"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U12|compete|Defending the 2-on-1 Drill",
@@ -3902,7 +3922,15 @@
     }
    ]
   },
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "shooting.6"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U14|compete|Using a Screen Shooting Game",
@@ -3942,7 +3970,15 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plan 7 (Shooting): the item agrees. Steps as printed — the plan itself says \"four repetitions each round\" and later \"alternate shooters after each set of three repetitions\"; both are kept as printed. No diagram in the plan.",
   "notDrawn": "The plan shows no diagram; the spots are named (corner, wing, top) but not fixed.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "screening.4"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|compete|Using a Screen 2 on 1 Game",
@@ -3984,7 +4020,15 @@
   "verification": "verified",
   "checkNote": "Checked against Starter Plan 5: the item agrees. Steps, scoring and the tactical load as printed (the plan's rotation sentence is garbled — \"Rotate the screener the offensive player to defense\" — so the steps keep only what is clear). No diagram in the plan.",
   "notDrawn": "The plan shows no diagram; the text names areas, not spots.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "screening.3"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|compete|Screening Reaction Bursts",
@@ -4042,7 +4086,15 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plans 5 and 11, which print the same text: the item agrees. Steps, key point and the four loads as printed. No figure in the plans.",
   "notDrawn": "The plans show no diagram; where the three attackers stand is left open.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "screening.5"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|compete|Half Court Spacing Drill",
@@ -6163,7 +6215,16 @@
   "verification": "verified",
   "checkNote": "Checked against MVP Plans 5 and 12, which print the same text: the item agrees. Steps as printed (no key points or loads, no diagram).",
   "notDrawn": "The plans show no diagram; the elbow, wing and top are named but the curl's path is not shown.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16",
+   "U14"
+  ],
+  "rungs": [
+   "screening.5"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U16|compete|Pick & Pop Shooting",
@@ -6593,7 +6654,16 @@
   "verification": "verified",
   "checkNote": "Checked against MVP Plan 3 (Shooting): the item agrees. Steps as printed (no key points, loads or diagram). Chinese: pocket pass is 塞球 (glossary).",
   "notDrawn": "The plan shows no diagram (the Pick & Pop figures in MVP Plan 2 show the same set-up, but they belong to that drill).",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16",
+   "U14"
+  ],
+  "rungs": [
+   "screening.5"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U16|compete|Slip Pass Drill",
@@ -7214,7 +7284,8 @@
   "notDrawn": "The book shows no diagram for this skill (text and photographs only); the lines are named (baseline, wing) but their spots are not fixed.",
   "suits": [
    "U10",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
    "teamOffence.3"
@@ -7282,7 +7353,8 @@
   "notDrawn": "The book shows no diagram for this skill (text and photographs only) and the text does not fix every position.",
   "suits": [
    "U10",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
    "teamOffence.3"
@@ -7349,7 +7421,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
    "teamOffence.4"
@@ -7417,7 +7490,8 @@
   "notDrawn": "The book shows no diagram (text and photographs only); teams play freely on the half court, so there are no fixed positions to draw.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "rungs": [
    "teamOffence.4"
@@ -7485,7 +7559,8 @@
   "notDrawn": "The book shows no diagram for this skill and gives no set-up to draw; the sets it names have no fixed spots.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "rungs": [
    "teamOffence.4"
@@ -7549,7 +7624,8 @@
   "notDrawn": "The book shows no diagram for this skill and gives no set-up; lanes are named, not placed.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "rungs": [
    "teamOffence.5"
@@ -7613,7 +7689,8 @@
   "notDrawn": "The book shows no diagram (text and photographs only); players are placed by lines and areas, not fixed spots.",
   "suits": [
    "U10",
-   "U12"
+   "U12",
+   "U14"
   ],
   "rungs": [
    "teamOffence.5"
@@ -7685,6 +7762,15 @@
   ],
   "verification": "verified",
   "checkNote": "New, from the USA Basketball guidebook, second edition, printed p.296–297 (PDF page 150), checked on the rendered page. Steps are the skill's bullets in order, the three breakdown drills last as printed; points its points of emphasis. The book's bullet 'the cutthroat drill … is one of the best to teach the motion game' points to the library's new Cutthroat (teamOffence.4); it is not repeated here. Advanced level, so it suits U10 and U12. Note: the DBB mini guide's 4 v 4 (this slot's game) bans screens and hand-offs in mini games; the book teaches them at this level. Guide: teamOffence.5, technical ('half-court spacing and motion'). Checker: pointsZh[4] dropped 'low' (the book: 'should be low – shoulder to hip of screener'); added 身体要低. Guide: taken out of the U10 rung map (teamOffence.5) because it teaches screens, which the Guide closes before U14 (handoff, closed tactics); kept in the library.",
-  "notDrawn": "The book shows no diagram for this skill; motion has no predetermined movement, so there are no positions to draw."
+  "notDrawn": "The book shows no diagram for this skill; motion has no predetermined movement, so there are no positions to draw.",
+  "suits": [
+   "U10",
+   "U14"
+  ],
+  "rungs": [
+   "teamOffence.5"
+  ],
+  "role": "technical",
+  "status": "draft"
  }
 ]

@@ -292,7 +292,16 @@
   "verification": "verified",
   "checkNote": "Checked against MVP Plan 4 (Team Concepts): the item agrees. Steps as printed (the plan's sentence ends 'before adding the pass in and letting the play', read as letting them play). No key points.",
   "notDrawn": "The plan shows no figure for this drill (the page's only images belong to other drills).",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16",
+   "U14"
+  ],
+  "rungs": [
+   "screening.6"
+  ],
+  "role": "technical",
+  "status": "draft"
  },
  {
   "key": "U16|compete|BIGS: Pick & Roll Reads-Rotation",

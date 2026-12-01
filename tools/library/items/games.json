@@ -3357,7 +3357,16 @@
   "verification": "verified",
   "checkNote": "Checked against Jr. NBA Starter Plan 2; Starter Plan 9 and All-Star Plan 5 print the same text. The item agrees. Steps and both loads as printed (the plan's \"The 6 players who do not have bibs\" is given as \"the players\"). Checker: Chinese: howItRunsZh says 号码背心 (a numbered vest) where the steps and the glossary say 训练背心 (bib).",
   "notDrawn": "A tag game played anywhere inside the area — the source shows no figure and fixes no positions.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U10",
+   "U14"
+  ],
+  "rungs": [
+   "footwork.4"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U10|smallGames|The Chase Game",
@@ -3549,7 +3558,16 @@
     }
    ]
   },
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U10",
+   "U14"
+  ],
+  "rungs": [
+   "ballHandling.1"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U10|smallGames|Jail Break",
@@ -4403,7 +4421,8 @@
   "notDrawn": "The plans' diagram is only a placeholder, and the coach may pass to either block, which decides who defends.",
   "zhReviewed": false,
   "suits": [
-   "U12"
+   "U12",
+   "U14"
   ],
   "rungs": [
    "shooting.6"
@@ -4705,7 +4724,16 @@
   "verification": "corrected",
   "checkNote": "Checked against All-Star Plan 1. The item left out one printed rule — defenders may not switch off-ball screens, or the offence gets a point; added. Otherwise it agrees; steps and the tactical load as printed.",
   "notDrawn": "The plan shows no diagram; the offence starts \"at various points around the arc\".",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U12",
+   "U14"
+  ],
+  "rungs": [
+   "footwork.7"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U12|game|Post 3 on 3 Game",
@@ -5244,7 +5272,15 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plan 12 (8 taggers) and MVP Plan 6 (20 seconds each); same text. The item agrees; steps, key point and the adjustment as printed.",
   "notDrawn": "A tag game anywhere in half court — no positions to draw.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "passing.1"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|smallGames|Breakout Dribble",
@@ -5294,7 +5330,15 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plans 8 and 12 (same text). The item agrees; steps and all four loads as printed. The plan gives no size for the square.",
   "notDrawn": "The plan shows no diagram and gives no size or place for the square.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "ballHandling.5"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|smallGames|Partner Running Pass Drill",
@@ -5344,7 +5388,15 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plan 9 and MVP Plan 8 (same text). The item agrees; steps, key points and the technical load as printed. \"8 to 1\" in the heading suggests the pass count comes down each round; the text only gives 8 for the first round.",
   "notDrawn": "The plan shows no diagram; the trio runs the length of the court passing freely.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "passing.4"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|smallGames|Around the World – Makes!",
@@ -5382,7 +5434,15 @@
   "verification": "corrected",
   "checkNote": "Checked against MVP Plan 8. The item agrees; steps as printed. The plan does not say where the five cones go. Not a duplicate of shooting's \"Around the World\" (Mini / Start Coaching, every player shoots each spot) or Rookie Plan 11's version (3 shots each, most makes wins). Checker: sourcePage names the wrong part of the plan: in MVP Plan 8 it is under Competing, not Building Skills – Shooting. Content agrees.",
   "notDrawn": "The plan does not say where the five shooting spots are.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "shooting.1"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|smallGames|25 Point Free Throw Game",
@@ -6078,7 +6138,15 @@
     }
    ]
   },
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "teamOffence.3"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|game|5 on 1 Build Up",
@@ -6242,7 +6310,15 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plans 3 and 6 and MVP Plan 8 (same text). The item agrees; steps as printed.",
   "notDrawn": "A game situation, not a set of positions.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U14"
+  ],
+  "rungs": [
+   "teamOffence.6"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U14|game|Small-sided ladder",
@@ -6356,7 +6432,16 @@
   "verification": "verified",
   "checkNote": "Checked against MVP Plans 6 and 12 (same text). The item agrees; steps and the closing note as printed.",
   "notDrawn": "Free passing play; the plan shows no diagram.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16",
+   "U14"
+  ],
+  "rungs": [
+   "teamOffence.1"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U16|smallGames|Circle Trap 3 on 3",
@@ -6404,7 +6489,16 @@
   "verification": "verified",
   "checkNote": "Checked against All-Star Plan 8. The item agrees; steps (with the coach's \"change\") and the three loads as printed. Glossary: trap → 包夹 (new, unconfirmed).",
   "notDrawn": "The plan shows no diagram and gives no size for the circle.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16",
+   "U14"
+  ],
+  "rungs": [
+   "passing.7"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U16|smallGames|Beating 2 Defenders",
@@ -6828,7 +6922,16 @@
     }
    ]
   },
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U16",
+   "U14"
+  ],
+  "rungs": [
+   "teamOffence.5"
+  ],
+  "role": "game",
+  "status": "draft"
  },
  {
   "key": "U16|game|3 on 3 Dictated – Screen the Screener",
@@ -7272,7 +7375,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft"
  },
@@ -7465,10 +7569,12 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "rungs": [
-   "footwork.2"
+   "footwork.2",
+   "footwork.1"
   ],
   "role": "game"
  },
@@ -7723,7 +7829,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft"
  },
@@ -7973,7 +8080,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft"
  },
@@ -8155,7 +8263,8 @@
   "suits": [
    "U10",
    "U12",
-   "U8"
+   "U8",
+   "U14"
   ],
   "status": "draft"
  },
@@ -8750,7 +8859,8 @@
   ],
   "role": "game",
   "suits": [
-   "U12"
+   "U12",
+   "U14"
   ],
   "status": "draft"
  }

@@ -1,0 +1,385 @@
+{
+  "age": "U14",
+  "track": "C",
+  "draft": true,
+  "entry": 1,
+  "target": 4,
+  "summary": "Takes a beginner of 12 or 13 through the whole Introductory level in one phase, then through the Foundational level: protecting and handling the ball, pivots, the overhead and wrap-around passes, form shooting, then dribble moves on the move, passing on the move, lay-ups and shooting off a pass, the block-out, and the first screens, ending in 5 v 5.",
+  "summaryZh": "带12至13岁的初学者用一个阶段学完入门级，然后学完基础级：护球与控球、转身、头上传球和绕身击地传球、投篮基本动作，再到行进间运球变向、行进间传接球、上篮和接球投篮、卡位，以及最初的掩护，最后进入五对五。",
+  "note": "DRAFT, written by Claude on 2 Dec 2026 for Luther's review. C covers four stages in one season, so its phases do not follow the framework's four purposes one for one: phase 1 is the whole Introductory level (stages 1 and 2). The one-new-rung rule is relaxed for the Introductory level at U14 C, as Luther relaxed it for ball handling 1 to 2 at U10, so that stage 4 keeps its two phases: footwork, passing and shooting 1 and 2 are one slot each (U12 C, span 1 to 3, did not merge; the difference is the extra stage). Phase 1 therefore packs ten rungs' worth of content into 20 sessions, phase 2 the first Foundational stage, phases 3 and 4 the second, split like U10 B's stage 4 (ball handling, passing and shooting 4 across two phases). Screening opens at U14: C meets it in phase 4 (setting and using a screen), once the stage 4 footwork and passing are in. Older beginners may climb the series faster; the phases stay 20 sessions. Team offence 2 is not used: running lanes and spacing to markers are inside team offence 3 and passing 4 here. Inbounding (the other part of team offence 2) is not taught before the 5 v 5 exit: it comes back only in team offence 6, which C does not reach.",
+  "phases": [
+    {
+      "phase": 1,
+      "purpose": "Entry test, then the whole Introductory level",
+      "purposeZh": "入学测试，然后学完整个入门级",
+      "entryTest": true,
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.1",
+            "ballHandling.2"
+          ],
+          "text": "Ball handling 1 to 2."
+        },
+        {
+          "rungs": [
+            "footwork.1",
+            "footwork.2"
+          ],
+          "text": "Footwork 1 to 2."
+        },
+        {
+          "rungs": [
+            "passing.1",
+            "passing.2"
+          ],
+          "text": "Passing 1 to 2."
+        },
+        {
+          "rungs": [
+            "shooting.1",
+            "shooting.2"
+          ],
+          "text": "Shooting 1 to 2."
+        },
+        {
+          "rungs": [
+            "rebounding.1",
+            "rebounding.2"
+          ],
+          "text": "Rebounding 1 to 2."
+        }
+      ],
+      "game": {
+        "text": "Team offence 1: 1st to 50. Team defence 1 to 2: 1 on 1 — 3 stops.",
+        "teamRungs": [
+          "teamOffence.1",
+          "teamDefence.1",
+          "teamDefence.2"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.1"
+          },
+          {
+            "rung": "teamDefence.1"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.1",
+            "ballHandling.2"
+          ],
+          "from": "first",
+          "text": "The dribbling series from its first level"
+        }
+      ],
+      "checks": [
+        "Dribbles on the spot and forward at a sprint with each hand, head up.",
+        "Runs to a jump stop on a spot and lands balanced; pivots on one foot; slides sideways in a stance without crossing the feet.",
+        "Makes a bounce pass and a chest pass to a teammate and catches a teammate's pass on a jump stop.",
+        "Shoots at the hoop with balance, elbow, eyes and follow-through.",
+        "Snatches a rebound with two hands and pulls it to the chin.",
+        "Spreads out about 12 feet from teammates and stays between their player and the basket."
+      ],
+      "checksZh": [
+        "左右手原地运球和快跑中向前运球，抬头。",
+        "跑到指定点跳步急停，落地平稳；以一只脚为轴转身；保持防守姿势横滑步，两脚不交叉。",
+        "向队友做击地传球和胸前传球，跳步急停接住队友的传球。",
+        "投篮时做到平衡、肘部、眼睛和随球动作。",
+        "双手抢下篮板球并拉到下巴位置。",
+        "与队友拉开约4米距离，防守时站在对手和篮筐之间。"
+      ]
+    },
+    {
+      "phase": 2,
+      "purpose": "The first Foundational stage",
+      "purposeZh": "基础级第一阶段",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.3"
+          ],
+          "text": "Ball handling 3."
+        },
+        {
+          "rungs": [
+            "footwork.3"
+          ],
+          "text": "Footwork 3."
+        },
+        {
+          "rungs": [
+            "passing.3"
+          ],
+          "text": "Passing 3."
+        },
+        {
+          "rungs": [
+            "shooting.3"
+          ],
+          "text": "Shooting 3."
+        },
+        {
+          "rungs": [
+            "rebounding.3"
+          ],
+          "text": "Rebounding 3."
+        }
+      ],
+      "game": {
+        "text": "Team defence 3: 3 on 3 deny",
+        "teamRungs": [
+          "teamDefence.3"
+        ],
+        "forms": [
+          {
+            "rung": "teamDefence.3"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.1",
+            "ballHandling.2",
+            "footwork.1",
+            "footwork.2",
+            "passing.1",
+            "passing.2",
+            "shooting.1",
+            "shooting.2"
+          ],
+          "from": "top",
+          "text": "The Introductory rungs at the top level of their series",
+          "reading": "the phase 1 targets but rebounding, which moves on to stage 3"
+        }
+      ],
+      "checks": [
+        "Protects the ball in triple threat against a partner and keeps a stationary dribble going: rhythm, figure 8, pendulum, behind the back.",
+        "Pivots front and reverse through 180 degrees with the ball.",
+        "Throws an overhead pass and a wrap-around bounce pass, uses a pass fake and steps to meet the pass.",
+        "One-hand form from one step out; a two-hand shot with a jump; shoots from a self-pass and a hop.",
+        "Scores or passes after an offensive rebound.",
+        "Denies the pass to their player on the wing."
+      ],
+      "checksZh": [
+        "面对搭档以三威胁姿势护球，并保持原地运球：节奏、8字、钟摆、背后运球。",
+        "持球做180度前转身和后转身。",
+        "做头上传球和绕身击地传球，会用假传球，并上步迎球。",
+        "离篮一步单手投篮动作；双手起跳投篮；自抛球后投篮和小跳步投篮。",
+        "抢到进攻篮板后投篮或传球。",
+        "在侧翼阻绝对手接球。"
+      ]
+    },
+    {
+      "phase": 3,
+      "purpose": "Introduce stage 4",
+      "purposeZh": "引入第四阶段",
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.4"
+          ],
+          "part": 1,
+          "covers": "Speed dribble, crossover, retreat crossover, hesitation.",
+          "text": "Ball handling 4, first half: speed dribble, crossover, retreat crossover, hesitation."
+        },
+        {
+          "rungs": [
+            "footwork.4"
+          ],
+          "text": "Footwork 4."
+        },
+        {
+          "rungs": [
+            "passing.4"
+          ],
+          "part": 1,
+          "covers": "Four-corner passing, full-court passing lay-ups.",
+          "text": "Passing 4, first half: four-corner passing, full-court passing lay-ups."
+        },
+        {
+          "rungs": [
+            "shooting.4"
+          ],
+          "part": 1,
+          "covers": "Strong-side lay-ups, shooting from a pass while standing.",
+          "text": "Shooting 4, first half: strong-side lay-ups, shooting from a pass while standing."
+        },
+        {
+          "rungs": [
+            "rebounding.4"
+          ],
+          "text": "Rebounding 4."
+        }
+      ],
+      "game": {
+        "text": "Team offence 3: 11-person transition",
+        "teamRungs": [
+          "teamOffence.3"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.3"
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "ballHandling.3"
+          ],
+          "text": "Ball handling 3."
+        },
+        {
+          "rungs": [
+            "footwork.3"
+          ],
+          "text": "Footwork 3."
+        },
+        {
+          "rungs": [
+            "passing.3"
+          ],
+          "text": "Passing 3."
+        },
+        {
+          "rungs": [
+            "shooting.3"
+          ],
+          "text": "Shooting 3."
+        }
+      ],
+      "checks": [
+        "Speed dribbles the length of the court with each hand; uses a crossover, a retreat crossover and a hesitation on the move.",
+        "Changes direction and speed under control, pushing off the foot opposite the new direction.",
+        "Completes four-corner passing and a full-court passing lay-up without a travel.",
+        "Makes strong-side lay-ups with each hand and shoots from a pass while standing.",
+        "Blocks out with a pivot, then makes an outlet pass.",
+        "In 3 on 2, the ball handler attacks the middle and the wings fill the lanes."
+      ],
+      "checksZh": [
+        "左右手全场快速运球；行进间会体前变向、后撤变向和犹豫运球。",
+        "在控制下变向变速，用与新方向相反的脚蹬地。",
+        "完成四角传球和全场传球上篮，不走步。",
+        "左右手强侧上篮，原地接球投篮。",
+        "转身卡位，然后出球传球。",
+        "三打二时持球人攻中路，两翼跑满跑道。"
+      ]
+    },
+    {
+      "phase": 4,
+      "purpose": "Stage 4 in full and the first screen, then 5 v 5 and the exit test",
+      "purposeZh": "完整掌握第四阶段和最初的掩护，然后五对五和期末测试",
+      "exitTest": true,
+      "targets": [
+        {
+          "rungs": [
+            "ballHandling.4"
+          ],
+          "part": 2,
+          "covers": "Behind the back, between the legs, spin.",
+          "text": "Ball handling 4, second half: behind the back, between the legs, spin."
+        },
+        {
+          "rungs": [
+            "passing.4"
+          ],
+          "part": 2,
+          "covers": "Side-centre-side, three-player weave, 2 on 1, 3 on 2.",
+          "text": "Passing 4, second half: side-centre-side, three-player weave, 2 on 1, 3 on 2."
+        },
+        {
+          "rungs": [
+            "shooting.4"
+          ],
+          "part": 2,
+          "covers": "Off a pass on the move, off one dribble, a free-throw routine.",
+          "text": "Shooting 4, second half: off a pass on the move, off one dribble, a free-throw routine."
+        },
+        {
+          "rungs": [
+            "screening.3"
+          ],
+          "text": "Screening 3: setting and using a screen."
+        }
+      ],
+      "game": {
+        "text": "Team offence 4: Cutthroat (with the rule 'after every pass, screen away' once screening 3 is in). Team defence 4: Shell drill — 4 on 4. Then Additive transition, building to 5 v 5.",
+        "teamRungs": [
+          "teamOffence.4",
+          "teamDefence.4"
+        ],
+        "forms": [
+          {
+            "rung": "teamOffence.4",
+            "rule": "After every pass, go screen a teammate off the ball"
+          },
+          {
+            "rung": "teamDefence.4"
+          },
+          {
+            "rung": "teamOffence.5",
+            "gameOnly": true
+          }
+        ]
+      },
+      "routine": [
+        {
+          "rungs": [
+            "footwork.4"
+          ],
+          "text": "Footwork 4."
+        },
+        {
+          "rungs": [
+            "ballHandling.4"
+          ],
+          "part": 1,
+          "text": "The stage 4 dribble moves from phase 3."
+        },
+        {
+          "rungs": [
+            "passing.4"
+          ],
+          "part": 1,
+          "text": "The passing on the move from phase 3."
+        },
+        {
+          "rungs": [
+            "shooting.4"
+          ],
+          "part": 1,
+          "text": "Lay-ups and shooting from a pass from phase 3."
+        },
+        {
+          "rungs": [
+            "rebounding.4"
+          ],
+          "text": "Rebounding 4."
+        }
+      ],
+      "checks": [
+        "Exit test.",
+        "Uses every stage 4 dribble move on the move, including behind the back, between the legs and the spin.",
+        "Completes a three-player weave, a 2 on 1 and a 3 on 2.",
+        "Shoots off a pass on the move and off one dribble; has a free-throw routine.",
+        "Sets a legal screen (jump stop, wide base, arms in) and uses one (jab step away, shoulder to the screener's hip, hands up).",
+        "Moves after every pass in the half court; helps from the weak side and gets back on defence.",
+        "Keeps the stage 4 skills in 5 v 5."
+      ],
+      "checksZh": [
+        "期末测试。",
+        "行进间会用第四阶段的全部运球动作，包括背后、胯下和转身运球。",
+        "完成三人8字传球、二打一和三打二。",
+        "行进间接球投篮和一次运球后投篮；有自己的罚球程序。",
+        "做合法掩护（跳步急停、两脚开立、手臂收紧），并会借掩护（反方向试探步、肩贴掩护人的髋部、举手要球）。",
+        "半场进攻中每次传球后都移动；从弱侧协防，并及时退防。",
+        "在五对五中保持第四阶段技能。"
+      ]
+    }
+  ]
+}

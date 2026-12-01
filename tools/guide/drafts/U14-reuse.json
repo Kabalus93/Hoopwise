@@ -1,0 +1,887 @@
+{
+ "U8|routine|Holding the ball and triple threat": {
+  "slot": "ballHandling.1",
+  "role": "technical",
+  "why": "Ball handling 1 to 2 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U8|compete|First dribble record": {
+  "slot": "ballHandling.1",
+  "role": "technical",
+  "why": "Ball handling 1 to 2 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U8|routine|Dribbling in a Linear Path": {
+  "slot": "ballHandling.1",
+  "role": "technical",
+  "why": "Ball handling 1 to 2 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|smallGames|The Chase Game": {
+  "slot": "ballHandling.1",
+  "role": "game",
+  "why": "Ball handling 1 to 2 game at U14 (Jr. NBA All-Star Plan 5): Everyone dribbles; a chaser tries to tag the next player before they reach the far baseline, so the speed dribble at a sprint, under control, is what wins."
+ },
+ "U10|routine|Triple threat with a partner": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Ball handling 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Straight-arm taps": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Ball handling 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Around the body": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Ball handling 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Around the knees, moving the feet": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Ball handling 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Figure 8 around the legs, no dribble": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Ball handling 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Wall dribbling": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Ball handling 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Rhythm dribble": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Ball handling 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Figure 8 dribble, standing": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Ball handling 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Single-arm pendulum dribble, in front": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Ball handling 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Single-arm pendulum dribble, at the side": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Ball handling 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Double-arm pendulum dribble": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Ball handling 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Behind-the-back dribble, standing": {
+  "slot": "ballHandling.3",
+  "role": "technical",
+  "why": "Ball handling 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|smallGames|Dribble king": {
+  "slot": "ballHandling.3",
+  "role": "game",
+  "why": "Ball handling 3 game at U14 (DBB mini guide p.40), as in the U10 and U12 rung map: From the DBB mini guide, which is written for U8 to U12: kept at U14 because the game is age-neutral and no MVP or All-Star plan, nor the guidebook, has one this skill wins (Luther's review)."
+ },
+ "U10|routine|Speed dribble, baseline to baseline": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Ball handling 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Crossover dribble, zigzag": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Ball handling 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Retreat-crossover dribble": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Ball handling 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Hesitation dribble": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Ball handling 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Behind-the-back dribble on the move": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Ball handling 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Between-the-legs dribble on the move": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Ball handling 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Spin dribble on the move": {
+  "slot": "ballHandling.4",
+  "role": "technical",
+  "why": "Ball handling 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|compete|1 on 1 Half-court": {
+  "slot": "ballHandling.4",
+  "role": "game",
+  "why": "Ball handling 4 game at U14 (Jr. NBA All-Star Plan 2): The attacker must dribble from half court to the baseline in 8 seconds against live defence, three rounds with the defender starting in front, beside, then behind: speed dribble, crossover, retreat and hesitation win it."
+ },
+ "U10|routine|Between the legs, one dribble, standing": {
+  "slot": "ballHandling.5",
+  "role": "technical",
+  "why": "Ball handling 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Between the legs, two dribbles, standing": {
+  "slot": "ballHandling.5",
+  "role": "technical",
+  "why": "Ball handling 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|In-and-out dribble progression": {
+  "slot": "ballHandling.5",
+  "role": "technical",
+  "why": "Ball handling 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Combination dribble moves": {
+  "slot": "ballHandling.5",
+  "role": "technical",
+  "why": "Ball handling 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U14|smallGames|Breakout Dribble": {
+  "slot": "ballHandling.5",
+  "role": "game",
+  "why": "Ball handling 5 game at U14 (Jr. NBA All-Star Plan 8): One dribbler breaks out of a square of four defenders who may only slide along its sides, within 5–8 seconds: linked moves (in-and-out, combinations) win it."
+ },
+ "U12|routine|Two-ball speed dribble, baseline to baseline": {
+  "slot": "ballHandling.6",
+  "role": "technical",
+  "why": "Ball handling 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|Two-ball crossover, zigzag": {
+  "slot": "ballHandling.6",
+  "role": "technical",
+  "why": "Ball handling 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|Two-ball behind the back and between the legs, zigzag": {
+  "slot": "ballHandling.6",
+  "role": "technical",
+  "why": "Ball handling 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|Two-ball dribbling into a pass to a stationary target": {
+  "slot": "ballHandling.6",
+  "role": "technical",
+  "why": "Ball handling 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|smallGames|Dribble relay with two balls": {
+  "slot": "ballHandling.6",
+  "role": "game",
+  "why": "Ball handling 6 game at U14 (DBB mini guide p.40), as in the U12 rung map: Relay teams race with the speed dribble, hand changes and ball-handling tasks; the harder version dribbles two balls."
+ },
+ "U14|routine|Catch a Second Ball Series": {
+  "slot": "ballHandling.7",
+  "role": "technical",
+  "why": "Ball handling 7 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U8|routine|Running, Pivoting, and Body Control": {
+  "slot": "footwork.1",
+  "role": "technical",
+  "why": "Footwork 1 to 2 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Defensive stance": {
+  "slot": "footwork.1",
+  "role": "technical",
+  "why": "Footwork 1 to 2 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U10|routine|Sliding sideways in the defensive stance": {
+  "slot": "footwork.1",
+  "role": "technical",
+  "why": "Footwork 1 to 2 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U8|compete|Windows Defensive Slide Drill": {
+  "slot": "footwork.1",
+  "role": "technical",
+  "why": "Footwork 1 to 2 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U10|smallGames|Freeze": {
+  "slot": "footwork.1",
+  "role": "game",
+  "why": "Footwork 1 to 2 game at U14 (DBB mini guide p.42): The group dribbles towards the iceman and must stop dead, balanced, when he turns: the stop is what wins."
+ },
+ "U8|compete|Forward Pivot Basic; Reverse Pivot Drill": {
+  "slot": "footwork.3",
+  "role": "technical",
+  "why": "Footwork 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Front and reverse pivots": {
+  "slot": "footwork.3",
+  "role": "technical",
+  "why": "Footwork 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|compete|Pivot 1 on 1": {
+  "slot": "footwork.3",
+  "role": "game",
+  "why": "Footwork 3 game at U14 (Jr. NBA All-Star Plan 2): No dribble: the attacker must pivot, front or reverse, to make space for the shot against pressure; the coach can name the pivot."
+ },
+ "U10|routine|Changing direction and speed": {
+  "slot": "footwork.4",
+  "role": "technical",
+  "why": "Footwork 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|smallGames|Team Tag": {
+  "slot": "footwork.4",
+  "role": "game",
+  "why": "Footwork 4 game at U14 (Jr. NBA All-Star Plan 5): Tag between two teams, without a ball: changing direction and speed under control is how a player escapes."
+ },
+ "U10|routine|Defensive stance against the ball handler": {
+  "slot": "footwork.5",
+  "role": "technical",
+  "why": "Footwork 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|360-degree movement: guiding the dribbler": {
+  "slot": "footwork.5",
+  "role": "technical",
+  "why": "Footwork 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U14|compete|Full Court Man to Man": {
+  "slot": "footwork.5",
+  "role": "game",
+  "why": "Footwork 5 game at U14 (Jr. NBA All-Star Plan 8): Pairs on half the court's width: the defender tries to turn the dribbler as often as possible, sliding and running to get back in front — stance and 360-degree movement win it."
+ },
+ "U12|routine|Pivoting at game speed": {
+  "slot": "footwork.6",
+  "role": "technical",
+  "why": "Footwork 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|Cutting to change direction and speed": {
+  "slot": "footwork.6",
+  "role": "technical",
+  "why": "Footwork 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|compete|Get Open 1 on 1 from Wing": {
+  "slot": "footwork.6",
+  "role": "game",
+  "why": "Footwork 6 game at U14 (Jr. NBA All-Star Plan 4): The attacker must get open against a denying defender within 5 seconds and catch near the arc, then plays 1 on 1: the cut to change direction and speed is what wins."
+ },
+ "U14|routine|Reverse Pivot Series": {
+  "slot": "footwork.7",
+  "role": "technical",
+  "why": "Footwork 7 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U12|game|3 on 3 No Dribble Game": {
+  "slot": "footwork.7",
+  "role": "game",
+  "why": "Footwork 7 game at U14 (Jr. NBA All-Star Plan 1): Live 3 on 3 with no dribbling by the offence: a team keeps and moves the ball only by pivoting to open passes and by sharp cuts, which is this rung at team level."
+ },
+ "U8|routine|Catch your own dribble": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Passing 1 to 2 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U8|routine|Bounce pass and chest pass to a coach": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Passing 1 to 2 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U8|compete|Stationary Wall Passing – Chest": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Passing 1 to 2 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U8|routine|Basic passes: against the wall, then in two lines": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Passing 1 to 2 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Two-hand bounce pass to a teammate": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Passing 1 to 2 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U10|routine|One-hand bounce pass to a teammate": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Passing 1 to 2 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U10|routine|Two-hand chest pass to a teammate": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Passing 1 to 2 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U10|routine|One-hand chest pass to a teammate": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Passing 1 to 2 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U10|routine|Catching a teammate's bounce and chest passes": {
+  "slot": "passing.1",
+  "role": "technical",
+  "why": "Passing 1 to 2 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U14|smallGames|Ball Tag Game": {
+  "slot": "passing.1",
+  "role": "game",
+  "why": "Passing 1 to 2 game at U14 (Jr. NBA All-Star Plan 12): The player holding the ball cannot be tagged, so the team saves a player by passing to them before the tagger arrives: a quick, catchable pass to a teammate is what wins."
+ },
+ "U10|routine|Wrap-around bounce pass: the hand motion": {
+  "slot": "passing.3",
+  "role": "technical",
+  "why": "Passing 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Wrap-around bounce pass: the footwork": {
+  "slot": "passing.3",
+  "role": "technical",
+  "why": "Passing 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Overhead pass": {
+  "slot": "passing.3",
+  "role": "technical",
+  "why": "Passing 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Fake pass with three players": {
+  "slot": "passing.3",
+  "role": "technical",
+  "why": "Passing 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Imperfect pass: block, grab, chin": {
+  "slot": "passing.3",
+  "role": "technical",
+  "why": "Passing 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|smallGames|Tiger ball": {
+  "slot": "passing.3",
+  "role": "game",
+  "why": "Passing 3 game at U14 (DBB mini guide p.53), as in the U10 and U12 rung map: From the DBB mini guide, which is written for U8 to U12: kept at U14 because the game is age-neutral and no MVP or All-Star plan, nor the guidebook, has one this skill wins (Luther's review)."
+ },
+ "U10|routine|Passing and catching on the move": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Passing 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Pass into the run behind an obstacle": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Passing 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Four-corner passing": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Passing 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Full-court passing lay-ups": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Passing 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Side-centre-side passing": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Passing 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Three-player weave": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Passing 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|Half-court two-on-one": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Passing 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|Full-court two-on-one": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Passing 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|Full-court two-on-one blitz": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Passing 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|Half-court three-on-two": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Passing 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|Full-court three-on-two blitz": {
+  "slot": "passing.4",
+  "role": "technical",
+  "why": "Passing 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U14|smallGames|Partner Running Pass Drill": {
+  "slot": "passing.4",
+  "role": "game",
+  "why": "Passing 4 game at U14 (Jr. NBA All-Star Plan 9): Two passers run the length of the court against a live defender between them and must complete a set number of passes (8 the first round) before the lay-up: passing and catching on the move wins it."
+ },
+ "U10|routine|Two-ball partner passing: one-hand chest and bounce": {
+  "slot": "passing.5",
+  "role": "technical",
+  "why": "Passing 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Above-shoulder passing with two balls": {
+  "slot": "passing.5",
+  "role": "technical",
+  "why": "Passing 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Passing off the dribble": {
+  "slot": "passing.5",
+  "role": "technical",
+  "why": "Passing 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Perimeter entry pass": {
+  "slot": "passing.5",
+  "role": "technical",
+  "why": "Passing 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Post entry pass": {
+  "slot": "passing.5",
+  "role": "technical",
+  "why": "Passing 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Front pivot to open a passing lane": {
+  "slot": "passing.5",
+  "role": "technical",
+  "why": "Passing 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U14|compete|Pressure Timing Bursts": {
+  "slot": "passing.5",
+  "role": "game",
+  "why": "Passing 5 game at U14 (Jr. NBA All-Star Plan 9): The passer dribbles under pressure in a set area and must time a pass, away from the defender, to a cutter going to the wing while both defenders go for deflections; points per burst."
+ },
+ "U12|routine|Passing to suit the receiver and the shooter's pass": {
+  "slot": "passing.6",
+  "role": "technical",
+  "why": "Passing 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|Giving up position to gain possession": {
+  "slot": "passing.6",
+  "role": "technical",
+  "why": "Passing 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|Hand targets on the perimeter and in the post": {
+  "slot": "passing.6",
+  "role": "technical",
+  "why": "Passing 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U14|compete|2 on 1 Post Passing Game": {
+  "slot": "passing.6",
+  "role": "game",
+  "why": "Passing 6 game at U14 (Jr. NBA All-Star Plan 6), as in the U12 rung map: The post gives the target, the passer must read whether the defender plays behind, fronts or denies from the side and deliver the entry three times; then the defender guards the passer."
+ },
+ "U16|smallGames|Circle Trap 3 on 3": {
+  "slot": "passing.7",
+  "role": "game",
+  "why": "Passing 7 game at U14 (Jr. NBA All-Star Plan 8): Three attackers on a circle keep the ball against two trapping defenders and an interceptor (no solo traps): passing out of the double team, with the two off the ball adjusting their spacing, is what wins."
+ },
+ "U8|routine|Shooting form without a ball (B.E.E.F.)": {
+  "slot": "shooting.1",
+  "role": "technical",
+  "why": "Shooting 1 to 2 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U8|routine|Form shooting progression": {
+  "slot": "shooting.1",
+  "role": "technical",
+  "why": "Shooting 1 to 2 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U14|smallGames|Around the World – Makes!": {
+  "slot": "shooting.1",
+  "role": "game",
+  "why": "Shooting 1 to 2 game at U14 (Jr. NBA MVP Plan 8): Teams shoot from five cones until they have five makes at each, then rotate: making shots with the same form is what wins."
+ },
+ "U10|routine|One-hand form shooting": {
+  "slot": "shooting.3",
+  "role": "technical",
+  "why": "Shooting 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Two-hand form shooting, no jump": {
+  "slot": "shooting.3",
+  "role": "technical",
+  "why": "Shooting 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Two-hand form shooting with a jump": {
+  "slot": "shooting.3",
+  "role": "technical",
+  "why": "Shooting 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Two-hand shooting from a self-pass": {
+  "slot": "shooting.3",
+  "role": "technical",
+  "why": "Shooting 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Two-hand shooting from a hop": {
+  "slot": "shooting.3",
+  "role": "technical",
+  "why": "Shooting 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Five-minute warm-up shooting routine": {
+  "slot": "shooting.3",
+  "role": "technical",
+  "why": "Shooting 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|smallGames|Bump, no one out": {
+  "slot": "shooting.3",
+  "role": "game",
+  "why": "Shooting 3 game at U14 (DBB mini guide p.61), as in the U10 and U12 rung map: The version without elimination."
+ },
+ "U10|routine|Lay-ups from the strong side": {
+  "slot": "shooting.4",
+  "role": "technical",
+  "why": "Shooting 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Shooting from a pass, standing": {
+  "slot": "shooting.4",
+  "role": "technical",
+  "why": "Shooting 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Shooting off a pass, one-two step": {
+  "slot": "shooting.4",
+  "role": "technical",
+  "why": "Shooting 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Shooting off a pass, on a hop": {
+  "slot": "shooting.4",
+  "role": "technical",
+  "why": "Shooting 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Shooting off one dribble, one-two step": {
+  "slot": "shooting.4",
+  "role": "technical",
+  "why": "Shooting 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Free-throw routine": {
+  "slot": "shooting.4",
+  "role": "technical",
+  "why": "Shooting 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U14|compete|Partner Closeout Shooting": {
+  "slot": "shooting.4",
+  "role": "game",
+  "why": "Shooting 4 game at U14 (Jr. NBA All-Star Plan 8): The defender passes and closes out; the shooter reads it — shot if there is space, else one or two dribbles into a pull-up or a lay-up."
+ },
+ "U10|routine|Finger roll lay-up": {
+  "slot": "shooting.5",
+  "role": "technical",
+  "why": "Shooting 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Reverse lay-up": {
+  "slot": "shooting.5",
+  "role": "technical",
+  "why": "Shooting 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Three-way Mikan drill": {
+  "slot": "shooting.5",
+  "role": "technical",
+  "why": "Shooting 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Finishing a lay-up with contact": {
+  "slot": "shooting.5",
+  "role": "technical",
+  "why": "Shooting 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Shooting off the dribble on a hop": {
+  "slot": "shooting.5",
+  "role": "technical",
+  "why": "Shooting 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Shooting off the dribble, one-two step: open court and half court": {
+  "slot": "shooting.5",
+  "role": "technical",
+  "why": "Shooting 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|1 on 1 Finishing Game": {
+  "slot": "shooting.5",
+  "role": "game",
+  "why": "Shooting 5 game at U14 (Jr. NBA All-Star Plan 10): Two players race to finish first: one dribble only, then on the opposite side of the rim, then without the backboard — the finishes (finger roll, reverse) win it."
+ },
+ "U12|routine|Extending range to the three-point line": {
+  "slot": "shooting.6",
+  "role": "technical",
+  "why": "Shooting 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U14|compete|Using a Screen Shooting Drill": {
+  "slot": "shooting.6",
+  "role": "technical",
+  "why": "Shooting 6 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U12|routine|Post shooting off a pass: one-two step, reverse pivot, hop": {
+  "slot": "shooting.6",
+  "role": "technical",
+  "why": "Shooting 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|Post move progression on the low block": {
+  "slot": "shooting.6",
+  "role": "technical",
+  "why": "Shooting 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|smallGames|On the Block 1 on 1 Game": {
+  "slot": "shooting.6",
+  "role": "game",
+  "why": "Shooting 6 game at U14 (Jr. NBA All-Star Plan 4), as in the U12 rung map: Serves part 2 (the post) only."
+ },
+ "U16|routine|Floater Series": {
+  "slot": "shooting.7",
+  "role": "technical",
+  "why": "Shooting 7 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U12|routine|Open Step Back Breakdown Drill": {
+  "slot": "shooting.7",
+  "role": "technical",
+  "why": "Shooting 7 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U12|compete|Animal Layups": {
+  "slot": "shooting.7",
+  "role": "game",
+  "why": "Shooting 7 game at U14 (Jr. NBA All-Star Plan 3): Attackers with a ball try to score quickly while defenders without one try to steal, block or rebound and become attackers when they win a ball: finishing over and around a shot-blocker is what wins."
+ },
+ "U8|compete|Snatching the Basketball": {
+  "slot": "rebounding.1",
+  "role": "technical",
+  "why": "Rebounding 1 to 2 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|smallGames|Follow your shot": {
+  "slot": "rebounding.1",
+  "role": "game",
+  "why": "Rebounding 1 to 2 game at U14 (DBB mini guide p.62), as in the U10 and U12 rung map: From the DBB mini guide, which is written for U8 to U12: kept at U14 because the game is age-neutral and no MVP or All-Star plan, nor the guidebook, has one this skill wins (Luther's review)."
+ },
+ "U10|routine|After an offensive rebound, score or pass": {
+  "slot": "rebounding.3",
+  "role": "technical",
+  "why": "Rebounding 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U14|compete|Rebound & Score": {
+  "slot": "rebounding.3",
+  "role": "game",
+  "why": "Rebounding 3 game at U14 (Jr. NBA MVP Plan 2): Three players in the paint, the coach shoots: whoever rebounds must score in the paint against the other two; three scores and out."
+ },
+ "U10|routine|Body positioning and blocking out": {
+  "slot": "rebounding.4",
+  "role": "technical",
+  "why": "Rebounding 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|After the rebound, pivot and outlet pass": {
+  "slot": "rebounding.4",
+  "role": "technical",
+  "why": "Rebounding 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U14|compete|4 on 4 Rebounding": {
+  "slot": "rebounding.4",
+  "role": "game",
+  "why": "Rebounding 4 game at U14 (Jr. NBA MVP Plan 1): The defence adjusts to the coach's passes, then boxes out on the shot and must win five rebounds in a row to rotate off: the block-out wins it."
+ },
+ "U10|routine|Understanding the angles of the rebound": {
+  "slot": "rebounding.5",
+  "role": "technical",
+  "why": "Rebounding 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Movement for offensive rebounds": {
+  "slot": "rebounding.5",
+  "role": "technical",
+  "why": "Rebounding 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|Face-to-face block out": {
+  "slot": "rebounding.6",
+  "role": "technical",
+  "why": "Rebounding 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|Help-side block out": {
+  "slot": "rebounding.6",
+  "role": "technical",
+  "why": "Rebounding 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|Blocking out in rotation": {
+  "slot": "rebounding.6",
+  "role": "technical",
+  "why": "Rebounding 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|Blocking out when outnumbered": {
+  "slot": "rebounding.6",
+  "role": "technical",
+  "why": "Rebounding 6 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|compete|Square Rebounding": {
+  "slot": "rebounding.6",
+  "role": "game",
+  "why": "Rebounding 6 game at U14 (Jr. NBA All-Star Plan 8), as in the U12 rung map: 4 on 4: the coach calls the rotation (across, up and down, diagonal) before the shot, the defenders rotate and box out a new player — interior box-outs body to body, perimeter box-outs face to face — then play live."
+ },
+ "U14|compete|Using a Screen 2 on 1 Game": {
+  "slot": "screening.3",
+  "role": "game",
+  "why": "Screening 3 game at U14 (Jr. NBA Starter Plan 5): A screener who may not score sets an off-ball screen; the attacker has five seconds to use it, then plays 1 on 1."
+ },
+ "U14|compete|Using a Screen Shooting Game": {
+  "slot": "screening.4",
+  "role": "game",
+  "why": "Screening 4 game at U14 (Jr. NBA All-Star Plan 7): Passer, screener, shooter, defender: the defender plays each pin-down differently — under, trailing, over the top — and the shooter must read it (step back, curl, fade or cut behind to the basket); a point for an open shot, one more for a make, no dribbles."
+ },
+ "U16|compete|Curl & Pop Drill": {
+  "slot": "screening.5",
+  "role": "technical",
+  "why": "Screening 5 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U16|compete|Pocket Pass & Shoot": {
+  "slot": "screening.5",
+  "role": "technical",
+  "why": "Screening 5 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U14|compete|Screening Reaction Bursts": {
+  "slot": "screening.5",
+  "role": "game",
+  "why": "Screening 5 game at U14 (Jr. NBA All-Star Plan 5): 3 v 3 (or 3 v 2, 4 v 3) bursts: the screener screens the cutter's defender and the cutter reads it to get open for the shot; points for screen-and-score actions, then the defence may switch or trail."
+ },
+ "U16|compete|BIGS: Defending Post Cross Screen": {
+  "slot": "screening.6",
+  "role": "technical",
+  "why": "Screening 6 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U12|compete|Shell Drill – 4 on 4": {
+  "slot": "teamDefence.4",
+  "role": "game",
+  "why": "Team defence 4 game at U14 (Jr. NBA All-Star Plan 5): After five passes the ball is live; switch every possession (MVP Plan 5 plays it to 5 stops). Also screening 6's game at U14, under the plan's other load ('the offence can only score off a screening action')."
+ },
+ "U8|compete|One-on-One Tag Game": {
+  "slot": "teamDefence.1",
+  "role": "technical",
+  "why": "Team defence 1 to 2 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U14|compete|1 on 1 – 3 Stops": {
+  "slot": "teamDefence.1",
+  "role": "game",
+  "why": "Team defence 1 to 2 game at U14 (Jr. NBA MVP Plan 1): The defender must get a 1 on 1 stop against each attacker in turn — one wing, the top, then the other wing — before rotating: guarding one player between them and the basket is what wins."
+ },
+ "U10|routine|Full-court defence against a zigzag dribbler": {
+  "slot": "teamDefence.3",
+  "role": "technical",
+  "why": "Team defence 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|Alley drill": {
+  "slot": "teamDefence.3",
+  "role": "technical",
+  "why": "Team defence 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|One on one with one or two dribbles": {
+  "slot": "teamDefence.3",
+  "role": "technical",
+  "why": "Team defence 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|Cone drill: sprint around and defend the dribbler": {
+  "slot": "teamDefence.3",
+  "role": "technical",
+  "why": "Team defence 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|Deny the ball on the wing": {
+  "slot": "teamDefence.3",
+  "role": "technical",
+  "why": "Team defence 3 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|compete|3 on 3 Deny": {
+  "slot": "teamDefence.3",
+  "role": "game",
+  "why": "Team defence 3 game at U14 (Jr. NBA All-Star Plan 4): The attackers may only dribble around the arc and score only from a backdoor pass, 5–7 seconds a possession; the defence denies every pass."
+ },
+ "U10|routine|Help side defence": {
+  "slot": "teamDefence.4",
+  "role": "technical",
+  "why": "Team defence 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Rotation defence: over and down": {
+  "slot": "teamDefence.4",
+  "role": "technical",
+  "why": "Team defence 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|Three on two with a trailer": {
+  "slot": "teamDefence.4",
+  "role": "technical",
+  "why": "Team defence 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Closeouts: top foot, short and long": {
+  "slot": "teamDefence.5",
+  "role": "technical",
+  "why": "Team defence 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Defending the backdoor cut: open up or flip the head": {
+  "slot": "teamDefence.5",
+  "role": "technical",
+  "why": "Team defence 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Bumping cutters from denial": {
+  "slot": "teamDefence.5",
+  "role": "technical",
+  "why": "Team defence 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U12|routine|Post denial: up the line, X-step or bear hug": {
+  "slot": "teamDefence.5",
+  "role": "technical",
+  "why": "Team defence 5 technical work at U14: the same work as in the U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U16|compete|3 on 3 from Closeout": {
+  "slot": "teamDefence.5",
+  "role": "game",
+  "why": "Team defence 5 game at U14 (Jr. NBA MVP Plan 6): The coach passes to one of three attackers on the perimeter; three defenders sprint from the baseline, close out and play 3 on 3, one shot each."
+ },
+ "U8|compete|Proper Floor and Player Awareness": {
+  "slot": "teamOffence.1",
+  "role": "technical",
+  "why": "Team offence 1 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U8|compete|Recognizing Spots on the Floor": {
+  "slot": "teamOffence.1",
+  "role": "technical",
+  "why": "Team offence 1 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U16|smallGames|1st to 50": {
+  "slot": "teamOffence.1",
+  "role": "game",
+  "why": "Team offence 1 game at U14 (Jr. NBA MVP Plan 6): Five against five with no dribbles and no screens: every completed pass counts towards 50, and a steal or deflection gives the other team the ball (each keeps its count)."
+ },
+ "U10|routine|Lane responsibilities in transition": {
+  "slot": "teamOffence.3",
+  "role": "technical",
+  "why": "Team offence 3 technical work at U14: the same work as in the U10 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|Advantage opportunities in transition": {
+  "slot": "teamOffence.3",
+  "role": "technical",
+  "why": "Team offence 3 technical work at U14: the same work as in the U10 rung map; suits 12 and 13-year-olds."
+ },
+ "U14|game|11-Person Transition Drill": {
+  "slot": "teamOffence.3",
+  "role": "game",
+  "why": "Team offence 3 game at U14 (Jr. NBA All-Star Plan 7): Three attack two at one end; whoever wins the ball goes straight back with the two players waiting on that side, 3 on 2 the other way."
+ },
+ "U10|routine|Half-court spacing with basket cuts": {
+  "slot": "teamOffence.4",
+  "role": "technical",
+  "why": "Team offence 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Motion concepts": {
+  "slot": "teamOffence.4",
+  "role": "technical",
+  "why": "Team offence 4 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|Cutthroat": {
+  "slot": "teamOffence.4",
+  "role": "game",
+  "why": "Team offence 4 game at U14 (USA Basketball p.199–201): Teams of four: square up on every catch, move after every pass, thank the passer on a score; a team that scores stays on."
+ },
+ "U10|routine|Primary and secondary transition": {
+  "slot": "teamOffence.5",
+  "role": "technical",
+  "why": "Team offence 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|compete|Continuous three on two: advantage or disadvantage": {
+  "slot": "teamOffence.5",
+  "role": "technical",
+  "why": "Team offence 5 technical work at U14: the same work as in the U10 and U12 rung map; suits 12 and 13-year-olds."
+ },
+ "U10|routine|Half-court spacing and motion with screens": {
+  "slot": "teamOffence.5",
+  "role": "technical",
+  "why": "Team offence 5 technical work at U14: this drill is the rung's work and suits 12 and 13-year-olds."
+ },
+ "U16|game|Additive Transition": {
+  "slot": "teamOffence.5",
+  "role": "game",
+  "why": "Team offence 5 game at U14 (Jr. NBA MVP Plan 9): Full court, starting 2 on 1; every shot or turnover adds a player to the side now attacking — 2 on 2, 3 on 2, 3 on 3, 4 on 3, 4 on 4, 5 on 4 — until 5 on 5."
+ },
+ "U14|game|5 on 5 Situational Play": {
+  "slot": "teamOffence.6",
+  "role": "game",
+  "why": "Team offence 6 game at U14 (Jr. NBA All-Star Plan 3): Teams are given a game situation — up 1 with the ball and 45 seconds left, down 2 with 2:30 left — and play it out: managing time and score is what wins."
+ }
+}
