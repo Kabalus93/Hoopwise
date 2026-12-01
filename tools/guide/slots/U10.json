@@ -727,14 +727,20 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Full-court defence against a zigzag dribbler",
+          "U10|compete|Alley drill",
+          "U10|compete|One on one with one or two dribbles",
+          "U10|compete|Cone drill: sprint around and defend the dribbler",
+          "U10|compete|Deny the ball on the wing"
+        ]
       },
       "game": {
         "name": "Ball into the end zone",
         "nameSource": "Bring den Ball in die Endzone",
         "source": "mini2022",
         "page": "95",
-        "libraryKey": null
+        "libraryKey": "U10|smallGames|Ball into the end zone"
       }
     },
     {
@@ -749,14 +755,18 @@
             "ref": "Foundational"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Help side defence",
+          "U10|routine|Rotation defence: over and down",
+          "U10|compete|Three on two with a trailer"
+        ]
       },
       "game": {
         "name": "Transition game, four teams",
         "nameSource": "Transition-Kontinuum",
         "source": "mini2022",
         "page": "106",
-        "libraryKey": null
+        "libraryKey": "U10|game|Transition game, four teams"
       }
     },
     {
@@ -771,14 +781,18 @@
             "ref": "Advanced"
           }
         ],
-        "libraryKeys": []
+        "libraryKeys": [
+          "U10|routine|Closeouts: top foot, short and long",
+          "U10|routine|Defending the backdoor cut: open up or flip the head",
+          "U10|routine|Bumping cutters from denial"
+        ]
       },
       "game": {
         "name": "One-basket game, 3 v 3",
         "nameSource": "Spiele auf einen Korb",
         "source": "mini2022",
         "page": "103",
-        "libraryKey": null,
+        "libraryKey": "U10|game|One-basket game, 3 v 3",
         "note": "Without the neutral passer."
       }
     },

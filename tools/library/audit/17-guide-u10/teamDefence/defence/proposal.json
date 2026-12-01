@@ -1,0 +1,782 @@
+[
+ {
+  "key": "U8|compete|One-on-One Tag Game",
+  "age": "U8",
+  "block": "compete",
+  "type": "defence",
+  "group": "Defence",
+  "kind": "activity",
+  "name": "One-on-One Tag Game",
+  "nameZh": "1对1捉人",
+  "howItRuns": "One attacker without a ball and one defender, in the space from the top of the key to the baseline between the lane lines. The attacker tries to reach the baseline between the lane lines without being touched, and the defender stays between the attacker and the basket. Next step: the coach dribbles from the top of the key to the basket while the defender stays in front in a good stance; then 2 on 2 or 3 on 3, each attacker with a ball on a spot, one attacker at a time dribbling to the basket on the coach's command while their defender stays between ball and basket.",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.75–77",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "一名不持球的进攻人和一名防守人，在弧顶到底线、两条罚球区边线之间的区域内进行。进攻人尝试在不被碰到的情况下到达两条罚球区边线之间的底线，防守人始终站在进攻人和篮筐之间。进阶：教练从弧顶运球攻向篮下，防守人以良好姿势始终挡在其前面；然后进行2对2或3对3，每名进攻人持球站在一个位置上，按教练口令每次一名进攻人运球攻向篮筐，其防守人保持在球和篮筐之间。",
+  "seq": 160,
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Youth Coaching Guide, Part 2)",
+  "sourcePage": "Introductory Level, Team Defensive Concepts, Skill 1: Understand defending one offensive player, p.75–76 (PDF pages 47–48)",
+  "steps": [
+   "Start the attacker at the top of the key without the ball, with the defender between the attacker and the basket.",
+   "The attacker moves and tries to reach the baseline between the lane lines without being touched by the defender.",
+   "Progress to the coach dribbling from the top of the key to the basket while the defender stays in front in a good stance.",
+   "Then play 2 on 2 or 3 on 3: each attacker has a ball on a spot; one attacker dribbles to the basket while their defender stays between ball and basket, and the next attacker starts on the coach's command."
+  ],
+  "stepsZh": [
+   "进攻人不持球站在弧顶，防守人站在进攻人和篮筐之间。",
+   "进攻人移动，设法在不被防守人碰到的情况下到达两条罚球区边线之间的底线。",
+   "进阶：教练从弧顶运球攻向篮筐，防守人以良好的防守姿势始终挡在教练前面。",
+   "再进行2对2或3对3：每名进攻人持一个球站在一个点上；一名进攻人运球攻向篮筐，其防守人始终保持在球和篮筐之间；下一名进攻人听教练口令出发。"
+  ],
+  "points": [
+   "In the tag game the defender keeps a distance, with the attacker in front, until deciding to make a tag.",
+   "The defender keeps a good stance to stay in front of the attacker.",
+   "Against the dribbler, keep one foot ahead of the other, with the hand on the side of the top foot down to discourage the crossover.",
+   "Against the player with the ball: no reaching for the ball, and keep an arm's length away.",
+   "Eyes on the attacker's waist, not on the ball or the head."
+  ],
+  "pointsZh": [
+   "捉人游戏中，防守人与进攻人保持距离、让进攻人在自己前面，直到决定出手去碰。",
+   "防守人保持良好的防守姿势，始终挡在进攻人前面。",
+   "防运球人时一脚在前一脚在后，前脚同侧的手放低，防止对方体前变向。",
+   "防持球人时不伸手够球，保持一臂距离。",
+   "眼睛看进攻人的腰部，不看球，也不看头。"
+  ],
+  "variations": [
+   "Full court: the attacker without the ball makes V-cuts from one baseline to the other, staying in one third of the court; the defender stays an arm's length away, using drop steps when the attacker changes direction."
+  ],
+  "variationsZh": [
+   "全场：不持球的进攻人从一侧底线到另一侧底线连续做V字切，只在三分之一的场地宽度内移动；防守人保持一臂距离，进攻人变向时用撤步跟上。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against USA Basketball's Youth Development Guidebook, Introductory Level, Team Defensive Concepts, Skill 1 (printed p.75, PDF page 47) and its points of emphasis and full-court extension (p.76, PDF page 48): the item agrees. The cell cited p.75–77; p.77 is already Team Offensive Concepts, so the page range is now p.75–76. The full-court V-cut extension and the points of emphasis are added. The guide shows no figure. Guide (U10 C phase 1 batch): tagged teamDefence.1, teamDefence.2 as technical. Ladder: team defence 1–2 = guarding one player; the U10 rung map names this tag game and the V-cut drill. Batch 17 (teamDefence group): re-read against the SECOND edition, printed p.97–98 (PDF pages 50–51), Introductory Level, Team Defensive Concepts, Skill 1: Understand Defending One Offensive Player — same text, same points of emphasis, the full-court V-cut extension on p.98; the item's text is unchanged. The rung map's 'full-court V-cut drill' is that extension, kept as this item's variation (one source drill, not split).",
+  "notDrawn": "The guide shows no figure; only the start (top of the key) and the target (the baseline between the lane lines) are given.",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "teamDefence.1",
+   "teamDefence.2"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Full-court defence against a zigzag dribbler",
+  "age": "U10",
+  "block": "routine",
+  "type": "defence",
+  "group": "Team defence",
+  "kind": "activity",
+  "name": "Full-court defence against a zigzag dribbler",
+  "nameZh": "全场防守之字形运球人",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.185–186",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.185–186, Foundational Level, Team Defensive Concepts, Skill 1: On-Ball Defense (first drill; points of emphasis p.186)",
+  "howItRuns": "The attacker starts with the ball on one baseline and dribbles to the opposite baseline, V-cutting back and forth in one third of the court. The defender guards the dribbler one on one, full court, in the on-ball stance (wider than the shoulders, eyes on the waist, inside foot up, inside hand down, head lower than the attacker's shoulders) and drop-steps with each change of direction.",
+  "howItRunsZh": "进攻人持球从一侧底线出发，在三分之一的场地宽度内来回做V字变向，一直运到对面底线。防守人在全场一对一防守运球人，保持持球防守姿势（比肩宽、眼睛看腰部、内侧脚在前、内侧手放低、头低于进攻人的肩膀），运球人每次变向都用撤步跟上。",
+  "steps": [
+   "Start the attacker with the ball on one baseline, guarded by the defender.",
+   "The attacker V-cuts back and forth in one third of the court while dribbling to the opposite baseline.",
+   "The defender guards the dribbler one on one, full court, in the proper position."
+  ],
+  "stepsZh": [
+   "进攻人持球站在一侧底线，防守人防守。",
+   "进攻人在三分之一的场地宽度内来回做V字变向，一边运球一边推进到对面底线。",
+   "防守人在全场一对一防守运球人，始终保持正确位置。"
+  ],
+  "points": [
+   "Stance wider than the shoulders, eyes on the attacker's waist, inside foot up, inside hand down, head lower than the attacker's shoulders.",
+   "The player who stays lowest usually wins, so keep your head lower than the attacker's shoulders.",
+   "The inside foot is the foot closest to the rim line; it is up in the staggered stance, which forces the attacker to the sideline or baseline rather than the middle.",
+   "As the dribbler works you down the court in V-cut fashion, drop-step with each change of direction.",
+   "Try to force the attacker to use the weak hand.",
+   "Move the foot first in the direction you will go to stop the dribbler."
+  ],
+  "pointsZh": [
+   "防守姿势比肩宽，眼睛看进攻人的腰部，内侧脚在前，内侧手放低，头低于进攻人的肩膀。",
+   "通常谁的重心更低谁就赢，所以头要低于进攻人的肩膀。",
+   "内侧脚是离篮筐线最近的那只脚，在前后脚错开的姿势中放在前面；这样能把进攻人逼向边线或底线，而不是中路。",
+   "运球人以V字变向带着防守人往前场推进时，每次变向都要撤步。",
+   "设法逼进攻人用非惯用手。",
+   "要去哪个方向拦运球人，就先迈哪个方向的脚。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the second edition, printed p.185 (PDF page 94; p.184 is a photograph) and the points of emphasis on p.186: the book's first on-ball drill ('the best drill for this on ball defense'). The points are the skill's description and its points of emphasis, which are printed once for all the Skill 1 drills; 'finish with hand up, shot, box out' is left out here (no shot in this drill). Not the Jr. NBA 'Zig Zag Defensive Slides – with Dribbler' (U14, another source). Guide: teamDefence.3, technical.",
+  "notDrawn": "The dribbler zigzags anywhere in a third of the court — no positions to draw.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamDefence.3"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "On-ball defence",
+   "nameZh": "持球防守",
+   "block": "skills",
+   "level": 1,
+   "summary": "USA Basketball's Foundational on-ball defence drills in the book's order: guarding a zigzag dribbler full court, the alley drill, one on one with one or two dribbles, and the cone drill — each keeping the attacker out of the middle.",
+   "summaryZh": "美国篮协基础级的持球防守练习，按书中顺序：全场防之字形运球人、通道练习、限一两次运球的一对一、标志桶练习——每一个都不让进攻人走中路。"
+  }
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|compete|Alley drill",
+  "age": "U10",
+  "block": "compete",
+  "type": "defence",
+  "group": "Team defence",
+  "kind": "activity",
+  "name": "Alley drill",
+  "nameZh": "通道练习",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.185–186",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.185–186, Foundational Level, Team Defensive Concepts, Skill 1: On-Ball Defense (the alley drill; points of emphasis p.186)",
+  "howItRuns": "The attacker starts at the wing and is restricted to an 'alley' to the basket marked with cones. The defender stays in the proper stance and works to stop the attacker getting to the basket for the shot.",
+  "howItRunsZh": "进攻人从侧翼出发，只能在用标志桶标出的通往篮筐的“通道”里进攻。防守人保持正确的防守姿势，设法不让进攻人突到篮下投篮。",
+  "steps": [
+   "Mark an alley from the wing to the basket with cones as its boundaries.",
+   "Start the attacker at the wing, restricted to the alley.",
+   "The defender stays in the proper stance and works to stop the attacker getting to the basket for the shot."
+  ],
+  "stepsZh": [
+   "用标志桶标出一条从侧翼通往篮筐的通道，作为边界。",
+   "进攻人从侧翼出发，只能在通道里移动。",
+   "防守人保持正确的防守姿势，设法不让进攻人突到篮下投篮。"
+  ],
+  "points": [
+   "Stance wider than the shoulders, eyes on the attacker's waist, inside foot up, inside hand down, head lower than the attacker's shoulders.",
+   "The player who stays lowest usually wins, so keep your head lower than the attacker's shoulders.",
+   "The inside foot is the foot closest to the rim line; it is up in the staggered stance, which forces the attacker to the sideline or baseline rather than the middle.",
+   "Finish every one-on-one drill by getting a hand up, calling out \"shot\" and boxing out the attacker.",
+   "Try to force the attacker to use the weak hand.",
+   "Move the foot first in the direction you will go to stop the dribbler."
+  ],
+  "pointsZh": [
+   "防守姿势比肩宽，眼睛看进攻人的腰部，内侧脚在前，内侧手放低，头低于进攻人的肩膀。",
+   "通常谁的重心更低谁就赢，所以头要低于进攻人的肩膀。",
+   "内侧脚是离篮筐线最近的那只脚，在前后脚错开的姿势中放在前面；这样能把进攻人逼向边线或底线，而不是中路。",
+   "每个一对一练习都要以举手、喊“投篮”并卡位进攻人来结束。",
+   "设法逼进攻人用非惯用手。",
+   "要去哪个方向拦运球人，就先迈哪个方向的脚。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the second edition, printed p.185 (PDF page 94), the third bullet of Foundational Team Defensive Concepts Skill 1, with the skill's description and the points of emphasis printed once for all its drills (p.186). The book gives the alley's start (the wing) and its end (the basket) only; its width and the cones' places are left to the coach. Filed compete: live one on one to the basket. Guide: teamDefence.3, technical.",
+  "notDrawn": "Only the start (the wing) and the target (the basket) are given; the alley's width and cones are not fixed.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamDefence.3"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "On-ball defence",
+   "nameZh": "持球防守",
+   "block": "skills",
+   "level": 2,
+   "summary": "USA Basketball's Foundational on-ball defence drills in the book's order: guarding a zigzag dribbler full court, the alley drill, one on one with one or two dribbles, and the cone drill — each keeping the attacker out of the middle.",
+   "summaryZh": "美国篮协基础级的持球防守练习，按书中顺序：全场防之字形运球人、通道练习、限一两次运球的一对一、标志桶练习——每一个都不让进攻人走中路。"
+  }
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|compete|One on one with one or two dribbles",
+  "age": "U10",
+  "block": "compete",
+  "type": "defence",
+  "group": "Team defence",
+  "kind": "activity",
+  "name": "One on one with one or two dribbles",
+  "nameZh": "限一两次运球的一对一",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.185–186",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.185–186, Foundational Level, Team Defensive Concepts, Skill 1: On-Ball Defense (fourth bullet; points of emphasis p.186)",
+  "howItRuns": "Play one on one from any position on the half court, the attacker allowed only one or two dribbles. The defender works on staying between the attacker and the basket; on the shot, the defender gets a hand up high, calls out 'shot' and boxes out.",
+  "howItRunsZh": "在半场任意位置开始一对一，进攻人只能运一两次球。防守人练习始终站在进攻人和篮筐之间；进攻人投篮时，防守人高举一只手、喊“投篮”，然后卡位。",
+  "steps": [
+   "Start one on one at any position on the half court.",
+   "The attacker may use only one or two dribbles.",
+   "The defender works on staying between the attacker and the basket.",
+   "On the shot, the defender gets a hand up high, calls out \"shot\" and boxes out."
+  ],
+  "stepsZh": [
+   "在半场任意位置开始一对一。",
+   "进攻人只能运一两次球。",
+   "防守人练习始终站在进攻人和篮筐之间。",
+   "进攻人投篮时，防守人高举一只手，喊“投篮”，然后卡位。"
+  ],
+  "points": [
+   "Stance wider than the shoulders, eyes on the attacker's waist, inside foot up, inside hand down, head lower than the attacker's shoulders.",
+   "The player who stays lowest usually wins, so keep your head lower than the attacker's shoulders.",
+   "The inside foot is the foot closest to the rim line; it is up in the staggered stance, which forces the attacker to the sideline or baseline rather than the middle.",
+   "Try to force the attacker to use the weak hand.",
+   "Move the foot first in the direction you will go to stop the dribbler."
+  ],
+  "pointsZh": [
+   "防守姿势比肩宽，眼睛看进攻人的腰部，内侧脚在前，内侧手放低，头低于进攻人的肩膀。",
+   "通常谁的重心更低谁就赢，所以头要低于进攻人的肩膀。",
+   "内侧脚是离篮筐线最近的那只脚，在前后脚错开的姿势中放在前面；这样能把进攻人逼向边线或底线，而不是中路。",
+   "设法逼进攻人用非惯用手。",
+   "要去哪个方向拦运球人，就先迈哪个方向的脚。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the second edition, printed p.185 (PDF page 94), the fourth bullet of Foundational Team Defensive Concepts Skill 1; points from the skill's description and its points of emphasis (p.186). The hand-up / 'shot' / box-out finish is in the drill's own text, so it is a step here rather than a point. Guide: teamDefence.3, technical.",
+  "notDrawn": "Any position on the half court — no positions to draw.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamDefence.3"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "On-ball defence",
+   "nameZh": "持球防守",
+   "block": "skills",
+   "level": 3,
+   "summary": "USA Basketball's Foundational on-ball defence drills in the book's order: guarding a zigzag dribbler full court, the alley drill, one on one with one or two dribbles, and the cone drill — each keeping the attacker out of the middle.",
+   "summaryZh": "美国篮协基础级的持球防守练习，按书中顺序：全场防之字形运球人、通道练习、限一两次运球的一对一、标志桶练习——每一个都不让进攻人走中路。"
+  }
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|compete|Cone drill: sprint around and defend the dribbler",
+  "age": "U10",
+  "block": "compete",
+  "type": "defence",
+  "group": "Team defence",
+  "kind": "activity",
+  "name": "Cone drill: sprint around and defend the dribbler",
+  "nameZh": "标志桶练习：绕桶冲刺后防守运球人",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.185–186",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.185–186, Foundational Level, Team Defensive Concepts, Skill 1: On-Ball Defense (the \"cone drill\", p.185–186)",
+  "howItRuns": "Two cones stand several steps in front of the half-court line, about six feet apart. The attacker and the defender start on the baseline facing the cones, the player closest to the sideline with the ball. On the coach's command the attacker dribbles hard to the cone in front, and the defender sprints around the other cone and gets into position to defend the dribbler.",
+  "howItRunsZh": "在中线前几步的地方放两个标志桶，相距约六英尺（约1.8米）。进攻人和防守人站在底线上面向标志桶，靠近边线的那名球员持球。教练发出口令后，进攻人全力运球到自己前面的标志桶，防守人冲刺绕过另一个标志桶，到位防守运球人。",
+  "steps": [
+   "Set two cones several steps in front of the half-court line, about six feet apart.",
+   "Start both players on the baseline facing the cones; the player closest to the sideline has the ball.",
+   "On the coach's command, the attacker dribbles hard to the cone in front.",
+   "The defender sprints around the other cone and gets into position to defend the dribbler."
+  ],
+  "stepsZh": [
+   "在中线前几步的地方放两个标志桶，相距约六英尺（约1.8米）。",
+   "两人都站在底线上面向标志桶；靠近边线的那名球员持球。",
+   "教练发出口令后，进攻人全力运球到自己前面的标志桶。",
+   "防守人冲刺绕过另一个标志桶，到位防守运球人。"
+  ],
+  "points": [
+   "Stance wider than the shoulders, eyes on the attacker's waist, inside foot up, inside hand down, head lower than the attacker's shoulders.",
+   "The player who stays lowest usually wins, so keep your head lower than the attacker's shoulders.",
+   "The inside foot is the foot closest to the rim line; it is up in the staggered stance, which forces the attacker to the sideline or baseline rather than the middle.",
+   "Finish every one-on-one drill by getting a hand up, calling out \"shot\" and boxing out the attacker.",
+   "Try to force the attacker to use the weak hand.",
+   "Move the foot first in the direction you will go to stop the dribbler."
+  ],
+  "pointsZh": [
+   "防守姿势比肩宽，眼睛看进攻人的腰部，内侧脚在前，内侧手放低，头低于进攻人的肩膀。",
+   "通常谁的重心更低谁就赢，所以头要低于进攻人的肩膀。",
+   "内侧脚是离篮筐线最近的那只脚，在前后脚错开的姿势中放在前面；这样能把进攻人逼向边线或底线，而不是中路。",
+   "每个一对一练习都要以举手、喊“投篮”并卡位进攻人来结束。",
+   "设法逼进攻人用非惯用手。",
+   "要去哪个方向拦运球人，就先迈哪个方向的脚。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the second edition, printed p.185–186 (PDF pages 94–95): the fifth bullet of Foundational Team Defensive Concepts Skill 1, continued at the top of p.186; points as for the other Skill 1 drills. The book does not say how the play ends after the defender arrives; 'finish every one-on-one drill' is its point of emphasis. 'Six feet' is kept, with about 1.8 m in the Chinese. The Advanced Level's cone drill (p.282–283, different cone places, attack between the cones) is another drill and not this slot's. Guide: teamDefence.3, technical.",
+  "notDrawn": "'Several steps' in front of the half-court line and the side of the court are not fixed.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamDefence.3"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "On-ball defence",
+   "nameZh": "持球防守",
+   "block": "skills",
+   "level": 4,
+   "summary": "USA Basketball's Foundational on-ball defence drills in the book's order: guarding a zigzag dribbler full court, the alley drill, one on one with one or two dribbles, and the cone drill — each keeping the attacker out of the middle.",
+   "summaryZh": "美国篮协基础级的持球防守练习，按书中顺序：全场防之字形运球人、通道练习、限一两次运球的一对一、标志桶练习——每一个都不让进攻人走中路。"
+  }
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|compete|Deny the ball on the wing",
+  "age": "U10",
+  "block": "compete",
+  "type": "defence",
+  "group": "Team defence",
+  "kind": "activity",
+  "name": "Deny the ball on the wing",
+  "nameZh": "侧翼阻绝接球",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.186–187",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.186–187, Foundational Level, Team Defensive Concepts, Skill 2: Deny the Ball",
+  "howItRuns": "The coach has the ball at the top of the key; an attacker and a defender are at the wing. The attacker works to get open with any move (V-cut, L-cut, seal cut) while the defender, in the deny position, works to stop the pass; if the pass is completed, they play one on one. The deny position: knees bent, chest facing the attacker, the inside hand up and out with the thumb down and the palm open to the ball, the chin turned to the ball on the shoulder, the top foot higher than the attacker's foot.",
+  "howItRunsZh": "教练持球站在弧顶，一名进攻人和一名防守人在侧翼。进攻人用任何摆脱动作（V字切、L字切、封位切）设法要球，防守人以阻绝姿势设法阻止传球；如果球传到了，两人打一对一。阻绝姿势：屈膝，胸口朝向进攻人，内侧手向上向外伸出、拇指朝下、手掌朝球张开，下巴转向球、贴在肩上，上方脚比进攻人的脚更靠上。",
+  "steps": [
+   "The coach starts with the ball at the top of the key; an attacker and a defender are at the wing.",
+   "The attacker works to get open with any offensive move — V-cut, L-cut, seal cut — while the defender works to deny the pass.",
+   "If the pass is completed, the attacker makes a move to score, one on one against the defender."
+  ],
+  "stepsZh": [
+   "教练持球站在弧顶；一名进攻人和一名防守人在侧翼。",
+   "进攻人用任何进攻摆脱动作（V字切、L字切、封位切）设法要球，防守人设法阻绝传球。",
+   "如果球传到了，进攻人对这名阻绝的防守人一对一进攻得分。"
+  ],
+  "variations": [
+   "Two on two: the guard at the top is defended, and the wing attacker works to receive the ball against a defender.",
+   "Three on three: both wings are possible receivers, each against a defender, and the attacker at the top tries to enter the pass to either wing."
+  ],
+  "variationsZh": [
+   "二对二：弧顶的后卫也有人防守，侧翼进攻人在防守下设法接球。",
+   "三对三：两个侧翼都是可能的接球人，各有一名防守人，弧顶进攻人设法把球传给任一侧翼。"
+  ],
+  "points": [
+   "The deny position keeps the attacker from catching the ball where they would like to.",
+   "Knees bent, chest facing the attacker; the inside hand up and out, thumb down, palm open to the ball.",
+   "Chin turned to the ball and on the shoulder, so you see both the ball and the attacker you guard.",
+   "Your top foot is higher than the attacker's foot, to deny the direct pass.",
+   "Keep about 3–4 feet from the attacker who is working to receive the pass; do not let the attacker get into your body and then make a move to get open.",
+   "Denying does not necessarily bring steals, but it makes the attacker work to receive the pass outside the usual area.",
+   "The arm and lead foot are in the passing lane — the line between the ball and the attacker.",
+   "Even in the deny position, be ready to help stop the dribble if the attacker at the top gets around their defender.",
+   "Two on two and three on three are excellent ways to put the one-on-one defence and the deny defence together."
+  ],
+  "pointsZh": [
+   "阻绝姿势就是不让进攻人在想接球的地方接到球。",
+   "屈膝，胸口朝向进攻人；内侧手向上向外伸出，拇指朝下，手掌朝球张开。",
+   "下巴转向球、贴在肩上，这样既能看到球，也能看到自己防守的进攻人。",
+   "上方脚要比进攻人的脚更靠上，阻绝直接传给接球人的球。",
+   "与正在要球的进攻人保持约3–4英尺（约1–1.2米）的距离；不让进攻人贴到自己身上再做动作摆脱。",
+   "阻绝不一定能抢断，但能逼进攻人到平时不习惯的区域接球。",
+   "手臂和前脚放在传球路线上——也就是球和进攻人之间的连线上。",
+   "即使在阻绝位置，也要准备在弧顶进攻人突破自己的防守人时协助堵住运球。",
+   "二对二和三对三是把一对一防守和阻绝防守结合起来练的好方法。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the second edition, printed p.186–187 (PDF page 95), Foundational Team Defensive Concepts Skill 2. Steps are the drill; its 2 v 2 and 3 v 3 progressions are variations; the deny position and the points of emphasis are points. 'Seal cut' is the book's word for a cut that seals the defender. '3–4 feet' kept, about 1–1.2 m in the Chinese. Guide: teamDefence.3, technical.",
+  "notDrawn": "Only 'the wing' and 'the top of the key' are given — no positions fixed.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamDefence.3"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Help side defence",
+  "age": "U10",
+  "block": "routine",
+  "type": "defence",
+  "group": "Team defence",
+  "kind": "activity",
+  "name": "Help side defence",
+  "nameZh": "弱侧协防站位",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.188–189",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.188–189, Foundational Level, Team Defensive Concepts, Skill 3: Help Side Defense",
+  "howItRuns": "The first concept of team defence. The strong side is the side with the ball and the help side the side without it, divided by the rim line; the help-side defender stays one step off the ball line (the path of the ball from the attacker on one side to the attacker on the other) to see the ball and their attacker. Teaching drill: the coach with the ball on one side, a defender and an attacker on the other; the defender adjusts as the coach dribbles and as the attacker moves. Then two on two and three on three, switching between ball side and help side as the ball is passed.",
+  "howItRunsZh": "这是组建全队防守的第一个概念。有球的一侧是强侧，没球的一侧是弱侧（协防侧），两侧以篮筐线为界；弱侧防守人始终离传球连线（球从一侧进攻人到另一侧进攻人的路线）一步，以便同时看到球和自己防守的人。教学练习：教练持球在一侧，一名防守人和一名进攻人在另一侧；教练运球、进攻人移动时，防守人随之调整位置。之后进行二对二和三对三，随着传球在有球侧和弱侧之间转换。",
+  "steps": [
+   "Put a defender and an attacker on one side of the court and the coach with the ball on the other side.",
+   "The defender takes the help-side position in the stance, one step off the ball line, pointing one hand at the ball and one at the attacker.",
+   "The coach dribbles from the baseline to the wing while the attacker stays in one spot; the defender adjusts as the ball line moves.",
+   "Then the coach stays in one spot and the attacker moves up and down between the baseline and the wing; the defender adjusts to stay one step off the ball line."
+  ],
+  "stepsZh": [
+   "一名防守人和一名进攻人在球场一侧，教练持球在另一侧。",
+   "防守人保持防守姿势站在弱侧协防位置，离传球连线一步，一只手指球，一只手指进攻人。",
+   "教练从底线运球到侧翼，进攻人站着不动；防守人随传球连线的移动调整位置。",
+   "然后教练站着不动，进攻人在底线和侧翼之间上下移动；防守人调整位置，始终离传球连线一步。"
+  ],
+  "variations": [
+   "Two on two, from help side to strong side: the ball starts on one side with the attacker in triple threat, guarded on the ball; the help-side defender is in a good ball-you-man triangle off the ball line. The attacker skips the ball to the opposite wing, and the defenders move from ball side to help side and from help side to ball side as the ball is passed.",
+   "Two on two with the attacker dribbling from the baseline to the wing and then making the skip pass; the defenders keep proper position, moving while the pass is in the air.",
+   "Three on three: an attacker at the top and two wings. The top passes to a wing; the defenders deny on the wings and guard the ball at the top, then move to help side and ball side when the pass reaches the wing."
+  ],
+  "variationsZh": [
+   "二对二，从弱侧到强侧：球在一侧，持球进攻人保持三威胁姿势，有人防守；弱侧防守人站在传球连线外，保持好“球-我-人”三角。进攻人跨场传球到对面侧翼，防守人随传球从有球侧换到弱侧、从弱侧换到有球侧。",
+   "二对二：进攻人先从底线运球到侧翼，再跨场传球；防守人在球飞行时移动，保持正确位置。",
+   "三对三：一名进攻人在弧顶，两名在侧翼。弧顶传给侧翼；防守人在侧翼阻绝、在弧顶防持球人，球传到侧翼后再移动到弱侧和有球侧的位置。"
+  ],
+  "points": [
+   "Stay in a defensive stance at all times, ready to move quickly when your attacker or the ball moves.",
+   "The ball line keeps changing as the ball and the players move, so keep adjusting your position.",
+   "The rim line, an imaginary line from rim to rim, is the focal point for good help-side position.",
+   "Ball above the free-throw line extended: one step off the rim line toward your attacker. Ball below it: your head on the rim line.",
+   "Move while the pass is in the air, so you are in position when the pass is caught.",
+   "The ball-side defender pivots on the inside foot and turns to sprint to the rim line, to be in position when the opposite wing catches the ball.",
+   "In three on three, move from the deny position to help side as the ball goes from wing to top to wing."
+  ],
+  "pointsZh": [
+   "始终保持防守姿势，自己的进攻人或球一动就能马上移动。",
+   "球和球员一移动，传球连线就跟着变，所以要不断调整位置。",
+   "篮筐线是从这个篮筐到另一个篮筐的一条假想线，是站好弱侧协防位置的参照。",
+   "球在罚球线延长线以上：离篮筐线一步，偏向自己的进攻人。球在罚球线延长线以下：头在篮筐线上。",
+   "在球飞行时移动，这样对方接到球时你已经到位。",
+   "有球侧的防守人以内侧脚为轴转身，冲刺到篮筐线，在对面侧翼接球时到位。",
+   "三对三时，球从侧翼到弧顶再到另一侧翼，防守人要从阻绝位置移动到弱侧协防位置。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the second edition, printed p.188–189 (PDF page 96), Foundational Team Defensive Concepts Skill 3. Steps are the introductory drill; the book's three progressions are variations; points are its points of emphasis. The book's 'ball line' (the path of a pass from one side to the other) is not the library's 'line of the ball', so the Chinese says 传球连线. Filed routine: positioning against a coach, no live play in the base drill. Guide: teamDefence.4, technical.",
+  "notDrawn": "The book names sides of the court, the baseline and the wing, not fixed positions.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamDefence.4"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Rotation defence: over and down",
+  "age": "U10",
+  "block": "routine",
+  "type": "defence",
+  "group": "Team defence",
+  "kind": "activity",
+  "name": "Rotation defence: over and down",
+  "nameZh": "防守轮转：横移再下沉",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.190–191",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.190–191, Foundational Level, Team Defensive Concepts, Skill 4: Rotation Defense",
+  "howItRuns": "Rotation happens when a dribbler beats the on-ball defender: the help-side defenders rotate to stop the dribbler reaching the basket. The rule is 'over and down' — rotate over to the ball, then down to cover the helper ('help the helper'). Taught from two on two (the help-side defender slides over to stop a baseline drive outside the lane), then three on three and four on four for the full rotation.",
+  "howItRunsZh": "当运球人突破了持球防守人时，就需要轮转：弱侧防守人轮转过来，阻止运球人突到篮下。规则是“横移再下沉”——先横移到球那里，再下沉去补协防人的位置（“补位”）。从二对二开始教（弱侧防守人横移，在罚球区外堵住底线突破），再进行三对三和四对四，练完整的轮转。",
+  "steps": [
+   "Start two on two: the ball at the wing with an on-ball defender; the help-side defender on the rim line, in position to guard the help-side attacker.",
+   "As the attacker dribbles toward the baseline, the help-side defender adjusts to keep a good ball-you-man triangle while staying on the rim line.",
+   "If the attacker gets around the on-ball defender and drives baseline to the basket, the help-side defender slides over to stop the dribbler, preferably outside the lane on the ball side."
+  ],
+  "stepsZh": [
+   "二对二开始：球在侧翼，有一名持球防守人；弱侧防守人站在篮筐线上，随时能防守弱侧进攻人。",
+   "进攻人向底线运球时，弱侧防守人调整位置，保持好“球-我-人”三角，同时留在篮筐线上。",
+   "如果进攻人突破持球防守人、沿底线冲向篮筐，弱侧防守人横移堵住运球人，最好在有球侧的罚球区外。"
+  ],
+  "variations": [
+   "Three on three: the help-side wing defender slides over to stop the ball on the baseline, while the top defender slides down to cover the wing and the pass across the lane — over and down.",
+   "Four on four, the full rotation: the ball is dribbled baseline from the wing; the opposite wing slides or runs over to stop the dribbler outside the lane on the ball side (this may end in a trap or just a ball stop); the help-side top guard slides down to cover the lane and the pass across it; the ball-side guard defender drops to the middle of the lane to prevent a middle pass."
+  ],
+  "variationsZh": [
+   "三对三：弱侧侧翼防守人横移到底线堵球，弧顶防守人下沉去防侧翼和横穿罚球区的传球——横移再下沉。",
+   "四对四，完整轮转：球从侧翼沿底线运进；对面侧翼滑步或跑过来，在有球侧的罚球区外堵住运球人（可能形成包夹，也可能只是堵住球）；弱侧弧顶的后卫下沉，防罚球区和横穿罚球区的传球；有球侧的后卫防守人退到罚球区中间，防中路传球。"
+  ],
+  "points": [
+   "The rule is rotate over and down: over to the ball, then down to cover the helper — 'help the helper'.",
+   "Always be where you can see the ball and the attacker you guard, so you can make the right rotation when the dribbler beats the on-ball defender.",
+   "The help-side defender must be in position to rotate to the ball and stop the attacker outside the lane if the attacker goes baseline past the on-ball defender.",
+   "The on-ball defender shades the dribbler toward the baseline, so the rotation can stay over and down.",
+   "In four on four, the wing defender beaten baseline goes to the lane area to take away the middle pass."
+  ],
+  "pointsZh": [
+   "规则是先横移再下沉：先横移到球那里，再下沉去补协防人——即“补位”。",
+   "始终站在能同时看到球和自己防守的人的位置，这样运球人突破持球防守人时才能正确轮转。",
+   "如果进攻人从底线突破持球防守人，弱侧防守人必须能及时轮转到球那里，在罚球区外堵住进攻人。",
+   "持球防守人要把运球人往底线方向引，这样轮转才能一直按“横移再下沉”进行。",
+   "四对四时，被从底线突破的侧翼防守人回到罚球区，封住中路传球。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the second edition, printed p.190–191 (PDF page 97; the skill is on p.190, its points of emphasis on p.191). Steps are the two-on-two teaching drill; the 3 v 3 and 4 v 4 are variations, worded as printed ('slides/run over', 'a trap situation or just a ball stop'). Not the Jr. NBA '3 on 3 from Help the Helper' (U14), a game from another source. Guide: teamDefence.4, technical.",
+  "notDrawn": "Only 'the wing', 'the rim line' and the lane are named — no positions fixed.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamDefence.4"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|compete|Three on two with a trailer",
+  "age": "U10",
+  "block": "compete",
+  "type": "defence",
+  "group": "Team defence",
+  "kind": "activity",
+  "name": "Three on two with a trailer",
+  "nameZh": "3打2加一名回防人",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.192–193",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.192–193, Foundational Level, Team Defensive Concepts, Skill 6: Defensive Transition (the drill \"3 on 2 with trailer\", p.193)",
+  "howItRuns": "A continuous defensive-transition drill. Two teams line up on the sidelines, the first of each at the centre line. Three attackers bring the ball against two defenders in tandem in the lane; when the ball crosses half court a third defender runs, touches the centre circle and joins in. Two defenders from the other team touch the half-court line and sprint to the far end to make a tandem. The defenders then go the other way on offence, and the attackers go to the back of their team's line.",
+  "howItRunsZh": "这是一个连续的防守转换练习。两队分别站在两侧边线，每队排头站在中线处。三名进攻人运球推进，对抗在罚球区前后站位的两名防守人；球过中线时，第三名防守人跑去摸中圈后加入防守。另一队的两名防守人摸中线后冲刺到另一端，前后站位。防守的三人随后转为进攻，攻向另一端，原来的进攻人回到本队队尾。",
+  "steps": [
+   "Two teams line up on the sidelines, the first player of each team at the centre line.",
+   "Start with two defenders in tandem in the lane and three attackers bringing the ball into the offensive end.",
+   "The attackers try to beat the two defenders and score.",
+   "When the ball crosses the half-court line, a third defender runs, touches the centre circle and becomes the third defender against the three attackers.",
+   "Two defenders from the other team also run to touch the half-court line and sprint to the opposite end to make a tandem, ready to defend the three players now on defence, who will be in transition.",
+   "The three defenders go to offence, and the attackers go to the back of their team's line.",
+   "Each time the ball crosses the half-court line, three players come into play: two new defenders, and one defender who joins the two already in the game."
+  ],
+  "stepsZh": [
+   "两队分别站在两侧边线，每队排头站在中线处。",
+   "开始时两名防守人在罚球区前后站位，三名进攻人运球推进到前场。",
+   "进攻人设法突破这两名防守人得分。",
+   "球过中线时，第三名防守人跑去摸中圈，然后作为第三名防守人对抗三名进攻人。",
+   "另一队的两名防守人也跑去摸中线，再冲刺到另一端前后站位，准备防守此刻在防守、随后要转换进攻的三人。",
+   "防守的三人转为进攻，原来的进攻人回到本队队尾。",
+   "每次球过中线，就有三名球员加入：两名新的防守人，和一名加入场上两名防守人的防守人。"
+  ],
+  "points": [
+   "Defensive transition stops easy baskets when the other team pushes the ball up the court on a fast break.",
+   "As the shot is taken, a designated player — usually the point guard — is first back to stop the initial fast break.",
+   "The first defender back lets no attacker get behind for an easy basket or a pass over the top.",
+   "The second defender back takes the top of the key, with the first defender in the lane.",
+   "In a three on two, the back defender takes the first pass, usually to the wing, and the top defender drops to the middle of the lane to take away the pass across the lane.",
+   "The third defender reads the situation and most often covers the free-throw line area left open when the top defender drops; the fourth and fifth, after sprinting back, cover the open attacker, usually on the weak side and in the post."
+  ],
+  "pointsZh": [
+   "防守转换是为了在对方快攻推进时不让对方轻松得分。",
+   "投篮出手时，指定的球员——通常是控球后卫——第一个回防，堵住最初的快攻。",
+   "第一个回防的人不让任何进攻人跑到身后轻松得分，也不让对方从头顶传过。",
+   "第二个回防的人站在弧顶，第一个回防的人在罚球区。",
+   "形成3打2时，后面的防守人防第一传（通常传到侧翼），弧顶防守人退到罚球区中间，封住横穿罚球区的传球。",
+   "第三个回防的人判断场上情况，通常去补弧顶防守人下沉后空出的罚球线区域；第四、第五个人冲刺回防后，去防空位的进攻人，通常在弱侧和内线。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the second edition, printed p.192–193 (PDF page 98), Foundational Team Defensive Concepts Skill 6: the steps are the drill as printed on p.193, the points are the skill's own bullets (it has no points-of-emphasis box). Kept as printed where the book is loose: 'the offensive' (read: the offence) and who the 'two defenders from the other team' join. Not the Jr. NBA '3 on 2 Trailer Game' (U14): there each team keeps two players on defence at one basket. 'Trailer' = the third defender who arrives late. Guide: teamDefence.4, technical.",
+  "notDrawn": "Players' places are named only as lines, the lane and the centre line; not fixed enough to draw.",
+  "suits": [
+   "U10"
+  ],
+  "rungs": [
+   "teamDefence.4"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Closeouts: top foot, short and long",
+  "age": "U10",
+  "block": "routine",
+  "type": "defence",
+  "group": "Team defence",
+  "kind": "activity",
+  "name": "Closeouts: top foot, short and long",
+  "nameZh": "扑防：封上方脚，短扑与长扑",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.219–220",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.219–220, Advanced Level, Ball Handling & Dribbling — Defensive Principles, Skill 1: Closeouts: Understanding Team Defense and Personnel (Top Foot (Team Defense), p.219; Short vs. Long (Personnel), p.220)",
+  "howItRuns": "Two forms of closeout. Top foot: when the team keeps the ball out of the middle and pushes attackers toward the baseline, close out straddling or even with the attacker's top foot; this makes middle penetration harder, steers the drive into the team's help and lets the defender anticipate the first dribble toward the baseline. If the attacker still drives middle, step in the same line toward half court (no drop step) and take the attacker on the chest with both hands up. Short vs long: against a three-point shooter, a long closeout (sprint most of the way, arrive on the catch with a hand up); against a driver, a short closeout (sprint, then stop just short to keep a cushion).",
+  "howItRunsZh": "两种扑防方式。封上方脚：当球队不让球进中路、把进攻人往底线逼时，扑防时要正对进攻人或与其上方脚齐平；这样进攻人更难突中路，突破会被引向球队已有的协防，防守人也能预判对方往底线的第一次运球。如果进攻人仍然突中路，就沿同一条线向中场方向上步（不要撤步），双手举起，用胸口迎住进攻人。短扑与长扑：防三分射手用长扑（大部分距离冲刺，对方接球时到位并举手）；防喜欢突破的人用短扑（冲刺后在离对方稍远处停住，留出缓冲距离）。",
+  "steps": [
+   "Set up breakdown drills or live play from a wing or baseline position, to establish one side of the floor.",
+   "Close out to the attacker straddling, or even with, the attacker's top foot, pushing the attacker toward the baseline.",
+   "Anticipate the attacker's first dribble toward the baseline.",
+   "If the attacker drives middle, step in the same line toward half court instead of drop-stepping, and take the attacker on the chest with both hands up.",
+   "Against a three-point shooter, use a long closeout: sprint most of the distance and arrive on the catch with a hand up to deter the shot.",
+   "Against a player who prefers to drive, use a short closeout: sprint, then close out just short of the attacker, keeping a cushion to contain the drive."
+  ],
+  "stepsZh": [
+   "从侧翼或底线位置做分解练习或实战，先确定球在一侧。",
+   "扑防时正对进攻人，或与进攻人的上方脚齐平，把进攻人往底线逼。",
+   "预判进攻人往底线的第一次运球。",
+   "如果进攻人突中路，就沿同一条线向中场方向上步，不要撤步，双手举起，用胸口迎住进攻人。",
+   "防三分射手用长扑：大部分距离全速冲刺，对方接球时到位，举手干扰投篮。",
+   "防喜欢突破的人用短扑：冲刺后在离进攻人稍远处停住扑防，留出缓冲距离，挡住突破。"
+  ],
+  "points": [
+   "Closeout technique from the previous level.",
+   "Footwork that ends straddling, or even with, the attacker's top foot.",
+   "Force baseline, but do not open up with the bottom foot, which allows a direct drive to the basket.",
+   "If the attacker tries to drive middle, take the attacker on the chest and show your hands.",
+   "Progress from footwork and technique to live play.",
+   "Long: chase the three-point shooter off the line — you have won if the shooter has to dribble or pass.",
+   "Short: stop short, leaving a cushion to contain.",
+   "In the drills, put players where they must think quickly, decide and react."
+  ],
+  "pointsZh": [
+   "沿用上一级别的扑防技术。",
+   "步法最终要正对进攻人，或与进攻人的上方脚齐平。",
+   "逼向底线，但不要把下方脚打开，否则对方可以直接突向篮筐。",
+   "如果进攻人想突中路，就用胸口迎住，并亮出双手。",
+   "先练步法和技术，再进入实战。",
+   "长扑：把三分射手逼离三分线——逼得对方只能运球或传球，你就赢了。",
+   "短扑：提前停住，留出缓冲距离来挡住突破。",
+   "练习时让球员处在需要快速思考、判断和反应的情境中。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the second edition, printed p.219–220 (PDF pages 111–112): Advanced Defensive Principles Skill 1 and its two examples, each with its own points of emphasis. It covers the rung map's 'closeouts' and 'taking away the middle' (the top-foot closeout). The book describes it as a skill and says to build breakdown drills or live play from a wing or baseline position — it gives no drill set-up, so the steps are its description in order. 'Closeout technique from the previous level' refers to the Foundational closeout (p.126–127, Four-Across and Three-Point-Line Closeouts), not written because the rung map cites only the Advanced Level. Skill 2 (taking a charge on middle penetration, p.220–221) is not written. 'Top foot' here is the ATTACKER's foot — the book does not define it; the glossary's 上方脚 is used literally. Guide: teamDefence.5, technical.",
+  "notDrawn": "The source gives no set-up beyond 'a wing or baseline position' — no positions to draw.",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "rungs": [
+   "teamDefence.5"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Defending the backdoor cut: open up or flip the head",
+  "age": "U10",
+  "block": "routine",
+  "type": "defence",
+  "group": "Team defence",
+  "kind": "activity",
+  "name": "Defending the backdoor cut: open up or flip the head",
+  "nameZh": "防背切：开身或甩头换侧",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.238–239",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.238–239, Advanced Level, Passing and Receiving — Defensive Principles, Skill 1: Defending the Backdoor Cut",
+  "howItRuns": "Two ways to defend the backdoor cut from a denial position. In both, the defender slides toward the basket as long as possible without getting beaten. Open up: once beaten, reverse-pivot to see the ball with hands up, then return to denial up the line toward the ball; the defender briefly loses contact with and sight of the attacker. Flip the head: once beaten, flip the head to the other shoulder and switch the denying hand, look for the ball while keeping contact, and once on the attacker's bottom side flip head and hand again into denial; the defender briefly loses sight of the ball. Which one depends on the defender's strengths, the team defence and the opponent.",
+  "howItRunsZh": "从阻绝位置防背切的两种方法。两种方法都是先尽量向篮下滑步跟住，不被甩开。开身：一旦被甩开，就后转身面向球、双手举起，然后回到朝球方向上提的阻绝位置；这时防守人会短暂失去与进攻人的接触、看不到进攻人。甩头换侧：一旦被甩开，就把头转到另一侧肩膀，同时换阻绝的手，一边找球一边保持与进攻人的接触，绕到进攻人下方一侧后再甩头换手回到阻绝位置；这时防守人会短暂看不到球。选哪种取决于防守人的特点、球队的防守体系和对手。",
+  "steps": [
+   "From the denial position, as the attacker cuts backdoor, slide toward the hoop as far as possible without getting beaten.",
+   "Open up: once you feel beaten backdoor, reverse-pivot, seeing the ball with your hands up.",
+   "Once recovered, if you are still one pass away from the ball, return to a denial position up the line toward the ball.",
+   "Flip the head: once you feel beaten, flip your head from one shoulder to the other and at once switch the hand you deny with.",
+   "Look for the ball at once while keeping contact with the attacker.",
+   "Once you are on the attacker's bottom side, flip the head and hand to set up proper denial, if the ball is still one pass away."
+  ],
+  "stepsZh": [
+   "在阻绝位置，进攻人背切时，尽量向篮下滑步跟住，不被甩开。",
+   "开身：一旦感觉被背切甩开，就后转身，面向球，双手举起。",
+   "恢复位置后，如果仍然离球一传，就回到朝球方向上提的阻绝位置。",
+   "甩头换侧：一旦感觉被甩开，就把头从一侧肩膀转到另一侧，同时马上换阻绝的手。",
+   "马上找球，同时保持与进攻人的身体接触。",
+   "绕到进攻人下方一侧后，如果球仍然离你一传，就再甩头换手，摆好阻绝位置。"
+  ],
+  "points": [
+   "Do not open up or flip the head unless you are beaten backdoor; try to keep proper denial.",
+   "Open up or flip the head urgently, and look for the ball at once.",
+   "Arm positioning.",
+   "Once recovered to the attacker's low side, set up proper denial.",
+   "Open up when the attacker's quickness or a drive by the ball handler is not a worry, or when players should not lose sight of the ball.",
+   "Flip the head when the cutter is fast, the other team tries many backdoor passes, or the defender should not change position too much."
+  ],
+  "pointsZh": [
+   "没有被背切甩开时，不要开身或甩头；尽量保持正确的阻绝位置。",
+   "开身或甩头要果断，马上找球。",
+   "注意手臂位置。",
+   "回到进攻人下方一侧后，摆好正确的阻绝位置。",
+   "进攻人速度不快、不担心持球人突破，或者希望球员始终看得到球时，用开身。",
+   "切入人速度快、对方经常打背切传球，或者不希望防守人位置变化太大时，用甩头换侧。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the second edition, printed p.238–239 (PDF page 121): the Advanced off-ball Defensive Principles (in the Passing and Receiving chapter), Skill 1. A skill description with no drill set-up: the steps are the two methods in the book's order, the last two points are its reasons for choosing each. Guide: teamDefence.5, technical.",
+  "notDrawn": "The source gives no set-up — no positions to draw.",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "rungs": [
+   "teamDefence.5"
+  ],
+  "role": "technical"
+ },
+ {
+  "zhReviewed": false,
+  "status": "draft",
+  "fibaNameZh": null,
+  "key": "U10|routine|Bumping cutters from denial",
+  "age": "U10",
+  "block": "routine",
+  "type": "defence",
+  "group": "Team defence",
+  "kind": "activity",
+  "name": "Bumping cutters from denial",
+  "nameZh": "从阻绝位置阻挡切入人",
+  "source": "[USAB Guidebook, 2nd ed.](https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf) p.240–242",
+  "sourceUrl": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook, Second Edition",
+  "sourcePage": "p.240–242, Advanced Level, Passing and Receiving — Defensive Principles, Skill 3: Bumping Cutters from Denial",
+  "howItRuns": "A defender on the wing attacker jumps into denial when the ball is passed to the top, then bumps the attacker's face cut with the bottom arm on the attacker's bottom side — the low side, which deters a backdoor cut. Taught in a progression: the attacker takes one or two steps as a simulated face cut and returns to the wing; then the defender stays with the cutter through the cut; then live; then after a wing-to-baseline pass; then from help side and from the post.",
+  "howItRunsZh": "防守侧翼进攻人的防守人在球传到弧顶时跳到阻绝位置，然后在进攻人从面前切入时，用下方手臂顶在进攻人下方一侧——下方一侧能防止背切。按递进方式教：进攻人先迈一两步模拟面前切入，再回到侧翼；然后防守人顶住后跟着切入人完成整个切入；然后实战；然后在侧翼传到底线之后练；最后从弱侧协防位置和内线位置练。",
+  "steps": [
+   "The defender plays on-ball defence on an attacker on the wing; on the right wing the right foot is high, forcing to the right baseline.",
+   "When the wing passes to the top of the key, the defender jumps up the line at once into denial, right hand in the passing lane.",
+   "The attacker takes one or two steps toward the pass, simulating a face cut toward the basket.",
+   "The defender keeps the denial position, back to the attacker, and bumps the cutter with the bottom arm (here the left), an arm bar on the attacker's bottom side.",
+   "After the bump, the attacker retreats to the wing and the skill starts over."
+  ],
+  "stepsZh": [
+   "防守人在侧翼防持球进攻人；在右侧翼时右脚在上方，把对方逼向右侧底线。",
+   "侧翼把球传到弧顶时，防守人马上朝球方向跳步上提到阻绝位置，右手放在传球路线上。",
+   "进攻人朝传球方向迈一两步，模拟从防守人面前切向篮筐。",
+   "防守人保持阻绝姿势、背对进攻人，用下方手臂（这里是左臂）横挡，顶在进攻人下方一侧，阻挡切入人。",
+   "阻挡之后，进攻人退回侧翼，重新开始。"
+  ],
+  "variations": [
+   "Bump the cutter, then stay with the attacker through the cut: if the cut goes toward the basket, flip the head and switch the denying hand; if it goes high, keep the denial up the line toward the ball.",
+   "Live: the attacker tries to complete a face cut against the defender.",
+   "Pass from the wing to the baseline, then the attempted face cut — harder, because the on-ball position is on the attacker's top foot; move on the flight of the pass so the denial is set on the catch.",
+   "From help side: with the ball on the left wing, the defender of the right-wing attacker is in help side at mid-line; when the attacker starts to cut, move the right foot high at once, as in denial, and bump with the low arm on the attacker's low hip.",
+   "Once the perimeter bump is learned, bump from the post position on the same principles."
+  ],
+  "variationsZh": [
+   "阻挡切入人后，跟着进攻人完成整个切入：如果切向篮筐，就甩头换阻绝的手；如果切向上方，就保持朝球方向上提的阻绝位置。",
+   "实战：进攻人设法在防守下完成面前切入。",
+   "侧翼先传到底线，再尝试面前切入——更难，因为防持球人时站在进攻人的上方脚一侧；球一出手就移动，对方接球时阻绝位置已经摆好。",
+   "从弱侧协防位置：球在左侧翼，防守右侧翼进攻人的防守人在中线位置协防；进攻人一开始切入，马上把右脚移到上方，像阻绝时一样，用下方手臂顶在进攻人下方一侧的髋部。",
+   "外线阻挡学会后，用同样的原则从内线位置练习阻挡。"
+  ],
+  "points": [
+   "Bump on the low side: a bump on the high side opens the attacker for a backdoor cut, while the low side deters it and influences a high cut.",
+   "Jump toward the ball at once, on the flight of the pass.",
+   "Bump with the bottom-side arm bar on the attacker's bottom hip.",
+   "No face cuts.",
+   "After the bump, continue into proper defensive positioning."
+  ],
+  "pointsZh": [
+   "在下方一侧阻挡：在上方一侧阻挡会让进攻人有背切的机会，在下方一侧阻挡能防住背切，把对方引向上方切。",
+   "球一出手，马上朝球的方向跳步。",
+   "用下方手臂横挡，顶在进攻人下方一侧的髋部。",
+   "不让对方从面前切过。",
+   "阻挡之后，继续保持正确的防守位置。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the second edition, printed p.240–242 (PDF pages 122–123): Advanced off-ball Defensive Principles, Skill 3, one progression; the first stage is the steps, the later stages are variations in the book's order; the points are its points of emphasis plus the low-side / high-side reason from the text. The book's example is the right wing; it says the same skill is drilled in breakdowns, shell-type drills and live play. Guide: teamDefence.5, technical.",
+  "notDrawn": "Only 'the right wing' and 'the top of the key' are named — no positions fixed.",
+  "suits": [
+   "U10",
+   "U12"
+  ],
+  "rungs": [
+   "teamDefence.5"
+  ],
+  "role": "technical"
+ }
+]

@@ -1,0 +1,17 @@
+{
+ "U10|smallGames|Ball into the end zone": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "'denn Ball' is a typo for 'den Ball' (accusative object of 'bringen'; 'denn' = 'because/then' makes no sense) — the writer's reading is right."
+ },
+ "U10|game|Transition game, four teams": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "'the second team behind the end line' = the other team of the defending team's own side: the cycle is attack — defend — out, the team that wins the ball passes to its partner behind its own end line, and the notes say the teams on one side play together. Writer's reading right. Nit: the point referring to 'the guide's notes' on other pages is not actionable in the app; the foul rule is in One-basket game, 3 v 3."
+ },
+ "U10|game|One-basket game, 3 v 3": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Correctly the page's harder version 2-2/3-3 auf einen Korb in 3 v 3 form; the rung map's 'without the neutral passer'. Nit: the material line uses 标志桶接球器 and 竖起来的软垫 while the rebounding group's new glossary entry for the same DBB list uses 锥形接球筐 and 竖起的大软垫 — align them (glossary)."
+ }
+}

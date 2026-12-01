@@ -1,0 +1,100 @@
+{
+ "U8|compete|One-on-One Tag Game": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Full-court defence against a zigzag dribbler": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Alley drill": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|One on one with one or two dribbles": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Cone drill: sprint around and defend the dribbler": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Deny the ball on the wing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Help side defence": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|routine|Rotation defence: over and down": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U10|compete|Three on two with a trailer": {
+  "verdict": "fix",
+  "problems": [
+   "'Two defenders from the other team' made explicit: the book makes it certain they come from the attackers' team (the three defenders go on offence against them; the three attackers go to the back of their line)."
+  ],
+  "fixed": {
+   "howItRuns": "A continuous defensive-transition drill. Two teams line up on the sidelines, the first of each at the centre line. Three attackers bring the ball against two defenders in tandem in the lane; when the ball crosses half court a third defender runs, touches the centre circle and joins in. At the same time two players from the attackers' team touch the half-court line and sprint to the far end to make a tandem. The three defenders then go the other way on offence against them, and the three attackers go to the back of their team's line.",
+   "howItRunsZh": "这是一个连续的防守转换练习。两队分别站在两侧边线，每队排头站在中线处。三名进攻人运球推进，对抗在罚球区前后站位的两名防守人；球过中线时，第三名防守人跑去摸中圈后加入防守。同时，进攻方那一队的两名球员摸中线后冲刺到另一端，前后站位。防守的三人随后转为进攻，攻向另一端，对抗这两人；原来的三名进攻人回到本队队尾。",
+   "steps": [
+    "Two teams line up on the sidelines, the first player of each team at the centre line.",
+    "Start with two defenders in tandem in the lane and three attackers bringing the ball into the offensive end.",
+    "The attackers try to beat the two defenders and score.",
+    "When the ball crosses the half-court line, a third defender runs, touches the centre circle and becomes the third defender against the three attackers.",
+    "Two players from the attackers' team also run to touch the half-court line and sprint to the opposite end to make a tandem, ready to defend the three players now on defence, who will be in transition.",
+    "The three defenders go to offence, and the attackers go to the back of their team's line.",
+    "Each time the ball crosses the half-court line, three players come into play: two new defenders, and one defender who joins the two already in the game."
+   ],
+   "stepsZh": [
+    "两队分别站在两侧边线，每队排头站在中线处。",
+    "开始时两名防守人在罚球区前后站位，三名进攻人运球推进到前场。",
+    "进攻人设法突破这两名防守人得分。",
+    "球过中线时，第三名防守人跑去摸中圈，然后作为第三名防守人对抗三名进攻人。",
+    "进攻方那一队的两名球员也跑去摸中线，再冲刺到另一端前后站位，准备防守此刻在防守、随后要转换进攻的三人。",
+    "防守的三人转为进攻，原来的进攻人回到本队队尾。",
+    "每次球过中线，就有三名球员加入：两名新的防守人，和一名加入场上两名防守人的防守人。"
+   ],
+   "checkNote": "New, from the second edition, printed p.192–193 (PDF page 98), Foundational Team Defensive Concepts Skill 6: the steps are the drill '3 on 2 with trailer' as printed on p.193; the points are the skill's own bullets (no points-of-emphasis box). 'The offensive tries…' read as 'the offence'. Not the Jr. NBA '3 on 2 Trailer Game' (U14): there each team keeps two players on defence at one basket. 'Trailer' = the third defender who arrives late. Guide: teamDefence.4, technical."
+  }
+ },
+ "U10|routine|Closeouts: top foot, short and long": {
+  "verdict": "fix",
+  "problems": [
+   "Chinese 正对进攻人 → 身体正对进攻人的上方脚: the book straddles the attacker's top foot (p.219), not the attacker."
+  ],
+  "fixed": {
+   "howItRunsZh": "两种扑防方式。封上方脚：当球队不让球进中路、把进攻人往底线逼时，扑防时身体要正对进攻人的上方脚，或与其上方脚齐平；这样进攻人更难突中路，突破会被引向球队已有的协防，防守人也能预判对方往底线的第一次运球。如果进攻人仍然突中路，就沿同一条线向中场方向上步（不要撤步），双手举起，用胸口迎住进攻人。短扑与长扑：防三分射手用长扑（大部分距离冲刺，对方接球时到位并举手）；防喜欢突破的人用短扑（冲刺后在离对方稍远处停住，留出缓冲距离）。",
+   "stepsZh": [
+    "从侧翼或底线位置做分解练习或实战，先确定球在一侧。",
+    "扑防时身体正对进攻人的上方脚，或与上方脚齐平，把进攻人往底线逼。",
+    "预判进攻人往底线的第一次运球。",
+    "如果进攻人突中路，就沿同一条线向中场方向上步，不要撤步，双手举起，用胸口迎住进攻人。",
+    "防三分射手用长扑：大部分距离全速冲刺，对方接球时到位，举手干扰投篮。",
+    "防喜欢突破的人用短扑：冲刺后在离进攻人稍远处停住扑防，留出缓冲距离，挡住突破。"
+   ],
+   "pointsZh": [
+    "沿用上一级别的扑防技术。",
+    "步法最终要让身体正对进攻人的上方脚，或与其上方脚齐平。",
+    "逼向底线，但不要把下方脚打开，否则对方可以直接突向篮筐。",
+    "如果进攻人想突中路，就用胸口迎住，并亮出双手。",
+    "先练步法和技术，再进入实战。",
+    "长扑：把三分射手逼离三分线——逼得对方只能运球或传球，你就赢了。",
+    "短扑：提前停住，留出缓冲距离来挡住突破。",
+    "练习时让球员处在需要快速思考、判断和反应的情境中。"
+   ],
+   "checkNote": "New, from the second edition, printed p.219–220 (PDF pages 111–112): Advanced Defensive Principles Skill 1 and its two examples (Top Foot, Short vs. Long), each with its points of emphasis. Covers the rung map's 'closeouts' and 'taking away the middle' (the top-foot closeout keeps the ball out of the middle). A skill description: the book says to build breakdown drills or live play from a wing or baseline position, so the steps are its description in order. 'Closeout technique from the previous level' = the Foundational closeout drills (p.126–127), not written (the rung map cites the Advanced Level only). 'Top foot' here is the ATTACKER's top foot (straddle it). Guide: teamDefence.5, technical."
+  }
+ },
+ "U10|routine|Defending the backdoor cut: open up or flip the head": {
+  "verdict": "accept",
+  "problems": [],
+  "note": "Not a drill (a skill description, no set-up); accepted on the batch's precedent for USA Basketball skill items. Text agrees with p.238–239; the garbled 'preference is for the defensive player changing positioning too much' is fairly read as 'should not change position too much'."
+ },
+ "U10|routine|Bumping cutters from denial": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

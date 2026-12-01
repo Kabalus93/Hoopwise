@@ -1,0 +1,38 @@
+{
+  "teamDefence.1": {
+    "technical": [
+      "U8|compete|One-on-One Tag Game"
+    ],
+    "game": "U10|smallGames|Team gate dribble",
+    "note": "One item: the Introductory skill's tag game and its progressions, with the full-court V-cut extension as its variation (the book prints them as one skill, p.97–98, second edition). Team gate dribble was written by the footwork group."
+  },
+  "teamDefence.3": {
+    "technical": [
+      "U10|routine|Full-court defence against a zigzag dribbler",
+      "U10|compete|Alley drill",
+      "U10|compete|One on one with one or two dribbles",
+      "U10|compete|Cone drill: sprint around and defend the dribbler",
+      "U10|compete|Deny the ball on the wing"
+    ],
+    "game": "U10|smallGames|Ball into the end zone",
+    "note": "Foundational Team Defensive Concepts Skill 1 (four on-ball drills, a series in the book's order) and Skill 2 (deny the ball)."
+  },
+  "teamDefence.4": {
+    "technical": [
+      "U10|routine|Help side defence",
+      "U10|routine|Rotation defence: over and down",
+      "U10|compete|Three on two with a trailer"
+    ],
+    "game": "U10|game|Transition game, four teams",
+    "note": "Foundational Skills 3, 4 and 6. Skill 5 (defending off-ball screens, p.191–192) is not in the rung map and was not written."
+  },
+  "teamDefence.5": {
+    "technical": [
+      "U10|routine|Closeouts: top foot, short and long",
+      "U10|routine|Defending the backdoor cut: open up or flip the head",
+      "U10|routine|Bumping cutters from denial"
+    ],
+    "game": "U10|game|One-basket game, 3 v 3",
+    "note": "Advanced Defensive Principles: closeouts (with the top-foot closeout that takes away the middle, p.219–220), the backdoor cut (p.238–239), bumping cutters (p.240–242). All three are skill descriptions; the book gives no drill set-up for the first two. The Foundational closeout drills (p.126–127) the Advanced skill builds on are not written (the rung map cites Advanced only)."
+  }
+}
