@@ -241,6 +241,15 @@ final class GuideClassTests: XCTestCase {
         XCTAssertFalse(c.skillDrillIds.contains { id in GuideCheck.allCases.contains { $0.drillId == id } })
     }
 
+    /// The same definition gives the same tag every time, so a sync never
+    /// rewrites (and re-uploads) the built-in check drills.
+    func testTheCheckDrillsTagsAreStable() throws {
+        for check in GuideCheck.allCases {
+            let first = check.drillItem.tags
+            for _ in 0..<10 { XCTAssertEqual(check.drillItem.tags, first, "\(check)") }
+        }
+    }
+
     func testTheChecksAreSeeded() throws {
         dm.syncActivityLibrary()
         for check in GuideCheck.allCases {

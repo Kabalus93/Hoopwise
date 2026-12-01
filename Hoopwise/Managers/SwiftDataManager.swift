@@ -2724,8 +2724,12 @@ class SwiftDataManager: ObservableObject {
             let legacy = DrillItem.legacySampleNames
             var removed = 0, added = 0, updated = 0
 
+            // Never a record the library itself seeds (its series records are
+            // not activities: "Stationary dribbling", batch 17, shares an old
+            // sample's name and was deleted and re-created on every sync).
             for drill in all where drill.createdByCoachId == nil
                 && ActivityLibrary.activity(forDrillId: drill.id) == nil
+                && !drill.tags.contains("library")
                 && legacy.contains(drill.name.lowercased()) {
                 modelContext.delete(drill)
                 removed += 1

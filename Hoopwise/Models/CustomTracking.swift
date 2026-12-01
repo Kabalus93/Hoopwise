@@ -500,7 +500,11 @@ nonisolated extension DrillItem {
     /// `tags` with this tracking (nil removes it).
     static func tags(_ tags: [String], tracking: TrackDefinition?) -> [String] {
         var out = tags.filter { !$0.hasPrefix(trackPrefix) }
-        if let tracking, let data = try? JSONEncoder().encode(tracking) {
+        // Sorted keys: the same definition gives the same tag every time (the
+        // built-in check drills were rewritten on every launch without it).
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        if let tracking, let data = try? encoder.encode(tracking) {
             out.append(trackPrefix + data.base64EncodedString())
         }
         return out
