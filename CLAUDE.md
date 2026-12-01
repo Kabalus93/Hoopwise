@@ -2697,6 +2697,14 @@ overlays riding existing JSON — no schema change.
   phase 1 uses name their items (`libraryKeys`, `libraryKey`): 5 of 32 U10
   slots filled. No doses yet (the sources give none; Luther's call). Nothing
   drawn (the mini guide shows photographs).
+- THE FILLER (pure, no UI yet): Services/GuideFill.swift — `plan(pathway:
+  phase:session:state:library:)` → three blocks: Block 1 the routine rungs'
+  slot SERIES at the class's level (`ClassState.seriesLevel`, rung id → level;
+  "from top" starts at the last level) + the coach's small game; Block 2 the
+  targets rotating one a session (technical at the class's level, then the
+  game; a games-again entry gives each rung in turn, game only); Block 3 the
+  forms with team rungs / teaching points as what to look for. A slot naming
+  nothing in the library comes back `.empty(reason)`. Tests: GuideFillTests.
   Code says Pathway / track; the words on screen are still Luther's to choose.
 Tests: GuideTests.
 
