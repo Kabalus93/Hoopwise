@@ -1,0 +1,350 @@
+[
+ {
+  "key": "U8|compete|Stationary Wall Passing – Chest",
+  "age": "U8",
+  "block": "compete",
+  "type": "passing",
+  "group": "Passing and catching",
+  "kind": "activity",
+  "name": "Stationary Wall Passing – Chest",
+  "nameZh": "原地对墙胸前传球",
+  "howItRuns": "Each player stands a short distance from a wall with a target on it. Step toward the target with the lead foot, snap the thumbs down and extend the arms; let the ball bounce, catch it and repeat, 3 sets of 10 passes. Next step: dribble before passing, change the distance, or hit whichever target the coach or a partner calls. USA Basketball's Catch Own Pass Off Wall starts with a two-hand bounce pass, then a chest pass, catching with the hands in a \"W\" behind the ball.",
+  "source": "[Jr. NBA Rookie Plan 3](https://jr.nba.com/basketball-practice-plans/rookie/page/3/); [USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.59",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/3/",
+  "fibaNameZh": null,
+  "howItRunsZh": "每人站在离墙不远处，墙上贴有目标。前脚向目标迈步，拇指向下翻压，手臂伸直；让球弹回落地一次后接住，重复，3组×10次传球。进阶：传球前先运球，改变距离，或击中教练或搭档喊出的目标。USA Basketball的“对墙自传自接”先做双手击地传球，再做胸前传球，接球时双手在球后呈“W”形。",
+  "seq": 140,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 3; USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourcePage": "Rookie Plan 3, Building Skills – Passing (identical in Rookie Plan 1); USAB Part 2 p.59, Offensive Principles: Receiving, Skill 1, Drill 2: Catch Own Pass Off Wall",
+  "steps": [
+   "Get a ball (or share one), stand a short distance from a wall and find a target on it.",
+   "Step with the lead foot toward the target, snap the thumbs down and extend the arms to pass to the target.",
+   "After the ball hits the wall, let it bounce, catch it and repeat."
+  ],
+  "stepsZh": [
+   "每人一球（或共用），站在离墙不远处，在墙上找一个目标。",
+   "前脚向目标迈步，拇指向下翻压，手臂伸直，把球传向目标。",
+   "球碰墙后让它落地弹一次，接住，重复。"
+  ],
+  "points": [
+   "Keep good balance and look at the target.",
+   "Step toward the target, extend the arms and snap the thumbs down as you pass.",
+   "The ball should have backspin in the air."
+  ],
+  "pointsZh": [
+   "保持身体平衡，眼睛看目标。",
+   "传球时向目标迈步，手臂伸直，拇指向下翻压。",
+   "球在空中应带有后旋。"
+  ],
+  "variations": [
+   "Add one or more dribbles before passing to the wall.",
+   "Change the distance from the wall while still hitting a target.",
+   "Make several targets (wall markings, tape or chalk); the coach calls out the target.",
+   "In partners, the passer hits the target the partner announces.",
+   "USA Basketball, Catch Own Pass Off Wall: start with a two-hand bounce pass against the wall and catch with the hands in a \"W\" behind the ball; then move on to a two-hand chest pass."
+  ],
+  "variationsZh": [
+   "对墙传球前先运一次或几次球。",
+   "改变与墙的距离，仍要击中目标。",
+   "设置多个目标（墙上原有标记、胶带或粉笔），由教练喊出目标。",
+   "两人一组，传球者击中搭档报出的目标。",
+   "USA Basketball“对墙自传自接”：先对墙做双手击地传球，接球时双手在球后呈“W”形；然后进阶为双手胸前传球。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 3 (identical in Rookie Plan 1) and USAB Part 2. The USAB drill (Catch Own Pass Off Wall) is on printed p.59 only; p.60 is the next skill (Catch Pass from Coach), so the page is now p.59 in source and sourcePage. Text otherwise agrees; steps, key points and loads added from the plan. Guide (U10 C phase 1 batch): tagged passing.1 as technical. Ladder: passing 1 = chest pass to a wall, catching your own pass off a wall.",
+  "notDrawn": "Each player works alone at a wall — no court positions to draw.",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "passing.1"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Passing and catching: first steps",
+   "nameZh": "传接球入门",
+   "block": "warmup",
+   "summary": "Catching your own ball first, then two-hand passes to a coach or a wall, then the wall alone, then a partner (USA Basketball Introductory passing and receiving; DBB mini guide p.45: wall before partner).",
+   "summaryZh": "先接自己的球，再向教练或墙做双手传球，然后独自对墙，最后与搭档（美国篮协入门级传接球；德国篮协小篮球指南第45页：先对墙后搭档）。",
+   "level": 3
+  }
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Catch your own dribble",
+  "age": "U8",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Catch your own dribble",
+  "nameZh": "接住自己的运球",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.58–59",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourcePage": "p.58–59, Introductory Level, Passing and Receiving, Offensive Principles: Receiving, Skill 1, Drill 1: Catch own dribble",
+  "howItRuns": "Each player dribbles and works on catching the ball at the peak of the dribble with two hands, one on each side. After the catch the head is up and the ball is held as in How to Hold a Basketball, under control, instead of being dribbled again straight away.",
+  "howItRunsZh": "每人运球，练习在球弹到最高点时用双手（两侧各一只手）把球接住。接球后抬头，按照“如何持球”的方法把球控制住，而不是立刻再运球。",
+  "steps": [
+   "Dribble the ball.",
+   "Catch it at the peak of the dribble with two hands, one on each side.",
+   "Hold it with your head up, as you learned to hold the ball: strong grip, fingers spread, thumbs up.",
+   "Control the ball on the catch instead of dribbling again straight away."
+  ],
+  "stepsZh": [
+   "运球。",
+   "在球弹到最高点时用双手接住，两侧各一只手。",
+   "抬头持球，按学过的方法：握紧，手指张开，拇指向上。",
+   "接球时把球控制住，不要立刻再运球。"
+  ],
+  "points": [
+   "Reinforce the position from How to Hold a Basketball.",
+   "Catch with two hands at the peak of the dribble.",
+   "Control the ball on the catch (strong grip, spread fingers, thumbs up)."
+  ],
+  "pointsZh": [
+   "巩固“如何持球”的姿势。",
+   "在运球最高点用双手接球。",
+   "接球时控制住球（握紧，手指张开，拇指向上）。"
+  ],
+  "checkNote": "Written from the USA Basketball guidebook p.58–59 (PDF pages 30–31), Receiving Skill 1, Drill 1, with its points of emphasis. Drill 2 (catch own pass off the wall) is the library's Stationary Wall Passing – Chest.",
+  "notDrawn": "Each player works on the spot — no positions to draw.",
+  "rungs": [
+   "passing.1"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Passing and catching: first steps",
+   "nameZh": "传接球入门",
+   "block": "warmup",
+   "summary": "Catching your own ball first, then two-hand passes to a coach or a wall, then the wall alone, then a partner (USA Basketball Introductory passing and receiving; DBB mini guide p.45: wall before partner).",
+   "summaryZh": "先接自己的球，再向教练或墙做双手传球，然后独自对墙，最后与搭档（美国篮协入门级传接球；德国篮协小篮球指南第45页：先对墙后搭档）。",
+   "level": 1
+  }
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Bounce pass and chest pass to a coach",
+  "age": "U8",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Bounce pass and chest pass to a coach",
+  "nameZh": "向教练做击地传球与胸前传球",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.53–55",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourcePage": "p.53–55, Introductory Level, Passing and Receiving, Skill 1: Bounce pass to coach, Drill 1: Two-hand bounce pass, Drill 2: Two-hand chest pass",
+  "howItRuns": "Players start close to the target, a coach or a wall, not a teammate at first. Two-hand bounce pass: from a slight knee bend or triple threat, the ball at the waist, thumbs up, step towards the target and push through the ball with both hands, finishing thumbs down (\"emptying a bottle of water\"), aiming at a spot or line on the floor that bounces the ball up to the target. Then the two-hand chest pass the same way, through the air, hands pointing at the target at the end.",
+  "howItRunsZh": "队员先站得离目标近一些，目标是教练或墙，开始时不是队友。双手击地传球：膝盖微屈或三威胁姿势，球在腰部，拇指向上，向目标迈步，双手推送球，结束时拇指向下（“倒空一瓶水”），瞄准地上能让球弹到目标的点或线。然后用同样方法做双手胸前传球，球从空中传出，结束时双手指向目标。",
+  "steps": [
+   "Stand close to the target (a coach or a wall), knees slightly bent, the ball at waist level in two hands, thumbs up.",
+   "Bounce pass: step towards the target with one foot, keep the pivot foot still, and push through the ball with both hands.",
+   "Hit the spot or line on the floor the coach picked, so the ball bounces up to the target.",
+   "Hold the follow-through, thumbs ending down.",
+   "Chest pass: same start; push the ball through the air to the target, thumbs down, hands pointing at the target.",
+   "As you improve, pass through the target in a straight line, not a lob."
+  ],
+  "stepsZh": [
+   "站在离目标（教练或墙）近的地方，膝盖微屈，双手持球于腰部，拇指向上。",
+   "击地传球：一只脚向目标迈步，轴心脚不动，双手推送球。",
+   "瞄准教练选的地上的点或线，让球弹起到达目标。",
+   "保持跟随动作，结束时拇指向下。",
+   "胸前传球：同样的开始姿势，把球从空中推送到目标，拇指向下，双手指向目标。",
+   "熟练后，让球直线穿过目标，不要抛高球。"
+  ],
+  "points": [
+   "Slight knee bend.",
+   "Thumbs up to thumbs down (empty a bottle of water).",
+   "Step into the pass towards the target.",
+   "Push through the pass from waist level.",
+   "Bounce pass: hit the line on the floor, three-quarters of the way to the target.",
+   "Chest pass: straight trajectory, no lob.",
+   "Hold the follow-through."
+  ],
+  "pointsZh": [
+   "膝盖微屈。",
+   "拇指从向上到向下（倒空一瓶水）。",
+   "向目标迈步传球。",
+   "从腰部高度推送传球。",
+   "击地传球：击中地上距目标四分之三处的线。",
+   "胸前传球：直线飞行，不要抛高球。",
+   "保持跟随动作。"
+  ],
+  "checkNote": "Written from the USA Basketball guidebook p.53–55 (PDF pages 25–27), Introductory passing Skill 1, Drills 1–2, with their points of emphasis.",
+  "notDrawn": "A player and a coach or wall a short distance apart — the source fixes no positions.",
+  "rungs": [
+   "passing.1"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Passing and catching: first steps",
+   "nameZh": "传接球入门",
+   "block": "warmup",
+   "summary": "Catching your own ball first, then two-hand passes to a coach or a wall, then the wall alone, then a partner (USA Basketball Introductory passing and receiving; DBB mini guide p.45: wall before partner).",
+   "summaryZh": "先接自己的球，再向教练或墙做双手传球，然后独自对墙，最后与搭档（美国篮协入门级传接球；德国篮协小篮球指南第45页：先对墙后搭档）。",
+   "level": 2
+  }
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Basic passes: against the wall, then in two lines",
+  "age": "U8",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Basic passes: against the wall, then in two lines",
+  "nameZh": "基本传球：先对墙，再两列对传",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.45",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.45 in the contents (page 47 of the PDF) — original title: Passen und Fangen - Grundpassarten (Passen an die Wand, Gassenaufstellung)",
+  "howItRuns": "Alone against a wall, then in pairs facing each other in two lines: the chest pass, the bounce pass (one bounce), the overhead pass (like a football throw-in, the ball not taken behind the head) and the long one-hand pass. Catch with the palms towards the ball, arms reaching out, hands in a \"W\" — a net.",
+  "howItRunsZh": "先独自对墙，再两人一组面对面站成两列：胸前传球、击地传球（球落地一次）、头顶传球（像足球掷界外球，球不放到脑后）和单手长传。接球时手掌朝向来球，手臂伸出，双手成“W”形——像一张网。",
+  "steps": [
+   "Alone: pass against the wall and catch the return.",
+   "In pairs: face each other in two lines and pass.",
+   "Chest pass: push the ball forward from the chest with both hands.",
+   "Bounce pass: push it from the chest to the floor with both hands so it bounces once.",
+   "Overhead pass: like a football throw-in, without taking the ball behind the head.",
+   "Long one-hand pass (baseball or handball pass).",
+   "Catch with the palms towards the ball, arms out, hands in a \"W\" (a net)."
+  ],
+  "stepsZh": [
+   "独自：对墙传球并接住反弹球。",
+   "两人一组：面对面站成两列互相传球。",
+   "胸前传球：双手把球从胸前向前推出。",
+   "击地传球：双手把球从胸前推向地面，球落地一次。",
+   "头顶传球：像足球掷界外球一样，球不放到脑后。",
+   "单手长传（棒球式或手球式传球）。",
+   "接球：手掌朝向来球，手臂伸出，双手成“W”形（一张网）。"
+  ],
+  "variations": [
+   "Sharper, faster passes.",
+   "Shorter or longer distances.",
+   "Pass faster back and forth.",
+   "Passing contest: how many passes in 20 seconds; beat your own score.",
+   "One partner stands on an upturned bench lying on a soft landing mat."
+  ],
+  "variationsZh": [
+   "传球更有力、更快。",
+   "缩短或拉长距离。",
+   "来回传球的频率更快。",
+   "传球比赛：20秒内传多少次；超越自己的成绩。",
+   "一名搭档站在倒扣在软垫上的长凳上。"
+  ],
+  "points": [
+   "Catching is the hardest part: start with softer balls, each child passing to themselves off the wall; only then work in pairs.",
+   "The hands form a net (a \"W\" with the fingers).",
+   "Besides two-hand chest and bounce passes, practise one-hand push passes too.",
+   "A good pass helps your partner catch. Task: can the team make 20 passes without losing the ball?",
+   "Show your partner the target with your hands."
+  ],
+  "pointsZh": [
+   "接球最难：先用软一些的球，每个孩子对墙传给自己；之后再两人一组练。",
+   "双手成一张网（手指成“W”形）。",
+   "除了双手胸前和击地传球，也要练单手推传。",
+   "好的传球能帮助搭档接球。任务：全队能否连续传20次不丢球？",
+   "用手给搭档示意传球目标。"
+  ],
+  "checkNote": "Written from the DBB mini guide p.45 (contents; page 47 of the PDF): the wall alone and the two lines are the page's two forms of one exercise, so one item serves passing 1 (the wall) and passing 2 (a partner).",
+  "notDrawn": "A wall, then pairs facing each other at any distance — the source fixes no positions.",
+  "rungs": [
+   "passing.1",
+   "passing.2"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Passing and catching: first steps",
+   "nameZh": "传接球入门",
+   "block": "warmup",
+   "summary": "Catching your own ball first, then two-hand passes to a coach or a wall, then the wall alone, then a partner (USA Basketball Introductory passing and receiving; DBB mini guide p.45: wall before partner).",
+   "summaryZh": "先接自己的球，再向教练或墙做双手传球，然后独自对墙，最后与搭档（美国篮协入门级传接球；德国篮协小篮球指南第45页：先对墙后搭档）。",
+   "level": 4
+  }
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Feeding",
+  "age": "U8",
+  "block": "routine",
+  "type": "passing",
+  "group": "Passing",
+  "kind": "activity",
+  "name": "Feeding",
+  "nameZh": "喂球",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.46",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.46 in the contents (page 48 of the PDF) — original title: Ballfüttern (with Balljagd on the same page)",
+  "howItRuns": "One feeder stands in the middle of a half circle. Every player in the half circle has a ball and passes to the feeder one after another; the feeder passes quickly straight back to the same player.",
+  "howItRunsZh": "一名喂球人站在半圆中间。半圆上的每个队员各有一球，依次传给喂球人；喂球人迅速把球传回给同一个人。",
+  "steps": [
+   "One feeder stands in the middle of a half circle; everyone in the half circle has a ball.",
+   "Players pass to the feeder one after another.",
+   "The feeder passes quickly straight back to the same player."
+  ],
+  "stepsZh": [
+   "一名喂球人站在半圆中间；半圆上每人一球。",
+   "队员依次传球给喂球人。",
+   "喂球人迅速把球传回给同一个人。"
+  ],
+  "variations": [
+   "Change the type of pass each time; add ball handling after the catch (for example, the ball through the legs).",
+   "The receiver may refuse the ball by turning away; then the pass goes to the next player.",
+   "A player behind the feeder points to who passes next."
+  ],
+  "variationsZh": [
+   "每次换一种传球方式；接球后加做持球动作（例如球从胯下穿过）。",
+   "接球人可以转身背对来拒绝接球；这时就传给下一个人。",
+   "喂球人身后站一名队员，指出下一个传球的人。"
+  ],
+  "points": [
+   "Always be ready to catch: hands in the net position.",
+   "A stable position matters when catching: bend the knees.",
+   "Eye contact when passing: watch your teammates.",
+   "Accurate passes allow quick passing on."
+  ],
+  "pointsZh": [
+   "随时准备接球：双手成网状。",
+   "接球时站稳很重要：屈膝。",
+   "传球时有眼神交流：观察队友。",
+   "准确的传球才能快速地继续传。"
+  ],
+  "checkNote": "Written from the DBB mini guide p.46 (contents; page 48 of the PDF), Ballfüttern only; the page's other game, Balljagd (a race to 10 passes), is not part of this item, nor are the harder versions that belong to it (overtaking; two balls at once).",
+  "notDrawn": "A half circle of any size — the source shows photographs, not a diagram, and fixes no distances.",
+  "rungs": [
+   "passing.1"
+  ],
+  "role": "game"
+ }
+]

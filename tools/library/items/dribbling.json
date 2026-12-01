@@ -1013,9 +1013,26 @@
    "先走，再慢跑，再冲刺。"
   ],
   "verification": "verified",
-  "checkNote": "Checked against the USA Basketball guidebook p.46 (Skill 5 introduction: walk, jog, sprint) and p.47 (the drill and its points of emphasis): the item agrees.",
+  "checkNote": "Checked against the USA Basketball guidebook p.46 (Skill 5 introduction: walk, jog, sprint) and p.47 (the drill and its points of emphasis): the item agrees. Guide (U10 C phase 1 batch): tagged ballHandling.2 as technical. Ladder: ball handling 2 = dribbling forward at a walk, a jog and a sprint.",
   "notDrawn": "Players walk straight lines along any painted floor line; the source shows no diagram and does not fix positions.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "ballHandling.2"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Ball handling and the first dribble",
+   "nameZh": "持球与第一次运球",
+   "block": "warmup",
+   "summary": "From getting to know the ball to dribbling through a course, standing still before moving — the order both sources keep (DBB mini guide pp.34–37; USA Basketball Introductory ball handling, skills 1–5).",
+   "summaryZh": "从熟悉球到运球通过障碍路线，先原地后行进——两份资料都按这个顺序（德国篮协小篮球指南第34–37页；美国篮协入门级持球与运球技能1–5）。",
+   "level": 6
+  }
  },
  {
   "key": "U8|routine|Two balls backwards, figure 8",
@@ -1129,9 +1146,26 @@
    "本阶段后期：抬头。"
   ],
   "verification": "corrected",
-  "checkNote": "Checked against the USA Basketball guidebook p.45–46 (Skill 4). Corrected: the page range (p.45–46, not 45–47), and the non-dominant hand, which the source introduces at this level, not later; the finger pads, ball at or below the waist and head up are the “later in the level” points. Checker: The short source field says USAB p.45–47, but the drill is on p.45–46 (Skill 4); p.47 is the next drill (Dribbling in a Linear Path). sourcePage already says p.45–46. Content (the correction: non-dominant hand is 'at this level', not later) agrees with the source.",
+  "checkNote": "Checked against the USA Basketball guidebook p.45–46 (Skill 4). Corrected: the page range (p.45–46, not 45–47), and the non-dominant hand, which the source introduces at this level, not later; the finger pads, ball at or below the waist and head up are the “later in the level” points. Checker: The short source field says USAB p.45–47, but the drill is on p.45–46 (Skill 4); p.47 is the next drill (Dribbling in a Linear Path). sourcePage already says p.45–46. Content (the correction: non-dominant hand is 'at this level', not later) agrees with the source. Guide (U10 C phase 1 batch): tagged ballHandling.2 as technical. Ladder: ball handling 2 = the first dribble on the spot.",
   "notDrawn": "Stationary dribbling in open space — no positions to draw.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "ballHandling.2"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Ball handling and the first dribble",
+   "nameZh": "持球与第一次运球",
+   "block": "warmup",
+   "summary": "From getting to know the ball to dribbling through a course, standing still before moving — the order both sources keep (DBB mini guide pp.34–37; USA Basketball Introductory ball handling, skills 1–5).",
+   "summaryZh": "从熟悉球到运球通过障碍路线，先原地后行进——两份资料都按这个顺序（德国篮协小篮球指南第34–37页；美国篮协入门级持球与运球技能1–5）。",
+   "level": 3
+  }
  },
  {
   "key": "U8|compete|Dribble Balance Push",
@@ -3491,5 +3525,362 @@
   "checkNote": "New. From Jr. NBA All-Star Plan 7 (30–40 seconds per rep). Checked against all item files by name and content: Contact Dribble (U14) has a partner fouling a stationary dribbler; here the defender only pressures lightly and the coach adds constraints and cues.",
   "notDrawn": "Free dribbling in open space — no positions to draw.",
   "zhReviewed": false
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Ball familiarity: toss, around the body, roll",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Ball familiarity: toss, around the body, roll",
+  "nameZh": "熟悉球性：抛接、绕身、滚球",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.34",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.34 in the contents (page 36 of the PDF) — original title: Ballhandling",
+  "howItRuns": "Every child has a ball and room around them. Toss the ball up, clap as often as you can and catch it again; pass it around the head, waist, hips and legs and through the legs; roll it back and forth, forwards and backwards and through the legs.",
+  "howItRunsZh": "每人一球，周围留出足够空间。把球向上抛，尽可能多地拍手后接住；让球绕头、腰、胯、腿并从胯下穿过；把球来回、前后滚动，并从胯下滚过。",
+  "steps": [
+   "Toss the ball up, clap as many times as you can, and catch it again.",
+   "Pass the ball around your body (head, waist, hips, legs) and through your legs.",
+   "Roll the ball back and forth, forwards and backwards, and through your legs."
+  ],
+  "stepsZh": [
+   "把球向上抛，尽可能多地拍手，再把球接住。",
+   "让球绕身体（头、腰、胯、腿）转动，并从胯下穿过。",
+   "把球来回、前后滚动，并从胯下滚过。"
+  ],
+  "variations": [
+   "Toss: clap in front of and behind your back; jump to meet the ball and catch it in the air; let it bounce and catch it as fast as you can; sit down, or turn round, before the catch.",
+   "Around the body in combinations: head and feet in turn, round one leg, a figure 8, lifting a leg, feet fixed to the floor, feet side by side or one in front, on one leg.",
+   "All three with feet side by side or one in front, and with eyes closed."
+  ],
+  "variationsZh": [
+   "抛接：在身前和身后拍手；跳起迎球在空中接住；让球落地后尽快接住；坐下或转身后再接球。",
+   "绕身组合：头和脚交替、绕一条腿、绕8字、抬腿、双脚固定在地上、双脚平行站或前后站、单腿站。",
+   "三个练习都可以双脚平行站或前后站来做，也可以闭眼做。"
+  ],
+  "points": [
+   "Let the children experiment; give ideas, show it and join in.",
+   "Let children show their own ideas to the group.",
+   "Beat your own score (time, height, repetitions without a mistake): small contests against yourself.",
+   "Very cautious or anxious children start with a soft ball."
+  ],
+  "pointsZh": [
+   "让孩子们自己尝试；给出提示，示范并一起做。",
+   "让孩子在小组前展示自己的动作创意。",
+   "超越自己（时间、高度、无失误的次数）：和自己比赛的小竞赛。",
+   "特别谨慎或胆怯的孩子开始时用软球练习。"
+  ],
+  "checkNote": "Written from the DBB mini guide p.34 (contents; page 36 of the PDF): the three exercises, the harder versions grouped as the page numbers them (1., 1.+2., 1.+2.+3.) and the coaching notes.",
+  "notDrawn": "Each child works alone in open space — no positions to draw.",
+  "rungs": [
+   "ballHandling.1"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Ball handling and the first dribble",
+   "nameZh": "持球与第一次运球",
+   "block": "warmup",
+   "summary": "From getting to know the ball to dribbling through a course, standing still before moving — the order both sources keep (DBB mini guide pp.34–37; USA Basketball Introductory ball handling, skills 1–5).",
+   "summaryZh": "从熟悉球到运球通过障碍路线，先原地后行进——两份资料都按这个顺序（德国篮协小篮球指南第34–37页；美国篮协入门级持球与运球技能1–5）。",
+   "level": 1
+  }
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Holding the ball and triple threat",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Holding the ball and triple threat",
+  "nameZh": "持球与三威胁姿势",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.43–45",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourcePage": "p.43–45, Introductory Level, Ball Handling & Dribbling, Skills 1–3: How to hold a basketball, Familiarity with the basketball, Triple-threat position",
+  "howItRuns": "Each player has a ball. Hold it with two hands, one on each side, fingers spread and thumbs up at waist level. Move it from hand to hand under control while standing still, faster once players are consistent, making a popping sound against the hand. Then the coach explains and shows the triple-threat stance, and players hold it while the coach adjusts each one.",
+  "howItRunsZh": "每人一球。双手各在球的一侧持球，手指张开，拇指向上，球在腰部高度。原地有控制地把球在两手之间传递，熟练后加快速度，让球拍在手上发出“啪”的声音。然后教练讲解并示范三威胁姿势，队员保持这个姿势，教练逐一调整。",
+  "steps": [
+   "Hold the ball with two hands, one on each side, fingers spread, thumbs pointing up at waist level.",
+   "Move the ball from hand to hand, controlling it through every movement while standing still.",
+   "When you are consistent, move it faster, making a popping sound against your hand.",
+   "Take the triple-threat stance: balanced, the ball just above the waist on the shooting-hand side, hands placed so a shot could be taken (a wide \"T\" with the thumbs).",
+   "Hold the stance while the coach adjusts it."
+  ],
+  "stepsZh": [
+   "双手各在球的一侧持球，手指张开，拇指向上，球在腰部高度。",
+   "原地把球在两手之间传递，每个动作都控制住球。",
+   "熟练后加快速度，让球拍在手上发出“啪”的声音。",
+   "做出三威胁姿势：身体平衡，球在投篮手一侧略高于腰部，手的位置要能直接出手投篮（两个拇指成一个宽“T”字）。",
+   "保持姿势，由教练调整。"
+  ],
+  "points": [
+   "Slight knee bend.",
+   "Strong grip on each side of the ball; fingers spread, thumbs up.",
+   "Head up.",
+   "Triple threat: the ball at waist level on the shooting-hand side, hands in the \"T\", the foot on the shooting-hand side slightly in front.",
+   "Later in the level: hold the ball on the finger pads."
+  ],
+  "pointsZh": [
+   "膝盖微屈。",
+   "双手在球两侧握紧；手指张开，拇指向上。",
+   "抬头。",
+   "三威胁姿势：球在投篮手一侧的腰部高度，双手成“T”字，投篮手一侧的脚略靠前。",
+   "本阶段后期：用手指指腹持球。"
+  ],
+  "checkNote": "Written from the USA Basketball guidebook p.43–45 (PDF pages 15–17), Introductory ball handling Skills 1–3, with their points of emphasis. Compare the Jr. NBA game 1.2.3. Triple Threat, which drops into the stance from the dribble.",
+  "notDrawn": "Each player works on the spot — no positions to draw.",
+  "rungs": [
+   "ballHandling.1"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Ball handling and the first dribble",
+   "nameZh": "持球与第一次运球",
+   "block": "warmup",
+   "summary": "From getting to know the ball to dribbling through a course, standing still before moving — the order both sources keep (DBB mini guide pp.34–37; USA Basketball Introductory ball handling, skills 1–5).",
+   "summaryZh": "从熟悉球到运球通过障碍路线，先原地后行进——两份资料都按这个顺序（德国篮协小篮球指南第34–37页；美国篮协入门级持球与运球技能1–5）。",
+   "level": 2
+  }
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Drumming",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Drumming",
+  "nameZh": "拍鼓运球",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.35",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.35 in the contents (page 37 of the PDF) — original title: Dribbling - Trommeln",
+  "howItRuns": "Each child has a ball, a hoop and room around them. Standing, hit the ball down with as much force as you can so it bounces as high as possible (\"hit the ceiling!\"). It may land once, then drum it again. Train both arms.",
+  "howItRunsZh": "每人一球、一个圈，周围留出空间。站立，用最大的力量把球向下拍，让球弹得尽可能高（“碰到天花板！”）。球可以落地一次，然后再拍。两只手臂都要练。",
+  "steps": [
+   "Standing, hit the ball down as hard as you can so it bounces as high as possible.",
+   "Let it land once, then drum it again so it bounces high.",
+   "Train both arms."
+  ],
+  "stepsZh": [
+   "站立，尽全力把球向下拍，让球弹得尽可能高。",
+   "让球落地一次，再拍一次，让它弹高。",
+   "两只手臂都要练。"
+  ],
+  "variations": [
+   "Dribble on the move: run under the ball, then turn and dribble on.",
+   "The ball may not land a second time: dribble it straight away as it comes down.",
+   "The ball must always be dribbled inside a hoop.",
+   "In pairs, bounce one ball in turn on the spot (in a hoop) — not passed, bounced.",
+   "In pairs with two, then three balls in turn, keeping them all \"alive\"."
+  ],
+  "variationsZh": [
+   "行进间运球：从球下跑过，然后转身继续运球。",
+   "球不能再次落地：球一落下就立刻继续运球。",
+   "球必须始终在圈里运。",
+   "两人一组，原地（在圈里）轮流拍一个球——不是传，而是拍。",
+   "两人一组轮流拍两个球，再拍三个球，让所有球都“活着”。"
+  ],
+  "points": [
+   "Make sure the ball is always bounced high.",
+   "Drumming works very well with exercise balls: they cannot be caught, so the child has to drum.",
+   "As coach, show it and join in."
+  ],
+  "pointsZh": [
+   "注意让球始终弹得高。",
+   "用健身球练拍鼓效果很好：健身球接不住，所以孩子只能拍。",
+   "教练要亲自示范并一起做。"
+  ],
+  "checkNote": "Written from the DBB mini guide p.35 (contents; page 37 of the PDF). The page's first coaching note also says the ball is caught and thrown; that half is left out as unclear.",
+  "notDrawn": "Each child works on the spot or in open space — no positions to draw.",
+  "rungs": [
+   "ballHandling.2"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Ball handling and the first dribble",
+   "nameZh": "持球与第一次运球",
+   "block": "warmup",
+   "summary": "From getting to know the ball to dribbling through a course, standing still before moving — the order both sources keep (DBB mini guide pp.34–37; USA Basketball Introductory ball handling, skills 1–5).",
+   "summaryZh": "从熟悉球到运球通过障碍路线，先原地后行进——两份资料都按这个顺序（德国篮协小篮球指南第34–37页；美国篮协入门级持球与运球技能1–5）。",
+   "level": 4
+  }
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Seated and standing dribble",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Seated and standing dribble",
+  "nameZh": "坐姿与站姿运球",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.36",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.36 in the contents (page 38 of the PDF) — original title: Dribbling im Stand/Sitz",
+  "howItRuns": "Each child has a ball and room around them. Dribble sitting down, working the dribble from the wrist; then standing, one hand high and low, forwards and back; then standing with hand changes, high and low, wide and narrow.",
+  "howItRunsZh": "每人一球，周围留出空间。先坐着运球，练习用手腕运球；再站着单手高低运球、前后运球；然后站着换手运球，高低、宽窄交替。",
+  "steps": [
+   "Dribble sitting down, working the dribble from the wrist.",
+   "Standing, dribble with one hand high and low, then forwards and back.",
+   "Standing, dribble with hand changes: high and low, wide and narrow."
+  ],
+  "stepsZh": [
+   "坐着运球，练习用手腕运球。",
+   "站着单手运球，先高低交替，再前后运球。",
+   "站着换手运球：高低交替、宽窄交替。"
+  ],
+  "variations": [
+   "Dribble low, far in front and far behind.",
+   "Dribble over one or both legs.",
+   "With and without hand changes.",
+   "Lift the legs and dribble under them.",
+   "Go faster; take your eyes off the ball, or dribble with eyes closed.",
+   "Add a dribble at the side after the hand change; combine hand changes with a crossover dribble forwards and back."
+  ],
+  "variationsZh": [
+   "低运球，远到身前，再远到身后。",
+   "从一条腿或两条腿上方运球。",
+   "换手和不换手都练。",
+   "抬起腿，从腿下运球。",
+   "加快速度；视线离开球，或闭眼运球。",
+   "换手后在体侧加一次运球；把换手与前后的交叉步运球结合起来。"
+  ],
+  "points": [
+   "Set the children tasks and let them try; give small tips.",
+   "Let children show in front of the group (not always the same ones).",
+   "Beat your own score (time, height, repetitions without a mistake).",
+   "As the dribble gets safer, take the eyes off the ball: watch a teammate, make eye contact and wave, watch the coach, dribble with eyes closed."
+  ],
+  "pointsZh": [
+   "给孩子们布置任务，让孩子们自己尝试；给出小提示。",
+   "让孩子在小组前示范（不要总是同几个人）。",
+   "超越自己（时间、高度、无失误的次数）。",
+   "运球越来越稳后，视线离开球：观察队友、与队友眼神交流并挥手、看教练、闭眼运球。"
+  ],
+  "checkNote": "Written from the DBB mini guide p.36 (contents; page 38 of the PDF). Checker: pointsZh[0] refers to the children as 他们; players must be referred to neutrally — use 孩子们.",
+  "notDrawn": "Each child works on the spot — no positions to draw.",
+  "rungs": [
+   "ballHandling.2"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Ball handling and the first dribble",
+   "nameZh": "持球与第一次运球",
+   "block": "warmup",
+   "summary": "From getting to know the ball to dribbling through a course, standing still before moving — the order both sources keep (DBB mini guide pp.34–37; USA Basketball Introductory ball handling, skills 1–5).",
+   "summaryZh": "从熟悉球到运球通过障碍路线，先原地后行进——两份资料都按这个顺序（德国篮协小篮球指南第34–37页；美国篮协入门级持球与运球技能1–5）。",
+   "level": 5
+  }
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Dribble course, alone",
+  "age": "U8",
+  "block": "routine",
+  "type": "dribbling",
+  "group": "Dribbling",
+  "kind": "activity",
+  "name": "Dribble course, alone",
+  "nameZh": "独自运球障碍路线",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.37",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.37 in the contents (page 39 of the PDF) — original title: Dribbling in der Bewegung - alleine im Parcours",
+  "howItRuns": "A course of cones or poles, benches, mats, a coordination ladder, hoops, lines and obstacles. Each child dribbles through it walking or running at their own pace. Finishing every task without losing the ball matters more than speed. Change the tasks after two rounds.",
+  "howItRunsZh": "用标志桶或标杆、长凳、垫子、协调梯、圈、地线和障碍物摆一条路线。每个孩子按自己的速度走着或跑着运球通过。完成每个任务而不丢球比速度更重要。每两轮后更换任务。",
+  "steps": [
+   "Dribble walking or running round cones or poles, changing hands.",
+   "Dribble over, on or beside benches; run over mats and dribble beside them.",
+   "Dribble through a coordination ladder or hoops and along lines.",
+   "Jump or climb over ropes, bricks, boxes or benches while dribbling."
+  ],
+  "stepsZh": [
+   "走着或跑着绕标志桶或标杆运球，并换手。",
+   "在长凳上、长凳旁或越过长凳运球；从垫子上跑过，在垫子旁运球。",
+   "运球通过协调梯或圈，沿地线运球。",
+   "运球时跳过或爬过绳子、砖块、跳箱或长凳。"
+  ],
+  "variations": [
+   "More and different hand changes.",
+   "Benches turned with the narrow side up.",
+   "Soft landing mats.",
+   "Harder coordination tasks in the ladder or hoops.",
+   "Change the spacing and height of the obstacles to jump or climb."
+  ],
+  "variationsZh": [
+   "更多、更不同的换手。",
+   "长凳窄面朝上。",
+   "大软垫。",
+   "协调梯或圈里的任务更难。",
+   "改变要跳过或爬过的障碍的间距和高度。"
+  ],
+  "points": [
+   "Each child goes at their own pace.",
+   "The aim is to finish every task correctly without losing the ball; speed comes second.",
+   "Make the course big enough that everyone keeps moving, with no queues.",
+   "Faster children may overtake at set places.",
+   "Change the tasks after two rounds — variety matters."
+  ],
+  "pointsZh": [
+   "每个孩子按自己的速度进行。",
+   "目标是正确完成每个任务且不丢球；速度是其次。",
+   "路线要足够大，让所有人一直在动，不排队。",
+   "速度快的孩子可以在指定的地方超越。",
+   "每两轮后更换任务——变化很重要。"
+  ],
+  "checkNote": "Written from the DBB mini guide p.37 (contents; page 39 of the PDF).",
+  "notDrawn": "The course is built from whatever equipment is at hand — the source fixes no positions.",
+  "rungs": [
+   "ballHandling.2"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Ball handling and the first dribble",
+   "nameZh": "持球与第一次运球",
+   "block": "warmup",
+   "summary": "From getting to know the ball to dribbling through a course, standing still before moving — the order both sources keep (DBB mini guide pp.34–37; USA Basketball Introductory ball handling, skills 1–5).",
+   "summaryZh": "从熟悉球到运球通过障碍路线，先原地后行进——两份资料都按这个顺序（德国篮协小篮球指南第34–37页；美国篮协入门级持球与运球技能1–5）。",
+   "level": 7
+  }
  }
 ]

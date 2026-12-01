@@ -1,0 +1,266 @@
+[
+ {
+  "key": "U8|compete|Proper Floor and Player Awareness",
+  "age": "U8",
+  "block": "compete",
+  "type": "teamPlay",
+  "group": "Team play: spots, spacing and cutting",
+  "kind": "activity",
+  "name": "Proper Floor and Player Awareness",
+  "nameZh": "场地与队友站位意识",
+  "howItRuns": "Start with 3 players inside the lane. On command they spread out along the half-court line, 12 feet (about 3.7 m) apart. The coach passes to one player, who passes to the properly spaced teammates. Next step: 4, then 5 players; on command players switch places with a teammate, the passer signalling with a raised hand or by calling \"change\"; air passes, then bounce passes; the coach calls a number of passes, then the player with the ball shoots.",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.77–78",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "开始时3名球员站在罚球区内。听到口令后沿中线散开，相互间隔约3.7米。教练传球给其中一人，该球员再传给站位间距合适的队友。进阶：增加到4人、再到5人；听口令与队友换位，由传球者举手或喊“换”示意；先空中传球，再击地传球；教练喊出传球次数，传完后持球者投篮。",
+  "seq": 153,
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Youth Coaching Guide, Part 2)",
+  "sourcePage": "Introductory Level, Team Offensive Concepts, Skill 1: Proper floor and player awareness, p.77–78 (PDF pages 49–50)",
+  "steps": [
+   "Start with three players standing inside the lane.",
+   "On command, the players spread out on the half-court line, aware of where their teammates are.",
+   "Once they are spread out, the coach passes to one player; properly spaced players can pass to each other easily.",
+   "As players improve, use four, then five players."
+  ],
+  "stepsZh": [
+   "开始时三名球员站在罚球区内。",
+   "听到口令后，球员沿中线散开，同时清楚队友的位置。",
+   "散开后，教练传球给其中一人；站位间距合适时，球员之间可以轻松传球。",
+   "球员进步后，增加到四人，再到五人。"
+  ],
+  "points": [
+   "Players must be 12 feet (about 3.7 m) apart, the width of the foul lane.",
+   "Throw air passes, then bounce passes, while in the proper floor positions.",
+   "When players switch positions, the player who just passed signals the change with a raised hand or by calling \"change\".",
+   "The coach can call a number of passes; then the player with the ball shoots."
+  ],
+  "pointsZh": [
+   "球员之间相距12英尺（约3.7米），即罚球区的宽度。",
+   "站在正确位置上，先做空中传球，再做击地传球。",
+   "换位时，刚传球的球员举手或喊“换”，提示队友。",
+   "教练可以规定传球次数，传完后持球人投篮。"
+  ],
+  "variations": [
+   "Progression: players switch places with a teammate on the coach's command."
+  ],
+  "variationsZh": [
+   "进阶：听教练口令，与一名队友交换位置。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against the USAB guidebook, printed p.77–78 (PDF pages 49–50): the item agrees. Steps, progression and the four points of emphasis as printed. No figure. Guide (U10 C phase 1 batch): tagged teamOffence.1 as technical. Ladder: team offence 1 = spreading out about 12 feet apart.",
+  "notDrawn": "The guidebook shows no figure; players spread along the half-court line at no fixed spots.",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "teamOffence.1"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Floor and spots",
+   "nameZh": "场地意识与位置",
+   "block": "skills",
+   "summary": "Spreading out with teammates, then knowing the five spots on the half court (USA Basketball Introductory team offence, skills 1–2).",
+   "summaryZh": "先与队友拉开距离，再认识半场的五个位置（美国篮协入门级全队进攻技能1–2）。",
+   "level": 1
+  }
+ },
+ {
+  "key": "U8|compete|Recognizing Spots on the Floor",
+  "age": "U8",
+  "block": "compete",
+  "type": "teamPlay",
+  "group": "Team play: spots, spacing and cutting",
+  "kind": "activity",
+  "name": "Recognizing Spots on the Floor",
+  "nameZh": "认识场上位置",
+  "howItRuns": "Five areas (baseline, wing, top of the key, low post, high post) each have a ball. Five players start on the baseline, run to an area and stand by the ball, and repeat until everyone has been to every spot. Then the coach calls spots, and players fill them, pick up the ball and get into triple threat facing the basket. Players stay on the spot, not between spots. Next step: one spot, building to all five in a row; sprint to the spot, pick up the ball and shoot; last, the coach calls a spot for the pass and the receiver shoots.",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.78–79",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "五个区域（底线、侧翼、弧顶、低位、高位）各放一个球。五名球员从底线出发，跑到一个区域站在球旁，重复直到每人都到过每个位置。然后教练喊出位置，球员跑去填补这些位置，捡起球，面向篮筐做三威胁姿势。球员要站在位置上，不要站在两个位置之间。进阶：先练一个位置，逐步连续练完五个；冲刺到位置，捡起球投篮；最后，教练喊出传球的位置，接球者投篮。",
+  "seq": 152,
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Youth Coaching Guide, Part 2)",
+  "sourcePage": "Introductory Level, Team Offensive Concepts, Skill 2: Recognizing spots on the floor, p.78–79 (PDF pages 50–51)",
+  "steps": [
+   "Set a basketball down in each of the five areas: baseline, wing, top of the key, low post, high post.",
+   "Start five players on the baseline; each runs to an area and stands next to the ball. Repeat until every player has run to every spot.",
+   "Then the coach calls out areas; players run to fill them, pick up the ball and get into triple threat (no shot yet). Start with one spot and work up to all five in succession."
+  ],
+  "stepsZh": [
+   "在五个区域各放一个球：底线、侧翼、弧顶、低位、高位。",
+   "五名球员从底线出发，每人跑到一个区域，站在球旁。重复，直到每人都跑过每个位置。",
+   "然后教练喊出区域，球员跑去填补，捡起球做三威胁姿势（先不投篮）。先喊一个位置，逐步做到连续喊完五个位置。"
+  ],
+  "points": [
+   "Insist that players stay on the spot, not in between spots.",
+   "Remind all players to get into triple threat, facing the basket at all times."
+  ],
+  "pointsZh": [
+   "要求球员站在位置上，不要站在两个位置之间。",
+   "提醒所有球员做三威胁姿势，始终面向篮筐。"
+  ],
+  "variations": [
+   "Start at half court with five lines; the front player of each line fills an area when the coach prompts.",
+   "The player sprints to the area called, picks up the ball and shoots (an extra coach as rebounder keeps it moving).",
+   "With passing: the first player of each line sprints to an area without picking up the ball; the coach calls a spot, that player picks up the ball in triple threat, the coach calls a spot to pass to, and the receiver shoots."
+  ],
+  "variationsZh": [
+   "改为从半场五路纵队出发，听教练提示，每队排头去填补一个区域。",
+   "球员冲刺到被喊到的区域，捡起球投篮（多一名教练抢篮板，练习更流畅）。",
+   "加入传球：每队排头冲刺到一个区域，但不捡球；教练喊出一个位置，该位置的球员捡起球做三威胁姿势；教练再喊出传球目标位置，接球人投篮。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against the USAB guidebook, printed p.78–79 (PDF pages 50–51): the item agrees. Steps, the two points of emphasis and the three variations as printed. No figure. Guide (U10 C phase 1 batch): tagged teamOffence.1 as technical. Ladder: team offence 1 = knowing the spots on the floor.",
+  "notDrawn": "The guidebook shows no figure and names areas, not exact spots.",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "teamOffence.1"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Floor and spots",
+   "nameZh": "场地意识与位置",
+   "block": "skills",
+   "summary": "Spreading out with teammates, then knowing the five spots on the half court (USA Basketball Introductory team offence, skills 1–2).",
+   "summaryZh": "先与队友拉开距离，再认识半场的五个位置（美国篮协入门级全队进攻技能1–2）。",
+   "level": 2
+  }
+ },
+ {
+  "key": "U8|compete|Spacing",
+  "age": "U8",
+  "block": "compete",
+  "type": "teamPlay",
+  "group": "Team play: spots, spacing and cutting",
+  "kind": "activity",
+  "name": "Spacing",
+  "nameZh": "拉开空间",
+  "howItRuns": "Cones or discs are set about 12 to 15 feet (about 3.7 to 4.6 m) apart across the court. On command players sprint to a marker, then to a new marker on the next command. Variation: players in a line on the baseline each place a marker about 12 to 15 feet from the last one, then pass to the nearest teammate and then to one much farther away, to show that short passes are easier.",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.80",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "在场上摆放标志桶或标志盘，间距约3.7–4.6米。听到口令，球员冲刺到一个标志物；下一次口令时再冲向另一个新的标志物。变化：球员在底线排成一排，每人在距前一个标志物约3.7–4.6米处放一个标志物，然后先传给最近的队友，再传给远得多的队友，体会短传更容易。",
+  "seq": 154,
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Youth Coaching Guide, Part 2)",
+  "sourcePage": "Introductory Level, Team Offensive Concepts, Skill 4: Spacing, p.80 (PDF page 52)",
+  "steps": [
+   "Spread markers (cones or discs) on the court about 12 to 15 feet (about 3.7 to 4.6 m) apart.",
+   "On command, players sprint to a marker.",
+   "On the next command, players sprint to a new marker."
+  ],
+  "stepsZh": [
+   "在场上分散摆放标志物（标志桶或标志盘），间距约12–15英尺（约3.7–4.6米）。",
+   "听到口令，球员冲刺到一个标志物旁。",
+   "下一次口令时，球员冲刺到另一个新的标志物旁。"
+  ],
+  "points": [
+   "Demonstrate a 12 to 15 foot distance.",
+   "Encourage sprinting to spots.",
+   "Emphasise short passes; discourage long passes."
+  ],
+  "pointsZh": [
+   "给球员示范12–15英尺的距离。",
+   "鼓励球员冲刺到位。",
+   "强调短传，不鼓励长传。"
+  ],
+  "variations": [
+   "Give each player a marker and line them up on the baseline: the first places a marker anywhere and stands by it, the next places theirs about 12 to 15 feet from it, and so on.",
+   "To show why spacing matters, players pass to the nearest teammate, then to a teammate much farther away: short passes are easier, long passes harder."
+  ],
+  "variationsZh": [
+   "每人发一个标志物，在底线排队：第一人把标志物放在场上任意位置并站在旁边，下一人把自己的标志物放在距它约12–15英尺处，依次进行。",
+   "为说明间距的重要，先传给最近的队友，再传给远得多的队友：短传容易，长传困难。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against the USAB guidebook, printed p.80 (PDF page 52): the item agrees. Steps, the variation and the three points of emphasis as printed. No figure. Checker: source still read \"p.80–81\" while sourcePage and the checkNote say p.80. Skill 4 (Spacing) begins and ends on printed p.80 (PDF page 52); p.81 is Skill 5. Source page corrected. Guide (U10 C phase 1 batch): tagged teamOffence.2 as technical. Ladder: team offence 2 = spacing to markers.",
+  "notDrawn": "The guidebook shows no figure; markers go anywhere about 12–15 feet apart.",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "teamOffence.2"
+  ],
+  "role": "technical"
+ },
+ {
+  "key": "U8|compete|Transition from Defense to Offense",
+  "age": "U8",
+  "block": "compete",
+  "type": "teamPlay",
+  "group": "Team play: spots, spacing and cutting",
+  "kind": "activity",
+  "name": "Transition from Defense to Offense",
+  "nameZh": "由守转攻",
+  "howItRuns": "Five lines at one end; four cones at the top of the key at each end mark five lanes (two outside, two inside, one middle). Without a ball, the front player of each line sprints to the far baseline, staying in their lane; players rotate until everyone has run every lane. Then add balls: the middle lane dribbles and the outside lanes pass; then the middle and inside lanes pass while the outside players dribble. Last, the middle player dribbles to the top of the key while the other four run their lanes, and chooses whom to pass to.",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.80–81",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "五队排在场地一端；两端弧顶各放四个标志桶，划出五条跑道（两条外道、两条内道、一条中道）。先不持球，每队排头沿本跑道冲刺到对面底线，不离开跑道；轮换直到每人都跑过每条跑道。然后加球：中道运球，外道传球；再改为中道和内道传球，外道球员运球。最后，中道球员运球到弧顶，其余四人沿各自跑道跑，由中道球员选择传给谁。",
+  "seq": 157,
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Youth Coaching Guide, Part 2)",
+  "sourcePage": "Introductory Level, Team Offensive Concepts, Skill 5: Transition from defense to offense, p.80–81 (PDF pages 52–53)",
+  "steps": [
+   "Place four cones at the top of the key at both ends to mark five lanes: two outside, two inside and the middle lane.",
+   "Start players in five lines at one end. Without a ball, on command, the first player in each line sprints to the opposite baseline, staying in their lane.",
+   "Players rotate lines until each has run every lane.",
+   "Add balls: the middle lane dribbles while the two outside lanes pass a ball back and forth as they sprint.",
+   "Next, the middle lane passes back and forth with the inside lanes while the two outside players dribble.",
+   "Last, the middle player dribbles to the top of the key while the other four run their lanes, and chooses whom to pass to."
+  ],
+  "stepsZh": [
+   "在两端弧顶各放四个标志桶，划出五条跑道：两条外道、两条内道和一条中道。",
+   "球员在场地一端排成五路纵队。先不持球，听到口令，每队排头沿本跑道冲刺到对面底线，不离开跑道。",
+   "轮换队列，直到每人都跑过每条跑道。",
+   "加球：中道运球，两条外道边冲刺边来回传一个球。",
+   "然后，中道与两条内道来回传球，两名外道球员各自运球。",
+   "最后，中道球员运球到弧顶，其余四人沿各自跑道跑，由中道球员决定传给谁。"
+  ],
+  "points": [
+   "Always keep players without the ball slightly ahead of the ball.",
+   "Encourage all players to sprint with hands ready and eyes on the ball.",
+   "Keep proper spacing between players.",
+   "Emphasise short accurate passes; discourage long passes and excessive dribbling.",
+   "Rotate players through each lane many times, whatever their position, height or ability."
+  ],
+  "pointsZh": [
+   "无球球员始终稍稍跑在球的前面。",
+   "鼓励所有人冲刺，双手准备好，眼睛看球。",
+   "球员之间保持合适的间距。",
+   "强调短而准的传球，不鼓励长传和过多运球。",
+   "不论位置、身高或能力，让每名球员多次轮换跑每条跑道。"
+  ],
+  "variations": [
+   "Three players inside the middle lane run in a circle with hands ready; the coach passes to one, who dribbles the middle lane while the other two sprint the outside lanes (the sequence can end with a pass for a lay-up).",
+   "With five players: one inside player sprints to the low post area and the other to the high post area; the dribbler passes to an outside lane player, who passes ahead to one of the post players."
+  ],
+  "variationsZh": [
+   "中道内三名球员绕圈跑、双手准备好；教练传给其中一人，该球员沿中道运球，另外两人冲刺外道（最后可以传球上篮结束）。",
+   "五人版：一名内道球员冲到低位区域，另一名冲到高位区域；运球人传给外道球员，外道球员再向前传给其中一名内线球员。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against the USAB guidebook, printed p.80–81 (PDF pages 52–53). The skill starts on p.80, not p.81 as the cell said; the two progressions the item left out (three players circling in the middle lane; five players with the inside lanes going to the low and high post) are added as variations. The rest of the item agrees. No figure. Checker: source still read \"p.81\" although the checkNote says the cell was wrong and sourcePage says p.80–81. Skill 5 starts on printed p.80 (PDF 52) and runs to p.81 (PDF 53). Source page corrected. Guide (U10 C phase 1 batch): tagged teamOffence.2 as technical. Ladder: team offence 2 = running lanes from defence to offence.",
+  "notDrawn": "The guidebook shows no figure; the cones are said to sit at the top of the key but their spacing is not given.",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "teamOffence.2"
+  ],
+  "role": "technical"
+ }
+]

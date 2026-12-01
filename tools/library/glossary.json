@@ -1402,5 +1402,37 @@
  "ball returned to the backcourt (backcourt rule)": {
   "zh": "球回后场",
   "source": "中国篮球协会 审定 篮球规则 2020 (bilingual FIBA Official Basketball Rules 2020), Art. 30 (球回后场)"
+ },
+ "two-foot (parallel) stop": {
+  "zh": "双脚急停",
+  "source": "Built from 急停 (Mini CN p.17 item 6, 跳步急停 / 跨步急停) for the DBB mini guide's Parallelstopp; not found as a term in an opened Chinese source."
+ },
+ "feeder (passer in the middle)": {
+  "zh": "喂球人",
+  "source": "Built (喂球 = feeding the ball, common coaching usage); not found in an opened official Chinese source."
+ },
+ "start game (warm-up game)": {
+  "zh": "开场游戏",
+  "source": "Built for the DBB mini guide's Startspiel; not found in an opened official Chinese source."
+ },
+ "soft landing mat": {
+  "zh": "大软垫",
+  "source": "Built for the DBB mini guide's Weichbodenmatte (thick landing mat); 大软垫 / 海绵垫 are the usual PE terms (checker, batch 16); not found in an opened official Chinese source."
+ },
+ "exercise ball (Swiss ball)": {
+  "zh": "健身球",
+  "source": "Built; not found in an opened official Chinese source."
+ },
+ "wall bars": {
+  "zh": "肋木",
+  "source": "Standard gym-equipment term; not found in an opened basketball source."
+ },
+ "springboard": {
+  "zh": "踏跳板",
+  "source": "Usual Chinese PE term (checker, batch 16: 踏板 also means a step or pedal); not found in an opened basketball source."
+ },
+ "shooter's pocket": {
+  "zh": "投篮口袋",
+  "source": "Built from the USA Basketball term; not found in an opened official Chinese source."
  }
 }

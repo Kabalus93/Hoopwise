@@ -1,0 +1,66 @@
+[
+ {
+  "key": "U8|compete|One-on-One Tag Game",
+  "age": "U8",
+  "block": "compete",
+  "type": "defence",
+  "group": "Defence",
+  "kind": "activity",
+  "name": "One-on-One Tag Game",
+  "nameZh": "1对1捉人",
+  "howItRuns": "One attacker without a ball and one defender, in the space from the top of the key to the baseline between the lane lines. The attacker tries to reach the baseline between the lane lines without being touched, and the defender stays between the attacker and the basket. Next step: the coach dribbles from the top of the key to the basket while the defender stays in front in a good stance; then 2 on 2 or 3 on 3, each attacker with a ball on a spot, one attacker at a time dribbling to the basket on the coach's command while their defender stays between ball and basket.",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.75–77",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "一名不持球的进攻人和一名防守人，在弧顶到底线、两条罚球区边线之间的区域内进行。进攻人尝试在不被碰到的情况下到达两条罚球区边线之间的底线，防守人始终站在进攻人和篮筐之间。进阶：教练从弧顶运球攻向篮下，防守人以良好姿势始终挡在其前面；然后进行2对2或3对3，每名进攻人持球站在一个位置上，按教练口令每次一名进攻人运球攻向篮筐，其防守人保持在球和篮筐之间。",
+  "seq": 160,
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Youth Coaching Guide, Part 2)",
+  "sourcePage": "Introductory Level, Team Defensive Concepts, Skill 1: Understand defending one offensive player, p.75–76 (PDF pages 47–48)",
+  "steps": [
+   "Start the attacker at the top of the key without the ball, with the defender between the attacker and the basket.",
+   "The attacker moves and tries to reach the baseline between the lane lines without being touched by the defender.",
+   "Progress to the coach dribbling from the top of the key to the basket while the defender stays in front in a good stance.",
+   "Then play 2 on 2 or 3 on 3: each attacker has a ball on a spot; one attacker dribbles to the basket while their defender stays between ball and basket, and the next attacker starts on the coach's command."
+  ],
+  "stepsZh": [
+   "进攻人不持球站在弧顶，防守人站在进攻人和篮筐之间。",
+   "进攻人移动，设法在不被防守人碰到的情况下到达两条罚球区边线之间的底线。",
+   "进阶：教练从弧顶运球攻向篮筐，防守人以良好的防守姿势始终挡在教练前面。",
+   "再进行2对2或3对3：每名进攻人持一个球站在一个点上；一名进攻人运球攻向篮筐，其防守人始终保持在球和篮筐之间；下一名进攻人听教练口令出发。"
+  ],
+  "points": [
+   "In the tag game the defender keeps a distance, with the attacker in front, until deciding to make a tag.",
+   "The defender keeps a good stance to stay in front of the attacker.",
+   "Against the dribbler, keep one foot ahead of the other, with the hand on the side of the top foot down to discourage the crossover.",
+   "Against the player with the ball: no reaching for the ball, and keep an arm's length away.",
+   "Eyes on the attacker's waist, not on the ball or the head."
+  ],
+  "pointsZh": [
+   "捉人游戏中，防守人与进攻人保持距离、让进攻人在自己前面，直到决定出手去碰。",
+   "防守人保持良好的防守姿势，始终挡在进攻人前面。",
+   "防运球人时一脚在前一脚在后，前脚同侧的手放低，防止对方体前变向。",
+   "防持球人时不伸手够球，保持一臂距离。",
+   "眼睛看进攻人的腰部，不看球，也不看头。"
+  ],
+  "variations": [
+   "Full court: the attacker without the ball makes V-cuts from one baseline to the other, staying in one third of the court; the defender stays an arm's length away, using drop steps when the attacker changes direction."
+  ],
+  "variationsZh": [
+   "全场：不持球的进攻人从一侧底线到另一侧底线连续做V字切，只在三分之一的场地宽度内移动；防守人保持一臂距离，进攻人变向时用撤步跟上。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against USA Basketball's Youth Development Guidebook, Introductory Level, Team Defensive Concepts, Skill 1 (printed p.75, PDF page 47) and its points of emphasis and full-court extension (p.76, PDF page 48): the item agrees. The cell cited p.75–77; p.77 is already Team Offensive Concepts, so the page range is now p.75–76. The full-court V-cut extension and the points of emphasis are added. The guide shows no figure. Guide (U10 C phase 1 batch): tagged teamDefence.1, teamDefence.2 as technical. Ladder: team defence 1–2 = guarding one player; the U10 rung map names this tag game and the V-cut drill.",
+  "notDrawn": "The guide shows no figure; only the start (top of the key) and the target (the baseline between the lane lines) are given.",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "teamDefence.1",
+   "teamDefence.2"
+  ],
+  "role": "technical"
+ }
+]

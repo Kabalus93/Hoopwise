@@ -1,0 +1,260 @@
+[
+ {
+  "key": "U8|compete|1.2.3. Triple Threat",
+  "age": "U8",
+  "block": "compete",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "1.2.3. Triple Threat",
+  "nameZh": "1、2、3，三威胁！",
+  "howItRuns": "Everyone dribbles around the half court. When the coach says \"1, 2, 3!\", players answer \"Triple Threat!\" and drop into a triple-threat stance. On \"Go!\" they dribble on. Next step: dribble with the off hand or crossover while moving; in the stance, \"rip\" the ball left to right, low below the knees or high above the head.",
+  "source": "[Jr. NBA Rookie Plan 2](https://jr.nba.com/basketball-practice-plans/rookie/page/2/)",
+  "sourceUrl": "https://jr.nba.com/basketball-practice-plans/rookie/page/2/",
+  "fibaNameZh": null,
+  "howItRunsZh": "所有人在半场内运球。教练喊“1、2、3！”，球员回答“三威胁！”并迅速做出三威胁姿势。听到“走！”后继续运球。进阶：移动中用非惯用手运球或做体前变向运球；在三威胁姿势时，把球从左到右“扫球”，低扫在膝盖以下，或高扫举过头顶。",
+  "seq": 134,
+  "sourceTitle": "Jr. NBA Practice Plans – Rookie Practice Plan 2; Starter Practice Plan 2",
+  "sourcePage": "Rookie Plan 2, Building Skills – Offense (2 x 1 minute); the same drill in Starter Plan 2 (1 x 90 seconds)",
+  "steps": [
+   "All players dribble around in a half court.",
+   "When the coach says \"1, 2, 3!\", everyone answers \"Triple Threat!\" and drops into a good triple-threat stance.",
+   "When the coach says \"Go!\", move out of triple threat and keep dribbling."
+  ],
+  "stepsZh": [
+   "所有球员在半场内运球。",
+   "教练喊“1、2、3！”，所有人回答“三威胁！”，并迅速做出良好的三威胁姿势。",
+   "教练喊“走！”，从三威胁姿势出发，继续运球。"
+  ],
+  "points": [
+   "Make sure the players are in a good stance and understand the reason why.",
+   "Triple threat (the plan's Fundamentals of the Triple Threat): a threat to shoot, pass and dribble — knees bent, feet a little wider than shoulder width, elbows bent and strong, the ball slightly toward the dominant-hand side."
+  ],
+  "pointsZh": [
+   "确保球员姿势正确，并明白为什么要这样站。",
+   "三威胁（本课“三威胁基础”）：可以投篮、传球、运球——屈膝，两脚比肩略宽，屈肘有力，球略偏向惯用手一侧。"
+  ],
+  "variations": [
+   "Dribble with the off hand, or use crossover dribbles while moving around the court.",
+   "In triple threat, \"rip\" the ball from left to right, low below the knees or above the head, as if against a defender reaching in."
+  ],
+  "variationsZh": [
+   "移动中用非惯用手运球，或做体前变向运球。",
+   "在三威胁姿势时把球从左向右“扫球”，低扫在膝盖以下或高扫过头顶，模拟对付伸手抢球的防守人。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against Jr. NBA Rookie Plan 2 and Starter Plan 2 (same text): the item agrees; the name is the plan's own title. Steps, key point, the plan's triple-threat fundamentals and the two technical loads added from the plan. Checker: howItRunsZh renders crossover as 体前变向 while variationsZh and the glossary use 体前变向运球; made consistent. Guide (U10 C phase 1 batch): tagged ballHandling.1 as technical. Ladder: ball handling 1 = triple-threat position; this game drops into it from the dribble.",
+  "notDrawn": "Free dribbling around the half court — no positions to draw.",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "ballHandling.1"
+  ],
+  "role": "technical"
+ },
+ {
+  "key": "U8|routine|Running, Pivoting, and Body Control",
+  "age": "U8",
+  "block": "routine",
+  "type": "footwork",
+  "group": "Triple threat, stops and pivots",
+  "kind": "activity",
+  "name": "Running, Pivoting, and Body Control",
+  "nameZh": "跑动、转身与身体控制",
+  "howItRuns": "From the stopping and landing position, players pivot on one foot, pushing off the other so the body turns 180 degrees, then run in the direction the coach names, arms bent at 90 degrees, and jump stop on balance at a spot the coach picks. The direction of the pivot does not matter at this level.",
+  "howItRunsZh": "从急停落地的姿势开始，球员以一只脚为轴心转身，另一只脚蹬地，使身体转180度；然后朝教练指定的方向跑，手臂弯成90度，跑到教练选定的点后保持平衡跳步急停。这一阶段不必在意向哪个方向转身。",
+  "source": "USAB Curriculum p.49–50",
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "sourcePage": "p.49–50, Introductory Level, Footwork and Body Control, Skill 3: Running, Pivoting, and Body Control (Skills 1–2, Stopping and Landing and Pivoting, p.49)",
+  "fibaNameZh": null,
+  "steps": [
+   "Start in the stopping and landing position from Skill 1.",
+   "Pivot with one foot turning and push off with the other foot so the body turns 180 degrees.",
+   "After the pivot, run in a direction the coach specifies, arms bent so the forearm and upper arm form a 90-degree angle.",
+   "When you reach the spot the coach selected, make a jump stop while keeping good balance."
+  ],
+  "stepsZh": [
+   "从技能1的急停落地姿势开始。",
+   "一只脚转动作轴心，另一只脚蹬地，使身体转180度。",
+   "转身后朝教练指定的方向跑，手臂弯曲，前臂与上臂成90度。",
+   "跑到教练选定的点时，保持良好平衡，做跳步急停。"
+  ],
+  "points": [
+   "Slight knee bend.",
+   "Feet wider than the shoulders.",
+   "Head up.",
+   "Pivot on one foot, turning the body 180 degrees.",
+   "Arms at a 90-degree angle — the faster the arms move, the faster you run.",
+   "Jump stop with good balance.",
+   "Do not be concerned with the direction of the pivot; use proper form for the whole run."
+  ],
+  "pointsZh": [
+   "膝盖微屈。",
+   "两脚比肩宽。",
+   "抬头。",
+   "以一只脚为轴心转身，身体转180度。",
+   "手臂成90度——手臂摆得越快，跑得越快。",
+   "跳步急停时保持良好平衡。",
+   "不必在意向哪个方向转身；整个跑动过程都要动作规范。"
+  ],
+  "verification": "verified",
+  "checkNote": "New, from the USA Basketball guidebook Part 2, printed p.49–50 (PDF pages 21–22): the Introductory Level's footwork skill that joins stopping, pivoting and running. Placed at U8 like the library's other Introductory Level USAB items. No library item turns 180 degrees on a pivot and then runs to a spot. Guide (U10 C phase 1 batch): tagged footwork.1, footwork.2 as technical. Ladder: footwork 1 = stopping, landing, pivoting; footwork 2 = running to a jump stop at a spot (this is USA Basketball Skill 3, built on Skills 1–2).",
+  "notDrawn": "The coach picks the direction and the spot — no positions are fixed by the text.",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "footwork.1",
+   "footwork.2"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Stops and pivots: first steps",
+   "nameZh": "急停与转身入门",
+   "block": "warmup",
+   "summary": "Stopping on balance, then stopping at a spot after a run and pivoting (DBB mini guide p.41; USA Basketball Introductory footwork, skills 1–3).",
+   "summaryZh": "先学会平衡地停住，再在跑动后停在指定的点并转身（德国篮协小篮球指南第41页；美国篮协入门级步法技能1–3）。",
+   "level": 3
+  }
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Near miss",
+  "age": "U8",
+  "block": "routine",
+  "type": "footwork",
+  "group": "Stops & pivots",
+  "kind": "activity",
+  "name": "Near miss",
+  "nameZh": "差点相撞",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.41",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.41 in the contents (page 43 of the PDF) — original title: Verhinderter Zusammenstoß (exercise 1 of Dribbelstart, Abstoppen, Sternschritt)",
+  "howItRuns": "Children run towards each other, stop and touch hands, then each takes one big step close past the other. Start slowly and speed up.",
+  "howItRunsZh": "孩子们相向跑动，急停后双手相碰，然后各自迈一大步，紧贴着对方走过。先慢后快。",
+  "steps": [
+   "Run towards your partner.",
+   "Stop (stride stop or two-foot stop) and touch hands.",
+   "Take one big step close past your partner."
+  ],
+  "stepsZh": [
+   "朝搭档跑去。",
+   "急停（跨步急停或双脚急停）并与搭档双手相碰。",
+   "迈一大步，紧贴着搭档走过。"
+  ],
+  "variations": [
+   "Everyone dribbles a ball: on the stop, touch balls; take the big step close past your partner while dribbling.",
+   "After the stop, add pivots (forwards, back, sideways)."
+  ],
+  "variationsZh": [
+   "每人运一个球：急停时两球相碰；运球的同时迈一大步，紧贴着搭档走过。",
+   "急停后加做转身（向前、向后、向侧）。"
+  ],
+  "points": [
+   "Start slowly, then speed up the run towards each other.",
+   "To test a stable stop, children may try to push each other off balance with hands or balls; feet stay fixed, no pivot allowed.",
+   "After a stride stop or two-foot stop, take a stable basic position and count to three before running or dribbling on.",
+   "Check and correct the start of the dribble."
+  ],
+  "pointsZh": [
+   "开始时慢慢跑，再逐渐加快相向跑的速度。",
+   "为了检验急停是否稳定，孩子们可以用手或球互相推，让对方失去平衡；双脚固定在地上，不允许转身。",
+   "跨步急停或双脚急停后，保持稳定的基本姿势，数到三再继续跑或运球。",
+   "检查并纠正起步运球。"
+  ],
+  "checkNote": "Written from the DBB mini guide p.41 (contents; page 43 of the PDF), exercise 1. The page numbers four harder versions without tying them to its two exercises; harder versions 1 and 4 are given here (the U8–U10 activity list reads them the same way). The page teaches the stride stop and the parallel (two-foot) stop.",
+  "notDrawn": "Pairs anywhere in open space — the source fixes no positions.",
+  "rungs": [
+   "footwork.1"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Stops and pivots: first steps",
+   "nameZh": "急停与转身入门",
+   "block": "warmup",
+   "summary": "Stopping on balance, then stopping at a spot after a run and pivoting (DBB mini guide p.41; USA Basketball Introductory footwork, skills 1–3).",
+   "summaryZh": "先学会平衡地停住，再在跑动后停在指定的点并转身（德国篮协小篮球指南第41页；美国篮协入门级步法技能1–3）。",
+   "level": 1
+  }
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Change trees",
+  "age": "U8",
+  "block": "routine",
+  "type": "footwork",
+  "group": "Stops & pivots",
+  "kind": "activity",
+  "name": "Change trees",
+  "nameZh": "换树",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.41",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.41 in the contents (page 43 of the PDF) — original title: Bäumchen wechsel dich (exercise 2 of Dribbelstart, Abstoppen, Sternschritt)",
+  "howItRuns": "All children but one stand in a hoop. That child calls \"Change trees!\" and everyone runs to a new hoop and stops in it with a two-foot or stride stop. The child left over gives the next call.",
+  "howItRunsZh": "除一个孩子外，其他人各站在一个圈里。这个孩子喊“换树！”，所有人跑到一个新的圈里，用双脚急停或跨步急停停住。没抢到圈的孩子发出下一次口令。",
+  "steps": [
+   "All but one stand in a hoop.",
+   "The child without a hoop calls \"Change trees!\".",
+   "Everyone runs to a new hoop and stops in it with a two-foot stop or a stride stop.",
+   "Whoever is left over gives the next call."
+  ],
+  "stepsZh": [
+   "除一人外，其他人各站在一个圈里。",
+   "没有圈的孩子喊“换树！”。",
+   "所有人跑到一个新的圈里，用双脚急停或跨步急停停住。",
+   "没抢到圈的人发出下一次口令。"
+  ],
+  "variations": [
+   "Children stand in the hoop with a ball and start the dribble with the first step out of it.",
+   "After the stop, add pivots (forwards, back, sideways)."
+  ],
+  "variationsZh": [
+   "孩子持球站在圈里，迈出圈的第一步就开始运球。",
+   "急停后加做转身（向前、向后、向侧）。"
+  ],
+  "points": [
+   "After a stride stop or two-foot stop, take a stable basic position and count to three before running or dribbling on.",
+   "Check and correct the start of the dribble."
+  ],
+  "pointsZh": [
+   "跨步急停或双脚急停后，保持稳定的基本姿势，数到三再继续跑或运球。",
+   "检查并纠正起步运球。"
+  ],
+  "checkNote": "Written from the DBB mini guide p.41 (contents; page 43 of the PDF), exercise 2. Harder versions 3 and 4 of the page's four are given here (they fit the hoops); the U8–U10 activity list reads it as 'everyone dribbles'.",
+  "notDrawn": "Hoops spread anywhere on the floor — the source fixes no positions.",
+  "rungs": [
+   "footwork.1"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Stops and pivots: first steps",
+   "nameZh": "急停与转身入门",
+   "block": "warmup",
+   "summary": "Stopping on balance, then stopping at a spot after a run and pivoting (DBB mini guide p.41; USA Basketball Introductory footwork, skills 1–3).",
+   "summaryZh": "先学会平衡地停住，再在跑动后停在指定的点并转身（德国篮协小篮球指南第41页；美国篮协入门级步法技能1–3）。",
+   "level": 2
+  }
+ }
+]

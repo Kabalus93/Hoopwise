@@ -2685,8 +2685,18 @@ overlays riding existing JSON — no schema change.
   `role` (technical | game), `suits` (Guide ages), `status` (draft | piloted |
   confirmed — not `verification`) and `dose` (GuideDose), checked by
   tools/library/gen.py against the ladder. Where a program's words took reading
-  into rungs, the pathway entry says so in `reading`. U10 C/B/A loaded; 0 of 32
-  U10 slots filled (none of the German mini guide games are in the library yet).
+  into rungs, the pathway entry says so in `reading`. U10 C/B/A loaded.
+- PHASE 1, U10 C phase 1 (Luther chose C): library batch 16
+  (tools/library/audit/16-guide-u10c/<type>/ — one folder per item type, since
+  apply_batch.py works per type; writer → independent checker: 25 accept, 3
+  fix): 16 new items filed U8 / suits U8+U10 / status draft (DBB Minileitfaden
+  2022 — cached build/library-sources/pdf/dbb-mini2022; its CONTENTS page = PDF
+  page − 2, items cite both — and USA Basketball Part 2) and 12 existing USA
+  Basketball items tagged. Five series (ball handling 1–2 in 7 levels, stops and
+  pivots, passing and catching, shooting form, floor and spots). The five slots
+  phase 1 uses name their items (`libraryKeys`, `libraryKey`): 5 of 32 U10
+  slots filled. No doses yet (the sources give none; Luther's call). Nothing
+  drawn (the mini guide shows photographs).
   Code says Pathway / track; the words on screen are still Luther's to choose.
 Tests: GuideTests.
 

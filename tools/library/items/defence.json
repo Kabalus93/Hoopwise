@@ -95,9 +95,19 @@
    "全场：不持球的进攻人从一侧底线到另一侧底线连续做V字切，只在三分之一的场地宽度内移动；防守人保持一臂距离，进攻人变向时用撤步跟上。"
   ],
   "verification": "verified",
-  "checkNote": "Checked against USA Basketball's Youth Development Guidebook, Introductory Level, Team Defensive Concepts, Skill 1 (printed p.75, PDF page 47) and its points of emphasis and full-court extension (p.76, PDF page 48): the item agrees. The cell cited p.75–77; p.77 is already Team Offensive Concepts, so the page range is now p.75–76. The full-court V-cut extension and the points of emphasis are added. The guide shows no figure.",
+  "checkNote": "Checked against USA Basketball's Youth Development Guidebook, Introductory Level, Team Defensive Concepts, Skill 1 (printed p.75, PDF page 47) and its points of emphasis and full-court extension (p.76, PDF page 48): the item agrees. The cell cited p.75–77; p.77 is already Team Offensive Concepts, so the page range is now p.75–76. The full-court V-cut extension and the points of emphasis are added. The guide shows no figure. Guide (U10 C phase 1 batch): tagged teamDefence.1, teamDefence.2 as technical. Ladder: team defence 1–2 = guarding one player; the U10 rung map names this tag game and the V-cut drill.",
   "notDrawn": "The guide shows no figure; only the start (top of the key) and the target (the baseline between the lane lines) are given.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "teamDefence.1",
+   "teamDefence.2"
+  ],
+  "role": "technical"
  },
  {
   "key": "U8|compete|Tracing the Ball Breakdown Drill",

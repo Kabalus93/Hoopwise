@@ -1,0 +1,18 @@
+{
+ "U8|compete|Proper Floor and Player Awareness": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Recognizing Spots on the Floor": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Spacing": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|compete|Transition from Defense to Offense": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

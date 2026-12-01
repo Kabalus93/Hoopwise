@@ -1,0 +1,64 @@
+[
+ {
+  "key": "U8|compete|Snatching the Basketball",
+  "age": "U8",
+  "block": "compete",
+  "type": "layups",
+  "group": "Rebounding and lay-ups",
+  "kind": "activity",
+  "name": "Snatching the Basketball",
+  "nameZh": "高点抢球",
+  "howItRuns": "Players jump and grab the ball with both hands at full overhead extension, then pull it down hard to the chin with elbows out. Knees bend for a high jump. Next step: a standing jump, then one step and jump.",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.63",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "球员跳起，双臂在头顶完全伸直，用双手抓住球，再用力向下把球拉到下巴处，两肘向外张开护球。屈膝，跳得更高。进阶：先原地起跳抓球，再上一步起跳抓球。",
+  "seq": 170,
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourcePage": "p.63 (PDF page 35), Introductory Level – Rebounding, Skill 1: Snatching the Basketball",
+  "steps": [
+   "Jump and grab, or snatch, the ball with both hands, both arms fully extended above the head.",
+   "Pull the ball toward you in a hard, downward motion.",
+   "Bring it down to chin level, elbows out to protect the ball."
+  ],
+  "stepsZh": [
+   "跳起，双臂在头顶完全伸直，用双手抓住（“抢”到）球。",
+   "用力向下把球拉向身体。",
+   "把球拉到下巴的高度，两肘向外张开护球。"
+  ],
+  "points": [
+   "Knees bent for maximum height on the jump.",
+   "Full extension of the arms.",
+   "Both hands on the ball.",
+   "Snatch the ball to the chin.",
+   "Head and chin up as the ball is snatched."
+  ],
+  "pointsZh": [
+   "屈膝，跳得最高。",
+   "双臂完全伸直。",
+   "双手都抓住球。",
+   "把球抢到下巴处。",
+   "抢球时抬头、抬下巴。"
+  ],
+  "variations": [
+   "Snatch the ball from a standing-jump position first, then from a one-step-and-jump position."
+  ],
+  "variationsZh": [
+   "先原地起跳抢球，再上一步起跳抢球。"
+  ],
+  "verification": "verified",
+  "checkNote": "Checked against USAB Part 2, printed p.63 (PDF page 35 of the 53-page PDF), Introductory Rebounding Skill 1: the item agrees. Steps, the five points of emphasis and the standing-jump → one-step progression are the guide's. It is a skill description, not a drill with a set-up. Guide (U10 C phase 1 batch): tagged rebounding.1, rebounding.2 as technical. Ladder: rebounding 1–2 = jumping, snatching the ball with two hands, pulling it to the chin.",
+  "notDrawn": "A skill description with no set-up or figure — no positions to draw.",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "rebounding.1",
+   "rebounding.2"
+  ],
+  "role": "technical"
+ }
+]

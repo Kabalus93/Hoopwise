@@ -1,0 +1,204 @@
+[
+ {
+  "key": "U8|routine|Form shooting progression",
+  "age": "U8",
+  "block": "routine",
+  "type": "shooting",
+  "group": "More shooting",
+  "kind": "activity",
+  "name": "Form shooting progression",
+  "nameZh": "基础投篮分步练习",
+  "howItRuns": "A shooting progression, each step first with the shooting hand only and then adding the guide hand on the side of the ball. On one knee (the knee opposite the shooting hand), raise the ball from the waist to shoulder level, pause to check form and shoot it up to oneself; then from both knees, rising to an upright kneel while shooting. Standing, add the legs by rising onto the balls of the feet without jumping, shooting to oneself and then at a wall from about five feet (1.5 m), aiming at an exact spot. On a hoop, which can be lower at first, with the middle finger last to touch the ball. Lying on the back, shooting straight up, is an extra step for players who struggle with the follow-through. Good mechanics matter more than makes.",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.68–74",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "fibaNameZh": null,
+  "howItRunsZh": "一套投篮分步练习，每一步都先只用投篮手，再加上辅助手扶在球的侧面。单膝跪地（投篮手异侧的膝盖着地），把球从腰部举到肩的高度，停顿检查动作，然后向上投给自己；之后改为双膝跪坐，投篮时起身成跪立姿势。站立：加上腿部动作，脚掌踮起但不跳，先投给自己，再在约1.5米处对墙投，瞄准墙上一个确定的点。对篮筐：开始时篮筐可以调低，中指最后离球。仰卧向上投篮，是给跟随动作有困难的队员的额外一步。动作规范比投进更重要。",
+  "seq": 111,
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourcePage": "Introductory Level, Shooting, printed pp.68–74 (PDF pp.40–46): Skill 2 Shooting from a position on the knees (Drills 1–2), Skill 3 Shooting from a standing position (Drills 1–4), Skill 4 Shooting from a position on the ground, Skill 5 Shooting on a basketball hoop",
+  "steps": [
+   "On one knee (the knee opposite the shooting hand), back straight and square to a target, hold the ball at waist level on the finger pads of the shooting hand, guide hand behind the back.",
+   "Raise the ball to shoulder level, turning the wrist so the fingers point backward and the elbow forms a \"U\"; pause to correct, then shoot up and follow through with four fingers pointing to the floor.",
+   "Add the guide hand on the side of the ball; then shoot from both knees, rising from sitting on the heels to an upright kneel.",
+   "Standing, feet balanced and shoulders square, shoot to yourself with one hand, using the legs by rising onto the balls of the feet without jumping; then with two hands.",
+   "Shoot against a wall from about five feet, first with one hand, then two, aiming at an exact spot.",
+   "Shoot on a hoop (lower at first if needed) with one hand, eyes on the same spot on the rim, middle finger last to touch the ball, follow-through held until the ball hits the ground; then with two hands, upper and lower body together."
+  ],
+  "stepsZh": [
+   "单膝跪地（投篮手异侧的膝盖着地），背部挺直，正对目标；用投篮手的手指指腹把球托在腰部高度，辅助手放在背后。",
+   "把球举到肩的高度，同时转动手腕，使手指朝后，肘部成“U”形；停顿纠正动作，然后向上投出，做跟随动作，四指指向地面。",
+   "加上辅助手扶在球的侧面；然后改为双膝跪地，从坐在脚跟上起身成跪立姿势时投篮。",
+   "站立，两脚平衡，两肩正对目标，单手投给自己，脚掌踮起借助腿部力量，但不跳；然后改用双手。",
+   "在离墙约1.5米处对墙投篮，先单手，再双手，瞄准墙上一个确定的点。",
+   "对篮筐单手投篮（需要时先调低篮筐），眼睛盯住篮圈上同一个点，中指最后离球，保持跟随动作直到球落地；然后改用双手，上下肢协调用力。"
+  ],
+  "points": [
+   "Focus on the details of the mechanics; ensure proper technique with one hand before moving to two.",
+   "Control the ball when raising it from the waist to head level.",
+   "Legs work together with the upper body.",
+   "Encourage proper mechanics rather than made shots."
+  ],
+  "pointsZh": [
+   "注重动作细节；单手动作正确后再改用双手。",
+   "把球从腰部举到头部高度时要控制好球。",
+   "腿部与上肢协调用力。",
+   "鼓励规范的动作，而不是投进的个数。"
+  ],
+  "variations": [
+   "For a player who struggles with the follow-through: lie on the back with the ball held above the head on the finger pads of the shooting hand, elbow tucked in a \"U\", and shoot straight up to the coach so the ball returns to the hand; then add the guide hand.",
+   "Combine with receiving: catch the returning ball on a two-foot hop in the shooting pocket (triple threat) and shoot again."
+  ],
+  "variationsZh": [
+   "给跟随动作有困难的队员：仰卧，用投篮手的手指指腹把球托在头的上方，肘部收紧成“U”形，向上直投给站在上方的教练，球回到手里；然后加上辅助手。",
+   "结合接球：球弹回来时用双脚跳步接球，把球放在投篮位置（三威胁姿势），再投一次。"
+  ],
+  "verification": "corrected",
+  "checkNote": "Checked against USAB Part 2, printed pp.68–74 (= PDF pp.40–46; the old cell's p.75 is team defense). Corrected howItRuns: the wall is part of the standing stage (Skill 3), the both-knees step was missing, and the guidebook's optional lying-on-the-back stage (Skill 4) is now a variation. Steps, points of emphasis and variations from those pages. Checker: source cell says 'p.68–75'; the progression ends on printed p.74 (p.75 is team defense, as the sourcePage and checkNote say).; Minor, not changed: Skill 3 Drill 2's challenge to make the ball land on the same spot on the floor, and 'eyes on the target until the ball hits the ground', are not in the steps. Guide (U10 C phase 1 batch): tagged shooting.1, shooting.2 as technical. Ladder: shooting 1 = shooting to yourself from one knee, standing, against a wall; shooting 2 = at a hoop (its Skill 5).",
+  "notDrawn": "No court positions: the progression is done on the knees, standing, at a wall and at any hoop.",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "shooting.1",
+   "shooting.2"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Shooting form",
+   "nameZh": "投篮动作",
+   "block": "warmup",
+   "summary": "The shot without a ball first, then with a ball from the knees, standing, against a wall and at a hoop (USA Basketball Introductory shooting, skills 1–5).",
+   "summaryZh": "先不用球学投篮动作，再用球从跪姿、站姿、对墙到对篮筐投篮（美国篮协入门级投篮技能1–5）。",
+   "level": 2
+  }
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Shooting form without a ball (B.E.E.F.)",
+  "age": "U8",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Shooting form without a ball (B.E.E.F.)",
+  "nameZh": "无球投篮动作（B.E.E.F.）",
+  "source": "[USAB Curriculum](https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf) p.65–67",
+  "sourceUrl": "https://cdn1.sportngin.com/attachments/document/1e20-2167909/USA_Basketball_Youth_Coaching_Guide___Part_2.pdf",
+  "sourceTitle": "USA Basketball Youth Development Guidebook (Player Development Curriculum), Part 2",
+  "sourcePage": "p.65–67, Introductory Level, Shooting, Skill 1: Basic shooting mechanics",
+  "howItRuns": "Without a ball — in a group facing the coach, or round the three-point arc — players learn the shot through B.E.E.F.: balance, elbow, eyes, follow-through. The coach can nudge shoulders to test balance. Players hold the follow-through for a few seconds, as if posing for a picture.",
+  "howItRunsZh": "不用球——全组面对教练，或沿三分线站成一圈——队员按B.E.E.F.学习投篮：平衡、肘部、眼睛、跟随动作。教练可以轻推队员肩膀检验平衡。队员保持跟随动作几秒钟，像摆姿势拍照一样。",
+  "steps": [
+   "Balance: feet at or just wider than shoulder width, toes forward, the shooting-hand foot just ahead (the back toe level with the front foot's arch), knees slightly bent, back straight, shoulders square.",
+   "Elbow: start with the shooting elbow at your side, under the \"shooter's pocket\"; as the arm rises keep the elbow in line with the toe and knee, in a \"U\", not out to the side.",
+   "Eyes: lock on one spot on the rim as the motion starts and keep them there a few seconds after.",
+   "Follow-through: end with the elbow just in front of the ear and snap the wrist forward and down, four fingers pointing at the floor (\"a cookie from the jar\").",
+   "Freeze in the follow-through for a few seconds."
+  ],
+  "stepsZh": [
+   "平衡：双脚与肩同宽或略宽，脚尖朝前，投篮手一侧的脚稍靠前（后脚脚尖与前脚足弓平齐），膝盖微屈，背部挺直，双肩正对。",
+   "肘部：开始时投篮手的肘部贴在身体一侧，在“投篮口袋”下方；手臂抬起时肘部与脚尖、膝盖在一条线上，呈“U”形，不要向外张开。",
+   "眼睛：动作一开始就盯住篮圈上的一个点，结束后继续盯几秒钟。",
+   "跟随动作：结束时肘部在耳朵前方，手腕向前向下压，四指指向地面（“从罐子里拿饼干”）。",
+   "保持跟随动作几秒钟不动。"
+  ],
+  "points": [
+   "Focus on the details of the mechanics without a ball.",
+   "Use the B.E.E.F. concepts.",
+   "Build good habits from the beginning by breaking down each element."
+  ],
+  "pointsZh": [
+   "不用球，专注于动作细节。",
+   "运用B.E.E.F.要领。",
+   "把每个环节拆开练，从一开始就养成好习惯。"
+  ],
+  "checkNote": "Written from the USA Basketball guidebook p.65–67 (PDF pages 37–39), Introductory shooting Skill 1 and its points of emphasis. Its Skills 2–5 are the library's Form shooting progression.",
+  "notDrawn": "A group facing the coach or round the arc — no positions to draw.",
+  "rungs": [
+   "shooting.1"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Shooting form",
+   "nameZh": "投篮动作",
+   "block": "warmup",
+   "summary": "The shot without a ball first, then with a ball from the knees, standing, against a wall and at a hoop (USA Basketball Introductory shooting, skills 1–5).",
+   "summaryZh": "先不用球学投篮动作，再用球从跪姿、站姿、对墙到对篮筐投篮（美国篮协入门级投篮技能1–5）。",
+   "level": 1
+  }
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|routine|Shooting course",
+  "age": "U8",
+  "block": "routine",
+  "type": "shooting",
+  "group": "Shooting",
+  "kind": "activity",
+  "name": "Shooting course",
+  "nameZh": "投篮障碍路线",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.59",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.59 in the contents (page 61 of the PDF) — original title: Werfen - Wurfparcours",
+  "howItRuns": "A course of targets at different heights — basket, basketball post, box, wall bars, soft mat, football goal, wall targets, over a tape or rope — shot from different places (floor, mat, box, bench, trampoline, springboard) with different balls (basketball, volleyball, football, handball, tennis ball). Children learn to judge the force for each height and ball.",
+  "howItRunsZh": "用不同高度的目标摆一条路线——篮筐、篮球架、跳箱、肋木、软垫、足球门、墙上的目标、越过一条带子或绳子——从不同位置（地面、垫子、跳箱、长凳、蹦床、踏板）用不同的球（篮球、排球、足球、手球、网球）投。孩子们学会根据高度和球判断用力大小。",
+  "steps": [
+   "Set up targets: basket, basketball post, box, wall bars, soft mat, football goal, wall targets, a tape or rope to shoot over.",
+   "Shoot from the floor, a mat, a box, a bench, a trampoline or a springboard.",
+   "Shoot with a basketball, volleyball, football, handball or tennis ball."
+  ],
+  "stepsZh": [
+   "摆好目标：篮筐、篮球架、跳箱、肋木、软垫、足球门、墙上的目标、可以越过投的带子或绳子。",
+   "从地面、垫子、跳箱、长凳、蹦床或踏板上投。",
+   "用篮球、排球、足球、手球或网球投。"
+  ],
+  "variations": [
+   "Combine targets, places and balls.",
+   "Add a task before the shot (forward roll, turn, jump).",
+   "Small competitions.",
+   "Stand on one leg."
+  ],
+  "variationsZh": [
+   "把目标、位置和球组合起来。",
+   "投篮前加一个任务（前滚翻、转身、跳）。",
+   "小比赛。",
+   "单腿站立投。"
+  ],
+  "points": [
+   "Every shot goes upwards.",
+   "Gather momentum first: bend the knees (the picture of the rocket).",
+   "Demand arm and leg extension in the shot.",
+   "At first the ball may be thrown with one hand or two.",
+   "The arms end like a cobra (or use other pictures: \"shower\", \"reach into the cookie jar\")."
+  ],
+  "pointsZh": [
+   "每次投篮都向上投。",
+   "先蓄力：屈膝（火箭的比喻）。",
+   "投篮时要求手臂和腿伸直。",
+   "开始时可以单手或双手投。",
+   "结束时手臂像眼镜蛇（或用其他比喻：“淋浴”“伸手进饼干罐”）。"
+  ],
+  "checkNote": "Written from the DBB mini guide p.59 (contents; page 61 of the PDF). Note for the Guide: the page allows one hand or two at first, while the Guide's standard is one-hand form.",
+  "notDrawn": "A course built from the equipment at hand — the source fixes no positions.",
+  "rungs": [
+   "shooting.1"
+  ],
+  "role": "game"
+ }
+]

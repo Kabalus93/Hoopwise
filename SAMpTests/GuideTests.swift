@@ -87,6 +87,26 @@ final class GuideTests: XCTestCase {
         XCTAssertEqual(GuideDose(text: "2 games to 8 makes").line(chinese: true), "2 games to 8 makes")
     }
 
+    /// Batch 16 (1 Dec 2026): every slot U10 C phase 1 uses has its technical
+    /// series and its game in the library, named by the slot and tagged for
+    /// the rung at U10.
+    func testU10CPhase1HasEverySlotFilled() throws {
+        let library = ActivityLibrary.shared.items
+        let keys = Set(library.map(\.key))
+        let phase = try XCTUnwrap(guide.pathway(age: "U10", track: "C")?.phases.first)
+        let rungs = (phase.targets.flatMap(\.rungs) + phase.game.teamRungs).compactMap(GuideRung.init)
+        for rung in rungs {
+            let slot = try XCTUnwrap(guide.slot(for: rung, age: "U10"), rung.id)
+            XCTAssertFalse(slot.technical.libraryKeys.isEmpty, rung.id)
+            XCTAssertTrue(slot.technical.libraryKeys.allSatisfy(keys.contains), rung.id)
+            let game = try XCTUnwrap(slot.game?.libraryKey, rung.id)
+            XCTAssertTrue(keys.contains(game), rung.id)
+            XCTAssertFalse(guide.libraryItems(for: rung, age: "U10", role: "game", in: library).isEmpty, rung.id)
+        }
+        let series = library.filter { $0.series?.name == "Ball handling and the first dribble" }
+        XCTAssertEqual(series.map { $0.series!.level }.sorted(), Array(1...7))
+    }
+
     func testLibraryItemsFindTheirRungByAge() throws {
         let library = ActivityLibrary.shared.items
         // Every rung tag in the library names a real rung.

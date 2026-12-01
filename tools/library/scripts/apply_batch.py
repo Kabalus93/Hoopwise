@@ -40,7 +40,12 @@ for p in proposal:
     verdict = v.get("verdict")
     entry = dict(p)
     if existing:
-        entry["seq"] = old_by_key[key]["seq"]
+        # An item added after its batch got its seq only in the generated
+        # file; without one, gen.py gives it one again.
+        if "seq" in old_by_key[key]:
+            entry["seq"] = old_by_key[key]["seq"]
+        else:
+            entry.pop("seq", None)
         entry["key"] = key
     else:
         entry.pop("seq", None)

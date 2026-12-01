@@ -1,0 +1,19 @@
+{
+ "U8|smallGames|Box ball": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|smallGames|Stop tag": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|game|King ball": {
+  "verdict": "fix",
+  "problems": [
+   "Close relative of the library's U10|game|Tower Ball (J+S-Kids Lesson 9, original title Turmball — the second half of this page's title Königsball/Turmball): there a pass to the player on the box scores; here the player on the box shoots and the passer takes their place. Not a duplicate, but the checkNote should say so, so the two are not merged or confused later."
+  ],
+  "fixed": {
+   "checkNote": "Written from the DBB mini guide p.102 (contents; page 104 of the PDF). The page says the passer goes 'auf dem Korb' after the shot, a slip for the box: its coaching note confirms the passer becomes the next king. It does not say which team's child stands on which box. Related to the library's Tower Ball (U10, J+S-Kids Lesson 9), where a pass to the player on the box scores a point; here the player on the box shoots and the passer takes their place."
+  }
+ }
+}

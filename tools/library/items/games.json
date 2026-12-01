@@ -7021,5 +7021,193 @@
   "checkNote": "New. From J+S-Kids Lesson 9 (Passen 3), p.2, read in German (2 balls, bibs). Checked against all items/*.json: no item has this race-then-defend passing game (Line Ball and the Jr. NBA transition games differ).",
   "notDrawn": "The lesson's text fixes only the baseline start and the coach in the middle; play is free.",
   "zhReviewed": false
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|smallGames|Box ball",
+  "age": "U8",
+  "block": "smallGames",
+  "type": "games",
+  "group": "Start games",
+  "kind": "game",
+  "name": "Box ball",
+  "nameZh": "跳箱运球赛",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.70",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.70 in the contents (page 72 of the PDF) — original title: Kastenball",
+  "howItRuns": "Two large vaulting boxes, two sections high and without lids, stand about 15 m apart, full of balls. Two teams each try to empty their own box: you may dribble only one ball at a time and put it in the other team's box. Balls may not be knocked away or intercepted. The team that empties its box first wins.",
+  "howItRunsZh": "两个大跳箱（两节高，不加盖）相距约15米，里面装满球。两队各自设法清空自己的跳箱：每次只能运一个球，放进对方的跳箱。不能把球打掉或截走。先清空自己跳箱的队获胜。",
+  "steps": [
+   "Set two large boxes about 15 m apart, two sections high, without lids, full of balls.",
+   "Split the children into two teams, one box each.",
+   "Dribble one ball at a time from your box and put it in the other team's box.",
+   "No knocking balls away or intercepting them.",
+   "The team that empties its box first wins."
+  ],
+  "stepsZh": [
+   "把两个大跳箱相距约15米摆好，两节高，不加盖，装满球。",
+   "把孩子分成两队，每队一个跳箱。",
+   "每次从自己的跳箱运一个球，放进对方的跳箱。",
+   "不能把球打掉或截走。",
+   "先清空自己跳箱的队获胜。"
+  ],
+  "variations": [
+   "Different balls.",
+   "Small obstacles between the boxes.",
+   "Dribble one ball and carry another, and so on."
+  ],
+  "variationsZh": [
+   "用不同的球。",
+   "在两个跳箱之间放小障碍。",
+   "运一个球同时拿一个球，等等。"
+  ],
+  "points": [
+   "A very good game for very young children and absolute beginners.",
+   "For older children, very intensive running training.",
+   "A good starting game."
+  ],
+  "pointsZh": [
+   "非常适合年龄很小的孩子和零基础的初学者。",
+   "对年龄大一些的孩子是强度很大的跑动训练。",
+   "很好的开场游戏。"
+  ],
+  "checkNote": "Written from the DBB mini guide p.70 (contents; page 72 of the PDF). The page names the goals: running endurance under time pressure, and dribbling repeated until automatic, attention on the traffic coming the other way.",
+  "notDrawn": "The source shows photographs, not a diagram; only the 15 m between the boxes is fixed.",
+  "rungs": [
+   "ballHandling.1",
+   "ballHandling.2"
+  ],
+  "role": "game"
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|smallGames|Stop tag",
+  "age": "U8",
+  "block": "smallGames",
+  "type": "games",
+  "group": "Start games",
+  "kind": "game",
+  "name": "Stop tag",
+  "nameZh": "急停捉人",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.77",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.77 in the contents (page 79 of the PDF) — original title: Abstoppen - Fangspiel",
+  "howItRuns": "A tag game with hoops on the floor. One or more taggers try to touch the others; whoever is touched becomes a tagger. A player standing in a hoop cannot be tagged, but must leave when another player comes to the hoop, and may not go back to the same hoop. At first nobody has a ball; each tagger holds a bib and hands it to the new tagger.",
+  "howItRunsZh": "在地上放圈的捉人游戏。一个或几个捉人者设法触碰其他人；被触碰的人成为捉人者。站在圈里的人不能被捉，但有别人来到这个圈时必须离开，而且不能回到同一个圈。开始时都不拿球；捉人者手里拿一件训练背心，交给新的捉人者。",
+  "steps": [
+   "Lay several hoops in the playing area.",
+   "One or more taggers, each holding a bib, try to touch the others; whoever is touched takes the bib and becomes a tagger.",
+   "Standing in a hoop makes you safe.",
+   "When another player comes to your hoop, leave it — and you may not return to the same hoop."
+  ],
+  "stepsZh": [
+   "在场地里放几个圈。",
+   "一个或几个拿着训练背心的捉人者设法触碰其他人；被触碰的人接过背心成为捉人者。",
+   "站在圈里就安全。",
+   "有别人来到你的圈时，你必须离开——而且不能回到同一个圈。"
+  ],
+  "variations": [
+   "Everyone has a ball except the tagger(s).",
+   "Everyone, the taggers too, has a ball.",
+   "When a hunted child stops in a hoop, the child who comes out of it becomes the new tagger.",
+   "The tagger also has a soft ball to hit the hunted with."
+  ],
+  "variationsZh": [
+   "除捉人者外每人一球。",
+   "所有人，包括捉人者，都拿球。",
+   "被追的孩子停进一个圈时，从圈里出来的孩子成为新的捉人者。",
+   "捉人者另外拿一个软球，可以用它投中被追的人。"
+  ],
+  "points": [
+   "Ideal as a starting game.",
+   "Taggers should change quickly: use enough taggers so nobody stands around too long or chases too long.",
+   "In a dispute, the tagger decides whether they touched someone; the coach backs them.",
+   "Stop the game when the children tire and movement drops."
+  ],
+  "pointsZh": [
+   "非常适合做开场游戏。",
+   "捉人者要经常轮换：捉人者要足够多，不让人站着不动太久，也不让人追得太久。",
+   "有争议时，由捉人者决定是否碰到了人；教练支持这一决定。",
+   "孩子们累了、跑动明显减少时就停止游戏。"
+  ],
+  "checkNote": "Written from the DBB mini guide p.77 (contents; page 79 of the PDF). The page names quick dribble starts and quick stops as its goals; they come in with the ball versions.",
+  "notDrawn": "Hoops spread anywhere on the floor — the source fixes no positions.",
+  "rungs": [
+   "footwork.1"
+  ],
+  "role": "game"
+ },
+ {
+  "verification": "verified",
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "key": "U8|game|King ball",
+  "age": "U8",
+  "block": "game",
+  "type": "games",
+  "group": "Game forms",
+  "kind": "game",
+  "name": "King ball",
+  "nameZh": "国王球",
+  "source": "[DBB Mini guide 2022](https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf) p.102",
+  "sourceUrl": "https://www.basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf",
+  "sourceTitle": "DBB Minileitfaden (German Basketball Federation mini-basketball guide), 2022",
+  "sourcePage": "p.102 in the contents (page 104 of the PDF) — original title: Königsball/Turmball",
+  "howItRuns": "Two teams of 4 to 7 on a basketball court, with a small box in front of each basket. A child starts on the box, and only the child on the box may shoot at the basket. After the shot, made or missed, the player who passed to the child on the box takes their place on it.",
+  "howItRunsZh": "两队，每队4到7人，在篮球场上进行，每个篮筐前放一个小跳箱。一个孩子先站在跳箱上，只有跳箱上的孩子可以投篮。投篮后，无论进没进，把球传给跳箱上孩子的人换上跳箱。",
+  "steps": [
+   "Two teams of 4 to 7 on the basketball court; a small box stands in front of each basket.",
+   "A child starts on the box; only the child on the box may shoot at the basket.",
+   "After the shot, made or not, the player who passed to the child on the box takes their place on the box."
+  ],
+  "stepsZh": [
+   "两队，每队4到7人，在篮球场上；每个篮筐前放一个小跳箱。",
+   "一个孩子先站在跳箱上；只有跳箱上的孩子可以投篮。",
+   "投篮后，无论进没进，把球传给跳箱上孩子的人换上跳箱。"
+  ],
+  "variations": [
+   "Two balls.",
+   "Boxes a little farther away.",
+   "Two boxes with two kings (towers), with two balls and at least 6 children a team."
+  ],
+  "variationsZh": [
+   "用两个球。",
+   "跳箱放得远一些。",
+   "两个跳箱、两个“国王”（塔），用两个球，每队至少6人。"
+  ],
+  "points": [
+   "Defend without contact; the ball may not be knocked out of the hands.",
+   "Very close to the real game: the child on the box can shoot without pressure.",
+   "The passer to the king is rewarded by being the next king: children who always want to shoot learn to pass, and shy children get to be the centre of attention."
+  ],
+  "pointsZh": [
+   "无身体接触的防守；不能把球从手里打掉。",
+   "非常接近正式比赛：跳箱上的孩子可以在没有压力的情况下投篮。",
+   "传球给“国王”的人得到奖励，成为下一个“国王”：总想自己投篮的孩子学会传球，害羞的孩子也能成为焦点。"
+  ],
+  "checkNote": "Written from the DBB mini guide p.102 (contents; page 104 of the PDF). The page says the passer goes 'auf dem Korb' after the shot, a slip for the box: its coaching note confirms the passer becomes the next king. It does not say which team's child stands on which box. Related to the library's Tower Ball (U10, J+S-Kids Lesson 9), where a pass to the player on the box scores a point; here the player on the box shoots and the passer takes their place. Checker: Close relative of the library's U10|game|Tower Ball (J+S-Kids Lesson 9, original title Turmball — the second half of this page's title Königsball/Turmball): there a pass to the player on the box scores; here the player on the box shoots and the passer takes their place. Not a duplicate, but the checkNote should say so, so the two are not merged or confused later.",
+  "notDrawn": "The source shows photographs, not a diagram, and does not fix the players' positions.",
+  "rungs": [
+   "teamOffence.1"
+  ],
+  "role": "game"
  }
 ]

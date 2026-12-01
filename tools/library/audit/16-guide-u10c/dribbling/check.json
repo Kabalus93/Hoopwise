@@ -1,0 +1,40 @@
+{
+ "U8|compete|First dribble record": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Dribbling in a Linear Path": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Ball familiarity: toss, around the body, roll": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Holding the ball and triple threat": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Drumming": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Seated and standing dribble": {
+  "verdict": "fix",
+  "problems": [
+   "pointsZh[0] refers to the children as 他们; players must be referred to neutrally — use 孩子们."
+  ],
+  "fixed": {
+   "pointsZh": [
+    "给孩子们布置任务，让孩子们自己尝试；给出小提示。",
+    "让孩子在小组前示范（不要总是同几个人）。",
+    "超越自己（时间、高度、无失误的次数）。",
+    "运球越来越稳后，视线离开球：观察队友、与队友眼神交流并挥手、看教练、闭眼运球。"
+   ]
+  }
+ },
+ "U8|routine|Dribble course, alone": {
+  "verdict": "accept",
+  "problems": []
+ }
+}

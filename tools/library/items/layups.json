@@ -562,9 +562,19 @@
    "先原地起跳抢球，再上一步起跳抢球。"
   ],
   "verification": "verified",
-  "checkNote": "Checked against USAB Part 2, printed p.63 (PDF page 35 of the 53-page PDF), Introductory Rebounding Skill 1: the item agrees. Steps, the five points of emphasis and the standing-jump → one-step progression are the guide's. It is a skill description, not a drill with a set-up.",
+  "checkNote": "Checked against USAB Part 2, printed p.63 (PDF page 35 of the 53-page PDF), Introductory Rebounding Skill 1: the item agrees. Steps, the five points of emphasis and the standing-jump → one-step progression are the guide's. It is a skill description, not a drill with a set-up. Guide (U10 C phase 1 batch): tagged rebounding.1, rebounding.2 as technical. Ladder: rebounding 1–2 = jumping, snatching the ball with two hands, pulling it to the chin.",
   "notDrawn": "A skill description with no set-up or figure — no positions to draw.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "rebounding.1",
+   "rebounding.2"
+  ],
+  "role": "technical"
  },
  {
   "key": "U8|compete|Toss & Get It Drill",

@@ -45,9 +45,26 @@
    "加入传球：每队排头冲刺到一个区域，但不捡球；教练喊出一个位置，该位置的球员捡起球做三威胁姿势；教练再喊出传球目标位置，接球人投篮。"
   ],
   "verification": "verified",
-  "checkNote": "Checked against the USAB guidebook, printed p.78–79 (PDF pages 50–51): the item agrees. Steps, the two points of emphasis and the three variations as printed. No figure.",
+  "checkNote": "Checked against the USAB guidebook, printed p.78–79 (PDF pages 50–51): the item agrees. Steps, the two points of emphasis and the three variations as printed. No figure. Guide (U10 C phase 1 batch): tagged teamOffence.1 as technical. Ladder: team offence 1 = knowing the spots on the floor.",
   "notDrawn": "The guidebook shows no figure and names areas, not exact spots.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "teamOffence.1"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Floor and spots",
+   "nameZh": "场地意识与位置",
+   "block": "skills",
+   "summary": "Spreading out with teammates, then knowing the five spots on the half court (USA Basketball Introductory team offence, skills 1–2).",
+   "summaryZh": "先与队友拉开距离，再认识半场的五个位置（美国篮协入门级全队进攻技能1–2）。",
+   "level": 2
+  }
  },
  {
   "key": "U8|compete|Proper Floor and Player Awareness",
@@ -97,9 +114,26 @@
    "进阶：听教练口令，与一名队友交换位置。"
   ],
   "verification": "verified",
-  "checkNote": "Checked against the USAB guidebook, printed p.77–78 (PDF pages 49–50): the item agrees. Steps, progression and the four points of emphasis as printed. No figure.",
+  "checkNote": "Checked against the USAB guidebook, printed p.77–78 (PDF pages 49–50): the item agrees. Steps, progression and the four points of emphasis as printed. No figure. Guide (U10 C phase 1 batch): tagged teamOffence.1 as technical. Ladder: team offence 1 = spreading out about 12 feet apart.",
   "notDrawn": "The guidebook shows no figure; players spread along the half-court line at no fixed spots.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "teamOffence.1"
+  ],
+  "role": "technical",
+  "series": {
+   "name": "Floor and spots",
+   "nameZh": "场地意识与位置",
+   "block": "skills",
+   "summary": "Spreading out with teammates, then knowing the five spots on the half court (USA Basketball Introductory team offence, skills 1–2).",
+   "summaryZh": "先与队友拉开距离，再认识半场的五个位置（美国篮协入门级全队进攻技能1–2）。",
+   "level": 1
+  }
  },
  {
   "key": "U8|compete|Spacing",
@@ -147,9 +181,18 @@
    "为说明间距的重要，先传给最近的队友，再传给远得多的队友：短传容易，长传困难。"
   ],
   "verification": "corrected",
-  "checkNote": "Checked against the USAB guidebook, printed p.80 (PDF page 52): the item agrees. Steps, the variation and the three points of emphasis as printed. No figure. Checker: source still read \"p.80–81\" while sourcePage and the checkNote say p.80. Skill 4 (Spacing) begins and ends on printed p.80 (PDF page 52); p.81 is Skill 5. Source page corrected.",
+  "checkNote": "Checked against the USAB guidebook, printed p.80 (PDF page 52): the item agrees. Steps, the variation and the three points of emphasis as printed. No figure. Checker: source still read \"p.80–81\" while sourcePage and the checkNote say p.80. Skill 4 (Spacing) begins and ends on printed p.80 (PDF page 52); p.81 is Skill 5. Source page corrected. Guide (U10 C phase 1 batch): tagged teamOffence.2 as technical. Ladder: team offence 2 = spacing to markers.",
   "notDrawn": "The guidebook shows no figure; markers go anywhere about 12–15 feet apart.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "teamOffence.2"
+  ],
+  "role": "technical"
  },
  {
   "key": "U8|compete|Pass & Cut Drill",
@@ -763,9 +806,18 @@
    "五人版：一名内道球员冲到低位区域，另一名冲到高位区域；运球人传给外道球员，外道球员再向前传给其中一名内线球员。"
   ],
   "verification": "corrected",
-  "checkNote": "Checked against the USAB guidebook, printed p.80–81 (PDF pages 52–53). The skill starts on p.80, not p.81 as the cell said; the two progressions the item left out (three players circling in the middle lane; five players with the inside lanes going to the low and high post) are added as variations. The rest of the item agrees. No figure. Checker: source still read \"p.81\" although the checkNote says the cell was wrong and sourcePage says p.80–81. Skill 5 starts on printed p.80 (PDF 52) and runs to p.81 (PDF 53). Source page corrected.",
+  "checkNote": "Checked against the USAB guidebook, printed p.80–81 (PDF pages 52–53). The skill starts on p.80, not p.81 as the cell said; the two progressions the item left out (three players circling in the middle lane; five players with the inside lanes going to the low and high post) are added as variations. The rest of the item agrees. No figure. Checker: source still read \"p.81\" although the checkNote says the cell was wrong and sourcePage says p.80–81. Skill 5 starts on printed p.80 (PDF 52) and runs to p.81 (PDF 53). Source page corrected. Guide (U10 C phase 1 batch): tagged teamOffence.2 as technical. Ladder: team offence 2 = running lanes from defence to offence.",
   "notDrawn": "The guidebook shows no figure; the cones are said to sit at the top of the key but their spacing is not given.",
-  "zhReviewed": false
+  "zhReviewed": false,
+  "suits": [
+   "U8",
+   "U10"
+  ],
+  "status": "draft",
+  "rungs": [
+   "teamOffence.2"
+  ],
+  "role": "technical"
  },
  {
   "key": "U8|compete|Drive & Kick Competition Drill",

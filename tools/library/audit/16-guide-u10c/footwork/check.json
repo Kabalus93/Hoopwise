@@ -1,0 +1,33 @@
+{
+ "U8|compete|1.2.3. Triple Threat": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Running, Pivoting, and Body Control": {
+  "verdict": "accept",
+  "problems": []
+ },
+ "U8|routine|Near miss": {
+  "verdict": "fix",
+  "problems": [
+   "The page's harder version 2 (a partner tries to touch the other's ball with their own; the other hides it — protect the ball and pivot) is given to neither Near miss nor Change trees, and the checkNote does not say it was left out. It is a partner task, so it belongs with the partner exercise: added between versions 1 and 4. (The split otherwise is fair: 1 and 4 here, 3 and 4 in Change trees; the page ties none of the four to an exercise.)"
+  ],
+  "fixed": {
+   "variations": [
+    "Everyone dribbles a ball: on the stop, touch balls; take the big step close past your partner while dribbling.",
+    "A partner tries to touch the other's ball with their own ball; the other hides the ball: protect the ball and pivot.",
+    "After the stop, add pivots (forwards, back, sideways)."
+   ],
+   "variationsZh": [
+    "每人运一个球：急停时两球相碰；运球的同时迈一大步，紧贴着搭档走过。",
+    "一名搭档设法用自己的球去碰对方的球；对方把球藏起来：护球并转身。",
+    "急停后加做转身（向前、向后、向侧）。"
+   ],
+   "checkNote": "Written from the DBB mini guide p.41 (contents; page 43 of the PDF), exercise 1. The page numbers four harder versions without tying them to its two exercises; versions 1, 2 (the partner task) and 4 are given here, 3 and 4 with Change trees. The page teaches the stride stop and the parallel (two-foot) stop."
+  }
+ },
+ "U8|routine|Change trees": {
+  "verdict": "accept",
+  "problems": []
+ }
+}
