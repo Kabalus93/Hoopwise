@@ -44,6 +44,9 @@ enum FilmGlass {
 extension Color {
     /// See `FilmGlass.ink`.
     static var filmInk: Color { FilmGlass.ink }
+    /// Type on a card that is a solid colour on iPhone / iPad (white) but a
+    /// pane on the Mac (the room's ink).
+    static var heroInk: Color { FilmRoom.isOn ? FilmGlass.ink : .white }
 }
 
 /// The app's focus on the Mac drives the room's light (`FilmGlass`).

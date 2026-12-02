@@ -263,13 +263,18 @@ struct FlightySessionPageView: View {
                 // The work.
                 VStack(spacing: 0) {
                     macWorkSelector
-                    ScrollView(showsIndicators: false) {
+                    // Each tab scrolls itself. Wrapped in a second scroll
+                    // view, the inner one took the Mac's scroll wheel and had
+                    // nothing to move — the page could not be scrolled
+                    // (2 Dec 2026, Luther).
+                    Group {
                         switch selectedTab {
                         case 2: gamesTab
                         case 3: notesTab
                         default: planTab
                         }
                     }
+                    .frame(maxHeight: .infinity, alignment: .top)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
 

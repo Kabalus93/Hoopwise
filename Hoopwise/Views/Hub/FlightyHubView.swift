@@ -650,6 +650,7 @@ struct MonthlyRevenueHistoryView: View {
     /// Pushed from the Hub as a full page (15 Nov 2026): no stack of its own
     /// and no Done — the page's Back returns.
     var pushed = false
+    @State private var revenueWidth: CGFloat = 0
 
     var body: some View {
         if pushed {
@@ -680,6 +681,10 @@ struct MonthlyRevenueHistoryView: View {
             }
             .listStyle(.insetGrouped)
         .filmRoomList()
+            // The Mac: a readable column (≤ 1000 pt) instead of rows stretched
+            // across a wide window — the month's numbers stay together.
+            .contentMargins(.horizontal, FilmRoom.isOn ? max(20, (revenueWidth - 1000) / 2) : 0, for: .scrollContent)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { revenueWidth = $0 }
             .navigationTitle("Revenue")
             // A large title on the Mac, like Plays and Drills beside it in the sidebar.
             .navigationBarTitleDisplayModeCompat(FilmRoom.isOn ? .large : .inline)

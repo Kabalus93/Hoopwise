@@ -167,7 +167,7 @@ struct FlightyCoachProfileView: View {
                             Spacer(minLength: 0)
                         }
                         .font(.system(size: 14, weight: macPane == pane ? .semibold : .regular))
-                        .foregroundStyle(.white.opacity(macPane == pane ? 0.95 : 0.75))
+                        .foregroundStyle(Color.filmInk.opacity(macPane == pane ? 0.95 : 0.75))
                         .padding(.horizontal, 10).frame(height: 32)
                         .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
                             .fill(macPane == pane ? FilmGlass.fillActive : Color.clear))

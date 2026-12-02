@@ -513,7 +513,7 @@ struct DrillsLibraryView: View {
     private func panelHeader(_ title: String) -> some View {
         Text(title)
             .font(.system(size: 10.5, weight: .bold)).kerning(1.4)
-            .foregroundStyle(.white.opacity(0.4))
+            .foregroundStyle(Color.filmInk.opacity(0.4))
             .padding(.horizontal, 10).padding(.bottom, 4)
     }
 
@@ -525,7 +525,7 @@ struct DrillsLibraryView: View {
                     .minimumScaleFactor(0.85)
                 Spacer(minLength: 0)
             }
-            .foregroundStyle(.white.opacity(selected ? 0.95 : 0.75))
+            .foregroundStyle(Color.filmInk.opacity(selected ? 0.95 : 0.75))
             .padding(.horizontal, 10).frame(height: 32)
             .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
                 .fill(selected ? FilmGlass.fillActive : Color.clear))
@@ -542,13 +542,13 @@ struct DrillsLibraryView: View {
             choices()
         } label: {
             HStack(spacing: 6) {
-                Text(label).font(.system(size: 14)).foregroundStyle(.white.opacity(0.6))
+                Text(label).font(.system(size: 14)).foregroundStyle(Color.filmInk.opacity(0.6))
                 Spacer(minLength: 6)
                 Text(value).font(.system(size: 14, weight: active ? .semibold : .regular))
-                    .foregroundStyle(active ? Color.accentColor : Color.white.opacity(0.85))
+                    .foregroundStyle(active ? Color.accentColor : Color.filmInk.opacity(0.85))
                     .lineLimit(1)
                 Image(systemName: "chevron.up.chevron.down").font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.4))
+                    .foregroundStyle(Color.filmInk.opacity(0.4))
             }
             .padding(.horizontal, 10).frame(height: 32)
             .contentShape(Rectangle())
@@ -653,7 +653,7 @@ struct DrillsLibraryView: View {
             }
         }
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(active ? Color.white : Color.primary)
+        .foregroundStyle(active ? Color.filmInk : Color.primary)
         .padding(.horizontal, 12)
         .background(Capsule().fill(active ? Color.accentColor : Color.filmCard))
     }
@@ -778,7 +778,7 @@ struct DrillsLibraryView: View {
             if showsMacPanel {
                 HStack(spacing: 0) {
                     macFilterPanel.frame(width: 240)
-                    Rectangle().fill(Color.white.opacity(0.08)).frame(width: 1)
+                    Rectangle().fill(Color.filmInk.opacity(0.08)).frame(width: 1)
                     libraryList
                 }
             } else {

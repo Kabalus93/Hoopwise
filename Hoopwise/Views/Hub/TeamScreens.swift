@@ -125,14 +125,14 @@ private struct TeamCard: View {
             HStack(spacing: 12) {
                 TeamBadge(team: team, size: 52)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(team.name).font(.title3.weight(.bold)).foregroundStyle(.white)
+                    Text(team.name).font(.title3.weight(.bold)).foregroundStyle(Color.heroInk)
                     if let coach = team.coachName, !coach.isEmpty {
                         Text(isChinese ? "教练 \(coach)" : "Coach \(coach)")
-                            .font(.subheadline).foregroundStyle(.white.opacity(0.8))
+                            .font(.subheadline).foregroundStyle(Color.heroInk.opacity(0.8))
                     }
                 }
                 Spacer()
-                Image(systemName: "chevron.right").font(.subheadline.weight(.semibold)).foregroundStyle(.white.opacity(0.7))
+                Image(systemName: "chevron.right").font(.subheadline.weight(.semibold)).foregroundStyle(Color.heroInk.opacity(0.7))
             }
             HStack(spacing: -10) {
                 ForEach(roster.everyone(dataManager).prefix(6)) { player in
@@ -144,7 +144,7 @@ private struct TeamCard: View {
                       isChinese ? "\(team.playbook.playCount) 个战术" : "\(team.playbook.playCount) plays"]
                     .joined(separator: " · "))
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(Color.heroInk.opacity(0.85))
             }
         }
         .padding(18)

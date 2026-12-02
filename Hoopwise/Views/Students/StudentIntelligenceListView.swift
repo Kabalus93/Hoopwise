@@ -837,12 +837,12 @@ struct StudentIntelligenceListView: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(student.primaryDisplayName)
                     .font(.body)
-                    .foregroundStyle(selected ? Color.white : Color.primary)
+                    .foregroundStyle(selected && !FilmRoom.isOn ? Color.white : Color.primary)
                     .lineLimit(1)
                 if let second = student.secondaryNameLine {
                     Text(second)
                         .font(.subheadline)
-                        .foregroundStyle(selected ? Color.white.opacity(0.8) : Color.secondary)
+                        .foregroundStyle(selected && !FilmRoom.isOn ? Color.white.opacity(0.8) : Color.secondary)
                         .lineLimit(1)
                 }
             }

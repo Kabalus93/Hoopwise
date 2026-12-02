@@ -962,16 +962,16 @@ struct FlightyActionableDashboard: View {
                         .font(.caption)
                         .symbolRenderingMode(.hierarchical)
                 }
-                .foregroundStyle(.white.secondary)
+                .foregroundStyle(Color.heroInk.secondary)
 
                 Text("\(inbox.totalCount)")
                     .font(.system(size: 56, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.heroInk)
                     .contentTransition(.numericText(value: Double(inbox.totalCount)))
 
                 Text(isChinese ? "项需要您关注" : "items need your attention")
                     .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.white.secondary)
+                    .foregroundStyle(Color.heroInk.secondary)
 
                 if let urgent = urgent {
                     Button {
@@ -986,16 +986,16 @@ struct FlightyActionableDashboard: View {
                                 if let ctx = urgent.timeContext {
                                     Text(ctx)
                                         .font(.caption2)
-                                        .foregroundStyle(.white.opacity(0.75))
+                                        .foregroundStyle(Color.heroInk.opacity(0.75))
                                         .lineLimit(1)
                                 }
                             }
                             Spacer(minLength: 0)
                             Image(systemName: "chevron.right")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(.white.opacity(0.7))
+                                .foregroundStyle(Color.heroInk.opacity(0.7))
                         }
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.heroInk)
                         .padding(.top, 4)
                         .contentShape(Rectangle())
                     }
@@ -1024,7 +1024,7 @@ struct FlightyActionableDashboard: View {
                             .font(.caption2.weight(.bold))
                     }
                     .font(.footnote.weight(.medium))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(Color.heroInk.opacity(0.85))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
                     .contentShape(Rectangle())
@@ -1906,7 +1906,7 @@ private struct SeeAllPlayersBarStyle: ViewModifier {
         if FilmRoom.isOn {
             content
                 .buttonStyle(.plain)
-                .foregroundStyle(.white.opacity(0.85))
+                .foregroundStyle(Color.heroInk.opacity(0.85))
                 .padding(.horizontal, 14).padding(.vertical, 10)
                 .background(Capsule().fill(FilmGlass.fill))
                 .overlay(Capsule().strokeBorder(FilmGlass.edge, lineWidth: 0.5))

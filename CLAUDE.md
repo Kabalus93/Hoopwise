@@ -4209,6 +4209,35 @@ tool only sees the coach's real app's window, never a demo copy's).
   the analytics window under both (same reading order). Seen: Create Game on
   the demo copy. NOT seen: the Games tab with games (the Mac demo store has
   none), the live game and recap in the light room.
+- MAC AUDIT, FIRST ROUND (2 Dec 2026, Luther, four markups: drill filters
+  invisible, the class page would not scroll, Home's "See all" bar and the
+  team cards blank — and "do an audit of the mac app design wise … it is
+  where I'll be spending the most time"). FOUND: type drawn WHITE on what is
+  a coloured card on iPhone/iPad but a pane on the Mac — invisible once the
+  room went light. `Color.heroInk` (white off the Mac, the room's ink on it)
+  now draws the attention card, the See-all bar and the team list cards; the
+  drills filter panel, the Athletes selected row, Settings' categories and
+  the Mac calendar divider use filmInk / .primary. RULE: a Mac branch that
+  swaps a coloured background for a pane must swap its white type too. THE
+  CLASS PAGE: the workspace wrapped Plan / Games / Notes — each its own
+  ScrollView — in a second ScrollView; on the Mac the inner one took the
+  scroll wheel with nothing to move. The tabs now sit in a plain Group
+  (iPhone / iPad unchanged; touch scrolled through it). Never nest vertical
+  scroll views on a Mac page. LIVE GAME (Mac, two teams): `macScoreboard` —
+  team · score (64 pt) | clock (46 pt) with reset / start | score · team —
+  over the two panels, which fill the window's height: rows up to 300 pt,
+  photo and type scale with the row (`big`, ≤ 1.9×), stat buttons widen to
+  200 pt. Keys: Space starts / stops the clock, 1 · 2 · 3 pick the basket
+  value, ⌘Z undoes (also on an iPad keyboard). RECAP from 1000 pt on the
+  Mac: hero across, then player of the game / how they scored / awards
+  BESIDE the box score (≤ 1240). AGE CATEGORIES on the Mac: the ages as a
+  grid of cards (adaptive ≥ 380), a category's season + session beside its
+  rules / skills / classes; the Guide pages' column is ≤ 1240 and starts
+  under the title. REVENUE on the Mac: a ≤ 1000 pt column. Seen on the demo
+  copy: live game, recap, age categories. Still for a later round: Teams
+  list cards are small on a big window, Lexicon's tiles do not use the
+  width, Organization is one column, the Plays library could take a third
+  column, Revenue's sections could sit side by side.
 - NOT DONE YET (Mac): the live game and the game recap were not seen (the
   Create Game cover was); drag-and-drop was never driven by a real mouse.
 - The glass's tint over a BRIGHT desktop was

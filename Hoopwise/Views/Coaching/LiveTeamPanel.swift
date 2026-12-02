@@ -190,7 +190,8 @@ struct LiveTeamPanel: View {
             let prompts = pendingSubs
             let benchHeight: CGFloat = (bench.isEmpty ? 0 : 84) + (prompts.isEmpty ? 0 : 60)
             // Tall enough for a thumb, never a slab (an iPad's height / 5).
-            let rowHeight = min(150, max(56, (proxy.size.height - benchHeight - spacing * CGFloat(count - 1)) / CGFloat(count)))
+            // The Mac's window is taller: rows grow to fill it (type grows too).
+            let rowHeight = min(FilmRoom.isOn ? 300 : 150, max(56, (proxy.size.height - benchHeight - spacing * CGFloat(count - 1)) / CGFloat(count)))
             VStack(spacing: spacing) {
                 ForEach(players) { student in
                     row(student, height: rowHeight)
@@ -464,7 +465,10 @@ struct LiveTeamPanel: View {
         let isTarget = (dragTo.map { point in
             rowFrames[student.id]?.contains(point) == true && dragFrom?.id != student.id
         } ?? false) || (subDrag.map { subTarget(at: $0.at) == student.id } ?? false)
-        let avatar = min(56, height - 16)
+        // On the Mac the row's photo and type follow its height (a tall
+        // window made 16 pt names on 190 pt rows).
+        let big = FilmRoom.isOn ? max(1, min(1.9, height / 110)) : 1
+        let avatar = min(56 * big, height - 16)
         return HStack(spacing: 8) {
             // POINTS target — the whole left part of the row.
             HStack(spacing: 10) {
@@ -472,11 +476,11 @@ struct LiveTeamPanel: View {
                 VStack(alignment: .leading, spacing: 1) {
                     // Pinyin/English AND Chinese, Chinese first in Chinese.
                     Text(student.primaryDisplayName)
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.system(size: 16 * big, weight: .semibold))
                         .lineLimit(1).minimumScaleFactor(0.7)
                     if let secondary = student.secondaryNameLine {
                         Text(secondary)
-                            .font(.system(size: 14, weight: .medium))
+                            .font(.system(size: 14 * big, weight: .medium))
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
                     }
@@ -484,7 +488,7 @@ struct LiveTeamPanel: View {
                 }
                 Spacer(minLength: 4)
                 Text("\(stats?.points ?? 0)")
-                    .font(.system(size: 26, weight: .heavy, design: .rounded))
+                    .font(.system(size: 26 * big, weight: .heavy, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(teamColor)
                     .contentTransition(.numericText())
@@ -530,7 +534,7 @@ struct LiveTeamPanel: View {
                     statButton(.block, student)
                 }
             }
-            .frame(width: 118, height: height)
+            .frame(width: FilmRoom.isOn ? max(118, min(200, height * 0.95)) : 118, height: height)
         }
     }
 

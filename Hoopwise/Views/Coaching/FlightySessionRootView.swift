@@ -1769,7 +1769,7 @@ struct FlightySessionsCalendarView: View {
                         Spacer(minLength: 0)
                     }
                     .frame(width: 340)
-                    Rectangle().fill(Color.white.opacity(0.08)).frame(width: 1)
+                    Rectangle().fill(Color.filmInk.opacity(0.08)).frame(width: 1)
                     sessionsListView
                 }
                 .accessibilityElement(children: .contain)

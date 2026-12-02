@@ -118,22 +118,47 @@ struct GameRecapView: View {
     private func student(_ id: UUID) -> Student? { students.first { $0.id == id } }
     private func name(_ id: UUID) -> String { student(id)?.primaryName(chinese: isChinese) ?? (isChinese ? "队员" : "Player") }
 
+    /// A wide Mac window: the story beside the box score.
+    @State private var macWide = false
+
     // MARK: - Body
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 14) {
-                    hero
-                    if let mvp, student(mvp.playerId) != nil { playerOfTheGame(mvp) }
-                    scoringCard
-                    if !awards.isEmpty { awardsCard }
-                    boxScore
+                if macWide {
+                    // THE MAC (2 Dec 2026): the hero across, then the story
+                    // (player of the game, how they scored, awards) beside
+                    // the box score.
+                    VStack(spacing: 16) {
+                        hero
+                        HStack(alignment: .top, spacing: 16) {
+                            VStack(spacing: 14) {
+                                if let mvp, student(mvp.playerId) != nil { playerOfTheGame(mvp) }
+                                scoringCard
+                                if !awards.isEmpty { awardsCard }
+                            }
+                            .frame(maxWidth: .infinity)
+                            boxScore.frame(maxWidth: .infinity)
+                        }
+                    }
+                    .padding(24)
+                    .frame(maxWidth: 1240)
+                    .frame(maxWidth: .infinity)
+                } else {
+                    VStack(spacing: 14) {
+                        hero
+                        if let mvp, student(mvp.playerId) != nil { playerOfTheGame(mvp) }
+                        scoringCard
+                        if !awards.isEmpty { awardsCard }
+                        boxScore
+                    }
+                    .padding(16)
+                    .frame(maxWidth: 720)
+                    .frame(maxWidth: .infinity)
                 }
-                .padding(16)
-                .frame(maxWidth: 720)
-                .frame(maxWidth: .infinity)
             }
+            .onGeometryChange(for: Bool.self) { FilmRoom.isOn && $0.size.width >= 1000 } action: { macWide = $0 }
             .filmRoomPage()
             .navigationTitle(isChinese ? "比赛回顾" : "Game Recap")
             .navigationBarTitleDisplayMode(.inline)

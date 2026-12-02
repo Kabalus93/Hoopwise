@@ -99,6 +99,15 @@ struct LiveGameScoringView: View {
                 if isBattleRoyal {
                     battleRoyalCompactHeader
                     battleRoyalPlayersList
+                } else if FilmRoom.isOn && activeTeamsForScoring.count == 2 {
+                    // THE MAC (2 Dec 2026, Luther: "make the live game and
+                    // recap fit the Mac too"): a scoreboard across the top —
+                    // the two scores large either side of the clock — and the
+                    // two teams' rows filling the window's height.
+                    macScoreboard
+                    liveEntryWide
+                        .frame(maxWidth: 2000, maxHeight: .infinity)
+                        .frame(maxWidth: .infinity)
                 } else if isIPad && activeTeamsForScoring.count == 2 {
                     // iPad / Mac: the same entry as the phone, both teams
                     // side by side (November 2026 — the old two-column
@@ -473,6 +482,64 @@ struct LiveGameScoringView: View {
 
     /// Clock + the two scores. The scores ARE the team switcher: tap the
     /// other team and its players slide in.
+    /// The Mac's scoreboard: team · score | clock and its buttons | score · team.
+    private var macScoreboard: some View {
+        let teams = activeTeamsForScoring
+        func side(_ team: GameTeam, trailing: Bool) -> some View {
+            let colour = team.displayColor(for: colorScheme)
+            let name = HStack(spacing: 8) {
+                Circle().fill(Color(hex: team.colorHex)).frame(width: 16, height: 16)
+                    .overlay(Circle().strokeBorder(Color.primary.opacity(0.15), lineWidth: 1))
+                Text(GameTeam.localizedColorName(team.name)).font(.title3.weight(.semibold))
+            }
+            let score = Text("\(game.score(for: team.id))")
+                .font(.system(size: 64, weight: .heavy, design: .rounded))
+                .monospacedDigit()
+                .foregroundStyle(colour)
+                .contentTransition(.numericText())
+            return HStack(spacing: 18) {
+                if trailing { score; name } else { name; score }
+            }
+            .frame(maxWidth: .infinity, alignment: trailing ? .leading : .trailing)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("live.mac.score")
+        }
+        return HStack(spacing: 28) {
+            if let a = teams.first { side(a, trailing: false) }
+            VStack(spacing: 8) {
+                Text(formattedClock)
+                    .font(.system(size: 46, weight: .heavy, design: .monospaced))
+                    .foregroundStyle(clockTint)
+                    .contentTransition(.numericText())
+                if game.status != .completed {
+                    HStack(spacing: 12) {
+                        Button(action: resetTimer) {
+                            Image(systemName: "arrow.counterclockwise").font(.body.weight(.semibold))
+                        }
+                        .buttonStyle(.bordered).buttonBorderShape(.circle).tint(.secondary)
+                        Button(action: toggleTimer) {
+                            Image(systemName: isTimerRunning ? "pause.fill" : "play.fill")
+                                .font(.system(size: 18, weight: .heavy))
+                                .foregroundStyle(.white)
+                                .frame(width: 46, height: 46)
+                                .background(Circle().fill(isTimerRunning ? Color.orange : Color.green))
+                        }
+                        .buttonStyle(.plain)
+                        .keyboardShortcut(.space, modifiers: [])
+                        .accessibilityLabel(isTimerRunning ? "Pause timer" : "Start timer")
+                    }
+                }
+            }
+            .frame(minWidth: 200)
+            if teams.count > 1 { side(teams[1], trailing: true) }
+        }
+        .padding(.horizontal, 28)
+        .padding(.vertical, 14)
+        .frame(maxWidth: 1600)
+        .frame(maxWidth: .infinity)
+        .background(.filmMaterial)
+    }
+
     private var liveScoreboard: some View {
         VStack(spacing: 8) {
             HStack(spacing: 10) {
@@ -691,6 +758,8 @@ struct LiveGameScoringView: View {
                         .fill(selected ? Color.accentColor : Color(.tertiarySystemFill)))
                 }
                 .buttonStyle(.plain)
+                // A keyboard (the Mac, an iPad's): 1 · 2 · 3 pick the value.
+                .keyboardShortcut(KeyEquivalent(Character("\(value)")), modifiers: [])
                 .accessibilityIdentifier("live.value.\(value)")
             }
         }
@@ -715,6 +784,7 @@ struct LiveGameScoringView: View {
             .buttonStyle(.bordered)
             .buttonBorderShape(.capsule)
             .disabled(actionLog.isEmpty)
+            .keyboardShortcut("z", modifiers: .command)
             .accessibilityIdentifier("live.undo")
         }
         .padding(.leading, 12)

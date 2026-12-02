@@ -56,7 +56,10 @@ private struct GuidePageColumn: ViewModifier {
     @State private var width: CGFloat = 0
     func body(content: Content) -> some View {
         content
-            .contentMargins(.horizontal, FilmRoom.isOn ? 4 : max(16, (width - 860) / 2), for: .scrollContent)
+            // The Mac: a wider column (1240) — its pages lay out side by side.
+            // On the Mac the column starts under the page's title, like Organization.
+            .contentMargins(.leading, FilmRoom.isOn ? 20 : max(16, (width - 860) / 2), for: .scrollContent)
+            .contentMargins(.trailing, FilmRoom.isOn ? max(20, width - 1260) : max(16, (width - 860) / 2), for: .scrollContent)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }
 }
@@ -226,13 +229,17 @@ struct AgeCategoriesScreen: View {
                 }
                 .guideCard()
 
-                ForEach(dataManager.ageCategories.sorted { $0.minAge < $1.minAge }) { category in
-                    NavigationLink(destination: AgeCategoryScreen(categoryId: category.id)) {
-                        AgeCategoryGuideRow(category: category)
-                            .guideCard()
+                // The Mac: the ages as a grid of cards, not a long stack.
+                LazyVGrid(columns: FilmRoom.isOn ? [GridItem(.adaptive(minimum: 380), spacing: 12, alignment: .top)]
+                                                 : [GridItem(.flexible())], spacing: 12) {
+                    ForEach(dataManager.ageCategories.sorted { $0.minAge < $1.minAge }) { category in
+                        NavigationLink(destination: AgeCategoryScreen(categoryId: category.id)) {
+                            AgeCategoryGuideRow(category: category)
+                                .guideCard()
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("ages.row")
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("ages.row")
                 }
                 Button { adding = true } label: {
                     Label(zhGuide ? "添加年龄组" : "Add Age Category", systemImage: "plus.circle.fill")
@@ -311,6 +318,8 @@ struct AgeCategoryGuideRow: View {
 // MARK: - One category
 
 struct AgeCategoryScreen: View {
+    /// A wide Mac window: two columns under the levels.
+    @State private var wide = false
     @EnvironmentObject private var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
     let categoryId: UUID
@@ -326,11 +335,29 @@ struct AgeCategoryScreen: View {
                     header(category)
                     if let age = g.ageId(for: category), let group = g.ageGroup(age) {
                         levels(age: age, group: group)
-                        season()
-                        session()
-                        rules(age: age, group: group)
-                        skills(age: age)
-                        classes(age: age)
+                        if wide {
+                            // The Mac: how a season and a session run beside
+                            // the age's rules, its skills and its classes.
+                            HStack(alignment: .top, spacing: 20) {
+                                VStack(alignment: .leading, spacing: 12) {
+                                    season()
+                                    session()
+                                }
+                                .frame(maxWidth: .infinity, alignment: .top)
+                                VStack(alignment: .leading, spacing: 12) {
+                                    rules(age: age, group: group)
+                                    skills(age: age)
+                                    classes(age: age)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .top)
+                            }
+                        } else {
+                            season()
+                            session()
+                            rules(age: age, group: group)
+                            skills(age: age)
+                            classes(age: age)
+                        }
                     } else {
                         Text(zhGuide ? "训练指南还没有这个年龄组的规则。" : "The HoopWise Guide has no rules for this age yet.")
                             .foregroundStyle(.secondary).guideCard()
@@ -341,6 +368,7 @@ struct AgeCategoryScreen: View {
             .padding(.vertical, 12)
         }
         .guidePageColumn()
+        .onGeometryChange(for: Bool.self) { FilmRoom.isOn && $0.size.width >= 1000 } action: { wide = $0 }
         .navigationTitle(category?.name ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
