@@ -13,13 +13,49 @@ import SwiftUI
 // catches the light at the top-left.
 
 enum FilmGlass {
-    /// The veil a pane lays over the window's frost.
-    static let fill = Color.white.opacity(0.07)
+    // IN FRONT, WHITE; BEHIND, GLASS (2 Dec 2026, Luther, showing macOS's
+    // desktop widgets: "I want the main cards of the mac app to behave like
+    // the calendar widget on mac. white background when in focus and
+    // transparent when not"). The room follows the app's focus
+    // (`MacFocus`): while Hoopwise is the app in front every window is LIGHT
+    // — light frost, panes solid white, dark type; when another app is in
+    // front it falls back to the dark frosted glass with see-through panes
+    // and light type. Every colour below resolves by the trait it is drawn
+    // in, so a pane follows by itself.
+    private static func dynamic(dark: UIColor, light: UIColor) -> Color {
+        Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? dark : light })
+    }
+    /// The veil a pane lays over the window's frost (solid white in front).
+    static let fill = dynamic(dark: UIColor.white.withAlphaComponent(0.07), light: .white)
     /// A pane under the pointer or pressed.
-    static let fillActive = Color.white.opacity(0.13)
-    /// The hairline: brighter where the light comes from.
-    static let edge = LinearGradient(colors: [Color.white.opacity(0.26), Color.white.opacity(0.07), Color.white.opacity(0.03)],
+    static let fillActive = dynamic(dark: UIColor.white.withAlphaComponent(0.13), light: UIColor(white: 0.965, alpha: 1))
+    /// The hairline: brighter where the light comes from (a soft grey line in front).
+    static let edge = LinearGradient(colors: [dynamic(dark: UIColor.white.withAlphaComponent(0.26), light: UIColor.black.withAlphaComponent(0.09)),
+                                              dynamic(dark: UIColor.white.withAlphaComponent(0.07), light: UIColor.black.withAlphaComponent(0.06)),
+                                              dynamic(dark: UIColor.white.withAlphaComponent(0.03), light: UIColor.black.withAlphaComponent(0.06))],
                                      startPoint: .topLeading, endPoint: .bottomTrailing)
+    /// Type and quiet fills drawn straight on the glass: white in the dark
+    /// room, black in the light one (used with an opacity).
+    static let ink = dynamic(dark: .white, light: .black)
+    /// A white pane lifts off the light frost with a soft shadow; none in the dark.
+    static let shadow = dynamic(dark: .clear, light: UIColor.black.withAlphaComponent(0.07))
+}
+
+extension Color {
+    /// See `FilmGlass.ink`.
+    static var filmInk: Color { FilmGlass.ink }
+}
+
+/// The app's focus on the Mac drives the room's light (`FilmGlass`).
+enum MacFocus {
+    /// True while Hoopwise is the app in front.
+    static private(set) var isActive = true
+    static func set(active: Bool) {
+        guard FilmRoom.isOn else { return }
+        isActive = active
+        let dark = !active
+        if ThemeManager.shared.isDarkMode != dark { ThemeManager.shared.isDarkMode = dark }
+    }
 }
 
 private struct FilmGlassPane<S: Shape>: ViewModifier {
@@ -28,7 +64,7 @@ private struct FilmGlassPane<S: Shape>: ViewModifier {
     func body(content: Content) -> some View {
         if FilmRoom.isOn {
             content
-                .background(shape.fill(FilmGlass.fill))
+                .background(shape.fill(FilmGlass.fill).shadow(color: FilmGlass.shadow, radius: 10, x: 0, y: 3))
                 .overlay(shape.stroke(FilmGlass.edge, lineWidth: 1).allowsHitTesting(false))
         } else {
             content.glassEffect(glass, in: shape)

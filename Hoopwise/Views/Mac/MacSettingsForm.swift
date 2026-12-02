@@ -24,7 +24,7 @@ struct MacSettingsForm<Content: View>: View {
                         if !section.header.isEmpty {
                             section.header
                                 .font(.system(size: 14, weight: .semibold))
-                                .foregroundStyle(.white.opacity(0.55))
+                                .foregroundStyle(Color.filmInk.opacity(0.55))
                                 .textCase(nil)
                                 .padding(.leading, 4)
                         }
@@ -35,19 +35,19 @@ struct MacSettingsForm<Content: View>: View {
                                     .padding(.horizontal, 14).padding(.vertical, 3)
                                     .overlay(alignment: .top) {
                                         if row.id != section.content.first?.id {
-                                            Rectangle().fill(Color.white.opacity(0.08)).frame(height: 1)
+                                            Rectangle().fill(Color.filmInk.opacity(0.08)).frame(height: 1)
                                                 .padding(.leading, 14)
                                         }
                                     }
                             }
                         }
-                        .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color.white.opacity(0.055)))
+                        .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color.filmInk.opacity(0.055)))
                         .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous)
-                            .strokeBorder(Color.white.opacity(0.09), lineWidth: 1))
+                            .strokeBorder(Color.filmInk.opacity(0.09), lineWidth: 1))
                         if !section.footer.isEmpty {
                             section.footer
                                 .font(.system(size: 13))
-                                .foregroundStyle(.white.opacity(0.45))
+                                .foregroundStyle(Color.filmInk.opacity(0.45))
                                 .fixedSize(horizontal: false, vertical: true)
                                 .padding(.horizontal, 4)
                         }
@@ -75,7 +75,7 @@ struct MacSettingsLabelStyle: LabelStyle {
         HStack(spacing: 9) {
             configuration.icon
                 .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(.white.opacity(0.6))
+                .foregroundStyle(Color.filmInk.opacity(0.6))
                 .frame(width: 20)
             configuration.title
         }
@@ -93,7 +93,7 @@ struct MacSwitchToggleStyle: ToggleStyle {
                 withAnimation(.snappy(duration: 0.16)) { configuration.isOn.toggle() }
             } label: {
                 Capsule()
-                    .fill(configuration.isOn ? Color.accentColor : Color.white.opacity(0.18))
+                    .fill(configuration.isOn ? Color.accentColor : Color.filmInk.opacity(0.18))
                     .frame(width: 38, height: 22)
                     .overlay(alignment: configuration.isOn ? .trailing : .leading) {
                         Circle().fill(.white)
@@ -114,12 +114,12 @@ extension View {
     func macSettingsLinkLabel() -> some View {
         HStack(spacing: 8) {
             // On the Mac a row that leads somewhere reads like the others, not as a blue link.
-            if FilmRoom.isOn { self.foregroundStyle(.white.opacity(0.92)) } else { self }
+            if FilmRoom.isOn { self.foregroundStyle(Color.filmInk.opacity(0.92)) } else { self }
             if FilmRoom.isOn {
                 Spacer(minLength: 8)
                 Image(systemName: "chevron.right")
                     .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.35))
+                    .foregroundStyle(Color.filmInk.opacity(0.35))
             }
         }
         .contentShape(Rectangle())
@@ -143,7 +143,7 @@ struct SettingsPickerRow<Selection: Hashable, Options: View>: View {
                 Picker(title, selection: $selection) { options }
                     .labelsHidden()
                     .pickerStyle(.menu)
-                    .tint(.white.opacity(0.9))
+                    .tint(Color.filmInk.opacity(0.9))
             }
         } else {
             Picker(selection: $selection) { options } label: {

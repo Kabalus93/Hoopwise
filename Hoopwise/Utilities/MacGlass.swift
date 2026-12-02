@@ -21,13 +21,18 @@ private let glassLog = Logger(subsystem: "hoopwise.mac", category: "glass")
 enum MacGlass {
     /// Set while the Quick Peep's stage is up: its cover stays clear.
     static var clearCover = false
-    /// What a full-screen cover is painted with on the Mac.
-    static let coverColor = UIColor(red: 0.105, green: 0.11, blue: 0.125, alpha: 1)
+    /// What a full-screen cover is painted with on the Mac (follows the
+    /// room's light — see MacFocus).
+    static let coverColor = UIColor { $0.userInterfaceStyle == .dark
+        ? UIColor(red: 0.105, green: 0.11, blue: 0.125, alpha: 1) : UIColor(red: 0.95, green: 0.953, blue: 0.96, alpha: 1) }
     private static var installed = false
     private static var timer: Timer?
     /// NSVisualEffectView.Material.hudWindow — dark, translucent, the same in
     /// light and dark system appearance.
     private static let material = 13
+    /// NSVisualEffectView.Material.underWindowBackground — follows the
+    /// appearance it is given: light frost while the app is in front.
+    private static let lightMaterial = 21
 
     /// Once at launch: page-level view controllers stop painting an opaque
     /// background, pushes stop sliding (two clear pages sliding over each
@@ -67,9 +72,9 @@ enum MacGlass {
         bar.configureWithTransparentBackground()
         // Titles in light type, like the numbers on the panes.
         bar.largeTitleTextAttributes = [.font: UIFont.systemFont(ofSize: 30, weight: .light),
-                                        .foregroundColor: UIColor.white]
+                                        .foregroundColor: UIColor.label]
         bar.titleTextAttributes = [.font: UIFont.systemFont(ofSize: 15, weight: .medium),
-                                   .foregroundColor: UIColor.white.withAlphaComponent(0.9)]
+                                   .foregroundColor: UIColor.label.withAlphaComponent(0.9)]
         UINavigationBar.appearance().standardAppearance = bar
         UINavigationBar.appearance().scrollEdgeAppearance = bar
         UINavigationBar.appearance().compactAppearance = bar
@@ -79,9 +84,14 @@ enum MacGlass {
         #if targetEnvironment(macCatalyst)
         // Windows come and go (popups are windows of their own on the Mac).
         timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in
-            MainActor.assumeIsolated { frostWindows() }
+            MainActor.assumeIsolated { followFocus(); frostWindows() }
         }
-        DispatchQueue.main.async { frostWindows() }
+        for (name, active) in [(UIApplication.didBecomeActiveNotification, true), (UIApplication.willResignActiveNotification, false)] {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { _ in
+                MainActor.assumeIsolated { MacFocus.set(active: active); frostWindows() }
+            }
+        }
+        DispatchQueue.main.async { followFocus(); frostWindows() }
         #endif
     }
 
@@ -103,6 +113,34 @@ enum MacGlass {
 
     #if targetEnvironment(macCatalyst)
     private static var frosted = Set<ObjectIdentifier>()
+    /// The glass and popup tints laid under each window, kept to follow the light.
+    private static var effects: [NSObject] = []
+    private static var tints: [CALayer] = []
+    private static var litFor: Bool?
+
+    /// Is Hoopwise the app in front? (NSApplication.isActive, read by name.)
+    static func followFocus() {
+        guard let appClass = NSClassFromString("NSApplication") as? NSObject.Type,
+              let app = appClass.value(forKey: "sharedApplication") as? NSObject,
+              let active = app.value(forKey: "active") as? Bool else { return }
+        MacFocus.set(active: active)
+    }
+
+    /// The glass under every window follows the room's light.
+    private static func lightGlass(force: Bool = false) {
+        let dark = ThemeManager.shared.isDarkMode
+        guard force || litFor != dark else { return }
+        litFor = dark
+        let appearanceClass = NSClassFromString("NSAppearance") as? NSObject.Type
+        let appearance = appearanceClass?.perform(NSSelectorFromString("appearanceNamed:"),
+                                                  with: dark ? "NSAppearanceNameDarkAqua" : "NSAppearanceNameAqua")?.takeUnretainedValue()
+        for effect in effects {
+            effect.setValue(dark ? material : lightMaterial, forKey: "material")
+            if let appearance { effect.setValue(appearance, forKey: "appearance") }
+        }
+        let tint = dark ? UIColor(red: 0.05, green: 0.055, blue: 0.075, alpha: 0.8) : UIColor(red: 0.96, green: 0.963, blue: 0.97, alpha: 0.86)
+        for layer in tints { layer.backgroundColor = tint.cgColor }
+    }
 
     #if DEBUG
     /// HOOPWISE_TOPBAR_DUMP=<seconds>: after that long, logs every view near
@@ -139,9 +177,10 @@ enum MacGlass {
                     window.backgroundColor = .clear
                     window.isOpaque = false
                 }
-                // The film room is a dark room in every window (the Coach
-                // board's own window came up light).
-                if window.overrideUserInterfaceStyle != .dark { window.overrideUserInterfaceStyle = .dark }
+                // Every window takes the room's light: light while the app is
+                // in front, dark behind (MacFocus).
+                let style: UIUserInterfaceStyle = ThemeManager.shared.isDarkMode ? .dark : .light
+                if window.overrideUserInterfaceStyle != style { window.overrideUserInterfaceStyle = style }
             }
         }
         guard let appClass = NSClassFromString("NSApplication") as? NSObject.Type,
@@ -150,6 +189,7 @@ enum MacGlass {
               let effectClass = NSClassFromString("NSVisualEffectView") as? NSObject.Type,
               let clear = (NSClassFromString("NSColor") as? NSObject.Type)?.value(forKey: "clearColor")
         else { return }
+        defer { lightGlass() }
         for window in windows where !frosted.contains(ObjectIdentifier(window)) {
             // Menus, tooltips and the like are not the app's content windows.
             let name = NSStringFromClass(type(of: window))
@@ -180,6 +220,8 @@ enum MacGlass {
             // tint in it: a form whose page is clear came up as raw, pale
             // glass. It gets the tint itself, a little denser than the main
             // window so it reads as the sheet in front.
+            effects.append(effect)
+            litFor = nil
             var under: [NSObject] = [effect]
             if name.contains("Presentation") || name == "NSWindow", let viewClass = NSClassFromString("NSView") as? NSObject.Type {
                 let tint = viewClass.init()
@@ -188,6 +230,7 @@ enum MacGlass {
                     UIColor(red: 0.05, green: 0.055, blue: 0.075, alpha: 0.8).cgColor
                 if let frame = content.value(forKey: "bounds") { tint.setValue(frame, forKey: "frame") }
                 tint.setValue(18, forKey: "autoresizingMask")
+                if let layer = tint.value(forKey: "layer") as? CALayer { tints.append(layer) }
                 under.append(tint)
             }
             content.setValue(under + subviews, forKey: "subviews")

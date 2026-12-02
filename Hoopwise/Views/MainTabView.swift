@@ -100,8 +100,9 @@ struct MainTabView: View {
         }
         .animation(.spring(response: 0.4, dampingFraction: 0.85), value: liveEngine.isActive)
         .tint(Color.accentColor)
-        // The film room is a dark room: the Mac does not follow the theme switch.
-        .preferredColorScheme(FilmRoom.isOn || themeManager.isDarkMode ? .dark : .light)
+        // The Mac does not follow the theme switch: its room is light while
+        // the app is in front and dark glass behind (MacFocus).
+        .preferredColorScheme(themeManager.isDarkMode ? .dark : .light)
         .sensoryFeedback(.selection, trigger: selectedTab)
         .onChange(of: liveEngine.rollCallPromptPending) { _, pending in
             // The engine's 5-minute reminder: a global sheet so it is seen
@@ -116,7 +117,7 @@ struct MainTabView: View {
         // when the URL arrived before this view existed.
         .onAppear {
             consumePendingWidgetRoute()
-            if FilmRoom.isOn, themeManager.currentMode != .dark { themeManager.currentMode = .dark }
+            if FilmRoom.isOn { MacFocus.set(active: MacFocus.isActive) }
             #if DEBUG
             ProfileBackgroundDebugShot.importDemoCutouts(dataManager: dataManager)
             ProfileBackgroundBatch.debugRunIfAsked(dataManager: dataManager)

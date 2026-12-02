@@ -257,7 +257,7 @@ struct FlightySessionPageView: View {
             .padding(.leading, embeddedInSplit ? 20 : 72).padding(.trailing, 72)
             .padding(.top, floatingButtonsTop).padding(.bottom, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            Rectangle().fill(Color.white.opacity(0.08)).frame(height: 1)
+            Rectangle().fill(Color.filmInk.opacity(0.08)).frame(height: 1)
 
             HStack(alignment: .top, spacing: 0) {
                 // The work.
@@ -273,7 +273,7 @@ struct FlightySessionPageView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
 
-                Rectangle().fill(Color.white.opacity(0.08)).frame(width: 1)
+                Rectangle().fill(Color.filmInk.opacity(0.08)).frame(width: 1)
 
                 // The roster, always in sight.
                 ScrollView(showsIndicators: false) {
@@ -474,10 +474,10 @@ struct FlightySessionPageView: View {
                     } label: {
                         Image(systemName: "ellipsis")
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(FilmRoom.isOn ? Color.primary : Color.white)
                             .frame(width: 40, height: 40)
                             .background {
-                                Circle().fill(.black.opacity(0.35))
+                                Circle().fill(.black.opacity(FilmRoom.isOn ? 0 : 0.35))
                             }
                             .filmGlass(.regular.interactive(), in: Circle())
                     }
@@ -857,11 +857,12 @@ struct FlightySessionPageView: View {
                 .font(.caption2.weight(.semibold))
                 .lineLimit(1)
         }
-        .foregroundStyle(.white)
+        // On the Mac the pill sits on the window's glass, not a coloured hero.
+        .foregroundStyle(FilmRoom.isOn ? Color.primary : Color.white)
         .padding(.horizontal, 9)
         .padding(.vertical, 5)
         .background {
-            Capsule().fill(statusColor.opacity(0.28))
+            Capsule().fill(statusColor.opacity(FilmRoom.isOn ? 0.16 : 0.28))
         }
         .filmGlass(.regular, in: Capsule())
     }
@@ -901,7 +902,7 @@ struct FlightySessionPageView: View {
             Image(systemName: icon)
                 .font(.caption2.weight(.semibold))
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(FilmRoom.isOn ? Color.primary : Color.white)
         .padding(.horizontal, 9)
         .padding(.vertical, 5)
         // Dark scrim under the glass so white text stays readable on
@@ -910,7 +911,7 @@ struct FlightySessionPageView: View {
         // without it, `.filmGlass(.regular)` picks up the underlying
         // photo and the pill can render near-white-on-white.
         .background {
-            Capsule().fill(.black.opacity(0.35))
+            Capsule().fill(.black.opacity(FilmRoom.isOn ? 0 : 0.35))
         }
         .filmGlass(.regular, in: Capsule())
     }
@@ -2691,7 +2692,7 @@ struct FlightySessionPageView: View {
                          : (isChinese ? "将新学员加入此项目" : "Enroll a new student in this program"))
                         .font(.system(size: 12))
                         // On the Mac the button's tint made this a dim blue on blue.
-                        .foregroundStyle(FilmRoom.isOn ? AnyShapeStyle(Color.white.opacity(0.55)) : AnyShapeStyle(.tertiary))
+                        .foregroundStyle(FilmRoom.isOn ? AnyShapeStyle(Color.filmInk.opacity(0.55)) : AnyShapeStyle(.tertiary))
                         .multilineTextAlignment(.leading)
                 }
                 

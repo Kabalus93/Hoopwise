@@ -22,7 +22,7 @@ struct MacAthleteHeader: View {
         VStack(alignment: .leading, spacing: 20) {
             HStack(alignment: .center, spacing: 22) {
                 StudentAvatarView(student: stored, size: 96)
-                    .overlay(Circle().strokeBorder(Color.white.opacity(0.18), lineWidth: 1))
+                    .overlay(Circle().strokeBorder(Color.filmInk.opacity(0.18), lineWidth: 1))
                 VStack(alignment: .leading, spacing: 6) {
                     Text(stored.primaryDisplayName)
                         .font(.system(size: 30, weight: .light))
@@ -94,6 +94,6 @@ extension View {
     func macChip() -> some View {
         font(.system(size: 12, weight: .medium))
             .padding(.horizontal, 10).padding(.vertical, 5)
-            .background(Capsule().fill(Color.white.opacity(0.08)))
+            .background(Capsule().fill(Color.filmInk.opacity(0.08)))
     }
 }

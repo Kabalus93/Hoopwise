@@ -86,5 +86,5 @@ extension View {
 
 extension FilmGlass {
     /// The pane of the one open item: firmer than a resting pane.
-    static let fillSelected = Color.white.opacity(0.17)
+    static let fillSelected = Color.filmInk.opacity(0.17)
 }

@@ -4173,6 +4173,42 @@ tool only sees the coach's real app's window, never a demo copy's).
   every view near the top of each window ("TOPDUMP", hoopwise.mac) — how it
   was found. Verified by that dump (nothing left) and a capture of Home;
   the pointer hovering was not reproduced.
+- IN FRONT, WHITE; BEHIND, GLASS (2 Dec 2026, Luther, showing macOS's
+  Calendar widget: "I want the main cards of the mac app to behave like the
+  calendar widget on mac. white background when in focus and transparent when
+  not"). The Mac is no longer always dark: `MacFocus` (FilmGlass.swift) sets
+  ThemeManager.isDarkMode = !(Hoopwise is the app in front) — read from
+  NSApplication.isActive on MacGlass's 0.5 s tick and the didBecomeActive /
+  willResignActive notifications (the APP's focus, not the window's, so a
+  popup does not flip the room). MainTabView's preferredColorScheme and every
+  window's overrideUserInterfaceStyle follow it; the window glass switches
+  material (hudWindow + darkAqua behind, underWindowBackground + aqua in
+  front) and the popup tint and cover colour follow. FilmGlass.fill / edge /
+  fillActive, FilmRoom.pane, FilmRoomBackdrop and the sidebar shadow are
+  DYNAMIC colours: solid white panes with a grey hairline and a soft shadow
+  in front, the 7 % veil behind. `Color.filmInk` (white in the dark room,
+  black in the light) replaced the hard-coded white type and quiet fills in
+  Views/Mac/ and the Mac-only branches; the sidebar, the board window and the
+  Settings window no longer force dark. NEW Mac-only code: never `.white` on
+  the glass — use `.primary` or `Color.filmInk`. Seen on the demo copy: in
+  front (Sessions, Home, a class) and behind (drained dark glass). The
+  window-drain overlay (filmWindowExpression) is unchanged.
+- AGE CATEGORIES IN THE SIDEBAR (same day: "on mac I do not see the age
+  category anywhere"): `FilmRoomPlace.ageCategories` (raw 9) under LIBRARY
+  after Lexicon, ⌘0 (Go menu), opens AgeCategoriesScreen in its own stack.
+- THE GAME SCREENS ON THE MAC (same day: "the game engine … still a spitting
+  image of the ipad app"). CREATE GAME from 1000 pt on the Mac
+  (`macLayout`, `setup.macLayout`): settings, common bench, roster and the
+  blocking line in a 430 pt column on the left; the teams SIDE BY SIDE as
+  columns on the right (`teamColumn`: header, STARTERS, BENCH, octagon, a
+  tinted frame in the team colour; 2 teams = 2 columns, 3 = 3, 4+ = 2 a row),
+  the verdict, prediction and Add Team / Balance under them. One scroll view
+  still, so the carry gesture is unchanged. teamsHeader / teamsButtons /
+  teamHeader were factored out of teamsSection / teamRow. GAMES TAB from
+  1000 pt on the Mac: the game records in a column BESIDE the leaderboard,
+  the analytics window under both (same reading order). Seen: Create Game on
+  the demo copy. NOT seen: the Games tab with games (the Mac demo store has
+  none), the live game and recap in the light room.
 - NOT DONE YET (Mac): the live game and the game recap were not seen (the
   Create Game cover was); drag-and-drop was never driven by a real mouse.
 - The glass's tint over a BRIGHT desktop was

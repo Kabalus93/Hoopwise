@@ -23,6 +23,8 @@ struct CreateGameSheet: View {
     /// Players a side (2v2 … 5v5) — remembered between games.
     @AppStorage("game.playersPerSide") private var playersPerSide: Int = 5
     @Environment(\.horizontalSizeClass) private var sizeClass
+    /// A wide Mac window: settings and roster beside the teams (macLayout).
+    @State private var macWide = false
     @Environment(\.colorScheme) private var colorScheme
     /// The slot (or "roster") a drag is over, for its highlight.
     @State private var dropTargetKey: String?
@@ -144,26 +146,12 @@ struct CreateGameSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-              VStack(alignment: .leading, spacing: 22) {
-                settingsCard
-                if isBattleRoyal {
-                    battleRoyalSection
-                } else {
-                    teamsSection
-                    if commonBench { benchSection }
-                    unassignedSection
-                }
-                if let reason = blockingReason {
-                    SetupCard {
-                        Label(reason, systemImage: "exclamationmark.triangle.fill")
-                            .foregroundStyle(.orange)
-                            .font(.subheadline)
-                    }
-                }
+              Group {
+                if macWide { macLayout } else { stackedLayout }
               }
-              .padding(.horizontal, 20)
+              .padding(.horizontal, macWide ? 28 : 20)
               .padding(.vertical, 16)
-              .frame(maxWidth: 860)
+              .frame(maxWidth: macWide ? 1700 : 860)
               .frame(maxWidth: .infinity)
               .coordinateSpace(name: Self.space)
               .simultaneousGesture(pageCarryGesture)
@@ -178,6 +166,7 @@ struct CreateGameSheet: View {
                 .allowsHitTesting(false)
             }
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { [geometry] in geometry.scrollFrame = $0 }
+            .onGeometryChange(for: Bool.self) { FilmRoom.isOn && $0.size.width >= 1000 } action: { macWide = $0 }
             .onScrollGeometryChange(for: CGRect.self) { $0.visibleRect } action: { old, rect in
                 geometry.visibleRect = rect
                 // The page moved under a carried player: keep it under the
@@ -240,6 +229,124 @@ struct CreateGameSheet: View {
                 }
             }
         }
+    }
+
+    // MARK: - The Mac's layout (2 Dec 2026, Luther: "the game engine seems to
+    // not have been touched, it's still a spitting image of the ipad app")
+    //
+    // A wide Mac window: the settings, the bench and the roster in a column
+    // on the left, the teams SIDE BY SIDE as columns on the right — each its
+    // starters, its bench and its octagon — with the balance line and the
+    // buttons under them. One scroll view, so carrying a player works as
+    // everywhere else (targets are measured on screen).
+
+    private var stackedLayout: some View {
+        VStack(alignment: .leading, spacing: 22) {
+            settingsCard
+            if isBattleRoyal {
+                battleRoyalSection
+            } else {
+                teamsSection
+                if commonBench { benchSection }
+                unassignedSection
+            }
+            blockingCard
+        }
+    }
+
+    @ViewBuilder private var blockingCard: some View {
+        if let reason = blockingReason {
+            SetupCard {
+                Label(reason, systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+                    .font(.subheadline)
+            }
+        }
+    }
+
+    private var macLayout: some View {
+        HStack(alignment: .top, spacing: 24) {
+            VStack(alignment: .leading, spacing: 22) {
+                settingsCard
+                if !isBattleRoyal {
+                    if commonBench { benchSection }
+                    unassignedSection
+                }
+                blockingCard
+            }
+            .frame(width: 430)
+            Group {
+                if isBattleRoyal { battleRoyalSection } else { macTeamsSection }
+            }
+            .frame(maxWidth: .infinity, alignment: .topLeading)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("setup.macLayout")
+    }
+
+    private var macTeamsSection: some View {
+        let columns = teams.count <= 2 ? max(1, teams.count) : (teams.count == 3 ? 3 : 2)
+        let rows = stride(from: 0, to: teams.count, by: columns).map { Array($0..<min($0 + columns, teams.count)) }
+        return SetupCard {
+            VStack(spacing: 14) {
+                ForEach(rows, id: \.first) { row in
+                    HStack(alignment: .top, spacing: 14) {
+                        ForEach(row, id: \.self) { index in
+                            teamColumn(index: index, team: teams[index])
+                        }
+                        // A short last row keeps its columns the same width.
+                        ForEach(0..<(columns - row.count), id: \.self) { _ in Color.clear.frame(maxWidth: .infinity) }
+                    }
+                }
+            }
+            Divider()
+            balanceVerdict
+            prediction
+            teamsButtons
+        } header: {
+            teamsHeader
+        }
+    }
+
+    /// One team as a column: its name, its starters, its bench, its octagon.
+    private func teamColumn(index: Int, team: GameTeam) -> some View {
+        let color = team.displayColor(for: colorScheme)
+        let sc = starterCount(index)
+        let starters = Array(team.playerIds.prefix(sc))
+        let bench = Array(team.playerIds.dropFirst(sc))
+        let benchSlots = max(2, bench.count + 1)
+        return VStack(alignment: .leading, spacing: 12) {
+            teamHeader(index: index, team: team, starters: starters, bench: bench)
+            Text(isChinese ? "首发" : "STARTERS")
+                .font(.caption2.weight(.bold)).kerning(0.8).foregroundStyle(.secondary)
+            FlowLayout(spacing: 8) {
+                ForEach(0..<playersPerSide, id: \.self) { i in
+                    slot(teamIndex: index, position: i, playerId: i < starters.count ? starters[i] : nil,
+                         color: color, starter: true)
+                }
+            }
+            if !commonBench {
+                Text(isChinese ? "替补" : "BENCH")
+                    .font(.caption2.weight(.bold)).kerning(0.8).foregroundStyle(.secondary)
+                FlowLayout(spacing: 8) {
+                    ForEach(0..<benchSlots, id: \.self) { j in
+                        slot(teamIndex: index, position: playersPerSide + j,
+                             playerId: j < bench.count ? bench[j] : nil, color: color, starter: false)
+                    }
+                }
+            }
+            teamOctagon(index: index, color: color, width: 230, height: 140)
+                .frame(maxWidth: .infinity)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(color.opacity(0.07)))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(color.opacity(0.28), lineWidth: 1))
+        .contentShape(Rectangle())
+        .environment(\.photoBackdropOverride, GameTeamBackdrop.hex(for: team, on: teamBackdrop))
+        .dropTarget("team.\(index)")
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("setup.team.\(index)")
     }
 
     // MARK: - Sections
@@ -394,57 +501,94 @@ struct CreateGameSheet: View {
             Divider()
             balanceVerdict
             prediction
-            HStack(spacing: 12) {
-                if teams.count < maxTeams {
-                    Button {
-                        addTeam()
-                    } label: {
-                        Label(isChinese ? "添加队伍" : "Add Team", systemImage: "plus")
-                    }
-                }
-                Spacer(minLength: 8)
-                if beforeBalance != nil {
-                    Button(isChinese ? "撤销" : "Undo") { undoBalance() }
-                        .font(.subheadline)
-                        .accessibilityIdentifier("setup.balance.undo")
-                }
-                Button {
-                    balanceTeams()
-                } label: {
-                    Label(isChinese ? "均衡分队" : "Balance teams", systemImage: "scale.3d")
-                        .font(.subheadline.weight(.semibold))
-                }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.capsule)
-                .controlSize(.small)
-                .disabled(teams.count < 2 || balancePool.count < teams.count)
-                .accessibilityIdentifier("setup.balance")
-            }
+            teamsButtons
         } header: {
-            HStack {
-                Text(isChinese ? "队伍" : "Teams")
-                Spacer()
-                if hasPreviousConfig {
-                    Toggle(isOn: $usePreviousConfig.animation()) {
-                        Label(isChinese ? "沿用上次分队" : "Last game's teams", systemImage: "clock.arrow.circlepath")
-                    }
-                    .toggleStyle(.button)
-                    .buttonBorderShape(.capsule)
-                    .controlSize(.small)
-                    .font(.caption.weight(.semibold))
-                    .accessibilityIdentifier("setup.reuse")
+            teamsHeader
+        }
+    }
+
+    private var teamsButtons: some View {
+        HStack(spacing: 12) {
+            if teams.count < maxTeams {
+                Button {
+                    addTeam()
+                } label: {
+                    Label(isChinese ? "添加队伍" : "Add Team", systemImage: "plus")
                 }
-                Toggle(isOn: $teamBackdrop) {
-                    Label(isChinese ? "队伍颜色" : "Team colours", systemImage: "paintpalette")
+            }
+            Spacer(minLength: 8)
+            if beforeBalance != nil {
+                Button(isChinese ? "撤销" : "Undo") { undoBalance() }
+                    .font(.subheadline)
+                    .accessibilityIdentifier("setup.balance.undo")
+            }
+            Button {
+                balanceTeams()
+            } label: {
+                Label(isChinese ? "均衡分队" : "Balance teams", systemImage: "scale.3d")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
+            .controlSize(.small)
+            .disabled(teams.count < 2 || balancePool.count < teams.count)
+            .accessibilityIdentifier("setup.balance")
+        }
+    }
+
+    private var teamsHeader: some View {
+        HStack {
+            Text(isChinese ? "队伍" : "Teams")
+            Spacer()
+            if hasPreviousConfig {
+                Toggle(isOn: $usePreviousConfig.animation()) {
+                    Label(isChinese ? "沿用上次分队" : "Last game's teams", systemImage: "clock.arrow.circlepath")
                 }
                 .toggleStyle(.button)
                 .buttonBorderShape(.capsule)
                 .controlSize(.small)
                 .font(.caption.weight(.semibold))
-                .accessibilityIdentifier("setup.teamBackdrop")
-                Text("\(teams.count) / \(maxTeams)")
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                .accessibilityIdentifier("setup.reuse")
+            }
+            Toggle(isOn: $teamBackdrop) {
+                Label(isChinese ? "队伍颜色" : "Team colours", systemImage: "paintpalette")
+            }
+            .toggleStyle(.button)
+            .buttonBorderShape(.capsule)
+            .controlSize(.small)
+            .font(.caption.weight(.semibold))
+            .accessibilityIdentifier("setup.teamBackdrop")
+            Text("\(teams.count) / \(maxTeams)")
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private func teamHeader(index: Int, team: GameTeam, starters: [UUID], bench: [UUID]) -> some View {
+        HStack(spacing: 12) {
+            colorPickerMenu(for: index, currentHex: team.colorHex)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(GameTeam.localizedColorName(team.name))
+                    .font(.body.weight(.semibold))
+                Text(commonBench
+                     ? (isChinese ? "首发 \(starters.count)/\(playersPerSide)" : "\(starters.count)/\(playersPerSide) starters")
+                     : (isChinese
+                        ? "首发 \(starters.count)/\(playersPerSide) · 替补 \(bench.count)"
+                        : "\(starters.count)/\(playersPerSide) starters · \(bench.count) bench"))
+                    .font(.subheadline)
+                    .foregroundStyle(starters.count < playersPerSide ? .orange : .secondary)
+                    .monospacedDigit()
+            }
+            Spacer()
+            if teams.count > minTeams {
+                Button(role: .destructive) {
+                    removeTeam(at: index)
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.tertiary)
+                        .font(.title3)
+                }
+                .buttonStyle(.plain)
             }
         }
     }
@@ -458,32 +602,7 @@ struct CreateGameSheet: View {
         let wide = sizeClass == .regular
         return HStack(alignment: .center, spacing: 14) {
           VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 12) {
-                colorPickerMenu(for: index, currentHex: team.colorHex)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(GameTeam.localizedColorName(team.name))
-                        .font(.body.weight(.semibold))
-                    Text(commonBench
-                         ? (isChinese ? "首发 \(starters.count)/\(playersPerSide)" : "\(starters.count)/\(playersPerSide) starters")
-                         : (isChinese
-                            ? "首发 \(starters.count)/\(playersPerSide) · 替补 \(bench.count)"
-                            : "\(starters.count)/\(playersPerSide) starters · \(bench.count) bench"))
-                        .font(.subheadline)
-                        .foregroundStyle(starters.count < playersPerSide ? .orange : .secondary)
-                        .monospacedDigit()
-                }
-                Spacer()
-                if teams.count > minTeams {
-                    Button(role: .destructive) {
-                        removeTeam(at: index)
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundStyle(.tertiary)
-                            .font(.title3)
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
+            teamHeader(index: index, team: team, starters: starters, bench: bench)
 
             FlowLayout(spacing: 8) {
                 ForEach(0..<playersPerSide, id: \.self) { i in

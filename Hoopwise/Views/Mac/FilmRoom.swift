@@ -66,7 +66,10 @@ struct FilmRoomBackdrop: View {
         #if targetEnvironment(macCatalyst)
         // Dark and neutral: the desktop behind only whispers through (a red
         // wallpaper turned the whole app red at a lighter tint).
-        Color(red: 0.04, green: 0.05, blue: 0.075).opacity(0.62)
+        // In front the room is light (MacFocus): a pale veil over light frost.
+        Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
+            ? UIColor(red: 0.04, green: 0.05, blue: 0.075, alpha: 0.62)
+            : UIColor(red: 0.95, green: 0.953, blue: 0.962, alpha: 0.55) })
         #else
         // A stand-in for the frosted window: a blurred desktop, roughly.
         LinearGradient(colors: [Color(red: 0.16, green: 0.18, blue: 0.24), Color(red: 0.09, green: 0.10, blue: 0.14)],
@@ -105,7 +108,7 @@ private struct FilmRoomHover: ViewModifier {
         if FilmRoom.isOn {
             content
                 .background(RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .fill(Color.white.opacity(over ? 0.075 : 0))
+                    .fill(Color.filmInk.opacity(over ? 0.075 : 0))
                     .padding(-4))
                 .onHover { over = $0 }
                 .animation(.easeOut(duration: 0.12), value: over)
@@ -137,7 +140,7 @@ extension View {
 /// Where the sidebar takes you. The raw values are the tab numbers the app
 /// already uses (⌘1–⌘4), carried on for the pages that were inside the Hub.
 enum FilmRoomPlace: Int, CaseIterable, Identifiable {
-    case home = 0, sessions, athletes, hub, plays, drills, lexicon, teams, organization
+    case home = 0, sessions, athletes, hub, plays, drills, lexicon, teams, organization, ageCategories
     var id: Int { rawValue }
 
     func title(chinese: Bool) -> String {
@@ -153,6 +156,7 @@ enum FilmRoomPlace: Int, CaseIterable, Identifiable {
         case .lexicon: chinese ? "术语" : "Lexicon"
         case .teams: chinese ? "球队" : "Teams"
         case .organization: chinese ? "机构" : "Organization"
+        case .ageCategories: chinese ? "年龄组" : "Age categories"
         }
     }
 
@@ -167,11 +171,12 @@ enum FilmRoomPlace: Int, CaseIterable, Identifiable {
         case .lexicon: "book"
         case .teams: "tshirt"
         case .organization: "building.2"
+        case .ageCategories: "figure.and.child.holdinghands"
         }
     }
 
     static let work: [FilmRoomPlace] = [.home, .sessions, .athletes, .hub]
-    static let library: [FilmRoomPlace] = [.plays, .drills, .lexicon]
+    static let library: [FilmRoomPlace] = [.plays, .drills, .lexicon, .ageCategories]
     static let people: [FilmRoomPlace] = [.teams, .organization]
 }
 
@@ -342,6 +347,7 @@ struct FilmRoomShell<Main: View>: View {
         case .lexicon: NavigationStack { LexiconScreen() }
         case .teams: NavigationStack { TeamsScreen() }
         case .organization: NavigationStack { OrganizationView() }
+        case .ageCategories: NavigationStack { AgeCategoriesScreen() }
         }
     }
 }
@@ -373,9 +379,9 @@ struct FilmRoomSidebar: View {
         VStack(alignment: .leading, spacing: 0) {
             Color.clear.frame(height: 14)
             VStack(alignment: .leading, spacing: 2) {
-                Text("HOOPWISE").font(.system(size: 10, weight: .heavy)).kerning(2).foregroundStyle(.white.opacity(0.45))
+                Text("HOOPWISE").font(.system(size: 10, weight: .heavy)).kerning(2).foregroundStyle(Color.filmInk.opacity(0.45))
                 if !ProgramGuideStore.academyName.trimmingCharacters(in: .whitespaces).isEmpty {
-                    Text(ProgramGuideStore.academyName).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white.opacity(0.92))
+                    Text(ProgramGuideStore.academyName).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.filmInk.opacity(0.92))
                         .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -397,7 +403,7 @@ struct FilmRoomSidebar: View {
                         header(zh ? "接下来的课" : "UP NEXT")
                         ForEach(upcoming) { session in todayRow(session) }
                         Text(zh ? "把训练或战术拖到课上" : "Drag a drill or a play onto a class")
-                            .font(.system(size: 10.5)).foregroundStyle(.white.opacity(0.32))
+                            .font(.system(size: 10.5)).foregroundStyle(Color.filmInk.opacity(0.32))
                             .padding(.horizontal, 10).padding(.top, 4)
                     }
                 }
@@ -406,24 +412,23 @@ struct FilmRoomSidebar: View {
             Spacer(minLength: 0)
             Text(Date().formatted(.dateTime.weekday(.wide).day().month(.wide)
                 .locale(Locale(identifier: zh ? "zh_CN" : "en_US"))))
-                .font(.system(size: 11, weight: .medium)).foregroundStyle(.white.opacity(0.42))
+                .font(.system(size: 11, weight: .medium)).foregroundStyle(Color.filmInk.opacity(0.42))
                 .padding(.horizontal, 14).padding(.vertical, 12)
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .filmGlass(.regular, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .shadow(color: .black.opacity(0.28), radius: 18, x: 0, y: 8)
-        .environment(\.colorScheme, .dark)
+        .shadow(color: Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor.black.withAlphaComponent(0.28) : UIColor.black.withAlphaComponent(0.08) }), radius: 18, x: 0, y: 8)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("filmRoom.sidebar")
     }
 
     private func header(_ title: String) -> some View {
-        Text(title).font(.system(size: 10, weight: .bold)).kerning(1.2).foregroundStyle(.white.opacity(0.38))
+        Text(title).font(.system(size: 10, weight: .bold)).kerning(1.2).foregroundStyle(Color.filmInk.opacity(0.38))
             .padding(.horizontal, 10).padding(.top, 16).padding(.bottom, 5)
     }
 
     private func row(_ place: FilmRoomPlace) -> some View {
-        SidebarButton(symbol: place.symbol, title: place.title(chinese: zh), hint: "⌘\(place.rawValue + 1)",
+        SidebarButton(symbol: place.symbol, title: place.title(chinese: zh), hint: place.rawValue < 9 ? "⌘\(place.rawValue + 1)" : "⌘0",
                       selected: selection == place.rawValue) {
             selection = place.rawValue
         }
@@ -447,12 +452,12 @@ struct FilmRoomSidebar: View {
         } label: {
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 0) {
-                    if !isToday { Text(day).font(.system(size: 9.5, weight: .semibold)).foregroundStyle(.white.opacity(0.4)) }
-                    Text(time).font(.system(size: 11, weight: .semibold)).monospacedDigit().foregroundStyle(.white.opacity(0.55))
+                    if !isToday { Text(day).font(.system(size: 9.5, weight: .semibold)).foregroundStyle(Color.filmInk.opacity(0.4)) }
+                    Text(time).font(.system(size: 11, weight: .semibold)).monospacedDigit().foregroundStyle(Color.filmInk.opacity(0.55))
                 }
                 .frame(width: 46, alignment: .leading)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(session.title).font(.system(size: 12.5)).foregroundStyle(.white.opacity(0.88)).lineLimit(1)
+                    Text(session.title).font(.system(size: 12.5)).foregroundStyle(Color.filmInk.opacity(0.88)).lineLimit(1)
                     if let note {
                         Text(note.text(chinese: zh)).font(.system(size: 10.5, weight: .semibold))
                             .foregroundStyle(note.added ? Color.green : Color.orange)
@@ -464,9 +469,9 @@ struct FilmRoomSidebar: View {
             }
             .padding(.horizontal, 10).frame(minHeight: 34)
             .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .fill(Color.white.opacity(targeted ? 0.18 : (open ? 0.16 : 0)))
+                .fill(Color.filmInk.opacity(targeted ? 0.18 : (open ? 0.16 : 0)))
                 .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous)
-                    .strokeBorder(Color.white.opacity(targeted ? 0.5 : 0), lineWidth: 1)))
+                    .strokeBorder(Color.filmInk.opacity(targeted ? 0.5 : 0), lineWidth: 1)))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -504,13 +509,13 @@ private struct SidebarButton: View {
                 Text(title).font(.system(size: 13.5, weight: selected ? .semibold : .regular)).lineLimit(1)
                 Spacer(minLength: 0)
                 // The key, only while the pointer is here.
-                Text(hint).font(.system(size: 10.5, weight: .medium)).foregroundStyle(.white.opacity(0.4))
+                Text(hint).font(.system(size: 10.5, weight: .medium)).foregroundStyle(Color.filmInk.opacity(0.4))
                     .opacity(over ? 1 : 0)
             }
-            .foregroundStyle(.white.opacity(selected ? 1 : 0.72))
+            .foregroundStyle(Color.filmInk.opacity(selected ? 1 : 0.72))
             .padding(.horizontal, 10).frame(height: 34)
             .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(Color.white.opacity(selected ? 0.16 : (over ? 0.07 : 0))))
+                .fill(Color.filmInk.opacity(selected ? 0.16 : (over ? 0.07 : 0))))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -531,9 +536,7 @@ struct CoachBoardWindow: View {
                 .environmentObject(dataManager)
         }
             .filmWindowExpression()
-            .environment(\.colorScheme, .dark)
-            .preferredColorScheme(.dark)
-            .onAppear {
+                .onAppear {
                 #if targetEnvironment(macCatalyst)
                 MacWindow.configure()
                 #endif
@@ -565,8 +568,6 @@ struct MacSettingsWindow: View {
                 .environmentObject(dataManager)
         }
         .filmWindowExpression()
-        .environment(\.colorScheme, .dark)
-        .preferredColorScheme(.dark)
         .background(SceneReader { scene in
             scene.title = LocalizationManager.shared.currentLanguage == .chinese ? "设置" : "Settings"
             scene.sizeRestrictions?.minimumSize = Self.size

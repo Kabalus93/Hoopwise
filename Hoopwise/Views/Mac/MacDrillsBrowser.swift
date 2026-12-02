@@ -61,7 +61,7 @@ struct MacDrillsBrowser: View {
                         .environment(\.macDrillFilterPanel, width >= 1000)
                         .frame(width: width >= 1000 ? 241 + min(480, max(360, (width - 241) * 0.42))
                                                     : min(430, width * 0.42))
-                    Rectangle().fill(Color.white.opacity(0.08)).frame(width: 1)
+                    Rectangle().fill(Color.filmInk.opacity(0.08)).frame(width: 1)
                     detail.frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 .accessibilityIdentifier("drills.macLayout")

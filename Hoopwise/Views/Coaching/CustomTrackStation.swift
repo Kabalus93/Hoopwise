@@ -93,7 +93,7 @@ struct CustomTrackerLine: View {
             }
             .padding(10)
             .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(FilmRoom.isOn ? Color.white.opacity(0.04) : Color.orange.opacity(0.07)))
+                .fill(FilmRoom.isOn ? Color.filmInk.opacity(0.04) : Color.orange.opacity(0.07)))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
