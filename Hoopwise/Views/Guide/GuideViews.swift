@@ -183,7 +183,7 @@ struct GuideProgramCard: View {
             .padding(.top, 4)
         }
         let rated = phase.map { GuideRatings.rungs(for: $0, age: guide.age) } ?? []
-        if !rated.isEmpty {
+        if !rated.isEmpty, !program.enrolledStudentIds.isEmpty {
             let standing = GuideRatings.standing(rungs: rated, athletes: program.enrolledStudentIds, programId: program.id,
                                                  sessions: dataManager.sessionEvents)
             VStack(alignment: .leading, spacing: 8) {

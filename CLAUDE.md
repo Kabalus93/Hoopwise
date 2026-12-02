@@ -2921,6 +2921,54 @@ Tests: GuideTests.
   GuideTests.testEveryAgeGroupsSessionsFill fills every session of all 18
   pathways (strict for the ages whose libraries are complete).
 
+- LUTHER'S iPAD MARKUPS ON THE GUIDE (2 Dec 2026, six points; "even a coach
+  who is not trained would come to understand"):
+  · SESSION: the Guide list above the plan is GONE (it repeated the plan).
+    GuideSessionCard is a slim bar — "Following the Guide · U8 B · Phase 3 ·
+    Session 1 of 20", Session sheet, a line saying Warm-up = Block 1, Skills =
+    Block 2, Game = Block 3, "you changed this session", places not in the
+    library, phase checks, coach rating. `GuideSessionContext` (plan drill id →
+    the Guide place). The plan's sections read "WARM-UP · BLOCK 1" / "SKILLS ·
+    BLOCK 2" and a GAME · BLOCK 3 section (gameDrillIds, `plan.add.game`) shows
+    for Guide sessions, with "Look for: …"; each technical drill row says its
+    ladder step ("Ball handling and dribbling 3 · step 1 of 12", `guide.step`)
+    and, opened, explains the ladder with "Group has it · next step"
+    (`guide.ladder`, `guide.ladder.next`) — the bare ↑ arrows are gone.
+  · COACH RATING: one row per child, the skills side by side (it repeated the
+    whole list per skill); "What this is for"; the group's standing per skill
+    (`GuideStandingBar`, `GuideRatings.standing` — each child's latest word over
+    the program's held sessions; READY when two thirds of the rated group, at
+    least half the group rated, are at most of the time). The class's Guide card
+    shows TEAM SKILLS · YOUR RATINGS (`guide.teamSkills`).
+  · CLASS CARD: "Where the group is" → THE DRILL LADDERS, explained: step N of
+    M, a tick track, Now: <drill>, Next: <drill>, Back / "Group has it · Next".
+  · PHASES FOLLOW THE GUIDE: `GuidePhaseAlignment` (pure) + `alignGuidePhases`
+    — run by followGuide and by the card's ⋯ "Match the phases to the Guide"
+    (confirmation says what changes). Phases holding a held session stay as
+    they are (the one in progress ends on its last held session's day);
+    upcoming phases with nothing held are removed (records only — sessions
+    move into the new windows); the Guide's phases from the class's phase to 4
+    are created over the upcoming sessions, 20 a phase, titled with the Guide's
+    purpose, focus mapped from their rungs, checks as objectives; no sessions
+    yet = no dates. `GuideClass.phaseIds` remembers them, so aligning again
+    re-uses them (the current Guide phase keeps its start and held sessions).
+    `fillGuideSessions` now fills across phases (GuidePhaseAlignment.schedule)
+    and moves the class to its next phase once 20 of the current were held.
+    Never deletes a session, attendance, game or note (GuideClassTests).
+  · AGE CATEGORIES REDESIGNED (AgeCategoryGuideViews.swift): each page answers
+    one question — the list (which age? cards with each level's span drawn),
+    a category (which level fits your group? C · B · A cards on the 8-stage
+    bar `GuideStageBar`; how a season runs `GuideStructureStrip`; what a
+    session looks like `GuideSessionShape`; the rules; the skill map; your
+    classes), a level (the season as a numbered timeline), a phase (one
+    session's three blocks in order, in plain words, then the end checks), a
+    skill (what the player learns, the drill ladder numbered, the game, sources
+    last), the skill map (tiles per stage). On screen: "level" for a track,
+    "skill" for a rung, "skill map" for the rung map. Seen on the iPad mini:
+    the list, a category, a level, a phase, a skill. The session plan and the
+    class card were seen only as test renders (the mini's demo store held no
+    class that day).
+
 ## Tracked shooting drills (20 Nov 2026, Luther)
 "Drills that are part of Hoopwise — added to a session they appear as an
 add-on in the plan with a functioning mechanism … made vs miss or made in a
