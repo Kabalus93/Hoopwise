@@ -122,3 +122,46 @@ extension GuideRatings {
         return AttendanceMath.expectedIds(of: session, programs: programs)
     }
 }
+
+// MARK: - The group's standing (2 Dec 2026)
+//
+// What the ratings MEAN for the class: per rung, each athlete's latest word
+// (over the program's held sessions), counted. Shown on the class's Guide card
+// and the rating sheet; "ready" when two thirds of the rated group are at most
+// of the time — the moment to move on, as with a drill ladder.
+
+nonisolated struct GuideGroupStanding: Hashable {
+    var rung: GuideRung
+    var mostOfTheTime = 0
+    var sometimes = 0
+    var notYet = 0
+    var unrated = 0
+
+    var rated: Int { mostOfTheTime + sometimes + notYet }
+    var total: Int { rated + unrated }
+    /// Two thirds of the rated group have it, and at least half the group was rated.
+    var ready: Bool { rated > 0 && rated * 2 >= total && mostOfTheTime * 3 >= rated * 2 }
+}
+
+extension GuideRatings {
+    /// The latest word of each athlete on each rung, from the program's
+    /// sessions that happened.
+    static func standing(rungs: [GuideRung], athletes: [UUID], programId: UUID,
+                         sessions: [SessionEvent]) -> [GuideGroupStanding] {
+        let own = sessions.filter { $0.programId == programId && !SessionLifecycle.didNotHappen($0) }
+            .sorted { $0.startTime > $1.startTime }
+        return rungs.map { rung in
+            var out = GuideGroupStanding(rung: rung)
+            for athlete in athletes {
+                let latest = own.lazy.compactMap { value($0.curriculum.guideRatings, athlete: athlete, rung: rung.id) }.first
+                switch latest {
+                case .mostOfTheTime: out.mostOfTheTime += 1
+                case .sometimes: out.sometimes += 1
+                case .notYet: out.notYet += 1
+                case nil: out.unrated += 1
+                }
+            }
+            return out
+        }
+    }
+}

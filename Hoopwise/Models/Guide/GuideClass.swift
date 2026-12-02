@@ -25,6 +25,13 @@ struct GuideClass: Codable, Hashable {
     var startedAt: Date = Date()
     /// rung id → the series level the class has reached (1-based).
     var seriesLevel: [String: Int] = [:]
+    /// Guide phase number ("3") → the class's phase record that IS it
+    /// (GuidePhaseAlignment, 2 Dec 2026), so aligning again re-uses them.
+    var phaseIds: [String: UUID]? = nil
+
+    var guidePhaseIds: [Int: UUID] {
+        Dictionary(uniqueKeysWithValues: (phaseIds ?? [:]).compactMap { k, v in Int(k).map { ($0, v) } })
+    }
 
     var pathwayKey: String { "\(age)-\(track)" }
     var state: GuideFill.ClassState { GuideFill.ClassState(seriesLevel: seriesLevel) }

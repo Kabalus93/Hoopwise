@@ -293,6 +293,68 @@ final class GuideClassTests: XCTestCase {
         XCTAssertEqual(sessions.filter(tested).map(\.id), [sessions[4].id], "next due day 100, past these classes")
     }
 
+    // MARK: The class's phases follow the Guide (2 Dec 2026)
+
+    private func addPhase(_ n: Int, from: Double, to: Double, title: String) -> MicroCycle {
+        let p = MicroCycle(programId: program.id, phaseNumber: n, title: title,
+                           startDate: now.addingTimeInterval(from * 86_400), endDate: now.addingTimeInterval(to * 86_400))
+        dm.addMicroCycle(p)
+        return p
+    }
+
+    func testFollowingRealignsThePhasesAndLosesNothingHeld() throws {
+        let p1 = addPhase(1, from: -60, to: -31, title: "Old one")
+        let p2 = addPhase(2, from: -30, to: 10, title: "Old two")
+        let p3 = addPhase(3, from: 11, to: 60, title: "Old three")
+        let heldA = addSession(days: -40, status: .completed)
+        let heldB = addSession(days: -5, status: .completed)
+        var withNotes = fresh(heldB); withNotes.notes = "Great class"; dm.updateSessionEvent(withNotes)
+        let upcoming = (0..<25).map { addSession(days: 2 + 3 * Double($0)) }
+        let before = dm.sessionEvents.filter { $0.programId == program.id }.count
+
+        dm.followGuide(programId: program.id, age: "U10", track: "C", phase: 2, replacePlanned: false)
+
+        let phases = dm.microCycles.filter { $0.programId == program.id }.sorted { $0.phaseNumber < $1.phaseNumber }
+        XCTAssertEqual(dm.sessionEvents.filter { $0.programId == program.id }.count, before, "no session deleted")
+        XCTAssertEqual(fresh(heldB).notes, "Great class")
+        XCTAssertTrue(phases.contains { $0.id == p1.id && $0.title == "Old one" }, "a held phase stays")
+        let two = try XCTUnwrap(phases.first { $0.id == p2.id }, "the phase in progress stays")
+        XCTAssertEqual(Calendar.current.startOfDay(for: two.endDate!), Calendar.current.startOfDay(for: heldB.startTime),
+                       "and ends on its last held session")
+        XCTAssertFalse(phases.contains { $0.id == p3.id }, "an upcoming phase with nothing held is replaced")
+        XCTAssertEqual(phases.count, 2 + 3, "two kept + Guide phases 2, 3 and 4")
+        let guide = try XCTUnwrap(dm.programs.first { $0.id == program.id }?.skillTargets?.guide)
+        XCTAssertEqual(Set(guide.guidePhaseIds.keys), [2, 3, 4])
+        // Sessions 1–20 of Guide phase 2, then 1–5 of phase 3.
+        XCTAssertEqual(fresh(upcoming[0]).curriculum.guide?.phase, 2)
+        XCTAssertEqual(fresh(upcoming[19]).curriculum.guide?.session, 20)
+        XCTAssertEqual(fresh(upcoming[20]).curriculum.guide?.phase, 3)
+        XCTAssertEqual(fresh(upcoming[20]).curriculum.guide?.session, 1)
+        XCTAssertEqual(fresh(upcoming[0]).microCycleId, guide.guidePhaseIds[2])
+        XCTAssertEqual(fresh(upcoming[22]).microCycleId, guide.guidePhaseIds[3])
+        XCTAssertEqual(fresh(heldA).microCycleId ?? p1.id, p1.id, "held sessions keep their phase")
+
+        // Aligning again changes nothing structural: no duplicate phases.
+        dm.alignGuidePhases(programId: program.id)
+        XCTAssertEqual(dm.microCycles.filter { $0.programId == program.id }.count, phases.count)
+    }
+
+    func testTheRatingsAddUpToTheGroupsStanding() throws {
+        let kids = (0..<3).map { _ in UUID() }
+        let s = addSession(days: -2, status: .completed)
+        let r = GuideRung("teamOffence.1")!
+        dm.setGuideRatings(sessionId: s.id, ratings: [
+            GuideRating(athleteId: kids[0], rung: r.id, value: .mostOfTheTime),
+            GuideRating(athleteId: kids[1], rung: r.id, value: .mostOfTheTime),
+        ])
+        var st = try XCTUnwrap(GuideRatings.standing(rungs: [r], athletes: kids, programId: program.id, sessions: dm.sessionEvents).first)
+        XCTAssertEqual([st.mostOfTheTime, st.unrated], [2, 1])
+        XCTAssertTrue(st.ready, "two thirds of the group, rated, at most of the time")
+        dm.setGuideRatings(sessionId: s.id, ratings: [GuideRating(athleteId: kids[0], rung: r.id, value: .sometimes)])
+        st = try XCTUnwrap(GuideRatings.standing(rungs: [r], athletes: kids, programId: program.id, sessions: dm.sessionEvents).first)
+        XCTAssertFalse(st.ready)
+    }
+
     // MARK: The coach's rating (2 Dec 2026)
 
     func testTheRatingCoversTheTeamRungAndRebounding() throws {

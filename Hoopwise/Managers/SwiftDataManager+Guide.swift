@@ -23,7 +23,7 @@ extension SwiftDataManager {
     /// sessions are filled. `replacePlanned` replaces plans already there.
     @discardableResult
     func followGuide(programId: UUID, age: String, track: String, phase: Int,
-                     replacePlanned: Bool, now: Date = Date()) -> GuideFillResult {
+                     replacePlanned: Bool, alignPhases: Bool = true, now: Date = Date()) -> GuideFillResult {
         guard var program = programs.first(where: { $0.id == programId }),
               Guide.shared.pathway(age: age, track: track) != nil else { return GuideFillResult() }
         var targets = program.skillTargets ?? ProgramSkillTargets()
@@ -33,48 +33,61 @@ extension SwiftDataManager {
         targets.guide = guide
         program.skillTargets = targets
         updateProgram(program)
+        if alignPhases { alignGuidePhases(programId: programId, now: now) }
         return fillGuideSessions(programId: programId, replacePlanned: replacePlanned, now: now)
     }
 
-    /// Fills the class's upcoming sessions of its current phase. A session
-    /// already filled by the Guide and untouched is refilled (a raised series
-    /// level reaches it); a session the coach planned or changed is kept
-    /// unless `replacePlanned`.
+    /// Fills the class's upcoming sessions: the rest of its current phase,
+    /// then the next phases, 20 sessions each (2 Dec 2026 — it filled the
+    /// current phase only). A session already filled by the Guide and
+    /// untouched is refilled (a raised step reaches it); a session the coach
+    /// planned or changed is kept unless `replacePlanned`. The class moves to
+    /// its next phase by itself once 20 sessions of the current one were held.
     @discardableResult
     func fillGuideSessions(programId: UUID, replacePlanned: Bool = false, now: Date = Date()) -> GuideFillResult {
-        guard let program = programs.first(where: { $0.id == programId }),
-              let guide = program.skillTargets?.guide,
+        guard var program = programs.first(where: { $0.id == programId }),
+              var guide = program.skillTargets?.guide,
               let pathway = Guide.shared.pathway(age: guide.age, track: guide.track) else { return GuideFillResult() }
         let library = ActivityLibrary.shared.items
-        let held = GuideCurriculum.heldCount(sessions: sessionEvents, programId: programId,
+        let total = Guide.shared.ages.sessionsPerPhase
+        var held = GuideCurriculum.heldCount(sessions: sessionEvents, programId: programId,
                                              pathway: guide.pathwayKey, phase: guide.phase, now: now)
-        let assigned = GuideCurriculum.assign(sessions: sessionEvents, programId: programId,
-                                              firstNumber: held + 1, now: now)
+        // A finished phase hands over to the next.
+        if held >= total, guide.phase < pathway.phases.count {
+            guide.phase += 1
+            var targets = program.skillTargets ?? ProgramSkillTargets()
+            targets.guide = guide
+            program.skillTargets = targets
+            updateProgram(program)
+            held = GuideCurriculum.heldCount(sessions: sessionEvents, programId: programId,
+                                             pathway: guide.pathwayKey, phase: guide.phase, now: now)
+        }
+        let upcoming = sessionEvents.filter { $0.programId == programId && GuidePhaseAlignment.isUpcoming($0, now: now) }
+        let assigned = GuidePhaseAlignment.schedule(upcoming: upcoming, startPhase: guide.phase, heldInStartPhase: held)
         var result = GuideFillResult()
-        result.missingSessions = max(0, Guide.shared.ages.sessionsPerPhase - held - assigned.count)
+        result.missingSessions = max(0, total - held - assigned.filter { $0.phase == guide.phase }.count)
         // Tests follow the calendar: every 10 weeks, wherever the class is in
         // its phase. A pathway's own test day, or checks the coach put in,
         // restart the clock.
-        let numbers = Dictionary(assigned.map { ($0.0.id, $0.1) }, uniquingKeysWith: { a, _ in a })
-        let phase = pathway.phases.first { $0.phase == guide.phase }
+        let place = Dictionary(assigned.map { ($0.session.id, ($0.phase, $0.number)) }, uniquingKeysWith: { a, _ in a })
         let calendar = GuideCurriculum.calendarTests(
-            upcoming: assigned.map(\.0),
+            upcoming: assigned.map(\.session),
             lastTest: GuideCurriculum.lastTest(sessions: sessionEvents, programId: programId,
                                                startedAt: guide.startedAt, now: now),
             weeks: Guide.shared.checks.testEveryWeeks,
             testsAnyway: { s in
-                let n = numbers[s.id] ?? 0
-                if (n == 1 && phase?.entryTest == true) || (n == Guide.shared.ages.sessionsPerPhase && phase?.exitTest == true) { return true }
+                if let (p, n) = place[s.id], let ph = pathway.phases.first(where: { $0.phase == p }),
+                   (n == 1 && ph.entryTest == true) || (n == total && ph.exitTest == true) { return true }
                 guard let ref = s.curriculum.guide, ref.calendarTest == nil else { return false }
                 return !(ref.checkAreas ?? []).isEmpty
             },
             declined: { $0.curriculum.guide?.calendarTest == false })
-        for (session, number) in assigned {
+        for (session, phase, number) in assigned {
             guard var stored = sessionEvents.first(where: { $0.id == session.id }) else { continue }
             let c = stored.curriculum
             let mayWrite = replacePlanned || c.totalDrillCount == 0 || GuideCurriculum.isUntouched(c)
             guard mayWrite else { result.keptPlanned += 1; continue }
-            guard let plan = GuideFill.plan(pathway: pathway, phase: guide.phase, session: number,
+            guard let plan = GuideFill.plan(pathway: pathway, phase: phase, session: number,
                                             state: guide.state, library: library) else { continue }
             let next = GuideCurriculum.applying(plan, pathway: pathway, to: c,
                                                 calendarTest: calendar.contains(session.id))
@@ -85,6 +98,36 @@ extension SwiftDataManager {
             result.filled += 1
         }
         return result
+    }
+
+    /// The class's phases follow the Guide (2 Dec 2026): what was held stays,
+    /// the phase in progress ends on its last held session, upcoming phases
+    /// are replaced by the Guide's over the upcoming sessions. Sessions are
+    /// never deleted — they move into the new phases' windows.
+    @discardableResult
+    func alignGuidePhases(programId: UUID, now: Date = Date()) -> GuidePhaseAlignment.Plan {
+        guard var program = programs.first(where: { $0.id == programId }),
+              var targets = program.skillTargets, var guide = targets.guide,
+              let pathway = Guide.shared.pathway(age: guide.age, track: guide.track) else { return .init() }
+        let held = GuideCurriculum.heldCount(sessions: sessionEvents, programId: programId,
+                                             pathway: guide.pathwayKey, phase: guide.phase, now: now)
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        let plan = GuidePhaseAlignment.plan(programId: programId, phases: microCycles, sessions: sessionEvents,
+                                            pathway: pathway, startPhase: guide.phase, heldInStartPhase: held,
+                                            existingGuideIds: guide.guidePhaseIds, chinese: zh, now: now)
+        for p in plan.remove { deleteMicroCycle(p) }
+        for p in plan.update + plan.reuse { updateMicroCycle(p) }
+        for p in plan.create { addMicroCycle(p) }
+        for (id, place) in plan.sessions {
+            guard var s = sessionEvents.first(where: { $0.id == id }), s.microCycleId != place.microId else { continue }
+            s.microCycleId = place.microId
+            updateSessionEvent(s)
+        }
+        guide.phaseIds = Dictionary(uniqueKeysWithValues: plan.guidePhaseIds.map { (String($0.key), $0.value) })
+        targets.guide = guide
+        program.skillTargets = targets
+        updateProgram(program)
+        return plan
     }
 
     /// The group is ready: the rung's series moves up (or back) one level, and

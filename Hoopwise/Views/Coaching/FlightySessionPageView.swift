@@ -1216,6 +1216,71 @@ struct FlightySessionPageView: View {
                      defense: parts.isEmpty ? nil : parts.joined(separator: " — "))
     }
 
+    /// This session's place in the Guide, when its plan follows it.
+    private var guideContext: GuideSessionContext? {
+        GuideSessionContext.make(session, programs: dataManager.programs)
+    }
+
+    private func guideNote(_ text: String) -> some View {
+        Text(text)
+            .font(.footnote).foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16).padding(.top, -4)
+    }
+
+    /// The Guide's ladder for one plan drill: "Ball handling and dribbling 3 ·
+    /// step 1 of 12", and on the open row what moving the group on does.
+    private func guideStep(for drill: DrillItem) -> (ctx: GuideSessionContext, activity: GuideFill.Activity)? {
+        guard let ctx = guideContext, let a = ctx.byDrill[drill.id], a.role == "technical" else { return nil }
+        return (ctx, a)
+    }
+
+    @ViewBuilder
+    private func guideLadderBox(_ ctx: GuideSessionContext, _ a: GuideFill.Activity) -> some View {
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        let ladder = ctx.ladder(a)
+        let level = a.seriesLevel ?? 1
+        let skill = a.rung.map { Guide.shared.rungLabel($0, age: ctx.age, chinese: zh) } ?? ""
+        VStack(alignment: .leading, spacing: 6) {
+            Label(zh ? "训练指南的技能阶梯" : "The Guide's skill ladder", systemImage: "stairs")
+                .font(.caption.weight(.bold)).foregroundStyle(Color.accentColor)
+            if ladder.count > 1 {
+                Text(zh ? "这是「\(skill)」阶梯 \(ladder.count) 步中的第 \(level) 步。全组大多数人做到了，就让全组进入下一步：之后还没上、也没改过的课会换成下一步的训练。已上的课不变。"
+                        : "This is step \(level) of \(ladder.count) on the \(skill) ladder. When most of the group can do it, move the group on: the upcoming sessions you have not changed switch to the next step. Sessions already held stay as they were.")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if level < ladder.count {
+                    let next = ladder[level]
+                    Text((zh ? "下一步：" : "Next step: ") + next.displayName)
+                        .font(.caption.weight(.semibold))
+                    if accessMode.canEdit, let programId = ctx.programId, let rung = a.rung {
+                        Button {
+                            dataManager.moveGuideSeries(programId: programId, rung: rung, by: 1, levels: ladder.count)
+                            refreshSessionFromStore()
+                        } label: {
+                            Label(zh ? "全组已掌握 · 进入下一步" : "Group has it · next step", systemImage: "arrow.up.right.circle.fill")
+                                .font(.caption.weight(.semibold))
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.small)
+                        .accessibilityIdentifier("guide.ladder.next")
+                    }
+                } else {
+                    Text(zh ? "这是阶梯的最后一步。" : "This is the ladder's last step.")
+                        .font(.caption.weight(.semibold))
+                }
+            } else {
+                Text(zh ? "「\(skill)」只有这一个训练。" : "\(skill) has this one drill.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.accentColor.opacity(0.07), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("guide.ladder")
+    }
+
     private var planTab: some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         return ScrollView(showsIndicators: false) {
@@ -1268,27 +1333,48 @@ struct FlightySessionPageView: View {
 
                 // Warmup (a game's short pre-game routine comes last, under
                 // the calls).
+                let guideCtx = guideContext
                 if session.sessionType != .game {
                 curriculumSection(
-                    title: isChinese ? "热身" : "WARMUP",
+                    title: guideCtx != nil ? (isChinese ? "热身 · 第一部分" : "WARM-UP · BLOCK 1") : (isChinese ? "热身" : "WARMUP"),
                     icon: "flame.fill",
                     color: Color.accentColor,
                     drillIds: session.curriculum.warmupDrillIds,
                     minutes: session.curriculum.warmupMinutes,
                     section: .warmup
                 )
+                if guideCtx != nil {
+                    guideNote(isChinese ? "然后：教练自选一个小游戏。" : "Then a small game of your choice.")
+                }
                 }
 
                 // Skills
                 if session.sessionType != .game {
                 curriculumSection(
-                    title: isChinese ? "技能" : "SKILLS",
+                    title: guideCtx != nil ? (isChinese ? "技能 · 第二部分" : "SKILLS · BLOCK 2") : (isChinese ? "技能" : "SKILLS"),
                     icon: "figure.basketball",
                     color: Color.accentColor,
                     drillIds: session.curriculum.skillDrillIds,
                     minutes: session.curriculum.skillsMinutes,
                     section: .main
                 )
+                }
+
+                // Block 3, the game (2 Dec 2026, Luther: the Guide's game
+                // belongs in the plan, not only in the Guide card).
+                if let guideCtx, session.sessionType != .game {
+                curriculumSection(
+                    title: isChinese ? "比赛 · 第三部分" : "GAME · BLOCK 3",
+                    icon: "sportscourt.fill",
+                    color: Color.accentColor,
+                    drillIds: session.curriculum.gameDrillIds,
+                    minutes: session.curriculum.gameMinutes,
+                    section: .cooldown
+                )
+                if !guideCtx.lookFor.isEmpty {
+                    guideNote((isChinese ? "观察重点：" : "Look for: ")
+                              + Array(NSOrderedSet(array: guideCtx.lookFor.map { Guide.shared.rungLabel($0, age: guideCtx.age, chinese: isChinese) })).compactMap { $0 as? String }.joined(separator: " · "))
+                }
                 }
 
                 // Tracked drills with results that left the plan.
@@ -1684,7 +1770,7 @@ struct FlightySessionPageView: View {
                         }
                     }
                     .accessibilityLabel(isChinese ? "添加训练" : "Add drills")
-                    .accessibilityIdentifier("plan.add.\(section == .warmup ? "warmup" : "skills")")
+                    .accessibilityIdentifier("plan.add.\(section == .warmup ? "warmup" : section == .main ? "skills" : "game")")
                 }
             }
             .padding(.horizontal, 16)
@@ -1814,6 +1900,18 @@ struct FlightySessionPageView: View {
                         .foregroundStyle(.primary)
                         .lineLimit(1)
 
+                    if let step = guideStep(for: drill), let rung = step.activity.rung {
+                        let zh = isChinese
+                        let label = Guide.shared.rungLabel(rung, age: step.ctx.age, chinese: zh)
+                        let levels = step.activity.seriesLevels ?? 1
+                        Label(levels > 1
+                              ? (zh ? "\(label) · 第 \(step.activity.seriesLevel ?? 1)/\(levels) 步" : "\(label) · step \(step.activity.seriesLevel ?? 1) of \(levels)")
+                              : label, systemImage: "stairs")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(Color.accentColor)
+                            .lineLimit(1)
+                            .accessibilityIdentifier("guide.step")
+                    }
                     HStack(spacing: 6) {
                         Text("\(drill.durationMinutes) min")
                             .font(.caption)
@@ -1876,6 +1974,9 @@ struct FlightySessionPageView: View {
             // Expanded inline details
             if isExpanded {
                 VStack(alignment: .leading, spacing: 10) {
+                    if let step = guideStep(for: drill) {
+                        guideLadderBox(step.ctx, step.activity)
+                    }
                     // Visuals — compact 84pt carousel so it reads at a
                     // glance while planning without dominating the row.
                     if !drill.media.isEmpty {
