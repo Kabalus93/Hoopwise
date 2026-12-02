@@ -5017,7 +5017,8 @@ struct FlightySessionPageView: View {
         }
         // The roll-call photo: who was there, as a picture. Skipped if one
         // was already taken (e.g. from the 5-minute reminder).
-        if session.attendancePhotoPath == nil {
+        // Not on the Mac (2 Dec 2026, Luther: "no roll-call on mac").
+        if session.attendancePhotoPath == nil && !FilmRoom.isOn {
             rollCallReason = .completed
             showingSessionPhotoCapture = true
         }

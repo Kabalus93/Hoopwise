@@ -107,7 +107,8 @@ struct MainTabView: View {
         .onChange(of: liveEngine.rollCallPromptPending) { _, pending in
             // The engine's 5-minute reminder: a global sheet so it is seen
             // whichever tab is open.
-            if pending { showingRollCallFromBanner = true }
+            // Not on the Mac (2 Dec 2026, Luther: "no roll-call on mac").
+            if pending && !FilmRoom.isOn { showingRollCallFromBanner = true }
         }
         .onReceive(NotificationCenter.default.publisher(for: .openLiveSession)) { _ in
             if let live = liveEngine.session { openWidgetSession(live.id) }

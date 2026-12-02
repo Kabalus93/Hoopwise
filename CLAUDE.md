@@ -4244,6 +4244,10 @@ tool only sees the coach's real app's window, never a demo copy's).
   column from 1500 pt. REVENUE from 1100 pt — two lists: total, breakdown,
   trend, top athletes | private clients and the month's classes (it was a
   ≤ 1000 pt column). Seen on the demo copy: all five.
+- NO ROLL-CALL PROMPT ON THE MAC (2 Dec 2026, Luther: "no roll-call on
+  mac"): neither the 5-minutes-left sheet (MainTabView) nor the one after
+  Complete Session (FlightySessionPageView) opens when FilmRoom.isOn. The
+  session page's own photo button (add / replace, choose from library) stays.
 - NOT DONE YET (Mac): the live game and the game recap were not seen (the
   Create Game cover was); drag-and-drop was never driven by a real mouse.
 - The glass's tint over a BRIGHT desktop was
