@@ -120,31 +120,68 @@ struct OrganizationView: View {
 
     var body: some View {
         ScrollViewReader { proxy in
-            List {
-                if query.isEmpty {
-                    Section {
-                        summaryStrip(proxy)
-                            .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+            if FilmRoom.isOn && pageWidth >= 1100 {
+                // THE MAC (2 Dec 2026, audit round two): two columns — the
+                // people on the left, the places (venues, schools) and
+                // sharing on the right — instead of one long settings list.
+                HStack(alignment: .top, spacing: 0) {
+                    List {
+                        if query.isEmpty {
+                            Section {
+                                summaryStrip(proxy)
+                                    .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                                    .listRowBackground(Color.clear)
+                            }
+                        }
+                        coachesSection.id(Anchor.coaches)
+                        if !query.isEmpty && coaches.isEmpty && venues.isEmpty && schools.isEmpty {
+                            ContentUnavailableView.search(text: query)
+                                .listRowBackground(Color.clear)
+                        }
+                    }
+                    .listStyle(.insetGrouped)
+                    .filmRoomList()
+                    .listSectionSpacing(.compact)
+                    .contentMargins(.leading, 4, for: .scrollContent)
+                    List {
+                        venuesSection.id(Anchor.venues)
+                        schoolsSection.id(Anchor.schools)
+                        if query.isEmpty { shareSection }
+                    }
+                    .listStyle(.insetGrouped)
+                    .filmRoomList()
+                    .listSectionSpacing(.compact)
+                }
+                .frame(maxWidth: 1500, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { pageWidth = $0 }
+            } else {
+                List {
+                    if query.isEmpty {
+                        Section {
+                            summaryStrip(proxy)
+                                .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                                .listRowBackground(Color.clear)
+                        }
+                    }
+                    coachesSection.id(Anchor.coaches)
+                    venuesSection.id(Anchor.venues)
+                    schoolsSection.id(Anchor.schools)
+                    if query.isEmpty { shareSection }
+                    if !query.isEmpty && coaches.isEmpty && venues.isEmpty && schools.isEmpty {
+                        ContentUnavailableView.search(text: query)
                             .listRowBackground(Color.clear)
                     }
                 }
-                coachesSection.id(Anchor.coaches)
-                venuesSection.id(Anchor.venues)
-                schoolsSection.id(Anchor.schools)
-                if query.isEmpty { shareSection }
-                if !query.isEmpty && coaches.isEmpty && venues.isEmpty && schools.isEmpty {
-                    ContentUnavailableView.search(text: query)
-                        .listRowBackground(Color.clear)
-                }
+                .listStyle(.insetGrouped)
+                .filmRoomList()
+                .listSectionSpacing(.compact)
+                // A readable column on a wide window, like a settings page.
+                // Centred column on iPhone / iPad; on the Mac it starts under the title.
+                .contentMargins(.leading, FilmRoom.isOn ? 4 : max(20, (pageWidth - 860) / 2), for: .scrollContent)
+                .contentMargins(.trailing, FilmRoom.isOn ? max(20, pageWidth - 900) : max(20, (pageWidth - 860) / 2), for: .scrollContent)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { pageWidth = $0 }
             }
-            .listStyle(.insetGrouped)
-        .filmRoomList()
-            .listSectionSpacing(.compact)
-            // A readable column on a wide window, like a settings page.
-            // Centred column on iPhone / iPad; on the Mac it starts under the title.
-            .contentMargins(.leading, FilmRoom.isOn ? 4 : max(20, (pageWidth - 860) / 2), for: .scrollContent)
-            .contentMargins(.trailing, FilmRoom.isOn ? max(20, pageWidth - 900) : max(20, (pageWidth - 860) / 2), for: .scrollContent)
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { pageWidth = $0 }
         }
         .navigationTitle(isChinese ? "组织" : "Organization")
         .navigationBarTitleDisplayModeCompat(.large)

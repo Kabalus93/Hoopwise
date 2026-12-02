@@ -4234,10 +4234,16 @@ tool only sees the coach's real app's window, never a demo copy's).
   grid of cards (adaptive ≥ 380), a category's season + session beside its
   rules / skills / classes; the Guide pages' column is ≤ 1240 and starts
   under the title. REVENUE on the Mac: a ≤ 1000 pt column. Seen on the demo
-  copy: live game, recap, age categories. Still for a later round: Teams
-  list cards are small on a big window, Lexicon's tiles do not use the
-  width, Organization is one column, the Plays library could take a third
-  column, Revenue's sections could sit side by side.
+  copy: live game, recap, age categories.
+- MAC AUDIT, ROUND TWO (same day, Luther: "Yes, round two"), all Mac-only:
+  TEAMS — cards ≥ 400 pt with the team colour as a wash and a second half:
+  next practice / game, focus plays, playbook sections (`macFacts`).
+  LEXICON — tiles ≥ 240 pt across a ≤ 1400 pt page, each naming its first
+  four terms. ORGANIZATION from 1100 pt — two lists side by side: the
+  summary and coaches | venues, schools, share & import. PLAYS — a fourth
+  column from 1500 pt. REVENUE from 1100 pt — two lists: total, breakdown,
+  trend, top athletes | private clients and the month's classes (it was a
+  ≤ 1000 pt column). Seen on the demo copy: all five.
 - NOT DONE YET (Mac): the live game and the game recap were not seen (the
   Create Game cover was); drag-and-drop was never driven by a real mouse.
 - The glass's tint over a BRIGHT desktop was

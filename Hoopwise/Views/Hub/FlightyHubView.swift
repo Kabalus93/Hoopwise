@@ -661,29 +661,54 @@ struct MonthlyRevenueHistoryView: View {
     }
 
     private var content: some View {
-            List {
-                summarySection
-                if breakdown.total > 0 {
-                    breakdownSection
+        Group {
+            if FilmRoom.isOn && revenueWidth >= 1100 {
+                // THE MAC (2 Dec 2026, audit round two): the month's money on
+                // the left (total, breakdown, trend, top athletes), the
+                // people and the classes behind it on the right.
+                HStack(alignment: .top, spacing: 0) {
+                    List {
+                        summarySection
+                        if breakdown.total > 0 { breakdownSection }
+                        trendSection
+                        if !studentSlices.isEmpty { topStudentsSection }
+                    }
+                    .listStyle(.insetGrouped)
+                    .filmRoomList()
+                    List {
+                        if !activeBundles.isEmpty || !payPerSessionClients.isEmpty || !recentlyUsedUp.isEmpty {
+                            privateClientsSection
+                        }
+                        if focusedEvents.isEmpty { emptyMonthSection } else { eventsSection }
+                    }
+                    .listStyle(.insetGrouped)
+                    .filmRoomList()
                 }
-                if !activeBundles.isEmpty || !payPerSessionClients.isEmpty || !recentlyUsedUp.isEmpty {
-                    privateClientsSection
+                .frame(maxWidth: 1500, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                List {
+                    summarySection
+                    if breakdown.total > 0 {
+                        breakdownSection
+                    }
+                    if !activeBundles.isEmpty || !payPerSessionClients.isEmpty || !recentlyUsedUp.isEmpty {
+                        privateClientsSection
+                    }
+                    trendSection
+                    if !studentSlices.isEmpty {
+                        topStudentsSection
+                    }
+                    if focusedEvents.isEmpty {
+                        emptyMonthSection
+                    } else {
+                        eventsSection
+                    }
                 }
-                trendSection
-                if !studentSlices.isEmpty {
-                    topStudentsSection
-                }
-                if focusedEvents.isEmpty {
-                    emptyMonthSection
-                } else {
-                    eventsSection
-                }
+                .listStyle(.insetGrouped)
+                .filmRoomList()
             }
-            .listStyle(.insetGrouped)
-        .filmRoomList()
-            // The Mac: a readable column (≤ 1000 pt) instead of rows stretched
-            // across a wide window — the month's numbers stay together.
-            .contentMargins(.horizontal, FilmRoom.isOn ? max(20, (revenueWidth - 1000) / 2) : 0, for: .scrollContent)
+        }
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { revenueWidth = $0 }
             .navigationTitle("Revenue")
             // A large title on the Mac, like Plays and Drills beside it in the sidebar.

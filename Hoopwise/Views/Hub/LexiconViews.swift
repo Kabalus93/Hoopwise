@@ -72,7 +72,9 @@ struct LexiconScreen: View {
                      : "\(lexicon.entryCount) terms — court, positions, skills, screens, actions, sets, defenses, rules, stats and slang. Rules follow the FIBA, NBA and NCAA rulebooks; where they differ, each value is given.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 12)], spacing: 12) {
+                // The Mac: bigger tiles across a wider page.
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: FilmRoom.isOn ? 240 : 160), spacing: FilmRoom.isOn ? 16 : 12)],
+                          spacing: FilmRoom.isOn ? 16 : 12) {
                     ForEach(lexicon.sections) { section in
                         NavigationLink(destination: LexiconSectionView(section: section)) {
                             sectionTile(section)
@@ -88,7 +90,7 @@ struct LexiconScreen: View {
                 .padding(.top, 4)
             }
             .padding(16)
-            .frame(maxWidth: 900)
+            .frame(maxWidth: FilmRoom.isOn ? 1400 : 900)
             // On the Mac the page starts under its title, not in the middle of the window.
             .padding(.leading, FilmRoom.isOn ? 4 : 0)
             .frame(maxWidth: .infinity, alignment: FilmRoom.isOn ? .leading : .center)
@@ -114,6 +116,13 @@ struct LexiconScreen: View {
             Text(isChinese ? "\(section.entryCount) 条" : "\(section.entryCount) terms")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+            if FilmRoom.isOn {
+                // The Mac's wider tile names a few of its terms.
+                Text(section.groups.flatMap(\.entries).prefix(4).map(\.term).joined(separator: " · "))
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+                    .lineLimit(2)
+            }
         }
         .padding(14)
         .frame(maxWidth: .infinity, minHeight: 132, alignment: .leading)

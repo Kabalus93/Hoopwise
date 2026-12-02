@@ -70,7 +70,7 @@ struct JournalPlaysScreen: View {
     private var query: String { search.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var searching: Bool { !query.isEmpty }
     /// One column on a phone, two from 680 pt, three from 1080 pt.
-    private var columns: Int { width >= 1080 ? 3 : width >= 680 ? 2 : 1 }
+    private var columns: Int { (FilmRoom.isOn && width >= 1500) ? 4 : width >= 1080 ? 3 : width >= 680 ? 2 : 1 }
     /// The Mac's window is glass with no scroll-edge blur, so a button held
     /// over the list would have the plays running through it: there it leads
     /// the page and scrolls with it.
