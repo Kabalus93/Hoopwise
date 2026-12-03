@@ -4099,6 +4099,132 @@ too … a robust engine that wastes no data or exposes redundant buttons."
   a phone, Chinese. UI tests not run.
 Tests: ClassScheduleTests, SessionCreationTests.
 
+## Class and session audit, second pass (4 Dec 2026, Luther: "do all 8 then audit the rest … be thorough")
+THE EIGHT (his go on my list):
+- A PRIVATE CLIENT'S CLASS PAGE (`isPrivateClass`) shows no Training level, no
+  Phases (unless it already has some), no Plan the next cycle; its header and
+  Schedule card say lessons are booked one at a time.
+- ATTENTION RULE 6, SECOND HALF (his OK): a weekly class with NO phases, no
+  end date, not private, whose last session is within 14 days → "Add sessions
+  · <class> — the calendar runs out in N days" (key `scheduleEnds:`).
+- REORDERING PHASES NEVER MOVES A HELD SESSION (Services/PhaseReorder.swift,
+  pure; `reorderPhases` only writes): phases with a held session stay, in
+  their own order, first; the others take the coach's order after them,
+  chained from the day after the last held phase (else from the phases' own
+  earliest start — not the class's start); only UPCOMING sessions move, by
+  whole weeks, never to before now; windows are inclusive (3 weeks = 21 days).
+  Manage Phases disables the drag on a held phase and says so.
+- GENERATE SESSIONS creates nothing in the past (`materializeSessions(for:
+  includePast:now:)`; `materializeMissingSessions` passes false).
+- INTENSITY AND VOLUME are gone from Add Phase and the phase page (asked,
+  stored, shown, read by nothing). The phase page shows Weeks · Sessions ·
+  Held · Planned. The columns stay in the store.
+- The Guide card's two explanations fold behind "How this works" (`guide.how`,
+  device setting `guide.card.explains`, open until folded once).
+- Skill Targets sheet is bilingual.
+- The class page's roster shows six and folds the rest (`program.roster.toggle`,
+  `program.roster.showAll`, when more than eight).
+THE AUDIT (two read-only reviewers, then each finding checked in the code).
+Fixed:
+- EDIT DETAILS (EditSessionDetailsView, rewritten): "Date" changed `date`
+  alone while Start and End kept their old DAY — a session moved to Wednesday
+  still started, auto-closed and charged absences on Monday. Now a draft with
+  one day for all three (`moved(_:to:)`), Save commits, Cancel cancels; a
+  title only for a session with no class; no second notes editor; bilingual.
+- CALENDAR DELETES ASK, AND A SERIES DELETE SPARES WHAT WAS HELD: every
+  generated run stamps one series id, so "Delete Series" on a class session
+  deleted months of sessions with their attendance and games, at one tap.
+  `upcomingInSeries(of:)` / `deleteRecurringSeries` now take only scheduled
+  sessions that have not started; both deletes confirm and say what goes.
+- EDIT CLASS: setting a time on a class that had none (a private client)
+  moved EVERY upcoming lesson to it (`ProgramSessionSync.follow` now moves only
+  sessions still at the old time); the Skill Targets row is gone (its Save
+  wrote the whole unsaved form past Cancel and past the weekday question);
+  Kind is bilingual and a class WITH sessions cannot cross private ↔ group;
+  Age is locked on a Guide class; Status is Active | Archived and ARCHIVING
+  with sessions ahead asks — remove them or keep them (they kept starting and
+  raising "attendance not taken"); restoring an archived class makes it
+  Active (it came back Draft, outside every reminder); "Do both" in the
+  weekday dialog no longer hands every other plan to nobody
+  (`reflowPlans(fresh:)`); a new weekday on a class with NO phases now adds
+  sessions (`addDaySessions`); any weekday change on a Guide class re-matches
+  and refills (`guideFollowsScheduleChange`).
+- NOTHING WRITTEN INTO THE PAST: Plan a cycle opens on today at the earliest
+  and `CyclePlanner.apply(includePast:)` (default false; the New Class flow
+  passes true) creates no past session and plans only sessions still ahead;
+  `backfillSessions` and Add Phase likewise; a hand-added phase starts the day
+  after the latest phase ends, never before today, numbered max + 1.
+- Manage Phases' empty state on a search with no match no longer offers
+  "Generate N phases" (it stamped the whole template chain over the existing
+  phases); deleting phases renumbers the rest. Add Phase stores no "suggested
+  drills" (every drill of a matching legacy category; the Parent Guide printed
+  the first four).
+- The "Plan the next cycle" notification is cancelled when the class is
+  deleted, archived or starts following the Guide (`CyclePlanner.cancelReminder`).
+- The class page writes its roster through the enrolment writers
+  (`setClassRoster`); the session page's Add Athlete enrols through
+  `addStudentEnrollment`.
+- A GUIDE PHASE IS READ-ONLY on the phase page (`phase.fromGuide`): no Edit
+  Phase (the next match erased the edits), no +; "Guide phase n" in its pill.
+- ADD A SESSION (`AddClassSessionSheet`, ClassScheduleCard.swift): day, start,
+  length, on the class's own time and next free class day; phase from the
+  date, said in the footer; a Guide class is refilled. From the phase page's +
+  and Schedule → Add weeks → "One session…". FlightyCreateSessionView.swift
+  (a title nobody saw, Team Practice / Game as types — never charged —, a
+  second older drill picker) is DELETED.
+- SESSION PAGE: the refresh guard compares the STORE'S STAMP as last taken
+  (`storeStamp`) instead of "store newer than my copy" (every save pushed the
+  copy's clock forward, so another device's slightly older edit was ignored
+  and written back over); leaving the Notes tab writes notes only; Cancel
+  Session is offered only where the lifecycle allows it; the header says
+  "Guide phase n"; Plan Balance on a Guide session is not held against the
+  mapped phase focus; a session is a Guide session only while its class
+  follows the Guide (`GuideSessionContext.make`) — after Stop following it has
+  Generate Plan again; Generate keeps the coaches, team and game plan; the
+  Game block's + opens "Add to Game"; a plan that moves on (SessionPlanShift)
+  leaves each session its own coaches, team and game plan, and the last
+  session of a reopened chain keeps its plays / rules (a Guide class gets the
+  Guide's session, not an engine plan); Add Session's steps are bilingual, a
+  repeating run never doubles a session the class already has, and a session
+  added to a Guide class is filled.
+- MANAGE STUDENTS (session ⋯): opens on who is expected (it opened on "0
+  selected" for a session that reads its class's roster, and one tick made
+  that athlete the only one expected), edits a draft (Cancel cancels), and
+  "Select All" — which put EVERY athlete in the app on the roster, each then
+  inferred absent and charged — is replaced by "Back to the class roster".
+- DEAD CODE, 3,256 lines, each proved unreferenced before it went: the old
+  class cards (OpenedProgramCard, ProgramDetailContent, PhaseRowCard,
+  ProgramPosterCard, WalletStyleCard, AmexCardTier, CompactProgramRow,
+  SwipeableProgramRow), the calendar's old cells and lists, the session
+  page's quick picks / schedule bar / duration bar / notes studio / quick
+  create drill sheet and its inert plan-row swipe, the old DrillPickerView,
+  Add Phase's never-used editing path, EditEnrolledStudentsView,
+  setSessionHeaderImageURL, SessionAttendee. Left on purpose: the session
+  notes' floating bar and its "@" / "#" pickers (still shown; its "+" does
+  nothing) — a design call.
+- The class list, the archived classes sheet and the calendar's NOW / SKIPPED
+  / CANCELLED read in Chinese too.
+FOUND, NOT CHANGED — they change who is expected or charged, or are design
+calls (told to Luther):
+- Add Athlete on a group session marks the newcomer PRESENT even on an
+  upcoming session (charged now; every classmate then reads Absent there).
+- "Mark Scheduled" on a past session does not stick (auto-close re-closes it
+  after 12 h); Skip is offered only when scheduled, Cancel only when
+  scheduled or under way — a completed session that did not happen cannot be
+  corrected to "did not happen" except by deleting it.
+- The Game block is generated and stored on every session but shown only on
+  Guide sessions, while the Parent Guide's typical session and the Live
+  Activity read it; the stored block minutes are shown nowhere.
+- Add Session: repeating with no class silently creates a group class; a
+  venue is required before the class is asked; a past date is accepted.
+- Session notes' "@" and "#" do nothing; "Mark all present" warns of a charge
+  on sessions that are never billed; Player of the session lists absent
+  athletes; Print Player Cards is offered with nobody on the roster; the
+  calendar row shows the class name twice; several English-only strings.
+- Edit Class: changing Start / End dates of a class with sessions only
+  changes the stored dates. Plan a cycle can start inside an existing phase.
+Tests: SessionAuditTests, ClassScheduleTests, CyclePlannerTests.
+
 ## Words on screen: CLASS and SESSION (3 Dec 2026, Luther)
 iPad markup on the Sessions tab's "Programs" button: "Class? or Session?" —
 then: "go with Classes and Session, 训练班 everywhere".

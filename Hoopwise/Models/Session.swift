@@ -1006,9 +1006,6 @@ struct SessionEvent: Identifiable, Codable, Hashable {
         self.updatedAt = updatedAt
     }
     
-    /// Check if session belongs to a phase (architect flow)
-    var belongsToPhase: Bool { microCycleId != nil }
-    
     var durationMinutes: Int { Int(endTime.timeIntervalSince(startTime) / 60) }
     var isUpcoming: Bool { date > Date() && status == .scheduled }
     var isPast: Bool { date < Date() || status == .completed }
@@ -1038,30 +1035,6 @@ struct SessionEvent: Identifiable, Codable, Hashable {
                         location: "Main Gym", status: .scheduled)
         ]
     }()
-}
-
-struct SessionAttendee: Identifiable, Codable, Hashable {
-    let id: UUID
-    var sessionEventId: UUID
-    var studentId: UUID
-    var status: AttendanceStatus
-    var arrivalTime: Date?
-    var departureTime: Date?
-    var performanceRating: Int?
-    var notes: String?
-    
-    init(id: UUID = UUID(), sessionEventId: UUID, studentId: UUID,
-         status: AttendanceStatus = .present, arrivalTime: Date? = nil,
-         departureTime: Date? = nil, performanceRating: Int? = nil, notes: String? = nil) {
-        self.id = id
-        self.sessionEventId = sessionEventId
-        self.studentId = studentId
-        self.status = status
-        self.arrivalTime = arrivalTime
-        self.departureTime = departureTime
-        self.performanceRating = performanceRating
-        self.notes = notes
-    }
 }
 
 // MARK: - Training Session Stats (for Parent Reports)

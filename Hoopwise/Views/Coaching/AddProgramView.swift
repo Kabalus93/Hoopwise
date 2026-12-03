@@ -1,49 +1,5 @@
 import SwiftUI
 
-// MARK: - Edit Enrolled Students View
-struct EditEnrolledStudentsView: View {
-    @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var dataManager: DataManager
-    @Binding var program: Program
-    @Binding var selectedIds: Set<UUID>
-    
-    var body: some View {
-        NavigationStack {
-            List {
-                ForEach(dataManager.students) { student in
-                    HStack {
-                        Text(student.primaryDisplayName)
-                        Spacer()
-                        if selectedIds.contains(student.id) {
-                            Image(systemName: "checkmark")
-                                .foregroundColor(.blue)
-                        }
-                    }
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        if selectedIds.contains(student.id) {
-                            selectedIds.remove(student.id)
-                        } else {
-                            selectedIds.insert(student.id)
-                        }
-                    }
-                }
-            }
-            .navigationTitle("Edit Enrolled Students")
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") {
-                        var updatedProgram = program
-                        updatedProgram.enrolledStudentIds = Array(selectedIds)
-                        dataManager.updateProgram(updatedProgram)
-                        dismiss()
-                    }
-                }
-            }
-        }
-    }
-}
-
 // `AddPhaseView` was the legacy two-field form. Superseded by
 // `AddPhaseOnboardingView`. Removed during the FEB-aligned phase redesign.
 

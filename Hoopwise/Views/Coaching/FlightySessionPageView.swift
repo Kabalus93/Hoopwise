@@ -54,7 +54,6 @@ struct FlightySessionPageView: View {
     /// Generate / Regenerate open the coach's choices first (19 Nov 2026).
     @State private var showingGenerateSheet = false
     @State private var selectedStudentForPeep: Student?
-    @State private var showingDrillPicker = false
     @State private var showingStudentPicker = false
     @State private var isExportingCards = false
     /// Before printing: keep each athlete's level colour or pick one.
@@ -62,7 +61,6 @@ struct FlightySessionPageView: View {
     @State private var exportedCardsURL: URL?
     @State private var showingCardShareSheet = false
     @State private var cardExportError: String?
-    @State private var drillPickerSection: CurriculumSection = .warmup
     /// Set when the plan dashboard's "Find drills" opens the picker.
     @State private var selectedDrillForDetail: DrillItem?
     /// Open media viewer keyed to a (drillId, index) pair so the cover
@@ -162,9 +160,6 @@ struct FlightySessionPageView: View {
     /// The coach's own tracked drill whose station is open (23 Nov 2026).
     @State private var customStation: CustomStation?
     struct CustomStation: Identifiable { let id: UUID; let name: String }
-    @State private var showAddOptionsFor: CurriculumSection?
-    @State private var draggingDrillId: UUID?
-    @AppStorage("recentlyUsedDrillIds") private var recentlyUsedDrillIdsData: Data = Data()
     
     
     // Computed properties
@@ -556,11 +551,6 @@ struct FlightySessionPageView: View {
             }
             .presentationDetents([.medium])
         }
-        .sheet(isPresented: $showingDrillPicker) {
-            DrillPickerView(selectedDrillIds: drillIdsBinding(for: drillPickerSection)) {
-                saveSession()
-            }
-        }
         .sheet(isPresented: $showingStudentPicker) {
             SessionStudentPickerView(
                 students: enrolledStudents,
@@ -758,27 +748,6 @@ struct FlightySessionPageView: View {
         }
     }
 
-    private func drillIdsBinding(for section: CurriculumSection) -> Binding<[UUID]> {
-        switch section {
-        case .warmup: return $session.curriculum.warmupDrillIds
-        case .main: return $session.curriculum.skillDrillIds
-        case .cooldown: return $session.curriculum.gameDrillIds
-        }
-    }
-    
-    private func scheduleItem(icon: String, value: String) -> some View {
-        HStack(spacing: 6) {
-            Image(systemName: icon)
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
-            Text(value)
-                .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(.primary)
-                .lineLimit(1)
-        }
-        .frame(maxWidth: .infinity)
-    }
-    
     private var statusColor: Color {
         switch session.status {
         case .scheduled: return .blue
@@ -892,24 +861,6 @@ struct FlightySessionPageView: View {
         CardCourtBackground(color: programColor, style: CourtArtStyle(session.sessionType))
     }
     
-    
-    // MARK: - Schedule Bar (Scrollable)
-    private var scheduleBar: some View {
-        HStack(spacing: 0) {
-            scheduleItem(icon: "calendar", value: session.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
-            
-            Rectangle()
-                .fill(Color.gray.opacity(0.2))
-                .frame(width: 1, height: 30)
-            
-            scheduleItem(icon: "clock", value: "\(session.startTime.formatted(date: .omitted, time: .shortened)) - \(session.endTime.formatted(date: .omitted, time: .shortened))")
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity)
-        .background(Color.gray.opacity(0.05))
-    }
-
     private func heroMetaPill(icon: String, value: String) -> some View {
         Label {
             Text(value)
@@ -1626,133 +1577,6 @@ struct FlightySessionPageView: View {
         HapticFeedback.notification(.success)
     }
 
-    // MARK: - Duration Intelligence Bar
-    private var durationIntelligenceBar: some View {
-        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        let status = durationStatus
-        let progress = min(Double(totalPlannedMinutes) / Double(max(sessionDurationMinutes, 1)), 1.5)
-        
-        return HStack(spacing: 12) {
-            Image(systemName: "clock.fill")
-                .font(.system(size: 12))
-                .foregroundColor(status.color)
-            
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Text(isChinese ? "\(totalPlannedMinutes) / \(sessionDurationMinutes) 分钟" : "\(totalPlannedMinutes) / \(sessionDurationMinutes) min")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(.primary)
-                    
-                    Text("•")
-                        .foregroundStyle(.secondary)
-                    
-                    Text(status.message)
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundColor(status.color)
-                }
-                
-                GeometryReader { geo in
-                    ZStack(alignment: .leading) {
-                        RoundedRectangle(cornerRadius: 2)
-                            .fill(Color.gray.opacity(0.15))
-                            .frame(height: 4)
-                        
-                        RoundedRectangle(cornerRadius: 2)
-                            .fill(status.color)
-                            .frame(width: geo.size.width * min(progress, 1.0), height: 4)
-                    }
-                }
-                .frame(height: 4)
-            }
-            
-            Spacer()
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .background(status.color.opacity(0.08))
-        .cornerRadius(10)
-    }
-    
-    // MARK: - Quick Picks Section
-    private var quickPicksSection: some View {
-        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        let drillsToShow = recentlyUsedDrills.isEmpty ? popularDrillsForAgeGroup : recentlyUsedDrills
-        let title = recentlyUsedDrills.isEmpty 
-            ? (isChinese ? "适合此年龄组" : "Popular for age group")
-            : (isChinese ? "最近使用" : "Recently used")
-        
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 6) {
-                Image(systemName: recentlyUsedDrills.isEmpty ? "star.fill" : "clock.arrow.circlepath")
-                    .font(.system(size: 11))
-                    .foregroundColor(.purple)
-                Text(title)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundColor(.purple)
-                Spacer()
-            }
-            .padding(.horizontal, 4)
-            
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(drillsToShow) { drill in
-                        quickPickDrillChip(drill: drill)
-                    }
-                }
-            }
-        }
-        .padding(12)
-        .background(Color.purple.opacity(0.06))
-        .cornerRadius(12)
-    }
-    
-    private func quickPickDrillChip(drill: DrillItem) -> some View {
-        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        return Menu {
-            Button {
-                session.curriculum.warmupDrillIds.append(drill.id)
-                trackDrillUsage(drill.id)
-                saveSession()
-            } label: {
-                Label(isChinese ? "添加到热身" : "Add to Warmup", systemImage: "flame.fill")
-            }
-            Button {
-                session.curriculum.skillDrillIds.append(drill.id)
-                trackDrillUsage(drill.id)
-                saveSession()
-            } label: {
-                Label(isChinese ? "添加到技能" : "Add to Skills", systemImage: "figure.basketball")
-            }
-        } label: {
-            HStack(spacing: 6) {
-                Image(systemName: drill.category.icon)
-                    .font(.system(size: 10))
-                    .foregroundColor(Color.drillCategoryColor(drill.category))
-                
-                Text(drill.localizedName)
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-                
-                Text("\(drill.durationMinutes)m")
-                    .font(.system(size: 10))
-                    .foregroundStyle(.secondary)
-                
-                Image(systemName: "plus.circle.fill")
-                    .font(.system(size: 12))
-                    .foregroundColor(.purple.opacity(0.6))
-            }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 7)
-            .background(Color.filmCard)
-            .cornerRadius(8)
-            .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(Color.purple.opacity(0.2), lineWidth: 1)
-            )
-        }
-    }
-    
     private func curriculumSection(title: String, icon: String, color: Color, drillIds: [UUID], minutes: Int, section: CurriculumSection) -> some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         let actualDuration = sectionDuration(for: section)
@@ -2168,15 +1992,6 @@ struct FlightySessionPageView: View {
             }
         }
         .background(isExpanded ? AnyShapeStyle(Color.accentColor.opacity(0.06)) : AnyShapeStyle(Color.clear))
-        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            if accessMode.canEdit {
-                Button(role: .destructive) {
-                    withAnimation { removeDrill(drill.id, from: section) }
-                } label: {
-                    Label(isChinese ? "删除" : "Delete", systemImage: "trash")
-                }
-            }
-        }
     }
 
     private func createAndAttachDrill(
@@ -2239,68 +2054,6 @@ struct FlightySessionPageView: View {
             session.curriculum.gameDrillIds.removeAll { $0 == drillId }
         }
         saveSession()
-    }
-    
-    // MARK: - Recently Used Drills
-    private var recentlyUsedDrillIds: [UUID] {
-        (try? JSONDecoder().decode([UUID].self, from: recentlyUsedDrillIdsData)) ?? []
-    }
-    
-    private func trackDrillUsage(_ drillId: UUID) {
-        var ids = recentlyUsedDrillIds.filter { $0 != drillId }
-        ids.insert(drillId, at: 0)
-        let trimmed = Array(ids.prefix(10))
-        if let encoded = try? JSONEncoder().encode(trimmed) {
-            recentlyUsedDrillIdsData = encoded
-        }
-    }
-    
-    private var recentlyUsedDrills: [DrillItem] {
-        recentlyUsedDrillIds.compactMap { id in
-            dataManager.drills.first { $0.id == id }
-        }.prefix(5).map { $0 }
-    }
-    
-    private var popularDrillsForAgeGroup: [DrillItem] {
-        guard let program = parentProgram else { return [] }
-        let targetLevel: Int
-        switch program.ageGroup {
-        case .u6, .u8, .u10: targetLevel = 1
-        case .u12, .u14: targetLevel = 2
-        case .u16, .u18, .adult: targetLevel = 3
-        }
-        return dataManager.drills
-            .filter { $0.difficulty.level == targetLevel || $0.isFavorite }
-            .sorted { ($0.isFavorite ? 1 : 0) > ($1.isFavorite ? 1 : 0) }
-            .prefix(5).map { $0 }
-    }
-    
-    // MARK: - Duration Intelligence
-    private var totalPlannedMinutes: Int {
-        let warmupDrills = session.curriculum.warmupDrillIds.compactMap { id in
-            dataManager.drills.first { $0.id == id }
-        }
-        let skillDrills = session.curriculum.skillDrillIds.compactMap { id in
-            dataManager.drills.first { $0.id == id }
-        }
-        return warmupDrills.reduce(0) { $0 + $1.durationMinutes } + skillDrills.reduce(0) { $0 + $1.durationMinutes }
-    }
-    
-    private var sessionDurationMinutes: Int {
-        let diff = session.endTime.timeIntervalSince(session.startTime)
-        return max(Int(diff / 60), 0)
-    }
-    
-    private var durationStatus: (message: String, color: Color) {
-        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        let diff = sessionDurationMinutes - totalPlannedMinutes
-        if diff > 15 {
-            return (isChinese ? "还有 \(diff) 分钟可用" : "\(diff) min available", .green)
-        } else if diff >= 0 {
-            return (isChinese ? "计划紧凑" : "Well planned", .blue)
-        } else {
-            return (isChinese ? "超出 \(-diff) 分钟" : "\(-diff) min over", .orange)
-        }
     }
     
     private func sectionDuration(for section: CurriculumSection) -> Int {
@@ -3483,13 +3236,9 @@ struct FlightySessionPageView: View {
     // MARK: - Notes Tab (iOS Notes Style)
     @State private var showPreviousNotes = false
     @State private var notesViewMode: NotesViewMode = .all
-    @State private var notesSearchText = ""
     @State private var quickNoteTitle = ""
     @State private var quickNoteBody = ""
-    @State private var showNotesStudio = false
-    @State private var pinnedNoteIDs: Set<String> = []
     @State private var showNotesUtilities = false
-    @State private var showMentionPanel = false
     @State private var showReminderPanel = false
     
     // iOS Notes style states
@@ -3497,8 +3246,6 @@ struct FlightySessionPageView: View {
     @State private var floatingBarAutoHideTask: Task<Void, Never>?
     @State private var showMentionPicker = false
     @State private var showTagPicker = false
-    @State private var mentionSearchText = ""
-    @State private var tagSearchText = ""
     
     private enum NotesEditorTarget: Hashable {
         case session
@@ -3517,41 +3264,12 @@ struct FlightySessionPageView: View {
         case templates
     }
 
-    private struct SessionNoteCard: Identifiable, Hashable {
-        let id: String
-        let title: String
-        let body: String
-        let source: NotesEditorTarget
-        let timeLabel: String?
-    }
-
     private var activeCoachesForTagging: [StaffCoach] {
         Array(dataManager.staffCoaches.filter { $0.isActive }.prefix(8))
     }
 
     private var notesDelimiter: String { "\n\n---\n\n" }
 
-    private var allNoteCards: [SessionNoteCard] {
-        noteCards(from: session.notes ?? "", source: .session) +
-        noteCards(from: session.coachNotes ?? "", source: .reflections)
-    }
-
-    private var filteredNoteCards: [SessionNoteCard] {
-        let query = notesSearchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        let base = allNoteCards
-        guard !query.isEmpty else { return base }
-        return base.filter {
-            $0.title.lowercased().contains(query) ||
-            $0.body.lowercased().contains(query)
-        }
-    }
-
-    private var stickyNoteCards: [SessionNoteCard] {
-        let pinned = filteredNoteCards.filter { pinnedNoteIDs.contains($0.id) }
-        if !pinned.isEmpty { return pinned }
-        return Array(filteredNoteCards.prefix(6))
-    }
-    
     // THE NOTES TAB (14 November 2026, Luther: "the weakest point of the
     // session … have lines like a notebook. change the reflection tab for
     // reminders. redo this notes section to be more aligned with the app").
@@ -4313,54 +4031,6 @@ struct FlightySessionPageView: View {
         else if lastChar == " " || lastChar == "\n" { withAnimation { showMentionPicker = false; showTagPicker = false } }
     }
 
-    private var notesWorkspaceHeader: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(isChinese ? "课程笔记" : "Session Notes")
-                .font(.system(size: 18, weight: .bold))
-
-            Text(isChinese ? "一个干净编辑区，其他功能按需展开。" : "One clean editor block with utilities revealed only when needed.")
-                .font(.system(size: 13))
-                .foregroundStyle(.secondary)
-
-            HStack(spacing: 8) {
-                notesHintChip(icon: "note.text", label: isChinese ? "条目" : "Entries")
-                notesHintChip(icon: "square.grid.2x2", label: isChinese ? "便签" : "Sticky")
-                notesHintChip(icon: "bell", label: isChinese ? "提醒" : "Reminders")
-            }
-        }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.filmCard)
-        .cornerRadius(14)
-        .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(Color.gray.opacity(0.14), lineWidth: 1)
-        )
-    }
-
-    private func notesHintChip(icon: String, label: String) -> some View {
-        HStack(spacing: 5) {
-            Image(systemName: icon)
-                .font(.system(size: 10, weight: .semibold))
-            Text(label)
-                .font(.system(size: 11, weight: .semibold))
-        }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 5)
-        .background(Color.gray.opacity(0.1))
-        .cornerRadius(8)
-    }
-
-    private var activeNotesTitle: String {
-        notesEditorTarget == .session ? (isChinese ? "课程笔记" : "Session Notes") : (isChinese ? "教练复盘" : "Coach Reflections")
-    }
-
-    private var activeNotesPlaceholder: String {
-        notesEditorTarget == .session
-            ? (isChinese ? "记录课程流程、训练重点和观察…" : "Capture structure, coaching cues, and observations...")
-            : (isChinese ? "课后复盘、下次改进与球员反馈…" : "Post-session review, adjustments, and feedback...")
-    }
-
     private var activeNotesBinding: Binding<String> {
         if notesEditorTarget == .session {
             return Binding(
@@ -4372,454 +4042,6 @@ struct FlightySessionPageView: View {
         return Binding(
             get: { session.coachNotes ?? "" },
             set: { session.coachNotes = $0.isEmpty ? nil : $0 }
-        )
-    }
-
-    private var notesUtilityBar: some View {
-        HStack(spacing: 8) {
-            subtleUtilityButton(
-                icon: "square.grid.2x2",
-                title: isChinese ? "笔记" : "Notes",
-                isActive: showNotesUtilities
-            ) {
-                withAnimation(.easeInOut(duration: 0.2)) {
-                    showNotesUtilities.toggle()
-                }
-            }
-
-            subtleUtilityButton(
-                icon: "at",
-                title: isChinese ? "标签" : "Tag",
-                isActive: showMentionPanel
-            ) {
-                withAnimation(.easeInOut(duration: 0.2)) {
-                    showMentionPanel.toggle()
-                }
-            }
-
-            subtleUtilityButton(
-                icon: "bell",
-                title: isChinese ? "提醒" : "Remind",
-                isActive: showReminderPanel
-            ) {
-                withAnimation(.easeInOut(duration: 0.2)) {
-                    showReminderPanel.toggle()
-                }
-            }
-
-            Spacer()
-
-            Button {
-                appendQuickNote()
-            } label: {
-                Image(systemName: "plus")
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundColor(.white)
-                    .frame(width: 28, height: 28)
-                    .background(programColor)
-                    .clipShape(Circle())
-            }
-            .buttonStyle(.plain)
-            .disabled(!accessMode.canAddNotes)
-        }
-        .padding(10)
-        .background(Color.filmCard)
-        .cornerRadius(12)
-    }
-
-    private func subtleUtilityButton(icon: String, title: String, isActive: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 5) {
-                Image(systemName: icon)
-                    .font(.system(size: 11, weight: .semibold))
-                Text(title)
-                    .font(.system(size: 11, weight: .semibold))
-            }
-            .foregroundColor(isActive ? .white : AppTheme.textSecondary)
-            .padding(.horizontal, 9)
-            .padding(.vertical, 7)
-            .background(isActive ? programColor : Color.gray.opacity(0.12))
-            .cornerRadius(8)
-        }
-        .buttonStyle(.plain)
-    }
-
-    private var notesModeAndSearchBar: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 8) {
-                notesModeButton(.all, title: isChinese ? "全部" : "All")
-                notesModeButton(.sticky, title: isChinese ? "便签" : "Sticky")
-                notesModeButton(.templates, title: isChinese ? "模板" : "Templates")
-                Spacer()
-            }
-
-            HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass")
-                    .font(.system(size: 12))
-                    .foregroundStyle(.tertiary)
-                TextField(isChinese ? "搜索笔记" : "Search notes", text: $notesSearchText)
-                    .font(.system(size: 13))
-
-                if !notesSearchText.isEmpty {
-                    Button {
-                        notesSearchText = ""
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .font(.system(size: 13))
-                            .foregroundStyle(.tertiary)
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 9)
-            .background(Color.gray.opacity(0.08))
-            .cornerRadius(10)
-        }
-        .padding(12)
-        .background(Color.filmCard)
-        .cornerRadius(12)
-    }
-
-    private func notesModeButton(_ mode: NotesViewMode, title: String) -> some View {
-        Button {
-            notesViewMode = mode
-        } label: {
-            Text(title)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundColor(notesViewMode == mode ? .white : AppTheme.textSecondary)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 7)
-                .background(notesViewMode == mode ? programColor : Color.gray.opacity(0.12))
-                .cornerRadius(8)
-        }
-        .buttonStyle(.plain)
-    }
-
-    private var quickNoteComposer: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text(isChinese ? "新建笔记" : "New Note")
-                    .font(.system(size: 13, weight: .semibold))
-                Spacer()
-                HStack(spacing: 6) {
-                    mentionTargetButton(title: isChinese ? "课程" : "Session", target: .session)
-                    mentionTargetButton(title: isChinese ? "复盘" : "Reflection", target: .reflections)
-                }
-            }
-
-            TextField(isChinese ? "标题" : "Title", text: $quickNoteTitle)
-                .font(.system(size: 13, weight: .medium))
-                .padding(.horizontal, 10)
-                .padding(.vertical, 8)
-                .background(Color.gray.opacity(0.08))
-                .cornerRadius(8)
-
-            TextField(isChinese ? "写下内容…" : "Write your note...", text: $quickNoteBody, axis: .vertical)
-                .lineLimit(2...4)
-                .font(.system(size: 13))
-                .padding(.horizontal, 10)
-                .padding(.vertical, 8)
-                .background(Color.gray.opacity(0.08))
-                .cornerRadius(8)
-
-            HStack {
-                Text(isChinese ? "支持 @球员 / @教练 标签" : "Supports @player / @coach mentions")
-                    .font(.system(size: 11))
-                    .foregroundStyle(.tertiary)
-                Spacer()
-                Button {
-                    appendQuickNote()
-                } label: {
-                    HStack(spacing: 5) {
-                        Image(systemName: "plus")
-                            .font(.system(size: 11, weight: .bold))
-                        Text(isChinese ? "添加" : "Add")
-                            .font(.system(size: 12, weight: .semibold))
-                    }
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(programColor)
-                    .cornerRadius(8)
-                }
-                .buttonStyle(.plain)
-                .disabled(!accessMode.canAddNotes)
-            }
-        }
-        .padding(12)
-        .background(Color.filmCard)
-        .cornerRadius(12)
-    }
-
-    private var notesCardsSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            if (notesViewMode == .sticky ? stickyNoteCards : filteredNoteCards).isEmpty {
-                VStack(spacing: 8) {
-                    Image(systemName: "note.text")
-                        .font(.system(size: 20))
-                        .foregroundStyle(.tertiary)
-                    Text(isChinese ? "还没有笔记，先创建一条。" : "No notes yet. Create your first one.")
-                        .font(.system(size: 13))
-                        .foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 20)
-                .background(Color.filmCard)
-                .cornerRadius(12)
-            } else if notesViewMode == .sticky {
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                    ForEach(stickyNoteCards.indices, id: \.self) { index in
-                        noteCardView(stickyNoteCards[index], index: index, compact: true)
-                    }
-                }
-            } else {
-                VStack(spacing: 10) {
-                    ForEach(filteredNoteCards.indices, id: \.self) { index in
-                        noteCardView(filteredNoteCards[index], index: index, compact: false)
-                    }
-                }
-            }
-        }
-    }
-
-    private func noteCardView(_ card: SessionNoteCard, index: Int, compact: Bool) -> some View {
-        let pastelColors: [Color] = [
-            Color.blue.opacity(0.14),
-            Color.pink.opacity(0.16),
-            Color.green.opacity(0.14),
-            Color.yellow.opacity(0.16),
-            Color.purple.opacity(0.14)
-        ]
-        let cardColor = pastelColors[index % pastelColors.count]
-
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .top) {
-                Text(card.title)
-                    .font(.system(size: compact ? 14 : 16, weight: .semibold))
-                    .lineLimit(compact ? 2 : 1)
-                Spacer(minLength: 6)
-                if let timeLabel = card.timeLabel {
-                    Text(timeLabel)
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            if !card.body.isEmpty {
-                Text(card.body)
-                    .font(.system(size: 12))
-                    .foregroundStyle(.secondary)
-                    .lineLimit(compact ? 3 : 2)
-            }
-
-            HStack {
-                Text(card.source == .session ? (isChinese ? "课程" : "Session") : (isChinese ? "复盘" : "Reflection"))
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color.white.opacity(0.7))
-                    .cornerRadius(7)
-                Spacer()
-                Button {
-                    if pinnedNoteIDs.contains(card.id) {
-                        pinnedNoteIDs.remove(card.id)
-                    } else {
-                        pinnedNoteIDs.insert(card.id)
-                    }
-                } label: {
-                    Image(systemName: pinnedNoteIDs.contains(card.id) ? "pin.fill" : "pin")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(.secondary)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(cardColor)
-        .cornerRadius(12)
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(Color.gray.opacity(0.12), lineWidth: 1)
-        )
-    }
-
-    private var noteTemplatesSection: some View {
-        let templates: [(String, String, NotesEditorTarget)] = [
-            (
-                isChinese ? "课程复盘" : "Session Review",
-                isChinese ? "今天有效的训练点\n- \n\n下次调整\n- " : "What worked\n- \n\nAdjust next time\n- ",
-                .reflections
-            ),
-            (
-                isChinese ? "球员观察" : "Player Observation",
-                isChinese ? "球员: @\n亮点:\n改进:\n下一步:" : "Player: @\nStrength:\nNeeds work:\nNext step:",
-                .session
-            ),
-            (
-                isChinese ? "训练计划笔记" : "Practice Plan Note",
-                isChinese ? "目标\n- \n\n关键口令\n- \n\n结束回顾\n- " : "Objective\n- \n\nKey cues\n- \n\nDebrief\n- ",
-                .session
-            )
-        ]
-
-        return VStack(alignment: .leading, spacing: 10) {
-            ForEach(Array(templates.enumerated()), id: \.offset) { _, item in
-                Button {
-                    quickNoteTitle = item.0
-                    quickNoteBody = item.1
-                    notesEditorTarget = item.2
-                    notesViewMode = .all
-                } label: {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(item.0)
-                                .font(.system(size: 14, weight: .semibold))
-                                .foregroundStyle(.primary)
-                            Text(item.1.replacingOccurrences(of: "\n", with: " "))
-                                .font(.system(size: 12))
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                        }
-                        Spacer()
-                        Image(systemName: "arrow.up.left.and.arrow.down.right")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(.secondary)
-                    }
-                    .padding(12)
-                    .background(Color.filmCard)
-                    .cornerRadius(12)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-    }
-
-    private var mentionsComposerCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Label(isChinese ? "插入标签" : "Insert Mentions", systemImage: "at")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.primary)
-                Spacer()
-            }
-
-            HStack(spacing: 8) {
-                mentionTargetButton(title: isChinese ? "课程笔记" : "Session", target: .session)
-                mentionTargetButton(title: isChinese ? "教练复盘" : "Reflections", target: .reflections)
-                Spacer()
-            }
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(enrolledStudents.prefix(12)) { student in
-                        Button {
-                            insertMention("@\(student.name)")
-                        } label: {
-                            Text("@\(student.name.components(separatedBy: " ").first ?? student.name)")
-                                .font(.system(size: 12, weight: .medium))
-                                .foregroundColor(.blue)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 7)
-                                .background(Color.blue.opacity(0.1))
-                                .cornerRadius(8)
-                        }
-                    }
-
-                    ForEach(activeCoachesForTagging) { coach in
-                        Button {
-                            insertMention("@\(coach.name)")
-                        } label: {
-                            Text("@\(coach.name.components(separatedBy: " ").first ?? coach.name)")
-                                .font(.system(size: 12, weight: .medium))
-                                .foregroundColor(.purple)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 7)
-                                .background(Color.purple.opacity(0.1))
-                                .cornerRadius(8)
-                        }
-                    }
-                }
-            }
-        }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.filmCard)
-        .cornerRadius(14)
-        .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(Color.gray.opacity(0.14), lineWidth: 1)
-        )
-    }
-
-    private func mentionTargetButton(title: String, target: NotesEditorTarget) -> some View {
-        Button {
-            notesEditorTarget = target
-            focusedNotesEditor = target
-        } label: {
-            Text(title)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundColor(notesEditorTarget == target ? .white : AppTheme.textSecondary)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 7)
-                .background(notesEditorTarget == target ? programColor : Color.gray.opacity(0.12))
-                .cornerRadius(8)
-        }
-    }
-
-    private func notionEditorCard(
-        title: String,
-        icon: String,
-        target: NotesEditorTarget,
-        text: Binding<String>,
-        placeholder: String
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Label(title, systemImage: icon)
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.primary)
-                Spacer()
-                if notesEditorTarget == target {
-                    Text(isChinese ? "编辑中" : "Editing")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundColor(programColor)
-                }
-            }
-
-            ZStack(alignment: .topLeading) {
-                TextEditor(text: text)
-                    .focused($focusedNotesEditor, equals: target)
-                    .font(.system(size: 14))
-                    .frame(minHeight: 160)
-                    .scrollContentBackground(.hidden)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 4)
-                    .background(Color.gray.opacity(0.07))
-                    .cornerRadius(10)
-                    .disabled(!accessMode.canAddNotes)
-                    .onTapGesture {
-                        notesEditorTarget = target
-                    }
-
-                if text.wrappedValue.isEmpty {
-                    Text(placeholder)
-                        .font(.system(size: 13))
-                        .foregroundStyle(.tertiary)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 14)
-                }
-            }
-        }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.filmCard)
-        .cornerRadius(14)
-        .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(Color.gray.opacity(0.14), lineWidth: 1)
         )
     }
 
@@ -4868,49 +4090,6 @@ struct FlightySessionPageView: View {
         return clean + notesDelimiter + entry
     }
 
-    private func noteCards(from text: String, source: NotesEditorTarget) -> [SessionNoteCard] {
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return [] }
-
-        return trimmed
-            .components(separatedBy: notesDelimiter)
-            .enumerated()
-            .compactMap { index, raw in
-                let cleanEntry = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-                guard !cleanEntry.isEmpty else { return nil }
-
-                let lines = cleanEntry.components(separatedBy: .newlines)
-                let title = lines.first(where: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) ?? (isChinese ? "未命名" : "Untitled")
-                let timeLine = lines.first(where: {
-                    $0.lowercased().hasPrefix("time:") || $0.hasPrefix("时间:") || $0.hasPrefix("时间：")
-                })
-
-                let body = lines
-                    .dropFirst()
-                    .filter {
-                        let lowered = $0.lowercased()
-                        return !lowered.hasPrefix("time:") && !$0.hasPrefix("时间:") && !$0.hasPrefix("时间：")
-                    }
-                    .joined(separator: "\n")
-                    .trimmingCharacters(in: .whitespacesAndNewlines)
-
-                let timeLabel = timeLine?
-                    .replacingOccurrences(of: "Time:", with: "")
-                    .replacingOccurrences(of: "time:", with: "")
-                    .replacingOccurrences(of: "时间:", with: "")
-                    .replacingOccurrences(of: "时间：", with: "")
-                    .trimmingCharacters(in: .whitespacesAndNewlines)
-
-                return SessionNoteCard(
-                    id: "\(source == .session ? "s" : "r")-\(index)-\(title)",
-                    title: title,
-                    body: body,
-                    source: source,
-                    timeLabel: timeLabel
-                )
-            }
-    }
-    
     private func afterClassCard<Content: View>(_ title: String, icon: String, tint: Color,
                                                @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -5014,24 +4193,6 @@ struct FlightySessionPageView: View {
     }
     
     // MARK: - Actions
-    private func toggleAttendance(for studentId: UUID) {
-        let willBePresent: Bool
-        if session.actualAttendeeIds.contains(studentId) {
-            session.actualAttendeeIds.removeAll { $0 == studentId }
-            willBePresent = false
-        } else {
-            session.actualAttendeeIds.append(studentId)
-            session.excusedAbsences.removeAll { $0 == studentId }
-            willBePresent = true
-        }
-        // Field-level write — see `setAttendanceState` for rationale.
-        dataManager.setStudentAttendanceState(
-            sessionId: session.id,
-            studentId: studentId,
-            state: willBePresent ? .present : .absent
-        )
-    }
-    
     private func skipSession(reason: SkipReason) {
         SessionLifecycle.apply(.skip(reason), to: &session)
         saveSession()
@@ -5145,134 +4306,6 @@ private enum DrillLibraryVisibility: String, CaseIterable {
         switch self {
         case .privateOnly: return "仅自己"
         case .shared: return "共享给教练"
-        }
-    }
-}
-
-private struct QuickCreateDrillInput {
-    let title: String
-    let steps: [String]
-    let details: String
-    let durationMinutes: Int
-    let difficulty: DifficultyLevel
-    let visibility: DrillLibraryVisibility
-}
-
-private struct QuickCreateDrillSheet: View {
-    @Environment(\.dismiss) private var dismiss
-
-    let section: CurriculumSection
-    let onCreate: (QuickCreateDrillInput) -> Void
-
-    @State private var title = ""
-    @State private var details = ""
-    @State private var stepsText = ""
-    @State private var durationMinutes = 10
-    @State private var difficulty: DifficultyLevel = .beginner
-    @State private var visibility: DrillLibraryVisibility = .privateOnly
-
-    private let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 14) {
-                    TextField(isChinese ? "训练标题" : "Drill title", text: $title)
-                        .font(.system(size: 15, weight: .medium))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 11)
-                        .background(Color.filmCard)
-                        .cornerRadius(10)
-
-                    TextField(isChinese ? "训练描述（可选）" : "Description (optional)", text: $details, axis: .vertical)
-                        .lineLimit(2...4)
-                        .font(.system(size: 14))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 10)
-                        .background(Color.filmCard)
-                        .cornerRadius(10)
-
-                    TextField(
-                        isChinese ? "步骤（每行一个）" : "Steps (one per line)",
-                        text: $stepsText,
-                        axis: .vertical
-                    )
-                    .lineLimit(3...6)
-                    .font(.system(size: 14))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
-                    .background(Color.filmCard)
-                    .cornerRadius(10)
-
-                    HStack(spacing: 10) {
-                        Picker(isChinese ? "时长" : "Duration", selection: $durationMinutes) {
-                            ForEach([5, 8, 10, 12, 15, 20, 25, 30], id: \.self) { value in
-                                Text(isChinese ? "\(value) 分钟" : "\(value) min").tag(value)
-                            }
-                        }
-                        .pickerStyle(.menu)
-
-                        Picker(isChinese ? "难度" : "Difficulty", selection: $difficulty) {
-                            ForEach(DifficultyLevel.allCases, id: \.self) { level in
-                                Text(level.displayName).tag(level)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
-                    .background(Color.filmCard)
-                    .cornerRadius(10)
-
-                    Picker(isChinese ? "可见性" : "Visibility", selection: $visibility) {
-                        ForEach(DrillLibraryVisibility.allCases, id: \.self) { option in
-                            Text(isChinese ? option.chineseTitle : option.title).tag(option)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
-                    .background(Color.filmCard)
-                    .cornerRadius(10)
-                }
-                .padding(16)
-            }
-            .filmRoomPage()
-            .navigationTitle(isChinese ? "快速创建训练" : "Quick Create Drill")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(isChinese ? "取消" : "Cancel") { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(isChinese ? "添加" : "Add") {
-                        let steps = stepsText
-                            .split(separator: "\n")
-                            .map { String($0).trimmingCharacters(in: .whitespacesAndNewlines) }
-                            .filter { !$0.isEmpty }
-
-                        onCreate(
-                            QuickCreateDrillInput(
-                                title: title,
-                                steps: steps,
-                                details: details,
-                                durationMinutes: durationMinutes,
-                                difficulty: difficulty,
-                                visibility: visibility
-                            )
-                        )
-                        dismiss()
-                    }
-                    .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                }
-            }
-            .onAppear {
-                switch section {
-                case .warmup: durationMinutes = 8
-                case .main: durationMinutes = 12
-                case .cooldown: durationMinutes = 10
-                }
-            }
         }
     }
 }
@@ -5507,19 +4540,16 @@ struct SmartDrillPickerSheet: View {
     }
 }
 
-// MARK: - DrillItem extension for intensity
-extension DrillItem {
-    var intensity: Int {
-        switch difficulty {
-        case .beginner: return 3
-        case .intermediate: return 6
-        case .advanced: return 9
-        }
-    }
-}
-
-
 // MARK: - Manage Session Students Sheet
+/// Who is expected at THIS session.
+///
+/// 4 Dec 2026 (the session audit): it edited the session's stored roster
+/// live, so Cancel did not cancel; on a session whose stored roster is empty
+/// (it reads the class's enrolment) it opened on "0 selected", and ticking
+/// one athlete made that athlete the only one expected; and "Select All" put
+/// EVERY athlete in the app on the roster — after the first mark each of them
+/// was inferred absent and charged. Now it opens on who is expected, edits a
+/// draft, and its one shortcut puts the class's own roster back.
 struct ManageSessionStudentsSheet: View {
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) var dismiss
@@ -5527,6 +4557,13 @@ struct ManageSessionStudentsSheet: View {
     let onSave: () -> Void
     
     @State private var searchText = ""
+    @State private var draft: [UUID] = []
+    @State private var loaded = false
+
+    /// The class's own roster (nil for a session with no class).
+    private var classRoster: [UUID]? {
+        session.programId.flatMap { id in dataManager.programs.first { $0.id == id } }?.enrolledStudentIds
+    }
     
     private let isChinese = LocalizationManager.shared.currentLanguage == .chinese
     
@@ -5554,35 +4591,27 @@ struct ManageSessionStudentsSheet: View {
             VStack(spacing: 0) {
                 // Quick actions
                 HStack(spacing: 12) {
-                    Button {
-                        session.attendeeIds = allStudents.map { $0.id }
-                    } label: {
-                        Text(isChinese ? "全选" : "Select All")
-                            .font(.footnote.weight(.medium))
+                    if let classRoster {
+                        Button {
+                            draft = classRoster
+                        } label: {
+                            Text(isChinese ? "恢复为本班学员" : "Back to the class roster")
+                                .font(.footnote.weight(.medium))
+                        }
+                        .buttonStyle(.bordered)
+                        .buttonBorderShape(.capsule)
+                        .controlSize(.small)
+                        .disabled(Set(draft) == Set(classRoster))
+                        .accessibilityIdentifier("sessionRoster.reset")
                     }
-                    .buttonStyle(.borderedProminent)
-                    .buttonBorderShape(.capsule)
-                    .controlSize(.small)
-                    .tint(Color.accentColor)
-
-                    Button(role: .destructive) {
-                        session.attendeeIds = []
-                    } label: {
-                        Text(isChinese ? "清除" : "Clear")
-                            .font(.footnote.weight(.medium))
-                    }
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.capsule)
-                    .controlSize(.small)
-                    .tint(.secondary)
 
                     Spacer()
 
-                    Text("\(session.attendeeIds.count) \(isChinese ? "已选" : "selected")")
+                    Text("\(draft.count) \(isChinese ? "已选" : "selected")")
                         .font(.footnote.weight(.semibold))
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
-                        .contentTransition(.numericText(value: Double(session.attendeeIds.count)))
+                        .contentTransition(.numericText(value: Double(draft.count)))
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
@@ -5591,13 +4620,13 @@ struct ManageSessionStudentsSheet: View {
                 // Student list
                 List {
                     ForEach(filteredStudents) { student in
-                        let isSelected = session.attendeeIds.contains(student.id)
+                        let isSelected = draft.contains(student.id)
 
                         Button {
                             if isSelected {
-                                session.attendeeIds.removeAll { $0 == student.id }
+                                draft.removeAll { $0 == student.id }
                             } else {
-                                session.attendeeIds.append(student.id)
+                                draft.append(student.id)
                             }
                         } label: {
                             HStack(spacing: 12) {
@@ -5636,6 +4665,12 @@ struct ManageSessionStudentsSheet: View {
             .searchable(text: $searchText, prompt: isChinese ? "搜索学员" : "Search students")
             .navigationTitle(isChinese ? "管理学员" : "Manage Students")
             .navigationBarTitleDisplayModeCompat(.inline)
+            .onAppear {
+                guard !loaded else { return }
+                loaded = true
+                // Who is expected now: the session's own roster, else the class's.
+                draft = Array(AttendanceMath.expectedIds(of: session, programs: dataManager.programs))
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(isChinese ? "取消" : "Cancel") {
@@ -5644,6 +4679,7 @@ struct ManageSessionStudentsSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(isChinese ? "完成" : "Done") {
+                        session.attendeeIds = draft
                         onSave()
                         dismiss()
                     }

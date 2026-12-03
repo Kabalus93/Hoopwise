@@ -1,39 +1,24 @@
 import SwiftUI
 
 // MARK: - Add Phase Onboarding View
-/// One-question-per-screen flow for adding (or editing) a phase, mirroring
+/// One-question-per-screen flow for adding a phase, mirroring
 /// `AddProgramOnboardingView`. Replaces the legacy two-field `AddPhaseView`.
 ///
-/// Three entry shapes:
+/// Two entry shapes:
 /// 1. **New phase, blank** — coach taps "Add Phase" on a program. Steps run
-///    template → basics → duration → focus → objectives → load → review.
+///    template → basics → duration → focus → objectives → review.
 /// 2. **New phase, prefilled from a template** — coach picked a template in
 ///    step 0; the rest of the flow is review-style with editable defaults.
-/// 3. **Edit existing phase** — caller passes `editing:`. Step 0 is skipped.
 struct AddPhaseOnboardingView: View {
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
 
     let program: Program
     let nextPhaseNumber: Int
-    /// When set, the flow edits this phase in place instead of creating a new one.
-    let editing: MicroCycle?
 
-    init(program: Program, nextPhaseNumber: Int, editing: MicroCycle? = nil) {
+    init(program: Program, nextPhaseNumber: Int) {
         self.program = program
         self.nextPhaseNumber = nextPhaseNumber
-        self.editing = editing
-
-        if let edit = editing {
-            _title = State(initialValue: edit.title)
-            _weeks = State(initialValue: edit.durationWeeks)
-            _focus = State(initialValue: Set(edit.focus))
-            _objectives = State(initialValue: edit.objectives.isEmpty ? [""] : edit.objectives)
-            _intensity = State(initialValue: edit.intensity)
-            _volume = State(initialValue: edit.volume)
-            _coachingNote = State(initialValue: edit.description ?? "")
-            _suggestedDrillIds = State(initialValue: edit.suggestedDrillIds)
-        }
     }
 
     // MARK: - State
@@ -48,17 +33,14 @@ struct AddPhaseOnboardingView: View {
     @State private var intensity: Int = 5
     @State private var volume: Int = 5
     @State private var coachingNote: String = ""
-    @State private var suggestedDrillIds: [UUID] = []
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
-    private var isSpanish: Bool { LocalizationManager.shared.currentLanguage == .spanish }
-    private var isEditing: Bool { editing != nil }
     private var availableTemplates: [PhaseTemplate] {
         PhaseTemplateStore.shared.defaultPhases(for: program.ageGroup)
     }
 
     enum Step: Int, CaseIterable {
-        case template, basics, duration, focus, objectives, load, review
+        case template, basics, duration, focus, objectives, review
 
         var title: LocalizedTriple {
             switch self {
@@ -67,7 +49,6 @@ struct AddPhaseOnboardingView: View {
             case .duration:   return .init(en: "How long?", zh: "持续多久？", es: "¿Cuánto dura?")
             case .focus:      return .init(en: "Focus areas", zh: "训练重点", es: "Áreas de enfoque")
             case .objectives: return .init(en: "Objectives", zh: "目标", es: "Objetivos")
-            case .load:       return .init(en: "Intensity & volume", zh: "强度与训练量", es: "Intensidad y volumen")
             case .review:     return .init(en: "Ready to add", zh: "准备添加", es: "Listo para añadir")
             }
         }
@@ -89,9 +70,6 @@ struct AddPhaseOnboardingView: View {
             case .objectives: return .init(en: "What does success look like? Tap a suggestion or write your own.",
                                           zh: "成功是什么样子？点击建议或自己输入。",
                                           es: "¿Qué es éxito? Toca una sugerencia o escribe la tuya.")
-            case .load:       return .init(en: "Calibrate effort level. FEB recommendations appear below the sliders.",
-                                          zh: "校准训练强度。滑杆下方有 FEB 推荐值。",
-                                          es: "Calibra la carga. Las recomendaciones FEB aparecen bajo los deslizadores.")
             case .review:     return .init(en: "Quick check before saving.",
                                           zh: "保存前快速确认。",
                                           es: "Revisión rápida antes de guardar.")
@@ -99,14 +77,13 @@ struct AddPhaseOnboardingView: View {
         }
     }
 
-    /// Steps actually shown in the flow (template skipped when editing or
-    /// when no presets are available for this age group).
+    /// Steps actually shown in the flow (template skipped when no presets
+    /// are available for this age group).
     private var activeSteps: [Step] {
         // No "Intensity & volume" question (4 Dec 2026): the two numbers were
         // asked, stored and shown on the phase page, and nothing ever read
         // them. A phase keeps whatever it already holds.
-        let all = Step.allCases.filter { $0 != .load }
-        if isEditing { return Array(all.dropFirst()) }
+        let all = Step.allCases
         if availableTemplates.isEmpty { return Array(all.dropFirst()) }
         return all
     }
@@ -125,7 +102,6 @@ struct AddPhaseOnboardingView: View {
                     case .duration:   durationStep
                     case .focus:      focusStep
                     case .objectives: objectivesStep
-                    case .load:       loadStep
                     case .review:     reviewStep
                     }
                 }
@@ -207,9 +183,7 @@ struct AddPhaseOnboardingView: View {
 
     private var continueLabel: String {
         if step == .review {
-            return isEditing
-                ? localized(en: "Save Changes", zh: "保存更改", es: "Guardar cambios")
-                : localized(en: "Add Phase", zh: "添加阶段", es: "Añadir fase")
+            return localized(en: "Add Phase", zh: "添加阶段", es: "Añadir fase")
         }
         return localized(en: "Continue", zh: "继续", es: "Continuar")
     }
@@ -550,69 +524,6 @@ struct AddPhaseOnboardingView: View {
         }
     }
 
-    private var loadStep: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                stepHeader(.load)
-
-                VStack(spacing: 12) {
-                    sliderRow(
-                        label: localized(en: "Intensity", zh: "强度", es: "Intensidad"),
-                        value: $intensity
-                    )
-                    sliderRow(
-                        label: localized(en: "Volume", zh: "训练量", es: "Volumen"),
-                        value: $volume
-                    )
-                }
-                .padding(.horizontal, 16)
-
-                Text(loadHint)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 24)
-                    .padding(.top, 4)
-
-                Spacer(minLength: 40)
-            }
-        }
-    }
-
-    private func sliderRow(label: String, value: Binding<Int>) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text(label)
-                    .font(.body.weight(.medium))
-                Spacer()
-                Text("\(value.wrappedValue) / 10")
-                    .font(.body.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(Color.accentColor)
-            }
-            Slider(
-                value: Binding(
-                    get: { Double(value.wrappedValue) },
-                    set: { value.wrappedValue = Int($0.rounded()) }
-                ),
-                in: 1...10,
-                step: 1
-            )
-        }
-        .padding(14)
-        .background(.filmUltraThinMaterial, in: .rect(cornerRadius: 14))
-    }
-
-    private var loadHint: String {
-        // Pull a hint from the picked template; otherwise stay generic.
-        if let note = selectedTemplate?.coachingNote.resolve(), !note.isEmpty {
-            return note
-        }
-        return localized(
-            en: "FEB rule of thumb: technique blocks run 6/7, competition peaks at 8/9, recovery drops to 3/4.",
-            zh: "FEB 经验：技术阶段 6/7，比赛阶段 8/9，恢复阶段 3/4。",
-            es: "Regla FEB: técnica 6/7, competición 8/9, recuperación 3/4."
-        )
-    }
-
     private var reviewStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -669,82 +580,45 @@ struct AddPhaseOnboardingView: View {
         let cleanObjectives = objectives.map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
 
-        if let edit = editing {
-            var updated = edit
-            updated.title = title
-            updated.durationWeeks = weeks
-            updated.focus = Array(focus)
-            updated.objectives = cleanObjectives
-            updated.intensity = intensity
-            updated.volume = volume
-            updated.description = coachingNote.isEmpty ? nil : coachingNote
-            updated.suggestedDrillIds = matchSuggestedDrills(for: Array(focus))
-            updated.updatedAt = Date()
-            dataManager.updateMicroCycle(updated)
-        } else {
-            // Anchor the new phase at the end of the existing chain so calendar
-            // order stays consistent with phaseNumber.
-            // The day after the class's LATEST phase ends, never before today
-            // (it took "the last phase" by number, fell back to the class's
-            // END date, and could start a phase months ago); the window is
-            // inclusive — three weeks are 21 days.
-            let cal = Calendar.current
-            let existing = dataManager.microCycles.filter { $0.programId == program.id }
-            let today = cal.startOfDay(for: Date())
-            let afterLast = existing.compactMap(\.endDate).max()
-                .flatMap { cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: $0)) }
-            let startDate = max(afterLast ?? today, today)
-            let endDate = cal.date(byAdding: .day, value: weeks * 7 - 1, to: startDate) ?? startDate
+        // Anchor the new phase at the end of the existing chain so calendar
+        // order stays consistent with phaseNumber.
+        // The day after the class's LATEST phase ends, never before today
+        // (it took "the last phase" by number, fell back to the class's
+        // END date, and could start a phase months ago); the window is
+        // inclusive — three weeks are 21 days.
+        let cal = Calendar.current
+        let existing = dataManager.microCycles.filter { $0.programId == program.id }
+        let today = cal.startOfDay(for: Date())
+        let afterLast = existing.compactMap(\.endDate).max()
+            .flatMap { cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: $0)) }
+        let startDate = max(afterLast ?? today, today)
+        let endDate = cal.date(byAdding: .day, value: weeks * 7 - 1, to: startDate) ?? startDate
 
-            let phase = MicroCycle(
-                programId: program.id,
-                phaseNumber: (existing.map(\.phaseNumber).max() ?? 0) + 1,
-                title: title,
-                focus: Array(focus),
-                durationWeeks: weeks,
-                description: coachingNote.isEmpty ? nil : coachingNote,
-                objectives: cleanObjectives,
-                // No "suggested drills": it stored every drill of a matching
-                // legacy category, and the Parent Guide printed the first four
-                // as the phase's examples. With none, that page shows the
-                // drills the phase's sessions actually used.
-                suggestedDrillIds: [],
-                startDate: startDate,
-                endDate: endDate,
-                intensity: intensity,
-                volume: volume
-            )
-            dataManager.addMicroCycle(phase)
-            // Materialize the phase's sessions on the program's recurring
-            // weekday(s) so the new phase shows up in the calendar
-            // immediately. No-op if the program has no recurring days.
-            dataManager.materializeSessions(for: phase, includePast: false)
-            dataManager.normalizePhaseNumbers(programId: program.id)
-        }
+        let phase = MicroCycle(
+            programId: program.id,
+            phaseNumber: (existing.map(\.phaseNumber).max() ?? 0) + 1,
+            title: title,
+            focus: Array(focus),
+            durationWeeks: weeks,
+            description: coachingNote.isEmpty ? nil : coachingNote,
+            objectives: cleanObjectives,
+            // No "suggested drills": it stored every drill of a matching
+            // legacy category, and the Parent Guide printed the first four
+            // as the phase's examples. With none, that page shows the
+            // drills the phase's sessions actually used.
+            suggestedDrillIds: [],
+            startDate: startDate,
+            endDate: endDate,
+            intensity: intensity,
+            volume: volume
+        )
+        dataManager.addMicroCycle(phase)
+        // Materialize the phase's sessions on the program's recurring
+        // weekday(s) so the new phase shows up in the calendar
+        // immediately. No-op if the program has no recurring days.
+        dataManager.materializeSessions(for: phase, includePast: false)
+        dataManager.normalizePhaseNumbers(programId: program.id)
         dismiss()
-    }
-
-    /// Best-effort match: pick drill IDs whose categories or tags overlap with
-    /// the picked focus areas. Empty when the coach has no matching drills.
-    private func matchSuggestedDrills(for focus: [TrainingFocus]) -> [UUID] {
-        guard !focus.isEmpty else { return [] }
-        let focusSet = Set(focus)
-        return dataManager.drills.compactMap { drill -> UUID? in
-            let categoryFocus = mapCategoryToFocus(drill.category)
-            return focusSet.contains(categoryFocus) ? drill.id : nil
-        }
-    }
-
-    private func mapCategoryToFocus(_ category: DrillCategory) -> TrainingFocus {
-        switch category {
-        case .shooting:     return .shooting
-        case .offense:      return .teamPlay
-        case .defense:      return .defense
-        case .skills:       return .ballHandling
-        case .conditioning: return .conditioning
-        case .warmup:       return .conditioning
-        case .cooldown:     return .recovery
-        }
     }
 
     // MARK: - Localization helper

@@ -2202,13 +2202,6 @@ class SwiftDataManager: ObservableObject {
         }
     }
 
-    /// Sets the header-image URL for a session.
-    func setSessionHeaderImageURL(sessionId: UUID, url: String?) {
-        mutateSession(id: sessionId, reason: .manualEdit) { sd in
-            sd.headerImageURL = url
-        }
-    }
-
     /// Sets or clears the attendance-photo relative path.
     /// THE writer of a session's tracked shooting results (21 Nov 2026 —
     /// they vanished: whole-session saves from stale copies wrote the plan
