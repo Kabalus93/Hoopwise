@@ -109,7 +109,10 @@ struct FlightyProgramDetailView: View {
     private var scheduleDisplay: String {
         let days = program.recurringDays
         if days.isEmpty {
-            return "No schedule set"
+            let zh = LocalizationManager.shared.currentLanguage == .chinese
+            return SessionPrivacy.isPrivate(program)
+                ? (zh ? "单独约课" : "Booked one lesson at a time")
+                : (zh ? "没有固定上课日" : "No fixed day")
         }
         let dayNames = days.map { $0.shortName }.joined(separator: ", ")
         if let time = program.defaultSessionTime {
@@ -349,10 +352,10 @@ struct FlightyProgramDetailView: View {
             ) { ids in
                 let unique = Array(NSOrderedSet(array: ids)) as? [UUID] ?? ids
                 selectedStudentIds = Set(unique)
-                var updated = program
-                updated.enrolledStudentIds = unique
-                dataManager.updateProgram(updated)
-                program = updated
+                // Through the enrolment writers (it wrote the roster alone, so
+                // an athlete's own class pointer fell out of step).
+                dataManager.setClassRoster(programId: program.id, to: unique)
+                refreshProgramFromDataManager()
             }
         }
         .sheet(isPresented: $showingAddPhase) {
@@ -1112,6 +1115,20 @@ struct FlightyMicroCycleDetailView: View {
 
     @State private var showingAddSession = false
     @State private var showingEditPhase = false
+
+    /// The class as stored now.
+    private var storedProgram: Program? {
+        program.flatMap { p in dataManager.programs.first { $0.id == p.id } } ?? program
+    }
+
+    /// One of the Guide's own phases, and its number in the pathway. Its
+    /// words, sessions and drills come from the Guide: Edit Phase would be
+    /// erased by the next match, a recurring drill would take twenty sessions
+    /// off the Guide at once, and a session is added from the class's
+    /// Schedule card (which fills it) — so this page offers none of them.
+    private var guidePhaseNumber: Int? {
+        storedProgram?.skillTargets?.guide?.guidePhaseIds.first { $0.value == microCycle.id }?.key
+    }
     
     var phaseSessions: [SessionEvent] {
         dataManager.sessionEvents
@@ -1156,17 +1173,22 @@ struct FlightyMicroCycleDetailView: View {
         .navigationBarTitleDisplayModeCompat(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .navigationBarTrailingCompat) {
-                Button {
-                    showingEditPhase = true
-                } label: {
-                    Label(LocalizationManager.shared.currentLanguage == .chinese ? "编辑阶段" : "Edit Phase",
-                          systemImage: "pencil")
-                }
-                .accessibilityIdentifier("phase.edit")
-                Button {
-                    showingAddSession = true
-                } label: {
-                    Image(systemName: "plus")
+                if guidePhaseNumber == nil {
+                    Button {
+                        showingEditPhase = true
+                    } label: {
+                        Label(LocalizationManager.shared.currentLanguage == .chinese ? "编辑阶段" : "Edit Phase",
+                              systemImage: "pencil")
+                    }
+                    .accessibilityIdentifier("phase.edit")
+                    if storedProgram != nil {
+                        Button {
+                            showingAddSession = true
+                        } label: {
+                            Image(systemName: "plus")
+                        }
+                        .accessibilityLabel(LocalizationManager.shared.currentLanguage == .chinese ? "添加一节课" : "Add a session")
+                    }
                 }
             }
         }
@@ -1175,11 +1197,10 @@ struct FlightyMicroCycleDetailView: View {
                 .environmentObject(dataManager)
         }
         .sheet(isPresented: $showingAddSession) {
-            FlightyCreateSessionView(
-                microCycle: microCycle,
-                program: program,
-                sessionNumber: phaseSessions.count + 1
-            )
+            if let storedProgram {
+                AddClassSessionSheet(program: storedProgram, phase: microCycle)
+                    .environmentObject(dataManager)
+            }
         }
     }
 
@@ -1207,7 +1228,8 @@ struct FlightyMicroCycleDetailView: View {
     private var phaseHeader: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                Text((isChinese ? "阶段 " : "PHASE ") + "\(microCycle.phaseNumber)")
+                Text(guidePhaseNumber.map { isChinese ? "指南第 \($0) 阶段" : "GUIDE PHASE \($0)" }
+                     ?? ((isChinese ? "阶段 " : "PHASE ") + "\(microCycle.phaseNumber)"))
                     .font(.caption.weight(.bold))
                     .monospaced()
                     .foregroundStyle(accentColor)
@@ -1233,6 +1255,13 @@ struct FlightyMicroCycleDetailView: View {
                 Text(description)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+            }
+            if guidePhaseNumber != nil {
+                Text(isChinese ? "这个阶段跟着训练指南走：它的内容、课和训练都来自指南。想改某一节课，就在那节课里改；更换路径、阶段或加课，在训练班页面。"
+                               : "This phase follows the Guide: its words, sessions and drills come from it. Change one session on that session; change the pathway or phase, or add sessions, on the class page.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("phase.fromGuide")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1289,6 +1318,7 @@ struct FlightyMicroCycleDetailView: View {
             HStack {
                 sectionHeader(isChinese ? "课程" : "SESSIONS", count: phaseSessions.count)
                 Spacer()
+                if guidePhaseNumber == nil, storedProgram != nil {
                 Button {
                     showingAddSession = true
                 } label: {
@@ -1299,11 +1329,12 @@ struct FlightyMicroCycleDetailView: View {
                 .buttonStyle(.bordered)
                 .controlSize(.small)
                 .tint(accentColor)
+                }
             }
 
             if phaseSessions.isEmpty {
                 Button {
-                    showingAddSession = true
+                    if guidePhaseNumber == nil, storedProgram != nil { showingAddSession = true }
                 } label: {
                     HStack(spacing: 12) {
                         Image(systemName: "calendar.badge.plus")
@@ -1316,7 +1347,9 @@ struct FlightyMicroCycleDetailView: View {
                             Text(isChinese ? "尚未排程" : "No sessions scheduled")
                                 .font(.callout.weight(.medium))
                                 .foregroundStyle(.primary)
-                            Text(isChinese ? "点按以创建第一节课" : "Tap to schedule the first one")
+                            Text(guidePhaseNumber != nil
+                                 ? (isChinese ? "在训练班页面的“日程”里加课" : "Add sessions from Schedule on the class page")
+                                 : (isChinese ? "点按以创建第一节课" : "Tap to schedule the first one"))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }

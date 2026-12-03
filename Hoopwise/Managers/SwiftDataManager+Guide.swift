@@ -33,6 +33,8 @@ extension SwiftDataManager {
         targets.guide = guide
         program.skillTargets = targets
         updateProgram(program)
+        // A class on the Guide has no cycle to plan.
+        CyclePlanner.cancelReminder(programId: programId)
         if alignPhases { alignGuidePhases(programId: programId, now: now) }
         return fillGuideSessions(programId: programId, replacePlanned: replacePlanned, now: now)
     }

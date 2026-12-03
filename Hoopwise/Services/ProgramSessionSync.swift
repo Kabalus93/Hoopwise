@@ -55,7 +55,11 @@ enum ProgramSessionSync {
             var touched = false
             let length = s.endTime.timeIntervalSince(s.startTime)
 
-            if timeChanged, let newTime, oldTime == nil || hm(s.startTime, cal) == oldTime!,
+            // Only sessions still AT the class's old time follow. A class with
+            // no time of day (a private client booked lesson by lesson) has no
+            // such sessions: setting a time there used to move EVERY upcoming
+            // lesson to it (4 Dec 2026).
+            if timeChanged, let newTime, let oldTime, hm(s.startTime, cal) == oldTime,
                let moved = cal.date(bySettingHour: newTime.hour, minute: newTime.minute, second: 0, of: s.startTime),
                moved > now {
                 s.startTime = moved
@@ -144,16 +148,21 @@ enum ProgramSessionSync {
     /// still teaches its plan from where it is, and only the last plans (as
     /// many as classes removed) have no class. Returns the remaining classes
     /// whose plan changed, and how many plans were left over.
+    /// `fresh` = sessions created a moment ago for newly added days: they
+    /// take plans, but their own emptiness is not part of the sequence (with
+    /// them counted, adding and removing days at once handed every other
+    /// plan to nobody).
     static func reflowPlans(removing removedIds: Set<UUID>, programId: UUID,
-                            sessions: [SessionEvent], now: Date = Date()) -> (updated: [SessionEvent], leftOver: Int) {
+                            sessions: [SessionEvent], fresh: Set<UUID> = [],
+                            now: Date = Date()) -> (updated: [SessionEvent], leftOver: Int) {
         let all = upcoming(of: programId, in: sessions, now: now)
         // Every class's plan in order, empty ones included, so a class the
         // coach left unplanned stays a gap instead of being filled.
-        let plans = all.map(\.curriculum)
+        let plans = all.filter { !fresh.contains($0.id) }.map(\.curriculum)
         var kept = all.filter { !removedIds.contains($0.id) }
         guard plans.contains(where: { $0.totalDrillCount > 0 }) else { return ([], 0) }
         var updated: [SessionEvent] = []
-        for i in kept.indices where kept[i].curriculum != plans[i] {
+        for i in kept.indices where i < plans.count && kept[i].curriculum != plans[i] {
             kept[i].curriculum = plans[i]
             updated.append(kept[i])
         }

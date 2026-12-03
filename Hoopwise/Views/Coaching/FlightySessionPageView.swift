@@ -104,6 +104,13 @@ struct FlightySessionPageView: View {
     /// The notes as this page last took them from (or wrote them to) the
     /// store. Text that differs from it was typed here and is not saved yet.
     @State private var notesBaseline: (notes: String?, coachNotes: String?)?
+    /// The store's stamp for this session as last taken from it or written to
+    /// it. A refresh takes the stored plan whenever the store's stamp DIFFERS
+    /// from this — it used to ask "is the store newer than my copy", and every
+    /// save here pushed this copy's own clock forward, so a change made on
+    /// another device a minute earlier and synced late was ignored, then
+    /// written back over by the next save (4 Dec 2026).
+    @State private var storeStamp: Date?
     private var notesDirty: Bool {
         guard let base = notesBaseline else { return false }
         return base.notes != session.notes || base.coachNotes != session.coachNotes
@@ -240,7 +247,7 @@ struct FlightySessionPageView: View {
                         Label(location, systemImage: "mappin").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                     }
                     if let phase = parentPhase {
-                        Text(isChinese ? "阶段 \(phase.phaseNumber) · \(phase.title)" : "Phase \(phase.phaseNumber) · \(phase.title)")
+                        Text(phaseLine(phase, separator: " · "))
                             .font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                     }
                     Spacer(minLength: 0)
@@ -463,7 +470,10 @@ struct FlightySessionPageView: View {
                         }
 
                         // Cancel session - available for any status except already cancelled
-                        if session.status != .cancelled {
+                        // Only where the lifecycle allows it (scheduled or
+                        // under way): on a completed or skipped session the
+                        // question was asked and nothing happened.
+                        if SessionLifecycle.isAllowed(.cancel, from: session.status) {
                             Divider()
                             Button(role: .destructive, action: { showingCancelConfirmation = true }) {
                                 Label(LocalizationManager.shared.currentLanguage == .chinese ? "取消课程" : "Cancel Session", systemImage: "xmark.circle.fill")
@@ -681,7 +691,8 @@ struct FlightySessionPageView: View {
         if session.curriculum.clips != fresh.curriculum.clips { session.curriculum.clips = fresh.curriculum.clips }
 
         // Bail early when nothing else has changed downstream.
-        guard fresh.updatedAt > session.updatedAt else { return }
+        guard fresh.updatedAt != (storeStamp ?? session.updatedAt) else { return }
+        storeStamp = fresh.updatedAt
 
         session.title = fresh.title
         session.date = fresh.date
@@ -807,7 +818,7 @@ struct FlightySessionPageView: View {
 
             // Phase info
             if let phase = parentPhase {
-                Text(LocalizationManager.shared.currentLanguage == .chinese ? "阶段 \(phase.phaseNumber): \(phase.title)" : "Phase \(phase.phaseNumber): \(phase.title)")
+                Text(phaseLine(phase, separator: ": "))
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.white.opacity(0.7))
             }
@@ -1224,6 +1235,16 @@ struct FlightySessionPageView: View {
     }
 
     /// This session's place in the Guide, when its plan follows it.
+    /// "Phase 6: …", or for one of the Guide's own phases its number IN THE
+    /// GUIDE — the header read "Phase 6" over a Guide bar reading "Phase 3".
+    private func phaseLine(_ phase: MicroCycle, separator: String) -> String {
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        if let n = parentProgram?.skillTargets?.guide?.guidePhaseIds.first(where: { $0.value == phase.id })?.key {
+            return (zh ? "指南第 \(n) 阶段" : "Guide phase \(n)") + separator + phase.title
+        }
+        return (zh ? "阶段 \(phase.phaseNumber)" : "Phase \(phase.phaseNumber)") + separator + phase.title
+    }
+
     private var guideContext: GuideSessionContext? {
         GuideSessionContext.make(session, programs: dataManager.programs)
     }
@@ -1305,7 +1326,7 @@ struct FlightySessionPageView: View {
                         canEdit: accessMode.canEdit,
                         curriculum: $session.curriculum,
                         onChange: saveSession)
-                } else if session.curriculum.guide != nil {
+                } else if guideContext != nil {
                     // A class following the Guide plans from its pathway, not
                     // from Generate Plan (1 Dec 2026).
                     GuideSessionCard(session: session, canEdit: accessMode.canEdit,
@@ -1325,7 +1346,7 @@ struct FlightySessionPageView: View {
                     curriculum: session.curriculum,
                     drills: dataManager.drills,
                     teams: dataManager.teams,
-                    phaseFocus: parentPhase?.focus ?? [],
+                    phaseFocus: guideContext != nil ? [] : (parentPhase?.focus ?? []),
                     skillTargets: parentProgram?.skillTargets,
                     teamSkills: teamFocusSkills,
                     groupRatings: DrillPlanGenerator.groupRatings(
@@ -1579,6 +1600,12 @@ struct FlightySessionPageView: View {
         }
         merged.plays = session.curriculum.plays
         merged.rules = session.curriculum.rules
+        // The coaches playing in a scrimmage, the team and the game plan are
+        // not part of a generated plan: they stay (Generate dropped the
+        // coaches from a scrimmage or game-prep session).
+        merged.coachIds = session.curriculum.coachIds
+        merged.teamId = session.curriculum.teamId
+        merged.gamePlan = session.curriculum.gamePlan
         // Tracked shooting drills stay in the plan, and their results stay
         // (the old Regenerate dropped both).
         let tracked = Set(ShootingDrill.allCases.map(\.drillId))
@@ -2867,15 +2894,15 @@ struct FlightySessionPageView: View {
             addToThisSessionOnly(studentIds: studentIds)
             return
         }
-        guard var program = parentProgram else { return }
+        guard let program = parentProgram else { return }
 
-        var didChangeProgram = false
         var didChangeSession = false
 
         for studentId in studentIds {
+            // THE enrolment writer, so the athlete's own class pointer is set
+            // too (this wrote the class's roster alone).
             if !program.enrolledStudentIds.contains(studentId) {
-                program.enrolledStudentIds.append(studentId)
-                didChangeProgram = true
+                dataManager.addStudentEnrollment(studentId: studentId, programId: program.id)
             }
             if !session.actualAttendeeIds.contains(studentId) {
                 session.actualAttendeeIds.append(studentId)
@@ -2883,9 +2910,6 @@ struct FlightySessionPageView: View {
             }
         }
 
-        if didChangeProgram {
-            dataManager.updateProgram(program)
-        }
         // Expected from now on: this class and the program's coming ones
         // (an athlete already enrolled may have been missing from them).
         dataManager.addToUpcomingRosters(studentIds: studentIds, programId: program.id, current: session.id)
@@ -3595,7 +3619,7 @@ struct FlightySessionPageView: View {
             AddReminderSheet(sessionId: session.id, programId: session.programId, existingReminder: reminder)
                 .environmentObject(dataManager)
         }
-        .onDisappear { flushNotes(); saveSession() }
+        .onDisappear { flushNotes() }
     }
 
     /// The notebook, an older reflection, the previous class's notes, then
@@ -5097,6 +5121,7 @@ struct FlightySessionPageView: View {
         // field as they happen and keep the store's values here, so this
         // copy can never erase them however stale it is.
         dataManager.updateSessionEvent(session, keepLiveFields: true)
+        storeStamp = dataManager.sessionEvents.first { $0.id == session.id }?.updatedAt ?? storeStamp
     }
     
     private func deleteSession() {
@@ -5424,10 +5449,13 @@ struct SmartDrillPickerSheet: View {
     var body: some View {
         NavigationStack {
             DrillsLibraryView(pick: DrillsLibraryView.Pick(
+                // Three blocks, three titles (the Game block's + opened
+                // "Add to Skills" on the Compete drills).
                 title: section == .warmup ? (isChinese ? "添加到热身" : "Add to Warm-up")
-                                          : (isChinese ? "添加到技能" : "Add to Skills"),
+                     : section == .cooldown ? (isChinese ? "添加到比赛" : "Add to Game")
+                                            : (isChinese ? "添加到技能" : "Add to Skills"),
                 initialAge: program.map { DrillPlanGenerator.libraryAge(for: $0.ageGroup) },
-                initialBlock: section == .warmup ? .routine : .compete,
+                initialBlock: section == .warmup ? .routine : (section == .cooldown ? .game : .compete),
                 attribute: attribute,
                 isAdded: isDrillInSection,
                 add: { drill in

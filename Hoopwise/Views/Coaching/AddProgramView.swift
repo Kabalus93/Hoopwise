@@ -73,6 +73,8 @@ struct EditProgramView: View {
     /// missing sessions on added days and/or cancel future sessions on
     /// removed days.
     @State private var pendingScheduleDelta: ScheduleDelta?
+    /// Archiving a class with this many sessions still ahead: asked first.
+    @State private var archivingWithUpcoming: Int?
 
     private struct ScheduleDelta: Identifiable {
         let id = UUID()
@@ -114,7 +116,6 @@ struct EditProgramView: View {
                 scheduleSection
                 setupSection
                 statusSection
-                skillTargetsSection
             }
             .navigationTitle(isChinese ? "编辑训练班" : "Edit Class")
             #if os(iOS)
@@ -143,6 +144,7 @@ struct EditProgramView: View {
                 if !delta.added.isEmpty, delta.added.count == delta.removed.count {
                     Button(moveButtonLabel(for: delta)) {
                         dataManager.moveSessions(forProgramId: draft.id, from: delta.removed, to: delta.added)
+                        dataManager.guideFollowsScheduleChange(programId: draft.id)
                         pendingScheduleDelta = nil
                         dismiss()
                     }
@@ -168,6 +170,25 @@ struct EditProgramView: View {
                 }
             } message: { delta in
                 Text(scheduleDeltaMessage(for: delta))
+            }
+            .confirmationDialog(
+                isChinese ? "归档这个训练班？" : "Archive this class?",
+                isPresented: Binding(get: { archivingWithUpcoming != nil }, set: { if !$0 { archivingWithUpcoming = nil } }),
+                titleVisibility: .visible
+            ) {
+                let n = archivingWithUpcoming ?? 0
+                Button(isChinese ? "归档，并删除还没上的 \(n) 节课" : "Archive and remove its \(n) upcoming sessions", role: .destructive) {
+                    archivingWithUpcoming = nil
+                    commit(removingUpcoming: true)
+                }
+                Button(isChinese ? "归档，课留在日历上" : "Archive, keep them on the calendar") {
+                    archivingWithUpcoming = nil
+                    commit(removingUpcoming: false)
+                }
+                Button(isChinese ? "取消" : "Cancel", role: .cancel) { archivingWithUpcoming = nil }
+            } message: {
+                Text(isChinese ? "已经上过的课和它们的考勤、比赛、笔记都保留。"
+                               : "Sessions already held stay, with their attendance, games and notes.")
             }
         }
     }
@@ -254,17 +275,20 @@ struct EditProgramView: View {
 
     private var setupSection: some View {
         Section {
-            Picker(isChinese ? "类型" : "Type", selection: $draft.programType) {
-                ForEach(ProgramType.allCases, id: \.self) { type in
-                    Text(type.displayName).tag(type)
+            Picker(isChinese ? "类型" : "Kind", selection: $draft.programType) {
+                ForEach(kindChoices, id: \.self) { type in
+                    Text(kindName(type)).tag(type)
                 }
             }
 
             Picker(isChinese ? "年龄组" : "Age group", selection: $draft.ageGroup) {
                 ForEach(AgeGroup.allCases, id: \.self) { age in
-                    Text(age.displayName).tag(age)
+                    Text(age.rawValue).tag(age)
                 }
             }
+            // On the Guide the age is the pathway's: changing it here left
+            // the class reading U12 while following the U10 programme.
+            .disabled(followsGuide)
 
             Picker(isChinese ? "场地" : "Location", selection: locationBinding) {
                 Text(isChinese ? "无" : "None").tag(UUID?.none)
@@ -328,13 +352,49 @@ struct EditProgramView: View {
             }
         } header: {
             Text(isChinese ? "设置" : "Setup")
+        } footer: {
+            VStack(alignment: .leading, spacing: 4) {
+                if followsGuide {
+                    Text(isChinese ? "这个班按训练指南上课：年龄组在训练班页面的指南卡片里更换（更换路径或阶段）。"
+                                   : "This class follows the Guide: change its age group on the class page's Guide card (Change pathway or phase).")
+                }
+                if hasSessions {
+                    Text(isChinese ? "已经有课的班不能在私教和团体之间互换：那会改变它的考勤从哪种课时里扣。"
+                                   : "A class that has sessions cannot switch between private and group: that would change which balance its attendance is charged to.")
+                }
+            }
+        }
+    }
+
+    private var followsGuide: Bool { program.skillTargets?.guide != nil }
+    private var hasSessions: Bool { dataManager.sessionEvents.contains { $0.programId == program.id } }
+
+    /// The kinds this class may become: with sessions, only those on its own
+    /// side of private / group.
+    private var kindChoices: [ProgramType] {
+        guard hasSessions else { return ProgramType.allCases }
+        let isPrivate = program.programType == .privateSessions
+        return ProgramType.allCases.filter { ($0 == .privateSessions) == isPrivate }
+    }
+
+    private func kindName(_ type: ProgramType) -> String {
+        switch type {
+        case .group:           return isChinese ? "团体训练班" : "Group class"
+        case .privateSessions: return isChinese ? "私教" : "Private lessons"
+        case .school:          return isChinese ? "校园班" : "School class"
+        case .clinic:          return isChinese ? "训练营" : "Camp or clinic"
+        case .coachWorkshop:   return isChinese ? "教练研讨班" : "Coach workshop"
+        case .team:            return isChinese ? "球队班" : "Team class"
         }
     }
 
     private var statusSection: some View {
         Section {
+            // Active or Archived (Draft and Completed did nothing but drop the
+            // class out of its reminders; a class already in one keeps it
+            // until changed).
             Picker(isChinese ? "状态" : "Status", selection: $draft.status) {
-                ForEach(ProgramStatus.allCases, id: \.self) { status in
+                ForEach([ProgramStatus.active, .archived] + ([.active, .archived].contains(program.status) ? [] : [program.status]), id: \.self) { status in
                     Text(localizedStatus(status)).tag(status)
                 }
             }
@@ -342,21 +402,14 @@ struct EditProgramView: View {
             Text(isChinese ? "状态" : "Status")
         } footer: {
             Text(isChinese
-                 ? "归档的训练班仍可查看，但不会出现在主列表中。"
-                 : "Archived classes remain viewable but won't appear in the main list.")
+                 ? "归档的训练班离开主列表，不再有提醒；保存时会问你怎么处理它还没上的课。上过的课都保留。"
+                 : "An archived class leaves the main list and its reminders stop; saving asks what to do with its upcoming sessions. Everything already held stays.")
         }
     }
 
-    private var skillTargetsSection: some View {
-        Section {
-            NavigationLink {
-                ProgramSkillTargetsSheet(program: $draft)
-            } label: {
-                Label(isChinese ? "技能目标" : "Skill Targets",
-                      systemImage: "chart.bar.doc.horizontal")
-            }
-        }
-    }
+    // Skill Targets is on the class page's ⋯ menu only. Its row here pushed
+    // a sheet whose Save wrote this whole unsaved form at once — days, time,
+    // kind, status — past Cancel and past the weekday question.
 
     // MARK: - Helpers
 
@@ -407,6 +460,25 @@ struct EditProgramView: View {
     // MARK: - Save
 
     private func save() {
+        // Archiving with sessions still ahead: ask first (they stayed on the
+        // calendar, started by themselves and raised "attendance not taken").
+        if draft.status == .archived, program.status != .archived {
+            let ahead = dataManager.upcomingScheduledSessions(programId: program.id).count
+            if ahead > 0 {
+                archivingWithUpcoming = ahead
+                return
+            }
+        }
+        commit(removingUpcoming: false)
+    }
+
+    private func commit(removingUpcoming: Bool) {
+        if removingUpcoming {
+            for session in dataManager.upcomingScheduledSessions(programId: program.id) {
+                dataManager.deleteSessionEvent(session)
+            }
+        }
+        if draft.status == .archived { CyclePlanner.cancelReminder(programId: program.id) }
         // Resolve the name. Custom input wins; otherwise fall back to the
         // synthesised label so `hasCoachAuthoredName` correctly classifies it.
         let trimmed = customName.trimmingCharacters(in: .whitespaces)
@@ -445,8 +517,8 @@ struct EditProgramView: View {
         if !delta.added.isEmpty {
             let names = delta.added.map { dayName($0) }.joined(separator: ", ")
             parts.append(isChinese
-                         ? "新增了 \(names)。要为现有阶段生成对应的训练吗？"
-                         : "Added \(names). Generate matching sessions across existing phases?")
+                         ? "新增了 \(names)。要在日历上排出这些日子的课吗（只排还没到的日子）？"
+                         : "Added \(names). Put sessions on those days on the calendar (upcoming dates only)?")
         }
         if !delta.removed.isEmpty {
             let names = delta.removed.map { dayName($0) }.joined(separator: ", ")
@@ -487,12 +559,19 @@ struct EditProgramView: View {
     }
 
     private func applySchedule(addedDays: [Weekday], removedDays: [Weekday]) {
+        let mine = { dataManager.sessionEvents.filter { $0.programId == draft.id }.map(\.id) }
+        let before = Set(mine())
         if !addedDays.isEmpty {
             dataManager.backfillSessions(forProgramId: draft.id, addedDays: Set(addedDays))
         }
         if !removedDays.isEmpty {
-            dataManager.cancelFutureSessions(forProgramId: draft.id, removedDays: Set(removedDays))
+            // The sessions just made take plans but are not part of the plan
+            // sequence ("Do both" handed every other plan to nobody).
+            dataManager.cancelFutureSessions(forProgramId: draft.id, removedDays: Set(removedDays),
+                                             fresh: Set(mine()).subtracting(before))
         }
+        // A class on the Guide: phases matched and new sessions filled.
+        dataManager.guideFollowsScheduleChange(programId: draft.id)
         pendingScheduleDelta = nil
         dismiss()
     }

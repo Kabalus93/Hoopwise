@@ -1690,8 +1690,15 @@ struct RoundedCorner: Shape {
 }
 #endif
 
+struct PendingSessionDelete {
+    let session: SessionEvent
+    let series: Bool
+}
+
 // MARK: - Flighty Sessions Calendar View (Redesigned)
 struct FlightySessionsCalendarView: View {
+    /// The delete waiting for its confirmation.
+    @State private var pendingDelete: PendingSessionDelete?
     @EnvironmentObject var dataManager: DataManager
     @State private var selectedDate = Date()
     @State private var currentWeekStart = Date()
@@ -1936,8 +1943,11 @@ struct FlightySessionsCalendarView: View {
 
     private func sessionListRow(for session: SessionEvent) -> some View {
         let isCN = LocalizationManager.shared.currentLanguage == .chinese
-        let siblings = dataManager.recurringSiblings(of: session)
-        let isOrphanSeries = siblings.count > 1
+        // What "the series" may delete: its sessions still ahead, never one
+        // already held (it deleted the whole run — attendance, games and
+        // notes with it — at one tap, with no question).
+        let ahead = dataManager.upcomingInSeries(of: session)
+        let offersSeries = ahead.count > 1
 
         return NavigationLink(destination: FlightySessionPageView(session: session, accessMode: .execution)) {
             CompactSessionRow(session: session, program: dataManager.programs.first { $0.id == session.programId })
@@ -1946,36 +1956,75 @@ struct FlightySessionsCalendarView: View {
         .sessionMacMenu(session)
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button(role: .destructive) {
-                dataManager.deleteSessionEvent(session)
+                pendingDelete = PendingSessionDelete(session: session, series: false)
             } label: {
                 Label(isCN ? "删除" : "Delete", systemImage: "trash")
             }
-            if isOrphanSeries {
+            if offersSeries {
                 Button {
-                    dataManager.deleteRecurringSeries(of: session)
+                    pendingDelete = PendingSessionDelete(session: session, series: true)
                 } label: {
-                    Label(isCN ? "删除整组" : "Delete Series", systemImage: "trash.slash")
+                    Label(isCN ? "删除之后的" : "Delete Upcoming", systemImage: "trash.slash")
                 }
                 .tint(.orange)
             }
         }
         .contextMenu {
             Button(role: .destructive) {
-                dataManager.deleteSessionEvent(session)
+                pendingDelete = PendingSessionDelete(session: session, series: false)
             } label: {
                 Label(isCN ? "删除课程" : "Delete Session", systemImage: "trash")
             }
-            if isOrphanSeries {
+            if offersSeries {
                 Button(role: .destructive) {
-                    dataManager.deleteRecurringSeries(of: session)
+                    pendingDelete = PendingSessionDelete(session: session, series: true)
                 } label: {
                     Label(
-                        isCN ? "删除整组（\(siblings.count)）" : "Delete Series (\(siblings.count))",
+                        isCN ? "删除这组里还没上的（\(ahead.count)）" : "Delete Upcoming in Series (\(ahead.count))",
                         systemImage: "trash.slash"
                     )
                 }
             }
         }
+        .confirmationDialog(
+            deleteTitle(isCN: isCN),
+            isPresented: Binding(get: { pendingDelete?.session.id == session.id },
+                                 set: { if !$0 { pendingDelete = nil } }),
+            titleVisibility: .visible
+        ) {
+            Button(isCN ? "删除" : "Delete", role: .destructive) {
+                guard let pending = pendingDelete else { return }
+                if pending.series { dataManager.deleteRecurringSeries(of: pending.session) }
+                else { dataManager.deleteSessionEvent(pending.session) }
+                pendingDelete = nil
+            }
+            Button(isCN ? "取消" : "Cancel", role: .cancel) { pendingDelete = nil }
+        } message: {
+            Text(deleteMessage(isCN: isCN))
+        }
+    }
+
+    private func deleteTitle(isCN: Bool) -> String {
+        guard let pending = pendingDelete else { return "" }
+        if pending.series {
+            let n = dataManager.upcomingInSeries(of: pending.session).count
+            return isCN ? "删除这组里还没上的 \(n) 节课？" : "Delete the \(n) upcoming sessions of this series?"
+        }
+        return isCN ? "删除这节课？" : "Delete this session?"
+    }
+
+    private func deleteMessage(isCN: Bool) -> String {
+        guard let pending = pendingDelete else { return "" }
+        if pending.series {
+            return isCN ? "已经上过的课保留不动。还没上的课连同它们的计划一起删除，无法撤销。"
+                        : "Sessions already held stay as they are. The upcoming ones go with their plans. This cannot be undone."
+        }
+        let s = pending.session
+        let hasRecord = !s.actualAttendeeIds.isEmpty || !s.excusedAbsences.isEmpty || !s.unexcusedAbsences.isEmpty || !s.games.isEmpty
+        return hasRecord
+            ? (isCN ? "它的考勤、比赛和笔记会一起删除，已扣的课时会退回。无法撤销。"
+                    : "Its attendance, games and notes go with it, and any session it charged is returned. This cannot be undone.")
+            : (isCN ? "它的计划会一起删除。无法撤销。" : "Its plan goes with it. This cannot be undone.")
     }
 
     // MARK: - Week Strip / Month Grid (Apple Calendar style)
@@ -2898,7 +2947,7 @@ struct ArchivedProgramsView: View {
     
     private func restoreProgram(_ program: Program) {
         var updatedProgram = program
-        updatedProgram.status = .draft  // Restore to draft status
+        updatedProgram.status = .active  // Active again (it came back as Draft, which no reminder reads)
         updatedProgram.updatedAt = Date()
         dataManager.updateProgram(updatedProgram)
         HapticFeedback.notification(.success)

@@ -1457,6 +1457,7 @@ class SwiftDataManager: ObservableObject {
         do {
             let descriptor = FetchDescriptor<SDProgram>(predicate: #Predicate { $0.id == program.id })
             guard let sdProgram = try modelContext.fetch(descriptor).first else { return }
+            CyclePlanner.cancelReminder(programId: program.id)
 
             for session in cachedSessionEvents where session.programId == program.id {
                 deleteSessionEvent(session)
@@ -1704,7 +1705,11 @@ class SwiftDataManager: ObservableObject {
         let phases = cachedMicroCycles
             .filter { $0.programId == programId }
             .sorted { $0.phaseNumber < $1.phaseNumber }
-        guard !phases.isEmpty else { return 0 }
+        // A class with no phases (session by session, or a private client
+        // with a regular slot) had nothing to walk and silently got nothing:
+        // its new days go on the calendar as far as it is already scheduled.
+        guard !phases.isEmpty else { return addDaySessions(programId: programId, days: addedDays) }
+        let now = Date()
 
         // One identity for this backfill run (Phase 2.2).
         let backfillSeriesId = UUID()
@@ -1748,11 +1753,13 @@ class SwiftDataManager: ObservableObject {
             let lastDay = cal.startOfDay(for: resolvedEnd)
             while cursor <= lastDay {
                 let weekday = cal.component(.weekday, from: cursor)
-                if addedWeekdayValues.contains(weekday), !existingDays.contains(cursor) {
-                    let startTime = cal.date(bySettingHour: timeOfDay.hour,
-                                             minute: timeOfDay.minute,
-                                             second: 0,
-                                             of: cursor) ?? cursor
+                let startTime = cal.date(bySettingHour: timeOfDay.hour,
+                                         minute: timeOfDay.minute,
+                                         second: 0,
+                                         of: cursor) ?? cursor
+                // Only what is still ahead: a new weekday does not invent
+                // classes in the weeks already gone.
+                if addedWeekdayValues.contains(weekday), !existingDays.contains(cursor), startTime > now {
                     createSession(SessionCreation.Intent(
                         group: .program(program.id),
                         start: startTime,
@@ -1777,7 +1784,7 @@ class SwiftDataManager: ObservableObject {
     /// who care about audit trail can re-add them manually; preserving them
     /// in `.cancelled` status would clutter every list view.
     @discardableResult
-    func cancelFutureSessions(forProgramId programId: UUID, removedDays: Set<Weekday>) -> Int {
+    func cancelFutureSessions(forProgramId programId: UUID, removedDays: Set<Weekday>, fresh: Set<UUID> = []) -> Int {
         guard !removedDays.isEmpty else { return 0 }
         let cal = Calendar.current
         let removedWeekdayValues = Set(removedDays.map { $0.rawValue })
@@ -1795,7 +1802,7 @@ class SwiftDataManager: ObservableObject {
         // The plans stay in order on the classes that remain, instead of
         // going away with the deleted ones (ProgramSessionSync.reflowPlans).
         let reflow = ProgramSessionSync.reflowPlans(
-            removing: Set(toCancel.map(\.id)), programId: programId, sessions: cachedSessionEvents, now: now)
+            removing: Set(toCancel.map(\.id)), programId: programId, sessions: cachedSessionEvents, fresh: fresh, now: now)
         for session in reflow.updated { updateSessionEvent(session) }
         for event in toCancel {
             deleteSessionEvent(event)
@@ -2629,13 +2636,19 @@ class SwiftDataManager: ObservableObject {
     /// Returns the number of sessions removed (≥1).
     @discardableResult
     func deleteRecurringSeries(of event: SessionEvent) -> Int {
-        let series = recurringSiblings(of: event)
-        guard !series.isEmpty else {
-            deleteSessionEvent(event)
-            return 1
-        }
+        // ONLY what is still ahead (4 Dec 2026). Every generated run stamps one
+        // series id, so "the series" of a class session is months of sessions:
+        // this used to delete all of them, held ones with their attendance,
+        // games and notes included.
+        let series = upcomingInSeries(of: event)
         for s in series { deleteSessionEvent(s) }
         return series.count
+    }
+
+    /// The sessions of `event`'s series that have not started and are still
+    /// scheduled — what "delete the series" removes.
+    func upcomingInSeries(of event: SessionEvent, now: Date = Date()) -> [SessionEvent] {
+        recurringSiblings(of: event).filter { $0.status == .scheduled && $0.startTime > now }
     }
     
     /// Rewrite legacy absolute attendance-photo paths to the migration-safe
@@ -5605,8 +5618,21 @@ extension SwiftDataManager {
                 session: session, program: program, phase: phase,
                 enrolledStudents: enrolled, players: cachedPlayers,
                 allDrills: drills, programHistory: cachedSessionEvents.filter { $0.programId == programId })
-            session.curriculum = DrillPlanGenerator.generatePlan(in: ctx).curriculum
+            // The last session of the chain needs a plan of its own. What the
+            // session IS stays (its plays, rules, coaches, team, game plan —
+            // they went with the old curriculum), and a class on the Guide
+            // gets the Guide's next session, not an engine plan (4 Dec 2026).
+            let own = session.curriculum
+            var next = DrillPlanGenerator.generatePlan(in: ctx).curriculum
+            if program.skillTargets?.guide != nil { next = SessionCurriculum() }
+            next.plays = own.plays
+            next.rules = program.skillTargets?.guide != nil ? [] : own.rules
+            next.coachIds = own.coachIds
+            next.teamId = own.teamId
+            next.gamePlan = own.gamePlan
+            session.curriculum = next
             updateSessionEvent(session)
+            if program.skillTargets?.guide != nil { fillGuideSessions(programId: programId) }
         }
         var reopenedNow = reopened
         reopenedNow.notes = SessionPlanShift.removingMovedMarker(reopenedNow.notes)

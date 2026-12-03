@@ -45,6 +45,60 @@ extension SwiftDataManager {
         return starts.count
     }
 
+    /// New weekdays for a class with no phases: one session on each added day
+    /// from today to the class's last scheduled session (twelve weeks when it
+    /// has none ahead), at its time and length. Nothing in the past, never a
+    /// day twice.
+    @discardableResult
+    func addDaySessions(programId: UUID, days: Set<Weekday>, now: Date = Date()) -> Int {
+        guard !days.isEmpty, let program = programs.first(where: { $0.id == programId }) else { return 0 }
+        let cal = Calendar.current
+        let mine = sessionEvents.filter { $0.programId == programId }
+        let today = cal.startOfDay(for: now)
+        let lastAhead = mine.filter { ClassSchedule.isAhead($0, now: now) }.map(\.startTime).max()
+        let until = lastAhead ?? cal.date(byAdding: .weekOfYear, value: 12, to: today) ?? today
+        let weeks = max(1, Int(((cal.dateComponents([.day], from: today, to: cal.startOfDay(for: until)).day ?? 0) + 7) / 7))
+        let time = program.defaultSessionTime.map { cal.dateComponents([.hour, .minute], from: $0) }
+        let starts = ClassSchedule.newStarts(weekdays: Array(days), hour: time?.hour ?? 18, minute: time?.minute ?? 30,
+                                             weeks: weeks, from: today,
+                                             taken: Set(mine.map { cal.startOfDay(for: $0.startTime) }), now: now, calendar: cal)
+            .filter { cal.startOfDay(for: $0) <= cal.startOfDay(for: until) }
+        let seriesId = UUID()
+        for start in starts {
+            createSession(SessionCreation.Intent(
+                group: .program(programId), start: start,
+                durationMinutes: max(15, program.defaultSessionDurationMinutes),
+                seriesId: seriesId, createdByCoachId: program.coachId ?? loggedInCoachId))
+        }
+        return starts.count
+    }
+
+    /// After the class's weekdays changed (sessions added, removed or moved):
+    /// a class on the Guide has its phases matched and its sessions filled
+    /// again, so new sessions are not left empty inside phases of 21.
+    func guideFollowsScheduleChange(programId: UUID) {
+        guard programs.first(where: { $0.id == programId })?.skillTargets?.guide != nil else { return }
+        alignGuidePhases(programId: programId)
+        fillGuideSessions(programId: programId)
+    }
+
+    /// Scheduled sessions of the class that have not started: what archiving
+    /// asks about.
+    func upcomingScheduledSessions(programId: UUID, now: Date = Date()) -> [SessionEvent] {
+        sessionEvents.filter { $0.programId == programId && $0.status == .scheduled && $0.startTime > now }
+    }
+
+    /// The class's roster becomes `ids` THROUGH the enrolment writers, so each
+    /// athlete's own class pointer stays in step (the class page wrote the
+    /// roster alone).
+    func setClassRoster(programId: UUID, to ids: [UUID]) {
+        guard let program = programs.first(where: { $0.id == programId }) else { return }
+        let before = Set(program.enrolledStudentIds)
+        let after = Set(ids)
+        for id in program.enrolledStudentIds where !after.contains(id) { removeStudentEnrollment(studentId: id, programId: programId) }
+        for id in ids where !before.contains(id) { addStudentEnrollment(studentId: id, programId: programId) }
+    }
+
     /// The class's phases numbered 1…n oldest first. The Guide's alignment
     /// kept the old phases' numbers and numbered its own after their COUNT, so
     /// a class read 1, 3, 5, 6, 6, 7, 7. Idempotent; writes only what differs.

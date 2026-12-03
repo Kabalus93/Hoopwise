@@ -60,7 +60,10 @@ enum PhaseReorder {
 
         var cursor: Date = {
             if let lastFixedEnd, let next = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: lastFixedEnd)) { return next }
-            return cal.startOfDay(for: classStart ?? movable.compactMap(\.startDate).min() ?? now)
+            // The phases' own earliest start, not the class's: a class that
+            // ran session by session for months and got phases later would be
+            // chained back to its first day.
+            return cal.startOfDay(for: movable.compactMap(\.startDate).min() ?? classStart ?? now)
         }()
         let week: TimeInterval = 7 * 86_400
         for phase in movable {
@@ -72,7 +75,9 @@ enum PhaseReorder {
                 // Whole weeks, so a Wednesday class stays on Wednesdays.
                 let delta = (newStart.timeIntervalSince(oldStart) / week).rounded() * week
                 if delta != 0 {
-                    for s in mine where s.microCycleId == phase.id && GuidePhaseAlignment.isUpcoming(s, now: now) {
+                    for s in mine where s.microCycleId == phase.id && GuidePhaseAlignment.isUpcoming(s, now: now)
+                        && s.startTime.addingTimeInterval(delta) > now {
+                        // Never into the past: it would be closed as held.
                         plan.shifts[s.id] = delta
                     }
                 }

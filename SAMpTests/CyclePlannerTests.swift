@@ -62,7 +62,7 @@ final class CyclePlannerTests: XCTestCase {
         let existingStart = cal.date(bySettingHour: 18, minute: 30, second: 0, of: start)!
         _ = dm.createSession(SessionCreation.Intent(group: .program(p.id), start: existingStart, durationMinutes: 90))
         let input = CyclePlanner.Input(program: p, start: start, target: weeks(8), level: 3, emphasis: [])
-        let result = CyclePlanner.apply(CyclePlanner.plan(input), input: input, dataManager: dm)
+        let result = CyclePlanner.apply(CyclePlanner.plan(input), input: input, dataManager: dm, includePast: true)
 
         let sessions = dm.sessionEvents.filter { $0.programId == p.id }
         XCTAssertEqual(sessions.count, 16, "8 weeks × Mon/Wed, the existing Monday adopted, not doubled")

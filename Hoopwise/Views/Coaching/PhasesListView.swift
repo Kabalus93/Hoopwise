@@ -11,7 +11,6 @@ struct PhasesListView: View {
     #endif
     @State private var showingDeleteConfirmation = false
     @State private var showingAddPhase = false
-    @State private var showingGenerateConfirmation = false
     @State private var searchText = ""
     
     var microCycles: [MicroCycle] {
@@ -76,67 +75,23 @@ struct PhasesListView: View {
         } message: {
             Text(isChinese ? "确定要删除 \(selectedPhases.count) 个阶段吗？此操作无法撤销。" : "Are you sure you want to delete \(selectedPhases.count) phase(s)? This action cannot be undone.")
         }
-        .confirmationDialog(
-            isChinese ? "应用 FEB 模板？" : "Apply FEB template?",
-            isPresented: $showingGenerateConfirmation,
-            titleVisibility: .visible
-        ) {
-            Button(isChinese ? "生成 \(suggestedTemplateCount) 个阶段" : "Generate \(suggestedTemplateCount) phases") {
-                generatePhasesFromTemplate()
-            }
-            Button(isChinese ? "取消" : "Cancel", role: .cancel) { }
-        } message: {
-            Text(isChinese
-                 ? "将基于 \(program.ageGroup.rawValue) 推荐的 FEB 周期为本训练班生成完整阶段。你之后仍可编辑每个阶段。"
-                 : "We'll seed this class with the FEB-recommended phase chain for \(program.ageGroup.rawValue). You can edit each phase afterwards.")
-        }
     }
 
-    private var suggestedTemplateCount: Int {
-        PhaseTemplateStore.shared.defaultPhases(for: program.ageGroup).count
-    }
-
-    private func generatePhasesFromTemplate() {
-        let templates = PhaseTemplateStore.shared.defaultPhases(for: program.ageGroup)
-        guard !templates.isEmpty else { return }
-
-        let cal = Calendar.current
-        var cursor: Date = program.startDate ?? cal.startOfDay(for: Date())
-
-        for (i, template) in templates.enumerated() {
-            let endDate = cal.date(byAdding: .day, value: template.weeks * 7, to: cursor) ?? cursor
-            let phase = template.instantiate(
-                programId: program.id,
-                phaseNumber: microCycles.count + i + 1,
-                startingOn: cursor
-            )
-            dataManager.addMicroCycle(phase)
-            // Materialize sessions on the program's recurring weekday(s).
-            dataManager.materializeSessions(for: phase)
-            cursor = cal.date(byAdding: .day, value: 1, to: endDate) ?? endDate
-        }
-    }
-    
+    /// No phases at all → add one (the class page plans a whole cycle). A
+    /// search with no match says so — it used to show "No Phases · Generate N
+    /// phases", which stamped the whole template chain over the existing ones.
+    @ViewBuilder
     private var emptyStateView: some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        let templateCount = suggestedTemplateCount
-        return ContentUnavailableView {
-            Label(isChinese ? "暂无阶段" : "No Phases", systemImage: "square.stack.3d.up")
-        } description: {
-            Text(isChinese
-                 ? "添加训练阶段以组织你的训练计划，或基于 \(program.ageGroup.rawValue) 一键生成 FEB 周期。"
-                 : "Build the season by hand, or generate a FEB-recommended phase chain for \(program.ageGroup.rawValue).")
-        } actions: {
-            VStack(spacing: 10) {
-                if templateCount > 0 {
-                    Button {
-                        showingGenerateConfirmation = true
-                    } label: {
-                        Label(isChinese ? "生成 \(templateCount) 个阶段" : "Generate \(templateCount) phases",
-                              systemImage: "wand.and.stars")
-                    }
-                    .buttonStyle(.borderedProminent)
-                }
+        if !microCycles.isEmpty {
+            ContentUnavailableView.search(text: searchText)
+        } else {
+            ContentUnavailableView {
+                Label(isChinese ? "暂无阶段" : "No Phases", systemImage: "square.stack.3d.up")
+            } description: {
+                Text(isChinese ? "在这里添加一个阶段，或回到训练班页面规划整个周期。"
+                               : "Add a phase here, or plan a whole cycle from the class page.")
+            } actions: {
                 Button(isChinese ? "添加阶段" : "Add Phase") { showingAddPhase = true }
                     .buttonStyle(.bordered)
             }
@@ -186,22 +141,12 @@ struct PhasesListView: View {
         dataManager.reorderPhases(in: program.id, oldIndices: source, newOffset: destination)
     }
     
-    #if os(iOS)
-    private func toggleEditMode() {
-        withAnimation {
-            editMode = editMode.isEditing ? .inactive : .active
-            if !editMode.isEditing {
-                selectedPhases.removeAll()
-            }
-        }
-    }
-    #endif
-    
     private func deletePhases(at offsets: IndexSet) {
         for index in offsets {
             let phase = filteredPhases[index]
             dataManager.deleteMicroCycle(phase)
         }
+        dataManager.normalizePhaseNumbers(programId: program.id)
     }
     
     private func deleteSelectedPhases() {
@@ -211,6 +156,7 @@ struct PhasesListView: View {
             }
         }
         selectedPhases.removeAll()
+        dataManager.normalizePhaseNumbers(programId: program.id)
         #if os(iOS)
         editMode = .inactive
         #endif

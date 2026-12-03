@@ -29,7 +29,8 @@ struct CyclePlannerSheet: View {
     }
     private var planned: [CyclePlanner.PlannedPhase] { CyclePlanner.plan(input) }
     private var weeks: Int {
-        max(0, (Calendar.current.dateComponents([.day], from: start, to: target).day ?? 0) + 1) / 7
+        // Rounded like the plan under it (it was floored: "11 weeks" over 12).
+        max(1, Int((Double((Calendar.current.dateComponents([.day], from: start, to: target).day ?? 0) + 1) / 7).rounded()))
     }
 
     var body: some View {
@@ -61,7 +62,8 @@ struct CyclePlannerSheet: View {
 
     private var datesSection: some View {
         Section {
-            DatePicker(isChinese ? "开始" : "Starts", selection: $start, displayedComponents: .date)
+            DatePicker(isChinese ? "开始" : "Starts", selection: $start,
+                       in: Calendar.current.startOfDay(for: Date())..., displayedComponents: .date)
             DatePicker(isChinese ? "目标日期" : "Deliver by", selection: $target,
                        in: start.addingTimeInterval(7 * 86_400)..., displayedComponents: .date)
                 .accessibilityIdentifier("cycle.target")
@@ -192,7 +194,9 @@ struct CyclePlannerSheet: View {
         guard !loaded else { return }
         loaded = true
         let cal = Calendar.current
-        start = cal.startOfDay(for: defaultStart)
+        // Never from a day already gone (the class's start date, or the day
+        // after a phase that ended weeks ago).
+        start = max(cal.startOfDay(for: defaultStart), cal.startOfDay(for: Date()))
         if let end = program.endDate, end > start.addingTimeInterval(7 * 86_400) {
             target = end
         } else {

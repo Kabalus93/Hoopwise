@@ -684,25 +684,31 @@ struct AddPhaseOnboardingView: View {
         } else {
             // Anchor the new phase at the end of the existing chain so calendar
             // order stays consistent with phaseNumber.
-            let existing = dataManager.microCycles
-                .filter { $0.programId == program.id }
-                .sorted { $0.phaseNumber < $1.phaseNumber }
-            let chainAnchor: Date = existing.last?.endDate
-                ?? program.endDate
-                ?? program.startDate
-                ?? Calendar.current.startOfDay(for: Date())
-            let startDate = Calendar.current.date(byAdding: .day, value: 1, to: chainAnchor) ?? chainAnchor
-            let endDate = Calendar.current.date(byAdding: .day, value: weeks * 7, to: startDate) ?? startDate
+            // The day after the class's LATEST phase ends, never before today
+            // (it took "the last phase" by number, fell back to the class's
+            // END date, and could start a phase months ago); the window is
+            // inclusive — three weeks are 21 days.
+            let cal = Calendar.current
+            let existing = dataManager.microCycles.filter { $0.programId == program.id }
+            let today = cal.startOfDay(for: Date())
+            let afterLast = existing.compactMap(\.endDate).max()
+                .flatMap { cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: $0)) }
+            let startDate = max(afterLast ?? today, today)
+            let endDate = cal.date(byAdding: .day, value: weeks * 7 - 1, to: startDate) ?? startDate
 
             let phase = MicroCycle(
                 programId: program.id,
-                phaseNumber: nextPhaseNumber,
+                phaseNumber: (existing.map(\.phaseNumber).max() ?? 0) + 1,
                 title: title,
                 focus: Array(focus),
                 durationWeeks: weeks,
                 description: coachingNote.isEmpty ? nil : coachingNote,
                 objectives: cleanObjectives,
-                suggestedDrillIds: matchSuggestedDrills(for: Array(focus)),
+                // No "suggested drills": it stored every drill of a matching
+                // legacy category, and the Parent Guide printed the first four
+                // as the phase's examples. With none, that page shows the
+                // drills the phase's sessions actually used.
+                suggestedDrillIds: [],
                 startDate: startDate,
                 endDate: endDate,
                 intensity: intensity,
@@ -712,7 +718,8 @@ struct AddPhaseOnboardingView: View {
             // Materialize the phase's sessions on the program's recurring
             // weekday(s) so the new phase shows up in the calendar
             // immediately. No-op if the program has no recurring days.
-            dataManager.materializeSessions(for: phase)
+            dataManager.materializeSessions(for: phase, includePast: false)
+            dataManager.normalizePhaseNumbers(programId: program.id)
         }
         dismiss()
     }

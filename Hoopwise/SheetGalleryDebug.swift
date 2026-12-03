@@ -140,10 +140,11 @@ enum SheetGalleryDebug {
 
         case "createSession":
             if let phase = dm.microCycles.first(where: { $0.id == phaseId }) {
-                FlightyCreateSessionView(
-                    microCycle: phase,
-                    program: dm.programs.first(where: { $0.id == programId }),
-                    sessionNumber: 1)
+                if let program = dm.programs.first(where: { $0.id == programId }) {
+                    AddClassSessionSheet(program: program, phase: phase)
+                } else {
+                    missing("createSession: fixture class not found")
+                }
             } else {
                 missing("createSession: fixture phase not found")
             }

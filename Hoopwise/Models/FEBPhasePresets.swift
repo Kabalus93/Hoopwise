@@ -59,7 +59,8 @@ struct PhaseTemplate: Codable, Hashable, Identifiable {
                      suggestedDrillIds: [UUID] = []) -> MicroCycle {
         let lang = LocalizationManager.shared.currentLanguage
         let endDate = startDate.flatMap {
-            Calendar.current.date(byAdding: .day, value: weeks * 7, to: $0)
+            // Inclusive: a three-week phase is 21 days, not 22.
+            Calendar.current.date(byAdding: .day, value: weeks * 7 - 1, to: $0)
         }
         let note = coachingNote.resolve(lang)
         return MicroCycle(

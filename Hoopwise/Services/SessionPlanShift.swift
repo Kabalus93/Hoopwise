@@ -65,7 +65,17 @@ enum SessionPlanShift {
               session.microCycleId != nil || session.programId != nil else { return nil }
         var follow = followers(of: session, in: sessions)
         let chain = [session.curriculum] + follow.map(\.curriculum)
-        for i in follow.indices { follow[i].curriculum = chain[i] }
+        for i in follow.indices {
+            // The plan moves; the session's own people and identity stay —
+            // the coaches playing in it, its team, its game plan (they rode
+            // along with the plan to the next session).
+            let own = follow[i].curriculum
+            var plan = chain[i]
+            plan.coachIds = own.coachIds
+            plan.teamId = own.teamId
+            plan.gamePlan = own.gamePlan
+            follow[i].curriculum = plan
+        }
         return Forward(updated: follow, overflow: chain[chain.count - 1])
     }
 

@@ -1178,7 +1178,7 @@ struct AddProgramOnboardingView: View {
             if planned.isEmpty {
                 createRecurringSessions(for: program)
             } else {
-                CyclePlanner.apply(planned, input: input, dataManager: dataManager)
+                CyclePlanner.apply(planned, input: input, dataManager: dataManager, includePast: true)
             }
         case .guide:
             createRecurringSessions(for: program)

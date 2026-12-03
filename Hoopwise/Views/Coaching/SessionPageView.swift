@@ -1,51 +1,99 @@
 import SwiftUI
 
 // MARK: - Edit Session Details View
+/// Day, start, end and venue of one session.
+///
+/// REWRITTEN 4 Dec 2026 (the session audit). It bound each picker straight to
+/// the session: "Date" changed `date` alone while Start and End kept their old
+/// DAY, so a session moved from Monday to Wednesday showed on Wednesday and
+/// still started, closed and charged absences on Monday; Cancel did not cancel
+/// (the binding had already changed); the title field was stored and shown
+/// nowhere for a session that belongs to a class; notes were a second editor
+/// beside the Notes tab. Now: a draft, one day for all three, Save commits.
 struct EditSessionDetailsView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var dataManager: DataManager
     @Binding var session: SessionEvent
     var onSave: (() -> Void)? = nil
-    
+
+    @State private var title = ""
+    @State private var day = Date()
+    @State private var start = Date()
+    @State private var end = Date()
+    @State private var location = ""
+    @State private var loaded = false
+
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+    /// A session of a class is named by its class and phase; only a session
+    /// that belongs to none carries a title of its own.
+    private var hasOwnTitle: Bool { session.programId == nil }
+
+    /// `time`'s hour and minute on `day`.
+    static func moved(_ time: Date, to day: Date, calendar cal: Calendar = .current) -> Date {
+        let t = cal.dateComponents([.hour, .minute], from: time)
+        return cal.date(bySettingHour: t.hour ?? 0, minute: t.minute ?? 0, second: 0, of: day) ?? time
+    }
+
+    private var newStart: Date { Self.moved(start, to: day) }
+    private var newEnd: Date { Self.moved(end, to: day) }
+
     var body: some View {
         NavigationStack {
             Form {
-                Section("Session Details") {
-                    TextField("Title", text: $session.title)
-                    DatePicker("Date", selection: $session.date, displayedComponents: .date)
-                    DatePicker("Start Time", selection: $session.startTime, displayedComponents: .hourAndMinute)
-                    DatePicker("End Time", selection: $session.endTime, displayedComponents: .hourAndMinute)
-                }
-                
-                Section("Location") {
-                    TextField("Location", text: Binding(
-                        get: { session.location ?? "" },
-                        set: { session.location = $0.isEmpty ? nil : $0 }
-                    ))
-                }
-                
-                Section("Notes") {
-                    TextEditor(text: Binding(
-                        get: { session.notes ?? "" },
-                        set: { session.notes = $0.isEmpty ? nil : $0 }
-                    ))
-                    .frame(minHeight: 100)
-                }
-            }
-            .navigationTitle("Edit Session")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
-                        dataManager.updateSessionEvent(session)
-                        onSave?()
-                        dismiss()
+                if hasOwnTitle {
+                    Section(zh ? "名称" : "Name") {
+                        TextField(zh ? "名称" : "Name", text: $title)
                     }
                 }
+                Section {
+                    DatePicker(zh ? "日期" : "Date", selection: $day, displayedComponents: .date)
+                    DatePicker(zh ? "开始" : "Starts", selection: $start, displayedComponents: .hourAndMinute)
+                    DatePicker(zh ? "结束" : "Ends", selection: $end, displayedComponents: .hourAndMinute)
+                } header: {
+                    Text(zh ? "时间" : "When")
+                } footer: {
+                    if newEnd <= newStart {
+                        Text(zh ? "结束时间要晚于开始时间。" : "The end must be after the start.")
+                            .foregroundStyle(.orange)
+                    }
+                }
+                Section(zh ? "场地" : "Venue") {
+                    TextField(zh ? "场地" : "Venue", text: $location)
+                }
+            }
+            .navigationTitle(zh ? "编辑课程" : "Edit Session")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(zh ? "取消" : "Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(zh ? "保存" : "Save") { save() }
+                        .disabled(newEnd <= newStart)
+                        .accessibilityIdentifier("editSession.save")
+                }
+            }
+            .onAppear {
+                guard !loaded else { return }
+                loaded = true
+                title = session.title
+                day = session.startTime
+                start = session.startTime
+                end = session.endTime
+                location = session.location ?? ""
             }
         }
+    }
+
+    private func save() {
+        if hasOwnTitle { session.title = title }
+        session.startTime = newStart
+        session.date = newStart
+        session.endTime = newEnd
+        let venue = location.trimmingCharacters(in: .whitespaces)
+        session.location = venue.isEmpty ? nil : venue
+        if let onSave { onSave() } else { dataManager.updateSessionEvent(session) }
+        dismiss()
     }
 }
 

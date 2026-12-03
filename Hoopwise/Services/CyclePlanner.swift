@@ -193,7 +193,13 @@ enum CyclePlanner {
 
     @MainActor
     @discardableResult
-    static func apply(_ planned: [PlannedPhase], input: Input, dataManager dm: SwiftDataManager) -> Result {
+    /// `includePast` (the New Class flow, for a class entered with a start
+    /// date already behind it): otherwise no session is created before now and
+    /// no plan is written into a session that is not still ahead — a cycle
+    /// planned from a past date used to invent held classes and give
+    /// generated plans to ones already taught (4 Dec 2026).
+    static func apply(_ planned: [PlannedPhase], input: Input, dataManager dm: SwiftDataManager,
+                      includePast: Bool = false, now: Date = Date()) -> Result {
         var result = Result()
         var program = input.program
         if program.skillTargets?.level != input.level {
@@ -212,7 +218,7 @@ enum CyclePlanner {
             phase.endDate = p.end
             phase.focus = p.focus
             dm.addMicroCycle(phase)
-            result.sessionsCreated += dm.materializeSessions(for: phase)
+            result.sessionsCreated += dm.materializeSessions(for: phase, includePast: includePast, now: now)
             result.phases += 1
         }
 
@@ -224,7 +230,8 @@ enum CyclePlanner {
         let cycleEnd = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: input.target)) ?? input.target
         let toPlan = history
             .filter { $0.startTime >= cycleStart && $0.startTime < cycleEnd
-                && $0.curriculum.totalDrillCount == 0 && !SessionLifecycle.didNotHappen($0) }
+                && $0.curriculum.totalDrillCount == 0 && !SessionLifecycle.didNotHappen($0)
+                && (includePast || GuidePhaseAlignment.isUpcoming($0, now: now)) }
             .sorted { $0.startTime < $1.startTime }
         let phases = dm.microCycles
         for var session in toPlan {
@@ -243,6 +250,12 @@ enum CyclePlanner {
     }
 
     static func reminderId(_ programId: UUID) -> String { "next-cycle-\(programId.uuidString)" }
+
+    /// The class no longer has a cycle to plan (deleted, archived, on the
+    /// Guide now): its pending "Plan the next cycle" notification goes.
+    static func cancelReminder(programId: UUID) {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [reminderId(programId)])
+    }
 
     /// One reminder per program, replaced whenever a cycle is planned.
     static func scheduleNextCycleReminder(program: Program, target: Date) {

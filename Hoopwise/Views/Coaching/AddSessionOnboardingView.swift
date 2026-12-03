@@ -51,26 +51,28 @@ struct AddSessionOnboardingView: View {
         case type, when, length, location, recurring, program, review
 
         var title: String {
+            let zh = LocalizationManager.shared.currentLanguage == .chinese
             switch self {
-            case .type:      return "What kind of session?"
-            case .when:      return "When?"
-            case .length:    return "How long?"
-            case .location:  return "Where?"
-            case .recurring: return "Repeat weekly?"
-            case .program:   return "Part of a class?"
-            case .review:    return "Ready to create"
+            case .type:      return zh ? "什么样的课？" : "What kind of session?"
+            case .when:      return zh ? "什么时候？" : "When?"
+            case .length:    return zh ? "多长时间？" : "How long?"
+            case .location:  return zh ? "在哪里？" : "Where?"
+            case .recurring: return zh ? "每周重复吗？" : "Repeat weekly?"
+            case .program:   return zh ? "属于哪个训练班？" : "Part of a class?"
+            case .review:    return zh ? "可以创建了" : "Ready to create"
             }
         }
 
         var subtitle: String {
+            let zh = LocalizationManager.shared.currentLanguage == .chinese
             switch self {
-            case .type:      return "Pick the format that best fits."
-            case .when:      return "Date and start time."
-            case .length:    return "Most coaches choose 60–90 minutes."
-            case .location:  return "Choose where it'll be held."
-            case .recurring: return "Generate the same session every week."
-            case .program:   return "Optional — link to a class so attendance and revenue track correctly."
-            case .review:    return "Quick check before creating."
+            case .type:      return zh ? "选最接近的一种。" : "Pick the format that best fits."
+            case .when:      return zh ? "日期和开始时间。" : "Date and start time."
+            case .length:    return zh ? "多数教练选 60–90 分钟。" : "Most coaches choose 60–90 minutes."
+            case .location:  return zh ? "选上课的地方。" : "Choose where it'll be held."
+            case .recurring: return zh ? "每周同一时间排一节。" : "Generate the same session every week."
+            case .program:   return zh ? "可选：归到一个训练班，考勤和收入才会算对。" : "Optional — link to a class so attendance and revenue track correctly."
+            case .review:    return zh ? "创建前再看一眼。" : "Quick check before creating."
             }
         }
     }
@@ -743,10 +745,16 @@ struct AddSessionOnboardingView: View {
         let group: SessionCreation.Group = effectiveProgramId.map { .program($0) } ?? .unassigned
         let seriesId: UUID? = dates.count > 1 ? UUID() : nil
 
+        // A repeating run never doubles a session the class already has at
+        // that day and time (it made same-day same-time pairs).
+        let taken: Set<Date> = Set(effectiveProgramId.map { id in
+            dataManager.sessionEvents.filter { $0.programId == id && !SessionLifecycle.didNotHappen($0) }.map(\.startTime)
+        } ?? [])
         for day in dates {
             let start = cal.date(bySettingHour: timeComps.hour ?? 18,
                                  minute: timeComps.minute ?? 0,
                                  second: 0, of: day) ?? day
+            if dates.count > 1, taken.contains(start) { continue }
             dataManager.createSession(SessionCreation.Intent(
                 group: group,
                 sessionType: type,
@@ -757,6 +765,9 @@ struct AddSessionOnboardingView: View {
                 seriesId: seriesId,
                 createdByCoachId: dataManager.loggedInCoachId))
         }
+        // A class on the Guide: the new sessions are matched to its phases
+        // and filled (they sat empty with a Generate Plan button).
+        if let id = effectiveProgramId { dataManager.guideFollowsScheduleChange(programId: id) }
         dismiss()
     }
 

@@ -406,6 +406,10 @@ struct GuideSessionContext {
         guard let ref = session.curriculum.guide,
               let pathway = Guide.shared.pathway(age: ref.age, track: ref.track) else { return nil }
         let program = session.programId.flatMap { id in programs.first { $0.id == id } }
+        // Only while the class still follows the Guide: after "Stop following"
+        // a filled session kept its bar, had no Generate Plan and offered a
+        // "next step" button that did nothing. Its plan stays as it is.
+        guard program?.skillTargets?.guide != nil else { return nil }
         let state = program?.skillTargets?.guide?.state ?? GuideFill.ClassState()
         guard let plan = GuideFill.plan(pathway: pathway, phase: ref.phase, session: ref.session, state: state,
                                         library: ActivityLibrary.shared.items) else { return nil }
