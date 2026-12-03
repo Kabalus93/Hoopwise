@@ -1425,6 +1425,21 @@ private struct SessionClipsDebugShot: View {
                 PHAsset.fetchAssets(with: .image, options: options).enumerateObjects { a, _, _ in if ids.count < 5 { ids.append(a.localIdentifier) } }
                 let new = PhotoVault.entries(localIds: ids, sessionId: session.id)
                 dm.setSessionClips(sessionId: session.id) { $0 = SessionClips.adding(new, to: $0) }
+                // A demo MEDIA DRILL from the newest video (else photo), in the plan's Skills.
+                if let first = new.first {
+                    let drill = dm.drills.first { $0.name == "Demo: hesitation footage" } ?? {
+                        let made = DrillItem.mediaDrill(name: "Demo: hesitation footage",
+                                                        description: "Watch the hips and the eyes on the hesitation.",
+                                                        clips: SessionClips.adding([first] + new.dropFirst().prefix(1), to: []))
+                        dm.addDrill(made)
+                        return made
+                    }()
+                    if var stored = dm.sessionEvents.first(where: { $0.id == session.id }),
+                       !stored.curriculum.skillDrillIds.contains(drill.id) {
+                        stored.curriculum.skillDrillIds.append(drill.id)
+                        dm.updateSessionEvent(stored)
+                    }
+                }
             }
             sessionId = session.id
         }

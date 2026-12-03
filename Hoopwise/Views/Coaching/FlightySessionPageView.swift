@@ -1402,7 +1402,7 @@ struct FlightySessionPageView: View {
                 } else {
                     // A private session's clips: footage from Photos to plan
                     // with and to check while coaching.
-                    SessionClipsCard(sessionId: session.id, canEdit: accessMode.canEdit)
+                    ClipsCard(owner: .session(session.id), canEdit: accessMode.canEdit)
                 }
 
                 if session.sessionType == .game {
@@ -1978,6 +1978,14 @@ struct FlightySessionPageView: View {
                     .padding(.bottom, 10)
             } else if drill.tracking != nil || session.curriculum.tracked.contains(where: { $0.drillId == drill.id }) {
                 customTracker(drill.id, name: drill.localizedName)
+                    .padding(.leading, accessMode.canEdit ? 58 : 64)
+                    .padding(.trailing, 12)
+                    .padding(.bottom, 10)
+            }
+
+            // A media drill's clips, one tap from the coaching player.
+            if drill.isMediaDrill, !drill.clips.isEmpty {
+                MediaClipsLine(drill: drill)
                     .padding(.leading, accessMode.canEdit ? 58 : 64)
                     .padding(.trailing, 12)
                     .padding(.bottom, 10)

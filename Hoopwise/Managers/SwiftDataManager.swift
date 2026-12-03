@@ -2306,6 +2306,41 @@ class SwiftDataManager: ObservableObject {
         }
     }
 
+    /// THE writer of a MEDIA DRILL's clips (3 Dec 2026 — MediaDrill.swift):
+    /// tags only, on the STORED drill, like setDrillTracking — no revision,
+    /// nothing else of the drill is touched.
+    func setDrillClips(_ drillId: UUID, _ change: (inout [SessionClip]) -> Void) {
+        do {
+            let descriptor = FetchDescriptor<SDDrill>(predicate: #Predicate { $0.id == drillId })
+            guard let sdDrill = try modelContext.fetch(descriptor).first else { return }
+            var clips = DrillItem.from(tags: sdDrill.tags)
+            let before = clips
+            change(&clips)
+            guard clips != before else { return }
+            sdDrill.tags = DrillItem.tags(sdDrill.tags, clips: clips)
+            sdDrill.updatedAt = Date()
+            saveAndRefresh()
+        } catch {
+            debugLog("❌ setDrillClips failed: \(error)")
+        }
+    }
+
+    /// A session's or a media drill's clips, by owner — what the clips card
+    /// and the viewer read and write.
+    func clips(of owner: ClipOwner) -> [SessionClip] {
+        switch owner {
+        case .session(let id): return sessionEvents.first { $0.id == id }?.curriculum.clips ?? []
+        case .drill(let id): return drills.first { $0.id == id }?.clips ?? []
+        }
+    }
+
+    func setClips(of owner: ClipOwner, _ change: (inout [SessionClip]) -> Void) {
+        switch owner {
+        case .session(let id): setSessionClips(sessionId: id, change)
+        case .drill(let id): setDrillClips(id, change)
+        }
+    }
+
     /// Field-level write of a session's Guide ratings (setGuideRatings).
     /// No revision, like the notes: a rating is one tap, and the ten kept
     /// revisions are the restore points for games and attendance.

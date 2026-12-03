@@ -33,6 +33,7 @@ struct DrillsLibraryView: View {
     @Environment(\.macDrillFilterPanel) private var macDrillFilterPanel
     @State private var searchText = ""
     @State private var showingAddDrill = false
+    @State private var showingNewMediaDrill = false
     // FILTERS (16 November 2026, Luther: "I still need to know which are ball
     // handling, passing or shooting … then optionally if I need to go by age
     // group then I can"; age "should be a filter that can be removed", and "a
@@ -400,6 +401,37 @@ struct DrillsLibraryView: View {
         return isChinese ? "记录命中 · \(where_)" : "Logs makes · \(where_)"
     }
 
+    /// MEDIA DRILLS (3 Dec 2026 — MediaDrill.swift): drills taught from footage
+    /// in the coach's Photos library. In the plan picker too (they are drills);
+    /// the "New media drill" row only on the library page.
+    @ViewBuilder
+    private var mediaSection: some View {
+        let media = visibleDrills
+            .filter { $0.isMediaDrill }
+            .sorted { $0.localizedName.localizedCaseInsensitiveCompare($1.localizedName) == .orderedAscending }
+        if !media.isEmpty || pick == nil {
+            Section {
+                ForEach(media) { drill in
+                    drillLink(drill) { MediaDrillRowLabel(drill: drill) }
+                        .accessibilityIdentifier("library.media")
+                }
+                if pick == nil {
+                    Button { showingNewMediaDrill = true } label: {
+                        Label(isChinese ? "新建视频训练" : "New media drill", systemImage: "plus")
+                    }
+                    .accessibilityIdentifier("library.media.new")
+                }
+            } header: {
+                Text(isChinese ? "视频训练" : "Media drills")
+            } footer: {
+                if media.isEmpty {
+                    Text(isChinese ? "用“照片”里的视频来教的训练：名称、说明、片段，还可以加一张图示。"
+                                   : "Drills taught from footage in your Photos: a name, a description, clips and, if you like, a diagram.")
+                }
+            }
+        }
+    }
+
     /// Series (18 Nov 2026): ladders of drills, easiest first — their own
     /// page; they are not listed as drills.
     private var seriesEntry: some View {
@@ -756,6 +788,9 @@ struct DrillsLibraryView: View {
             } else {
                 // On a wide Mac window the filters are a panel beside the list.
                 if !showsMacPanel { filterSection }
+                // The coach's own footage first: it is his, and the built-in
+                // tracked drills and Guide checks under it run to 13 rows.
+                mediaSection
                 trackedSection
                 if pick == nil { seriesEntry }
                 drillList
@@ -841,6 +876,9 @@ struct DrillsLibraryView: View {
         }
         .sheet(isPresented: $showingAddDrill) {
             AddEditDrillSheet(drill: nil).environmentObject(dataManager)
+        }
+        .sheet(isPresented: $showingNewMediaDrill) {
+            MediaDrillForm().environmentObject(dataManager)
         }
         .sheet(isPresented: $showGuidance) {
             if let age {
@@ -1440,7 +1478,7 @@ struct DrillDetailView: View {
             // octagon card) and who made it (by:claude) are bookkeeping too
             // (18 Nov 2026, Luther: "what are those tags???").
             .filter { !$0.hasPrefix(AttributeProfile.tagPrefix) && !$0.hasPrefix("by:") && !$0.hasPrefix(DrillItem.preferencePrefix)
-                && !$0.hasPrefix(DrillItem.trackPrefix) }
+                && !$0.hasPrefix(DrillItem.trackPrefix) && !$0.hasPrefix(DrillItem.clipsPrefix) }
             .map { raw in
                 raw.replacingOccurrences(of: "-", with: " ")
                    .replacingOccurrences(of: "_", with: " ")
@@ -1493,6 +1531,13 @@ struct DrillDetailView: View {
                 VStack(spacing: 0) {
                     // Compact Hero Header
                     heroHeader
+
+                    // A media drill's clips (3 Dec 2026): the footage first.
+                    if currentDrill.isMediaDrill {
+                        ClipsCard(owner: .drill(currentDrill.id))
+                            .padding(.horizontal, AppTheme.spacing)
+                            .padding(.top, 14)
+                    }
 
                     // The library's own diagram (30 Nov 2026), until the
                     // coach draws his own.
@@ -1856,6 +1901,7 @@ struct DrillDetailView: View {
         if let activity = currentDrill.libraryActivity {
             return "\(activity.age.title) · \(activity.block.title)".uppercased()
         }
+        if currentDrill.isMediaDrill { return (isChinese ? "视频训练" : "Media drill").uppercased() }
         return (isChinese ? "个人训练" : "Personal drill").uppercased()
     }
 

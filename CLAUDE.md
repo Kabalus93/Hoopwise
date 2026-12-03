@@ -3907,19 +3907,65 @@ from photos … short videos and footage that I found, saved or screen recorded
   same asset twice (either identifier); `moving` reorders.
 - ON SCREEN (Views/Coaching/SessionClipsViews.swift), PRIVATE sessions only
   (SessionPrivacy), on the Plan tab where a group session has Plays & Rules:
-  `SessionClipsCard` (`session.clips`) — CLIPS · N, + (`session.clips.add`:
+  the clips card (`ClipsCard`, `session.clips`) — CLIPS · N, + (`session.clips.add`:
   videos and photos from Photos; From Files on the Mac), a strip of numbered
   thumbnails with the video's length and the note under it
   (`session.clips.clip`), "N not in Photos on this device yet" when iCloud
   Photos has not brought one (`session.clips.missing`). A tap opens
-  `SessionClipViewer` (page-sized sheet): the clip large — a video starts by
-  itself and LOOPS (AVQueuePlayer + AVPlayerLooper) —, "What to look for"
+  the clip viewer (`ClipViewer`, page-sized sheet): the clip large — a video
+  starts by itself and LOOPS, in the coaching player below —, "What to look for"
   (`session.clips.note`, saved on leaving the field, on Return, on changing
   clip and on Done), ‹ › and a thumbnail strip to move between clips
   (`session.clips.previous` / `.next`), ⋯ Move earlier / Move later / Remove
   from this session (stays in Photos).
 - Group sessions, team practices and games do not show the card (he asked for
   private sessions); the storage would serve them unchanged.
+- THE COACHING PLAYER (same day, Luther: "since this is for coaching purpose,
+  make the viewer have a scrub bar where I can slow the video down and scrub
+  in more than one direction"). Views/Components/CoachingVideoPlayer.swift
+  replaces the system VideoPlayer in the clip viewer: `ClipPlayback`
+  (@Observable — an AVPlayer, exact seeks with zero tolerance, the newest
+  seek replacing a waiting one so a fast drag never queues, loops at the
+  speed it runs) and `CoachingVideoPlayer` — the picture (tap = play / pause),
+  a wide SCRUB BAR (`ClipScrubBar`, `<id>.player.scrub`: touch or drag
+  anywhere, forwards or back; scrubbing stops the clip on that frame), time
+  to the tenth ("0:03.4 / 0:12.0"), FRAME BACK / FRAME ON (`.back` /
+  `.forward`, keys , and .; held = repeats), play (`.play`, Space), SPEED ¼× ·
+  ½× · 1× (`.speed.25|50|100`; a badge on the picture when slowed; sound
+  keeps its pitch), and a DRAG ACROSS THE PICTURE that moves through four
+  seconds a screen width (the whole clip when shorter) and holds the frame.
+  The arithmetic is pure (`clamped`, `stepped`, `dragged`, `label`).
+- MEDIA DRILLS (same day: "In the drills library add a new section for media.
+  where those drills can be stored. a media drill should have a description,
+  a name, the option to have a diagram too"). Models/MediaDrill.swift — NO
+  schema change: a PERSONAL drill tagged `kind:media` whose clips ([SessionClip],
+  the same type) ride in ONE synced tag `clips:<base64 JSON>` (sorted keys;
+  hidden from the tag chips). THE writer is `setDrillClips` (tags only, on the
+  stored drill); `ClipOwner` (.session | .drill) + `clips(of:)` /
+  `setClips(of:)` let one card and one viewer serve both — `ClipsCard(owner:)`
+  and `ClipViewer(owner:)` (they were SessionClipsCard / SessionClipViewer;
+  ids `session.clips.*` or `drill.clips.*`). LIBRARY: a MEDIA DRILLS section
+  at the TOP of the drills page and the plan picker (`library.media` rows —
+  the first clip small, name, "N clips · description"; "New media drill"
+  `library.media.new` on the library page only). MediaDrillForm (Views/Drills/
+  MediaDrillViews.swift): name (`mediaDrill.name`), description, clips from
+  Photos (+, remove), an optional DIAGRAM drawn in the drill-drawing editor,
+  Create — 5 minutes, category Skills. THE DRILL'S PAGE is the ordinary drill
+  page with "MEDIA DRILL" over the name and its ClipsCard first; Edit is the
+  ordinary Edit Drill (the clips tag survives it), a diagram is added there
+  like any drill's visual. IN A SESSION'S PLAN it is added like any drill and
+  its row carries `MediaClipsLine` (`plan.media`: "N clips" + thumbnails → the
+  coaching player, read-only). A session's clip → the viewer's ⋯ "Save as a
+  media drill…" opens the form with that clip (its note as the description).
+- DEBUG HOOPWISE_DEMO_CLIPS=1 on sessionClips also makes "Demo: hesitation
+  footage" (a media drill from the newest video) and puts it in Skills.
+- Seen on the iPad mini simulator: the player on the test video (scrubbed
+  back to 1.0 s, ¼×, one frame back = the clip's own frame 29), the plan row's
+  clips line, the library section, the drill page, the form. NOT seen: the
+  drag across the picture, a real clip from Photos / iCloud, sound in slow
+  motion, a diagram on a media drill, "Save as a media drill", the Mac, a
+  phone, the keys. UI tests were not run (two more rows now sit above the
+  library's Tracked shooting — tests that scroll the library already scroll).
 - DEBUG HOOPWISE_SHOT=sessionClips (demo store only: makes a "Demo Client"
   private session when the store has none) + HOOPWISE_DEMO_CLIPS=1 files the
   newest library videos and photos as its clips. The iPad mini simulator's
@@ -3927,7 +3973,7 @@ from photos … short videos and footage that I found, saved or screen recorded
 - Seen on the iPad mini simulator: the card, the viewer on a photo and on the
   test video (playing). NOT seen: adding from the Photos picker, the note
   being typed, a second device resolving the same clip, the Mac, a phone.
-Tests: SessionClipsTests.
+Tests: SessionClipsTests, MediaDrillTests.
 
 ## Words on screen: CLASS and SESSION (3 Dec 2026, Luther)
 iPad markup on the Sessions tab's "Programs" button: "Class? or Session?" —
