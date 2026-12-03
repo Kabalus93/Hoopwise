@@ -13,6 +13,7 @@ struct TeamMediaBlock: View {
     let team: Team
     @EnvironmentObject var dataManager: DataManager
     @State private var picked: [PhotosPickerItem] = []
+    @State private var importingFiles = false
     @State private var opened: VaultPhoto?
     @State private var access = PhotoVault.hasAccess
     @State private var composing = false
@@ -36,12 +37,8 @@ struct TeamMediaBlock: View {
                     Text("· \(entries.count)").font(.caption2.weight(.bold)).monospaced().foregroundStyle(.pink)
                 }
                 Spacer()
-                PhotosPicker(selection: $picked, matching: .images, photoLibrary: .shared()) {
-                    Image(systemName: "plus").font(.subheadline.weight(.bold))
-                        .frame(width: 32, height: 32)
-                        .background(Circle().fill(Color(.tertiarySystemFill)))
-                }
-                .accessibilityIdentifier("team.media.add")
+                VaultAddButton(picked: $picked, importingFiles: $importingFiles,
+                               matching: .images, identifier: "team.media.add")
             }
             if entries.isEmpty {
                 Text(isChinese ? "球队的照片：合影、比赛照片。用 + 添加，再做比分、比赛日和赛季海报。"
@@ -78,6 +75,7 @@ struct TeamMediaBlock: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("team.media")
         .onChange(of: picked) { _, items in add(items) }
+        .vaultFileImport(isPresented: $importingFiles) { ids in file(ids) }
         .sheet(item: $opened) { entry in
             NavigationStack { TeamPhotoView(team: team, entry: entry) }
                 .environmentObject(dataManager)
@@ -91,6 +89,10 @@ struct TeamMediaBlock: View {
     private func add(_ items: [PhotosPickerItem]) {
         let ids = items.compactMap(\.itemIdentifier)
         picked = []
+        file(ids)
+    }
+
+    private func file(_ ids: [String]) {
         guard !ids.isEmpty else { return }
         Task {
             access = await PhotoVault.requestAccess()

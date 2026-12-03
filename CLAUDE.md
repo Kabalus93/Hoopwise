@@ -5023,6 +5023,19 @@ fills a missing cloudId; one save, no revisions
 it cannot find ("Unable to load photo"). Tests: RollCallPhotoRefTests. NOT
 seen on a device: Photos writing, iCloud resolving on the iPad / Mac.
 
+THE MAC VAULT TAKES FILES (same day, Luther: "do the same for the media
+vault on the Mac"). The vault already named Photos assets by iCloud id on
+every device; on the Mac the coach's pictures are often FILES. On the Mac
+(FilmRoom.isOn) the athlete and team vault's + is a menu — From Photos… /
+From Files… (`VaultAddButton`) — and image / video files dropped from Finder
+onto the card are taken too (`.vaultFileImport`, Views/Components/
+VaultFileImport.swift): each file is IMPORTED INTO PHOTOS
+(PHAssetCreationRequest, the file left in Finder), filed in the athlete's /
+team's Hoopwise album and added to the vault like a picked photo, so it
+reaches the iPhone and iPad. iPhone / iPad unchanged. Seen: the card on the
+Mac demo copy. NOT run: an actual import (it would land in the real Photos
+library the demo copy shares), the drop.
+
 ## The ball rule (17 Nov 2026, Luther)
 "A pass can only be drawn from a player with a ball, otherwise nothing is
 drawn; a dribble same." In the step editor (every play and drill, not only
