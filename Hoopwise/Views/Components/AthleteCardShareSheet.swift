@@ -1,4 +1,5 @@
 import SwiftUI
+import ImageIO
 
 /// What fills the background of a cut-out photo on a shared or printed card
 /// (20 Nov 2026, Luther: the level colour is shown in the app; before sharing
@@ -648,7 +649,7 @@ struct CardPrintWho: View {
                         tickRow(on: out == nil && !unticked.contains(card.studentId),
                                 title: card.name,
                                 trailing: out?.reason(month: month, chinese: isChinese) ?? "",
-                                dimmed: out != nil) {
+                                dimmed: out != nil, face: card) {
                             if unticked.contains(card.studentId) { unticked.remove(card.studentId) } else { unticked.insert(card.studentId) }
                         }
                         .disabled(out != nil)
@@ -688,12 +689,16 @@ struct CardPrintWho: View {
     }
 
     private func tickRow(on: Bool, title: String, trailing: String, dimmed: Bool = false,
-                         action: @escaping () -> Void) -> some View {
+                         face: AthleteCardFacts? = nil, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 10) {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
                     .foregroundStyle(on ? Color.accentColor : Color.secondary.opacity(0.6))
+                if let face {
+                    CardPrintFace(card: face)
+                        .opacity(dimmed ? 0.55 : 1)
+                }
                 Text(title)
                     .font(.subheadline)
                     .foregroundStyle(dimmed ? Color.secondary : Color.primary)
@@ -705,7 +710,7 @@ struct CardPrintWho: View {
                     .monospacedDigit()
                     .lineLimit(1)
             }
-            .frame(minHeight: 40)
+            .frame(minHeight: face == nil ? 40 : 46)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -722,5 +727,61 @@ struct CardPrintWho: View {
         }
         .buttonStyle(.plain)
         .disabled(!enabled)
+    }
+}
+
+/// The athlete's photo beside their name in "Choose by name" (3 Dec 2026,
+/// Luther: "add photos next to names") — the card's own photo, small, over the
+/// colour the card paints behind a cut-out; initials on the card's colour when
+/// there is no photo. Decoded once at thumbnail size and kept.
+struct CardPrintFace: View {
+    let card: AthleteCardFacts
+    var side: CGFloat = 34
+
+    var body: some View {
+        Group {
+            if let image = Self.thumbnail(for: card) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .background(Color(hex: card.backdropHex ?? card.photoBackgroundHex ?? card.accentHex))
+            } else {
+                Text(Self.initials(card.name))
+                    .font(.system(size: side * 0.4, weight: .semibold, design: .rounded))
+                    .foregroundStyle(AgeBadge.ink(on: Color(hex: card.accentHex)))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color(hex: card.accentHex))
+            }
+        }
+        .frame(width: side, height: side)
+        .clipShape(Circle())
+        .overlay(Circle().strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5))
+        .accessibilityHidden(true)
+    }
+
+    /// One or two letters: a Chinese name's last character, else the first
+    /// letters of the first two words.
+    static func initials(_ name: String) -> String {
+        let trimmed = name.trimmingCharacters(in: .whitespaces)
+        guard let first = trimmed.unicodeScalars.first else { return "" }
+        if first.value >= 0x4E00 && first.value <= 0x9FFF { return String(trimmed.suffix(1)) }
+        return trimmed.split(separator: " ").prefix(2).compactMap { $0.first.map(String.init) }.joined().uppercased()
+    }
+
+    private static let cache = NSCache<NSString, UIImage>()
+
+    static func thumbnail(for card: AthleteCardFacts) -> UIImage? {
+        guard let data = card.photo else { return nil }
+        let key = "\(card.studentId.uuidString)-\(data.count)" as NSString
+        if let kept = cache.object(forKey: key) { return kept }
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceThumbnailMaxPixelSize: 144,
+              ] as CFDictionary) else { return nil }
+        let image = UIImage(cgImage: cg)
+        cache.setObject(image, forKey: key)
+        return image
     }
 }

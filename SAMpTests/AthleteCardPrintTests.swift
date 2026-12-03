@@ -121,10 +121,38 @@ final class AthleteCardPrintTests: XCTestCase {
         XCTAssertTrue(CardPrint.only.isEmpty)
     }
 
+    /// 3 Dec 2026: each name in "Choose by name" has the athlete's photo.
+    func testANameRowShowsThePhotoOrInitials() throws {
+        XCTAssertEqual(CardPrintFace.initials("Liú Chén Lín"), "LC")
+        XCTAssertEqual(CardPrintFace.initials("Leo"), "L")
+        XCTAssertEqual(CardPrintFace.initials("刘宸麟"), "麟")
+        let picture = UIGraphicsImageRenderer(size: CGSize(width: 600, height: 800)).image { context in
+            UIColor.systemTeal.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 600, height: 800))
+        }
+        var withPhoto = students[0]
+        withPhoto.profileImageData = picture.jpegData(compressionQuality: 0.8)
+        let november = [session(day: 7)]
+        let card = AthleteCardFacts.make(student: withPhoto, players: players, programs: [program], sessions: november,
+                                         drills: [], categoryHex: "#0A84FF", coach: "", academy: "",
+                                         now: date(2026, 12, 1), chinese: false)
+        let small = try XCTUnwrap(CardPrintFace.thumbnail(for: card))
+        XCTAssertLessThanOrEqual(max(small.size.width, small.size.height), 144, "decoded small, never at full size")
+        XCTAssertNil(CardPrintFace.thumbnail(for: self.card(1, now: date(2026, 12, 1), sessions: november)),
+                     "no photo: initials")
+    }
+
     /// The "who" block as a picture (HOOPWISE_RENDER_CARDS=1 writes it).
     func testTheWhoBlockDraws() throws {
         let november = [session(day: 7), session(day: 14)]
         var cards = students.indices.map { card($0, now: date(2026, 12, 1), sessions: november) }
+        var pictured = students[1]
+        pictured.profileImageData = UIGraphicsImageRenderer(size: CGSize(width: 400, height: 400)).image { context in
+            UIColor.systemTeal.setFill(); context.fill(CGRect(x: 0, y: 0, width: 400, height: 400))
+            UIColor.white.setFill(); context.cgContext.fillEllipse(in: CGRect(x: 120, y: 80, width: 160, height: 160))
+        }.jpegData(compressionQuality: 0.8)
+        cards[1] = AthleteCardFacts.make(student: pictured, players: players, programs: [program], sessions: november,
+                                         drills: [], categoryHex: "#0A84FF", coach: "", academy: "", now: date(2026, 12, 1), chinese: true)
         let newcomer = Student(name: "New Kid", chineseName: "新同学")
         var roomier = program
         roomier.enrolledStudentIds.append(newcomer.id)

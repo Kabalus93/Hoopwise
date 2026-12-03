@@ -3944,6 +3944,14 @@ couple more option relevant to convenience when printing."
   The single card's own share sheet is unchanged (it prints that card).
 - The block is drawn without system switches or steppers so a test can
   render it (AthleteCardPrintTests.testTheWhoBlockDraws).
+- PHOTOS BESIDE THE NAMES (3 Dec 2026, Luther, iPad markup on Choose by
+  name: "add photos next to names"): each name row has `CardPrintFace` — the
+  card's own photo as a 34 pt circle over the colour the card paints behind a
+  cut-out, else initials (a Chinese name's last character) on the card's
+  colour; dimmed with the row. Decoded ONCE at thumbnail size (ImageIO,
+  144 px, an NSCache) — never the full photo per row. Not StudentAvatarView:
+  the block must draw without a DataManager. Seen as a render (one made-up
+  photo, initials); not in the sheet on a device.
 Tests: AthleteCardPrintTests (testWhoGetsACard), AthleteCardUITests.
 testThePrintSetupChoosesWhoGetsACard — which SKIPPED on both simulators:
 neither demo store had a class to open that day ("sessionPage: no program
