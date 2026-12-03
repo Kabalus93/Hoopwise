@@ -3887,6 +3887,48 @@ section above; the rest of it (square, unframed, A4, eight a sheet) stands.
   empty that day ("studentProfile: no enrolled student").
 Tests: AthleteCardPrintTests.
 
+## A private session's clips (3 Dec 2026, Luther)
+"My private sessions should be a bit different in the planning. I want to be
+able to have a media vault for the session … add video clips that are stored
+in my photo (like student media vault). it syncs everywhere too since it's
+from photos … short videos and footage that I found, saved or screen recorded
+… add while planning my private session and can check easily while coaching."
+- STORAGE (no schema change): `SessionCurriculum.clips: [SessionClip]`
+  (Models/SessionClips.swift — a VaultPhoto, i.e. the device's Photos id +
+  iCloud Photos' id, and an optional `note`), its own key in the curriculum
+  JSON, written only when there are some, in the coach's order. The footage
+  stays in Photos; nothing is copied. THE writer is `setSessionClips(sessionId:
+  _ change:)` — it edits the STORED list (a clip added on another device is
+  never dropped), field-level, no revision. Whole-session saves
+  (keepLiveFields), the page refresh, Regenerate and a Guide refill keep the
+  stored clips. A plan that MOVES ON (skip / reopen — SessionPlanShift) hands
+  its clips on with it (movePlansForward / Back call the writer; the skipped
+  session keeps its own as the record). `SessionClips.adding` never files the
+  same asset twice (either identifier); `moving` reorders.
+- ON SCREEN (Views/Coaching/SessionClipsViews.swift), PRIVATE sessions only
+  (SessionPrivacy), on the Plan tab where a group session has Plays & Rules:
+  `SessionClipsCard` (`session.clips`) — CLIPS · N, + (`session.clips.add`:
+  videos and photos from Photos; From Files on the Mac), a strip of numbered
+  thumbnails with the video's length and the note under it
+  (`session.clips.clip`), "N not in Photos on this device yet" when iCloud
+  Photos has not brought one (`session.clips.missing`). A tap opens
+  `SessionClipViewer` (page-sized sheet): the clip large — a video starts by
+  itself and LOOPS (AVQueuePlayer + AVPlayerLooper) —, "What to look for"
+  (`session.clips.note`, saved on leaving the field, on Return, on changing
+  clip and on Done), ‹ › and a thumbnail strip to move between clips
+  (`session.clips.previous` / `.next`), ⋯ Move earlier / Move later / Remove
+  from this session (stays in Photos).
+- Group sessions, team practices and games do not show the card (he asked for
+  private sessions); the storage would serve them unchanged.
+- DEBUG HOOPWISE_SHOT=sessionClips (demo store only: makes a "Demo Client"
+  private session when the store has none) + HOOPWISE_DEMO_CLIPS=1 files the
+  newest library videos and photos as its clips. The iPad mini simulator's
+  Photos now holds a 4-second test video (added with `simctl addmedia`).
+- Seen on the iPad mini simulator: the card, the viewer on a photo and on the
+  test video (playing). NOT seen: adding from the Photos picker, the note
+  being typed, a second device resolving the same clip, the Mac, a phone.
+Tests: SessionClipsTests.
+
 ## Words on screen: CLASS and SESSION (3 Dec 2026, Luther)
 iPad markup on the Sessions tab's "Programs" button: "Class? or Session?" —
 then: "go with Classes and Session, 训练班 everywhere".

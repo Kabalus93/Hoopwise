@@ -428,6 +428,13 @@ enum SheetGalleryDebug {
                 missing("privateSession: no private program session in the store")
             }
 
+        case "sessionClips":
+            // A private session's CLIPS card (3 Dec 2026). Demo store only:
+            // makes a demo private client and session when the store has
+            // none; HOOPWISE_DEMO_CLIPS=1 files the newest library videos
+            // and photos as the session's clips.
+            SessionClipsDebugShot()
+
         case "pastSession":
             // A class whose time has passed but is still scheduled: the
             // Cancel / Mark Completed pair.
@@ -1374,6 +1381,53 @@ enum DemoGuideOnce {
         else { return }
         session.curriculum = GuideCurriculum.applying(plan, pathway: pathway, to: session.curriculum)
         dm.updateSessionEvent(session)
+    }
+}
+#endif
+
+#if DEBUG
+/// HOOPWISE_SHOT=sessionClips — see the case above.
+private struct SessionClipsDebugShot: View {
+    @EnvironmentObject var dm: DataManager
+    @State private var sessionId: UUID?
+    @State private var failed = false
+
+    var body: some View {
+        Group {
+            if let session = dm.sessionEvents.first(where: { $0.id == sessionId }) {
+                NavigationStack { FlightySessionPageView(session: session, accessMode: .execution, initialTab: 0) }
+            } else if failed {
+                Text("sessionClips: demo store only").padding()
+            } else {
+                ProgressView()
+            }
+        }
+        .task {
+            guard ScreenshotStore.isActive else { failed = true; return }
+            var session = dm.programs.first { $0.programType == .privateSessions }
+                .flatMap { program in dm.sessionEvents.filter { $0.programId == program.id }.max { $0.startTime < $1.startTime } }
+            if session == nil {
+                let client = dm.students.first { $0.name == "Demo Client" } ?? {
+                    let made = Student(name: "Demo Client")
+                    dm.addStudent(made)
+                    return made
+                }()
+                let start = Calendar.current.date(bySettingHour: 17, minute: 0, second: 0, of: Date().addingTimeInterval(86_400)) ?? Date()
+                session = dm.createSession(SessionCreation.Intent(group: .privateClient(client.id), start: start, durationMinutes: 60)).session
+            }
+            guard let session else { failed = true; return }
+            if ProcessInfo.processInfo.environment["HOOPWISE_DEMO_CLIPS"] == "1", await PhotoVault.requestAccess() {
+                let options = PHFetchOptions()
+                options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+                options.fetchLimit = 4
+                var ids: [String] = []
+                PHAsset.fetchAssets(with: .video, options: options).enumerateObjects { a, _, _ in ids.append(a.localIdentifier) }
+                PHAsset.fetchAssets(with: .image, options: options).enumerateObjects { a, _, _ in if ids.count < 5 { ids.append(a.localIdentifier) } }
+                let new = PhotoVault.entries(localIds: ids, sessionId: session.id)
+                dm.setSessionClips(sessionId: session.id) { $0 = SessionClips.adding(new, to: $0) }
+            }
+            sessionId = session.id
+        }
     }
 }
 #endif

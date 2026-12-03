@@ -2135,6 +2135,9 @@ class SwiftDataManager: ObservableObject {
                     event.curriculum.shooting = sdSession.curriculum.shooting
                     event.curriculum.tracked = sdSession.curriculum.tracked
                     event.curriculum.guideRatings = sdSession.curriculum.guideRatings
+                    // A session's clips too (3 Dec 2026): only
+                    // setSessionClips writes them.
+                    event.curriculum.clips = sdSession.curriculum.clips
                     event.games = sdSession.games
                     event.actualAttendeeIds = sdSession.actualAttendeeIds
                     event.excusedAbsences = sdSession.excusedAbsences
@@ -2280,6 +2283,26 @@ class SwiftDataManager: ObservableObject {
             var c = sd.curriculum
             c.tracked = runs
             sd.curriculum = c
+        }
+    }
+
+    /// THE writer of a session's CLIPS (3 Dec 2026 — SessionClips.swift).
+    /// `change` edits the STORED list, so a clip added on another device
+    /// since this page opened is never dropped. Field-level, no revision.
+    func setSessionClips(sessionId: UUID, _ change: (inout [SessionClip]) -> Void) {
+        do {
+            let descriptor = FetchDescriptor<SDSessionEvent>(predicate: #Predicate { $0.id == sessionId })
+            guard let sd = try modelContext.fetch(descriptor).first else { return }
+            var c = sd.curriculum
+            var clips = c.clips
+            change(&clips)
+            guard clips != c.clips else { return }
+            c.clips = clips
+            sd.curriculum = c
+            sd.updatedAt = Date()
+            saveAndRefresh()
+        } catch {
+            debugLog("❌ setSessionClips failed: \(error)")
         }
     }
 
@@ -5531,7 +5554,12 @@ extension SwiftDataManager {
 
     private func movePlansForward(cancelled: SessionEvent) {
         guard let shift = SessionPlanShift.forward(cancelling: cancelled, in: cachedSessionEvents) else { return }
-        for follower in shift.updated { updateSessionEvent(follower) }
+        // A plan's clips move with it (whole-session saves keep the stored
+        // clips, so they are handed on by their own writer).
+        for follower in shift.updated {
+            updateSessionEvent(follower)
+            setSessionClips(sessionId: follower.id) { $0 = follower.curriculum.clips }
+        }
         var marked = cancelled
         marked.notes = SessionPlanShift.addingMovedMarker(marked.notes)
         updateSessionEvent(marked)
@@ -5551,7 +5579,10 @@ extension SwiftDataManager {
 
     private func movePlansBack(reopened: SessionEvent) {
         guard let shift = SessionPlanShift.backward(reopening: reopened, in: cachedSessionEvents) else { return }
-        for follower in shift.updated { updateSessionEvent(follower) }
+        for follower in shift.updated {
+            updateSessionEvent(follower)
+            setSessionClips(sessionId: follower.id) { $0 = follower.curriculum.clips }
+        }
         if let makeUp = shift.makeUp {
             // Its plan went back; the class itself goes only if nothing was
             // recorded on it — a make-up that happened is history.

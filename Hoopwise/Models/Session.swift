@@ -131,6 +131,10 @@ struct SessionCurriculum: Codable, Hashable {
     /// swift): athlete × rung → not yet / sometimes / most of the time. Its
     /// own key, written only when there are some; setGuideRatings writes it.
     var guideRatings: [GuideRating] = []
+    /// Clips for this session (3 Dec 2026 — SessionClips.swift): videos and
+    /// photos in the coach's Photos library, named, never copied. Its own
+    /// key, written only when there are some; setSessionClips writes it.
+    var clips: [SessionClip] = []
     
     init(warmupDrillIds: [UUID] = [], skillDrillIds: [UUID] = [], gameDrillIds: [UUID] = [],
          warmupMinutes: Int = 30, skillsMinutes: Int = 30, gameMinutes: Int = 30, notes: String? = nil,
@@ -149,7 +153,7 @@ struct SessionCurriculum: Codable, Hashable {
 
     private enum CodingKeys: String, CodingKey {
         case warmupDrillIds, skillDrillIds, gameDrillIds, warmupMinutes, skillsMinutes, gameMinutes, notes, plays
-        case coachIds, teamId, shooting, tracked, gamePlan, rules, guide, guideRatings
+        case coachIds, teamId, shooting, tracked, gamePlan, rules, guide, guideRatings, clips
     }
 
     init(from decoder: Decoder) throws {
@@ -170,6 +174,7 @@ struct SessionCurriculum: Codable, Hashable {
         rules = (try? c.decodeIfPresent([SessionRule].self, forKey: .rules)) ?? []
         guide = try? c.decodeIfPresent(GuideSessionRef.self, forKey: .guide)
         guideRatings = (try? c.decodeIfPresent([GuideRating].self, forKey: .guideRatings)) ?? []
+        clips = (try? c.decodeIfPresent([SessionClip].self, forKey: .clips)) ?? []
     }
 
     func encode(to encoder: Encoder) throws {
@@ -190,6 +195,7 @@ struct SessionCurriculum: Codable, Hashable {
         if !rules.isEmpty { try c.encode(rules, forKey: .rules) }
         try c.encodeIfPresent(guide, forKey: .guide)
         if !guideRatings.isEmpty { try c.encode(guideRatings, forKey: .guideRatings) }
+        if !clips.isEmpty { try c.encode(clips, forKey: .clips) }
     }
     
     var totalDrillCount: Int { warmupDrillIds.count + skillDrillIds.count + gameDrillIds.count }

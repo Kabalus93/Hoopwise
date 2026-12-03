@@ -678,6 +678,7 @@ struct FlightySessionPageView: View {
         if session.curriculum.shooting != fresh.curriculum.shooting { session.curriculum.shooting = fresh.curriculum.shooting }
         if session.curriculum.tracked != fresh.curriculum.tracked { session.curriculum.tracked = fresh.curriculum.tracked }
         if session.curriculum.guideRatings != fresh.curriculum.guideRatings { session.curriculum.guideRatings = fresh.curriculum.guideRatings }
+        if session.curriculum.clips != fresh.curriculum.clips { session.curriculum.clips = fresh.curriculum.clips }
 
         // Bail early when nothing else has changed downstream.
         guard fresh.updatedAt > session.updatedAt else { return }
@@ -1398,6 +1399,10 @@ struct FlightySessionPageView: View {
                     rules: gameCalls == nil ? $session.curriculum.rules : nil,
                     ruleAge: parentProgram.map { DrillPlanGenerator.libraryAge(for: $0.ageGroup) }
                 )
+                } else {
+                    // A private session's clips: footage from Photos to plan
+                    // with and to check while coaching.
+                    SessionClipsCard(sessionId: session.id, canEdit: accessMode.canEdit)
                 }
 
                 if session.sessionType == .game {
@@ -1587,6 +1592,7 @@ struct FlightySessionPageView: View {
         merged.shooting = session.curriculum.shooting
         merged.tracked = session.curriculum.tracked
         merged.guideRatings = session.curriculum.guideRatings
+        merged.clips = session.curriculum.clips
         session.curriculum = merged
         planRationale = result.rationale
         saveSession()
