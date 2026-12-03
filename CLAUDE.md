@@ -3887,6 +3887,34 @@ section above; the rest of it (square, unframed, A4, eight a sheet) stands.
   empty that day ("studentProfile: no enrolled student").
 Tests: AthleteCardPrintTests.
 
+## The card's month follows the athlete; leaderboard month and MIN (3 Dec 2026, Luther)
+Two iPad markups. On a Quick Peep card: "this player already played 3 games
+in December. why is the date still showing November and why still 0 games?";
+on the Games tab leaderboard: "This month" beside This session | Program, and
+on MIN "should not be total minutes but average minutes played per game".
+- THE CARD IN THE APP (`AthleteCardFacts.Period.live`, the default of `make`
+  and `DataManager.athleteCard`): THIS month as soon as the athlete has
+  anything in it — a class where they were marked, or a game — and the month
+  just ended only while this one is still empty for them, through the 7th.
+  The 1 Dec rule (first week = last month) alone showed November with 0 games
+  for a child with December games.
+- A SHEET IS ONE MONTH: `athleteCards(forSession:/forProgram: month:)` use
+  `.month(date)` when the coach chose, else `.byDate` (the first-week rule for
+  everyone). `CardMonthPicker` (`cardPrint.month`, AthleteCardShareSheet.swift)
+  — the month just ended | this month (`AthleteCardFacts.monthChoices`) — sits
+  at the top of the class print setup (starts on the by-date month; the "who"
+  counts follow it; it travels in `CardPrint.Selection.month`) and under the
+  preview of one athlete's share sheet (starts on the month the app shows).
+- LEADERBOARD: `Scope.month` — This session | This month | Program (the
+  SESSION's own month; named "November" for a class of another month); the
+  default scope is unchanged. MIN is ALWAYS the average a timed game, in
+  Totals too (`Row.value(.minutes)`); the footer says so. The two pickers
+  stack on a narrow width.
+- NOT seen on screen: both simulators' demo stores were empty again (no
+  class, no enrolled athlete). Tests: AthleteCardFactsTests
+  (testTheCardMovesToThisMonthOnceTheAthleteHasSomethingInIt),
+  GameLeaderboardTests (testMinutesAreAnAverageInTotalsToo).
+
 ## Who gets a card: the class print setup (1 Dec 2026, Luther)
 "On the printing setup page let me select things like: only print for student
 that have game data, or that attended at least a session this month, or a

@@ -15,7 +15,8 @@ extension DataManager {
     /// `levelProgram` = the group whose level colours the photo (nil = their
     /// primary program).
     func athleteCard(for student: Student, coachLine: String = "", backdrop: CardBackdrop = .level,
-                     levelProgram: UUID? = nil, now: Date = Date()) -> AthleteCardFacts {
+                     levelProgram: UUID? = nil, now: Date = Date(),
+                     period: AthleteCardFacts.Period = .live) -> AthleteCardFacts {
         let academy = ProgramGuideStore.academyName.trimmingCharacters(in: .whitespacesAndNewlines)
         let backdropHex: String
         switch backdrop {
@@ -25,27 +26,33 @@ extension DataManager {
         return AthleteCardFacts.make(
             student: student, players: players, programs: programs, sessions: sessionEvents, drills: drills,
             categoryHex: ageCategory(for: student)?.colorHex ?? "#007AFF",
-            coach: coach.name, academy: academy, coachLine: coachLine, backdropHex: backdropHex, now: now)
+            coach: coach.name, academy: academy, coachLine: coachLine, backdropHex: backdropHex, now: now, period: period)
     }
 
     /// Cards for everyone a session expects, plus anyone marked at it — the
     /// roster the session page shows (its stored roster is often empty and
     /// the program's enrolment stands in).
-    func athleteCards(forSession session: SessionEvent, backdrop: CardBackdrop = .level) -> [AthleteCardFacts] {
+    /// A sheet's cards are all ONE month: the one chosen, else the month just
+    /// ended through the 7th.
+    func athleteCards(forSession session: SessionEvent, backdrop: CardBackdrop = .level,
+                      month: Date? = nil) -> [AthleteCardFacts] {
         var ids = AttendanceMath.expectedIds(of: session, programs: programs)
         for id in session.actualAttendeeIds + session.excusedAbsences + session.unexcusedAbsences where !ids.contains(id) {
             ids.append(id)
         }
         return ids.compactMap { id in students.first { $0.id == id } }
             .sorted { $0.primaryDisplayName < $1.primaryDisplayName }
-            .map { athleteCard(for: $0, backdrop: backdrop, levelProgram: session.programId) }
+            .map { athleteCard(for: $0, backdrop: backdrop, levelProgram: session.programId,
+                               period: month.map { .month($0) } ?? .byDate) }
     }
 
     /// Cards for a program's enrolled athletes.
-    func athleteCards(forProgram program: Program, backdrop: CardBackdrop = .level) -> [AthleteCardFacts] {
+    func athleteCards(forProgram program: Program, backdrop: CardBackdrop = .level,
+                      month: Date? = nil) -> [AthleteCardFacts] {
         program.enrolledStudentIds.compactMap { id in students.first { $0.id == id } }
             .sorted { $0.primaryDisplayName < $1.primaryDisplayName }
-            .map { athleteCard(for: $0, backdrop: backdrop, levelProgram: program.id) }
+            .map { athleteCard(for: $0, backdrop: backdrop, levelProgram: program.id,
+                               period: month.map { .month($0) } ?? .byDate) }
     }
 }
 
@@ -64,7 +71,12 @@ struct AthleteCardShareSheet: View {
     @State private var problem: String?
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
-    private var card: AthleteCardFacts { dataManager.athleteCard(for: student, coachLine: coachLine, backdrop: backdrop) }
+    /// The month chosen here; nil = the month the card in the app shows.
+    @State private var month: Date?
+    private var card: AthleteCardFacts {
+        dataManager.athleteCard(for: student, coachLine: coachLine, backdrop: backdrop,
+                                period: month.map { .month($0) } ?? .live)
+    }
     /// Only a cut-out photo has a background to choose.
     private var photoIsCutOut: Bool { card.backdropHex != nil }
 
@@ -73,6 +85,8 @@ struct AthleteCardShareSheet: View {
             ScrollView {
                 VStack(spacing: 20) {
                     preview
+                    CardMonthPicker(month: Binding(get: { month ?? card.month }, set: { month = $0 }))
+                        .frame(maxWidth: 620)
                     if photoIsCutOut {
                         CardBackdropPicker(backdrop: $backdrop,
                                            levelHex: dataManager.photoBackdropHex(for: student.id))
@@ -209,6 +223,38 @@ enum AthleteCardMonth {
         f.locale = Locale(identifier: chinese ? "zh_CN" : "en_US")
         f.dateFormat = chinese ? "yyyy年M月" : "MMMM yyyy"
         return f.string(from: date)
+    }
+}
+
+/// WHICH MONTH THE CARD IS FOR (3 Dec 2026, Luther): the month just ended or
+/// this one. The card in the app moves to this month by itself as soon as the
+/// athlete has something in it; a sheet printed for a class is one month for
+/// everyone, so the coach says which.
+struct CardMonthPicker: View {
+    @Binding var month: Date
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    var body: some View {
+        let choices = AthleteCardFacts.monthChoices()
+        VStack(alignment: .leading, spacing: 6) {
+            Text(isChinese ? "卡片月份" : "Card month")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+            Picker("", selection: Binding(
+                get: { choices.first { Calendar.current.isDate($0, equalTo: month, toGranularity: .month) } ?? month },
+                set: { month = $0 })) {
+                ForEach(choices, id: \.self) { date in
+                    Text(AthleteCardMonth.label(date, chinese: isChinese)).tag(date)
+                }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("cardPrint.month")
+            Text(isChinese ? "到课、比赛场次和角上的数字都按这个月。"
+                           : "Classes, games and the corner number are this month's.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -443,8 +489,10 @@ struct CardBackdropSheet: View {
     @Environment(\.dismiss) private var dismiss
     /// The roster's cards (the session's or the program's), read when the
     /// sheet opens — what the "who" choices count.
-    let cards: () -> [AthleteCardFacts]
+    let cards: (Date) -> [AthleteCardFacts]
     let onChoose: (CardBackdrop, CardPrint.Selection) -> Void
+    /// The month every card on the sheet is for.
+    @State private var month = AthleteCardFacts.cardMonth(for: Date()).lowerBound
     @State private var backdrop: CardBackdrop = .level
     @State private var roster: [AthleteCardFacts] = []
     @State private var only = CardPrint.only
@@ -453,13 +501,16 @@ struct CardBackdropSheet: View {
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var selection: CardPrint.Selection {
-        CardPrint.Selection.make(cards: roster, only: only, unticked: unticked, copies: copies)
+        var chosen = CardPrint.Selection.make(cards: roster, only: only, unticked: unticked, copies: copies)
+        chosen.month = month
+        return chosen
     }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    CardMonthPicker(month: $month)
                     CardPrintWho(cards: roster, only: $only, unticked: $unticked, copies: $copies)
                     Divider()
                     Text(isChinese ? "抠图照片的背景用什么颜色？" : "What colour goes behind the cut-out photos?")
@@ -487,7 +538,8 @@ struct CardBackdropSheet: View {
             }
         }
         .presentationDetents([.large])
-        .onAppear { if roster.isEmpty { roster = cards() } }
+        .onAppear { if roster.isEmpty { roster = cards(month) } }
+        .onChange(of: month) { _, value in roster = cards(value) }
         .onChange(of: only) { _, value in CardPrint.only = value }
     }
 }

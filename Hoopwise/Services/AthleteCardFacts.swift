@@ -143,12 +143,32 @@ struct AthleteCardFacts: Equatable {
         return start...end
     }
 
+    /// Which month a card is for.
+    enum Period: Equatable {
+        /// The card in the app (3 Dec 2026, Luther, on a card saying November
+        /// with 0 games for a player who had played three in December): THIS
+        /// month as soon as the athlete has anything in it — a class where
+        /// they were marked, or a game — and last month only while this one
+        /// is still empty for them, in its first week.
+        case live
+        /// One month for a whole sheet: the month just ended through the 7th.
+        case byDate
+        /// The month the coach chose (any date in it).
+        case month(Date)
+    }
+
+    /// The two months a card can be made for today: the one just ended and this one.
+    static func monthChoices(now: Date = Date(), calendar: Calendar = .current) -> [Date] {
+        let current = monthRange(containing: now, calendar: calendar).lowerBound
+        guard let before = calendar.date(byAdding: .month, value: -1, to: current) else { return [current] }
+        return [before, current]
+    }
+
     static func make(student: Student, players: [Player], programs: [Program], sessions: [SessionEvent],
                      drills: [DrillItem], categoryHex: String, coach: String, academy: String,
                      coachLine: String = "", backdropHex: String? = nil,
-                     now: Date = Date(), calendar: Calendar = .current,
+                     now: Date = Date(), calendar: Calendar = .current, period: Period = .live,
                      chinese: Bool = AreaLanguage.isChinese(.playerCard)) -> AthleteCardFacts {
-        let month = cardMonth(for: now, calendar: calendar)
         let player = players.first { $0.studentId == student.id }
         let program = student.programId.flatMap { id in programs.first { $0.id == id } }
             ?? programs.first { $0.enrolledStudentIds.contains(student.id) }
@@ -162,11 +182,22 @@ struct AthleteCardFacts: Equatable {
                 || session.excusedAbsences.contains(student.id)
                 || session.unexcusedAbsences.contains(student.id)
         }
-        let thisMonth = theirs.filter { month.contains($0.startTime) }
-        let markedThisMonth = thisMonth.filter { session in
+        func marked(_ session: SessionEvent) -> Bool {
             session.actualAttendeeIds.contains(student.id) || session.excusedAbsences.contains(student.id)
                 || session.unexcusedAbsences.contains(student.id)
         }
+        let month: ClosedRange<Date>
+        switch period {
+        case .month(let date): month = monthRange(containing: date, calendar: calendar)
+        case .byDate: month = cardMonth(for: now, calendar: calendar)
+        case .live:
+            let current = monthRange(containing: now, calendar: calendar)
+            let hasSomething = theirs.contains { current.contains($0.startTime) && marked($0) }
+                || !GameStatsReport.playerGames(student.id, in: sessions, in: current).isEmpty
+            month = hasSomething ? current : cardMonth(for: now, calendar: calendar)
+        }
+        let thisMonth = theirs.filter { month.contains($0.startTime) }
+        let markedThisMonth = thisMonth.filter(marked)
         let attendedThisMonth = thisMonth.filter { $0.actualAttendeeIds.contains(student.id) }
 
         // What their classes trained: the plans of the classes they were AT.

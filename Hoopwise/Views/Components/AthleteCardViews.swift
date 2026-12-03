@@ -1125,6 +1125,8 @@ enum CardPrint {
         /// The athletes to print.
         var ids: Set<UUID>
         var copies = 1
+        /// The month the sheet's cards are for (nil = by the date).
+        var month: Date? = nil
 
         static func everyone(_ cards: [AthleteCardFacts]) -> Selection { Selection(ids: Set(cards.map(\.studentId))) }
 

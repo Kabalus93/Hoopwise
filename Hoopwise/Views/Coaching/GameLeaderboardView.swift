@@ -2,7 +2,8 @@ import SwiftUI
 
 // THE LEADERBOARD on the Games tab, under the game records (29 Nov 2026,
 // Luther). GP · MIN · PTS · REB · AST · STL · BLK · FG%, one row a player;
-// tap a column to sort by it; Per game | Totals; This session | Program. The
+// tap a column to sort by it; Per game | Totals; This session | This month |
+// Program; MIN is always the average a game. The
 // leader of each column is marked. Numbers from GameLeaderboard (pure).
 
 struct GameLeaderboardView: View {
@@ -15,7 +16,8 @@ struct GameLeaderboardView: View {
     var onOpen: ((Student) -> Void)? = nil
 
     @State private var chosenScope: Scope?
-    enum Scope: Hashable { case session, program }
+    /// `.month` = the games of the session's own month (3 Dec 2026, Luther).
+    enum Scope: Hashable { case session, month, program }
     @AppStorage("games.leaderboard.perGame") private var perGame = true
     @AppStorage("games.leaderboard.sort") private var sortRaw = GameLeaderboard.Column.points.rawValue
     @State private var showAll = false
@@ -28,7 +30,23 @@ struct GameLeaderboardView: View {
     private var scope: Scope {
         chosenScope ?? (session.games.contains(where: GameStatsReport.played) || !hasOtherSessions ? .session : .program)
     }
-    private var sessions: [SessionEvent] { scope == .session ? programSessions.filter { $0.id == session.id } : programSessions }
+    private var sessions: [SessionEvent] {
+        switch scope {
+        case .session: programSessions.filter { $0.id == session.id }
+        case .month: programSessions.filter { Calendar.current.isDate($0.startTime, equalTo: session.startTime, toGranularity: .month) }
+        case .program: programSessions
+        }
+    }
+    /// "This month" for a class of the running month, else the month's name.
+    private var monthTitle: String {
+        if Calendar.current.isDate(session.startTime, equalTo: Date(), toGranularity: .month) {
+            return isChinese ? "本月" : "This month"
+        }
+        let f = DateFormatter()
+        f.locale = Locale(identifier: isChinese ? "zh_CN" : "en_US")
+        f.dateFormat = isChinese ? "M月" : "MMMM"
+        return f.string(from: session.startTime)
+    }
     private var sort: GameLeaderboard.Column { GameLeaderboard.Column(rawValue: sortRaw) ?? .points }
 
     /// Rows shown before "Show all".
@@ -87,24 +105,34 @@ struct GameLeaderboardView: View {
     }
 
     private var controls: some View {
-        HStack(spacing: 8) {
-            if hasOtherSessions {
-                Picker("", selection: Binding(get: { scope }, set: { chosenScope = $0; showAll = false })) {
-                    Text(isChinese ? "本次课" : "This session").tag(Scope.session)
-                    Text(isChinese ? "整个项目" : "Program").tag(Scope.program)
-                }
-                .pickerStyle(.segmented)
-                .fixedSize()
-                .accessibilityIdentifier("games.leaderboard.scope")
-            }
-            Picker("", selection: $perGame) {
-                Text(isChinese ? "场均" : "Per game").tag(true)
-                Text(isChinese ? "总计" : "Totals").tag(false)
+        // Side by side where there is room, else one over the other (a phone).
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { scopePicker; modePicker }
+            VStack(alignment: .leading, spacing: 8) { scopePicker; modePicker }
+        }
+    }
+
+    @ViewBuilder private var scopePicker: some View {
+        if hasOtherSessions {
+            Picker("", selection: Binding(get: { scope }, set: { chosenScope = $0; showAll = false })) {
+                Text(isChinese ? "本次课" : "This session").tag(Scope.session)
+                Text(monthTitle).tag(Scope.month)
+                Text(isChinese ? "整个项目" : "Program").tag(Scope.program)
             }
             .pickerStyle(.segmented)
             .fixedSize()
-            .accessibilityIdentifier("games.leaderboard.mode")
+            .accessibilityIdentifier("games.leaderboard.scope")
         }
+    }
+
+    private var modePicker: some View {
+        Picker("", selection: $perGame) {
+            Text(isChinese ? "场均" : "Per game").tag(true)
+            Text(isChinese ? "总计" : "Totals").tag(false)
+        }
+        .pickerStyle(.segmented)
+        .fixedSize()
+        .accessibilityIdentifier("games.leaderboard.mode")
     }
 
     // MARK: The table
@@ -252,9 +280,9 @@ struct GameLeaderboardView: View {
     private func footer(rows: [GameLeaderboard.Row], sessions: [SessionEvent]) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(GameLeaderboard.timesCourt(sessions)
-                 ? (isChinese ? "分钟 = 比赛计时进行时在场上的时间。" : "MIN = time on the court while the game clock runs.")
-                 : (isChinese ? "分钟 = 比赛计时进行时在场上的时间，从这个版本之后计时的比赛开始记录。"
-                              : "MIN = time on the court while the game clock runs — counted in games timed from this version on."))
+                 ? (isChinese ? "分钟 = 每场比赛平均在场时间（比赛计时进行时）。" : "MIN = average minutes on the court a game, while the game clock runs.")
+                 : (isChinese ? "分钟 = 每场比赛平均在场时间（比赛计时进行时），从这个版本之后计时的比赛开始记录。"
+                              : "MIN = average minutes on the court a game, while the game clock runs — counted in games timed from this version on."))
             if !GameLeaderboard.tracksShots(sessions) {
                 Text(isChinese ? "命中率需要记录投失的比赛：创建比赛时把“投篮”设为“进球 + 投失”。"
                                : "FG% needs games that count misses: set Shots to Makes + misses when you create a game.")

@@ -62,6 +62,21 @@ final class GameLeaderboardTests: XCTestCase {
         XCTAssertEqual(rows[b]?.value(.minutes, perGame: false) ?? 0, 7, accuracy: 0.001)
     }
 
+    /// 3 Dec 2026: MIN is the average a timed game, in Totals too.
+    func testMinutesAreAnAverageInTotalsToo() {
+        let s = session { id in
+            var one = game(id, tracks: false, lines: [line(a, pts: 2)], teamA: [a], teamB: [b])
+            one.secondsOnCourt = [a: 300, b: 300]
+            var two = game(id, tracks: false, lines: [line(a, pts: 2)], teamA: [a], teamB: [b])
+            two.secondsOnCourt = [a: 180, b: 300]
+            return [one, two]
+        }
+        let rows = Dictionary(uniqueKeysWithValues: GameLeaderboard.rows(sessions: [s]).map { ($0.playerId, $0) })
+        XCTAssertEqual(rows[a]?.value(.minutes, perGame: false) ?? 0, 4, accuracy: 0.001, "8 minutes over 2 games")
+        XCTAssertEqual(rows[a]?.value(.minutes, perGame: true) ?? 0, 4, accuracy: 0.001)
+        XCTAssertEqual(rows[a]?.value(.points, perGame: false) ?? 0, 4, accuracy: 0.001, "points still total")
+    }
+
     func testTheFloorEarnsCourtTimeAndPlusMinus() {
         var g = game(UUID(), tracks: false, lines: [], teamA: [a, c], teamB: [b])
         g.teams[0].starters = 1          // c is on the bench

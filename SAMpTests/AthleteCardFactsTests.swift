@@ -88,6 +88,35 @@ final class AthleteCardFactsTests: XCTestCase {
         XCTAssertTrue(card([]).perGame.isEmpty, "no games, no averages")
     }
 
+    /// 3 Dec 2026 (Luther: a player with three December games still had
+    /// November's card with 0 games): in a month's first week the card in the
+    /// app is last month's only while this month is empty for the athlete.
+    func testTheCardMovesToThisMonthOnceTheAthleteHasSomethingInIt() {
+        let third = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 3, hour: 12))!
+        func make(_ sessions: [SessionEvent], _ period: AthleteCardFacts.Period = .live) -> AthleteCardFacts {
+            AthleteCardFacts.make(student: student, players: [], programs: [program], sessions: sessions, drills: [],
+                                  categoryHex: "#007AFF", coach: "", academy: "", now: third, period: period)
+        }
+        let november = session(day: 24, present: true)
+        XCTAssertEqual(make([november]).monthNumber, 11, "nothing in December yet: November's card")
+        XCTAssertEqual(make([november, session(month: 12, day: 2)]).monthNumber, 11,
+                       "a December class nobody marked is not something of theirs")
+
+        let december = session(month: 12, day: 2, present: true, games: [game(points: 4), game(points: 2)])
+        let live = make([november, december])
+        XCTAssertEqual(live.monthNumber, 12)
+        XCTAssertEqual(live.gamesThisMonth, 2)
+        XCTAssertEqual(live.classesAttended, 1)
+
+        let sheet = make([november, december], .byDate)
+        XCTAssertEqual(sheet.monthNumber, 11, "a sheet printed in the first week is one month for everyone")
+        XCTAssertEqual(sheet.gamesThisMonth, 0)
+        XCTAssertEqual(make([november, december], .month(third)).gamesThisMonth, 2, "the month the coach chose")
+
+        let choices = AthleteCardFacts.monthChoices(now: third)
+        XCTAssertEqual(choices.map { Calendar.current.component(.month, from: $0) }, [11, 12])
+    }
+
     func testNamesProgramAndNothingInvented() {
         LocalizationManager.shared.currentLanguage = .english
         let c = card([])

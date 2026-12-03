@@ -12,8 +12,8 @@ import Foundation
 //
 // MINUTES = time ON THE COURT with the clock running (29 Nov 2026, Luther),
 // counted on the live screen (`SessionGame.secondsOnCourt`). Only games timed
-// that way count; a player with none shows "—", and per game divides by the
-// games that were timed — never a guess from the game's length.
+// that way count; a player with none shows "—". The column is always the
+// average a timed game (3 Dec 2026) — never a guess from the game's length.
 //
 // FIELD GOALS: only games that count misses (`tracksShots`) have attempts;
 // made = baskets made in those games. A player without such a game has no
@@ -50,9 +50,8 @@ enum GameLeaderboard {
             }
         }
 
-        /// Counting stats change with Per game | Totals; GP, MIN and FG% do not
-        /// (MIN does: per game it is minutes a game).
-        var perGameApplies: Bool { self != .games && self != .fieldGoal }
+        /// Counting stats change with Per game | Totals; GP, MIN and FG% do not.
+        var perGameApplies: Bool { self != .games && self != .fieldGoal && self != .minutes }
     }
 
     struct Row: Identifiable, Equatable {
@@ -79,8 +78,11 @@ enum GameLeaderboard {
             switch c {
             case .games: return Double(games)
             case .minutes:
+                // Always the AVERAGE a game (3 Dec 2026, Luther: "should not be
+                // total minutes but average minutes played per game") — over the
+                // games that were timed, in Totals too.
                 guard timedGames > 0 else { return nil }
-                return Double(seconds) / 60 / (perGame ? Double(timedGames) : 1)
+                return Double(seconds) / 60 / Double(timedGames)
             case .points: return scaled(points)
             case .rebounds: return scaled(rebounds)
             case .assists: return scaled(assists)
