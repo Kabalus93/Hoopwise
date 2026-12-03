@@ -17,7 +17,15 @@ enum ProgramType: String, Codable, CaseIterable {
     /// differently on the schedule and in the athletes roster.
     case school = "School Program"
 
-    var displayName: String { rawValue }
+    /// The stored raw values keep "Program"; on screen a group is a CLASS
+    /// (3 Dec 2026, Luther).
+    var displayName: String {
+        switch self {
+        case .team: return "Team Class"
+        case .school: return "School Class"
+        default: return rawValue
+        }
+    }
 
     var icon: String {
         switch self {
@@ -35,8 +43,8 @@ enum ProgramType: String, Codable, CaseIterable {
         case .group: return "Regular group training sessions"
         case .privateSessions: return "One-on-one or small group private training"
         case .coachWorkshop: return "Training session for fellow coaches"
-        case .team: return "Team-based program with competitive focus"
-        case .clinic: return "Short-term clinic or camp program"
+        case .team: return "Team-based class with competitive focus"
+        case .clinic: return "Short-term clinic or camp"
         case .school: return "School collaboration sessions held at a partner school"
         }
     }

@@ -117,7 +117,7 @@ struct GameLeaderboardView: View {
             Picker("", selection: Binding(get: { scope }, set: { chosenScope = $0; showAll = false })) {
                 Text(isChinese ? "本次课" : "This session").tag(Scope.session)
                 Text(monthTitle).tag(Scope.month)
-                Text(isChinese ? "整个项目" : "Program").tag(Scope.program)
+                Text(isChinese ? "整个训练班" : "Class").tag(Scope.program)
             }
             .pickerStyle(.segmented)
             .fixedSize()

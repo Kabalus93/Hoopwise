@@ -364,7 +364,7 @@ struct StudentDetailView: View {
                 .map { $0.resolvedDisplayName(in: dataManager.programs) }
                 .sorted()
                 .joined(separator: isChinese ? "、" : ", ")
-            let where_ = classes.isEmpty ? (isChinese ? "未加入班级" : "No class") : classes
+            let where_ = classes.isEmpty ? (isChinese ? "未加入训练班" : "No class") : classes
             if let left = c.bundleRedemptionsRemaining {
                 return isChinese ? "剩余 \(left) 课时 · \(where_)" : "\(left) sessions left · \(where_)"
             }

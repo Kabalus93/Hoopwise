@@ -374,7 +374,7 @@ struct AthleteCardBack: View {
                 } else {
                     sectionHeader(w.zh ? "训练内容" : "What we worked on")
                     if card.trained.isEmpty {
-                        Text(w.zh ? "参加有计划的课程后，这里会显示练了什么。" : "Shows what classes worked on once they attend planned classes.")
+                        Text(w.zh ? "参加有计划的课程后，这里会显示练了什么。" : "Shows what sessions worked on once they attend planned sessions.")
                             .font(.system(size: 12))
                             .foregroundStyle(AthleteCardStyle.label)
                             .multilineTextAlignment(.center)
@@ -391,7 +391,7 @@ struct AthleteCardBack: View {
                 sectionHeader(w.zh ? "本月" : "This month")
                 HStack(spacing: 0) {
                     figure(card.classesExpected > 0 ? "\(card.classesAttended)/\(card.classesExpected)" : "—",
-                           w.zh ? "到课" : "CLASSES")
+                           w.zh ? "到课" : "SESSIONS")
                     Rectangle().fill(AthleteCardStyle.rule).frame(width: 1, height: 34)
                     figure("\(card.gamesThisMonth)", w.zh ? "比赛" : "GAMES")
                 }
@@ -1092,7 +1092,7 @@ enum CardPrint {
         func title(month: String, chinese zh: Bool) -> String {
             switch self {
             case .playedGame: zh ? "打过比赛（有比赛数据）" : "Have played a game"
-            case .attended: zh ? "\(month)至少到课一次" : "Came to a class in \(month)"
+            case .attended: zh ? "\(month)至少到课一次" : "Came to a session in \(month)"
             case .hasPhoto: zh ? "有头像照片" : "Have a photo"
             case .evaluated: zh ? "教练已评估技能" : "Have been evaluated"
             }
@@ -1101,7 +1101,7 @@ enum CardPrint {
         func reason(month: String, chinese zh: Bool) -> String {
             switch self {
             case .playedGame: zh ? "没有比赛数据" : "No games yet"
-            case .attended: zh ? "\(month)没有到课" : "Not at class in \(month)"
+            case .attended: zh ? "\(month)没有到课" : "Not at a session in \(month)"
             case .hasPhoto: zh ? "没有照片" : "No photo"
             case .evaluated: zh ? "尚未评估" : "Not evaluated"
             }

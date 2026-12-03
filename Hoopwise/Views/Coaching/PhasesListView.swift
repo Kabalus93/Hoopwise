@@ -87,8 +87,8 @@ struct PhasesListView: View {
             Button(isChinese ? "取消" : "Cancel", role: .cancel) { }
         } message: {
             Text(isChinese
-                 ? "将基于 \(program.ageGroup.rawValue) 推荐的 FEB 周期为本计划生成完整阶段。你之后仍可编辑每个阶段。"
-                 : "We'll seed this program with the FEB-recommended phase chain for \(program.ageGroup.rawValue). You can edit each phase afterwards.")
+                 ? "将基于 \(program.ageGroup.rawValue) 推荐的 FEB 周期为本训练班生成完整阶段。你之后仍可编辑每个阶段。"
+                 : "We'll seed this class with the FEB-recommended phase chain for \(program.ageGroup.rawValue). You can edit each phase afterwards.")
         }
     }
 

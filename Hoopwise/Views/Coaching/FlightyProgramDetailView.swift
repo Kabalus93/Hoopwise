@@ -249,7 +249,7 @@ struct FlightyProgramDetailView: View {
 
                     Button(action: { showingEditProgram = true }) {
                         Label(
-                            LocalizationManager.shared.currentLanguage == .chinese ? "编辑训练计划" : "Edit Program",
+                            LocalizationManager.shared.currentLanguage == .chinese ? "编辑训练班" : "Edit Class",
                             systemImage: "pencil"
                         )
                     }
@@ -269,7 +269,7 @@ struct FlightyProgramDetailView: View {
 
                     Button(role: .destructive, action: { showingDeleteConfirmation = true }) {
                         Label(
-                            LocalizationManager.shared.currentLanguage == .chinese ? "删除训练计划" : "Delete Program",
+                            LocalizationManager.shared.currentLanguage == .chinese ? "删除训练班" : "Delete Class",
                             systemImage: "trash"
                         )
                     }
@@ -343,7 +343,7 @@ struct FlightyProgramDetailView: View {
         .sheet(isPresented: $showingParentSummary) {
             ParentProgramSummaryView(program: program)
         }
-        .alert(LocalizationManager.shared.currentLanguage == .chinese ? "删除训练计划？" : "Delete Program?", isPresented: $showingDeleteConfirmation) {
+        .alert(LocalizationManager.shared.currentLanguage == .chinese ? "删除训练班？" : "Delete Class?", isPresented: $showingDeleteConfirmation) {
             Button(LocalizationManager.shared.currentLanguage == .chinese ? "取消" : "Cancel", role: .cancel) { }
             Button(LocalizationManager.shared.currentLanguage == .chinese ? "删除" : "Delete", role: .destructive) { deleteProgram() }
         } message: {
@@ -559,7 +559,7 @@ struct FlightyProgramDetailView: View {
                 if let stars = classRating {
                     compactStatDivider
                     compactStat(value: String(format: "%.1f★", stars),
-                                label: isChinese ? "近期课堂" : "Recent classes",
+                                label: isChinese ? "近期课堂" : "Recent sessions",
                                 color: .orange)
                         .accessibilityIdentifier("program.classRating")
                 }
@@ -1505,7 +1505,7 @@ struct ProgramSkillTargetsSheet: View {
                 }
             }
             .frame(height: 12)
-            Text("Set a target only on the skills this program is about. Athletes are compared on the skills you have rated them on.")
+            Text("Set a target only on the skills this class is about. Athletes are compared on the skills you have rated them on.")
                 .font(.system(size: 11))
                 .foregroundStyle(.tertiary)
                 .frame(maxWidth: .infinity, alignment: .leading)

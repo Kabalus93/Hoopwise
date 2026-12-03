@@ -60,7 +60,7 @@ struct FlightySessionRootView: View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         let parts: [(Int, String, Int)] = [
             (1, isChinese ? "日历" : "Calendar", todaySessionsCount),
-            (0, isChinese ? "训练计划" : "Programs", dataManager.programs.filter { $0.status != .archived }.count)
+            (0, isChinese ? "训练班" : "Classes", dataManager.programs.filter { $0.status != .archived }.count)
         ]
         return HStack(spacing: 16) {
             Text(isChinese ? "课程" : "Sessions")
@@ -98,7 +98,7 @@ struct FlightySessionRootView: View {
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "plus")
-                    Text(selectedSegment == 0 ? (isChinese ? "新建计划" : "New Program") : (isChinese ? "新建课程" : "New Session"))
+                    Text(selectedSegment == 0 ? (isChinese ? "新建训练班" : "New Class") : (isChinese ? "新建课程" : "New Session"))
                 }
                 .font(.system(size: 13, weight: .medium))
                 .padding(.horizontal, 12)
@@ -132,7 +132,7 @@ struct FlightySessionRootView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "folder.fill")
                             .font(.system(size: 16))
-                        Text(isChinese ? "训练计划" : "Programs")
+                        Text(isChinese ? "训练班" : "Classes")
                             .font(.system(size: 15, weight: .regular))
                         
                         // Count badge - pure glass
@@ -216,7 +216,7 @@ struct FlightySessionRootView: View {
                                 Circle()
                                     .fill(AppTheme.accentColor)
                             )
-                            .accessibilityLabel(isChinese ? "新建计划" : "New Program")
+                            .accessibilityLabel(isChinese ? "新建训练班" : "New Class")
                     }
                     .buttonStyle(.plain)
                     .sensoryFeedback(.selection, trigger: showingAddProgram)
@@ -376,7 +376,7 @@ struct FlightyProgramsListView: View {
                             .foregroundStyle(.primary)
                         Text("·")
                             .foregroundStyle(.tertiary)
-                        Text("^[\(dayGroup.programs.count) program](inflect: true)")
+                        Text("^[\(dayGroup.programs.count) class](inflect: true)")
                             .textCase(nil)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -403,7 +403,7 @@ struct FlightyProgramsListView: View {
         .listStyle(.insetGrouped)
         .filmRoomList()
         .scrollContentBackground(.hidden)
-        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: isChinese ? "搜索训练班" : "Search programs")
+        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: isChinese ? "搜索训练班" : "Search classes")
     }
 
     // MARK: - Day Section Header (unused; kept for compat)
@@ -416,7 +416,7 @@ struct FlightyProgramsListView: View {
             Text("·")
                 .foregroundStyle(.tertiary)
 
-            Text(isChinese ? "训练班" : "Programs")
+            Text(isChinese ? "训练班" : "Classes")
                 .font(.caption)
                 .foregroundStyle(.tertiary)
 
@@ -548,11 +548,11 @@ struct FlightyProgramsListView: View {
             }
             
             VStack(spacing: 6) {
-                Text("All Programs Archived")
+                Text("All Classes Archived")
                     .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(.primary)
                 
-                Text("You have \(archivedProgramsCount) archived program\(archivedProgramsCount == 1 ? "" : "s")")
+                Text("You have \(archivedProgramsCount) archived class\(archivedProgramsCount == 1 ? "" : "es")")
                     .font(.system(size: 14))
                     .foregroundStyle(.tertiary)
             }
@@ -617,7 +617,7 @@ struct FlightyProgramsListView: View {
             }
             
             VStack(spacing: 6) {
-                Text("No Programs Yet")
+                Text("No Classes Yet")
                     .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(.primary)
                 
@@ -964,7 +964,7 @@ struct ProgramDetailContent: View {
                         Image(systemName: "person.badge.plus")
                             .font(.system(size: 20))
                             .foregroundColor(programColor)
-                        Text("Add athletes to this program")
+                        Text("Add athletes to this class")
                             .font(.system(size: 13))
                             .foregroundStyle(.secondary)
                         Spacer()
@@ -1120,10 +1120,10 @@ struct ProgramPosterCard: View {
         .buttonStyle(.plain)
         .contextMenu {
             Button(role: .destructive, action: { showingDeleteConfirmation = true }) {
-                Label("Delete Program", systemImage: "trash")
+                Label("Delete Class", systemImage: "trash")
             }
         }
-        .alert("Delete Program?", isPresented: $showingDeleteConfirmation) {
+        .alert("Delete Class?", isPresented: $showingDeleteConfirmation) {
             Button("Cancel", role: .cancel) { }
             Button("Delete", role: .destructive) {
                 withAnimation {
@@ -1430,10 +1430,10 @@ struct WalletStyleCard: View {
                 .buttonStyle(.plain)
                 .contextMenu {
                     Button(role: .destructive, action: { showingDeleteConfirmation = true }) {
-                        Label("Delete Program", systemImage: "trash")
+                        Label("Delete Class", systemImage: "trash")
                     }
                 }
-                .alert("Delete Program?", isPresented: $showingDeleteConfirmation) {
+                .alert("Delete Class?", isPresented: $showingDeleteConfirmation) {
                     Button("Cancel", role: .cancel) { }
                     Button("Delete", role: .destructive) {
                         withAnimation(.interpolatingSpring(stiffness: 300, damping: 30)) {
@@ -2748,7 +2748,7 @@ struct SwipeableProgramRow: View {
             }
             .tint(.orange)
         }
-        .alert("Delete Program?", isPresented: $showingDeleteConfirmation) {
+        .alert("Delete Class?", isPresented: $showingDeleteConfirmation) {
             Button("Cancel", role: .cancel) { }
             Button("Delete", role: .destructive) {
                 withAnimation {
@@ -2862,7 +2862,7 @@ struct ArchivedProgramsView: View {
             }
             .background(AppTheme.background.ignoresSafeArea())
         .modifier(FilmRoomDestination())
-            .navigationTitle("Archived Programs")
+            .navigationTitle("Archived Classes")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -2884,11 +2884,11 @@ struct ArchivedProgramsView: View {
             }
             
             VStack(spacing: 6) {
-                Text("No Archived Programs")
+                Text("No Archived Classes")
                     .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(.primary)
                 
-                Text("Programs you archive will appear here")
+                Text("Classes you archive will appear here")
                     .font(.system(size: 14))
                     .foregroundStyle(.tertiary)
             }

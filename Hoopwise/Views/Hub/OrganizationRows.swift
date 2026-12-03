@@ -108,8 +108,8 @@ struct OrgCoachRow: View {
     }
 
     private var subtitle: String {
-        let programs = isChinese ? "\(programCount) 个项目"
-            : (programCount == 1 ? "1 program" : "\(programCount) programs")
+        let programs = isChinese ? "\(programCount) 个训练班"
+            : (programCount == 1 ? "1 class" : "\(programCount) classes")
         return ([coach.role.localizedName, coach.playerPosition?.short, programs] as [String?])
             .compactMap { $0 }.joined(separator: " · ")
     }
@@ -194,7 +194,7 @@ struct OrgSchoolRow: View {
                         .lineLimit(1)
                     if !school.isActive { OrgInactiveTag() }
                 }
-                Text(isChinese ? "\(programs.count) 个项目 · \(students) 名学员"
+                Text(isChinese ? "\(programs.count) 个训练班 · \(students) 名学员"
                      : "\(programs.count) \(programs.count == 1 ? "program" : "programs") · \(students) \(students == 1 ? "athlete" : "athletes")")
                     .font(.caption)
                     .foregroundStyle(.secondary)

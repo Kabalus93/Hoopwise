@@ -502,7 +502,7 @@ struct ReminderStudentPicker: View {
                     ContentUnavailableView(
                         isChinese ? "暂无学员" : "No Students",
                         systemImage: "person.slash",
-                        description: Text(isChinese ? "该项目尚未添加学员" : "No students enrolled in this program")
+                        description: Text(isChinese ? "该训练班尚未添加学员" : "No students enrolled in this class")
                     )
                 } else {
                     ForEach(filteredStudents) { student in

@@ -843,8 +843,8 @@ struct TeamAddPlayersSheet: View {
             accentColor: Color(hex: team.colorHex),
             banner: AthletePickerSheet.Banner(
                 title: isChinese ? "加入 \(team.name)" : "Join \(team.name)",
-                subtitle: isChinese ? "从学员和组织里的教练中选择。不影响项目和合约。"
-                                    : "Pick athletes and coaches from your organization. Programs and contracts are not touched.",
+                subtitle: isChinese ? "从学员和组织里的教练中选择。不影响训练班和合约。"
+                                    : "Pick athletes and coaches from your organization. Classes and contracts are not touched.",
                 icon: "person.3.sequence.fill",
                 tint: Color(hex: team.colorHex)),
             confirmLabel: isChinese ? "添加" : "Add",

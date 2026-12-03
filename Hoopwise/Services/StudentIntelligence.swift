@@ -249,10 +249,10 @@ class StudentIntelligence {
             if let targets = enrolledProgram?.skillTargets, targets.hasTargets, targets.comparable(skills) > 0 {
                 let belowTarget = targets.below(skills).count
                 if belowTarget == 0 {
-                    factors.append(.init(name: "Meeting Program Goals", nameChinese: "达到项目目标", impact: 0.2, description: "At or above every target they are rated on", descriptionChinese: "已评估的技能均达到或超过目标"))
+                    factors.append(.init(name: "Meeting Class Goals", nameChinese: "达到训练班目标", impact: 0.2, description: "At or above every target they are rated on", descriptionChinese: "已评估的技能均达到或超过目标"))
                     totalScore += 10
                 } else if belowTarget >= 4 {
-                    factors.append(.init(name: "Struggling with Skills", nameChinese: "技能困难", impact: -0.15, description: "\(belowTarget) skills below program target", descriptionChinese: "\(belowTarget) 项技能低于项目目标"))
+                    factors.append(.init(name: "Struggling with Skills", nameChinese: "技能困难", impact: -0.15, description: "\(belowTarget) skills below class target", descriptionChinese: "\(belowTarget) 项技能低于训练班目标"))
                     totalScore -= 8
                 }
             }
@@ -269,10 +269,10 @@ class StudentIntelligence {
         
         // ========== FACTOR 5: Program Engagement (Weight: 10%) ==========
         if let program = enrolledProgram {
-            factors.append(.init(name: "Program Enrolled", nameChinese: "已注册项目", impact: 0.1, description: "Enrolled in \(program.name)", descriptionChinese: "已注册 \(program.name)"))
+            factors.append(.init(name: "Enrolled in a Class", nameChinese: "已注册训练班", impact: 0.1, description: "Enrolled in \(program.name)", descriptionChinese: "已注册 \(program.name)"))
             totalScore += 5
         } else {
-            factors.append(.init(name: "No Program", nameChinese: "无项目", impact: -0.05, description: "Not enrolled in any program", descriptionChinese: "未注册任何项目"))
+            factors.append(.init(name: "No Class", nameChinese: "无训练班", impact: -0.05, description: "Not enrolled in any class", descriptionChinese: "未注册任何训练班"))
             totalScore -= 3
         }
         

@@ -40,7 +40,7 @@ enum HomeSearch {
             case .athletes: isChinese ? "学员" : "Athletes"
             case .privateClients: isChinese ? "私教学员" : "Private clients"
             case .sessions: isChinese ? "课程" : "Sessions"
-            case .programs: isChinese ? "项目" : "Programs"
+            case .programs: isChinese ? "训练班" : "Classes"
             case .teams: isChinese ? "球队" : "Teams"
             case .coaches: isChinese ? "教练" : "Coaches"
             case .plays: isChinese ? "战术" : "Plays"
@@ -257,8 +257,8 @@ struct HomeSearchView: View {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 34, weight: .light))
                 .foregroundStyle(.tertiary)
-            Text(isChinese ? "搜索学员、私教学员、课程、项目、球队、教练、战术、训练和术语"
-                           : "Athletes, private clients, sessions, programs, teams, coaches, plays, drills and terms")
+            Text(isChinese ? "搜索学员、私教学员、课程、训练班、球队、教练、战术、训练和术语"
+                           : "Athletes, private clients, sessions, classes, teams, coaches, plays, drills and terms")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

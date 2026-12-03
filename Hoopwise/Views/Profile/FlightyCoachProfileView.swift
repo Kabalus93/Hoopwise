@@ -244,12 +244,12 @@ struct FlightyCoachProfileView: View {
         let zh = isChinese
         shortcutSection(zh ? "新建" : "Create", [
             ("⌘N", zh ? "新建课程" : "New Session"), ("⇧⌘N", zh ? "新建学员" : "New Athlete"),
-            ("⌥⌘N", zh ? "新建项目" : "New Program"), ("⇧⌘D", zh ? "新建训练" : "New Drill"),
+            ("⌥⌘N", zh ? "新建训练班" : "New Class"), ("⇧⌘D", zh ? "新建训练" : "New Drill"),
             ("⇧⌘P", zh ? "新建战术" : "New Play")])
         shortcutSection(zh ? "查找" : "Find", [
             ("⌘K", zh ? "搜索全部" : "Search Everything"), ("⌘F", zh ? "查找学员" : "Find Athlete")])
         shortcutSection(zh ? "前往" : "Go", [
-            ("⌘T", zh ? "今天" : "Today"), ("⇧⌘T", zh ? "下一节课" : "Next Class"),
+            ("⌘T", zh ? "今天" : "Today"), ("⇧⌘T", zh ? "下一节课" : "Next Session"),
             ("⌘1 – ⌘9", zh ? "侧边栏的各个页面" : "The places in the sidebar"),
             ("⇧⌘B", zh ? "战术板窗口" : "Coach Board Window")])
         shortcutSection(zh ? "窗口" : "Window", [
@@ -364,7 +364,7 @@ struct FlightyCoachProfileView: View {
                          icon: "person.2")
                 Divider().frame(height: 36)
                 statCell(value: "\(myProgramsCount)",
-                         label: isChinese ? "训练计划" : "Programs",
+                         label: isChinese ? "训练班" : "Classes",
                          icon: "rectangle.stack")
                 Divider().frame(height: 36)
                 statCell(value: "\(mySessionsCount)",

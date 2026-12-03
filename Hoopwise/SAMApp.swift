@@ -158,7 +158,7 @@ struct SAMApp: App {
                     NotificationCenter.default.post(name: .hoopwiseNewAthlete, object: nil)
                 }.keyboardShortcut("n", modifiers: [.command, .shift])
                 Divider()
-                Button(zh ? "新建项目…" : "New Program…") { menu(.newProgram) }
+                Button(zh ? "新建训练班…" : "New Class…") { menu(.newProgram) }
                     .keyboardShortcut("n", modifiers: [.command, .option])
                 Button(zh ? "新建训练…" : "New Drill…") { menu(.newDrill) }
                     .keyboardShortcut("d", modifiers: [.command, .shift])
@@ -189,7 +189,7 @@ struct SAMApp: App {
             // GO ▸ every place in the sidebar, today, and the next class.
             CommandMenu(zh ? "前往" : "Go") {
                 Button(zh ? "今天" : "Today") { menu(.today) }.keyboardShortcut("t")
-                Button(zh ? "下一节课" : "Next Class") { openNextClass() }
+                Button(zh ? "下一节课" : "Next Session") { openNextClass() }
                     .keyboardShortcut("t", modifiers: [.command, .shift])
                 Divider()
                 Button(zh ? "首页" : "Home") { selectTab(0) }.keyboardShortcut("1")

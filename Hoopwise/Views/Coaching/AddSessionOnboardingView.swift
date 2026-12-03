@@ -57,7 +57,7 @@ struct AddSessionOnboardingView: View {
             case .length:    return "How long?"
             case .location:  return "Where?"
             case .recurring: return "Repeat weekly?"
-            case .program:   return "Part of a program?"
+            case .program:   return "Part of a class?"
             case .review:    return "Ready to create"
             }
         }
@@ -69,7 +69,7 @@ struct AddSessionOnboardingView: View {
             case .length:    return "Most coaches choose 60–90 minutes."
             case .location:  return "Choose where it'll be held."
             case .recurring: return "Generate the same session every week."
-            case .program:   return "Optional — link to a program so attendance and revenue track correctly."
+            case .program:   return "Optional — link to a class so attendance and revenue track correctly."
             case .review:    return "Quick check before creating."
             }
         }
@@ -599,7 +599,7 @@ struct AddSessionOnboardingView: View {
                     summaryRow(label: isChinese ? "重复" : "Recurring",
                                value: recurringSummary,
                                icon: "arrow.triangle.2.circlepath") { step = .recurring }
-                    summaryRow(label: sessionType == .teamPractice ? (isChinese ? "球队" : "Team") : (isChinese ? "训练计划" : "Program"),
+                    summaryRow(label: sessionType == .teamPractice ? (isChinese ? "球队" : "Team") : (isChinese ? "训练班" : "Class"),
                                value: sessionType == .teamPractice ? (team?.name ?? "—") : (programName ?? (isChinese ? "无" : "None")),
                                icon: "rectangle.stack",
                                isLast: true) { step = .program }

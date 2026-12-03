@@ -153,7 +153,7 @@ struct PlanGenerateSheet: View {
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("generate.mix")
-                    Toggle(isChinese ? "不重复上节课的训练" : "Don't repeat last class", isOn: $avoidLast)
+                    Toggle(isChinese ? "不重复上节课的训练" : "Don't repeat last session", isOn: $avoidLast)
                     if hasPlan {
                         Toggle(isChinese ? "保留已排的训练，只补剩余时间" : "Keep what's planned, fill the rest", isOn: $keepExisting)
                             .accessibilityIdentifier("generate.keep")
@@ -162,7 +162,7 @@ struct PlanGenerateSheet: View {
                     Text(isChinese ? "搭配" : "Mix")
                 } footer: {
                     Text(isChinese ? "自动：阶段前两节以新内容为主，之后多复习。"
-                                   : "Auto: a phase's first two classes mostly introduce, later ones mostly review.")
+                                   : "Auto: a phase's first two sessions mostly introduce, later ones mostly review.")
                 }
             }
             .navigationTitle(hasPlan ? (isChinese ? "重新生成计划" : "Regenerate Plan") : (isChinese ? "生成计划" : "Generate Plan"))

@@ -116,7 +116,7 @@ struct EditProgramView: View {
                 statusSection
                 skillTargetsSection
             }
-            .navigationTitle(isChinese ? "编辑训练计划" : "Edit Program")
+            .navigationTitle(isChinese ? "编辑训练班" : "Edit Class")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -342,8 +342,8 @@ struct EditProgramView: View {
             Text(isChinese ? "状态" : "Status")
         } footer: {
             Text(isChinese
-                 ? "归档的训练计划仍可查看，但不会出现在主列表中。"
-                 : "Archived programs remain viewable but won't appear in the main list.")
+                 ? "归档的训练班仍可查看，但不会出现在主列表中。"
+                 : "Archived classes remain viewable but won't appear in the main list.")
         }
     }
 
@@ -452,7 +452,7 @@ struct EditProgramView: View {
             let names = delta.removed.map { dayName($0) }.joined(separator: ", ")
             parts.append(isChinese
                          ? "移除了 \(names)。要取消未来该日的训练吗？训练计划会顺延到保留的课程，过往训练会保留。"
-                         : "Removed \(names). Cancel future sessions on those days? Their plans move to the classes that remain; past sessions stay as history.")
+                         : "Removed \(names). Cancel future sessions on those days? Their plans move to the sessions that remain; past sessions stay as history.")
         }
         return parts.joined(separator: "\n\n")
     }

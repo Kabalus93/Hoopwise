@@ -104,7 +104,7 @@ final class AppStoreScreenshots: XCTestCase {
     func test3ProgramAndParentGuide() throws {
         sleep(4)
         tab("Sessions", "课程")
-        tapContaining(zh ? "计划" : "Programs")
+        tapContaining(zh ? "训练班" : "Classes")
         guard tapContaining("Elite U8") else { return }
         shot("04-program")
         app.buttons["More"].firstMatch.tap()

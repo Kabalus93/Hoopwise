@@ -312,7 +312,7 @@ struct CoachProfileDetailView: View {
     private var coaching: some View {
         Section(isChinese ? "执教" : "Coaching") {
             if programs.isEmpty {
-                Text(isChinese ? "没有负责的项目" : "No programs assigned")
+                Text(isChinese ? "没有负责的训练班" : "No classes assigned")
                     .foregroundStyle(.tertiary)
             }
             ForEach(programs) { program in
@@ -458,9 +458,9 @@ struct AddEditCoachView: View {
                             }
                         }
                     } header: {
-                        Text(isChinese ? "负责项目" : "Programs")
+                        Text(isChinese ? "负责训练班" : "Classes")
                     } footer: {
-                        Text(isChinese ? "删除教练前，先把项目转给其他教练。" : "Hand programs to another coach before removing this one.")
+                        Text(isChinese ? "删除教练前，先把训练班转给其他教练。" : "Hand classes to another coach before removing this one.")
                     }
                 }
 
@@ -662,7 +662,7 @@ extension AccessLevel {
         guard isChinese else { return description }
         switch self {
         case .admin: return "可查看和管理所有数据。"
-        case .coachingStaff: return "只能查看和管理自己负责的学员、项目、课程和合约。"
+        case .coachingStaff: return "只能查看和管理自己负责的学员、训练班、课程和合约。"
         }
     }
 }

@@ -97,7 +97,7 @@ struct AthleteMediaCard: View {
                 }
             } else if entries.isEmpty {
                 Text(isChinese ? "你给这位学员拍的照片和视频：用 + 添加，或在课程的 ⋯ → 把课堂照片加给学员 里选。"
-                               : "Photos and videos you shot of this athlete. Add them with +, or from a class's ⋯ → Add Class Photos to Athletes.")
+                               : "Photos and videos you shot of this athlete. Add them with +, or from a session's ⋯ → Add Session Photos to Athletes.")
                     .font(.subheadline).foregroundStyle(.secondary)
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -561,17 +561,17 @@ struct SessionPhotosSheet: View {
                         Label(isChinese ? "需要访问照片" : "Photos access needed", systemImage: "photo.on.rectangle")
                     } description: {
                         Text(isChinese ? "Hoopwise 读取这节课期间拍的照片，照片本身留在“照片”App 中。"
-                                       : "Hoopwise reads the photos shot during this class; they stay in your Photos library.")
+                                       : "Hoopwise reads the photos shot during this session; they stay in your Photos library.")
                     } actions: {
                         Button(isChinese ? "允许访问" : "Allow access") { Task { await load(asking: true) } }
                             .buttonStyle(.borderedProminent)
                     }
                 } else if loaded && assets.isEmpty {
                     ContentUnavailableView {
-                        Label(isChinese ? "这节课期间没有照片" : "No photos from this class", systemImage: "photo")
+                        Label(isChinese ? "这节课期间没有照片" : "No photos from this session", systemImage: "photo")
                     } description: {
                         Text(isChinese ? "开始前 30 分钟到结束后 1 小时内用这台设备拍的照片和视频会自动出现在这里。也可以从照片图库里选。"
-                                       : "Photos and videos shot on this device from 30 minutes before to an hour after the class appear here by themselves. You can also choose any from your library.")
+                                       : "Photos and videos shot on this device from 30 minutes before to an hour after the session appear here by themselves. You can also choose any from your library.")
                     } actions: {
                         libraryButton.buttonStyle(.borderedProminent)
                     }
@@ -579,7 +579,7 @@ struct SessionPhotosSheet: View {
                     content
                 }
             }
-            .navigationTitle(isChinese ? "把课堂照片加给学员" : "Add Class Photos to Athletes")
+            .navigationTitle(isChinese ? "把课堂照片加给学员" : "Add Session Photos to Athletes")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "完成" : "Done") { dismiss() } }

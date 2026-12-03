@@ -50,7 +50,7 @@ struct AddProgramOnboardingView: View {
 
         var title: String {
             switch self {
-            case .type:      return "What kind of program?"
+            case .type:      return "What kind of class?"
             case .dates:     return "When does it run?"
             case .days:      return "Which days of the week?"
             case .time:      return "What time?"
@@ -66,7 +66,7 @@ struct AddProgramOnboardingView: View {
         var subtitle: String {
             switch self {
             case .type:      return "Pick the format that best fits."
-            case .dates:     return "Set a start date. Add an end date if it's a fixed-length program."
+            case .dates:     return "Set a start date. Add an end date if it's a fixed-length class."
             case .days:      return "Optional. Leave empty to schedule a session for every day in the date range."
             case .time:      return "Default start time for every session."
             case .length:    return "Most coaches choose 60–90 minutes."
@@ -74,7 +74,7 @@ struct AddProgramOnboardingView: View {
             case .location:  return "Choose where sessions happen."
             case .phases:    return "Phases let you sequence focus areas. You can add them later."
             case .athletes:  return "You can also add athletes after creating."
-            case .review:    return "Quick check before we create the program."
+            case .review:    return "Quick check before we create the class."
             }
         }
     }
@@ -186,7 +186,7 @@ struct AddProgramOnboardingView: View {
     }
 
     private var continueLabel: String {
-        if step == .review { return isChinese ? "创建训练计划" : "Create Program" }
+        if step == .review { return isChinese ? "创建训练班" : "Create Class" }
         if step == .athletes && selectedStudentIds.isEmpty { return isChinese ? "稍后再加" : "Skip for now" }
         return isChinese ? "继续" : "Continue"
     }
@@ -242,7 +242,7 @@ struct AddProgramOnboardingView: View {
                              detail: isChinese ? "1对1或最多3名球员" : "1-on-1 or up to 3 players")
                     typeCard(.group, title: isChinese ? "团体训练" : "Group Training",
                              detail: isChinese ? "常规团队训练" : "Regular group sessions")
-                    typeCard(.school, title: isChinese ? "校园课程" : "School Program",
+                    typeCard(.school, title: isChinese ? "校园课程" : "School Class",
                              detail: isChinese ? "与合作学校的课程（公司↔学校结算）" : "Sessions run with a partner school (company↔school billing)")
                     typeCard(.coachWorkshop, title: isChinese ? "教练研讨班" : "Coach Workshop",
                              detail: isChinese ? "为其他教练举办的培训" : "A session led for fellow coaches")

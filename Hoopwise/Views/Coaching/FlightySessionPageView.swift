@@ -450,7 +450,7 @@ struct FlightySessionPageView: View {
                         // The photos shot during this class, into the
                         // athletes' media vaults (26 Nov 2026).
                         Button(action: { showingClassPhotos = true }) {
-                            Label(LocalizationManager.shared.currentLanguage == .chinese ? "把课堂照片加给学员" : "Add Class Photos to Athletes",
+                            Label(LocalizationManager.shared.currentLanguage == .chinese ? "把课堂照片加给学员" : "Add Session Photos to Athletes",
                                   systemImage: "photo.stack")
                         }
                         .accessibilityIdentifier("session.photos")
@@ -2612,14 +2612,14 @@ struct FlightySessionPageView: View {
                 ? AthletePickerSheet.Banner(
                     title: isChinese ? "仅加入本节课" : "This Session Only",
                     subtitle: isChinese
-                        ? "学员会被标记为出席，并从他自己的私教课包扣一节课；不会加入这个项目"
-                        : "They're marked present and one session comes off their own private bundle. They don't join this program.",
+                        ? "学员会被标记为出席，并从他自己的私教课包扣一节课；不会加入这个训练班"
+                        : "They're marked present and one session comes off their own private bundle. They don't join this class.",
                     tint: programColor)
                 : AthletePickerSheet.Banner(
                     title: isChinese ? "从此课程开始计费" : "Sessions Count From Here",
                     subtitle: isChinese
-                        ? "学员加入这个项目以及本节和之后的课；合约课时从本节课开始计算"
-                        : "They join this program, this class and the ones after it; their contract sessions count from this one",
+                        ? "学员加入这个训练班以及本节和之后的课；合约课时从本节课开始计算"
+                        : "They join this class, this session and the ones after it; their contract sessions count from this one",
                     tint: programColor
                 )
             AthletePickerSheet(
@@ -2713,8 +2713,8 @@ struct FlightySessionPageView: View {
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundColor(programColor)
                     Text(isPrivateSession
-                         ? (isChinese ? "加入本节课（不加入项目）" : "Add someone to this session only")
-                         : (isChinese ? "将新学员加入此项目" : "Enroll a new student in this program"))
+                         ? (isChinese ? "加入本节课（不加入训练班）" : "Add someone to this session only")
+                         : (isChinese ? "将新学员加入此训练班" : "Enroll a new student in this class"))
                         .font(.system(size: 12))
                         // On the Mac the button's tint made this a dim blue on blue.
                         .foregroundStyle(FilmRoom.isOn ? AnyShapeStyle(Color.filmInk.opacity(0.55)) : AnyShapeStyle(.tertiary))
@@ -3695,7 +3695,7 @@ struct FlightySessionPageView: View {
         case .beforeNextClass:
             if let next = nextClassAfterSession {
                 let day = next.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
-                return isChinese ? "下节课前 · \(day)" : "Before next class · \(day)"
+                return isChinese ? "下节课前 · \(day)" : "Before next session · \(day)"
             }
             return isChinese ? "明天" : "Tomorrow"
         case .tomorrow: return isChinese ? "明天" : "Tomorrow"

@@ -2866,7 +2866,7 @@ struct AddDrillView: View {
                     TextField(isChinese ? "计什么，如“传球”（默认：命中）" : "What is counted, like “passes” (default: makes)",
                               text: trackBinding(\.unit))
                 case .timeToFinish:
-                    Text(isChinese ? "在课上用秒表计时，越快越好。" : "Timed with a stopwatch in class; faster is better.")
+                    Text(isChinese ? "在课上用秒表计时，越快越好。" : "Timed with a stopwatch in a session; faster is better.")
                         .foregroundStyle(.secondary)
                 case .count:
                     TextField(isChinese ? "单位，如“次触球”“分”" : "Unit, like “touches” or “points”", text: trackBinding(\.unit))

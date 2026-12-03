@@ -459,7 +459,7 @@ struct AgeCategoryScreen: View {
             VStack(alignment: .leading, spacing: 10) {
                 GuideStructureStrip()
                 Text(zhGuide ? "一个阶段按实际上过的课算：一周两次的班 10 周完成，一周一次的班 20 周。取消的课不算。"
-                             : "A phase counts sessions actually held: a twice-a-week class finishes one in 10 weeks, a once-a-week class in 20. A cancelled class does not count.")
+                             : "A phase counts sessions actually held: a twice-a-week class finishes one in 10 weeks, a once-a-week class in 20. A cancelled session does not count.")
                     .font(.footnote).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

@@ -94,7 +94,7 @@ final class FilmRoomUITests: XCTestCase {
             let cancel = app.buttons["Cancel"].firstMatch
             if cancel.exists { cancel.tap(); sleep(1) }
         }
-        let programs = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Programs'")).firstMatch
+        let programs = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Classes'")).firstMatch
         if programs.waitForExistence(timeout: 4) {
             programs.tap(); sleep(2); shot("D2 programs")
             let program = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Elite'")).firstMatch

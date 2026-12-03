@@ -177,7 +177,7 @@ private struct PhaseTemplateDetailView: View {
                 } footer: {
                     Text(isChinese
                          ? "拖动重排，左滑删除。在程序中应用模板时可微调每个字段。"
-                         : "Drag to reorder, swipe to delete. Per-phase fields are editable when the template is applied to a program.")
+                         : "Drag to reorder, swipe to delete. Per-phase fields are editable when the template is applied to a class.")
                 }
             }
             .navigationTitle(isChinese ? "编辑模板" : "Edit Template")

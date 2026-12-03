@@ -130,7 +130,7 @@ enum GameAnalytics {
                 id: "unplayed", kind: .unplayed, tone: .concern,
                 headline: zh ? "\(list(unplayed)) 还没上场打过比赛" : "\(list(unplayed)) \(unplayed.count == 1 ? "hasn't" : "haven't") played a game yet",
                 detail: zh ? "已经在 \(sessionsWithGames) 次课里打了 \(played.count) 场比赛。"
-                           : "\(played.count) games have been played over \(sessionsWithGames) classes.",
+                           : "\(played.count) games have been played over \(sessionsWithGames) sessions.",
                 action: zh ? "下一场让他们首发。" : "Put them in the next game's starting lineup.",
                 players: Array(unplayed.prefix(3)), basis: games(played.count), trust: .solid, priority: 100))
         }
@@ -296,7 +296,7 @@ enum GameAnalytics {
                     ? (zh ? "练了\(axis)，比赛里也看到了" : "The \(axis.lowercased()) work is showing in games")
                     : (zh ? "练了\(axis)，比赛里还没看到" : "The \(axis.lowercased()) work isn't showing in games yet"),
                 detail: zh ? "最近 \(t.classes) 次课 \(pct(t.share)) 的时间在练；比赛数字从 \(number(t.before)) 到 \(number(t.now))。"
-                           : "\(pct(t.share)) of the last \(t.classes) classes went on it; the game number went from \(number(t.before)) to \(number(t.now)).",
+                           : "\(pct(t.share)) of the last \(t.classes) sessions went on it; the game number went from \(number(t.before)) to \(number(t.now)).",
                 action: t.direction > 0 ? (zh ? "保持，再加一点难度。" : "Keep it, and make it a little harder.")
                                         : (zh ? "在比赛里加一条用到这项技术的规则。" : "Add a game rule that makes them use it."),
                 players: [], basis: games(played.count), trust: .from(games: played.count), priority: 30))

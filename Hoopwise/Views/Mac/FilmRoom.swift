@@ -402,7 +402,7 @@ struct FilmRoomSidebar: View {
                     if !upcoming.isEmpty {
                         header(zh ? "接下来的课" : "UP NEXT")
                         ForEach(upcoming) { session in todayRow(session) }
-                        Text(zh ? "把训练或战术拖到课上" : "Drag a drill or a play onto a class")
+                        Text(zh ? "把训练或战术拖到课上" : "Drag a drill or a play onto a session")
                             .font(.system(size: 10.5)).foregroundStyle(Color.filmInk.opacity(0.32))
                             .padding(.horizontal, 10).padding(.top, 4)
                     }

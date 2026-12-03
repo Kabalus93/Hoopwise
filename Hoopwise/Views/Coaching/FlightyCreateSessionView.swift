@@ -310,7 +310,7 @@ struct FlightyCreateSessionView: View {
             }
             if let program {
                 HStack {
-                    Label(isChinese ? "训练计划" : "Program", systemImage: program.mascot.icon)
+                    Label(isChinese ? "训练班" : "Class", systemImage: program.mascot.icon)
                         .foregroundStyle(.secondary)
                     Spacer()
                     Text(program.displayName)

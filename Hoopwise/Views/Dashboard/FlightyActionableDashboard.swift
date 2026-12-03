@@ -1569,7 +1569,7 @@ struct AllAttentionItemsSheet: View {
                 .buttonStyle(.plain)
             }
         } header: {
-            Text(isChinese ? "训练计划" : "Programs")
+            Text(isChinese ? "训练班" : "Classes")
         }
     }
 
@@ -1655,7 +1655,7 @@ struct AllPlayersSheet: View {
                             "No players today",
                             systemImage: "person.2.slash",
                             description: Text(searchText.isEmpty
-                                              ? "Programs scheduled for today will surface their roster here."
+                                              ? "Classes scheduled for today will surface their roster here."
                                               : "No matches.")
                         )
                         .listRowBackground(Color.clear)

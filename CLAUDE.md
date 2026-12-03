@@ -3887,6 +3887,40 @@ section above; the rest of it (square, unframed, A4, eight a sheet) stands.
   empty that day ("studentProfile: no enrolled student").
 Tests: AthleteCardPrintTests.
 
+## Words on screen: CLASS and SESSION (3 Dec 2026, Luther)
+iPad markup on the Sessions tab's "Programs" button: "Class? or Session?" —
+then: "go with Classes and Session, 训练班 everywhere".
+- A CLASS (训练班) is the recurring group — what the code calls a Program
+  (`Program`, `programId`, identifiers `program.…`, the connector's tool and
+  parameter names: ALL UNCHANGED; no schema change, nothing stored changed).
+  A SESSION is one meeting on one day. The app used "class" for both.
+- English: every on-screen "Program(s)" is "Class(es)" (Sessions tab's
+  Classes | Calendar, New / Edit / Delete Class, the leaderboard's This
+  session | This month | Class, "The whole class · N games over M sessions",
+  search, coach and organization pages, Add Session's "Part of a class?",
+  Mac menus), and "class" meaning ONE meeting is "session" (Next Session,
+  Session in 10 minutes, make-up session, Add Session Photos to Athletes,
+  Recent sessions, Don't repeat last session, Before next session, the
+  player card's "At every session" and SESSIONS, the print setup's "Came to
+  a session in <month>"). "Class" that already meant the group stays (class
+  roster on a contract, "Your classes following it", the class list
+  spreadsheet).
+- Chinese: 训练班 replaces 训练计划 / 项目 / 计划 / 班级 wherever they meant
+  the group. 训练计划 where it means a PLAN stays (make-up alert, Claude's
+  access text, calendar notes).
+- `ProgramType.displayName`: Team Class / School Class (raw values — stored —
+  keep "Team Program" / "School Program").
+- THE PARENT GUIDE PDF follows: "训练班指南 · Class Guide", About this class,
+  Class goals, How the class builds.
+- LEFT ALONE on purpose: the notes marker "Plan moved to the next class"
+  (stored in session notes and matched as written), the training agreement
+  (verbatim), the Claude connector's descriptions, library and Guide content,
+  logs and DEBUG reports.
+- NEW WORDING: say "class" for the group and "session" for one meeting; in
+  Chinese 训练班 and 课 / 课程.
+Seen on the iPad mini simulator: Classes | Calendar and "No Classes Yet"
+(the demo store was empty). Not seen: any Chinese screen, the Parent Guide.
+
 ## The card's month follows the athlete; leaderboard month and MIN (3 Dec 2026, Luther)
 Two iPad markups. On a Quick Peep card: "this player already played 3 games
 in December. why is the date still showing November and why still 0 games?";

@@ -63,7 +63,7 @@ struct ParentProgramSummaryView: View {
                 shareBar
             }
             .filmRoomPage()
-            .navigationTitle(isChinese ? "家长版计划指南" : "Parent Guide")
+            .navigationTitle(isChinese ? "家长版训练班指南" : "Parent Guide")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -268,16 +268,16 @@ private struct ProgramGuideEditor: View {
                 } header: {
                     Text(isChinese ? "抬头" : "Letterhead")
                 } footer: {
-                    Text(isChinese ? "所有计划共用。留空则使用教练姓名。" : "Shared by all programs. Leave empty to use the coach's name.")
+                    Text(isChinese ? "所有训练班共用。留空则使用教练姓名。" : "Shared by all classes. Leave empty to use the coach's name.")
                 }
 
                 Section {
                     TextEditor(text: $purposeDraft)
                         .frame(minHeight: 100)
                 } header: {
-                    Text(isChinese ? "关于本计划" : "About this program")
+                    Text(isChinese ? "关于本训练班" : "About this class")
                 } footer: {
-                    Text(isChinese ? "用家长听得懂的话说明这个计划的目的。" : "In plain words for parents: what this program is for and who it suits.")
+                    Text(isChinese ? "用家长听得懂的话说明这个训练班的目的。" : "In plain words for parents: what this class is for and who it suits.")
                 }
 
                 ForEach(phases) { phase in

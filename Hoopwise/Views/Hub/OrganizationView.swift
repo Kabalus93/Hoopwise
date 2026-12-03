@@ -355,7 +355,7 @@ struct OrganizationView: View {
                 header(isChinese ? "学校" : "Schools", schools.count)
             } footer: {
                 if query.isEmpty && schools.isEmpty {
-                    Text(isChinese ? "合作学校用于校园合作项目。" : "Partner schools, for school-collaboration programs.")
+                    Text(isChinese ? "合作学校用于校园合作训练班。" : "Partner schools, for school-collaboration classes.")
                 }
             }
         }
@@ -832,7 +832,7 @@ struct ReassignProgramSheet: View {
             }
             .padding(.top, 16)
             .filmRoomPage()
-            .navigationTitle(isChinese ? "转移项目" : "Reassign Program")
+            .navigationTitle(isChinese ? "转移训练班" : "Reassign Class")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

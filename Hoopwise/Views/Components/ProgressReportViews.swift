@@ -134,7 +134,7 @@ struct ProgressReportPage: View {
         HStack(spacing: 10) {
             tile(zh ? "出勤" : "ATTENDANCE",
                  facts.classesTaken > 0 ? "\(facts.classesPresent)/\(facts.classesTaken)" : "—",
-                 facts.attendanceShare.map { "\(Int(($0 * 100).rounded()))%" + (zh ? " 到课" : " of classes") } ?? (zh ? "没有点名记录" : "No roll call on record"))
+                 facts.attendanceShare.map { "\(Int(($0 * 100).rounded()))%" + (zh ? " 到课" : " of sessions") } ?? (zh ? "没有点名记录" : "No roll call on record"))
             if facts.games > 0 {
                 tile(zh ? "比赛" : "GAMES", "\(facts.games)",
                      facts.perGame.map { "\(String(format: "%.1f", $0.value)) \($0.label)" }.joined(separator: " · "))

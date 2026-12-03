@@ -366,8 +366,8 @@ struct AddPhaseOnboardingView: View {
                     .padding(.horizontal, 16)
 
                     Text(localized(
-                        en: "Phase \(nextPhaseNumber) of this program",
-                        zh: "本计划第 \(nextPhaseNumber) 个阶段",
+                        en: "Phase \(nextPhaseNumber) of this class",
+                        zh: "本训练班第 \(nextPhaseNumber) 个阶段",
                         es: "Fase \(nextPhaseNumber) de este programa"))
                         .font(.caption)
                         .foregroundStyle(.tertiary)

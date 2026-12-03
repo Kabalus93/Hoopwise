@@ -132,7 +132,7 @@ struct StudentIntelligenceListView: View {
     
     enum GroupOption: String, CaseIterable {
         case none = "None"
-        case program = "Program"
+        case program = "Class"
         case age = "Age"
         case contract = "Contract Status"
         case risk = "Risk Level"
@@ -153,7 +153,7 @@ struct StudentIntelligenceListView: View {
         var localizedNameChinese: String {
             switch self {
             case .none: return "无分组"
-            case .program: return "按项目"
+            case .program: return "按训练班"
             case .age: return "按年龄"
             case .contract: return "按合同"
             case .risk: return "按风险"
@@ -1373,7 +1373,7 @@ struct StudentIntelligenceListView: View {
             if let program = programs.first {
                 return program.name
             }
-            return "No Program"
+            return "No Class"
         }
         return grouped.map { (groupName: $0.key, students: $0.value) }
             .sorted { $0.groupName < $1.groupName }

@@ -336,7 +336,7 @@ struct GuideFollowSheet: View {
                     }
                 } footer: {
                     Text(zh ? "一个阶段是20节实际上的课：取消或跳过的课不算，计划会顺延。你在某节课里的修改只留在那节课。本班的阶段也会变成指南的阶段：已上过课的阶段原样保留，后面的阶段被替换；不会删除任何课或它的考勤、比赛、笔记。"
-                            : "A phase is 20 sessions held: a skipped class does not count and its plan moves on. A change you make in a session stays in that session. The class's phases become the Guide's too: phases with sessions already held stay as they are, the upcoming ones are replaced; no session, attendance, game or note is deleted.")
+                            : "A phase is 20 sessions held: a skipped session does not count and its plan moves on. A change you make in a session stays in that session. The class's phases become the Guide's too: phases with sessions already held stay as they are, the upcoming ones are replaced; no session, attendance, game or note is deleted.")
                 }
             }
             .navigationTitle(zh ? "按指南上课" : "Follow the Guide")

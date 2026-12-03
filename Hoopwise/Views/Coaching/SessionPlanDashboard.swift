@@ -100,7 +100,7 @@ struct SessionPlanDashboard: View {
                 HStack(spacing: 14) {
                     legend(dashed: false, text: isChinese ? "计划" : "Plan")
                     legend(dashed: true, text: teamSkills.isEmpty
-                           ? (isChinese ? "目标：阶段重点 + 项目目标" : "Target: phase focus + program goals")
+                           ? (isChinese ? "目标：阶段重点 + 训练班目标" : "Target: phase focus + class goals")
                            : (isChinese ? "目标：球队重点战术" : "Target: the team's focus plays"))
                 }
                 .font(.caption2)

@@ -44,7 +44,7 @@ enum FilmRoomDrag {
             case .addedToSkills: chinese ? "已加入技能" : "Added to Skills"
             case .addedPlay: chinese ? "已加入战术" : "Added to the plays"
             case .alreadyThere: chinese ? "计划里已经有了" : "Already in the plan"
-            case .notPossible: chinese ? "这节课不能再改计划" : "This class's plan is closed"
+            case .notPossible: chinese ? "这节课不能再改计划" : "This session's plan is closed"
             }
         }
         var added: Bool { self == .addedToWarmup || self == .addedToSkills || self == .addedPlay }

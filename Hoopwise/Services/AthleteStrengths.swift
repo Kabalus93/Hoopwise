@@ -316,9 +316,9 @@ enum AthleteStrengths {
             let every = attended == marked
             found.append(Strength(family: .attendance, axis: nil,
                                   title: zh ? (every ? "全勤" : "出勤稳定") : (every ? "Never misses" : "Always there"),
-                                  detail: zh ? (every ? "每节课都到" : "几乎每节课都到") : (every ? "At every class" : "At nearly every class"),
-                                  figure: "\(attended)/\(marked)", figureLabel: zh ? "到课" : "CLASSES",
-                                  short: zh ? "到课 \(attended)/\(marked)" : "At \(attended) of \(marked) classes",
+                                  detail: zh ? (every ? "每节课都到" : "几乎每节课都到") : (every ? "At every session" : "At nearly every session"),
+                                  figure: "\(attended)/\(marked)", figureLabel: zh ? "到课" : "SESSIONS",
+                                  short: zh ? "到课 \(attended)/\(marked)" : "At \(attended) of \(marked) sessions",
                                   weight: 40))
         }
 

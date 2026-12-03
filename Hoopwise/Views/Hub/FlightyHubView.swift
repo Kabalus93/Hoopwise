@@ -1892,7 +1892,7 @@ struct PrivateClientsListView: View {
                         .buttonStyle(.plain)
                     }
                 } footer: {
-                    Text("Sessions scheduled from a client's detail page are program-less. They count toward bundle redemption and pay-per-session revenue automatically.")
+                    Text("Sessions scheduled from a client's detail page belong to no class. They count toward bundle redemption and pay-per-session revenue automatically.")
                         .font(.caption2)
                 }
             }

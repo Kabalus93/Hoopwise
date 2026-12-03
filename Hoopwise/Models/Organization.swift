@@ -13,7 +13,7 @@ enum AccessLevel: String, Codable, CaseIterable, Hashable {
         case .admin:
             return "Full access to all data, can create, edit, and delete anything"
         case .coachingStaff:
-            return "Can only see and manage their own assigned students, programs, sessions, teams, and contracts"
+            return "Can only see and manage their own assigned students, classes, sessions, teams, and contracts"
         }
     }
     

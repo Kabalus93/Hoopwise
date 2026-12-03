@@ -125,7 +125,7 @@ class SessionLiveActivityManager: ObservableObject {
             } else {
                 let isChinese = LocalizationManager.shared.currentLanguage == .chinese
                 let alert = AlertConfiguration(
-                    title: LocalizedStringResource(stringLiteral: isChinese ? "10 分钟后上课" : "Class in 10 minutes"),
+                    title: LocalizedStringResource(stringLiteral: isChinese ? "10 分钟后上课" : "Session in 10 minutes"),
                     body: LocalizedStringResource(stringLiteral:
                         "\(target.programName) · \(NotificationCard.time(session.startTime))"),
                     sound: .default)

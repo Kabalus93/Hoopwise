@@ -72,7 +72,7 @@ struct CyclePlannerSheet: View {
                     }
                 }
                 if let end = program.endDate, end > start {
-                    quickChip(isChinese ? "到项目结束" : "Program end") { target = end }
+                    quickChip(isChinese ? "到训练班结束" : "Class end") { target = end }
                 }
             }
             .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
@@ -80,8 +80,8 @@ struct CyclePlannerSheet: View {
             Text(isChinese ? "日期" : "Dates")
         } footer: {
             Text(program.endDate == nil
-                 ? (isChinese ? "项目没有结束日期，但每个周期都需要一个目标日期来衡量球员成长。结束前两周会提醒你规划下一周期。"
-                              : "This program has no end date, but every cycle needs a date to deliver by. You'll be reminded to plan the next cycle two weeks before it.")
+                 ? (isChinese ? "训练班没有结束日期，但每个周期都需要一个目标日期来衡量球员成长。结束前两周会提醒你规划下一周期。"
+                              : "This class has no end date, but every cycle needs a date to deliver by. You'll be reminded to plan the next cycle two weeks before it.")
                  : (isChinese ? "结束前两周会提醒你规划下一周期。" : "You'll be reminded to plan the next cycle two weeks before the target."))
         }
     }
@@ -170,8 +170,8 @@ struct CyclePlannerSheet: View {
         } header: {
             Text(isChinese ? "预览 · \(weeks) 周 · \(total) 节课" : "Preview · \(weeks) weeks · \(total) sessions")
         } footer: {
-            Text(isChinese ? "将在项目上课日创建课程，并为每节课生成计划（按日期顺序，复习与新内容逐步推进）。已有的课程会归入对应阶段，你写好的计划不会改动。"
-                           : "Sessions are created on the program's days and every session gets a plan, in date order so review and new material build up. Sessions already on those dates join their phase; plans you've written are left alone.")
+            Text(isChinese ? "将在训练班上课日创建课程，并为每节课生成计划（按日期顺序，复习与新内容逐步推进）。已有的课程会归入对应阶段，你写好的计划不会改动。"
+                           : "Sessions are created on the class's days and every session gets a plan, in date order so review and new material build up. Sessions already on those dates join their phase; plans you've written are left alone.")
         }
     }
 

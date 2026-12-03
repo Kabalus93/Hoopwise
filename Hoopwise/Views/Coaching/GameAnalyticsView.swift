@@ -78,8 +78,8 @@ struct GameAnalyticsView: View {
             }
             .foregroundStyle(Color.accentColor)
             if report.games > 0 {
-                Text(isChinese ? "整个项目 · \(report.sessions) 次课的 \(report.games) 场比赛 · 只列出需要你处理的"
-                               : "The whole program · \(report.games) games over \(report.sessions) classes · only what needs you")
+                Text(isChinese ? "整个训练班 · \(report.sessions) 次课的 \(report.games) 场比赛 · 只列出需要你处理的"
+                               : "The whole class · \(report.games) games over \(report.sessions) sessions · only what needs you")
                     .font(.footnote).foregroundStyle(.secondary)
             }
         }

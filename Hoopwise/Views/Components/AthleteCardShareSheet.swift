@@ -131,7 +131,7 @@ struct AthleteCardShareSheet: View {
                     .accessibilityIdentifier("athleteCard.printOptions")
                     .sheet(isPresented: $showingPrintOptions) { CardPrintOptionsSheet() }
                     Text(isChinese ? "卡片只显示应用里记录的内容：本月到课、比赛数据和所上课程的训练重点。"
-                                   : "The card shows only what the app has recorded: this month's classes, game stats and what their classes worked on.")
+                                   : "The card shows only what the app has recorded: this month's sessions, game stats and what their sessions worked on.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -251,7 +251,7 @@ struct CardMonthPicker: View {
             .pickerStyle(.segmented)
             .accessibilityIdentifier("cardPrint.month")
             Text(isChinese ? "到课、比赛场次和角上的数字都按这个月。"
-                           : "Classes, games and the corner number are this month's.")
+                           : "Sessions, games and the corner number are this month's.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

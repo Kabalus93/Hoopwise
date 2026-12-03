@@ -221,7 +221,7 @@ struct EditStudentView: View {
                         isExpanded: $showHealthSection
                     ) {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text(isChinese ? "过敏、哮喘、旧伤等上课时要知道的事" : "Allergies, asthma, old injuries — what to know in class")
+                            Text(isChinese ? "过敏、哮喘、旧伤等上课时要知道的事" : "Allergies, asthma, old injuries — what to know during a session")
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(.secondary)
                             TextField(isChinese ? "例如：花生过敏；右脚踝旧伤" : "Like: peanut allergy; old right-ankle sprain",
@@ -233,7 +233,7 @@ struct EditStudentView: View {
                                 .cornerRadius(10)
                                 .accessibilityIdentifier("editStudent.medical")
                             Text(isChinese ? "会显示在课堂名单、快速查看和学员页面上；不会出现在任何分享给家长的内容里。"
-                                           : "Shown on the class roster, the Quick Peep and the profile; never on anything shared.")
+                                           : "Shown on the session roster, the Quick Peep and the profile; never on anything shared.")
                                 .font(.system(size: 11))
                                 .foregroundStyle(.secondary)
                         }
@@ -970,13 +970,13 @@ struct EditStudentView: View {
             if contractCount > 0 {
                 parts.append("\(contractCount) 份合同及其付款记录也会删除" + (paid > 0 ? "，过去的收入统计会相应减少。" : "。"))
             }
-            parts.append("学员会从项目、球队、之后的课程名单和提醒中移除；过去课程的考勤记录保留。")
+            parts.append("学员会从训练班、球队、之后的课程名单和提醒中移除；过去课程的考勤记录保留。")
         } else {
             parts.append("This can't be undone. Their profile, photo and guardian details are removed.")
             if contractCount > 0 {
                 parts.append("\(contractCount) \(contractCount == 1 ? "contract and its payments go" : "contracts and their payments go") too" + (paid > 0 ? ", so past revenue from them leaves the Revenue page." : "."))
             }
-            parts.append("They leave their programs, teams, upcoming class rosters and reminders; past classes keep their attendance.")
+            parts.append("They leave their classes, teams, upcoming session rosters and reminders; past sessions keep their attendance.")
         }
         return parts.joined(separator: " ")
     }
@@ -1084,7 +1084,7 @@ struct EditStudentView: View {
             
             // Program
             VStack(alignment: .leading, spacing: 8) {
-                Text("Program")
+                Text("Class")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
                 
@@ -1106,7 +1106,7 @@ struct EditStudentView: View {
                                 .font(.system(size: 14))
                                 .foregroundStyle(.primary)
                         } else {
-                            Text("Select program")
+                            Text("Select class")
                                 .font(.system(size: 14))
                                 .foregroundStyle(.tertiary)
                         }

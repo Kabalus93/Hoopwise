@@ -196,7 +196,7 @@ struct AddEditContractSheet: View {
         case .group:
             Section {
                 if studentClasses.isEmpty {
-                    Text(isChinese ? "尚未加入任何班级。" : "Not on any class roster yet.")
+                    Text(isChinese ? "尚未加入任何训练班。" : "Not on any class roster yet.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else {
@@ -212,10 +212,10 @@ struct AddEditContractSheet: View {
                            selection: $enrollmentDate,
                            displayedComponents: .date)
             } header: {
-                Text(isChinese ? "班级" : "Classes")
+                Text(isChinese ? "训练班" : "Classes")
             } footer: {
                 Text(isChinese
-                     ? "来自班级名单。在班级页面中添加或移除学员。"
+                     ? "来自训练班名单。在训练班页面中添加或移除学员。"
                      : "From the class rosters. Add or remove the student on the class's page.")
             }
 
@@ -239,7 +239,7 @@ struct AddEditContractSheet: View {
                         }
                     }
                     Picker(isChinese ? "适用于" : "Counts for", selection: $programId) {
-                        Text(isChinese ? "所有班级（共用）" : "All their classes (shared)").tag(UUID?.none)
+                        Text(isChinese ? "所有训练班（共用）" : "All their classes (shared)").tag(UUID?.none)
                         ForEach(groupPrograms) { program in
                             Text(program.resolvedDisplayName(in: dataManager.programs)).tag(Optional(program.id))
                         }
@@ -251,7 +251,7 @@ struct AddEditContractSheet: View {
                 Text(groupHasBalance
                      ? (isChinese
                         ? "每次出席或无故缺席扣 1 课时；请假和未记录不扣。"
-                        : "Each class attended, or missed without notice, deducts one session. Excused and unmarked deduct nothing.")
+                        : "Each session attended, or missed without notice, deducts one. Excused and unmarked deduct nothing.")
                      : (isChinese
                         ? "无预付课时：只记录出勤。"
                         : "No prepaid balance: attendance is recorded, nothing is deducted."))

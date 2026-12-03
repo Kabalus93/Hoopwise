@@ -351,10 +351,10 @@ enum ProgramGuideDocument {
             gaps.append(zh ? "\(noSummary) 个阶段没有说明" : "\(noSummary) phase\(noSummary == 1 ? " has" : "s have") no description")
         }
         if input.purpose == nil {
-            gaps.append(zh ? "缺少计划简介" : "No program introduction")
+            gaps.append(zh ? "缺少训练班简介" : "No class introduction")
         }
         if input.phases.isEmpty {
-            gaps.append(zh ? "计划还没有阶段" : "The program has no phases yet")
+            gaps.append(zh ? "训练班还没有阶段" : "The class has no phases yet")
         }
         return gaps
     }
@@ -517,7 +517,7 @@ enum ProgramGuideDocument {
         let band = doc.reserve(height: 14 * s)
         drawInRect(doc, CGRect(x: band.minX, y: band.minY, width: band.width * 0.62, height: band.height),
                    input.identity, style(9.5, layout, bold: true))
-        drawInRect(doc, band, "训练计划指南 · Program Guide",
+        drawInRect(doc, band, "训练班指南 · Class Guide",
                    style(8.5, layout, color: secondary, align: .right))
         doc.spacer(6 * s)
         hairline(doc)
@@ -581,13 +581,13 @@ enum ProgramGuideDocument {
     private static func drawPurpose(_ doc: PDFDocumentRenderer, _ input: Input, _ layout: Layout) {
         guard input.purpose != nil || !input.programGoals.isEmpty else { return }
         let s = layout.scale
-        sectionHeading(doc, "关于本计划", "About this program", layout)
+        sectionHeading(doc, "关于本训练班", "About this class", layout)
         if let purpose = input.purpose {
             doc.text(purpose, style: bodyStyle(layout))
             doc.spacer(10 * s)
         }
         if !input.programGoals.isEmpty {
-            subLabel(doc, "计划目标", "Program goals", layout)
+            subLabel(doc, "训练班目标", "Class goals", layout)
             for goal in input.programGoals {
                 bullet(doc, goal, layout)
             }
@@ -602,7 +602,7 @@ enum ProgramGuideDocument {
     private static func drawJourney(_ doc: PDFDocumentRenderer, _ input: Input, _ layout: Layout) {
         let s = layout.scale
         let phases = input.phases
-        sectionHeading(doc, "训练进程", "How the program builds", layout, minFollowing: 80)
+        sectionHeading(doc, "训练进程", "How the class builds", layout, minFollowing: 80)
 
         let totalWeeks = max(1, phases.reduce(0) { $0 + max(1, $1.weeks) })
         let gap = 3 * s
@@ -751,8 +751,8 @@ enum ProgramGuideDocument {
         }
         doc.spacer(16 * s)
         let disclaimer = isChinese
-            ? "以上目标描述的是本计划要教的内容，并非孩子已经取得的成绩。"
-            : "The goals above describe what the program teaches. They are not a record of what your child has already achieved."
+            ? "以上目标描述的是本训练班要教的内容，并非孩子已经取得的成绩。"
+            : "The goals above describe what the class teaches. They are not a record of what your child has already achieved."
         doc.text(disclaimer, style: style(9, layout, color: secondary))
         doc.spacer(28 * s)
     }

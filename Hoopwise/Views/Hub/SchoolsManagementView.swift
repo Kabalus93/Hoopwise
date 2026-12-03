@@ -55,7 +55,7 @@ struct AddEditSchoolView: View {
                 } footer: {
                     Text(isChinese
                          ? "停用的学校不会出现在新课程的选择列表中。"
-                         : "Inactive schools are hidden from the school picker on new programs.")
+                         : "Inactive schools are hidden from the school picker on new classes.")
                 }
 
                 if isEditing {
@@ -91,7 +91,7 @@ struct AddEditSchoolView: View {
             } message: {
                 Text(isChinese
                      ? "关联的课程将变为普通团课，不会被删除。"
-                     : "Programs linked to this school will be converted to regular group programs. They won't be deleted.")
+                     : "Classes linked to this school will be converted to regular group classes. They won't be deleted.")
             }
             .onAppear {
                 guard let school else { return }

@@ -220,7 +220,7 @@ struct AddAthleteFromAttendanceView: View {
                 .foregroundColor(AppTheme.textTertiary)
             
             Text(searchText.isEmpty
-                 ? (isChinese ? "所有学员都已加入此项目" : "All students are already enrolled")
+                 ? (isChinese ? "所有学员都已加入此训练班" : "All students are already enrolled")
                  : (isChinese ? "没有找到匹配的学员" : "No matching students found"))
                 .font(.system(size: 15))
                 .foregroundColor(AppTheme.textSecondary)
