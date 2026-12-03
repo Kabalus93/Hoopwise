@@ -420,13 +420,58 @@ struct CustomAgeCategory: Identifiable, Codable, Hashable {
     #endif
     
     static let defaults: [CustomAgeCategory] = [
-        CustomAgeCategory(name: "Under 6", shortName: "U6", minAge: 4, maxAge: 5, colorHex: "#FFD93D", ballSize: .size5, rimHeight: .feet8),
-        CustomAgeCategory(name: "Under 8", shortName: "U8", minAge: 5, maxAge: 7, colorHex: "#F8A5C2", ballSize: .size5, rimHeight: .feet8),
-        CustomAgeCategory(name: "Under 10", shortName: "U10", minAge: 8, maxAge: 9, colorHex: "#FFB347", ballSize: .size5, rimHeight: .feet9),
-        CustomAgeCategory(name: "Under 12", shortName: "U12", minAge: 10, maxAge: 11, colorHex: "#FFE066", ballSize: .size6, rimHeight: .feet9),
-        CustomAgeCategory(name: "Under 14", shortName: "U14", minAge: 12, maxAge: 13, colorHex: "#6BCB77", ballSize: .size6, rimHeight: .feet10),
-        CustomAgeCategory(name: "Under 16", shortName: "U16", minAge: 14, maxAge: 15, colorHex: "#5B8DEF", ballSize: .size7, rimHeight: .feet10),
-        CustomAgeCategory(name: "Under 18", shortName: "U18", minAge: 16, maxAge: 17, colorHex: "#9B7EDE", ballSize: .size7, rimHeight: .feet10),
-        CustomAgeCategory(name: "Adult", shortName: "18+", minAge: 18, maxAge: 99, colorHex: "#95A5A6", ballSize: .size7, rimHeight: .feet10)
+        CustomAgeCategory(name: "Under 6", shortName: "U6", minAge: 4, maxAge: 5, colorHex: AgePalette.hex("U6"), ballSize: .size5, rimHeight: .feet8),
+        CustomAgeCategory(name: "Under 8", shortName: "U8", minAge: 5, maxAge: 7, colorHex: AgePalette.hex("U8"), ballSize: .size5, rimHeight: .feet8),
+        CustomAgeCategory(name: "Under 10", shortName: "U10", minAge: 8, maxAge: 9, colorHex: AgePalette.hex("U10"), ballSize: .size5, rimHeight: .feet9),
+        CustomAgeCategory(name: "Under 12", shortName: "U12", minAge: 10, maxAge: 11, colorHex: AgePalette.hex("U12"), ballSize: .size6, rimHeight: .feet9),
+        CustomAgeCategory(name: "Under 14", shortName: "U14", minAge: 12, maxAge: 13, colorHex: AgePalette.hex("U14"), ballSize: .size6, rimHeight: .feet10),
+        CustomAgeCategory(name: "Under 16", shortName: "U16", minAge: 14, maxAge: 15, colorHex: AgePalette.hex("U16"), ballSize: .size7, rimHeight: .feet10),
+        CustomAgeCategory(name: "Under 18", shortName: "U18", minAge: 16, maxAge: 17, colorHex: AgePalette.hex("U18"), ballSize: .size7, rimHeight: .feet10),
+        CustomAgeCategory(name: "Adult", shortName: "18+", minAge: 18, maxAge: 99, colorHex: AgePalette.hex("18+"), ballSize: .size7, rimHeight: .feet10)
     ]
+}
+
+// MARK: - The ages' colours
+
+/// One colour per age, none alike, so the colour alone says which age a badge,
+/// a program or an athlete belongs to. The coach can still pick another in the
+/// category's editor.
+enum AgePalette {
+    /// Short name → colour, youngest first.
+    static let identity: [(short: String, hex: String)] = [
+        ("U6", "#F2B705"),   // amber
+        ("U8", "#EC6FA8"),   // pink
+        ("U10", "#F5821F"),  // orange
+        ("U12", "#12B5B0"),  // teal
+        ("U14", "#3FAE5A"),  // green
+        ("U16", "#3B7DED"),  // blue
+        ("U18", "#8B5CF6"),  // violet
+        ("18+", "#6B7785")   // slate
+    ]
+
+    /// The colours the app gave each age before (U6 and U12 were both yellow).
+    static let retired: [String: String] = [
+        "U6": "#FFD93D", "U8": "#F8A5C2", "U10": "#FFB347", "U12": "#FFE066",
+        "U14": "#6BCB77", "U16": "#5B8DEF", "U18": "#9B7EDE", "18+": "#95A5A6"
+    ]
+
+    static func hex(_ shortName: String) -> String {
+        let key = shortName.trimmingCharacters(in: .whitespaces).uppercased()
+        return identity.first { $0.short == key }?.hex ?? "#3B7DED"
+    }
+
+    /// A stored category moves to its age's colour only while it still carries
+    /// the colour the app gave it — a colour the coach picked is kept.
+    static func refreshed(_ category: CustomAgeCategory) -> CustomAgeCategory? {
+        let key = category.shortName.trimmingCharacters(in: .whitespaces).uppercased()
+        guard let old = retired[key], category.colorHex.uppercased() == old else { return nil }
+        var copy = category
+        copy.colorHex = hex(key)
+        return copy
+    }
+
+    /// The other category already using a colour, if any.
+    static func owner(of hex: String, in categories: [CustomAgeCategory], except id: UUID?) -> CustomAgeCategory? {
+        categories.first { $0.id != id && $0.colorHex.uppercased() == hex.uppercased() }
+    }
 }

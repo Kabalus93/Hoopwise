@@ -892,9 +892,11 @@ class SwiftDataManager: ObservableObject {
             let deduped = Dictionary(grouping: decoded, by: { $0.shortName.uppercased() })
                 .compactMap { _, group in group.max(by: { $0.updatedAt < $1.updatedAt }) }
                 .sorted { $0.minAge < $1.minAge }
-            ageCategories = deduped
-            if deduped.count != decoded.count {
-                debugLog("🧹 Deduplicated age categories: \(decoded.count) → \(deduped.count)")
+            // Each age gets its own colour; one the coach picked is kept.
+            let recoloured = deduped.map { AgePalette.refreshed($0) ?? $0 }
+            ageCategories = recoloured
+            if deduped.count != decoded.count || recoloured.map(\.colorHex) != deduped.map(\.colorHex) {
+                debugLog("🧹 Age categories cleaned: \(decoded.count) → \(deduped.count)")
                 saveAgeCategories()
             }
             debugLog("📊 Loaded \(ageCategories.count) age categories from persistence")

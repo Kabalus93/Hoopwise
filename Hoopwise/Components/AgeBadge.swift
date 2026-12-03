@@ -25,7 +25,7 @@ struct AgeBadge: View {
             switch self {
             case .xsmall: return .caption2.weight(.semibold)
             case .small:  return .caption.weight(.semibold)
-            case .medium: return .body.weight(.semibold)
+            case .medium: return .subheadline.weight(.bold)
             case .large:  return .title2.weight(.bold)
             }
         }
@@ -42,7 +42,7 @@ struct AgeBadge: View {
             switch self {
             case .xsmall: return 6
             case .small:  return 8
-            case .medium: return 10
+            case .medium: return 6
             case .large:  return 14
             }
         }
@@ -58,13 +58,22 @@ struct AgeBadge: View {
             .font(size.font)
             .monospacedDigit()
             .lineLimit(1)
+            .minimumScaleFactor(0.6)      // "U10" in a square badge shrinks, never "…"
             .padding(.horizontal, size.hPadding)
             .frame(minWidth: size.height, minHeight: size.height)
-            .foregroundStyle(filled ? Color.white : tint)
+            .foregroundStyle(filled ? Self.ink(on: tint) : tint)
             .background(
                 RoundedRectangle(cornerRadius: size.corner, style: .continuous)
                     .fill(filled ? tint : tint.opacity(0.15))
             )
+    }
+
+    /// White on a deep colour, near-black on a pale one (white on yellow cannot be read).
+    static func ink(on fill: Color) -> Color {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        guard UIColor(fill).getRed(&r, green: &g, blue: &b, alpha: &a) else { return .white }
+        let luminance = 0.299 * r + 0.587 * g + 0.114 * b
+        return luminance > 0.68 ? Color.black.opacity(0.78) : .white
     }
 }
 

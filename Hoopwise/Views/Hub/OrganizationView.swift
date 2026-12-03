@@ -1173,10 +1173,8 @@ struct AddEditCategoryView: View {
     @State private var showingImagePicker = false
     @State private var selectedImage: UIImage?
     
-    let colorOptions: [String] = [
-        "#F8A5C2", "#FFB347", "#FFE066", "#6BCB77", "#5B8DEF",
-        "#9B7EDE", "#95A5A6", "#E94560", "#3B82F6", "#10B981"
-    ]
+    /// The eight age colours first, then two spares for an age the coach adds.
+    let colorOptions: [String] = AgePalette.identity.map(\.hex) + ["#E94560", "#0EA5E9"]
     
     var isEditing: Bool { category != nil }
     
@@ -1407,6 +1405,14 @@ struct AddEditCategoryView: View {
                                             .stroke(.white, lineWidth: colorHex == color ? 3 : 0)
                                     )
                                     .shadow(color: colorHex == color ? Color(hex: color).opacity(0.5) : .clear, radius: 4)
+                                    // A colour another age already wears says whose it is.
+                                    .overlay {
+                                        if let owner = AgePalette.owner(of: color, in: dataManager.ageCategories, except: category?.id) {
+                                            Text(owner.shortName.uppercased())
+                                                .font(.system(size: 9, weight: .bold))
+                                                .foregroundStyle(AgeBadge.ink(on: Color(hex: color)))
+                                        }
+                                    }
                                     .onTapGesture {
                                         colorHex = color
                                         HapticFeedback.impact(.light)

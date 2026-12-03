@@ -2889,6 +2889,21 @@ overlays riding existing JSON — no schema change.
   asked of Luther, not built. HOOPWISE_SHOT=ageCategories. Tests:
   AgeCategoryGuideUITests (iPad mini). OrganizationUITests fails on the
   mini's demo store at "Main Court" (no such venue there — data, not this).
+- EACH AGE HAS ITS OWN COLOUR (3 Dec 2026, Luther, iPad markup on the age
+  list: the badges of U10 and older read "…" — "Truncated" — and "make age
+  category colors identifiers"; U6 and U12 were both yellow). `AgePalette`
+  (Models/Organization.swift): U6 amber #F2B705 · U8 pink #EC6FA8 · U10 orange
+  #F5821F · U12 teal #12B5B0 · U14 green #3FAE5A · U16 blue #3B7DED · U18
+  violet #8B5CF6 · 18+ slate #6B7785 — the defaults, and what every reader of
+  `categoryColor` shows (program rows, avatars' fallback, the card's accent).
+  Age categories are DEVICE-LOCAL (UserDefaults `age_categories_data`), so on
+  load each device moves a stored category to its age's colour ONLY while it
+  still carries the old default (`AgePalette.refreshed`); a colour the coach
+  picked stays. The editor's swatches are the eight + two spares, and a swatch
+  another age wears shows that age's short name. AgeBadge: `.medium` is
+  subheadline bold with 6 pt padding and every size shrinks to fit (never
+  "…"); a filled badge's type is near-black on a pale colour (`AgeBadge.ink`).
+  Seen on the iPad mini simulator. Tests: AgePaletteTests.
 Tests: GuideTests.
 - THE OTHER AGE GROUPS, DRAFTED (2 Dec 2026, Luther before going to bed:
   "Do the other age groups too" → "Yes, draft them"). U6, U8, U12, U14 and U16
