@@ -1485,8 +1485,11 @@ class SwiftDataManager: ObservableObject {
     /// Skips creation entirely if the program has no recurring days, or if
     /// the phase has no resolvable date range. Returns the count of sessions
     /// actually persisted so callers can surface "Generated N sessions" UX.
+    /// `includePast: false` never CREATES a session whose start has passed
+    /// (existing ones are still adopted): the Generate sessions button fills
+    /// what is ahead, it does not invent classes that were never held.
     @discardableResult
-    func materializeSessions(for phase: MicroCycle) -> Int {
+    func materializeSessions(for phase: MicroCycle, includePast: Bool = true, now: Date = Date()) -> Int {
         guard let program = cachedPrograms.first(where: { $0.id == phase.programId }) else { return 0 }
         guard !program.recurringDays.isEmpty else { return 0 }
 
@@ -1585,7 +1588,7 @@ class SwiftDataManager: ObservableObject {
                     }
                     // else: already belongs to a phase (this one or another) —
                     // never create a duplicate.
-                } else {
+                } else if includePast || startTime > now {
                     createSession(SessionCreation.Intent(
                         group: .program(program.id),
                         start: startTime,
@@ -1682,7 +1685,7 @@ class SwiftDataManager: ObservableObject {
         for phase in phases {
             let existing = cachedSessionEvents.contains { $0.microCycleId == phase.id }
             if !existing {
-                created += materializeSessions(for: phase)
+                created += materializeSessions(for: phase, includePast: false)
             }
         }
         return created
@@ -1894,66 +1897,31 @@ class SwiftDataManager: ObservableObject {
     }
 
     // MARK: - Phase reorder (calendar-safe)
-    /// Reorder the phases of `program` to the new ordering produced by
-    /// SwiftUI's `.onMove`. This is the *only* sanctioned way to change
-    /// phase ordering — it preserves the invariant that phases always form a
-    /// contiguous chain on the calendar with `phaseNumber` reflecting
-    /// chronology.
-    ///
-    /// Algorithm:
-    /// 1. Take phases in their current `phaseNumber` order.
-    /// 2. Apply the move; this gives the new logical order.
-    /// 3. Walk the new order from the program's `startDate` (or the earliest
-    ///    existing phase startDate as fallback). For each phase, set
-    ///    `startDate = anchor`, `endDate = anchor + weeks`, and shift every
-    ///    SessionEvent inside the phase by `Δ = newStart - oldStart`.
-    /// 4. Re-stamp `phaseNumber` by index.
-    func reorderPhases(in programId: UUID, oldIndices: IndexSet, newOffset: Int) {
+    /// Reorder the phases of a class to the order produced by SwiftUI's
+    /// `.onMove`. Phases with a session already held stay where they are, in
+    /// their own order; the others take the new order after them, chained on
+    /// the calendar; only upcoming sessions move, by whole weeks; numbers are
+    /// re-stamped 1…n (Services/PhaseReorder.swift).
+    func reorderPhases(in programId: UUID, oldIndices: IndexSet, newOffset: Int, now: Date = Date()) {
         var phases = cachedMicroCycles
             .filter { $0.programId == programId }
             .sorted { $0.phaseNumber < $1.phaseNumber }
         guard !phases.isEmpty else { return }
-
         phases.move(fromOffsets: oldIndices, toOffset: newOffset)
 
-        // Anchor: program's startDate, falling back to the earliest current
-        // phase startDate, falling back to today.
-        let program = cachedPrograms.first(where: { $0.id == programId })
-        let anchor: Date = program?.startDate
-            ?? phases.compactMap(\.startDate).min()
-            ?? Calendar.current.startOfDay(for: Date())
-
-        let cal = Calendar.current
-        var cursor = cal.startOfDay(for: anchor)
-
-        for (index, phase) in phases.enumerated() {
-            let oldStart = phase.startDate.map { cal.startOfDay(for: $0) }
-            let newStart = cursor
-            let newEnd = cal.date(byAdding: .day, value: phase.durationWeeks * 7, to: newStart) ?? newStart
-
-            // Shift every session inside the phase by Δ so they stay anchored
-            // to their phase rather than to a calendar position the coach
-            // didn't intend to keep.
-            if let oldStart, oldStart != newStart {
-                let deltaSeconds = newStart.timeIntervalSince(oldStart)
-                let phaseSessions = cachedSessionEvents.filter { $0.microCycleId == phase.id }
-                for session in phaseSessions {
-                    var updated = session
-                    updated.date = session.date.addingTimeInterval(deltaSeconds)
-                    updated.startTime = session.startTime.addingTimeInterval(deltaSeconds)
-                    updated.endTime = session.endTime.addingTimeInterval(deltaSeconds)
-                    updateSessionEvent(updated)
-                }
-            }
-
-            var updated = phase
-            updated.phaseNumber = index + 1
-            updated.startDate = newStart
-            updated.endDate = newEnd
-            updateMicroCycle(updated)
-
-            cursor = cal.date(byAdding: .day, value: 1, to: newEnd) ?? newEnd
+        // What was held never moves (4 Dec 2026): this used to re-anchor every
+        // phase from the class's start and shift every session with it, held
+        // ones included. PhaseReorder decides; this only writes.
+        let plan = PhaseReorder.plan(ordered: phases, sessions: cachedSessionEvents,
+                                     classStart: cachedPrograms.first(where: { $0.id == programId })?.startDate, now: now)
+        for (id, delta) in plan.shifts {
+            guard var session = cachedSessionEvents.first(where: { $0.id == id }) else { continue }
+            session.date = session.date.addingTimeInterval(delta)
+            session.startTime = session.startTime.addingTimeInterval(delta)
+            session.endTime = session.endTime.addingTimeInterval(delta)
+            updateSessionEvent(session)
         }
+        for phase in plan.phases { updateMicroCycle(phase) }
     }
 
     /// Deleting a phase ORPHANS its sessions — deliberately, and here rather

@@ -102,9 +102,13 @@ struct AddPhaseOnboardingView: View {
     /// Steps actually shown in the flow (template skipped when editing or
     /// when no presets are available for this age group).
     private var activeSteps: [Step] {
-        if isEditing { return Array(Step.allCases.dropFirst()) }
-        if availableTemplates.isEmpty { return Array(Step.allCases.dropFirst()) }
-        return Step.allCases
+        // No "Intensity & volume" question (4 Dec 2026): the two numbers were
+        // asked, stored and shown on the phase page, and nothing ever read
+        // them. A phase keeps whatever it already holds.
+        let all = Step.allCases.filter { $0 != .load }
+        if isEditing { return Array(all.dropFirst()) }
+        if availableTemplates.isEmpty { return Array(all.dropFirst()) }
+        return all
     }
 
     // MARK: - Body
@@ -625,10 +629,6 @@ struct AddPhaseOnboardingView: View {
                     summaryRow(label: localized(en: "Objectives", zh: "目标", es: "Objetivos"),
                                value: objectives.filter { !$0.isEmpty }.isEmpty ? "—" :
                                 "\(objectives.filter { !$0.isEmpty }.count)")
-                    Divider().padding(.leading, 16)
-                    summaryRow(label: localized(en: "Intensity", zh: "强度", es: "Intensidad"), value: "\(intensity) / 10")
-                    Divider().padding(.leading, 16)
-                    summaryRow(label: localized(en: "Volume", zh: "训练量", es: "Volumen"), value: "\(volume) / 10")
                 }
                 .background(.filmUltraThinMaterial, in: .rect(cornerRadius: 14))
                 .padding(.horizontal, 16)

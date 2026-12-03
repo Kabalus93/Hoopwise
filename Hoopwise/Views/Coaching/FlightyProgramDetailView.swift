@@ -121,6 +121,10 @@ struct FlightyProgramDetailView: View {
     }
     
     @State private var pageWidth: CGFloat = 0
+    /// The roster shows its first rows and folds the rest (remembered on the
+    /// device): eighteen cards pushed everything under them a screen down.
+    @AppStorage("program.roster.showAll") private var showAllAthletes = false
+    private static let rosterPreview = 6
 
     var body: some View {
         page.environment(\.skillLevelProgram, program.id)
@@ -134,6 +138,13 @@ struct FlightyProgramDetailView: View {
     /// for any of them (4 Dec 2026 — the Training level slider, Generate
     /// sessions, Manage, Add and Plan the next cycle all stood beside it).
     var followsGuide: Bool { showsGuide && program.skillTargets?.guide != nil }
+
+    /// A private client's class is planned lesson by lesson: no training
+    /// level, no phases to plan, no cycle (4 Dec 2026 — the page offered all
+    /// three). Phases it already has are still shown.
+    var isPrivateClass: Bool { SessionPrivacy.isPrivate(program) }
+    private var showsPhases: Bool { !isPrivateClass || !microCycles.isEmpty }
+    private var showsLevel: Bool { !followsGuide && !isPrivateClass }
 
     /// Guide phase record → its number in the pathway.
     var guidePhaseNumbers: [UUID: Int] {
@@ -168,9 +179,9 @@ struct FlightyProgramDetailView: View {
                         VStack(spacing: 20) {
                             ClassScheduleCard(program: program) { showingSessionsList = true }
                             if showsGuide { GuideProgramCard(program: $program) }
-                            phasesSection
+                            if showsPhases { phasesSection }
                             PhaseCoverageCard(program: program)
-                            if !followsGuide { ProgramLevelCard(program: $program, enrolledStudents: enrolledStudents) }
+                            if showsLevel { ProgramLevelCard(program: $program, enrolledStudents: enrolledStudents) }
                             if !program.objectives.isEmpty { objectivesSection }
                         }
                         .frame(maxWidth: .infinity)
@@ -196,10 +207,10 @@ struct FlightyProgramDetailView: View {
 
                     // Training level — read by the session plan generator. A
                     // class on the Guide has its level there (C · B · A).
-                    if !followsGuide { ProgramLevelCard(program: $program, enrolledStudents: enrolledStudents) }
+                    if showsLevel { ProgramLevelCard(program: $program, enrolledStudents: enrolledStudents) }
 
                     // Training phases - PRIMARY CONTENT
-                    phasesSection
+                    if showsPhases { phasesSection }
 
                     // What the phase's plans train vs its focus (November 2026).
                     PhaseCoverageCard(program: program)
@@ -557,10 +568,12 @@ struct FlightyProgramDetailView: View {
                             label: isChinese ? "学员" : "Athletes",
                             color: Color.accentColor)
                 compactStatDivider
-                compactStat(value: "\(microCycles.count)",
-                            label: isChinese ? "阶段" : "Phases",
-                            color: Color.accentColor)
-                compactStatDivider
+                if showsPhases {
+                    compactStat(value: "\(microCycles.count)",
+                                label: isChinese ? "阶段" : "Phases",
+                                color: Color.accentColor)
+                    compactStatDivider
+                }
                 Button {
                     showingSessionsList = true
                 } label: {
@@ -768,13 +781,30 @@ struct FlightyProgramDetailView: View {
             } else {
                 // The whole roster, always (18 Nov 2026, Luther: "show the full
                 // list always" — it stopped at six behind "View all").
+                let folds = enrolledStudents.count > Self.rosterPreview + 2
+                let shown = folds && !showAllAthletes ? Array(enrolledStudents.prefix(Self.rosterPreview)) : enrolledStudents
                 LazyVGrid(columns: FilmRoom.isOn && pageWidth >= 860 ? [GridItem(.flexible())] : [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                    ForEach(enrolledStudents) { student in
+                    ForEach(shown) { student in
                         NavigationLink(destination: StudentDetailView(student: student)) {
                             AthleteCard(student: student, accentColor: programColor)
                         }
                         .buttonStyle(.plain)
                     }
+                }
+                if folds {
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.2)) { showAllAthletes.toggle() }
+                    } label: {
+                        Label(showAllAthletes
+                              ? (isChinese ? "收起" : "Show fewer")
+                              : (isChinese ? "显示全部 \(enrolledStudents.count) 名" : "Show all \(enrolledStudents.count)"),
+                              systemImage: showAllAthletes ? "chevron.up" : "chevron.down")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(programColor)
+                    .accessibilityIdentifier("program.roster.toggle")
                 }
             }
         }
@@ -848,7 +878,7 @@ extension FlightyProgramDetailView {
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("program.phases.fromGuide")
                 }
-                if !followsGuide, hasEmptyPhases && !program.recurringDays.isEmpty {
+                if !followsGuide, !isPrivateClass, hasEmptyPhases && !program.recurringDays.isEmpty {
                     Button {
                         let n = dataManager.materializeMissingSessions(forProgramId: program.id)
                         if n > 0 { HapticFeedback.notification(.success) }
@@ -924,7 +954,7 @@ extension FlightyProgramDetailView {
                     // day after the last phase (and is what the attention
                     // reminder points at). Not on a Guide class: its phases
                     // are the Guide's, and more sessions come from Schedule.
-                    if !followsGuide {
+                    if !followsGuide, !isPrivateClass {
                     Button {
                         showingCyclePlanner = true
                     } label: {
@@ -1215,17 +1245,21 @@ struct FlightyMicroCycleDetailView: View {
     // MARK: - Phase Stats
     private var phaseStats: some View {
         HStack(spacing: 0) {
+            // Weeks · sessions · held · planned (it showed Intensity and Volume
+            // out of 10 — two numbers nothing read and no screen could change).
+            let now = Date()
+            let real = phaseSessions.filter { !SessionLifecycle.didNotHappen($0) }
             phaseStat(value: "\(microCycle.durationWeeks)",
                       label: isChinese ? "周" : "Weeks")
             divider
-            phaseStat(value: "\(microCycle.intensity)/10",
-                      label: isChinese ? "强度" : "Intensity")
-            divider
-            phaseStat(value: "\(microCycle.volume)/10",
-                      label: isChinese ? "训练量" : "Volume")
-            divider
-            phaseStat(value: "\(phaseSessions.count)",
+            phaseStat(value: "\(real.count)",
                       label: isChinese ? "课程" : "Sessions")
+            divider
+            phaseStat(value: "\(real.filter { GuidePhaseAlignment.isHeld($0, now: now) }.count)",
+                      label: isChinese ? "已上" : "Held")
+            divider
+            phaseStat(value: "\(real.filter { $0.curriculum.totalDrillCount > 0 }.count)",
+                      label: isChinese ? "有计划" : "Planned")
         }
         .padding(.vertical, 14)
         .filmGlass(.regular, in: .rect(cornerRadius: 16))
@@ -1468,14 +1502,14 @@ struct ProgramSkillTargetsSheet: View {
                 .padding(16)
             }
             .filmRoomPage()
-            .navigationTitle("Skill Targets")
+            .navigationTitle(zh ? "技能目标" : "Skill Targets")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(zh ? "取消" : "Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { saveTargets() }
+                    Button(zh ? "保存" : "Save") { saveTargets() }
                         .fontWeight(.semibold)
                         .disabled(!hasChanges)
                 }
@@ -1483,6 +1517,8 @@ struct ProgramSkillTargetsSheet: View {
         }
     }
     
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
     private var headerCard: some View {
         HStack(spacing: 14) {
             ZStack {
@@ -1494,13 +1530,13 @@ struct ProgramSkillTargetsSheet: View {
                     .foregroundColor(.white)
             }
             VStack(alignment: .leading, spacing: 4) {
-                Text("SKILL EXPECTATIONS")
+                Text(zh ? "技能期望" : "SKILL EXPECTATIONS")
                     .font(.system(size: 11, weight: .bold, design: .monospaced))
                     .foregroundColor(program.mascotColor)
                 Text(program.resolvedDisplayName(in: dataManager.programs))
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(.primary)
-                Text("\(program.ageGroup.displayName) • \(program.enrolledCount) athletes")
+                Text(zh ? "\(program.ageGroup.rawValue) • \(program.enrolledCount) 名学员" : "\(program.ageGroup.displayName) • \(program.enrolledCount) athletes")
                     .font(.system(size: 12))
                     .foregroundStyle(.tertiary)
             }
@@ -1514,7 +1550,7 @@ struct ProgramSkillTargetsSheet: View {
     private var overallTargetCard: some View {
         VStack(spacing: 12) {
             HStack {
-                Text("Overall Target")
+                Text(zh ? "总体目标" : "Overall Target")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(.primary)
                 Spacer()
@@ -1526,7 +1562,7 @@ struct ProgramSkillTargetsSheet: View {
                         .font(.system(size: 14))
                         .foregroundStyle(.tertiary)
                 } else {
-                    Text("Not set")
+                    Text(zh ? "未设定" : "Not set")
                         .font(.system(size: 14))
                         .foregroundStyle(.tertiary)
                 }
@@ -1542,7 +1578,8 @@ struct ProgramSkillTargetsSheet: View {
                 }
             }
             .frame(height: 12)
-            Text("Set a target only on the skills this class is about. Athletes are compared on the skills you have rated them on.")
+            Text(zh ? "只给这个班要练的技能设目标。学员只在你评过的技能上作比较。"
+                    : "Set a target only on the skills this class is about. Athletes are compared on the skills you have rated them on.")
                 .font(.system(size: 11))
                 .foregroundStyle(.tertiary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1557,7 +1594,7 @@ struct ProgramSkillTargetsSheet: View {
     /// retired six: Scoring, Playmaking, Rebounding…).
     private var skillSlidersSection: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("SKILL TARGETS")
+            Text(zh ? "技能目标" : "SKILL TARGETS")
                 .font(.system(size: 12, weight: .bold, design: .monospaced))
                 .foregroundStyle(.tertiary)
             
@@ -1580,7 +1617,7 @@ struct ProgramSkillTargetsSheet: View {
                     .font(.system(size: 12))
                     .foregroundColor(program.mascotColor)
                     .frame(width: 20)
-                Text(axis.title)
+                Text(axis.title(chinese: zh))
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -1591,7 +1628,7 @@ struct ProgramSkillTargetsSheet: View {
                         Image(systemName: "xmark.circle.fill").foregroundStyle(.tertiary)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("No target for \(axis.title)")
+                    .accessibilityLabel(zh ? "不设\(axis.title(chinese: true))目标" : "No target for \(axis.title)")
                 }
                 Text(value.map(String.init) ?? "—")
                     .font(.system(size: 16, weight: .bold, design: .rounded))
@@ -1612,7 +1649,7 @@ struct ProgramSkillTargetsSheet: View {
     private var athletesComparisonSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("ENROLLED ATHLETES")
+                Text(zh ? "本班学员" : "ENROLLED ATHLETES")
                     .font(.system(size: 12, weight: .bold, design: .monospaced))
                     .foregroundStyle(.tertiary)
                 Spacer()
@@ -1657,7 +1694,7 @@ struct ProgramSkillTargetsSheet: View {
                         HStack(spacing: 4) {
                             Image(systemName: "checkmark.circle.fill")
                                 .font(.system(size: 10))
-                            Text("Meets the targets they are rated on")
+                            Text(zh ? "已评的技能都达到目标" : "Meets the targets they are rated on")
                                 .font(.system(size: 11))
                         }
                         .foregroundColor(.green)
@@ -1665,13 +1702,13 @@ struct ProgramSkillTargetsSheet: View {
                         HStack(spacing: 4) {
                             Image(systemName: "exclamationmark.triangle.fill")
                                 .font(.system(size: 10))
-                            Text("\(belowCount) skill\(belowCount > 1 ? "s" : "") below target")
+                            Text(zh ? "\(belowCount) 项技能低于目标" : "\(belowCount) skill\(belowCount > 1 ? "s" : "") below target")
                                 .font(.system(size: 11))
                         }
                         .foregroundColor(.orange)
                     }
                 } else {
-                    Text(targets.hasTargets ? "Not rated on these skills yet" : "No targets set")
+                    Text(targets.hasTargets ? (zh ? "这些技能还没评过" : "Not rated on these skills yet") : (zh ? "未设目标" : "No targets set"))
                         .font(.system(size: 11))
                         .foregroundStyle(.tertiary)
                 }

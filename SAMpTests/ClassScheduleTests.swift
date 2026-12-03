@@ -155,6 +155,70 @@ final class ClassScheduleTests: XCTestCase {
         XCTAssertEqual(phases.map(\.title), ["P-60", "P-30", "P0", "P30"])
     }
 
+    // MARK: - Reordering phases (held sessions never move)
+
+    func testReorderingLeavesHeldPhasesAndMovesOnlyUpcomingSessionsByWholeWeeks() {
+        let day = { (n: Int) in self.cal.date(byAdding: .day, value: n, to: self.cal.startOfDay(for: self.now))! }
+        let first = MicroCycle(programId: program.id, phaseNumber: 1, title: "Held", durationWeeks: 2,
+                               startDate: day(-13), endDate: day(0))
+        let second = MicroCycle(programId: program.id, phaseNumber: 2, title: "Two weeks", durationWeeks: 2,
+                                startDate: day(1), endDate: day(14))
+        let third = MicroCycle(programId: program.id, phaseNumber: 3, title: "Three weeks", durationWeeks: 3,
+                               startDate: day(15), endDate: day(35))
+        [first, second, third].forEach(dm.addMicroCycle)
+        let held = addSession(days: -5, status: .completed, phase: first.id)
+        let inSecond = addSession(days: 3, phase: second.id)
+        let inThird = addSession(days: 17, phase: third.id)
+        let before = Dictionary(uniqueKeysWithValues: mine.map { ($0.id, $0.startTime) })
+
+        // The coach drags the last phase to the very top.
+        dm.reorderPhases(in: program.id, oldIndices: IndexSet(integer: 2), newOffset: 0, now: now)
+
+        let phases = dm.microCycles.filter { $0.programId == program.id }.sorted { $0.phaseNumber < $1.phaseNumber }
+        XCTAssertEqual(phases.map(\.title), ["Held", "Three weeks", "Two weeks"], "the held phase stays first")
+        XCTAssertEqual(phases[0].startDate, first.startDate)
+        XCTAssertEqual(phases[0].endDate, first.endDate)
+        let after = Dictionary(uniqueKeysWithValues: mine.map { ($0.id, $0.startTime) })
+        XCTAssertEqual(after[held.id], before[held.id], "a session already held never moves")
+        XCTAssertEqual(after[inThird.id]!.timeIntervalSince(before[inThird.id]!), -14 * 86_400, accuracy: 3700, "two weeks earlier")
+        XCTAssertEqual(after[inSecond.id]!.timeIntervalSince(before[inSecond.id]!), 21 * 86_400, accuracy: 3700, "three weeks later")
+        XCTAssertEqual(cal.component(.weekday, from: after[inThird.id]!), cal.component(.weekday, from: before[inThird.id]!),
+                       "same weekday")
+        XCTAssertEqual(cal.startOfDay(for: phases[1].startDate!), day(1), "chained from the day after the held phase")
+        XCTAssertEqual(cal.startOfDay(for: phases[2].startDate!), day(22))
+    }
+
+    /// A weekly class with no phases is told when its calendar is about to
+    /// run out; one with an end date is meant to end.
+    func testAClassWithoutPhasesIsRemindedWhenItsCalendarRunsOut() {
+        addSession(days: 3)
+        addSession(days: 10)
+        let key = "scheduleEnds:\(program.id)"
+        XCTAssertTrue(AttentionEngine.items(dataManager: dm, now: now).contains { $0.key.hasPrefix(key) })
+        // Plenty of calendar left: nothing.
+        addSession(days: 40)
+        XCTAssertFalse(AttentionEngine.items(dataManager: dm, now: now).contains { $0.key.hasPrefix(key) })
+    }
+
+    func testAClassWithAnEndDateIsNotReminded() {
+        var p = program!
+        p.endDate = now.addingTimeInterval(10 * 86_400)
+        dm.updateProgram(p)
+        addSession(days: 10)
+        XCTAssertFalse(AttentionEngine.items(dataManager: dm, now: now).contains { $0.key.hasPrefix("scheduleEnds:") })
+    }
+
+    /// Generate sessions fills what is ahead; it never invents a past class.
+    func testGenerateSessionsCreatesNothingInThePast() {
+        let day = { (n: Int) in self.cal.date(byAdding: .day, value: n, to: self.cal.startOfDay(for: self.now))! }
+        dm.addMicroCycle(MicroCycle(programId: program.id, phaseNumber: 1, title: "Straddles today", durationWeeks: 4,
+                                    startDate: day(-14), endDate: day(13)))
+        let created = dm.materializeMissingSessions(forProgramId: program.id)
+        XCTAssertGreaterThan(created, 0)
+        XCTAssertTrue(mine.allSatisfy { $0.startTime > now }, "nothing before now")
+        XCTAssertLessThanOrEqual(created, 4, "only the two weeks ahead")
+    }
+
     /// A class on the Guide that adds weeks: the new sessions are filled and
     /// sit in the Guide's phases, and the pathway's need goes down.
     func testAddingWeeksToAGuideClassFillsThemAndFilesThemInItsPhases() {

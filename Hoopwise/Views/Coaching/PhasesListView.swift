@@ -157,9 +157,18 @@ struct PhasesListView: View {
                     PhaseRowView(phase: phase, accentColor: Color(hex: program.colorHex))
                 }
                 .tag(phase.id)
+                // A phase with sessions already held stays where it is.
+                .moveDisabled(PhaseReorder.hasHeld(phase, sessions: dataManager.sessionEvents, now: Date()))
             }
             .onMove(perform: reorderPhases)
             .onDelete(perform: deletePhases)
+
+            Section {
+            } footer: {
+                Text(LocalizationManager.shared.currentLanguage == .chinese
+                     ? "拖动可调整顺序。已经上过课的阶段留在原位；只有还没上的课会跟着阶段移动，按整周移动。删除阶段不会删除它的课。"
+                     : "Drag to reorder. A phase with sessions already held stays where it is; only upcoming sessions move with their phase, by whole weeks. Deleting a phase never deletes its sessions.")
+            }
         }
         #if os(iOS)
         .listStyle(.insetGrouped)

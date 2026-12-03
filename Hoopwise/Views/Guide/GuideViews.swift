@@ -36,6 +36,10 @@ struct GuideProgramCard: View {
     @State private var message: String?
     @State private var confirmingStop = false
     @State private var confirmingAlign = false
+    /// The two explanations (the drill ladders, the team skills) fold behind
+    /// "How this works" and stay folded on this device (4 Dec 2026): they are
+    /// read once, and were two paragraphs on every visit.
+    @AppStorage("guide.card.explains") private var explains = true
 
     private var zh: Bool { guideChinese }
     private var stored: Program { dataManager.programs.first { $0.id == program.id } ?? program }
@@ -49,7 +53,18 @@ struct GuideProgramCard: View {
                 Text(zh ? "训练指南" : "GUIDE")
                     .font(.caption.weight(.bold)).tracking(1.2).foregroundStyle(.secondary)
                 Spacer()
-                if guide != nil { menu }
+                if guide != nil {
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.2)) { explains.toggle() }
+                    } label: {
+                        Label(zh ? "怎么用" : "How this works", systemImage: explains ? "chevron.up" : "questionmark.circle")
+                            .font(.caption.weight(.semibold))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Color.accentColor)
+                    .accessibilityIdentifier("guide.how")
+                    menu
+                }
             }
             if let guide, let pathway = Guide.shared.pathway(age: guide.age, track: guide.track) {
                 following(guide, pathway)
@@ -174,10 +189,12 @@ struct GuideProgramCard: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(zh ? "技能阶梯" : "THE DRILL LADDERS")
                     .font(.caption2.weight(.bold)).tracking(1).foregroundStyle(.secondary)
+                if explains {
                 Text(zh ? "本阶段每项技能都有一串由易到难的训练。你的课现在用的是其中一步。全组大多数人做到了，就点「下一步」：之后还没上、也没改过的课会换成下一步的训练；已上的课不变。退一步也一样。"
                         : "Each skill this phase works on has a ladder of drills, easiest first. Your sessions use one step of it. When most of the group can do that drill, tap Next: the upcoming sessions you have not changed switch to the next drill. Sessions already held never change. Back works the same way.")
                     .font(.footnote).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                }
                 ForEach(rows) { row in ladderRow(row, age: guide.age) }
             }
             .padding(.top, 4)
@@ -189,10 +206,12 @@ struct GuideProgramCard: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(zh ? "团队技能 · 教练评分" : "TEAM SKILLS · YOUR RATINGS")
                     .font(.caption2.weight(.bold)).tracking(1).foregroundStyle(.secondary)
+                if explains {
                 Text(zh ? "每个孩子最近一次的评分（在课上「教练评分」里给出）。全组三分之二做到「大多数时候」，就可以往前走了。"
                         : "Each child's latest word, given in a session's Coach rating. When two thirds of the group are at \"most of the time\", the group is ready to move on.")
                     .font(.footnote).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                }
                 ForEach(standing, id: \.rung) { st in
                     GuideStandingBar(title: Guide.shared.rungLabel(st.rung, age: guide.age, chinese: zh), standing: st)
                 }

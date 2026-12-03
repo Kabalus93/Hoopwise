@@ -443,6 +443,32 @@ enum AttentionEngine {
                 programId: program.id))
         }
 
+        // 6, second half (4 Dec 2026, Luther's go): a weekly class with NO
+        // phases never reached the rule above, so its calendar ran out in
+        // silence — a class made without an end date gets twelve weeks. Same
+        // two-week lead, one item per end date; a class with an end date is
+        // meant to end, and a private client has no weekly calendar.
+        for program in dataManager.programs where program.status == .active {
+            guard program.endDate == nil, !program.recurringDays.isEmpty, !SessionPrivacy.isPrivate(program),
+                  !dataManager.microCycles.contains(where: { $0.programId == program.id }),
+                  let last = dataManager.sessionEvents
+                    .filter({ $0.programId == program.id && !SessionLifecycle.didNotHappen($0) })
+                    .map(\.startTime).max() else { continue }
+            let lastEnd = Calendar.current.startOfDay(for: last)
+            guard lastEnd <= horizon, lastEnd.addingTimeInterval(7 * 86_400) > now else { continue }
+            let days = max(0, Calendar.current.dateComponents([.day], from: now, to: lastEnd).day ?? 0)
+            items.append(Item(
+                key: "scheduleEnds:\(program.id):\(dayStamp(lastEnd))",
+                kind: .nextCycle, category: .plan,
+                title: isChinese ? "添加课程 · \(program.name)" : "Add sessions · \(program.name)",
+                subtitle: lastEnd < now
+                    ? (isChinese ? "日历上已经没有课了" : "No sessions left on the calendar")
+                    : (isChinese ? "日历上的课 \(days) 天后排完" : "The calendar runs out in \(days) days"),
+                urgency: lastEnd < now ? 2 : 1,
+                deadline: lastEnd.addingTimeInterval(7 * 86_400),
+                programId: program.id))
+        }
+
         saveState(state)
 
         // Age-out, snooze, dismiss — then urgency first, nearest deadline.
