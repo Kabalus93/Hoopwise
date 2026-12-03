@@ -64,15 +64,40 @@ enum ProgramGuideStore {
     /// The academy's name as it should appear on documents. There is no
     /// organization-name field in the data model; until there is, the coach
     /// types it once here. Empty falls back to the coach's name.
+    ///
+    /// SINCE 4 DEC 2026 the organization's identity (Hub → Organization,
+    /// synced) is the name: this reads it first, and setting it here renames
+    /// the organization. The device-local value is only the fallback (and
+    /// the seed the organization takes its name from the first time).
     static var academyName: String {
         get {
-            let stored = UserDefaults.standard.string(forKey: activeAcademyKey)
-            // The demo name a demo copy once wrote into the real key reads as
-            // "not set" in the real app, until the coach types the real one.
-            if demoAcademyName == nil, stored == leakedDemoName { return "" }
-            return stored ?? demoAcademyName ?? ""
+            let org = OrganizationStore.identity
+            let name = org.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !name.isEmpty { return name }
+            let zh = org.chineseName.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !zh.isEmpty { return zh }
+            return legacyAcademyName
         }
-        set { UserDefaults.standard.set(newValue, forKey: activeAcademyKey) }
+        set {
+            UserDefaults.standard.set(newValue, forKey: activeAcademyKey)
+            let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
+            Task { @MainActor in
+                var identity = OrganizationStore.identity
+                guard identity.name != trimmed else { return }
+                identity.name = trimmed
+                SwiftDataManager.shared.saveOrganization(identity, logo: OrganizationStore.logoData)
+            }
+        }
+    }
+
+    /// The name typed for the Parent Guide before the organization existed
+    /// (device-local).
+    static var legacyAcademyName: String {
+        let stored = UserDefaults.standard.string(forKey: activeAcademyKey)
+        // The demo name a demo copy once wrote into the real key reads as
+        // "not set" in the real app, until the coach types the real one.
+        if demoAcademyName == nil, stored == leakedDemoName { return "" }
+        return stored ?? demoAcademyName ?? ""
     }
 
     /// The demo store keeps its academy name under ITS OWN key. On the Mac a

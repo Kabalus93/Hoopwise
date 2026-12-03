@@ -159,7 +159,7 @@ private struct ScoreBarPost: View {
                     VStack(alignment: .trailing, spacing: 2) {
                         Text(f.won ? (f.chinese ? "胜利" : "WIN") : (f.tied ? (f.chinese ? "平局" : "TIE") : (f.chinese ? "终场比分" : "FINAL SCORE")))
                             .font(.system(size: 40, weight: .black, design: .default).width(.condensed)).tracking(1)
-                        Text(f.academy.uppercased()).font(.system(size: 20, weight: .bold)).tracking(2).opacity(0.8)
+                        Text(f.academy.uppercased()).withAcademyLogo(32).font(.system(size: 20, weight: .bold)).tracking(2).opacity(0.8)
                             .lineLimit(1).minimumScaleFactor(0.5)
                     }
                 }
@@ -193,7 +193,7 @@ private struct BigScorePost: View {
                 Text(f.teamName.uppercased() + "  " + (f.isHome ? "VS" : "@") + "  " + f.opponent.uppercased())
                     .font(.system(size: 34, weight: .black)).tracking(2).lineLimit(1).minimumScaleFactor(0.5)
                 Rectangle().fill(.white).frame(width: w * 0.2, height: 6).padding(.vertical, 22)
-                Text(f.academy.uppercased()).font(.system(size: 22, weight: .bold)).tracking(3).opacity(0.85)
+                Text(f.academy.uppercased()).withAcademyLogo(35).font(.system(size: 22, weight: .bold)).tracking(3).opacity(0.85)
             }
             .foregroundStyle(.white)
             .padding(60)
@@ -263,7 +263,7 @@ private struct MatchupPost: View {
                     .font(postHeavy(h * (square ? 0.17 : 0.16))).foregroundStyle(paper)
                     .lineLimit(1).minimumScaleFactor(0.25)
                     .padding(.horizontal, 24)
-                Text(f.academy.uppercased())
+                Text(f.academy.uppercased()).withAcademyLogo(32)
                     .font(.system(size: 20, weight: .bold)).tracking(3).foregroundStyle(.white.opacity(0.85))
                     .padding(.bottom, 26)
             }
@@ -346,7 +346,7 @@ private struct SeasonCollagePost: View {
                     .shadow(color: .black.opacity(0.3), radius: 14, y: 6)
                 }
                 HStack {
-                    Text(f.academy.uppercased()).lineLimit(1).minimumScaleFactor(0.5)
+                    Text(f.academy.uppercased()).withAcademyLogo(34).lineLimit(1).minimumScaleFactor(0.5)
                     Rectangle().fill(ink).frame(height: 2)
                     Text(stats).lineLimit(1).fixedSize()
                 }
@@ -404,7 +404,7 @@ private struct RecordPost: View {
                     stat("\(f.games)", f.chinese ? "场比赛" : "GAMES")
                 }
                 .padding(.top, 20)
-                Text(f.academy.uppercased()).font(.system(size: 20, weight: .bold)).tracking(3).opacity(0.75).padding(.top, 20)
+                Text(f.academy.uppercased()).withAcademyLogo(32).font(.system(size: 20, weight: .bold)).tracking(3).opacity(0.75).padding(.top, 20)
             }
             .foregroundStyle(.white)
             .padding(.leading, 70).padding(.vertical, 60).padding(.trailing, 50)

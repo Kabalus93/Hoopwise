@@ -117,7 +117,7 @@ struct ProgressReportPage: View {
             Spacer(minLength: 0)
             Rectangle().fill(hair).frame(height: 0.5)
             HStack {
-                Text(facts.academy).font(.system(size: 8.5, weight: .semibold)).foregroundStyle(soft)
+                Text(facts.academy).withAcademyLogo(12, spacing: 4).font(.system(size: 8.5, weight: .semibold)).foregroundStyle(soft)
                 Spacer()
                 Text(facts.coach).font(.system(size: 8.5, weight: .semibold)).foregroundStyle(soft)
             }

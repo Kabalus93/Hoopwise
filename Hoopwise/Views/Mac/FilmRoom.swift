@@ -383,6 +383,7 @@ struct FilmRoomSidebar: View {
                 if !ProgramGuideStore.academyName.trimmingCharacters(in: .whitespaces).isEmpty {
                     Text(ProgramGuideStore.academyName).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.filmInk.opacity(0.92))
                         .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                        .withAcademyLogo(26, spacing: 8)
                 }
             }
             .padding(.horizontal, 14).padding(.bottom, 14)

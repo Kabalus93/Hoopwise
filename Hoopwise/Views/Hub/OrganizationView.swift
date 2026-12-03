@@ -126,6 +126,7 @@ struct OrganizationView: View {
                 // sharing on the right — instead of one long settings list.
                 HStack(alignment: .top, spacing: 0) {
                     List {
+                        if query.isEmpty { OrganizationIdentitySection() }
                         if query.isEmpty {
                             Section {
                                 summaryStrip(proxy)
@@ -157,6 +158,7 @@ struct OrganizationView: View {
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { pageWidth = $0 }
             } else {
                 List {
+                    if query.isEmpty { OrganizationIdentitySection() }
                     if query.isEmpty {
                         Section {
                             summaryStrip(proxy)

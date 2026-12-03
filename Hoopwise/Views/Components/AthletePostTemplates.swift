@@ -196,7 +196,7 @@ private struct GameLinePost: View {
                 HStack {
                     Text(facts.eyebrow).font(.system(size: 22, weight: .bold)).tracking(3)
                     Spacer()
-                    Text(facts.academy.uppercased()).font(.system(size: 22, weight: .bold)).tracking(3)
+                    Text(facts.academy.uppercased()).withAcademyLogo(35).font(.system(size: 22, weight: .bold)).tracking(3)
                 }
                 .foregroundStyle(.white.opacity(0.7))
             }
@@ -265,7 +265,7 @@ private struct StatCardPost: View {
             .offset(x: panel.minX, y: panel.minY)
             // Top: the academy; bottom: the moment.
             HStack {
-                Text(facts.academy.uppercased()).font(.system(size: 24, weight: .heavy)).tracking(4)
+                Text(facts.academy.uppercased()).withAcademyLogo(38).font(.system(size: 24, weight: .heavy)).tracking(4)
                 Spacer()
             }
             .foregroundStyle(.white.opacity(0.9))
@@ -371,7 +371,7 @@ private struct PosterPost: View {
                         .shadow(color: .black.opacity(0.25), radius: 6, y: 2)
                     }
                 }
-                Text(facts.academy.uppercased())
+                Text(facts.academy.uppercased()).withAcademyLogo(32)
                     .font(.system(size: 20, weight: .bold)).tracking(3).foregroundStyle(.white.opacity(0.75))
                     .padding(.top, 14)
             }

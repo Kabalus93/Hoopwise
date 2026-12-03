@@ -1751,6 +1751,32 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   CoachesListSection / LocationsListSection / SchoolsListSection /
   CategoriesListSection and their row cards are deleted. HOOPWISE_SHOT=
   organization. Pinned by OrganizationUITests.
+- YOUR ORGANIZATION (4 Dec 2026, Luther: "a place to add assets for the
+  organisation … organisation name, logo (PNG that the app can reuse in other
+  places like stat cards, posters etc) and other details"). The Organization
+  page opens on a YOUR ORGANIZATION card (`organization.identity`, Views/Hub/
+  OrganizationIdentityViews.swift) → OrganizationIdentitySheet: logo (Photos
+  or Files; kept as a PNG, transparency kept, long side ≤ 1024 px, ≤ 300 KB —
+  `OrganizationIdentity.preparedLogo`), name, Chinese name, short name,
+  tagline, brand colour, address, city, phone, email, website, WeChat, notes.
+  Models/OrganizationIdentity.swift. SYNCED WITH NO SCHEMA CHANGE: ONE
+  SDDrillMedia row with a FIXED id (`OrganizationStore.recordId`) and no drill
+  — identity JSON in `caption` ("hoopwise-org:" + base64), the PNG in
+  `remoteURL` ("hoopwise-logo:" + base64); media rows are only read through
+  their drill, so no screen (this build or older) lists it. THE writer
+  `saveOrganization`; `loadOrganization` at launch and after every sync
+  refresh fills `OrganizationStore` (static, read by off-screen renderers);
+  two rows with the id (written on two devices before syncing) — the newest
+  is read, a save updates all. `ProgramGuideStore.academyName` now reads the
+  organization's name first (its setter renames the organization); the
+  device-local name typed for the Parent Guide seeds it once
+  (`legacyAcademyName`). THE LOGO stands beside that name wherever it is drawn
+  (`.withAcademyLogo(height)` / `AcademyLogo`): the player card's back, the
+  progress report and game sheet footers, the shot-chart share cards, the
+  Guide sheets' footer, the 15 athlete / team post templates and the Mac
+  sidebar. The brand colour is stored, not yet used by any design. Seen on
+  the iPad mini simulator: the card and the editor. NOT seen: a logo on any
+  card, poster or sheet. Tests: OrganizationIdentityTests.
 - TODAY'S ATHLETES AS THE WIDGET'S CLUSTER (10 November 2026, Luther's
   request, all platforms): the Home card's right side was the hero's photo
   alone; it is now `TodaysRosterCluster` (Views/Dashboard/) — the Next Up

@@ -457,6 +457,7 @@ struct AthleteCardBack: View {
         .overlay(alignment: .bottom) {
             if !card.academy.isEmpty {
                 Text(card.academy)
+                    .withAcademyLogo(14, spacing: 5)
                     .font(.system(size: 10, weight: .semibold))
                     .foregroundStyle(AthleteCardStyle.label)
                     .lineLimit(1)

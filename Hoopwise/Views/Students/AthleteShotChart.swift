@@ -240,6 +240,7 @@ private struct ShotChartShareCard: View {
                 }
             }
             Text(ProgramGuideStore.academyName)
+                .withAcademyLogo(18, spacing: 6)
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(.black.opacity(0.45))
         }

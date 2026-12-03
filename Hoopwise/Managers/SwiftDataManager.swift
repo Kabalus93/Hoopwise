@@ -596,6 +596,7 @@ class SwiftDataManager: ObservableObject {
         
         // First load local data for immediate display (fast path)
         await refreshAllCaches()
+        loadOrganization()
         
         // Run one-time migrations
         migrateSessionDurationsTo30()
@@ -5091,6 +5092,8 @@ class SwiftDataManager: ObservableObject {
             migrateLegacyVideoUrls(in: sdDrills)
             syncDrillDrawings(in: sdDrills)
             cachedDrills = sdDrills.map { $0.toStruct() }
+            // Another device may have changed the organization (4 Dec 2026).
+            loadOrganization()
 
             let sdMeasurements = try modelContext.fetch(FetchDescriptor<SDMeasurement>())
             cachedMeasurements = sdMeasurements.map { $0.toStruct() }

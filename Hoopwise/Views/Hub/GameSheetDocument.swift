@@ -219,7 +219,7 @@ struct GameSheetPage: View {
             .frame(maxHeight: .infinity)
 
             HStack {
-                Text(facts.academy).font(.system(size: 8.5, weight: .semibold)).foregroundStyle(soft)
+                Text(facts.academy).withAcademyLogo(12, spacing: 4).font(.system(size: 8.5, weight: .semibold)).foregroundStyle(soft)
                 Spacer()
                 Text(facts.teamName).font(.system(size: 8.5, weight: .semibold)).foregroundStyle(soft)
             }

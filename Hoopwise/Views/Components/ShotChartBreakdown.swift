@@ -194,6 +194,7 @@ struct SessionShotChartShareCard: View {
             ShotChartBreakdown(name: chinese ? "本次训练" : "This session", zones: zones,
                                comparison: comparison, forImage: true, chinese: chinese)
             Text(ProgramGuideStore.academyName)
+                .withAcademyLogo(18, spacing: 6)
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(.black.opacity(0.45))
         }

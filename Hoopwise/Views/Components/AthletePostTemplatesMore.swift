@@ -95,7 +95,7 @@ struct DuotonePost: View {
                         Text(s.text).font(postHeavy(150))
                     }
                 }
-                Text(facts.academy.uppercased()).font(.system(size: 20, weight: .bold)).tracking(4).opacity(0.7)
+                Text(facts.academy.uppercased()).withAcademyLogo(32).font(.system(size: 20, weight: .bold)).tracking(4).opacity(0.7)
                     .padding(.top, 10)
             }
             .foregroundStyle(.white)
@@ -170,7 +170,7 @@ struct ScoreboardPost: View {
                     HStack {
                         Text(facts.subtitle.uppercased()).lineLimit(1)
                         Spacer()
-                        Text(facts.academy.uppercased()).lineLimit(1)
+                        Text(facts.academy.uppercased()).withAcademyLogo(34).lineLimit(1)
                     }
                     .font(.system(size: 20, weight: .bold, design: .monospaced)).foregroundStyle(.white.opacity(0.55))
                 }
@@ -314,7 +314,7 @@ struct HoloCardPost: View {
                 HStack {
                     Text(facts.eyebrow)
                     Spacer()
-                    Text(facts.academy.uppercased())
+                    Text(facts.academy.uppercased()).withAcademyLogo(34)
                 }
                 .font(.system(size: 18, weight: .bold)).tracking(3).foregroundStyle(.white.opacity(0.6))
                 .padding(.horizontal, 30).padding(.bottom, 22)
@@ -379,7 +379,7 @@ struct DiagonalPost: View {
                         Text(s.word.uppercased()).font(.system(size: 24, weight: .heavy)).tracking(3).opacity(0.85)
                     }
                 }
-                Text(facts.academy.uppercased()).font(.system(size: 18, weight: .bold)).tracking(3).opacity(0.7).padding(.top, 8)
+                Text(facts.academy.uppercased()).withAcademyLogo(28).font(.system(size: 18, weight: .bold)).tracking(3).opacity(0.7).padding(.top, 8)
             }
             .foregroundStyle(.white)
             .frame(width: size.width * 0.44, height: h - 110, alignment: .topTrailing)
@@ -642,7 +642,7 @@ struct SwissPost: View {
                 HStack {
                     Text(facts.subtitle).font(.system(size: 24, weight: .medium))
                     Spacer()
-                    Text(facts.academy).font(.system(size: 24, weight: .bold))
+                    Text(facts.academy).withAcademyLogo(38).font(.system(size: 24, weight: .bold))
                 }
                 .padding(.top, 24)
             }
@@ -701,7 +701,7 @@ struct NeonPost: View {
                     }
                 }
                 .padding(.top, 10)
-                Text(facts.academy.uppercased()).font(.system(size: 18, weight: .bold)).tracking(5).foregroundStyle(.white.opacity(0.6))
+                Text(facts.academy.uppercased()).withAcademyLogo(28).font(.system(size: 18, weight: .bold)).tracking(5).foregroundStyle(.white.opacity(0.6))
                     .padding(.top, 14)
             }
             .padding(.horizontal, 80).padding(.vertical, 84)
@@ -831,7 +831,7 @@ struct TornPaperPost: View {
             .fixedSize()
             .offset(x: edge + 44, y: h * (square ? 0.4 : 0.37))
             // The academy, foot of the strip.
-            Text(facts.academy.uppercased())
+            Text(facts.academy.uppercased()).withAcademyLogo(34)
                 .font(.system(size: square ? 22 : 26, weight: .black)).tracking(3)
                 .foregroundStyle(.white)
                 .lineLimit(2).minimumScaleFactor(0.6)

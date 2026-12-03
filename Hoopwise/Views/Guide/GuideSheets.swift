@@ -301,6 +301,7 @@ private struct SheetFrame<Content: View>: View {
             Rectangle().fill(hair).frame(height: 0.5)
             HStack {
                 Text(academy.isEmpty ? "HoopWise Guide" : "\(academy) · HoopWise Guide")
+                    .withAcademyLogo(academy.isEmpty ? 0 : 11, spacing: 4)
                 Spacer()
                 Text("中文译文尚未审核 · Chinese not yet reviewed")
                 Spacer()
