@@ -2317,6 +2317,25 @@ class SwiftDataManager: ObservableObject {
         }
     }
 
+    /// Roll-call photos moved into Photos (RollCallPhotos.upgradeStoredPhotos):
+    /// the same photo, now named by reference — one save, no revisions (the
+    /// photo did not change, only where it lives).
+    func setAttendancePhotoReferences(_ references: [UUID: String]) {
+        guard !references.isEmpty else { return }
+        do {
+            let ids = Array(references.keys)
+            let descriptor = FetchDescriptor<SDSessionEvent>(predicate: #Predicate { ids.contains($0.id) })
+            for sd in try modelContext.fetch(descriptor) {
+                guard let stored = references[sd.id], sd.attendancePhotoPath != stored else { continue }
+                sd.attendancePhotoPath = stored
+                sd.updatedAt = Date()
+            }
+            saveAndRefresh()
+        } catch {
+            debugLog("❌ setAttendancePhotoReferences failed: \(error)")
+        }
+    }
+
     func setSessionAttendancePhoto(sessionId: UUID, path: String?) {
         mutateSession(id: sessionId, reason: .manualEdit) { sd in
             sd.attendancePhotoPath = path
@@ -2650,6 +2669,8 @@ class SwiftDataManager: ObservableObject {
                 guard let stored = session.attendancePhotoPath, !stored.isEmpty else { continue }
                 // URL-form references (legacy Supabase / web) are left alone.
                 if stored.hasPrefix("http://") || stored.hasPrefix("https://") { continue }
+                // A Photos reference (RollCallPhotos) is not a path.
+                if RollCallPhotoRef.isReference(stored) { continue }
                 if let canonical = PhotoCaptureManager.shared.canonicalRelativePath(for: stored) {
                     if canonical != stored {
                         session.attendancePhotoPath = canonical

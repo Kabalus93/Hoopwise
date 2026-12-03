@@ -136,6 +136,11 @@ enum PhotoVault {
     /// they are found from Photos too. Best effort: a refusal leaves the vault
     /// as it is.
     static func file(localIds: [String], inAlbumFor athleteName: String) {
+        file(localIds: localIds, inAlbumNamed: athleteName)
+    }
+
+    /// Any album inside the "Hoopwise" folder (an athlete's, "Roll calls").
+    static func file(localIds: [String], inAlbumNamed athleteName: String) {
         guard status == .authorized, !localIds.isEmpty, !athleteName.isEmpty else { return }
         let assets = PHAsset.fetchAssets(withLocalIdentifiers: localIds, options: nil)
         guard assets.count > 0 else { return }

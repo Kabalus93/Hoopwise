@@ -2647,13 +2647,33 @@ struct FlightySessionPageView: View {
                     session.attendancePhotoPath = path
                     dataManager.setSessionAttendancePhoto(sessionId: session.id, path: path)
                 }
+                // Then into Photos, so every device sees it (RollCallPhotos).
+                let sessionId = session.id
+                Task { @MainActor in
+                    guard let reference = await RollCallPhotos.save(image, for: sessionId) else { return }
+                    if session.id == sessionId { session.attendancePhotoPath = reference }
+                    dataManager.setAttendancePhotoReferences([sessionId: reference])
+                }
                 #endif
             }
         }
         .fullScreenCover(isPresented: $showingSessionPhotoFullScreen) {
-            if let path = session.attendancePhotoPath,
-               let image = PhotoCaptureManager.shared.loadAttendancePhoto(from: path) {
-                SessionPhotoViewer(image: image) { showingSessionPhotoFullScreen = false }
+            if let path = session.attendancePhotoPath {
+                RollCallPhotoLoader(stored: path) { image in
+                    SessionPhotoViewer(image: image) { showingSessionPhotoFullScreen = false }
+                } placeholder: { failed in
+                    ZStack {
+                        Color.black.ignoresSafeArea()
+                        if failed {
+                            Button(isChinese ? "无法加载照片 · 关闭" : "Unable to load photo · Close") {
+                                showingSessionPhotoFullScreen = false
+                            }
+                            .foregroundStyle(.white)
+                        } else {
+                            ProgressView().tint(.white)
+                        }
+                    }
+                }
             } else {
                 EmptyView()
             }
@@ -3010,7 +3030,8 @@ struct FlightySessionPageView: View {
 
     private func removeSessionPhoto() {
         if let path = session.attendancePhotoPath {
-            try? FileManager.default.removeItem(atPath: path)
+            // This device's copy only — a photo in Photos stays there.
+            RollCallPhotos.removeLocalCopy(for: path)
         }
         // Field-level clear instead of `saveSession()` — same reason as the
         // set path above: don't risk a stale snapshot wiping siblings.
@@ -3024,12 +3045,19 @@ struct FlightySessionPageView: View {
     /// students, then saves the result to the user's Photos library. The band
     /// is always Chinese — these photos go to Chinese-reading WeChat groups.
     private func exportSessionPhotoToLibrary() {
-        guard !isExportingSessionPhoto,
-              let path = session.attendancePhotoPath,
-              let basePhoto = PhotoCaptureManager.shared.loadAttendancePhoto(from: path) else { return }
-
+        guard !isExportingSessionPhoto, let path = session.attendancePhotoPath else { return }
         isExportingSessionPhoto = true
         HapticFeedback.impact(.light)
+        Task { @MainActor in
+            guard let basePhoto = await RollCallPhotos.image(for: path) else {
+                isExportingSessionPhoto = false
+                return
+            }
+            exportSessionPhoto(basePhoto, path: path)
+        }
+    }
+
+    private func exportSessionPhoto(_ basePhoto: UIImage, path: String) {
 
         let presentStudents = dataManager.students.filter { session.actualAttendeeIds.contains($0.id) }
         // ALWAYS CHINESE (19 Nov 2026, Luther: "everything should be in
@@ -3180,17 +3208,23 @@ struct FlightySessionPageView: View {
                         EmptyView()
                     }
                 }
-            } else if let localImage = PhotoCaptureManager.shared.loadAttendancePhoto(from: photoPath) {
-                #if os(iOS)
-                Image(uiImage: localImage)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(height: 120)
-                    .frame(maxWidth: .infinity)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                #endif
             } else {
-                photoErrorPlaceholder
+                RollCallPhotoLoader(stored: photoPath) { localImage in
+                    Image(uiImage: localImage)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(height: 120)
+                        .frame(maxWidth: .infinity)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                } placeholder: { failed in
+                    if failed {
+                        photoErrorPlaceholder
+                    } else {
+                        ProgressView()
+                            .frame(height: 120)
+                            .frame(maxWidth: .infinity)
+                    }
+                }
             }
         }
         .padding(14)

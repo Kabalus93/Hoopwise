@@ -119,6 +119,20 @@ struct MainTabView: View {
         .onAppear {
             consumePendingWidgetRoute()
             if FilmRoom.isOn { MacFocus.set(active: MacFocus.isActive) }
+            // Roll-call photos still kept only on this device go into Photos
+            // (never asks for permission; never from a demo store, which
+            // shares the real Photos library).
+            #if DEBUG
+            let demoStore = ScreenshotStore.isActive
+            #else
+            let demoStore = false
+            #endif
+            if !demoStore {
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(8))
+                    await RollCallPhotos.upgradeStoredPhotos(dataManager)
+                }
+            }
             #if DEBUG
             ProfileBackgroundDebugShot.importDemoCutouts(dataManager: dataManager)
             ProfileBackgroundBatch.debugRunIfAsked(dataManager: dataManager)
@@ -197,6 +211,11 @@ struct MainTabView: View {
                     var updated = s
                     updated.attendancePhotoPath = path
                     liveEngine.session = updated
+                    // Then into Photos, so every device sees it.
+                    Task { @MainActor in
+                        guard let reference = await RollCallPhotos.save(image, for: s.id) else { return }
+                        dataManager.setAttendancePhotoReferences([s.id: reference])
+                    }
                 }
                 #endif
                 liveEngine.dismissRollCallPrompt()

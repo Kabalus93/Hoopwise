@@ -4964,6 +4964,31 @@ store and Hoopwise keeps only the INDEX; photos first, no video overlays yet.
   poster's cut-out was NOT seen; nor the Hoopwise albums in Photos, nor two
   devices resolving the same photo, nor the Mac.
 
+## Roll-call photos live in Photos (3 Dec 2026, Luther)
+"The roll call on device should store photos on the photos app and work like
+the media library does. this way this syncs and is visible across devices."
+Before, the photo was a file in the app's Documents and the session's synced
+`attendancePhotoPath` named it — other devices got a path to nothing.
+Services/RollCallPhotos.swift: after the shutter the local file is written as
+before (shows at once), then the photo goes into Photos (album Photos ›
+Hoopwise › Roll calls, `PhotoVault.file(localIds:inAlbumNamed:)`) and the
+session's `attendancePhotoPath` becomes a REFERENCE — `RollCallPhotoRef`
+(localId, iCloud Photos cloudId, takenAt, sessionId) as "photos:" + base64
+JSON, same String column, NO schema change. Readers: `RollCallPhotos.image(
+for:)` (local cache named by the photo — `rollcall_<session>_<hash>.jpg` —
+else the device's own photo via `PhotoVault.assets`, downloaded from iCloud
+when needed, then cached); `RollCallPhotoLoader` view (thumbnail, full-screen
+viewer); the watermark export loads it async; the taken time comes from the
+reference. Remove clears the reference and this device's copy — the photo
+STAYS in Photos. No Photos permission = the old local-file behaviour.
+OLDER PHOTOS: `upgradeStoredPhotos` (MainTabView, 8 s after launch, never
+asks for permission, never on a DEBUG demo store — it shares the real Photos
+library) moves photos still kept as a file on that device into Photos and
+fills a missing cloudId; one save, no revisions
+(`setAttendancePhotoReferences`). An older build reads a reference as a path
+it cannot find ("Unable to load photo"). Tests: RollCallPhotoRefTests. NOT
+seen on a device: Photos writing, iCloud resolving on the iPad / Mac.
+
 ## The ball rule (17 Nov 2026, Luther)
 "A pass can only be drawn from a player with a ball, otherwise nothing is
 drawn; a dribble same." In the step editor (every play and drill, not only

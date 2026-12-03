@@ -136,12 +136,18 @@ class PhotoCaptureManager {
     /// shutter (and rewritten on a retake), so the file's date is the
     /// moment of the picture. Nil when the file cannot be found.
     func attendancePhotoTakenDate(from path: String) -> Date? {
+        if let ref = RollCallPhotoRef(stored: path) { return ref.takenAt }
         guard let resolved = resolveAttendancePhotoPath(path),
               let attributes = try? FileManager.default.attributesOfItem(atPath: resolved) else { return nil }
         return (attributes[.modificationDate] as? Date) ?? (attributes[.creationDate] as? Date)
     }
 
     func loadAttendancePhoto(from path: String) -> PlatformImage? {
+        // A Photos reference: this device's cached copy, when it has one
+        // (RollCallPhotos.image(for:) fetches it from Photos).
+        if let ref = RollCallPhotoRef(stored: path) {
+            return PlatformImage(contentsOfFile: RollCallPhotos.cacheURL(for: ref).path)
+        }
         guard let resolved = resolveAttendancePhotoPath(path) else {
             debugLog("⚠️ Attendance photo not found for stored path: \(path)")
             return nil
