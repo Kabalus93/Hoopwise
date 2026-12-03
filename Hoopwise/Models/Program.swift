@@ -183,6 +183,18 @@ enum Weekday: Int, Codable, CaseIterable {
         }
     }
     
+    /// The day in the app's language (4 Dec 2026 — the class list's headers
+    /// read "Saturday" in Chinese).
+    var title: String {
+        guard LocalizationManager.shared.currentLanguage == .chinese else { return displayName }
+        return ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][rawValue - 1]
+    }
+
+    var shortTitle: String {
+        guard LocalizationManager.shared.currentLanguage == .chinese else { return shortName }
+        return ["日", "一", "二", "三", "四", "五", "六"][rawValue - 1]
+    }
+
     var shortName: String {
         switch self {
         case .sunday: return "Sun"

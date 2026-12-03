@@ -296,16 +296,21 @@ enum ProgramGuideDocument {
         var blocks: [SessionBlock] = []
         let sample = upcoming ?? recent
         if let sample {
+            // What the session page shows (4 Dec 2026): Warm-up and Skills,
+            // the Game block only on a Guide session, and each block's minutes
+            // as the sum of its drills (the stored block minutes are shown
+            // nowhere in the app).
             let plan = sample.curriculum
-            let parts: [(zh: String, en: String, minutes: Int, drills: [UUID])] = [
+            var parts: [(zh: String, en: String, minutes: Int, drills: [UUID])] = [
                 ("热身", "Warm-up", plan.warmupMinutes, plan.warmupDrillIds),
-                ("技能", "Skills", plan.skillsMinutes, plan.skillDrillIds),
-                ("比赛", "Game", plan.gameMinutes, plan.gameDrillIds)
+                ("技能", "Skills", plan.skillsMinutes, plan.skillDrillIds)
             ]
-            for part in parts where part.minutes > 0 || !part.drills.isEmpty {
+            if plan.guide != nil { parts.append(("比赛", "Game", plan.gameMinutes, plan.gameDrillIds)) }
+            for part in parts where !part.drills.isEmpty {
                 let names = part.drills.prefix(3).compactMap { drillsById[$0]?.localizedName }
+                let drillMinutes = part.drills.reduce(0) { $0 + (drillsById[$1]?.durationMinutes ?? 0) }
                 blocks.append(SessionBlock(label: isChinese ? part.zh : part.en,
-                                           minutes: part.minutes,
+                                           minutes: drillMinutes > 0 ? drillMinutes : part.minutes,
                                            activities: names))
             }
         }

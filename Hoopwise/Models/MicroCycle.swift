@@ -124,3 +124,20 @@ struct MicroCycle: Identifiable, Codable, Hashable {
         ]
     }
 }
+
+// MARK: - Focus names on screen, in the app's language (4 Dec 2026)
+extension TrainingFocus {
+    var title: String {
+        guard LocalizationManager.shared.currentLanguage == .chinese else { return displayName }
+        switch self {
+        case .shooting: return "投篮"
+        case .ballHandling: return "运球"
+        case .passing: return "传球"
+        case .defense: return "防守"
+        case .conditioning: return "体能"
+        case .teamPlay: return "团队配合"
+        case .gamePrep: return "赛前准备"
+        case .recovery: return "恢复"
+        }
+    }
+}

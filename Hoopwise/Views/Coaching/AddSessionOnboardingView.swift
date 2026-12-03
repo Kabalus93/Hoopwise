@@ -48,7 +48,7 @@ struct AddSessionOnboardingView: View {
     }
 
     enum Step: Int, CaseIterable {
-        case type, when, length, location, recurring, program, review
+        case type, program, when, length, location, recurring, review
 
         var title: String {
             let zh = LocalizationManager.shared.currentLanguage == .chinese
@@ -58,7 +58,7 @@ struct AddSessionOnboardingView: View {
             case .length:    return zh ? "多长时间？" : "How long?"
             case .location:  return zh ? "在哪里？" : "Where?"
             case .recurring: return zh ? "每周重复吗？" : "Repeat weekly?"
-            case .program:   return zh ? "属于哪个训练班？" : "Part of a class?"
+            case .program:   return zh ? "哪个训练班？" : "Which class?"
             case .review:    return zh ? "可以创建了" : "Ready to create"
             }
         }
@@ -71,7 +71,7 @@ struct AddSessionOnboardingView: View {
             case .length:    return zh ? "多数教练选 60–90 分钟。" : "Most coaches choose 60–90 minutes."
             case .location:  return zh ? "选上课的地方。" : "Choose where it'll be held."
             case .recurring: return zh ? "每周同一时间排一节。" : "Generate the same session every week."
-            case .program:   return zh ? "可选：归到一个训练班，考勤和收入才会算对。" : "Optional — link to a class so attendance and revenue track correctly."
+            case .program:   return zh ? "选了训练班，时间、时长和场地会按它填好，名单和计费也跟着它。" : "A class fills in its time, length and venue, and its roster and billing follow."
             case .review:    return zh ? "创建前再看一眼。" : "Quick check before creating."
             }
         }
@@ -85,11 +85,11 @@ struct AddSessionOnboardingView: View {
                 Group {
                     switch step {
                     case .type:      typeStep
+                    case .program:   if sessionType == .teamPractice { teamStep } else { programStep }
                     case .when:      whenStep
                     case .length:    lengthStep
                     case .location:  locationStep
                     case .recurring: recurringStep
-                    case .program:   if sessionType == .teamPractice { teamStep } else { programStep }
                     case .review:    reviewStep
                     }
                 }
@@ -182,7 +182,7 @@ struct AddSessionOnboardingView: View {
     private var canAdvance: Bool {
         switch step {
         case .type:      return sessionType != nil
-        case .location:  return locationId != nil
+        case .location:  return locationId != nil || inheritedVenue != nil
         case .recurring: return !isRecurring || !recurringDays.isEmpty
         case .program:   return sessionType != .teamPractice || teamId != nil
         default:         return true
@@ -253,7 +253,7 @@ struct AddSessionOnboardingView: View {
                     .foregroundStyle(selected ? Color.accentColor : .secondary)
                     .frame(width: 36)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(type.displayName)
+                    Text(type.title)
                         .font(.headline)
                         .foregroundStyle(.primary)
                     Text(detail)
@@ -299,8 +299,30 @@ struct AddSessionOnboardingView: View {
                         .fill(Color.filmCard)
                 )
                 .padding(.horizontal, 20)
+                if isInPast { pastNote.padding(.horizontal, 24).padding(.top, 12) }
             }
         }
+    }
+
+    /// The first session starts before now: it is recorded as one that
+    /// already took place (it starts and closes by itself; take attendance on
+    /// it). Said, not refused — back-dating a session is legitimate.
+    private var isInPast: Bool { firstStart < Date() }
+
+    private var firstStart: Date {
+        let cal = Calendar.current
+        let t = cal.dateComponents([.hour, .minute], from: sessionStartTime)
+        return cal.date(bySettingHour: t.hour ?? 18, minute: t.minute ?? 0, second: 0, of: sessionDate) ?? sessionDate
+    }
+
+    private var pastNote: some View {
+        Label(isChinese ? "这个时间已经过去了：这节课会记作已经上过的课，可以补记考勤。"
+                        : "This is in the past: the session is recorded as one that already took place — take attendance on it afterwards.",
+              systemImage: "clock.arrow.circlepath")
+            .font(.footnote)
+            .foregroundStyle(.orange)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier("addSession.pastNote")
     }
 
     // MARK: - Step 3: Length
@@ -309,7 +331,7 @@ struct AddSessionOnboardingView: View {
         ScrollView {
             VStack(spacing: 0) {
                 stepHeader(.length)
-                let options = [30, 45, 60, 75, 90, 105, 120]
+                let options = Array(Set([30, 45, 60, 75, 90, 105, 120, sessionDurationMinutes])).sorted()
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                     ForEach(options, id: \.self) { mins in
                         let on = sessionDurationMinutes == mins
@@ -350,7 +372,31 @@ struct AddSessionOnboardingView: View {
         ScrollView {
             VStack(spacing: 0) {
                 stepHeader(.location)
-                if dataManager.locations.isEmpty {
+                if let venue = inheritedVenue {
+                    Button { locationId = nil } label: {
+                        HStack {
+                            Image(systemName: "building.2").foregroundStyle(.secondary)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(venue).font(.body)
+                                Text(sessionType == .teamPractice ? (isChinese ? "球队的主场" : "The team's home venue")
+                                                                  : (isChinese ? "训练班的场地" : "The class's venue"))
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            if locationId == nil {
+                                Image(systemName: "checkmark").font(.body.weight(.semibold)).foregroundStyle(Color.accentColor)
+                            }
+                        }
+                        .padding(.vertical, 12).padding(.horizontal, 16)
+                        .background(RoundedRectangle(cornerRadius: 12).fill(Color.filmCard))
+                        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(locationId == nil ? Color.accentColor : .clear, lineWidth: 2))
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 10)
+                    .accessibilityIdentifier("addSession.classVenue")
+                }
+                if dataManager.locations.isEmpty && inheritedVenue == nil {
                     VStack(spacing: 12) {
                         Text(isChinese ? "还没有保存的场地。添加一个继续。" : "No saved locations yet. Add one to continue.")
                             .font(.subheadline)
@@ -375,7 +421,7 @@ struct AddSessionOnboardingView: View {
                     .padding(20)
                 } else {
                     VStack(spacing: 10) {
-                        ForEach(dataManager.locations) { loc in
+                        ForEach(dataManager.locations.filter { $0.name != inheritedVenue }) { loc in
                             let on = locationId == loc.id
                             Button {
                                 locationId = loc.id
@@ -479,7 +525,7 @@ struct AddSessionOnboardingView: View {
             VStack(spacing: 0) {
                 stepHeader(.program)
                 VStack(spacing: 10) {
-                    programOptionRow(programId: nil, title: isChinese ? "无（独立课程）" : "None (standalone)")
+                    programOptionRow(programId: nil, title: isChinese ? "不属于训练班（单独一节）" : "No class — a one-off session")
                     ForEach(activePrograms) { program in
                         programOptionRow(programId: program.id, title: program.displayName)
                     }
@@ -498,6 +544,9 @@ struct AddSessionOnboardingView: View {
         let on = self.programId == programId
         return Button {
             self.programId = programId
+            if let programId, let program = dataManager.programs.first(where: { $0.id == programId }) {
+                applyClassDefaults(program)
+            }
         } label: {
             HStack {
                 if let programId,
@@ -527,6 +576,38 @@ struct AddSessionOnboardingView: View {
             )
         }
         .buttonStyle(.plain)
+    }
+
+    /// A chosen class fills in what it already knows: its time, length,
+    /// venue and weekdays, and the date moves to its next class day on or
+    /// after the day the flow opened on. Everything stays changeable.
+    private func applyClassDefaults(_ program: Program) {
+        let cal = Calendar.current
+        if program.defaultSessionDurationMinutes > 0 { sessionDurationMinutes = program.defaultSessionDurationMinutes }
+        if let time = program.defaultSessionTime {
+            let t = cal.dateComponents([.hour, .minute], from: time)
+            sessionStartTime = cal.date(bySettingHour: t.hour ?? 18, minute: t.minute ?? 0, second: 0, of: sessionDate) ?? sessionStartTime
+        }
+        locationId = program.locationId.flatMap { id in dataManager.locations.contains { $0.id == id } ? id : nil }
+        if !program.recurringDays.isEmpty {
+            recurringDays = Set(program.recurringDays)
+            let start = cal.startOfDay(for: initialDate)
+            for offset in 0..<7 {
+                guard let day = cal.date(byAdding: .day, value: offset, to: start) else { continue }
+                if program.recurringDays.contains(where: { $0.rawValue == cal.component(.weekday, from: day) }) {
+                    sessionDate = day
+                    break
+                }
+            }
+        }
+    }
+
+    /// The venue a session takes from its class or team when none is picked.
+    private var inheritedVenue: String? {
+        if sessionType == .teamPractice { return team?.homeVenue.flatMap { $0.isEmpty ? nil : $0 } }
+        guard let program = programId.flatMap({ id in dataManager.programs.first { $0.id == id } }) else { return nil }
+        let name = program.locationName ?? program.locationId.flatMap { id in dataManager.locations.first { $0.id == id }?.name }
+        return name?.isEmpty == false ? name : nil
     }
 
     // MARK: - Step 6 for a team practice: the team
@@ -584,7 +665,7 @@ struct AddSessionOnboardingView: View {
                 stepHeader(.review)
                 VStack(spacing: 0) {
                     summaryRow(label: isChinese ? "类型" : "Type",
-                               value: sessionType?.displayName ?? "—",
+                               value: sessionType?.title ?? "—",
                                icon: sessionType?.icon ?? "questionmark") { step = .type }
                     summaryRow(label: isChinese ? "日期" : "Date",
                                value: dateFormatter.string(from: sessionDate),
@@ -596,7 +677,7 @@ struct AddSessionOnboardingView: View {
                                value: "\(sessionDurationMinutes) \(isChinese ? "分钟" : "min")",
                                icon: "timer") { step = .length }
                     summaryRow(label: isChinese ? "场地" : "Location",
-                               value: locationName ?? "—",
+                               value: locationName ?? inheritedVenue ?? "—",
                                icon: "mappin.and.ellipse") { step = .location }
                     summaryRow(label: isChinese ? "重复" : "Recurring",
                                value: recurringSummary,
@@ -624,6 +705,7 @@ struct AddSessionOnboardingView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 24)
                 .padding(.top, 12)
+                if isInPast { pastNote.padding(.horizontal, 24).padding(.top, 8) }
             }
         }
     }
@@ -728,17 +810,14 @@ struct AddSessionOnboardingView: View {
         let dates = isRecurring ? generatedDates() : [cal.startOfDay(for: sessionDate)]
         let location = dataManager.locations.first(where: { $0.id == locationId })
 
-        // Recurring sessions without a chosen program get an auto-generated
-        // one so the whole series can be edited/deleted in bulk later.
-        let effectiveProgramId: UUID? = {
-            if let id = programId { return id }
-            guard isRecurring, dates.count > 1 else { return nil }
-            return autoCreateRecurringProgram(type: type, location: location, startDay: dates.first ?? sessionDate)
-        }()
+        // A repeating run with no class stays without one: one series (it
+        // can be deleted together), no class made behind the coach's back —
+        // a silently created group class put strangers' sessions in billing.
+        let effectiveProgramId: UUID? = programId
 
         // Title: prefer the linked program's display name, else the session type.
         let title = (effectiveProgramId.flatMap { id in dataManager.programs.first(where: { $0.id == id })?.displayName })
-            ?? type.displayName
+            ?? type.title
 
         // A batch is one series (Phase 2.2), so siblings resolve by identity
         // rather than by the structural fingerprint a rename would break.
@@ -761,7 +840,7 @@ struct AddSessionOnboardingView: View {
                 start: start,
                 durationMinutes: sessionDurationMinutes,
                 title: title,
-                location: location?.name,
+                location: location?.name ?? inheritedVenue,
                 seriesId: seriesId,
                 createdByCoachId: dataManager.loggedInCoachId))
         }
@@ -802,43 +881,5 @@ struct AddSessionOnboardingView: View {
                 createdByCoachId: dataManager.loggedInCoachId))
         }
         dismiss()
-    }
-
-    /// Build a lightweight, phase-less Program for a recurring batch when the
-    /// coach didn't link one explicitly. Carries over the schedule details so
-    /// the program detail view can edit / cancel the whole series.
-    private func autoCreateRecurringProgram(type: SessionType, location: Location?, startDay: Date) -> UUID {
-        let cal = Calendar.current
-        let nameParts: [String] = [
-            location?.name,
-            type.displayName,
-            isChinese ? "周训" : "Recurring"
-        ].compactMap { $0?.isEmpty == false ? $0 : nil }
-        let name = nameParts.isEmpty ? (isChinese ? "周训课程" : "Recurring Sessions") : nameParts.joined(separator: " · ")
-
-        let endDate = cal.date(byAdding: .weekOfYear, value: recurringWeeks, to: startDay)
-
-        let program = Program(
-            name: name,
-            programType: .group,
-            ageGroup: .adult,
-            durationWeeks: recurringWeeks,
-            description: nil,
-            objectives: [],
-            enrolledStudentIds: [],
-            coachId: dataManager.loggedInCoachId,
-            createdByCoachId: dataManager.loggedInCoachId,
-            status: .active,
-            startDate: startDay,
-            endDate: endDate,
-            recurringDays: Array(recurringDays),
-            defaultSessionTime: sessionStartTime,
-            defaultSessionDurationMinutes: sessionDurationMinutes,
-            locationId: locationId,
-            locationName: location?.name,
-            usesPhases: false
-        )
-        dataManager.addProgram(program)
-        return program.id
     }
 }

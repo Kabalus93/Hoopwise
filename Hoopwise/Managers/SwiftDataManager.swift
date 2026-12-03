@@ -2453,24 +2453,6 @@ class SwiftDataManager: ObservableObject {
     /// Shared plumbing for every field-level helper. Fetches the canonical
     /// row, records a revision snapshot for recoverability, runs the
     /// caller's mutation, stamps `updatedAt`, saves + refreshes caches.
-    /// Puts athletes on ONE session's roster and marks them present — the
-    /// private session's Add Athlete (November 2026). The program's roster is
-    /// never touched: enrolling a second client in the first client's private
-    /// program made them expected, and inferred absent, at every later lesson.
-    /// The stored roster starts from who is expected now (an empty roster
-    /// means "the program's enrolment"), so adding one person never leaves
-    /// only them expected. Presence goes through the one redemption authority.
-    func addStudentsToSessionOnly(sessionId: UUID, studentIds: [UUID]) {
-        guard !studentIds.isEmpty, let session = cachedSessionEvents.first(where: { $0.id == sessionId }) else { return }
-        var roster = AttendanceMath.expectedIds(of: session, programs: cachedPrograms)
-        for id in studentIds where !roster.contains(id) { roster.append(id) }
-        mutateSession(id: sessionId, reason: .manualEdit) { sd in
-            sd.attendeeIds = roster
-        }
-        setStudentAttendanceStates(sessionId: sessionId,
-                                   states: Dictionary(uniqueKeysWithValues: studentIds.map { ($0, .present) }))
-    }
-
     private func mutateSession(id sessionId: UUID,
                                reason: RevisionReason,
                                apply: (SDSessionEvent) -> Void) {
@@ -4114,15 +4096,22 @@ class SwiftDataManager: ObservableObject {
     /// UNEXCUSED ABSENCE — agreement clause 4: cancellation inside 24 hours or
     /// non-attendance consumes the session. Excused and unmarked consume
     /// nothing.
+    /// Whether a session charges anyone at all — the gate the redemption
+    /// authority applies, for screens that speak about money: never a team
+    /// practice or a game; a group session only when it belongs to a class
+    /// (a program-less scrimmage or camp charges nobody); a private one
+    /// always.
+    func sessionIsBilled(_ event: SessionEvent) -> Bool {
+        guard event.sessionType != .teamPractice, event.sessionType != .game else { return false }
+        return eventIsPrivate(event) || event.programId != nil
+    }
+
     func redeemPrivateAttendance(sessionId: UUID, studentId: UUID) {
         guard let event = cachedSessionEvents.first(where: { $0.id == sessionId }) else { return }
         // A team practice is never billed (Luther, November 2026) — its
         // attendance is a record only, shown on the athlete's profile.
-        guard event.sessionType != .teamPractice, event.sessionType != .game else { return }
+        guard sessionIsBilled(event) else { return }
         let isPrivate = eventIsPrivate(event)
-        // A group class charges only when it belongs to a program; a program-
-        // less, non-private session (a scrimmage, a camp) charges nobody.
-        guard isPrivate || event.programId != nil else { return }
 
         // A session that did not happen charges nobody. SkipSessionSheet
         // promises exactly this ("Skipped sessions won't count toward

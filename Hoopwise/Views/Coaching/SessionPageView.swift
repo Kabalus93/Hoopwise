@@ -133,10 +133,10 @@ struct SessionStudentPickerView: View {
                     }
                 }
             }
-            .navigationTitle("Select Player")
+            .navigationTitle(LocalizationManager.shared.currentLanguage == .chinese ? "本节最佳球员" : "Player of the Session")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") {
+                    Button(LocalizationManager.shared.currentLanguage == .chinese ? "完成" : "Done") {
                         onSave?()
                         dismiss()
                     }

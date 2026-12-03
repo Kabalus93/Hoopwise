@@ -78,6 +78,25 @@ struct CyclePlannerSheet: View {
                 }
             }
             .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+            if let phase = overlappedPhase {
+                VStack(alignment: .leading, spacing: 6) {
+                    Label(isChinese ? "这个日期在「\(phase.title)」里面：两个阶段会重叠，那段时间的课会归到新的阶段。"
+                                    : "This date is inside “\(phase.title)”: the phases would overlap, and its sessions from then on would go to the new cycle.",
+                          systemImage: "exclamationmark.triangle.fill")
+                        .font(.footnote)
+                        .foregroundStyle(.orange)
+                    if let after = dayAfterLastPhase {
+                        Button(isChinese ? "从最后一个阶段之后开始" : "Start after the last phase") {
+                            start = after
+                            if target < start.addingTimeInterval(7 * 86_400) {
+                                target = Calendar.current.date(byAdding: .day, value: 12 * 7 - 1, to: start) ?? target
+                            }
+                        }
+                        .font(.footnote.weight(.semibold))
+                    }
+                }
+                .accessibilityIdentifier("cycle.overlap")
+            }
         } header: {
             Text(isChinese ? "日期" : "Dates")
         } footer: {
@@ -86,6 +105,23 @@ struct CyclePlannerSheet: View {
                               : "This class has no end date, but every cycle needs a date to deliver by. You'll be reminded to plan the next cycle two weeks before it.")
                  : (isChinese ? "结束前两周会提醒你规划下一周期。" : "You'll be reminded to plan the next cycle two weeks before the target."))
         }
+    }
+
+    /// An existing phase of the class whose window holds the cycle's start.
+    private var overlappedPhase: MicroCycle? {
+        let cal = Calendar.current
+        let day = cal.startOfDay(for: start)
+        return dataManager.microCycles.first { phase in
+            guard phase.programId == program.id, let s = phase.startDate, let e = phase.endDate else { return false }
+            return cal.startOfDay(for: s) <= day && day <= cal.startOfDay(for: e)
+        }
+    }
+
+    private var dayAfterLastPhase: Date? {
+        let cal = Calendar.current
+        guard let last = dataManager.microCycles.filter({ $0.programId == program.id }).compactMap(\.endDate).max(),
+              let next = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: last)) else { return nil }
+        return max(next, cal.startOfDay(for: Date()))
     }
 
     private var levelSection: some View {
@@ -163,7 +199,7 @@ struct CyclePlannerSheet: View {
                     Text("\(p.start.formatted(.dateTime.month().day())) – \(p.end.formatted(.dateTime.month().day()))")
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Text(p.focus.prefix(4).map(\.displayName).joined(separator: " · "))
+                    Text(p.focus.prefix(4).map(\.title).joined(separator: " · "))
                         .font(.caption)
                         .foregroundStyle(.tertiary)
                 }

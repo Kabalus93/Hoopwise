@@ -311,7 +311,7 @@ struct AddPhaseOnboardingView: View {
 
     private func templateSummary(_ t: PhaseTemplate) -> String {
         let weeksLabel = localized(en: "\(t.weeks)w", zh: "\(t.weeks)周", es: "\(t.weeks)sem")
-        let focusLabel = t.focus.prefix(2).map { $0.displayName }.joined(separator: ", ")
+        let focusLabel = t.focus.prefix(2).map { $0.title }.joined(separator: ", ")
         return [weeksLabel, focusLabel].filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
@@ -408,7 +408,7 @@ struct AddPhaseOnboardingView: View {
             HStack(spacing: 8) {
                 Image(systemName: f.icon)
                     .font(.callout)
-                Text(f.displayName)
+                Text(f.title)
                     .font(.body.weight(.medium))
                 Spacer()
                 if isSelected {
@@ -535,7 +535,7 @@ struct AddPhaseOnboardingView: View {
                     summaryRow(label: localized(en: "Duration", zh: "时长", es: "Duración"), value: localized(en: "\(weeks) weeks", zh: "\(weeks) 周", es: "\(weeks) semanas"))
                     Divider().padding(.leading, 16)
                     summaryRow(label: localized(en: "Focus", zh: "重点", es: "Enfoque"),
-                               value: focus.isEmpty ? "—" : focus.map { $0.displayName }.joined(separator: ", "))
+                               value: focus.isEmpty ? "—" : focus.map { $0.title }.joined(separator: ", "))
                     Divider().padding(.leading, 16)
                     summaryRow(label: localized(en: "Objectives", zh: "目标", es: "Objetivos"),
                                value: objectives.filter { !$0.isEmpty }.isEmpty ? "—" :

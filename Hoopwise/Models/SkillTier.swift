@@ -129,17 +129,20 @@ enum SkillLevel {
     /// games stand in — at most this many.
     static let fallbackGames = 6
 
-    /// Production per game for every member, in ONE pass over the program's
-    /// games (the same games GameStatsReport.playerGames counts: played, in
-    /// sessions that happened, everyone who took part). The games of the last
+    /// Production per game for every member, in ONE pass over EVERY game they
+    /// played — in this class and any other (4 Dec 2026, Luther: "all of it
+    /// should be taken into account"; it read this class's games only, so a
+    /// child who plays most of their games in another class had no game half
+    /// here). The same games GameStatsReport.playerGames counts: played, in
+    /// sessions that happened, everyone who took part. `program` is the group
+    /// being ranked; the comparison stays within it. The games of the last
     /// `gameWindowDays`; after a break with fewer than `minimumGames` there,
     /// the latest `fallbackGames` instead, so a level does not lose its game
     /// half on the first day back.
     static func gameScores(members: Set<UUID>, sessions: [SessionEvent], program: UUID, now: Date) -> [UUID: Double] {
         let start = Calendar.current.date(byAdding: .day, value: -gameWindowDays, to: now) ?? now
         var games: [UUID: [(date: Date, value: Double)]] = [:]
-        for session in sessions where session.programId == program
-            && session.startTime <= now && !SessionLifecycle.didNotHappen(session) {
+        for session in sessions where session.startTime <= now && !SessionLifecycle.didNotHappen(session) {
             for game in session.games where GameStatsReport.played(game) {
                 for (player, team) in game.participants where members.contains(player) {
                     let line = game.stats(for: player) ?? SessionPlayerStats(playerId: player, gameId: game.id, teamId: team)

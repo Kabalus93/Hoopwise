@@ -101,7 +101,12 @@ enum SessionLifecycle {
         case .cancel:
             return status == .scheduled || status == .inProgress
         case .skip:
-            return status == .scheduled
+            // Also from a running or completed session (4 Dec 2026): a
+            // session marked completed — or closed by itself — that never
+            // took place can be put right; it refunds and leaves the
+            // statistics like any skip. A cancelled one already did not
+            // happen.
+            return status == .scheduled || status == .inProgress || status == .completed
         case .resetToScheduled:
             return status != .scheduled
         case .autoClose:

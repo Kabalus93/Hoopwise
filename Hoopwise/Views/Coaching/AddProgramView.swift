@@ -31,6 +31,22 @@ struct EditProgramView: View {
     @State private var pendingScheduleDelta: ScheduleDelta?
     /// Archiving a class with this many sessions still ahead: asked first.
     @State private var archivingWithUpcoming: Int?
+    /// The class's dates moved: what that means for its sessions, asked
+    /// after Save (after the weekday question when both changed).
+    @State private var pendingDates: DateChange?
+    @State private var dateChange: DateChange?
+    @State private var awaitingDates = false
+    /// A private client's class with no weekly slot shows "Add a regular
+    /// slot" instead of seven weekday rows and a default time.
+    @State private var showsSlot = false
+
+    private struct DateChange: Identifiable {
+        let id = UUID()
+        /// Upcoming sessions now before the start or after the end.
+        let outside: [SessionEvent]
+        /// The end moved later and the class can add sessions up to it.
+        let extendTo: Date?
+    }
 
     private struct ScheduleDelta: Identifiable {
         let id = UUID()
@@ -91,7 +107,7 @@ struct EditProgramView: View {
                 scheduleDeltaTitle,
                 isPresented: Binding(
                     get: { pendingScheduleDelta != nil },
-                    set: { if !$0 { pendingScheduleDelta = nil; dismiss() } }
+                    set: { if !$0 { pendingScheduleDelta = nil; finish() } }
                 ),
                 titleVisibility: .visible,
                 presenting: pendingScheduleDelta
@@ -102,7 +118,7 @@ struct EditProgramView: View {
                         dataManager.moveSessions(forProgramId: draft.id, from: delta.removed, to: delta.added)
                         dataManager.guideFollowsScheduleChange(programId: draft.id)
                         pendingScheduleDelta = nil
-                        dismiss()
+                        finish()
                     }
                 }
                 if !delta.added.isEmpty {
@@ -122,7 +138,7 @@ struct EditProgramView: View {
                 }
                 Button(isChinese ? "暂不调整" : "Skip", role: .cancel) {
                     pendingScheduleDelta = nil
-                    dismiss()
+                    finish()
                 }
             } message: { delta in
                 Text(scheduleDeltaMessage(for: delta))
@@ -145,6 +161,33 @@ struct EditProgramView: View {
             } message: {
                 Text(isChinese ? "已经上过的课和它们的考勤、比赛、笔记都保留。"
                                : "Sessions already held stay, with their attendance, games and notes.")
+            }
+            .confirmationDialog(
+                dateChange.map(dateChangeTitle) ?? "",
+                isPresented: Binding(get: { dateChange != nil }, set: { if !$0 { dateChange = nil; dismiss() } }),
+                titleVisibility: .visible,
+                presenting: dateChange
+            ) { c in
+                if !c.outside.isEmpty {
+                    Button(isChinese ? "删除日期之外的 \(c.outside.count) 节课" : "Remove the \(c.outside.count) outside the dates", role: .destructive) {
+                        removeOutside(c); dateChange = nil; dismiss()
+                    }
+                }
+                if let end = c.extendTo {
+                    Button(isChinese ? "排课到 \(end.formatted(date: .abbreviated, time: .omitted))" : "Add sessions up to \(end.formatted(date: .abbreviated, time: .omitted))") {
+                        extend(c); dateChange = nil; dismiss()
+                    }
+                }
+                if !c.outside.isEmpty, c.extendTo != nil {
+                    Button(isChinese ? "两样都做" : "Do both") {
+                        removeOutside(c); extend(c); dateChange = nil; dismiss()
+                    }
+                }
+                Button(isChinese ? "日历保持不变" : "Leave the calendar as it is", role: .cancel) {
+                    dateChange = nil; dismiss()
+                }
+            } message: { c in
+                Text(dateChangeMessage(c))
             }
         }
     }
@@ -175,6 +218,14 @@ struct EditProgramView: View {
 
     private var scheduleSection: some View {
         Section {
+            if hidesSlot {
+                Button {
+                    withAnimation { showsSlot = true }
+                } label: {
+                    Label(isChinese ? "加一个每周固定时间" : "Add a regular weekly slot", systemImage: "calendar.badge.plus")
+                }
+                .accessibilityIdentifier("editClass.addSlot")
+            } else {
             // Day-of-week multi-select. Native checkmark-style toggles
             // inside the Form so it matches Reminders / Calendar idioms.
             ForEach(Weekday.allCases, id: \.self) { day in
@@ -204,6 +255,7 @@ struct EditProgramView: View {
                 ),
                 displayedComponents: .hourAndMinute
             )
+            }
 
             Stepper(
                 value: $draft.defaultSessionDurationMinutes,
@@ -223,10 +275,17 @@ struct EditProgramView: View {
         } header: {
             Text(isChinese ? "时间安排" : "Schedule")
         } footer: {
-            Text(isChinese
-                 ? "时间、时长和场地的改动会同步到所有即将进行的课程；单独改过的课程保持不变。"
-                 : "Time, length and venue changes apply to every upcoming session, except ones you changed on their own.")
+            Text(hidesSlot
+                 ? (isChinese ? "私教课一节一节约，不需要每周固定时间。" : "Private lessons are booked one at a time; a weekly slot is optional.")
+                 : (isChinese
+                    ? "时间、时长和场地的改动会同步到所有即将进行的课程；单独改过的课程保持不变。"
+                    : "Time, length and venue changes apply to every upcoming session, except ones you changed on their own."))
         }
+    }
+
+    /// A private client's class with no weekdays: no weekday rows, no time.
+    private var hidesSlot: Bool {
+        draft.programType == .privateSessions && program.recurringDays.isEmpty && draft.recurringDays.isEmpty && !showsSlot
     }
 
     private var setupSection: some View {
@@ -451,15 +510,40 @@ struct EditProgramView: View {
         let added = Array(updatedDays.subtracting(originalDays)).sorted { $0.rawValue < $1.rawValue }
         let removed = Array(originalDays.subtracting(updatedDays)).sorted { $0.rawValue < $1.rawValue }
 
+        let dates = dateChange(from: program, to: draft, removingUpcoming: removingUpcoming)
+
         draft.updatedAt = Date()
         dataManager.updateProgram(draft)
         program = draft
+        pendingDates = dates
 
         if !added.isEmpty || !removed.isEmpty {
             pendingScheduleDelta = ScheduleDelta(added: added, removed: removed)
         } else {
-            dismiss()
+            finish()
         }
+    }
+
+    /// What moving the class's start or end means for its sessions. The
+    /// dates used to change alone: sessions stayed outside a shortened class
+    /// and a longer class had no sessions to its new end.
+    private func dateChange(from old: Program, to new: Program, removingUpcoming: Bool) -> DateChange? {
+        guard !removingUpcoming, new.status != .archived else { return nil }
+        let cal = Calendar.current
+        func day(_ d: Date?) -> Date? { d.map { cal.startOfDay(for: $0) } }
+        let startLater = day(new.startDate).map { n in day(old.startDate).map { n > $0 } ?? true } ?? false
+        let endEarlier = day(new.endDate).map { n in day(old.endDate).map { n < $0 } ?? true } ?? false
+        let outside = dataManager.upcomingSessions(programId: new.id,
+                                                   outsideStart: startLater ? new.startDate : nil,
+                                                   end: endEarlier ? new.endDate : nil)
+        var extendTo: Date?
+        if let n = day(new.endDate), let o = day(old.endDate), n > o, !new.recurringDays.isEmpty,
+           new.skillTargets?.guide != nil || !dataManager.microCycles.contains(where: { $0.programId == new.id }) {
+            let last = dataManager.sessionEvents.filter { $0.programId == new.id }.map(\.startTime).max()
+            if last.map({ cal.startOfDay(for: $0) < n }) ?? true, n >= cal.startOfDay(for: Date()) { extendTo = n }
+        }
+        guard !outside.isEmpty || extendTo != nil else { return nil }
+        return DateChange(outside: outside, extendTo: extendTo)
     }
 
     // MARK: - Schedule-delta dialog
@@ -529,7 +613,46 @@ struct EditProgramView: View {
         // A class on the Guide: phases matched and new sessions filled.
         dataManager.guideFollowsScheduleChange(programId: draft.id)
         pendingScheduleDelta = nil
-        dismiss()
+        finish()
+    }
+
+    /// After Save and the weekday question: the dates question when the
+    /// dates moved, else close. Presented a moment later — iOS refuses a
+    /// dialog while another is still going away.
+    private func finish() {
+        if let change = pendingDates {
+            pendingDates = nil
+            awaitingDates = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { dateChange = change }
+        } else if !awaitingDates {
+            dismiss()
+        }
+    }
+
+    private func dateChangeTitle(_ c: DateChange) -> String {
+        isChinese ? "训练班的日期变了" : "The class's dates changed"
+    }
+
+    private func dateChangeMessage(_ c: DateChange) -> String {
+        var parts: [String] = []
+        if !c.outside.isEmpty {
+            parts.append(isChinese ? "有 \(c.outside.count) 节还没上的课现在在训练班日期之外。"
+                                   : "\(c.outside.count) upcoming session\(c.outside.count == 1 ? " is" : "s are") now outside the class's dates.")
+        }
+        if let end = c.extendTo {
+            let d = end.formatted(date: .abbreviated, time: .omitted)
+            parts.append(isChinese ? "结束日期推后到了 \(d)，日历上的课还没排到那天。" : "The end moved to \(d); the calendar does not reach it yet.")
+        }
+        parts.append(isChinese ? "已经上过的课和它们的考勤、比赛、笔记都不动。" : "Sessions already held stay, with their attendance, games and notes.")
+        return parts.joined(separator: " ")
+    }
+
+    private func removeOutside(_ c: DateChange) {
+        for s in c.outside { dataManager.deleteSessionEvent(s) }
+    }
+
+    private func extend(_ c: DateChange) {
+        if let end = c.extendTo { dataManager.extendSchedule(programId: draft.id, until: end) }
     }
 }
 

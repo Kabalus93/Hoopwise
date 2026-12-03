@@ -4225,6 +4225,81 @@ calls (told to Luther):
   changes the stored dates. Plan a cycle can start inside an existing phase.
 Tests: SessionAuditTests, ClassScheduleTests, CyclePlannerTests.
 
+## Roster changes, game data across classes, the last audit items (4 Dec 2026, Luther)
+"If I remove or add a student at the session level, then it should only add /
+remove them to that particular session. If I remove or add them at the class
+level then they would be added / removed from all sessions going forward …
+make me aware whether their game data is carried or deleted (preferably never
+automatically delete)" and "how is a student's game data handled when they
+attend more than one class? (I prefer that it all should be taken into account)".
+- THE RULES live in Services/RosterImpact.swift (pure: what a change touches,
+  so the screens say it first) and the writers in Managers/
+  SwiftDataManager+Roster.swift:
+  · SESSION LEVEL (session page: Add Athlete, Manage Students): that one
+    session. `addStudentsToSessionOnly` (roster = who is expected + them;
+    MARKED PRESENT ONLY ONCE THE SESSION HAS STARTED — `RosterImpact.
+    hasStarted`; it marked a newcomer present, and charged them, on a session
+    days away, and every classmate then read Absent), `setSessionRoster`,
+    `removeStudentsFromSessionOnly`.
+  · CLASS LEVEL (class page roster; or "The class" in the session page's
+    question): `setClassRoster` through add/removeStudentEnrollment, so the
+    UPCOMING sessions follow (ProgramSessionSync); `addStudentsToClassAndSession`.
+    Held / under-way sessions keep who was expected and marked.
+  · GAME DATA IS NEVER DELETED by any roster change. A removed athlete's MARK
+    on the session(s) they leave is cleared AND refunded (`clearMarks` —
+    unmarking alone never refunds; taking someone off a session does, like
+    deleting a session).
+  · THE SCREENS SAY IT: a group session's Add Athlete asks "This session
+    only" / "The class (this session and every upcoming one)"
+    (`addAthlete.sessionOnly` / `addAthlete.class`; a private session adds to
+    the session only, as before); Manage Students asks before taking anyone
+    off (`sessionRoster.confirmRemove`: mark cleared, charge returned, N games
+    kept); the class page's roster asks before a removal
+    (`program.roster.confirmRemove`: upcoming sessions left, held sessions
+    kept, games kept, nothing deleted) and says what changed after
+    (`program.roster.message`).
+- GAME DATA ACROSS CLASSES: an athlete's games count wherever they were
+  played. Profile, player card, game evidence, strengths, chemistry, the
+  progress report and posts already read every session. THE SKILL LEVEL now
+  does too: `SkillLevel.gameScores` reads the athlete's games of the last 42
+  days in EVERY class (it read only that class's games), still compared with
+  the group they are enrolled in; the level page says "in every class". The
+  leaderboard and game analytics stay tables of ONE class (or this session /
+  this month) by design — they compare the players of that group.
+- THE LAST AUDIT ITEMS: Skip is allowed from COMPLETED (a session marked
+  completed or closed by itself that never happened: "Didn't Happen — Skip";
+  refunds, leaves the statistics); Cancel Session is gone from the menu and the
+  past-session bar (it was the same fact as Skip); "Mark Scheduled" is hidden
+  where the auto-close would undo it; "All present" warns of a charge only on
+  billed sessions (`sessionIsBilled`); Player of the session lists who was
+  there (present once roll call started) and hides with one athlete; Print
+  Player Cards hides with nobody on the roster; the notes' floating bar (a +
+  that did nothing, @ / # that tagged nothing) is gone; the GAME BLOCK is no
+  longer generated for non-Guide sessions (the engine returns none; the Parent
+  Guide's typical session and the Live Activity read it only on a Guide
+  session; minutes = the drills' own); ADD SESSION asks the CLASS second
+  (type → class → when → length → venue → repeat → review), a class fills its
+  time, length, venue, weekdays and next class day, the venue step offers the
+  class's (or team's) venue, a repeating run with no class stays without one
+  (one series — it used to make a group class silently), a past date is said
+  in orange (`addSession.pastNote`), not refused; the calendar row names the
+  class only when the title does not already; EDIT CLASS asks after a date
+  move — sessions now outside the dates (remove / keep) and, for a weekly
+  class on the Guide or with no own phases whose end moved later, "Add
+  sessions up to <end>" (`extendSchedule(until:)`); a private client's class
+  with no slot shows "Add a regular weekly slot" (`editClass.addSlot`) instead
+  of seven weekday rows; PLAN A CYCLE warns when its start is inside an
+  existing phase, with "Start after the last phase" (`cycle.overlap`);
+  Chinese for the session status, game status, session types, focus areas,
+  weekday headers and plan-row minutes (`.title` on SessionEventStatus,
+  SessionGameStatus, SessionType, TrainingFocus, Weekday); the Mac class
+  workspace's selected tab is drawn in the room's ink (it was white on the
+  light panes).
+- Seen on the iPad mini simulator: Add Session's first step only (taps did not
+  reach the sheet). NOT seen: the add / remove questions, Edit Class's date
+  question, the cycle warning, the Mac tab.
+Tests: RosterImpactTests, SkillLevelTests.
+
 ## Words on screen: CLASS and SESSION (3 Dec 2026, Luther)
 iPad markup on the Sessions tab's "Programs" button: "Class? or Session?" —
 then: "go with Classes and Session, 训练班 everywhere".

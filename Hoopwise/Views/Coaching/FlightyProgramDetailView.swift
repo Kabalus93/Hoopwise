@@ -26,6 +26,15 @@ struct FlightyProgramDetailView: View {
     @State private var showingDedupeConfirmation = false
     @State private var dedupeResultMessage: String?
     @State var showingCyclePlanner = false
+    /// A class roster change waiting for its confirmation (it removes someone).
+    @State private var pendingRoster: PendingRoster?
+    @State var rosterMessage: String?
+
+    struct PendingRoster: Identifiable {
+        let id = UUID()
+        let ids: [UUID]
+        let change: RosterImpact.ClassChange
+    }
     @State var cycleResultMessage: String?
 
     var microCycles: [MicroCycle] {
@@ -351,12 +360,28 @@ struct FlightyProgramDetailView: View {
                 accentColor: Color(hex: program.colorHex)
             ) { ids in
                 let unique = Array(NSOrderedSet(array: ids)) as? [UUID] ?? ids
-                selectedStudentIds = Set(unique)
-                // Through the enrolment writers (it wrote the roster alone, so
-                // an athlete's own class pointer fell out of step).
-                dataManager.setClassRoster(programId: program.id, to: unique)
-                refreshProgramFromDataManager()
+                // CLASS LEVEL (4 Dec 2026, Luther): the class and its upcoming
+                // sessions. A removal is confirmed first, saying what stays —
+                // held sessions, attendance, game stats; nothing is deleted.
+                let change = RosterImpact.classChange(programId: program.id, before: program.enrolledStudentIds,
+                                                      after: unique, programs: dataManager.programs,
+                                                      sessions: dataManager.sessionEvents)
+                if change.removed.isEmpty {
+                    applyRoster(unique, change)
+                } else {
+                    pendingRoster = PendingRoster(ids: unique, change: change)
+                }
             }
+        }
+        .alert(rosterRemovalTitle, isPresented: Binding(get: { pendingRoster != nil }, set: { if !$0 { pendingRoster = nil } })) {
+            Button(LocalizationManager.shared.currentLanguage == .chinese ? "移出训练班" : "Remove from the class", role: .destructive) {
+                if let p = pendingRoster { applyRoster(p.ids, p.change) }
+                pendingRoster = nil
+            }
+            .accessibilityIdentifier("program.roster.confirmRemove")
+            Button(LocalizationManager.shared.currentLanguage == .chinese ? "取消" : "Cancel", role: .cancel) { pendingRoster = nil }
+        } message: {
+            Text(rosterRemovalMessage)
         }
         .sheet(isPresented: $showingAddPhase) {
             AddPhaseOnboardingView(program: program, nextPhaseNumber: microCycles.count + 1)
@@ -478,6 +503,51 @@ struct FlightyProgramDetailView: View {
                 cardExportError = error.localizedDescription
             }
         }
+    }
+
+    /// Writes a class roster change and says what it did.
+    private func applyRoster(_ ids: [UUID], _ change: RosterImpact.ClassChange) {
+        selectedStudentIds = Set(ids)
+        dataManager.setClassRoster(programId: program.id, to: ids)
+        refreshProgramFromDataManager()
+        guard !change.isEmpty else { return }
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        var parts: [String] = []
+        if !change.added.isEmpty {
+            parts.append(zh ? "\(change.added.count) 人加入训练班和之后的 \(change.upcoming) 节课"
+                            : "\(change.added.count) joined the class and its \(change.upcoming) upcoming sessions")
+        }
+        if !change.removed.isEmpty {
+            parts.append(zh ? "\(change.removed.count) 人离开训练班；比赛数据都保留"
+                            : "\(change.removed.count) left the class; their game stats stay")
+        }
+        rosterMessage = parts.joined(separator: " · ")
+    }
+
+    private var rosterRemovalTitle: String {
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        guard let p = pendingRoster else { return "" }
+        let names = p.change.removed.compactMap { id in dataManager.students.first { $0.id == id }?.primaryDisplayName }
+        if names.count == 1 { return zh ? "把\(names[0])移出训练班？" : "Remove \(names[0]) from the class?" }
+        return zh ? "把 \(names.count) 人移出训练班？" : "Remove \(names.count) athletes from the class?"
+    }
+
+    /// What leaving the class touches — and that no game data is deleted.
+    private var rosterRemovalMessage: String {
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        guard let c = pendingRoster?.change else { return "" }
+        var lines = [zh ? "他们离开训练班和之后的 \(c.upcoming) 节课（那些课上的考勤会清除）。"
+                        : "They leave the class and its \(c.upcoming) upcoming sessions (any marks on those are cleared)."]
+        lines.append(zh ? "已经上过的 \(c.heldKept) 节课不变：考勤和扣的课时都保留。"
+                        : "The \(c.heldKept) sessions already held stay as they were — attendance and charges included.")
+        lines.append(c.gamesKept > 0
+            ? (zh ? "他们在这个班的 \(c.gamesKept) 场比赛数据保留，照常计入个人资料——不会自动删除。"
+                  : "Their stats from \(c.gamesKept) game\(c.gamesKept == 1 ? "" : "s") in this class stay and still count on their profile — nothing is deleted.")
+            : (zh ? "他们在这个班没有比赛数据；其他比赛数据都保留。" : "They have no game stats in this class; all their other game stats stay."))
+        if !(pendingRoster?.change.added.isEmpty ?? true) {
+            lines.append(zh ? "同时加入 \(c.added.count) 人。" : "\(c.added.count) others join at the same time.")
+        }
+        return lines.joined(separator: "\n\n")
     }
 
     /// The cascade lives in the manager (phases + sessions). The view's job
@@ -755,6 +825,12 @@ struct FlightyProgramDetailView: View {
                 .buttonStyle(.bordered)
                 .controlSize(.small)
                 .tint(programColor)
+            }
+
+            if let rosterMessage {
+                Label(rosterMessage, systemImage: "checkmark.circle.fill")
+                    .font(.caption).foregroundStyle(.green)
+                    .accessibilityIdentifier("program.roster.message")
             }
 
             if enrolledStudents.isEmpty {
@@ -1063,7 +1139,7 @@ extension FlightyProgramDetailView {
                             .foregroundStyle(programColor)
                     }
                     if !cycle.focus.isEmpty {
-                        Text(cycle.focus.prefix(2).map { $0.displayName }.joined(separator: ", "))
+                        Text(cycle.focus.prefix(2).map { $0.title }.joined(separator: ", "))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
@@ -1386,7 +1462,7 @@ struct FlightyMicroCycleDetailView: View {
 
             FlowLayout(spacing: 8) {
                 ForEach(microCycle.focus, id: \.self) { focus in
-                    Label(focus.displayName, systemImage: focus.icon)
+                    Label(focus.title, systemImage: focus.icon)
                         .labelStyle(.titleAndIcon)
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(accentColor)

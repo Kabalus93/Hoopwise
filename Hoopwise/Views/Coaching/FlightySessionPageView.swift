@@ -35,7 +35,6 @@ struct FlightySessionPageView: View {
     @Environment(\.displayScale) private var displayScale
     @State private var showingEditSheet = false
     @State private var showingDeleteConfirmation = false
-    @State private var showingCancelConfirmation = false
     @State private var showingSessionVersions = false
     @State private var showingClassPhotos = false
     @State private var showingSkipSheet = false
@@ -94,7 +93,6 @@ struct FlightySessionPageView: View {
     @State private var isExportingSessionPhoto = false
     @State private var sessionPhotoExportToast: SessionPhotoExportToast?
     @State private var inlineDrillTextBySection: [CurriculumSection: String] = [:]
-    @State private var notesEditorTarget: NotesEditorTarget = .session
     @FocusState private var focusedNotesEditor: NotesEditorTarget?
     /// NOTES SAVE THEMSELVES (23 Nov 2026): typed notes not yet in the store,
     /// and the pending write (2 s after the last keystroke; at once when the
@@ -206,6 +204,14 @@ struct FlightySessionPageView: View {
         return dataManager.students.filter { ids.contains($0.id) }
     }
     
+    /// Who can be player of the session: those marked present once roll call
+    /// started (it listed absent athletes too), else everyone expected.
+    var playerChoices: [Student] {
+        let present = Set(session.actualAttendeeIds)
+        let marked = !present.isEmpty || !session.excusedAbsences.isEmpty || !session.unexcusedAbsences.isEmpty
+        return marked ? enrolledStudents.filter { present.contains($0.id) } : enrolledStudents
+    }
+
     /// The status bar / Dynamic Island inset of a pushed page (0 in a sheet).
     @State private var windowSafeTop: CGFloat = 0
     /// Back and ⋯ sit just under the status bar on a full page, 30 pt into
@@ -318,7 +324,7 @@ struct FlightySessionPageView: View {
                         .foregroundStyle(current == index ? Color.primary : Color.secondary)
                         .padding(.horizontal, 16).frame(height: 28)
                         .background(RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .fill(Color.white.opacity(current == index ? 0.14 : 0)))
+                            .fill(Color.filmInk.opacity(current == index ? 0.10 : 0)))
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -406,13 +412,16 @@ struct FlightySessionPageView: View {
 
                         allPresentMenuItem
 
-                        Button(action: { choosingCardBackdrop = true }) {
-                            Label(
-                                LocalizationManager.shared.currentLanguage == .chinese ? "打印球员卡（A4）" : "Print Player Cards (A4)",
-                                systemImage: "rectangle.stack.badge.person.crop"
-                            )
+                        // Not with nobody on the roster (4 Dec 2026).
+                        if !enrolledStudents.isEmpty {
+                            Button(action: { choosingCardBackdrop = true }) {
+                                Label(
+                                    LocalizationManager.shared.currentLanguage == .chinese ? "打印球员卡（A4）" : "Print Player Cards (A4)",
+                                    systemImage: "rectangle.stack.badge.person.crop"
+                                )
+                            }
+                            .disabled(isExportingCards)
                         }
-                        .disabled(isExportingCards)
 
                         if session.status == .scheduled {
                             // No "Start Session": sessions start on their own at
@@ -424,9 +433,6 @@ struct FlightySessionPageView: View {
                                 }
                             }
 
-                            Button(action: { showingSkipSheet = true }) {
-                                Label(LocalizationManager.shared.currentLanguage == .chinese ? "跳过课程" : "Skip Session", systemImage: "forward.fill")
-                            }
                         }
                         
                         if session.status == .inProgress {
@@ -435,15 +441,35 @@ struct FlightySessionPageView: View {
                             }
                         }
 
+                        // ONE entry for "it did not happen" (4 Dec 2026):
+                        // Skip and Cancel were two items with the same effect.
+                        // A session marked completed (or auto-closed) that
+                        // never took place can be put right here too — it
+                        // could only be deleted before.
+                        if accessMode.canEdit, SessionLifecycle.isAllowed(.skip(.other), from: session.status) {
+                            Button(action: { showingSkipSheet = true }) {
+                                Label(session.status == .completed
+                                      ? (LocalizationManager.shared.currentLanguage == .chinese ? "其实没上（跳过）" : "Didn't Happen — Skip")
+                                      : (LocalizationManager.shared.currentLanguage == .chinese ? "跳过课程" : "Skip Session"),
+                                      systemImage: "forward.fill")
+                            }
+                            .accessibilityIdentifier("session.skip")
+                        }
+
                         // Reset to scheduled — escape hatch for sessions that
                         // were marked complete/in-progress/skipped/cancelled by
                         // mistake (or by older auto-status logic). Only shown
                         // when the session isn't already scheduled.
-                        if session.status != .scheduled && accessMode.canEdit {
+                        // Not on a completed session that is over: it would be
+                        // closed again by itself 12 hours after its end. On a
+                        // past skipped session it says what it means.
+                        if session.status != .scheduled && accessMode.canEdit && !reopenWouldBeUndone {
                             Divider()
                             Button(action: resetToScheduled) {
                                 Label(
-                                    LocalizationManager.shared.currentLanguage == .chinese ? "标记为已安排" : "Mark Scheduled",
+                                    SessionLifecycle.didNotHappen(session) && session.endTime < Date()
+                                        ? (LocalizationManager.shared.currentLanguage == .chinese ? "其实上了（恢复）" : "It Did Happen — Reopen")
+                                        : (LocalizationManager.shared.currentLanguage == .chinese ? "标记为已安排" : "Mark Scheduled"),
                                     systemImage: "calendar.badge.clock"
                                 )
                             }
@@ -464,17 +490,6 @@ struct FlightySessionPageView: View {
                                   systemImage: "clock.arrow.circlepath")
                         }
 
-                        // Cancel session - available for any status except already cancelled
-                        // Only where the lifecycle allows it (scheduled or
-                        // under way): on a completed or skipped session the
-                        // question was asked and nothing happened.
-                        if SessionLifecycle.isAllowed(.cancel, from: session.status) {
-                            Divider()
-                            Button(role: .destructive, action: { showingCancelConfirmation = true }) {
-                                Label(LocalizationManager.shared.currentLanguage == .chinese ? "取消课程" : "Cancel Session", systemImage: "xmark.circle.fill")
-                            }
-                        }
-                        
                         if accessMode.canDelete {
                             Divider()
                             Button(role: .destructive, action: { showingDeleteConfirmation = true }) {
@@ -532,12 +547,6 @@ struct FlightySessionPageView: View {
         } message: {
             Text(LocalizationManager.shared.currentLanguage == .chinese ? "此操作无法撤销。" : "This action cannot be undone.")
         }
-        .alert(LocalizationManager.shared.currentLanguage == .chinese ? "取消课程？" : "Cancel Session?", isPresented: $showingCancelConfirmation) {
-            Button(LocalizationManager.shared.currentLanguage == .chinese ? "返回" : "Go Back", role: .cancel) { }
-            Button(LocalizationManager.shared.currentLanguage == .chinese ? "取消课程" : "Cancel Session", role: .destructive) { cancelSession() }
-        } message: {
-            Text(LocalizationManager.shared.currentLanguage == .chinese ? "此课程将被标记为已取消。" : "This session will be marked as cancelled.")
-        }
         .makeUpOfferAlert()
         .sheet(isPresented: $showingSessionVersions) {
             SessionVersionsSheet(sessionId: session.id, students: dataManager.students)
@@ -553,16 +562,24 @@ struct FlightySessionPageView: View {
         }
         .sheet(isPresented: $showingStudentPicker) {
             SessionStudentPickerView(
-                students: enrolledStudents,
+                students: playerChoices,
                 selectedStudentId: $session.manOfTheMatchId
             ) {
                 saveSession()
             }
         }
         .sheet(isPresented: $showingManageStudents) {
-            ManageSessionStudentsSheet(session: $session) {
-                saveSession()
+            ManageSessionStudentsSheet(session: session) { roster in
+                // Session level: this session's roster only; anyone taken
+                // off has their mark here cleared and what it charged
+                // returned; their games stay (SwiftDataManager+Roster).
+                dataManager.setSessionRoster(sessionId: session.id, to: roster)
+                refreshSessionFromStore()
+                if let fresh = dataManager.sessionEvents.first(where: { $0.id == session.id }) {
+                    session.attendeeIds = fresh.attendeeIds
+                }
             }
+            .environmentObject(dataManager)
         }
         #if os(iOS)
         .sheet(isPresented: $choosingCardBackdrop) {
@@ -839,7 +856,7 @@ struct FlightySessionPageView: View {
                 .fill(statusColor)
                 .frame(width: 7, height: 7)
                 .symbolEffect(.pulse, options: .repeating, isActive: session.status == .inProgress)
-            Text(session.status.displayName)
+            Text(session.status.title)
                 .font(.caption2.weight(.semibold))
                 .lineLimit(1)
         }
@@ -920,9 +937,9 @@ struct FlightySessionPageView: View {
             if accessMode.canEdit {
                 HStack(spacing: 12) {
                     Button(role: .destructive) {
-                        cancelSession()
+                        showingSkipSheet = true
                     } label: {
-                        Label(isChinese ? "取消" : "Cancel", systemImage: "xmark.circle.fill")
+                        Label(isChinese ? "没上（跳过）" : "Didn't Happen", systemImage: "forward.fill")
                             .font(.body.weight(.semibold))
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
@@ -1776,7 +1793,7 @@ struct FlightySessionPageView: View {
                             .accessibilityIdentifier("guide.step")
                     }
                     HStack(spacing: 6) {
-                        Text("\(drill.durationMinutes) min")
+                        Text(isChinese ? "\(drill.durationMinutes) 分钟" : "\(drill.durationMinutes) min")
                             .font(.caption)
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
@@ -2146,6 +2163,10 @@ struct FlightySessionPageView: View {
     
     // State for adding athletes from attendance
     @State private var showingAddAthleteSheet = false
+    /// Athletes picked in Add Athlete on a group session, waiting for "this
+    /// session only" or "the class too" (4 Dec 2026, Luther).
+    @State private var pendingAddIds: [UUID] = []
+    @State private var addResultMessage: String?
     
     // MARK: - Attendance Tab
 
@@ -2410,10 +2431,10 @@ struct FlightySessionPageView: View {
                         : "They're marked present and one session comes off their own private bundle. They don't join this class.",
                     tint: programColor)
                 : AthletePickerSheet.Banner(
-                    title: isChinese ? "从此课程开始计费" : "Sessions Count From Here",
+                    title: isChinese ? "这节课，或整个训练班" : "This Session, or the Class",
                     subtitle: isChinese
-                        ? "学员加入这个训练班以及本节和之后的课；合约课时从本节课开始计算"
-                        : "They join this class, this session and the ones after it; their contract sessions count from this one",
+                        ? "选好后再决定：只加入这节课，还是也加入训练班（之后的每节课）"
+                        : "Next you choose: this session only, or the class too — every session from now on",
                     tint: programColor
                 )
             AthletePickerSheet(
@@ -2429,6 +2450,21 @@ struct FlightySessionPageView: View {
                 addCoachesToSession(ids.filter { coachIds.contains($0) })
                 enrollStudentsFromAttendance(studentIds: ids.filter { !coachIds.contains($0) })
             }
+        }
+        .confirmationDialog(addScopeTitle, isPresented: Binding(get: { !pendingAddIds.isEmpty },
+                                                                set: { if !$0 { pendingAddIds = [] } }),
+                            titleVisibility: .visible) {
+            Button(isChinese ? "只加入这节课" : "This session only") {
+                addPending(toClass: false)
+            }
+            .accessibilityIdentifier("addAthlete.sessionOnly")
+            Button(isChinese ? "这节课，并加入训练班" : "This session and the class") {
+                addPending(toClass: true)
+            }
+            .accessibilityIdentifier("addAthlete.class")
+            Button(isChinese ? "取消" : "Cancel", role: .cancel) { pendingAddIds = [] }
+        } message: {
+            Text(addScopeMessage)
         }
         .sheet(isPresented: $showingSessionPhotoCapture, onDismiss: { rollCallReason = .manual }) {
             RollCallPhotoSheet(programColor: programColor, reason: rollCallReason) { image in
@@ -2508,7 +2544,7 @@ struct FlightySessionPageView: View {
                         .foregroundColor(programColor)
                     Text(isPrivateSession
                          ? (isChinese ? "加入本节课（不加入训练班）" : "Add someone to this session only")
-                         : (isChinese ? "将新学员加入此训练班" : "Enroll a new student in this class"))
+                         : (isChinese ? "加入这节课，或整个训练班" : "Add to this session, or to the class"))
                         .font(.system(size: 12))
                         // On the Mac the button's tint made this a dim blue on blue.
                         .foregroundStyle(FilmRoom.isOn ? AnyShapeStyle(Color.filmInk.opacity(0.55)) : AnyShapeStyle(.tertiary))
@@ -2641,43 +2677,58 @@ struct FlightySessionPageView: View {
         }
     }
 
+    /// Add Athlete (4 Dec 2026, Luther: "if I add a student at the session
+    /// level it should only add them to that session; at the class level, to
+    /// all sessions going forward"). A private session: this session only. A
+    /// group session: the coach chooses — this session only, or the class too.
+    /// It used to ENROL every athlete added here in the class, and mark them
+    /// present even on a session days away (charged then, classmates "Absent").
     private func enrollStudentsFromAttendance(studentIds: [UUID]) {
         guard !studentIds.isEmpty else { return }
         if isPrivateSession {
             addToThisSessionOnly(studentIds: studentIds)
             return
         }
-        guard let program = parentProgram else { return }
+        guard parentProgram != nil else { return }
+        pendingAddIds = studentIds
+    }
 
-        var didChangeSession = false
-
-        for studentId in studentIds {
-            // THE enrolment writer, so the athlete's own class pointer is set
-            // too (this wrote the class's roster alone).
-            if !program.enrolledStudentIds.contains(studentId) {
-                dataManager.addStudentEnrollment(studentId: studentId, programId: program.id)
-            }
-            if !session.actualAttendeeIds.contains(studentId) {
-                session.actualAttendeeIds.append(studentId)
-                didChangeSession = true
-            }
+    private var addScopeTitle: String {
+        let n = pendingAddIds.count
+        if n == 1, let s = dataManager.students.first(where: { $0.id == pendingAddIds[0] }) {
+            return isChinese ? "把\(s.primaryDisplayName)加到哪里？" : "Add \(s.primaryDisplayName) to…"
         }
+        return isChinese ? "把 \(n) 名学员加到哪里？" : "Add \(n) athletes to…"
+    }
 
-        // Expected from now on: this class and the program's coming ones
-        // (an athlete already enrolled may have been missing from them).
-        dataManager.addToUpcomingRosters(studentIds: studentIds, programId: program.id, current: session.id)
-        if !session.attendeeIds.isEmpty {
-            for id in studentIds where !session.attendeeIds.contains(id) { session.attendeeIds.append(id) }
-        }
-        if didChangeSession {
-            // Field-level attendance write — see `setAttendanceState`.
-            dataManager.setSessionAttendance(
-                sessionId: session.id,
-                actualAttendeeIds: session.actualAttendeeIds,
-                excusedAbsences: session.excusedAbsences
-            )
-        }
+    private var addScopeMessage: String {
+        let started = RosterImpact.hasStarted(session, now: Date())
+        let upcoming = parentProgram.map { ProgramSessionSync.upcoming(of: $0.id, in: dataManager.sessionEvents, now: Date()).count } ?? 0
+        let mark = started
+            ? (isChinese ? "这节课已开始：标记为到场（有课时的话扣 1 节）。" : "This session has started: they're marked present (one session from their balance, if they have one).")
+            : (isChinese ? "这节课还没开始：先列入名单，点名时再标记。" : "This session hasn't started: they're on the roster, marked at roll call.")
+        let scope = isChinese
+            ? "「只加入这节课」：训练班和其他课不变。「并加入训练班」：之后的 \(upcoming) 节课也都有他们。"
+            : "This session only: the class and its other sessions are unchanged. With the class: they're also on its \(upcoming) upcoming sessions."
+        let games = isChinese ? "他们在其他训练班的比赛数据都保留，照常计入。" : "Their game stats from other classes stay and still count."
+        return [mark, scope, games].joined(separator: "\n\n")
+    }
 
+    private func addPending(toClass: Bool) {
+        let ids = pendingAddIds
+        pendingAddIds = []
+        guard !ids.isEmpty, let program = parentProgram else { return }
+        if toClass {
+            dataManager.addStudentsToClassAndSession(sessionId: session.id, programId: program.id, studentIds: ids)
+        } else {
+            dataManager.addStudentsToSessionOnly(sessionId: session.id, studentIds: ids)
+        }
+        refreshSessionFromStore()
+        // The roster is not a live field: carry the stored one so a later save
+        // from this copy does not put the old one back.
+        if let fresh = dataManager.sessionEvents.first(where: { $0.id == session.id }) {
+            session.attendeeIds = fresh.attendeeIds
+        }
         HapticFeedback.notification(.success)
     }
 
@@ -3214,9 +3265,13 @@ struct FlightySessionPageView: View {
         ) {
             Button(isChinese ? "全部到场" : "Mark all present") { markAllPresent() }
         } message: {
-            Text(isChinese
-                 ? "每位到场学员扣除 1 课时（如有课时包）。请假的学员不变。"
-                 : "Each present student uses 1 session from their balance, if they have one. Excused students stay excused.")
+            Text(dataManager.sessionIsBilled(session)
+                 ? (isChinese
+                    ? "每位到场学员扣除 1 课时（如有课时包）。请假的学员不变。"
+                    : "Each present student uses 1 session from their balance, if they have one. Excused students stay excused.")
+                 : (isChinese
+                    ? "这节课不计费：只记录出勤。请假的学员不变。"
+                    : "Nothing is charged for this session — attendance is a record only. Excused students stay excused."))
         }
     }
 
@@ -3235,17 +3290,10 @@ struct FlightySessionPageView: View {
     
     // MARK: - Notes Tab (iOS Notes Style)
     @State private var showPreviousNotes = false
-    @State private var notesViewMode: NotesViewMode = .all
-    @State private var quickNoteTitle = ""
-    @State private var quickNoteBody = ""
-    @State private var showNotesUtilities = false
-    @State private var showReminderPanel = false
-    
-    // iOS Notes style states
-    @State private var showFloatingActionBar = false
-    @State private var floatingBarAutoHideTask: Task<Void, Never>?
-    @State private var showMentionPicker = false
-    @State private var showTagPicker = false
+    // The floating bar (Notes · Tag · Remind · +) and the "@" / "#" pickers
+    // are gone (4 Dec 2026): its + appended nothing, Notes and Remind toggled
+    // state nothing read, and the tags it typed were read by nothing. Tagging
+    // an athlete works in Reminders ("@").
     
     private enum NotesEditorTarget: Hashable {
         case session
@@ -3258,17 +3306,6 @@ struct FlightySessionPageView: View {
         case beforeNextClass, tomorrow, nextWeek, custom
     }
 
-    private enum NotesViewMode: Hashable {
-        case all
-        case sticky
-        case templates
-    }
-
-    private var activeCoachesForTagging: [StaffCoach] {
-        Array(dataManager.staffCoaches.filter { $0.isActive }.prefix(8))
-    }
-
-    private var notesDelimiter: String { "\n\n---\n\n" }
 
     // THE NOTES TAB (14 November 2026, Luther: "the weakest point of the
     // session … have lines like a notebook. change the reflection tab for
@@ -3325,13 +3362,6 @@ struct FlightySessionPageView: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { notesTabWidth = $0 }
             .filmRoomPage()
 
-            if showMentionPicker { notesMentionPickerOverlay }
-            if showTagPicker { notesTagPickerOverlay }
-            if showFloatingActionBar && (notesPane == .notes || notesTabWidth >= 600) { notesFloatingActionBar }
-        }
-        .gesture(DragGesture(minimumDistance: 30).onEnded { v in if v.translation.height < -40 { showFloatingBar() } })
-        .onChange(of: focusedNotesEditor) { _, target in
-            if let target { notesEditorTarget = target }
         }
         .sheet(item: $editingSessionReminder) { reminder in
             AddReminderSheet(sessionId: session.id, programId: session.programId, existingReminder: reminder)
@@ -3388,9 +3418,6 @@ struct FlightySessionPageView: View {
             RuledNotebookEditor(text: text, placeholder: placeholder, marginColor: programColor)
                 .focused($focusedNotesEditor, equals: target)
                 .disabled(!accessMode.canAddNotes)
-                .onChange(of: text.wrappedValue) { _, newValue in
-                    checkForMentionTrigger(in: newValue)
-                }
                 .padding(.bottom, 10)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -3403,7 +3430,9 @@ struct FlightySessionPageView: View {
     @ViewBuilder
     private var afterClassCards: some View {
         let showRating = session.status == .completed
-        let showPlayer = session.status == .completed || session.status == .inProgress
+        // Not on a session with one athlete (a private lesson): there is no
+        // one to choose between (4 Dec 2026).
+        let showPlayer = (session.status == .completed || session.status == .inProgress) && playerChoices.count > 1
         if showRating || showPlayer {
             if pageSizeClass == .regular {
                 HStack(alignment: .top, spacing: 14) {
@@ -3872,224 +3901,6 @@ struct FlightySessionPageView: View {
         }
     }
     
-    private var notesMentionPickerOverlay: some View {
-        VStack(spacing: 0) {
-            Spacer()
-            VStack(alignment: .leading, spacing: 8) {
-                Text(isChinese ? "提及" : "Mention")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 16)
-
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(enrolledStudents.prefix(10)) { student in
-                            Button {
-                                insertMention("@\(student.name)")
-                                showMentionPicker = false
-                            } label: {
-                                Text("@\(student.name.components(separatedBy: " ").first ?? student.name)")
-                                    .font(.footnote.weight(.medium))
-                            }
-                            .buttonStyle(.bordered)
-                            .buttonBorderShape(.capsule)
-                            .controlSize(.small)
-                            .tint(Color.accentColor)
-                        }
-                        ForEach(activeCoachesForTagging) { coach in
-                            Button {
-                                insertMention("@\(coach.name)")
-                                showMentionPicker = false
-                            } label: {
-                                Text("@\(coach.name.components(separatedBy: " ").first ?? coach.name)")
-                                    .font(.footnote.weight(.medium))
-                            }
-                            .buttonStyle(.bordered)
-                            .buttonBorderShape(.capsule)
-                            .controlSize(.small)
-                            .tint(Color.accentColor)
-                        }
-                    }
-                    .padding(.horizontal, 16)
-                }
-            }
-            .padding(.vertical, 12)
-            .filmGlass(.regular, in: .rect(cornerRadius: 16))
-            .padding(.horizontal, 12)
-            .padding(.bottom, 80)
-        }
-        .transition(.move(edge: .bottom).combined(with: .opacity))
-    }
-
-    private var notesTagPickerOverlay: some View {
-        VStack(spacing: 0) {
-            Spacer()
-            VStack(alignment: .leading, spacing: 8) {
-                Text(isChinese ? "标签" : "Tag")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 16)
-
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(["focus", "improve", "highlight", "followup", "urgent"], id: \.self) { tag in
-                            Button {
-                                insertMention("#\(tag)")
-                                showTagPicker = false
-                            } label: {
-                                Text("#\(tag)")
-                                    .font(.footnote.weight(.medium))
-                            }
-                            .buttonStyle(.bordered)
-                            .buttonBorderShape(.capsule)
-                            .controlSize(.small)
-                            .tint(tag == "urgent" ? .red : .secondary)
-                        }
-                    }
-                    .padding(.horizontal, 16)
-                }
-            }
-            .padding(.vertical, 12)
-            .filmGlass(.regular, in: .rect(cornerRadius: 16))
-            .padding(.horizontal, 12)
-            .padding(.bottom, 80)
-        }
-        .transition(.move(edge: .bottom).combined(with: .opacity))
-    }
-
-    private var notesFloatingActionBar: some View {
-        HStack(spacing: 8) {
-            Button {
-                showNotesUtilities.toggle()
-            } label: {
-                Label(isChinese ? "笔记" : "Notes", systemImage: "square.grid.2x2")
-                    .font(.caption.weight(.medium))
-            }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
-            .controlSize(.small)
-            .tint(.secondary)
-
-            Button {
-                withAnimation { showMentionPicker = true; showTagPicker = false }
-            } label: {
-                Label(isChinese ? "标签" : "Tag", systemImage: "at")
-                    .font(.caption.weight(.medium))
-            }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
-            .controlSize(.small)
-            .tint(.secondary)
-
-            Button {
-                showReminderPanel.toggle()
-            } label: {
-                Label(isChinese ? "提醒" : "Remind", systemImage: "bell")
-                    .font(.caption.weight(.medium))
-            }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
-            .controlSize(.small)
-            .tint(.secondary)
-
-            Spacer()
-
-            Button {
-                appendQuickNote()
-            } label: {
-                Image(systemName: "plus")
-            }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.circle)
-            .controlSize(.small)
-            .tint(Color.accentColor)
-            .sensoryFeedback(.success, trigger: activeNotesBinding.wrappedValue.count)
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .filmGlass(.regular, in: Capsule())
-        .padding(.horizontal, 20)
-        .padding(.bottom, 20)
-        .transition(.move(edge: .bottom).combined(with: .opacity))
-    }
-    
-    private func showFloatingBar() {
-        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { showFloatingActionBar = true }
-        floatingBarAutoHideTask?.cancel()
-        floatingBarAutoHideTask = Task {
-            try? await Task.sleep(nanoseconds: 3_000_000_000)
-            if !Task.isCancelled {
-                await MainActor.run { withAnimation { showFloatingActionBar = false } }
-            }
-        }
-    }
-    
-    private func checkForMentionTrigger(in text: String) {
-        let lastChar = text.last
-        if lastChar == "@" { withAnimation { showMentionPicker = true; showTagPicker = false } }
-        else if lastChar == "#" { withAnimation { showTagPicker = true; showMentionPicker = false } }
-        else if lastChar == " " || lastChar == "\n" { withAnimation { showMentionPicker = false; showTagPicker = false } }
-    }
-
-    private var activeNotesBinding: Binding<String> {
-        if notesEditorTarget == .session {
-            return Binding(
-                get: { session.notes ?? "" },
-                set: { session.notes = $0.isEmpty ? nil : $0 }
-            )
-        }
-
-        return Binding(
-            get: { session.coachNotes ?? "" },
-            set: { session.coachNotes = $0.isEmpty ? nil : $0 }
-        )
-    }
-
-    private func insertMention(_ mention: String) {
-        guard accessMode.canAddNotes else { return }
-
-        switch notesEditorTarget {
-        case .session:
-            let base = (session.notes ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            session.notes = base.isEmpty ? "\(mention) " : "\(base) \(mention) "
-            focusedNotesEditor = .session
-        case .reflections:
-            let base = (session.coachNotes ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            session.coachNotes = base.isEmpty ? "\(mention) " : "\(base) \(mention) "
-            focusedNotesEditor = .reflections
-        }
-    }
-
-    private func appendQuickNote() {
-        guard accessMode.canAddNotes else { return }
-
-        let cleanBody = quickNoteBody.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !cleanBody.isEmpty else { return }
-
-        let title = quickNoteTitle.trimmingCharacters(in: .whitespacesAndNewlines)
-        let resolvedTitle = title.isEmpty ? (isChinese ? "未命名笔记" : "Untitled Note") : title
-        let timePrefix = isChinese ? "时间" : "Time"
-        let entry = "\(resolvedTitle)\n\(cleanBody)\n\(timePrefix): \(Date().formatted(date: .omitted, time: .shortened))"
-
-        switch notesEditorTarget {
-        case .session:
-            session.notes = appendEntry(entry, into: session.notes)
-        case .reflections:
-            session.coachNotes = appendEntry(entry, into: session.coachNotes)
-        }
-
-        quickNoteTitle = ""
-        quickNoteBody = ""
-        notesViewMode = .all
-        saveSession()
-    }
-
-    private func appendEntry(_ entry: String, into existing: String?) -> String {
-        let clean = (existing ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        if clean.isEmpty { return entry }
-        return clean + notesDelimiter + entry
-    }
-
     private func afterClassCard<Content: View>(_ title: String, icon: String, tint: Color,
                                                @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -4199,10 +4010,11 @@ struct FlightySessionPageView: View {
         HapticFeedback.notification(.warning)
     }
 
-    private func cancelSession() {
-        SessionLifecycle.apply(.cancel, to: &session)
-        saveSession()
-        HapticFeedback.notification(.warning)
+    /// A completed session that is already past its auto-close time: putting
+    /// it back to scheduled would only be closed again by itself.
+    private var reopenWouldBeUndone: Bool {
+        session.status == .completed
+            && session.endTime.addingTimeInterval(TimeInterval(AttentionRules.autoCloseGraceHours * 3600)) < Date()
     }
 
     /// Reset a session back to `.scheduled`. Used to undo a status set
@@ -4553,8 +4365,11 @@ struct SmartDrillPickerSheet: View {
 struct ManageSessionStudentsSheet: View {
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) var dismiss
-    @Binding var session: SessionEvent
-    let onSave: () -> Void
+    let session: SessionEvent
+    /// The roster to keep (SESSION LEVEL — this session only).
+    let onCommit: ([UUID]) -> Void
+    @State private var confirmingRemoval: RosterImpact.SessionRemoval?
+    @State private var removedNow: [UUID] = []
     
     @State private var searchText = ""
     @State private var draft: [UUID] = []
@@ -4665,6 +4480,18 @@ struct ManageSessionStudentsSheet: View {
             .searchable(text: $searchText, prompt: isChinese ? "搜索学员" : "Search students")
             .navigationTitle(isChinese ? "管理学员" : "Manage Students")
             .navigationBarTitleDisplayModeCompat(.inline)
+            .alert(isChinese ? "从这节课移出？" : "Remove from this session?",
+                   isPresented: Binding(get: { confirmingRemoval != nil }, set: { if !$0 { confirmingRemoval = nil } })) {
+                Button(isChinese ? "移出" : "Remove", role: .destructive) {
+                    confirmingRemoval = nil
+                    onCommit(draft)
+                    dismiss()
+                }
+                .accessibilityIdentifier("sessionRoster.confirmRemove")
+                Button(isChinese ? "取消" : "Cancel", role: .cancel) { confirmingRemoval = nil }
+            } message: {
+                Text(removalMessage)
+            }
             .onAppear {
                 guard !loaded else { return }
                 loaded = true
@@ -4678,15 +4505,39 @@ struct ManageSessionStudentsSheet: View {
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(isChinese ? "完成" : "Done") {
-                        session.attendeeIds = draft
-                        onSave()
-                        dismiss()
-                    }
+                    Button(isChinese ? "完成" : "Done") { done() }
                     .fontWeight(.semibold)
                 }
             }
         }
+    }
+
+    /// Who leaves, compared with who is expected now.
+    private var removedIds: [UUID] {
+        AttendanceMath.expectedIds(of: session, programs: dataManager.programs).filter { !draft.contains($0) }
+    }
+
+    private func done() {
+        let removed = removedIds
+        guard !removed.isEmpty else { onCommit(draft); dismiss(); return }
+        removedNow = removed
+        confirmingRemoval = RosterImpact.sessionRemoval(removed, from: session)
+    }
+
+    /// Says what leaving this session does — and that no game data is deleted.
+    private var removalMessage: String {
+        let names = removedNow.compactMap { id in dataManager.students.first { $0.id == id }?.primaryDisplayName }
+        let who = names.prefix(3).joined(separator: isChinese ? "、" : ", ") + (names.count > 3 ? (isChinese ? " 等 \(names.count) 人" : " and \(names.count - 3) more") : "")
+        var lines = [isChinese ? "\(who)只离开这节课；训练班和其他课不变。" : "\(who) leave this session only; the class and its other sessions are unchanged."]
+        if let r = confirmingRemoval, !r.marked.isEmpty {
+            lines.append(isChinese ? "他们在这节课的考勤会清除，已扣的课时退回。" : "Their attendance mark here is cleared, and any session it charged goes back to their balance.")
+        }
+        let games = confirmingRemoval?.gamesHere ?? 0
+        lines.append(games > 0
+            ? (isChinese ? "他们在这节课的 \(games) 场比赛数据保留，照常计入个人资料——不会自动删除。数据有误请在那场比赛里改。"
+                         : "Their stats from \(games) game\(games == 1 ? "" : "s") in this session stay and still count on their profile — nothing is deleted. If a stat is wrong, correct it in that game.")
+            : (isChinese ? "他们在这节课没有比赛数据；其他比赛数据都保留。" : "They have no game stats in this session; all their other game stats stay."))
+        return lines.joined(separator: "\n\n")
     }
 }
 

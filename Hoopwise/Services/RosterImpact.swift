@@ -1,0 +1,96 @@
+import Foundation
+
+// MARK: - What adding or removing an athlete touches (4 Dec 2026, Luther)
+//
+// "If I remove or add a student at the session level, then it should only
+// add / remove them to that particular session. If I remove or add them at the
+// class level then they would be added / removed from all sessions going
+// forward. Important though that in either case I am made aware of whether or
+// not their game data is being carried or deleted too (preferably never
+// automatically delete)."
+//
+// THE RULES:
+//   · SESSION LEVEL (the session page's Add Athlete and Manage Students): that
+//     one session's roster. The class and its other sessions are untouched.
+//   · CLASS LEVEL (the class page's roster): the class and its UPCOMING
+//     sessions — scheduled ones that have not started. Sessions already held
+//     or under way keep them as they were.
+//   · GAME DATA IS NEVER DELETED by either. A game stat belongs to the game it
+//     was scored in and stays on the athlete's profile and card; removing
+//     someone from a roster never touches a game. Wrong stats are corrected in
+//     the game itself.
+//   · A removed athlete's ATTENDANCE MARK on the session(s) they leave is
+//     cleared, so nothing stays charged for a session they are no longer on
+//     (the one redemption authority returns it).
+// Pure: it says what a change will touch, so the screens can say it first.
+enum RosterImpact {
+
+    /// Games `id` took part in across `sessions` — played games, in sessions
+    /// that happened (GameStatsReport's own rules).
+    static func games(of id: UUID, in sessions: [SessionEvent]) -> Int {
+        sessions.filter { !SessionLifecycle.didNotHappen($0) }.reduce(0) { total, session in
+            total + session.games.filter { GameStatsReport.played($0) && $0.participants[id] != nil }.count
+        }
+    }
+
+    /// `id` has an attendance mark on the session.
+    static func hasMark(_ id: UUID, in session: SessionEvent) -> Bool {
+        session.actualAttendeeIds.contains(id) || session.excusedAbsences.contains(id)
+            || session.unexcusedAbsences.contains(id)
+    }
+
+    /// A session is under way or over (its start has come): someone added to it
+    /// was there, so they are marked present; before that they are only
+    /// expected — they used to be marked present (and charged) on a session
+    /// days away, and every classmate then read "Absent" on it.
+    static func hasStarted(_ session: SessionEvent, now: Date) -> Bool {
+        session.status == .inProgress || session.status == .completed || session.startTime <= now
+    }
+
+    // MARK: Session level
+
+    struct SessionRemoval: Equatable {
+        /// Removed athletes with a mark here (it will be cleared).
+        var marked: [UUID] = []
+        /// Games they played in THIS session (kept, still counted).
+        var gamesHere = 0
+    }
+
+    static func sessionRemoval(_ ids: [UUID], from session: SessionEvent) -> SessionRemoval {
+        SessionRemoval(marked: ids.filter { hasMark($0, in: session) },
+                       gamesHere: ids.reduce(0) { $0 + games(of: $1, in: [session]) })
+    }
+
+    // MARK: Class level
+
+    struct ClassChange: Equatable {
+        var added: [UUID] = []
+        var removed: [UUID] = []
+        /// Upcoming sessions of the class (what the added join, what the
+        /// removed leave).
+        var upcoming = 0
+        /// Sessions of the class already held that the removed were expected at
+        /// or marked on — they stay on those.
+        var heldKept = 0
+        /// Games the removed played in this class — kept, still counted.
+        var gamesKept = 0
+        var isEmpty: Bool { added.isEmpty && removed.isEmpty }
+    }
+
+    static func classChange(programId: UUID, before: [UUID], after: [UUID], programs: [Program],
+                            sessions: [SessionEvent], now: Date = Date()) -> ClassChange {
+        let beforeSet = Set(before), afterSet = Set(after)
+        var change = ClassChange()
+        change.added = after.filter { !beforeSet.contains($0) }
+        change.removed = before.filter { !afterSet.contains($0) }
+        let mine = sessions.filter { $0.programId == programId }
+        change.upcoming = ProgramSessionSync.upcoming(of: programId, in: mine, now: now).count
+        let held = mine.filter { !SessionLifecycle.didNotHappen($0) && hasStarted($0, now: now) }
+        let removed = Set(change.removed)
+        change.heldKept = held.filter { s in
+            removed.contains { hasMark($0, in: s) || AttendanceMath.expectedIds(of: s, programs: programs).contains($0) }
+        }.count
+        change.gamesKept = change.removed.reduce(0) { $0 + games(of: $1, in: mine) }
+        return change
+    }
+}

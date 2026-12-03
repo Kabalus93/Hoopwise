@@ -137,17 +137,22 @@ final class SkillLevelTests: XCTestCase {
         return s
     }
 
-    func testAProgramRanksItsOwnAthletesFromItsOwnGames() {
+    /// A group ranks its own athletes, from ALL their recent games — in this
+    /// class and any other (4 Dec 2026, Luther: "all should be taken into
+    /// account"). Games older than six weeks don't count.
+    func testAGroupRanksItsAthletesFromAllTheirRecentGames() {
         let k = ids(3)
         var program = Program(name: "U10", ageGroup: .u10)
         program.enrolledStudentIds = k
-        // Three recent games: k0 scores most, k2 least. Games elsewhere don't count.
         let games = (1...3).map { session(program: program.id, daysAgo: $0, points: [k[0]: 12, k[1]: 6, k[2]: 0]) }
-        let elsewhere = (1...3).map { session(program: UUID(), daysAgo: $0, points: [k[2]: 40]) }
         let old = (1...3).map { session(program: program.id, daysAgo: 90 + $0, points: [k[2]: 40]) }
-        let tiers = SkillLevel.tiers(in: program, sessions: games + elsewhere + old, evaluations: [:])
-        XCTAssertEqual(tiers[k[0]], .better)
-        XCTAssertEqual(tiers[k[2]], .belowAverage, "games in another program, or older than six weeks, don't lift them")
+        let classOnly = SkillLevel.tiers(in: program, sessions: games + old, evaluations: [:])
+        XCTAssertEqual(classOnly[k[0]], .better)
+        XCTAssertEqual(classOnly[k[2]], .belowAverage, "games older than six weeks don't lift them")
+        // k2 also plays in another class, and plays well there.
+        let elsewhere = (1...3).map { session(program: UUID(), daysAgo: $0, points: [k[2]: 40]) }
+        let all = SkillLevel.tiers(in: program, sessions: games + elsewhere + old, evaluations: [:])
+        XCTAssertEqual(all[k[2]], .better, "their games in another class count too")
     }
 
     func testTheMapUsesThePrimaryProgramAndSkipsPrivateClients() {

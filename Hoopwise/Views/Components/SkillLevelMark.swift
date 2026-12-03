@@ -152,8 +152,8 @@ struct LevelPathSheet: View {
                     value: zh ? "每场 \(one(production))" : "\(one(production)) a game",
                     detail: s.groupProduction.map { zh ? "本组 \(one($0))" : "group \(one($0))" },
                     share: s.gameWeight)
-                Text(zh ? "比赛值 = 进球 ×2 + 篮板 + 助攻 ×1.5 +（抢断 + 盖帽）×2，取本组近六周的比赛。计时的比赛按打满全场换算（上场时间少不吃亏）。"
-                        : "A game counts baskets × 2 + rebounds + assists × 1.5 + (steals + blocks) × 2, over this group's games of the last six weeks. In games played with the clock running it is read per full game on court, so less court time is not held against them.")
+                Text(zh ? "比赛值 = 进球 ×2 + 篮板 + 助攻 ×1.5 +（抢断 + 盖帽）×2，取近六周在所有训练班打的比赛，再和本组的人比。计时的比赛按打满全场换算（上场时间少不吃亏）。"
+                        : "A game counts baskets × 2 + rebounds + assists × 1.5 + (steals + blocks) × 2, over their games of the last six weeks in every class they attend, compared with this group's. In games played with the clock running it is read per full game on court, so less court time is not held against them.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             if s.rating == nil {
@@ -162,8 +162,8 @@ struct LevelPathSheet: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
             if s.production == nil {
-                Text(zh ? "本组比赛不足 3 场，目前只看评估。"
-                        : "Fewer than three games in this group: only the ratings count for now.")
+                Text(zh ? "比赛不足 3 场，目前只看评估。"
+                        : "Fewer than three games yet: only the ratings count for now.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
@@ -242,7 +242,7 @@ struct LevelPathSheet: View {
                 Label(zh ? "评估至少 4 项技能（已评 \(rated) 项）"
                          : "Ratings on four skills or more (\(rated) rated so far)",
                       systemImage: rated >= SkillsEvaluation.minimumRated ? "checkmark.circle.fill" : "circle")
-                Label(zh ? "在本组打满 3 场比赛" : "Three games played in this group",
+                Label(zh ? "打满 3 场比赛（任何训练班）" : "Three games played (in any class)",
                       systemImage: "circle")
                 Text(zh ? "并且本组至少有 \(SkillLevel.minimumGroup) 人有数据。"
                         : "And at least \(SkillLevel.minimumGroup) athletes of the group need data to be compared.")

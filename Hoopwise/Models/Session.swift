@@ -1262,3 +1262,47 @@ struct StudentPerformanceGrader {
     // (SkillTier) is the one rating.
 }
 
+
+// MARK: - Names on screen, in the app's language (4 Dec 2026)
+// `displayName` stays English (logs, the connector, stored-value tests);
+// screens read `title`.
+extension SessionType {
+    var title: String {
+        guard LocalizationManager.shared.currentLanguage == .chinese else { return displayName }
+        switch self {
+        case .training: return "训练"
+        case .scrimmage: return "对抗赛"
+        case .gamePrep: return "赛前准备"
+        case .recovery: return "恢复"
+        case .assessment: return "测评"
+        case .teamPractice: return "球队训练"
+        case .game: return "比赛"
+        }
+    }
+}
+
+extension SessionEventStatus {
+    var title: String {
+        guard LocalizationManager.shared.currentLanguage == .chinese else { return displayName }
+        switch self {
+        case .scheduled: return "已安排"
+        case .inProgress: return "进行中"
+        case .completed: return "已完成"
+        case .cancelled: return "已取消"
+        case .skipped: return "已跳过"
+        }
+    }
+}
+
+extension SessionGameStatus {
+    var title: String {
+        guard LocalizationManager.shared.currentLanguage == .chinese else { return displayName }
+        switch self {
+        case .setup: return "设置中"
+        case .ready: return "就绪"
+        case .inProgress: return "进行中"
+        case .paused: return "暂停"
+        case .completed: return "已结束"
+        }
+    }
+}

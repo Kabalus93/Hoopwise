@@ -183,10 +183,10 @@ struct PhaseRowView: View {
                     .font(.headline)
                 
                 HStack(spacing: 8) {
-                    Label("\(phase.durationWeeks)w", systemImage: "calendar")
+                    Label(LocalizationManager.shared.currentLanguage == .chinese ? "\(phase.durationWeeks)周" : "\(phase.durationWeeks)w", systemImage: "calendar")
                     
                     if !phase.focus.isEmpty {
-                        Text(phase.focus.prefix(2).map { $0.rawValue.capitalized }.joined(separator: ", "))
+                        Text(phase.focus.prefix(2).map { $0.title }.joined(separator: ", "))
                     }
                 }
                 .font(.caption)

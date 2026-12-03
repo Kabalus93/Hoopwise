@@ -611,7 +611,7 @@ struct SessionGamesTabView: View {
                 .fill(statusColor(status))
                 .frame(width: 6, height: 6)
                 .symbolEffect(.pulse, options: .repeating, isActive: status == .inProgress)
-            Text(status.displayName)
+            Text(status.title)
                 .font(.caption2.weight(.semibold))
                 // Never "Re…" (19 Nov 2026, Luther, iPad): the word keeps its width.
                 .fixedSize()

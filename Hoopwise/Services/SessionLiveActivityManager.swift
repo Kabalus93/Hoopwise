@@ -268,7 +268,8 @@ class SessionLiveActivityManager: ObservableObject {
             phaseEnd = skillsEnd
         } else if elapsedMinutes < gameEnd {
             phase = .game
-            drillIds = curriculum.gameDrillIds
+            // Game drills only where the plan shows them (a Guide session).
+            drillIds = curriculum.guide != nil ? curriculum.gameDrillIds : []
             phaseStart = skillsEnd
             phaseEnd = gameEnd
         } else {

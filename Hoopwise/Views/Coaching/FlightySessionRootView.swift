@@ -1216,7 +1216,11 @@ struct CompactSessionRow: View {
                     Text(format.shortLabel)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(format.tint)
-                    if let program = program {
+                    // The title is usually the class's name already; the
+                    // class is named again only when the session has its own.
+                    if let program = program,
+                       !session.title.localizedCaseInsensitiveContains(program.name),
+                       !session.title.localizedCaseInsensitiveContains(program.displayName) {
                         Text("·").foregroundStyle(.tertiary)
                         Text(program.name)
                             .font(.caption)
@@ -1460,7 +1464,7 @@ nonisolated enum ProgramListGroup: Hashable {
 
     func title(chinese: Bool) -> String {
         switch self {
-        case .day(let d): d.displayName
+        case .day(let d): chinese ? ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][d.rawValue - 1] : d.displayName
         case .privateLessons: chinese ? "私教课" : "Private lessons"
         case .noFixedDay: chinese ? "没有固定上课日" : "No fixed day"
         }

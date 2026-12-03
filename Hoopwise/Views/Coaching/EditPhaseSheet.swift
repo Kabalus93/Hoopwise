@@ -131,7 +131,7 @@ struct EditPhaseSheet: View {
                     } label: {
                         HStack(spacing: 6) {
                             Image(systemName: item.icon).font(.caption.weight(.semibold))
-                            Text(item.displayName).font(.subheadline.weight(.medium))
+                            Text(item.title).font(.subheadline.weight(.medium))
                         }
                         .padding(.horizontal, 12).padding(.vertical, 8)
                         .foregroundStyle(on ? Color.white : Color.primary)

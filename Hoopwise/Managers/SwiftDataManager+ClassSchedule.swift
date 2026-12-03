@@ -9,7 +9,7 @@ extension SwiftDataManager {
     /// follows the Guide then has its phases matched and the new sessions
     /// filled. Returns how many were added.
     @discardableResult
-    func extendSchedule(programId: UUID, weeks: Int? = nil, sessions count: Int? = nil, now: Date = Date()) -> Int {
+    func extendSchedule(programId: UUID, weeks: Int? = nil, sessions count: Int? = nil, until: Date? = nil, now: Date = Date()) -> Int {
         guard var program = programs.first(where: { $0.id == programId }), !program.recurringDays.isEmpty else { return 0 }
         let cal = Calendar.current
         let mine = sessionEvents.filter { $0.programId == programId }
@@ -18,10 +18,20 @@ extension SwiftDataManager {
         let afterLast = mine.map(\.startTime).max()
             .flatMap { cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: $0)) }
         let time = program.defaultSessionTime.map { cal.dateComponents([.hour, .minute], from: $0) }
-        let starts = ClassSchedule.newStarts(weekdays: program.recurringDays,
+        let from = max(afterLast ?? today, today)
+        // Up to a date (Edit Class moved the end later): whole weeks to it,
+        // then nothing past that day.
+        var spanWeeks = weeks
+        if let until, weeks == nil, count == nil {
+            let days = cal.dateComponents([.day], from: from, to: cal.startOfDay(for: until)).day ?? -1
+            guard days >= 0 else { return 0 }
+            spanWeeks = days / 7 + 1
+        }
+        var starts = ClassSchedule.newStarts(weekdays: program.recurringDays,
                                              hour: time?.hour ?? 18, minute: time?.minute ?? 30,
-                                             weeks: weeks, count: count,
-                                             from: max(afterLast ?? today, today), taken: taken, now: now, calendar: cal)
+                                             weeks: spanWeeks, count: count,
+                                             from: from, taken: taken, now: now, calendar: cal)
+        if let until { starts = starts.filter { cal.startOfDay(for: $0) <= cal.startOfDay(for: until) } }
         guard !starts.isEmpty else { return 0 }
         let seriesId = UUID()
         for start in starts {
@@ -82,21 +92,23 @@ extension SwiftDataManager {
         fillGuideSessions(programId: programId)
     }
 
+    /// Upcoming sessions (scheduled, not started) of the class that fall
+    /// outside `start…end` (calendar days, inclusive) — what Edit Class asks
+    /// about when its dates move in.
+    func upcomingSessions(programId: UUID, outsideStart start: Date?, end: Date?, now: Date = Date()) -> [SessionEvent] {
+        let cal = Calendar.current
+        return upcomingScheduledSessions(programId: programId, now: now).filter { s in
+            let day = cal.startOfDay(for: s.startTime)
+            if let start, day < cal.startOfDay(for: start) { return true }
+            if let end, day > cal.startOfDay(for: end) { return true }
+            return false
+        }
+    }
+
     /// Scheduled sessions of the class that have not started: what archiving
     /// asks about.
     func upcomingScheduledSessions(programId: UUID, now: Date = Date()) -> [SessionEvent] {
         sessionEvents.filter { $0.programId == programId && $0.status == .scheduled && $0.startTime > now }
-    }
-
-    /// The class's roster becomes `ids` THROUGH the enrolment writers, so each
-    /// athlete's own class pointer stays in step (the class page wrote the
-    /// roster alone).
-    func setClassRoster(programId: UUID, to ids: [UUID]) {
-        guard let program = programs.first(where: { $0.id == programId }) else { return }
-        let before = Set(program.enrolledStudentIds)
-        let after = Set(ids)
-        for id in program.enrolledStudentIds where !after.contains(id) { removeStudentEnrollment(studentId: id, programId: programId) }
-        for id in ids where !before.contains(id) { addStudentEnrollment(studentId: id, programId: programId) }
     }
 
     /// The class's phases numbered 1…n oldest first. The Guide's alignment

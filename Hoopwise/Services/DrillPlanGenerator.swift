@@ -161,7 +161,12 @@ struct DrillPlanGenerator {
         }
         let warmup = keptWarmup + fill(.warmup, max(0, warmupBudget - minutes(keptWarmup)))
         let skills = keptSkills + fill(.skills, max(0, skillsBudget - minutes(keptSkills)))
-        let game = fill(.game, gameBudget)
+        // No Game-block drills (4 Dec 2026): the Plan tab shows a Game
+        // section only on a Guide session (which the Guide fills, not this
+        // engine), so the drills it picked here were stored, read by the
+        // Parent Guide and the Live Activity, and seen nowhere. The game time
+        // is the Games tab's.
+        let game: [UUID] = []
 
         let curriculum = SessionCurriculum(
             warmupDrillIds: warmup, skillDrillIds: skills, gameDrillIds: game,

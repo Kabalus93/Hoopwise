@@ -148,7 +148,7 @@ private struct PhaseTemplateDetailView: View {
                                 Stepper("\(phase.weeks) wk", value: $phase.weeks, in: 1...12)
                                     .font(.caption)
                                 Spacer()
-                                Text(phase.focus.prefix(2).map { $0.displayName }.joined(separator: ", "))
+                                Text(phase.focus.prefix(2).map { $0.title }.joined(separator: ", "))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
