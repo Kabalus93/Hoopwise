@@ -322,7 +322,10 @@ enum ProgramGuideDocument {
             endDate: program.endDate ?? phases.last?.end,
             schedule: schedule,
             venue: clean(program.locationName),
-            weeks: program.durationWeeks,
+            // The phases' own weeks when the class has phases: the class's
+            // stored number was fixed the day it was created ("8 weeks" on a
+            // class whose phases ran 26).
+            weeks: phases.isEmpty ? program.durationWeeks : phases.reduce(0) { $0 + max(1, $1.weeks) },
             sessionsPerWeek: program.recurringDays.count,
             purpose: clean(notes.purpose) ?? clean(program.description),
             programGoals: program.objectives.compactMap { clean($0) },

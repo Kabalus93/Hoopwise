@@ -3975,6 +3975,104 @@ from photos … short videos and footage that I found, saved or screen recorded
   being typed, a second device resolving the same clip, the Mac, a phone.
 Tests: SessionClipsTests, MediaDrillTests.
 
+## New Class flow reworked; the class page audited (4 Dec 2026, Luther)
+"When creating a class there is a splash screen walking the coach through the
+creation. Review it and improve it. When the moment to choose whether or not
+to use phases, suggest if Guide should be used." and "give the class page a
+good audit … not overwhelming but clear … look at training level for example,
+does it still make sense when using the guide? Dive into phases and sessions
+too … a robust engine that wastes no data or exposes redundant buttons."
+- NEW CLASS (AddProgramOnboardingView, rewritten). What was wrong: every kind
+  of class was asked every question; no weekday picked meant A SESSION EVERY
+  DAY for twelve weeks; "Use phases" made N empty phases with no dates and NO
+  sessions; days, time and length were three screens; titles were English
+  only. Now the STEPS FOLLOW THE KIND (`steps`): group / school = kind → age →
+  dates → weekly schedule → venue → athletes → HOW WILL YOU PLAN IT → review;
+  private = kind → who → age → regular slot (optional; none = no sessions,
+  lessons are booked one by one, no time of day stored) → venue → review;
+  camp or clinic (`.clinic`, new in the flow) = two dates, no days = every
+  day, no plan step; coach workshop = no age (Adult), no plan step. A group
+  class must pick a day (`blockedReason` says why Continue is off). The
+  WEEKLY SCHEDULE is one screen (day chips `newClass.day.<n>`, time, length
+  chips) with what it puts on the calendar (`newClass.count`). A row of the
+  review jumps to its step and Continue ("Done") comes straight back.
+  PLAN STEP (`PlanChoice`): FOLLOW THE HOOPWISE GUIDE — offered and
+  preselected ("Recommended") when the age has a programme (`guideAge`), with
+  its three levels (stage span, summary, draft badge; `newClass.track.C|B|A`)
+  and the level the CHOSEN ATHLETES' evaluations point at (`suggestedTrack`:
+  training level 1–2 → C, 3 → B, 4–5 → A — my mapping, a suggestion only,
+  shown with its evidence); YOUR OWN PHASES — the cycle planner
+  (CyclePlanner.plan / apply: template phases over the dates, their sessions
+  and a first plan each; the phase list is previewed); SESSION BY SESSION.
+  Creating with the Guide = sessions, then `followGuide` (phases matched,
+  sessions filled). ≤ 640 pt column on wide screens. Bilingual. DEBUG
+  HOOPWISE_NEWCLASS_STEP=schedule|plan|review (+ HOOPWISE_NEWCLASS_AGE) on
+  shot addProgram; HOOPWISE_PROGRAM=<name> picks the class on programDetail
+  (it prefers a group class now).
+- THE CLASS PAGE, what the audit found and what changed:
+  · PHASE NUMBERS 1, 3, 5, 6, 6, 7, 7: the Guide's alignment kept the old
+    phases' numbers and numbered its own after their COUNT.
+    `normalizePhaseNumbers` (oldest first — `ClassSchedule.chronological`,
+    a dateless phase by its earliest session; idempotent) runs at the end of
+    `alignGuidePhases` and when a Guide class's page opens (repairs his).
+  · SCHEDULE card (Views/Coaching/ClassScheduleCard.swift, `program.schedule`)
+    first on the page: the NEXT SESSION in one tap (`program.schedule.next`;
+    its Guide place or phase and whether it has a plan), "N ahead · scheduled
+    through <date>" (orange within three weeks of the end), All sessions (the
+    list now OPENS ON the next session — it opened a year back), and ADD
+    WEEKS 4 / 8 / 12 (`program.schedule.addWeeks`) for a class on the Guide
+    or with no phases; on the Guide also "the remaining phases need N more
+    sessions — Add the N" (`program.schedule.addGuide`). Writer
+    `extendSchedule(programId:weeks:sessions:)` (Managers/SwiftDataManager+
+    ClassSchedule.swift; pure dates in Services/ClassSchedule.swift): the
+    class's weekdays after its last session, through SessionCreation, one
+    series, never a day twice, never the past; a Guide class is then
+    re-matched and filled. Before this an open-ended class got twelve weeks
+    and nothing said they were ending, and "the phase needs N more sessions"
+    had no way to add them. A class with its OWN phases adds sessions by
+    planning its next cycle (no second way here).
+  · A CLASS ON THE GUIDE (`followsGuide`) shows NO second control for what
+    the Guide sets: no Training level card (the level is C · B · A on the
+    Guide card — the slider said "5 · Elite" under "A · Elite" and steered
+    only Generate Plan, which a Guide session does not have), no Generate
+    sessions / Manage / Add on Phases, no Plan the next cycle. "Generate
+    sessions" there was UNSAFE: it materialises any phase with no linked
+    session from dates worked out off the class's start, which the alignment
+    no longer keeps. Phase rows carry NOW and "Guide phase n"; a Guide phase
+    with no session yet reads "not scheduled" (it read "2w").
+  · Phase balance: a Guide phase is held only against the coach's own skill
+    targets (its focus areas are a rough mapping made at alignment — it said
+    "Neglected: Shooting" for a phase teaching lay-ups) and never says
+    "Generate Plan leans toward these"; a phase with no plans says so instead
+    of listing every skill as neglected.
+  · Header: no "· 8 wks" (`program.durationWeeks`, fixed at creation; the
+    Parent Guide PDF printed it too — it prints the phases' weeks now).
+  · ⋯ menu: Manage Phases removed (the Phases card has the button). The
+    phases' swipe-to-delete was inert (not a List) and is gone, with the dead
+    `generatePhasesFromTemplate`.
+  · Phase page: session titles were BLACK (unreadable in the dark); the
+    "Eagle" mascot label is the class's name.
+  · `SessionCreation` files a new session by the class's PHASES, not its
+    `usesPhases` flag (stale once phases were added later).
+  · Attention rule 6 on a Guide class reads "Add sessions · <class> — the
+    calendar runs out in N days" (it said Plan the next cycle).
+- FOUND, NOT CHANGED (told to Luther; his call): a private client's class
+  page still shows Training level, Phases and Plan the next cycle; Intensity
+  and Volume on a phase are set in Add Phase and read by nothing; Skill
+  Targets sheet is English only; the Guide card repeats its two explanations
+  on every visit; a class with no phases and no Guide gets no reminder when
+  its calendar runs out (a new attention rule needs his OK); Manage Phases'
+  reorder moves HELD sessions' dates with their phase; "Generate sessions" on
+  a class with its own phases can create sessions in a past window;
+  `Program.mascot` / `stars` / `usesPhases` / `durationWeeks` are stored and
+  now read by nothing on screen.
+- Seen on the iPad mini simulator (demo store): the kind, plan and review
+  steps; a class created through the flow on the Guide, its Schedule card,
+  phases and balance. NOT seen: the schedule step, a private or camp run,
+  Add weeks being tapped, his real class after the renumbering, the Mac,
+  a phone, Chinese. UI tests not run.
+Tests: ClassScheduleTests, SessionCreationTests.
+
 ## Words on screen: CLASS and SESSION (3 Dec 2026, Luther)
 iPad markup on the Sessions tab's "Programs" button: "Class? or Session?" —
 then: "go with Classes and Session, 训练班 everywhere".

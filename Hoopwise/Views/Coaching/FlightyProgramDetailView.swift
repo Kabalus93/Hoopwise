@@ -129,6 +129,29 @@ struct FlightyProgramDetailView: View {
     /// The Guide is for group classes; private lessons are outside it.
     private var showsGuide: Bool { !SessionPrivacy.isPrivate(program) }
 
+    /// The class follows a Guide pathway: the Guide sets its level (C · B · A),
+    /// its phases and its sessions' plans, so the page shows no second control
+    /// for any of them (4 Dec 2026 — the Training level slider, Generate
+    /// sessions, Manage, Add and Plan the next cycle all stood beside it).
+    var followsGuide: Bool { showsGuide && program.skillTargets?.guide != nil }
+
+    /// Guide phase record → its number in the pathway.
+    var guidePhaseNumbers: [UUID: Int] {
+        guard followsGuide, let ids = program.skillTargets?.guide?.guidePhaseIds else { return [:] }
+        return Dictionary(ids.map { ($0.value, $0.key) }, uniquingKeysWith: { a, _ in a })
+    }
+
+    /// The phase the class is in: the Guide's current one, else the phase
+    /// whose dates hold today.
+    var currentPhaseId: UUID? {
+        if followsGuide, let guide = program.skillTargets?.guide { return guide.guidePhaseIds[guide.phase] }
+        let now = Date()
+        return microCycles.first { p in
+            guard let a = p.startDate, let b = p.endDate else { return false }
+            return SessionIntegrity.phaseWindow(start: a, end: b, contains: now, calendar: .current)
+        }?.id
+    }
+
     /// The page; its photos show skill levels in this group (SkillTier).
     @ViewBuilder
     private var page: some View {
@@ -143,10 +166,11 @@ struct FlightyProgramDetailView: View {
                     // the people (athletes, who has outgrown the group).
                     HStack(alignment: .top, spacing: 20) {
                         VStack(spacing: 20) {
+                            ClassScheduleCard(program: program) { showingSessionsList = true }
                             if showsGuide { GuideProgramCard(program: $program) }
                             phasesSection
                             PhaseCoverageCard(program: program)
-                            ProgramLevelCard(program: $program, enrolledStudents: enrolledStudents)
+                            if !followsGuide { ProgramLevelCard(program: $program, enrolledStudents: enrolledStudents) }
                             if !program.objectives.isEmpty { objectivesSection }
                         }
                         .frame(maxWidth: .infinity)
@@ -162,12 +186,17 @@ struct FlightyProgramDetailView: View {
                     .accessibilityIdentifier("program.macLayout")
                 } else {
                 VStack(spacing: 20) {
+                    // The next session, how far the class is scheduled, more
+                    // weeks (4 Dec 2026).
+                    ClassScheduleCard(program: program) { showingSessionsList = true }
+
                     // The HoopWise Guide (1 Dec 2026): a group class can follow
                     // a pathway whose phases fill its sessions.
                     if showsGuide { GuideProgramCard(program: $program) }
 
-                    // Training level — read by the session plan generator.
-                    ProgramLevelCard(program: $program, enrolledStudents: enrolledStudents)
+                    // Training level — read by the session plan generator. A
+                    // class on the Guide has its level there (C · B · A).
+                    if !followsGuide { ProgramLevelCard(program: $program, enrolledStudents: enrolledStudents) }
 
                     // Training phases - PRIMARY CONTENT
                     phasesSection
@@ -214,15 +243,8 @@ struct FlightyProgramDetailView: View {
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailingCompat) {
                 Menu {
-                    Button {
-                        showingManagePhases = true
-                    } label: {
-                        Label(
-                            LocalizationManager.shared.currentLanguage == .chinese ? "管理阶段" : "Manage Phases",
-                            systemImage: "square.stack.3d.up"
-                        )
-                    }
-
+                    // Manage Phases is the button on the Phases card (it was
+                    // here too — one way to it is enough).
                     Button(action: { showingSkillTargets = true }) {
                         Label(
                             LocalizationManager.shared.currentLanguage == .chinese ? "技能目标" : "Skill Targets",
@@ -291,6 +313,9 @@ struct FlightyProgramDetailView: View {
         .onAppear {
             selectedStudentIds = Set(program.enrolledStudentIds)
             refreshProgramFromDataManager()
+            // A class aligned to the Guide before 4 Dec 2026 has phases
+            // numbered 1, 3, 5, 6, 6, 7, 7: put them in order once.
+            if followsGuide { dataManager.normalizePhaseNumbers(programId: program.id) }
         }
         // Always pick up upstream writes — without this, opening the same
         // program from two different entry points (programs list +
@@ -448,13 +473,6 @@ struct FlightyProgramDetailView: View {
         dismiss()
     }
 
-    /// Phase delete orphans its sessions, in the manager. This used to be the
-    /// ONE of four call sites that deleted them — which is exactly why the
-    /// same action behaved differently depending on where you invoked it.
-    private func deletePhase(_ phase: MicroCycle) {
-        dataManager.deleteMicroCycle(phase)
-    }
-    
     /// Refresh the program state from dataManager to ensure we have latest data
     private func refreshProgramFromDataManager() {
         if let updatedProgram = dataManager.programs.first(where: { $0.id == program.id }) {
@@ -518,7 +536,9 @@ struct FlightyProgramDetailView: View {
 
                     }
 
-                    Text(scheduleDisplay + " · " + (isChinese ? "\(program.durationWeeks) 周" : "\(program.durationWeeks) wks"))
+                    // No "· 8 wks": that number was fixed the day the class was
+                    // made and never followed its phases or its calendar.
+                    Text(scheduleDisplay)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
@@ -822,7 +842,13 @@ extension FlightyProgramDetailView {
                     count: microCycles.count
                 )
                 Spacer()
-                if hasEmptyPhases && !program.recurringDays.isEmpty {
+                if followsGuide {
+                    Label(isChinese ? "按训练指南" : "From the Guide", systemImage: "point.topleft.down.to.point.bottomright.curvepath")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("program.phases.fromGuide")
+                }
+                if !followsGuide, hasEmptyPhases && !program.recurringDays.isEmpty {
                     Button {
                         let n = dataManager.materializeMissingSessions(forProgramId: program.id)
                         if n > 0 { HapticFeedback.notification(.success) }
@@ -839,7 +865,7 @@ extension FlightyProgramDetailView {
                 // Reorder, rename and delete phases (PhasesListView — it lived
                 // only in the ⋯ menu; 18 Nov 2026, Luther: "add a button to
                 // manage phases").
-                if !microCycles.isEmpty {
+                if !microCycles.isEmpty, !followsGuide {
                     Button {
                         showingManagePhases = true
                     } label: {
@@ -852,19 +878,24 @@ extension FlightyProgramDetailView {
                     .tint(programColor)
                     .accessibilityIdentifier("program.managePhases")
                 }
-                Button {
-                    showingAddPhase = true
-                } label: {
-                    Label(isChinese ? "添加" : "Add", systemImage: "plus")
-                        .font(.caption.weight(.semibold))
-                        .labelStyle(.titleAndIcon)
+                if !followsGuide {
+                    Button {
+                        showingAddPhase = true
+                    } label: {
+                        Label(isChinese ? "添加" : "Add", systemImage: "plus")
+                            .font(.caption.weight(.semibold))
+                            .labelStyle(.titleAndIcon)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .tint(programColor)
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-                .tint(programColor)
             }
 
-            if microCycles.isEmpty {
+            if microCycles.isEmpty, followsGuide {
+                Text(isChinese ? "日历上有课之后，训练指南的阶段会出现在这里。" : "The Guide's phases appear here once the class has sessions on its calendar.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            } else if microCycles.isEmpty {
                 phasesEmptyState
             } else {
                 VStack(spacing: 8) {
@@ -879,15 +910,21 @@ extension FlightyProgramDetailView {
                             phaseRow(cycle)
                         }
                         .buttonStyle(.plain)
-                        .swipeActions(edge: .trailing) {
-                            Button(role: .destructive) { deletePhase(cycle) } label: {
-                                Label(isChinese ? "删除" : "Delete", systemImage: "trash")
-                            }
-                        }
+                    }
+                    if followsGuide {
+                        let hasOlder = microCycles.contains { guidePhaseNumbers[$0.id] == nil }
+                        Text((isChinese ? "这些阶段跟着训练指南走（每阶段20节实际上的课），在上面的指南卡片里更换路径或阶段。"
+                                        : "These phases follow the Guide, 20 held sessions each; change the pathway or the phase on the Guide card above.")
+                             + (hasOlder ? (isChinese ? "更早的阶段是开始按指南上课之前的记录。" : " Earlier phases are the record from before the class followed it.") : ""))
+                            .font(.caption).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, 2)
                     }
                     // Every cycle has a target date; the next one starts the
                     // day after the last phase (and is what the attention
-                    // reminder points at).
+                    // reminder points at). Not on a Guide class: its phases
+                    // are the Guide's, and more sessions come from Schedule.
+                    if !followsGuide {
                     Button {
                         showingCyclePlanner = true
                     } label: {
@@ -899,6 +936,7 @@ extension FlightyProgramDetailView {
                     .tint(programColor)
                     .padding(.top, 4)
                     .accessibilityIdentifier("cycle.planNext")
+                    }
                 }
             }
         }
@@ -978,6 +1016,19 @@ extension FlightyProgramDetailView {
                     .lineLimit(1)
 
                 HStack(spacing: 6) {
+                    if cycle.id == currentPhaseId {
+                        Text(isChinese ? "进行中" : "NOW")
+                            .font(.caption2.weight(.bold))
+                            .padding(.horizontal, 6).padding(.vertical, 1)
+                            .background(programColor, in: Capsule())
+                            .foregroundStyle(.white)
+                            .accessibilityIdentifier("program.phase.now")
+                    }
+                    if let n = guidePhaseNumbers[cycle.id] {
+                        Text(isChinese ? "指南第 \(n) 阶段" : "Guide phase \(n)")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(programColor)
+                    }
                     if !cycle.focus.isEmpty {
                         Text(cycle.focus.prefix(2).map { $0.displayName }.joined(separator: ", "))
                             .font(.caption)
@@ -994,7 +1045,11 @@ extension FlightyProgramDetailView {
 
             Spacer(minLength: 4)
 
-            Text(isChinese ? "\(cycle.durationWeeks) 周" : "\(cycle.durationWeeks)w")
+            // A Guide phase with no session on the calendar yet has no dates:
+            // say so (it read "2w", a placeholder).
+            Text(cycle.startDate == nil && guidePhaseNumbers[cycle.id] != nil
+                 ? (isChinese ? "未排课" : "not scheduled")
+                 : (isChinese ? "\(cycle.durationWeeks) 周" : "\(cycle.durationWeeks)w"))
                 .font(.caption.weight(.medium).monospacedDigit())
                 .foregroundStyle(.tertiary)
 
@@ -1005,26 +1060,6 @@ extension FlightyProgramDetailView {
         .padding(.horizontal, 10)
         .padding(.vertical, 8)
         .background(.quaternary, in: .rect(cornerRadius: 10))
-    }
-
-    private func generatePhasesFromTemplate() {
-        let templates = PhaseTemplateStore.shared.defaultPhases(for: program.ageGroup)
-        guard !templates.isEmpty else { return }
-        let cal = Calendar.current
-        var cursor: Date = program.startDate ?? cal.startOfDay(for: Date())
-        for (i, template) in templates.enumerated() {
-            let phase = template.instantiate(
-                programId: program.id,
-                phaseNumber: microCycles.count + i + 1,
-                startingOn: cursor
-            )
-            dataManager.addMicroCycle(phase)
-            // Materialize the phase's sessions on the program's recurring
-            // weekday(s) so the calendar reflects the schedule immediately.
-            dataManager.materializeSessions(for: phase)
-            let endDate = cal.date(byAdding: .day, value: template.weeks * 7, to: cursor) ?? cursor
-            cursor = cal.date(byAdding: .day, value: 1, to: endDate) ?? endDate
-        }
     }
 }
 
@@ -1150,11 +1185,13 @@ struct FlightyMicroCycleDetailView: View {
                     .padding(.vertical, 4)
                     .background(accentColor.opacity(0.14), in: Capsule())
 
+                // The class's name (it was the mascot's — "Eagle" on every
+                // class, a field no screen sets any more).
                 if let program {
-                    Label(program.mascot.displayName, systemImage: program.mascot.icon)
+                    Text(program.resolvedDisplayName(in: dataManager.programs))
                         .font(.caption.weight(.medium))
-                        .labelStyle(.titleAndIcon)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
                 }
             }
 
@@ -1345,7 +1382,8 @@ struct FlightyPhaseSessionRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(session.title)
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(isPast ? .gray : .black)
+                    // .primary — it was black, unreadable in the dark.
+                    .foregroundStyle(isPast ? Color.secondary : Color.primary)
                     .lineLimit(1)
                 
                 HStack(spacing: 10) {
@@ -1385,8 +1423,7 @@ struct FlightyPhaseSessionRow: View {
                 .foregroundColor(.gray.opacity(0.4))
         }
         .padding(12)
-        .background(Color.gray.opacity(0.04))
-        .cornerRadius(12)
+        .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 12))
     }
     
     private var statusColor: Color {
@@ -1711,7 +1748,11 @@ struct ProgramSessionsListView: View {
 
     var body: some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        return List {
+        // Opens on the next session (it opened on the first one ever held, a
+        // year of scrolling from today).
+        let nextId = ClassSchedule.summary(programId: program.id, sessions: dataManager.sessionEvents).next?.id
+        return ScrollViewReader { proxy in
+        List {
             if sessions.isEmpty {
                 Section {
                     ContentUnavailableView(
@@ -1731,6 +1772,8 @@ struct ProgramSessionsListView: View {
                                 FlightyPhaseSessionRow(session: session, accentColor: accentColor)
                             }
                             .buttonStyle(.plain)
+                            .id(session.id)
+                            .listRowBackground(session.id == nextId ? Color.accentColor.opacity(0.10) : nil)
                         }
                     } header: {
                         HStack(spacing: 6) {
@@ -1752,6 +1795,11 @@ struct ProgramSessionsListView: View {
         .filmRoomList()
         .navigationTitle(isChinese ? "课程" : "Sessions")
         .navigationBarTitleDisplayModeCompat(.inline)
+        .onAppear {
+            guard let nextId else { return }
+            DispatchQueue.main.async { proxy.scrollTo(nextId, anchor: .center) }
+        }
+        }
     }
 }
 

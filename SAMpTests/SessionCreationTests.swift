@@ -179,11 +179,23 @@ final class SessionCreationTests: XCTestCase {
                        "The generator generates FOR a phase; deriving would drop the link.")
     }
 
+    /// A class with no phases files its sessions in none.
     func testNoPhaseWhenTheProgramIsPlanless() {
         let result = plan(intent(.program(programId)),
                           programs: [groupProgram(usesPhases: false)],
-                          phases: [phase(covering: friday)])
+                          phases: [])
         XCTAssertNil(result.event.microCycleId)
+    }
+
+    /// The phases decide, not the flag chosen at creation (4 Dec 2026): a
+    /// class made "without phases" that gained phases since — it follows the
+    /// Guide now — files a new session by its date like any other.
+    func testAClassMadeWithoutPhasesFilesByDateOnceItHasPhases() {
+        let covering = phase(covering: friday)
+        let result = plan(intent(.program(programId)),
+                          programs: [groupProgram(usesPhases: false)],
+                          phases: [covering])
+        XCTAssertEqual(result.event.microCycleId, covering.id)
     }
 
     func testUnassignedStaysProgramLessAndDerivesNothing() {

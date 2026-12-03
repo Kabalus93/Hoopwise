@@ -453,7 +453,10 @@ enum SheetGalleryDebug {
             // The first program's page: hero header, mascot/category tile.
             // HOOPWISE_DEMO_GUIDE=U10-C (demo store only) makes it follow the
             // Guide first (1 Dec 2026).
-            if let program = dm.programs.first {
+            // A group class first (HOOPWISE_PROGRAM=<name> picks one).
+            let wanted = ProcessInfo.processInfo.environment["HOOPWISE_PROGRAM"]
+            if let program = dm.programs.first(where: { $0.name == wanted })
+                ?? dm.programs.first(where: { !SessionPrivacy.isPrivate($0) }) ?? dm.programs.first {
                 let _ = DemoGuideOnce.follow(program.id, dm: dm)
                 NavigationStack { FlightyProgramDetailView(program: program) }
             } else {

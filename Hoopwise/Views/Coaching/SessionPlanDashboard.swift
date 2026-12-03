@@ -177,7 +177,12 @@ struct PhaseCoverageCard: View {
                 minutes[axis, default: 0] += v
             }
         }
-        let target = PlanCoverage.target(phaseFocus: phase.focus, skillTargets: program.skillTargets)
+        // One of the Guide's own phases: its focus areas are a rough mapping
+        // of the Guide's skills made when the phases were matched, not a
+        // target the coach set — only the coach's skill targets are held
+        // against it (it flagged Shooting in a phase that teaches lay-ups).
+        let guidePhase = program.skillTargets?.guide?.guidePhaseIds.values.contains(phase.id) ?? false
+        let target = PlanCoverage.target(phaseFocus: guidePhase ? [] : phase.focus, skillTargets: program.skillTargets)
         let neglected = PlanCoverage.neglected(plan: minutes, target: target)
         let leans = PlanCoverage.emphasis(minutes).prefix(3)
 
@@ -217,11 +222,23 @@ struct PhaseCoverageCard: View {
                         Text((isChinese ? "侧重：" : "Leans on: ") + leans.map(\.title).joined(separator: ", "))
                             .font(.subheadline)
                     }
-                    if !neglected.isEmpty {
-                        Text((isChinese ? "被忽略：" : "Neglected: ") + neglected.map(\.title).joined(separator: ", "))
+                    if planned.isEmpty {
+                        // Nothing planned is not "everything neglected".
+                        Text(isChinese ? "这个阶段的课还没有计划。" : "No session of this phase has a plan yet.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                    } else if !neglected.isEmpty {
+                        // A class on the Guide has no Generate Plan: its
+                        // sessions are the Guide's, so this is information.
+                        let guided = program.skillTargets?.guide != nil
+                        Text((guided ? (isChinese ? "用时较少：" : "Little time on: ")
+                                     : (isChinese ? "被忽略：" : "Neglected: ")) + neglected.map(\.title).joined(separator: ", "))
                             .font(.subheadline.weight(.medium)).foregroundStyle(.orange)
-                        Text(isChinese ? "生成计划时会补上这些。" : "Generate Plan leans toward these.")
+                        Text(guided
+                             ? (isChinese ? "这些课由训练指南安排。想多练这些，就在某节课里加上自己的训练，只留在那节课。"
+                                          : "The Guide sets these sessions. For more of these, add a drill of your own to a session; it stays in that session.")
+                             : (isChinese ? "生成计划时会补上这些。" : "Generate Plan leans toward these."))
                             .font(.caption).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     } else if target != nil && !planned.isEmpty {
                         Label(isChinese ? "覆盖了阶段重点" : "Covers the phase focus", systemImage: "checkmark.circle.fill")
                             .font(.footnote.weight(.medium)).foregroundStyle(.green)

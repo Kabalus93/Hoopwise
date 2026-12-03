@@ -208,7 +208,11 @@ enum SessionCreation {
                               location: location, roster: roster,
                               title: "", defaultCoachId: defaultCoachId)
         var phaseId: UUID? = intent.phase
-        if phaseId == nil, program.usesPhases {
+        // By the class's PHASES, not its `usesPhases` flag: the flag is what
+        // the coach chose when creating the class and went stale the day
+        // phases were added (a class made "without phases" that later followed
+        // the Guide never had a new session filed in a phase).
+        if phaseId == nil {
             if case .assign(let id) = PhaseAssignment.derive(session: draft,
                                                              phases: phases,
                                                              calendar: calendar) {

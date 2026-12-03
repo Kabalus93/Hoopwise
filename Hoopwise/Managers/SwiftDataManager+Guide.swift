@@ -127,6 +127,9 @@ extension SwiftDataManager {
         targets.guide = guide
         program.skillTargets = targets
         updateProgram(program)
+        // Old phases kept their numbers and the Guide's were numbered after
+        // their count (1, 3, 5, 6, 6, 7, 7): number them all oldest first.
+        normalizePhaseNumbers(programId: programId)
         return plan
     }
 

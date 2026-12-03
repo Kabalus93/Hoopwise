@@ -422,11 +422,20 @@ enum AttentionEngine {
             let lastEnd = start.addingTimeInterval(-86_400)
             guard lastEnd <= horizon, lastEnd.addingTimeInterval(7 * 86_400) > now else { continue }
             let days = max(0, Calendar.current.dateComponents([.day], from: now, to: lastEnd).day ?? 0)
+            // A class that follows the Guide has no cycle to plan: its phases
+            // end where its calendar does, so what it needs is more sessions.
+            let followsGuide = program.skillTargets?.guide != nil
             items.append(Item(
                 key: "nextCycle:\(program.id):\(dayStamp(lastEnd))",
                 kind: .nextCycle, category: .plan,
-                title: isChinese ? "规划下一周期 · \(program.name)" : "Plan the next cycle · \(program.name)",
-                subtitle: lastEnd < now
+                title: followsGuide
+                    ? (isChinese ? "添加课程 · \(program.name)" : "Add sessions · \(program.name)")
+                    : (isChinese ? "规划下一周期 · \(program.name)" : "Plan the next cycle · \(program.name)"),
+                subtitle: followsGuide
+                    ? (lastEnd < now
+                        ? (isChinese ? "日历上已经没有课了" : "No sessions left on the calendar")
+                        : (isChinese ? "日历上的课 \(days) 天后排完" : "The calendar runs out in \(days) days"))
+                    : lastEnd < now
                     ? (isChinese ? "当前周期已结束" : "The cycle has ended")
                     : (isChinese ? "当前周期 \(days) 天后结束" : "Cycle ends in \(days) days"),
                 urgency: lastEnd < now ? 2 : 1,
