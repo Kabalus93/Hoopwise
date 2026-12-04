@@ -45,6 +45,8 @@ struct FlightySessionPageView: View {
     /// saved as ONE write (`flushAttendanceMarks`), not one full save and
     /// reload per tap.
     @State private var pendingMarks: [UUID: AttendanceMark] = [:]
+    /// The athlete being taken off this session (asked first).
+    @State private var removingFromSession: Student?
     @State private var markFlush: Task<Void, Never>?
     @State private var confirmingAllPresent = false
     @Environment(\.scenePhase) private var scenePhase
@@ -408,6 +410,7 @@ struct FlightySessionPageView: View {
                             Button(action: { showingManageStudents = true }) {
                                 Label(LocalizationManager.shared.currentLanguage == .chinese ? "管理学员" : "Manage Students", systemImage: "person.2.badge.gearshape")
                             }
+                            .accessibilityIdentifier("session.manageStudents")
                         }
 
                         allPresentMenuItem
@@ -568,16 +571,26 @@ struct FlightySessionPageView: View {
                 saveSession()
             }
         }
+        .alert(isChinese ? "从这节课移出？" : "Remove from this session?",
+               isPresented: Binding(get: { removingFromSession != nil }, set: { if !$0 { removingFromSession = nil } })) {
+            Button(isChinese ? "移出" : "Remove", role: .destructive) {
+                if let student = removingFromSession { removeFromThisSession(student) }
+                removingFromSession = nil
+            }
+            .accessibilityIdentifier("attendance.confirmRemove")
+            Button(isChinese ? "取消" : "Cancel", role: .cancel) { removingFromSession = nil }
+        } message: {
+            Text(removalAlertMessage)
+        }
         .sheet(isPresented: $showingManageStudents) {
             ManageSessionStudentsSheet(session: session) { roster in
                 // Session level: this session's roster only; anyone taken
                 // off has their mark here cleared and what it charged
                 // returned; their games stay (SwiftDataManager+Roster).
+                let before = Set(AttendanceMath.expectedIds(of: session, programs: dataManager.programs))
+                settlePendingMarks(dropping: before.subtracting(roster))
                 dataManager.setSessionRoster(sessionId: session.id, to: roster)
-                refreshSessionFromStore()
-                if let fresh = dataManager.sessionEvents.first(where: { $0.id == session.id }) {
-                    session.attendeeIds = fresh.attendeeIds
-                }
+                takeRosterFromStore()
             }
             .environmentObject(dataManager)
         }
@@ -2305,6 +2318,7 @@ struct FlightySessionPageView: View {
                 Label(isChinese ? "拍照" : "Photo", systemImage: "camera.fill")
             }
             #endif
+            if accessMode.canTakeAttendance { removeFromSessionButton(student) }
         }
         .accessibilityIdentifier("attendance.card")
     }
@@ -3158,6 +3172,7 @@ struct FlightySessionPageView: View {
                 AttendanceMarkMenu(mark: attendanceState) { newMark in
                     setAttendanceState(for: student.id, state: newMark)
                 }
+                removeFromSessionButton(student)
             }
         }
         .padding(.horizontal, 16)
@@ -3171,12 +3186,66 @@ struct FlightySessionPageView: View {
             }
             .tint(Color.accentColor)
         }
-        // No trailing swipe (October 2026, Luther): Clear duplicated the
-        // switch's middle position and the long-press menu, and Refund lives
-        // on the contract sheet's "Sessions deducted" list.
+        // Trailing: Remove from this session (4 Dec 2026, Luther: unticking
+        // in Manage Students was the only way, and it "did not do a thing").
+        // Clear and Refund stay off it (October 2026: redundant).
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            if accessMode.canTakeAttendance {
+                Button {
+                    removingFromSession = student
+                } label: {
+                    Label(isChinese ? "移出" : "Remove", systemImage: "person.badge.minus")
+                }
+                .tint(.red)
+                .accessibilityIdentifier("attendance.remove")
+            }
+        }
         #endif
     }
     
+    // MARK: - Remove from this session
+
+    private func removeFromSessionButton(_ student: Student) -> some View {
+        Button(role: .destructive) {
+            removingFromSession = student
+        } label: {
+            Label(isChinese ? "移出这节课" : "Remove from This Session", systemImage: "person.badge.minus")
+        }
+    }
+
+    /// Takes one athlete off THIS session (the class is untouched): their
+    /// mark here is cleared and refunded, their games stay.
+    private func removeFromThisSession(_ student: Student) {
+        settlePendingMarks(dropping: [student.id])
+        dataManager.removeStudentsFromSessionOnly(sessionId: session.id, studentIds: [student.id])
+        takeRosterFromStore()
+    }
+
+    /// Marks tapped and not yet written: those of athletes leaving the session
+    /// are dropped (written after the removal they would mark — and charge —
+    /// them again), the rest are written now.
+    private func settlePendingMarks(dropping ids: Set<UUID>) {
+        for id in ids { pendingMarks.removeValue(forKey: id) }
+        flushAttendanceMarks()
+    }
+
+    /// The roster and marks as stored, after a roster write.
+    private func takeRosterFromStore() {
+        refreshSessionFromStore()
+        guard let fresh = dataManager.sessionEvents.first(where: { $0.id == session.id }) else { return }
+        session.attendeeIds = fresh.attendeeIds
+        session.actualAttendeeIds = fresh.actualAttendeeIds
+        session.excusedAbsences = fresh.excusedAbsences
+        session.unexcusedAbsences = fresh.unexcusedAbsences
+    }
+
+    private var removalAlertMessage: String {
+        guard let student = removingFromSession else { return "" }
+        return RosterImpact.sessionRemovalMessage(names: [student.primaryDisplayName],
+                                                  removal: RosterImpact.sessionRemoval([student.id], from: session),
+                                                  chinese: isChinese)
+    }
+
     // MARK: - Attendance State
     
     private func setAttendanceState(for studentId: UUID, state: AttendanceMark) {
@@ -4468,6 +4537,8 @@ struct ManageSessionStudentsSheet: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("sessionRoster.row")
+                        .accessibilityAddTraits(isSelected ? .isSelected : [])
                         .sensoryFeedback(.selection, trigger: isSelected)
                         .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                     }
@@ -4507,6 +4578,10 @@ struct ManageSessionStudentsSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(isChinese ? "完成" : "Done") { done() }
                     .fontWeight(.semibold)
+                    .accessibilityIdentifier("sessionRoster.done")
+                    // An empty stored roster means "the class's roster": it
+                    // would bring everyone back, not leave nobody.
+                    .disabled(draft.isEmpty && classRoster?.isEmpty == false)
                 }
             }
         }
@@ -4527,17 +4602,7 @@ struct ManageSessionStudentsSheet: View {
     /// Says what leaving this session does — and that no game data is deleted.
     private var removalMessage: String {
         let names = removedNow.compactMap { id in dataManager.students.first { $0.id == id }?.primaryDisplayName }
-        let who = names.prefix(3).joined(separator: isChinese ? "、" : ", ") + (names.count > 3 ? (isChinese ? " 等 \(names.count) 人" : " and \(names.count - 3) more") : "")
-        var lines = [isChinese ? "\(who)只离开这节课；训练班和其他课不变。" : "\(who) leave this session only; the class and its other sessions are unchanged."]
-        if let r = confirmingRemoval, !r.marked.isEmpty {
-            lines.append(isChinese ? "他们在这节课的考勤会清除，已扣的课时退回。" : "Their attendance mark here is cleared, and any session it charged goes back to their balance.")
-        }
-        let games = confirmingRemoval?.gamesHere ?? 0
-        lines.append(games > 0
-            ? (isChinese ? "他们在这节课的 \(games) 场比赛数据保留，照常计入个人资料——不会自动删除。数据有误请在那场比赛里改。"
-                         : "Their stats from \(games) game\(games == 1 ? "" : "s") in this session stay and still count on their profile — nothing is deleted. If a stat is wrong, correct it in that game.")
-            : (isChinese ? "他们在这节课没有比赛数据；其他比赛数据都保留。" : "They have no game stats in this session; all their other game stats stay."))
-        return lines.joined(separator: "\n\n")
+        return RosterImpact.sessionRemovalMessage(names: names, removal: confirmingRemoval ?? .init(), chinese: isChinese)
     }
 }
 

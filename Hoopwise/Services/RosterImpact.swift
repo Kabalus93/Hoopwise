@@ -61,6 +61,25 @@ enum RosterImpact {
                        gamesHere: ids.reduce(0) { $0 + games(of: $1, in: [session]) })
     }
 
+    /// What taking `names` off one session does, in words — the class stays,
+    /// the mark is cleared and refunded, no game data is deleted.
+    static func sessionRemovalMessage(names: [String], removal: SessionRemoval, chinese: Bool) -> String {
+        let who = names.prefix(3).joined(separator: chinese ? "、" : ", ")
+            + (names.count > 3 ? (chinese ? " 等 \(names.count) 人" : " and \(names.count - 3) more") : "")
+        var lines = [chinese ? "\(who)只离开这节课；训练班和其他课不变。"
+                             : "\(who) \(names.count == 1 ? "leaves" : "leave") this session only; the class and its other sessions are unchanged."]
+        if !removal.marked.isEmpty {
+            lines.append(chinese ? "这节课的考勤会清除，已扣的课时退回。"
+                                 : "The attendance mark here is cleared, and any session it charged goes back to the balance.")
+        }
+        let games = removal.gamesHere
+        lines.append(games > 0
+            ? (chinese ? "这节课的 \(games) 场比赛数据保留，照常计入个人资料——不会自动删除。数据有误请在那场比赛里改。"
+                       : "Stats from \(games) game\(games == 1 ? "" : "s") in this session stay and still count on the profile — nothing is deleted. If a stat is wrong, correct it in that game.")
+            : (chinese ? "这节课没有比赛数据；其他比赛数据都保留。" : "No game stats in this session; all other game stats stay."))
+        return lines.joined(separator: "\n\n")
+    }
+
     // MARK: Class level
 
     struct ClassChange: Equatable {

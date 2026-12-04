@@ -4298,7 +4298,22 @@ attend more than one class? (I prefer that it all should be taken into account)"
 - Seen on the iPad mini simulator: Add Session's first step only (taps did not
   reach the sheet). NOT seen: the add / remove questions, Edit Class's date
   question, the cycle warning, the Mac tab.
-Tests: RosterImpactTests, SkillLevelTests.
+- REMOVING FROM A SESSION, SECOND PASS (same day, Luther: "what's the path to
+  remove a student? unticking … did not do a thing"). On builds up to 198,
+  Manage Students changed only who was EXPECTED; the roster shows expected ∪
+  everyone MARKED, so an athlete with a mark (present, excused, absent) stayed.
+  Build 200 clears the mark; now also: a direct REMOVE on each roster row —
+  phone: trailing swipe (`attendance.remove`) and the long-press menu; iPad /
+  Mac cards: the card's menu "Remove from This Session" — with the same
+  question (`attendance.confirmRemove`, words from
+  `RosterImpact.sessionRemovalMessage`); marks tapped and not yet written for
+  the removed athlete are DROPPED before the removal (written after it they
+  marked — and charged — them again; `settlePendingMarks`); Done in Manage
+  Students is off when unticking everyone on a class session (an empty stored
+  roster means the class's roster — everyone would come back). Seen on the
+  iPad mini by SessionRosterRemoveUITests (tick to add, all present, untick,
+  confirm, the athlete leaves the list). Not seen: the swipe and the card menu.
+Tests: RosterImpactTests, SkillLevelTests, SessionRosterRemoveUITests.
 
 ## Words on screen: CLASS and SESSION (3 Dec 2026, Luther)
 iPad markup on the Sessions tab's "Programs" button: "Class? or Session?" —
