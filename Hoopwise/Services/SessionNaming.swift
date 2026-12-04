@@ -47,11 +47,16 @@ enum SessionNaming {
             }
             // A class that did not happen is not a step of the plan: the next
             // one takes its number (its plan moved there — SessionPlanShift).
+            // A recovery session is not a step either (4 Dec 2026): it is
+            // named "<phase> · Recovery" and the steps around it keep counting.
+            let isChinese = LocalizationManager.shared.currentLanguage == .chinese
+            if !session.sessionType.countsInPhase {
+                return "\(phase.title) · \(session.sessionType.title)"
+            }
             let siblings = allSessions
-                .filter { $0.microCycleId == phase.id && !SessionLifecycle.didNotHappen($0) }
+                .filter { $0.microCycleId == phase.id && !SessionLifecycle.didNotHappen($0) && $0.sessionType.countsInPhase }
                 .sorted { $0.date < $1.date }
             let position = (siblings.firstIndex { $0.id == session.id }).map { $0 + 1 }
-            let isChinese = LocalizationManager.shared.currentLanguage == .chinese
             guard let position else { return phase.title }
             return isChinese
                 ? "\(phase.title) · 第 \(position)/\(siblings.count) 次"

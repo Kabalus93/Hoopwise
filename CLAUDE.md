@@ -4315,6 +4315,46 @@ attend more than one class? (I prefer that it all should be taken into account)"
   confirm, the athlete leaves the list). Not seen: the swipe and the card menu.
 Tests: RosterImpactTests, SkillLevelTests, SessionRosterRemoveUITests.
 
+## Kinds of session DO different things (4 Dec 2026, Luther)
+"What's the difference between the types of sessions … most of them seem to
+be doing the same thing. make it mean something … their differences should
+be in their functions." Before: Training, Scrimmage, Game Prep, Recovery and
+Assessment differed only by icon, header court, Home tint and (scrimmage /
+game prep) coaches playing; the plan engine never read the type; the type
+could not be changed after creation. Now (`SessionType.purpose` says it in
+Add Session and Edit Details; `ownTypes` = the five):
+- TRAINING — as before.
+- SCRIMMAGE — opens on the GAMES tab (`FlightySessionPageView.openingTab`);
+  Generate makes a warm-up of at most 20 min and no Skills (`TypeShape`);
+  no Skills block or plan balance on the Plan tab (`hasSkillsBlock`, unless
+  the session already holds skills drills); coaches can play.
+- GAME PREP — opens on Plan with `GamePrepCard` (Views/Coaching/
+  SessionTypeCards.swift, `session.gamePrep`): pick a coming team GAME (its
+  keys, our defense, opponent notes and players, and "Add them to this plan"
+  for its plays — read live from that game's plan) or type an opponent with
+  keys and notes. Stored as `SessionCurriculum.prep: GamePrep` (own key,
+  written only when set; kept by Generate and when plans move on). Generate
+  leans to game IQ, defense and playmaking (gap 1.2) and says so.
+- RECOVERY — Add Session sets 45 min; Generate plans the WHOLE length as
+  "LIGHT WORK" from routine-block warm-up / footwork / ball-movement drills
+  (a coach's own: warm-up or cool-down category); no Skills, no balance, NO
+  GAMES TAB (unless it already holds a game — `showsGamesTab`); NOT a step
+  of its phase: named "<phase> · Recovery" and skipped by "Session N of M"
+  (`countsInPhase`, SessionNaming).
+- ASSESSMENT — opens on Plan with `AssessmentCard` (`session.assessment`):
+  the TESTS to tick (Guide phase checks, tracked shooting drills, the coach's
+  tracked drills — `DrillItem.isTest`), which go into Skills where each row
+  records results as before; Generate makes a ≤ 15 min warm-up and keeps only
+  tests in Skills; EVALUATE EVERYONE (`assessment.evaluate`) →
+  `EvaluateEveryoneSheet`: the roster one athlete after another with the
+  eight sliders out (AthleteSkillsEvaluationCard, its own Save), Previous /
+  Next; "n of N evaluated today".
+- EDIT DETAILS has a Type row (`editSession.type`) for the five; a team
+  practice and a game stay what they are.
+- Add Session: the step list no longer scrolls up under the progress bar.
+- Billing is unchanged: a class's session is charged whatever its kind.
+Tests: SessionTypeTests. Seen on the iPad mini: a scrimmage opening on its Games tab. Not seen: the Game Prep and Assessment cards, the evaluate sheet, the type row.
+
 ## Words on screen: CLASS and SESSION (3 Dec 2026, Luther)
 iPad markup on the Sessions tab's "Programs" button: "Class? or Session?" —
 then: "go with Classes and Session, 训练班 everywhere".

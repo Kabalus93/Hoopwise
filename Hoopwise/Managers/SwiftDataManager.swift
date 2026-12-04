@@ -5612,6 +5612,7 @@ extension SwiftDataManager {
             next.coachIds = own.coachIds
             next.teamId = own.teamId
             next.gamePlan = own.gamePlan
+            next.prep = own.prep
             session.curriculum = next
             updateSessionEvent(session)
             if program.skillTargets?.guide != nil { fillGuideSessions(programId: programId) }

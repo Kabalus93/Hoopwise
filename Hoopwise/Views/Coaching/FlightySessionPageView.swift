@@ -27,7 +27,7 @@ struct FlightySessionPageView: View {
         _session = State(initialValue: session)
         self.accessMode = accessMode
         self.embeddedInSplit = embeddedInSplit
-        _selectedTab = State(initialValue: initialTab ?? (session.sessionType == .teamPractice || session.sessionType == .game ? 0 : 1))
+        _selectedTab = State(initialValue: initialTab ?? Self.openingTab(session.sessionType))
     }
     /// Measured roster row heights; sizes the non-scrolling attendance List.
     @State private var rosterRowHeights: [UUID: CGFloat] = [:]
@@ -198,6 +198,20 @@ struct FlightySessionPageView: View {
     /// from the page. It read the program's enrolment alone, so a session
     /// whose roster differed (a second private client added to one lesson)
     /// counted 2 expected and listed 1 (November 2026).
+    /// Where a session opens (4 Dec 2026): a scrimmage on its games; a team
+    /// practice, game, game prep or assessment on its plan; others on the
+    /// roster.
+    static func openingTab(_ type: SessionType) -> Int {
+        switch type {
+        case .scrimmage: return 2
+        case .teamPractice, .game, .gamePrep, .assessment: return 0
+        default: return 1
+        }
+    }
+
+    /// A recovery session has no Games tab — unless it already holds a game.
+    private var showsGamesTab: Bool { session.sessionType.hasGames || !session.games.isEmpty }
+
     var enrolledStudents: [Student] {
         var ids = Set(AttendanceMath.expectedIds(of: session, programs: dataManager.programs))
         ids.formUnion(session.actualAttendeeIds)
@@ -317,6 +331,7 @@ struct FlightySessionPageView: View {
     private var macWorkSelector: some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         let tabs: [(Int, String)] = [(0, isChinese ? "计划" : "Plan"), (2, isChinese ? "比赛" : "Games"), (3, isChinese ? "笔记" : "Notes")]
+            .filter { $0.0 != 2 || showsGamesTab }
         let current = selectedTab == 1 ? 0 : selectedTab
         return HStack(spacing: 2) {
             ForEach(tabs, id: \.0) { index, title in
@@ -1031,7 +1046,7 @@ struct FlightySessionPageView: View {
         let tabs = [isChinese ? "计划" : "Plan", isChinese ? "出勤" : "Attend",
                     isChinese ? "比赛" : "Games", isChinese ? "笔记" : "Notes"]
         return HStack(spacing: 4) {
-            ForEach(Array(tabs.enumerated()), id: \.offset) { i, title in
+            ForEach(Array(tabs.enumerated()).filter { $0.offset != 2 || showsGamesTab }, id: \.offset) { i, title in
                 Button {
                     withAnimation(.snappy(duration: 0.25)) { selectedTab = i }
                 } label: {
@@ -1068,7 +1083,7 @@ struct FlightySessionPageView: View {
             Text(isChinese ? "计划" : "Plan").tag(0)
             Text(isChinese ? "出勤" : "Attend").tag(1)
             #if os(iOS)
-            Text(isChinese ? "比赛" : "Games").tag(2)
+            if showsGamesTab { Text(isChinese ? "比赛" : "Games").tag(2) }
             Text(isChinese ? "笔记" : "Notes").tag(3)
             #else
             Text(isChinese ? "笔记" : "Notes").tag(2)
@@ -1316,13 +1331,24 @@ struct FlightySessionPageView: View {
                     generatePlanButton
                 }
 
+                // What the kind of session does (4 Dec 2026).
+                if session.sessionType == .gamePrep {
+                    GamePrepCard(session: $session, canEdit: accessMode.canEdit, onChange: saveSession)
+                }
+                if session.sessionType == .assessment {
+                    AssessmentCard(session: $session, canEdit: accessMode.canEdit,
+                                   students: enrolledStudents, onChange: saveSession)
+                }
+
                 // What the plan trains vs what it should (November 2026).
                 // Not on a private lesson (20 Nov 2026, Luther: plan balance
                 // and plays are not relevant there).
                 // Nor on a GAME (24 Nov 2026, Luther: "plan balance, warmup
                 // and skills is actually useless here") — a game keeps only a
                 // short pre-game warm-up, without minutes.
-                if !isPrivateSession, session.sessionType != .game {
+                // Nor on a scrimmage or recovery (4 Dec 2026): no skills
+                // block, nothing to balance.
+                if !isPrivateSession, session.sessionType.hasSkillsBlock {
                 SessionPlanDashboard(
                     curriculum: session.curriculum,
                     drills: dataManager.drills,
@@ -1345,7 +1371,7 @@ struct FlightySessionPageView: View {
                 let guideCtx = guideContext
                 if session.sessionType != .game {
                 curriculumSection(
-                    title: guideCtx != nil ? (isChinese ? "热身 · 第一部分" : "WARM-UP · BLOCK 1") : (isChinese ? "热身" : "WARMUP"),
+                    title: guideCtx != nil ? (isChinese ? "热身 · 第一部分" : "WARM-UP · BLOCK 1") : session.sessionType == .recovery ? (isChinese ? "轻松练习" : "LIGHT WORK") : (isChinese ? "热身" : "WARMUP"),
                     icon: "flame.fill",
                     color: Color.accentColor,
                     drillIds: session.curriculum.warmupDrillIds,
@@ -1357,8 +1383,10 @@ struct FlightySessionPageView: View {
                 }
                 }
 
-                // Skills
-                if session.sessionType != .game {
+                // Skills (not on a scrimmage or recovery unless it already
+                // holds drills)
+                if session.sessionType != .game,
+                   session.sessionType.hasSkillsBlock || !session.curriculum.skillDrillIds.isEmpty {
                 curriculumSection(
                     title: guideCtx != nil ? (isChinese ? "技能 · 第二部分" : "SKILLS · BLOCK 2") : (isChinese ? "技能" : "SKILLS"),
                     icon: "figure.basketball",
@@ -1587,6 +1615,7 @@ struct FlightySessionPageView: View {
         merged.coachIds = session.curriculum.coachIds
         merged.teamId = session.curriculum.teamId
         merged.gamePlan = session.curriculum.gamePlan
+        merged.prep = session.curriculum.prep
         // Tracked shooting drills stay in the plan, and their results stay
         // (the old Regenerate dropped both).
         let tracked = Set(ShootingDrill.allCases.map(\.drillId))

@@ -98,6 +98,9 @@ struct AddSessionOnboardingView: View {
                     insertion: .move(edge: .trailing).combined(with: .opacity),
                     removal: .move(edge: .leading).combined(with: .opacity)
                 ))
+                // The list scrolled up under the progress bar (4 Dec 2026).
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .clipped()
 
                 bottomBar
             }
@@ -233,19 +236,12 @@ struct AddSessionOnboardingView: View {
 
     private func typeCard(_ type: SessionType) -> some View {
         let selected = sessionType == type
-        let detail: String = {
-            switch type {
-            case .training:   return isChinese ? "常规技能训练" : "Regular skills training"
-            case .scrimmage:  return isChinese ? "队内对抗赛" : "Internal team scrimmage"
-            case .gamePrep:   return isChinese ? "比赛前准备课" : "Pre-game preparation"
-            case .recovery:   return isChinese ? "放松恢复课" : "Recovery session"
-            case .assessment: return isChinese ? "评估测试课" : "Skills assessment / testing"
-            case .teamPractice: return isChinese ? "你执教的球队的训练（不计费）" : "A practice of a team you coach — never billed"
-            case .game: return isChinese ? "球队的正式比赛" : "A team's game against an opponent"
-            }
-        }()
+        let detail = type.purpose
         return Button {
             sessionType = type
+            // A recovery session is short; the others keep what was set.
+            if type == .recovery, sessionDurationMinutes == 90 { sessionDurationMinutes = 45 }
+            if type != .recovery, sessionDurationMinutes == 45, programId == nil { sessionDurationMinutes = 90 }
         } label: {
             HStack(spacing: 14) {
                 Image(systemName: type.icon)

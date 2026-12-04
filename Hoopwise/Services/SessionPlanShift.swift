@@ -74,6 +74,7 @@ enum SessionPlanShift {
             plan.coachIds = own.coachIds
             plan.teamId = own.teamId
             plan.gamePlan = own.gamePlan
+            plan.prep = own.prep
             follow[i].curriculum = plan
         }
         return Forward(updated: follow, overflow: chain[chain.count - 1])

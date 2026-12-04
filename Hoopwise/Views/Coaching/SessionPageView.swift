@@ -21,7 +21,14 @@ struct EditSessionDetailsView: View {
     @State private var start = Date()
     @State private var end = Date()
     @State private var location = ""
+    @State private var type: SessionType = .training
     @State private var loaded = false
+
+    /// The kinds a session can switch between here. A team practice and a
+    /// game belong to a team (their roster, plan and billing come from it),
+    /// so they are neither offered nor changed.
+    private var typeChoices: [SessionType] { SessionType.ownTypes }
+    private var typeIsChangeable: Bool { typeChoices.contains(session.sessionType) }
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     /// A session of a class is named by its class and phase; only a session
@@ -60,6 +67,18 @@ struct EditSessionDetailsView: View {
                 Section(zh ? "场地" : "Venue") {
                     TextField(zh ? "场地" : "Venue", text: $location)
                 }
+                if typeIsChangeable {
+                    Section {
+                        Picker(zh ? "类型" : "Type", selection: $type) {
+                            ForEach(typeChoices, id: \.self) { t in
+                                Label(t.title, systemImage: t.icon).tag(t)
+                            }
+                        }
+                        .accessibilityIdentifier("editSession.type")
+                    } footer: {
+                        Text(type.purpose)
+                    }
+                }
             }
             .navigationTitle(zh ? "编辑课程" : "Edit Session")
             .navigationBarTitleDisplayMode(.inline)
@@ -81,12 +100,14 @@ struct EditSessionDetailsView: View {
                 start = session.startTime
                 end = session.endTime
                 location = session.location ?? ""
+                type = session.sessionType
             }
         }
     }
 
     private func save() {
         if hasOwnTitle { session.title = title }
+        if typeIsChangeable { session.sessionType = type }
         session.startTime = newStart
         session.date = newStart
         session.endTime = newEnd

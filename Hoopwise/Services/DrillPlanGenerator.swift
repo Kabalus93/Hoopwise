@@ -111,6 +111,12 @@ struct DrillPlanGenerator {
         var gaps = phaseGaps(ctx)
         // The coach's chosen skills weigh as a full gap (and a little more).
         for skill in options.skills { gaps[skill] = max(gaps[skill] ?? 0, 1.5) }
+        // GAME PREP leans to reading the game (4 Dec 2026, Luther: the kinds
+        // of session should differ in what they do).
+        let kind = ctx.session.sessionType
+        if kind == .gamePrep {
+            for skill in TypeShape.gamePrepSkills where !options.skills.contains(skill) { gaps[skill] = max(gaps[skill] ?? 0, 1.2) }
+        }
         let reviewShare = options.reviewShare ?? history.reviewShare(phase: ctx.phase, session: ctx.session)
 
         var rationale = PlanRationale(age: age, level: level, levelSource: source,
@@ -144,7 +150,15 @@ struct DrillPlanGenerator {
             }
         }
 
-        let candidates = candidates(drills: ctx.allDrills, window: window, age: age, level: level)
+        var candidates = candidates(drills: ctx.allDrills, window: window, age: age, level: level)
+        // RECOVERY: light work only — routine, footwork, mobility.
+        if kind == .recovery {
+            candidates = candidates.filter { c in
+                guard let type = c.type else { return c.category == .warmup || c.category == .cooldown }
+                return TypeShape.recoveryTypes.contains(type) && (c.block == nil || c.block == .routine)
+            }
+        }
+        if let note = TypeShape.note(kind) { rationale.notes.insert(note, at: 0) }
         // Keeping what is planned: it stays first, and only the time left fills.
         let keptWarmup = options.keepExisting ? cur.warmupDrillIds : []
         let keptSkills = options.keepExisting ? cur.skillDrillIds : []
@@ -159,8 +173,27 @@ struct DrillPlanGenerator {
             for p in picks { if history.count(p.id) > 0 { rationale.reviewCount += 1 } else { rationale.newCount += 1 } }
             return picks.map(\.id)
         }
-        let warmup = keptWarmup + fill(.warmup, max(0, warmupBudget - minutes(keptWarmup)))
-        let skills = keptSkills + fill(.skills, max(0, skillsBudget - minutes(keptSkills)))
+        let total = max(15, Int(ctx.session.endTime.timeIntervalSince(ctx.session.startTime) / 60))
+        let warmup: [UUID]
+        let skills: [UUID]
+        switch kind {
+        case .scrimmage:
+            // A warm-up, then the games (the Games tab).
+            warmup = keptWarmup + fill(.warmup, max(0, min(warmupBudget, 20) - minutes(keptWarmup)))
+            skills = keptSkills
+        case .recovery:
+            // The whole session is light work, in one block.
+            warmup = keptWarmup + fill(.warmup, max(0, total - minutes(keptWarmup)))
+            skills = keptSkills
+        case .assessment:
+            // Skills are the TESTS (the Assessment card puts them in); a
+            // short warm-up before them.
+            warmup = keptWarmup + fill(.warmup, max(0, min(warmupBudget, 15) - minutes(keptWarmup)))
+            skills = cur.skillDrillIds.filter { id in ctx.allDrills.first { $0.id == id }?.isTest ?? false }
+        default:
+            warmup = keptWarmup + fill(.warmup, max(0, warmupBudget - minutes(keptWarmup)))
+            skills = keptSkills + fill(.skills, max(0, skillsBudget - minutes(keptSkills)))
+        }
         // No Game-block drills (4 Dec 2026): the Plan tab shows a Game
         // section only on a Guide session (which the Guide fills, not this
         // engine), so the drills it picked here were stored, read by the
@@ -170,7 +203,8 @@ struct DrillPlanGenerator {
 
         let curriculum = SessionCurriculum(
             warmupDrillIds: warmup, skillDrillIds: skills, gameDrillIds: game,
-            warmupMinutes: warmupBudget, skillsMinutes: skillsBudget, gameMinutes: gameBudget,
+            warmupMinutes: kind == .recovery ? total : warmupBudget,
+            skillsMinutes: kind.hasSkillsBlock ? skillsBudget : 0, gameMinutes: gameBudget,
             notes: cur.notes)
         return (curriculum, rationale)
     }
@@ -670,4 +704,29 @@ extension DrillPlanGenerator.PlanRationale {
             return note
         }
     }
+}
+
+// MARK: - What each kind of session asks of the plan (4 Dec 2026)
+enum TypeShape {
+    /// Game prep leans to these.
+    static let gamePrepSkills: [DrillAttribute] = [.gameIQ, .defense, .playmaking]
+    /// Recovery plans only from these (routine block).
+    static let recoveryTypes: Set<ActivityType> = [.warmup, .footwork, .ballMovement]
+
+    static func note(_ kind: SessionType) -> String? {
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        switch kind {
+        case .scrimmage: return zh ? "对抗赛：只排热身，其余时间打比赛" : "scrimmage: a warm-up, then the games"
+        case .recovery: return zh ? "恢复课：只用轻松的常规、步伐和球感练习" : "recovery: light routine, footwork and ball work only"
+        case .gamePrep: return zh ? "赛前课：偏向比赛阅读、防守和组织" : "game prep: leans to game IQ, defense and playmaking"
+        case .assessment: return zh ? "测评课：短热身，技能部分是测试" : "assessment: a short warm-up; the skills block is the tests"
+        default: return nil
+        }
+    }
+}
+
+nonisolated extension DrillItem {
+    /// A drill that measures: a tracked shooting drill, a Guide check, or one
+    /// of the coach's own tracked drills.
+    var isTest: Bool { trackedShooting != nil || guideCheck != nil || tracking != nil }
 }

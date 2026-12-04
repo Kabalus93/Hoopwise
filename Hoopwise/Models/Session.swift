@@ -135,6 +135,10 @@ struct SessionCurriculum: Codable, Hashable {
     /// photos in the coach's Photos library, named, never copied. Its own
     /// key, written only when there are some; setSessionClips writes it.
     var clips: [SessionClip] = []
+    /// GAME PREP (4 Dec 2026): the game this session prepares for — a team's
+    /// game on the calendar, or an opponent typed in. Its own key, written
+    /// only when set; it stays with its session when plans move on.
+    var prep: GamePrep? = nil
     
     init(warmupDrillIds: [UUID] = [], skillDrillIds: [UUID] = [], gameDrillIds: [UUID] = [],
          warmupMinutes: Int = 30, skillsMinutes: Int = 30, gameMinutes: Int = 30, notes: String? = nil,
@@ -153,7 +157,7 @@ struct SessionCurriculum: Codable, Hashable {
 
     private enum CodingKeys: String, CodingKey {
         case warmupDrillIds, skillDrillIds, gameDrillIds, warmupMinutes, skillsMinutes, gameMinutes, notes, plays
-        case coachIds, teamId, shooting, tracked, gamePlan, rules, guide, guideRatings, clips
+        case coachIds, teamId, shooting, tracked, gamePlan, rules, guide, guideRatings, clips, prep
     }
 
     init(from decoder: Decoder) throws {
@@ -175,6 +179,7 @@ struct SessionCurriculum: Codable, Hashable {
         guide = try? c.decodeIfPresent(GuideSessionRef.self, forKey: .guide)
         guideRatings = (try? c.decodeIfPresent([GuideRating].self, forKey: .guideRatings)) ?? []
         clips = (try? c.decodeIfPresent([SessionClip].self, forKey: .clips)) ?? []
+        prep = try? c.decodeIfPresent(GamePrep.self, forKey: .prep)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -196,6 +201,7 @@ struct SessionCurriculum: Codable, Hashable {
         try c.encodeIfPresent(guide, forKey: .guide)
         if !guideRatings.isEmpty { try c.encode(guideRatings, forKey: .guideRatings) }
         if !clips.isEmpty { try c.encode(clips, forKey: .clips) }
+        if let prep, !prep.isEmpty { try c.encode(prep, forKey: .prep) }
     }
     
     var totalDrillCount: Int { warmupDrillIds.count + skillDrillIds.count + gameDrillIds.count }
@@ -1304,5 +1310,67 @@ extension SessionGameStatus {
         case .paused: return "暂停"
         case .completed: return "已结束"
         }
+    }
+}
+
+// MARK: - What each kind of session does (4 Dec 2026, Luther: "their
+// differences should be in their functions")
+extension SessionType {
+    /// The kinds a coach picks for a session of their own (Add Session, Edit
+    /// Details). A team practice is made from Add Session but belongs to its
+    /// team; a game only from the team's Game Day.
+    static var ownTypes: [SessionType] { [.training, .scrimmage, .gamePrep, .recovery, .assessment] }
+
+    /// One line saying what the kind DOES in the app.
+    var purpose: String {
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        switch self {
+        case .training:
+            return zh ? "常规技能课：热身 + 技能，可以生成计划。" : "Skills session: warm-up and skills, with a generated plan."
+        case .scrimmage:
+            return zh ? "对抗赛：打开就是比赛页，计划只有热身，教练也可以上场。" : "Opens on the games; the plan is a warm-up only; coaches can play."
+        case .gamePrep:
+            return zh ? "赛前课：选一场比赛，计划页显示对手、要点和战术，计划偏向比赛阅读和防守。" : "For a coming game: its opponent, keys and plays on the plan; the plan leans to game IQ, defense and plays."
+        case .recovery:
+            return zh ? "恢复课：短而轻，计划只用常规、步伐和灵活性练习；没有比赛，不计入阶段的课次。" : "Short and light: routine, footwork and mobility only; no games; not counted in the phase's sessions."
+        case .assessment:
+            return zh ? "测评课：计划就是测试（阶段测试、投篮测试、你的追踪练习），课后逐个评估学员。" : "A testing day: the plan is the tests, and afterwards you evaluate everyone, one after another."
+        case .teamPractice:
+            return zh ? "你执教的球队的训练（不计费）" : "A practice of a team you coach — never billed"
+        case .game:
+            return zh ? "球队的正式比赛" : "A team's game against an opponent"
+        }
+    }
+
+    /// The plan has a Skills block and a balance target.
+    var hasSkillsBlock: Bool { self != .scrimmage && self != .recovery && self != .game }
+    /// The session has a Games tab.
+    var hasGames: Bool { self != .recovery }
+    /// Counts in its phase's "Session N of M".
+    var countsInPhase: Bool { self != .recovery }
+}
+
+/// What a GAME PREP session prepares for (4 Dec 2026). Either a team's game
+/// on the calendar (`gameId` — its opponent, keys, calls and notes are read
+/// from that game's plan) or an opponent typed in, with the coach's own keys
+/// and notes. Tolerant JSON.
+struct GamePrep: Codable, Hashable {
+    var gameId: UUID? = nil
+    var opponent: String = ""
+    var keys: [String] = []
+    var notes: String = ""
+
+    var isEmpty: Bool { gameId == nil && opponent.isEmpty && keys.isEmpty && notes.isEmpty }
+
+    init(gameId: UUID? = nil, opponent: String = "", keys: [String] = [], notes: String = "") {
+        self.gameId = gameId; self.opponent = opponent; self.keys = keys; self.notes = notes
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        gameId = try? c.decodeIfPresent(UUID.self, forKey: .gameId)
+        opponent = (try? c.decodeIfPresent(String.self, forKey: .opponent)) ?? ""
+        keys = (try? c.decodeIfPresent([String].self, forKey: .keys)) ?? []
+        notes = (try? c.decodeIfPresent(String.self, forKey: .notes)) ?? ""
     }
 }
