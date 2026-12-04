@@ -43,6 +43,9 @@ nonisolated struct AthletePostFacts: Equatable {
     /// PTS REB AST STL BLK (+ GAMES for averages), in that order.
     var stats: [Stat]
     var games: Int
+    /// The age a birthday poster prints — the coach's, typed when making it
+    /// (a stored birthdate is usually a school grade's 1 September estimate).
+    var age: Int? = nil
 
     var hasStats: Bool { games > 0 }
 

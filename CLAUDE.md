@@ -5426,6 +5426,30 @@ store and Hoopwise keeps only the INDEX; photos first, no video overlays yet.
   poster's cut-out was NOT seen; nor the Hoopwise albums in Photos, nor two
   devices resolving the same photo, nor the Mac.
 
+## Birthday posters (4 Dec 2026, Luther)
+"Create a couple of nice happy birthday posters for when we want to post
+about a kid's birthday." Three templates beside the fourteen stat ones
+(Views/Components/AthletePostTemplatesBirthday.swift; cases birthdayConfetti,
+birthdayBalloons, birthdayCard on AthletePostTemplate — `isBirthday`,
+`statTemplates` / `birthdayTemplates`): CONFETTI (the photo, confetti that
+leaves the upper middle clear for the face, HAPPY BIRTHDAY across the foot,
+the name on a gold tag, the age in a round badge), BALLOONS (cream stock, the
+age as a giant foil number — three balloons without one — behind the athlete
+LIFTED OUT by Vision, a round photo without a cut-out; `liftsSubject`) and
+PARTY CARD (the class colour, bunting, a taped polaroid, the age on a gold
+star). 4:5 and 1:1, English or Chinese (生日快乐) by the Player card language,
+the organization's name and logo at the foot, no game numbers. THE COMPOSER
+(AthletePostComposer) opens with Game stats | Birthday (`post.kind`); Birthday
+shows only those three and swaps the stats range for TURNING (`post.age`:
+No age · 4–18). THE AGE IS THE COACH'S — `AthletePostFacts.age`, never read
+from the store: a stored birthdate is usually the 1 September estimate a
+school grade writes, and Edit Athlete has no birthday field. With no age no
+number is printed. There is no birthday reminder for the same reason. Seen as
+renders of a drawn stand-in (all three, both sizes, with / without age,
+Chinese). NOT seen: the composer's switch on screen, a real photo, a real
+cut-out. Tests: BirthdayPostTests (TEST_RUNNER_HOOPWISE_RENDER_POSTS=1 writes
+the pictures).
+
 ## Roll-call photos live in Photos (3 Dec 2026, Luther)
 "The roll call on device should store photos on the photos app and work like
 the media library does. this way this syncs and is visible across devices."

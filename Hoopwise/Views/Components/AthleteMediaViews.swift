@@ -383,21 +383,38 @@ struct AthletePostComposer: View {
     /// The best close-up of their face in the vault (Torn paper's half face).
     @State private var portrait: PostPortrait?
     @State private var sharing: [Any]?
+    /// Game numbers, or a birthday wish (4 Dec 2026).
+    @State private var kind: Kind = .stats
+    enum Kind: Hashable { case stats, birthday }
+    /// The age the birthday poster prints; nil = none. The coach's: a stored
+    /// birthdate is usually a school grade's estimate.
+    @State private var turning: Int?
 
     private var chinese: Bool { AreaLanguage.isChinese(.playerCard) }
+    private var templates: [AthletePostTemplate] {
+        kind == .birthday ? AthletePostTemplate.birthdayTemplates : AthletePostTemplate.statTemplates
+    }
 
     private var facts: AthletePostFacts {
         let program = dataManager.programs.first { $0.id == student.programId }
-        return AthletePostFacts.make(student: student, jersey: dataManager.player(for: student.id)?.jerseyNumber,
+        var made = AthletePostFacts.make(student: student, jersey: dataManager.player(for: student.id)?.jerseyNumber,
                                      colorHex: program?.colorHex ?? "#2A78D6",
                                      academy: ProgramGuideStore.academyName,
                                      sessions: dataManager.sessionEvents, source: source, chinese: chinese)
+        made.age = turning
+        return made
     }
 
     var body: some View {
         let f = facts
         NavigationStack {
             VStack(spacing: 14) {
+                Picker("", selection: $kind) {
+                    Text(isChinese ? "比赛数据" : "Game stats").tag(Kind.stats)
+                    Text(isChinese ? "生日" : "Birthday").tag(Kind.birthday)
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("post.kind")
                 GeometryReader { geo in
                     let size = aspect.size
                     let scale = min(geo.size.width / size.width, geo.size.height / size.height)
@@ -410,16 +427,16 @@ struct AthletePostComposer: View {
                 }
                 .accessibilityIdentifier("post.preview")
                 .contentShape(.rect)
-                .modifier(PostSwipe(count: AthletePostTemplate.allCases.count, index: Binding(
-                    get: { AthletePostTemplate.allCases.firstIndex(of: template) ?? 0 },
-                    set: { template = AthletePostTemplate.allCases[$0] })))
-                if !f.hasStats {
+                .modifier(PostSwipe(count: templates.count, index: Binding(
+                    get: { templates.firstIndex(of: template) ?? 0 },
+                    set: { template = templates[$0] })))
+                if !f.hasStats, kind == .stats {
                     Text(isChinese ? "这段时间没有比赛数据 — 换一个范围，或先记录比赛。"
                                    : "No game stats for this — try another range, or score a game first.")
                         .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
                 // Swipe the preview, or open the grid (28 Nov 2026).
-                PostTemplateBar(items: AthletePostTemplate.allCases, selection: $template,
+                PostTemplateBar(items: templates, selection: $template,
                                 title: { $0.title(chinese: isChinese) }, symbol: { $0.symbol },
                                 thumbnail: { t in
                                     ScaledPost(size: aspect.size) {
@@ -429,11 +446,30 @@ struct AthletePostComposer: View {
                                 },
                                 thumbnailAspect: aspect.size.width / aspect.size.height)
                 HStack {
+                    if kind == .birthday {
+                        // The age is the coach's to give; none prints no number.
+                        Menu {
+                            Button(isChinese ? "不显示年龄" : "No age") { turning = nil }
+                            ForEach(4...18, id: \.self) { n in
+                                Button(isChinese ? "\(n) 岁" : "\(n)") { turning = n }
+                            }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Text(isChinese ? "几岁" : "Turning").foregroundStyle(.secondary)
+                                Text(turning.map { "\($0)" } ?? (isChinese ? "不显示" : "No age")).fontWeight(.semibold)
+                                Image(systemName: "chevron.up.chevron.down").font(.footnote).foregroundStyle(.secondary)
+                            }
+                            .padding(.horizontal, 14).frame(maxWidth: .infinity, minHeight: 32)
+                            .background(RoundedRectangle(cornerRadius: 8).fill(Color(.tertiarySystemFill)))
+                        }
+                        .accessibilityIdentifier("post.age")
+                    } else {
                     Picker(isChinese ? "数据" : "Stats", selection: $source) {
                         ForEach(AthletePostFacts.Source.allCases) { Text($0.title(chinese: isChinese)).tag($0) }
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("post.source")
+                    }
                     Picker("", selection: $aspect) {
                         ForEach(AthletePostAspect.allCases) { Text($0.title).tag($0) }
                     }
@@ -458,6 +494,9 @@ struct AthletePostComposer: View {
                 if let sharing { ShareSheet(items: sharing) }
             }
             .onChange(of: template) { _, t in if t.liftsSubject { liftSubject() } }
+            .onChange(of: kind) { _, _ in
+                if !templates.contains(template), let first = templates.first { template = first }
+            }
             .onAppear { if template.liftsSubject { liftSubject() } }
         }
     }

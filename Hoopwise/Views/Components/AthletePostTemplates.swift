@@ -11,7 +11,14 @@ enum AthletePostTemplate: String, CaseIterable, Identifiable {
     case gameLine, statCard, poster
     // Ten more (26 Nov 2026) — AthletePostTemplatesMore.swift.
     case duotone, scoreboard, magazine, holoCard, diagonal, giantNumber, scrapbook, filmStrip, swiss, neon, torn
+    // Birthday posters (4 Dec 2026) — AthletePostTemplatesBirthday.swift.
+    case birthdayConfetti, birthdayBalloons, birthdayCard
     var id: String { rawValue }
+
+    /// A birthday wish: no game numbers, an optional age.
+    var isBirthday: Bool { self == .birthdayConfetti || self == .birthdayBalloons || self == .birthdayCard }
+    static let statTemplates = allCases.filter { !$0.isBirthday }
+    static let birthdayTemplates = allCases.filter(\.isBirthday)
     func title(chinese: Bool) -> String {
         switch self {
         case .gameLine: chinese ? "比赛数据" : "Game line"
@@ -28,6 +35,9 @@ enum AthletePostTemplate: String, CaseIterable, Identifiable {
         case .swiss: chinese ? "瑞士风格" : "Swiss"
         case .neon: chinese ? "霓虹" : "Neon"
         case .torn: chinese ? "撕纸拼贴" : "Torn paper"
+        case .birthdayConfetti: chinese ? "彩纸" : "Confetti"
+        case .birthdayBalloons: chinese ? "气球" : "Balloons"
+        case .birthdayCard: chinese ? "派对卡片" : "Party card"
         }
     }
     var symbol: String {
@@ -46,13 +56,16 @@ enum AthletePostTemplate: String, CaseIterable, Identifiable {
         case .swiss: "square.grid.3x3"
         case .neon: "lightbulb.max"
         case .torn: "scissors"
+        case .birthdayConfetti: "party.popper"
+        case .birthdayBalloons: "balloon.2"
+        case .birthdayCard: "gift"
         }
     }
 }
 
 extension AthletePostTemplate {
     /// Templates that stand the athlete out of the photo (Vision cut-out).
-    var liftsSubject: Bool { self == .poster || self == .magazine || self == .giantNumber || self == .torn }
+    var liftsSubject: Bool { self == .poster || self == .magazine || self == .giantNumber || self == .torn || self == .birthdayBalloons }
 }
 
 enum AthletePostAspect: String, CaseIterable, Identifiable {
@@ -95,6 +108,9 @@ struct AthletePostCanvas: View {
             case .neon: NeonPost(facts: facts, photo: photo, size: size)
             case .torn: TornPaperPost(facts: facts, photo: photo, cutout: figure ?? cutout, stands: figure == nil || figureStands,
                                       portrait: portrait, size: size)
+            case .birthdayConfetti: BirthdayConfettiPost(facts: facts, photo: photo, size: size)
+            case .birthdayBalloons: BirthdayBalloonPost(facts: facts, photo: photo, cutout: figure ?? cutout, size: size)
+            case .birthdayCard: BirthdayCardPost(facts: facts, photo: photo, size: size)
             }
         }
         .frame(width: size.width, height: size.height)
