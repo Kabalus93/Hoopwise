@@ -13,6 +13,10 @@
 - `RESTRUCTURE.md` — the Phase 2 restructure's end-state and its OPEN LEDGER.
   Read the ledger before touching sessions, programs, phases or contracts.
 - "THE SESSION LAYER — canonical" below is the rule for new code in that area.
+- BUILD ONLY THROUGH `~/.claude/bin/xcb` (xcodebuild's arguments; one build
+  at a time on the Mac, jobs sized to free memory) — parallel builds ran the
+  16 GB Mac out of memory on 4 Dec 2026. A hook blocks raw xcodebuild. See
+  "Build commands" at the end of this file.
 
 ## What this is
 Basketball coaching management app. SwiftUI + SwiftData. iOS is the
@@ -6905,5 +6909,26 @@ changed. Test: ProgramListGroupTests. Not looked at on screen.
   gains a property, so a new field cannot be silently un-persisted again.
 - SessionEvent.init no longer invents a random Unsplash headerImageURL.
 
-## Build commands
-- iOS:  xcodebuild -project Hoopwise.xcodeproj -scheme Hoopwise -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
+## Build commands — ALWAYS through ~/.claude/bin/xcb (4 Dec 2026, Luther)
+The Mac has 16 GB. On 4 Dec 2026 three Claude sessions built at once: five
+swift-frontend processes took ~21 GB, swap reached 9.5 GB and the Mac ran out
+of memory mid-test (the work was already committed; nothing was lost). Since
+then:
+- `~/.claude/bin/xcb` takes xcodebuild's own arguments. ONE build at a time on
+  the whole Mac (a lockf lock in ~/Library/Caches/xcb.lock — any project, any
+  session; a second caller prints "another build is running … waiting" and
+  waits). It waits for 20 % free memory (up to 10 min), sizes `-jobs` to the
+  free memory (1–4; measured: a debug compile ~1 GB, a release build or archive one ~3.7 GB whole-module process — several archives at once is what filled the Mac), turns off the index store, and runs tests on one
+  simulator with parallel testing off. Log: ~/Library/Caches/xcb.log.
+  XCB_JOBS=n forces the job count.
+- A user-level PreToolUse hook (~/.claude/hooks/xcodebuild-guard.sh, in
+  ~/.claude/settings.json) BLOCKS a Bash command that runs xcodebuild directly
+  — every session, every project. Cheap queries (-version, -list,
+  -showBuildSettings, -showdestinations, -exportArchive) pass. A script that
+  calls xcodebuild inside itself is not seen by the hook: write such scripts
+  with xcb (the TestFlight ship script archives through it).
+- Run builds in the BACKGROUND (they may wait on the lock), never two of your
+  own at once, and use at most one or two subagents that build.
+- iOS:  ~/.claude/bin/xcb -project Hoopwise.xcodeproj -scheme Hoopwise -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
+- Everywhere else in this file that says `xcodebuild …` for a build, archive
+  or test, read `~/.claude/bin/xcb …`.
