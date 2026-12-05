@@ -60,6 +60,9 @@ struct LiveGameScoringView: View {
     /// Set when the screen itself resets the scores (a new round), so that
     /// change is not read as points scored against the floor.
     @State private var scoresResetting = false
+    /// The end of the last counted second while the clock runs (GameClock,
+    /// audit #5); nil while stopped.
+    @State private var clockMark: Date?
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     // MARK: - Countdown helpers
@@ -187,10 +190,17 @@ struct LiveGameScoringView: View {
                 }
             }
             .onReceive(timer) { _ in
-                guard isTimerRunning && game.status == .inProgress else { return }
-                timerSeconds += 1
-                for p in game.floorPlayers.keys { pendingCourtSeconds[p, default: 0] += 1 }
-                if timerSeconds % 15 == 0 { flushCourtSeconds() }
+                guard isTimerRunning && game.status == .inProgress else { clockMark = nil; return }
+                // Wall time, not ticks (audit #5): the timer stops in the
+                // background and on the lock screen; the next tick counts
+                // every second that passed.
+                let step = GameClock.advance(mark: clockMark, now: Date())
+                clockMark = step.mark
+                guard step.seconds > 0 else { return }
+                let before = timerSeconds
+                timerSeconds += step.seconds
+                for p in game.floorPlayers.keys { pendingCourtSeconds[p, default: 0] += step.seconds }
+                if timerSeconds / 15 != before / 15 { flushCourtSeconds() }
                 // First tick that crosses the duration: ring + vibrate but
                 // keep ticking. Coach manually ends the game from the toolbar.
                 if !hasFiredAlarm && isExpired {
@@ -208,11 +218,21 @@ struct LiveGameScoringView: View {
                     game.recordScoreChange(team: team, by: (new[team] ?? 0) - (old[team] ?? 0))
                 }
             }
-            .onDisappear { flushCourtSeconds() }
+            .onDisappear {
+                flushCourtSeconds()
+                UIApplication.shared.isIdleTimerDisabled = false
+            }
+            // A running clock keeps the screen awake (audit #5).
+            .onChange(of: isTimerRunning) { _, running in
+                UIApplication.shared.isIdleTimerDisabled = running
+                if !running { clockMark = nil }
+            }
             .onAppear {
                 if usesCourt { showsCourtHint = GameScoringSettings.showsHint(gameId: game.id) }
                 if game.status == .inProgress, let startedAt = game.startedAt {
-                    timerSeconds = Int(Date().timeIntervalSince(startedAt))
+                    // The clock as it stood when the screen last closed (its
+                    // running seconds, audit #5), else wall time since the start.
+                    timerSeconds = game.timedSeconds > 0 ? game.timedSeconds : Int(Date().timeIntervalSince(startedAt))
                     // If the app was backgrounded past expiration, don't
                     // ring the alarm now — only ring on a live transition.
                     if isExpired { hasFiredAlarm = true }
@@ -1338,6 +1358,7 @@ struct LiveGameScoringView: View {
     private func toggleTimer() {
         if isTimerRunning { flushCourtSeconds() }
         isTimerRunning.toggle()
+        clockMark = isTimerRunning ? Date() : nil
         if isTimerRunning {
             if game.status == .ready {
                 game.status = .inProgress
