@@ -192,13 +192,23 @@ final class ConnectorToolRegistry {
     private func addToRoster(_ session: SessionEvent, _ ids: [UUID]) throws -> Int {
         guard !SessionLifecycle.didNotHappen(session)
         else { throw ConnectorToolError.ruleViolation("That session was skipped or cancelled") }
-        var copy = session
-        var roster = AttendanceMath.expectedIds(of: session, programs: dataManager.programs)
-        for id in ids where !roster.contains(id) { roster.append(id) }
-        copy.attendeeIds = roster
-        copy.updatedAt = Date()
-        dataManager.updateSessionEvent(copy, keepLiveFields: true)
-        return roster.count
+        // The app's session-level writer (audit #8): a newcomer on a session
+        // that has started is marked present, as the session page does —
+        // left unmarked they were inferred absent and charged.
+        var unique: [UUID] = []
+        for id in ids where !unique.contains(id) { unique.append(id) }
+        dataManager.addStudentsToSessionOnly(sessionId: session.id, studentIds: unique)
+        return dataManager.sessionEvents.first { $0.id == session.id }
+            .map { AttendanceMath.expectedIds(of: $0, programs: dataManager.programs).count } ?? 0
+    }
+
+    /// A private client's own program is not a class anyone else joins
+    /// (audit #8 — the 8 Nov 2026 incident: an athlete enrolled there was
+    /// expected, then inferred absent and charged, at every later lesson).
+    private func refusePrivate(_ program: Program) throws {
+        if SessionPrivacy.isPrivate(program) {
+            throw ConnectorToolError.ruleViolation("\(program.name) is a private client's own program — to put someone in one of its lessons use add_to_session.")
+        }
     }
 
     /// Athlete ids or refs (or exact names) → ids; any that resolve to nothing
@@ -552,8 +562,14 @@ final class ConnectorToolRegistry {
                         copy.endTime = Calendar.current.date(byAdding: .minute, value: duration, to: copy.startTime) ?? copy.endTime
                     }
                     if let location = args["location"] as? String { copy.location = location }
+                    var newRoster: [UUID]?
                     if let ids = args["athlete_ids"] as? [String] {
-                        copy.attendeeIds = try resolveAthletes(ids)
+                        var unique: [UUID] = []
+                        for id in try resolveAthletes(ids) where !unique.contains(id) { unique.append(id) }
+                        if unique.isEmpty, session.programId != nil {
+                            throw ConnectorToolError.ruleViolation("An empty athlete_ids would mean the whole class — name who is on it.")
+                        }
+                        newRoster = unique
                     }
                     if let notes = (args["notes"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) {
                         copy.notes = (args["replace_notes"] as? Bool) == true
@@ -561,6 +577,9 @@ final class ConnectorToolRegistry {
                     }
                     copy.updatedAt = Date()
                     dataManager.updateSessionEvent(copy, keepLiveFields: true)
+                    // The roster through the app's writer (audit #8): anyone
+                    // taken off has their mark and its charge cleared.
+                    if let newRoster { dataManager.setSessionRoster(sessionId: session.id, to: newRoster) }
                     return ConnectorToolResult(
                         payload: Self.encode(["updated": true, "session_id": Self.ref(session.id)]),
                         summary: "updated session \(copy.title) ✓")
@@ -606,6 +625,7 @@ final class ConnectorToolRegistry {
                     var program: Program?
                     if let query = args["program"] as? String, !query.isEmpty {
                         program = try findProgram(query)
+                        if let program { try refusePrivate(program) }
                     }
                     let session = (args["session_id"] as? String).flatMap { $0.isEmpty ? nil : $0 } != nil
                         ? try findSession(args) : nil
@@ -645,7 +665,7 @@ final class ConnectorToolRegistry {
 
             ConnectorTool(
                 name: "remove_from_session",
-                description: "Take athletes off ONE session's roster (that class only). Their marks for it are kept; use mark_attendance to change those.",
+                description: "Take athletes off ONE session's roster (that class only). Their mark for it is cleared and any charge for it returned; their games stay.",
                 schema: objectSchema([
                     "session_id": ["type": "string", "description": "ref from list_sessions"],
                     "when": ["type": "string"], "program": ["type": "string"],
@@ -655,12 +675,16 @@ final class ConnectorToolRegistry {
                 run: { [self] args in
                     let session = try findSession(args)
                     let ids = Set(try resolveAthletes(args["athlete_ids"] as? [String] ?? []))
-                    var copy = session
-                    copy.attendeeIds = AttendanceMath.expectedIds(of: session, programs: dataManager.programs)
+                    // The app's writer (audit #8): their mark here is cleared
+                    // and its charge returned; their games stay.
+                    let remaining = AttendanceMath.expectedIds(of: session, programs: dataManager.programs)
                         .filter { !ids.contains($0) }
-                    copy.updatedAt = Date()
-                    dataManager.updateSessionEvent(copy, keepLiveFields: true)
-                    return ConnectorToolResult(payload: Self.encode(["roster_size": copy.attendeeIds.count]),
+                    if remaining.isEmpty, session.programId != nil {
+                        throw ConnectorToolError.ruleViolation("That would leave nobody on \(session.title), and an empty roster means the whole class — remove fewer, or skip_session if it is not happening.")
+                    }
+                    let marked = ids.filter { RosterImpact.hasMark($0, in: session) }.count
+                    dataManager.removeStudentsFromSessionOnly(sessionId: session.id, studentIds: Array(ids))
+                    return ConnectorToolResult(payload: Self.encode(["roster_size": remaining.count, "marks_cleared": marked]),
                                                summary: "removed \(ids.count) from \(session.title)")
                 }),
 
@@ -675,6 +699,7 @@ final class ConnectorToolRegistry {
                 run: { [self] args in
                     let student = try findStudent(args)
                     let program = try findProgram(args["program"] as? String ?? "")
+                    try refusePrivate(program)
                     dataManager.addStudentEnrollment(studentId: student.id, programId: program.id)
                     return ConnectorToolResult(payload: Self.encode(["enrolled": true, "program": program.name]),
                                                summary: "\(student.displayName) → \(program.name)")
@@ -709,18 +734,29 @@ final class ConnectorToolRegistry {
                 schema: objectSchema([
                     "athlete_id": ["type": "string"],
                     "program": ["type": ["string", "null"], "description": "Program name, or null to unenroll"],
-                ], ["athlete_id"]),
+                ], ["athlete_id", "program"]),
                 category: .athleteWrite,
                 run: { [self] args in
                     let student = try findStudent(args)
-                    let oldProgramId = student.programId
+                    // Audit #8: a missing `program` used to unenrol from every
+                    // class. Only an explicit null does that now.
+                    guard args.keys.contains("program") else {
+                        throw ConnectorToolError.badArguments("program is required: a program name, or null to take them out of every class")
+                    }
                     var newProgramId: UUID?
                     if let programQuery = args["program"] as? String {
-                        newProgramId = try findProgram(programQuery).id
+                        let program = try findProgram(programQuery)
+                        try refusePrivate(program)
+                        newProgramId = program.id
+                    } else if !(args["program"] is NSNull) {
+                        throw ConnectorToolError.badArguments("program must be a program name or null")
                     }
+                    let left = dataManager.programs
+                        .filter { $0.enrolledStudentIds.contains(student.id) && $0.id != newProgramId }
+                        .map(\.name)
                     dataManager.setStudentEnrollment(studentId: student.id, programId: newProgramId)
                     return ConnectorToolResult(
-                        payload: Self.encode(["updated": true]),
+                        payload: Self.encode(["updated": true, "left_classes": left]),
                         summary: "enrollment updated for \(student.displayName) ✓")
                 }),
 
