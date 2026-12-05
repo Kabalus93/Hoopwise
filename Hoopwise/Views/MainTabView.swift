@@ -1,5 +1,6 @@
 import SwiftUI
 import Foundation
+import Combine
 
 // MARK: - Navigation Notification Names
 extension Notification.Name {
@@ -13,7 +14,11 @@ struct MainTabView: View {
     @StateObject private var themeManager = ThemeManager.shared
     @ObservedObject private var localizationManager = LocalizationManager.shared
     @ObservedObject private var sessionMonitor = SessionStatusMonitor.shared
-    @ObservedObject private var liveEngine = LiveSessionEngine.shared
+    /// NOT observed (audit, per-draw recomputes): the engine publishes every
+    /// second during a class, which redrew the whole tab view each second.
+    /// The two things read here are mirrored when they change.
+    private var liveEngine: LiveSessionEngine { LiveSessionEngine.shared }
+    @State private var engineActive = LiveSessionEngine.shared.isActive
     @SceneStorage("selectedTab") private var selectedTab: Int = 0
     @State private var showingRollCallFromBanner = false
     @State private var widgetDeepLink: WidgetDeepLink?
@@ -98,13 +103,14 @@ struct MainTabView: View {
             // the app is not in front (iOS never shows an app's own activity
             // while that app is open).
         }
-        .animation(.spring(response: 0.4, dampingFraction: 0.85), value: liveEngine.isActive)
+        .animation(.spring(response: 0.4, dampingFraction: 0.85), value: engineActive)
+        .onReceive(LiveSessionEngine.shared.$session.map { $0 != nil }.removeDuplicates()) { engineActive = $0 }
         .tint(Color.accentColor)
         // The Mac does not follow the theme switch: its room is light while
         // the app is in front and dark glass behind (MacFocus).
         .preferredColorScheme(themeManager.isDarkMode ? .dark : .light)
         .sensoryFeedback(.selection, trigger: selectedTab)
-        .onChange(of: liveEngine.rollCallPromptPending) { _, pending in
+        .onReceive(LiveSessionEngine.shared.$rollCallPromptPending.removeDuplicates().dropFirst()) { pending in
             // The engine's 5-minute reminder: a global sheet so it is seen
             // whichever tab is open.
             // Not on the Mac (2 Dec 2026, Luther: "no roll-call on mac").
