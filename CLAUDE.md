@@ -7279,6 +7279,35 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   CourtBoardUITests (iPad); LiveGameStatUITests / LiveGameStealUITests skip on
   the iPad (their buttons are the phone's now).
 
+## A sample season on the simulator (6 Dec 2026, Luther)
+"Loads with at least 10 sample students and an organization … a month of
+practice with games in it … instead of having to go from 0 every time I open
+the app fresh." Hoopwise/SampleSeasonDebug.swift (DEBUG). A simulator with the
+marker file `~/Library/Developer/CoreSimulator/Devices/<UDID>/data/hoopwise-demo-store`
+(set on the iPad mini 54392A20…, 6 Dec 2026) opens the DEMO store
+(`screenshots.store`, CloudKit off — never the synced store) from a plain
+launch, home screen included, skips onboarding, and keeps it after the app is
+deleted (the marker lives outside the app). The older App Group marker
+`screenshots.store.on` does the same per install. On such a device every
+launch (after the demo prune) runs `SampleSeason.seedIfNeeded`: it fills the
+organization's BLANK fields (Riverside Basketball Academy, colour, address…),
+and writes once — two staff coaches (Marcus Lee head, Anna Zhou), a venue
+(Riverside Court), twelve athletes with Chinese names, school grades P3–P5,
+guardians, jersey numbers and eight-skill evaluations (an earlier one five
+weeks back, so growth shows), a group class "U10 Development" Tue/Thu 17:00 +
+Sat 10:00 with a 24-session balance each, every session of the last ~4.5 weeks
+completed with attendance (a few excused / absent, charged by the real
+redemption) and two timed 8-minute games each (basket log with assists, made
+and missed shots, rebounds, steals, blocks, turnovers, fouls, minutes on
+court, a player of the session, a star rating), and the next three weeks
+scheduled. Every record has a fixed id (`5A301E00-…`): the demo prune spares
+them (it deletes students with a Chinese name otherwise), staging leaves the
+class's dates alone, and a second launch writes nothing. When the newest
+completed sample session is more than ten days old the sample is deleted and
+written again around today. Not seeded by HOOPWISE_SCREENSHOT_STORE=1 alone
+(App Store screenshots keep their own data). To turn it off for a simulator,
+delete the marker file.
+
 ## Build commands — ALWAYS through ~/.claude/bin/xcb (4 Dec 2026, Luther)
 The Mac has 16 GB. On 4 Dec 2026 three Claude sessions built at once: five
 swift-frontend processes took ~21 GB, swap reached 9.5 GB and the Mac ran out

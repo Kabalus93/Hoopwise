@@ -32,7 +32,16 @@ struct SAMApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var isInitialized = false
-    @State private var hasOnboarded = UserDefaults.standard.bool(forKey: "hasOnboarded")
+    @State private var hasOnboarded = UserDefaults.standard.bool(forKey: "hasOnboarded") || SAMApp.isSampleDevice
+
+    /// A simulator marked for the sample season skips onboarding (DEBUG).
+    private static var isSampleDevice: Bool {
+        #if DEBUG
+        return MainActor.assumeIsolated { SampleSeason.isWanted }
+        #else
+        return false
+        #endif
+    }
 
     init() {
         // The Mac's window is frosted glass and every layer above it is
@@ -304,6 +313,7 @@ struct SAMApp: App {
         #if DEBUG
         #if os(iOS)
         ScreenshotStore.prune(dataManager: dataManager)
+        SampleSeason.seedIfNeeded(dataManager: dataManager)
         liveActivityDemoIfRequested()
         notificationCardDemoIfRequested()
         CalendarSync.runLocalTestIfRequested(dataManager: dataManager)

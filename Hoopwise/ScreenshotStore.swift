@@ -24,7 +24,10 @@ enum ScreenshotStore {
         // `screenshots.store.on` beside the store (25 Nov 2026 — a debug
         // install on someone else's iPad opened from the home screen, where
         // no environment is passed).
+        // Or a simulator marked for good in its own data folder, which also
+        // survives deleting the app (SampleSeason.simulatorMarked).
         let marked = FileManager.default.fileExists(atPath: dir.appendingPathComponent("screenshots.store.on").path)
+            || SampleSeason.simulatorMarked
         guard ProcessInfo.processInfo.environment["HOOPWISE_SCREENSHOT_STORE"] == "1" || marked else { return nil }
         return dir.appendingPathComponent("screenshots.store")
     }
@@ -47,14 +50,15 @@ enum ScreenshotStore {
     @MainActor
     static func prune(dataManager dm: DataManager) {
         guard isActive else { return }
+        // The simulator's sample season (fixed ids) is demo data too.
         let demoStudents = Set(dm.students
-            .filter { ($0.chineseName ?? "").isEmpty }
+            .filter { ($0.chineseName ?? "").isEmpty || SampleSeason.owns(student: $0.id) }
             .map(\.id))
         let demoPrograms = dm.programs.filter { program in
             program.enrolledStudentIds.contains { demoStudents.contains($0) }
         }
         let keptPrograms = Set(demoPrograms.map(\.id))
-        let keptCoaches = Set(demoPrograms.compactMap(\.coachId))
+        let keptCoaches = Set(demoPrograms.compactMap(\.coachId) + SampleSeason.coachIds)
 
         for program in dm.programs where !keptPrograms.contains(program.id) {
             dm.deleteProgram(program)
@@ -97,7 +101,7 @@ enum ScreenshotStore {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
 
-        for program in dm.programs {
+        for program in dm.programs where program.id != SampleSeason.programId {
             let sessions = dm.sessionEvents.filter { $0.programId == program.id }
             guard !sessions.contains(where: { calendar.isDate($0.startTime, inSameDayAs: today) }),
                   let next = sessions.filter({ $0.startTime >= today }).min(by: { $0.startTime < $1.startTime }),
@@ -150,7 +154,7 @@ enum ScreenshotStore {
     /// balances are deducted by the real redemption rules.
     @MainActor
     private static func enrich(dataManager dm: DataManager) {
-        guard let program = dm.programs.first else { return }
+        guard let program = dm.programs.first(where: { $0.id != SampleSeason.programId }) else { return }
         var phases = dm.microCycles.filter { $0.programId == program.id }
             .sorted { $0.phaseNumber < $1.phaseNumber }
         guard phases.first.map({ $0.title.hasPrefix("Phase") }) == true else { return }
