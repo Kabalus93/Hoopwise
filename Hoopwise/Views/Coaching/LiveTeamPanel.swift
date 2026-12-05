@@ -482,6 +482,19 @@ struct LiveTeamPanel: View {
         let outgoing = sub.playerOut.flatMap { id in players.first { $0.id == id } }
         let first = { (s: Student?) in s?.primaryDisplayName.components(separatedBy: " ").first ?? "" }
         let detail = sub.when.isEmpty ? (sub.promptLabel ?? (zh ? "计划换人" : "Planned")) : sub.when
+        // The words as plain String values first: built inline in the view
+        // they took the type checker ~3 s (audit, build health).
+        let inName: String = first(incoming), outName: String = first(outgoing)
+        let title: String
+        if outgoing == nil { title = zh ? "\(inName) 上场" : "\(inName) in" }
+        else { title = zh ? "\(inName) 换 \(outName)" : "\(inName) for \(outName)" }
+        let now: String = zh ? "现在" : "NOW"
+        let subtitle: String = due ? now + " · " + detail : detail
+        let inFull: String = incoming?.primaryDisplayName ?? ""
+        let outFull: String = outgoing?.primaryDisplayName ?? ""
+        var spoken: String = zh ? "计划换人：" : "Planned sub: "
+        spoken += outgoing == nil ? inFull : inFull + " for " + outFull
+        if due { spoken += zh ? "，现在" : ", now" }
         return HStack(spacing: 8) {
             Button {
                 if let outgoing { substitute(in: sub.playerIn, out: outgoing.id) } else { subChoosing = sub.playerIn }
@@ -492,10 +505,9 @@ struct LiveTeamPanel: View {
                         .foregroundStyle(due ? Color.white : Color.green)
                     if let outgoing { StudentAvatarView(student: outgoing, size: 30) }
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(outgoing == nil ? (zh ? "\(first(incoming)) 上场" : "\(first(incoming)) in")
-                                             : (zh ? "\(first(incoming)) 换 \(first(outgoing))" : "\(first(incoming)) for \(first(outgoing))"))
+                        Text(title)
                             .font(.footnote.weight(.bold)).lineLimit(1)
-                        Text(due ? (zh ? "现在" : "NOW") + " · " + detail : detail)
+                        Text(subtitle)
                             .font(.caption2.weight(due ? .heavy : .regular)).lineLimit(1)
                             .foregroundStyle(due ? Color.white.opacity(0.9) : Color.secondary)
                     }
@@ -503,9 +515,7 @@ struct LiveTeamPanel: View {
                 .foregroundStyle(due ? Color.white : Color.primary)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel((zh ? "计划换人：" : "Planned sub: ")
-                + (outgoing == nil ? "\(incoming?.primaryDisplayName ?? "")" : "\(incoming?.primaryDisplayName ?? "") for \(outgoing?.primaryDisplayName ?? "")")
-                + (due ? (zh ? "，现在" : ", now") : ""))
+            .accessibilityLabel(spoken)
             .accessibilityIdentifier("live.planned.sub")
             Button { skip(sub) } label: {
                 Image(systemName: "xmark").font(.caption2.weight(.bold))

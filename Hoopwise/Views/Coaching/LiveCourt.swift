@@ -1147,9 +1147,21 @@ struct CourtClock: View {
             guard now, !reduceMotion else { return }
             withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) { livePulse = true }
         }
-        .accessibilityLabel((zh ? "比赛时钟 " : "Game clock ") + text + (running ? (zh ? "，进行中" : ", running") : (zh ? "，已暂停" : ", paused")))
-        .accessibilityHint(running ? (zh ? "点击暂停" : "Tap to pause") : (zh ? "点击开始" : "Tap to start"))
+        .accessibilityLabel(spokenLabel)
+        .accessibilityHint(spokenHint)
         .accessibilityIdentifier("live.clock")
+    }
+
+    // Plain String properties: built inline in `body` these concatenations
+    // took the type checker ~9.7 s (audit, build health).
+    private var spokenLabel: String {
+        let state: String = running ? (zh ? "，进行中" : ", running") : (zh ? "，已暂停" : ", paused")
+        let lead: String = zh ? "比赛时钟 " : "Game clock "
+        return lead + text + state
+    }
+    private var spokenHint: String {
+        if running { return zh ? "点击暂停" : "Tap to pause" }
+        return zh ? "点击开始" : "Tap to start"
     }
 
     /// Overtime is a badge, not a prefix — and never red: one warm colour
