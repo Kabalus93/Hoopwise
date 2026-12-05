@@ -171,7 +171,11 @@ struct SessionGamesTabView: View {
     private var macWide: Bool { FilmRoom.isOn && tabWidth >= 1000 }
 
     @ViewBuilder private var leaderboard: some View {
-        if statsSessions.contains(where: { $0.games.contains(where: GameStatsReport.played) }) {
+        // Not while a game is open over this tab (audit, per-draw recomputes):
+        // every stat tap changes session.games, and the table re-read the
+        // class's whole game history under the live screen. It is worked out
+        // once the game closes.
+        if selectedGame == nil, statsSessions.contains(where: { $0.games.contains(where: GameStatsReport.played) }) {
             GameLeaderboardView(session: session, programSessions: statsSessions,
                                 students: dataManager.students,
                                 excluding: Set(dataManager.staffCoaches.map(\.id)),
@@ -210,7 +214,7 @@ struct SessionGamesTabView: View {
     /// never played, and a link to the class's insights (the class page).
     @ViewBuilder
     private var analyticsWindow: some View {
-        if session.games.contains(where: GameStatsReport.played) {
+        if selectedGame == nil, session.games.contains(where: GameStatsReport.played) {
             let program = dataManager.programs.first { $0.id == session.programId }
             SessionGamesSummaryView(session: session, allSessions: dataManager.sessionEvents,
                                     students: dataManager.students,

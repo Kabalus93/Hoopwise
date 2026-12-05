@@ -41,4 +41,25 @@ final class CardCostTests: XCTestCase {
         XCTAssertEqual(without.evaluation, with.evaluation, "the same card either way")
         XCTAssertEqual(without.groupEvaluation, with.groupEvaluation)
     }
+
+    /// Audit (per-draw recomputes): the Games tab's leaderboard re-read the
+    /// class's whole game history on every stat tap, under the live game.
+    func testWhatTheLeaderboardCostsAtTheCoachsSize() {
+        let ids = (0..<20).map { _ in UUID() }
+        var sessions: [SessionEvent] = []
+        for d in 0..<400 {
+            let start = Date().addingTimeInterval(-Double(d) * 43_200)
+            var s = SessionEvent(title: "C", date: start, startTime: start, endTime: start.addingTimeInterval(5400), status: .completed)
+            var g = SessionGame(sessionId: s.id, teams: [GameTeam(name: "A", colorHex: "#000", playerIds: Array(ids[0..<10])),
+                                                        GameTeam(name: "B", colorHex: "#FFF", playerIds: Array(ids[10..<20]))])
+            g.activeTeamIds = g.teams.map(\.id); g.status = .completed
+            for (i, id) in ids.enumerated() { g.addStat(.points(2), for: id, teamId: g.teams[i < 10 ? 0 : 1].id) }
+            s.games = [g, g]
+            sessions.append(s)
+        }
+        let t = Date()
+        let rows = GameLeaderboard.rows(sessions: sessions)
+        print("LEADERBOARD COST: \(Int(Date().timeIntervalSince(t) * 1000)) ms for \(rows.count) rows over 800 games")
+        XCTAssertEqual(rows.count, 20)
+    }
 }
