@@ -113,6 +113,15 @@ struct MainTabView: View {
         .onReceive(NotificationCenter.default.publisher(for: .openLiveSession)) { _ in
             if let live = liveEngine.session { openWidgetSession(live.id) }
         }
+        // Audit #9: a store that could not open, or a save that failed, is
+        // said — both used to be set and read by nothing.
+        .alert(isChinese ? "数据问题" : "Data problem",
+               isPresented: Binding(get: { dataManager.errorMessage != nil },
+                                    set: { if !$0 { dataManager.errorMessage = nil } })) {
+            Button("OK", role: .cancel) { dataManager.errorMessage = nil }
+        } message: {
+            Text(dataManager.errorMessage ?? "")
+        }
         // Widget deep links (the one sanctioned freeze exception). onReceive
         // handles warm taps; onAppear drains a route queued during cold start,
         // when the URL arrived before this view existed.

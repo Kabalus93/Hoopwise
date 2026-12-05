@@ -573,6 +573,8 @@ class SwiftDataManager: ObservableObject {
                 Self.startupFailure = "The data store could not be opened at all. \(error.localizedDescription)"
             }
         }
+        // Audit #9: said on screen (MainTabView's alert reads errorMessage).
+        errorMessage = Self.startupFailure
         observeLanguageChanges()
     }
 
