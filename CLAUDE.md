@@ -7300,7 +7300,10 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   points as a badge on their photo (so the cards and the bench add up to the
   score). The hint line is whole phrases on one, two or three lines (it broke
   "Clock = / tap to play"; a too-wide first attempt pushed the screen off its
-  edge). Undo is smaller there. DEBUG HOOPWISE_LIVE_PHOTOS=1 (liveGame) gives
+  edge). The footer line (rebound stripe, message, hint) is ONE fixed height
+  (`CourtFooterLine.height`, 44 pt) even when empty — the stripe coming and
+  going resized the cards (Luther, same night). Undo is smaller there.
+  DEBUG HOOPWISE_LIVE_PHOTOS=1 (liveGame) gives
   the scratch players drawn portraits — cut-outs at different sizes for
   White, opaque for the other team (`DemoPortrait`). Not changed (Luther):
   the empty half below a 3v3's cards, the drag line and target ring.

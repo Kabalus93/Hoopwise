@@ -932,6 +932,7 @@ struct CourtDragOverlay: View {
 // MARK: - The line under the board: "Rebound?", a message, the hint
 
 struct CourtFooterLine: View {
+    static let height: CGFloat = 44
     let board: CourtBoard
     let scheme: GameScoringScheme
     let showsHint: Bool
@@ -951,8 +952,15 @@ struct CourtFooterLine: View {
                 line(Text(message).foregroundStyle(.primary))
             } else if showsHint {
                 hintLine
+            } else {
+                Color.clear
             }
         }
+        // ONE height whatever it holds — the rebound stripe, a message, the
+        // hint or nothing (6 Dec 2026, Luther: the stripe coming and going
+        // squeezed the cards and let them go again).
+        .frame(maxWidth: .infinity)
+        .frame(height: Self.height)
         .animation(.snappy(duration: 0.2), value: board.rebound)
         .task(id: board.messageToken) {
             guard board.message != nil else { return }
@@ -1030,11 +1038,11 @@ struct CourtFooterLine: View {
 
     private var hintLine: some View {
         hint
-            .font(.footnote)
+            .font(.caption)
             .foregroundStyle(.secondary)
             .padding(.horizontal, 14)
-            .padding(.vertical, 6)
-            .frame(maxWidth: .infinity, minHeight: 34)
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Capsule().fill(Color.primary.opacity(0.05)))
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("live.hint")
