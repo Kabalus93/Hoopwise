@@ -7180,6 +7180,105 @@ SkillLevelTests, AthleteStrengthsTests, LiveGameStealUITests,
 ClassInsightsTests (TEST_RUNNER_HOOPWISE_RENDER_INSIGHTS=1 writes the evidence
 sheet), InsightsUITests, RatingPresetTests, RatingPresetUITests.
 
+## The court board: the iPad / Mac live game, and fouls (6 Dec 2026, Luther)
+"Game scoring screen (iPad) redesign, ergonomics first", iterated on a mockup
+(claude.ai/artifact/Hf3j17nS1yYhDNz4xnxC6A) until "Build it, consider what
+fouls means to our trove of data and how it could be interpreted in our
+engine". REPLACES, in regular width and on the Mac with two teams on court,
+the two LiveTeamPanels of rows with per-row REB / STL / BLK / TO buttons
+(the TWELFTH exception's "REFINED + ON THE iPAD") and the Mac scoreboard.
+The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
+- Views/Coaching/LiveCourt.swift: GameScoringScheme (Tap = miss, the default ·
+  Classic = tap is a basket), GameScoringSettings (device keys
+  `game.scoring.scheme`, `.hold` 0.2–0.6 s default 0.3, `.haptics`,
+  `.hintGames`; rebound window 5 s; foul-out 5; team-foul penalty 5),
+  CourtHaptics (gated; an iPad has no motor), CourtChip, CourtFX, CourtGesture
+  (pure: `outcome(scheme:moved:held:team:target:reboundOpen:)`), CourtBoard
+  (@Observable, shared by both panels, the island and the overlay: card frames
+  on screen per team, the drag line, target, chip drag, `rebound` token,
+  per-card fx, a passing message), CourtCardStyle, CourtCard, CourtCardPhoto,
+  CourtStatIsland, CourtChipIcon + WhistleGlyph (no SF whistle exists),
+  CourtDragOverlay, CourtFooterLine, CourtClock.
+- THE CARDS (LiveTeamPanel with `court:`): a big photo on each team's OUTER
+  edge (left team leading, right team trailing — mirrored), the name (Chinese
+  under), the points on the inner side, the non-zero stats as figures
+  (`CourtFigures`: FG first in a game counting misses; PF orange at 4, red at
+  5). The full photo (profileImageData, decoded off the main thread, cached
+  as "court.<id>") — a cut-out stands on the team-colour glow, an opaque
+  photo fills its space, none = initials. Card colour = the team's: white
+  text on a strong colour, ink on a pale one, a WHITE team's card white with a
+  dark edge, a black team's near-black with a light edge. A narrow card (an
+  upright iPad, < 430 pt panel) puts the points over a two-line name; a short
+  one (< 86 pt, the mini on its side) uses smaller type. Rows cap at 190 pt
+  (260 on the Mac). Identifier `live.card` (rows on the phone stay
+  `live.row`). Bench strip, planned subs and the opponent's score pad are the
+  panel's as before.
+- GESTURES (Tap = miss): TAP = a miss (the game's `tracksShots` turns on with
+  the first miss logged) and "REBOUND?" opens for 5 s — the next card tapped,
+  EITHER team, gets the rebound; a tap on empty space or the time running out
+  = nobody (said in the footer). HOLD (the setting) = a basket at the strip's
+  value — a ring traces the card while holding, a tick when it closes; a hold
+  in the rebound window is a basket (a put-back). DRAG (moved > 10 pt before
+  the hold closed) onto a TEAMMATE = basket + assist; onto an OPPONENT = the
+  player LOST THE BALL to them: `.steal` on the opponent with the dragged
+  player as counterpart (their turnover, the steal log) — the STL button is
+  gone; let go away from every card = nothing (a completed hold stays a
+  basket). Classic: tap = basket, MISS sits on the island, a drag let go
+  anywhere stays the basket. Any basket, steal, REB or TO closes the window;
+  BLK and FOUL leave it open; Undo closes it.
+- TOUCHES ARE UIKIT (`CourtTouchLayer`, an overlay on each card): SwiftUI's
+  DragGesture(minimumDistance: 0) reported a finger held still on iPadOS
+  ~0.75 s late (measured with a log: the first update came just before the
+  release), so the hold ring never showed and every hold came out a miss.
+  The hold is also decided by how long the finger was down before it moved,
+  not only by the timer. Do not put the cards back on a SwiftUI gesture.
+- THE ISLAND between the teams: REB · BLK · TO · FOUL (MISS first in
+  Classic) on one glass pill, each a tinted circle; DRAG one onto any player
+  (the chip rides under the finger, the card is outlined); a tap only says
+  "Drag REB onto a player". Ids `live.island`, `live.chip.<raw>`.
+- THE CLOCK IS PLAY / PAUSE (`live.clock`; Space on a keyboard): paused =
+  dimmed digits, amber ring, "▶ TAP TO START / PAUSED · TAP TO PLAY"; running
+  = a pulsing green dot, "LIVE · TAP TO PAUSE"; a spring on each tap. Reset
+  clock moved to the ⋯ menu, beside the gesture scheme. In landscape
+  (screen ≥ 1000 pt) the +1/+2/+3 strip sits beside the clock, else under it.
+  Team fouls under a team's name once fouls are counted (orange at 4, red
+  "penalty" from 5 — a game is a period here).
+- FEEDBACK (all ≤ 0.6 s; Reduce Motion = colour and fades, no scale or
+  travel): basket = spring 1.045, a glow, "+2" rising; the team score springs;
+  miss = a red flash and two red rings + ✕ from the touch point; assist = the
+  passer glows; a stat = "+REB" / "FOUL n" in its colour with a glow; steal =
+  "+STL" amber on the taker, "TO" on the loser. The hint line (first three
+  games on the board, `GameScoringSettings.showsHint`) says the gestures.
+- SETTINGS → Coaching → Game Scoring (`profile.gameScoring` →
+  Views/Coaching/GameScoringSettingsView.swift): scheme, hold slider, haptics.
+- FOULS IN THE DATA: `SessionPlayerStats.fouls` — written in the `fouls` key
+  that has ALWAYS been written (as 0 since 26 Nov 2026, because older builds
+  require it), so every build reads the real count; `StatType.foul`,
+  `GameStatAction.Kind.foul`; `SessionGame.countsFouls` (a game with none
+  recorded is never "no fouls") and `teamFouls(_:)`. A foul makes a stat line
+  (they played).
+- FOULS IN THE ENGINE (SkillBlend): DISCIPLINE — a facet of DEFENSE of its
+  own, fewer is better, half weight (`foulShare`), only from games that
+  counted fouls, a minute in timed games / a game in untimed ones. Facets
+  pull on their own, so a defender who steals and fouls a lot is moved by
+  both (steals at full weight outweigh). Half weight because youth fouls are
+  few and noisy and a hard-working defender fouls more; nothing else reads a
+  foul as skill. Evidence line "Discipline: 4.0 fouls a game · …"; the Rating
+  Preset page's source and Defense lines say so.
+- FOULS ON SCREEN: leaderboard PF column (only games that counted them, "—"
+  otherwise, no leader mark), the session's this-session-vs-usual table (PF
+  when counted), the recap's box score (TO and PF columns when the game
+  counted them), the card's figures, team fouls on the scoreboard. NOT done:
+  enforcing foul-out, free throws, per-quarter resets beyond a game = period.
+- DEBUG: HOOPWISE_SHOT=liveGame + HOOPWISE_LIVE_SCRATCH=1 shows the board on an
+  iPad. Seen on the iPad mini simulator: upright and on its side, a tap = miss
+  with "Rebound?", the clock started by a tap, a hold = basket ("+2" rising,
+  the glow, the score). NOT seen: the full ring trace (a screenshot lags),
+  the miss ripples on screen, a real cut-out photo on a card, the Mac,
+  Chinese, a device. Tests: CourtBoardTests, SkillBlendTests (fouls),
+  CourtBoardUITests (iPad); LiveGameStatUITests / LiveGameStealUITests skip on
+  the iPad (their buttons are the phone's now).
+
 ## Build commands — ALWAYS through ~/.claude/bin/xcb (4 Dec 2026, Luther)
 The Mac has 16 GB. On 4 Dec 2026 three Claude sessions built at once: five
 swift-frontend processes took ~21 GB, swap reached 9.5 GB and the Mac ran out

@@ -45,7 +45,8 @@ import Foundation
 //   Passing       assists; turnovers (half weight); passing drills; the
 //                 Guide's passing check
 //   Playmaking    the share of their scoring plays that are assists
-//   Defense       steals, blocks and rebounds, each its own facet; the
+//   Defense       steals, blocks and rebounds, each its own facet; fouls
+//                 (half weight, fewer is better) a facet of their own; the
 //                 Guide's team-defence and rebounding ratings
 //   Ball handling turnovers (half weight); its drills and Guide check
 //   Footwork      its drills and Guide check
@@ -59,6 +60,14 @@ import Foundation
 // TURNOVERS count only in games where one was recorded (older games never
 // counted them — they are not "no turnovers"), fewer is better, and they
 // speak for Ball handling and Passing at half weight each: "ball security".
+// FOULS (6 Dec 2026, Luther: "consider what fouls means to our trove of data
+// and how it could be interpreted in our engine") are read the same way:
+// only games where one was recorded, fewer is better, and they speak for
+// DEFENSE — discipline — as a facet of their own at half weight. A facet
+// pulls on its own, so a defender who steals a lot and fouls a lot is moved
+// by both: the activity up, the reaching down. Half weight because fouls in
+// youth games are few and noisy, and a hard-working defender fouls more.
+// They are never read as effort, and nothing else reads them as skill.
 
 enum SkillBlend {
 
@@ -131,8 +140,8 @@ enum SkillBlend {
         return [
             SourceNote(id: "games", title: zh ? "比赛数据" : "Game stats",
                        detail: zh
-                        ? "现场记录的进球、助攻、抢断、盖帽、篮板和失误。计时的比赛按上场每分钟算，未计时的按每场算。失误只算记录过失误的比赛。每场比赛按 \(n(rules.gameSample)) 次训练投篮计。"
-                        : "Baskets, assists, steals, blocks, rebounds and turnovers scored on the live game screen. A minute on court in a game the clock timed, a game where it did not. Turnovers only from games where one was recorded. A game weighs \(n(rules.gameSample)) drill shots."),
+                        ? "现场记录的进球、助攻、抢断、盖帽、篮板、失误和犯规。计时的比赛按上场每分钟算，未计时的按每场算。失误和犯规只算记录过的比赛。每场比赛按 \(n(rules.gameSample)) 次训练投篮计。"
+                        : "Baskets, assists, steals, blocks, rebounds, turnovers and fouls scored on the live game screen. A minute on court in a game the clock timed, a game where it did not. Turnovers and fouls only from games where one was recorded. A game weighs \(n(rules.gameSample)) drill shots."),
             SourceNote(id: "gameShots", title: zh ? "比赛投篮" : "Game shots",
                        detail: zh
                         ? "命中数 ÷ 出手数，只来自设置为「命中 + 不中」的比赛。每次出手按 \(n(rules.gameShotSample)) 次训练投篮计。"
@@ -161,7 +170,7 @@ enum SkillBlend {
         case .finishing: zh ? "上篮和 Mikan 训练 · 指南 · 进球数" : "Lay-up and Mikan drills · the Guide · baskets"
         case .playmaking: zh ? "参与得分中助攻所占的比例（助攻 ÷ 助攻加自己进球）" : "The share of their scoring plays that are assists (assists ÷ assists + own baskets)"
         case .gameIQ: zh ? "指南的团队进攻评定 · 关联的记录训练" : "The Guide's team-offence ratings · its tracked drills"
-        case .defense: zh ? "抢断、盖帽、篮板（各自计算）· 指南的团队防守和篮板评定" : "Steals, blocks and rebounds, each on its own · the Guide's team-defence and rebounding ratings"
+        case .defense: zh ? "抢断、盖帽、篮板（各自计算）· 犯规（半额，越少越好）· 指南的团队防守和篮板评定" : "Steals, blocks and rebounds, each on its own · fouls (half weight, fewer is better) · the Guide's team-defence and rebounding ratings"
         case .footwork: zh ? "脚步和体能类记录训练 · 指南的脚步测试" : "Its tracked drills · the Guide's footwork check"
         }
     }
@@ -237,13 +246,15 @@ enum SkillBlend {
     }
 
     /// Baskets are counted, not points (a three is one basket).
-    enum GameStat: String, CaseIterable, Hashable { case scoring, assists, steals, blocks, rebounds, turnovers }
+    enum GameStat: String, CaseIterable, Hashable { case scoring, assists, steals, blocks, rebounds, turnovers, fouls }
     enum Basis: String, Hashable { case perMinute, perGame }
 
     /// The game numbers that pull a skill each by their own weight.
-    static let facets: [DrillAttribute: Set<GameStat>] = [.defense: [.steals, .blocks, .rebounds]]
+    static let facets: [DrillAttribute: Set<GameStat>] = [.defense: [.steals, .blocks, .rebounds, .fouls]]
     /// How much of a turnover's sample each of its two skills gets.
     static let turnoverShare = 0.5
+    /// How much of a foul count's sample Defense gets.
+    static let foulShare = 0.5
 
     struct Signal: Equatable {
         let source: Source
@@ -345,6 +356,8 @@ enum SkillBlend {
         var made = 0, attempts = 0
         /// Nil in a game where nobody counted turnovers.
         var turnovers: Int?
+        /// Nil in a game where nobody counted fouls.
+        var fouls: Int?
     }
 
     fileprivate struct TestResult {
@@ -399,6 +412,7 @@ enum SkillBlend {
             for game in session.games where GameStatsReport.played(game) {
                 let timed = game.timedSeconds > 0
                 let countsTurnovers = game.countsTurnovers
+                let countsFouls = game.countsFouls
                 for (player, _) in game.participants {
                     var line = GameLine(date: session.startTime, timed: timed)
                     if timed { line.minutes = Double(game.secondsOnCourt?[player] ?? 0) / 60 }
@@ -411,6 +425,7 @@ enum SkillBlend {
                         line.rebounds = stats.rebounds
                     }
                     if countsTurnovers { line.turnovers = stats?.turnovers ?? 0 }
+                    if countsFouls { line.fouls = stats?.fouls ?? 0 }
                     if let shots = game.shooting(for: player) { line.made = shots.made; line.attempts = shots.attempts }
                     out.games[player, default: []].append(line)
                 }
@@ -541,6 +556,8 @@ enum SkillBlend {
                 rate(.turnovers, [.ballHandling: turnoverShare, .passing: turnoverShare], lowerIsBetter: true) {
                     $0.turnovers.map(Double.init)
                 }
+                // Discipline: only the games where fouls were counted.
+                rate(.fouls, [.defense: foulShare], lowerIsBetter: true) { $0.fouls.map(Double.init) }
                 if assists + baskets >= minimumInvolvements {
                     let count = Double(used.count)
                     readings[id, default: []].append(Reading(source: .games, measure: .assistShare,
@@ -742,8 +759,10 @@ enum SkillBlend {
             case .blocks: ("blocks", "盖帽")
             case .rebounds: ("rebounds", "篮板")
             case .turnovers: ("turnovers", "失误")
+            case .fouls: ("fouls", "犯规")
             }
-            let lead = stat == .turnovers ? (zh ? "护球：" : "Ball security: ") : ""
+            let lead = stat == .turnovers ? (zh ? "护球：" : "Ball security: ")
+                : stat == .fouls ? (zh ? "防守纪律：" : "Discipline: ") : ""
             switch basis {
             case .perMinute:
                 return lead + (zh ? "每分钟 \(rate(signal.value)) \(cn) · \(games) · 全班 \(rate(signal.classAverage))"

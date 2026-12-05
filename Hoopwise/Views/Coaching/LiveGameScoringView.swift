@@ -39,9 +39,16 @@ struct LiveGameScoringView: View {
     @State private var basketValue = 2
     /// Every stat logged on this screen, newest last — what Undo reverses.
     @State private var actionLog: [GameStatAction] = []
-    /// The steal being dragged from one team's panel onto the other's
-    /// (both teams on screen).
-    @State private var stealBoard = StealBoard()
+    /// THE COURT BOARD's shared state (iPad / Mac, two teams): card frames,
+    /// the drag, "Rebound?", feedback (LiveCourt.swift).
+    @State private var court = CourtBoard()
+    @AppStorage(GameScoringSettings.schemeKey) private var schemeRaw = GameScoringScheme.tapMiss.rawValue
+    @AppStorage(GameScoringSettings.holdKey) private var holdSeconds = GameScoringSettings.defaultHold
+    /// One of the coach's first games on the board: the hint line shows.
+    @State private var showsCourtHint = false
+    /// The screen's width: a wide one (an iPad on its side, the Mac) puts the
+    /// basket value beside the clock, leaving the cards more height.
+    @State private var screenWidth: CGFloat = 0
     @State private var undoTick = 0
     /// Set the moment the countdown reaches 0 so we don't fire the alarm
     /// every tick afterward. Reset by `resetTimer()` and on round transitions.
@@ -95,6 +102,12 @@ struct LiveGameScoringView: View {
     private var isIPad: Bool {
         UIDevice.current.userInterfaceIdiom == .pad && horizontalSizeClass == .regular
     }
+
+    private var scheme: GameScoringScheme { GameScoringScheme(rawValue: schemeRaw) ?? .tapMiss }
+    /// The court board: an iPad (regular width) or the Mac, two teams on court.
+    private var usesCourt: Bool {
+        !isBattleRoyal && (FilmRoom.isOn || isIPad) && activeTeamsForScoring.count == 2
+    }
     
     var body: some View {
         NavigationStack {
@@ -102,21 +115,14 @@ struct LiveGameScoringView: View {
                 if isBattleRoyal {
                     battleRoyalCompactHeader
                     battleRoyalPlayersList
-                } else if FilmRoom.isOn && activeTeamsForScoring.count == 2 {
-                    // THE MAC (2 Dec 2026, Luther: "make the live game and
-                    // recap fit the Mac too"): a scoreboard across the top —
-                    // the two scores large either side of the clock — and the
-                    // two teams' rows filling the window's height.
-                    macScoreboard
-                    liveEntryWide
+                } else if usesCourt {
+                    // THE COURT BOARD (6 Dec 2026): iPad and Mac, two teams —
+                    // a scoreboard whose clock is the play / pause button,
+                    // the teams as photo cards either side of the stat island.
+                    courtScoreboard
+                    courtEntry
                         .frame(maxWidth: 2000, maxHeight: .infinity)
                         .frame(maxWidth: .infinity)
-                } else if isIPad && activeTeamsForScoring.count == 2 {
-                    // iPad / Mac: the same entry as the phone, both teams
-                    // side by side (November 2026 — the old two-column
-                    // screen with per-player +1/+2/+3 buttons is retired).
-                    liveScoreboard
-                    liveEntryWide
                 } else {
                     // iPhone: one team at a time, all its players on screen
                     // (October 2026 field redesign — see LiveTeamPanel).
@@ -125,6 +131,7 @@ struct LiveGameScoringView: View {
                 }
             }
             .filmRoomPage()
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { screenWidth = $0 }
             .navigationTitle(isBattleRoyal ? (isChinese ? "大乱斗 \(game.gameNumber)" : "Battle Royal \(game.gameNumber)") : "Game \(game.gameNumber)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -154,6 +161,20 @@ struct LiveGameScoringView: View {
                 if !isBattleRoyal {
                     ToolbarItem(placement: .primaryAction) {
                         Menu {
+                            if usesCourt {
+                                Picker(selection: $schemeRaw) {
+                                    ForEach(GameScoringScheme.allCases) { s in
+                                        Text(s.title(chinese: isChinese)).tag(s.rawValue)
+                                    }
+                                } label: {
+                                    Label(isChinese ? "记录方式" : "Gesture scheme", systemImage: "hand.tap")
+                                }
+                                if game.status != .completed {
+                                    Button(action: resetTimer) {
+                                        Label(isChinese ? "时钟归零" : "Reset clock", systemImage: "arrow.counterclockwise")
+                                    }
+                                }
+                            }
                             Toggle(isOn: $teamBackdrop) {
                                 Label(isChinese ? "照片背景用队伍颜色" : "Team colour behind photos",
                                       systemImage: "paintpalette")
@@ -189,6 +210,7 @@ struct LiveGameScoringView: View {
             }
             .onDisappear { flushCourtSeconds() }
             .onAppear {
+                if usesCourt { showsCourtHint = GameScoringSettings.showsHint(gameId: game.id) }
                 if game.status == .inProgress, let startedAt = game.startedAt {
                     timerSeconds = Int(Date().timeIntervalSince(startedAt))
                     // If the app was backgrounded past expiration, don't
@@ -483,64 +505,112 @@ struct LiveGameScoringView: View {
     
     // MARK: - Live entry (iPhone)
 
-    /// Clock + the two scores. The scores ARE the team switcher: tap the
-    /// other team and its players slide in.
-    /// The Mac's scoreboard: team · score | clock and its buttons | score · team.
-    private var macScoreboard: some View {
+    /// THE COURT BOARD'S SCOREBOARD: each team's name and score either side;
+    /// in the middle the clock — tap it to start or pause — and the basket
+    /// value. Team fouls show under a team's name once fouls are counted.
+    private var courtScoreboard: some View {
         let teams = activeTeamsForScoring
-        func side(_ team: GameTeam, trailing: Bool) -> some View {
-            let colour = team.displayColor(for: colorScheme)
-            let name = HStack(spacing: 8) {
-                Circle().fill(Color(hex: team.colorHex)).frame(width: 16, height: 16)
-                    .overlay(Circle().strokeBorder(Color.primary.opacity(0.15), lineWidth: 1))
-                Text(GameTeam.localizedColorName(team.name)).font(.title3.weight(.semibold))
-            }
-            let score = Text("\(game.score(for: team.id))")
-                .font(.system(size: 64, weight: .heavy, design: .rounded))
-                .monospacedDigit()
-                .foregroundStyle(colour)
-                .contentTransition(.numericText())
-            return HStack(spacing: 18) {
-                if trailing { score; name } else { name; score }
-            }
-            .frame(maxWidth: .infinity, alignment: trailing ? .leading : .trailing)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("live.mac.score")
-        }
-        return HStack(spacing: 28) {
-            if let a = teams.first { side(a, trailing: false) }
-            VStack(spacing: 8) {
-                Text(formattedClock)
-                    .font(.system(size: 46, weight: .heavy, design: .monospaced))
-                    .foregroundStyle(clockTint)
-                    .contentTransition(.numericText())
-                if game.status != .completed {
-                    HStack(spacing: 12) {
-                        Button(action: resetTimer) {
-                            Image(systemName: "arrow.counterclockwise").font(.body.weight(.semibold))
+        return VStack(spacing: 6) {
+            HStack(alignment: .center, spacing: 20) {
+                if let a = teams.first { courtSide(a, index: 0, trailing: false) }
+                VStack(spacing: 6) {
+                    if game.status == .completed {
+                        Text(formattedClock)
+                            .font(.system(size: 42, weight: .heavy, design: .rounded)).monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    } else if screenWidth >= 1000 {
+                        HStack(spacing: 16) {
+                            CourtClock(text: formattedClock, tint: clockTint, running: isTimerRunning,
+                                       started: timerSeconds > 0 || game.startedAt != nil, action: toggleTimer)
+                            basketValueStrip.frame(width: 200)
                         }
-                        .buttonStyle(.bordered).buttonBorderShape(.circle).tint(.secondary)
-                        Button(action: toggleTimer) {
-                            Image(systemName: isTimerRunning ? "pause.fill" : "play.fill")
-                                .font(.system(size: 18, weight: .heavy))
-                                .foregroundStyle(.white)
-                                .frame(width: 46, height: 46)
-                                .background(Circle().fill(isTimerRunning ? Color.orange : Color.green))
+                    } else {
+                        CourtClock(text: formattedClock, tint: clockTint, running: isTimerRunning,
+                                   started: timerSeconds > 0 || game.startedAt != nil, action: toggleTimer)
+                        basketValueStrip
+                            .frame(width: 220)
+                    }
+                }
+                if teams.count > 1 { courtSide(teams[1], index: 1, trailing: true) }
+            }
+            if !game.waitingTeams.isEmpty {
+                HStack(spacing: 6) {
+                    Text(isChinese ? "候场" : "Next").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                    ForEach(game.waitingTeams) { team in
+                        HStack(spacing: 4) {
+                            Circle().fill(Color(hex: team.colorHex)).frame(width: 12, height: 12)
+                            Text(GameTeam.localizedColorName(team.name)).font(.caption.weight(.medium)).foregroundStyle(.secondary)
                         }
-                        .buttonStyle(.plain)
-                        .keyboardShortcut(.space, modifiers: [])
-                        .accessibilityLabel(isTimerRunning ? "Pause timer" : "Start timer")
                     }
                 }
             }
-            .frame(minWidth: 200)
-            if teams.count > 1 { side(teams[1], trailing: true) }
         }
-        .padding(.horizontal, 28)
-        .padding(.vertical, 14)
+        .padding(.horizontal, 24)
+        .padding(.vertical, 10)
         .frame(maxWidth: 1600)
         .frame(maxWidth: .infinity)
         .background(.filmMaterial)
+    }
+
+    private func courtSide(_ team: GameTeam, index: Int, trailing: Bool) -> some View {
+        let colour = team.displayColor(for: colorScheme)
+        let score = game.score(for: team.id)
+        let fouls = game.teamFouls(team.id)
+        let name = VStack(alignment: trailing ? .leading : .trailing, spacing: 3) {
+            teamScoreSwitchLabel(team: team, index: index)
+            if game.countsFouls {
+                let penalty = fouls >= GameScoringSettings.teamFoulPenalty
+                Text(isChinese ? "全队犯规 \(fouls)\(penalty ? " · 罚球" : "")" : "Team fouls \(fouls)\(penalty ? " · penalty" : "")")
+                    .font(.caption.weight(.bold)).monospacedDigit()
+                    .foregroundStyle(penalty ? Color.red : (fouls == GameScoringSettings.teamFoulPenalty - 1 ? Color.orange : Color.secondary))
+                    .accessibilityIdentifier("live.teamFouls")
+            }
+        }
+        let number = Text("\(score)")
+            .font(.system(size: 60, weight: .heavy, design: .rounded))
+            .monospacedDigit()
+            .foregroundStyle(colour)
+            .contentTransition(.numericText(value: Double(score)))
+            .keyframeAnimator(initialValue: CGFloat(1), trigger: score) { content, s in
+                content.scaleEffect(s)
+            } keyframes: { _ in
+                SpringKeyframe(1.16, duration: 0.13)
+                SpringKeyframe(0.98, duration: 0.12)
+                SpringKeyframe(1, duration: 0.13)
+            }
+        return HStack(spacing: 16) {
+            if trailing { number; name } else { name; number }
+        }
+        .frame(maxWidth: .infinity, alignment: trailing ? .leading : .trailing)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("live.court.score.\(index)")
+    }
+
+    /// The team's name: with waiting teams before the start, a menu to put
+    /// another team on (WHO IS UP); else just the name.
+    @ViewBuilder
+    private func teamScoreSwitchLabel(team: GameTeam, index: Int) -> some View {
+        let label = HStack(spacing: 7) {
+            Circle().fill(Color(hex: team.colorHex)).frame(width: 14, height: 14)
+                .overlay(Circle().strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
+            Text(GameTeam.localizedColorName(team.name)).font(.title3.weight(.bold)).lineLimit(1)
+            if lineupEditable { Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold)).foregroundStyle(.secondary) }
+        }
+        if lineupEditable {
+            Menu {
+                Section(isChinese ? "换上哪队？" : "Who's up instead?") {
+                    ForEach(game.waitingTeams) { waiting in
+                        Button { putOnCourt(waiting, replacing: team) } label: {
+                            Label(GameTeam.localizedColorName(waiting.name), systemImage: "arrow.left.arrow.right")
+                        }
+                    }
+                }
+            } label: { label }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("live.team.\(index)")
+        } else {
+            label.accessibilityIdentifier("live.team.\(index)")
+        }
     }
 
     private var liveScoreboard: some View {
@@ -714,29 +784,77 @@ struct LiveGameScoringView: View {
         }
     }
 
-    /// Wide windows: the value strip, both teams' panels side by side (no
-    /// switching — the scores above only show the score), the last action.
-    private var liveEntryWide: some View {
-        VStack(spacing: 12) {
-            if game.status != .completed {
-                basketValueStrip
-            }
-            HStack(alignment: .top, spacing: 16) {
-                ForEach(activeTeamsForScoring) { team in
-                    LiveTeamPanel(game: $game, team: team, students: students,
-                                  pointValue: basketValue, onAction: log,
-                                  plannedSubs: plannedSubs, period: period, elapsedSeconds: timerSeconds,
-                                  stealBoard: stealBoard)
-                        .allowsHitTesting(game.status != .completed)
+    /// THE COURT BOARD: both teams' cards either side of the stat island, the
+    /// drag drawn over everything, "Rebound?" / a message / the hint, then
+    /// the last action and Undo. A tap on empty space ends "Rebound?".
+    private var courtEntry: some View {
+        let teams = activeTeamsForScoring
+        return GeometryReader { geo in
+            let narrow = geo.size.width < 900
+            VStack(spacing: 10) {
+                HStack(alignment: .center, spacing: narrow ? 10 : 14) {
+                    if let a = teams.first { courtPanel(a, leading: true) }
+                    if game.status != .completed {
+                        CourtStatIsland(board: court, chips: CourtChip.island(for: scheme), compact: narrow) { chip, player, team in
+                            giveStat(chip, to: player, team: team)
+                        }
+                        .frame(width: narrow ? 72 : 84)
+                    }
+                    if teams.count > 1 { courtPanel(teams[1], leading: false) }
                 }
+                .frame(maxHeight: .infinity)
+                .overlay { CourtDragOverlay(board: court) }
+                if game.status != .completed {
+                    CourtFooterLine(board: court, scheme: scheme, showsHint: showsCourtHint)
+                }
+                lastActionBar
             }
-            // The steal's line runs from one panel into the other.
-            .overlay { StealLineOverlay(board: stealBoard) }
-            lastActionBar
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+            .padding(.bottom, 8)
+            .background {
+                // Empty space: "nobody got the rebound".
+                Color.clear.contentShape(Rectangle())
+                    .onTapGesture {
+                        guard court.rebound != nil else { return }
+                        court.closeRebound()
+                        court.say(isChinese ? "没人抢到篮板" : "No rebound")
+                    }
+            }
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 12)
-        .padding(.bottom, 8)
+        .task(id: court.rebound) {
+            guard let token = court.rebound else { return }
+            try? await Task.sleep(nanoseconds: UInt64(GameScoringSettings.reboundSeconds * 1_000_000_000))
+            if !Task.isCancelled, court.rebound == token {
+                court.closeRebound()
+                court.say(isChinese ? "没记篮板" : "No rebound recorded")
+            }
+        }
+    }
+
+    private func courtPanel(_ team: GameTeam, leading: Bool) -> some View {
+        LiveTeamPanel(game: $game, team: team, students: students,
+                      pointValue: basketValue, onAction: log,
+                      plannedSubs: plannedSubs, period: period, elapsedSeconds: timerSeconds,
+                      court: court, photoLeading: leading, scheme: scheme,
+                      holdSeconds: GameScoringSettings.clampHold(holdSeconds))
+            .allowsHitTesting(game.status != .completed)
+    }
+
+    /// A stat from the island dropped on a player.
+    private func giveStat(_ chip: CourtChip, to player: UUID, team: UUID) {
+        log(GameStatAction(playerId: player, teamId: team, kind: chip.kind))
+        switch chip {
+        case .miss:
+            court.emit(.miss, on: player)
+            court.openRebound()
+        case .rebound, .turnover:
+            court.closeRebound()
+            court.emit(.stat(chip), on: player)
+        case .block, .foul:
+            court.emit(.stat(chip), on: player)
+        }
+        CourtHaptics.play(.medium)
     }
 
     /// +1 / +2 / +3. The game's standard value (set on the setup page) is
@@ -806,10 +924,10 @@ struct LiveGameScoringView: View {
 
     private var lastActionText: String {
         guard let last = actionLog.last else {
-            // Both teams on screen: a steal can be dragged onto who lost the ball.
-            let steal = (isIPad || FilmRoom.isOn) && activeTeamsForScoring.count == 2
-                ? (isChinese ? " · 把「抢断」拖到丢球的人" : " · drag STL onto who lost the ball") : ""
-            return (isChinese ? "点击球员得分 · 按住拖到传球人记助攻" : "Tap a player to score · drag to the passer for an assist") + steal
+            if usesCourt {
+                return isChinese ? "第 \(game.gameNumber) 场 · 点时钟开始" : "Game \(game.gameNumber) · tap the clock to start"
+            }
+            return isChinese ? "点击球员得分 · 按住拖到传球人记助攻" : "Tap a player to score · drag to the passer for an assist"
         }
         let who = name(last.playerId)
         switch last.kind {
@@ -825,10 +943,15 @@ struct LiveGameScoringView: View {
         case .turnover:
             let by = last.counterpartId.map { isChinese ? " · 被 \(name($0)) 断" : " · taken by \(name($0))" } ?? ""
             return (isChinese ? "失误 " : "Turnover ") + who + by
+        case .foul:
+            let n = game.stats(for: last.playerId)?.fouls ?? 0
+            return (isChinese ? "犯规 " : "Foul ") + who + (isChinese ? " · 第 \(n) 次" : " · \(n) PF")
         }
     }
 
     private func log(_ action: GameStatAction) {
+        // A miss recorded means this game counts its shots (FG%).
+        if action.kind == .miss, game.tracksShots != true { game.tracksShots = true }
         action.apply(to: &game)
         actionLog.append(action)
         if case .points = action.kind { basketValue = game.basketValue }
@@ -837,6 +960,7 @@ struct LiveGameScoringView: View {
 
     private func undoLast() {
         guard let last = actionLog.popLast() else { return }
+        court.closeRebound()
         last.undo(on: &game)
         undoTick += 1
         onSave()

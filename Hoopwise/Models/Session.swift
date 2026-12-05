@@ -457,10 +457,13 @@ struct SessionPlayerStats: Codable, Hashable, Identifiable {
     /// their own (the TO button). Written only when above zero; games played
     /// before it have none, and are never read as "no turnovers".
     var turnovers: Int = 0
-    // FOULS ARE GONE (26 Nov 2026, Luther: "remove data nothing reads and
-    // stop collecting"): no screen ever recorded or showed one. The key is
-    // still WRITTEN as 0, because a build from before this decodes the line
-    // with a required `fouls` and would lose the whole game without it.
+    /// PERSONAL FOULS (6 Dec 2026, Luther: "add a foul button … consider what
+    /// fouls means to our trove of data"). Recorded from the live screen's
+    /// island (FOUL dragged onto a player). The `fouls` key was always written
+    /// (as 0 from 26 Nov 2026, when nothing recorded them — a build from
+    /// before then requires it), so older builds read the real count too.
+    /// Games that recorded none are never read as "no fouls" (`countsFouls`).
+    var fouls: Int = 0
 
     init(id: UUID = UUID(), playerId: UUID, gameId: UUID, teamId: UUID,
          points: Int = 0, rebounds: Int = 0, assists: Int = 0,
@@ -493,6 +496,7 @@ struct SessionPlayerStats: Codable, Hashable, Identifiable {
         blocks = try c.decodeIfPresent(Int.self, forKey: .blocks) ?? 0
         misses = (try? c.decodeIfPresent(Int.self, forKey: .misses)) ?? 0
         turnovers = (try? c.decodeIfPresent(Int.self, forKey: .turnovers)) ?? 0
+        fouls = (try? c.decodeIfPresent(Int.self, forKey: .fouls)) ?? 0
     }
 
     func encode(to encoder: Encoder) throws {
@@ -506,12 +510,12 @@ struct SessionPlayerStats: Codable, Hashable, Identifiable {
         try c.encode(assists, forKey: .assists)
         try c.encode(steals, forKey: .steals)
         try c.encode(blocks, forKey: .blocks)
-        try c.encode(0, forKey: .fouls)   // for builds from before 26 Nov 2026
+        try c.encode(fouls, forKey: .fouls)   // always written: builds from before 26 Nov 2026 require it
         if misses > 0 { try c.encode(misses, forKey: .misses) }
         if turnovers > 0 { try c.encode(turnovers, forKey: .turnovers) }
     }
     
-    var hasStats: Bool { points > 0 || rebounds > 0 || assists > 0 || steals > 0 || blocks > 0 || misses > 0 || turnovers > 0 }
+    var hasStats: Bool { points > 0 || rebounds > 0 || assists > 0 || steals > 0 || blocks > 0 || misses > 0 || turnovers > 0 || fouls > 0 }
 }
 
 /// One steal with the player it was taken from (5 Dec 2026): who stole the
@@ -582,7 +586,7 @@ enum SessionGameStatus: String, Codable, CaseIterable {
 }
 
 enum StatType {
-    case points(Int), rebound, assist, steal, block, miss, turnover
+    case points(Int), rebound, assist, steal, block, miss, turnover, foul
 }
 
 /// A single scrimmage game within a session
@@ -730,6 +734,15 @@ struct SessionGame: Codable, Hashable, Identifiable {
     /// Turnovers were recorded in this game (any player). A game with none is
     /// one where nobody counted them — never "nobody lost the ball".
     var countsTurnovers: Bool { playerStats.contains { $0.turnovers > 0 } }
+
+    /// Fouls were recorded in this game (any player). A game with none is one
+    /// where nobody counted them — never "nobody fouled".
+    var countsFouls: Bool { playerStats.contains { $0.fouls > 0 } }
+
+    /// A team's fouls in this game (a game is a period on the live screen).
+    func teamFouls(_ teamId: UUID) -> Int {
+        playerStats.filter { $0.teamId == teamId }.reduce(0) { $0 + $1.fouls }
+    }
 
     /// A steal with the player it was taken from: the steal, their turnover,
     /// and the link between the two.
@@ -965,6 +978,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
             case .block: playerStats[index].blocks += 1
             case .miss: playerStats[index].misses += 1
             case .turnover: playerStats[index].turnovers += 1
+            case .foul: playerStats[index].fouls += 1
             }
         } else {
             var newStats = SessionPlayerStats(playerId: playerId, gameId: id, teamId: teamId)
@@ -976,6 +990,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
             case .block: newStats.blocks = 1
             case .miss: newStats.misses = 1
             case .turnover: newStats.turnovers = 1
+            case .foul: newStats.fouls = 1
             }
             playerStats.append(newStats)
         }
@@ -997,6 +1012,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
         case .block: playerStats[index].blocks = max(0, playerStats[index].blocks - 1)
         case .miss: playerStats[index].misses = max(0, playerStats[index].misses - 1)
         case .turnover: playerStats[index].turnovers = max(0, playerStats[index].turnovers - 1)
+        case .foul: playerStats[index].fouls = max(0, playerStats[index].fouls - 1)
         }
         updatedAt = Date()
     }

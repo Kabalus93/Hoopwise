@@ -30,6 +30,8 @@ struct GameStatAction: Equatable {
         case miss
         /// The ball lost.
         case turnover
+        /// A personal foul (the court board's island).
+        case foul
     }
     let playerId: UUID
     let teamId: UUID
@@ -56,6 +58,7 @@ struct GameStatAction: Equatable {
         case .block: return .block
         case .miss: return .miss
         case .turnover: return .turnover
+        case .foul: return .foul
         }
     }
 
@@ -200,6 +203,28 @@ struct LiveTeamPanel: View {
     /// Both teams are on screen (iPad, Mac): a steal can be DRAGGED onto the
     /// player who lost the ball. Nil on a phone, where a steal asks instead.
     var stealBoard: StealBoard? = nil
+    /// THE COURT BOARD (6 Dec 2026, iPad / Mac with two teams): the players
+    /// as cards with gestures (LiveCourt.swift) instead of rows with buttons.
+    var court: CourtBoard? = nil
+    /// The photo on the card's leading edge (the left-hand team).
+    var photoLeading = true
+    var scheme: GameScoringScheme = .tapMiss
+    var holdSeconds: Double = GameScoringSettings.defaultHold
+
+    /// A press on a card: where it started, whether it moved (a drag) or
+    /// completed the hold (a basket), where on the card (the miss's ripple).
+    private struct CourtPress: Equatable {
+        let player: UUID
+        let start: CGPoint
+        let token: Int
+        var at: UnitPoint
+        var began = Date()
+        var movedAt: Date?
+        var moved = false
+        var held = false
+    }
+    @State private var press: CourtPress?
+    @State private var pressToken = 0
 
     /// The phone's "Taken from?" after a steal: who stole, and a token so
     /// each steal gets its own few seconds.
@@ -308,10 +333,15 @@ struct LiveTeamPanel: View {
             let benchHeight: CGFloat = (bench.isEmpty ? 0 : 84) + (prompts.isEmpty ? 0 : 60) + (asking ? 62 : 0)
             // Tall enough for a thumb, never a slab (an iPad's height / 5).
             // The Mac's window is taller: rows grow to fill it (type grows too).
-            let rowHeight = min(FilmRoom.isOn ? 300 : 150, max(56, (proxy.size.height - benchHeight - spacing * CGFloat(count - 1)) / CGFloat(count)))
+            let cap: CGFloat = court != nil ? (FilmRoom.isOn ? 260 : 190) : (FilmRoom.isOn ? 300 : 150)
+            let rowHeight = min(cap, max(56, (proxy.size.height - benchHeight - spacing * CGFloat(count - 1)) / CGFloat(count)))
             VStack(spacing: spacing) {
                 ForEach(players) { student in
-                    row(student, height: rowHeight)
+                    if court != nil {
+                        courtCard(student, height: rowHeight, compact: proxy.size.width < 430)
+                    } else {
+                        row(student, height: rowHeight)
+                    }
                 }
                 Spacer(minLength: 0)
                 if asking { stealAskStrip }
@@ -337,8 +367,9 @@ struct LiveTeamPanel: View {
         }
         .onPreferenceChange(RowScreenFrameKey.self) { frames in
             stealBoard?.rows[team.id] = frames
+            court?.rows[team.id] = frames
         }
-        .onDisappear { stealBoard?.rows[team.id] = nil }
+        .onDisappear { stealBoard?.rows[team.id] = nil; court?.rows[team.id] = nil }
         .task(id: stealAsk?.token) {
             // "Taken from?" stays a few seconds; ignoring it is the answer
             // "nobody" — a loose ball, a deflection.
@@ -645,6 +676,142 @@ struct LiveTeamPanel: View {
         }
     }
 
+    // MARK: Card (the court board)
+
+    private func courtCard(_ student: Student, height: CGFloat, compact: Bool) -> some View {
+        let mine = press?.player == student.id ? press : nil
+        let subTargeted = subDrag.map { subTarget(at: $0.at) == student.id } ?? false
+        let highlight: CourtCard.Highlight? = {
+            if subTargeted { return .chip }
+            guard let court, court.target == student.id else { return nil }
+            if court.chip != nil { return .chip }
+            return court.targetIsOpponent ? .opponent : .teammate
+        }()
+        return CourtCard(student: student, stats: game.stats(for: student.id),
+                         shooting: game.shooting(for: student.id),
+                         style: CourtCardStyle(hex: team.colorHex),
+                         photoLeading: photoLeading, compact: compact, height: height,
+                         holding: scheme == .tapMiss && mine != nil && mine?.moved == false,
+                         held: mine?.held == true, holdDuration: holdSeconds,
+                         highlight: highlight, lifted: mine?.moved == true,
+                         fx: court?.fx[student.id])
+            .contentShape(RoundedRectangle(cornerRadius: 18))
+            .background(GeometryReader { geo in
+                Color.clear.preference(key: RowFrameKey.self,
+                                       value: [student.id: geo.frame(in: .named(Self.space))])
+                    .preference(key: RowScreenFrameKey.self, value: [student.id: geo.frame(in: .global)])
+            })
+            .overlay {
+                CourtTouchLayer { handleTouch($0, on: student) }
+                    .accessibilityHidden(true)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("live.card")
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction(named: Text(LocalizationManager.shared.currentLanguage == .chinese ? "进球" : "Basket")) {
+                perform(.bucket(assist: nil), on: student, at: .center)
+            }
+            .accessibilityAction(named: Text(LocalizationManager.shared.currentLanguage == .chinese ? "不中" : "Miss")) {
+                perform(.miss, on: student, at: .center)
+            }
+            .accessibilityAction(named: Text(LocalizationManager.shared.currentLanguage == .chinese ? "篮板" : "Rebound")) {
+                perform(.rebound, on: student, at: .center)
+            }
+    }
+
+    /// A finger on a card (CourtTouchLayer — UIKit, so a hold is seen the
+    /// moment it starts): a tap, a hold or a drag onto another card.
+    private func handleTouch(_ touch: CourtTouch, on student: Student) {
+        guard let court else { return }
+        switch touch.phase {
+        case .began:
+            pressToken += 1
+            let frame = court.rows[team.id]?[student.id] ?? .zero
+            let at = frame.width > 0
+                ? UnitPoint(x: (touch.location.x - frame.minX) / frame.width,
+                            y: (touch.location.y - frame.minY) / frame.height)
+                : .center
+            press = CourtPress(player: student.id, start: touch.location, token: pressToken, at: at)
+            if scheme == .tapMiss { startHold(token: pressToken) }
+        case .moved:
+            guard var p = press, p.player == student.id else { return }
+            if !p.moved && hypot(touch.location.x - p.start.x, touch.location.y - p.start.y) > CourtGesture.dragThreshold {
+                p.moved = true
+                p.movedAt = Date()
+                press = p
+            }
+            if p.moved {
+                court.line = CourtBoard.Line(from: p.start, to: touch.location)
+                let hit = court.card(at: touch.location, excluding: student.id)
+                if court.target != hit?.player {
+                    court.target = hit?.player
+                    court.targetIsOpponent = hit.map { $0.team != team.id } ?? false
+                }
+            }
+        case .ended:
+            guard let p = press, p.player == student.id else { press = nil; return }
+            let hit = p.moved ? court.card(at: touch.location, excluding: student.id) : nil
+            court.line = nil
+            court.target = nil
+            press = nil
+            // The hold is decided by how long the finger was down before it
+            // moved (the timer only draws the tick).
+            let held = p.held || (scheme == .tapMiss
+                                  && (p.movedAt ?? Date()).timeIntervalSince(p.began) >= holdSeconds)
+            let outcome = CourtGesture.outcome(scheme: scheme, moved: p.moved, held: held, team: team.id,
+                                               target: hit, reboundOpen: court.rebound != nil)
+            perform(outcome, on: student, at: p.at)
+        case .cancelled:
+            if press?.player == student.id { press = nil }
+            court.line = nil
+            court.target = nil
+        }
+    }
+
+    /// After the hold time, a press that has not moved is a basket on release
+    /// (the ring closes, a tick).
+    private func startHold(token: Int) {
+        let seconds = holdSeconds
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+            guard var p = press, p.token == token, !p.moved else { return }
+            p.held = true
+            press = p
+            CourtHaptics.play(.medium)
+        }
+    }
+
+    private func perform(_ outcome: CourtGesture.Outcome, on student: Student, at point: UnitPoint) {
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        switch outcome {
+        case .bucket(let assist):
+            court?.closeRebound()
+            onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .points(pointValue), assistId: assist))
+            court?.emit(.bucket(pointValue), on: student.id)
+            if let assist { court?.emit(.assist, on: assist) }
+            CourtHaptics.play(.heavy)
+        case .steal(let by, let byTeam):
+            court?.closeRebound()
+            onAction(GameStatAction(playerId: by, teamId: byTeam, kind: .steal,
+                                    counterpartId: student.id, counterpartTeamId: team.id))
+            court?.emit(.steal, on: by)
+            court?.emit(.lost, on: student.id)
+            CourtHaptics.play(.medium)
+        case .miss:
+            onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .miss))
+            court?.emit(.miss, on: student.id, at: point)
+            court?.openRebound()
+            CourtHaptics.play(.light)
+        case .rebound:
+            court?.closeRebound()
+            onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .rebound))
+            court?.emit(.stat(.rebound), on: student.id)
+            CourtHaptics.play(.medium)
+        case .nothing:
+            court?.say(zh ? "没有松手在球员上 · 未记录" : "Let go away from a player · nothing recorded")
+        }
+    }
+
     // MARK: Row
 
     private func row(_ student: Student, height: CGFloat) -> some View {
@@ -783,6 +950,7 @@ struct LiveTeamPanel: View {
             case .block: return (zh ? "盖帽" : "BLK", .teal, "hand.raised.slash.fill")
             case .miss: return (zh ? "不中" : "MISS", .red, "xmark")
             case .turnover: return (zh ? "失误" : "TO", .indigo, "arrow.uturn.left")
+            case .foul: return (zh ? "犯规" : "FOUL", .pink, "exclamationmark.octagon.fill")
             case .points: return ("", .clear, "")
             }
         }()

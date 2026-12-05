@@ -25,7 +25,10 @@ final class LiveGameStealUITests: XCTestCase {
         app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label))
     }
 
-    func testAStealNamesWhoLostTheBallAndTOStandsAlone() {
+    func testAStealNamesWhoLostTheBallAndTOStandsAlone() throws {
+        if app.descendants(matching: .any).matching(identifier: "live.card").firstMatch.waitForExistence(timeout: 8) {
+            throw XCTSkip("the iPad uses the court board: a steal is a player dragged onto an opponent — CourtBoardUITests")
+        }
         XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 20), "no player row")
         let steal = buttons("STL").firstMatch
         XCTAssertTrue(steal.waitForExistence(timeout: 5))

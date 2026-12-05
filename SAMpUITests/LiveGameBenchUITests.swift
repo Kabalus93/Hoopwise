@@ -24,7 +24,7 @@ final class LiveGameBenchUITests: XCTestCase {
 
     func testOnlyStartersPlayAndTheBenchSubsIn() {
         let app = launch(["HOOPWISE_LIVE_BENCH": "1"])
-        let rows = app.descendants(matching: .any).matching(identifier: "live.row")
+        let rows = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", ["live.row", "live.card"]))
         let bench = app.descendants(matching: .any).matching(identifier: "live.bench.player")
         XCTAssertTrue(bench.firstMatch.waitForExistence(timeout: 20), "no bench")
         // The demo roster can arrive a moment after the screen.

@@ -39,7 +39,7 @@ final class SkillBlendTests: XCTestCase {
     private var ft20: ShootingSetup { ShootingSetup(drill: .freeThrows, mode: .attempts, shots: 20) }
     private var layups10: ShootingSetup { ShootingSetup(drill: .layups, mode: .attempts, shots: 10) }
 
-    private struct Line { var points = 0, rebounds = 0, assists = 0, steals = 0, blocks = 0, misses = 0, turnovers = 0 }
+    private struct Line { var points = 0, rebounds = 0, assists = 0, steals = 0, blocks = 0, misses = 0, turnovers = 0, fouls = 0 }
 
     /// One four-minute game with everyone in `lines` on the floor. `seconds`
     /// = the clock ran: each one's time on court.
@@ -60,6 +60,7 @@ final class SkillBlendTests: XCTestCase {
                                            steals: line.steals, blocks: line.blocks)
             stats.misses = line.misses
             stats.turnovers = line.turnovers
+            stats.fouls = line.fouls
             g.playerStats.append(stats)
         }
         g.secondsOnCourt = seconds
@@ -243,6 +244,41 @@ final class SkillBlendTests: XCTestCase {
         }
         XCTAssertNil(blend(five, rated(five), older).skill(five[0], .ballHandling)?.signals.first)
         XCTAssertEqual(blend(five, rated(five), older).value(five[0], .ballHandling), 5)
+    }
+
+    /// FOULS (6 Dec 2026): Defense's discipline facet — only games where fouls
+    /// were counted, fewer is better, half weight; a facet pulls on its own,
+    /// so steals still lift a defender who also fouls.
+    func testFoulsAreDisciplineForDefenseAtHalfWeight() {
+        let counted = (1...5).map { day in
+            game(day: day, Dictionary(uniqueKeysWithValues: five.map { ($0, Line(fouls: $0 == five[0] ? 4 : 1)) }))
+        }
+        let b = blend(five, rated(five), counted)
+        let signal = b.skill(five[0], .defense)?.signals.first { $0.measure == .game(.fouls, .perGame) }
+        XCTAssertEqual(signal?.value ?? 0, 4, accuracy: 0.0001)
+        XCTAssertEqual(signal?.sample ?? 0, 15, accuracy: 0.0001, "half of five games' sample")
+        XCTAssertLessThan(signal?.distance ?? 0, 0, "more fouls is worse")
+        XCTAssertLessThan(b.value(five[0], .defense) ?? 9, 5)
+        XCTAssertNil(b.skill(five[0], .passing)?.signals.first { $0.measure.gameStat == .fouls }, "fouls speak for Defense only")
+        let line = signal.map { SkillBlend.text($0, chinese: false) } ?? ""
+        XCTAssertTrue(line.hasPrefix("Discipline: 4.0 fouls a game"), line)
+        // Games that never counted fouls are not "no fouls".
+        let older = (1...5).map { day in
+            game(day: day, Dictionary(uniqueKeysWithValues: five.map { ($0, Line(rebounds: 1)) }))
+        }
+        XCTAssertNil(blend(five, rated(five), older).skill(five[0], .defense)?.signals.first { $0.measure.gameStat == .fouls })
+        // A defender who steals a lot AND fouls a lot: both facets pull.
+        let busy = (1...5).map { day in
+            game(day: day, Dictionary(uniqueKeysWithValues: five.map {
+                ($0, $0 == five[0] ? Line(steals: 4, fouls: 4) : Line(steals: 1, fouls: 1))
+            }))
+        }
+        let both = blend(five, rated(five), busy)
+        let stealsOnly = blend(five, rated(five), (1...5).map { day in
+            game(day: day, Dictionary(uniqueKeysWithValues: five.map { ($0, Line(steals: $0 == five[0] ? 4 : 1)) }))
+        })
+        XCTAssertLessThan(both.value(five[0], .defense) ?? 0, stealsOnly.value(five[0], .defense) ?? 0)
+        XCTAssertGreaterThan(both.value(five[0], .defense) ?? 0, 5, "steals (full weight) outweigh fouls (half)")
     }
 
     func testFourGamesAreTooFew() {

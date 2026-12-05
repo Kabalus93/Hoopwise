@@ -1,0 +1,173 @@
+import XCTest
+import SwiftUI
+@testable import Hoopwise
+
+/// The court board (Views/Coaching/LiveCourt.swift, 6 Dec 2026) and fouls:
+/// what a tap, a hold and a drag mean; fouls stored, counted and shown.
+final class CourtBoardTests: XCTestCase {
+
+    private let blue = UUID(), white = UUID()
+    private let a = UUID(), b = UUID(), c = UUID(), d = UUID()
+
+    private func game() -> SessionGame {
+        var x = GameTeam(id: blue, name: "Blue", colorHex: "#2F6FED", playerIds: [a, b])
+        x.starters = 2
+        var y = GameTeam(id: white, name: "White", colorHex: "#FFFFFF", playerIds: [c, d])
+        y.starters = 2
+        var g = SessionGame(sessionId: UUID(), gameType: .twoTeam, teams: [x, y], status: .inProgress)
+        g.activeTeamIds = [blue, white]
+        return g
+    }
+
+    // MARK: Gestures
+
+    func testATapIsAMissAndTheNextTapInTheWindowIsTheRebound() {
+        XCTAssertEqual(CourtGesture.outcome(scheme: .tapMiss, moved: false, held: false, team: blue, target: nil, reboundOpen: false), .miss)
+        XCTAssertEqual(CourtGesture.outcome(scheme: .tapMiss, moved: false, held: false, team: white, target: nil, reboundOpen: true), .rebound,
+                       "either team gets the rebound")
+    }
+
+    func testAHoldIsABasketEvenInTheReboundWindow() {
+        XCTAssertEqual(CourtGesture.outcome(scheme: .tapMiss, moved: false, held: true, team: blue, target: nil, reboundOpen: false), .bucket(assist: nil))
+        XCTAssertEqual(CourtGesture.outcome(scheme: .tapMiss, moved: false, held: true, team: blue, target: nil, reboundOpen: true), .bucket(assist: nil),
+                       "a put-back")
+    }
+
+    func testADragOntoATeammateIsAnAssistAndOntoAnOpponentASteal() {
+        XCTAssertEqual(CourtGesture.outcome(scheme: .tapMiss, moved: true, held: false, team: blue, target: (b, blue), reboundOpen: false),
+                       .bucket(assist: b))
+        XCTAssertEqual(CourtGesture.outcome(scheme: .tapMiss, moved: true, held: false, team: blue, target: (c, white), reboundOpen: true),
+                       .steal(by: c, team: white))
+        XCTAssertEqual(CourtGesture.outcome(scheme: .tapMiss, moved: true, held: false, team: blue, target: nil, reboundOpen: false), .nothing,
+                       "let go away from every card: nothing")
+        XCTAssertEqual(CourtGesture.outcome(scheme: .tapMiss, moved: true, held: true, team: blue, target: nil, reboundOpen: false), .bucket(assist: nil),
+                       "a completed hold stays a basket")
+    }
+
+    func testClassicKeepsTapForABasket() {
+        XCTAssertEqual(CourtGesture.outcome(scheme: .classic, moved: false, held: false, team: blue, target: nil, reboundOpen: false), .bucket(assist: nil))
+        XCTAssertEqual(CourtGesture.outcome(scheme: .classic, moved: false, held: false, team: blue, target: nil, reboundOpen: true), .rebound)
+        XCTAssertEqual(CourtGesture.outcome(scheme: .classic, moved: true, held: false, team: blue, target: nil, reboundOpen: false), .bucket(assist: nil),
+                       "Classic's drag let go anywhere stays the basket it always was")
+        XCTAssertEqual(CourtChip.island(for: .classic).first, .miss)
+        XCTAssertFalse(CourtChip.island(for: .tapMiss).contains(.miss))
+        XCTAssertEqual(CourtChip.island(for: .tapMiss), [.rebound, .block, .turnover, .foul])
+    }
+
+    func testTheStealOfADragIsTheStealersAndTheDraggedPlayersTurnover() {
+        var g = game()
+        // `a` was dragged onto `c`: a lost the ball to c.
+        let action = GameStatAction(playerId: c, teamId: white, kind: .steal, counterpartId: a, counterpartTeamId: blue)
+        action.apply(to: &g)
+        XCTAssertEqual(g.stats(for: c)?.steals, 1)
+        XCTAssertEqual(g.stats(for: a)?.turnovers, 1)
+        action.undo(on: &g)
+        XCTAssertEqual(g.stats(for: c)?.steals, 0)
+        XCTAssertEqual(g.stats(for: a)?.turnovers, 0)
+    }
+
+    func testTheBoardFindsTheCardUnderTheFinger() {
+        let board = CourtBoard()
+        board.rows = [blue: [a: CGRect(x: 0, y: 0, width: 300, height: 100)],
+                      white: [c: CGRect(x: 400, y: 0, width: 300, height: 100)]]
+        XCTAssertEqual(board.card(at: CGPoint(x: 450, y: 50))?.player, c)
+        XCTAssertEqual(board.card(at: CGPoint(x: 450, y: 50))?.team, white)
+        XCTAssertNil(board.card(at: CGPoint(x: 350, y: 50)))
+        XCTAssertNil(board.card(at: CGPoint(x: 100, y: 50), excluding: a), "never the card the drag started on")
+        board.openRebound()
+        let first = board.rebound
+        board.openRebound()
+        XCTAssertNotEqual(board.rebound, first, "each miss opens its own window")
+        board.closeRebound()
+        XCTAssertNil(board.rebound)
+    }
+
+    func testTheHintShowsForTheFirstThreeGamesOnly() {
+        let defaults = UserDefaults(suiteName: "CourtBoardTests.\(UUID())")!
+        let games = (0..<4).map { _ in UUID() }
+        XCTAssertTrue(GameScoringSettings.showsHint(gameId: games[0], defaults: defaults))
+        XCTAssertTrue(GameScoringSettings.showsHint(gameId: games[1], defaults: defaults))
+        XCTAssertTrue(GameScoringSettings.showsHint(gameId: games[2], defaults: defaults))
+        XCTAssertFalse(GameScoringSettings.showsHint(gameId: games[3], defaults: defaults))
+        XCTAssertTrue(GameScoringSettings.showsHint(gameId: games[1], defaults: defaults), "a game seen before keeps its hint")
+    }
+
+    func testTheHoldIsHeldBetweenItsBounds() {
+        XCTAssertEqual(GameScoringSettings.clampHold(0.05), 0.2)
+        XCTAssertEqual(GameScoringSettings.clampHold(0.9), 0.6)
+        XCTAssertEqual(GameScoringSettings.clampHold(0.35), 0.35)
+    }
+
+    // MARK: Fouls
+
+    func testAFoulIsStoredInTheKeyEveryBuildReads() throws {
+        var g = game()
+        let foul = GameStatAction(playerId: a, teamId: blue, kind: .foul)
+        foul.apply(to: &g)
+        foul.apply(to: &g)
+        XCTAssertEqual(g.stats(for: a)?.fouls, 2)
+        XCTAssertTrue(g.countsFouls)
+        XCTAssertEqual(g.teamFouls(blue), 2)
+        XCTAssertEqual(g.teamFouls(white), 0)
+        XCTAssertEqual(g.stats(for: a)?.hasStats, true, "a foul is a stat line: they played")
+        XCTAssertEqual(g.score(for: blue), 0)
+
+        let data = try JSONEncoder().encode(g)
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let line = try XCTUnwrap((json["playerStats"] as? [[String: Any]])?.first)
+        XCTAssertEqual(line["fouls"] as? Int, 2, "the same key older builds require")
+        let back = try JSONDecoder().decode(SessionGame.self, from: data)
+        XCTAssertEqual(back.stats(for: a)?.fouls, 2)
+
+        foul.undo(on: &g)
+        XCTAssertEqual(g.stats(for: a)?.fouls, 1)
+    }
+
+    func testAGameWithoutFoulsNeverCountsThem() throws {
+        var g = game()
+        GameStatAction(playerId: a, teamId: blue, kind: .rebound).apply(to: &g)
+        XCTAssertFalse(g.countsFouls)
+        // A line written by a build from 26 Nov – 5 Dec 2026 (fouls: 0).
+        let old = #"{"id":"\#(UUID())","playerId":"\#(a)","gameId":"\#(g.id)","teamId":"\#(blue)","points":2,"rebounds":0,"assists":0,"steals":0,"blocks":0,"fouls":0}"#
+        let decoded = try JSONDecoder().decode(SessionPlayerStats.self, from: Data(old.utf8))
+        XCTAssertEqual(decoded.fouls, 0)
+    }
+
+    func testTheCardMarksFoulTroubleAndFoulingOut() {
+        var line = SessionPlayerStats(playerId: a, gameId: UUID(), teamId: blue)
+        line.fouls = 3
+        XCTAssertNil(CourtFigures.items(stats: line, shooting: nil, chinese: false).first { $0.label == "PF" }?.warn)
+        line.fouls = 4
+        XCTAssertEqual(CourtFigures.items(stats: line, shooting: nil, chinese: false).first { $0.label == "PF" }?.warn, .trouble)
+        line.fouls = 5
+        XCTAssertEqual(CourtFigures.items(stats: line, shooting: nil, chinese: false).first { $0.label == "PF" }?.warn, .out)
+        line.fouls = 0
+        line.rebounds = 2
+        let items = CourtFigures.items(stats: line, shooting: (made: 3, attempts: 7), chinese: false)
+        XCTAssertEqual(items.map(\.label), ["FG", "REB"], "only what is above zero, FG first")
+        XCTAssertEqual(items.first?.value, "3/7")
+    }
+
+    func testTheLeaderboardCountsFoulsOnlyWhereTheyWereRecorded() {
+        let start = Date(timeIntervalSince1970: 1_780_000_000)
+        func session(_ g: SessionGame) -> SessionEvent {
+            var s = SessionEvent(programId: UUID(), title: "U10", date: start, startTime: start,
+                                 endTime: start.addingTimeInterval(3600), status: .completed, attendeeIds: [])
+            var game = g
+            game.status = .completed
+            s.games = [game]
+            return s
+        }
+        var counted = game()
+        GameStatAction(playerId: a, teamId: blue, kind: .foul).apply(to: &counted)
+        GameStatAction(playerId: a, teamId: blue, kind: .foul).apply(to: &counted)
+        var older = game()
+        GameStatAction(playerId: a, teamId: blue, kind: .rebound).apply(to: &older)
+        let rows = GameLeaderboard.rows(sessions: [session(counted), session(older)])
+        let row = rows.first { $0.playerId == a }
+        XCTAssertEqual(row?.games, 2)
+        XCTAssertEqual(row?.value(.fouls, perGame: true) ?? 0, 2, accuracy: 0.001, "per game over the games that counted fouls")
+        XCTAssertNil(GameLeaderboard.best(rows, .fouls, perGame: false), "the most fouls is no lead")
+        XCTAssertNil(GameLeaderboard.rows(sessions: [session(older)]).first { $0.playerId == a }?.value(.fouls, perGame: true))
+    }
+}

@@ -836,6 +836,20 @@ struct FlightyCoachProfileView: View {
             }
             .accessibilityIdentifier("profile.ratingPreset")
 
+            // How taps, holds and drags score on the iPad / Mac live game
+            // (6 Dec 2026).
+            NavigationLink {
+                GameScoringSettingsView()
+            } label: {
+                HStack {
+                    Label(isChinese ? "比赛记录" : "Game Scoring", systemImage: "hand.tap")
+                    Spacer()
+                    Text(GameScoringSettings.scheme.title(chinese: isChinese)).foregroundStyle(.secondary)
+                }
+                .macSettingsLinkLabel()
+            }
+            .accessibilityIdentifier("profile.gameScoring")
+
             NavigationLink {
                 PhaseTemplatesEditorView()
                     .environmentObject(dataManager)

@@ -74,6 +74,7 @@ struct SessionGamesSummaryView: View {
                 ForEach(columns) { InsightHeading(text: $0.title(chinese: zh), width: 46) }
                 InsightHeading(text: report.countsTurnovers ? (zh ? "断 / 失" : "STL / TO") : (zh ? "抢断" : "STL"),
                                width: report.countsTurnovers ? 78 : 46)
+                if report.countsFouls { InsightHeading(text: zh ? "犯规" : "PF", width: 40) }
             }
             .padding(.bottom, 6)
             ForEach(rows) { row in
@@ -143,6 +144,7 @@ struct SessionGamesSummaryView: View {
             } else {
                 cell(row, .steals).frame(width: 46, alignment: .trailing)
             }
+            if report.countsFouls { cell(row, .fouls).frame(width: 40, alignment: .trailing) }
         }
         .padding(.vertical, 7)
         .contentShape(Rectangle())

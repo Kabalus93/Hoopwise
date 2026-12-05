@@ -20,7 +20,7 @@ enum SessionGameSummary {
     static let minimumUsualGames = 5
 
     enum Stat: String, CaseIterable, Identifiable {
-        case points, rebounds, assists, steals, turnovers
+        case points, rebounds, assists, steals, turnovers, fouls
         var id: String { rawValue }
 
         func title(chinese zh: Bool) -> String {
@@ -30,6 +30,7 @@ enum SessionGameSummary {
             case .assists: zh ? "助攻" : "AST"
             case .steals: zh ? "抢断" : "STL"
             case .turnovers: zh ? "失误" : "TO"
+            case .fouls: zh ? "犯规" : "PF"
             }
         }
     }
@@ -54,11 +55,14 @@ enum SessionGameSummary {
         var presentNotPlayed: [UUID] = []
         /// Turnovers were counted in one of this session's games.
         var countsTurnovers = false
+        /// Fouls were counted in one of this session's games.
+        var countsFouls = false
     }
 
     private struct Tally {
         var games = 0, points = 0, rebounds = 0, assists = 0, steals = 0
         var turnovers = 0, turnoverGames = 0
+        var fouls = 0, foulGames = 0
 
         mutating func add(_ game: SessionGame, _ player: UUID) {
             games += 1
@@ -68,6 +72,7 @@ enum SessionGameSummary {
             assists += line?.assists ?? 0
             steals += line?.steals ?? 0
             if game.countsTurnovers { turnoverGames += 1; turnovers += line?.turnovers ?? 0 }
+            if game.countsFouls { foulGames += 1; fouls += line?.fouls ?? 0 }
         }
 
         var perGame: [Stat: Double] {
@@ -76,6 +81,7 @@ enum SessionGameSummary {
             var out: [Stat: Double] = [.points: Double(points) / n, .rebounds: Double(rebounds) / n,
                                        .assists: Double(assists) / n, .steals: Double(steals) / n]
             if turnoverGames > 0 { out[.turnovers] = Double(turnovers) / Double(turnoverGames) }
+            if foulGames > 0 { out[.fouls] = Double(fouls) / Double(foulGames) }
             return out
         }
     }
@@ -90,6 +96,7 @@ enum SessionGameSummary {
         let played = session.games.filter(GameStatsReport.played)
         report.games = played.count
         report.countsTurnovers = played.contains(where: \.countsTurnovers)
+        report.countsFouls = played.contains(where: \.countsFouls)
         guard !played.isEmpty else { return report }
 
         var tonight: [UUID: Tally] = [:]

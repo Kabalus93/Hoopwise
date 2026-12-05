@@ -22,7 +22,10 @@ final class LiveGameStatUITests: XCTestCase {
     }
 
     /// Hold-to-remove lives on REB / STL / BLK (points are undone with Undo).
-    func testHoldRemovesExactlyOneAndReleaseDoesNotReAdd() {
+    func testHoldRemovesExactlyOneAndReleaseDoesNotReAdd() throws {
+        if app.descendants(matching: .any).matching(identifier: "live.card").firstMatch.waitForExistence(timeout: 8) {
+            throw XCTSkip("the iPad uses the court board (no buttons beside the players) — CourtBoardUITests")
+        }
         XCTAssertTrue(firstRow.waitForExistence(timeout: 20), "no player row")
         let reb = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'REB'")).firstMatch
         XCTAssertTrue(reb.waitForExistence(timeout: 5))

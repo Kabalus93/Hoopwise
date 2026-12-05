@@ -497,7 +497,16 @@ struct GameRecapView: View {
     }
 
     private var columnLabels: [String] {
-        isChinese ? ["分", "板", "助", "断", "帽"] : ["PTS", "REB", "AST", "STL", "BLK"]
+        // TO and PF only when the game recorded them (6 Dec 2026).
+        (isChinese ? ["分", "板", "助", "断", "帽"] : ["PTS", "REB", "AST", "STL", "BLK"])
+            + (game.countsTurnovers ? [isChinese ? "失" : "TO"] : [])
+            + (game.countsFouls ? [isChinese ? "犯" : "PF"] : [])
+    }
+
+    private func boxValues(_ line: SessionPlayerStats) -> [Int] {
+        [line.points, line.rebounds, line.assists, line.steals, line.blocks]
+            + (game.countsTurnovers ? [line.turnovers] : [])
+            + (game.countsFouls ? [line.fouls] : [])
     }
 
     private var boxScore: some View {
@@ -560,7 +569,7 @@ struct GameRecapView: View {
                 }
             }
             Spacer(minLength: 4)
-            ForEach(Array([line.points, line.rebounds, line.assists, line.steals, line.blocks].enumerated()), id: \.offset) { _, v in
+            ForEach(Array(boxValues(line).enumerated()), id: \.offset) { _, v in
                 Text("\(v)")
                     .font(.subheadline.monospacedDigit().weight(v > 0 ? .semibold : .regular))
                     .foregroundStyle(v > 0 ? AnyShapeStyle(.primary) : AnyShapeStyle(.quaternary))
