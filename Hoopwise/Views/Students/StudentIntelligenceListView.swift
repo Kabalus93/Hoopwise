@@ -1344,7 +1344,7 @@ struct StudentIntelligenceListView: View {
         // school programs; we list them under the first matching school for
         // grouping, with all non-school athletes pooled into one section.
         let schoolPrograms = dataManager.programs.filter { $0.programType == .school }
-        let schoolByStudent: [UUID: String] = Dictionary(uniqueKeysWithValues:
+        let schoolByStudent: [UUID: String] = Dictionary(
             filteredStudents.compactMap { student -> (UUID, String)? in
                 guard let prog = schoolPrograms.first(where: { $0.enrolledStudentIds.contains(student.id) }) else {
                     return nil
@@ -1352,7 +1352,8 @@ struct StudentIntelligenceListView: View {
                 let name = dataManager.school(for: prog.schoolId)?.displayName
                     ?? prog.name
                 return (student.id, name)
-            }
+            },
+            uniquingKeysWith: { a, _ in a }
         )
         let nonSchoolLabel = isCN ? "非学校" : "Non-School"
         let grouped = Dictionary(grouping: filteredStudents) { student in

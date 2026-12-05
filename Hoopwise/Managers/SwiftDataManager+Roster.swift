@@ -19,7 +19,7 @@ extension SwiftDataManager {
         setStoredRoster(sessionId: sessionId, roster)
         guard RosterImpact.hasStarted(session, now: now), !SessionLifecycle.didNotHappen(session) else { return }
         setStudentAttendanceStates(sessionId: sessionId,
-                                   states: Dictionary(uniqueKeysWithValues: studentIds.map { ($0, .present) }))
+                                   states: Dictionary(studentIds.map { ($0, .present) }, uniquingKeysWith: { a, _ in a }))
     }
 
     /// SESSION LEVEL — the session's roster becomes `roster` (Manage Students).
@@ -93,7 +93,7 @@ extension SwiftDataManager {
         let marked = ids.filter { RosterImpact.hasMark($0, in: session) }
         if !marked.isEmpty {
             setStudentAttendanceStates(sessionId: sessionId,
-                                       states: Dictionary(uniqueKeysWithValues: marked.map { ($0, .unmarked) }))
+                                       states: Dictionary(marked.map { ($0, .unmarked) }, uniquingKeysWith: { a, _ in a }))
         }
         for id in ids where contracts.contains(where: { $0.studentId == id && $0.bundleSessionIds.contains(sessionId) }) {
             refundSessionToBundle(sessionId: sessionId, studentId: id)

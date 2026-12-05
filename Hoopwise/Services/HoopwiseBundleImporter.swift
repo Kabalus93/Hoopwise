@@ -198,14 +198,14 @@ struct HoopwiseBundleImporter {
 
     private func buildSummary(bundle: HoopwiseBundle) throws -> ImportSummary {
         let context = dataManager.modelContext
-        let localStudents = Dictionary(uniqueKeysWithValues:
-            (try context.fetch(FetchDescriptor<SDStudent>())).map { ($0.id, $0) })
-        let localDrills = Dictionary(uniqueKeysWithValues:
-            (try context.fetch(FetchDescriptor<SDDrill>())).map { ($0.id, $0) })
-        let localCoaches = Dictionary(uniqueKeysWithValues:
-            (try context.fetch(FetchDescriptor<SDStaffCoach>())).map { ($0.id, $0) })
-        let localLocations = Dictionary(uniqueKeysWithValues:
-            (try context.fetch(FetchDescriptor<SDLocation>())).map { ($0.id, $0) })
+        let localStudents = Dictionary(
+            (try context.fetch(FetchDescriptor<SDStudent>())).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let localDrills = Dictionary(
+            (try context.fetch(FetchDescriptor<SDDrill>())).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let localCoaches = Dictionary(
+            (try context.fetch(FetchDescriptor<SDStaffCoach>())).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let localLocations = Dictionary(
+            (try context.fetch(FetchDescriptor<SDLocation>())).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
 
         var s = ImportSummary(
             sourceCoachName: bundle.manifest.sourceCoachName,

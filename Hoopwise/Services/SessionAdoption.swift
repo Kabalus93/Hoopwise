@@ -134,10 +134,10 @@ enum SessionAdoption {
             shapeOwners[shape(of: session, calendar: calendar), default: []].insert(session.programId!)
         }
         let programsByName = Dictionary(grouping: programs, by: \.name)
-        let programName = Dictionary(uniqueKeysWithValues: programs.map { ($0.id, $0.name) })
-        let studentName = Dictionary(uniqueKeysWithValues: students.map {
+        let programName = Dictionary(programs.map { ($0.id, $0.name) }, uniquingKeysWith: { a, _ in a })
+        let studentName = Dictionary(students.map {
             ($0.id, [$0.chineseName, $0.name].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " / "))
-        })
+        }, uniquingKeysWith: { a, _ in a })
 
         for session in sessions where session.programId == nil {
             let label = "\(session.title.isEmpty ? "(untitled)" : session.title) · \(day(session.date))"

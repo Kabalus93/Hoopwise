@@ -97,7 +97,7 @@ struct SessionMacMenu: ViewModifier {
                 Button(isChinese ? "全部到场" : "Mark all present") {
                     dataManager.setStudentAttendanceStates(
                         sessionId: session.id,
-                        states: Dictionary(uniqueKeysWithValues: toMark.map { ($0, AttendanceTriState.present) }))
+                        states: Dictionary(toMark.map { ($0, AttendanceTriState.present) }, uniquingKeysWith: { a, _ in a }))
                 }
             } message: {
                 Text(isChinese

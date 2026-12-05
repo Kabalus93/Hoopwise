@@ -406,8 +406,8 @@ class SwiftDataManager: ObservableObject {
             programs: cachedPrograms,
             userTemplates: PhaseTemplateStore.shared.templates,
             language: LocalizationManager.shared.currentLanguage)
-        derivedPhaseText = Dictionary(uniqueKeysWithValues:
-            localized.map { ($0.id, PhaseText($0)) })
+        derivedPhaseText = Dictionary(localized.map { ($0.id, PhaseText($0)) },
+                                      uniquingKeysWith: { a, _ in a })
         return localized
     }
 
@@ -788,8 +788,8 @@ class SwiftDataManager: ObservableObject {
             cachedSessionEvents = Self.withDerivedNames(
                 sdSessions.map { $0.toStruct() },
                 programs: cachedPrograms, phases: cachedMicroCycles)
-            derivedTitles = Dictionary(uniqueKeysWithValues:
-                cachedSessionEvents.map { ($0.id, $0.title) })
+            derivedTitles = Dictionary(cachedSessionEvents.map { ($0.id, $0.title) },
+                                       uniquingKeysWith: { a, _ in a })
             
             // Debug: Log sessions with games
             let sessionsWithGames = cachedSessionEvents.filter { !$0.games.isEmpty }
@@ -5112,8 +5112,8 @@ class SwiftDataManager: ObservableObject {
             cachedSessionEvents = Self.withDerivedNames(
                 sdSessions.map { $0.toStruct() },
                 programs: cachedPrograms, phases: cachedMicroCycles)
-            derivedTitles = Dictionary(uniqueKeysWithValues:
-                cachedSessionEvents.map { ($0.id, $0.title) })
+            derivedTitles = Dictionary(cachedSessionEvents.map { ($0.id, $0.title) },
+                                       uniquingKeysWith: { a, _ in a })
 
             let sdDrills = try modelContext.fetch(FetchDescriptor<SDDrill>())
             migrateLegacyVideoUrls(in: sdDrills)
