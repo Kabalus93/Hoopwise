@@ -14,10 +14,10 @@ import Foundation
 //   build without this feature cannot misread the built-in shooting runs),
 //   written field-level by `setSessionTracking` and kept by whole-session
 //   saves like games and marks.
-// · MEANING — the drill's linked octagon skills: each result shows beside
-//   those skills in the evaluation with a rank among same-grade peers, and
-//   `CustomTrackHistory.suggestion` turns the athlete's standing into a 1–10
-//   hint the coach can take. It never sets a rating by itself.
+// · MEANING — the drill's linked octagon skills: its results are evidence
+//   for those skills in the blended skill (Services/SkillBlend.swift), by
+//   their sample, against the class. (Until 5 Dec 2026 a same-grade rank
+//   SUGGESTED a rating the coach could take; the evidence model replaced it.)
 
 // THE TYPE DRIVES IT (24 Nov 2026, Luther: "the kind of tracking should
 // determine the setup, how it integrates with the app … shooting: how it's
@@ -555,8 +555,6 @@ nonisolated enum CustomTrackHistory {
 
     /// Fewer peers with results than this and there is no suggestion.
     static let minimumPeers = 3
-    /// Peers with results a drill needs before it may SUGGEST a rating.
-    static let suggestionPeers = 6
 
     /// Every custom drill this athlete has results in, with their standing
     /// among `peers` (same grade). `drills` resolves names and definitions.
@@ -606,25 +604,6 @@ nonisolated enum CustomTrackHistory {
                             rank: better + 1, of: values.count, percentile: percentile, trend: mine.2)
         }
         .sorted { $0.drillName.localizedStandardCompare($1.drillName) == .orderedAscending }
-    }
-
-    /// The rating the results point to for one skill: the standings linked
-    /// to it as percentiles, weighted MAIN 1 / SOME 0.5, mapped onto 1–10
-    /// (bottom 2, top 9 — no drill alone says "perfect"). Nil without a peer
-    /// comparison, and nil when the links add up to less than one main drill
-    /// (a single "some" link is a hint, not enough to move a rating).
-    static func suggestion(for axis: DrillAttribute, standings: [Standing]) -> Int? {
-        let linked = standings.compactMap { st -> (Double, Double)? in
-            let w = st.definition.weight(for: axis)
-            // A rank among a handful is not a rating: the weakest of three
-            // good passers was told "Results suggest 2".
-            guard w > 0, st.of >= suggestionPeers, let p = st.percentile else { return nil }
-            return (p, w)
-        }
-        let total = linked.reduce(0) { $0 + $1.1 }
-        guard total >= 1 else { return nil }
-        let p = linked.reduce(0) { $0 + $1.0 * $1.1 } / total
-        return min(9, max(2, Int((2 + p * 7).rounded())))
     }
 
     /// "Wall passes · 23 passes (last 3) · up 4 · 2nd of 9 same grade".

@@ -190,6 +190,7 @@ struct FlightyProgramDetailView: View {
                     HStack(alignment: .top, spacing: 20) {
                         VStack(spacing: 20) {
                             ClassScheduleCard(program: program) { showingSessionsList = true }
+                            ClassInsightsCard(program: program)
                             if showsGuide { GuideProgramCard(program: $program) }
                             if showsPhases { phasesSection }
                             PhaseCoverageCard(program: program)
@@ -212,6 +213,10 @@ struct FlightyProgramDetailView: View {
                     // The next session, how far the class is scheduled, more
                     // weeks (4 Dec 2026).
                     ClassScheduleCard(program: program) { showingSessionsList = true }
+
+                    // What the class needs, who needs a private session, where
+                    // the ratings and the data disagree (5 Dec 2026).
+                    ClassInsightsCard(program: program)
 
                     // The HoopWise Guide (1 Dec 2026): a group class can follow
                     // a pathway whose phases fill its sessions.

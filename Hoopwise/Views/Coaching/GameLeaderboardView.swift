@@ -137,12 +137,15 @@ struct GameLeaderboardView: View {
 
     // MARK: The table
 
-    private var nameWidth: CGFloat { width >= 700 ? 210 : 132 }
+    /// Narrower beside nine columns on an upright iPad mini (5 Dec 2026: TO
+    /// joined the table and pushed FG% off the edge).
+    private var nameWidth: CGFloat { width >= 760 ? 210 : width >= 600 ? 170 : 132 }
     private let rowHeight: CGFloat = 48
-    /// Stat columns share what is left; never under 54 pt (the phone scrolls them).
+    /// Stat columns share what is left; never under this (the phone scrolls them).
+    private let minimumColumn: CGFloat = 50
     private var columnWidth: CGFloat {
         let room = width - 36 - nameWidth
-        return max(54, room / CGFloat(GameLeaderboard.Column.allCases.count))
+        return max(minimumColumn, room / CGFloat(GameLeaderboard.Column.allCases.count))
     }
 
     private func table(_ all: [GameLeaderboard.Row]) -> some View {
@@ -185,7 +188,7 @@ struct GameLeaderboardView: View {
                         }
                     }
                 }
-                .scrollDisabled(width >= 36 + nameWidth + 54 * CGFloat(GameLeaderboard.Column.allCases.count))
+                .scrollDisabled(width >= 36 + nameWidth + minimumColumn * CGFloat(GameLeaderboard.Column.allCases.count))
             }
             if all.count > Self.folded {
                 Button {

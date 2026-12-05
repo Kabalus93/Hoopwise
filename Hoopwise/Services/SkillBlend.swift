@@ -135,6 +135,9 @@ enum SkillBlend {
         /// test's setup, a tracked drill's definition.
         var setup: ShootingSetup? = nil
         var definition: TrackDefinition? = nil
+        /// The first and last day of what it stands on.
+        var first: Date? = nil
+        var last: Date? = nil
     }
 
     struct Skill: Equatable {
@@ -192,6 +195,15 @@ enum SkillBlend {
         let axes: [DrillAttribute: Double]
         var setup: ShootingSetup? = nil
         var definition: TrackDefinition? = nil
+        var first: Date? = nil
+        var last: Date? = nil
+
+        /// The same reading, with the first and last day it stands on.
+        func dated(_ dates: [Date]) -> Reading {
+            var r = self
+            r.first = dates.min(); r.last = dates.max()
+            return r
+        }
     }
 
     fileprivate struct GameLine {
@@ -373,7 +385,7 @@ enum SkillBlend {
                         readings[id, default: []].append(Reading(
                             source: .games, measure: .game(stat, .perMinute),
                             value: minuteLines.reduce(0) { $0 + (total($1) ?? 0) } / minutes,
-                            count: n, unit: .games, sample: n * gameSample, lowerIsBetter: lowerIsBetter, axes: axes))
+                            count: n, unit: .games, sample: n * gameSample, lowerIsBetter: lowerIsBetter, axes: axes).dated(minuteLines.map(\.date)))
                     }
                     let gameLines = untimed.filter { total($0) != nil }
                     if !gameLines.isEmpty {
@@ -381,7 +393,7 @@ enum SkillBlend {
                         readings[id, default: []].append(Reading(
                             source: .games, measure: .game(stat, .perGame),
                             value: gameLines.reduce(0) { $0 + (total($1) ?? 0) } / n,
-                            count: n, unit: .games, sample: n * gameSample, lowerIsBetter: lowerIsBetter, axes: axes))
+                            count: n, unit: .games, sample: n * gameSample, lowerIsBetter: lowerIsBetter, axes: axes).dated(gameLines.map(\.date)))
                     }
                 }
                 rate(.scoring, [.shooting: 1, .finishing: 1]) { $0.baskets }
@@ -397,7 +409,7 @@ enum SkillBlend {
                     let count = Double(used.count)
                     readings[id, default: []].append(Reading(source: .games, measure: .assistShare,
                                                              value: assists / (assists + baskets), count: count, unit: .games,
-                                                             sample: count * gameSample, axes: [.playmaking: 1]))
+                                                             sample: count * gameSample, axes: [.playmaking: 1]).dated(used.map(\.date)))
                 }
             }
             let attempts = Double(used.reduce(0) { $0 + $1.attempts })
@@ -405,7 +417,7 @@ enum SkillBlend {
                 let made = Double(used.reduce(0) { $0 + $1.made })
                 readings[id, default: []].append(Reading(source: .games, measure: .gameShots, value: made / attempts,
                                                          count: attempts, unit: .shots, sample: attempts * gameShotSample,
-                                                         axes: [.shooting: 1]))
+                                                         axes: [.shooting: 1]).dated(used.map(\.date)))
             }
         }
 
@@ -422,7 +434,7 @@ enum SkillBlend {
                     readings[id, default: []].append(Reading(source: test.source, measure: test.measure,
                                                              value: used.reduce(0) { $0 + $1.made } / attempts,
                                                              count: attempts, unit: .shots, sample: attempts * scale,
-                                                             axes: test.axes, setup: test.setup, definition: test.definition))
+                                                             axes: test.axes, setup: test.setup, definition: test.definition).dated(used.map(\.date)))
                 } else {
                     let latest = Array(used.prefix(recentResults))
                     readings[id, default: []].append(Reading(source: test.source, measure: test.measure,
@@ -430,7 +442,7 @@ enum SkillBlend {
                                                              count: Double(used.count), unit: .results,
                                                              sample: Double(used.count) * resultSample * scale,
                                                              lowerIsBetter: test.lowerIsBetter, axes: test.axes,
-                                                             setup: test.setup, definition: test.definition))
+                                                             setup: test.setup, definition: test.definition).dated(used.map(\.date)))
                 }
             }
         }
@@ -447,7 +459,7 @@ enum SkillBlend {
                 readings[id, default: []].append(Reading(source: .guide, measure: .guideRating(axis),
                                                          value: used.reduce(0) { $0 + $1.stage * $1.value } / stages,
                                                          count: Double(used.count), unit: .ratings,
-                                                         sample: Double(used.count) * guideRatingSample, axes: [axis: 1]))
+                                                         sample: Double(used.count) * guideRatingSample, axes: [axis: 1]).dated(used.map(\.date)))
             }
         }
 
@@ -486,7 +498,8 @@ enum SkillBlend {
                     let apart = min(2, max(-2, (r.value - s.mean) / s.spread))
                     signals.append(Signal(source: r.source, measure: r.measure, value: r.value, classAverage: s.mean,
                                           distance: r.lowerIsBetter ? -apart : apart, count: r.count, unit: r.unit,
-                                          sample: r.sample * share, setup: r.setup, definition: r.definition))
+                                          sample: r.sample * share, setup: r.setup, definition: r.definition,
+                                          first: r.first, last: r.last))
                 }
                 // The floors, source by source. Games carry their own.
                 var counted: [Signal] = []

@@ -7049,8 +7049,76 @@ its evidence.
     the level page and the leaderboard's TO column on screen, real data.
   · NOT CHANGED: the evaluation card's same-grade evidence lines (phase 3
     replaces them); the recap's box score has no TO.
-- PHASE 3 (not started): the three pages — game page = this session only,
-  class page = Insights, athlete page = "Why this graph" (rules above).
+- PHASE 3 (5 Dec 2026, Luther: "Go with phase 3") — THE THREE PAGES, as laid
+  out in the proposal he accepted. His rules hold on all three: numbers
+  before sentences, ONE accent colour (Color.accentColor on the number that
+  matters in a row — arrows and everything else grey), nothing from a tiny
+  sample, a tap on any row opens the evidence behind it.
+  · ENGINE (pure): Services/ClassInsights.swift — `blends` (the class's
+    blended skills now and 28 days ago, ratings and evidence as they stood),
+    `make(program:…)` → `Report` (focus, candidates, absentees,
+    disagreements), `why(_:pick:blend:earlier:)` → one athlete's rows;
+    Services/SessionGameSummary.swift — one session's games against each
+    player's usual. FLOORS: a DISAGREEMENT = the data 1.5 points from the
+    rating with 8 games or 30 shots behind it; a PRIVATE-SESSION CANDIDATE =
+    1.5 behind the class on a skill WITH counted evidence that stands below
+    the class, attending ≥ 75 % of the class's recent sessions where their
+    attendance was taken (≥ 4; unknown does not exclude) — behind and under
+    75 % is listed apart ("behind, and missing sessions"); GROUP FOCUS = at
+    most two skills with need ≥ 0.4, need = how far the class sits below its
+    own average on the skill + half of how far the data sits below the
+    ratings (a level class has no focus, said so); TREND = a step of 0.3;
+    a player's USUAL = their latest ten games before the session, five
+    needed; a number STANDS OUT a point AND half the usual away.
+    `SkillBlend.Signal` gained `first` / `last` (the days it stands on).
+  · ATHLETE PAGE AND QUICK PEEP: `WhyThisGraphCard` (Views/Components/
+    WhyThisGraph.swift, `athlete.why`) above the evaluation card — "WORK ON"
+    (the coach's pick, else the skills 0.5 or more behind the class, else
+    their own two lowest) and "STRONGEST", then Skill | You | Graph | Vs
+    class | Trend with the strongest evidence under each skill ("no data —
+    your rating alone"), four rows and "4 more skills" (`why.row.<axis>`,
+    `why.more`). A row → `SkillEvidenceSheet` (`evidence.sheet`): You · Data
+    · Weight · Graph · Class, the ratings with their dates (and "rated N
+    weeks ago" from eight weeks), every number with its count, its dates and
+    "too few, not counted", the athlete's latest ten games, Re-rate.
+    REPLACES the evaluation card's "from games and drills" block, the
+    orange suggestion tick and "Results suggest N · Use"
+    (`CustomTrackHistory.suggestion` is deleted), and phase 1's before /
+    after tool (SkillBlendReview.swift is deleted).
+  · CLASS PAGE: `ClassInsightsCard` (Views/Coaching/, `program.insights`)
+    under the Schedule card, group classes of three or more: GROUP FOCUS
+    (Skill | Rated | the rating as a bar with the data as a tick | Trained =
+    share of the last eight weeks' plan time | Sample; a row → the skill
+    across the class, `ClassSkillSheet`), PRIVATE SESSION CANDIDATES
+    (Athlete | Focus | Gap | Trend, the evidence under; a row → the
+    evidence), YOUR RATING AGAINST THE DATA (Athlete | Skill | You | Data |
+    Sample | Re-rate; the rating's age from eight weeks). Under 560 pt the
+    bar and the sample columns go.
+  · GAME PAGE: the Games tab's window is `SessionGamesSummaryView`
+    (`games.thisSession`) — THIS SESSION AGAINST THEIR USUAL: Player | PTS |
+    REB | AST | STL / TO, the session's number over the usual in grey, chips
+    "Present, not played: N" (names on tap) and "Class insights →" (the
+    class's card in a sheet). GameAnalytics.swift, GameAnalyticsView.swift
+    and their tests are DELETED (class-wide findings on one session's page
+    were the noise); GameImpact stays for Create Game's prediction.
+  · FOUND WITH IT: Save on the evaluation card and the focus picker kept
+    NOTHING for an athlete with no player record (one added through the
+    Claude connector has none) — both create the record now. The
+    leaderboard's name column narrows on an upright iPad mini so nine
+    columns fit (TO had pushed FG% off the edge).
+  · DEBUG: InsightsDemoDebug.swift writes a class "Demo Insights U10" (eight
+    athletes, ratings, five weeks of free throws and games, today's session)
+    into the DEMO store once; HOOPWISE_SHOT=insightsClass | insightsAthlete
+    (+ HOOPWISE_STUDENT=<name>) | insightsGame. The gallery mixes themes
+    (dark cards on a light page): set the simulator to dark to look.
+  · SEEN on the iPad mini and iPhone simulators, on the demo class: all
+    three pages and their sheets (InsightsUITests passes on both). NOT seen:
+    his real data, a device, the Mac, Chinese, a class where a skill stands
+    out as the focus or plan time is shown under Trained.
+  · NOT CHANGED: the roster's focus line and Generate Plan's focus chips
+    still read `AthleteFocus` (ratings); the leaderboard keeps its amber
+    leader marks; "game trend per athlete" exists only as the latest ten
+    games in the evidence sheet.
 - PHASE 4 (5 Dec 2026, Luther: "after phase 3, not now" — DO NOT BUILD until
   he says). RATING PRESETS in Settings, ONE PER ORGANIZATION: three named
   profiles built from the same evidence model — "Coach's eye" (data cap 25 %),
@@ -7069,7 +7137,9 @@ its evidence.
   half (his decision, by name).
 Tests: SkillBlendTests (TEST_RUNNER_HOOPWISE_RENDER_BLEND=1 writes sample
 before/after pictures), TeamBalanceTests, StealAttributionTests,
-SkillLevelTests, AthleteStrengthsTests, LiveGameStealUITests.
+SkillLevelTests, AthleteStrengthsTests, LiveGameStealUITests,
+ClassInsightsTests (TEST_RUNNER_HOOPWISE_RENDER_INSIGHTS=1 writes the evidence
+sheet), InsightsUITests.
 
 ## Build commands — ALWAYS through ~/.claude/bin/xcb (4 Dec 2026, Luther)
 The Mac has 16 GB. On 4 Dec 2026 three Claude sessions built at once: five

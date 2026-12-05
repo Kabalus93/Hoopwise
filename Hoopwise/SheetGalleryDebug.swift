@@ -172,19 +172,44 @@ enum SheetGalleryDebug {
             }
 
         case "gameStats", "gameDashboard", "gameAnalytics":
-            // The Games tab's analytics (GameAnalytics, 29 Nov 2026) over a
-            // made-up season of the first program's roster (its last player
-            // never plays) — built in memory, never saved.
+            // The Games tab's window — THIS SESSION against each player's
+            // usual (5 Dec 2026) — over a made-up season of the first
+            // class's roster (its last player never plays): built in memory,
+            // never saved. The latest session is "this session".
             if let program = dm.programs.first {
                 let roster = program.enrolledStudentIds
                 let sessions = demoSessions(roster: roster.count > 1 ? Array(roster.dropLast()) : roster)
-                ScrollView {
-                    GameAnalyticsView(programSessions: sessions, roster: roster, students: dm.students, excluding: [])
-                        .padding(16)
+                    .sorted { $0.startTime < $1.startTime }
+                if let latest = sessions.last {
+                    ScrollView {
+                        SessionGamesSummaryView(session: latest, allSessions: sessions, students: dm.students,
+                                                excluding: [], program: program)
+                            .padding(16)
+                    }
+                    .background(Color(.systemGroupedBackground))
+                } else {
+                    missing("gameStats: no demo session")
                 }
-                .background(Color(.systemGroupedBackground))
             } else {
-                missing("gameAnalytics: no program")
+                missing("gameStats: no program")
+            }
+
+        case "insightsClass", "insightsAthlete", "insightsGame":
+            // The three insight pages on a demo class written once into the
+            // DEMO store (InsightsDemoDebug.swift, 5 Dec 2026).
+            if let program = InsightsDemo.seed(dm) {
+                if shot == "insightsClass" {
+                    NavigationStack { FlightyProgramDetailView(program: program) }
+                } else if shot == "insightsAthlete",
+                          let student = dm.students.first(where: { $0.name == ProcessInfo.processInfo.environment["HOOPWISE_STUDENT"] ?? "Demo Ava" }) {
+                    NavigationStack { StudentDetailView(student: student) }
+                } else if let session = InsightsDemo.todaysSession(dm) {
+                    NavigationStack { FlightySessionPageView(session: session, accessMode: .execution, initialTab: 2) }
+                } else {
+                    missing("insights: the demo class has no session")
+                }
+            } else {
+                missing("insights: the demo store only (HOOPWISE_SCREENSHOT_STORE=1)")
             }
 
         case "studentProfile":

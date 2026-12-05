@@ -40,7 +40,7 @@ final class SessionWideLayoutUITests: XCTestCase {
         let newGame = app.buttons.matching(NSPredicate(format: "label CONTAINS 'New Game' OR label CONTAINS '新比赛'")).firstMatch
         XCTAssertTrue(newGame.exists)
         XCTAssertGreaterThan(board.frame.minY, newGame.frame.minY, "the leaderboard sits under the records")
-        let analytics = app.descendants(matching: .any)["games.analytics"].firstMatch
+        let analytics = app.descendants(matching: .any)["games.thisSession"].firstMatch
         for _ in 0..<4 where !analytics.exists { app.swipeUp() }
         XCTAssertTrue(analytics.waitForExistence(timeout: 10))
         XCTAssertGreaterThan(analytics.frame.minY, board.frame.minY, "analytics at the bottom")

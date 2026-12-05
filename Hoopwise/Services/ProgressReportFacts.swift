@@ -210,9 +210,12 @@ extension SwiftDataManager {
     /// The coach picks the focus (empty = back to the suggestion). Not an
     /// evaluation: the ratings and their history are untouched.
     func setAthleteFocus(_ focus: [DrillAttribute], for studentId: UUID) {
-        guard var player = players.first(where: { $0.studentId == studentId }) else { return }
+        // An athlete with no player record yet gets one (as saving an
+        // evaluation does) — the pick used to be dropped silently.
+        let existing = players.first { $0.studentId == studentId }
+        var player = existing ?? Player(studentId: studentId)
         player.skills.focus = Array(focus.prefix(AthleteFocus.most)).map(\.rawValue)
         player.updatedAt = Date()
-        updatePlayer(player)
+        if existing == nil { addPlayer(player) } else { updatePlayer(player) }
     }
 }

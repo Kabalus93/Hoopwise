@@ -65,12 +65,6 @@ struct StudentDetailView: View {
                 SkillLevelMark(studentId: student.id)
                     .padding(.top, 10)
                 }
-                // The graph before and after the evidence model (5 Dec 2026,
-                // a review tool until "Why this graph" takes its place).
-                SkillBlendReviewButton(student: student)
-                    .padding(.horizontal, 16)
-                    .padding(.top, 10)
-                
                 // Quick stats row
                 quickStatsRow
                     .padding(.top, 16)
@@ -82,6 +76,10 @@ struct StudentDetailView: View {
 
                     // The eight ratings with their sliders, as in the Quick
                     // Peep (27 Nov 2026, Luther: "add here the evaluation sliders").
+                    // Why the graph on the card looks as it does: one row a
+                    // skill, a tap for the evidence (5 Dec 2026).
+                    WhyThisGraphCard(student: student)
+
                     AthleteSkillsEvaluationCard(student: student)
                         .accessibilityElement(children: .contain)
                         .accessibilityIdentifier("athlete.evaluation")

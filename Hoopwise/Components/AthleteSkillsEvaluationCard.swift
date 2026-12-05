@@ -1,7 +1,10 @@
 import SwiftUI
 
-// THE SKILLS EVALUATION CARD — the eight octagon skills, 1–10, with game and
-// drill evidence under them, the focus picker and the evaluation history.
+// THE SKILLS EVALUATION CARD — the eight octagon skills, 1–10, the focus
+// picker and the evaluation history. What games and drills say about each
+// skill is on the card above it, "Why this graph" (5 Dec 2026 — it took the
+// place of the evidence lines and of the rating a tracked drill suggested:
+// the data now moves the graph itself, by its sample).
 // Was the Quick Peep's own section; the athlete profile shows it too since
 // 27 Nov 2026 (Luther, markup on the iPad profile: "add here the evaluation
 // sliders"). One card, one save path (recordEvaluation through updatePlayer).
@@ -33,155 +36,10 @@ struct AthleteSkillsEvaluationCard: View {
 
     // MARK: - Skills Evaluation — the eight octagon skills, 1–10
     // (17 Nov 2026, Luther: "make sure it reflects what the engine uses …
-    // keep 1–10 … start fresh"). Unrated skills say so; under each skill, the
-    // game evidence that speaks for it (SkillEvidence) against program-mates.
-
-    private var skillEvidence: [DrillAttribute: SkillEvidence.Line] {
-        SkillEvidence.lines(for: student.id, peers: enrolledProgram?.enrolledStudentIds ?? [],
-                            sessions: dataManager.sessionEvents)
-    }
-
-    /// Tracked shooting results beside the Shooting rating, ranked among
-    /// athletes of the same grade (20 Nov 2026). Numbers only — they never
-    /// set the rating.
-    private var shootingEvidence: [String] {
-        let grade = student.currentSchoolGrade()
-        let peers = grade == nil ? [] : dataManager.students.filter { $0.currentSchoolGrade() == grade }.map(\.id)
-        return ShootingHistory.evidence(for: student.id, peers: peers, sessions: dataManager.sessionEvents)
-            .map { ShootingHistory.text($0, chinese: isChinese) }
-    }
-
-    /// The coach's own tracked drills (23 Nov 2026): the athlete's standing
-    /// in each, ranked among the same grade. Shown under the skills each
-    /// drill is linked to, with the rating they suggest.
-    private var trackStandings: [CustomTrackHistory.Standing] {
-        let grade = student.currentSchoolGrade()
-        let peers = grade == nil ? [] : dataManager.students.filter { $0.currentSchoolGrade() == grade }.map(\.id)
-        return CustomTrackHistory.standings(for: student.id, peers: peers, drills: dataManager.drills,
-                                            sessions: dataManager.sessionEvents)
-    }
-
-    /// Takes the suggested rating: into the draft while editing, else
-    /// saved at once (one tap).
-    private func takeSuggestion(_ rating: Int, for axis: DrillAttribute) {
-        if isEditingSkills {
-            editedSkills.setRating(rating, for: axis)
-        } else {
-            editedSkills = skills
-            editedSkills.setRating(rating, for: axis)
-            saveSkills()
-        }
-        HapticFeedback.impact(.light)
-    }
-
-    private struct EvidenceRow: Identifiable {
-        let id: String
-        let axis: DrillAttribute
-        let icon: String
-        let text: String
-        var suggestion: Int? = nil
-    }
-
-    private func evidenceRows(evidence: [DrillAttribute: SkillEvidence.Line], shooting: [String],
-                              standings: [CustomTrackHistory.Standing]) -> [EvidenceRow] {
-        var rows: [EvidenceRow] = []
-        for axis in DrillAttribute.allCases {
-            if let line = evidence[axis] {
-                rows.append(.init(id: "game.\(axis.rawValue)", axis: axis, icon: "sportscourt",
-                                  text: SkillEvidence.text(line, chinese: isChinese)))
-            }
-            if axis == .shooting {
-                for (i, line) in shooting.enumerated() {
-                    rows.append(.init(id: "shoot.\(i)", axis: axis, icon: "gauge.with.dots.needle.67percent", text: line))
-                }
-            }
-            for st in standings where st.definition.attributes.contains(axis) {
-                rows.append(.init(id: "track.\(axis.rawValue).\(st.drillId)", axis: axis, icon: st.definition.measure.symbol,
-                                  text: CustomTrackHistory.text(st, chinese: isChinese)))
-            }
-            if let suggested = CustomTrackHistory.suggestion(for: axis, standings: standings),
-               suggested != (isEditingSkills ? editedSkills.rating(axis) : skills.rating(axis)) {
-                rows.append(.init(id: "suggest.\(axis.rawValue)", axis: axis, icon: "sparkles",
-                                  text: isChinese ? "成绩建议 \(suggested) 分" : "Results suggest \(suggested)",
-                                  suggestion: suggested))
-            }
-        }
-        #if DEBUG
-        // HOOPWISE_PEEP_SAMPLE_EVIDENCE=1: sample lines to check the layout
-        // (the demo store has no athlete with three games).
-        if rows.isEmpty, ProcessInfo.processInfo.environment["HOOPWISE_PEEP_SAMPLE_EVIDENCE"] == "1" {
-            rows = [
-                .init(id: "game.passing", axis: .passing, icon: "sportscourt", text: "0.0 AST/game · 3rd of 4"),
-                .init(id: "game.shooting", axis: .shooting, icon: "sportscourt", text: "1.0 PTS/game · 2nd of 4"),
-                .init(id: "shoot.0", axis: .shooting, icon: "gauge.with.dots.needle.67percent",
-                      text: "FT · 10 shots: 64% (last 3) · up from 48% · 2nd of 9 same grade"),
-                .init(id: "suggest.shooting", axis: .shooting, icon: "sparkles", text: "Results suggest 6", suggestion: 6),
-                .init(id: "game.defense", axis: .defense, icon: "sportscourt", text: "1.0 STL+BLK/game · 3rd of 4"),
-            ]
-        }
-        #endif
-        return rows
-    }
-
-    @ViewBuilder
-    private func evidenceBlock(evidence: [DrillAttribute: SkillEvidence.Line], shooting: [String],
-                               standings: [CustomTrackHistory.Standing]) -> some View {
-        let rows = evidenceRows(evidence: evidence, shooting: shooting, standings: standings)
-        if !rows.isEmpty {
-            VStack(alignment: .leading, spacing: 7) {
-                Text(isChinese ? "比赛与训练数据" : "FROM GAMES AND DRILLS")
-                    .font(.system(size: 9, weight: .semibold))
-                    .foregroundColor(.secondary)
-                ForEach(rows) { row in
-                    let first = rows.first { $0.axis == row.axis }?.id == row.id
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        // The skill's name once, on its first line.
-                        Text(first ? row.axis.short(chinese: isChinese) : "")
-                            .font(.system(size: 10, weight: .semibold))
-                            .foregroundColor(.primary)
-                            .frame(width: 64, alignment: .leading)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                        Image(systemName: row.icon)
-                            .font(.system(size: 9))
-                            .foregroundColor(row.suggestion == nil ? .secondary : .orange)
-                            .frame(width: 12)
-                        Text(row.text)
-                            .font(.system(size: 10, weight: row.suggestion == nil ? .regular : .semibold))
-                            .foregroundColor(row.suggestion == nil ? .secondary : .orange)
-                            .lineLimit(2)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 4)
-                        if let suggested = row.suggestion {
-                            Button {
-                                takeSuggestion(suggested, for: row.axis)
-                            } label: {
-                                Text(isChinese ? "采用" : "Use")
-                                    .font(.system(size: 10, weight: .bold))
-                                    .foregroundColor(.orange)
-                                    .padding(.horizontal, 8).padding(.vertical, 3)
-                                    .background(Capsule().fill(Color.orange.opacity(0.18)))
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("peep.useSuggestion.\(row.axis.rawValue)")
-                        }
-                    }
-                    .accessibilityElement(children: .combine)
-                    .accessibilityIdentifier(row.id.hasPrefix("shoot") ? "peep.shootingEvidence"
-                                             : row.id.hasPrefix("track") ? "peep.trackEvidence" : "peep.evidence")
-                }
-            }
-            .padding(10)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.secondary.opacity(0.08)))
-        }
-    }
+    // keep 1–10 … start fresh"). Unrated skills say so.
 
     private var skillsSection: some View {
-        let evidence = skillEvidence
-        let shooting = shootingEvidence
-        let standings = trackStandings
-        return VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 14) {
             HStack {
                 Text(isChinese ? "技能评估" : "Skills Evaluation")
                     .font(.system(size: 13, weight: .bold))
@@ -219,20 +77,12 @@ struct AthleteSkillsEvaluationCard: View {
 
             // The eight ratings as an even column — nothing between the
             // rows (24 Nov 2026, Luther: the evidence lines between them
-            // "create chaos"). A suggested rating is an orange tick on its bar.
+            // "create chaos").
             VStack(spacing: 10) {
                 ForEach(DrillAttribute.allCases, id: \.self) { axis in
-                    if isEditingSkills {
-                        editableSkillRow(axis: axis, suggested: CustomTrackHistory.suggestion(for: axis, standings: standings))
-                    } else {
-                        skillBar(axis: axis, suggested: CustomTrackHistory.suggestion(for: axis, standings: standings))
-                    }
+                    if isEditingSkills { editableSkillRow(axis: axis) } else { skillBar(axis: axis) }
                 }
             }
-
-            // What games and tracked drills say, in one aligned block under
-            // the ratings: skill | evidence, one line each.
-            evidenceBlock(evidence: evidence, shooting: shooting, standings: standings)
 
             if isEditingSkills {
                 Button(action: { withAnimation { isEditingSkills = false } }) {
@@ -245,8 +95,8 @@ struct AthleteSkillsEvaluationCard: View {
                         .cornerRadius(6)
                 }
             } else if !skills.isEvaluated {
-                Text(isChinese ? "还没有评估。点击「评估」给八项技能打 1–10 分；比赛数据会显示在每项下面作参考。"
-                               : "Not evaluated yet. Tap Evaluate to rate the eight skills 1–10; game stats show under each as a reference.")
+                Text(isChinese ? "还没有评估。点击「评估」给八项技能打 1–10 分。"
+                               : "Not evaluated yet. Tap Evaluate to rate the eight skills 1–10.")
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)
                     .lineLimit(nil)
@@ -277,7 +127,7 @@ struct AthleteSkillsEvaluationCard: View {
         .cornerRadius(16)
     }
 
-    private func skillBar(axis: DrillAttribute, suggested: Int? = nil) -> some View {
+    private func skillBar(axis: DrillAttribute) -> some View {
         let value = skills.rating(axis)
         return HStack(spacing: 8) {
             Image(systemName: axis.icon)
@@ -305,9 +155,6 @@ struct AthleteSkillsEvaluationCard: View {
                             .frame(width: 2, height: 10)
                             .offset(x: max(0, geo.size.width * CGFloat(then) / 10.0 - 1))
                     }
-                    if let suggested, suggested != value {
-                        suggestionTick(width: geo.size.width, value: suggested)
-                    }
                 }
             }
             .frame(height: 6)
@@ -326,16 +173,7 @@ struct AthleteSkillsEvaluationCard: View {
         }
     }
 
-    /// Where the tracked-drill results put this skill: a short orange tick
-    /// across the bar.
-    private func suggestionTick(width: CGFloat, value: Int) -> some View {
-        RoundedRectangle(cornerRadius: 1)
-            .fill(Color.orange)
-            .frame(width: 3, height: 12)
-            .offset(x: max(0, width * CGFloat(value) / 10.0 - 1.5))
-    }
-
-    private func editableSkillRow(axis: DrillAttribute, suggested: Int? = nil) -> some View {
+    private func editableSkillRow(axis: DrillAttribute) -> some View {
         let binding = Binding<Double>(
             get: { Double(editedSkills.rating(axis) ?? 5) },
             set: { editedSkills.setRating(Int($0.rounded()), for: axis) })
@@ -372,12 +210,16 @@ struct AthleteSkillsEvaluationCard: View {
     }
     
     private func saveSkills() {
-        guard var updatedPlayer = player else { return }
+        // An athlete with no player record yet (one added through the Claude
+        // connector has none) gets one here — Save used to keep nothing for
+        // them, silently (found 5 Dec 2026).
+        let existing = player
+        var updatedPlayer = existing ?? Player(studentId: student.id)
         editedSkills.swept = true   // every rating here was set skill by skill
         editedSkills.recordEvaluation(replacing: updatedPlayer.skills)
         updatedPlayer.skills = editedSkills
         updatedPlayer.updatedAt = Date()
-        dataManager.updatePlayer(updatedPlayer)
+        if existing == nil { dataManager.addPlayer(updatedPlayer) } else { dataManager.updatePlayer(updatedPlayer) }
     }
 
 }

@@ -57,7 +57,7 @@ final class CustomTrackingTests: XCTestCase {
         XCTAssertEqual(TrackDefinition(measure: .count, unit: "a").key, TrackDefinition(measure: .count, unit: "b").key)
     }
 
-    func testStandingRanksAmongPeersAndSuggestsARating() throws {
+    func testStandingRanksAmongPeers() throws {
         let def = TrackDefinition(measure: .timeToFinish, skills: ["ballHandling"])
         let sessions = [
             session(day: 2, [run(def, [a: [20], b: [15], c: [18], d: [25]])]),
@@ -72,29 +72,14 @@ final class CustomTrackingTests: XCTestCase {
         XCTAssertEqual(st.sessions, 2)
         let p = try XCTUnwrap(st.percentile)
         XCTAssertEqual(p, 2.0 / 3.0, accuracy: 0.001)
-        XCTAssertNil(CustomTrackHistory.suggestion(for: .ballHandling, standings: [st]),
-                     "four athletes are too few for a rank to suggest a rating")
-        // Six with results: the fastest, the slowest and one in between.
-        let e = UUID(), f = UUID()
-        let six = [session(day: 2, [run(def, [a: [14], b: [15], c: [16], d: [17], e: [18], f: [19]])])]
-        func suggested(_ id: UUID) -> Int? {
-            CustomTrackHistory.suggestion(for: .ballHandling,
-                standings: CustomTrackHistory.standings(for: id, peers: [a, b, c, d, e, f], drills: [drill], sessions: six))
-        }
-        XCTAssertEqual(suggested(a), 9)
-        XCTAssertEqual(suggested(f), 2)
-        XCTAssertEqual(suggested(c), 6)
-        XCTAssertNil(CustomTrackHistory.suggestion(for: .shooting,
-            standings: CustomTrackHistory.standings(for: a, peers: [a, b, c, d, e, f], drills: [drill], sessions: six)), "not linked")
         XCTAssertTrue(CustomTrackHistory.text(st, chinese: false).contains("2nd of 4 same grade"))
     }
 
-    func testFewerThanThreeWithResultsSuggestsNothing() throws {
+    func testFewerThanThreeWithResultsHaveNoPercentile() throws {
         let def = TrackDefinition(measure: .count, skills: ["passing"])
         let sessions = [session(day: 2, [run(def, [a: [20], b: [15]])])]
         let st = try XCTUnwrap(CustomTrackHistory.standings(for: a, peers: [a, b], drills: [], sessions: sessions).first)
         XCTAssertNil(st.percentile)
-        XCTAssertNil(CustomTrackHistory.suggestion(for: .passing, standings: [st]))
     }
 
     func testThePlanEngineHearsALowMadeOfDrill() {
@@ -207,25 +192,6 @@ final class CustomTrackingTests: XCTestCase {
         // A passing drill never touches it; a skipped class neither.
         XCTAssertTrue(ShootingHistory.zoneMap(for: a, sessions: [session(day: 6, [run(TrackKind.passing.preset(measure: .madeOf, chinese: false), [a: [9]])])]).allSatisfy { $0 == nil })
         XCTAssertTrue(ShootingHistory.zoneMap(for: a, sessions: [session(day: 7, [run(def, [a: [4, 7]])], status: .skipped)]).allSatisfy { $0 == nil })
-    }
-
-    func testMainWeighsMoreThanSomeInTheSuggestion() throws {
-        // a is the best shooter (main: shooting) and the slowest sprinter
-        // (main: footwork, some: defense).
-        var shoot = TrackKind.shooting.preset(chinese: false); shoot.some = []; shoot.skills = ["shooting", "footwork"]; shoot.some = ["footwork"]
-        let sprint = TrackKind.conditioning.preset(chinese: false)
-        let sprintId = UUID()
-        var sprintRun = TrackedRun(drillId: sprintId, definition: sprint)
-        let e = UUID(), f = UUID()
-        for (id, t) in [(a, 20.0), (b, 14.0), (c, 15.0), (d, 16.0), (e, 17.0), (f, 18.0)] { sprintRun.set(t, for: id, spot: 0) }
-        let sessions = [session(day: 2, [run(shoot, [a: [9], b: [3], c: [4], d: [5], e: [2], f: [1]]), sprintRun])]
-        let st = CustomTrackHistory.standings(for: a, peers: [a, b, c, d, e, f], drills: [], sessions: sessions)
-        XCTAssertEqual(st.count, 2)
-        XCTAssertEqual(CustomTrackHistory.suggestion(for: .shooting, standings: st), 9, "top of the main drill")
-        // Footwork: main in the sprint (bottom, weight 1), some in shooting (top, 0.5) → (0·1 + 1·0.5) / 1.5.
-        XCTAssertEqual(CustomTrackHistory.suggestion(for: .footwork, standings: st), 4)
-        // Defense is only a "some" link: not enough to move a rating.
-        XCTAssertNil(CustomTrackHistory.suggestion(for: .defense, standings: st))
     }
 
     func testThePlanEngineHearsAGroupGettingWorse() {

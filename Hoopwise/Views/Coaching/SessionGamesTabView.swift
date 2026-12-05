@@ -192,15 +192,19 @@ struct SessionGamesTabView: View {
         }
     }
 
-    /// ONE window at the foot of the tab: only what needs the coach
-    /// (GameAnalytics — rewritten 29 Nov 2026).
+    /// ONE window at the foot of the tab — THIS SESSION ONLY (5 Dec 2026,
+    /// Luther: class-wide findings do not belong on one session's page):
+    /// each player's numbers against their own usual, who was present and
+    /// never played, and a link to the class's insights (the class page).
     @ViewBuilder
     private var analyticsWindow: some View {
-        if statsSessions.contains(where: { $0.games.contains(where: GameStatsReport.played) }) {
-            GameAnalyticsView(programSessions: statsSessions, roster: enrolledStudents.map(\.id),
-                              students: dataManager.students,
-                              excluding: Set(dataManager.staffCoaches.map(\.id)),
-                              onOpen: onOpenStudent)
+        if session.games.contains(where: GameStatsReport.played) {
+            let program = dataManager.programs.first { $0.id == session.programId }
+            SessionGamesSummaryView(session: session, allSessions: dataManager.sessionEvents,
+                                    students: dataManager.students,
+                                    excluding: Set(dataManager.staffCoaches.map(\.id)),
+                                    program: program.flatMap { SessionPrivacy.isPrivate($0) ? nil : $0 },
+                                    onOpen: onOpenStudent)
         }
     }
 
