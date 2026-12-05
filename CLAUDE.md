@@ -7049,6 +7049,24 @@ its evidence.
     the level page and the leaderboard's TO column on screen, real data.
   · NOT CHANGED: the evaluation card's same-grade evidence lines (phase 3
     replaces them); the recap's box score has no TO.
+- PHASE 3 (not started): the three pages — game page = this session only,
+  class page = Insights, athlete page = "Why this graph" (rules above).
+- PHASE 4 (5 Dec 2026, Luther: "after phase 3, not now" — DO NOT BUILD until
+  he says). RATING PRESETS in Settings, ONE PER ORGANIZATION: three named
+  profiles built from the same evidence model — "Coach's eye" (data cap 25 %),
+  "Balanced" (the current model, 50 %), "Evidence-led" (75 %, games weighted
+  highest). NO free sliders. Switching recalculates all history so trends
+  stay comparable, and first shows a PREVIEW of which athletes change level.
+  Cards and the A4 sheet PRINT which preset was used. Levels, graphs, team
+  balance, focus suggestions and Insights all read the chosen preset.
+  Notes for whoever builds it: the cap is `SkillBlend.ceiling` and the sample
+  weights are its constants — a preset is a set of those, passed into `make`;
+  nothing blended is stored (values are worked out from ratings + evidence
+  each time), so "recalculating history" is reading it under another preset;
+  "one per organization" means it must SYNC — the organization identity
+  record (OrganizationStore, no schema change) is where it can ride;
+  Evidence-led at 75 % ends the rule that the rating always holds at least
+  half (his decision, by name).
 Tests: SkillBlendTests (TEST_RUNNER_HOOPWISE_RENDER_BLEND=1 writes sample
 before/after pictures), TeamBalanceTests, StealAttributionTests,
 SkillLevelTests, AthleteStrengthsTests, LiveGameStealUITests.
