@@ -110,7 +110,7 @@ final class ConnectorServer {
                     let response = self?.respond(to: request) ?? HTTPRequest.response(status: 500, body: Data())
                     connection.send(content: response, completion: .contentProcessed { _ in connection.cancel() })
                 }
-            } else if isComplete || error != nil {
+            } else if isComplete || error != nil || buffer.count > HTTPRequest.maxBody + 64 * 1024 {
                 connection.cancel()
             } else {
                 self?.receive(on: connection, buffer: buffer)
@@ -209,6 +209,8 @@ final class ConnectorServer {
 private struct HTTPRequest {
     let authorization: String?
     let body: Data
+    /// The largest request read (a tool call is a few kilobytes).
+    static let maxBody = 4 << 20
 
     /// nil until the headers and the whole body have arrived.
     init?(_ data: Data) {
@@ -221,6 +223,13 @@ private struct HTTPRequest {
         }
         let length = Int(headers["content-length"] ?? "0") ?? 0
         let bodyStart = headerEnd.upperBound
+        // Audit #8: a negative length trapped building the body's range, before
+        // the token was checked. Out of range = no key, so it is refused.
+        guard length >= 0, length <= Self.maxBody else {
+            authorization = nil
+            body = Data()
+            return
+        }
         guard data.count - bodyStart >= length else { return nil }
         authorization = headers["authorization"]
         body = data[bodyStart..<(bodyStart + length)]
