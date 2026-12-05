@@ -337,6 +337,8 @@ struct CourtCard: View {
     @State private var labels: [RisingLabel.Item] = []
     @State private var ripples: [MissRipple.Item] = []
 
+    static let holdRing = Color(red: 0.20, green: 0.78, blue: 0.35)   // system green
+
     private var photoWidth: CGFloat { compact ? height * 0.8 : height * 1.15 }
     /// A short card (an iPad mini on its side): smaller type so the name, the
     /// second name and the numbers fit inside it.
@@ -369,12 +371,16 @@ struct CourtCard: View {
             .allowsHitTesting(false)
         }
         .frame(height: height)
-        // The hold ring traces the card, just outside it.
+        // The hold ring traces the card, just outside it — ONE colour for
+        // every team (6 Dec 2026, Luther: the team's colour made it vanish on
+        // some cards): system green, "a basket", with a soft glow; drawn
+        // outside the card, so it stands on the page whatever the team wears.
         .overlay {
             RoundedRectangle(cornerRadius: corner + 6, style: .continuous)
                 .inset(by: -6)
                 .trim(from: 0, to: reduceMotion ? 1 : ring)
-                .stroke(style.ring, style: StrokeStyle(lineWidth: held ? 6 : 4, lineCap: .round))
+                .stroke(Self.holdRing, style: StrokeStyle(lineWidth: held ? 5 : 3.5, lineCap: .round))
+                .shadow(color: Self.holdRing.opacity(0.55), radius: held ? 8 : 4)
                 .opacity(holding || held ? (reduceMotion ? Double(ring) : 1) : 0)
                 .allowsHitTesting(false)
         }

@@ -7302,7 +7302,9 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   "Clock = / tap to play"; a too-wide first attempt pushed the screen off its
   edge). The footer line (rebound stripe, message, hint) is ONE fixed height
   (`CourtFooterLine.height`, 44 pt) even when empty — the stripe coming and
-  going resized the cards (Luther, same night). Undo is smaller there.
+  going resized the cards (Luther, same night). The HOLD RING is one colour
+  for every team (`CourtCard.holdRing`, system green, a soft glow; it was the
+  team's colour and vanished on some cards). Undo is smaller there.
   DEBUG HOOPWISE_LIVE_PHOTOS=1 (liveGame) gives
   the scratch players drawn portraits — cut-outs at different sizes for
   White, opaque for the other team (`DemoPortrait`). Not changed (Luther):
