@@ -2202,7 +2202,7 @@ struct DrillDetailView: View {
                                 .foregroundColor(AppTheme.textTertiary)
                                 .frame(width: 20)
                             
-                            TextField(isChinese ? "步骤 \(index + 1)" : "Step \(index + 1)", text: $editedInstructions[index])
+                            TextField(isChinese ? "步骤 \(index + 1)" : "Step \(index + 1)", text: $editedInstructions.safe(index))
                                 .font(.system(size: 14))
                                 .focused($focusedField, equals: .instruction(index))
                             
@@ -2311,7 +2311,7 @@ struct DrillDetailView: View {
                                 .foregroundColor(AppTheme.textTertiary)
                                 .frame(width: 16)
                             
-                            TextField(isChinese ? "要点 \(index + 1)" : "Point \(index + 1)", text: $editedKeyPoints[index])
+                            TextField(isChinese ? "要点 \(index + 1)" : "Point \(index + 1)", text: $editedKeyPoints.safe(index))
                                 .font(.system(size: 14))
                                 .focused($focusedField, equals: .keyPoint(index))
                             
@@ -2750,7 +2750,7 @@ struct AddDrillView: View {
 
                 Section(isChinese ? "说明" : "Instructions") {
                     ForEach(instructions.indices, id: \.self) { index in
-                        TextField(isChinese ? "步骤 \(index + 1)" : "Step \(index + 1)", text: $instructions[index])
+                        TextField(isChinese ? "步骤 \(index + 1)" : "Step \(index + 1)", text: $instructions.safe(index))
                     }
                     Button(isChinese ? "添加步骤" : "Add Step") {
                         instructions.append("")
@@ -2759,7 +2759,7 @@ struct AddDrillView: View {
                 
                 Section(isChinese ? "要点" : "Key Points") {
                     ForEach(keyPoints.indices, id: \.self) { index in
-                        TextField(isChinese ? "要点 \(index + 1)" : "Point \(index + 1)", text: $keyPoints[index])
+                        TextField(isChinese ? "要点 \(index + 1)" : "Point \(index + 1)", text: $keyPoints.safe(index))
                     }
                     Button(isChinese ? "添加要点" : "Add Point") {
                         keyPoints.append("")

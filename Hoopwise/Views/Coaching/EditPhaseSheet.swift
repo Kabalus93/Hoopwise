@@ -163,7 +163,7 @@ struct EditPhaseSheet: View {
                         .foregroundStyle(Color.accentColor)
                         .frame(width: 20, height: 20)
                         .background(Color.accentColor.opacity(0.14), in: Circle())
-                    TextField(isChinese ? "目标" : "Objective", text: $objectives[i], axis: .vertical)
+                    TextField(isChinese ? "目标" : "Objective", text: $objectives.safe(i), axis: .vertical)
                 }
             }
             .onDelete { objectives.remove(atOffsets: $0) }

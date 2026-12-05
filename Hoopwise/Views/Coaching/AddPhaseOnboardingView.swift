@@ -443,15 +443,12 @@ struct AddPhaseOnboardingView: View {
                                 localized(en: "Objective \(i + 1)",
                                           zh: "目标 \(i + 1)",
                                           es: "Objetivo \(i + 1)"),
-                                text: Binding(
-                                    get: { objectives[i] },
-                                    set: { objectives[i] = $0 }
-                                )
+                                text: $objectives.safe(i)
                             )
                             .textFieldStyle(.plain)
                             if objectives.count > 1 {
                                 Button {
-                                    objectives.remove(at: i)
+                                    if objectives.indices.contains(i) { objectives.remove(at: i) }
                                 } label: {
                                     Image(systemName: "minus.circle.fill")
                                         .foregroundStyle(.tertiary)
