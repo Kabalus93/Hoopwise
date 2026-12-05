@@ -81,6 +81,10 @@ class SwiftDataManager: ObservableObject {
     /// Every athlete's skill level per group program (Models/SkillTier.swift),
     /// rebuilt after data changes and published only when a level moves.
     @Published private(set) var skillTiers = SkillTierMap()
+    /// Every group class's blended skills (Services/SkillBlend.swift), worked
+    /// out with the levels — what a focus suggestion reads without a pass
+    /// over the sessions of its own. Not published: the levels are.
+    private(set) var classBlends: [UUID: SkillBlend.ClassBlend] = [:]
     private var pendingSkillTiers: Task<Void, Never>?
     
     // Legacy compatibility aliases
@@ -704,8 +708,9 @@ class SwiftDataManager: ObservableObject {
     func rebuildSkillTiers(now: Date = Date()) {
         var evaluations: [UUID: SkillsEvaluation] = [:]
         for player in cachedPlayers { evaluations[player.studentId] = player.skills }
-        let map = SkillTierMap.build(students: cachedStudents, programs: cachedPrograms,
-                                     sessions: cachedSessionEvents, evaluations: evaluations, now: now)
+        classBlends = SkillTierMap.classBlends(programs: cachedPrograms, sessions: cachedSessionEvents,
+                                               evaluations: evaluations, now: now)
+        let map = SkillTierMap.build(students: cachedStudents, programs: cachedPrograms, blends: classBlends)
         if map != skillTiers { skillTiers = map }
     }
 

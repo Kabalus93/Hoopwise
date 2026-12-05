@@ -162,6 +162,9 @@ nonisolated enum AthleteFocus {
 
     /// The two lowest-rated skills (octagon order breaks ties) — only once
     /// at least four skills are rated, and never a skill rated 8 or more.
+    /// The suggestion on the RATINGS ALONE: what an athlete with no class to
+    /// stand against gets (a private client). In a class the suggestion
+    /// reads the blended skill (`SwiftDataManager.athleteFocus`).
     static func suggested(_ skills: SkillsEvaluation) -> [DrillAttribute] {
         let rated = DrillAttribute.allCases.compactMap { axis in skills.rating(axis).map { (axis, $0) } }
         guard rated.count >= SkillsEvaluation.minimumRated else { return [] }
@@ -177,10 +180,14 @@ nonisolated enum AthleteFocus {
     /// them, and the plan engine does not read them.
     static func common(among students: [UUID], players: [Player]) -> [(axis: DrillAttribute, athletes: Int)] {
         let byStudent = Dictionary(players.map { ($0.studentId, $0) }, uniquingKeysWith: { a, _ in a })
+        return common(among: students) { id in byStudent[id].map { current($0.skills) } ?? [] }
+    }
+
+    /// The same, from each athlete's focus however it is worked out.
+    static func common(among students: [UUID], focus: (UUID) -> [DrillAttribute]) -> [(axis: DrillAttribute, athletes: Int)] {
         var count: [DrillAttribute: Int] = [:]
         for id in Set(students) {
-            guard let skills = byStudent[id]?.skills else { continue }
-            for axis in Set(current(skills)) { count[axis, default: 0] += 1 }
+            for axis in Set(focus(id)) { count[axis, default: 0] += 1 }
         }
         let need = max(2, Int((Double(Set(students).count) / 4).rounded(.up)))
         let order = DrillAttribute.allCases
@@ -202,9 +209,32 @@ nonisolated enum AthleteFocus {
 extension SwiftDataManager {
     /// What the athlete is working on now (the coach's pick, else the
     /// suggestion) — empty until they are evaluated or a focus is picked.
+    /// THE SUGGESTION READS THE BLENDED SKILL (5 Dec 2026, Luther, phase 4:
+    /// "levels, graphs, team balance, focus suggestions and Insights all read
+    /// the chosen preset"): in a class it is what the athlete's "Why this
+    /// graph" says to work on — the skills half a point or more behind the
+    /// class, else their own two lowest blended values. A private client,
+    /// with no class to stand against, keeps the two lowest ratings.
     func athleteFocus(_ studentId: UUID) -> [DrillAttribute] {
         guard let skills = players.first(where: { $0.studentId == studentId })?.skills else { return [] }
-        return AthleteFocus.current(skills)
+        let picked = skills.focus.compactMap(DrillAttribute.init(rawValue:))
+        if !picked.isEmpty { return Array(picked.prefix(AthleteFocus.most)) }
+        if let student = students.first(where: { $0.id == studentId }),
+           let program = AthleteCardFacts.comparisonClass(of: student, in: programs),
+           let blend = classBlends[program.id], blend.athletes[studentId] != nil {
+            return ClassInsights.why(studentId, blend: blend).workOn
+        }
+        return AthleteFocus.suggested(skills)
+    }
+
+    /// The organization's rating preset. Changing it re-reads every level,
+    /// graph and suggestion (nothing blended is stored).
+    func setRatingPreset(_ preset: SkillBlend.Preset) {
+        var identity = OrganizationStore.identity
+        guard SkillBlend.Preset.current != preset else { return }
+        identity.ratingPreset = preset == .balanced ? "" : preset.rawValue
+        saveOrganization(identity, logo: OrganizationStore.logoData)
+        rebuildSkillTiers()
     }
 
     /// The coach picks the focus (empty = back to the suggestion). Not an

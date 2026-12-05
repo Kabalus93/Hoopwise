@@ -47,7 +47,7 @@ struct ClassInsightsCard: View {
     private var key: String {
         let ratings = dataManager.players.filter { program.enrolledStudentIds.contains($0.studentId) }
             .map { "\($0.studentId)\($0.skills.axes.description)" }.joined()
-        return "\(program.id)|\(program.enrolledStudentIds.count)|\(dataManager.sessionEvents.count)|\(ratings.hashValue)"
+        return "\(program.id)|\(program.enrolledStudentIds.count)|\(dataManager.sessionEvents.count)|\(ratings.hashValue)|\(SkillBlend.Preset.current.rawValue)"
     }
 
     private func student(_ id: UUID) -> Student? { dataManager.students.first { $0.id == id } }
@@ -109,8 +109,8 @@ struct ClassInsightsCard: View {
             }
             Spacer()
             if ready {
-                Text(zh ? "\(report.rated)/\(report.members) 人已评分 · 最近 8 周"
-                        : "\(report.rated) of \(report.members) rated · last 8 weeks")
+                Text(zh ? "\(report.rated)/\(report.members) 人已评分 · 最近 8 周 · \(SkillBlend.Preset.current.title(chinese: true))"
+                        : "\(report.rated) of \(report.members) rated · last 8 weeks · \(SkillBlend.Preset.current.title(chinese: false))")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }

@@ -7115,31 +7115,59 @@ its evidence.
     three pages and their sheets (InsightsUITests passes on both). NOT seen:
     his real data, a device, the Mac, Chinese, a class where a skill stands
     out as the focus or plan time is shown under Trained.
-  · NOT CHANGED: the roster's focus line and Generate Plan's focus chips
-    still read `AthleteFocus` (ratings); the leaderboard keeps its amber
-    leader marks; "game trend per athlete" exists only as the latest ten
-    games in the evidence sheet.
-- PHASE 4 (5 Dec 2026, Luther: "after phase 3, not now" — DO NOT BUILD until
-  he says). RATING PRESETS in Settings, ONE PER ORGANIZATION: three named
-  profiles built from the same evidence model — "Coach's eye" (data cap 25 %),
-  "Balanced" (the current model, 50 %), "Evidence-led" (75 %, games weighted
-  highest). NO free sliders. Switching recalculates all history so trends
-  stay comparable, and first shows a PREVIEW of which athletes change level.
-  Cards and the A4 sheet PRINT which preset was used. Levels, graphs, team
-  balance, focus suggestions and Insights all read the chosen preset.
-  Notes for whoever builds it: the cap is `SkillBlend.ceiling` and the sample
-  weights are its constants — a preset is a set of those, passed into `make`;
-  nothing blended is stored (values are worked out from ratings + evidence
-  each time), so "recalculating history" is reading it under another preset;
-  "one per organization" means it must SYNC — the organization identity
-  record (OrganizationStore, no schema change) is where it can ride;
-  Evidence-led at 75 % ends the rule that the rating always holds at least
-  half (his decision, by name).
+  · NOT CHANGED: the leaderboard keeps its amber leader marks; "game trend
+    per athlete" exists only as the latest ten games in the evidence sheet.
+    (The focus suggestions read the blend since phase 4.)
+- PHASE 4 (5 Dec 2026, Luther: "go for phase 4") — RATING PRESETS, ONE PER
+  ORGANIZATION, NO FREE SLIDERS. `SkillBlend.Preset`: "Coach's eye" 教练视角
+  (data holds 25 % of a skill at most), "Balanced" 均衡 (50 % — the model as
+  built), "Evidence-led" 数据优先 (75 %, and games weigh highest: a game 12
+  and a game shot 4 instead of 6 and 2, games half of Finishing). A preset is
+  a `Rules` (ceiling, gameSample, gameShotSample, finishingShares) — nothing
+  else in the model differs. `Preset.current` reads `OrganizationIdentity.
+  ratingPreset` ("" = Balanced; an unknown value reads as Balanced) from
+  OrganizationStore — it RIDES THE ORGANIZATION RECORD, so it syncs with no
+  schema change; `OrganizationIdentity.isEmpty` ignores it. An OLDER build
+  that saves the organization drops the key (back to Balanced).
+  `SkillBlend.make(… preset: = .current)`: every reader follows without being
+  told — levels, card graphs, team balance, Insights, Why this graph.
+  NOTHING BLENDED IS STORED, so switching re-reads all history under the new
+  preset (a trend compares now and 28 days ago under the same one).
+  · THE WRITER: `setRatingPreset` (saveOrganization + rebuildSkillTiers).
+  · SETTINGS: Profile → Coaching → Rating Preset (`profile.ratingPreset` →
+    Views/Profile/RatingPresetView.swift): the three as radio rows
+    (`ratingPreset.<raw>`, "IN USE" on the organization's); picking another
+    shows WHO CHANGES LEVEL (`SkillLevel.levelChanges(programs:…from:to:)` —
+    each athlete and class, level → level, skill average → skill average,
+    biggest jump first; `ratingPreset.change`, or `ratingPreset.noChange`)
+    BEFORE anything is switched, then "Use <preset>" (`ratingPreset.use`).
+    TRAP met again: an identifier on the Section overrode its rows'.
+  · PRINTED: `AthleteCardFacts.ratingPreset` (nil when the graph is the
+    ratings alone — a private client) → the card back's header reads
+    "SKILLS · BALANCED" (app, image, A4), and the A4 sheet's top margin says
+    "Rating preset: Balanced" over the third card.
+  · FOCUS SUGGESTIONS READ THE BLEND: `DataManager.classBlends` (every group
+    class's blend, filled with the levels — one pass over the sessions) and
+    `athleteFocus(_:)` = the coach's pick, else what the athlete's "Why this
+    graph" says to work on (0.5 behind the class, else their two lowest
+    blended values), else — a private client — the two lowest ratings. The
+    roster line, the focus picker, Home's hero, the Mac header, the progress
+    report and Generate Plan's "+ skill · N athletes" chips all read it
+    (`AthleteFocus.common(among:focus:)`).
+  · The evidence sheet's and the level page's footers say the preset and its
+    cap; the class Insights header names the preset.
+  · DEBUG HOOPWISE_SHOT=ratingPreset (over the demo class).
+  · SEEN on the iPad mini simulator: the page, the pick, "No athlete changes
+    level" on the demo class, the switch and back (RatingPresetUITests); a
+    sample card back with the header. NOT seen: a level-change row on screen
+    (the demo class has none between Balanced and Evidence-led — the rows are
+    covered by RatingPresetTests), the A4 margin line on paper, two devices
+    following one switch, the Mac's Settings window, Chinese.
 Tests: SkillBlendTests (TEST_RUNNER_HOOPWISE_RENDER_BLEND=1 writes sample
 before/after pictures), TeamBalanceTests, StealAttributionTests,
 SkillLevelTests, AthleteStrengthsTests, LiveGameStealUITests,
 ClassInsightsTests (TEST_RUNNER_HOOPWISE_RENDER_INSIGHTS=1 writes the evidence
-sheet), InsightsUITests.
+sheet), InsightsUITests, RatingPresetTests, RatingPresetUITests.
 
 ## Build commands — ALWAYS through ~/.claude/bin/xcb (4 Dec 2026, Luther)
 The Mac has 16 GB. On 4 Dec 2026 three Claude sessions built at once: five

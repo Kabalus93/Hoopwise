@@ -194,6 +194,12 @@ enum SheetGalleryDebug {
                 missing("gameStats: no program")
             }
 
+        case "ratingPreset":
+            // Profile → Coaching → Rating preset, over the demo class
+            // (5 Dec 2026): pick another preset to see who changes level.
+            let _ = InsightsDemo.seed(dm)
+            NavigationStack { RatingPresetView() }
+
         case "insightsClass", "insightsAthlete", "insightsGame":
             // The three insight pages on a demo class written once into the
             // DEMO store (InsightsDemoDebug.swift, 5 Dec 2026).

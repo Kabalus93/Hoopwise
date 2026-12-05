@@ -348,7 +348,10 @@ struct AthleteCardBack: View {
             // who is not rated yet still gets what their classes worked on.
             VStack(spacing: 2) {
                 if !card.evaluation.isEmpty {
-                    sectionHeader(w.zh ? "技能" : "Skills")
+                    // With the preset the graph was read under, when there
+                    // is one ("Skills · Balanced").
+                    sectionHeader((w.zh ? "技能" : "Skills")
+                                  + (card.ratingPreset.map { " · " + $0.title(chinese: w.zh) } ?? ""))
                     // Against the group (1 Dec 2026): the group's average is
                     // the even middle ring and the athlete is drawn by their
                     // distance from it — on the whole 0–10 scale every card
@@ -770,7 +773,8 @@ enum AthleteCardRenderer {
                     }
                     cutGuides(in: cg, count: batch.count, back: back, flip: flip, guide: guide)
                     pageFurniture(in: cg, back: back, sheet: start / perPage + 1, of: sheets, flip: flip,
-                                  guide: guide, backShift: back ? backShift : .zero, chinese: chinese)
+                                  guide: guide, backShift: back ? backShift : .zero,
+                                  preset: batch.compactMap(\.ratingPreset).first, chinese: chinese)
                     cg.restoreGState()
                 }
             }
@@ -859,7 +863,8 @@ enum AthleteCardRenderer {
     /// rule to check the sheet was not scaled, under the cards how to print
     /// and cut it, and in the corners four crosses for the light.
     private static func pageFurniture(in cg: CGContext, back: Bool, sheet: Int, of sheets: Int,
-                                      flip: CardPrint.Flip, guide: CardPrint.CutGuide, backShift: CGSize, chinese zh: Bool) {
+                                      flip: CardPrint.Flip, guide: CardPrint.CutGuide, backShift: CGSize,
+                                      preset: SkillBlend.Preset? = nil, chinese zh: Bool) {
         let grey = UIColor(white: 0.3, alpha: 1)
         let ink = inkBounds
         let top = ink.minY - 16, bottom = ink.maxY + 6
@@ -885,6 +890,10 @@ enum AthleteCardRenderer {
             .map { CardPrint.shiftWords(Double($0.0), horizontal: $0.1, chinese: zh) }
         if !moves.isEmpty {
             write((zh ? "背面已移动：" : "Backs moved: ") + moves.joined(separator: zh ? "，" : ", "), column: 1, y: top)
+        }
+        // Which rating preset the skill graphs were read under.
+        if let preset {
+            write((zh ? "评定方式：" : "Rating preset: ") + preset.title(chinese: zh), column: 2, y: top)
         }
 
         cg.saveGState()

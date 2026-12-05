@@ -821,6 +821,21 @@ struct FlightyCoachProfileView: View {
     // MARK: - Coaching Section
     private var coachingSection: some View {
         Section {
+            // How far data may move a rating — one choice for the whole
+            // organization (5 Dec 2026).
+            NavigationLink {
+                RatingPresetView()
+                    .environmentObject(dataManager)
+            } label: {
+                HStack {
+                    Label(isChinese ? "评定方式" : "Rating Preset", systemImage: "scalemass")
+                    Spacer()
+                    Text(SkillBlend.Preset.current.title(chinese: isChinese)).foregroundStyle(.secondary)
+                }
+                .macSettingsLinkLabel()
+            }
+            .accessibilityIdentifier("profile.ratingPreset")
+
             NavigationLink {
                 PhaseTemplatesEditorView()
                     .environmentObject(dataManager)

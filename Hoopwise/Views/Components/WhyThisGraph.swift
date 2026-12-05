@@ -84,7 +84,7 @@ struct WhyThisGraphCard: View {
     /// Worked out again when the athlete, the class, a rating or a session changes.
     private var key: String {
         let ratings = dataManager.players.first { $0.studentId == student.id }?.skills.axes.description ?? ""
-        return "\(student.id)|\(program?.id.uuidString ?? "")|\(dataManager.sessionEvents.count)|\(dataManager.players.count)|\(ratings)"
+        return "\(student.id)|\(program?.id.uuidString ?? "")|\(dataManager.sessionEvents.count)|\(dataManager.players.count)|\(ratings)|\(SkillBlend.Preset.current.rawValue)"
     }
 
     var body: some View {
@@ -342,6 +342,7 @@ struct SkillEvidenceBody: View {
     let isChinese: Bool
     var drillName: (UUID) -> String? = { _ in nil }
     var now = Date()
+    var preset = SkillBlend.Preset.current
 
     private var zh: Bool { isChinese }
 
@@ -369,8 +370,8 @@ struct SkillEvidenceBody: View {
             dataBlock
             if !games.isEmpty { gamesBlock }
             Text(zh
-                 ? "图上 = 你的评分 × (1 − 数据比重) + 数据所指 × 数据比重。数据比重随样本增加，最多一半。每个数字都和「\(className)」的学员比较。"
-                 : "Graph = your rating × (1 − data weight) + what the data points at × data weight. The weight grows with the sample and never passes a half. Every number is compared with the athletes of \(className).")
+                 ? "图上 = 你的评分 × (1 − 数据比重) + 数据所指 × 数据比重。数据比重随样本增加，最多 \(InsightText.percent(preset.rules.ceiling))（评定方式：\(preset.title(chinese: true))）。每个数字都和「\(className)」的学员比较。"
+                 : "Graph = your rating × (1 − data weight) + what the data points at × data weight. The weight grows with the sample and never passes \(InsightText.percent(preset.rules.ceiling)) (rating preset: \(preset.title(chinese: false))). Every number is compared with the athletes of \(className).")
                 .font(.footnote).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }

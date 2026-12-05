@@ -15,8 +15,10 @@ import Foundation
 //   test at a time — free throws are never averaged with threes. A spread of
 //   evidence is worth a spread of the coach's own ratings in that class (held
 //   to 1…2 rating points), counted from the class's average rating.
-// · w = sample ÷ (sample + 100), never above a half: the coach's rating
-//   always holds at least half. The sample, in shot-equivalents:
+// · w = sample ÷ (sample + 100), never above the PRESET's cap (a half under
+//   Balanced: the coach's rating always holds at least half; a quarter under
+//   Coach's eye; three quarters under Evidence-led — `Preset`, below). The
+//   sample, in shot-equivalents (Balanced's):
 //     a drill shot 1 · a game shot 2 ("games are what we train for") ·
 //     a game 6 · a timed or counted drill result 10 ·
 //     a Guide check counts half a counted drill's · a Guide rating 5.
@@ -60,6 +62,66 @@ import Foundation
 
 enum SkillBlend {
 
+    // MARK: Rating presets (5 Dec 2026, Luther, phase 4)
+    //
+    // "Three named profiles built from the same evidence model … no free
+    // sliders": how far the data may move a rating, ONE choice for the whole
+    // organization (it rides in the organization record and syncs). Nothing
+    // blended is ever stored — every value is worked out from the ratings and
+    // the evidence each time — so switching re-reads all history under the
+    // new preset: trends stay comparable by construction.
+    enum Preset: String, CaseIterable, Identifiable, Codable, Sendable {
+        /// The data may hold a quarter of a skill at most.
+        case coachsEye
+        /// The model as it was built: the rating always holds at least half.
+        case balanced
+        /// The data may hold three quarters, and games weigh highest (a game
+        /// and a game shot count double; games are half of Finishing).
+        case evidenceLed
+
+        var id: String { rawValue }
+
+        var rules: Rules {
+            switch self {
+            case .coachsEye: Rules(ceiling: 0.25)
+            case .balanced: Rules()
+            case .evidenceLed: Rules(ceiling: 0.75, gameSample: 12, gameShotSample: 4,
+                                     finishingShares: [.drills: 0.25, .guide: 0.25, .games: 0.5])
+            }
+        }
+
+        func title(chinese zh: Bool) -> String {
+            switch self {
+            case .coachsEye: zh ? "教练视角" : "Coach's eye"
+            case .balanced: zh ? "均衡" : "Balanced"
+            case .evidenceLed: zh ? "数据优先" : "Evidence-led"
+            }
+        }
+
+        /// One line: what the preset does, in numbers.
+        func summary(chinese zh: Bool) -> String {
+            switch self {
+            case .coachsEye: zh ? "数据最多占一项技能的 25%。你的评分为主。" : "Data holds 25% of a skill at most. Your rating leads."
+            case .balanced: zh ? "数据最多占 50%。你的评分至少占一半。" : "Data holds 50% at most. Your rating always holds at least half."
+            case .evidenceLed: zh ? "数据最多占 75%，比赛的权重最高（一场比赛、一次比赛投篮都按两倍计）。"
+                                  : "Data holds 75% at most, and games weigh highest (a game and a game shot count double)."
+            }
+        }
+
+        /// The organization's choice (Balanced until one is made).
+        static var current: Preset { Preset(rawValue: OrganizationStore.identity.ratingPreset) ?? .balanced }
+    }
+
+    /// What a preset sets. Everything else in the model is the same for all.
+    struct Rules: Equatable, Sendable {
+        /// The most of a skill the data may hold.
+        var ceiling = 0.5
+        /// What a game and a game shot weigh, in drill shots.
+        var gameSample = 6.0
+        var gameShotSample = 2.0
+        var finishingShares: [Source: Double] = [.drills: 0.33, .guide: 0.33, .games: 0.34]
+    }
+
     // MARK: Rules
 
     static let windowDays = 56
@@ -74,16 +136,12 @@ enum SkillBlend {
     static let minimumTestShots = 10.0
     static let minimumPeers = 4
     static let prior = 100.0
-    static let ceiling = 0.5
     static let pointsPerSpread: ClosedRange<Double> = 1...2
-    static let gameSample = 6.0
-    static let gameShotSample = 2.0
     static let resultSample = 10.0
     static let guideCheckScale = 0.5
     static let guideRatingSample = 5.0
-    static let finishingShares: [Source: Double] = [.drills: 0.33, .guide: 0.33, .games: 0.34]
 
-    enum Source: String, CaseIterable, Hashable { case drills, guide, games }
+    enum Source: String, CaseIterable, Hashable, Sendable { case drills, guide, games }
 
     enum Unit: String, Hashable { case shots, games, results, ratings }
 
@@ -345,14 +403,20 @@ enum SkillBlend {
     }
 
     static func make(members: [UUID], evaluations: [UUID: SkillsEvaluation], sessions: [SessionEvent],
-                     now: Date = Date(), calendar: Calendar = .current) -> ClassBlend {
+                     now: Date = Date(), calendar: Calendar = .current, preset: Preset = .current) -> ClassBlend {
         make(members: members, evaluations: evaluations, evidence: gather(sessions: sessions, now: now),
-             now: now, calendar: calendar)
+             now: now, calendar: calendar, preset: preset)
     }
 
-    /// One class's blended skills, from evidence already gathered.
+    /// One class's blended skills, from evidence already gathered, under a
+    /// preset (the organization's unless another is asked for — the preview
+    /// of a switch).
     static func make(members: [UUID], evaluations: [UUID: SkillsEvaluation], evidence: Evidence,
-                     now: Date = Date(), calendar: Calendar = .current) -> ClassBlend {
+                     now: Date = Date(), calendar: Calendar = .current, preset: Preset = .current) -> ClassBlend {
+        let rules = preset.rules
+        let ceiling = rules.ceiling
+        let gameSample = rules.gameSample, gameShotSample = rules.gameShotSample
+        let finishingShares = rules.finishingShares
         let ids = Set(members)
         guard !ids.isEmpty else { return ClassBlend() }
         let start = calendar.date(byAdding: .day, value: -windowDays, to: now) ?? now

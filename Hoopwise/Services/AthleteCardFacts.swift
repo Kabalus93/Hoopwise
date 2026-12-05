@@ -79,6 +79,10 @@ struct AthleteCardFacts: Equatable {
     /// group's average — the same for every card of a group, so two cards
     /// can be held side by side. See `comparison`.
     let groupSpread: Double
+    /// The rating preset the skill graph was read under (5 Dec 2026, Luther:
+    /// "cards/A4 print which preset was used") — nil when the graph is the
+    /// ratings alone (a private client, no class to stand against).
+    var ratingPreset: SkillBlend.Preset? = nil
     /// What the athlete is good at, in words, strongest first
     /// (Services/AthleteStrengths.swift). Empty when no fact crossed a line.
     let strengths: [AthleteStrengths.Strength]
@@ -169,7 +173,7 @@ struct AthleteCardFacts: Equatable {
     static func make(student: Student, players: [Player], programs: [Program], sessions: [SessionEvent],
                      drills: [DrillItem], categoryHex: String, coach: String, academy: String,
                      coachLine: String = "", backdropHex: String? = nil,
-                     blend: SkillBlend.ClassBlend? = nil,
+                     blend: SkillBlend.ClassBlend? = nil, preset: SkillBlend.Preset = .current,
                      now: Date = Date(), calendar: Calendar = .current, period: Period = .live,
                      chinese: Bool = AreaLanguage.isChinese(.playerCard)) -> AthleteCardFacts {
         let player = players.first { $0.studentId == student.id }
@@ -232,6 +236,7 @@ struct AthleteCardFacts: Equatable {
         var mateIds: [UUID] = []
         var own = player?.skills.axisShares ?? [:]
         var groupSpread = 0.0
+        var usedPreset: SkillBlend.Preset?
         // The blended skills (1…10) for the strengths: the athlete's and
         // every class-mate's, per skill.
         var blendedOwn: [DrillAttribute: Double] = [:]
@@ -244,9 +249,9 @@ struct AthleteCardFacts: Equatable {
             let classBlend = blend ?? SkillBlend.make(
                 members: Self.blendMembers(of: program, including: student.id),
                 evaluations: Dictionary(players.map { ($0.studentId, $0.skills) }, uniquingKeysWith: { a, _ in a }),
-                sessions: sessions, now: now, calendar: calendar)
+                sessions: sessions, now: now, calendar: calendar, preset: preset)
             let blended = classBlend.values(student.id)
-            if !blended.isEmpty { own = blended.mapValues { $0 / 10 } }
+            if !blended.isEmpty { own = blended.mapValues { $0 / 10 }; usedPreset = preset }
             blendedOwn = blended
             for axis in DrillAttribute.allCases {
                 let all = Self.blendMembers(of: program, including: student.id).compactMap { classBlend.value($0, axis) }
@@ -273,7 +278,7 @@ struct AthleteCardFacts: Equatable {
         let report = GameStatsReport.player(student.id, sessions: sessions)
         let monthGames = GameStatsReport.playerGames(student.id, in: sessions, in: month).count
 
-        return AthleteCardFacts(
+        var facts = AthleteCardFacts(
             studentId: student.id,
             name: student.primaryName(chinese: chinese),
             secondName: student.secondaryName(chinese: chinese),
@@ -309,6 +314,8 @@ struct AthleteCardFacts: Equatable {
             coachLine: coachLine.trimmingCharacters(in: .whitespacesAndNewlines),
             coach: coach,
             academy: academy)
+        facts.ratingPreset = usedPreset
+        return facts
     }
 
     /// The class an athlete is compared with: their own class; when that is

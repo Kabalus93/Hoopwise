@@ -55,7 +55,9 @@ struct PlanGenerateSheet: View {
 
     /// The skills most of this class's athletes have as their focus.
     private var athleteFocus: [(axis: DrillAttribute, athletes: Int)] {
-        AthleteFocus.common(among: context.enrolledStudents.map(\.id), players: context.players)
+        // Each athlete's focus as the app says it everywhere (the coach's
+        // pick, else what the blended skill suggests).
+        AthleteFocus.common(among: context.enrolledStudents.map(\.id)) { SwiftDataManager.shared.athleteFocus($0) }
     }
 
     var body: some View {

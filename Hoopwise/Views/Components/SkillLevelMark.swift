@@ -155,8 +155,8 @@ struct LevelPathSheet: View {
                         : "Your ratings alone average \(one(rating)); games, tracked drills and the Guide moved it to \(one(s.value)).")
                     .font(.caption).foregroundStyle(.secondary)
             }
-            Text(zh ? "水平读的是技能图上的同一组数：你的评分，被比赛、训练记录和训练指南按样本量移动（最多一半）。每项技能的依据见「技能图：之前 / 现在」。"
-                    : "The level reads the same numbers the skill graph draws: your ratings, moved by games, tracked drills and the Guide by how much data there is (never past a half). Each skill's evidence is under “Skill graph: before / after”.")
+            Text(zh ? "水平读的是技能图上的同一组数：你的评分，被比赛、训练记录和训练指南按样本量移动（最多 \(Int(SkillBlend.Preset.current.rules.ceiling * 100))%，评定方式：\(SkillBlend.Preset.current.title(chinese: true))）。每项技能的依据见「为什么是这张图」。"
+                    : "The level reads the same numbers the skill graph draws: your ratings, moved by games, tracked drills and the Guide by how much data there is (never past \(Int(SkillBlend.Preset.current.rules.ceiling * 100))% — rating preset: \(SkillBlend.Preset.current.title(chinese: false))). Each skill's evidence is under “Why this graph”.")
                 .font(.caption).foregroundStyle(.secondary)
         }
     }

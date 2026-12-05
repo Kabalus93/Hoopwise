@@ -269,7 +269,7 @@ struct ProgressReportSheet: View {
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var skills: SkillsEvaluation? { dataManager.players.first { $0.studentId == student.id }?.skills }
-    private var chosenFocus: [DrillAttribute] { focus ?? skills.map(AthleteFocus.current) ?? [] }
+    private var chosenFocus: [DrillAttribute] { focus ?? dataManager.athleteFocus(student.id) }
 
     private var facts: ProgressReportFacts {
         let coach = dataManager.coach.name

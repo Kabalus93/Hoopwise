@@ -216,8 +216,13 @@ enum SkillLevel {
     /// Each member's skill average — their blended skills, four or more —
     /// and the average of the coach's ratings over the same skills.
     static func scores(members: [UUID], evaluations: [UUID: SkillsEvaluation], evidence: SkillBlend.Evidence,
-                       now: Date = Date()) -> (values: [UUID: Double], ratings: [UUID: Double]) {
-        let blend = SkillBlend.make(members: members, evaluations: evaluations, evidence: evidence, now: now)
+                       now: Date = Date(), preset: SkillBlend.Preset = .current) -> (values: [UUID: Double], ratings: [UUID: Double]) {
+        scores(members: members, blend: SkillBlend.make(members: members, evaluations: evaluations, evidence: evidence,
+                                                         now: now, preset: preset))
+    }
+
+    /// The same, from a class's blend already worked out.
+    static func scores(members: [UUID], blend: SkillBlend.ClassBlend) -> (values: [UUID: Double], ratings: [UUID: Double]) {
         var values: [UUID: Double] = [:], ratings: [UUID: Double] = [:]
         for id in members {
             let skills = (blend.athletes[id] ?? [:]).values.filter { $0.value != nil }
@@ -235,11 +240,59 @@ enum SkillLevel {
     }
 
     static func standings(in program: Program, evaluations: [UUID: SkillsEvaluation],
-                          evidence: SkillBlend.Evidence, now: Date = Date()) -> [UUID: Standing] {
+                          evidence: SkillBlend.Evidence, now: Date = Date(),
+                          preset: SkillBlend.Preset = .current) -> [UUID: Standing] {
         let members = program.enrolledStudentIds
         guard members.count >= minimumGroup else { return [:] }
-        let s = scores(members: members, evaluations: evaluations, evidence: evidence, now: now)
+        let s = scores(members: members, evaluations: evaluations, evidence: evidence, now: now, preset: preset)
         return standings(values: s.values, ratings: s.ratings)
+    }
+
+    /// Every ranked athlete's standing in a class, from its blend.
+    static func standings(in program: Program, blend: SkillBlend.ClassBlend) -> [UUID: Standing] {
+        let members = program.enrolledStudentIds
+        guard members.count >= minimumGroup else { return [:] }
+        let s = scores(members: members, blend: blend)
+        return standings(values: s.values, ratings: s.ratings)
+    }
+
+    // MARK: Switching the rating preset — who changes level (5 Dec 2026)
+
+    /// An athlete whose level in a class is different under another preset.
+    struct LevelChange: Identifiable, Equatable, Sendable {
+        var id: String { "\(studentId)|\(programId)" }
+        let studentId: UUID
+        let programId: UUID
+        /// Nil = no level.
+        let from: SkillTier?
+        let to: SkillTier?
+        /// Their skill average under each.
+        let valueFrom: Double?
+        let valueTo: Double?
+    }
+
+    /// Every (athlete, group class) whose level changes when the organization
+    /// goes from one preset to another — the biggest jumps first. The
+    /// evidence is read once; only the preset differs.
+    static func levelChanges(programs: [Program], evaluations: [UUID: SkillsEvaluation], sessions: [SessionEvent],
+                             from: SkillBlend.Preset, to: SkillBlend.Preset, now: Date = Date()) -> [LevelChange] {
+        guard from != to else { return [] }
+        let evidence = SkillBlend.gather(sessions: sessions, now: now)
+        var out: [LevelChange] = []
+        for program in programs where program.programType != .privateSessions {
+            let a = standings(in: program, evaluations: evaluations, evidence: evidence, now: now, preset: from)
+            let b = standings(in: program, evaluations: evaluations, evidence: evidence, now: now, preset: to)
+            for id in program.enrolledStudentIds where a[id]?.tier != b[id]?.tier {
+                out.append(LevelChange(studentId: id, programId: program.id, from: a[id]?.tier, to: b[id]?.tier,
+                                       valueFrom: a[id]?.value, valueTo: b[id]?.value))
+            }
+        }
+        func jump(_ c: LevelChange) -> Int { abs((c.from?.rawValue ?? 2) - (c.to?.rawValue ?? 2)) }
+        return out.sorted { x, y in
+            if jump(x) != jump(y) { return jump(x) > jump(y) }
+            let dx = abs((x.valueTo ?? 0) - (x.valueFrom ?? 0)), dy = abs((y.valueTo ?? 0) - (y.valueFrom ?? 0))
+            return abs(dx - dy) > 0.0001 ? dx > dy : x.id < y.id
+        }
     }
 
     /// The levels in a program: its enrolled athletes' blended skills.
@@ -263,11 +316,29 @@ struct SkillTierMap: Equatable, Sendable {
 
     static func build(students: [Student], programs: [Program], sessions: [SessionEvent],
                       evaluations: [UUID: SkillsEvaluation], now: Date = Date()) -> SkillTierMap {
-        var map = SkillTierMap()
-        // The sessions are read ONCE for every class.
+        build(students: students, programs: programs,
+              blends: classBlends(programs: programs, sessions: sessions, evaluations: evaluations, now: now))
+    }
+
+    /// Every group class's blended skills — the sessions are read ONCE for
+    /// all of them. Private classes have none.
+    static func classBlends(programs: [Program], sessions: [SessionEvent], evaluations: [UUID: SkillsEvaluation],
+                            now: Date = Date()) -> [UUID: SkillBlend.ClassBlend] {
         let evidence = SkillBlend.gather(sessions: sessions, now: now)
+        var out: [UUID: SkillBlend.ClassBlend] = [:]
+        for program in programs where program.programType != .privateSessions && !program.enrolledStudentIds.isEmpty {
+            out[program.id] = SkillBlend.make(members: program.enrolledStudentIds, evaluations: evaluations,
+                                              evidence: evidence, now: now)
+        }
+        return out
+    }
+
+    /// The levels, from each class's blend.
+    static func build(students: [Student], programs: [Program], blends: [UUID: SkillBlend.ClassBlend]) -> SkillTierMap {
+        var map = SkillTierMap()
         for program in programs where program.programType != .privateSessions {
-            let tiers = SkillLevel.standings(in: program, evaluations: evaluations, evidence: evidence, now: now).mapValues(\.tier)
+            guard let blend = blends[program.id] else { continue }
+            let tiers = SkillLevel.standings(in: program, blend: blend).mapValues(\.tier)
             if !tiers.isEmpty { map.byProgram[program.id] = tiers }
         }
         for student in students {

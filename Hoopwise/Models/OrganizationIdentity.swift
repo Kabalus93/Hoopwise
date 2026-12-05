@@ -34,6 +34,11 @@ nonisolated struct OrganizationIdentity: Codable, Equatable, Sendable {
     var website: String = ""
     var wechat: String = ""
     var notes: String = ""
+    /// THE RATING PRESET (5 Dec 2026): how far data may move a rating —
+    /// `SkillBlend.Preset` raw value, "" = Balanced. One per organization:
+    /// it lives here so every device of the organization reads the same one.
+    /// An older build ignores the key (and drops it if it saves this record).
+    var ratingPreset: String = ""
 
     init() {}
 
@@ -44,6 +49,7 @@ nonisolated struct OrganizationIdentity: Codable, Equatable, Sendable {
         tagline = s(.tagline); colorHex = s(.colorHex); address = s(.address)
         city = s(.city); phone = s(.phone); email = s(.email)
         website = s(.website); wechat = s(.wechat); notes = s(.notes)
+        ratingPreset = s(.ratingPreset)
     }
 
     /// The name to print: the one in the reader's language when there is one.
@@ -54,7 +60,13 @@ nonisolated struct OrganizationIdentity: Codable, Equatable, Sendable {
         return en.isEmpty ? zh : en
     }
 
-    var isEmpty: Bool { self == OrganizationIdentity() }
+    /// Nothing about the organization is filled in (the rating preset is a
+    /// setting, not part of who the organization is).
+    var isEmpty: Bool {
+        var plain = self
+        plain.ratingPreset = ""
+        return plain == OrganizationIdentity()
+    }
 
     var brandColor: Color? {
         let hex = colorHex.trimmingCharacters(in: .whitespaces)
