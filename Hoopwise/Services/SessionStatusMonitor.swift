@@ -148,6 +148,12 @@ class SessionStatusMonitor: ObservableObject {
     /// auto-started while the app was backgrounded. Engine ignores the call
     /// when it's already running for the same session, so this is safe to
     /// invoke every tick.
+    /// Drill id → name. Each device seeds the library with the same ids, so
+    /// two rows can share one until the next launch removes the copy.
+    static func drillNames(_ drills: [DrillItem]) -> [UUID: String] {
+        Dictionary(drills.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
+    }
+
     private func startInAppEngine(for session: SessionEvent, dataManager: DataManager) {
         guard LiveSessionEngine.shared.session?.id != session.id else { return }
 
@@ -163,9 +169,7 @@ class SessionStatusMonitor: ObservableObject {
             allDrills: dataManager.drills
         )
 
-        let drillNames: [UUID: String] = Dictionary(
-            uniqueKeysWithValues: dataManager.drills.map { ($0.id, $0.name) }
-        )
+        let drillNames = Self.drillNames(dataManager.drills)
 
         LiveSessionEngine.shared.start(
             session: session,
