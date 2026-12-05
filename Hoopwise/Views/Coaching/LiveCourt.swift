@@ -210,7 +210,7 @@ enum CourtGesture {
 /// THE BOARD'S SHARED STATE, read by both teams' panels, the island and the
 /// overlay: where every card is on screen, the drag in progress, the
 /// rebound window, each card's latest feedback and a passing message.
-@Observable final class CourtBoard {
+@Observable nonisolated final class CourtBoard {
     struct Line: Equatable { var from: CGPoint; var to: CGPoint }
 
     /// Team → player → the card's frame on screen.
