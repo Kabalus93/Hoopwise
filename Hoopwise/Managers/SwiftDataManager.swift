@@ -2418,7 +2418,14 @@ class SwiftDataManager: ObservableObject {
     func setStudentAttendanceStates(sessionId: UUID,
                                     states: [UUID: AttendanceTriState]) {
         guard !states.isEmpty else { return }
+        // Audit #2: the class's roster as it is at roll call, kept on a
+        // session that stored none — read later, an empty roster means the
+        // enrolment of THAT day, and an athlete who joined afterwards was
+        // inferred absent (and charged) at every class held before.
+        let rosterNow = sessionEvents.first { $0.id == sessionId }
+            .map { AttendanceMath.expectedIds(of: $0, programs: cachedPrograms) } ?? []
         mutateSession(id: sessionId, reason: .manualEdit) { sd in
+            if sd.attendeeIds.isEmpty, sd.programId != nil, !rosterNow.isEmpty { sd.attendeeIds = rosterNow }
             var actual = Set(sd.actualAttendeeIds)
             var excused = Set(sd.excusedAbsences)
             var unexcused = Set(sd.unexcusedAbsences)
@@ -2450,11 +2457,19 @@ class SwiftDataManager: ObservableObject {
     @discardableResult
     func chargeInferredAbsences(now: Date = Date()) -> Int {
         var written = 0
+        let window = TimeInterval(AttentionRules.recoveryWindowHours * 3600)
         for session in cachedSessionEvents {
+            // Audit #2: a session that stored no roster reads TODAY's
+            // enrolment. Long after it was held that names athletes who joined
+            // since, so it infers nothing then; within the window its roster
+            // is kept on it as the absences are written.
+            let storesNoRoster = session.attendeeIds.isEmpty
+            if storesNoRoster, now.timeIntervalSince(session.endTime) > window { continue }
             let expected = AttendanceMath.expectedIds(of: session, programs: cachedPrograms)
             let due = AttendanceInference.absencesToCharge(in: session, expected: expected, now: now)
             guard !due.isEmpty else { continue }
             mutateSession(id: session.id, reason: .manualEdit) { sd in
+                if storesNoRoster, sd.attendeeIds.isEmpty, sd.programId != nil { sd.attendeeIds = expected }
                 sd.unexcusedAbsences = Array(Set(sd.unexcusedAbsences).union(due))
             }
             if let fresh = sessionEvents.first(where: { $0.id == session.id }) {
