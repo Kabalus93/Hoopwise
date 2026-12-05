@@ -26,6 +26,7 @@ struct FlightyCoachProfileView: View {
     @State private var showingRefreshSuccess = false
     @State private var confirmingProductionMove = false
     @State private var isMakingBackup = false
+    @State private var showingChargeAudit = false
     @State private var savingBackup = false
     @State private var choosingBackup = false
     @State private var backupDocument = DataBackupDocument(data: Data())
@@ -1007,6 +1008,16 @@ struct FlightyCoachProfileView: View {
             }
         }
 
+        Button {
+            showingChargeAudit = true
+        } label: {
+            Label(isChinese ? "检查可能多扣的课时" : "Check for Charges Made in Error", systemImage: "list.bullet.clipboard")
+        }
+        .accessibilityIdentifier("profile.chargeAudit")
+        .sheet(isPresented: $showingChargeAudit) {
+            ChargeAuditSheet().environmentObject(dataManager)
+        }
+
         if let backupError {
             Label(backupError, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.orange)
@@ -1814,3 +1825,44 @@ struct ConnectorBridgeDocument: FileDocument {
     }
 }
 #endif
+
+/// READ-ONLY list of charges the audit's billing bugs may have made
+/// (ChargeAudit). Nothing is changed here: refunds are made on the contract.
+struct ChargeAuditSheet: View {
+    @EnvironmentObject var dataManager: DataManager
+    @Environment(\.dismiss) private var dismiss
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    var body: some View {
+        let found = ChargeAudit.suspects(sessions: dataManager.sessionEvents, students: dataManager.students,
+                                         contracts: dataManager.contracts)
+        NavigationStack {
+            List {
+                Section {
+                    if found.isEmpty {
+                        Text(isChinese ? "没有找到。" : "Nothing found.").foregroundStyle(.secondary)
+                    }
+                    ForEach(found) { s in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(dataManager.students.first { $0.id == s.studentId }?.primaryDisplayName ?? "—")
+                                .font(.subheadline.weight(.semibold))
+                            Text(s.sessionStart.formatted(date: .abbreviated, time: .shortened) + " · "
+                                 + (isChinese ? "合同 \(s.contractNumber)" : "contract \(s.contractNumber)"))
+                                .font(.caption).foregroundStyle(.secondary)
+                            Text(s.reason == .beforeRecord
+                                 ? (isChinese ? "缺勤扣课，但这节课在建档之前" : "Charged as absent at a session held before their record was created")
+                                 : (isChinese ? "在这个班第一次到场之前的连续缺勤扣课" : "One of the absences charged before they first came to this class"))
+                                .font(.caption)
+                        }
+                    }
+                } footer: {
+                    Text(isChinese
+                         ? "只列出，不做任何修改。退回请在学员的合同里操作。无法找到：之后被撤销的退回，以及 Claude 加入后未点名的情况。"
+                         : "A list only — nothing is changed. Refund on the athlete's contract. Cannot be found: a refund that was later undone, or an athlete Claude added and nobody marked.")
+                }
+            }
+            .navigationTitle(isChinese ? "可能多扣的课时" : "Possible Charges in Error")
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(isChinese ? "完成" : "Done") { dismiss() } } }
+        }
+    }
+}
