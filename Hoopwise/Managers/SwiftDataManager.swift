@@ -2186,7 +2186,9 @@ class SwiftDataManager: ObservableObject {
     /// Replaces a single game in-place (matched by `game.id`). No-op if the
     /// game is no longer on the session.
     func updateSessionGame(inSessionId sessionId: UUID, game: SessionGame) {
-        mutateSession(id: sessionId, reason: .manualEdit) { sd in
+        // A live game writes every few seconds: one restore point at most
+        // every five minutes, so the ten kept span the game (audit #10).
+        mutateSession(id: sessionId, reason: .manualEdit, revisionEvery: 5 * 60) { sd in
             var games = sd.games
             guard let idx = games.firstIndex(where: { $0.id == game.id }) else { return }
             games[idx] = game
@@ -2463,6 +2465,7 @@ class SwiftDataManager: ObservableObject {
     /// caller's mutation, stamps `updatedAt`, saves + refreshes caches.
     private func mutateSession(id sessionId: UUID,
                                reason: RevisionReason,
+                               revisionEvery minimumGap: TimeInterval = 0,
                                apply: (SDSessionEvent) -> Void) {
         do {
             let descriptor = FetchDescriptor<SDSessionEvent>(predicate: #Predicate { $0.id == sessionId })
@@ -2470,13 +2473,24 @@ class SwiftDataManager: ObservableObject {
                 debugLog("⚠️ mutateSession: no SDSessionEvent for id \(sessionId)")
                 return
             }
-            recordSessionRevision(sd, reason: reason)
+            if minimumGap <= 0 || !hasSessionRevision(sessionId, since: Date().addingTimeInterval(-minimumGap)) {
+                recordSessionRevision(sd, reason: reason)
+            }
             apply(sd)
             sd.updatedAt = Date()
             saveAndRefresh()
         } catch {
             debugLog("❌ mutateSession failed: \(error)")
         }
+    }
+
+    /// Whether the session has a restore point newer than `date`.
+    private func hasSessionRevision(_ sessionId: UUID, since date: Date) -> Bool {
+        let type = RevisionEntityType.session.rawValue
+        var descriptor = FetchDescriptor<SDEntityRevision>(
+            predicate: #Predicate { $0.entityId == sessionId && $0.entityTypeRaw == type && $0.createdAt > date })
+        descriptor.fetchLimit = 1
+        return ((try? modelContext.fetchCount(descriptor)) ?? 0) > 0
     }
 
     /// Snapshots the current session into the revision history. Mirrors
