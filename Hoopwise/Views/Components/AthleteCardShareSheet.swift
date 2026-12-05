@@ -25,11 +25,18 @@ extension DataManager {
         case .level: backdropHex = photoBackdropHex(for: student.id, program: levelProgram)
         case .color(let hex): backdropHex = hex
         }
+        // The class's blend the levels were built from (classBlends), when it
+        // covers this athlete — the card is drawn in `body` (profile, Quick
+        // Peep), and working the blend out again read every session on every
+        // draw: ~97 ms a card at the coach's size, ~39 ms with it (audit).
+        let cached = blend ?? AthleteCardFacts.comparisonClass(of: student, in: programs).flatMap { program in
+            program.enrolledStudentIds.contains(student.id) ? classBlends[program.id] : nil
+        }
         return AthleteCardFacts.make(
             student: student, players: players, programs: programs, sessions: sessionEvents, drills: drills,
             categoryHex: ageCategory(for: student)?.colorHex ?? "#007AFF",
             coach: coach.name, academy: academy, coachLine: coachLine, backdropHex: backdropHex,
-            blend: blend, now: now, period: period)
+            blend: cached, now: now, period: period)
     }
 
     /// The class an athlete's card is compared with (as AthleteCardFacts picks it).
