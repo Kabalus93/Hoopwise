@@ -135,10 +135,17 @@ enum AthleteStrengths {
     ///     empty for a private client — then nothing is compared.
     ///   - groupRatings: every rated program-mate's rating (1…10) per skill,
     ///     the athlete's own included.
+    ///   - blended / groupBlended: the athlete's BLENDED skills and every
+    ///     class-mate's per skill (Services/SkillBlend.swift), the athlete's
+    ///     own included. When given, "stands out" and "best skill" read them
+    ///     instead of the ratings alone — the label and the graph agree
+    ///     (5 Dec 2026, Luther).
     ///   - attended / marked: classes present at, of classes where their
     ///     attendance was taken.
     static func make(studentId: UUID, mates: [UUID], skills: SkillsEvaluation?,
-                     groupRatings: [DrillAttribute: [Int]], sessions: [SessionEvent],
+                     groupRatings: [DrillAttribute: [Int]],
+                     blended: [DrillAttribute: Double] = [:], groupBlended: [DrillAttribute: [Double]] = [:],
+                     sessions: [SessionEvent],
                      attended: Int, marked: Int, chinese zh: Bool,
                      calendar: Calendar = .current) -> [Strength] {
         var group = Set(mates)
@@ -254,12 +261,24 @@ enum AthleteStrengths {
         // THE COACH'S RATINGS: the skill where they stand highest in the
         // group — the bulge on the octagon — else their own best skill.
         if let skills {
-            let rated = DrillAttribute.allCases.compactMap { axis in skills.rating(axis).map { (axis, $0) } }
+            // The blended skills where there are some (what the graph draws),
+            // else the ratings as they are.
+            let usesBlend = !blended.isEmpty
+            let rated: [(DrillAttribute, Double)] = DrillAttribute.allCases.compactMap { axis in
+                usesBlend ? blended[axis].map { (axis, $0) } : skills.rating(axis).map { (axis, Double($0)) }
+            }
+            // Said as "evaluation and results" only where results moved a skill.
+            let dataMoved = usesBlend && DrillAttribute.allCases.contains { axis in
+                guard let value = blended[axis], let rating = skills.rating(axis) else { return false }
+                return abs(value - Double(rating)) >= 0.05
+            }
+            let source = (zh: dataMoved ? "评估与数据" : "教练评分", en: dataMoved ? "Evaluation and results" : "The coach's evaluation")
             // Their top-percent on each skill, and how far above the average.
-            let places = rated.compactMap { axis, rating -> (axis: DrillAttribute, percent: Int, margin: Double)? in
-                guard !mates.isEmpty, let all = groupRatings[axis], !all.isEmpty,
-                      let percent = topPercent(level: all.filter({ $0 >= rating }).count, of: all.count) else { return nil }
-                return (axis, percent, Double(rating) - Double(all.reduce(0, +)) / Double(all.count))
+            let places = rated.compactMap { axis, value -> (axis: DrillAttribute, percent: Int, margin: Double)? in
+                let all = usesBlend ? (groupBlended[axis] ?? []) : (groupRatings[axis] ?? []).map(Double.init)
+                guard !mates.isEmpty, !all.isEmpty,
+                      let percent = topPercent(level: all.filter({ $0 >= value - 0.0001 }).count, of: all.count) else { return nil }
+                return (axis, percent, value - all.reduce(0, +) / Double(all.count))
             }
             let best = places.min { a, b in
                 if a.percent != b.percent { return a.percent < b.percent }
@@ -269,20 +288,23 @@ enum AthleteStrengths {
                 let word = skillWord(best.axis)
                 found.append(ranked(.skill, axis: best.axis,
                                     title: zh ? "\(word.zh)突出" : "\(word.en.prefix(1).uppercased() + word.en.dropFirst()) stands out",
-                                    detail: zh ? "教练评分" : "The coach's evaluation",
+                                    detail: zh ? source.zh : source.en,
                                     percent: best.percent, category: word, bonus: -8))
-            } else if rated.count >= SkillsEvaluation.minimumRated, let average = skills.ratedAverage,
-                      let top = rated.map(\.1).max(), Double(top) > average + 0.0001,
+            } else if rated.count >= SkillsEvaluation.minimumRated,
+                      let top = rated.map(\.1).max(),
+                      top > rated.reduce(0, { $0 + $1.1 }) / Double(rated.count) + (usesBlend ? 0.25 : 0.0001),
                       // One skill or two at the top: six level skills are
                       // not a "best skill".
-                      rated.filter({ $0.1 == top }).count <= 2 {
-                let names = rated.filter { $0.1 == top }.map { $0.0.title(chinese: zh) }
+                      rated.filter({ $0.1 >= top - (usesBlend ? 0.25 : 0) }).count <= 2 {
+                let names = rated.filter { $0.1 >= top - (usesBlend ? 0.25 : 0) }.map { $0.0.title(chinese: zh) }
                 let title = zh ? "最强项：\(names.joined(separator: "、"))"
                                : "Best \(names.count == 1 ? "skill" : "skills"): \(names.joined(separator: ", "))"
                 found.append(Strength(family: .skill, axis: rated.first { $0.1 == top }?.0, title: title,
-                                      detail: zh ? "教练评分最高的技能" : "Highest in the coach's evaluation",
+                                      detail: dataMoved ? (zh ? "评估与数据中最高的技能" : "Highest across evaluation and results")
+                                                        : (zh ? "教练评分最高的技能" : "Highest in the coach's evaluation"),
                                       figure: nil, figureLabel: nil,
-                                      short: zh ? "教练评分最高" : "highest in the coach's evaluation", weight: 55))
+                                      short: dataMoved ? (zh ? "评估与数据中最高" : "highest across evaluation and results")
+                                                       : (zh ? "教练评分最高" : "highest in the coach's evaluation"), weight: 55))
             }
 
             // GROWTH since the first evaluation.

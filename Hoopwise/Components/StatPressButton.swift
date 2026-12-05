@@ -81,10 +81,42 @@ struct StatPressButton: View {
     var font: Font = .caption.bold()
     /// SF Symbol shown above the label, so the action reads at a glance.
     var icon: String? = nil
+    /// A DRAG that starts on the button (5 Dec 2026 — a steal dragged onto
+    /// the player who lost the ball, as an assist is dragged onto the
+    /// passer). `changed` and `ended` get where the finger went down and
+    /// where it is, ON SCREEN; `ended` records the stat itself, so the tap
+    /// never adds a second one. A touch that already removed one (a hold) is
+    /// not also a drag.
+    struct Drag {
+        let changed: (_ from: CGPoint, _ to: CGPoint) -> Void
+        let ended: (_ from: CGPoint, _ to: CGPoint) -> Void
+    }
+    var drag: Drag? = nil
 
     @State private var gate = StatPressGate()
     @State private var addTick = 0
     @State private var removeTick = 0
+    private enum DragState { case idle, active, blocked }
+    @State private var dragState = DragState.idle
+    @State private var lastDragEnd: Date?
+
+    private var dragGesture: some Gesture {
+        DragGesture(minimumDistance: AssistDrop.dragThreshold, coordinateSpace: .global)
+            .onChanged { value in
+                guard let drag else { return }
+                if dragState == .idle { dragState = gate.tap(at: Date()) ? .active : .blocked }
+                guard dragState == .active else { return }
+                drag.changed(value.startLocation, value.location)
+            }
+            .onEnded { value in
+                let was = dragState
+                dragState = .idle
+                guard let drag, was == .active else { return }
+                lastDragEnd = Date()
+                addTick += 1
+                drag.ended(value.startLocation, value.location)
+            }
+    }
 
     private func label(_ font: Font) -> some View {
         Text(label)
@@ -100,7 +132,9 @@ struct StatPressButton: View {
         GeometryReader { proxy in
             let inner = proxy.size.height - 10
             SwiftUI.Group {
-                if let icon, inner >= 40 {
+                // A narrow button (three in a row) keeps the word alone, or
+                // the symbol over it when it is tall.
+                if let icon, inner >= 40, proxy.size.width >= 28 {
                     // Tall: the symbol over the word.
                     VStack(spacing: max(2, inner * 0.06)) {
                         Image(systemName: icon)
@@ -108,7 +142,7 @@ struct StatPressButton: View {
                             .symbolRenderingMode(.hierarchical)
                         label(font)
                     }
-                } else if let icon, inner >= 18 {
+                } else if let icon, inner >= 18, proxy.size.width >= 46 {
                     // Short: the symbol beside the word.
                     HStack(spacing: 4) {
                         Image(systemName: icon)
@@ -129,6 +163,8 @@ struct StatPressButton: View {
             .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .onTapGesture {
                 guard gate.tap(at: Date()) else { return }
+                // The lift that ends a drag is not a tap as well.
+                if let lastDragEnd, Date().timeIntervalSince(lastDragEnd) < 0.4 { return }
                 addTick += 1
                 add()
             }
@@ -137,6 +173,7 @@ struct StatPressButton: View {
                 removeTick += 1
                 remove()
             }
+            .simultaneousGesture(dragGesture, including: drag == nil ? .subviews : .all)
             .hitGlow(trigger: addTick, color: color)
             // A firm, short tap in the hand for every stat added (it was the
             // lightest impact, easy to miss in a gym).

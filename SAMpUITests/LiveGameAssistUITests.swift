@@ -10,6 +10,7 @@ final class LiveGameAssistUITests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchEnvironment["HOOPWISE_SHOT"] = "liveGame"
+        app.launchEnvironment["HOOPWISE_LIVE_SCRATCH"] = "1"       // a demo store with fewer than five athletes
         app.launchEnvironment["HOOPWISE_SCREENSHOT_STORE"] = "1"   // never the synced store
         app.launchArguments += ["-app_language", "en"]
         app.launch()

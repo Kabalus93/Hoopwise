@@ -151,16 +151,4 @@ final class GameAnalyticsTests: XCTestCase {
         XCTAssertTrue(report.findings.isEmpty)
         XCTAssertFalse(report.waiting.isEmpty)
     }
-
-    func testTheLevelReadsProductionPerFullGameOnCourt() {
-        let a = UUID(), b = UUID()
-        var g = SessionGame(sessionId: UUID(), teams: [team([a]), team([b])], durationMinutes: 8)
-        g.secondsOnCourt = [a: 480, b: 240]
-        XCTAssertEqual(SkillLevel.courtScale(g, a), 1, accuracy: 0.001)
-        XCTAssertEqual(SkillLevel.courtScale(g, b), 2, accuracy: 0.001, "half the game: production doubled")
-        g.secondsOnCourt = [a: 480, b: 10]
-        XCTAssertEqual(SkillLevel.courtScale(g, b), 4, accuracy: 0.001, "floored at a quarter of the game")
-        g.secondsOnCourt = nil
-        XCTAssertEqual(SkillLevel.courtScale(g, b), 1, "an untimed game counts as it is")
-    }
 }

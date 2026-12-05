@@ -743,6 +743,12 @@ enum SheetGalleryDebug {
             // a half-empty first build.
             if dm.students.count >= 5 {
                 LiveGameGalleryHost(students: Array(dm.students.prefix(5)) + scratch)
+            } else if ProcessInfo.processInfo.environment["HOOPWISE_LIVE_SCRATCH"] == "1" {
+                // HOOPWISE_LIVE_SCRATCH=1: a demo store with fewer than five
+                // athletes — both teams are scratch players.
+                LiveGameGalleryHost(students: [("Lín Hào", "林浩"), ("Chén Yǔ", "陈宇"), ("Zhōu Míng", "周明"),
+                                               ("Xú Lè", "徐乐"), ("Mǎ Kǎi", "马凯")]
+                    .map { Student(name: $0.0, chineseName: $0.1) } + scratch)
             } else {
                 ProgressView()
             }

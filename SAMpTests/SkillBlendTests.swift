@@ -39,10 +39,11 @@ final class SkillBlendTests: XCTestCase {
     private var ft20: ShootingSetup { ShootingSetup(drill: .freeThrows, mode: .attempts, shots: 20) }
     private var layups10: ShootingSetup { ShootingSetup(drill: .layups, mode: .attempts, shots: 10) }
 
-    private struct Line { var points = 0, rebounds = 0, assists = 0, steals = 0, blocks = 0, misses = 0 }
+    private struct Line { var points = 0, rebounds = 0, assists = 0, steals = 0, blocks = 0, misses = 0, turnovers = 0 }
 
-    /// One four-minute game with everyone in `lines` on the floor.
-    private func game(day: Int, _ lines: [UUID: Line], tracksShots: Bool = false) -> SessionEvent {
+    /// One four-minute game with everyone in `lines` on the floor. `seconds`
+    /// = the clock ran: each one's time on court.
+    private func game(day: Int, _ lines: [UUID: Line], tracksShots: Bool = false, seconds: [UUID: Int]? = nil) -> SessionEvent {
         var s = session(day: day)
         let ids = lines.keys.sorted { $0.uuidString < $1.uuidString }
         let half = (ids.count + 1) / 2
@@ -58,8 +59,10 @@ final class SkillBlendTests: XCTestCase {
                                            points: line.points, rebounds: line.rebounds, assists: line.assists,
                                            steals: line.steals, blocks: line.blocks)
             stats.misses = line.misses
+            stats.turnovers = line.turnovers
             g.playerStats.append(stats)
         }
+        g.secondsOnCourt = seconds
         s.games = [g]
         return s
     }
@@ -161,19 +164,85 @@ final class SkillBlendTests: XCTestCase {
         XCTAssertEqual(signal?.sample ?? 0, (signal?.count ?? 0) * 0.5, accuracy: 0.0001)
     }
 
-    func testReboundsStealsAndBlocksAreSeparateDefensiveEvidence() {
-        // Five games each; one rebounds four a game, the others one.
+    func testReboundsStealsAndBlocksEachPullDefenseByTheirOwnWeight() {
+        // Five games each; one rebounds four a game, the others one. Nobody
+        // steals or blocks.
         let sessions = (1...5).map { day in
             game(day: day, Dictionary(uniqueKeysWithValues: five.map { ($0, Line(rebounds: $0 == five[0] ? 4 : 1)) }))
         }
         let b = blend(five, rated(five), sessions)
         let defense = b.skill(five[0], .defense)
-        XCTAssertEqual(Set(defense?.signals.map(\.measure) ?? []), [.steals, .blocks, .rebounds])
-        // The same five games counted once: 30 of sample shared by the three.
-        XCTAssertEqual(defense?.sample ?? 0, 30, accuracy: 0.0001)
-        XCTAssertEqual(defense?.signals.first { $0.measure == .rebounds }?.value ?? 0, 1, accuracy: 0.0001, "a minute")
-        XCTAssertEqual(defense?.value ?? 0, 5 + (30.0 / 130) * (2.0 / 3), accuracy: 0.0001)
+        XCTAssertEqual(Set(defense?.signals.map(\.measure) ?? []),
+                       [.game(.steals, .perGame), .game(.blocks, .perGame), .game(.rebounds, .perGame)])
+        // Each of the three carries the five games' own sample.
+        XCTAssertEqual(defense?.sample ?? 0, 90, accuracy: 0.0001)
+        XCTAssertEqual(defense?.signals.first { $0.measure == .game(.rebounds, .perGame) }?.value ?? 0, 4, accuracy: 0.0001, "a game")
+        // A strong rebounder moves Defense as rebounds alone would: two
+        // spreads at the weight of five games — steals and blocks, level with
+        // the class, take nothing from it.
+        XCTAssertEqual(defense?.value ?? 0, 5 + (30.0 / 130) * 2, accuracy: 0.0001)
         XCTAssertLessThan(b.value(five[1], .defense) ?? 9, 5)
+        // Strong on all three: the pulls add, and stop at half-way to two spreads.
+        let all = (1...10).map { day in
+            game(day: day, Dictionary(uniqueKeysWithValues: five.map {
+                ($0, $0 == five[0] ? Line(rebounds: 4, steals: 3, blocks: 2) : Line(rebounds: 1))
+            }))
+        }
+        XCTAssertEqual(blend(five, rated(five), all).value(five[0], .defense) ?? 0, 6, accuracy: 0.0001)
+    }
+
+    func testATimedGameIsReadAMinuteAndAnUntimedOneAGame() {
+        // The clock ran: the first athlete had two minutes, the others four,
+        // and everyone took two rebounds — the first rebounds twice as fast.
+        let seconds = Dictionary(uniqueKeysWithValues: five.map { ($0, $0 == five[0] ? 120 : 240) })
+        let timed = (1...5).map { day in
+            game(day: day, Dictionary(uniqueKeysWithValues: five.map { ($0, Line(rebounds: 2)) }), seconds: seconds)
+        }
+        let a = blend(five, rated(five), timed)
+        let perMinute = a.skill(five[0], .defense)?.signals.first { $0.measure == .game(.rebounds, .perMinute) }
+        XCTAssertEqual(perMinute?.value ?? 0, 1, accuracy: 0.0001)
+        XCTAssertEqual(perMinute?.classAverage ?? 0, 0.6, accuracy: 0.0001)
+        XCTAssertGreaterThan(a.value(five[0], .defense) ?? 0, 5)
+        // No clock: the same lines say nothing apart — a game is a game, and
+        // nobody is credited the game's length.
+        let untimed = (1...5).map { day in
+            game(day: day, Dictionary(uniqueKeysWithValues: five.map { ($0, Line(rebounds: 2)) }))
+        }
+        let u = blend(five, rated(five), untimed)
+        XCTAssertNil(u.skill(five[0], .defense)?.signals.first { $0.measure == .game(.rebounds, .perMinute) })
+        XCTAssertEqual(u.skill(five[0], .defense)?.signals.first { $0.measure == .game(.rebounds, .perGame) }?.value ?? 0, 2, accuracy: 0.0001)
+        XCTAssertEqual(u.value(five[0], .defense), 5)
+        // Both kinds: two numbers, each on its own games.
+        let both = blend(five, rated(five), timed + untimed.map { var s = $0; s.startTime = s.startTime.addingTimeInterval(6 * 86_400); return s })
+        let measures = Set(both.skill(five[0], .defense)?.signals.map(\.measure) ?? [])
+        XCTAssertTrue(measures.contains(.game(.rebounds, .perMinute)) && measures.contains(.game(.rebounds, .perGame)))
+        XCTAssertEqual(both.skill(five[0], .defense)?.signals.first { $0.measure == .game(.rebounds, .perGame) }?.count, 5)
+    }
+
+    func testTurnoversAreBallSecurityForBallHandlingAndPassingAtHalfWeight() {
+        // Five games where turnovers were counted: one loses the ball three
+        // times a game, the others once.
+        let counted = (1...5).map { day in
+            game(day: day, Dictionary(uniqueKeysWithValues: five.map { ($0, Line(turnovers: $0 == five[0] ? 3 : 1)) }))
+        }
+        let b = blend(five, rated(five), counted)
+        for axis in [DrillAttribute.ballHandling, .passing] {
+            let signal = b.skill(five[0], axis)?.signals.first { $0.measure == .game(.turnovers, .perGame) }
+            XCTAssertEqual(signal?.value ?? 0, 3, accuracy: 0.0001)
+            XCTAssertEqual(signal?.sample ?? 0, 15, accuracy: 0.0001, "half of five games' sample")
+            XCTAssertLessThan(signal?.distance ?? 0, 0, "more turnovers is worse")
+        }
+        XCTAssertLessThan(b.value(five[0], .ballHandling) ?? 9, 5)
+        XCTAssertGreaterThan(b.value(five[1], .ballHandling) ?? 0, 5)
+        let line = b.skill(five[0], .ballHandling)?.signals.first.map { SkillBlend.text($0, chinese: false) } ?? ""
+        XCTAssertTrue(line.hasPrefix("Ball security: 3.0 turnovers a game"), line)
+        // Games from before turnovers were counted are not "no turnovers":
+        // five older games with none recorded say nothing about anybody.
+        let older = (1...5).map { day in
+            game(day: day, Dictionary(uniqueKeysWithValues: five.map { ($0, Line(rebounds: 1)) }))
+        }
+        XCTAssertNil(blend(five, rated(five), older).skill(five[0], .ballHandling)?.signals.first)
+        XCTAssertEqual(blend(five, rated(five), older).value(five[0], .ballHandling), 5)
     }
 
     func testFourGamesAreTooFew() {
@@ -196,7 +265,7 @@ final class SkillBlendTests: XCTestCase {
         XCTAssertEqual(shots?.value ?? 0, 1, accuracy: 0.0001)
         XCTAssertGreaterThan(b.value(five[0], .shooting) ?? 0, 5)
         // Points feed Shooting and Finishing alike.
-        XCTAssertNotNil(b.skill(five[0], .finishing)?.signals.first { $0.measure == .scoring })
+        XCTAssertNotNil(b.skill(five[0], .finishing)?.signals.first { $0.measure == .game(.scoring, .perGame) })
     }
 
     func testAssistsFeedPassingAndPlaymaking() {

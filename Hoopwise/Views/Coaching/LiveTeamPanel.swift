@@ -10,6 +10,16 @@ import SwiftUI
 // Mistakes are fixed with Undo (the last action, whatever it was) — a hold on
 // the row would collide with starting a drag. REB/STL/BLK still remove one on
 // a hold (StatPressButton).
+//
+// STEALS AND TURNOVERS (5 Dec 2026, Luther: "when recording a steal, drag a line
+// to the player who lost the ball, the same way assists work. That gives the
+// defender a steal and the ball-handler a turnover. Make it skippable for loose
+// balls and deflections … add a separate TO button"). With both teams on
+// screen (iPad, Mac): press STL and DRAG onto the opponent who lost the ball —
+// an orange line follows the finger; a tap, or a drag let go anywhere else, is
+// the steal alone. On a phone (one team on screen) a steal is followed for a
+// few seconds by "Taken from?" with the other team's players; ignoring it is
+// the steal alone. TO is a turnover on their own.
 
 /// One logged stat, so Undo can reverse exactly what was done.
 struct GameStatAction: Equatable {
@@ -18,6 +28,8 @@ struct GameStatAction: Equatable {
         case rebound, steal, block
         /// A missed shot (only in a game that counts them).
         case miss
+        /// The ball lost.
+        case turnover
     }
     let playerId: UUID
     let teamId: UUID
@@ -27,6 +39,14 @@ struct GameStatAction: Equatable {
     /// The basket's entry in the game's log (points only), so Undo removes
     /// exactly the one it added.
     var basketId = UUID()
+    /// THE OTHER PLAYER OF A STEAL, and their team. On a `.steal`: who lost
+    /// the ball (their turnover is counted with it). On a `.turnover`: who
+    /// took it — their steal is ALREADY counted (the phone asks "taken
+    /// from?" after the steal), so this adds the turnover and the link only.
+    var counterpartId: UUID? = nil
+    var counterpartTeamId: UUID? = nil
+    /// The steal's entry in the game's log, so Undo removes exactly it.
+    var stealId = UUID()
 
     private var stat: StatType {
         switch kind {
@@ -35,10 +55,25 @@ struct GameStatAction: Equatable {
         case .steal: return .steal
         case .block: return .block
         case .miss: return .miss
+        case .turnover: return .turnover
+        }
+    }
+
+    /// The steal this action links, when it names both players.
+    private var steal: GameSteal? {
+        guard let other = counterpartId, let otherTeam = counterpartTeamId else { return nil }
+        switch kind {
+        case .steal: return GameSteal(id: stealId, stealerId: playerId, loserId: other, teamId: teamId, loserTeamId: otherTeam)
+        case .turnover: return GameSteal(id: stealId, stealerId: other, loserId: playerId, teamId: otherTeam, loserTeamId: teamId)
+        default: return nil
         }
     }
 
     func apply(to game: inout SessionGame) {
+        if let steal {
+            if kind == .steal { game.addSteal(steal) } else { game.attributeSteal(steal) }
+            return
+        }
         game.addStat(stat, for: playerId, teamId: teamId)
         if let assistId { game.addStat(.assist, for: assistId, teamId: teamId) }
         if case .points(let n) = kind {
@@ -48,9 +83,74 @@ struct GameStatAction: Equatable {
     }
 
     func undo(on game: inout SessionGame) {
+        if let steal {
+            let logged = game.stealLog?.contains { $0.id == steal.id } == true
+            if kind == .steal {
+                // Still linked: the steal and the turnover go together. The
+                // link already taken back by hand: the steal alone.
+                if logged { game.removeSteal(id: steal.id) } else { game.removeStat(.steal, for: playerId, teamId: teamId) }
+            } else if logged {
+                game.removeAttribution(id: steal.id)
+            }
+            return
+        }
         game.removeStat(stat, for: playerId, teamId: teamId)
         if let assistId { game.removeStat(.assist, for: assistId, teamId: teamId) }
         game.baskets.removeAll { $0.id == basketId }
+    }
+}
+
+/// THE STEAL BEING DRAWN, shared by every team panel on screen: where each
+/// floor row is ON SCREEN, the line following the finger, and the row it is
+/// over. A plain object the panels write and the line's overlay reads — a
+/// drag redraws the line and the one row under it, not the panels.
+@Observable final class StealBoard {
+    struct Line: Equatable { var from: CGPoint; var to: CGPoint }
+    /// Team → player → the row's frame on screen.
+    @ObservationIgnored var rows: [UUID: [UUID: CGRect]] = [:]
+    var line: Line?
+    var target: UUID?
+}
+
+/// Where a drag from a STL button ended. Pure, so it can be tested.
+enum StealDrop {
+    /// The opponent who lost the ball: the player of ANOTHER team whose row
+    /// is under `end` (a row reaches across its stat buttons too). Nil = a
+    /// steal with nobody named — a loose ball, a deflection.
+    static func loser(stealerTeam: UUID, end: CGPoint, rows: [UUID: [UUID: CGRect]],
+                      reach: CGFloat = 150) -> (player: UUID, team: UUID)? {
+        for (team, frames) in rows where team != stealerTeam {
+            for (player, frame) in frames {
+                let hit = CGRect(x: frame.minX, y: frame.minY - 4, width: frame.width + reach, height: frame.height + 8)
+                if hit.contains(end) { return (player, team) }
+            }
+        }
+        return nil
+    }
+}
+
+/// The steal line, drawn over BOTH panels (it starts on one team's STL
+/// button and ends on the other team's player).
+struct StealLineOverlay: View {
+    let board: StealBoard
+
+    var body: some View {
+        GeometryReader { geo in
+            if let line = board.line {
+                let origin = geo.frame(in: .global).origin
+                let from = CGPoint(x: line.from.x - origin.x, y: line.from.y - origin.y)
+                let to = CGPoint(x: line.to.x - origin.x, y: line.to.y - origin.y)
+                ZStack {
+                    Path { path in
+                        path.move(to: from)
+                        path.addLine(to: LiveTeamPanel.moved(to, toward: from, by: 9))
+                    }
+                    .stroke(Color.orange, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                    LiveTeamPanel.arrowHead(at: to, from: from).fill(Color.orange)
+                }
+            }
+        }
+        .allowsHitTesting(false)
     }
 }
 
@@ -76,6 +176,14 @@ private struct RowFrameKey: PreferenceKey {
     }
 }
 
+/// The rows' frames ON SCREEN, for a steal dragged in from the other panel.
+private struct RowScreenFrameKey: PreferenceKey {
+    static var defaultValue: [UUID: CGRect] = [:]
+    static func reduce(value: inout [UUID: CGRect], nextValue: () -> [UUID: CGRect]) {
+        value.merge(nextValue(), uniquingKeysWith: { $1 })
+    }
+}
+
 /// The selected team's players, each a full-width row sized so they all fit.
 struct LiveTeamPanel: View {
     @Binding var game: SessionGame
@@ -89,6 +197,14 @@ struct LiveTeamPanel: View {
     var plannedSubs: [PlannedSub] = []
     var period: Int = 1
     var elapsedSeconds: Int = 0
+    /// Both teams are on screen (iPad, Mac): a steal can be DRAGGED onto the
+    /// player who lost the ball. Nil on a phone, where a steal asks instead.
+    var stealBoard: StealBoard? = nil
+
+    /// The phone's "Taken from?" after a steal: who stole, and a token so
+    /// each steal gets its own few seconds.
+    @State private var stealAsk: (stealer: UUID, token: Int)?
+    @State private var stealAskToken = 0
 
     @State private var rowFrames: [UUID: CGRect] = [:]
     @State private var dragFrom: (id: UUID, start: CGPoint)?
@@ -188,7 +304,8 @@ struct LiveTeamPanel: View {
             let count = max(players.count, 5)
             let spacing: CGFloat = 8
             let prompts = pendingSubs
-            let benchHeight: CGFloat = (bench.isEmpty ? 0 : 84) + (prompts.isEmpty ? 0 : 60)
+            let asking = stealAsk != nil && !opposingFloor.isEmpty
+            let benchHeight: CGFloat = (bench.isEmpty ? 0 : 84) + (prompts.isEmpty ? 0 : 60) + (asking ? 62 : 0)
             // Tall enough for a thumb, never a slab (an iPad's height / 5).
             // The Mac's window is taller: rows grow to fill it (type grows too).
             let rowHeight = min(FilmRoom.isOn ? 300 : 150, max(56, (proxy.size.height - benchHeight - spacing * CGFloat(count - 1)) / CGFloat(count)))
@@ -197,6 +314,7 @@ struct LiveTeamPanel: View {
                     row(student, height: rowHeight)
                 }
                 Spacer(minLength: 0)
+                if asking { stealAskStrip }
                 if !prompts.isEmpty { plannedStrip(prompts) }
                 if !bench.isEmpty { benchStrip }
             }
@@ -217,9 +335,79 @@ struct LiveTeamPanel: View {
             }
             #endif
         }
+        .onPreferenceChange(RowScreenFrameKey.self) { frames in
+            stealBoard?.rows[team.id] = frames
+        }
+        .onDisappear { stealBoard?.rows[team.id] = nil }
+        .task(id: stealAsk?.token) {
+            // "Taken from?" stays a few seconds; ignoring it is the answer
+            // "nobody" — a loose ball, a deflection.
+            guard stealAsk != nil else { return }
+            try? await Task.sleep(nanoseconds: 5_000_000_000)
+            if !Task.isCancelled { withAnimation(.snappy) { stealAsk = nil } }
+        }
         .sensoryFeedback(.impact(weight: .heavy), trigger: basketTick)
         .sensoryFeedback(.success, trigger: subTick)
         .sensoryFeedback(.warning, trigger: dueCount)
+    }
+
+    // MARK: Taken from? — the phone's steal attribution (5 Dec 2026)
+
+    /// The other teams' players on the floor, in their teams' order.
+    private var opposingFloor: [(student: Student, team: UUID)] {
+        let floor = game.floorPlayers
+        return game.teams.filter { $0.id != team.id }.flatMap { other in
+            other.playerIds.filter { floor[$0] == other.id }.compactMap { id in
+                students.first { $0.id == id }.map { ($0, other.id) }
+            }
+        }
+    }
+
+    private var stealAskStrip: some View {
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        return HStack(spacing: 8) {
+            Text(zh ? "从谁手里？" : "Taken\nfrom?")
+                .font(.system(size: 11, weight: .heavy))
+                .foregroundStyle(Color.orange)
+                .multilineTextAlignment(.leading)
+                .fixedSize()
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(opposingFloor, id: \.student.id) { item in
+                        Button {
+                            guard let stealer = stealAsk?.stealer else { return }
+                            withAnimation(.snappy) { stealAsk = nil }
+                            onAction(GameStatAction(playerId: item.student.id, teamId: item.team, kind: .turnover,
+                                                    counterpartId: stealer, counterpartTeamId: team.id))
+                        } label: {
+                            VStack(spacing: 2) {
+                                StudentAvatarView(student: item.student, size: 32)
+                                Text(item.student.primaryDisplayName.components(separatedBy: " ").first ?? item.student.primaryDisplayName)
+                                    .font(.system(size: 10, weight: .semibold)).lineLimit(1)
+                                    .frame(maxWidth: 58)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(item.student.primaryDisplayName)
+                        .accessibilityIdentifier("live.steal.from")
+                    }
+                }
+            }
+            Button { withAnimation(.snappy) { stealAsk = nil } } label: {
+                Image(systemName: "xmark").font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                    .frame(width: 32, height: 40).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(zh ? "没有人：无主球" : "Nobody: a loose ball")
+            .accessibilityIdentifier("live.steal.skip")
+        }
+        .padding(.horizontal, 10)
+        .frame(height: 54)
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.orange.opacity(0.12)))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color.orange.opacity(0.4), lineWidth: 1))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("live.steal.ask")
     }
 
     // MARK: Planned subs — the prompt (24 Nov 2026)
@@ -465,6 +653,8 @@ struct LiveTeamPanel: View {
         let isTarget = (dragTo.map { point in
             rowFrames[student.id]?.contains(point) == true && dragFrom?.id != student.id
         } ?? false) || (subDrag.map { subTarget(at: $0.at) == student.id } ?? false)
+        // A steal being dragged in from the other team's panel is over this row.
+        let isStealTarget = stealBoard?.target == student.id
         // On the Mac the row's photo and type follow its height (a tall
         // window made 16 pt names on 190 pt rows).
         let big = FilmRoom.isOn ? max(1, min(1.9, height / 110)) : 1
@@ -502,16 +692,17 @@ struct LiveTeamPanel: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .strokeBorder(isTarget ? Color.accentColor : teamColor.opacity(0.22),
-                                  lineWidth: isTarget ? 2 : 0.75)
+                    .strokeBorder(isStealTarget ? Color.orange : (isTarget ? Color.accentColor : teamColor.opacity(0.22)),
+                                  lineWidth: isTarget || isStealTarget ? 2 : 0.75)
             )
             .hitGlow(trigger: basketTicks[student.id] ?? 0, color: teamColor, cornerRadius: 14)
-            .scaleEffect(isTarget ? 1.015 : 1)
-            .animation(.spring(response: 0.25, dampingFraction: 0.8), value: isTarget)
+            .scaleEffect(isTarget || isStealTarget ? 1.015 : 1)
+            .animation(.spring(response: 0.25, dampingFraction: 0.8), value: isTarget || isStealTarget)
             .contentShape(RoundedRectangle(cornerRadius: 14))
             .background(GeometryReader { geo in
                 Color.clear.preference(key: RowFrameKey.self,
                                        value: [student.id: geo.frame(in: .named(Self.space))])
+                    .preference(key: RowScreenFrameKey.self, value: [student.id: geo.frame(in: .global)])
             })
             .gesture(scoreGesture(for: student))
             .accessibilityElement(children: .combine)
@@ -532,17 +723,20 @@ struct LiveTeamPanel: View {
                 HStack(spacing: 4) {
                     statButton(.steal, student)
                     statButton(.block, student)
+                    statButton(.turnover, student)
                 }
             }
-            .frame(width: FilmRoom.isOn ? max(118, min(200, height * 0.95)) : 118, height: height)
+            .frame(width: FilmRoom.isOn ? max(128, min(220, height * 0.95)) : 128, height: height)
         }
     }
 
     private func statLine(_ stats: SessionPlayerStats?) -> some View {
         let zh = LocalizationManager.shared.currentLanguage == .chinese
-        let parts: [(String, Int)] = [
+        var parts: [(String, Int)] = [
             (zh ? "板" : "REB", stats?.rebounds ?? 0), (zh ? "助" : "AST", stats?.assists ?? 0),
             (zh ? "断" : "STL", stats?.steals ?? 0), (zh ? "帽" : "BLK", stats?.blocks ?? 0)]
+        // Turnovers join the line once there is one (the line stays short).
+        if let turnovers = stats?.turnovers, turnovers > 0 { parts.append((zh ? "失" : "TO", turnovers)) }
         let item = { (part: (String, Int)) in "\(part.1) \(part.0)" }
         // With misses counted: "FG 3/7 · 43%" leads the line.
         let shooting: String? = stats.flatMap { game.shooting(for: $0.playerId) }.flatMap { s in
@@ -559,9 +753,19 @@ struct LiveTeamPanel: View {
             ViewThatFits(in: .horizontal) {
                 Text(parts.map(item).joined(separator: " · "))
                     .fixedSize()
+                if parts.count > 4 {
+                    // With turnovers: three and two, when that fits.
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(parts.prefix(3).map(item).joined(separator: " · ")).fixedSize()
+                        Text(parts.dropFirst(3).map(item).joined(separator: " · ")).fixedSize()
+                    }
+                }
+                // Two a line always fits — the row never grows wider than
+                // its panel (a longer last line pushed the panel off screen).
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(parts.prefix(2).map(item).joined(separator: " · ")).fixedSize()
-                    Text(parts.suffix(2).map(item).joined(separator: " · ")).fixedSize()
+                    ForEach(Array(stride(from: 0, to: parts.count, by: 2)), id: \.self) { start in
+                        Text(parts[start..<min(start + 2, parts.count)].map(item).joined(separator: " · ")).fixedSize()
+                    }
                 }
             }
         }
@@ -578,16 +782,48 @@ struct LiveTeamPanel: View {
             case .steal: return (zh ? "抢断" : "STL", .orange, "hand.raised.fill")
             case .block: return (zh ? "盖帽" : "BLK", .teal, "hand.raised.slash.fill")
             case .miss: return (zh ? "不中" : "MISS", .red, "xmark")
+            case .turnover: return (zh ? "失误" : "TO", .indigo, "arrow.uturn.left")
             case .points: return ("", .clear, "")
             }
         }()
         let action = GameStatAction(playerId: student.id, teamId: team.id, kind: kind)
+        // STL can be dragged onto the opponent who lost the ball (both teams
+        // on screen); let go anywhere else and it is the steal alone.
+        var drag: StatPressButton.Drag?
+        if kind == .steal, let board = stealBoard {
+            drag = StatPressButton.Drag(
+                changed: { from, to in
+                    board.line = StealBoard.Line(from: from, to: to)
+                    let over = StealDrop.loser(stealerTeam: team.id, end: to, rows: board.rows)?.player
+                    if board.target != over { board.target = over }
+                },
+                ended: { _, to in
+                    let loser = StealDrop.loser(stealerTeam: team.id, end: to, rows: board.rows)
+                    board.line = nil
+                    board.target = nil
+                    onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .steal,
+                                            counterpartId: loser?.player, counterpartTeamId: loser?.team))
+                })
+        }
         return StatPressButton(label: label, color: color,
-                               add: { onAction(action) },
-                               remove: { action.undo(on: &game) },
+                               add: {
+                                   onAction(action)
+                                   // One team on screen: ask who it was taken from.
+                                   if kind == .steal, stealBoard == nil, !opposingFloor.isEmpty {
+                                       stealAskToken += 1
+                                       withAnimation(.snappy) { stealAsk = (student.id, stealAskToken) }
+                                   }
+                               },
+                               remove: {
+                                   action.undo(on: &game)
+                                   // A steal or a turnover taken back by hand: the
+                                   // log of who lost the ball follows the counts.
+                                   if kind == .steal || kind == .turnover { game.reconcileStealLog() }
+                               },
                                fillsHeight: true,
                                font: .system(size: kind == .rebound ? 15 : 12, weight: .bold),
-                               icon: icon)
+                               icon: icon,
+                               drag: drag)
     }
 
     // MARK: Score / assist gesture

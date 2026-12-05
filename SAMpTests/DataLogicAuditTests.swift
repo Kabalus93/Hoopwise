@@ -180,7 +180,6 @@ final class DataLogicAuditTests: XCTestCase {
         // A miss changes no other number.
         XCTAssertEqual(game.stats(for: shooter)?.points, 4)
         XCTAssertEqual(game.teamScores[team], 4)
-        XCTAssertEqual(SkillLevel.production(try XCTUnwrap(game.stats(for: shooter))), 4, accuracy: 0.001)
         game.removeStat(.miss, for: shooter, teamId: team)
         XCTAssertEqual(game.shooting(for: shooter)?.attempts, 4)
         // Round trip; a game from before decodes without any of it.

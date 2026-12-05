@@ -18,10 +18,14 @@ import Foundation
 // FIELD GOALS: only games that count misses (`tracksShots`) have attempts;
 // made = baskets made in those games. A player without such a game has no
 // percentage ("—"), never 0 %.
+//
+// TURNOVERS (5 Dec 2026): only games where one was recorded count them — a
+// player without such a game shows "—", never 0. Per game = over those games.
+// The column has no leader mark (the most turnovers is no lead).
 
 enum GameLeaderboard {
     enum Column: String, CaseIterable, Identifiable {
-        case games, minutes, points, rebounds, assists, steals, blocks, fieldGoal
+        case games, minutes, points, rebounds, assists, steals, blocks, turnovers, fieldGoal
         var id: String { rawValue }
 
         func title(chinese: Bool) -> String {
@@ -33,6 +37,7 @@ enum GameLeaderboard {
             case .assists: chinese ? "助攻" : "AST"
             case .steals: chinese ? "抢断" : "STL"
             case .blocks: chinese ? "盖帽" : "BLK"
+            case .turnovers: chinese ? "失误" : "TO"
             case .fieldGoal: chinese ? "命中率" : "FG%"
             }
         }
@@ -46,6 +51,7 @@ enum GameLeaderboard {
             case .assists: chinese ? "助攻" : "Assists"
             case .steals: chinese ? "抢断" : "Steals"
             case .blocks: chinese ? "盖帽" : "Blocks"
+            case .turnovers: chinese ? "失误" : "Turnovers"
             case .fieldGoal: chinese ? "投篮命中率" : "Field goal %"
             }
         }
@@ -66,6 +72,9 @@ enum GameLeaderboard {
         var assists = 0
         var steals = 0
         var blocks = 0
+        /// Turnovers, and the games that counted them.
+        var turnovers = 0
+        var turnoverGames = 0
         var made = 0
         var attempts = 0
 
@@ -88,6 +97,9 @@ enum GameLeaderboard {
             case .assists: return scaled(assists)
             case .steals: return scaled(steals)
             case .blocks: return scaled(blocks)
+            case .turnovers:
+                guard turnoverGames > 0 else { return nil }
+                return perGame ? Double(turnovers) / Double(turnoverGames) : Double(turnovers)
             case .fieldGoal: return fieldGoal
             }
         }
@@ -104,6 +116,10 @@ enum GameLeaderboard {
                     if let timed = game.secondsOnCourt, !timed.isEmpty {
                         row.seconds += timed[player] ?? 0
                         row.timedGames += 1
+                    }
+                    if game.countsTurnovers {
+                        row.turnoverGames += 1
+                        row.turnovers += game.stats(for: player)?.turnovers ?? 0
                     }
                     if let line = game.stats(for: player) {
                         row.points += line.points
@@ -143,6 +159,7 @@ enum GameLeaderboard {
     /// The best value of a column, to mark its leader(s). Nil when nobody has
     /// one, when it is zero, or when everyone has it (a tie for all is no lead).
     static func best(_ rows: [Row], _ column: Column, perGame: Bool) -> Double? {
+        guard column != .turnovers else { return nil }
         let values = rows.compactMap { $0.value(column, perGame: perGame) }
         guard let top = values.max(), top > 0, values.contains(where: { $0 < top - 0.0001 }) else { return nil }
         return top

@@ -70,6 +70,7 @@ enum GameStatsReport {
         for i in copy.games.indices {
             copy.games[i].playerStats.removeAll { ids.contains($0.playerId) }
             copy.games[i].subbedIds.removeAll { ids.contains($0) }
+            copy.games[i].stealLog?.removeAll { ids.contains($0.stealerId) || ids.contains($0.loserId) }
             for t in copy.games[i].teams.indices {
                 let team = copy.games[i].teams[t]
                 let starters = min(team.starters ?? team.playerIds.count, team.playerIds.count)

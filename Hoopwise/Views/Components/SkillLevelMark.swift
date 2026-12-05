@@ -139,33 +139,25 @@ struct LevelPathSheet: View {
 
     private func madeOf(_ s: SkillLevel.Standing) -> some View {
         card(zh ? "水平的组成" : "What the level is made of") {
-            if let rating = s.rating {
-                row(icon: "slider.horizontal.3",
-                    title: zh ? "评估" : "Your ratings",
-                    value: zh ? "平均 \(one(rating))" : "\(one(rating)) average",
-                    detail: s.groupRating.map { zh ? "本组 \(one($0))" : "group \(one($0))" },
-                    share: s.ratingWeight)
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Image(systemName: "octagon").foregroundStyle(.secondary).frame(width: 22)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(zh ? "技能平均" : "Skill average").font(.subheadline.weight(.semibold))
+                    Text(zh ? "\(one(s.value)) · 本组 \(one(s.groupValue))" : "\(one(s.value)) · group \(one(s.groupValue))")
+                        .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
+                }
+                Spacer(minLength: 8)
             }
-            if let production = s.production {
-                row(icon: "sportscourt",
-                    title: zh ? "比赛" : "Games",
-                    value: zh ? "每场 \(one(production))" : "\(one(production)) a game",
-                    detail: s.groupProduction.map { zh ? "本组 \(one($0))" : "group \(one($0))" },
-                    share: s.gameWeight)
-                Text(zh ? "比赛值 = 进球 ×2 + 篮板 + 助攻 ×1.5 +（抢断 + 盖帽）×2，取近六周在所有训练班打的比赛，再和本组的人比。计时的比赛按打满全场换算（上场时间少不吃亏）。"
-                        : "A game counts baskets × 2 + rebounds + assists × 1.5 + (steals + blocks) × 2, over their games of the last six weeks in every class they attend, compared with this group's. In games played with the clock running it is read per full game on court, so less court time is not held against them.")
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("level.value")
+            if let rating = s.rating, abs(rating - s.value) >= 0.05 {
+                Text(zh ? "你的评分平均 \(one(rating))；比赛、训练记录和训练指南把它移到 \(one(s.value))。"
+                        : "Your ratings alone average \(one(rating)); games, tracked drills and the Guide moved it to \(one(s.value)).")
                     .font(.caption).foregroundStyle(.secondary)
             }
-            if s.rating == nil {
-                Text(zh ? "还没有评估（至少评 4 项技能），目前只看比赛。"
-                        : "Not rated yet (four skills or more): only games count for now.")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-            if s.production == nil {
-                Text(zh ? "比赛不足 3 场，目前只看评估。"
-                        : "Fewer than three games yet: only the ratings count for now.")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
+            Text(zh ? "水平读的是技能图上的同一组数：你的评分，被比赛、训练记录和训练指南按样本量移动（最多一半）。每项技能的依据见「技能图：之前 / 现在」。"
+                    : "The level reads the same numbers the skill graph draws: your ratings, moved by games, tracked drills and the Guide by how much data there is (never past a half). Each skill's evidence is under “Skill graph: before / after”.")
+                .font(.caption).foregroundStyle(.secondary)
         }
     }
 
@@ -178,29 +170,21 @@ struct LevelPathSheet: View {
             }
             .accessibilityIdentifier("level.gap")
 
-            if let need = s.ratingNeeded, let rating = s.rating {
+            if let need = s.needed {
                 let rated = DrillAttribute.allCases.filter { skills?.rating($0) != nil }.count
                 let points = Int((need * Double(max(1, rated))).rounded(.up))
-                route(zh ? "靠评估" : "On ratings",
-                      zh ? "评估平均从 \(one(rating)) 到 \(one(rating + need))，也就是 \(rated) 项技能一共提高约 \(points) 分。"
-                         : "Rating average from \(one(rating)) to \(one(rating + need)) — about \(points) rating point\(points == 1 ? "" : "s") in all across the \(rated) rated skills.")
+                route(zh ? "技能平均" : "On the skill average",
+                      zh ? "从 \(one(s.value)) 到 \(one(s.value + need))，也就是 \(rated) 项技能一共提高约 \(points) 分。"
+                         : "From \(one(s.value)) to \(one(s.value + need)) — about \(points) point\(points == 1 ? "" : "s") in all across the \(rated) rated skills.")
+                Text(zh ? "两条路：你提高评分（按评分所占比重计入），或数据变好——比赛、投篮记录、训练成绩高于本组，会把对应的技能往上移。"
+                        : "Two ways there: a rating you raise (it counts for its share of the skill), or better numbers — games, shooting and drill results above the group's move the skill they speak for.")
+                    .font(.caption).foregroundStyle(.secondary)
                 if let lowest = lowestSkills(), !lowest.isEmpty {
-                    Text((zh ? "目前最低：" : "Lowest now: ") + lowest)
+                    Text((zh ? "目前评分最低：" : "Lowest ratings now: ") + lowest)
                         .font(.caption).foregroundStyle(.secondary)
                 }
-            }
-            if let need = s.productionNeeded, let production = s.production {
-                route(zh ? "靠比赛" : "On games",
-                      zh ? "每场比赛值从 \(one(production)) 到 \(one(production + need))，例如每场多进 \(half(need / 2)) 球，或多 \(half(need / 1.5)) 次助攻，或多 \(half(need / 2)) 次抢断/盖帽。"
-                         : "From \(one(production)) to \(one(production + need)) a game — for example \(half(need / 2)) more basket\(need / 2 > 1.25 ? "s" : "") a game, or \(half(need / 1.5)) more assists, or \(half(need / 2)) more steals or blocks.")
-            }
-            if s.ratingNeeded != nil, s.productionNeeded != nil {
-                Text(zh ? "两者一起提高，各需一半左右。" : "Improving both, about half of each does it.")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-            if s.ratingNeeded == nil, s.productionNeeded == nil {
-                Text(zh ? "仅靠一项已到不了：需要评估和比赛一起提高。"
-                        : "Neither alone can carry it that far: it takes the ratings and the games together.")
+            } else {
+                Text(zh ? "技能平均已接近 10，到不了这条线。" : "The skill average cannot rise that far (it would pass 10).")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
             if let cushion = s.cushion {
@@ -237,15 +221,14 @@ struct LevelPathSheet: View {
                 Text(zh ? "本组不足 \(SkillLevel.minimumGroup) 人，无法比较。"
                         : "The group has fewer than \(SkillLevel.minimumGroup) athletes — nobody to compare with.")
             } else {
-                Text(zh ? "需要其中一项：" : "It takes one of these:")
-                    .font(.subheadline.weight(.semibold))
                 Label(zh ? "评估至少 4 项技能（已评 \(rated) 项）"
                          : "Ratings on four skills or more (\(rated) rated so far)",
                       systemImage: rated >= SkillsEvaluation.minimumRated ? "checkmark.circle.fill" : "circle")
-                Label(zh ? "打满 3 场比赛（任何训练班）" : "Three games played (in any class)",
-                      systemImage: "circle")
-                Text(zh ? "并且本组至少有 \(SkillLevel.minimumGroup) 人有数据。"
-                        : "And at least \(SkillLevel.minimumGroup) athletes of the group need data to be compared.")
+                Text(zh ? "比赛和训练数据会移动评分，但不能代替评分。"
+                        : "Games and drill results move a rating; they do not stand in for one.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Text(zh ? "并且本组至少有 \(SkillLevel.minimumGroup) 人已评估。"
+                        : "And at least \(SkillLevel.minimumGroup) athletes of the group need to be rated.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
@@ -263,21 +246,6 @@ struct LevelPathSheet: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
         .background(Color.filmCard, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-    }
-
-    private func row(icon: String, title: String, value: String, detail: String?, share: Double) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Image(systemName: icon).foregroundStyle(.secondary).frame(width: 22)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.subheadline.weight(.semibold))
-                Text([value, detail].compactMap { $0 }.joined(separator: " · "))
-                    .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
-            }
-            Spacer(minLength: 8)
-            Text("\(Int((share * 100).rounded()))%")
-                .font(.subheadline.weight(.semibold)).monospacedDigit()
-                .foregroundStyle(share > 0 ? .primary : .tertiary)
-        }
     }
 
     private func route(_ title: String, _ text: String) -> some View {
@@ -298,9 +266,4 @@ struct LevelPathSheet: View {
     private func one(_ v: Double) -> String { String(format: "%.1f", v) }
     private func two(_ v: Double) -> String { String(format: "%.2f", v) }
     private func signed(_ v: Double) -> String { (v >= 0 ? "+" : "−") + String(format: "%.2f", abs(v)) }
-    /// To the nearest half, never under a half.
-    private func half(_ v: Double) -> String {
-        let h = max(0.5, (v * 2).rounded() / 2)
-        return h == h.rounded() ? String(Int(h)) : String(format: "%.1f", h)
-    }
 }

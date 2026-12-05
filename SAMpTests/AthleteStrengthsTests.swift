@@ -139,6 +139,22 @@ final class AthleteStrengthsTests: XCTestCase {
         XCTAssertEqual(steady?.short, "Scored in 5 of 6 games")
     }
 
+    /// THE LABEL FOLLOWS THE GRAPH (5 Dec 2026, Luther: "the card's 'stands
+    /// out' strength read the blended skill, so level, label and graph always
+    /// agree"): nine athletes rated alike; one out-rebounds the class over
+    /// ten games — Defense bulges on their graph, and that is what stands out.
+    func testStandsOutReadsTheBlendedSkill() {
+        let players = (0..<9).map { player($0, [5, 5, 5, 5, 5, 5, 5, 5]) }
+        let games = (1...10).map { day in
+            session(day: day, lines: (0..<9).map { $0 == 0 ? [0, 6, 0, 0, 0] : [0, 1, 0, 0, 0] })
+        }
+        let skill = strengths(0, players: players, sessions: games).first { $0.family == .skill }
+        XCTAssertEqual(skill?.title, "Defense stands out")
+        XCTAssertEqual(skill?.detail, "Evaluation and results")
+        // On the ratings alone nobody stood out (everyone is level).
+        XCTAssertNil(strengths(0, players: players, sessions: []).first { $0.family == .skill })
+    }
+
     func testRatingsAttendanceAndAwards() {
         // The group sits around 5–6; athlete 0 is two points up on defense.
         var players = (1..<9).map { player($0, [5, 6, 5, 6, 5, 6, 5, 6]) }

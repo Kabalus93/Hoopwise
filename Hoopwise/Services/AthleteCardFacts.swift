@@ -232,6 +232,10 @@ struct AthleteCardFacts: Equatable {
         var mateIds: [UUID] = []
         var own = player?.skills.axisShares ?? [:]
         var groupSpread = 0.0
+        // The blended skills (1…10) for the strengths: the athlete's and
+        // every class-mate's, per skill.
+        var blendedOwn: [DrillAttribute: Double] = [:]
+        var groupBlended: [DrillAttribute: [Double]] = [:]
         if let program = Self.comparisonClass(of: student, in: programs) {
             mateIds = program.enrolledStudentIds
             let members = Set(program.enrolledStudentIds)
@@ -243,6 +247,11 @@ struct AthleteCardFacts: Equatable {
                 sessions: sessions, now: now, calendar: calendar)
             let blended = classBlend.values(student.id)
             if !blended.isEmpty { own = blended.mapValues { $0 / 10 } }
+            blendedOwn = blended
+            for axis in DrillAttribute.allCases {
+                let all = Self.blendMembers(of: program, including: student.id).compactMap { classBlend.value($0, axis) }
+                if !all.isEmpty { groupBlended[axis] = all }
+            }
             groupEvaluation = classBlend.average.mapValues { $0 / 10 }
             if !groupEvaluation.isEmpty {
                 groupSpread = min(spreadRange.upperBound, max(spreadRange.lowerBound, classBlend.widest))
@@ -256,7 +265,7 @@ struct AthleteCardFacts: Equatable {
         }
         let strengths = AthleteStrengths.make(
             studentId: student.id, mates: mateIds, skills: player?.skills,
-            groupRatings: groupRatings, sessions: sessions,
+            groupRatings: groupRatings, blended: blendedOwn, groupBlended: groupBlended, sessions: sessions,
             attended: markedEver.filter { $0.actualAttendeeIds.contains(student.id) }.count,
             marked: markedEver.count, chinese: chinese, calendar: calendar)
 

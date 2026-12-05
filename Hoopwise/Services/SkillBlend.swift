@@ -20,6 +20,12 @@ import Foundation
 //     a drill shot 1 · a game shot 2 ("games are what we train for") ·
 //     a game 6 · a timed or counted drill result 10 ·
 //     a Guide check counts half a counted drill's · a Guide rating 5.
+//   Every game number carries the games' own sample — steals, blocks and
+//   rebounds each their own (5 Dec 2026, Luther: "so a strong rebounder moves
+//   Defense fully"): on Defense each of the three is a FACET that pulls the
+//   rating by its own weight, the pulls ADD, and together they still never
+//   take more than half. Everywhere else the signals of a skill are averaged
+//   by sample, as before.
 // · FLOORS — under them a source says nothing: 5 games; 20 of sample from
 //   drills (20 shots, or two timed results); 10 from the Guide; and a signal
 //   is compared only when four class-mates have it.
@@ -31,16 +37,26 @@ import Foundation
 //   stand in for one.
 //
 // Which evidence speaks for which skill:
-//   Shooting      drill shots and game shots per test; baskets a minute
-//   Finishing     drills · Guide · baskets a minute, a third each (a source
-//                 under its floor gives its share to the others)
-//   Passing       assists a minute; passing drills; the Guide's passing check
+//   Shooting      drill shots and game shots per test; baskets
+//   Finishing     drills · Guide · baskets, a third each (a source under its
+//                 floor gives its share to the others)
+//   Passing       assists; turnovers (half weight); passing drills; the
+//                 Guide's passing check
 //   Playmaking    the share of their scoring plays that are assists
-//   Defense       steals, blocks and rebounds a minute, each its own signal;
-//                 the Guide's team-defence and rebounding ratings
-//   Ball handling, Footwork   their drills and Guide checks
+//   Defense       steals, blocks and rebounds, each its own facet; the
+//                 Guide's team-defence and rebounding ratings
+//   Ball handling turnovers (half weight); its drills and Guide check
+//   Footwork      its drills and Guide check
 //   Game IQ       the Guide's team-offence rating; its drills
-// (Turnovers join Ball handling and Passing with the steal attribution.)
+//
+// GAME NUMBERS are read A MINUTE on court in a game the clock timed, and A
+// GAME in a game it did not (5 Dec 2026, Luther: "use per-game numbers for
+// those players instead of crediting the full game length to everyone") —
+// two measures, each compared with the class on its own, then joined by how
+// many games each stands on.
+// TURNOVERS count only in games where one was recorded (older games never
+// counted them — they are not "no turnovers"), fewer is better, and they
+// speak for Ball handling and Passing at half weight each: "ball security".
 
 enum SkillBlend {
 
@@ -77,12 +93,27 @@ enum SkillBlend {
         /// A tracked drill under one definition (the coach's own, or a Guide check).
         case trackedTest(drill: UUID, key: String)
         case gameShots
-        /// Baskets a minute.
-        case scoring
-        case assists, assistShare, steals, blocks, rebounds
+        /// A game number: a minute on court (timed games) or a game (untimed).
+        case game(GameStat, Basis)
+        case assistShare
         /// The Guide's three words on the rungs that speak for a skill.
         case guideRating(DrillAttribute)
+
+        /// The game number this is, whatever it is counted over.
+        var gameStat: GameStat? {
+            if case .game(let stat, _) = self { return stat }
+            return nil
+        }
     }
+
+    /// Baskets are counted, not points (a three is one basket).
+    enum GameStat: String, CaseIterable, Hashable { case scoring, assists, steals, blocks, rebounds, turnovers }
+    enum Basis: String, Hashable { case perMinute, perGame }
+
+    /// The game numbers that pull a skill each by their own weight.
+    static let facets: [DrillAttribute: Set<GameStat>] = [.defense: [.steals, .blocks, .rebounds]]
+    /// How much of a turnover's sample each of its two skills gets.
+    static let turnoverShare = 0.5
 
     struct Signal: Equatable {
         let source: Source
@@ -149,7 +180,7 @@ enum SkillBlend {
     // MARK: Gathering
 
     /// One athlete's number before it is compared with the class.
-    private struct Reading {
+    fileprivate struct Reading {
         let source: Source
         let measure: Measure
         let value: Double
@@ -163,14 +194,18 @@ enum SkillBlend {
         var definition: TrackDefinition? = nil
     }
 
-    private struct GameLine {
+    fileprivate struct GameLine {
         let date: Date
+        /// The clock ran: `minutes` is their time on court. Else a game is a game.
+        var timed = false
         var minutes = 0.0, baskets = 0.0
         var assists = 0, steals = 0, blocks = 0, rebounds = 0
         var made = 0, attempts = 0
+        /// Nil in a game where nobody counted turnovers.
+        var turnovers: Int?
     }
 
-    private struct TestResult {
+    fileprivate struct TestResult {
         let date: Date
         /// Made-of tests.
         var made = 0.0, attempts = 0.0
@@ -178,7 +213,7 @@ enum SkillBlend {
         var value = 0.0
     }
 
-    private struct Test {
+    fileprivate struct Test {
         let source: Source
         let measure: Measure
         let madeOf: Bool
@@ -189,7 +224,7 @@ enum SkillBlend {
         var results: [UUID: [TestResult]] = [:]
     }
 
-    private struct GuideWord {
+    fileprivate struct GuideWord {
         let date: Date
         let stage: Double
         let value: Double
@@ -204,43 +239,48 @@ enum SkillBlend {
         }
     }
 
-    static func make(members: [UUID], evaluations: [UUID: SkillsEvaluation], sessions: [SessionEvent],
-                     now: Date = Date(), calendar: Calendar = .current) -> ClassBlend {
-        let ids = Set(members)
-        guard !ids.isEmpty else { return ClassBlend() }
-        let start = calendar.date(byAdding: .day, value: -windowDays, to: now) ?? now
-        let guideChecks = Set(GuideCheck.allCases.map(\.drillId))
+    /// EVERYTHING THE SESSIONS HOLD, for every athlete, read once: each
+    /// one's games, their results under each test, the Guide's words. A class
+    /// is then a selection of it — the levels of every class are worked out
+    /// from one pass over the sessions.
+    struct Evidence {
+        fileprivate var games: [UUID: [GameLine]] = [:]
+        fileprivate var tests: [String: Test] = [:]
+        fileprivate var words: [UUID: [DrillAttribute: [GuideWord]]] = [:]
+    }
 
-        var games: [UUID: [GameLine]] = [:]
-        var tests: [String: Test] = [:]
-        var words: [UUID: [DrillAttribute: [GuideWord]]] = [:]
+    static func gather(sessions: [SessionEvent], now: Date = Date()) -> Evidence {
+        let guideChecks = Set(GuideCheck.allCases.map(\.drillId))
+        var out = Evidence()
 
         for session in sessions where session.startTime <= now && !SessionLifecycle.didNotHappen(session) {
             for game in session.games where GameStatsReport.played(game) {
                 let timed = game.timedSeconds > 0
-                for (player, _) in game.participants where ids.contains(player) {
-                    var line = GameLine(date: session.startTime)
-                    line.minutes = timed ? Double(game.secondsOnCourt?[player] ?? 0) / 60
-                                         : Double(max(1, game.durationMinutes))
-                    if let stats = game.stats(for: player) {
+                let countsTurnovers = game.countsTurnovers
+                for (player, _) in game.participants {
+                    var line = GameLine(date: session.startTime, timed: timed)
+                    if timed { line.minutes = Double(game.secondsOnCourt?[player] ?? 0) / 60 }
+                    let stats = game.stats(for: player)
+                    if let stats {
                         line.baskets = Double(stats.points) / Double(max(1, game.basketValue))
                         line.assists = stats.assists
                         line.steals = stats.steals
                         line.blocks = stats.blocks
                         line.rebounds = stats.rebounds
                     }
+                    if countsTurnovers { line.turnovers = stats?.turnovers ?? 0 }
                     if let shots = game.shooting(for: player) { line.made = shots.made; line.attempts = shots.attempts }
-                    games[player, default: []].append(line)
+                    out.games[player, default: []].append(line)
                 }
             }
 
             for run in session.curriculum.shooting {
                 let key = "shoot|" + run.setup.key
                 let finishing = run.setup.drill == .layups || run.setup.drill == .mikan
-                var test = tests[key] ?? Test(source: .drills, measure: .shootingTest(key: run.setup.key),
-                                              madeOf: run.setup.mode.isShare, lowerIsBetter: false,
-                                              axes: [finishing ? .finishing : .shooting: 1], setup: run.setup)
-                for id in ids {
+                var test = out.tests[key] ?? Test(source: .drills, measure: .shootingTest(key: run.setup.key),
+                                                  madeOf: run.setup.mode.isShare, lowerIsBetter: false,
+                                                  axes: [finishing ? .finishing : .shooting: 1], setup: run.setup)
+                for id in run.reporters {
                     guard let result = run.result(for: id) else { continue }
                     var r = TestResult(date: session.startTime)
                     if test.madeOf {
@@ -251,7 +291,7 @@ enum SkillBlend {
                     }
                     test.results[id, default: []].append(r)
                 }
-                tests[key] = test
+                out.tests[key] = test
             }
 
             for run in session.curriculum.tracked {
@@ -260,12 +300,14 @@ enum SkillBlend {
                 for axis in definition.attributes { axes[axis] = definition.weight(for: axis) }
                 guard !axes.isEmpty else { continue }
                 let key = "track|\(run.drillId)|\(definition.key)"
-                var test = tests[key] ?? Test(source: guideChecks.contains(run.drillId) ? .guide : .drills,
-                                              measure: .trackedTest(drill: run.drillId, key: definition.key),
-                                              madeOf: definition.measure == .madeOf,
-                                              lowerIsBetter: definition.lowerIsBetter, axes: axes,
-                                              definition: definition)
-                for id in ids {
+                var test = out.tests[key] ?? Test(source: guideChecks.contains(run.drillId) ? .guide : .drills,
+                                                  measure: .trackedTest(drill: run.drillId, key: definition.key),
+                                                  madeOf: definition.measure == .madeOf,
+                                                  lowerIsBetter: definition.lowerIsBetter, axes: axes,
+                                                  definition: definition)
+                var reporters = Set(run.entries.keys)
+                for round in run.more ?? [] { reporters.formUnion(round.keys) }
+                for id in reporters.compactMap({ UUID(uuidString: $0) }) {
                     var r = TestResult(date: session.startTime)
                     if test.madeOf {
                         let got = run.rounds.flatMap { $0.values(for: id) }.compactMap { $0 }
@@ -278,15 +320,32 @@ enum SkillBlend {
                     }
                     test.results[id, default: []].append(r)
                 }
-                tests[key] = test
+                out.tests[key] = test
             }
 
-            for rating in session.curriculum.guideRatings where ids.contains(rating.athleteId) {
+            for rating in session.curriculum.guideRatings {
                 guard let rung = GuideRung(rating.rung), let axis = axis(forGuideArea: rung.area) else { continue }
-                words[rating.athleteId, default: [:]][axis, default: []].append(
+                out.words[rating.athleteId, default: [:]][axis, default: []].append(
                     GuideWord(date: session.startTime, stage: Double(rung.stage), value: Double(rating.value.rawValue) / 2))
             }
         }
+        return out
+    }
+
+    static func make(members: [UUID], evaluations: [UUID: SkillsEvaluation], sessions: [SessionEvent],
+                     now: Date = Date(), calendar: Calendar = .current) -> ClassBlend {
+        make(members: members, evaluations: evaluations, evidence: gather(sessions: sessions, now: now),
+             now: now, calendar: calendar)
+    }
+
+    /// One class's blended skills, from evidence already gathered.
+    static func make(members: [UUID], evaluations: [UUID: SkillsEvaluation], evidence: Evidence,
+                     now: Date = Date(), calendar: Calendar = .current) -> ClassBlend {
+        let ids = Set(members)
+        guard !ids.isEmpty else { return ClassBlend() }
+        let start = calendar.date(byAdding: .day, value: -windowDays, to: now) ?? now
+        let games = evidence.games.filter { ids.contains($0.key) }
+        let words = evidence.words.filter { ids.contains($0.key) }
 
         // MARK: Each athlete's numbers
 
@@ -297,22 +356,45 @@ enum SkillBlend {
             let ordered = all.sorted { $0.date > $1.date }
             let inWindow = ordered.filter { $0.date >= start }
             let used = inWindow.count >= recentGames ? inWindow : Array(ordered.prefix(recentGames))
-            let count = Double(used.count)
             gamesFound[id] = used.count
-            let minutes = used.reduce(0) { $0 + $1.minutes }
             let baskets = used.reduce(0) { $0 + $1.baskets }
             let assists = Double(used.reduce(0) { $0 + $1.assists })
-            if used.count >= minimumGames, minutes >= 1 {
-                func rate(_ measure: Measure, _ total: Double, _ axes: [DrillAttribute: Double]) {
-                    readings[id, default: []].append(Reading(source: .games, measure: measure, value: total / minutes,
-                                                             count: count, unit: .games, sample: count * gameSample, axes: axes))
+            if used.count >= minimumGames {
+                // A minute on court where the clock ran, a game where it did
+                // not: two numbers, each standing on its own games.
+                let timed = used.filter { $0.timed && $0.minutes > 0 }
+                let untimed = used.filter { !$0.timed }
+                func rate(_ stat: GameStat, _ axes: [DrillAttribute: Double], lowerIsBetter: Bool = false,
+                          _ total: (GameLine) -> Double?) {
+                    let minuteLines = timed.filter { total($0) != nil }
+                    let minutes = minuteLines.reduce(0) { $0 + $1.minutes }
+                    if minutes >= 1 {
+                        let n = Double(minuteLines.count)
+                        readings[id, default: []].append(Reading(
+                            source: .games, measure: .game(stat, .perMinute),
+                            value: minuteLines.reduce(0) { $0 + (total($1) ?? 0) } / minutes,
+                            count: n, unit: .games, sample: n * gameSample, lowerIsBetter: lowerIsBetter, axes: axes))
+                    }
+                    let gameLines = untimed.filter { total($0) != nil }
+                    if !gameLines.isEmpty {
+                        let n = Double(gameLines.count)
+                        readings[id, default: []].append(Reading(
+                            source: .games, measure: .game(stat, .perGame),
+                            value: gameLines.reduce(0) { $0 + (total($1) ?? 0) } / n,
+                            count: n, unit: .games, sample: n * gameSample, lowerIsBetter: lowerIsBetter, axes: axes))
+                    }
                 }
-                rate(.scoring, baskets, [.shooting: 1, .finishing: 1])
-                rate(.assists, assists, [.passing: 1])
-                rate(.steals, Double(used.reduce(0) { $0 + $1.steals }), [.defense: 1])
-                rate(.blocks, Double(used.reduce(0) { $0 + $1.blocks }), [.defense: 1])
-                rate(.rebounds, Double(used.reduce(0) { $0 + $1.rebounds }), [.defense: 1])
+                rate(.scoring, [.shooting: 1, .finishing: 1]) { $0.baskets }
+                rate(.assists, [.passing: 1]) { Double($0.assists) }
+                rate(.steals, [.defense: 1]) { Double($0.steals) }
+                rate(.blocks, [.defense: 1]) { Double($0.blocks) }
+                rate(.rebounds, [.defense: 1]) { Double($0.rebounds) }
+                // Ball security: only the games where turnovers were counted.
+                rate(.turnovers, [.ballHandling: turnoverShare, .passing: turnoverShare], lowerIsBetter: true) {
+                    $0.turnovers.map(Double.init)
+                }
                 if assists + baskets >= minimumInvolvements {
+                    let count = Double(used.count)
                     readings[id, default: []].append(Reading(source: .games, measure: .assistShare,
                                                              value: assists / (assists + baskets), count: count, unit: .games,
                                                              sample: count * gameSample, axes: [.playmaking: 1]))
@@ -327,9 +409,9 @@ enum SkillBlend {
             }
         }
 
-        for test in tests.values {
+        for test in evidence.tests.values {
             let scale = test.source == .guide ? guideCheckScale : 1
-            for (id, all) in test.results {
+            for (id, all) in test.results where ids.contains(id) {
                 let ordered = all.sorted { $0.date > $1.date }
                 let inWindow = ordered.filter { $0.date >= start }
                 let used = inWindow.isEmpty ? Array(ordered.prefix(recentResults)) : inWindow
@@ -406,18 +488,8 @@ enum SkillBlend {
                                           distance: r.lowerIsBetter ? -apart : apart, count: r.count, unit: r.unit,
                                           sample: r.sample * share, setup: r.setup, definition: r.definition))
                 }
-                // The same games counted once: the signals read from them
-                // share the games' sample.
-                let fromGames = signals.filter { $0.unit == .games }.count
-                if fromGames > 1 {
-                    signals = signals.map { s in
-                        guard s.unit == .games else { return s }
-                        return Signal(source: s.source, measure: s.measure, value: s.value, classAverage: s.classAverage,
-                                      distance: s.distance, count: s.count, unit: s.unit, sample: s.sample / Double(fromGames),
-                                      setup: s.setup, definition: s.definition)
-                    }
-                }
-                var sources: [Source: (distance: Double, sample: Double)] = [:]
+                // The floors, source by source. Games carry their own.
+                var counted: [Signal] = []
                 for source in Source.allCases {
                     let mine = signals.filter { $0.source == source }
                     let total = mine.reduce(0) { $0 + $1.sample }
@@ -425,32 +497,63 @@ enum SkillBlend {
                     switch source {
                     case .drills: floor = minimumDrillSample
                     case .guide: floor = minimumGuideSample
-                    case .games: floor = 0          // games carry their own floors
+                    case .games: floor = 0
                     }
-                    guard total > 0, total >= floor else {
+                    if total > 0, total >= floor {
+                        counted += mine
+                    } else {
                         signals = signals.map { s in
                             guard s.source == source else { return s }
                             var quiet = s; quiet.counted = false; return quiet
                         }
-                        continue
                     }
-                    sources[source] = (mine.reduce(0) { $0 + $1.distance * $1.sample } / total, total)
                 }
                 signals.sort { $0.sample != $1.sample ? $0.sample > $1.sample : "\($0.measure)" < "\($1.measure)" }
 
-                var distance: Double?
-                let sample = sources.values.reduce(0) { $0 + $1.sample }
-                if !sources.isEmpty {
-                    if axis == .finishing {
-                        let shares = sources.reduce(0) { $0 + (finishingShares[$1.key] ?? 0) }
-                        distance = sources.reduce(0) { $0 + (finishingShares[$1.key] ?? 0) * $1.value.distance } / shares
-                    } else {
-                        distance = sources.values.reduce(0) { $0 + $1.distance * $1.sample } / sample
-                    }
+                // STREAMS: what pulls the rating, each by its own weight. A
+                // skill's signals are one stream (averaged by sample — the
+                // finishing sources by their shares); on Defense each facet
+                // (steals, blocks, rebounds) is a stream of its own.
+                var streams: [(distance: Double, sample: Double)] = []
+                let own = facets[axis] ?? []
+                var rest: [Signal] = []
+                var byFacet: [GameStat: [Signal]] = [:]
+                for s in counted {
+                    if let stat = s.measure.gameStat, own.contains(stat) { byFacet[stat, default: []].append(s) } else { rest.append(s) }
                 }
-                let weight = distance == nil ? 0 : min(ceiling, sample / (sample + prior))
+                func joined(_ list: [Signal]) -> (distance: Double, sample: Double)? {
+                    let total = list.reduce(0) { $0 + $1.sample }
+                    guard total > 0 else { return nil }
+                    return (list.reduce(0) { $0 + $1.distance * $1.sample } / total, total)
+                }
+                if axis == .finishing {
+                    var bySource: [Source: (distance: Double, sample: Double)] = [:]
+                    for source in Source.allCases {
+                        if let j = joined(rest.filter { $0.source == source }) { bySource[source] = j }
+                    }
+                    let shares = bySource.reduce(0) { $0 + (finishingShares[$1.key] ?? 0) }
+                    if shares > 0 {
+                        streams.append((bySource.reduce(0) { $0 + (finishingShares[$1.key] ?? 0) * $1.value.distance } / shares,
+                                        bySource.values.reduce(0) { $0 + $1.sample }))
+                    }
+                } else if let j = joined(rest) {
+                    streams.append(j)
+                }
+                for stat in GameStat.allCases {
+                    if let j = joined(byFacet[stat] ?? []) { streams.append(j) }
+                }
+
+                // Each stream pulls by its own weight (its own sample, never
+                // more than a half) and the pulls add — a facet where the
+                // athlete stands with the class pulls nothing and takes
+                // nothing from the others. Together the data still never
+                // holds more than half: the pull stops two spreads out.
+                let weights = streams.map { min(ceiling, $0.sample / ($0.sample + prior)) }
+                let weight = min(ceiling, weights.reduce(0, +))
+                let sample = streams.reduce(0) { $0 + $1.sample }
                 var evidence: Double?
-                if let distance {
+                if weight > 0 {
+                    let distance = min(2, max(-2, zip(streams, weights).reduce(0) { $0 + $1.0.distance * $1.1 } / weight))
                     let anchor = ratingScale[axis] ?? (mean: Double(rating ?? 5), spread: 1.5)
                     evidence = min(10, max(1, anchor.mean + distance * anchor.spread))
                 }
@@ -482,9 +585,25 @@ enum SkillBlend {
         func rate(_ v: Double) -> String { String(format: "%.2f", v) }
         let n = Int(signal.count.rounded())
         let games = zh ? "\(n) 场" : "\(n) game\(n == 1 ? "" : "s")"
-        func perMinute(_ en: String, _ cn: String) -> String {
-            zh ? "每分钟 \(rate(signal.value)) \(cn) · \(games) · 全班 \(rate(signal.classAverage))"
-               : "\(rate(signal.value)) \(en) a minute · \(games) · class \(rate(signal.classAverage))"
+        func game(_ stat: GameStat, _ basis: Basis) -> String {
+            let (en, cn): (String, String) = switch stat {
+            case .scoring: ("baskets", "球")
+            case .assists: ("assists", "助攻")
+            case .steals: ("steals", "抢断")
+            case .blocks: ("blocks", "盖帽")
+            case .rebounds: ("rebounds", "篮板")
+            case .turnovers: ("turnovers", "失误")
+            }
+            let lead = stat == .turnovers ? (zh ? "护球：" : "Ball security: ") : ""
+            switch basis {
+            case .perMinute:
+                return lead + (zh ? "每分钟 \(rate(signal.value)) \(cn) · \(games) · 全班 \(rate(signal.classAverage))"
+                                  : "\(rate(signal.value)) \(en) a minute · \(games) · class \(rate(signal.classAverage))")
+            case .perGame:
+                let one = { (v: Double) in String(format: "%.1f", v) }
+                return lead + (zh ? "每场 \(one(signal.value)) \(cn) · \(games)（未计时）· 全班 \(one(signal.classAverage))"
+                                  : "\(one(signal.value)) \(en) a game · \(games) not timed · class \(one(signal.classAverage))")
+            }
         }
         func share(_ name: String) -> String {
             zh ? "\(name)：\(pct(signal.value))（共 \(n) 次）· 全班 \(pct(signal.classAverage))"
@@ -504,11 +623,7 @@ enum SkillBlend {
             let average = signal.definition?.text(signal.classAverage, chinese: zh) ?? rate(signal.classAverage)
             return zh ? "\(name)：\(value) · \(n) 次 · 全班 \(average)" : "\(name): \(value) · \(n) result\(n == 1 ? "" : "s") · class \(average)"
         case .gameShots: return share(zh ? "比赛投篮" : "Game shots")
-        case .scoring: return perMinute("baskets", "球")
-        case .assists: return perMinute("assists", "助攻")
-        case .steals: return perMinute("steals", "抢断")
-        case .blocks: return perMinute("blocks", "盖帽")
-        case .rebounds: return perMinute("rebounds", "篮板")
+        case .game(let stat, let basis): return game(stat, basis)
         case .assistShare:
             return zh ? "参与得分中 \(pct(signal.value)) 是助攻 · \(games) · 全班 \(pct(signal.classAverage))"
                       : "\(pct(signal.value)) of their scoring plays are assists · \(games) · class \(pct(signal.classAverage))"

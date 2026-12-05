@@ -6941,8 +6941,8 @@ its evidence.
     they were played.
   · An UNRATED skill has no value (the data moves a rating, it never stands
     in for one). His rating is never rewritten.
-  · Per minute: court seconds in a timed game; an untimed game credits its
-    length to everyone who played.
+  · (Phase 1 read every game a minute, crediting an untimed game's length to
+    everyone who played — replaced in phase 2, below.)
 - Which evidence feeds which skill: SHOOTING drill shots + game shots per
   test, baskets a minute (points feed Shooting and Finishing — accepted);
   FINISHING drills · Guide · baskets a minute at 33 / 33 / 34, a source under
@@ -6981,12 +6981,77 @@ its evidence.
   their own class; when that is their private lessons, the first group class
   that has them (a private client who later joined a group kept the private
   class as primary and got no class graph); nil = private only.
-- NOT CHANGED, told to Luther: the skill LEVEL is still ratings 65 % + game
-  production 35 %; the strengths' "<skill> stands out" still ranks ratings;
-  the evaluation card's evidence lines still rank drills within the school
-  grade (phase 3 replaces them).
+- PHASE 2 (5 Dec 2026, Luther: "Start phase 2", with three changes folded in).
+  · STEALS NAME WHO LOST THE BALL. Stat line gained `turnovers` (written only
+    when > 0); `SessionGame.stealLog: [GameSteal]?` (stealer, loser, teams —
+    games JSON, optional, only attributed steals) with `addSteal` /
+    `removeSteal` / `attributeSteal` / `removeAttribution` /
+    `reconcileStealLog` (a hold that takes a steal back takes its latest
+    attributed turnover with it; a turnover taken back only drops the link);
+    `countsTurnovers` = a turnover was recorded in the game. No schema change.
+    LIVE SCREEN (LiveTeamPanel): the row's buttons are REB (MISS) over
+    STL · BLK · TO (block 128 pt). iPad / Mac (both teams on screen): press STL
+    and DRAG onto the opponent who lost the ball — `StealBoard` (@Observable,
+    rows' frames ON SCREEN per team, the line, the target row), an orange line
+    drawn over both panels (`StealLineOverlay` on liveEntryWide), the target
+    row ringed; let go anywhere else, or tap = the steal alone (`StealDrop.
+    loser`, pure). Phone (one team on screen): a steal is followed for 5 s by
+    "Taken from?" with the other team's floor players (`live.steal.ask`,
+    chips `live.steal.from`, ✕ `live.steal.skip`); the answer is a `.turnover`
+    action naming the stealer — the turnover and the link, never a second
+    steal. TO = a turnover on their own; hold removes one. `GameStatAction`
+    gained `.turnover`, `counterpartId` / `counterpartTeamId`, `stealId`; Undo
+    reverses exactly. StatPressButton gained `drag:` (a drag that starts on
+    the button; a touch that already removed is not also a drag; the lift
+    that ends a drag is not a tap). The stat line shows "n TO" once there is
+    one, two parts a line at the narrowest (a longer last line pushed the
+    panel off screen). Leaderboard: a TO column — only games that counted
+    turnovers, "—" otherwise, no leader mark. DEBUG HOOPWISE_LIVE_SCRATCH=1
+    (liveGame) = both teams scratch players, for a demo store with fewer than
+    five athletes (every live-game UI test sets it).
+  · EVIDENCE MODEL (Services/SkillBlend.swift): `gather(sessions:)` reads the
+    sessions ONCE into `Evidence` (every athlete); `make(members:evaluations:
+    evidence:)` is a class's selection of it. GAME NUMBERS are `.game(GameStat,
+    Basis)`: A MINUTE on court in a game the clock timed, A GAME where it did
+    not ("use per-game numbers for those players instead of crediting the full
+    game length") — two measures, each compared with the class on its own; the
+    5-game floor is on the games together. TURNOVERS (fewer is better) count
+    only in games that recorded one and speak for Ball handling and Passing at
+    half weight each; their evidence line reads "Ball security: …". EACH GAME
+    NUMBER CARRIES THE GAMES' OWN SAMPLE (the sharing among same-game signals
+    is gone). ON DEFENSE steals, blocks and rebounds are FACETS (`facets`):
+    each pulls the rating by its own weight (its sample ÷ (sample + 100), ≤ ½)
+    and the pulls ADD, stopping two spreads out at half weight — so a strong
+    rebounder level with the class on steals and blocks moves Defense exactly
+    as rebounds alone would ("moves Defense fully"). Every other skill still
+    averages its signals by sample (Finishing by its shares).
+  · THE LEVEL READS THE BLENDED SKILL (Models/SkillTier.swift): score = the
+    average of the athlete's blended skills (four or more), level = its
+    distance from the group's average (same bands). The 65 / 35 mix, game
+    production, courtScale and the game route are DELETED; an athlete who is
+    not rated has no level (data moves a rating, it does not stand in for
+    one — a group nobody rated used to be ranked by games alone).
+    `SkillLevel.standings(values:ratings:)` (pure), `Standing` = value,
+    groupValue, rating (the coach's own average), needed; `SkillTierMap.build`
+    gathers the evidence once for every class (28 ms for 200 athletes / 600
+    sessions in a debug build). LevelPathSheet: "Skill average 6.1 · group
+    5.6", "your ratings alone average 5.8; games, drills and the Guide moved
+    it", one route to the next level (the skill average), the missing page
+    asks for ratings only.
+  · STRENGTHS: "<skill> stands out" and "Best skill" read the blended values
+    (`AthleteStrengths.make(blended:groupBlended:)`, passed by
+    AthleteCardFacts); the detail says "Evaluation and results" only where
+    results moved a skill. "Most improved" stays on the rating history.
+  · SEEN: the iPad mini simulator — the drag (line, ring, "Steal A · from B",
+    Undo), TO, the stat line; the iPhone layout. LiveGameStealUITests passes
+    on the iPhone (question, answer, skip, TO, hold) and the iPad mini (drag,
+    Undo, tap). NOT seen: a real finger on a device, the Mac, a mouse drag,
+    the level page and the leaderboard's TO column on screen, real data.
+  · NOT CHANGED: the evaluation card's same-grade evidence lines (phase 3
+    replaces them); the recap's box score has no TO.
 Tests: SkillBlendTests (TEST_RUNNER_HOOPWISE_RENDER_BLEND=1 writes sample
-before/after pictures), TeamBalanceTests.
+before/after pictures), TeamBalanceTests, StealAttributionTests,
+SkillLevelTests, AthleteStrengthsTests, LiveGameStealUITests.
 
 ## Build commands — ALWAYS through ~/.claude/bin/xcb (4 Dec 2026, Luther)
 The Mac has 16 GB. On 4 Dec 2026 three Claude sessions built at once: five

@@ -451,6 +451,12 @@ struct SessionPlayerStats: Codable, Hashable, Identifiable {
     /// above zero, and read by nothing but the shooting line — points, levels
     /// and every other number are untouched.
     var misses: Int = 0
+    /// TURNOVERS (5 Dec 2026, Luther: "that gives the defender a steal and the
+    /// ball-handler a turnover … add a separate TO button"): the ball lost —
+    /// to a steal (the live screen's drag from STL onto who lost it) or on
+    /// their own (the TO button). Written only when above zero; games played
+    /// before it have none, and are never read as "no turnovers".
+    var turnovers: Int = 0
     // FOULS ARE GONE (26 Nov 2026, Luther: "remove data nothing reads and
     // stop collecting"): no screen ever recorded or showed one. The key is
     // still WRITTEN as 0, because a build from before this decodes the line
@@ -471,7 +477,7 @@ struct SessionPlayerStats: Codable, Hashable, Identifiable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, playerId, gameId, teamId, points, rebounds, assists, steals, blocks, fouls, misses
+        case id, playerId, gameId, teamId, points, rebounds, assists, steals, blocks, fouls, misses, turnovers
     }
 
     init(from decoder: Decoder) throws {
@@ -486,6 +492,7 @@ struct SessionPlayerStats: Codable, Hashable, Identifiable {
         steals = try c.decodeIfPresent(Int.self, forKey: .steals) ?? 0
         blocks = try c.decodeIfPresent(Int.self, forKey: .blocks) ?? 0
         misses = (try? c.decodeIfPresent(Int.self, forKey: .misses)) ?? 0
+        turnovers = (try? c.decodeIfPresent(Int.self, forKey: .turnovers)) ?? 0
     }
 
     func encode(to encoder: Encoder) throws {
@@ -501,9 +508,22 @@ struct SessionPlayerStats: Codable, Hashable, Identifiable {
         try c.encode(blocks, forKey: .blocks)
         try c.encode(0, forKey: .fouls)   // for builds from before 26 Nov 2026
         if misses > 0 { try c.encode(misses, forKey: .misses) }
+        if turnovers > 0 { try c.encode(turnovers, forKey: .turnovers) }
     }
     
-    var hasStats: Bool { points > 0 || rebounds > 0 || assists > 0 || steals > 0 || blocks > 0 || misses > 0 }
+    var hasStats: Bool { points > 0 || rebounds > 0 || assists > 0 || steals > 0 || blocks > 0 || misses > 0 || turnovers > 0 }
+}
+
+/// One steal with the player it was taken from (5 Dec 2026): who stole the
+/// ball, who lost it, and their teams. Only steals the coach attributed are
+/// logged — a loose ball or a deflection is a steal with no entry here.
+struct GameSteal: Codable, Hashable, Identifiable {
+    var id = UUID()
+    var stealerId: UUID
+    var loserId: UUID
+    /// The stealer's team, and the team that lost the ball.
+    var teamId: UUID
+    var loserTeamId: UUID
 }
 
 /// One basket in a game's log: who scored, who passed (nil = made on his
@@ -562,7 +582,7 @@ enum SessionGameStatus: String, Codable, CaseIterable {
 }
 
 enum StatType {
-    case points(Int), rebound, assist, steal, block, miss
+    case points(Int), rebound, assist, steal, block, miss, turnover
 }
 
 /// A single scrimmage game within a session
@@ -630,6 +650,11 @@ struct SessionGame: Codable, Hashable, Identifiable {
     /// was on the floor — + for their team's, − for the other's — once the
     /// game had started. Games JSON, optional.
     var plusMinus: [UUID: Int]?
+    /// WHO LOST THE BALL (5 Dec 2026): the steals the coach attributed —
+    /// stealer and the player it was taken from. Games JSON, optional, written
+    /// only when there are some. The counts live on the stat lines (`steals`,
+    /// `turnovers`); this log is what links the two.
+    var stealLog: [GameSteal]?
     
     init(id: UUID = UUID(), sessionId: UUID, gameNumber: Int = 1,
          gameType: SessionGameType = .twoTeam, teams: [GameTeam] = [], 
@@ -692,13 +717,71 @@ struct SessionGame: Codable, Hashable, Identifiable {
         benchTeams = try? container.decodeIfPresent([UUID: UUID].self, forKey: .benchTeams)
         secondsOnCourt = try? container.decodeIfPresent([UUID: Int].self, forKey: .secondsOnCourt)
         plusMinus = try? container.decodeIfPresent([UUID: Int].self, forKey: .plusMinus)
+        stealLog = try? container.decodeIfPresent([GameSteal].self, forKey: .stealLog)
     }
     
     private enum CodingKeys: String, CodingKey {
         case id, sessionId, gameNumber, gameType, teams, activeTeamIds, teamScores
         case playerStats, durationMinutes, basketValue, roundNumber, status, startedAt, endedAt
         case winningTeamId, notes, createdAt, updatedAt, baskets, playersPerSide, subbedIds
-        case plannedSubsDone, tracksShots, commonBench, benchTeams, secondsOnCourt, plusMinus
+        case plannedSubsDone, tracksShots, commonBench, benchTeams, secondsOnCourt, plusMinus, stealLog
+    }
+
+    /// Turnovers were recorded in this game (any player). A game with none is
+    /// one where nobody counted them — never "nobody lost the ball".
+    var countsTurnovers: Bool { playerStats.contains { $0.turnovers > 0 } }
+
+    /// A steal with the player it was taken from: the steal, their turnover,
+    /// and the link between the two.
+    mutating func addSteal(_ steal: GameSteal) {
+        addStat(.steal, for: steal.stealerId, teamId: steal.teamId)
+        addStat(.turnover, for: steal.loserId, teamId: steal.loserTeamId)
+        stealLog = (stealLog ?? []) + [steal]
+    }
+
+    mutating func removeSteal(id: UUID) {
+        guard let steal = stealLog?.first(where: { $0.id == id }) else { return }
+        removeStat(.steal, for: steal.stealerId, teamId: steal.teamId)
+        removeStat(.turnover, for: steal.loserId, teamId: steal.loserTeamId)
+        stealLog?.removeAll { $0.id == id }
+        if stealLog?.isEmpty == true { stealLog = nil }
+    }
+
+    /// A turnover tied to a steal already counted (the phone asks "taken
+    /// from?" after the steal): the turnover and the link, not a second steal.
+    mutating func attributeSteal(_ steal: GameSteal) {
+        addStat(.turnover, for: steal.loserId, teamId: steal.loserTeamId)
+        stealLog = (stealLog ?? []) + [steal]
+    }
+
+    mutating func removeAttribution(id: UUID) {
+        guard let steal = stealLog?.first(where: { $0.id == id }) else { return }
+        removeStat(.turnover, for: steal.loserId, teamId: steal.loserTeamId)
+        stealLog?.removeAll { $0.id == id }
+        if stealLog?.isEmpty == true { stealLog = nil }
+    }
+
+    /// After a steal or a turnover was taken back by hand (a hold on the
+    /// button): the log never names more steals than a player has, nor more
+    /// lost balls than they have turnovers. A steal taken back takes its
+    /// latest attributed turnover with it; a turnover taken back only drops
+    /// the link (the steal stays — the ball was still won).
+    mutating func reconcileStealLog() {
+        guard var log = stealLog, !log.isEmpty else { return }
+        for stealer in Set(log.map(\.stealerId)) {
+            let have = stats(for: stealer)?.steals ?? 0
+            var mine = log.filter { $0.stealerId == stealer }
+            while mine.count > have, let last = mine.popLast() {
+                log.removeAll { $0.id == last.id }
+                removeStat(.turnover, for: last.loserId, teamId: last.loserTeamId)
+            }
+        }
+        for loser in Set(log.map(\.loserId)) {
+            let have = stats(for: loser)?.turnovers ?? 0
+            var mine = log.filter { $0.loserId == loser }
+            while mine.count > have, let last = mine.popLast() { log.removeAll { $0.id == last.id } }
+        }
+        stealLog = log.isEmpty ? nil : log
     }
 
     /// Who is on the floor right now, player → team: each team on court's
@@ -881,6 +964,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
             case .steal: playerStats[index].steals += 1
             case .block: playerStats[index].blocks += 1
             case .miss: playerStats[index].misses += 1
+            case .turnover: playerStats[index].turnovers += 1
             }
         } else {
             var newStats = SessionPlayerStats(playerId: playerId, gameId: id, teamId: teamId)
@@ -891,6 +975,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
             case .steal: newStats.steals = 1
             case .block: newStats.blocks = 1
             case .miss: newStats.misses = 1
+            case .turnover: newStats.turnovers = 1
             }
             playerStats.append(newStats)
         }
@@ -911,6 +996,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
         case .steal: playerStats[index].steals = max(0, playerStats[index].steals - 1)
         case .block: playerStats[index].blocks = max(0, playerStats[index].blocks - 1)
         case .miss: playerStats[index].misses = max(0, playerStats[index].misses - 1)
+        case .turnover: playerStats[index].turnovers = max(0, playerStats[index].turnovers - 1)
         }
         updatedAt = Date()
     }

@@ -39,6 +39,9 @@ struct LiveGameScoringView: View {
     @State private var basketValue = 2
     /// Every stat logged on this screen, newest last — what Undo reverses.
     @State private var actionLog: [GameStatAction] = []
+    /// The steal being dragged from one team's panel onto the other's
+    /// (both teams on screen).
+    @State private var stealBoard = StealBoard()
     @State private var undoTick = 0
     /// Set the moment the countdown reaches 0 so we don't fire the alarm
     /// every tick afterward. Reset by `resetTimer()` and on round transitions.
@@ -722,10 +725,13 @@ struct LiveGameScoringView: View {
                 ForEach(activeTeamsForScoring) { team in
                     LiveTeamPanel(game: $game, team: team, students: students,
                                   pointValue: basketValue, onAction: log,
-                                  plannedSubs: plannedSubs, period: period, elapsedSeconds: timerSeconds)
+                                  plannedSubs: plannedSubs, period: period, elapsedSeconds: timerSeconds,
+                                  stealBoard: stealBoard)
                         .allowsHitTesting(game.status != .completed)
                 }
             }
+            // The steal's line runs from one panel into the other.
+            .overlay { StealLineOverlay(board: stealBoard) }
             lastActionBar
         }
         .padding(.horizontal, 16)
@@ -800,7 +806,10 @@ struct LiveGameScoringView: View {
 
     private var lastActionText: String {
         guard let last = actionLog.last else {
-            return isChinese ? "点击球员得分 · 按住拖到传球人记助攻" : "Tap a player to score · drag to the passer for an assist"
+            // Both teams on screen: a steal can be dragged onto who lost the ball.
+            let steal = (isIPad || FilmRoom.isOn) && activeTeamsForScoring.count == 2
+                ? (isChinese ? " · 把「抢断」拖到丢球的人" : " · drag STL onto who lost the ball") : ""
+            return (isChinese ? "点击球员得分 · 按住拖到传球人记助攻" : "Tap a player to score · drag to the passer for an assist") + steal
         }
         let who = name(last.playerId)
         switch last.kind {
@@ -808,9 +817,14 @@ struct LiveGameScoringView: View {
             let assist = last.assistId.map { isChinese ? " · 助攻 \(name($0))" : " · assist \(name($0))" } ?? ""
             return "+\(n) \(who)\(assist)"
         case .rebound: return (isChinese ? "篮板 " : "Rebound ") + who
-        case .steal: return (isChinese ? "抢断 " : "Steal ") + who
+        case .steal:
+            let from = last.counterpartId.map { isChinese ? " · 断 \(name($0))" : " · from \(name($0))" } ?? ""
+            return (isChinese ? "抢断 " : "Steal ") + who + from
         case .block: return (isChinese ? "盖帽 " : "Block ") + who
         case .miss: return (isChinese ? "不中 " : "Miss ") + who
+        case .turnover:
+            let by = last.counterpartId.map { isChinese ? " · 被 \(name($0)) 断" : " · taken by \(name($0))" } ?? ""
+            return (isChinese ? "失误 " : "Turnover ") + who + by
         }
     }
 
@@ -1284,9 +1298,11 @@ struct LiveGameScoringView: View {
                 var round = completedRound
                 round.secondsOnCourt = game.secondsOnCourt
                 round.plusMinus = game.plusMinus
+                round.stealLog = game.stealLog
                 onSaveCompletedRound?(round)
                 game.secondsOnCourt = nil
                 game.plusMinus = nil
+                game.stealLog = nil
                 scoresResetting = game.activeTeamIds.contains { game.score(for: $0) != 0 }
                 
                 // Rotate teams
