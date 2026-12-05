@@ -310,7 +310,7 @@ enum StoredJSON {
     /// build read them as nothing (games, plan, their parts).
     static let optionalKeys: Set<String> = [
         // SessionCurriculum
-        "notes", "teamId", "gamePlan", "rules", "guide", "guideRatings", "clips", "prep",
+        "notes", "teamId", "gamePlan", "rules", "guide", "guideRatings", "clips", "prep", "refundedAthletes",
         // SessionGame and its parts
         "startedAt", "endedAt", "winningTeamId", "playersPerSide", "plannedSubsDone", "tracksShots",
         "commonBench", "benchTeams", "secondsOnCourt", "plusMinus", "stealLog",

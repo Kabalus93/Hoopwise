@@ -139,6 +139,11 @@ struct SessionCurriculum: Codable, Hashable {
     /// game on the calendar, or an opponent typed in. Its own key, written
     /// only when set; it stays with its session when plans move on.
     var prep: GamePrep? = nil
+    /// Athletes the coach REFUNDED for this session (audit #1): redemption
+    /// never charges them for it again. Its own key, written only when there
+    /// are some; only refundAndRemember writes it, and whole-session saves
+    /// keep the stored list.
+    var refundedAthletes: [UUID] = []
     
     init(warmupDrillIds: [UUID] = [], skillDrillIds: [UUID] = [], gameDrillIds: [UUID] = [],
          warmupMinutes: Int = 30, skillsMinutes: Int = 30, gameMinutes: Int = 30, notes: String? = nil,
@@ -157,7 +162,7 @@ struct SessionCurriculum: Codable, Hashable {
 
     private enum CodingKeys: String, CodingKey {
         case warmupDrillIds, skillDrillIds, gameDrillIds, warmupMinutes, skillsMinutes, gameMinutes, notes, plays
-        case coachIds, teamId, shooting, tracked, gamePlan, rules, guide, guideRatings, clips, prep
+        case coachIds, teamId, shooting, tracked, gamePlan, rules, guide, guideRatings, clips, prep, refundedAthletes
     }
 
     init(from decoder: Decoder) throws {
@@ -180,6 +185,7 @@ struct SessionCurriculum: Codable, Hashable {
         guideRatings = (try? c.decodeIfPresent([GuideRating].self, forKey: .guideRatings)) ?? []
         clips = (try? c.decodeIfPresent([SessionClip].self, forKey: .clips)) ?? []
         prep = try? c.decodeIfPresent(GamePrep.self, forKey: .prep)
+        refundedAthletes = (try? c.decodeIfPresent([UUID].self, forKey: .refundedAthletes)) ?? []
     }
 
     func encode(to encoder: Encoder) throws {
@@ -202,6 +208,7 @@ struct SessionCurriculum: Codable, Hashable {
         if !guideRatings.isEmpty { try c.encode(guideRatings, forKey: .guideRatings) }
         if !clips.isEmpty { try c.encode(clips, forKey: .clips) }
         if let prep, !prep.isEmpty { try c.encode(prep, forKey: .prep) }
+        if !refundedAthletes.isEmpty { try c.encode(refundedAthletes, forKey: .refundedAthletes) }
     }
     
     var totalDrillCount: Int { warmupDrillIds.count + skillDrillIds.count + gameDrillIds.count }

@@ -2124,6 +2124,9 @@ class SwiftDataManager: ObservableObject {
                     // A session's clips too (3 Dec 2026): only
                     // setSessionClips writes them.
                     event.curriculum.clips = sdSession.curriculum.clips
+                    // The coach's refunds too (audit #1): only
+                    // refundAndRemember writes them.
+                    event.curriculum.refundedAthletes = sdSession.curriculum.refundedAthletes
                     event.games = sdSession.games
                     event.actualAttendeeIds = sdSession.actualAttendeeIds
                     event.excusedAbsences = sdSession.excusedAbsences
@@ -4146,6 +4149,8 @@ class SwiftDataManager: ObservableObject {
         let consumes = event.actualAttendeeIds.contains(studentId)
             || event.unexcusedAbsences.contains(studentId)
         guard consumes else { return }
+        // The coach gave this one back (refundAndRemember): never again.
+        guard !event.curriculum.refundedAthletes.contains(studentId) else { return }
 
         // Already charged somewhere? Don't double-charge.
         guard !cachedContracts.contains(where: {
@@ -4219,6 +4224,26 @@ class SwiftDataManager: ObservableObject {
         }
     }
     
+    /// THE COACH'S REFUND (contract sheet, connector): the session goes back
+    /// to the balance AND is remembered on the session, so redemption never
+    /// charges that athlete for it again (audit #1 — any later save of the
+    /// session used to re-charge whoever was still marked).
+    func refundAndRemember(sessionId: UUID, studentId: UUID) {
+        mutateSession(id: sessionId, reason: .manualEdit) { sd in
+            var c = sd.curriculum
+            guard !c.refundedAthletes.contains(studentId) else { return }
+            c.refundedAthletes.append(studentId)
+            sd.curriculum = c
+        }
+        refundSessionToBundle(sessionId: sessionId, studentId: studentId)
+    }
+
+    /// The contract as stored now — what an edit sheet opened earlier must
+    /// save over, so a refund or a charge made meanwhile is kept (audit #1).
+    func storedContract(_ contract: Contract) -> Contract {
+        cachedContracts.first { $0.id == contract.id } ?? contract
+    }
+
     // MARK: - Measurement CRUD
     func addMeasurement(_ measurement: PlayerMeasurement) {
         let sdMeasurement = SDMeasurement.from(measurement)

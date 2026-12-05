@@ -372,9 +372,9 @@ struct AddEditContractSheet: View {
     /// looks wrong — so the correction lives here too, not only in the session.
     @ViewBuilder
     private var redeemedSection: some View {
-        if let existing, existing.hasSessionBalance, !existing.bundleSessionIds.isEmpty {
+        if let existing, existing.hasSessionBalance, !dataManager.storedContract(existing).bundleSessionIds.isEmpty {
             Section {
-                ForEach(existing.bundleSessionIds, id: \.self) { sessionId in
+                ForEach(dataManager.storedContract(existing).bundleSessionIds, id: \.self) { sessionId in
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(sessionLabel(for: sessionId))
@@ -385,8 +385,8 @@ struct AddEditContractSheet: View {
                         }
                         Spacer()
                         Button {
-                            dataManager.refundSessionToBundle(sessionId: sessionId,
-                                                              studentId: studentId)
+                            dataManager.refundAndRemember(sessionId: sessionId,
+                                                          studentId: studentId)
                         } label: {
                             Text(isChinese ? "退回" : "Refund")
                                 .font(.caption.weight(.semibold))
@@ -496,7 +496,9 @@ struct AddEditContractSheet: View {
     private func save() {
         let nextNumber = (dataManager.contracts.filter { $0.studentId == studentId }
                             .map(\.contractNumber).max() ?? 0) + 1
-        var contract = existing ?? Contract(
+        // Over what is stored NOW (audit #1): the copy this sheet opened with
+        // predates any Refund tapped here, or a charge made meanwhile.
+        var contract = existing.map { dataManager.storedContract($0) } ?? Contract(
             studentId: studentId,
             contractNumber: nextNumber,
             createdByCoachId: dataManager.loggedInCoachId)

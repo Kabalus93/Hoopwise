@@ -724,6 +724,7 @@ struct FlightySessionPageView: View {
         if session.curriculum.tracked != fresh.curriculum.tracked { session.curriculum.tracked = fresh.curriculum.tracked }
         if session.curriculum.guideRatings != fresh.curriculum.guideRatings { session.curriculum.guideRatings = fresh.curriculum.guideRatings }
         if session.curriculum.clips != fresh.curriculum.clips { session.curriculum.clips = fresh.curriculum.clips }
+        if session.curriculum.refundedAthletes != fresh.curriculum.refundedAthletes { session.curriculum.refundedAthletes = fresh.curriculum.refundedAthletes }
 
         // Bail early when nothing else has changed downstream.
         guard fresh.updatedAt != (storeStamp ?? session.updatedAt) else { return }

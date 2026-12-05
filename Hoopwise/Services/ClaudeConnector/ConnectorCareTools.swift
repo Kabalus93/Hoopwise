@@ -191,7 +191,7 @@ extension ConnectorToolRegistry {
                     guard !held.isEmpty else {
                         throw ConnectorToolError.ruleViolation("\(student.displayName) was not charged for \(session.title) — nothing to refund.")
                     }
-                    dataManager.refundSessionToBundle(sessionId: session.id, studentId: student.id)
+                    dataManager.refundAndRemember(sessionId: session.id, studentId: student.id)
                     let remaining = dataManager.currentContract(for: student.id)?.bundleRedemptionsRemaining
                     var payload: [String: Any] = ["refunded": session.title, "athlete": student.displayName]
                     if let remaining { payload["remaining_now"] = remaining }
