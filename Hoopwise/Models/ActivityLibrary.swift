@@ -296,7 +296,13 @@ struct ActivityLibrary: Codable {
 
     static let shared: ActivityLibrary = {
         do {
-            return try JSONDecoder().decode(ActivityLibrary.self, from: Data(embeddedJSON.utf8))
+            // Resources/ActivityLibrary.json, written by tools/library/gen.py
+            // (it was a 2.4 MB string literal in a Swift file — build health).
+            guard let url = Bundle.main.url(forResource: "ActivityLibrary", withExtension: "json") else {
+                assertionFailure("Activity library is not in the bundle")
+                return ActivityLibrary(version: 0, tabs: [], items: [])
+            }
+            return try JSONDecoder().decode(ActivityLibrary.self, from: Data(contentsOf: url))
         } catch {
             assertionFailure("Activity library failed to decode: \(error)")
             return ActivityLibrary(version: 0, tabs: [], items: [])
