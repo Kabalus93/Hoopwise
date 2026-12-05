@@ -51,6 +51,13 @@ final class RatingPresetUITests: XCTestCase {
         XCTAssertFalse(use.exists)
         attach(app, "switched")
 
+        // The page says what the data is.
+        let games = element(app, "ratingPreset.source.games")
+        for _ in 0..<4 where !(games.exists && games.isHittable) { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(games.exists, "what the data is")
+        attach(app, "data")
+        for _ in 0..<6 where !(balanced.exists && balanced.isHittable) { app.swipeDown(velocity: .slow) }
+
         // Back to Balanced, so the demo store is left as it was.
         balanced.tap()
         element(app, "ratingPreset.use").tap()

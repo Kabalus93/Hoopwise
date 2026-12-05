@@ -79,6 +79,30 @@ final class RatingPresetTests: XCTestCase {
         XCTAssertEqual(SkillBlend.Preset.coachsEye.title(chinese: true), "教练视角")
     }
 
+    /// The preset page says in words what the data is — and the words follow
+    /// the rules (a game weighs 6 drill shots under Balanced, 12 under
+    /// Evidence-led).
+    func testThePageSaysWhatTheDataIs() {
+        let balanced = SkillBlend.sources(.balanced, chinese: false)
+        XCTAssertEqual(balanced.map(\.id), ["games", "gameShots", "shooting", "tracked", "guide"])
+        XCTAssertTrue(balanced[0].detail.contains("A game weighs 6 drill shots"), balanced[0].detail)
+        XCTAssertTrue(balanced[1].detail.contains("weighs 2 drill shots"), balanced[1].detail)
+        let led = SkillBlend.sources(.evidenceLed, chinese: false)
+        XCTAssertTrue(led[0].detail.contains("A game weighs 12 drill shots"), led[0].detail)
+        XCTAssertTrue(led[1].detail.contains("weighs 4 drill shots"), led[1].detail)
+        // Every skill says what speaks for it, in both languages.
+        for axis in DrillAttribute.allCases {
+            XCTAssertFalse(SkillBlend.feeds(axis, chinese: false).isEmpty)
+            XCTAssertFalse(SkillBlend.feeds(axis, chinese: true).isEmpty)
+        }
+        XCTAssertTrue(SkillBlend.feeds(.defense, chinese: false).contains("rebounds"))
+        XCTAssertTrue(SkillBlend.feeds(.ballHandling, chinese: false).contains("Turnovers"))
+        // The floors name the model's own numbers.
+        let floors = SkillBlend.floors(chinese: false).joined(separator: " ")
+        XCTAssertTrue(floors.contains("last 8 weeks") && floors.contains("5 games") && floors.contains("needs 4 of them"), floors)
+        XCTAssertTrue(SkillBlend.notUsed(chinese: false).contains("attendance"))
+    }
+
     func testTheCapIsThePresets() {
         // 400 free throws each: far past any cap. The data points two
         // spreads up (7 on ratings of 5); the preset says how much of it counts.

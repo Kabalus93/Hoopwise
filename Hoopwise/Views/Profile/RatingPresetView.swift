@@ -62,6 +62,53 @@ struct RatingPresetView: View {
                     .accessibilityIdentifier("ratingPreset.use")
                 }
             }
+
+            // WHAT "DATA" IS (5 Dec 2026, Luther: "say explicitly what are the
+            // data that the app actually uses"), with the weights of the
+            // preset picked above.
+            Section {
+                ForEach(SkillBlend.sources(candidate, chinese: zh)) { source in
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(source.title).font(.subheadline.weight(.semibold))
+                        Text(source.detail).font(.footnote).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(.vertical, 2)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("ratingPreset.source.\(source.id)")
+                }
+            } header: {
+                Text(zh ? "「数据」指什么" : "What \"data\" is")
+            } footer: {
+                Text(SkillBlend.notUsed(chinese: zh))
+            }
+
+            Section {
+                ForEach(DrillAttribute.allCases) { axis in
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(axis.title(chinese: zh)).font(.subheadline.weight(.semibold))
+                        Text(SkillBlend.feeds(axis, chinese: zh)).font(.footnote).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(.vertical, 2)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("ratingPreset.feeds.\(axis.rawValue)")
+                }
+            } header: {
+                Text(zh ? "每项技能读哪些数据" : "What speaks for each skill")
+            }
+
+            Section {
+                ForEach(Array(SkillBlend.floors(chinese: zh).enumerated()), id: \.offset) { _, line in
+                    Text(line).font(.footnote).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            } header: {
+                Text(zh ? "什么时候才计入" : "When it counts")
+            } footer: {
+                Text(zh ? "每名学员每项技能背后的具体数字，在学员页的「为什么是这张图」里，点一行即可看到。"
+                        : "The exact numbers behind each athlete's skill are on their page, under Why this graph — tap a row.")
+            }
         }
         .navigationTitle(zh ? "评定方式" : "Rating Preset")
         .navigationBarTitleDisplayMode(.inline)

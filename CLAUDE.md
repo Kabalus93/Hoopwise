@@ -7142,6 +7142,17 @@ its evidence.
     biggest jump first; `ratingPreset.change`, or `ratingPreset.noChange`)
     BEFORE anything is switched, then "Use <preset>" (`ratingPreset.use`).
     TRAP met again: an identifier on the Section overrode its rows'.
+  · THE PAGE SAYS WHAT THE DATA IS (same day, Luther, on the page: "say
+    explicitly what are the data that the app actually uses"): three more
+    sections — WHAT "DATA" IS (game stats, game shots, tracked shooting
+    drills, your own tracked drills, the Guide; each with what it weighs
+    under the preset picked — `SkillBlend.sources(_:chinese:)`,
+    `ratingPreset.source.<id>`) with a "Not used: attendance, wins and
+    scores, plus-minus, court time itself, Player of the session, plan time,
+    measurements" footer; WHAT SPEAKS FOR EACH SKILL (`SkillBlend.feeds`);
+    WHEN IT COUNTS (`SkillBlend.floors`). The words live in SkillBlend.swift
+    beside the rules and read the model's own constants — change a rule and
+    change its words there.
   · PRINTED: `AthleteCardFacts.ratingPreset` (nil when the graph is the
     ratings alone — a private client) → the card back's header reads
     "SKILLS · BALANCED" (app, image, A4), and the A4 sheet's top margin says

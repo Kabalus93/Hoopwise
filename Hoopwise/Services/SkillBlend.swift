@@ -112,6 +112,78 @@ enum SkillBlend {
         static var current: Preset { Preset(rawValue: OrganizationStore.identity.ratingPreset) ?? .balanced }
     }
 
+    // MARK: What the data IS, in words (5 Dec 2026, Luther, on the Rating
+    // Preset page: "say explicitly what are the data that the app actually
+    // uses"). The one place these are written — kept beside the rules they
+    // describe, so a change to the model changes the words.
+
+    /// A kind of data the model reads, and what it weighs under a preset.
+    struct SourceNote: Identifiable, Equatable {
+        let id: String
+        let title: String
+        let detail: String
+    }
+
+    /// Everything the model reads, source by source.
+    static func sources(_ preset: Preset, chinese zh: Bool) -> [SourceNote] {
+        let rules = preset.rules
+        func n(_ v: Double) -> String { v == v.rounded() ? String(Int(v)) : String(format: "%.1f", v) }
+        return [
+            SourceNote(id: "games", title: zh ? "比赛数据" : "Game stats",
+                       detail: zh
+                        ? "现场记录的进球、助攻、抢断、盖帽、篮板和失误。计时的比赛按上场每分钟算，未计时的按每场算。失误只算记录过失误的比赛。每场比赛按 \(n(rules.gameSample)) 次训练投篮计。"
+                        : "Baskets, assists, steals, blocks, rebounds and turnovers scored on the live game screen. A minute on court in a game the clock timed, a game where it did not. Turnovers only from games where one was recorded. A game weighs \(n(rules.gameSample)) drill shots."),
+            SourceNote(id: "gameShots", title: zh ? "比赛投篮" : "Game shots",
+                       detail: zh
+                        ? "命中数 ÷ 出手数，只来自设置为「命中 + 不中」的比赛。每次出手按 \(n(rules.gameShotSample)) 次训练投篮计。"
+                        : "Made of attempted, only from games set to Makes + misses. A game shot weighs \(n(rules.gameShotSample)) drill shots."),
+            SourceNote(id: "shooting", title: zh ? "投篮记录训练" : "Tracked shooting drills",
+                       detail: zh
+                        ? "罚球、五点投篮、投篮图、急停跳投等：命中数 ÷ 出手数，每种测试分开比较。上篮和 Mikan 算终结。每次出手计 1。"
+                        : "Free throws, 5-spot, the shot chart, pull-ups and the rest: made of attempted, each test compared on its own. Lay-ups and Mikan count for Finishing. A shot weighs 1."),
+            SourceNote(id: "tracked", title: zh ? "你自己的记录训练" : "Your own tracked drills",
+                       detail: zh
+                        ? "你建的可记录训练的成绩，计入训练上关联的技能（主要技能全额，次要技能一半）。命中类按出手数计，计时或计数的每次成绩计 \(n(resultSample))。"
+                        : "Results of the tracked drills you created, for the skills linked on the drill (a main skill in full, a \"some\" skill at half). Made-of drills by their shots; a timed or counted result weighs \(n(resultSample))."),
+            SourceNote(id: "guide", title: zh ? "训练指南" : "The Guide",
+                       detail: zh
+                        ? "阶段测试（运球、脚步、传球、投篮）按记录训练的一半计。你在比赛环节给的三档评定（还没有 / 有时 / 多数时候）：团队防守和篮板算防守，团队进攻算球商，每次评定计 \(n(guideRatingSample))。"
+                        : "Phase checks (ball handling, footwork, passing, shooting) at half a tracked drill's weight. Your three-word ratings in the game block (not yet / sometimes / most of the time): team defence and rebounding count for Defense, team offence for Game IQ; a rating weighs \(n(guideRatingSample))."),
+        ]
+    }
+
+    /// What speaks for one skill.
+    static func feeds(_ axis: DrillAttribute, chinese zh: Bool) -> String {
+        switch axis {
+        case .ballHandling: zh ? "失误（半额）· 运球类记录训练 · 指南的运球测试" : "Turnovers (half weight) · its tracked drills · the Guide's ball-handling check"
+        case .passing: zh ? "助攻 · 失误（半额）· 传球类记录训练 · 指南的传球测试" : "Assists · turnovers (half weight) · its tracked drills · the Guide's passing check"
+        case .shooting: zh ? "训练投篮 · 比赛投篮 · 进球数" : "Drill shots · game shots · baskets"
+        case .finishing: zh ? "上篮和 Mikan 训练 · 指南 · 进球数" : "Lay-up and Mikan drills · the Guide · baskets"
+        case .playmaking: zh ? "参与得分中助攻所占的比例（助攻 ÷ 助攻加自己进球）" : "The share of their scoring plays that are assists (assists ÷ assists + own baskets)"
+        case .gameIQ: zh ? "指南的团队进攻评定 · 关联的记录训练" : "The Guide's team-offence ratings · its tracked drills"
+        case .defense: zh ? "抢断、盖帽、篮板（各自计算）· 指南的团队防守和篮板评定" : "Steals, blocks and rebounds, each on its own · the Guide's team-defence and rebounding ratings"
+        case .footwork: zh ? "脚步和体能类记录训练 · 指南的脚步测试" : "Its tracked drills · the Guide's footwork check"
+        }
+    }
+
+    /// When data counts at all — the same under every preset.
+    static func floors(chinese zh: Bool) -> [String] {
+        zh ? ["只算最近 \(windowDays / 7) 周的数据；比赛若不足，取最近 \(recentGames) 场；训练成绩取最近 \(recentResults) 次。",
+              "比赛数据需要至少 \(minimumGames) 场；同一种测试至少 \(Int(minimumTestShots)) 次出手，训练合计至少 \(Int(minimumDrillSample))。",
+              "每个数字都和同一训练班的学员比较，至少要有 \(minimumPeers) 人有同一项数据。",
+              "数据只会移动你给的评分：没有评分的技能不会有数值。"]
+           : ["Only the last \(windowDays / 7) weeks count; with few games there, the latest \(recentGames) games; for drills, the latest \(recentResults) results.",
+              "Game numbers need \(minimumGames) games; a test needs \(Int(minimumTestShots)) shots, and drills \(Int(minimumDrillSample)) in all.",
+              "Every number is compared with the athletes of the same class, and needs \(minimumPeers) of them to have it.",
+              "Data only moves a rating you gave: a skill you have not rated has no value."]
+    }
+
+    /// What the model does NOT read.
+    static func notUsed(chinese zh: Bool) -> String {
+        zh ? "不使用：出勤、胜负和比分、正负值、上场时间本身、本节最佳球员、训练计划的时间、身高体重。"
+           : "Not used: attendance, wins and scores, plus-minus, court time itself, Player of the session, plan time, measurements."
+    }
+
     /// What a preset sets. Everything else in the model is the same for all.
     struct Rules: Equatable, Sendable {
         /// The most of a skill the data may hold.
