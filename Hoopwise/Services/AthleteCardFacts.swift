@@ -62,16 +62,18 @@ struct AthleteCardFacts: Equatable {
     /// Whose plans `trained` reads: this month's classes, else every class.
     let trainedScope: TrainedScope
     let trainedClasses: Int
-    /// The coach's evaluation on the eight skills as 0…1 (rating ÷ 10) — the
-    /// card's second octagon line, "where they stand" (17 Nov 2026). Empty
-    /// until evaluated; unrated skills are absent.
+    /// The athlete's eight skills as 0…1 (÷ 10) — the card's octagon. Since
+    /// 5 Dec 2026 the BLENDED value (Services/SkillBlend.swift): the coach's
+    /// rating moved by what drills, games and the Guide show, by sample size;
+    /// the rating alone where there is no evidence, and for a private client.
+    /// Empty until evaluated; unrated skills are absent.
     let evaluation: [DrillAttribute: Double]
     /// THE GROUP on the same eight skills (27 Nov 2026, Luther, markup on the
     /// card's back: "make this a comparison against other players in the
-    /// group — dots is the group and blue is the athlete"): the average
-    /// rating (÷ 10) of the athlete's program-mates, the athlete included,
-    /// on each skill at least two of them are rated on. Empty without a
-    /// group program or ratings.
+    /// group — dots is the group and blue is the athlete"): the class's
+    /// average of the same blended values (÷ 10), the athlete included, on
+    /// each skill at least two of them are rated on. Empty without a group
+    /// class or ratings. The graph has these two shapes and no third.
     let groupEvaluation: [DrillAttribute: Double]
     /// How far (in rating points) the chart reaches either side of the
     /// group's average — the same for every card of a group, so two cards
@@ -167,6 +169,7 @@ struct AthleteCardFacts: Equatable {
     static func make(student: Student, players: [Player], programs: [Program], sessions: [SessionEvent],
                      drills: [DrillItem], categoryHex: String, coach: String, academy: String,
                      coachLine: String = "", backdropHex: String? = nil,
+                     blend: SkillBlend.ClassBlend? = nil,
                      now: Date = Date(), calendar: Calendar = .current, period: Period = .live,
                      chinese: Bool = AreaLanguage.isChinese(.playerCard)) -> AthleteCardFacts {
         let player = players.first { $0.studentId == student.id }
@@ -219,27 +222,32 @@ struct AthleteCardFacts: Equatable {
             scope = trained.count == 0 ? .none : .allTime
         }
 
-        // The group's average on each skill (two rated athletes or more).
-        // …and how far its athletes stand from that average at most: the
-        // chart's reach, the same on every card of the group.
+        // THE CLASS: each athlete's blended skills (SkillBlend — the rating
+        // moved by drills, games and the Guide), the class's average of them
+        // on each skill (two athletes or more), and how far its athletes
+        // stand from that average at most: the chart's reach, the same on
+        // every card of the class.
         var groupEvaluation: [DrillAttribute: Double] = [:]
         var groupRatings: [DrillAttribute: [Int]] = [:]
-        var widest = 0.0
         var mateIds: [UUID] = []
+        var own = player?.skills.axisShares ?? [:]
+        var groupSpread = 0.0
         if let program, program.programType != .privateSessions {
             mateIds = program.enrolledStudentIds
             let members = Set(program.enrolledStudentIds)
             let mates = players.filter { members.contains($0.studentId) }
-            for axis in DrillAttribute.allCases {
-                let ratings = mates.compactMap { $0.skills.rating(axis) }
-                groupRatings[axis] = ratings
-                guard ratings.count >= 2 else { continue }
-                let average = Double(ratings.reduce(0, +)) / Double(ratings.count)
-                groupEvaluation[axis] = average / 10
-                for rating in ratings { widest = max(widest, abs(Double(rating) - average)) }
+            for axis in DrillAttribute.allCases { groupRatings[axis] = mates.compactMap { $0.skills.rating(axis) } }
+            let classBlend = blend ?? SkillBlend.make(
+                members: Self.blendMembers(of: program, including: student.id),
+                evaluations: Dictionary(players.map { ($0.studentId, $0.skills) }, uniquingKeysWith: { a, _ in a }),
+                sessions: sessions, now: now, calendar: calendar)
+            let blended = classBlend.values(student.id)
+            if !blended.isEmpty { own = blended.mapValues { $0 / 10 } }
+            groupEvaluation = classBlend.average.mapValues { $0 / 10 }
+            if !groupEvaluation.isEmpty {
+                groupSpread = min(spreadRange.upperBound, max(spreadRange.lowerBound, classBlend.widest))
             }
         }
-        let groupSpread = groupEvaluation.isEmpty ? 0 : min(spreadRange.upperBound, max(spreadRange.lowerBound, widest))
 
         // Every class of theirs where attendance was taken, for the strengths.
         let markedEver = theirs.filter { session in
@@ -285,13 +293,21 @@ struct AthleteCardFacts: Equatable {
             trained: trained.values,
             trainedScope: scope,
             trainedClasses: trained.count,
-            evaluation: player?.skills.axisShares ?? [:],
+            evaluation: own,
             groupEvaluation: groupEvaluation,
             groupSpread: groupSpread,
             strengths: strengths,
             coachLine: coachLine.trimmingCharacters(in: .whitespacesAndNewlines),
             coach: coach,
             academy: academy)
+    }
+
+    /// Who a class's blend is worked out for: its enrolment, and the athlete
+    /// the card is for (a pointer to the class without a place on its roster).
+    static func blendMembers(of program: Program, including id: UUID? = nil) -> [UUID] {
+        var out = program.enrolledStudentIds
+        if let id, !out.contains(id) { out.append(id) }
+        return out
     }
 
     /// The average colour of a photo's four corners ("#RRGGBB"), read from a

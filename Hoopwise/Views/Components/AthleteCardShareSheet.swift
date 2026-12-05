@@ -17,7 +17,8 @@ extension DataManager {
     /// primary program).
     func athleteCard(for student: Student, coachLine: String = "", backdrop: CardBackdrop = .level,
                      levelProgram: UUID? = nil, now: Date = Date(),
-                     period: AthleteCardFacts.Period = .live) -> AthleteCardFacts {
+                     period: AthleteCardFacts.Period = .live,
+                     blend: SkillBlend.ClassBlend? = nil) -> AthleteCardFacts {
         let academy = ProgramGuideStore.academyName.trimmingCharacters(in: .whitespacesAndNewlines)
         let backdropHex: String
         switch backdrop {
@@ -27,7 +28,22 @@ extension DataManager {
         return AthleteCardFacts.make(
             student: student, players: players, programs: programs, sessions: sessionEvents, drills: drills,
             categoryHex: ageCategory(for: student)?.colorHex ?? "#007AFF",
-            coach: coach.name, academy: academy, coachLine: coachLine, backdropHex: backdropHex, now: now, period: period)
+            coach: coach.name, academy: academy, coachLine: coachLine, backdropHex: backdropHex,
+            blend: blend, now: now, period: period)
+    }
+
+    /// The class an athlete's card is compared with (as AthleteCardFacts picks it).
+    private func cardProgramId(of student: Student) -> UUID? {
+        (student.programId.flatMap { id in programs.first { $0.id == id } }
+            ?? programs.first { $0.enrolledStudentIds.contains(student.id) })?.id
+    }
+
+    /// A class's blended skills (Services/SkillBlend.swift), worked out once
+    /// for a whole sheet of cards.
+    func skillBlend(for program: Program, now: Date = Date()) -> SkillBlend.ClassBlend {
+        SkillBlend.make(members: program.enrolledStudentIds,
+                        evaluations: Dictionary(players.map { ($0.studentId, $0.skills) }, uniquingKeysWith: { a, _ in a }),
+                        sessions: sessionEvents, now: now)
     }
 
     /// Cards for everyone a session expects, plus anyone marked at it — the
@@ -50,10 +66,16 @@ extension DataManager {
     /// Cards for a program's enrolled athletes.
     func athleteCards(forProgram program: Program, backdrop: CardBackdrop = .level,
                       month: Date? = nil) -> [AthleteCardFacts] {
-        program.enrolledStudentIds.compactMap { id in students.first { $0.id == id } }
+        let blend = skillBlend(for: program)
+        return program.enrolledStudentIds.compactMap { id in students.first { $0.id == id } }
             .sorted { $0.primaryDisplayName < $1.primaryDisplayName }
-            .map { athleteCard(for: $0, backdrop: backdrop, levelProgram: program.id,
-                               period: month.map { .month($0) } ?? .byDate) }
+            // The class's blend only for cards whose class this is (an
+            // athlete whose own class is another one is compared there).
+            .map { student in
+                athleteCard(for: student, backdrop: backdrop, levelProgram: program.id,
+                            period: month.map { .month($0) } ?? .byDate,
+                            blend: cardProgramId(of: student) == program.id ? blend : nil)
+            }
     }
 }
 

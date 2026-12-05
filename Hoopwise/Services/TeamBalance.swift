@@ -6,13 +6,13 @@ import Foundation
 // power, defense, chemistry").
 //
 // Pure. A player's PROFILE is the eight octagon skills on 0…1:
-//  · the coach's rating (÷ 10) where the skill is rated;
-//  · EVIDENCE where the app has it, as a rank among the players in this
-//    game mapped to 0.3…0.8 — shooting: BASKETS a game (points ÷ the game's
-//    basket value) and their standing within each tracked shooting test;
-//    passing: assists a game; defense: steals + blocks a game (three games
-//    or more, as SkillEvidence);
-//  · both: 70 % rating, 30 % evidence.
+//  · the BLENDED skill (Services/SkillBlend.swift, ÷ 10) — the coach's rating
+//    moved by what drills, games and the Guide show, by sample size. Since
+//    5 Dec 2026 (Luther: "use the blended skill once, no second games term")
+//    this is the ONLY place games enter the balance: the separate 30 %
+//    game-rank evidence and the who-wins term in the cost are gone (both
+//    counted the same games a second time);
+//  · the rating alone where there is no evidence.
 // A skill with neither is UNKNOWN — it is left out of a team's average and
 // counts as the group's average when balancing, so a child nobody has
 // rated neither helps nor hurts a team.
@@ -37,58 +37,6 @@ enum TeamBalance {
         var known = false
     }
 
-    /// What the game numbers say about one player.
-    struct GameNumbers: Equatable {
-        var games = 0
-        /// Baskets, not points: points ÷ that game's basket value.
-        var points = 0.0
-        var assists = 0
-        var stocks = 0
-    }
-
-    static let minimumGames = 3
-    static let ratingWeight = 0.7
-
-    // MARK: Gathering
-
-    /// Per player: games played and their totals, one pass over the sessions.
-    static func gameNumbers(players: Set<UUID>, sessions: [SessionEvent]) -> [UUID: GameNumbers] {
-        var out: [UUID: GameNumbers] = [:]
-        for session in sessions where !SessionLifecycle.didNotHappen(session) {
-            for game in session.games where GameStatsReport.played(game) {
-                for (player, _) in game.participants where players.contains(player) {
-                    var n = out[player] ?? GameNumbers()
-                    n.games += 1
-                    if let line = game.stats(for: player) {
-                        n.points += Double(line.points) / Double(max(1, game.basketValue))
-                        n.assists += line.assists
-                        n.stocks += line.steals + line.blocks
-                    }
-                    out[player] = n
-                }
-            }
-        }
-        return out
-    }
-
-    /// Where each player stands in tracked shooting, 0 (lowest) … 1: their
-    /// rank WITHIN each test (same drill and setup — free throws are not
-    /// compared with threes) among the players who took it, averaged over
-    /// the tests they share with at least one other player.
-    static func shootingStandings(players: Set<UUID>, sessions: [SessionEvent]) -> [UUID: Double] {
-        var byTest: [String: [UUID: Double]] = [:]
-        for id in players {
-            for series in ShootingHistory.series(for: id, sessions: sessions) where series.setup.mode.isShare {
-                if let recent = series.recent() { byTest[series.setup.key, default: [:]][id] = recent }
-            }
-        }
-        var sum: [UUID: Double] = [:], count: [UUID: Int] = [:]
-        for values in byTest.values where values.count >= 2 {
-            for (id, p) in SkillLevel.percentiles(values) { sum[id, default: 0] += p; count[id, default: 0] += 1 }
-        }
-        return sum.reduce(into: [:]) { $0[$1.key] = $1.value / Double(count[$1.key] ?? 1) }
-    }
-
     /// Passer → scorer links between two players, either way.
     static func links(players: Set<UUID>, sessions: [SessionEvent]) -> [Pair: Int] {
         var out: [Pair: Int] = [:]
@@ -109,46 +57,18 @@ enum TeamBalance {
 
     // MARK: Profiles
 
-    /// A rank among the players who have the number, as 0.3…0.8. One player
-    /// alone has nobody to be ranked against.
-    static func evidence(_ values: [UUID: Double]) -> [UUID: Double] {
-        guard values.count >= 2 else { return [:] }
-        return SkillLevel.percentiles(values).mapValues { 0.3 + 0.5 * $0 }
-    }
-
     static func profiles(players: [UUID],
                          evaluations: [UUID: SkillsEvaluation],
                          tiers: [UUID: SkillTier],
-                         games: [UUID: GameNumbers],
-                         shooting: [UUID: Double]) -> [UUID: Profile] {
-        let played = games.filter { $0.value.games >= minimumGames }
-        func perGame(_ value: (GameNumbers) -> Double) -> [UUID: Double] {
-            evidence(played.mapValues { value($0) / Double($0.games) })
-        }
-        let points = perGame(\.points), assists = perGame { Double($0.assists) }, stocks = perGame { Double($0.stocks) }
-        // Already a standing (0…1) within each test.
-        let shots = shooting.mapValues { 0.3 + 0.5 * $0 }
-
+                         blend: SkillBlend.ClassBlend = SkillBlend.ClassBlend()) -> [UUID: Profile] {
         var out: [UUID: Profile] = [:]
         for id in players {
             var profile = Profile(id: id)
             for axis in DrillAttribute.allCases {
-                let rating = evaluations[id]?.rating(axis).map { Double($0) / 10 }
-                var seen: [Double] = []
-                switch axis {
-                case .shooting:
-                    if let v = points[id] { seen.append(v) }
-                    if let v = shots[id] { seen.append(v) }
-                case .passing: if let v = assists[id] { seen.append(v) }
-                case .defense: if let v = stocks[id] { seen.append(v) }
-                default: break
-                }
-                let shown = seen.isEmpty ? nil : seen.reduce(0, +) / Double(seen.count)
-                switch (rating, shown) {
-                case let (r?, e?): profile.axes[axis] = ratingWeight * r + (1 - ratingWeight) * e
-                case let (r?, nil): profile.axes[axis] = r
-                case let (nil, e?): profile.axes[axis] = e
-                default: break
+                if let value = blend.value(id, axis) {
+                    profile.axes[axis] = value / 10
+                } else if let rating = evaluations[id]?.rating(axis) {
+                    profile.axes[axis] = Double(rating) / 10
                 }
             }
             let skills = profile.axes.isEmpty ? nil
@@ -223,7 +143,7 @@ enum TeamBalance {
 
     /// How uneven a split is — 0 is perfectly even.
     static func cost(_ teams: [[UUID]], profiles: [UUID: Profile], links: [Pair: Int],
-                     groupAxes: [DrillAttribute: Double], results: [UUID: Double] = [:]) -> Double {
+                     groupAxes: [DrillAttribute: Double]) -> Double {
         guard teams.count >= 2 else { return 0 }
         func spread(_ values: [Double]) -> Double { (values.max() ?? 0) - (values.min() ?? 0) }
         func mean(_ values: [Double]) -> Double { values.isEmpty ? 0 : values.reduce(0, +) / Double(values.count) }
@@ -248,21 +168,14 @@ enum TeamBalance {
             }
             chemistry = spread(inside) / Double(total)
         }
-        // RESULTS (28 Nov 2026): the ratings past games give each player
-        // (GameImpact.ratings, in baskets of margin). Two baskets between the
-        // teams' averages weighs like a whole point of strength.
-        var outcome = 0.0
-        if !results.isEmpty {
-            outcome = spread(teams.map { team in mean(team.map { results[$0] ?? 0 }) }) / 2
-        }
-        return 3 * strength + 2 * skills + 0.5 * chemistry + 1.5 * outcome
+        return 3 * strength + 2 * skills + 0.5 * chemistry
     }
 
     /// The players split into `teamCount` teams, sizes at most one apart,
     /// each team's strongest first (they take the starter slots).
     /// Deterministic: the same players and data give the same teams.
     static func balanced(players: [UUID], teamCount: Int, profiles: [UUID: Profile],
-                         links: [Pair: Int] = [:], results: [UUID: Double] = [:]) -> [[UUID]] {
+                         links: [Pair: Int] = [:]) -> [[UUID]] {
         guard teamCount >= 1 else { return [] }
         func strength(_ id: UUID) -> Double { profiles[id]?.strength ?? 0.5 }
         let order = players.sorted {
@@ -281,7 +194,7 @@ enum TeamBalance {
             if !values.isEmpty { groupAxes[axis] = values.reduce(0, +) / Double(values.count) }
         }
 
-        var best = cost(teams, profiles: profiles, links: links, groupAxes: groupAxes, results: results)
+        var best = cost(teams, profiles: profiles, links: links, groupAxes: groupAxes)
         var passes = 0
         while passes < 60 {
             passes += 1
@@ -293,7 +206,7 @@ enum TeamBalance {
                             var trial = teams
                             trial[i][a] = teams[j][b]
                             trial[j][b] = teams[i][a]
-                            let c = cost(trial, profiles: profiles, links: links, groupAxes: groupAxes, results: results)
+                            let c = cost(trial, profiles: profiles, links: links, groupAxes: groupAxes)
                             if c < (improved?.cost ?? best) - 1e-9 { improved = (c, trial) }
                         }
                     }

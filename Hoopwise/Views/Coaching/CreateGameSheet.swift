@@ -736,8 +736,13 @@ struct CreateGameSheet: View {
         let ids = enrolledStudents.map(\.id)
         let pool = Set(ids)
         let sessions = dataManager.sessionEvents
+        // The blended skill is worked out within the CLASS (its enrolment
+        // and whoever is in this game) — games enter the balance there, once.
+        let enrolled = dataManager.programs.first { $0.id == session.programId }?.enrolledStudentIds ?? []
+        let members = enrolled + ids.filter { !enrolled.contains($0) }
+        let memberSet = Set(members)
         var evaluations: [UUID: SkillsEvaluation] = [:]
-        for player in dataManager.players where pool.contains(player.studentId) {
+        for player in dataManager.players where memberSet.contains(player.studentId) {
             evaluations[player.studentId] = player.skills
         }
         var tiers: [UUID: SkillTier] = [:]
@@ -745,8 +750,7 @@ struct CreateGameSheet: View {
             if let tier = dataManager.skillTier(for: id, program: session.programId) { tiers[id] = tier }
         }
         profiles = TeamBalance.profiles(players: ids, evaluations: evaluations, tiers: tiers,
-                                        games: TeamBalance.gameNumbers(players: pool, sessions: sessions),
-                                        shooting: TeamBalance.shootingStandings(players: pool, sessions: sessions))
+                                        blend: SkillBlend.make(members: members, evaluations: evaluations, sessions: sessions))
         chemistryLinks = TeamBalance.links(players: pool, sessions: sessions)
         // Results: this program's games (every game for a one-off session).
         let scope = session.programId.map { id in sessions.filter { $0.programId == id } } ?? sessions
@@ -787,10 +791,8 @@ struct CreateGameSheet: View {
         let pool = balancePool
         guard teams.count >= 2, pool.count >= teams.count else { return }
         beforeBalance = (teams, unassignedIds, benchIds)
-        // Results join the balance once there are enough games to trust them.
         let split = TeamBalance.balanced(players: pool, teamCount: teams.count,
-                                         profiles: profiles, links: chemistryLinks,
-                                         results: pastGames.count >= GameImpact.minimumGames ? resultRatings : [:])
+                                         profiles: profiles, links: chemistryLinks)
         withAnimation(.snappy(duration: 0.3)) {
             benchIds = []
             for i in teams.indices {

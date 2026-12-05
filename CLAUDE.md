@@ -6909,6 +6909,73 @@ changed. Test: ProgramListGroupTests. Not looked at on screen.
   gains a property, so a new field cannot be silently un-persisted again.
 - SessionEvent.init no longer invents a random Unsplash headerImageURL.
 
+## The blended skill: one evidence model for the eight skills (5 Dec 2026, Luther)
+An audit he asked for found that the card's skill graph was drawn from his
+RATINGS ALONE: games, tracked drills and Guide ratings never moved it. His
+decisions, in three phases — (1) the evidence model, drill shooting and the
+graph [DONE, below]; (2) steal attribution (drag STL onto who lost the ball =
+steal + turnover; skippable) and a separate TO button, turnovers at half
+weight each into Ball handling and Passing plus a "Ball security" line
+(turnovers a minute); (3) the three pages — game page = this session only,
+class page = Insights (group focus, private-session candidates, rating v
+data), athlete page = "Why this graph". Rules for (3): numbers before
+sentences, ONE accent colour, no verdict from tiny samples, tap a line for
+its evidence.
+- Services/SkillBlend.swift (pure): `SkillBlend.make(members:evaluations:
+  sessions:now:)` → `ClassBlend` (each athlete's `Skill` per axis: rating,
+  signals, evidence, weight, sample, value; `average` = the class's average of
+  the blended values; `widest`).
+  blended = (1 − w) × rating + w × what the data points at.
+  · Every signal is a DISTANCE from the class's average in class spreads
+    (±2), within ONE test at a time. A spread of evidence = a spread of the
+    coach's own ratings in that class (1…2 points), from the class's average
+    rating.
+  · w = sample ÷ (sample + 100), at most a half. Sample: a drill shot 1, a
+    GAME SHOT 2 ("games are what we train for"), a game 6, a timed / counted
+    drill result 10, a Guide check half a counted drill's, a Guide rating 5.
+  · Floors: 5 games; 20 of sample from drills; 10 from the Guide; 10 shots in
+    one test; a signal is compared only when 4 class-mates have it.
+  · Recent: games of the last 8 weeks, or the latest 10 when that is more;
+    drill / Guide results of the last 8 weeks, else the latest 3.
+  · PEERS ARE THE CLASS for every source. An athlete's games count wherever
+    they were played.
+  · An UNRATED skill has no value (the data moves a rating, it never stands
+    in for one). His rating is never rewritten.
+  · Per minute: court seconds in a timed game; an untimed game credits its
+    length to everyone who played.
+- Which evidence feeds which skill: SHOOTING drill shots + game shots per
+  test, baskets a minute (points feed Shooting and Finishing — accepted);
+  FINISHING drills · Guide · baskets a minute at 33 / 33 / 34, a source under
+  its floor giving its share to the others; PASSING assists a minute + its
+  drills / Guide check; PLAYMAKING assists ÷ (assists + own baskets), ≥ 5
+  (assists feed two skills — accepted); DEFENSE steals, blocks and REBOUNDS a
+  minute as three separate signals sharing the games' sample (he chose Defense
+  over a ninth skill: "short kids earn them … they're proud of it") + the
+  Guide's team-defence and rebounding words; BALL HANDLING, FOOTWORK their
+  drills and Guide checks; GAME IQ the Guide's team-offence words (my
+  mapping). The Guide's measured checks come in as tracked drills at half
+  weight; its three words (0 / ½ / 1) are weighted by the rung's stage.
+- THE GRAPH (card back, in app, image, A4): exactly TWO shapes — the athlete
+  = blended values, the class = the class's average of blended values
+  (`AthleteCardFacts.evaluation` / `groupEvaluation` / `groupSpread` now hold
+  these; `make(blend:)` takes a class's blend worked out once for a sheet).
+  Parents see the blended value (his yes). A private client keeps the ratings.
+- TEAM BALANCE reads the blended skill ONCE: `TeamBalance.profiles(…blend:)`;
+  the 30 % game-rank evidence (gameNumbers, shootingStandings) and the
+  who-wins term in `cost` are deleted. The prediction line on Create Game stays.
+- BEFORE / AFTER: athlete profile, under the card → "Graph: before / after"
+  (`athlete.blendReview`, Views/Components/SkillBlendReview.swift): the graph
+  from ratings alone beside the graph now, each skill's You · Data · Weight ·
+  Now with its evidence lines ("too few, not counted" under a floor), and a
+  menu to step through the class. A REVIEW TOOL for phase 1 — "Why this
+  graph" (phase 3) replaces it.
+- NOT CHANGED, told to Luther: the skill LEVEL is still ratings 65 % + game
+  production 35 %; the strengths' "<skill> stands out" still ranks ratings;
+  the evaluation card's evidence lines still rank drills within the school
+  grade (phase 3 replaces them).
+Tests: SkillBlendTests (TEST_RUNNER_HOOPWISE_RENDER_BLEND=1 writes sample
+before/after pictures), TeamBalanceTests.
+
 ## Build commands — ALWAYS through ~/.claude/bin/xcb (4 Dec 2026, Luther)
 The Mac has 16 GB. On 4 Dec 2026 three Claude sessions built at once: five
 swift-frontend processes took ~21 GB, swap reached 9.5 GB and the Mac ran out

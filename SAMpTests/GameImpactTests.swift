@@ -167,15 +167,4 @@ final class GameImpactTests: XCTestCase {
         }
         XCTAssertNil(GameImpact.watch(sessions: duel).dependence)
     }
-
-    func testResultsJoinTheTeamBalance() {
-        // Eight players nobody has rated; the games say two of them carry
-        // their teams. A balance on results splits them.
-        let players = (1...8).map(id)
-        let profiles = TeamBalance.profiles(players: players, evaluations: [:], tiers: [:], games: [:], shooting: [:])
-        var results = Dictionary(uniqueKeysWithValues: players.map { ($0, 0.0) })
-        results[players[0]] = 6; results[players[1]] = 6
-        let teams = TeamBalance.balanced(players: players, teamCount: 2, profiles: profiles, results: results)
-        XCTAssertNotEqual(teams[0].contains(players[0]), teams[0].contains(players[1]), "one carrier a team")
-    }
 }

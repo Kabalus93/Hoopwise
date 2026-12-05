@@ -65,6 +65,10 @@ struct StudentDetailView: View {
                 SkillLevelMark(studentId: student.id)
                     .padding(.top, 10)
                 }
+                // The graph before and after the evidence model (5 Dec 2026,
+                // a review tool until "Why this graph" takes its place).
+                SkillBlendReviewButton(student: student)
+                    .padding(.top, 8)
                 
                 // Quick stats row
                 quickStatsRow

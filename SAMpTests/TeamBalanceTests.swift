@@ -17,9 +17,8 @@ final class TeamBalanceTests: XCTestCase {
     }
 
     private func profiles(_ evaluations: [UUID: SkillsEvaluation], tiers: [UUID: SkillTier] = [:],
-                          games: [UUID: TeamBalance.GameNumbers] = [:], shooting: [UUID: Double] = [:],
                           players: [UUID]) -> [UUID: TeamBalance.Profile] {
-        TeamBalance.profiles(players: players, evaluations: evaluations, tiers: tiers, games: games, shooting: shooting)
+        TeamBalance.profiles(players: players, evaluations: evaluations, tiers: tiers)
     }
 
     func testAProfileIsTheRatingsAndAnUnratedPlayerIsTheMiddle() {
@@ -33,33 +32,17 @@ final class TeamBalanceTests: XCTestCase {
         XCTAssertEqual(p[b]?.known, false)
     }
 
-    func testGamesAndShootingGiveEvidenceWhereNothingIsRated() {
-        let a = id(1), b = id(2), c = id(3)
-        let games: [UUID: TeamBalance.GameNumbers] = [
-            a: .init(games: 4, points: 40, assists: 0, stocks: 8),
-            b: .init(games: 4, points: 8, assists: 12, stocks: 0),
-            c: .init(games: 2, points: 90, assists: 90, stocks: 90),   // too few games
-        ]
-        let p = profiles([:], games: games, shooting: [a: 0, b: 1], players: [a, b, c])
-        // a scores more, b stands higher in the shooting tests: the two meet in the middle.
-        XCTAssertEqual(p[a]?.axes[.shooting] ?? 0, 0.55, accuracy: 0.001)
-        XCTAssertEqual(p[b]?.axes[.shooting] ?? 0, 0.55, accuracy: 0.001)
-        XCTAssertEqual(p[a]?.axes[.defense] ?? 0, 0.8, accuracy: 0.001)
-        XCTAssertEqual(p[b]?.axes[.passing] ?? 0, 0.8, accuracy: 0.001)
-        XCTAssertNil(p[a]?.axes[.footwork])
-        XCTAssertEqual(p[c]?.known, false)
-    }
+    // (Games and drills enter through the blended skill — SkillBlendTests.
+    // testTeamBalanceReadsTheBlendedSkillOnce; the separate game-rank
+    // evidence and the who-wins term are gone, 5 Dec 2026.)
 
-    func testARatingOutweighsEvidenceAndTheLevelOnlyStandsInForNoSkills() {
-        let a = id(1), b = id(2)
-        let games: [UUID: TeamBalance.GameNumbers] = [a: .init(games: 3, points: 30), b: .init(games: 3, points: 3)]
-        let p = profiles([a: evaluation([.shooting: 4])], tiers: [a: .best], games: games, players: [a, b])
-        // 70 % of 0.4 + 30 % of 0.8.
-        XCTAssertEqual(p[a]?.axes[.shooting] ?? 0, 0.52, accuracy: 0.001)
+    func testTheLevelOnlyStandsInForNoSkills() {
+        let a = id(1)
+        let p = profiles([a: evaluation([.shooting: 4])], tiers: [a: .best], players: [a])
+        XCTAssertEqual(p[a]?.axes[.shooting] ?? 0, 0.4, accuracy: 0.001)
         // Strength is the known skills; the level is built from the same
         // data and is not added on top.
-        let skills = (p[a]?.axes.values.reduce(0, +) ?? 0) / Double(p[a]?.axes.count ?? 1)
-        XCTAssertEqual(p[a]?.strength ?? 0, skills, accuracy: 0.001)
+        XCTAssertEqual(p[a]?.strength ?? 0, 0.4, accuracy: 0.001)
         // Nothing known but a level: the level stands in.
         let c = id(3)
         let alone = profiles([:], tiers: [c: .best], players: [c])
