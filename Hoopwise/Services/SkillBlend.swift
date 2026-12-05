@@ -122,6 +122,11 @@ enum SkillBlend {
         var athletes: [UUID: [DrillAttribute: Skill]] = [:]
         /// The class's average of the blended values (two athletes or more).
         var average: [DrillAttribute: Double] = [:]
+        /// What was found for each athlete before any floor: the recent games
+        /// read, and the numbers worked out from games, drills and the Guide.
+        /// For saying why nothing moved — never part of a value.
+        var gamesFound: [UUID: Int] = [:]
+        var readingsFound: [UUID: Int] = [:]
 
         func skill(_ id: UUID, _ axis: DrillAttribute) -> Skill? { athletes[id]?[axis] }
         func value(_ id: UUID, _ axis: DrillAttribute) -> Double? { athletes[id]?[axis]?.value }
@@ -286,12 +291,14 @@ enum SkillBlend {
         // MARK: Each athlete's numbers
 
         var readings: [UUID: [Reading]] = [:]
+        var gamesFound: [UUID: Int] = [:]
 
         for (id, all) in games {
             let ordered = all.sorted { $0.date > $1.date }
             let inWindow = ordered.filter { $0.date >= start }
             let used = inWindow.count >= recentGames ? inWindow : Array(ordered.prefix(recentGames))
             let count = Double(used.count)
+            gamesFound[id] = used.count
             let minutes = used.reduce(0) { $0 + $1.minutes }
             let baskets = used.reduce(0) { $0 + $1.baskets }
             let assists = Double(used.reduce(0) { $0 + $1.assists })
@@ -385,6 +392,8 @@ enum SkillBlend {
         }
 
         var out = ClassBlend()
+        out.gamesFound = gamesFound
+        out.readingsFound = readings.mapValues(\.count)
         for id in members {
             var skills: [DrillAttribute: Skill] = [:]
             for axis in DrillAttribute.allCases {

@@ -34,8 +34,7 @@ extension DataManager {
 
     /// The class an athlete's card is compared with (as AthleteCardFacts picks it).
     private func cardProgramId(of student: Student) -> UUID? {
-        (student.programId.flatMap { id in programs.first { $0.id == id } }
-            ?? programs.first { $0.enrolledStudentIds.contains(student.id) })?.id
+        AthleteCardFacts.comparisonClass(of: student, in: programs)?.id
     }
 
     /// A class's blended skills (Services/SkillBlend.swift), worked out once

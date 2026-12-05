@@ -20,6 +20,52 @@ struct SkillBlendReview {
     let after: [DrillAttribute: Double]
     let afterHasClass: Bool
     let skills: [DrillAttribute: SkillBlend.Skill]
+    /// Every class-mate's blended skills, for the class menu.
+    var classSkills: [UUID: [DrillAttribute: SkillBlend.Skill]] = [:]
+    /// Found before any floor: the athlete's recent games, and their numbers
+    /// from games, drills and the Guide.
+    var gamesFound = 0
+    var readingsFound = 0
+
+    struct Move: Equatable {
+        let axis: DrillAttribute
+        let rating: Int
+        let value: Double
+    }
+
+    /// The skills the data moved (a tenth of a point or more), biggest first.
+    static func moves(_ skills: [DrillAttribute: SkillBlend.Skill]) -> [Move] {
+        DrillAttribute.allCases.compactMap { axis -> Move? in
+            guard let skill = skills[axis], let rating = skill.rating, let value = skill.value,
+                  abs(value - Double(rating)) >= 0.05 else { return nil }
+            return Move(axis: axis, rating: rating, value: value)
+        }
+        .sorted { abs($0.value - Double($0.rating)) > abs($1.value - Double($1.rating)) }
+    }
+
+    var moves: [Move] { Self.moves(skills) }
+    var isRated: Bool { skills.values.contains { $0.rating != nil } }
+    var signalCount: Int { skills.values.reduce(0) { $0 + $1.signals.count } }
+    var countedCount: Int { skills.values.reduce(0) { $0 + $1.signals.filter(\.counted).count } }
+
+    /// One line: what the data did to this athlete's graph, or why nothing.
+    func summary(chinese: Bool) -> String {
+        if !isRated { return chinese ? "尚未评分：数据只会移动评分" : "Not rated yet: data only moves a rating" }
+        if let top = moves.first {
+            let lead = "\(top.axis.title(chinese: chinese)) \(top.rating) → \(String(format: "%.1f", top.value))"
+            return chinese ? "数据移动了 \(moves.count) 项技能 · \(lead)"
+                           : "\(moves.count) of 8 skills moved by data · \(lead)"
+        }
+        if countedCount > 0 { return chinese ? "数据与你的评分一致：图没有变化" : "The data agrees with your ratings: no change" }
+        if gamesFound > 0, gamesFound < SkillBlend.minimumGames {
+            return chinese ? "已有 \(gamesFound) 场比赛，满 \(SkillBlend.minimumGames) 场才计入：图与你的评分相同"
+                           : "\(gamesFound) of the \(SkillBlend.minimumGames) games needed: the graph is your ratings"
+        }
+        if signalCount > 0 || readingsFound > 0 {
+            return chinese ? "数据太少，尚未计入：图与你的评分相同" : "Data too thin to count yet: the graph is your ratings"
+        }
+        return chinese ? "还没有数据：图与你的评分相同" : "No data yet: the graph is your ratings"
+    }
 
     /// The card's own drawing rule: the class's average is the middle ring,
     /// the athlete by their distance from it, the edge `reach` points away.
@@ -58,33 +104,61 @@ struct SkillBlendReview {
         return SkillBlendReview(studentId: student.id, className: program.name, members: members,
                                 before: before.shape, beforeHasClass: before.againstClass,
                                 after: after.shape, afterHasClass: after.againstClass,
-                                skills: blend.athletes[student.id] ?? [:])
+                                skills: blend.athletes[student.id] ?? [:],
+                                classSkills: blend.athletes,
+                                gamesFound: blend.gamesFound[student.id] ?? 0,
+                                readingsFound: blend.readingsFound[student.id] ?? 0)
     }
 }
 
-/// The button under the card on the athlete profile.
+/// The row under the card (athlete profile and Quick Peep): what the data did
+/// to this athlete's graph, in one line; a tap opens the before / after.
 struct SkillBlendReviewButton: View {
     let student: Student
     @EnvironmentObject private var dataManager: DataManager
     @State private var showing = false
+    @State private var review: SkillBlendReview?
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
-    private var program: Program? { SkillBlendReviewSheet.program(of: student, in: dataManager.programs) }
+    private var program: Program? { AthleteCardFacts.comparisonClass(of: student, in: dataManager.programs) }
 
     var body: some View {
-        if program != nil {
+        if let program {
             Button { showing = true } label: {
-                Label(isChinese ? "技能图：之前 / 现在" : "Graph: before / after", systemImage: "square.split.2x1")
-                    .font(.footnote.weight(.semibold))
-                    .padding(.horizontal, 12).padding(.vertical, 7)
-                    .filmGlass(.regular, in: .capsule)
+                HStack(spacing: 10) {
+                    Image(systemName: "square.split.2x1")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Color.accentColor)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(isChinese ? "技能图：之前 / 现在" : "Skill graph: before / after")
+                            .font(.subheadline.weight(.semibold))
+                        Text(review?.summary(chinese: isChinese) ?? program.name)
+                            .font(.caption).foregroundStyle(.secondary)
+                            .lineLimit(2).multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 4)
+                    Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                }
+                .padding(.horizontal, 14).padding(.vertical, 10)
+                .frame(maxWidth: 420, alignment: .leading)
+                .filmGlass(.regular, in: .rect(cornerRadius: 14))
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("athlete.blendReview")
+            .task(id: reviewKey) {
+                review = SkillBlendReview.make(student: student, program: program, players: dataManager.players,
+                                               sessions: dataManager.sessionEvents)
+            }
             .sheet(isPresented: $showing) {
                 SkillBlendReviewSheet(student: student).environmentObject(dataManager)
             }
         }
+    }
+
+    /// Worked out again when the athlete, the class or the store changes.
+    private var reviewKey: String {
+        "\(student.id)|\(program?.id.uuidString ?? "")|\(dataManager.sessionEvents.count)|\(dataManager.players.count)"
     }
 }
 
@@ -101,10 +175,14 @@ struct SkillBlendReviewSheet: View {
     /// The class the card compares the athlete with (as AthleteCardFacts picks
     /// it); nil for a private client.
     static func program(of student: Student, in programs: [Program]) -> Program? {
-        let program = student.programId.flatMap { id in programs.first { $0.id == id } }
-            ?? programs.first { $0.enrolledStudentIds.contains(student.id) }
-        guard let program, program.programType != .privateSessions else { return nil }
-        return program
+        AthleteCardFacts.comparisonClass(of: student, in: programs)
+    }
+
+    /// A class-mate's line in the menu: the name and how many skills moved.
+    private func menuTitle(_ mate: Student) -> String {
+        let moved = SkillBlendReview.moves(review?.classSkills[mate.id] ?? [:]).count
+        guard moved > 0 else { return mate.primaryDisplayName }
+        return isChinese ? "\(mate.primaryDisplayName) · 移动 \(moved) 项" : "\(mate.primaryDisplayName) · \(moved) moved"
     }
 
     private var classMates: [Student] {
@@ -134,10 +212,11 @@ struct SkillBlendReviewSheet: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
                         ForEach(classMates) { mate in
-                            Button(mate.primaryDisplayName) { student = mate }
+                            Button(menuTitle(mate)) { student = mate }
                         }
                     } label: {
                         Label(review?.className ?? "", systemImage: "person.2")
+                            .labelStyle(.titleAndIcon)
                     }
                     .accessibilityIdentifier("blendReview.athlete")
                 }
@@ -169,6 +248,7 @@ struct SkillBlendReviewBody: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
+            verdict
             graphs
             table
             Text(isChinese
@@ -177,6 +257,30 @@ struct SkillBlendReviewBody: View {
                 .font(.footnote).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    /// The answer first: what moved, or why nothing did.
+    private var verdict: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(review.summary(chinese: isChinese))
+                .font(.headline)
+                .fixedSize(horizontal: false, vertical: true)
+            if review.isRated, review.moves.isEmpty {
+                Text(isChinese
+                     ? "要计入：最近 8 周（或最近 10 场）至少 5 场比赛；同一项测试至少 20 次训练投篮，或两次计时 / 计数成绩；训练指南至少两次评定；并且班里至少四名学员有同一项数据。下面每项技能列出已找到的数据。"
+                     : "To count: 5 games in the last 8 weeks (or the latest 10); 20 drill shots in one test, or two timed or counted results; two Guide ratings; and four class-mates with the same measure. What was found is listed under each skill.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if review.moves.count > 1 {
+                Text(review.moves.dropFirst().map {
+                    "\($0.axis.title(chinese: isChinese)) \($0.rating) → \(String(format: "%.1f", $0.value))"
+                }.joined(separator: " · "))
+                    .font(.footnote).foregroundStyle(.secondary).monospacedDigit()
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("blendReview.verdict")
     }
 
     private var graphs: some View {

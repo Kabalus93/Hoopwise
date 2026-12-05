@@ -68,7 +68,8 @@ struct StudentDetailView: View {
                 // The graph before and after the evidence model (5 Dec 2026,
                 // a review tool until "Why this graph" takes its place).
                 SkillBlendReviewButton(student: student)
-                    .padding(.top, 8)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 10)
                 
                 // Quick stats row
                 quickStatsRow

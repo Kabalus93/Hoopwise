@@ -367,6 +367,49 @@ final class SkillBlendTests: XCTestCase {
         let top = SkillBlendReview.make(student: students[0], program: program, players: players, sessions: sessions, now: now)
         XCTAssertGreaterThan(top.skills[.shooting]?.value ?? 0, 5)
         XCTAssertGreaterThan(top.skills[.defense]?.value ?? 0, 5)
+        // The row under the card says it in one line, and names the biggest move.
+        XCTAssertFalse(top.moves.isEmpty)
+        XCTAssertTrue(top.summary(chinese: false).contains("skills moved by data"), top.summary(chinese: false))
+        XCTAssertEqual(top.classSkills.count, 8, "the class menu counts every class-mate's moves")
         if write { print("BLEND SAMPLES: \(folder.path)") }
+    }
+
+    /// Nothing moved must say why: no data, data too thin, or not rated.
+    func testTheRowSaysWhyNothingMoved() {
+        let students = (0..<5).map { Student(name: "Athlete \($0)") }
+        let ids = students.map(\.id)
+        var program = Program(name: "U10", ageGroup: .u10)
+        program.enrolledStudentIds = ids
+        let players = ids.dropLast().map { id -> Player in
+            var p = Player(studentId: id)
+            for axis in DrillAttribute.allCases { p.skills.setRating(5, for: axis) }
+            return p
+        } + [Player(studentId: ids[4])]
+        let none = SkillBlendReview.make(student: students[0], program: program, players: players, sessions: [], now: now)
+        XCTAssertTrue(none.moves.isEmpty)
+        XCTAssertEqual(none.summary(chinese: false), "No data yet: the graph is your ratings")
+        // One game each: found, under the five-game floor — said, not hidden.
+        let thin = SkillBlendReview.make(student: students[0], program: program, players: players,
+                                         sessions: [game(day: 1, Dictionary(uniqueKeysWithValues: ids.map { ($0, Line(points: 2, rebounds: 1)) }))],
+                                         now: now)
+        XCTAssertTrue(thin.moves.isEmpty)
+        XCTAssertEqual(thin.summary(chinese: false), "1 of the 5 games needed: the graph is your ratings")
+        let unrated = SkillBlendReview.make(student: students[4], program: program, players: players, sessions: [], now: now)
+        XCTAssertEqual(unrated.summary(chinese: false), "Not rated yet: data only moves a rating")
+    }
+
+    /// A private client who also trains in a group is compared with the group.
+    func testAPrivateClientInAGroupIsComparedWithTheGroup() {
+        var student = Student(name: "Athlete")
+        var lessons = Program(name: "Private · Athlete", ageGroup: .u10)
+        lessons.programType = .privateSessions
+        lessons.enrolledStudentIds = [student.id]
+        var group = Program(name: "U10", ageGroup: .u10)
+        group.enrolledStudentIds = [student.id]
+        student.programId = lessons.id
+        XCTAssertEqual(AthleteCardFacts.comparisonClass(of: student, in: [lessons, group])?.id, group.id)
+        XCTAssertNil(AthleteCardFacts.comparisonClass(of: student, in: [lessons]), "private only: no class")
+        student.programId = group.id
+        XCTAssertEqual(AthleteCardFacts.comparisonClass(of: student, in: [lessons, group])?.id, group.id)
     }
 }

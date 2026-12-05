@@ -486,12 +486,17 @@ struct StudentQuickPeepView: View {
     /// header the profile opens on.
     @ViewBuilder private var peepCard: some View {
         if FilmRoom.isOn {
-            MacAthleteHeader(student: student)
+            VStack(spacing: 10) {
+                MacAthleteHeader(student: student)
+                SkillBlendReviewButton(student: student)
+            }
         } else {
             VStack(spacing: 10) {
                 AthleteCardFlip(student: student)
                 // Their level in the group, for the coach — beside the card, not on it.
                 SkillLevelMark(studentId: student.id)
+                // What the data did to the graph on the card's back.
+                SkillBlendReviewButton(student: student)
             }
         }
     }

@@ -232,7 +232,7 @@ struct AthleteCardFacts: Equatable {
         var mateIds: [UUID] = []
         var own = player?.skills.axisShares ?? [:]
         var groupSpread = 0.0
-        if let program, program.programType != .privateSessions {
+        if let program = Self.comparisonClass(of: student, in: programs) {
             mateIds = program.enrolledStudentIds
             let members = Set(program.enrolledStudentIds)
             let mates = players.filter { members.contains($0.studentId) }
@@ -300,6 +300,15 @@ struct AthleteCardFacts: Equatable {
             coachLine: coachLine.trimmingCharacters(in: .whitespacesAndNewlines),
             coach: coach,
             academy: academy)
+    }
+
+    /// The class an athlete is compared with: their own class; when that is
+    /// their private lessons (or they have none), the first group class that
+    /// has them. nil = a private client only — no class to stand against.
+    static func comparisonClass(of student: Student, in programs: [Program]) -> Program? {
+        if let own = student.programId.flatMap({ id in programs.first { $0.id == id } }),
+           own.programType != .privateSessions { return own }
+        return programs.first { $0.programType != .privateSessions && $0.enrolledStudentIds.contains(student.id) }
     }
 
     /// Who a class's blend is worked out for: its enrolment, and the athlete

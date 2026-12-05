@@ -6963,12 +6963,24 @@ its evidence.
 - TEAM BALANCE reads the blended skill ONCE: `TeamBalance.profiles(…blend:)`;
   the 30 % game-rank evidence (gameNumbers, shootingStandings) and the
   who-wins term in `cost` are deleted. The prediction line on Create Game stays.
-- BEFORE / AFTER: athlete profile, under the card → "Graph: before / after"
-  (`athlete.blendReview`, Views/Components/SkillBlendReview.swift): the graph
-  from ratings alone beside the graph now, each skill's You · Data · Weight ·
-  Now with its evidence lines ("too few, not counted" under a floor), and a
-  menu to step through the class. A REVIEW TOOL for phase 1 — "Why this
-  graph" (phase 3) replaces it.
+- BEFORE / AFTER (Views/Components/SkillBlendReview.swift): a ROW under the
+  card on the athlete profile AND in the Quick Peep (`athlete.blendReview`,
+  "Skill graph: before / after") whose second line says what the data did —
+  "3 of 8 skills moved by data · Defense 6 → 6.8", or why nothing ("Not rated
+  yet", "3 of the 5 games needed", "Data too thin to count yet", "No data
+  yet", "The data agrees with your ratings"; `SkillBlendReview.summary`,
+  from `ClassBlend.gamesFound` / `readingsFound` — what was found before any
+  floor). A tap opens the sheet: that line as a headline (with the floors
+  spelled out when nothing moved), the graph from ratings alone beside the
+  graph now, each skill's You · Data · Weight · Now with its evidence lines,
+  and a class menu naming how many skills moved for each class-mate. A REVIEW
+  TOOL for phase 1 — "Why this graph" (phase 3) replaces it. (Build 206 had
+  it only as a small pill on the Athletes-tab profile; Luther: "can't see
+  anything changed or to check".)
+- THE CLASS AN ATHLETE IS COMPARED WITH: `AthleteCardFacts.comparisonClass` —
+  their own class; when that is their private lessons, the first group class
+  that has them (a private client who later joined a group kept the private
+  class as primary and got no class graph); nil = private only.
 - NOT CHANGED, told to Luther: the skill LEVEL is still ratings 65 % + game
   production 35 %; the strengths' "<skill> stands out" still ranks ratings;
   the evaluation card's evidence lines still rank drills within the school
