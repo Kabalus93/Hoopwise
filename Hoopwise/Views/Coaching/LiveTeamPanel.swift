@@ -370,6 +370,12 @@ struct LiveTeamPanel: View {
             court?.rows[team.id] = frames
         }
         .onDisappear { stealBoard?.rows[team.id] = nil; court?.rows[team.id] = nil }
+        // The same panel can be handed another team (who is up, the next
+        // game): the old team's frames must not stay behind.
+        .onChange(of: team.id) { old, _ in
+            stealBoard?.rows[old] = nil
+            court?.rows[old] = nil
+        }
         .task(id: stealAsk?.token) {
             // "Taken from?" stays a few seconds; ignoring it is the answer
             // "nobody" — a loose ball, a deflection.

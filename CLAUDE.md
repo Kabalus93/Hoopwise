@@ -7304,7 +7304,18 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   (`CourtFooterLine.height`, 44 pt) even when empty — the stripe coming and
   going resized the cards (Luther, same night). The HOLD RING is one colour
   for every team (`CourtCard.holdRing`, system green, a soft glow; it was the
-  team's colour and vanished on some cards). Undo is smaller there.
+  team's colour and vanished on some cards). WAITING TEAMS ARE NOT DROP
+  TARGETS (6 Dec 2026, Luther's recording, four teams of three): a panel
+  handed another team (who is up, the next game) kept the old team's card
+  frames in `CourtBoard.rows`, and a drag onto a teammate could be matched —
+  in dictionary order — to a waiting player whose card had stood there:
+  "Steal <a waiting player>" and a turnover instead of an assist. Now
+  `CourtBoard.onCourt` (set from the teams on the court) filters `card(at:)`
+  and forgets other teams, and a panel clears its old team's frames when its
+  team changes. Tests: CourtBoardTests.testOnlyTeamsOnTheCourtCanBeDroppedOn,
+  LiveGameLineupUITests (swap a waiting team in, drag onto a teammate = an
+  assist; HOOPWISE_LIVE_TEAMS=3 now gives Yellow three players). Undo is
+  smaller there.
   DEBUG HOOPWISE_LIVE_PHOTOS=1 (liveGame) gives
   the scratch players drawn portraits — cut-outs at different sizes for
   White, opaque for the other team (`DemoPortrait`). Not changed (Luther):

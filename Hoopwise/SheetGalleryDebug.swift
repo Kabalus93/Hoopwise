@@ -776,6 +776,10 @@ enum SheetGalleryDebug {
                 .enumerated()
                 .map { i, n in Student(name: n.0, chineseName: n.1,
                                        profileImageData: photos ? DemoPortrait.make(i, cutOut: true) : nil) }
+                // HOOPWISE_LIVE_TEAMS=3: the waiting Yellow team has players too.
+                + (ProcessInfo.processInfo.environment["HOOPWISE_LIVE_TEAMS"] == "3"
+                   ? [("Gāo Yáng", "高扬"), ("Lù Míng", "陆鸣"), ("Fāng Hé", "方禾")].map { Student(name: $0.0, chineseName: $0.1) }
+                   : [])
             // Built once the roster has loaded — its @State game would keep
             // a half-empty first build.
             if dm.students.count >= 5 {

@@ -240,9 +240,18 @@ enum CourtGesture {
     func closeRebound() { if rebound != nil { rebound = nil } }
     func say(_ text: String) { message = text; messageToken = next() }
 
+    /// The teams on the court now. Only their cards can be under a finger:
+    /// with three or more teams, a team that went to wait left its cards'
+    /// frames behind, and a drag onto a teammate was matched to a waiting
+    /// player whose card had stood in the same place — "Steal <someone not
+    /// playing>" instead of an assist (6 Dec 2026, Luther's recording).
+    @ObservationIgnored var onCourt: Set<UUID> = [] {
+        didSet { if !onCourt.isEmpty { rows = rows.filter { onCourt.contains($0.key) } } }
+    }
+
     /// The card under a point on screen, and its team (not `excluding`).
     func card(at point: CGPoint, excluding: UUID? = nil) -> (player: UUID, team: UUID)? {
-        for (team, frames) in rows {
+        for (team, frames) in rows where onCourt.isEmpty || onCourt.contains(team) {
             for (player, frame) in frames where player != excluding && frame.insetBy(dx: -4, dy: -4).contains(point) {
                 return (player, team)
             }

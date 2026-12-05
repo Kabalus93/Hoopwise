@@ -195,4 +195,27 @@ final class CourtBoardTests: XCTestCase {
         try await Task.sleep(nanoseconds: 900_000_000)
         XCTAssertEqual(stored(), 6)
     }
+
+    /// Four teams: a team that went to wait left its cards' frames where a
+    /// teammate's card now stands. A drop there is the teammate — never the
+    /// waiting player (Luther's recording: "Steal <a waiting player>").
+    @MainActor
+    func testOnlyTeamsOnTheCourtCanBeDroppedOn() {
+        let board = CourtBoard()
+        let waiting = UUID(), waitingPlayer = UUID()
+        let spot = CGRect(x: 0, y: 200, width: 300, height: 120)
+        board.rows[waiting] = [waitingPlayer: spot]      // left behind
+        board.rows[white] = [a: CGRect(x: 0, y: 0, width: 300, height: 120), b: spot]
+        board.rows[blue] = [c: CGRect(x: 400, y: 0, width: 300, height: 120)]
+        board.onCourt = [white, blue]
+        for _ in 0..<20 {   // dictionary order must not matter
+            let hit = board.card(at: CGPoint(x: 150, y: 260), excluding: a)
+            XCTAssertEqual(hit?.player, b)
+            XCTAssertEqual(hit?.team, white)
+        }
+        XCTAssertNil(board.rows[waiting], "a team off the court is forgotten")
+        XCTAssertEqual(CourtGesture.outcome(scheme: .tapMiss, moved: true, held: false, team: white,
+                                            target: board.card(at: CGPoint(x: 150, y: 260), excluding: a),
+                                            reboundOpen: false), .bucket(assist: b), "a teammate = an assist")
+    }
 }

@@ -819,6 +819,7 @@ struct LiveGameScoringView: View {
                 }
                 .frame(maxHeight: .infinity)
                 .overlay { CourtDragOverlay(board: court) }
+                .onChange(of: teams.map(\.id), initial: true) { _, ids in court.onCourt = Set(ids) }
                 if game.status != .completed {
                     CourtFooterLine(board: court, scheme: scheme, showsHint: showsCourtHint)
                 }
