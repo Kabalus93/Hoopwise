@@ -529,6 +529,9 @@ class SwiftDataManager: ObservableObject {
         #else
         ProductionMove.runPendingIfNeeded()
         #endif
+        // A backup the coach chose to restore is copied in before the store
+        // opens (DataBackup).
+        DataBackup.runPendingRestoreIfNeeded()
         let storeURL = ProductionMove.liveStoreURL
         modelConfiguration = ModelConfiguration(
             schema: schema,

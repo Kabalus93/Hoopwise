@@ -25,6 +25,13 @@ struct FlightyCoachProfileView: View {
     @State private var isRefreshing = false
     @State private var showingRefreshSuccess = false
     @State private var confirmingProductionMove = false
+    @State private var isMakingBackup = false
+    @State private var savingBackup = false
+    @State private var choosingBackup = false
+    @State private var backupDocument = DataBackupDocument(data: Data())
+    @State private var backupFileName = "Hoopwise Backup.zip"
+    @State private var backupError: String?
+    @State private var pendingBackup: (data: Data, manifest: DataBackup.Manifest)?
     @State private var notificationPermissionDenied = false
     @State private var showingImagePicker = false
     @State private var selectedPhotoItem: PhotosPickerItem?
@@ -918,12 +925,101 @@ struct FlightyCoachProfileView: View {
             .disabled(isRefreshing)
 
             productionMoveRows
+            backupRows
         } header: {
             Text(isChinese ? "同步" : "Sync")
         } footer: {
             Text(isChinese
                  ? "数据通过 iCloud 自动同步，无需手动触发。「重新载入数据」仅刷新本设备上已有的数据。"
                  : "Data syncs with iCloud automatically; there is nothing to trigger by hand. Reload Data only refreshes what is already on this device.")
+        }
+    }
+
+    // MARK: - Full backup (7 Dec 2026)
+
+    /// Export every record and photo into one .zip, or restore one (DataBackup).
+    @ViewBuilder
+    private var backupRows: some View {
+        Button {
+            backupError = nil
+            isMakingBackup = true
+            Task { @MainActor in
+                defer { isMakingBackup = false }
+                do {
+                    let made = try DataBackup.makeArchive()
+                    backupDocument = DataBackupDocument(data: made.data)
+                    backupFileName = DataBackup.fileName(for: made.manifest.createdAt)
+                    savingBackup = true
+                } catch {
+                    backupError = error.localizedDescription
+                }
+            }
+        } label: {
+            HStack {
+                Label(isChinese ? "导出完整备份" : "Export a Full Backup", systemImage: "externaldrive.badge.plus")
+                Spacer()
+                if isMakingBackup { ProgressView().controlSize(.small) }
+            }
+        }
+        .disabled(isMakingBackup)
+        .accessibilityIdentifier("profile.backup.export")
+        .fileExporter(isPresented: $savingBackup, document: backupDocument,
+                      contentType: .zip, defaultFilename: backupFileName) { result in
+            if case .failure(let error) = result { backupError = error.localizedDescription }
+        }
+
+        Button {
+            backupError = nil
+            choosingBackup = true
+        } label: {
+            Label(isChinese ? "从备份恢复…" : "Restore from a Backup…", systemImage: "externaldrive.badge.timemachine")
+        }
+        .accessibilityIdentifier("profile.backup.restore")
+        .fileImporter(isPresented: $choosingBackup, allowedContentTypes: [.zip]) { result in
+            guard case .success(let url) = result else { return }
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            do {
+                let data = try Data(contentsOf: url)
+                pendingBackup = (data, try DataBackup.manifest(of: data))
+            } catch {
+                backupError = error.localizedDescription
+            }
+        }
+        .confirmationDialog(isChinese ? "从这个备份恢复？" : "Restore from this backup?",
+                            isPresented: Binding(get: { pendingBackup != nil }, set: { if !$0 { pendingBackup = nil } }),
+                            titleVisibility: .visible) {
+            Button(isChinese ? "恢复并关闭 Hoopwise" : "Restore and Close Hoopwise", role: .destructive) {
+                guard let pending = pendingBackup else { return }
+                do {
+                    try DataBackup.stageRestore(pending.data)
+                    exit(0)
+                } catch {
+                    backupError = error.localizedDescription
+                }
+            }
+            Button(isChinese ? "取消" : "Cancel", role: .cancel) { pendingBackup = nil }
+        } message: {
+            if let m = pendingBackup?.manifest {
+                Text(isChinese
+                     ? "备份于 \(m.createdAt.formatted(date: .abbreviated, time: .shortened))：\(m.count("SDStudent")) 名学员 · \(m.count("SDSessionEvent")) 节课 · \(m.count("SDContract")) 份合同。备份中的每条记录会替换这里同一条记录；之后新增的保留，之后删除的会回来。Hoopwise 会关闭——再次打开即开始恢复。"
+                     : "Backed up \(m.createdAt.formatted(date: .abbreviated, time: .shortened)): \(m.count("SDStudent")) athletes · \(m.count("SDSessionEvent")) sessions · \(m.count("SDContract")) contracts. Each record in the backup replaces the same record here; records added since are kept, records deleted since come back. Hoopwise will close; open it again to restore.")
+            }
+        }
+
+        if let backupError {
+            Label(backupError, systemImage: "exclamationmark.triangle.fill")
+                .foregroundStyle(.orange)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        if let report = DataBackup.lastRestoreReport {
+            Label(report.ok
+                  ? (isChinese ? "已从备份恢复 · \(report.date.formatted(date: .abbreviated, time: .shortened))" : "Restored from a backup · \(report.date.formatted(date: .abbreviated, time: .shortened))")
+                  : (isChinese ? "恢复失败：\(report.error ?? "")" : "The restore failed: \(report.error ?? "\(report.mismatches) rows differ")"),
+                  systemImage: report.ok ? "checkmark.seal.fill" : "exclamationmark.triangle.fill")
+                .font(.caption)
+                .foregroundStyle(report.ok ? Color.green : Color.orange)
+                .accessibilityIdentifier("profile.backup.report")
         }
     }
 
