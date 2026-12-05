@@ -222,14 +222,19 @@ final class AthleteStrengthsTests: XCTestCase {
         let card = AthleteCardFacts.make(student: students[0], players: players, programs: [program], sessions: [],
                                          drills: [], categoryHex: "#007AFF", coach: "", academy: "", now: now)
         let compared = try XCTUnwrap(card.comparison)
-        XCTAssertEqual(Set(compared.group.values), [0.5], "the group's average is the even middle ring")
+        // The class keeps its own shape (6 Dec 2026): rated 6 on passing,
+        // playmaking, defense and footwork and 5 elsewhere, it bulges there.
+        XCTAssertGreaterThan(compared.group[.passing] ?? 0, 0.5)
+        XCTAssertLessThan(compared.group[.shooting] ?? 1, 0.5)
+        XCTAssertGreaterThan(Set(compared.group.values.map { ($0 * 1000).rounded() }).count, 1, "not an even octagon")
         XCTAssertEqual(card.groupSpread, AthleteCardFacts.spreadRange.lowerBound, "a group rated alike keeps the widest zoom")
         // One point above the group is a quarter of the radius or more —
         // on the old 0–10 scale it was a tenth.
         let up = try XCTUnwrap(compared.athlete[.ballHandling]), down = try XCTUnwrap(compared.athlete[.finishing])
-        XCTAssertGreaterThan(up - 0.5, 0.25)
-        XCTAssertGreaterThan(0.5 - down, 0.25)
-        XCTAssertEqual(compared.athlete[.shooting] ?? 0, 0.5, accuracy: 0.05, "level with the group sits on the ring")
+        XCTAssertGreaterThan(up - (compared.group[.ballHandling] ?? 0), 0.25)
+        XCTAssertGreaterThan((compared.group[.finishing] ?? 0) - down, 0.25)
+        XCTAssertEqual(compared.athlete[.shooting] ?? 0, compared.group[.shooting] ?? 1, accuracy: 0.05,
+                       "level with the group sits on the group's line")
         // The same reach for every card of the group.
         let other = AthleteCardFacts.make(student: students[3], players: players, programs: [program], sessions: [],
                                           drills: [], categoryHex: "#007AFF", coach: "", academy: "", now: now)
@@ -241,7 +246,7 @@ final class AthleteStrengthsTests: XCTestCase {
         let wide = AthleteCardFacts.make(student: students[1], players: players, programs: [program], sessions: [],
                                          drills: [], categoryHex: "#007AFF", coach: "", academy: "", now: now)
         XCTAssertEqual(wide.groupSpread, AthleteCardFacts.spreadRange.upperBound)
-        XCTAssertEqual(wide.comparison?.athlete[.ballHandling], 1)
+        XCTAssertEqual(wide.comparison?.athlete[.ballHandling] ?? 0, 1, accuracy: 0.0001)
 
         // Without a group average on a skill they are rated on, the ratings
         // are drawn as they are.

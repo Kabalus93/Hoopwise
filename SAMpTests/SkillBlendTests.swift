@@ -391,16 +391,54 @@ final class SkillBlendTests: XCTestCase {
         XCTAssertEqual(card.evaluation[.shooting] ?? 0, 0.575, accuracy: 0.0001)
         XCTAssertEqual(card.evaluation[.passing] ?? 0, 0.5, accuracy: 0.0001)
         XCTAssertEqual(card.groupEvaluation[.shooting] ?? 0, 0.5, accuracy: 0.0001)
-        // Two shapes: the athlete outside the ring on shooting, on it elsewhere.
-        XCTAssertGreaterThan(card.comparison?.athlete[.shooting] ?? 0, 0.5)
-        XCTAssertEqual(card.comparison?.athlete[.passing] ?? 0, 0.5, accuracy: 0.0001)
-        XCTAssertEqual(card.comparison?.group[.shooting] ?? 0, 0.5, accuracy: 0.0001)
+        // Two shapes on one scale: the athlete outside the class's line on
+        // shooting, on it elsewhere; the class drawn as it is, not as an even
+        // octagon (6 Dec 2026).
+        let compared = card.comparison
+        XCTAssertGreaterThan(compared?.athlete[.shooting] ?? 0, compared?.group[.shooting] ?? 1)
+        XCTAssertEqual(compared?.athlete[.passing] ?? 0, compared?.group[.passing] ?? 1, accuracy: 0.0001)
+        let center = AthleteCardFacts.overallLevel(card.groupEvaluation.mapValues { $0 * 10 })
+        let expected = 0.5 + 0.5 * ((card.groupEvaluation[.shooting] ?? 0) * 10 - center) / card.groupSpread
+        XCTAssertEqual(compared?.group[.shooting] ?? 0, expected, accuracy: 0.0001)
         // A private client has no class: the ratings as they are.
         var alone = program
         alone.programType = .privateSessions
         let privateCard = AthleteCardFacts.make(student: students[0], players: players, programs: [alone], sessions: sessions,
                                                 drills: [], categoryHex: "#007AFF", coach: "Jordan", academy: "Riverside", now: now)
         XCTAssertEqual(privateCard.evaluation[.shooting] ?? 0, 0.5, accuracy: 0.0001)
+    }
+
+    /// The class's line is the class as it is (6 Dec 2026, Luther: "the rest
+    /// of the class … is a perfect octagon"): its average on each skill is
+    /// the plain average of its athletes' values, and a class strong at
+    /// defense and weak at shooting is drawn that way.
+    func testTheClassLineIsTheClassAsItIs() throws {
+        let students = (0..<5).map { Student(name: "Athlete \($0)") }
+        let ids = students.map(\.id)
+        var program = Program(name: "U10", ageGroup: .u10)
+        program.enrolledStudentIds = ids
+        let defense = [8, 7, 8, 7, 8], shooting = [3, 4, 3, 4, 3]
+        let players = ids.enumerated().map { i, id -> Player in
+            var p = Player(studentId: id)
+            for axis in DrillAttribute.allCases { p.skills.setRating(5, for: axis) }
+            p.skills.setRating(defense[i], for: .defense)
+            p.skills.setRating(shooting[i], for: .shooting)
+            return p
+        }
+        let card = AthleteCardFacts.make(student: students[0], players: players, programs: [program], sessions: [],
+                                         drills: [], categoryHex: "#007AFF", coach: "", academy: "", now: now)
+        // The average is the plain average of the five.
+        XCTAssertEqual(card.groupEvaluation[.defense] ?? 0, 7.6 / 10, accuracy: 0.0001)
+        XCTAssertEqual(card.groupEvaluation[.shooting] ?? 0, 3.4 / 10, accuracy: 0.0001)
+        let group = try XCTUnwrap(card.comparison?.group)
+        XCTAssertGreaterThan(group[.defense] ?? 0, group[.passing] ?? 1, "the class bulges where it is strong")
+        XCTAssertLessThan(group[.shooting] ?? 1, group[.passing] ?? 0, "and dips where it is weak")
+        // An athlete who IS the class's average on a skill sits on its line.
+        let average = AthleteCardFacts.make(student: students[1], players: players, programs: [program], sessions: [],
+                                            drills: [], categoryHex: "#007AFF", coach: "", academy: "", now: now)
+        XCTAssertEqual(average.comparison?.athlete[.passing] ?? 0, average.comparison?.group[.passing] ?? 1, accuracy: 0.0001)
+        // Every card of the class draws the class the same.
+        XCTAssertEqual(average.comparison?.group, card.comparison?.group)
     }
 
     func testTeamBalanceReadsTheBlendedSkillOnce() {

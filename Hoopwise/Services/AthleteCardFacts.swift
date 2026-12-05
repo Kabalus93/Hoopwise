@@ -106,23 +106,49 @@ struct AthleteCardFacts: Equatable {
     /// 0–10 scale: a coach's ratings sit in a narrow band, so one rating
     /// point was a tenth of the radius — under a millimetre on the printed
     /// card — and every card was the same blob over the same blob.
-    /// Now the GROUP'S AVERAGE is the middle ring on every skill (an even
-    /// octagon) and the athlete is drawn by their distance from it: outside
-    /// the ring where they are above the group, inside where below, the edge
-    /// `groupSpread` points away. Nil unless the group has an average on
-    /// every skill the athlete is rated on — then the card draws the ratings
-    /// as they are.
+    /// Both shapes are drawn ZOOMED on one scale, centred on the class's
+    /// OVERALL level (the average of its eight skill averages): the middle
+    /// ring is that level, the edge `groupSpread` points above it.
+    ///
+    /// THE CLASS KEEPS ITS OWN SHAPE (6 Dec 2026, Luther: "the rest of the
+    /// class … is a perfect octagon as if the average of the class was that
+    /// perfect"). From 1 Dec the class's average was put on the middle ring on
+    /// EVERY skill — an even octagon by construction, whatever the class was
+    /// like — and only the athlete moved. Now the class bulges where it is
+    /// strong and dips where it is weak, and the athlete is drawn on the same
+    /// scale: outside the class's line where above the class on that skill,
+    /// inside where below. Nil unless the group has an average on every skill
+    /// the athlete is rated on — then the card draws the ratings as they are.
     var comparison: (athlete: [DrillAttribute: Double], group: [DrillAttribute: Double])? {
         guard !evaluation.isEmpty, groupSpread > 0,
               evaluation.keys.allSatisfy({ groupEvaluation[$0] != nil }) else { return nil }
+        let center = Self.overallLevel(groupEvaluation.mapValues { $0 * 10 })
+        func drawn(_ value: Double) -> Double { min(1, max(0.04, 0.5 + 0.5 * (value - center) / groupSpread)) }
         var athlete: [DrillAttribute: Double] = [:]
         var group: [DrillAttribute: Double] = [:]
-        for (axis, share) in evaluation {
-            let apart = (share - (groupEvaluation[axis] ?? share)) * 10
-            athlete[axis] = min(1, max(0.04, 0.5 + 0.5 * apart / groupSpread))
-        }
-        for axis in groupEvaluation.keys { group[axis] = 0.5 }
+        for (axis, share) in evaluation { athlete[axis] = drawn(share * 10) }
+        for (axis, share) in groupEvaluation { group[axis] = drawn(share * 10) }
         return (athlete, group)
+    }
+
+    /// The class's overall level: the average of its skill averages (1…10).
+    static func overallLevel(_ averages: [DrillAttribute: Double]) -> Double {
+        averages.isEmpty ? 0 : averages.values.reduce(0, +) / Double(averages.count)
+    }
+
+    /// How far the chart reaches either side of the class's overall level:
+    /// the widest any athlete of the class — or the class's own average on a
+    /// skill — stands from it, held to `spreadRange`. The same for every card
+    /// of the class.
+    static func reach(of blend: SkillBlend.ClassBlend) -> Double {
+        let center = overallLevel(blend.average)
+        var widest = blend.average.values.map { abs($0 - center) }.max() ?? 0
+        for (_, skills) in blend.athletes {
+            for (axis, skill) in skills where blend.average[axis] != nil {
+                if let v = skill.value { widest = max(widest, abs(v - center)) }
+            }
+        }
+        return min(spreadRange.upperBound, max(spreadRange.lowerBound, widest))
     }
 
     /// A card made in a month's first days is LAST month's card (1 Dec 2026,
@@ -258,9 +284,7 @@ struct AthleteCardFacts: Equatable {
                 if !all.isEmpty { groupBlended[axis] = all }
             }
             groupEvaluation = classBlend.average.mapValues { $0 / 10 }
-            if !groupEvaluation.isEmpty {
-                groupSpread = min(spreadRange.upperBound, max(spreadRange.lowerBound, classBlend.widest))
-            }
+            if !groupEvaluation.isEmpty { groupSpread = Self.reach(of: classBlend) }
         }
 
         // Every class of theirs where attendance was taken, for the strengths.

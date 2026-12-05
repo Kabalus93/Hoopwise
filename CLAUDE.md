@@ -6981,6 +6981,19 @@ its evidence.
   their own class; when that is their private lessons, the first group class
   that has them (a private client who later joined a group kept the private
   class as primary and got no class graph); nil = private only.
+- THE CLASS'S LINE IS THE CLASS AS IT IS (6 Dec 2026, Luther: "the rest of the
+  class … is a perfect octagon as if the average of the class was that
+  perfect"). The class's AVERAGE was right (each skill = the plain average of
+  its athletes' blended values, two or more), but `AthleteCardFacts.
+  comparison` put it on the middle ring on EVERY skill — an even octagon by
+  construction since 1 Dec. Now both shapes share one zoomed scale centred on
+  the class's OVERALL level (`overallLevel` = the average of its skill
+  averages); the edge is `groupSpread` = `reach(of:)` — the widest any
+  athlete, or the class's own average on a skill, stands from that level,
+  held to 1.5…3, the same for every card of the class. The class bulges where
+  it is strong, dips where it is weak; the athlete is outside the class's
+  line where above it. Card in the app, image, A4 alike. Test:
+  SkillBlendTests.testTheClassLineIsTheClassAsItIs.
 - PHASE 2 (5 Dec 2026, Luther: "Start phase 2", with three changes folded in).
   · STEALS NAME WHO LOST THE BALL. Stat line gained `turnovers` (written only
     when > 0); `SessionGame.stealLog: [GameSteal]?` (stealer, loser, teams —
