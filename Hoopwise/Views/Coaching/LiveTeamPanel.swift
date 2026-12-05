@@ -542,18 +542,35 @@ struct LiveTeamPanel: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 10)
-        .frame(height: 76)
+        .frame(height: court == nil ? 76 : 66)
+        // On the court board both benches wear the same quiet edge (a pale
+        // team colour made one faint and the other grey).
         .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
-            .strokeBorder(teamColor.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [5, 4])))
+            .strokeBorder(court == nil ? teamColor.opacity(0.35) : Color.primary.opacity(0.14),
+                          style: StrokeStyle(lineWidth: 1, dash: [5, 4])))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("live.bench")
     }
 
     private func benchChip(_ student: Student) -> some View {
         let dragging = subDrag?.id == student.id
+        let benchPoints = game.stats(for: student.id)?.points ?? 0
         return VStack(spacing: 3) {
             StudentAvatarView(student: student, size: 44)
                 .overlay(Circle().strokeBorder(teamColor, style: StrokeStyle(lineWidth: 2, dash: [3, 2])).padding(-2))
+                // Their points so far, so the cards plus the bench add up to
+                // the team's score (court board).
+                .overlay(alignment: .topTrailing) {
+                    if court != nil, benchPoints > 0 {
+                        Text("\(benchPoints)")
+                            .font(.system(size: 11, weight: .heavy, design: .rounded)).monospacedDigit()
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 5).frame(minWidth: 18, minHeight: 18)
+                            .background(Capsule().fill(Color.primary.opacity(0.75)))
+                            .offset(x: 6, y: -4)
+                            .accessibilityLabel("\(benchPoints) points")
+                    }
+                }
             Text(student.primaryDisplayName.components(separatedBy: " ").first ?? student.primaryDisplayName)
                 .font(.system(size: 11, weight: .semibold))
                 .lineLimit(1)
@@ -694,6 +711,7 @@ struct LiveTeamPanel: View {
                          holding: scheme == .tapMiss && mine != nil && mine?.moved == false,
                          held: mine?.held == true, holdDuration: holdSeconds,
                          highlight: highlight, lifted: mine?.moved == true,
+                         pressed: mine != nil && mine?.moved == false,
                          fx: court?.fx[student.id])
             .contentShape(RoundedRectangle(cornerRadius: 18))
             .background(GeometryReader { geo in
@@ -732,6 +750,7 @@ struct LiveTeamPanel: View {
                             y: (touch.location.y - frame.minY) / frame.height)
                 : .center
             press = CourtPress(player: student.id, start: touch.location, token: pressToken, at: at)
+            CourtHaptics.prepare()
             if scheme == .tapMiss { startHold(token: pressToken) }
         case .moved:
             guard var p = press, p.player == student.id else { return }
@@ -781,32 +800,34 @@ struct LiveTeamPanel: View {
         }
     }
 
+    /// The feel comes first (the haptic and the card's animation), then the
+    /// record — the record never holds the animation back.
     private func perform(_ outcome: CourtGesture.Outcome, on student: Student, at point: UnitPoint) {
         let zh = LocalizationManager.shared.currentLanguage == .chinese
         switch outcome {
         case .bucket(let assist):
+            CourtHaptics.play(.heavy)
             court?.closeRebound()
-            onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .points(pointValue), assistId: assist))
             court?.emit(.bucket(pointValue), on: student.id)
             if let assist { court?.emit(.assist, on: assist) }
-            CourtHaptics.play(.heavy)
+            onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .points(pointValue), assistId: assist))
         case .steal(let by, let byTeam):
+            CourtHaptics.play(.medium)
             court?.closeRebound()
-            onAction(GameStatAction(playerId: by, teamId: byTeam, kind: .steal,
-                                    counterpartId: student.id, counterpartTeamId: team.id))
             court?.emit(.steal, on: by)
             court?.emit(.lost, on: student.id)
-            CourtHaptics.play(.medium)
+            onAction(GameStatAction(playerId: by, teamId: byTeam, kind: .steal,
+                                    counterpartId: student.id, counterpartTeamId: team.id))
         case .miss:
-            onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .miss))
+            CourtHaptics.play(.light)
             court?.emit(.miss, on: student.id, at: point)
             court?.openRebound()
-            CourtHaptics.play(.light)
+            onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .miss))
         case .rebound:
-            court?.closeRebound()
-            onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .rebound))
-            court?.emit(.stat(.rebound), on: student.id)
             CourtHaptics.play(.medium)
+            court?.closeRebound()
+            court?.emit(.stat(.rebound), on: student.id)
+            onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .rebound))
         case .nothing:
             court?.say(zh ? "没有松手在球员上 · 未记录" : "Let go away from a player · nothing recorded")
         }

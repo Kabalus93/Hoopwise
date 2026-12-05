@@ -170,4 +170,29 @@ final class CourtBoardTests: XCTestCase {
         XCTAssertNil(GameLeaderboard.best(rows, .fouls, perGame: false), "the most fouls is no lead")
         XCTAssertNil(GameLeaderboard.rows(sessions: [session(older)]).first { $0.playerId == a }?.value(.fouls, perGame: true))
     }
+
+    /// The live game's writes are batched: the screen's copy changes at once,
+    /// the store gets the latest copy once, and flush writes at once.
+    @MainActor
+    func testLiveGameWritesKeepTheLatestCopyAndFlushAtOnce() async throws {
+        let dm = SwiftDataManager.inMemoryForTesting()
+        let session = dm.createSession(.init(group: .unassigned, start: Date(), durationMinutes: 60)).session
+        var g = game()
+        g = SessionGame(id: g.id, sessionId: session.id, teams: g.teams)
+        dm.appendSessionGame(toSessionId: session.id, game: g)
+        let writes = LiveGameWrites()
+        var first = g; first.teamScores[blue] = 2
+        var latest = g; latest.teamScores[blue] = 4
+        writes.schedule(first, sessionId: session.id, dataManager: dm)
+        writes.schedule(latest, sessionId: session.id, dataManager: dm)
+        func stored() -> Int? { dm.sessionEvents.first { $0.id == session.id }?.games.first { $0.id == g.id }?.teamScores[blue] }
+        XCTAssertNotEqual(stored(), 4, "not written on the tap itself")
+        writes.flush()
+        XCTAssertEqual(stored(), 4, "flush writes the latest copy")
+        // Left alone, it writes by itself shortly after the last change.
+        var later = latest; later.teamScores[blue] = 6
+        writes.schedule(later, sessionId: session.id, dataManager: dm)
+        try await Task.sleep(nanoseconds: 900_000_000)
+        XCTAssertEqual(stored(), 6)
+    }
 }

@@ -558,7 +558,8 @@ struct LiveGameScoringView: View {
         let fouls = game.teamFouls(team.id)
         let name = VStack(alignment: trailing ? .leading : .trailing, spacing: 3) {
             teamScoreSwitchLabel(team: team, index: index)
-            if game.countsFouls {
+            // Only once this team has a foul (a "0" on both sides was noise).
+            if fouls > 0 {
                 let penalty = fouls >= GameScoringSettings.teamFoulPenalty
                 Text(isChinese ? "全队犯规 \(fouls)\(penalty ? " · 罚球" : "")" : "Team fouls \(fouls)\(penalty ? " · penalty" : "")")
                     .font(.caption.weight(.bold)).monospacedDigit()
@@ -569,14 +570,14 @@ struct LiveGameScoringView: View {
         let number = Text("\(score)")
             .font(.system(size: 60, weight: .heavy, design: .rounded))
             .monospacedDigit()
-            .foregroundStyle(colour)
+            .foregroundStyle(Self.readableScore(colour, hex: team.colorHex, dark: colorScheme == .dark))
             .contentTransition(.numericText(value: Double(score)))
             .keyframeAnimator(initialValue: CGFloat(1), trigger: score) { content, s in
                 content.scaleEffect(s)
             } keyframes: { _ in
-                SpringKeyframe(1.16, duration: 0.13)
-                SpringKeyframe(0.98, duration: 0.12)
-                SpringKeyframe(1, duration: 0.13)
+                CubicKeyframe(1.14, duration: 0.1)
+                CubicKeyframe(0.985, duration: 0.11)
+                CubicKeyframe(1, duration: 0.12)
             }
         return HStack(spacing: 16) {
             if trailing { number; name } else { name; number }
@@ -584,6 +585,20 @@ struct LiveGameScoringView: View {
         .frame(maxWidth: .infinity, alignment: trailing ? .leading : .trailing)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("live.court.score.\(index)")
+    }
+
+    /// A score readable on the page: a pale team colour (yellow, white) on a
+    /// light page is the ink instead, a deep one on a dark page too; the
+    /// team's dot beside the name keeps the colour.
+    static func readableScore(_ colour: Color, hex: String, dark: Bool) -> Color {
+        let clean = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+        var value: UInt64 = 0
+        guard clean.count == 6, Scanner(string: clean).scanHexInt64(&value) else { return colour }
+        let r = Double((value >> 16) & 0xFF) / 255, g = Double((value >> 8) & 0xFF) / 255, b = Double(value & 0xFF) / 255
+        let luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+        if !dark && luminance > 0.55 { return .primary }
+        if dark && luminance < 0.12 { return .primary }
+        return colour
     }
 
     /// The team's name: with waiting teams before the start, a menu to put
@@ -902,8 +917,8 @@ struct LiveGameScoringView: View {
             Button(action: undoLast) {
                 Label(isChinese ? "撤销" : "Undo", systemImage: "arrow.uturn.backward")
                     .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, 14)
-                    .frame(minHeight: 40)
+                    .padding(.horizontal, usesCourt ? 8 : 14)
+                    .frame(minHeight: usesCourt ? 30 : 40)
             }
             .buttonStyle(.bordered)
             .buttonBorderShape(.capsule)

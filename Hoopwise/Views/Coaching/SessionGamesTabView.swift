@@ -29,6 +29,14 @@ struct SessionGamesTabView: View {
     
     @State private var showingCreateGame = false
     @State private var selectedGame: SessionGame?
+    /// The live game's writes, batched (6 Dec 2026, Luther: the scoring
+    /// "felt a bit unresponsive"): each stat used to save the session —
+    /// a revision, a store save and a reload of every cache — before the
+    /// tap's animation could draw. The screen updates at once; the store is
+    /// written 0.6 s after the last stat, and at once when the game closes,
+    /// the next game starts or the app leaves the front.
+    @State private var gameWrites = LiveGameWrites()
+    @Environment(\.scenePhase) private var scenePhase
     @State private var selectedRecapGame: SessionGame?
 
     /// Every played game of this session's program so far (just this
@@ -111,7 +119,7 @@ struct SessionGamesTabView: View {
         .fullScreenCover(isPresented: $showingCreateGame) {
             CreateGameSheet(session: $session, enrolledStudents: players, programColor: programColor, onSave: onSave)
         }
-        .fullScreenCover(item: $selectedGame) { game in
+        .fullScreenCover(item: $selectedGame, onDismiss: { gameWrites.flush() }) { game in
             if let index = session.games.firstIndex(where: { $0.id == game.id }) {
                 LiveGameScoringView(
                     // Custom binding: local mutation for UI, then a
@@ -122,7 +130,7 @@ struct SessionGamesTabView: View {
                         get: { session.games[index] },
                         set: { updated in
                             session.games[index] = updated
-                            dataManager.updateSessionGame(inSessionId: session.id, game: updated)
+                            gameWrites.schedule(updated, sessionId: session.id, dataManager: dataManager)
                         }
                     ),
                     students: players,
@@ -133,10 +141,12 @@ struct SessionGamesTabView: View {
                     // safer than a stale full-session write.
                     onSave: {},
                     onSaveCompletedRound: { completedRound in
+                        gameWrites.flush()
                         session.games.append(completedRound)
                         dataManager.appendSessionGame(toSessionId: session.id, game: completedRound)
                     },
                     onNextGame: { next in
+                        gameWrites.flush()
                         session.games.append(next)
                         dataManager.appendSessionGame(toSessionId: session.id, game: next)
                         selectedGame = next
@@ -150,6 +160,8 @@ struct SessionGamesTabView: View {
         .quickPeep(item: $peepStudent) { student in
             StudentQuickPeepView(student: student, sessionId: session.id)
         }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { gameWrites.flush() } }
+        .onDisappear { gameWrites.flush() }
         .fullScreenCover(item: $selectedRecapGame) { game in
             GameRecapView(game: game, students: players, allGamesInSession: session.games)
         }
@@ -635,5 +647,40 @@ struct SessionGamesTabView: View {
         case .paused: return .secondary
         case .completed: return .green
         }
+    }
+}
+
+/// The live game's store writes, batched: the latest copy of each game is
+/// held and written 0.6 s after the last change (`flush` writes at once).
+/// Each write is still the field-level `updateSessionGame` — only that game's
+/// entry — so nothing else of the session is touched.
+@MainActor
+final class LiveGameWrites {
+    private var pending: [UUID: (game: SessionGame, sessionId: UUID)] = [:]
+    private var order: [UUID] = []
+    private weak var dataManager: DataManager?
+    private var task: Task<Void, Never>?
+    static let delay: UInt64 = 600_000_000
+
+    func schedule(_ game: SessionGame, sessionId: UUID, dataManager: DataManager) {
+        self.dataManager = dataManager
+        if pending[game.id] == nil { order.append(game.id) }
+        pending[game.id] = (game, sessionId)
+        task?.cancel()
+        task = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: Self.delay)
+            guard !Task.isCancelled else { return }
+            self?.flush()
+        }
+    }
+
+    func flush() {
+        task?.cancel()
+        task = nil
+        guard let dataManager, !pending.isEmpty else { return }
+        let writes = order.compactMap { pending[$0] }
+        pending = [:]
+        order = []
+        for write in writes { dataManager.updateSessionGame(inSessionId: write.sessionId, game: write.game) }
     }
 }

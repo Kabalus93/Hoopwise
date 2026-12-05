@@ -7270,6 +7270,42 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   when counted), the recap's box score (TO and PF columns when the game
   counted them), the card's figures, team fouls on the scoreboard. NOT done:
   enforcing foul-out, free throws, per-quarter resets beyond a game = period.
+- POLISH (6 Dec 2026, Luther's screenshots of a real 3v3: "unrefined visual
+  details … it felt a bit unresponsive"). RESPONSIVENESS: each stat used to
+  save the session (revision snapshot, store save, every cache reloaded)
+  BEFORE the tap's animation could draw. `LiveGameWrites`
+  (SessionGamesTabView.swift) batches the live game's store writes: the
+  screen's copy changes at once, the store gets the latest copy 0.6 s after
+  the last change, and at once when the game closes, the next game or round
+  starts, the tab goes or the app leaves the front (still the field-level
+  `updateSessionGame`). The feel comes first in `perform` (haptic, animation,
+  then the record); haptics are prepared generators (`CourtHaptics`, woken
+  on touch-down); a card sinks to 0.975 the moment a finger lands. CARDS:
+  keyframes are Cubic (a Spring cut at its duration left a card ~1.5 %
+  larger than its neighbours) and every card frame is minWidth 0 (the stats
+  line reported itself wider than the card); the stats are one line, else
+  two even lines, else one line scaled (`figures` — never clipped); on a
+  narrow card the points sit beside the name, inner side, labelled PTS (on
+  their own line they read as a jersey number); the white team has a
+  hairline edge (was a 2.5 pt dark outline) and no haze behind its photos;
+  the second name and stat labels are darker. PHOTOS are framed alike
+  (`CourtPortrait`): the face (Vision, device only) at 42 % of the photo's
+  height, middle 42 % from the top; a cut-out without a face found, its head
+  and shoulders from the drawn figure's bounds; an opaque photo without one
+  fills from the top. SCOREBOARD: the clock is one width (236 pt) whatever it
+  says and overtime is an orange OT badge, digits never red (one warm
+  colour); a pale team colour's score (yellow, white) is drawn in ink
+  (`readableScore`); "Team fouls" shows only once that team has one. BENCH:
+  the same quiet dashed edge on both sides, 66 pt, and a bench player's
+  points as a badge on their photo (so the cards and the bench add up to the
+  score). The hint line is whole phrases on one, two or three lines (it broke
+  "Clock = / tap to play"; a too-wide first attempt pushed the screen off its
+  edge). Undo is smaller there. DEBUG HOOPWISE_LIVE_PHOTOS=1 (liveGame) gives
+  the scratch players drawn portraits — cut-outs at different sizes for
+  White, opaque for the other team (`DemoPortrait`). Not changed (Luther):
+  the empty half below a 3v3's cards, the drag line and target ring.
+  Seen on the iPad mini simulator, upright and on its side. Not seen: real
+  photos framed by Vision (device only), the Mac.
 - DEBUG: HOOPWISE_SHOT=liveGame + HOOPWISE_LIVE_SCRATCH=1 shows the board on an
   iPad. Seen on the iPad mini simulator: upright and on its side, a tap = miss
   with "Rebound?", the clock started by a tap, a hold = basket ("+2" rising,

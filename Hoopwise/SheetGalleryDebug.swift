@@ -767,9 +767,15 @@ enum SheetGalleryDebug {
             // A live 5-on-5 game over the demo roster (scratch, never saved).
             // The demo roster has five; the second team is scratch players
             // (never saved) so both teams and Chinese names can be seen.
+            // HOOPWISE_LIVE_PHOTOS=1: drawn portraits — cut-outs at different
+            // sizes and places for White, opaque photos for the other team —
+            // to check the court board's photo framing.
+            let photos = ProcessInfo.processInfo.environment["HOOPWISE_LIVE_PHOTOS"] == "1"
             let scratch = [("Wáng Shī Líng", "王诗玲"), ("Zhāng Zǐ Chén", "张梓晨"), ("Shěn Sī Fàn", "沈思梵"),
                            ("Wāng Wén Xuān", "汪文轩"), ("Rèn Yì Miǎn", "任逸冕")]
-                .map { Student(name: $0.0, chineseName: $0.1) }
+                .enumerated()
+                .map { i, n in Student(name: n.0, chineseName: n.1,
+                                       profileImageData: photos ? DemoPortrait.make(i, cutOut: true) : nil) }
             // Built once the roster has loaded — its @State game would keep
             // a half-empty first build.
             if dm.students.count >= 5 {
@@ -779,7 +785,9 @@ enum SheetGalleryDebug {
                 // athletes — both teams are scratch players.
                 LiveGameGalleryHost(students: [("Lín Hào", "林浩"), ("Chén Yǔ", "陈宇"), ("Zhōu Míng", "周明"),
                                                ("Xú Lè", "徐乐"), ("Mǎ Kǎi", "马凯")]
-                    .map { Student(name: $0.0, chineseName: $0.1) } + scratch)
+                    .enumerated()
+                    .map { i, n in Student(name: n.0, chineseName: n.1,
+                                           profileImageData: photos ? DemoPortrait.make(i, cutOut: false) : nil) } + scratch)
             } else {
                 ProgressView()
             }
@@ -1484,6 +1492,40 @@ private struct SessionClipsDebugShot: View {
             }
             sessionId = session.id
         }
+    }
+}
+
+/// Drawn head-and-shoulders portraits for the live game's framing check.
+enum DemoPortrait {
+    static func make(_ i: Int, cutOut: Bool) -> Data? {
+        let size = CGSize(width: 600, height: 800)
+        // Each one at another size and place, as real photos are.
+        let scale = [1.0, 0.55, 0.8, 0.4, 0.95][i % 5]
+        let dx = [0.0, -90, 60, 40, -30][i % 5]
+        let dy = [0.0, 120, -40, 200, 60][i % 5]
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = !cutOut
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { ctx in
+            let c = ctx.cgContext
+            if !cutOut {
+                UIColor(red: 0.55, green: 0.62, blue: 0.70, alpha: 1).setFill()
+                c.fill(CGRect(origin: .zero, size: size))
+            }
+            let cx = size.width / 2 + dx, top = 140 + dy
+            let head = 170 * scale
+            UIColor(red: 0.93, green: 0.78, blue: 0.64, alpha: 1).setFill()
+            c.fillEllipse(in: CGRect(x: cx - head / 2, y: top, width: head, height: head * 1.15))
+            UIColor(red: 0.12, green: 0.10, blue: 0.10, alpha: 1).setFill()
+            c.fillEllipse(in: CGRect(x: cx - head / 2, y: top - head * 0.05, width: head, height: head * 0.5))
+            let shirt = [UIColor.systemYellow, .systemRed, .systemGreen, .systemOrange, .systemPurple][i % 5]
+            shirt.setFill()
+            let body = UIBezierPath(roundedRect: CGRect(x: cx - head * 1.3, y: top + head * 1.1,
+                                                        width: head * 2.6, height: head * 2.2),
+                                    cornerRadius: head * 0.6)
+            body.fill()
+        }
+        return cutOut ? image.pngData() : image.jpegData(compressionQuality: 0.9)
     }
 }
 #endif

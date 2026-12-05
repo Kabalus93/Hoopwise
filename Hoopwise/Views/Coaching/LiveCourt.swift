@@ -92,10 +92,28 @@ enum GameScoringSettings {
 
 /// Haptics, when the coach has them on. (An iPad has no haptic motor: there
 /// the light is the whole cue.)
+@MainActor
 enum CourtHaptics {
+    // Prepared generators, kept: a generator made on the spot (HapticFeedback)
+    // starts its engine first, which delays the tap's feel.
+    private static let light = UIImpactFeedbackGenerator(style: .light)
+    private static let medium = UIImpactFeedbackGenerator(style: .medium)
+    private static let heavy = UIImpactFeedbackGenerator(style: .heavy)
+
+    /// Wakes the engine (a finger just touched a card).
+    static func prepare() {
+        guard GameScoringSettings.haptics else { return }
+        light.prepare(); medium.prepare(); heavy.prepare()
+    }
+
     static func play(_ style: HapticFeedback) {
         guard GameScoringSettings.haptics else { return }
-        style.trigger()
+        switch style {
+        case .light: light.impactOccurred(); light.prepare()
+        case .medium: medium.impactOccurred(); medium.prepare()
+        case .heavy: heavy.impactOccurred(); heavy.prepare()
+        default: style.trigger()
+        }
     }
 }
 
@@ -257,16 +275,17 @@ struct CourtCardStyle {
         let luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
         let ink = Color(red: 0.06, green: 0.09, blue: 0.16)
         if luminance > 0.85 {
-            fill = [.white, Color(white: 0.97)]
+            fill = [.white, Color(white: 0.975)]
             self.ink = ink
-            edge = ink.opacity(0.85)
-            glow = Color(red: 0.15, green: 0.25, blue: 0.55).opacity(0.14)
-            ring = .white
+            // A hairline, not an outline: the card sits on a light page.
+            edge = ink.opacity(0.16)
+            glow = .clear
+            ring = ink.opacity(0.7)
         } else if luminance < 0.08 {
             fill = [Color(white: 0.16), Color(white: 0.08)]
             self.ink = .white
-            edge = Color.white.opacity(0.35)
-            glow = Color.white.opacity(0.18)
+            edge = Color.white.opacity(0.22)
+            glow = Color.white.opacity(0.14)
             ring = Color(white: 0.85)
         } else {
             let light = Color(red: min(1, r + 0.08), green: min(1, g + 0.08), blue: min(1, b + 0.08))
@@ -302,6 +321,8 @@ struct CourtCard: View {
     let highlight: Highlight?
     /// A drag started on this card.
     let lifted: Bool
+    /// A finger is on the card (it sinks a little, at once).
+    var pressed: Bool = false
     let fx: CourtFX?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -332,7 +353,7 @@ struct CourtCard: View {
             }
             .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
             if let edge = style.edge {
-                RoundedRectangle(cornerRadius: corner, style: .continuous).strokeBorder(edge, lineWidth: 2.5)
+                RoundedRectangle(cornerRadius: corner, style: .continuous).strokeBorder(edge, lineWidth: 1)
             }
             // A miss: a red flash, then ripples from the touch.
             RoundedRectangle(cornerRadius: corner, style: .continuous)
@@ -381,13 +402,18 @@ struct CourtCard: View {
             }
             .allowsHitTesting(false)
         }
+        .shadow(color: .black.opacity(style.edge == nil ? 0.10 : 0.06), radius: 6, y: 2)
         .opacity(lifted ? 0.9 : 1)
+        .scaleEffect(pressed && !reduceMotion ? 0.975 : 1)
+        .animation(.easeOut(duration: pressed ? 0.06 : 0.12), value: pressed)
+        // Cubic keyframes end exactly at 1 (springs cut at their duration
+        // could leave a card a little larger than its neighbours).
         .keyframeAnimator(initialValue: CGFloat(1), trigger: pulse) { content, scale in
             content.scaleEffect(reduceMotion ? 1 : scale)
         } keyframes: { _ in
-            SpringKeyframe(1.045, duration: 0.13)
-            SpringKeyframe(0.99, duration: 0.12)
-            SpringKeyframe(1, duration: 0.13)
+            CubicKeyframe(1.045, duration: 0.1)
+            CubicKeyframe(0.992, duration: 0.11)
+            CubicKeyframe(1, duration: 0.12)
         }
         .onChange(of: holding) { _, now in
             if now {
@@ -426,13 +452,21 @@ struct CourtCard: View {
     @ViewBuilder
     private var content: some View {
         if compact {
-            VStack(alignment: .leading, spacing: 4) {
-                points
-                names(lines: 2)
-                figures
+            // The points beside the name (inner side), not over it — on its
+            // own line the number read as a jersey number and pushed the
+            // stats out of the card.
+            HStack(alignment: .center, spacing: 8) {
+                if !photoLeading { points }
+                VStack(alignment: .leading, spacing: 3) {
+                    names(lines: 2)
+                    figures
+                }
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+                if photoLeading { points }
             }
             .padding(.horizontal, 12)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 10)
+            .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         } else {
             HStack(spacing: 10) {
                 if !photoLeading { points }
@@ -440,7 +474,7 @@ struct CourtCard: View {
                     names(lines: 1)
                     figures
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
                 if photoLeading { points }
             }
             .padding(.leading, photoLeading ? 12 : 18)
@@ -458,35 +492,58 @@ struct CourtCard: View {
                 Text(second)
                     .font(.system(size: tight ? 11 : 13, weight: .semibold))
                     .lineLimit(1)
-                    .opacity(0.7)
+                    .opacity(0.82)
             }
         }
         .foregroundStyle(style.ink)
     }
 
     private var points: some View {
-        Text("\(stats?.points ?? 0)")
-            .font(.system(size: compact ? 44 : (tight ? 38 : 46), weight: .heavy, design: .rounded))
-            .monospacedDigit()
-            .foregroundStyle(style.ink)
-            .contentTransition(.numericText())
-            .lineLimit(1)
-            .minimumScaleFactor(0.6)
-            .accessibilityIdentifier("live.points")
+        VStack(spacing: -2) {
+            Text("\(stats?.points ?? 0)")
+                .font(.system(size: compact ? 38 : (tight ? 36 : 46), weight: .heavy, design: .rounded))
+                .monospacedDigit()
+                .contentTransition(.numericText())
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .accessibilityIdentifier("live.points")
+            Text(zh ? "得分" : "PTS")
+                .font(.system(size: 9, weight: .heavy))
+                .tracking(0.8)
+                .opacity(0.6)
+        }
+        .foregroundStyle(style.ink)
+        .fixedSize()
     }
 
+    /// The numbers: one line when it fits, else two even lines, else one
+    /// line made smaller — never wider than the card, never clipped.
     private var figures: some View {
         let items = CourtFigures.items(stats: stats, shooting: shooting, chinese: zh)
-        return FlowLayout(spacing: 10) {
+        let half = (items.count + 1) / 2
+        return ViewThatFits(in: .horizontal) {
+            figureLine(items)
+            VStack(alignment: .leading, spacing: 2) {
+                figureLine(Array(items.prefix(half)))
+                figureLine(Array(items.dropFirst(half)))
+            }
+            figureLine(items).minimumScaleFactor(0.6)
+        }
+        .frame(minWidth: 0, maxWidth: .infinity, minHeight: tight ? 14 : 18, alignment: .leading)
+    }
+
+    private func figureLine(_ items: [CourtFigures.Item]) -> some View {
+        HStack(spacing: 10) {
             ForEach(items, id: \.label) { item in
                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                     Text(item.value).font(.system(size: tight ? 14 : 17, weight: .heavy, design: .rounded)).monospacedDigit()
-                    Text(item.label).font(.system(size: 10, weight: .heavy)).tracking(0.6).opacity(item.warn == nil ? 0.62 : 1)
+                    Text(item.label).font(.system(size: 10, weight: .heavy)).tracking(0.6).opacity(item.warn == nil ? 0.78 : 1)
                 }
                 .foregroundStyle(item.warn.map { $0 == .out ? Color.red : Color.orange } ?? style.ink)
             }
         }
-        .frame(minHeight: tight ? 14 : 18, alignment: .leading)
+        .lineLimit(1)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     // MARK: Feedback
@@ -600,9 +657,12 @@ private struct MissRipple: View {
     }
 }
 
-/// The player's photo, as large as the card allows: a cut-out stands on the
-/// team's glow, head at the top; an opaque photo fills the space; no photo,
-/// their initials.
+/// The player's photo, framed the same way on every card (6 Dec 2026,
+/// Luther: faces came out at every size — tight crops beside small cut-outs
+/// floating in white): the face at about 40 % of the photo's height, centred,
+/// eyes a little above the middle (Vision, on a device); a cut-out without a
+/// face found, its head and shoulders (the drawn figure's top); an opaque photo
+/// without one fills the space from the top. No photo: their initials.
 struct CourtCardPhoto: View {
     let student: Student
     let ink: Color
@@ -624,7 +684,7 @@ struct CourtCardPhoto: View {
                     .frame(width: size.width, height: size.height)
             }
         }
-        .task(id: student.id) { await load() }
+        .task(id: "\(student.id)-\(aspectKey)") { await load() }
         .onChange(of: student.thumbnailImageData) { _, _ in
             ImageCacheManager.shared.clearImage(for: cacheId)
             image = nil
@@ -632,19 +692,89 @@ struct CourtCardPhoto: View {
         }
     }
 
-    private var cacheId: String { "court." + ImageCacheManager.studentImageId(student.id) }
+    /// Framing depends on the photo area's shape (narrow and wide cards).
+    private var aspect: Double { size.height > 0 ? Double(size.width / size.height) : 1 }
+    private var aspectKey: Int { Int((aspect * 10).rounded()) }
+    private var cacheId: String { "court.\(aspectKey)." + ImageCacheManager.studentImageId(student.id) }
 
     private func load() async {
         if let cached = ImageCacheManager.shared.image(for: cacheId) { image = cached; return }
-        // The full photo (a card is far bigger than a list's thumbnail),
-        // decoded off the main thread; the thumbnail first if there is one.
         if let thumb = student.thumbnailImageData, image == nil { image = UIImage(data: thumb) }
         guard let data = student.profileImageData ?? student.thumbnailImageData else { return }
-        let decoded = await Task.detached(priority: .userInitiated) { decodedProfileImage(data) }.value
-        if let decoded {
-            image = decoded
-            ImageCacheManager.shared.cacheInMemory(decoded, for: cacheId)
+        let aspect = self.aspect
+        let framed = await Task.detached(priority: .userInitiated) { () -> UIImage? in
+            guard let decoded = decodedProfileImage(data) else { return nil }
+            return CourtPortrait.framed(decoded, aspect: aspect) ?? decoded
+        }.value
+        if let framed {
+            image = framed
+            ImageCacheManager.shared.cacheInMemory(framed, for: cacheId)
         }
+    }
+}
+
+/// Crops a portrait to the card's photo area (pure apart from Vision).
+nonisolated enum CourtPortrait {
+    /// The face's height as a share of the photo area's height.
+    static let faceShare = 0.42
+    /// Where the face's middle sits, from the top.
+    static let faceY = 0.42
+
+    static func framed(_ image: UIImage, aspect: Double) -> UIImage? {
+        guard let cg = image.cgImage, aspect > 0 else { return nil }
+        let w = Double(cg.width), h = Double(cg.height)
+        var crop: CGRect?
+        if let face = FaceIndex.athleteFace(in: cg) {
+            let r = face.rect
+            let fh = r.height * h
+            let outH = fh / faceShare
+            let outW = outH * aspect
+            crop = CGRect(x: r.midX * w - outW / 2, y: r.midY * h - outH * faceY, width: outW, height: outH)
+        } else if ProfilePhotoEncoding.isTransparent(cg), let body = alphaBounds(cg) {
+            // Head and shoulders: as wide as the figure's top, from just above the head.
+            let outW = min(body.width, body.height) * 0.95
+            let outH = outW / aspect
+            crop = CGRect(x: body.midX - outW / 2, y: body.minY - outH * 0.12, width: outW, height: outH)
+        }
+        guard var rect = crop, rect.width > 4, rect.height > 4 else { return nil }
+        // An opaque photo stays inside its own pixels (no empty margins).
+        if !ProfilePhotoEncoding.isTransparent(cg) {
+            if rect.width > w || rect.height > h {
+                let k = min(w / rect.width, h / rect.height)
+                rect = CGRect(x: rect.midX - rect.width * k / 2, y: rect.midY - rect.height * k / 2,
+                              width: rect.width * k, height: rect.height * k)
+            }
+            rect.origin.x = min(max(0, rect.minX), w - rect.width)
+            rect.origin.y = min(max(0, rect.minY), h - rect.height)
+        }
+        let scale = min(1, 700 / rect.width)
+        let out = CGSize(width: rect.width * scale, height: rect.height * scale)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: out, format: format).image { _ in
+            image.draw(in: CGRect(x: -rect.minX * scale, y: -rect.minY * scale,
+                                  width: w * scale, height: h * scale))
+        }
+    }
+
+    /// The drawn figure's bounds in a cut-out, in pixels (top-left origin).
+    static func alphaBounds(_ image: CGImage) -> CGRect? {
+        let w = image.width, h = image.height
+        let side = 256
+        let sw = max(1, w * side / max(w, h)), sh = max(1, h * side / max(w, h))
+        var alpha = [UInt8](repeating: 0, count: sw * sh)
+        guard let ctx = CGContext(data: &alpha, width: sw, height: sh, bitsPerComponent: 8, bytesPerRow: sw,
+                                  space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.alphaOnly.rawValue) else { return nil }
+        ctx.draw(image, in: CGRect(x: 0, y: 0, width: sw, height: sh))
+        var minX = sw, minY = sh, maxX = -1, maxY = -1
+        for y in 0..<sh { for x in 0..<sw where alpha[y * sw + x] > 40 {
+            minX = min(minX, x); maxX = max(maxX, x); minY = min(minY, y); maxY = max(maxY, y)
+        } }
+        guard maxX >= minX, maxY >= minY else { return nil }
+        let k = Double(w) / Double(sw)
+        return CGRect(x: Double(minX) * k, y: Double(minY) * k,
+                      width: Double(maxX - minX + 1) * k, height: Double(maxY - minY + 1) * k)
     }
 }
 
@@ -820,7 +950,7 @@ struct CourtFooterLine: View {
             } else if let message = board.message {
                 line(Text(message).foregroundStyle(.primary))
             } else if showsHint {
-                line(hint)
+                hintLine
             }
         }
         .animation(.snappy(duration: 0.2), value: board.rebound)
@@ -853,19 +983,61 @@ struct CourtFooterLine: View {
         .accessibilityIdentifier("live.rebound")
     }
 
-    private var hint: Text {
-        let sep = Text("   ·   ").foregroundStyle(.tertiary)
+    /// The gestures as phrases that never break in the middle: all on one
+    /// line when they fit, else the gestures on one and the clock on the next.
+    private var hintParts: [Text] {
         switch scheme {
         case .tapMiss:
-            return Text(zh ? "点击" : "Tap").bold() + Text(zh ? " = 不中，再点篮板" : " = miss, then tap the rebounder") + sep
-                + Text(zh ? "按住" : "Hold").bold() + Text(zh ? " = 进球" : " = basket") + sep
-                + Text(zh ? "拖动" : "Drag").bold() + Text(zh ? " → 队友 = 助攻 · → 对手 = 抢断" : " → teammate = assist · → opponent = steal") + sep
-                + Text(zh ? "点时钟" : "Clock").bold() + Text(zh ? " = 开始 / 暂停" : " = tap to play / pause")
+            return [Text(zh ? "点击" : "Tap").bold() + Text(zh ? " = 不中，再点篮板" : " = miss, then tap the rebounder"),
+                    Text(zh ? "按住" : "Hold").bold() + Text(zh ? " = 进球" : " = basket"),
+                    Text(zh ? "拖到队友" : "Drag to a teammate").bold() + Text(zh ? " = 助攻" : " = assist"),
+                    Text(zh ? "拖到对手" : "to an opponent").bold() + Text(zh ? " = 抢断" : " = steal"),
+                    Text(zh ? "点时钟" : "Tap the clock").bold() + Text(zh ? " = 开始 / 暂停" : " to play / pause")]
         case .classic:
-            return Text(zh ? "点击" : "Tap").bold() + Text(zh ? " = 进球" : " = basket") + sep
-                + Text(zh ? "不中" : "MISS").bold() + Text(zh ? " 拖到投篮的人，再点篮板" : " onto the shooter, then tap the rebounder") + sep
-                + Text(zh ? "拖动" : "Drag").bold() + Text(zh ? " → 队友 = 助攻 · → 对手 = 抢断" : " → teammate = assist · → opponent = steal")
+            return [Text(zh ? "点击" : "Tap").bold() + Text(zh ? " = 进球" : " = basket"),
+                    Text(zh ? "不中" : "MISS").bold() + Text(zh ? " 拖到投篮的人，再点篮板" : " onto the shooter, then tap the rebounder"),
+                    Text(zh ? "拖到队友" : "Drag to a teammate").bold() + Text(zh ? " = 助攻" : " = assist"),
+                    Text(zh ? "拖到对手" : "to an opponent").bold() + Text(zh ? " = 抢断" : " = steal")]
         }
+    }
+
+    private var hint: some View {
+        let parts = hintParts
+        func row(_ items: ArraySlice<Text>) -> some View {
+            HStack(spacing: 10) {
+                ForEach(Array(items.enumerated()), id: \.offset) { i, part in
+                    if i > 0 { Text("·").foregroundStyle(.secondary) }
+                    part.fixedSize()
+                }
+            }
+        }
+        // All on one line, else two, else three — each phrase whole; the last
+        // resort wraps as text (never wider than the screen).
+        let two = parts.count > 2 ? 2 : parts.count
+        return ViewThatFits(in: .horizontal) {
+            row(parts[...])
+            VStack(spacing: 2) { row(parts[..<two]); row(parts[two...]) }
+            VStack(spacing: 2) {
+                row(parts[..<min(2, parts.count)])
+                row(parts[min(2, parts.count)..<min(4, parts.count)])
+                if parts.count > 4 { row(parts[4...]) }
+            }
+            parts.dropFirst().reduce(parts.first ?? Text("")) { $0 + Text("  ·  ") + $1 }
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+        }
+    }
+
+    private var hintLine: some View {
+        hint
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity, minHeight: 34)
+            .background(Capsule().fill(Color.primary.opacity(0.05)))
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("live.hint")
     }
 
     private func line(_ text: Text) -> some View {
@@ -901,11 +1073,11 @@ struct CourtClock: View {
             action()
         } label: {
             VStack(spacing: 4) {
-                Text(text)
+                Text(digits)
                     .font(.system(size: 42, weight: .heavy, design: .rounded))
                     .monospacedDigit()
                     .lineLimit(1)
-                    .foregroundStyle(running ? tint : tint.opacity(0.6))
+                    .foregroundStyle(running ? digitTint : Color.primary.opacity(0.55))
                     .contentTransition(.numericText())
                     .keyframeAnimator(initialValue: CGFloat(1), trigger: bump) { content, s in
                         content.scaleEffect(reduceMotion ? 1 : s)
@@ -922,17 +1094,27 @@ struct CourtClock: View {
                         Image(systemName: "play.fill").font(.system(size: 9, weight: .heavy))
                     }
                     Text(caption).font(.system(size: 10.5, weight: .heavy)).tracking(1.2).lineLimit(1)
+                        .minimumScaleFactor(0.7)
                 }
                 .foregroundStyle(running ? Color.green : Color.orange)
             }
-            // Never squeezed: the teams' names give way first (the clock
-            // broke over two lines on an iPad mini on its side).
-            .fixedSize()
-            .padding(.horizontal, 22)
+            // One width whatever it says ("OT 00:11", "PAUSED · TAP TO
+            // PLAY"), so the scores either side never move.
+            .frame(width: 236)
             .padding(.vertical, 6)
             .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.primary.opacity(running ? 0.04 : 0.06)))
             .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .strokeBorder(running ? Color.clear : Color.orange.opacity(0.45), lineWidth: 1))
+            .overlay(alignment: .topLeading) {
+                if overtime {
+                    Text(zh ? "加时" : "OT")
+                        .font(.system(size: 11, weight: .black)).tracking(0.8)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 7).padding(.vertical, 3)
+                        .background(Capsule().fill(Color.orange))
+                        .offset(x: 10, y: -8)
+                }
+            }
             .contentShape(RoundedRectangle(cornerRadius: 18))
         }
         .buttonStyle(.plain)
@@ -946,6 +1128,12 @@ struct CourtClock: View {
         .accessibilityHint(running ? (zh ? "点击暂停" : "Tap to pause") : (zh ? "点击开始" : "Tap to start"))
         .accessibilityIdentifier("live.clock")
     }
+
+    /// Overtime is a badge, not a prefix — and never red: one warm colour
+    /// (orange) says "look here", not three.
+    private var overtime: Bool { text.hasPrefix("OT ") }
+    private var digits: String { overtime ? String(text.dropFirst(3)) : text }
+    private var digitTint: Color { tint == .red ? .primary : tint }
 
     private var caption: String {
         if running { return zh ? "进行中 · 点击暂停" : "LIVE · TAP TO PAUSE" }
