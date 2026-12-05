@@ -384,6 +384,8 @@ class SwiftDataManager: ObservableObject {
     private var derivedPhaseText: [UUID: PhaseText] = [:]
 
     private var languageObserver: NSObjectProtocol?
+    private var importObserver: NSObjectProtocol?
+    private var pendingImportRefresh: Task<Void, Never>?
 
     struct PhaseText: Equatable {
         let title: String
@@ -582,6 +584,20 @@ class SwiftDataManager: ObservableObject {
     /// (Phase 2.7), so switching language has to rebuild them — otherwise the
     /// coach's plan keeps speaking the old language while the chrome changes.
     private func observeLanguageChanges() {
+        // Audit #3: refresh the caches after an iCloud import (a burst of
+        // imports refreshes once, 1.5 s after the last).
+        importObserver = NotificationCenter.default.addObserver(
+            forName: .hoopwiseCloudImportFinished, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    self.pendingImportRefresh?.cancel()
+                    self.pendingImportRefresh = Task { @MainActor [weak self] in
+                        try? await Task.sleep(nanoseconds: 1_500_000_000)
+                        guard !Task.isCancelled, let self else { return }
+                        await self.refreshAllCaches()
+                    }
+                }
+            }
         languageObserver = NotificationCenter.default.addObserver(
             forName: .hoopwiseLanguageChanged, object: nil, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated { self?.refreshCachesSync() }
@@ -2447,6 +2463,28 @@ class SwiftDataManager: ObservableObject {
         if let fresh = sessionEvents.first(where: { $0.id == sessionId }) {
             updateContractsForAttendance(sessionEvent: fresh)
         }
+    }
+
+    /// A lifecycle transition applied to the session AS STORED, writing its
+    /// status (and the note marker it adds) and nothing else (audit #3): the
+    /// background writers — auto-start, auto-close — used to save their
+    /// in-memory copy whole, which after an iCloud import put an older plan,
+    /// notes or roster back over another device's. Returns false when the
+    /// stored session does not allow it.
+    @discardableResult
+    func applyLifecycle(_ transition: SessionLifecycle.Transition, toSessionId sessionId: UUID) -> Bool {
+        let descriptor = FetchDescriptor<SDSessionEvent>(predicate: #Predicate { $0.id == sessionId })
+        guard let sd = try? modelContext.fetch(descriptor).first else { return false }
+        var event = sd.toStruct()
+        guard SessionLifecycle.apply(transition, to: &event) else { return false }
+        mutateSession(id: sessionId, reason: .manualEdit) { row in
+            row.status = event.status
+            if row.notes != event.notes { row.notes = event.notes }
+        }
+        if let fresh = sessionEvents.first(where: { $0.id == sessionId }) {
+            updateContractsForAttendance(sessionEvent: fresh)
+        }
+        return true
     }
 
     /// Writes the absences `AttendanceInference` has made due: roster students

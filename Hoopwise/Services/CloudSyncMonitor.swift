@@ -140,6 +140,11 @@ final class CloudSyncMonitor: ObservableObject {
             UserDefaults.standard.set(now, forKey: Self.lastSyncDefaultsKey)
             debugLog("☁️✅ CloudKit \(Self.activity(for: event.type).label) finished")
         }
+        // Audit #3: an import changed the store; the in-memory copies (and the
+        // writers that save them) must see it.
+        if event.type == .import {
+            NotificationCenter.default.post(name: .hoopwiseCloudImportFinished, object: nil)
+        }
     }
 
     private static func activity(for type: NSPersistentCloudKitContainer.EventType) -> Activity {
@@ -226,4 +231,9 @@ final class CloudSyncMonitor: ObservableObject {
             return ckError.localizedDescription
         }
     }
+}
+
+extension Notification.Name {
+    /// A CloudKit import finished (CloudSyncMonitor) — the store changed under the caches.
+    static let hoopwiseCloudImportFinished = Notification.Name("hoopwiseCloudImportFinished")
 }

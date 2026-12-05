@@ -67,9 +67,8 @@ class SessionStatusMonitor: ObservableObject {
 
         for session in dataManager.sessionEvents
         where SessionLifecycle.shouldAutoStart(session, at: now) {
-            var started = session
-            guard SessionLifecycle.apply(.start, to: &started) else { continue }
-            dataManager.updateSessionEvent(started)
+            // Status only, on the stored record (audit #3).
+            guard dataManager.applyLifecycle(.start, toSessionId: session.id) else { continue }
             debugLog("▶️ Auto-started session: \(session.title)")
         }
 

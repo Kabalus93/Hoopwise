@@ -200,9 +200,8 @@ enum AttentionEngine {
         for session in dataManager.sessionEvents
         where session.endTime.addingTimeInterval(grace) < now
             && (session.status == .scheduled || session.status == .inProgress) {
-            var updated = session
-            guard SessionLifecycle.apply(.autoClose, to: &updated) else { continue }
-            dataManager.updateSessionEvent(updated)
+            // Status only, on the stored record (audit #3).
+            guard dataManager.applyLifecycle(.autoClose, toSessionId: session.id) else { continue }
             result.closedNow += 1
             if firstRun && session.endTime < amnestyCutoff {
                 result.amnestyClosed += 1
