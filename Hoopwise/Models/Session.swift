@@ -666,6 +666,12 @@ struct SessionGame: Codable, Hashable, Identifiable {
     /// only when there are some. The counts live on the stat lines (`steals`,
     /// `turnovers`); this log is what links the two.
     var stealLog: [GameSteal]?
+    /// THE GAME'S HISTORY (6 Dec 2026, Luther: "tap and hold should open
+    /// the entire history allowing me to delete or change events"): every
+    /// stat logged on the live screen, oldest first. Games JSON, optional —
+    /// what Undo and the history sheet reverse or edit, so it survives the
+    /// screen closing. Older games have none.
+    var events: [GameStatAction]?
     
     init(id: UUID = UUID(), sessionId: UUID, gameNumber: Int = 1,
          gameType: SessionGameType = .twoTeam, teams: [GameTeam] = [], 
@@ -729,13 +735,14 @@ struct SessionGame: Codable, Hashable, Identifiable {
         secondsOnCourt = try? container.decodeIfPresent([UUID: Int].self, forKey: .secondsOnCourt)
         plusMinus = try? container.decodeIfPresent([UUID: Int].self, forKey: .plusMinus)
         stealLog = try? container.decodeIfPresent([GameSteal].self, forKey: .stealLog)
+        events = try? container.decodeIfPresent([GameStatAction].self, forKey: .events)
     }
     
     private enum CodingKeys: String, CodingKey {
         case id, sessionId, gameNumber, gameType, teams, activeTeamIds, teamScores
         case playerStats, durationMinutes, basketValue, roundNumber, status, startedAt, endedAt
         case winningTeamId, notes, createdAt, updatedAt, baskets, playersPerSide, subbedIds
-        case plannedSubsDone, tracksShots, commonBench, benchTeams, secondsOnCourt, plusMinus, stealLog
+        case plannedSubsDone, tracksShots, commonBench, benchTeams, secondsOnCourt, plusMinus, stealLog, events
     }
 
     /// Turnovers were recorded in this game (any player). A game with none is

@@ -36,6 +36,7 @@ struct SessionGamesTabView: View {
     /// written 0.6 s after the last stat, and at once when the game closes,
     /// the next game starts or the app leaves the front.
     @State private var gameWrites = LiveGameWrites()
+    @State private var deleteAfterClose: SessionGame?
     @Environment(\.scenePhase) private var scenePhase
     @State private var selectedRecapGame: SessionGame?
 
@@ -119,7 +120,15 @@ struct SessionGamesTabView: View {
         .fullScreenCover(isPresented: $showingCreateGame) {
             CreateGameSheet(session: $session, enrolledStudents: players, programColor: programColor, onSave: onSave)
         }
-        .fullScreenCover(item: $selectedGame, onDismiss: { gameWrites.flush() }) { game in
+        .fullScreenCover(item: $selectedGame, onDismiss: {
+            gameWrites.flush()
+            // Deleted from its own ⋯ menu: removed once the screen has gone,
+            // so nothing under the closing cover reads a game that is gone.
+            if let gone = deleteAfterClose {
+                deleteAfterClose = nil
+                deleteGame(gone)
+            }
+        }) { game in
             if let index = session.games.firstIndex(where: { $0.id == game.id }) {
                 LiveGameScoringView(
                     // Custom binding: local mutation for UI, then a
@@ -150,6 +159,12 @@ struct SessionGamesTabView: View {
                         session.games.append(next)
                         dataManager.appendSessionGame(toSessionId: session.id, game: next)
                         selectedGame = next
+                    },
+                    onDeleteGame: {
+                        let gone = session.games[index]
+                        gameWrites.discard(gone.id)
+                        deleteAfterClose = gone
+                        selectedGame = nil
                     },
                     plannedSubs: isTeamGame ? (session.curriculum.gamePlan ?? GamePlan())
                         .validSubs(roster: AttendanceMath.expectedIds(of: session, programs: dataManager.programs)) : [],
@@ -676,6 +691,12 @@ final class LiveGameWrites {
             guard !Task.isCancelled else { return }
             self?.flush()
         }
+    }
+
+    /// A game about to be deleted: its waiting write is dropped.
+    func discard(_ id: UUID) {
+        pending[id] = nil
+        order.removeAll { $0 == id }
     }
 
     func flush() {

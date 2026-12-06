@@ -21,6 +21,9 @@ struct LiveGameScoringView: View {
     /// saved, this new one (same teams; the chosen ones on court) is added
     /// to the session and opened in its place.
     var onNextGame: ((SessionGame) -> Void)? = nil
+    /// DELETE THIS GAME from the ⋯ menu (6 Dec 2026, Luther). The caller
+    /// closes the screen and removes the game.
+    var onDeleteGame: (() -> Void)? = nil
     /// A team's game: its planned subs and which period this is — the
     /// panel of the team they belong to prompts them.
     var plannedSubs: [PlannedSub] = []
@@ -37,8 +40,10 @@ struct LiveGameScoringView: View {
     /// Value of the next basket scored by tapping a row; back to the game's
     /// standard value (setup page) after each basket.
     @State private var basketValue = 2
-    /// Every stat logged on this screen, newest last — what Undo reverses.
-    @State private var actionLog: [GameStatAction] = []
+    /// The game's history open (hold the last-action line).
+    @State private var showingHistory = false
+    @State private var confirmReset = false
+    @State private var confirmDelete = false
     /// THE COURT BOARD's shared state (iPad / Mac, two teams): card frames,
     /// the drag, "Rebound?", feedback (LiveCourt.swift).
     @State private var court = CourtBoard()
@@ -182,12 +187,48 @@ struct LiveGameScoringView: View {
                                 Label(isChinese ? "照片背景用队伍颜色" : "Team colour behind photos",
                                       systemImage: "paintpalette")
                             }
+                            Divider()
+                            Button { showingHistory = true } label: {
+                                Label(isChinese ? "比赛记录" : "Game history", systemImage: "list.bullet.rectangle")
+                            }
+                            Button(role: .destructive) { confirmReset = true } label: {
+                                Label(isChinese ? "重置比赛" : "Reset game", systemImage: "arrow.counterclockwise.circle")
+                            }
+                            .accessibilityIdentifier("live.resetGame")
+                            if onDeleteGame != nil {
+                                Button(role: .destructive) { confirmDelete = true } label: {
+                                    Label(isChinese ? "删除比赛" : "Delete game", systemImage: "trash")
+                                }
+                                .accessibilityIdentifier("live.deleteGame")
+                            }
                         } label: {
                             Image(systemName: "ellipsis.circle")
                         }
                         .accessibilityIdentifier("live.more")
                     }
                 }
+            }
+            .confirmationDialog(isChinese ? "重置这场比赛？" : "Reset this game?", isPresented: $confirmReset,
+                                titleVisibility: .visible) {
+                Button(isChinese ? "重置比赛" : "Reset game", role: .destructive, action: resetGame)
+                Button(isChinese ? "取消" : "Cancel", role: .cancel) {}
+            } message: {
+                Text(isChinese ? "比分、所有球员数据、记录和时钟都会清零。队伍和阵容保留。"
+                     : "Scores, every player's stats, the history and the clock go back to zero. Teams and lineups stay.")
+            }
+            .confirmationDialog(isChinese ? "删除这场比赛？" : "Delete this game?", isPresented: $confirmDelete,
+                                titleVisibility: .visible) {
+                Button(isChinese ? "删除比赛" : "Delete game", role: .destructive) {
+                    isTimerRunning = false
+                    onDeleteGame?()
+                }
+                Button(isChinese ? "取消" : "Cancel", role: .cancel) {}
+            } message: {
+                Text(isChinese ? "这场比赛和它的所有数据都会删除，无法恢复。"
+                     : "The game and all its stats are removed. This can't be undone.")
+            }
+            .sheet(isPresented: $showingHistory) {
+                GameHistorySheet(game: $game, students: students)
             }
             .onReceive(timer) { _ in
                 guard isTimerRunning && game.status == .inProgress else { clockMark = nil; return }
@@ -933,7 +974,16 @@ struct LiveGameScoringView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, minHeight: 30, alignment: .leading)
+                .contentShape(Rectangle())
+                // HOLD = the whole history (6 Dec 2026, Luther).
+                .onLongPressGesture(minimumDuration: 0.4) {
+                    HapticFeedback.impact(.medium)
+                    showingHistory = true
+                }
+                .accessibilityAddTraits(.isButton)
+                .accessibilityHint(isChinese ? "按住查看比赛记录" : "Hold for the game's history")
+                .accessibilityAction(named: isChinese ? "比赛记录" : "Game history") { showingHistory = true }
                 .accessibilityIdentifier("live.last")
             Button(action: undoLast) {
                 Label(isChinese ? "撤销" : "Undo", systemImage: "arrow.uturn.backward")
@@ -943,7 +993,7 @@ struct LiveGameScoringView: View {
             }
             .buttonStyle(.bordered)
             .buttonBorderShape(.capsule)
-            .disabled(actionLog.isEmpty)
+            .disabled((game.events ?? []).isEmpty)
             .keyboardShortcut("z", modifiers: .command)
             .accessibilityIdentifier("live.undo")
         }
@@ -959,7 +1009,7 @@ struct LiveGameScoringView: View {
     }
 
     private var lastActionText: String {
-        guard let last = actionLog.last else {
+        guard let last = game.events?.last else {
             if usesCourt {
                 return isChinese ? "第 \(game.gameNumber) 场 · 点时钟开始" : "Game \(game.gameNumber) · tap the clock to start"
             }
@@ -988,16 +1038,22 @@ struct LiveGameScoringView: View {
     private func log(_ action: GameStatAction) {
         // A miss recorded means this game counts its shots (FG%).
         if action.kind == .miss, game.tracksShots != true { game.tracksShots = true }
+        var action = action
+        action.clock = timerSeconds
         action.apply(to: &game)
-        actionLog.append(action)
+        game.events = (game.events ?? []) + [action]
         if case .points = action.kind { basketValue = game.basketValue }
         onSave()
     }
 
     private func undoLast() {
-        guard let last = actionLog.popLast() else { return }
+        guard let last = game.events?.last else { return }
         court.closeRebound()
-        last.undo(on: &game)
+        var g = game
+        last.undo(on: &g)
+        g.events?.removeLast()
+        if g.events?.isEmpty == true { g.events = nil }
+        game = g
         undoTick += 1
         onSave()
     }
@@ -1385,6 +1441,43 @@ struct LiveGameScoringView: View {
         onSave()
     }
 
+    /// RESET GAME (6 Dec 2026, Luther): back to before the first point —
+    /// scores, stat lines, the basket and steal logs, the history, court
+    /// time, plus-minus and the clock. Teams, lineups and settings stay. A
+    /// game already finished gives back the win and losses it recorded.
+    private func resetGame() {
+        isTimerRunning = false
+        court.closeRebound()
+        pendingCourtSeconds = [:]
+        var g = game
+        if g.status == .completed, let winner = g.winningTeamId {
+            for id in g.activeTeamIds {
+                guard let i = g.teams.firstIndex(where: { $0.id == id }) else { continue }
+                if id == winner { g.teams[i].wins = max(0, g.teams[i].wins - 1) }
+                else { g.teams[i].losses = max(0, g.teams[i].losses - 1) }
+            }
+        }
+        scoresResetting = g.teamScores.values.contains { $0 != 0 }
+        for id in g.teamScores.keys { g.teamScores[id] = 0 }
+        g.playerStats = []
+        g.baskets = []
+        g.stealLog = nil
+        g.events = nil
+        g.secondsOnCourt = nil
+        g.plusMinus = nil
+        g.subbedIds = []
+        g.winningTeamId = nil
+        g.endedAt = nil
+        g.startedAt = nil
+        g.status = .ready
+        game = g
+        timerSeconds = 0
+        hasFiredAlarm = false
+        basketValue = game.basketValue
+        undoTick += 1
+        onSave()
+    }
+
     /// Hero play/pause control — sized so it's tappable across the gym
     /// from a bench. 56pt circle, large SF symbol, prominent fill.
     @ViewBuilder
@@ -1460,10 +1553,12 @@ struct LiveGameScoringView: View {
                 round.secondsOnCourt = game.secondsOnCourt
                 round.plusMinus = game.plusMinus
                 round.stealLog = game.stealLog
+                round.events = game.events
                 onSaveCompletedRound?(round)
                 game.secondsOnCourt = nil
                 game.plusMinus = nil
                 game.stealLog = nil
+                game.events = nil
                 scoresResetting = game.activeTeamIds.contains { game.score(for: $0) != 0 }
                 
                 // Rotate teams

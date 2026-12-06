@@ -1705,10 +1705,16 @@ struct FlightyEditCoachProfileView: View {
     // MARK: - Actions
     private func loadCoachData() {
         let coach = dataManager.coach
+        let mine = dataManager.myStaffCoach
         name = coach.name
-        chineseName = coach.chineseName ?? ""
-        email = coach.email
-        phone = coach.phone ?? ""
+        chineseName = dataManager.myChineseName ?? ""
+        email = coach.email.isEmpty ? (mine?.email ?? "") : coach.email
+        phone = coach.phone ?? mine?.phone ?? ""
+        #if os(iOS)
+        if profileImage == nil, let data = dataManager.myPhotoData, let image = UIImage(data: data) {
+            profileImage = Image(uiImage: image)
+        }
+        #endif
         introduction = coach.introduction
         yearsOfExperience = coach.yearsOfExperience
         certifications = coach.certifications
@@ -1734,6 +1740,10 @@ struct FlightyEditCoachProfileView: View {
         updatedCoach.achievements = achievements
         updatedCoach.updatedAt = Date()
         
+        if profileImageData == nil, (updatedCoach.profileImageData ?? Data()).isEmpty,
+           let staffPhoto = dataManager.myPhotoData {
+            updatedCoach.profileImageData = staffPhoto
+        }
         if let imageData = profileImageData {
             updatedCoach.profileImageData = imageData
 
@@ -1767,32 +1777,16 @@ struct FlightyEditCoachProfileView: View {
     }
     
     private func syncStaffCoachWithProfile(_ coach: Coach) {
-        // Try to find matching staff coach by coach.id OR loggedInCoachId
-        let matchId = dataManager.loggedInCoachId ?? coach.id
-        if let existingStaffCoach = dataManager.staffCoaches.first(where: { $0.id == matchId }) {
-            var updatedStaffCoach = existingStaffCoach
-            updatedStaffCoach.name = coach.name
-            updatedStaffCoach.email = coach.email
-            updatedStaffCoach.phone = coach.phone
-            updatedStaffCoach.coachingSpecializations = coach.specializations
-            updatedStaffCoach.profileImageData = coach.profileImageData
-            updatedStaffCoach.updatedAt = Date()
-            dataManager.updateStaffCoach(updatedStaffCoach)
-        } else if let existingStaffCoach = dataManager.staffCoaches.first(where: { $0.id == coach.id }) {
-            // Fallback: match on coach.id directly
-            var updatedStaffCoach = existingStaffCoach
-            updatedStaffCoach.name = coach.name
-            updatedStaffCoach.email = coach.email
-            updatedStaffCoach.phone = coach.phone
-            updatedStaffCoach.coachingSpecializations = coach.specializations
-            updatedStaffCoach.profileImageData = coach.profileImageData
-            updatedStaffCoach.updatedAt = Date()
-            dataManager.updateStaffCoach(updatedStaffCoach)
+        // One person, two records: your Organization row takes the profile's
+        // facts (never blanking one) — SwiftDataManager+MyCoach.
+        if dataManager.myStaffCoach != nil {
+            dataManager.copyProfileToMyStaffRow(coach)
         } else {
             let staffCoach = StaffCoach(
-                id: matchId,
+                id: coach.id,
                 organizationId: nil,
                 name: coach.name,
+                chineseName: coach.chineseName,
                 email: coach.email,
                 phone: coach.phone,
                 role: .head,

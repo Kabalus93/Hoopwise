@@ -4324,7 +4324,10 @@ class SwiftDataManager: ObservableObject {
     func updateCoach(_ updatedCoach: Coach) {
         do {
             let descriptor = FetchDescriptor<SDCoach>()
-            if let sdCoach = try modelContext.fetch(descriptor).first {
+            // The row this coach came from (the store holds two SDCoach rows,
+            // made on two devices); `.first` only when none has its id.
+            let rows = try modelContext.fetch(descriptor)
+            if let sdCoach = rows.first(where: { $0.id == updatedCoach.id }) ?? rows.first {
                 sdCoach.name = updatedCoach.name
                 sdCoach.chineseName = updatedCoach.chineseName
                 sdCoach.email = updatedCoach.email

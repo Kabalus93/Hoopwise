@@ -140,6 +140,9 @@ struct FlightySessionPageView: View {
     @State private var editingSessionReminder: Reminder?
     @State private var showDoneReminders = false
     @State private var quickReminderCustomDate = Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date()
+    /// The custom due date's picker, opened from the due chip (6 Dec 2026,
+    /// Luther: the inline date and time pills did not match the chips).
+    @State private var showingDuePicker = false
     @State private var quickReminderPriority: ReminderPriority = .medium
     @State private var quickReminderStudents: Set<UUID> = []
     @State private var quickReminderNote = ""
@@ -2935,7 +2938,7 @@ struct FlightySessionPageView: View {
         isExportingSessionPhoto = true
         HapticFeedback.impact(.light)
         Task { @MainActor in
-            guard let basePhoto = await RollCallPhotos.image(for: path) else {
+            guard let basePhoto = await RollCallPhotos.exportImage(for: path) else {
                 isExportingSessionPhoto = false
                 return
             }
@@ -2963,13 +2966,32 @@ struct FlightySessionPageView: View {
                 guard let t = s?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty else { return nil }
                 return t
             }
-            if let zh = chinese(coach.chineseName) { return zh }
-            let me = dataManager.staffCoaches.first { $0.id == dataManager.loggedInCoachId }
-                ?? dataManager.staffCoaches.first {
-                    $0.name.trimmingCharacters(in: .whitespacesAndNewlines).caseInsensitiveCompare(
-                        coach.name.trimmingCharacters(in: .whitespacesAndNewlines)) == .orderedSame
+            if let zh = dataManager.myChineseName { return zh }
+            // 6 Dec 2026 (Luther: the photo said "Luther mutombo 教练"): also
+            // look at the class's own coach and a staff row whose name only
+            // starts the same ("Luther" / "Luther Mutombo").
+            func folded(_ s: String) -> String {
+                s.trimmingCharacters(in: .whitespacesAndNewlines)
+                    .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+            }
+            let mine = folded(coach.name)
+            let firstWord = mine.split(separator: " ").first.map(String.init) ?? mine
+            let classCoachId = session.programId.flatMap { id in
+                dataManager.programs.first { $0.id == id }?.coachId
+            }
+            let candidates: [StaffCoach?] = [
+                dataManager.staffCoaches.first { $0.id == dataManager.loggedInCoachId },
+                dataManager.staffCoaches.first { folded($0.name) == mine },
+                dataManager.staffCoaches.first { $0.id == classCoachId },
+                dataManager.staffCoaches.first {
+                    let theirs = folded($0.name)
+                    return !firstWord.isEmpty
+                        && (theirs.split(separator: " ").first.map(String.init) ?? theirs) == firstWord
                 }
-            if let zh = chinese(me?.chineseName) { return zh }
+            ]
+            for candidate in candidates {
+                if let zh = chinese(candidate?.chineseName) { return zh }
+            }
             return coach.name.trimmingCharacters(in: .whitespacesAndNewlines)
         }()
 
@@ -2992,7 +3014,7 @@ struct FlightySessionPageView: View {
             coachName: coachName,
             weekdayText: weekdayText,
             dateText: dateText,
-            location: session.location,
+            location: chineseVenueName(for: session.location),
             presentCount: presentStudents.count,
             nameList: nameList
         ) ?? basePhoto
@@ -3008,6 +3030,29 @@ struct FlightySessionPageView: View {
                 showSessionPhotoExportToast(.failure(error.localizedDescription))
             }
         }
+    }
+
+    /// The venue in CHINESE on the roll-call photo (6 Dec 2026, Luther: the
+    /// photo is the internal record behind an attendance claim). The first
+    /// of: what the session says, the venue's name in Organization, its
+    /// city, its address — that contains Chinese; else the session's own
+    /// words (a venue named only in English stays English).
+    private func chineseVenueName(for typed: String?) -> String? {
+        let typed = typed?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        func hasHanzi(_ s: String?) -> Bool {
+            (s ?? "").unicodeScalars.contains { (0x4E00...0x9FFF).contains($0.value) }
+        }
+        if hasHanzi(typed) { return typed }
+        let folded = typed.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+        let program = session.programId.flatMap { id in dataManager.programs.first { $0.id == id } }
+        let programVenue = program?.locationName
+        let venue = dataManager.locations.first {
+            $0.name.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil) == folded
+        } ?? dataManager.locations.first { $0.id == program?.locationId }
+        for candidate in [venue?.name, programVenue, venue?.city, venue?.address] where hasHanzi(candidate) {
+            return candidate?.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return typed.isEmpty ? nil : typed
     }
 
     private func showSessionPhotoExportToast(_ toast: SessionPhotoExportToast) {
@@ -3619,6 +3664,10 @@ struct FlightySessionPageView: View {
                 ForEach(QuickReminderDue.allCases, id: \.self) { choice in
                     Button {
                         quickReminderDue = choice
+                        if choice == .custom {
+                            // After the menu has closed, or the popover is refused.
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { showingDuePicker = true }
+                        }
                     } label: {
                         if quickReminderDue == choice { Label(dueLabel(for: choice), systemImage: "checkmark") }
                         else { Text(dueLabel(for: choice)) }
@@ -3627,27 +3676,48 @@ struct FlightySessionPageView: View {
             } label: {
                 reminderChip(icon: "calendar",
                              text: quickReminderDue == .custom
-                                ? quickReminderCustomDate.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+                                ? quickReminderCustomDate.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute())
                                 : dueLabel(for: quickReminderDue),
                              active: true, tint: .accentColor)
             }
             .accessibilityIdentifier("reminders.due")
-            if quickReminderDue == .custom {
-                DatePicker("", selection: $quickReminderCustomDate, in: Date()...,
-                           displayedComponents: [.date, .hourAndMinute])
-                    .labelsHidden()
-                    .datePickerStyle(.compact)
+            // ONE CHIP for the due date: a chosen date and time read inside
+            // it, and change in a popover (the system's compact picker drew
+            // two large grey pills beside the chips).
+            .popover(isPresented: $showingDuePicker, arrowEdge: .bottom) {
+                VStack(spacing: 8) {
+                    DatePicker("", selection: $quickReminderCustomDate, in: Date()...,
+                               displayedComponents: [.date, .hourAndMinute])
+                        .labelsHidden()
+                        .datePickerStyle(.graphical)
+                    Button(isChinese ? "完成" : "Done") { showingDuePicker = false }
+                        .buttonStyle(.borderedProminent)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+                .padding()
+                .frame(minWidth: 320)
+                .presentationCompactAdaptation(.popover)
             }
 
             if !athletes.isEmpty {
                 Menu {
+                    // With their photos (6 Dec 2026, Luther). A menu draws
+                    // only text and images, so each photo is a small round
+                    // picture made from the athlete's thumbnail.
                     ForEach(athletes) { student in
-                        Button {
-                            if quickReminderStudents.contains(student.id) { quickReminderStudents.remove(student.id) }
-                            else { quickReminderStudents.insert(student.id) }
-                        } label: {
-                            if quickReminderStudents.contains(student.id) { Label(student.primaryDisplayName, systemImage: "checkmark") }
-                            else { Text(student.primaryDisplayName) }
+                        Toggle(isOn: Binding(
+                            get: { quickReminderStudents.contains(student.id) },
+                            set: { on in
+                                if on { quickReminderStudents.insert(student.id) }
+                                else { quickReminderStudents.remove(student.id) }
+                            }
+                        )) {
+                            Label {
+                                Text(student.primaryDisplayName)
+                            } icon: {
+                                if let face = MenuAvatar.image(for: student) { Image(uiImage: face) }
+                                else { Image(systemName: "person.crop.circle") }
+                            }
                         }
                     }
                 } label: {

@@ -22,8 +22,8 @@ import SwiftUI
 // the steal alone. TO is a turnover on their own.
 
 /// One logged stat, so Undo can reverse exactly what was done.
-struct GameStatAction: Equatable {
-    enum Kind: Equatable {
+struct GameStatAction: Hashable, Codable {
+    enum Kind: Hashable, Codable {
         case points(Int)
         case rebound, steal, block
         /// A missed shot (only in a game that counts them).
@@ -49,6 +49,9 @@ struct GameStatAction: Equatable {
     var counterpartTeamId: UUID? = nil
     /// The steal's entry in the game's log, so Undo removes exactly it.
     var stealId = UUID()
+    /// When it was logged, and the game clock then (the history's times).
+    var at = Date()
+    var clock: Int? = nil
 
     private var stat: StatType {
         switch kind {

@@ -636,7 +636,10 @@ struct AddEditCoachView: View {
         saved.name = saved.name.trimmingCharacters(in: .whitespaces)
         saved.updatedAt = Date()
         if saved.hireDate == nil { saved.hireDate = Date() }
+        let mine = isEditing && dataManager.isMe(saved)
         if isEditing { dataManager.updateStaffCoach(saved) } else { dataManager.addStaffCoach(saved) }
+        // Your own row is your profile too (6 Dec 2026).
+        if mine { dataManager.copyMyStaffRowToProfile(saved) }
         HapticFeedback.notification(.success)
         dismiss()
     }

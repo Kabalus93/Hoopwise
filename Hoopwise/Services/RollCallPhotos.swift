@@ -81,7 +81,7 @@ enum RollCallPhotos {
 
     private static func writeCache(_ image: UIImage, for ref: RollCallPhotoRef) {
         _ = cacheFolder
-        guard let data = image.jpegData(compressionQuality: 0.7) else { return }
+        guard let data = image.jpegData(compressionQuality: 0.85) else { return }
         try? data.write(to: cacheURL(for: ref), options: .atomic)
     }
 
@@ -139,6 +139,23 @@ enum RollCallPhotos {
               let image = await PhotoVault.fullImage(asset, side: 2048) else { return nil }
         writeCache(image, for: ref)
         return image
+    }
+
+    /// The photo at its BEST for the shared export (6 Dec 2026, Luther:
+    /// "higher quality too"): the original in Photos at its full pixel size
+    /// — never the device's cache, which is a recompressed copy — else what
+    /// `image(for:)` finds.
+    static func exportImage(for stored: String?) async -> UIImage? {
+        if let stored, let ref = RollCallPhotoRef(stored: stored), PhotoVault.hasAccess {
+            let entry = VaultPhoto(localId: ref.localId, cloudId: ref.cloudId, addedAt: ref.takenAt, takenAt: ref.takenAt)
+            if let asset = PhotoVault.assets(for: [entry]).first?.asset {
+                let side = CGFloat(max(asset.pixelWidth, asset.pixelHeight))
+                if side > 0, let original = await PhotoVault.fullImage(asset, side: min(side, 6000)) {
+                    return original
+                }
+            }
+        }
+        return await image(for: stored)
     }
 
     /// When the photo was taken: the reference says; an old file's date.

@@ -54,17 +54,18 @@ class PhotoCaptureManager {
     
     #if os(iOS)
     private func saveAttendancePhotoiOS(_ image: UIImage, for sessionId: UUID) -> String? {
-        // Resize to reasonable dimensions (max 1024px width)
-        let resizedImage = resizeImage(image, maxWidth: 1024)
+        // 2048 px wide at 0.8 (6 Dec 2026, Luther: the shared roll-call photo
+        // looked soft — it was 1024 px squeezed to 200 KB). This file is only
+        // the device's own copy; the original goes into Photos.
+        let resizedImage = resizeImage(image, maxWidth: 2048)
 
-        // Compress to JPEG with quality 0.5 (good balance of quality vs size)
-        guard let imageData = resizedImage.jpegData(compressionQuality: 0.5) else {
+        guard let imageData = resizedImage.jpegData(compressionQuality: 0.8) else {
             debugLog("❌ Failed to compress image")
             return nil
         }
 
         // Further compress if still too large (target: 200KB)
-        let finalData = compressToTargetSize(imageData, targetSizeKB: 200, image: resizedImage)
+        let finalData = compressToTargetSize(imageData, targetSizeKB: 900, image: resizedImage)
 
         let relative = relativePath(forSession: sessionId)
         let filePath = attendancePhotosDirectory.appendingPathComponent("attendance_\(sessionId.uuidString).jpg")
@@ -102,7 +103,7 @@ class PhotoCaptureManager {
     
     private func compressToTargetSize(_ data: Data, targetSizeKB: Int, image: UIImage) -> Data {
         var currentData = data
-        var quality: CGFloat = 0.5
+        var quality: CGFloat = 0.8
         
         // If already under target, return as-is
         if data.count <= targetSizeKB * 1024 {
@@ -110,7 +111,7 @@ class PhotoCaptureManager {
         }
         
         // Progressively reduce quality until under target
-        while currentData.count > targetSizeKB * 1024 && quality > 0.1 {
+        while currentData.count > targetSizeKB * 1024 && quality > 0.5 {
             quality -= 0.1
             if let compressed = image.jpegData(compressionQuality: quality) {
                 currentData = compressed
@@ -246,8 +247,15 @@ class PhotoCaptureManager {
                 }
                 return
             }
+            // Written as a JPEG at 0.92 — `creationRequestForAsset(from:)`
+            // lets the system pick a much lower quality.
+            let data = image.jpegData(compressionQuality: 0.92)
             PHPhotoLibrary.shared().performChanges {
-                PHAssetChangeRequest.creationRequestForAsset(from: image)
+                if let data {
+                    PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil)
+                } else {
+                    PHAssetChangeRequest.creationRequestForAsset(from: image)
+                }
             } completionHandler: { success, error in
                 DispatchQueue.main.async {
                     if success {
