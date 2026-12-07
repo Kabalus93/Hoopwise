@@ -169,12 +169,13 @@ struct PlaySheetTests {
         }
         let s1 = d([(5, 4.4, 2.0), (2, 0.6, 4.8), (3, 13.7, 6.7), (4, 7.7, 9.3), (1, 4.0, 10.8)], ball: 1, [
             .init(kind: .pass, player: 1, path: [P(4.0, 10.8), P(0.9, 5.4)], receiver: 2),
-            .init(kind: .cut, player: 1, path: [P(4.0, 10.8), P(4.6, 5.8), P(8.4, 2.9), P(13.4, 2.0)]),
+            .init(kind: .cut, player: 1, path: [P(4.0, 10.8), P(5.6, 4.6), P(13.4, 2.0)], highlight: true),
         ])
         let s2 = d([(2, 1.33, 6.7), (5, 4.35, 2.0), (1, 12.85, 2.5), (3, 13.6, 6.2), (4, 7.6, 9.3)], ball: 2, [
             .init(kind: .pass, player: 2, path: [P(1.33, 6.7), P(1.2, 3.6), P(3.9, 2.0)], receiver: 5),
-            .init(kind: .pass, player: 2, path: [P(1.33, 6.7), P(7.2, 9.1)], receiver: 4),
-            .init(kind: .cut, player: 5, path: [P(4.35, 2.0), P(6.1, 2.9)]),
+            .init(kind: .pass, player: 2, path: [P(1.33, 6.7), P(7.2, 9.1)], receiver: 4, highlight: true),
+            .init(kind: .cut, player: 5, path: [P(4.35, 2.0), P(6.1, 2.9)], highlight: true),
+            .init(kind: .pass, player: 4, path: [P(7.6, 9.3), P(6.6, 3.2)], receiver: 5, highlight: true),
         ])
         let s3 = d([(5, 4.2, 2.2), (2, 1.4, 6.6), (1, 14.3, 2.06), (3, 13.0, 7.0), (4, 7.7, 9.4)], ball: 5, [
             .init(kind: .cut, player: 2, path: [P(1.4, 6.6), P(4.4, 6.4), P(7.2, 2.7)]),
@@ -184,8 +185,8 @@ struct PlaySheetTests {
         ])
         let s4 = d([(5, 4.3, 2.2), (3, 2.6, 7.6), (2, 14.4, 1.15), (4, 13.7, 6.2), (1, 8.8, 9.8)], ball: 5, [
             .init(kind: .dribble, player: 5, path: [P(4.3, 2.2), P(2.4, 3.0), P(1.8, 5.6)]),
-            .init(kind: .dribble, player: 3, path: [P(2.6, 7.6), P(0.8, 6.6), P(1.5, 2.6)]),
-            .init(kind: .cut, player: 5, path: [P(2.9, 6.5), P(4.6, 6.0), P(5.4, 4.4)]),
+            .init(kind: .dribble, player: 3, path: [P(2.6, 7.6), P(0.8, 6.6), P(1.5, 2.6)], highlight: true),
+            .init(kind: .cut, player: 5, path: [P(2.9, 6.5), P(4.6, 6.0), P(5.4, 4.4)], highlight: true),
         ])
         let words = [
             "El primer concepto importante es que queremos el lado fuerte con un único jugador.\n\nUna forma sencilla de iniciar el ataque es con el corte inicial del base que tan trabajado tenemos.",
@@ -210,6 +211,23 @@ struct PlaySheetTests {
             if let image = PlaySheetDocument.preview(pdf: data, width: 1154), let png = image.pngData() {
                 try png.write(to: dir.appendingPathComponent("club-sheet.png"))
             }
+            // As it prints: three times as sharp.
+            if let image = PlaySheetDocument.preview(pdf: data, width: 3462), let png = image.pngData() {
+                try png.write(to: dir.appendingPathComponent("club-sheet-3x.png"))
+            }
         }
+    }
+
+    /// One bend draws ONE smooth arc through it (7 Dec 2026: the old ends
+    /// ran straight and kinked at the bend): every point of the drawn
+    /// line lies on the bend's side of the chord, and the line passes the bend.
+    @Test func oneBendIsOneCleanArc() {
+        let a = JournalPlayDiagram.Action(kind: .cut, player: 1, path: [P(4.0, 10.8), P(5.6, 4.6), P(13.4, 2.0)], shape: .curved)
+        let drawn = JournalPlayMath.drawnPath(a)
+        let p0 = a.path[0], p2 = a.path[2], bend = a.path[1]
+        func side(_ q: JournalCourtPoint) -> Double { (p2.x - p0.x) * (q.y - p0.y) - (p2.y - p0.y) * (q.x - p0.x) }
+        let bendSide = side(bend)
+        #expect(drawn.dropFirst().dropLast().allSatisfy { side($0) * bendSide > 0 }, "no S-bend, no kink back")
+        #expect(drawn.contains { $0.distance(to: bend) < 0.05 }, "the line goes through the bend the coach dragged")
     }
 }

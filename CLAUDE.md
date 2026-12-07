@@ -5336,7 +5336,26 @@ consent.
   PlaySheetTests.theClubSheetRedrawn redraws his play (club-sheet.pdf/.png
   with the render flag) — compare against his sheet after any change. Kept
   different on purpose: the FIBA court (his has an NBA court's longer
-  corner-three lines), and every line is blue (his marks some black).
+  corner-three lines).
+  FOURTH PASS (same day, Luther: "the curve line seems crooked … the cut
+  from player 5 is barely visible … if what is preventing a better export,
+  fix them in the play editor"). (1) KEY ACTIONS: `Action.highlight` (in
+  the diagram JSON, written only when true, carried by the court
+  conversion; older builds ignore it). The editor's line inspector has a
+  "Key action" switch (`plays.editor.highlight`, board / workspace layouts
+  — the phone's tap still toggles a line's shape, so no switch there); the
+  connector takes and returns "key": true. On a sheet the key actions are
+  blue and every other line black; with none marked, all blue. In the app
+  a key action draws in the offense blue. (2) CLEAN ARCS, EVERYWHERE: a
+  curved line's END tangents are the parabola's through its first / last
+  three points (it was Catmull-Rom with the ends doubled: straight off
+  each end, a kink at the bend), in `JournalPlayDiagramView.smooth` AND
+  `JournalPlayMath.drawnPath` (playback follows the same curve) — so one
+  bend is one smooth arc, on screen and on paper (PlaySheetTests.
+  oneBendIsOneCleanArc). (3) A sheet line leaves a bare number at 0.45 m
+  (the ball handler's ring + 0.1), a cut / dribble / screen's arrow reaches
+  the spot itself, a pass stops 0.32 m short of its receiver — the fixed
+  0.6 m gap at both ends left a short cut nothing but its arrowhead.
 - NEXT (agreed, not built): a BOOKLET — every play of a playbook section or
   the focus plays in one PDF.
 

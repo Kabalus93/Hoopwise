@@ -71,6 +71,8 @@ enum JournalPlayAuthoring {
       – pass: {"kind": "pass", "player": 1, "to": 4} — from where 1 is to where 4 is at that moment. No path.
       – shot: {"kind": "shot", "player": 2} — a red line into the nearest rim. No path. The ball leaves play.
       – handoff: {"kind": "handoff", "player": 5, "to": 2} — 5 hands the ball to 2 (a line ending in a double bar);     write the moves that bring them together first (5 dribbles over, 2 cuts around). No path.
+      Any action may say "key": true — one of the step's KEY actions: blue on a printed play sheet, the other lines black \
+    (with none marked every line prints blue). Mark the one or two actions the step is about.
       A path starts where the player is (after their earlier moves in this step); give only where they go. \
     "straight" draws straight segments with corners at the bends; "curved" one smooth curve through them (default: straight \
     for one point, curved for bends). A player's later move starts where their earlier one ended (screen, then roll).
@@ -319,7 +321,7 @@ enum JournalPlayAuthoring {
                 }
                 // Where the player is now: after their moves so far.
                 guard let from = JournalPlayMath.endPosition(of: player, in: d) else { continue }
-                let action: D.Action
+                var action: D.Action
                 switch kind {
                 case .pass, .handoff:
                     guard let to = int(a["to"] ?? a["receiver"]), to != player, d.player(to) != nil,
@@ -371,6 +373,7 @@ enum JournalPlayAuthoring {
                     warnings.append("\(where_): \(player) \(kind == .shot ? "shoots" : "passes") without a ball at that moment (balls: \(holders)).")
                 }
                 if kind.throwsBall { JournalPlayMath.transfer(action, holders: &holders) }
+                if a["key"] as? Bool == true { action.highlight = true }
                 d.actions.append(action)
             }
         }
@@ -618,6 +621,7 @@ enum JournalPlayAuthoring {
                     item["path"] = a.path.dropFirst().map(xy)
                     item["shape"] = a.isStraight ? "straight" : "curved"
                 }
+                if a.isHighlighted { item["key"] = true }
                 return item
             },
         ]

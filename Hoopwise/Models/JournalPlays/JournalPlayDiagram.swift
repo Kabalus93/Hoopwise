@@ -134,6 +134,15 @@ nonisolated struct JournalPlayDiagram: Codable, Equatable, Sendable {
         /// `nil` on lines drawn before shapes existed: they were always drawn
         /// curved through their points, and still are.
         var shape: PathShape?
+        /// HIGHLIGHT (7 Dec 2026, Luther, from a club sheet that draws the
+        /// step's key actions in blue and the rest in black): the coach marks
+        /// a line as one of this step's key actions. On a printed sheet the
+        /// highlighted lines are blue and the others black; with nothing
+        /// marked every line is blue. In the app a highlighted line is the
+        /// offense blue. Written only when true; older builds ignore it.
+        var highlight: Bool? = nil
+
+        var isHighlighted: Bool { highlight == true }
 
         /// Drawn as straight segments: chosen straight, or nothing to bend.
         var isStraight: Bool { shape == .straight || path.count < 3 }

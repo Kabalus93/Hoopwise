@@ -41,7 +41,7 @@ nonisolated extension JournalPlayMath {
             ? { JournalCourtPoint(-$0.y, $0.x) } : { JournalCourtPoint($0.y, -$0.x) }
         out.defense = diagram.defense.map { var d = $0; d.at = map($0.at); d.nudge = $0.nudge.map(turn); return d }
         out.actions = diagram.actions.map { .init(kind: $0.kind, player: $0.player, path: $0.path.map(map),
-                                                  receiver: $0.receiver, shape: $0.shape) }
+                                                  receiver: $0.receiver, shape: $0.shape, highlight: $0.highlight) }
         out.notes = diagram.notes.map { .init(text: $0.text, at: map($0.at)) }
         out.cones = diagram.cones.map(map)
         out.areas = diagram.areas.map { .init(outline: $0.outline.map(map), owner: $0.owner) }
@@ -103,10 +103,18 @@ nonisolated extension JournalPlayMath {
         let p = action.path
         guard !action.isStraight else { return p }
         var out = [p[0]]
-        for i in 0..<(p.count - 1) {
-            let p0 = p[max(i - 1, 0)], p1 = p[i], p2 = p[i + 1], p3 = p[min(i + 2, p.count - 1)]
-            let c1 = JournalCourtPoint(p1.x + (p2.x - p0.x) / 6, p1.y + (p2.y - p0.y) / 6)
-            let c2 = JournalCourtPoint(p2.x - (p3.x - p1.x) / 6, p2.y - (p3.y - p1.y) / 6)
+        // The same curve JournalPlayDiagramView.smooth draws: interior
+        // tangents Catmull-Rom, the ends the parabola through three points.
+        let n = p.count - 1
+        func tangent(_ i: Int) -> (Double, Double) {
+            if i == 0 { return (-1.5 * p[0].x + 2 * p[1].x - 0.5 * p[2].x, -1.5 * p[0].y + 2 * p[1].y - 0.5 * p[2].y) }
+            if i == n { return (1.5 * p[n].x - 2 * p[n - 1].x + 0.5 * p[n - 2].x, 1.5 * p[n].y - 2 * p[n - 1].y + 0.5 * p[n - 2].y) }
+            return ((p[i + 1].x - p[i - 1].x) / 2, (p[i + 1].y - p[i - 1].y) / 2)
+        }
+        for i in 0..<n {
+            let p1 = p[i], p2 = p[i + 1], t1 = tangent(i), t2 = tangent(i + 1)
+            let c1 = JournalCourtPoint(p1.x + t1.0 / 3, p1.y + t1.1 / 3)
+            let c2 = JournalCourtPoint(p2.x - t2.0 / 3, p2.y - t2.1 / 3)
             for k in 1...12 {
                 let t = Double(k) / 12, u = 1 - t
                 out.append(JournalCourtPoint(

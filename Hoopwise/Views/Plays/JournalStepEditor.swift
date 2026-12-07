@@ -1866,6 +1866,20 @@ struct JournalPlayStepEditor: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
+                    // A key action of this step: blue on a printed sheet, the
+                    // other lines black (7 Dec 2026, Luther's club sheet).
+                    Toggle(isOn: Binding(get: { diagram.actions.indices.contains(i) && diagram.actions[i].isHighlighted },
+                                         set: { on in
+                        guard diagram.actions.indices.contains(i), diagram.actions[i].isHighlighted != on else { return }
+                        pushUndo()
+                        diagram.actions[i].highlight = on ? true : nil
+                    })) {
+                        JText("Key action")
+                    }
+                    .accessibilityIdentifier("plays.editor.highlight")
+                    JText("Key actions print blue on a play sheet, the other lines black.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                     deleteSelectionButton
                 }
             }

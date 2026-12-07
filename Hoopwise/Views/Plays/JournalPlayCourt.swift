@@ -74,7 +74,9 @@ enum JournalPlayCourt {
         static let numberSize = 0.9       // Helvetica Bold
         static let ringRadius = 0.64
         static let ringWidth = 0.065
-        static let clearance = 0.6        // a line starts / stops this far from a player
+        static let clearance = 0.6        // a hand-off's gap round each player
+        static let numberClearance = 0.45 // a line leaves a bare number this close
+        static let passReach = 0.32       // a pass's arrow tip this far from its receiver
         static let screenBar = 0.75
     }
     static let lineWidth = 0.075
@@ -344,6 +346,16 @@ struct JournalPlayDiagramView: View {
     func draw(in context: inout GraphicsContext, scale s: CGFloat) {
         // A printed sheet draws its action lines in the club sheet's blue.
         let ink = GraphicsContext.Shading.color(sheetStyle ? JournalPlayCourt.sheetLine : JPalette.ink)
+        let anyHighlighted = diagram.actions.contains(where: \.isHighlighted)
+        // A line's colour: on a sheet, the key actions blue and the rest black
+        // once the coach has marked any (else all blue); in the app a
+        // highlighted line is the offense blue.
+        func lineShading(_ action: JournalPlayDiagram.Action) -> GraphicsContext.Shading {
+            if sheetStyle {
+                return .color(!anyHighlighted || action.isHighlighted ? JournalPlayCourt.sheetLine : .black)
+            }
+            return action.isHighlighted ? .color(JPalette.play) : ink
+        }
         let k = markScale(s)
         let baseWidth = compact ? max(0.8, JournalPlayCourt.lineWidth * s * k) : max(1.2, JournalPlayCourt.lineWidth * s * min(k, 1.3))
         let width = sheetStyle ? JournalPlayCourt.Sheet.cutWidth * s : baseWidth
@@ -393,7 +405,7 @@ struct JournalPlayDiagramView: View {
             }
         } else {
             for action in diagram.actions {
-                drawAction(action, in: &actionLayer, scale: s, k: k, shading: ink, width: width, radius: r,
+                drawAction(action, in: &actionLayer, scale: s, k: k, shading: lineShading(action), width: width, radius: r,
                            screenPart: .line)
             }
         }
@@ -494,7 +506,7 @@ struct JournalPlayDiagramView: View {
                            width: mine ? width * 1.7 : width, radius: r, keepsColor: true, screenPart: .mark)
                 continue
             }
-            drawAction(action, in: &screenLayer, scale: s, k: k, shading: ink, width: width, radius: r,
+            drawAction(action, in: &screenLayer, scale: s, k: k, shading: lineShading(action), width: width, radius: r,
                        screenPart: .mark)
         }
 
@@ -598,11 +610,26 @@ struct JournalPlayDiagramView: View {
                             keepsColor: Bool = false, screenPart: ScreenPart = .all) {
         var points = action.path.map { JournalPlayCourt.point($0, scale: s, court: court) }
         guard points.count >= 2 else { return }
-        // Leave the player's circle, and stop short of where it lands.
-        points[0] = Self.moved(points[0], toward: points[1], by: r)
-        if action.kind != .screen && action.kind != .handoff {
+        if sheetStyle {
+            // As on a club sheet: a line leaves the NUMBER (or the ball
+            // handler's ring) close by, and its arrow points at the spot
+            // the player goes to — nothing is drawn there to stop short of.
+            // A pass stops short of its receiver's number.
+            let holds = diagram.balls.contains(action.player)
+            let start = (holds ? JournalPlayCourt.Sheet.ringRadius + 0.1 : JournalPlayCourt.Sheet.numberClearance) * s
+            points[0] = Self.moved(points[0], toward: points[1], by: start)
             let n = points.count - 1
-            points[n] = Self.moved(points[n], toward: points[n - 1], by: r + width)
+            if action.kind == .pass || action.kind == .shot {
+                let gap = action.kind == .pass ? JournalPlayCourt.Sheet.passReach * s : 0.25 * s
+                points[n] = Self.moved(points[n], toward: points[n - 1], by: gap)
+            }
+        } else {
+            // Leave the player's circle, and stop short of where it lands.
+            points[0] = Self.moved(points[0], toward: points[1], by: r)
+            if action.kind != .screen && action.kind != .handoff {
+                let n = points.count - 1
+                points[n] = Self.moved(points[n], toward: points[n - 1], by: r + width)
+            }
         }
         let curve = action.isStraight ? Self.polyline(points) : Self.smooth(points)
         // A shot is red, and so is a dribble that finishes at the rim (a drive).
@@ -689,7 +716,7 @@ struct JournalPlayDiagramView: View {
             // (18 Nov 2026, Luther: "the screener is literally over the
             // sign"), the stem running on to it, so the T stays visible.
             let ux = dx / len, uy = dy / len
-            let reach = r + width * 2
+            let reach = sheetStyle ? 0 : r + width * 2
             let foot = CGPoint(x: end.x + ux * reach, y: end.y + uy * reach)
             var stem = Path()
             stem.move(to: end)
@@ -780,11 +807,28 @@ struct JournalPlayDiagramView: View {
             path.addLine(to: points[1])
             return path
         }
-        for i in 0..<(points.count - 1) {
-            let p0 = points[max(i - 1, 0)], p1 = points[i], p2 = points[i + 1], p3 = points[min(i + 2, points.count - 1)]
+        // CLEAN ARCS (7 Dec 2026, Luther: a one-bend cut "seems crooked" next
+        // to a club sheet's single arc). Catmull-Rom with the end points
+        // doubled ran straight off each end and kinked at the bend; the ends
+        // now take the tangent of the parabola through their first three
+        // points, so one bend draws one smooth arc through it.
+        let n = points.count - 1
+        func tangent(_ i: Int) -> CGPoint {
+            if i == 0 {
+                return CGPoint(x: -1.5 * points[0].x + 2 * points[1].x - 0.5 * points[2].x,
+                               y: -1.5 * points[0].y + 2 * points[1].y - 0.5 * points[2].y)
+            }
+            if i == n {
+                return CGPoint(x: 1.5 * points[n].x - 2 * points[n - 1].x + 0.5 * points[n - 2].x,
+                               y: 1.5 * points[n].y - 2 * points[n - 1].y + 0.5 * points[n - 2].y)
+            }
+            return CGPoint(x: (points[i + 1].x - points[i - 1].x) / 2, y: (points[i + 1].y - points[i - 1].y) / 2)
+        }
+        for i in 0..<n {
+            let p1 = points[i], p2 = points[i + 1], t1 = tangent(i), t2 = tangent(i + 1)
             path.addCurve(to: p2,
-                          control1: CGPoint(x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6),
-                          control2: CGPoint(x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6))
+                          control1: CGPoint(x: p1.x + t1.x / 3, y: p1.y + t1.y / 3),
+                          control2: CGPoint(x: p2.x - t2.x / 3, y: p2.y - t2.y / 3))
         }
         return path
     }
