@@ -181,6 +181,16 @@ struct JournalPlayScreen: View {
                     .accessibilityIdentifier("plays.pinStep")
                 }
             }
+            // EXPORT FROM THE HUB (7 Dec 2026, Luther: "export plays from plays
+            // in hub … in this layout"): the same A4 sheet a team exports,
+            // with no team — the organization's logo and the play's name.
+            if !isUndrawn {
+                Button { sharingSheet = true } label: {
+                    Label { JText("Export play sheet") } icon: { Image(systemName: "square.and.arrow.up") }
+                }
+                .accessibilityIdentifier("plays.exportSheet")
+                Divider()
+            }
             Button { partSheet = .add(.wrinkle) } label: {
                 Label { JText("Add a wrinkle") } icon: { Image(systemName: "plus") }
             }

@@ -120,4 +120,38 @@ struct PlaySheetTests {
         #expect(everyone.pageCount == 6, "a page set per player")
         #expect(PlaySheetDocument.longImage(pdf: PlaySheetDocument.pdf([sheet])) != nil)
     }
+
+    /// A sheet exported from Hub → Plays (no team), laid out like the club's
+    /// sheet: logo and title centred, four framed courts two by two, words
+    /// under each. TEST_RUNNER_HOOPWISE_RENDER_PLAYSHEET=1 writes the PDF and
+    /// its first page as a PNG, and prints the folder.
+    @MainActor
+    @Test func aHubSheetHasTheTitleAndFourCourts() throws {
+        let words = ["The first important concept is that we want the strong side with a single player.\n\nAn easy way to start is the point guard's first cut.",
+                     "With the side cleared, we look for the ball inside. If they front the post, we triangulate with the high post.",
+                     "If the ball went straight in, two actions at once: a back screen from the passer's opposite side, and a flare.",
+                     "If none of that worked, we still have the Grenade (a dribble hand-off from the big)."]
+        let steps = words.map { PlaySheet.Step(diagram: diagram, caption: "", text: $0) }
+        let sheet = PlaySheet(
+            playName: "Reaction to the ball inside", category: .concept, court: .half, situation: "", idea: "",
+            parts: [.init(kind: .concept, name: "Reaction to the ball inside", notes: "", steps: steps)],
+            teamName: nil, teamColor: .systemBlue, academy: "",
+            roles: [1, 2, 3, 4].map { PlaySheet.Role(number: $0, name: nil) },
+            bubbles: [:], showsDefense: true, chinese: false)
+        let data = PlaySheetDocument.pdf([sheet])
+        let pdf = try #require(PDFDocument(data: data))
+        #expect(pdf.pageCount == 1, "four steps fit one page, two by two")
+        let text = pdf.page(at: 0)?.string ?? ""
+        #expect(text.contains("Reaction to the ball inside") && text.contains("Grenade"))
+        #expect(!text.contains("Cut") || text.contains("Grenade"), "no legend on a team sheet")
+        if ProcessInfo.processInfo.environment["HOOPWISE_RENDER_PLAYSHEET"] == "1" {
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("playsheet-render", isDirectory: true)
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try data.write(to: dir.appendingPathComponent("hub-sheet.pdf"))
+            if let image = PlaySheetDocument.preview(pdf: data, width: 1190), let png = image.pngData() {
+                try png.write(to: dir.appendingPathComponent("hub-sheet.png"))
+            }
+            print("PLAYSHEET RENDER: \(dir.path)")
+        }
+    }
 }

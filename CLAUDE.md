@@ -5293,6 +5293,22 @@ consent.
   team|player|everyone, HOOPWISE_PLAYSHEET_DEFENSE=0 → playsheet.pdf +
   playsheet.jpg in the App Group Library/Caches). Tests: PlaySheetTests
   (jobs, spots, consent, A4, pages, text is text), TeamPlaySharingUITests.
+- EXPORT FROM HUB → PLAYS, IN THE CLUB SHEET'S LAYOUT (7 Dec 2026, Luther,
+  the "Reacción a balón interior" sheet again: "export plays from plays in
+  hub … in this layout. it's simple and clean"). The play page's ⋯ →
+  "Export play sheet" (`plays.exportSheet`, any drawn play) opens the same
+  PlaySheetShareSheet with no team. The sheet now: the organization's LOGO
+  centred at the top (else the team's badge, else nothing), the title
+  centred under it ("<team> <play>"), NO meta line (a player sheet keeps
+  "Player sheet · who · role"), courts two by two with the court's BOUNDARY
+  drawn as a firm 1.6 pt black frame — a cell's width is the framed court,
+  the drawing's out-of-bounds margin spills into the 32 pt gutter —, the
+  step's words under it as plain sentences (caption, when set, as a
+  semibold first line; no step number unless nothing is written), no legend
+  (only on a player sheet, for the orange line), a quiet "n / m" only when
+  there are several pages. PlaySheetTests.aHubSheetHasTheTitleAndFourCourts
+  (TEST_RUNNER_HOOPWISE_RENDER_PLAYSHEET=1 writes the PDF + PNG). Seen as a
+  render; NOT seen: the menu item on screen, a real logo on the sheet.
 - NEXT (agreed, not built): a BOOKLET — every play of a playbook section or
   the focus plays in one PDF.
 
