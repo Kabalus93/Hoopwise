@@ -154,4 +154,62 @@ struct PlaySheetTests {
             print("PLAYSHEET RENDER: \(dir.path)")
         }
     }
+
+    /// Luther's club sheet ("Reacción a balón interior"), redrawn in
+    /// HoopWise with the same positions, lines and words, to compare the
+    /// two side by side. TEST_RUNNER_HOOPWISE_RENDER_PLAYSHEET=1 writes
+    /// club-sheet.pdf / .png beside hub-sheet.
+    @MainActor
+    @Test func theClubSheetRedrawn() throws {
+        typealias O = JournalPlayDiagram.Player
+        func d(_ players: [(Int, Double, Double)], ball: Int, _ actions: [JournalPlayDiagram.Action]) -> JournalPlayDiagram {
+            var x = JournalPlayDiagram(offense: players.map { O(number: $0.0, at: P($0.1, $0.2)) }, ball: ball)
+            x.actions = actions
+            return x
+        }
+        let s1 = d([(5, 4.4, 2.0), (2, 0.6, 4.8), (3, 13.7, 6.7), (4, 7.7, 9.3), (1, 4.0, 10.8)], ball: 1, [
+            .init(kind: .pass, player: 1, path: [P(4.0, 10.8), P(0.9, 5.4)], receiver: 2),
+            .init(kind: .cut, player: 1, path: [P(4.0, 10.8), P(4.6, 5.8), P(8.4, 2.9), P(13.4, 2.0)]),
+        ])
+        let s2 = d([(2, 1.33, 6.7), (5, 4.35, 2.0), (1, 12.85, 2.5), (3, 13.6, 6.2), (4, 7.6, 9.3)], ball: 2, [
+            .init(kind: .pass, player: 2, path: [P(1.33, 6.7), P(1.2, 3.6), P(3.9, 2.0)], receiver: 5),
+            .init(kind: .pass, player: 2, path: [P(1.33, 6.7), P(7.2, 9.1)], receiver: 4),
+            .init(kind: .cut, player: 5, path: [P(4.35, 2.0), P(6.1, 2.9)]),
+        ])
+        let s3 = d([(5, 4.2, 2.2), (2, 1.4, 6.6), (1, 14.3, 2.06), (3, 13.0, 7.0), (4, 7.7, 9.4)], ball: 5, [
+            .init(kind: .cut, player: 2, path: [P(1.4, 6.6), P(4.4, 6.4), P(7.2, 2.7)]),
+            .init(kind: .screen, player: 3, path: [P(13.0, 7.0), P(7.6, 4.3), P(3.1, 5.8)]),
+            .init(kind: .screen, player: 1, path: [P(14.3, 2.06), P(13.2, 5.6), P(9.0, 8.2)]),
+            .init(kind: .cut, player: 4, path: [P(7.7, 9.4), P(10.4, 8.9), P(12.2, 7.5)]),
+        ])
+        let s4 = d([(5, 4.3, 2.2), (3, 2.6, 7.6), (2, 14.4, 1.15), (4, 13.7, 6.2), (1, 8.8, 9.8)], ball: 5, [
+            .init(kind: .dribble, player: 5, path: [P(4.3, 2.2), P(2.4, 3.0), P(1.8, 5.6)]),
+            .init(kind: .dribble, player: 3, path: [P(2.6, 7.6), P(0.8, 6.6), P(1.5, 2.6)]),
+            .init(kind: .cut, player: 5, path: [P(2.9, 6.5), P(4.6, 6.0), P(5.4, 4.4)]),
+        ])
+        let words = [
+            "El primer concepto importante es que queremos el lado fuerte con un único jugador.\n\nUna forma sencilla de iniciar el ataque es con el corte inicial del base que tan trabajado tenemos.",
+            "Tras quedar el lado liberado, estamos en disposición de buscar balón interior.\n\nSi sobremarcan el pase directo defendiendo por delante, triangulamos con cabecera (podemos recibir el pase lob o directamente sellar en el centro de la pintura) para una canasta fácil.",
+            "Contando que el balón haya entrado directo, vamos a querer jugar dos acciones simultáneas:\n\n1) Back screen desde lado contrario al pasador\n2) Flare en lado contrario para el jugador de cabecera",
+            "Si nada de esto ha salido, nos quedaría la opción del 'Grenade' (mano a mano del pívot sobre bote)",
+        ]
+        let steps = zip([s1, s2, s3, s4], words).map { PlaySheet.Step(diagram: $0, caption: "", text: $1) }
+        let sheet = PlaySheet(
+            playName: "Reacción a balón interior", category: .concept, court: .half, situation: "", idea: "",
+            parts: [.init(kind: .concept, name: "Reacción a balón interior", notes: "", steps: steps)],
+            teamName: "Nacional CBG 23/24", teamColor: .systemBlue, academy: "",
+            roles: [1, 2, 3, 4, 5].map { PlaySheet.Role(number: $0, name: nil) },
+            bubbles: [:], showsDefense: true, chinese: false)
+        let data = PlaySheetDocument.pdf([sheet])
+        let pdf = try #require(PDFDocument(data: data))
+        #expect(pdf.pageCount == 1)
+        if ProcessInfo.processInfo.environment["HOOPWISE_RENDER_PLAYSHEET"] == "1" {
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("playsheet-render", isDirectory: true)
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try data.write(to: dir.appendingPathComponent("club-sheet.pdf"))
+            if let image = PlaySheetDocument.preview(pdf: data, width: 1154), let png = image.pngData() {
+                try png.write(to: dir.appendingPathComponent("club-sheet.png"))
+            }
+        }
+    }
 }

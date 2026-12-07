@@ -84,8 +84,17 @@ extension PlaySheet {
 @MainActor
 enum PlaySheetDocument {
     static let pageSize = CGSize(width: 595.28, height: 841.89)   // A4
-    static let margin: CGFloat = 36
-    static let gutter: CGFloat = 32
+    // Measured from Luther's club sheet (7 Dec 2026, "a perfect match"):
+    // 42 pt side margins, two 250 pt text columns 11 pt apart, each court
+    // 208 pt wide centred over its column, the first courts 104 pt from the
+    // top of the page, rows 317 pt apart.
+    static let margin: CGFloat = 42
+    static let gutter: CGFloat = 11
+    static let topMargin: CGFloat = 9
+    /// The court's share of its column.
+    static let courtFraction: CGFloat = 208 / 250
+    static let firstCourtTop: CGFloat = 104
+    static let rowPitch: CGFloat = 317
     static let footerHeight: CGFloat = 34
     /// 75 mm: no court printed narrower.
     static let minCourtWidth: CGFloat = 75 / 25.4 * 72
@@ -159,8 +168,11 @@ enum PlaySheetDocument {
 
     private static func layout(_ sheet: PlaySheet) -> [[Op]] {
         var pages: [[Op]] = [[]]
-        var y = margin
+        var y = topMargin
         pages[0] += header(sheet, y: &y)
+        // The first courts where the club sheet has them, unless the header
+        // needs more room.
+        y = max(y, firstCourtTop - numberRow)
 
         for (index, part) in sheet.parts.enumerated() {
             if index > 0 {
@@ -197,7 +209,9 @@ enum PlaySheetDocument {
                             drawCell(step, number: offset + 1, sheet: sheet, at: CGPoint(x: x, y: rowY), width: width, in: cg)
                         }
                     }
-                    y += height + rowGap
+                    // Rows a fixed pitch apart, as on the club sheet, unless
+                    // long words need more.
+                    y += max(height + rowGap, sheet.court == .half ? rowPitch : 0)
                 }
             }
         }
@@ -212,7 +226,7 @@ enum PlaySheetDocument {
 
     /// Two courts across, always (two 75 mm courts fit A4).
     private static let columns = 2
-    private static let rowGap: CGFloat = 26
+    private static let rowGap: CGFloat = 22
 
     private static func rowsPerPage(_ court: JournalCourtKind) -> Int { court == .full ? 1 : 2 }
 
@@ -227,7 +241,7 @@ enum PlaySheetDocument {
             let words = part.steps.enumerated().map {
                 cellHeight($0.element, number: $0.offset + 1, sheet: sheet, width: width) - courtHeight(sheet.court, width: width)
             }.max() ?? 0
-            width = min(column, (perRow - words) * framedAspect(sheet.court))
+            width = min(column, (perRow - words) * framedAspect(sheet.court) / courtFraction)
         }
         return max(minCourtWidth, width)
     }
@@ -271,12 +285,15 @@ enum PlaySheetDocument {
         return text
     }
 
+    /// Court to words, as on the club sheet.
+    private static let wordsGap: CGFloat = 6
+
     /// The line over each court that carries its number.
     private static var numberRow: CGFloat { ceil(Font.stepNumber.lineHeight) + 4 }
 
     private static func cellHeight(_ step: PlaySheet.Step, number: Int, sheet: PlaySheet, width: CGFloat) -> CGFloat {
-        var h = numberRow + courtHeight(sheet.court, width: width)
-        h += 10 + measure(words(step, number: number, sheet: sheet), width: width, maxLines: 12)
+        var h = numberRow + courtHeight(sheet.court, width: width * courtFraction)
+        h += wordsGap + measure(words(step, number: number, sheet: sheet), width: width, maxLines: 12)
         if let job = jobText(step, sheet: sheet), !job.isEmpty {
             h += 5 + measure(job, Font.job, width: width, maxLines: 4)
         }
@@ -288,19 +305,23 @@ enum PlaySheetDocument {
         // The step's number over the court's left corner, outside the frame
         // so it never covers a player (Luther: "number the images so people
         // know").
-        draw("\(number)", Font.stepNumber, color: .label, at: origin, width: width, maxLines: 1)
+        // The court narrower than its words, centred over them.
+        let courtW = width * courtFraction
+        let courtX = origin.x + (width - courtW) / 2
+        draw("\(number)", Font.stepNumber, color: .label, at: CGPoint(x: courtX, y: origin.y), width: courtW, maxLines: 1)
         var y = origin.y + numberRow
-        let height = courtHeight(sheet.court, width: width)
-        let framed = CGRect(x: origin.x, y: y, width: width, height: height)
-        let inset = JournalPlayCourt.margin * width / JournalPlayCourt.drawnSize(sheet.court).width
+        let height = courtHeight(sheet.court, width: courtW)
+        let framed = CGRect(x: courtX, y: y, width: courtW, height: height)
+        let metre = courtW / JournalPlayCourt.drawnSize(sheet.court).width
+        let inset = JournalPlayCourt.margin * metre
         drawCourt(step.diagram, sheet: sheet, in: framed.insetBy(dx: -inset, dy: -inset), context: cg)
         // The court's own boundary drawn firm, as on the club's sheet.
         cg.saveGState()
         cg.setStrokeColor(light(.black))
-        cg.setLineWidth(1.6)
+        cg.setLineWidth(0.19 * metre)
         cg.stroke(framed)
         cg.restoreGState()
-        y += height + 10
+        y += height + wordsGap
         y += draw(words(step, number: number, sheet: sheet), at: CGPoint(x: origin.x, y: y), width: width, maxLines: 12)
         if let job = jobText(step, sheet: sheet), !job.isEmpty {
             y += 5
@@ -345,14 +366,14 @@ enum PlaySheetDocument {
         let firstPage = font.pointSize >= 18
         let team = sheet.teamName?.trimmingCharacters(in: .whitespaces) ?? ""
         if firstPage {
-            let side: CGFloat = 40
+            let side: CGFloat = 25
             if let logo = OrganizationStore.logo, logo.size.width > 0, logo.size.height > 0 {
                 let ratio = logo.size.width / logo.size.height
                 let h = ratio > 2.5 ? side * 2.5 / ratio : side
                 let lw = h * ratio
                 let top = y
                 ops.append { _ in logo.draw(in: CGRect(x: x + (w - lw) / 2, y: top, width: lw, height: h)) }
-                y += h + 10
+                y += h + 4
             } else if !team.isEmpty {
                 let initials = String(team.split(separator: " ").prefix(2).compactMap(\.first)).uppercased()
                 let color = lightUI(sheet.teamColor)
@@ -366,7 +387,10 @@ enum PlaySheetDocument {
                     let f = UIFont.systemFont(ofSize: side * 0.36, weight: .heavy)
                     draw(initials, f, color: .white, at: CGPoint(x: r.minX, y: r.midY - f.lineHeight / 2), width: side, maxLines: 1, alignment: .center)
                 }
-                y += side + 10
+                y += side + 4
+            } else {
+                // No mark: the title where the club sheet's stands.
+                y += side + 4
             }
         }
         let title = team.isEmpty ? sheet.playName : "\(team) \(sheet.playName)"
@@ -391,7 +415,6 @@ enum PlaySheetDocument {
             ops.append { _ in draw(m, Font.meta, color: .secondaryLabel, at: CGPoint(x: x, y: metaY), width: w, maxLines: 1, alignment: .center) }
             y += Font.meta.lineHeight + 4
         }
-        y += 14
 
         for (label, value) in [(sheet.chinese ? "何时使用" : "When", sheet.situation),
                                (sheet.chinese ? "思路" : "The idea", sheet.idea)] {
@@ -412,7 +435,7 @@ enum PlaySheetDocument {
             y += 4
             ops += rolesRow(sheet, y: &y)
         }
-        y += 26
+        y += 8
         return ops
     }
 
@@ -641,17 +664,17 @@ enum PlaySheetDocument {
 
     private enum Font {
         static let eyebrow = UIFont.systemFont(ofSize: 8, weight: .semibold)
-        static let title = UIFont.systemFont(ofSize: 24, weight: .regular)
-        static let continued = UIFont.systemFont(ofSize: 15, weight: .regular)
+        static let title = UIFont(name: "Helvetica", size: 23) ?? .systemFont(ofSize: 23)
+        static let continued = UIFont(name: "Helvetica", size: 15) ?? .systemFont(ofSize: 15)
         static let heading = UIFont.systemFont(ofSize: 16, weight: .bold)
         static let meta = UIFont.systemFont(ofSize: 10, weight: .medium)
         static let label = UIFont.systemFont(ofSize: 9.5, weight: .semibold)
-        static let body = UIFont.systemFont(ofSize: 10, weight: .regular)
-        static let cellTitle = UIFont.systemFont(ofSize: 10, weight: .semibold)
+        static let body = UIFont(name: "Helvetica", size: 8.5) ?? .systemFont(ofSize: 8.5)
+        static let cellTitle = UIFont(name: "Helvetica-Bold", size: 8.5) ?? .boldSystemFont(ofSize: 8.5)
         static let job = UIFont.systemFont(ofSize: 9, weight: .medium)
         static let jobLabel = UIFont.systemFont(ofSize: 9, weight: .bold)
         static let badge = UIFont.systemFont(ofSize: 8, weight: .bold)
-        static let stepNumber = UIFont.systemFont(ofSize: 12, weight: .bold)
+        static let stepNumber = UIFont(name: "Helvetica-Bold", size: 11) ?? .boldSystemFont(ofSize: 11)
         static let footer = UIFont.systemFont(ofSize: 8, weight: .regular)
     }
 
@@ -659,7 +682,7 @@ enum PlaySheetDocument {
         let style = NSMutableParagraphStyle()
         style.lineBreakMode = .byWordWrapping
         style.alignment = alignment
-        style.lineHeightMultiple = 1.08
+        style.lineHeightMultiple = 1.04
         // Print in light colours whatever the app's appearance.
         let resolved = color.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light))
         var a: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: resolved, .paragraphStyle: style]

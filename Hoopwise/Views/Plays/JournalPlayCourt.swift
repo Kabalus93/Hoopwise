@@ -57,6 +57,26 @@ enum JournalPlayCourt {
     static let noteSize = 0.56
     /// The action lines' blue on a printed sheet (a club sheet's navy).
     static let sheetLine = Color(red: 0.11, green: 0.17, blue: 0.70)
+    /// A printed sheet's marks, measured from Luther's club sheet (7 Dec
+    /// 2026, "make it a perfect match"), in metres of court.
+    enum Sheet {
+        static let courtLine = 0.035
+        static let cutWidth = 0.1
+        static let thinWidth = 0.085      // pass
+        static let waveWidth = 0.075
+        static let passDash = 0.27
+        static let passGap = 0.12
+        static let waveLength = 0.3
+        static let waveAmplitude = 0.17
+        static let arrowLength = 0.94
+        static let arrowHalfWidth = 0.4
+        static let arrowNotch = 0.25      // of the length
+        static let numberSize = 0.9       // Helvetica Bold
+        static let ringRadius = 0.64
+        static let ringWidth = 0.065
+        static let clearance = 0.6        // a line starts / stops this far from a player
+        static let screenBar = 0.75
+    }
     static let lineWidth = 0.075
     static let courtLineWidth = 0.06
     static let arrowLength = 0.34
@@ -152,10 +172,13 @@ struct JournalPlayCourtDetails: Shape {
         if dashed {
             p.move(to: CGPoint(x: 9.3, y: 5.8))
             p.addArc(center: CGPoint(x: 7.5, y: 5.8), radius: 1.8, startAngle: .zero, endAngle: .degrees(180), clockwise: true)
-        } else {
             // No-charge semicircle, 1.25 m round the basket, facing the floor.
             p.move(to: CGPoint(x: basket.x + 1.25, y: basket.y))
             p.addArc(center: basket, radius: 1.25, startAngle: .zero, endAngle: .degrees(180), clockwise: false)
+        } else {
+            // The inner lane lines a club sheet's court carries.
+            p.move(to: CGPoint(x: 5.67, y: 0)); p.addLine(to: CGPoint(x: 5.67, y: 5.8))
+            p.move(to: CGPoint(x: 9.33, y: 0)); p.addLine(to: CGPoint(x: 9.33, y: 5.8))
             // Lane hash marks, both sides.
             for y in [1.75, 2.6, 3.45, 4.3] {
                 p.move(to: CGPoint(x: 5.05, y: y)); p.addLine(to: CGPoint(x: 4.85, y: y))
@@ -205,7 +228,7 @@ struct JournalPlayDiagramView: View {
 
     /// Marks grow in thumbnails and on a small court (the full court on a
     /// phone) so players and numbers stay readable.
-    private func markScale(_ s: CGFloat) -> CGFloat { compact ? 1.8 : max(1, 17 / s) }
+    private func markScale(_ s: CGFloat) -> CGFloat { sheetStyle ? 1 : (compact ? 1.8 : max(1, 17 / s)) }
 
     var body: some View {
         Canvas { context, size in
@@ -214,12 +237,12 @@ struct JournalPlayDiagramView: View {
             // Areas first: a wash on the floor, under the court's own lines.
             if !diagram.areas.isEmpty { drawAreas(in: &context, scale: s) }
             if sheetStyle {
-                let w = max(0.6, JournalPlayCourt.courtLineWidth * s * 0.9)
+                let w = max(0.4, JournalPlayCourt.Sheet.courtLine * s)
                 let rect = CGRect(origin: .zero, size: size)
                 context.stroke(lines, with: .color(.black), lineWidth: w)
                 context.stroke(JournalPlayCourtDetails(kind: court).path(in: rect), with: .color(.black), lineWidth: w)
                 context.stroke(JournalPlayCourtDetails(kind: court, dashed: true).path(in: rect), with: .color(.black),
-                               style: StrokeStyle(lineWidth: w, dash: [w * 4, w * 4]))
+                               style: StrokeStyle(lineWidth: w, dash: [0.22 * s, 0.16 * s]))
             } else {
                 context.stroke(lines, with: .color(JPalette.courtLine),
                                lineWidth: max(0.6, JournalPlayCourt.courtLineWidth * s))
@@ -323,8 +346,8 @@ struct JournalPlayDiagramView: View {
         let ink = GraphicsContext.Shading.color(sheetStyle ? JournalPlayCourt.sheetLine : JPalette.ink)
         let k = markScale(s)
         let baseWidth = compact ? max(0.8, JournalPlayCourt.lineWidth * s * k) : max(1.2, JournalPlayCourt.lineWidth * s * min(k, 1.3))
-        let width = sheetStyle ? baseWidth * 1.4 : baseWidth
-        let r = JournalPlayCourt.playerRadius * s * k
+        let width = sheetStyle ? JournalPlayCourt.Sheet.cutWidth * s : baseWidth
+        let r = sheetStyle ? JournalPlayCourt.Sheet.clearance * s : JournalPlayCourt.playerRadius * s * k
 
         // Cones on the floor, under everything that moves.
         for cone in diagram.cones {
@@ -439,14 +462,15 @@ struct JournalPlayDiagramView: View {
                 // As on a club's sheet: a bold number; the ball handler circled.
                 let numberInk: Color = followed ? PlayFocusStyle.color : .black
                 if diagram.balls.contains(player.number) {
-                    layer.fill(circle, with: .color(.white))
-                    layer.stroke(circle, with: .color(numberInk), lineWidth: max(1, width * (followed ? 1.6 : 0.9)))
-                    layer.draw(label("\(player.number)", size: JournalPlayCourt.numberSize * s * k, weight: .bold)
-                        .foregroundStyle(numberInk), at: c)
-                } else {
-                    layer.draw(label("\(player.number)", size: JournalPlayCourt.numberSize * s * k * 1.3, weight: .heavy)
-                        .foregroundStyle(numberInk), at: c)
+                    let rr = JournalPlayCourt.Sheet.ringRadius * s
+                    let ring = Path(ellipseIn: CGRect(x: c.x - rr, y: c.y - rr, width: 2 * rr, height: 2 * rr))
+                    layer.fill(ring, with: .color(.white))
+                    layer.stroke(ring, with: .color(numberInk),
+                                 lineWidth: JournalPlayCourt.Sheet.ringWidth * s * (followed ? 1.8 : 1))
                 }
+                layer.draw(Text(verbatim: "\(player.number)")
+                    .font(.custom("Helvetica-Bold", fixedSize: JournalPlayCourt.Sheet.numberSize * s))
+                    .foregroundStyle(numberInk), at: c)
                 continue
             }
             layer.fill(circle, with: .color(JPalette.background))
@@ -589,11 +613,24 @@ struct JournalPlayDiagramView: View {
         // An arrowed line stops at the arrow's BASE and the arrow points the
         // way the line arrives (Luther, November 2026: a dribble's last tooth
         // ran into the triangle's corner).
-        let head = Self.arrowFit(curve, length: JournalPlayCourt.arrowLength * s * k)
+        // A printed sheet's head is notched: the line runs into the notch.
+        let headLength = sheetStyle
+            ? JournalPlayCourt.Sheet.arrowLength * (1 - JournalPlayCourt.Sheet.arrowNotch) * s
+            : JournalPlayCourt.arrowLength * s * k
+        let head = Self.arrowFit(curve, length: headLength)
         let line = head?.line ?? curve
         switch action.kind {
         case .cut, .shot:
             context.stroke(line, with: shading, style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
+            if let head { arrow(head, in: &context, scale: s, k: k, shading: shading) }
+        case .pass where sheetStyle:
+            context.stroke(line, with: shading,
+                           style: StrokeStyle(lineWidth: JournalPlayCourt.Sheet.thinWidth * s, lineCap: .butt,
+                                              dash: [JournalPlayCourt.Sheet.passDash * s, JournalPlayCourt.Sheet.passGap * s]))
+            if let head { arrow(head, in: &context, scale: s, k: k, shading: shading) }
+        case .dribble where sheetStyle:
+            context.stroke(Self.wave(along: line, scale: s), with: shading,
+                           style: StrokeStyle(lineWidth: JournalPlayCourt.Sheet.waveWidth * s, lineCap: .round, lineJoin: .round))
             if let head { arrow(head, in: &context, scale: s, k: k, shading: shading) }
         case .pass:
             context.stroke(line, with: shading,
@@ -647,7 +684,7 @@ struct JournalPlayDiagramView: View {
             let end = points[points.count - 1], before = points[points.count - 2]
             let dx = end.x - before.x, dy = end.y - before.y
             let len = max((dx * dx + dy * dy).squareRoot(), 0.001)
-            let half = JournalPlayCourt.screenBar * s * k / 2
+            let half = (sheetStyle ? JournalPlayCourt.Sheet.screenBar : JournalPlayCourt.screenBar) * s * k / 2
             // The bar stands just PAST the screener's circle where he ends
             // (18 Nov 2026, Luther: "the screener is literally over the
             // sign"), the stem running on to it, so the T stays visible.
@@ -698,6 +735,19 @@ struct JournalPlayDiagramView: View {
     private func arrow(_ fit: ArrowFit, in context: inout GraphicsContext, scale s: CGFloat, k: CGFloat,
                        shading: GraphicsContext.Shading) {
         let end = fit.tip, ux = fit.ux, uy = fit.uy
+        if sheetStyle {
+            // The club sheet's dart: a notched back.
+            let l = JournalPlayCourt.Sheet.arrowLength * s, w = JournalPlayCourt.Sheet.arrowHalfWidth * s
+            let n = l * (1 - JournalPlayCourt.Sheet.arrowNotch)
+            var dart = Path()
+            dart.move(to: end)
+            dart.addLine(to: CGPoint(x: end.x - ux * l - uy * w, y: end.y - uy * l + ux * w))
+            dart.addLine(to: CGPoint(x: end.x - ux * n, y: end.y - uy * n))
+            dart.addLine(to: CGPoint(x: end.x - ux * l + uy * w, y: end.y - uy * l - ux * w))
+            dart.closeSubpath()
+            context.fill(dart, with: shading)
+            return
+        }
         let l = JournalPlayCourt.arrowLength * s * k, w = l * 0.55
         var head = Path()
         head.move(to: end)
@@ -743,6 +793,45 @@ struct JournalPlayDiagramView: View {
     /// least six on a short line, so a small one still reads as a zigzag
     /// rather than a bent stroke), back on the path for one straight tooth
     /// into the arrow's base.
+    /// A printed sheet's dribble: a tight sine wave along the line, flat at
+    /// both ends so it leaves the player and enters the arrow cleanly.
+    static func wave(along curve: Path, scale s: CGFloat) -> Path {
+        // Even points every ~0.02 m along the line (the curve's own samples
+        // are too coarse for a 0.29 m wave).
+        let coarse = sample(curve, step: 0.1)
+        guard coarse.count > 1 else { return curve }
+        var cum: [CGFloat] = [0]
+        for i in 1..<coarse.count { cum.append(cum[i - 1] + hypot(coarse[i].x - coarse[i - 1].x, coarse[i].y - coarse[i - 1].y)) }
+        let total = cum.last ?? 0
+        guard total > 1 else { return curve }
+        let ds = max(0.02 * s, 0.2)
+        let count = max(8, Int((total / ds).rounded()))
+        var pts: [CGPoint] = []
+        var j = 1
+        for i in 0...count {
+            let d = total * CGFloat(i) / CGFloat(count)
+            while j < coarse.count - 1 && cum[j] < d { j += 1 }
+            let span = max(cum[j] - cum[j - 1], 0.0001)
+            pts.append(lerp(coarse[j - 1], coarse[j], min(1, max(0, (d - cum[j - 1]) / span))))
+        }
+        let lambda = JournalPlayCourt.Sheet.waveLength * s
+        let amp = JournalPlayCourt.Sheet.waveAmplitude * s
+        // Whole waves, so the line ends on its axis.
+        let cycles = max(1, (total / lambda).rounded())
+        // The direction over a short window, so bends stay smooth.
+        let w = max(1, Int((0.12 * s / (total / CGFloat(count))).rounded()))
+        var path = Path()
+        for i in 0...count {
+            let a = pts[max(0, i - w)], b = pts[min(count, i + w)]
+            let dx = b.x - a.x, dy = b.y - a.y
+            let len = max(hypot(dx, dy), 0.001)
+            let off = amp * sin(2 * .pi * cycles * CGFloat(i) / CGFloat(count))
+            let p = CGPoint(x: pts[i].x - dy / len * off, y: pts[i].y + dx / len * off)
+            if i == 0 { path.move(to: p) } else { path.addLine(to: p) }
+        }
+        return path
+    }
+
     static func zigzag(along curve: Path, scale s: CGFloat) -> Path {
         let dense = sample(curve, step: max(0.05 * s, 0.5))
         var length: CGFloat = 0

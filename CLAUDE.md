@@ -5322,6 +5322,21 @@ consent.
   in the club sheet's navy (`JournalPlayCourt.sheetLine`), 1.4× heavier
   (Luther: "make the action lines blue like the original"). On screen
   nothing changed.
+  THIRD PASS — MEASURED AGAINST THE ORIGINAL (same day, Luther: "make it a
+  perfect match. use the original to compare at every stage"). Every size
+  is in `JournalPlayCourt.Sheet` (metres of court) and PlaySheetDocument's
+  layout constants, measured from his sheet: court lines 0.035, frame 0.19,
+  cuts 0.10, passes 0.085 dashed 0.27 / 0.12, dribble a sine wave (`wave`,
+  0.30 long, 0.17 high, 0.075 wide, whole waves), notched dart arrowheads
+  0.94 × 0.80 (notch 25 %), numbers Helvetica-Bold 0.9, the ball handler's
+  ring 0.64 radius; inner lane lines, dashed no-charge arc. Page: 42 pt side
+  margins, two 250 pt text columns 11 pt apart, each court 208 pt centred
+  over its column (`courtFraction`), first courts 104 pt from the top, rows
+  317 pt apart, Helvetica 23 title / 8.5 body / Bold 11 step numbers.
+  PlaySheetTests.theClubSheetRedrawn redraws his play (club-sheet.pdf/.png
+  with the render flag) — compare against his sheet after any change. Kept
+  different on purpose: the FIBA court (his has an NBA court's longer
+  corner-three lines), and every line is blue (his marks some black).
 - NEXT (agreed, not built): a BOOKLET — every play of a playbook section or
   the focus plays in one PDF.
 
