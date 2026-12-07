@@ -58,6 +58,9 @@ struct PlaySheet {
     var focusName: String?
     var focusStandard: String = ""
     var focusDrills: [String] = []
+    /// The courts' drawing style: Classic (the coaching sheet's look) unless
+    /// the coach picks HoopWise when sharing.
+    var theme: PlayTheme = .classic
 
     /// The name a sentence uses for a numbered player.
     func name(_ number: Int) -> String {
@@ -314,13 +317,8 @@ enum PlaySheetDocument {
         let framed = CGRect(x: courtX, y: y, width: courtW, height: height)
         let metre = courtW / JournalPlayCourt.drawnSize(sheet.court).width
         let inset = JournalPlayCourt.margin * metre
+        // (Classic draws the court's firm frame itself.)
         drawCourt(step.diagram, sheet: sheet, in: framed.insetBy(dx: -inset, dy: -inset), context: cg)
-        // The court's own boundary drawn firm, as on the club's sheet.
-        cg.saveGState()
-        cg.setStrokeColor(light(.black))
-        cg.setLineWidth(0.19 * metre)
-        cg.stroke(framed)
-        cg.restoreGState()
         y += height + wordsGap
         y += draw(words(step, number: number, sheet: sheet), at: CGPoint(x: origin.x, y: y), width: width, maxLines: 12)
         if let job = jobText(step, sheet: sheet), !job.isEmpty {
@@ -338,7 +336,7 @@ enum PlaySheetDocument {
             .environment(\.playBubbles, sheet.bubbles)
             .environment(\.playFocus, sheet.focus)
             .environment(\.playHidesDefense, !sheet.showsDefense)
-            .environment(\.playSheetStyle, true)
+            .environment(\.playThemeOverride, sheet.theme)
             .environment(\.colorScheme, .light)
             .frame(width: frame.width, height: frame.height)
         let renderer = ImageRenderer(content: view)

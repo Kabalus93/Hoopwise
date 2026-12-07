@@ -131,6 +131,8 @@ struct JournalPlaysScreen: View {
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Menu {
+                        PlayThemeMenu()
+                        Divider()
                         Button(action: restoreStarters) {
                             Label { JText("Add the starter plays again") } icon: {
                                 Image(systemName: "arrow.counterclockwise")
@@ -694,6 +696,6 @@ struct JournalPlayThumbnail: View {
         JournalPlayDiagramView(diagram: diagram ?? JournalPlayDiagram(), court: court, compact: true)
             .padding(2)
             .frame(width: width, height: height)
-            .background(JPalette.background, in: .rect(cornerRadius: JRadius.tile - 4))
+            .background(JPalette.courtTile, in: .rect(cornerRadius: JRadius.tile - 4))
     }
 }

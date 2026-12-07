@@ -78,6 +78,9 @@ enum JournalPlayCourt {
         static let numberClearance = 0.45 // a line leaves a bare number this close
         static let passReach = 0.32       // a pass's arrow tip this far from its receiver
         static let screenBar = 0.75
+        static let frame = 0.19
+        static let handoffMark = 0.85
+        static let handoffWidth = 0.045
     }
     static let lineWidth = 0.075
     static let courtLineWidth = 0.06
@@ -226,21 +229,32 @@ struct JournalPlayDiagramView: View {
     @Environment(\.playFocus) private var focus
     @Environment(\.playHidesDefense) private var hidesDefense
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.playSheetStyle) private var sheetStyle
+    @Environment(\.playThemeOverride) private var themeOverride
+
+    /// The Classic theme (PlayTheme.swift): a coaching sheet's look. Named
+    /// `sheetStyle` because it began as the printed sheet's style.
+    private var sheetStyle: Bool { (themeOverride ?? PlayThemeStore.shared.theme) == .classic }
 
     /// Marks grow in thumbnails and on a small court (the full court on a
-    /// phone) so players and numbers stay readable.
-    private func markScale(_ s: CGFloat) -> CGFloat { sheetStyle ? 1 : (compact ? 1.8 : max(1, 17 / s)) }
+    /// phone) so players and numbers stay readable. Classic keeps the
+    /// sheet's proportions except in a thumbnail.
+    private func markScale(_ s: CGFloat) -> CGFloat {
+        compact ? 1.8 : (sheetStyle ? 1 : max(1, 17 / s))
+    }
 
     var body: some View {
+        // Read here so the court redraws when the device's theme changes.
+        let classic = sheetStyle
         Canvas { context, size in
             let s = JournalPlayCourt.scale(court, width: size.width)
             let lines = JournalPlayCourtLines(kind: court).path(in: CGRect(origin: .zero, size: size))
             // Areas first: a wash on the floor, under the court's own lines.
             if !diagram.areas.isEmpty { drawAreas(in: &context, scale: s) }
-            if sheetStyle {
+            if classic {
                 let w = max(0.4, JournalPlayCourt.Sheet.courtLine * s)
                 let rect = CGRect(origin: .zero, size: size)
+                // White paper, whatever the app's appearance.
+                context.fill(Path(rect), with: .color(.white))
                 context.stroke(lines, with: .color(.black), lineWidth: w)
                 context.stroke(JournalPlayCourtDetails(kind: court).path(in: rect), with: .color(.black), lineWidth: w)
                 context.stroke(JournalPlayCourtDetails(kind: court, dashed: true).path(in: rect), with: .color(.black),
@@ -249,6 +263,15 @@ struct JournalPlayDiagramView: View {
                 context.stroke(lines, with: .color(JPalette.courtLine),
                                lineWidth: max(0.6, JournalPlayCourt.courtLineWidth * s))
             }
+            if classic {
+                // The court's boundary drawn firm, as on the coaching sheet.
+                let a = JournalPlayCourt.point(JournalCourtPoint(0, 0), scale: s, court: court)
+                let far = court == .full ? JournalCourtPoint(28, 15) : JournalCourtPoint(15, 14)
+                let b = JournalPlayCourt.point(far, scale: s, court: court)
+                let frame = CGRect(x: min(a.x, b.x), y: min(a.y, b.y), width: abs(b.x - a.x), height: abs(b.y - a.y))
+                context.stroke(Path(frame), with: .color(.black),
+                               lineWidth: max(compact ? 0.8 : 1.2, JournalPlayCourt.Sheet.frame * s))
+            }
             if diagram.lanes { drawLanes(in: &context, scale: s) }
             draw(in: &context, scale: s)
             if showsInk, let ink = diagram.ink,
@@ -256,6 +279,8 @@ struct JournalPlayDiagramView: View {
                 context.draw(Image(uiImage: image), in: CGRect(origin: .zero, size: size))
             }
         }
+        // Classic is printed matter: its colours never follow dark mode.
+        .environment(\.colorScheme, classic ? .light : colorScheme)
         .aspectRatio(JournalPlayCourt.aspectRatio(court), contentMode: .fit)
         .accessibilityHidden(true)
     }
@@ -358,7 +383,7 @@ struct JournalPlayDiagramView: View {
         }
         let k = markScale(s)
         let baseWidth = compact ? max(0.8, JournalPlayCourt.lineWidth * s * k) : max(1.2, JournalPlayCourt.lineWidth * s * min(k, 1.3))
-        let width = sheetStyle ? JournalPlayCourt.Sheet.cutWidth * s : baseWidth
+        let width = sheetStyle ? max(1, JournalPlayCourt.Sheet.cutWidth * s * k) : baseWidth
         let r = sheetStyle ? JournalPlayCourt.Sheet.clearance * s : JournalPlayCourt.playerRadius * s * k
 
         // Cones on the floor, under everything that moves.
@@ -443,8 +468,8 @@ struct JournalPlayDiagramView: View {
             let at = frame.flatMap { i < $0.defense.count ? $0.defense[i] : nil } ?? defender.at
             let c = JournalPlayCourt.point(at, scale: s, court: court)
             let size = JournalPlayCourt.defenderSize * s * (compact ? 1.4 : k)
-            let tint = defender.isRead ? JPalette.read : Color.secondary
-            defenseLayer.draw(Text(verbatim: "X").font(.system(size: size, weight: .semibold)).foregroundStyle(tint), at: c)
+            let tint = defender.isRead ? JPalette.read : (sheetStyle ? Color.black : Color.secondary)
+            defenseLayer.draw(Text(verbatim: "X").font(.system(size: size, weight: sheetStyle ? .bold : .semibold)).foregroundStyle(tint), at: c)
             // Man-to-man: the man he guards, small beside the X.
             if !compact, diagram.defenseMode == .man, let man = defender.guards {
                 defenseLayer.draw(Text(verbatim: "\(man)").font(.system(size: size * 0.5, weight: .semibold, design: .rounded))
@@ -460,7 +485,7 @@ struct JournalPlayDiagramView: View {
             let followed = focus == player.number
             var layer = context
             if focus != nil && !followed { layer.opacity = 0.4 }
-            let ring = followed ? PlayFocusStyle.color : JPalette.play
+            let ring = followed ? PlayFocusStyle.color : (sheetStyle ? Color.black : JPalette.play)
             if compact {
                 layer.fill(circle, with: .color(ring))
                 continue
@@ -473,7 +498,7 @@ struct JournalPlayDiagramView: View {
             if sheetStyle {
                 // As on a club's sheet: a bold number; the ball handler circled.
                 let numberInk: Color = followed ? PlayFocusStyle.color : .black
-                if diagram.balls.contains(player.number) {
+                if frame == nil, diagram.balls.contains(player.number) {
                     let rr = JournalPlayCourt.Sheet.ringRadius * s
                     let ring = Path(ellipseIn: CGRect(x: c.x - rr, y: c.y - rr, width: 2 * rr, height: 2 * rr))
                     layer.fill(ring, with: .color(.white))
@@ -526,7 +551,9 @@ struct JournalPlayDiagramView: View {
                 .map { (JournalPlayCourt.point($0.at, scale: s, court: court), true) }
         }()
         var drawnAt: [CGPoint] = []
-        for (ball, held) in ballsAt where !(sheetStyle && held) {
+        // Classic shows who has the ball by the ring round their number;
+        // while the play moves the ball is drawn as usual.
+        for (ball, held) in ballsAt where !(sheetStyle && held && frame == nil && !compact) {
             let br = JournalPlayCourt.ballRadius * s * k
             let shared = drawnAt.filter { hypot($0.x - ball.x, $0.y - ball.y) < 0.5 }.count
             drawnAt.append(ball)
@@ -560,7 +587,7 @@ struct JournalPlayDiagramView: View {
             context.draw(Text(verbatim: note.text)
                 .font(.system(size: (mark ? JournalPlayCourt.defenderSize : JournalPlayCourt.noteSize) * s * k,
                               weight: mark ? .semibold : .regular))
-                .foregroundStyle(mark ? JPalette.ink : Color.secondary), at: JournalPlayCourt.point(note.at, scale: s, court: court))
+                .foregroundStyle(mark || sheetStyle ? JPalette.ink : Color.secondary), at: JournalPlayCourt.point(note.at, scale: s, court: court))
         }
     }
 
@@ -642,7 +669,7 @@ struct JournalPlayDiagramView: View {
         // ran into the triangle's corner).
         // A printed sheet's head is notched: the line runs into the notch.
         let headLength = sheetStyle
-            ? JournalPlayCourt.Sheet.arrowLength * (1 - JournalPlayCourt.Sheet.arrowNotch) * s
+            ? JournalPlayCourt.Sheet.arrowLength * (1 - JournalPlayCourt.Sheet.arrowNotch) * s * k
             : JournalPlayCourt.arrowLength * s * k
         let head = Self.arrowFit(curve, length: headLength)
         let line = head?.line ?? curve
@@ -652,12 +679,12 @@ struct JournalPlayDiagramView: View {
             if let head { arrow(head, in: &context, scale: s, k: k, shading: shading) }
         case .pass where sheetStyle:
             context.stroke(line, with: shading,
-                           style: StrokeStyle(lineWidth: JournalPlayCourt.Sheet.thinWidth * s, lineCap: .butt,
-                                              dash: [JournalPlayCourt.Sheet.passDash * s, JournalPlayCourt.Sheet.passGap * s]))
+                           style: StrokeStyle(lineWidth: max(0.8, JournalPlayCourt.Sheet.thinWidth * s * k), lineCap: .butt,
+                                              dash: [JournalPlayCourt.Sheet.passDash * s * k, JournalPlayCourt.Sheet.passGap * s * k]))
             if let head { arrow(head, in: &context, scale: s, k: k, shading: shading) }
         case .dribble where sheetStyle:
-            context.stroke(Self.wave(along: line, scale: s), with: shading,
-                           style: StrokeStyle(lineWidth: JournalPlayCourt.Sheet.waveWidth * s, lineCap: .round, lineJoin: .round))
+            context.stroke(Self.wave(along: line, scale: s * k), with: shading,
+                           style: StrokeStyle(lineWidth: max(0.8, JournalPlayCourt.Sheet.waveWidth * s * k), lineCap: .round, lineJoin: .round))
             if let head { arrow(head, in: &context, scale: s, k: k, shading: shading) }
         case .pass:
             context.stroke(line, with: shading,
@@ -678,13 +705,15 @@ struct JournalPlayDiagramView: View {
             let ux = dx / len, uy = dy / len
             let edgeA = CGPoint(x: a.x + ux * r, y: a.y + uy * r)
             let edgeB = CGPoint(x: b.x - ux * r, y: b.y - uy * r)
-            let size = JournalPlayCourt.handoffMark * s * k
+            let size = (sheetStyle ? JournalPlayCourt.Sheet.handoffMark : JournalPlayCourt.handoffMark) * s * k
             let between = max(0, len - 2 * r)
             // The mark sits next to the receiver, its middle a mark's length
             // from his circle (or midway when they are close).
             let back = min(size * 0.75, between / 2)
             let c = CGPoint(x: edgeB.x - ux * back, y: edgeB.y - uy * back)
-            if between > size * 1.6 {
+            // Classic draws the mark alone, where the two meet (the coaching
+            // sheet has no line to it — the giver's dribble brings him there).
+            if !sheetStyle && between > size * 1.6 {
                 var stem = Path()
                 stem.move(to: edgeA)
                 stem.addLine(to: CGPoint(x: c.x - ux * size / 2, y: c.y - uy * size / 2))
@@ -692,17 +721,23 @@ struct JournalPlayDiagramView: View {
             }
             let h = size / 2, g = size * 0.22
             var mark = Path()
+            // Classic stands the mark upright on the page, as a coaching
+            // sheet does: two vertical bars, one level strike, a little wider.
+            let mx: CGFloat = sheetStyle ? 1 : ux, my: CGFloat = sheetStyle ? 0 : uy
+            let strike = sheetStyle ? size * 0.62 : h
             // Two bars across the line …
             for side in [-g, g] {
-                let o = CGPoint(x: c.x + ux * side, y: c.y + uy * side)
-                mark.move(to: CGPoint(x: o.x - uy * h, y: o.y + ux * h))
-                mark.addLine(to: CGPoint(x: o.x + uy * h, y: o.y - ux * h))
+                let o = CGPoint(x: c.x + mx * side, y: c.y + my * side)
+                mark.move(to: CGPoint(x: o.x - my * h, y: o.y + mx * h))
+                mark.addLine(to: CGPoint(x: o.x + my * h, y: o.y - mx * h))
             }
             // … struck through by one along it (Luther: "two vertical bars
             // strikethrough by one").
-            mark.move(to: CGPoint(x: c.x - ux * h, y: c.y - uy * h))
-            mark.addLine(to: CGPoint(x: c.x + ux * h, y: c.y + uy * h))
-            context.stroke(mark, with: shading, style: StrokeStyle(lineWidth: width * 1.15, lineCap: .round))
+            mark.move(to: CGPoint(x: c.x - mx * strike, y: c.y - my * strike))
+            mark.addLine(to: CGPoint(x: c.x + mx * strike, y: c.y + my * strike))
+            // Classic: the thin "‡" of a coaching sheet.
+            let markWidth = sheetStyle ? max(0.7, JournalPlayCourt.Sheet.handoffWidth * s * k) : width * 1.15
+            context.stroke(mark, with: shading, style: StrokeStyle(lineWidth: markWidth, lineCap: sheetStyle ? .butt : .round))
         case .screen:
             if screenPart != .mark {
                 context.stroke(curve, with: shading, style: StrokeStyle(lineWidth: width * 1.15, lineCap: .round))
@@ -764,7 +799,7 @@ struct JournalPlayDiagramView: View {
         let end = fit.tip, ux = fit.ux, uy = fit.uy
         if sheetStyle {
             // The club sheet's dart: a notched back.
-            let l = JournalPlayCourt.Sheet.arrowLength * s, w = JournalPlayCourt.Sheet.arrowHalfWidth * s
+            let l = JournalPlayCourt.Sheet.arrowLength * s * k, w = JournalPlayCourt.Sheet.arrowHalfWidth * s * k
             let n = l * (1 - JournalPlayCourt.Sheet.arrowNotch)
             var dart = Path()
             dart.move(to: end)
@@ -980,13 +1015,16 @@ struct JournalPlayLegend: View {
                                             actions: [.init(kind: .cut, player: 1, path: [P(-3, 1), P(1, 1)])])),
             item(7, "Defender to read", JournalPlayDiagram(defense: [.init(at: P(1, 1), isRead: true)])),
             item(8, "Ball", JournalPlayDiagram(offense: [.init(number: 1, at: P(1, 1))], ball: 1)),
+            item(11, "Key action", JournalPlayDiagram(actions: [.init(kind: .cut, player: 0, path: line, highlight: true)])),
         ]
     }()
 
     var body: some View {
         LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)],
                   alignment: .leading, spacing: JSpacing.s) {
-            ForEach(Self.items) { item in
+            // Classic draws no end-spot circle: the arrow points at the spot.
+            let classic = PlayThemeStore.shared.theme == .classic
+            ForEach(Self.items.filter { !(classic && $0.id == 6) }) { item in
                 HStack(spacing: JSpacing.xs) {
                     JournalPlayMark(diagram: item.diagram)
                         .frame(width: 56, height: 28)
@@ -1002,14 +1040,19 @@ struct JournalPlayLegend: View {
 /// Draws a 4 × 2 m window around the point (1, 1).
 struct JournalPlayMark: View {
     let diagram: JournalPlayDiagram
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
+        // Classic marks are ink on white paper, whatever the appearance.
+        let classic = PlayThemeStore.shared.theme == .classic
         Canvas { context, size in
+            if classic { context.fill(Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 6), with: .color(.white)) }
             // A 4 × 2 m window around (1, 1).
             let s = size.height / 2
             context.translateBy(x: size.width / 2 - (1 + JournalPlayCourt.margin) * s, y: size.height / 2 - (1 + JournalPlayCourt.margin) * s)
             JournalPlayDiagramView(diagram: diagram, court: .half).draw(in: &context, scale: s)
         }
+        .environment(\.colorScheme, classic ? .light : scheme)
         .accessibilityHidden(true)
     }
 }

@@ -27,6 +27,10 @@ enum JTouchTarget {
 
 enum JPalette {
     static var background: Color { FilmRoom.isOn ? .clear : Color(.systemBackground) }
+    /// The tile directly behind a court: white paper in the Classic theme,
+    /// the page's own background otherwise. Read in a view's body, so the
+    /// tile follows a theme change.
+    static var courtTile: Color { PlayThemeStore.shared.theme == .classic ? .white : background }
     static let ink = Color(.label)
     static let card = Color(.secondarySystemBackground)
     static let fill = Color(.tertiarySystemFill)

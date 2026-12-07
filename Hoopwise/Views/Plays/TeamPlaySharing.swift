@@ -164,6 +164,9 @@ struct PlaySheetShareSheet: View {
     /// Asked every time (Luther): nil until the coach answers.
     @State private var defenders: Bool?
     @State private var people = true
+    /// The courts' style on paper — Classic, the coaching sheet's look,
+    /// unless the coach picks HoopWise.
+    @State private var style: PlayTheme = .classic
     @State private var photos = true
     @State private var preview: UIImage?
     @State private var pdf: Data?
@@ -230,6 +233,19 @@ struct PlaySheetShareSheet: View {
                         }
                     }
                 }
+                Section {
+                    Picker(selection: $style) {
+                        ForEach(PlayTheme.allCases) { theme in
+                            Text(verbatim: jp(theme.label)).tag(theme)
+                        }
+                    } label: { Text(verbatim: jp("Style")) }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("playSheet.style")
+                } header: {
+                    Text(verbatim: jp("Style"))
+                } footer: {
+                    Text(verbatim: jp(style.summary))
+                }
                 if hasDefense {
                     Section {
                         Picker(isChinese ? "防守球员" : "Defenders", selection: $defenders) {
@@ -276,6 +292,7 @@ struct PlaySheetShareSheet: View {
         .onChange(of: defenders) { render() }
         .onChange(of: people) { render() }
         .onChange(of: photos) { render() }
+        .onChange(of: style) { render() }
     }
 
     /// Always in reach under the options.
@@ -329,12 +346,13 @@ struct PlaySheetShareSheet: View {
             let all = Set(numbers + (cast?.seats.map(\.number) ?? [])).sorted()
             return all.map { PlaySheet.Role(number: $0, name: people ? cast?.person(for: $0)?.name : nil) }
         }()
-        let base = PlaySheet(
+        var base = PlaySheet(
             playName: play.name, category: play.category, court: play.court,
             situation: play.situation, idea: play.concept, parts: PlaySheet.parts(of: play),
             teamName: team?.name, teamColor: UIColor(Color(hex: team?.colorHex ?? "#2A78D6")),
             academy: ProgramGuideStore.academyName, roles: roles, bubbles: bubbles,
             showsDefense: defenders ?? true, chinese: zh)
+        base.theme = style
         func forPlayer(_ n: Int) -> PlaySheet {
             var s = base
             s.focus = n

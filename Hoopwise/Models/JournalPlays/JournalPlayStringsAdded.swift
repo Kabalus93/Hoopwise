@@ -111,6 +111,11 @@ nonisolated enum JournalPlayStringsAdded {
         "Show this step on Home": .init(en: "Show this step on Home", enOne: nil, zh: "把这一步固定到首页"),
         "Export play sheet": .init(en: "Export play sheet", enOne: nil, zh: "导出战术单"),
         "Key action": .init(en: "Key action", enOne: nil, zh: "关键动作"),
+        "Style": .init(en: "Style", enOne: nil, zh: "画法"),
+        "HoopWise": .init(en: "HoopWise", enOne: nil, zh: "HoopWise"),
+        "Classic": .init(en: "Classic", enOne: nil, zh: "经典"),
+        "Players in blue rings, the app's own colours.": .init(en: "Players in blue rings, the app's own colours.", enOne: nil, zh: "蓝色圆圈球员，应用自身的配色。"),
+        "A coaching sheet: black court on white, bold numbers, navy lines.": .init(en: "A coaching sheet: black court on white, bold numbers, navy lines.", enOne: nil, zh: "教练战术单：白底黑线球场、粗体号码、深蓝线条。"),
         "Key actions print blue on a play sheet, the other lines black.": .init(en: "Key actions print blue on a play sheet, the other lines black.", enOne: nil, zh: "关键动作在战术单上印成蓝色，其他线条为黑色。"),
         "Remove from Home": .init(en: "Remove from Home", enOne: nil, zh: "从首页移除"),
         "Tap a player to give or take a ball. Several players can each have one.":

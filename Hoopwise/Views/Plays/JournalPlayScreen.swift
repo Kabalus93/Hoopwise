@@ -164,6 +164,7 @@ struct JournalPlayScreen: View {
             Button { editingDetails = true } label: {
                 Label { JText("Edit details") } icon: { Image(systemName: "pencil") }
             }
+            PlayThemeMenu()
             if !isUndrawn, play.conceptPart != nil {
                 Button { editingSteps = true } label: {
                     Label { JText("Edit steps") } icon: { Image(systemName: "list.number") }
@@ -271,7 +272,7 @@ struct JournalPlayScreen: View {
                 VStack(alignment: .leading, spacing: JSpacing.s) {
                     JournalPlayDiagramView(diagram: concept.sortedSteps.first?.diagram ?? JournalPlayDiagram(), court: play.court)
                         .padding(JSpacing.xs)
-                        .background(JPalette.background, in: .rect(cornerRadius: JRadius.tile))
+                        .background(JPalette.courtTile, in: .rect(cornerRadius: JRadius.tile))
                     HStack(spacing: JSpacing.s) {
                         VStack(alignment: .leading, spacing: 2) {
                             JEyebrowLabel(title: JournalPlayPartKind.concept.label)

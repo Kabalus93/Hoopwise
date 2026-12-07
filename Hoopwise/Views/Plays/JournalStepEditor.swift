@@ -1122,6 +1122,8 @@ struct JournalPlayStepEditor: View {
             }
             .accessibilityIdentifier("board.court")
         }
+        // HoopWise or Classic, for every court on this device.
+        PlayThemeMenu(compactLabel: true)
         Button(action: toggleLanes) {
             Label { JText("Lanes") } icon: { Image(systemName: "rectangle.split.3x1") }
         }
@@ -2010,7 +2012,7 @@ struct JournalPlayStepEditor: View {
                 }
             }
             .padding(JSpacing.xs)
-            .background(JPalette.background, in: .rect(cornerRadius: JRadius.tile))
+            .background(JPalette.courtTile, in: .rect(cornerRadius: JRadius.tile))
             .overlay(RoundedRectangle(cornerRadius: JRadius.tile).strokeBorder(JPalette.courtLine, lineWidth: 0.5))
             .accessibilityElement()
             .accessibilityLabel(JText("Drawing of step \(number)"))

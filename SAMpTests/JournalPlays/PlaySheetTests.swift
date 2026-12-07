@@ -184,8 +184,10 @@ struct PlaySheetTests {
             .init(kind: .cut, player: 4, path: [P(7.7, 9.4), P(10.4, 8.9), P(12.2, 7.5)]),
         ])
         let s4 = d([(5, 4.3, 2.2), (3, 2.6, 7.6), (2, 14.4, 1.15), (4, 13.7, 6.2), (1, 8.8, 9.8)], ball: 5, [
-            .init(kind: .dribble, player: 5, path: [P(4.3, 2.2), P(2.4, 3.0), P(1.8, 5.6)]),
-            .init(kind: .dribble, player: 3, path: [P(2.6, 7.6), P(0.8, 6.6), P(1.5, 2.6)], highlight: true),
+            .init(kind: .dribble, player: 5, path: [P(4.3, 2.2), P(2.4, 3.0), P(1.9, 5.4)]),
+            // The 'Grenade': 5 hands the ball to 3, who dribbles up the side.
+            .init(kind: .handoff, player: 5, path: [P(1.9, 5.4), P(2.6, 7.6)], receiver: 3),
+            .init(kind: .dribble, player: 3, path: [P(2.6, 7.6), P(1.2, 6.2), P(1.5, 2.6)], highlight: true),
             .init(kind: .cut, player: 5, path: [P(2.9, 6.5), P(4.6, 6.0), P(5.4, 4.4)], highlight: true),
         ])
         let words = [

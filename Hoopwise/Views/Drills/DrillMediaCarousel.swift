@@ -39,7 +39,7 @@ struct DrillMediaThumb: View {
             JournalPlayDiagramView(diagram: first.diagram, court: drawing.court, compact: size < 60)
                 .padding(size < 60 ? 2 : 6)
                 .frame(width: size, height: size)
-                .background(JPalette.background)
+                .background(JPalette.courtTile)
         } else if let path = media.thumbnailOrPrimaryPath,
            let image = DrillMediaStorage.shared.loadImage(at: path) {
             Image(uiImage: image)

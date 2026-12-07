@@ -146,7 +146,7 @@ struct JournalPlayStepPlayer<Leading: View>: View {
         .aspectRatio(JournalPlayCourt.aspectRatio(court), contentMode: .fit)
         .frame(maxWidth: maxCourtWidth)
         .frame(maxWidth: .infinity)
-        .background(JPalette.background, in: .rect(cornerRadius: JRadius.tile))
+        .background(JPalette.courtTile, in: .rect(cornerRadius: JRadius.tile))
         .overlay(alignment: .topTrailing) { clearInkButton }
         .overlay(alignment: .topLeading) { scribbleButton }
         .overlay(alignment: .bottom) { scribbleHint }

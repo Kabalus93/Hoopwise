@@ -240,7 +240,7 @@ struct HomePlayCard: View {
             .padding(10)
             .frame(maxWidth: .infinity)
             .frame(height: play.court == .full ? 150 : 180)
-            .background(JPalette.background)
+            .background(JPalette.courtTile)
     }
 
     private func count(_ n: Int, _ label: String) -> some View {

@@ -5356,6 +5356,38 @@ consent.
   (the ball handler's ring + 0.1), a cut / dribble / screen's arrow reaches
   the spot itself, a pass stops 0.32 m short of its receiver — the fixed
   0.6 m gap at both ends left a short cut nothing but its arrowhead.
+- PLAY DRAWING THEMES — HOOPWISE | CLASSIC (7 Dec 2026, Luther: "add this
+  style to hoopwise play editor as a theme … one would be original Hoopwise
+  style and the other be this style let's call it classic … the
+  repercussion of choosing a theme has to be app wide … in the app's
+  general settings … wherever plays drawn are seen. drills too").
+  Models/JournalPlays/PlayTheme.swift: `PlayTheme` (.hoopwise — the app's
+  own look, unchanged; .classic — the club sheet's look measured above) and
+  `PlayThemeStore.shared` (@Observable; device setting `plays.theme`,
+  default hoopwise; NOT an @AppStorage — see the Home redraw trap).
+  `JournalPlayDiagramView` reads it (env `playThemeOverride` wins — a
+  printed sheet's own Style), so EVERY court follows: the editor, Coach
+  board, drill drawings and their carousel thumbnails, the play page and
+  playback, the study screen, library thumbnails, team breakdowns, session
+  plan plays, the Home play card, the legend, Guide session sheets.
+  Classic on screen: white paper whatever the appearance (the canvas fills
+  white and sets its colour scheme light; tiles behind a court use
+  `JPalette.courtTile`), the court's frame drawn by the view
+  (`Sheet.frame`), black X defenders, the hand-off as an UPRIGHT thin "‡"
+  with no line to it, no end-spot circles, the held ball shown by the ring
+  round the number (a ball dot while the play moves and in thumbnails),
+  marks scaled ×1.8 in thumbnails. The legend drops "End spot" in Classic
+  and gained "Key action". WHERE IT IS PICKED: Profile → Preferences →
+  Play Drawing Style (`profile.playTheme`; the Mac Settings window's
+  General pane shows the same row), the editor's / Coach board's top bar
+  and the phone's More menu (`plays.theme`, PlayThemeMenu), the play page's
+  ⋯ and the Plays library's ⋯. THE SHARE SHEET has its own Style
+  (`playSheet.style`, starts on Classic; `PlaySheet.theme`). Seen on the
+  iPad mini simulator: play page (light and dark), library thumbnails, the
+  play editor, a drill drawing in the dark, HoopWise unchanged. NOT seen:
+  the Preferences row, the Mac, playback in Classic, a phone.
+  PlayThemeTests; PlaySheetTests.theClubSheetRedrawn now includes the
+  'Grenade' hand-off.
 - NEXT (agreed, not built): a BOOKLET — every play of a playbook section or
   the focus plays in one PDF.
 

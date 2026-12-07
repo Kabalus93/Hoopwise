@@ -48,10 +48,9 @@ extension EnvironmentValues {
     @Entry var playFocus: Int? = nil
     /// Leave the defenders off (a printed sheet when the coach says so).
     @Entry var playHidesDefense: Bool = false
-    /// A printed play sheet, in a club sheet's style (7 Dec 2026, Luther):
-    /// the court in black with its full markings, players as bold numbers
-    /// (the ball handler circled), no end-spot circles.
-    @Entry var playSheetStyle: Bool = false
+    /// The drawing theme for these courts instead of the device's
+    /// (PlayTheme.swift) — a printed sheet chooses its own.
+    @Entry var playThemeOverride: PlayTheme? = nil
 }
 
 /// The colour that marks the followed player — orange, apart from the

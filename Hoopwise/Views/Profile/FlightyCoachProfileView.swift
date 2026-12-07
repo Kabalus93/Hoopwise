@@ -799,6 +799,17 @@ struct FlightyCoachProfileView: View {
                 }
             }
 
+            // PLAY DRAWING STYLE (PlayTheme.swift): HoopWise or Classic, for
+            // every court a play or drill is drawn on, on this device.
+            SettingsPickerRow(title: isChinese ? "战术画法" : "Play Drawing Style", systemImage: "paintpalette",
+                              selection: Binding(get: { PlayThemeStore.shared.theme },
+                                                 set: { PlayThemeStore.shared.theme = $0 })) {
+                ForEach(PlayTheme.allCases) { theme in
+                    Text(verbatim: jp(theme.label)).tag(theme)
+                }
+            }
+            .accessibilityIdentifier("profile.playTheme")
+
             // A Mac has no haptics to switch.
             if !FilmRoom.isOn {
             Toggle(isOn: Binding(
@@ -821,8 +832,8 @@ struct FlightyCoachProfileView: View {
             Text(isChinese ? "偏好设置" : "Preferences")
         } footer: {
             Text(isChinese
-                 ? "拍学员头像后，在本机自动抠出人物。背景颜色显示该学员在组内的水平：红 最佳 · 黄 较好 · 绿 平均 · 蓝 低于平均 · 紫 组内末位。分享或打印卡片时可另选颜色。照片不会离开设备。"
-                 : "After you take an athlete's photo, the person is cut out on this device. The colour behind them shows their level in their group: red best · yellow better · green average · blue below average · purple bottom of the group. When sharing or printing a card you can keep it or pick another. Photos never leave the device.")
+                 ? "战术画法用于本机上所有战术和训练图：HoopWise 为应用自身风格，经典为教练战术单风格（白底黑线球场、粗体号码、深蓝线条）。\n\n拍学员头像后，在本机自动抠出人物。背景颜色显示该学员在组内的水平：红 最佳 · 黄 较好 · 绿 平均 · 蓝 低于平均 · 紫 组内末位。分享或打印卡片时可另选颜色。照片不会离开设备。"
+                 : "Play Drawing Style applies to every play and drill drawing on this device: HoopWise is the app's own look; Classic is a coaching sheet's (black court on white, bold numbers, navy lines).\n\nAfter you take an athlete's photo, the person is cut out on this device. The colour behind them shows their level in their group: red best · yellow better · green average · blue below average · purple bottom of the group. When sharing or printing a card you can keep it or pick another. Photos never leave the device.")
         }
     }
 
