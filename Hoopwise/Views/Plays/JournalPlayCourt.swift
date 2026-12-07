@@ -135,6 +135,47 @@ struct JournalPlayCourtLines: Shape {
     }
 }
 
+/// The markings a printed sheet adds to the half court, as on a club's
+/// sheet: the lane's hash marks, the no-charge arc, the dashed half of the
+/// free-throw circle inside the lane, and the centre circle at half court.
+/// `dashed` = only the dashed part (drawn apart, with a dash style).
+struct JournalPlayCourtDetails: Shape {
+    let kind: JournalCourtKind
+    var dashed = false
+
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        guard kind == .half else { return p }
+        let basket = CGPoint(x: 7.5, y: 1.575)
+        if dashed {
+            p.move(to: CGPoint(x: 9.3, y: 5.8))
+            p.addArc(center: CGPoint(x: 7.5, y: 5.8), radius: 1.8, startAngle: .zero, endAngle: .degrees(180), clockwise: true)
+        } else {
+            // No-charge semicircle, 1.25 m round the basket, facing the floor.
+            p.move(to: CGPoint(x: basket.x + 1.25, y: basket.y))
+            p.addArc(center: basket, radius: 1.25, startAngle: .zero, endAngle: .degrees(180), clockwise: false)
+            // Lane hash marks, both sides.
+            for y in [1.75, 2.6, 3.45, 4.3] {
+                p.move(to: CGPoint(x: 5.05, y: y)); p.addLine(to: CGPoint(x: 4.85, y: y))
+                p.move(to: CGPoint(x: 9.95, y: y)); p.addLine(to: CGPoint(x: 10.15, y: y))
+            }
+            // Sideline marks at 8.325 m from the baseline.
+            p.move(to: CGPoint(x: 0, y: 8.325)); p.addLine(to: CGPoint(x: 0.3, y: 8.325))
+            p.move(to: CGPoint(x: 15, y: 8.325)); p.addLine(to: CGPoint(x: 14.7, y: 8.325))
+            // Centre circle, the half on this side of the line.
+            p.move(to: CGPoint(x: 9.3, y: 14))
+            p.addArc(center: CGPoint(x: 7.5, y: 14), radius: 1.8, startAngle: .zero, endAngle: .degrees(180), clockwise: true)
+            p.move(to: CGPoint(x: 8.1, y: 14))
+            p.addArc(center: CGPoint(x: 7.5, y: 14), radius: 0.6, startAngle: .zero, endAngle: .degrees(180), clockwise: true)
+        }
+        let s = rect.width / JournalPlayCourt.canvas(kind).width
+        return p.applying(JournalPlayCourt.turn(kind)
+            .concatenating(CGAffineTransform(translationX: JournalPlayCourt.margin, y: JournalPlayCourt.margin))
+            .concatenating(CGAffineTransform(scaleX: s, y: s))
+            .concatenating(CGAffineTransform(translationX: rect.minX, y: rect.minY)))
+    }
+}
+
 /// One step of a play, drawn like the game plan: the court, the actions in
 /// ink, defenders as X (the one to read in amber), players as blue circles
 /// and dashed circles where they end up. Pass `frame` to draw a moment of
@@ -158,6 +199,7 @@ struct JournalPlayDiagramView: View {
     @Environment(\.playFocus) private var focus
     @Environment(\.playHidesDefense) private var hidesDefense
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.playSheetStyle) private var sheetStyle
 
     /// Marks grow in thumbnails and on a small court (the full court on a
     /// phone) so players and numbers stay readable.
@@ -169,8 +211,17 @@ struct JournalPlayDiagramView: View {
             let lines = JournalPlayCourtLines(kind: court).path(in: CGRect(origin: .zero, size: size))
             // Areas first: a wash on the floor, under the court's own lines.
             if !diagram.areas.isEmpty { drawAreas(in: &context, scale: s) }
-            context.stroke(lines, with: .color(JPalette.courtLine),
-                           lineWidth: max(0.6, JournalPlayCourt.courtLineWidth * s))
+            if sheetStyle {
+                let w = max(0.6, JournalPlayCourt.courtLineWidth * s * 0.9)
+                let rect = CGRect(origin: .zero, size: size)
+                context.stroke(lines, with: .color(.black), lineWidth: w)
+                context.stroke(JournalPlayCourtDetails(kind: court).path(in: rect), with: .color(.black), lineWidth: w)
+                context.stroke(JournalPlayCourtDetails(kind: court, dashed: true).path(in: rect), with: .color(.black),
+                               style: StrokeStyle(lineWidth: w, dash: [w * 4, w * 4]))
+            } else {
+                context.stroke(lines, with: .color(JPalette.courtLine),
+                               lineWidth: max(0.6, JournalPlayCourt.courtLineWidth * s))
+            }
             if diagram.lanes { drawLanes(in: &context, scale: s) }
             draw(in: &context, scale: s)
             if showsInk, let ink = diagram.ink,
@@ -332,7 +383,7 @@ struct JournalPlayDiagramView: View {
         }
 
         // Where players end up.
-        if frame == nil {
+        if frame == nil && !sheetStyle {
             for spot in JournalPlayMath.endSpots(diagram) where focus == nil || spot.number == focus {
                 let c = JournalPlayCourt.point(spot.at, scale: s, court: court)
                 let ring = Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r))
@@ -380,6 +431,20 @@ struct JournalPlayDiagramView: View {
                            numberSize: JournalPlayCourt.numberSize * s * k, in: &layer)
                 continue
             }
+            if sheetStyle {
+                // As on a club's sheet: a bold number; the ball handler circled.
+                let numberInk: Color = followed ? PlayFocusStyle.color : .black
+                if diagram.balls.contains(player.number) {
+                    layer.fill(circle, with: .color(.white))
+                    layer.stroke(circle, with: .color(numberInk), lineWidth: max(1, width * (followed ? 1.6 : 0.9)))
+                    layer.draw(label("\(player.number)", size: JournalPlayCourt.numberSize * s * k, weight: .bold)
+                        .foregroundStyle(numberInk), at: c)
+                } else {
+                    layer.draw(label("\(player.number)", size: JournalPlayCourt.numberSize * s * k * 1.3, weight: .heavy)
+                        .foregroundStyle(numberInk), at: c)
+                }
+                continue
+            }
             layer.fill(circle, with: .color(JPalette.background))
             layer.fill(circle, with: .color(ring.opacity(0.14)))
             layer.stroke(circle, with: .color(ring), lineWidth: max(1.2, width * (followed ? 2 : 1.15)))
@@ -421,7 +486,7 @@ struct JournalPlayDiagramView: View {
                 .map { (JournalPlayCourt.point($0.at, scale: s, court: court), true) }
         }()
         var drawnAt: [CGPoint] = []
-        for (ball, held) in ballsAt {
+        for (ball, held) in ballsAt where !(sheetStyle && held) {
             let br = JournalPlayCourt.ballRadius * s * k
             let shared = drawnAt.filter { hypot($0.x - ball.x, $0.y - ball.y) < 0.5 }.count
             drawnAt.append(ball)

@@ -265,14 +265,17 @@ enum PlaySheetDocument {
             text.append(NSAttributedString(string: body, attributes: attributes(Font.body, color: .label)))
         }
         if text.length == 0 {
-            // Nothing written: the step's number, so the order still reads.
-            text.append(NSAttributedString(string: "\(number)", attributes: attributes(Font.cellTitle, color: .secondaryLabel)))
+            // Nothing written (the court's tab carries the number).
+            text.append(NSAttributedString(string: " ", attributes: attributes(Font.body, color: .label)))
         }
         return text
     }
 
+    /// The line over each court that carries its number.
+    private static var numberRow: CGFloat { ceil(Font.stepNumber.lineHeight) + 4 }
+
     private static func cellHeight(_ step: PlaySheet.Step, number: Int, sheet: PlaySheet, width: CGFloat) -> CGFloat {
-        var h = courtHeight(sheet.court, width: width)
+        var h = numberRow + courtHeight(sheet.court, width: width)
         h += 10 + measure(words(step, number: number, sheet: sheet), width: width, maxLines: 12)
         if let job = jobText(step, sheet: sheet), !job.isEmpty {
             h += 5 + measure(job, Font.job, width: width, maxLines: 4)
@@ -282,7 +285,11 @@ enum PlaySheetDocument {
 
     private static func drawCell(_ step: PlaySheet.Step, number: Int, sheet: PlaySheet, at origin: CGPoint,
                                  width: CGFloat, in cg: CGContext) {
-        var y = origin.y
+        // The step's number over the court's left corner, outside the frame
+        // so it never covers a player (Luther: "number the images so people
+        // know").
+        draw("\(number)", Font.stepNumber, color: .label, at: origin, width: width, maxLines: 1)
+        var y = origin.y + numberRow
         let height = courtHeight(sheet.court, width: width)
         let framed = CGRect(x: origin.x, y: y, width: width, height: height)
         let inset = JournalPlayCourt.margin * width / JournalPlayCourt.drawnSize(sheet.court).width
@@ -310,6 +317,7 @@ enum PlaySheetDocument {
             .environment(\.playBubbles, sheet.bubbles)
             .environment(\.playFocus, sheet.focus)
             .environment(\.playHidesDefense, !sheet.showsDefense)
+            .environment(\.playSheetStyle, true)
             .environment(\.colorScheme, .light)
             .frame(width: frame.width, height: frame.height)
         let renderer = ImageRenderer(content: view)
@@ -643,6 +651,7 @@ enum PlaySheetDocument {
         static let job = UIFont.systemFont(ofSize: 9, weight: .medium)
         static let jobLabel = UIFont.systemFont(ofSize: 9, weight: .bold)
         static let badge = UIFont.systemFont(ofSize: 8, weight: .bold)
+        static let stepNumber = UIFont.systemFont(ofSize: 12, weight: .bold)
         static let footer = UIFont.systemFont(ofSize: 8, weight: .regular)
     }
 

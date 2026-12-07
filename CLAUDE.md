@@ -5309,6 +5309,17 @@ consent.
   there are several pages. PlaySheetTests.aHubSheetHasTheTitleAndFourCourts
   (TEST_RUNNER_HOOPWISE_RENDER_PLAYSHEET=1 writes the PDF + PNG). Seen as a
   render; NOT seen: the menu item on screen, a real logo on the sheet.
+  SECOND PASS (same day, Luther: "still some differences. really try to
+  emulate the original. also number the images"): env `playSheetStyle`
+  (PlayBubbles.swift; set only by PlaySheetDocument) draws the court in
+  BLACK with a club sheet's markings (`JournalPlayCourtDetails`: lane hash
+  marks, no-charge arc, the free-throw circle's dashed half inside the lane,
+  sideline marks, the centre circle at half court — half court only),
+  players as bold black numbers with ONLY THE BALL HANDLER CIRCLED (no
+  blue rings, no held-ball dot, no dashed end-spot circles; a followed
+  player in orange), and each court carries its step NUMBER above its left
+  corner, outside the frame (so it never covers a player). On screen
+  nothing changed.
 - NEXT (agreed, not built): a BOOKLET — every play of a playbook section or
   the focus plays in one PDF.
 
