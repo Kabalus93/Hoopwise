@@ -55,6 +55,8 @@ enum JournalPlayCourt {
     static let numberSize = 0.62
     static let defenderSize = 0.72
     static let noteSize = 0.56
+    /// The action lines' blue on a printed sheet (a club sheet's navy).
+    static let sheetLine = Color(red: 0.11, green: 0.17, blue: 0.70)
     static let lineWidth = 0.075
     static let courtLineWidth = 0.06
     static let arrowLength = 0.34
@@ -317,9 +319,11 @@ struct JournalPlayDiagramView: View {
 
     /// The marks (no court lines), at `s` points a metre.
     func draw(in context: inout GraphicsContext, scale s: CGFloat) {
-        let ink = GraphicsContext.Shading.color(JPalette.ink)
+        // A printed sheet draws its action lines in the club sheet's blue.
+        let ink = GraphicsContext.Shading.color(sheetStyle ? JournalPlayCourt.sheetLine : JPalette.ink)
         let k = markScale(s)
-        let width = compact ? max(0.8, JournalPlayCourt.lineWidth * s * k) : max(1.2, JournalPlayCourt.lineWidth * s * min(k, 1.3))
+        let baseWidth = compact ? max(0.8, JournalPlayCourt.lineWidth * s * k) : max(1.2, JournalPlayCourt.lineWidth * s * min(k, 1.3))
+        let width = sheetStyle ? baseWidth * 1.4 : baseWidth
         let r = JournalPlayCourt.playerRadius * s * k
 
         // Cones on the floor, under everything that moves.

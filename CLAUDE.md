@@ -5318,7 +5318,9 @@ consent.
   players as bold black numbers with ONLY THE BALL HANDLER CIRCLED (no
   blue rings, no held-ball dot, no dashed end-spot circles; a followed
   player in orange), and each court carries its step NUMBER above its left
-  corner, outside the frame (so it never covers a player). On screen
+  corner, outside the frame (so it never covers a player). Action lines
+  in the club sheet's navy (`JournalPlayCourt.sheetLine`), 1.4× heavier
+  (Luther: "make the action lines blue like the original"). On screen
   nothing changed.
 - NEXT (agreed, not built): a BOOKLET — every play of a playbook section or
   the focus plays in one PDF.
