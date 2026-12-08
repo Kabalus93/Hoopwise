@@ -75,6 +75,9 @@ struct JournalPlayStepEditor: View {
     /// Done, so Cancel only has to drop them.
     @State private var pages: [Page]
     @State private var current: UUID
+    /// The step whose changes the last `diagram` change belonged to — a
+    /// change of step is not an edit to carry into later steps.
+    @State private var carriedFor: UUID?
     /// Saved steps deleted in this editor: deleted on Done, back on Cancel.
     @State private var deleted: [Page] = []
     @State private var confirmingDeleteStep = false
@@ -325,6 +328,7 @@ struct JournalPlayStepEditor: View {
         let first = pages.first { $0.model === step } ?? pages[0]
         _pages = State(initialValue: pages)
         _current = State(initialValue: first.id)
+        _carriedFor = State(initialValue: first.id)
         _diagram = State(initialValue: first.draft.diagram)
         _caption = State(initialValue: first.draft.caption)
         _text = State(initialValue: first.draft.text)
@@ -345,6 +349,7 @@ struct JournalPlayStepEditor: View {
         }
         _pages = State(initialValue: pages)
         _current = State(initialValue: pages[0].id)
+        _carriedFor = State(initialValue: pages[0].id)
         _diagram = State(initialValue: pages[0].draft.diagram)
         _caption = State(initialValue: pages[0].draft.caption)
         _text = State(initialValue: pages[0].draft.text)
@@ -366,6 +371,19 @@ struct JournalPlayStepEditor: View {
         let i = currentIndex
         guard pages.indices.contains(i) else { return }
         pages[i].draft = Draft(diagram: diagram, caption: caption, text: text, undo: undoStack, redo: redoStack)
+    }
+
+    /// Players whose end spot moved in this step start from it in the
+    /// steps after (until one starts them somewhere else).
+    private func carryForward(from old: JournalPlayDiagram, to new: JournalPlayDiagram) {
+        guard carriedFor == current else { carriedFor = current; return }
+        let i = currentIndex
+        guard pages.indices.contains(i), i + 1 < pages.count else { return }
+        let later = pages[(i + 1)...].map(\.draft.diagram)
+        let carried = JournalPlayMath.carryingMoves(from: old, to: new, through: Array(later), court: court)
+        for (k, d) in carried.enumerated() where pages[i + 1 + k].draft.diagram != d {
+            pages[i + 1 + k].draft.diagram = d
+        }
     }
 
     /// Another step on screen, with its draft.
@@ -634,6 +652,8 @@ struct JournalPlayStepEditor: View {
                 #endif
                 if placed != new { diagram = placed }
             }
+            // A moved end spot carries into the later steps' starts.
+            .onChange(of: diagram) { old, new in carryForward(from: old, to: new) }
             .onChange(of: diagram) { _, _ in reportDrawing() }
             .onChange(of: caption) { _, _ in reportDrawing() }
             .onChange(of: text) { _, _ in reportDrawing() }

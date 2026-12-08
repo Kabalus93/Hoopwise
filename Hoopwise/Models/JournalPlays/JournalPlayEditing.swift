@@ -392,6 +392,54 @@ nonisolated extension JournalPlayMath {
         return out
     }
 
+    /// A step changed from `old` to `new`: in the step after it (`next`),
+    /// everyone who still starts where the old step left them starts where
+    /// the new one leaves them, with their lines (8 Dec 2026, Luther: "if I
+    /// change where 5 is ending his cut on layer one, 5's start on the next
+    /// layer should be where it ended"). A player the coach placed somewhere
+    /// else in the next step keeps that spot. Hand-drawn defenders who cut
+    /// follow the same way; an auto defense is placed again.
+    static func carryingMoves(from old: JournalPlayDiagram, to new: JournalPlayDiagram,
+                              into next: JournalPlayDiagram, court: JournalCourtKind = .half) -> JournalPlayDiagram {
+        var out = next
+        for player in new.offense {
+            guard let oldEnd = endPosition(of: player.number, in: old),
+                  let newEnd = endPosition(of: player.number, in: new),
+                  oldEnd.distance(to: newEnd) > 0.0001,
+                  let start = out.offense.first(where: { $0.number == player.number })?.at,
+                  start.distance(to: oldEnd) < 0.05 else { continue }
+            out = moving(player: player.number, to: newEnd, in: out)
+        }
+        if old.defenseMode == nil, new.defenseMode == nil, out.defenseMode == nil {
+            for i in new.defense.indices where old.defense.indices.contains(i) && out.defense.indices.contains(i) {
+                let actor = JournalPlayDiagram.defenderActor(i)
+                let oldEnd = endPosition(of: actor, in: old) ?? old.defense[i].at
+                let newEnd = endPosition(of: actor, in: new) ?? new.defense[i].at
+                guard oldEnd.distance(to: newEnd) > 0.0001,
+                      out.defense[i].at.distance(to: oldEnd) < 0.05 else { continue }
+                out = moving(defender: i, to: newEnd, in: out)
+            }
+        }
+        guard out != next else { return next }
+        return placingDefense(out, court: court)
+    }
+
+    /// `carryingMoves` down a whole run of steps: each changed step hands
+    /// its new ends to the one after, until a step comes out unchanged.
+    static func carryingMoves(from old: JournalPlayDiagram, to new: JournalPlayDiagram,
+                              through later: [JournalPlayDiagram], court: JournalCourtKind = .half) -> [JournalPlayDiagram] {
+        var result = later
+        var before = old, after = new
+        for i in later.indices {
+            let carried = carryingMoves(from: before, to: after, into: later[i], court: court)
+            if carried == later[i] { break }
+            result[i] = carried
+            before = later[i]
+            after = carried
+        }
+        return result
+    }
+
     /// Takes away what was hit: a line, a defender, a cone or a note.
     /// Players stay (a play always has five; a drill drawing removes one
     /// with `removing(player:)`); a player's own lines are erased one by one.
