@@ -7551,7 +7551,15 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   layouts, waiting teams, team tabs, Next teams chooser), Create Game's team
   header (the badge IS the colour picker) and the recap. The designs were
   iterated in tools-free SVG in the scratchpad; edit the strings in
-  `TeamMascot.parts`. Seen on the iPad mini (dark): scoreboard, Create Game.
+  `TeamMascot.parts`.
+  THE LOGOS ARE ARTWORK NOW (8 Dec 2026, Luther: the line logos were
+  "terrible"; he generated a set with ChatGPT): Assets.xcassets/Mascots/
+  mascot-<team>.png (360 px, transparent, from tools/mascots/pack — the
+  1024 px masters, 128/64/32 sizes and single-colour silhouette SVGs);
+  `TeamMascot.artName`; TeamMascotBadge draws the image (×1.12 for its
+  built-in margin; `solid` = on a white disc). THE TIGER HAS NO ART YET
+  (his credits ran out) and keeps the line glyph on a tint. The full-body
+  black-ink drawings he made first are in tools/mascots/art (unused). Seen on the iPad mini (dark): scoreboard, Create Game.
   NOT seen: the recap, the phone, light mode, Chinese.
 - DEBUG: HOOPWISE_SHOT=liveGame + HOOPWISE_LIVE_SCRATCH=1 shows the board on an
   iPad. Seen on the iPad mini simulator: upright and on its side, a tap = miss

@@ -45,6 +45,22 @@ enum TeamMascot: String, CaseIterable {
     }
 
     /// Notion's colours, the darker shade in the light, the lighter in the dark.
+    /// The drawn logo in the asset catalog (Mascots/), nil while an animal has none yet.
+    var artName: String? {
+        switch self {
+        case .wolves: "mascot-black-wolves"
+        case .tigers: nil
+        case .lions: "mascot-golden-lions"
+        case .dragons: "mascot-red-dragons"
+        case .sharks: "mascot-blue-sharks"
+        case .pythons: "mascot-green-pythons"
+        case .phoenix: "mascot-fire-phoenix"
+        case .qilin: "mascot-purple-qilin"
+        case .panthers: "mascot-pink-panthers"
+        case .eagles: "mascot-cyan-eagles"
+        }
+    }
+
     var color: Color {
         let (light, dark): (String, String) = {
             switch self {
@@ -195,6 +211,25 @@ struct TeamMascotBadge: View {
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
+        if let art = mascot.artName {
+            // The logo stands on its own (it has its own outline); on a coloured
+            // hero a soft white disc keeps it off the colour.
+            Image(art)
+                .resizable()
+                .interpolation(.high)
+                .scaledToFit()
+                // The artwork carries ~8 % empty margin on each side.
+                .scaleEffect(solid ? 1 : 1.12)
+                .padding(solid ? size * 0.06 : 0)
+                .frame(width: size, height: size)
+                .background(solid ? Color.white.opacity(0.92) : Color.clear, in: Circle())
+                .accessibilityLabel(mascot.name(chinese: false))
+        } else {
+            glyph(shape)
+        }
+    }
+
+    private func glyph(_ shape: RoundedRectangle) -> some View {
         TeamMascotGlyph(mascot: mascot, size: size * 0.74)
             .environment(\.colorScheme, solid ? .light : colorSchemeFromEnvironment)
             .frame(width: size, height: size)
