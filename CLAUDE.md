@@ -7552,7 +7552,10 @@ through, slow down and other tools to study footage is very important."
   apart); ZOOM — pinch the picture to 5×, drag to move around while zoomed
   (the drag scrubs again at 1×), double-tap = 2.5× / back; badges on the
   picture say the speed, LOOP and the zoom. The controls are one row where
-  they fit, two on a phone (ViewThatFits).
+  they fit, two on a phone (ViewThatFits). SOUND IS OFF when a clip opens
+  (same day, Luther: "footage by default should be on mute. add an unmute
+  button"): the speaker button at the picture's top right (`.mute`, key M)
+  turns it on; every clip opens muted again.
 - DEBUG (demo store): HOOPWISE_DEMO_CLIPS=1 | clear on a play page files the
   newest library videos as its footage; HOOPWISE_CLIPS_OPEN=1 opens a clips
   card's first clip by itself.

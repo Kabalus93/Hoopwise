@@ -2,7 +2,7 @@ import XCTest
 
 /// Game footage on a play (8 Dec 2026, Luther): clips from Photos on the play
 /// page, opened in the coaching player — slow motion down to ⅛×, a frame at a
-/// time, and a marked moment that repeats.
+/// time, a marked moment that repeats, and no sound until it is asked for.
 final class PlayFootageUITests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
@@ -40,6 +40,15 @@ final class PlayFootageUITests: XCTestCase {
         }
         let play = element(app, "play.clips.player.play")
         if play.label == "Pause" { play.tap() }
+
+        // Silent until asked: the speaker button turns the sound on and off.
+        let sound = element(app, "play.clips.player.mute")
+        XCTAssertTrue(sound.exists, "no sound button")
+        XCTAssertEqual(sound.label, "Unmute", "footage opens muted")
+        sound.tap()
+        XCTAssertEqual(sound.label, "Mute", "the sound is on")
+        sound.tap()
+        XCTAssertEqual(sound.label, "Unmute")
 
         // Slow motion, down to an eighth.
         let eighth = element(app, "play.clips.player.speed.12")

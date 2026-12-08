@@ -14,6 +14,7 @@ import AVFoundation
 // and the clip repeats just that, shown on the scrub bar; ZOOM — pinch the
 // picture (to 5×) to look at one player, drag to move around while zoomed
 // (the drag scrubs again at 1×), double-tap to go back.
+// SOUND IS OFF until the speaker button on the picture turns it on (key M).
 
 /// One clip's playback: where it is, how fast it runs, exact seeking.
 @Observable
@@ -24,6 +25,10 @@ final class ClipPlayback {
     private(set) var time: Double = 0
     private(set) var isPlaying = false
     private(set) var speed: Double = 1
+    /// Footage opens SILENT (Luther, 8 Dec 2026: "footage by default should
+    /// be on mute. Add an unmute button") — a gym, a class, a clip found
+    /// online with music on it. The speaker button turns the sound on.
+    private(set) var isMuted = true
     /// One frame of this clip, in seconds.
     private(set) var frame: Double = 1.0 / 30
 
@@ -51,6 +56,7 @@ final class ClipPlayback {
         loopStart = nil
         loopEnd = nil
         let item = AVPlayerItem(asset: asset)
+        player.isMuted = isMuted
         // Slow motion keeps the sound's pitch.
         item.audioTimePitchAlgorithm = .timeDomain
         player.replaceCurrentItem(with: item)
@@ -91,6 +97,11 @@ final class ClipPlayback {
     }
 
     func toggle() { isPlaying ? pause() : play() }
+
+    func setMuted(_ muted: Bool) {
+        isMuted = muted
+        player.isMuted = muted
+    }
 
     func setSpeed(_ value: Double) {
         speed = value
@@ -313,8 +324,25 @@ struct CoachingVideoPlayer: View {
                         .padding(10)
                         .allowsHitTesting(false)
                     }
+                    // Sound: off until asked for.
+                    .overlay(alignment: .topTrailing) {
+                        Button { playback.setMuted(!playback.isMuted) } label: {
+                            Image(systemName: playback.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                                .font(.body.weight(.semibold))
+                                .foregroundStyle(.white)
+                                .frame(width: 44, height: 44)
+                                .background(Circle().fill(.black.opacity(playback.isMuted ? 0.55 : 0.35)))
+                        }
+                        .buttonStyle(.plain)
+                        .keyboardShortcut("m", modifiers: [])
+                        .padding(8)
+                        .accessibilityLabel(playback.isMuted ? (isChinese ? "打开声音" : "Unmute") : (isChinese ? "静音" : "Mute"))
+                        .accessibilityIdentifier("\(identifier).mute")
+                    }
             }
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            // (A container: its identifier must not replace the sound button's.)
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("\(identifier).picture")
 
             ClipScrubBar(time: playback.time, duration: playback.duration,
