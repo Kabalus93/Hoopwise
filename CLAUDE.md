@@ -2063,6 +2063,29 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   HOOPWISE_RECAP=class (gameRecap) opens the newest real class game of the
   demo store. Seen on the iPad mini (both ways) and iPhone 17 Pro. Not seen
   with real photos.
+  THE GAMES TAB IN THE SAME LANGUAGE (8 Dec 2026, Luther: "absolutely love
+  what you've done! bring that philosophy to the game page"). Views/Coaching/
+  GamesTabDesign.swift (`GamesInk` = the recap's palette and type; dark panes
+  that stay dark in a light theme). GAMES: orange title, "N games · N final",
+  an orange New Game capsule; each game a `GameTile` (status column FINAL /
+  LIVE / READY + G1 + ⋯ — `games.row`, `games.row.menu` — each team on a line
+  with its top performer "Name: 8 PTS · 1 REB · 5 AST", score, ▸ on the
+  winner), two across from 690 pt. LEADERS (GameLeaderboardView): the
+  leaders card — scope ("THIS SESSION" / month / "THE CLASS") and the
+  category huge ("POINTS PER GAME") beside its ranked top five with photos
+  (given name small, family name bold; tied places share the number and the
+  gold), category chips (`games.leaderboard.category.<col>`) that also sort
+  the FULL TABLE folded under it ("Full table · N players",
+  `games.leaderboard.table`, remembered `games.leaderboard.table`; its rows
+  are `games.leaderboard.tableRow`, the ranked rows `games.leaderboard.row`);
+  scope and Per game | Totals as dark pills. AGAINST THEIR USUAL
+  (SessionGamesSummaryView): no second table (the leaderboard already lists
+  the session) — only players whose game stood out, as cards (ABOVE USUAL
+  first, then BELOW; the moved numbers big, gold when better — fewer is
+  better for TO / PF — with "usual 1.9" under), then one line each for "In
+  line with their usual" and "Not enough earlier games for a usual"; the
+  not-played and class-insights chips stay. Seen on the iPad mini and the
+  iPhone 17 Pro (light theme); InsightsUITests pass.
 - SESSION NOTES TAB REDONE (14 November 2026, Luther: "the weakest point of
   the session. have lines like a notebook. change the reflection tab for
   reminders. redo this notes section to be more aligned with the app", all

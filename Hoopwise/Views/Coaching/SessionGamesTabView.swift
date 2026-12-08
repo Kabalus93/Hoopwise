@@ -199,6 +199,8 @@ struct SessionGamesTabView: View {
         }
     }
 
+    /// The games as the recap's scoreboard tiles (8 Dec 2026): two across
+    /// when there is room, one on a phone.
     private var gamesColumn: some View {
         VStack(spacing: 0) {
             gamesHeader
@@ -208,16 +210,13 @@ struct SessionGamesTabView: View {
                 emptyGamesState
                     .padding(.horizontal, 16)
             } else {
-                VStack(spacing: 0) {
-                    ForEach(Array(session.games.enumerated()), id: \.element.id) { index, game in
-                        if horizontalSizeClass == .regular { wideGameRow(game) } else { gameRow(game) }
-                        if index < session.games.count - 1 {
-                            Divider()
-                                .padding(.leading, 16)
-                        }
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 330), spacing: 12)], spacing: 12) {
+                    ForEach(session.games, id: \.id) { game in
+                        GameTile(game: game, students: players,
+                                 onOpen: { openGame(game) },
+                                 onDelete: { gameToDelete = game })
                     }
                 }
-                .filmGlass(.regular, in: .rect(cornerRadius: 14))
                 .padding(.horizontal, 16)
             }
         }
@@ -241,15 +240,13 @@ struct SessionGamesTabView: View {
 
     private var gamesHeader: some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        return HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(isTeamGame ? (isChinese ? "比赛 · 各节" : "THE GAME · PERIODS") : (isChinese ? "比赛" : "SCRIMMAGE GAMES"))
-                    .font(.caption.weight(.bold))
-                    .monospaced()
+        let played = session.games.filter { $0.status == .completed }.count
+        return HStack(alignment: .lastTextBaseline) {
+            VStack(alignment: .leading, spacing: 2) {
+                GamesInk.title(isTeamGame ? (isChinese ? "比赛 · 各节" : "THE GAME · PERIODS") : (isChinese ? "比赛" : "GAMES"))
+                Text(isChinese ? "\(session.games.count) 场 · 已结束 \(played)" : "\(session.games.count) game\(session.games.count == 1 ? "" : "s") · \(played) final")
+                    .font(GamesInk.cond(14, .semibold))
                     .foregroundStyle(.secondary)
-                Text("^[\(session.games.count) game](inflect: true)")
-                    .font(.footnote)
-                    .foregroundStyle(.tertiary)
                     .contentTransition(.numericText(value: Double(session.games.count)))
             }
             Spacer()
@@ -258,12 +255,13 @@ struct SessionGamesTabView: View {
             } label: {
                 Label(isTeamGame ? (session.games.isEmpty ? (isChinese ? "开始比赛" : "Start the game") : (isChinese ? "下一节" : "Next period"))
                                  : (isChinese ? "新比赛" : "New Game"), systemImage: "plus")
-                    .font(.subheadline.weight(.semibold))
+                    .font(GamesInk.cond(16, .bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 9)
+                    .background(GamesInk.orange, in: Capsule())
             }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
-            .controlSize(.small)
-            .tint(Color.accentColor)
+            .buttonStyle(.plain)
             .sensoryFeedback(.selection, trigger: showingCreateGame)
         }
     }
@@ -446,227 +444,10 @@ struct SessionGamesTabView: View {
     }
 
     
-    private func gameRow(_ game: SessionGame) -> some View {
-        HStack(spacing: 12) {
-            // Game info
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 8) {
-                    Text("Game \(game.gameNumber)")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.primary)
-                    statusBadge(game.status)
-                }
-
-                HStack(spacing: 6) {
-                    Image(systemName: game.gameType.icon)
-                        .font(.caption2)
-                    Text(game.gameType.displayName)
-                        .font(.caption.weight(.medium))
-                    Text("·")
-                        .foregroundStyle(.tertiary)
-                    Text("\(game.durationMinutes) min")
-                        .font(.caption)
-                        .monospacedDigit()
-                }
-                .foregroundStyle(.secondary)
-            }
-
-            Spacer()
-
-            // Compact team scores
-            if !game.teams.isEmpty {
-                HStack(spacing: 8) {
-                    ForEach(Array(game.activeTeams.enumerated()), id: \.element.id) { index, team in
-                        compactTeamScore(team: team, score: game.score(for: team.id))
-                        if index < game.activeTeams.count - 1 {
-                            Text("–")
-                                .font(.caption.weight(.medium))
-                                .foregroundStyle(.tertiary)
-                        }
-                    }
-                }
-            }
-
-            // Action button
-            Button {
-                if game.status == .completed {
-                    selectedRecapGame = game
-                } else {
-                    selectedGame = game
-                }
-            } label: {
-                Image(systemName: game.status == .completed ? "chart.bar.fill" : "play.fill")
-                    .font(.footnote.weight(.semibold))
-            }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.roundedRectangle(radius: 8))
-            .controlSize(.small)
-            .tint(game.status == .completed ? .green : Color.accentColor)
-            .sensoryFeedback(.selection, trigger: selectedGame?.id)
-
-            // Delete button
-            Button(role: .destructive) {
-                gameToDelete = game
-            } label: {
-                Image(systemName: "trash")
-                    .font(.footnote)
-            }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.circle)
-            .controlSize(.small)
-            .tint(.secondary)
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            if game.status == .completed {
-                selectedRecapGame = game
-            } else {
-                selectedGame = game
-            }
-        }
-    }
-
     private func openGame(_ game: SessionGame) {
         if game.status == .completed { selectedRecapGame = game } else { selectedGame = game }
     }
 
-    /// iPad / Mac (14 Nov 2026, Luther: "Game 1 and completed, a bit
-    /// awkward" — in the narrower games column the old row broke its words
-    /// letter by letter). One line each side: the game and how it is played;
-    /// the score with the winner bright; a ⋯ menu instead of two buttons.
-    private func wideGameRow(_ game: SessionGame) -> some View {
-        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        let teams = game.activeTeams.isEmpty ? game.teams : game.activeTeams
-        return HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 8) {
-                    Text(isChinese ? "第\(game.gameNumber)场" : "Game \(game.gameNumber)")
-                        .font(.headline)
-                    if game.status == .completed {
-                        Text(isChinese ? "终场" : "FINAL")
-                            .font(.caption2.weight(.bold))
-                            .tracking(0.8)
-                            .foregroundStyle(.secondary)
-                    } else {
-                        statusBadge(game.status)
-                    }
-                }
-                .lineLimit(1)
-                Label {
-                    Text("\(game.gameType.displayName) · \(game.durationMinutes) min")
-                } icon: {
-                    Image(systemName: game.gameType.icon)
-                }
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-            }
-            .fixedSize(horizontal: true, vertical: false)
-            .layoutPriority(1)
-
-            Spacer(minLength: 8)
-
-            if teams.count == 2 {
-                let a = game.score(for: teams[0].id), b = game.score(for: teams[1].id)
-                HStack(spacing: 8) {
-                    wideScore(teams[0], a, bright: a >= b || game.status != .completed, dotFirst: true)
-                    Text("–").font(.subheadline).foregroundStyle(.tertiary)
-                    wideScore(teams[1], b, bright: b >= a || game.status != .completed, dotFirst: false)
-                }
-                .fixedSize()
-            } else if let leader = game.individualLeaderboard.first {
-                Text("\(leader.points)")
-                    .font(.title3.weight(.bold).monospacedDigit())
-            }
-
-            Menu {
-                Button {
-                    openGame(game)
-                } label: {
-                    Label(game.status == .completed ? (isChinese ? "比赛回顾" : "Game Recap") : (isChinese ? "继续记分" : "Keep Scoring"),
-                          systemImage: game.status == .completed ? "chart.bar.fill" : "play.fill")
-                }
-                Button(role: .destructive) {
-                    gameToDelete = game
-                } label: {
-                    Label(isChinese ? "删除比赛" : "Delete Game", systemImage: "trash")
-                }
-            } label: {
-                Image(systemName: "ellipsis")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .frame(width: 30, height: 30)
-                    .contentShape(Rectangle())
-            }
-            .accessibilityIdentifier("games.row.menu")
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-        .contentShape(Rectangle())
-        .onTapGesture { openGame(game) }
-        .accessibilityIdentifier("games.row")
-    }
-
-    private func wideScore(_ team: GameTeam, _ score: Int, bright: Bool, dotFirst: Bool) -> some View {
-        let dot = Circle()
-            .fill(Color(hex: team.colorHex))
-            .overlay(Circle().strokeBorder(Color.primary.opacity(0.35), lineWidth: 1))
-            .frame(width: 12, height: 12)
-        let number = Text("\(score)")
-            .font(.title3.weight(.bold).monospacedDigit())
-            .foregroundStyle(bright ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
-            .contentTransition(.numericText(value: Double(score)))
-        return HStack(spacing: 6) {
-            if dotFirst { dot; number } else { number; dot }
-        }
-    }
-
-    private func compactTeamScore(team: GameTeam, score: Int) -> some View {
-        HStack(spacing: 4) {
-            Circle()
-                .fill(Color(hex: team.colorHex))
-                .frame(width: 14, height: 14)
-                .overlay(
-                    Text(String(team.name.prefix(1)))
-                        .font(.system(size: 8, weight: .bold))
-                        .foregroundStyle(.white)
-                )
-            Text("\(score)")
-                .font(.subheadline.bold().monospacedDigit())
-                .foregroundStyle(team.displayColor(for: colorScheme))
-                .contentTransition(.numericText(value: Double(score)))
-        }
-    }
-
-    private func statusBadge(_ status: SessionGameStatus) -> some View {
-        HStack(spacing: 4) {
-            Circle()
-                .fill(statusColor(status))
-                .frame(width: 6, height: 6)
-                .symbolEffect(.pulse, options: .repeating, isActive: status == .inProgress)
-            Text(status.title)
-                .font(.caption2.weight(.semibold))
-                // Never "Re…" (19 Nov 2026, Luther, iPad): the word keeps its width.
-                .fixedSize()
-        }
-        .foregroundStyle(statusColor(status))
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .fixedSize()
-        .filmGlass(.regular, in: Capsule())
-    }
-
-    private func statusColor(_ status: SessionGameStatus) -> Color {
-        switch status {
-        case .setup: return .secondary
-        case .ready: return Color.accentColor
-        case .inProgress: return .red
-        case .paused: return .secondary
-        case .completed: return .green
-        }
-    }
 }
 
 /// The live game's store writes, batched: the latest copy of each game is

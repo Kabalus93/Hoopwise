@@ -52,85 +52,228 @@ struct GameLeaderboardView: View {
     /// Rows shown before "Show all".
     private static let folded = 8
 
+    @AppStorage("games.leaderboard.table") private var showsTable = false
+
+    /// The categories the leaders card can show (FG% and MIN only with data).
+    private func categories(_ sessions: [SessionEvent]) -> [GameLeaderboard.Column] {
+        [.points, .rebounds, .assists, .steals, .blocks]
+            + (GameLeaderboard.tracksShots(sessions) ? [.fieldGoal] : [])
+            + (GameLeaderboard.timesCourt(sessions) ? [.minutes] : [])
+    }
+
     var body: some View {
         let inScope = sessions
         let rows = GameLeaderboard.sorted(GameLeaderboard.rows(sessions: inScope, excluding: excluding), by: sort, perGame: perGame)
         let games = inScope.filter { !SessionLifecycle.didNotHappen($0) }.reduce(0) { $0 + $1.games.filter(GameStatsReport.played).count }
-        VStack(alignment: .leading, spacing: 14) {
-            header(players: rows.count, games: games)
+        // THE GUIDE'S LEADERS CARD (8 Dec 2026): the category huge beside its
+        // ranked top five with photos; the chips pick the category and sort
+        // the full table, which folds open under it.
+        VStack(alignment: .leading, spacing: 12) {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .lastTextBaseline) {
+                    GamesInk.title(isChinese ? "数据榜" : "LEADERS")
+                    Spacer(minLength: 8)
+                    HStack(spacing: 8) { scopePicker; modePicker }
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    GamesInk.title(isChinese ? "数据榜" : "LEADERS")
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) { scopePicker; modePicker }
+                    }
+                }
+            }
             if rows.isEmpty {
                 Text(isChinese ? "还没有打过的比赛。" : "No games played yet.")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(GamesInk.cond(16, .medium)).foregroundStyle(.secondary)
                     .padding(.vertical, 8)
             } else {
-                table(rows)
-                footer(rows: rows, sessions: inScope)
+                leadersCard(rows, games: games, sessions: inScope)
+                tableToggle(rows.count)
+                if showsTable {
+                    VStack(alignment: .leading, spacing: 12) {
+                        table(rows)
+                        footer(rows: rows, sessions: inScope)
+                    }
+                    .padding(18)
+                    .background(GamesInk.paneBackground())
+                }
             }
         }
-        .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .filmGlass(.regular, in: .rect(cornerRadius: 18))
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("games.leaderboard")
     }
 
-    // MARK: Header
+    private var scopeTitle: String {
+        switch scope {
+        case .session: isChinese ? "本次课" : "THIS SESSION"
+        case .month: monthTitle.uppercased()
+        case .program: isChinese ? "整个训练班" : "THE CLASS"
+        }
+    }
 
-    private func header(players: Int, games: Int) -> some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .center, spacing: 12) {
-                titleBlock(players: players, games: games)
+    private func leadersCard(_ all: [GameLeaderboard.Row], games: Int, sessions: [SessionEvent]) -> some View {
+        let cats = categories(sessions)
+        let column = cats.contains(sort) ? sort : .points
+        let ranked = GameLeaderboard.sorted(all, by: column, perGame: perGame)
+            .filter { ($0.value(column, perGame: perGame) ?? 0) > 0 }
+        let top = Array(ranked.prefix(5))
+        let title = VStack(alignment: .leading, spacing: 6) {
+            Text(scopeTitle).font(GamesInk.cond(15, .bold)).foregroundStyle(GamesInk.orange)
+            Text(categoryTitle(column))
+                .font(GamesInk.cond(width >= 640 ? 46 : 38))
+                .foregroundStyle(.white)
+                .lineLimit(3)
+                .minimumScaleFactor(0.6)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(isChinese ? "\(all.count) 名队员 · \(games) 场比赛" : "\(all.count) player\(all.count == 1 ? "" : "s") · \(games) game\(games == 1 ? "" : "s")")
+                .font(GamesInk.cond(13, .medium)).foregroundStyle(.white.opacity(0.5))
+            Spacer(minLength: 0)
+            chips(cats, selected: column)
+        }
+        let list = VStack(spacing: 0) {
+            if top.isEmpty {
+                Text(isChinese ? "还没有人有这项数据。" : "Nobody has one yet.")
+                    .font(GamesInk.cond(15, .medium)).foregroundStyle(.white.opacity(0.5))
+                    .frame(maxWidth: .infinity, minHeight: 80)
+            }
+            ForEach(Array(top.enumerated()), id: \.element.id) { i, row in
+                let place = ranked.firstIndex { ($0.value(column, perGame: perGame) ?? 0) == (row.value(column, perGame: perGame) ?? 0) }.map { $0 + 1 } ?? i + 1
+                rankedRow(rank: place, row: row, column: column, first: place == 1)
+            }
+        }
+        return Group {
+            if width >= 640 {
+                HStack(alignment: .top, spacing: 18) {
+                    title.frame(width: min(300, width * 0.38), alignment: .leading)
+                    list.frame(maxWidth: .infinity)
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 14) { title; list }
+            }
+        }
+        .padding(18)
+        .background {
+            ZStack {
+                GamesInk.paneBackground()
+                CourtArtwork(style: .halfCourt)
+                    .opacity(0.06)
+                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .allowsHitTesting(false)
+            }
+        }
+    }
+
+    private func categoryTitle(_ c: GameLeaderboard.Column) -> String {
+        if c.perGameApplies && perGame {
+            return isChinese ? "场均\n\(c.long(chinese: true))" : "\(c.long(chinese: false).uppercased())\nPER GAME"
+        }
+        if c == .minutes { return isChinese ? "场均\n在场时间" : "MINUTES\nPER GAME" }
+        return c.long(chinese: isChinese).uppercased()
+    }
+
+    private func chips(_ cats: [GameLeaderboard.Column], selected: GameLeaderboard.Column) -> some View {
+        FlowLayout(spacing: 6) {
+            ForEach(cats) { c in
+                Button {
+                    withAnimation(.snappy) { sortRaw = c.rawValue }
+                } label: {
+                    Text(c.title(chinese: isChinese))
+                        .font(GamesInk.cond(13, .bold))
+                        .foregroundStyle(c == selected ? .black : .white.opacity(0.75))
+                        .padding(.horizontal, 10).padding(.vertical, 5)
+                        .background(c == selected ? AnyShapeStyle(GamesInk.gold) : AnyShapeStyle(Color.white.opacity(0.08)), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("games.leaderboard.category.\(c.rawValue)")
+            }
+        }
+    }
+
+    private func rankedRow(rank: Int, row: GameLeaderboard.Row, column: GameLeaderboard.Column, first: Bool) -> some View {
+        let s = students.first { $0.id == row.playerId }
+        return Button { open(row.playerId) } label: {
+            HStack(spacing: 12) {
+                HStack(spacing: 0) {
+                    Rectangle().fill(first ? GamesInk.orange : .clear).frame(width: 3)
+                    Text("\(rank)").font(GamesInk.cond(18)).foregroundStyle(.white).frame(width: 30)
+                }
+                .frame(height: 52)
+                .background(.black.opacity(0.45))
+                Group {
+                    if let s { StudentAvatarView(student: s, size: 40) } else { Circle().fill(.white.opacity(0.12)).frame(width: 40, height: 40) }
+                }
+                GamesInk.nameLines(s, chinese: isChinese)
                 Spacer(minLength: 8)
-                controls
+                VStack(alignment: .trailing, spacing: 0) {
+                    Text(text(row.value(column, perGame: perGame), column))
+                        .font(GamesInk.cond(28))
+                        .monospacedDigit()
+                        .foregroundStyle(first ? GamesInk.gold : .white)
+                    if column == .fieldGoal, row.attempts > 0 {
+                        Text("\(row.made)/\(row.attempts)").font(GamesInk.cond(12, .medium)).foregroundStyle(.white.opacity(0.5))
+                    }
+                }
             }
-            VStack(alignment: .leading, spacing: 10) {
-                titleBlock(players: players, games: games)
-                controls
-            }
+            .padding(.trailing, 4)
+            .overlay(alignment: .bottom) { Rectangle().fill(.white.opacity(0.06)).frame(height: 1) }
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("games.leaderboard.row")
     }
 
-    private func titleBlock(players: Int, games: Int) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Label {
-                Text(isChinese ? "数据榜" : "LEADERBOARD").font(.caption.weight(.bold)).monospaced()
-            } icon: {
-                Image(systemName: "trophy").font(.caption)
+    private func tableToggle(_ count: Int) -> some View {
+        Button {
+            withAnimation(.snappy) { showsTable.toggle() }
+        } label: {
+            HStack(spacing: 6) {
+                Text(showsTable ? (isChinese ? "收起完整数据表" : "Hide the full table")
+                                : (isChinese ? "完整数据表 · \(count) 人" : "Full table · \(count) players"))
+                Image(systemName: showsTable ? "chevron.up" : "chevron.down").font(.system(size: 11, weight: .bold))
             }
-            .foregroundStyle(AppTheme.amber)
-            Text(isChinese ? "\(players) 名队员 · \(games) 场比赛" : "\(players) player\(players == 1 ? "" : "s") · \(games) game\(games == 1 ? "" : "s")")
-                .font(.footnote).foregroundStyle(.secondary)
+            .font(GamesInk.cond(15, .bold))
+            .foregroundStyle(GamesInk.orange)
         }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("games.leaderboard.table")
     }
 
-    private var controls: some View {
-        // Side by side where there is room, else one over the other (a phone).
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) { scopePicker; modePicker }
-            VStack(alignment: .leading, spacing: 8) { scopePicker; modePicker }
+    // MARK: Controls
+
+    private func pill(_ text: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(text)
+                .font(GamesInk.cond(14, .bold))
+                .foregroundStyle(on ? Color.primary : Color.secondary)
+                .padding(.horizontal, 12).padding(.vertical, 6)
+                .background(on ? Color.primary.opacity(0.14) : .clear, in: Capsule())
         }
+        .buttonStyle(.plain)
     }
 
     @ViewBuilder private var scopePicker: some View {
         if hasOtherSessions {
-            Picker("", selection: Binding(get: { scope }, set: { chosenScope = $0; showAll = false })) {
-                Text(isChinese ? "本次课" : "This session").tag(Scope.session)
-                Text(monthTitle).tag(Scope.month)
-                Text(isChinese ? "整个训练班" : "Class").tag(Scope.program)
+            HStack(spacing: 2) {
+                pill(isChinese ? "本次课" : "This session", on: scope == .session) { chosenScope = .session; showAll = false }
+                pill(monthTitle, on: scope == .month) { chosenScope = .month; showAll = false }
+                pill(isChinese ? "整个训练班" : "Class", on: scope == .program) { chosenScope = .program; showAll = false }
             }
-            .pickerStyle(.segmented)
+            .padding(3)
+            .background(Color.primary.opacity(0.06), in: Capsule())
             .fixedSize()
             .accessibilityIdentifier("games.leaderboard.scope")
         }
     }
 
     private var modePicker: some View {
-        Picker("", selection: $perGame) {
-            Text(isChinese ? "场均" : "Per game").tag(true)
-            Text(isChinese ? "总计" : "Totals").tag(false)
+        HStack(spacing: 2) {
+            pill(isChinese ? "场均" : "Per game", on: perGame) { perGame = true }
+            pill(isChinese ? "总计" : "Totals", on: !perGame) { perGame = false }
         }
-        .pickerStyle(.segmented)
+        .padding(3)
+        .background(Color.primary.opacity(0.06), in: Capsule())
         .fixedSize()
         .accessibilityIdentifier("games.leaderboard.mode")
     }
@@ -156,16 +299,16 @@ struct GameLeaderboardView: View {
                 // Names stay put; on a phone the numbers scroll beside them.
                 VStack(alignment: .leading, spacing: 0) {
                     Text(isChinese ? "队员" : "PLAYER")
-                        .font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+                        .font(GamesInk.cond(12, .semibold)).foregroundStyle(.white.opacity(0.5))
                         .frame(height: 30, alignment: .leading)
                     ForEach(Array(rows.enumerated()), id: \.element.id) { i, row in
                         nameCell(rank: i + 1, row.playerId)
                             .frame(height: rowHeight)
-                            .overlay(alignment: .top) { if i > 0 { Divider() } }
+                            .overlay(alignment: .top) { if i > 0 { Rectangle().fill(.white.opacity(0.06)).frame(height: 1) } }
                             .contentShape(Rectangle())
                             .onTapGesture { open(row.playerId) }
                             .accessibilityAddTraits(.isButton)
-                            .accessibilityIdentifier("games.leaderboard.row")
+                            .accessibilityIdentifier("games.leaderboard.tableRow")
                     }
                 }
                 .frame(width: nameWidth, alignment: .leading)
@@ -182,7 +325,7 @@ struct GameLeaderboardView: View {
                                 }
                             }
                             .frame(height: rowHeight)
-                            .overlay(alignment: .top) { if i > 0 { Divider() } }
+                            .overlay(alignment: .top) { if i > 0 { Rectangle().fill(.white.opacity(0.06)).frame(height: 1) } }
                             .contentShape(Rectangle())
                             .onTapGesture { open(row.playerId) }
                         }
@@ -196,11 +339,11 @@ struct GameLeaderboardView: View {
                 } label: {
                     Text(showAll ? (isChinese ? "收起" : "Show fewer")
                                  : (isChinese ? "显示全部 \(all.count) 人" : "Show all \(all.count)"))
-                        .font(.subheadline.weight(.semibold))
+                        .font(GamesInk.cond(15, .bold))
                         .padding(.top, 10)
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(GamesInk.orange)
                 .accessibilityIdentifier("games.leaderboard.showAll")
             }
         }
@@ -215,8 +358,8 @@ struct GameLeaderboardView: View {
                 Text(c.title(chinese: isChinese))
                 if on { Image(systemName: "arrowtriangle.down.fill").font(.system(size: 6)) }
             }
-            .font(.caption2.weight(.bold))
-            .foregroundStyle(on ? Color.accentColor : .secondary)
+            .font(GamesInk.cond(12, .bold))
+            .foregroundStyle(on ? GamesInk.orange : .white.opacity(0.5))
             .frame(width: columnWidth, height: 30)
             .contentShape(Rectangle())
         }
@@ -233,7 +376,7 @@ struct GameLeaderboardView: View {
 
     private func nameCell(rank: Int, _ id: UUID) -> some View {
         HStack(spacing: 8) {
-            Text("\(rank)").font(.caption.monospacedDigit().weight(.semibold)).foregroundStyle(.tertiary)
+            Text("\(rank)").font(GamesInk.cond(13, .semibold)).foregroundStyle(.white.opacity(0.35))
                 .frame(width: 18, alignment: .trailing)
             if let s = students.first(where: { $0.id == id }) {
                 StudentAvatarView(student: s, size: 28)
@@ -241,7 +384,7 @@ struct GameLeaderboardView: View {
                 Circle().fill(Color.secondary.opacity(0.2)).frame(width: 28, height: 28)
             }
             Text(students.first { $0.id == id }?.primaryDisplayName ?? (isChinese ? "队员" : "Player"))
-                .font(.subheadline.weight(.medium)).lineLimit(1).minimumScaleFactor(0.8)
+                .font(GamesInk.cond(16, .semibold)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.8)
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .combine)
@@ -253,14 +396,15 @@ struct GameLeaderboardView: View {
         let sorted = c == sort
         return VStack(spacing: 1) {
             Text(text(v, c))
-                .font(.subheadline.monospacedDigit().weight(leads ? .bold : (sorted ? .semibold : .regular)))
-                .foregroundStyle(v == nil || v == 0 ? AnyShapeStyle(.tertiary) : (leads ? AnyShapeStyle(AppTheme.amber) : AnyShapeStyle(.primary)))
+                .font(GamesInk.cond(17, leads ? .heavy : (sorted ? .bold : .medium)))
+                .monospacedDigit()
+                .foregroundStyle(v == nil || v == 0 ? Color.white.opacity(0.3) : (leads ? GamesInk.gold : .white))
             if c == .fieldGoal, row.attempts > 0 {
-                Text("\(row.made)/\(row.attempts)").font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
+                Text("\(row.made)/\(row.attempts)").font(GamesInk.cond(11, .medium)).foregroundStyle(.white.opacity(0.5))
             }
         }
         .frame(width: columnWidth, height: rowHeight)
-        .background(sorted ? Color.accentColor.opacity(0.06) : .clear)
+        .background(sorted ? Color.white.opacity(0.05) : .clear)
         .accessibilityLabel("\(c.long(chinese: isChinese)) \(text(v, c))")
     }
 
@@ -291,7 +435,7 @@ struct GameLeaderboardView: View {
                                : "FG% needs games that count misses: set Shots to Makes + misses when you create a game.")
             }
         }
-        .font(.caption).foregroundStyle(.tertiary)
+        .font(.caption).foregroundStyle(.white.opacity(0.4))
         .fixedSize(horizontal: false, vertical: true)
     }
 }
