@@ -807,11 +807,54 @@ nonisolated enum CourtPortrait {
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
         format.opaque = false
-        return UIGraphicsImageRenderer(size: out, format: format).image { _ in
-            image.draw(in: CGRect(x: -rect.minX * scale, y: -rect.minY * scale,
-                                  width: w * scale, height: h * scale))
+        let drawn = CGRect(x: -rect.minX * scale, y: -rect.minY * scale, width: w * scale, height: h * scale)
+        let cutOut = ProfilePhotoEncoding.isTransparent(cg)
+        return UIGraphicsImageRenderer(size: out, format: format).image { context in
+            image.draw(in: drawn)
+            if cutOut { softenEdges(of: drawn, in: CGRect(origin: .zero, size: out), context: context.cgContext) }
         }
     }
+
+    /// A cut-out keeps the straight edge of the photo it came from — the
+    /// profile camera saves a square, so a wide pair of shoulders ends in a
+    /// vertical line. Where such an edge falls inside the frame, the picture
+    /// melts away over a short eased ramp instead (8 Dec 2026, Luther: "soften
+    /// the edge, elegantly"). Edges outside the frame are left alone.
+    static func softenEdges(of drawn: CGRect, in frame: CGRect, context ctx: CGContext) {
+        let side = frame.width * fadeShare
+        let foot = frame.height * fadeShare * 0.8
+        // Eased: most of the fade happens near the edge, none of it abrupt.
+        let stops: [CGFloat] = stride(from: 0, through: 1, by: 0.125).map { CGFloat($0) }
+        let alphas = stops.map { t -> CGFloat in let e = 1 - t; return e * e * (3 - 2 * e) }
+        var components: [CGFloat] = []
+        for a in alphas { components += [0, 0, 0, a] }
+        guard let gradient = CGGradient(colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                        colorComponents: components, locations: stops, count: stops.count) else { return }
+        ctx.saveGState()
+        ctx.setBlendMode(.destinationOut)
+        func erase(from a: CGPoint, to b: CGPoint, clip: CGRect) {
+            ctx.saveGState()
+            ctx.clip(to: clip)
+            ctx.drawLinearGradient(gradient, start: a, end: b, options: [])
+            ctx.restoreGState()
+        }
+        if drawn.minX > frame.minX + 0.5 {
+            erase(from: CGPoint(x: drawn.minX, y: 0), to: CGPoint(x: drawn.minX + side, y: 0),
+                  clip: CGRect(x: drawn.minX, y: frame.minY, width: side, height: frame.height))
+        }
+        if drawn.maxX < frame.maxX - 0.5 {
+            erase(from: CGPoint(x: drawn.maxX, y: 0), to: CGPoint(x: drawn.maxX - side, y: 0),
+                  clip: CGRect(x: drawn.maxX - side, y: frame.minY, width: side, height: frame.height))
+        }
+        if drawn.maxY < frame.maxY - 0.5 {
+            erase(from: CGPoint(x: 0, y: drawn.maxY), to: CGPoint(x: 0, y: drawn.maxY - foot),
+                  clip: CGRect(x: frame.minX, y: drawn.maxY - foot, width: frame.width, height: foot))
+        }
+        ctx.restoreGState()
+    }
+
+    /// How far the softening reaches into the picture, as a share of its width.
+    static let fadeShare: CGFloat = 0.14
 
     /// The drawn figure's bounds in a cut-out, in pixels (top-left origin).
     static func alphaBounds(_ image: CGImage) -> CGRect? {
