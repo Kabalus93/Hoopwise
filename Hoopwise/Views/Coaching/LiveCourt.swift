@@ -476,7 +476,7 @@ struct CourtCard: View {
         return ViewThatFits(in: .vertical) {
             card(lines, secondName: true)
             card(lines, secondName: false)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: textAlign, spacing: 2) {
                 names(secondName: false)
                 statRow(lines.main + lines.more, size: smallSize, scales: true)
             }
@@ -484,15 +484,20 @@ struct CourtCard: View {
         .padding(.leading, photoLeading ? 6 : 16)
         .padding(.trailing, photoLeading ? 16 : 6)
         .padding(.vertical, tight ? 6 : 10)
-        .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: photoLeading ? .trailing : .leading)
     }
+
+    /// The words sit against the card's inner edge: right-aligned on the
+    /// left team's cards (photo on the left), left-aligned on the right
+    /// team's — mirrored like the photos (8 Dec 2026, Luther).
+    private var textAlign: HorizontalAlignment { photoLeading ? .trailing : .leading }
 
     /// Big figures: about a fifth of the card's height, as on the model.
     private var bigSize: CGFloat { min(42, max(20, height * 0.21)) }
     private var smallSize: CGFloat { (bigSize * 0.62).rounded() }
 
     private func card(_ lines: (main: [CourtFigures.Item], more: [CourtFigures.Item]), secondName: Bool) -> some View {
-        VStack(alignment: .leading, spacing: tight ? 2 : max(4, height * 0.035)) {
+        VStack(alignment: textAlign, spacing: tight ? 2 : max(4, height * 0.035)) {
             names(secondName: secondName)
             statRow(lines.main, size: bigSize, scales: false)
             statRow(lines.more, size: smallSize, scales: true)
@@ -500,7 +505,7 @@ struct CourtCard: View {
     }
 
     private func names(secondName: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: textAlign, spacing: 0) {
             Text(student.primaryDisplayName)
                 .font(.system(size: tight ? 16 : min(22, max(16, height * 0.12)), weight: .heavy))
                 .lineLimit(1)
@@ -519,7 +524,7 @@ struct CourtCard: View {
     private func statRow(_ items: [CourtFigures.Item], size: CGFloat, scales: Bool) -> some View {
         HStack(alignment: .top, spacing: size * 0.62) {
             ForEach(items, id: \.label) { item in
-                VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: textAlign, spacing: 0) {
                     Text(item.value)
                         .font(.system(size: size, weight: .heavy, design: .rounded))
                         .monospacedDigit()
@@ -536,7 +541,7 @@ struct CourtCard: View {
         }
         .lineLimit(1)
         .minimumScaleFactor(scales ? 0.6 : 0.8)
-        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: photoLeading ? .trailing : .leading)
         .fixedSize(horizontal: false, vertical: true)
     }
 
