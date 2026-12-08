@@ -7965,10 +7965,13 @@ these".
   alpha, template images (`ArchetypeBadge` draws them near-black on a white
   disc). I DO NOT KNOW THE SHEET'S SOURCE OR LICENCE — it looks like a
   published illustration pack. The standing rule is "no bundled third-party
-  images" (App Review 4.1(a), 29 Oct 2026); he chose to use these, so before
-  an App Store build he must confirm the pack's licence covers use in an app
-  (and send the original files — they will be sharper), or the art is
-  replaced. Swapping art = replacing the seven PNGs.
+  images" (App Review 4.1(a), 29 Oct 2026); he chose to use these for
+  TestFlight. DECIDED 8 Dec 2026 (Luther, asked whether he has a licence:
+  "not sure yet, we'll change that when ready to publish this one for
+  review"): the art is a PLACEHOLDER — BEFORE ANY APP STORE SUBMISSION the
+  seven PNGs are replaced (his own art, or the pack once its licence is
+  confirmed). Whoever prepares a review build raises this first. Swapping
+  art = replacing the seven PNGs; nothing else changes.
 - HOW A PLAYER GETS ONE (`PlayerBadges.automatic`, pure): the trait furthest
   above THEIR OWN average of the blended skills (so a weaker player has one
   too): Ball handling → Seal, Shooting → Hummingbird, the mean of Passing /
