@@ -355,43 +355,66 @@ struct CourtCard: View {
 
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: corner, style: .continuous)
-                .fill(LinearGradient(colors: style.fill, startPoint: .topLeading, endPoint: .bottomTrailing))
-            HStack(spacing: 0) {
-                if photoLeading { photo }
-                content
-                if !photoLeading { photo }
+            // FROSTED GLASS (8 Dec 2026, Luther: "frosted glass that is see
+            // through; the team colour sits under the glass and the light
+            // comes from under the coloured sheet"): the hold light (in the
+            // background, below) → the team's colour as a translucent sheet →
+            // a frost with a sheen and a light edge → the words and photo.
+            glassSheet
+            // The photo keeps its natural width (a cut-out's hair or
+            // shoulders are not cut at the column's edge): it may run under
+            // the words, which stay where the column puts them.
+            ZStack(alignment: photoLeading ? .leading : .trailing) {
+                Color.clear
+                photo
             }
-            .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
-            if let edge = style.edge {
-                RoundedRectangle(cornerRadius: corner, style: .continuous).strokeBorder(edge, lineWidth: 1)
-            }
-            // A miss: a red flash, then ripples from the touch.
+            content
+                .padding(photoLeading ? .leading : .trailing, photoWidth)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
+        .overlay {
             RoundedRectangle(cornerRadius: corner, style: .continuous)
-                .fill(Color.red.opacity(0.55 * flash))
+                .strokeBorder(LinearGradient(colors: [.white.opacity(0.65), .white.opacity(0.12), (style.edge ?? .white.opacity(0.18))],
+                                             startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
                 .allowsHitTesting(false)
-            GeometryReader { geo in
-                ForEach(ripples) { item in
-                    MissRipple(item: item, reduceMotion: reduceMotion, ink: style.ink)
-                        .position(x: item.at.x * geo.size.width, y: item.at.y * geo.size.height)
+        }
+        .overlay {
+            ZStack {
+                // A miss: a red flash, then ripples from the touch.
+                RoundedRectangle(cornerRadius: corner, style: .continuous)
+                    .fill(Color.red.opacity(0.55 * flash))
+                    .allowsHitTesting(false)
+                GeometryReader { geo in
+                    ForEach(ripples) { item in
+                        MissRipple(item: item, reduceMotion: reduceMotion, ink: style.ink)
+                            .position(x: item.at.x * geo.size.width, y: item.at.y * geo.size.height)
+                    }
                 }
+                .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
+                .allowsHitTesting(false)
             }
-            .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
-            .allowsHitTesting(false)
         }
         .frame(height: height)
-        // The hold ring traces the card, just outside it — ONE colour for
-        // every team (6 Dec 2026, Luther: the team's colour made it vanish on
-        // some cards): system green, "a basket", with a soft glow; drawn
-        // outside the card, so it stands on the page whatever the team wears.
-        .overlay {
-            RoundedRectangle(cornerRadius: corner + 6, style: .continuous)
-                .inset(by: -6)
-                .trim(from: 0, to: reduceMotion ? 1 : ring)
-                .stroke(Self.holdRing, style: StrokeStyle(lineWidth: held ? 5 : 3.5, lineCap: .round))
-                .shadow(color: Self.holdRing.opacity(0.55), radius: held ? 8 : 4)
-                .opacity(holding || held ? (reduceMotion ? Double(ring) : 1) : 0)
-                .allowsHitTesting(false)
+        // THE HOLD LIGHT (8 Dec 2026, Luther: "a blurred light wrapping the
+        // button around, lighting up from under the button — very noticeable
+        // so it cannot be missed"): green light under the glass, growing with
+        // the hold and blazing once it closes. One colour for every team
+        // (system green, "a basket").
+        .background {
+            let level = reduceMotion ? (holding || held ? 1 : 0) : Double(ring)
+            ZStack {
+                RoundedRectangle(cornerRadius: corner + 8, style: .continuous)
+                    .fill(Self.holdRing)
+                    .padding(held ? -16 : -10)
+                    .blur(radius: held ? 26 : 20)
+                    .opacity((holding || held) ? (held ? 1 : 0.35 + 0.65 * level) : 0)
+                RoundedRectangle(cornerRadius: corner + 2, style: .continuous)
+                    .fill(Self.holdRing.opacity(0.9))
+                    .padding(-4)
+                    .blur(radius: 8)
+                    .opacity((holding || held) ? (held ? 1 : level) : 0)
+            }
+            .allowsHitTesting(false)
         }
         // The card under a drag.
         .overlay {
@@ -442,6 +465,21 @@ struct CourtCard: View {
         .onChange(of: fx?.token) { _, _ in if let fx { play(fx) } }
     }
 
+    /// The team's colour as a translucent sheet under a frost: a sheen from
+    /// the top left, a soft shade at the foot. The light below shows through.
+    private var glassSheet: some View {
+        let shape = RoundedRectangle(cornerRadius: corner, style: .continuous)
+        return ZStack {
+            shape.fill(.ultraThinMaterial)
+            shape.fill(LinearGradient(colors: style.fill, startPoint: .topLeading, endPoint: .bottomTrailing))
+                .opacity(holding || held ? 0.72 : 0.86)
+            shape.fill(LinearGradient(colors: [.white.opacity(0.32), .white.opacity(0.06), .clear],
+                                      startPoint: .topLeading, endPoint: .center))
+            shape.fill(LinearGradient(colors: [.clear, .black.opacity(0.08)], startPoint: .center, endPoint: .bottom))
+        }
+        .animation(.easeOut(duration: 0.15), value: held)
+    }
+
     private func highlightColor(_ h: Highlight) -> Color {
         switch h {
         case .teammate: style.edge == nil ? .white : .accentColor
@@ -459,9 +497,7 @@ struct CourtCard: View {
     /// into the card so there is no seam.
     private var photo: some View {
         CourtCardPhoto(student: student, ink: style.ink, size: CGSize(width: photoWidth, height: height),
-                       fadeLeading: !photoLeading)
-            .frame(width: photoWidth, height: height)
-            .clipped()
+                       fadeLeading: !photoLeading, natural: true)
     }
 
     // MARK: Words and numbers
@@ -686,6 +722,9 @@ struct CourtCardPhoto: View {
     var fadeLeading = false
     /// An opaque photo fades at its foot instead (the recap's roster tiles).
     var fadesBottom = false
+    /// A cut-out takes its own width (up to 1.8 × the area's): wide hair or
+    /// shoulders are not cut at the area's edge (8 Dec 2026, Luther).
+    var natural = false
     @State private var image: UIImage?
     @State private var opaque = false
 
@@ -695,7 +734,7 @@ struct CourtCardPhoto: View {
                 Image(uiImage: image)
                     .resizable()
                     .aspectRatio(contentMode: .fill)
-                    .frame(width: size.width, height: size.height, alignment: .top)
+                    .frame(width: shownWidth(image), height: size.height, alignment: .top)
                     .clipped()
                     .mask {
                         if opaque {
@@ -721,6 +760,12 @@ struct CourtCardPhoto: View {
             image = nil
             Task { await load() }
         }
+    }
+
+    private func shownWidth(_ image: UIImage) -> CGFloat {
+        guard natural, !opaque, image.size.height > 0 else { return size.width }
+        let w = size.height * image.size.width / image.size.height
+        return min(max(size.width, w), size.width * 1.8)
     }
 
     /// Framing depends on the photo area's shape (narrow and wide cards).
@@ -792,6 +837,18 @@ nonisolated enum CourtPortrait {
             var outH = outW / aspect
             if outH > body.height * 1.1 { outH = body.height * 1.1; outW = outH * aspect }
             crop = CGRect(x: body.midX - outW / 2, y: body.minY - outH * 0.08, width: outW, height: outH)
+        }
+        // A cut-out keeps its whole width — hair, shoulders — within 1.8 ×
+        // the area's shape; the card shows it at its natural width.
+        if var r = crop, ProfilePhotoEncoding.isTransparent(cg), let body = alphaBounds(cg) {
+            let pad = body.width * 0.03
+            let left = min(r.minX, body.minX - pad), right = max(r.maxX, body.maxX + pad)
+            let widest = r.height * aspect * 1.8
+            let width = min(right - left, widest)
+            let mid = (left + right) / 2
+            r.origin.x = width < right - left ? r.midX - width / 2 : mid - width / 2
+            r.size.width = width
+            crop = r
         }
         guard var rect = crop, rect.width > 4, rect.height > 4 else { return nil }
         // An opaque photo stays inside its own pixels (no empty margins).

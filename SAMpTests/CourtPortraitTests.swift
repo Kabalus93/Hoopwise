@@ -43,4 +43,28 @@ final class CourtPortraitTests: XCTestCase {
             print("court portrait:", url.path)
         }
     }
+
+    /// A drawn face's hair runs wider than the card's photo area; the frame
+    /// keeps the whole figure (8 Dec 2026, Luther: Chén's hair was cut).
+    func testACutOutKeepsItsWholeWidth() throws {
+        var widest = 0.0
+        for _ in 0..<12 {
+            let face = DrawnFace.automatic(seed: UUID())
+            let data = try XCTUnwrap(face.pngData(side: 800))
+            let image = try XCTUnwrap(UIImage(data: data))
+            let framed = try XCTUnwrap(CourtPortrait.framed(image, aspect: 1.2))
+            let w = Double(framed.cgImage!.width), h = Double(framed.cgImage!.height)
+            widest = max(widest, w / h)
+            // Ink must not touch the frame's left or right edge (nothing cut).
+            let y = Int(h * 0.5)
+            XCTAssertEqual(alpha(framed, x: 0, y: y), 0, "left edge cuts the figure")
+            XCTAssertEqual(alpha(framed, x: Int(w) - 1, y: y), 0, "right edge cuts the figure")
+            if ProcessInfo.processInfo.environment["HOOPWISE_RENDER_PORTRAIT"] == "1" {
+                let dir = ProcessInfo.processInfo.environment["HOOPWISE_RENDER_DIR"].map { URL(fileURLWithPath: $0) } ?? FileManager.default.temporaryDirectory; let url = dir.appendingPathComponent("drawn-\(UUID().uuidString.prefix(4)).png")
+                try framed.pngData()?.write(to: url)
+                print("drawn portrait:", url.path)
+            }
+        }
+        XCTAssertGreaterThanOrEqual(widest, 1.19)
+    }
 }

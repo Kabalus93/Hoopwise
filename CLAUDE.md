@@ -7579,7 +7579,23 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   the card's colour runs behind the athlete; where Vision finds nothing (and
   always on the simulator) the photo's inner edge fades into the card.
   DEBUG HOOPWISE_LIVE_COMMON=1 (liveGame, demo store with ≥ 10 athletes) =
-  4v4 with the rest on a common bench. Seen on the iPad mini: the layout,
+  4v4 with the rest on a common bench.
+- FROSTED GLASS + A LIGHT FROM UNDER (8 Dec 2026, Luther: the hold ring
+  "should be a blurred light wrapping the button around, lighting up from
+  under the button — very noticeable"; "the cards frosted glass, see-through,
+  the team colour under the glass, the light from under the coloured sheet").
+  A card = the hold light (green, blurred, growing with the hold, blazing once
+  it closes — background) → `glassSheet` (ultra-thin material, the team colour
+  at 86 % — 72 % while held, so the light shows through — a sheen from the top
+  left, a shade at the foot) → photo → words, under a light gradient edge.
+  The traced ring is gone. DEBUG HOOPWISE_LIVE_HOLD_DEMO=1 (liveGame) shows
+  each team's second card as held.
+  PHOTOS AT THEIR NATURAL WIDTH (same day: Chén's drawn hair was cut by the
+  photo column): a cut-out's crop keeps the whole figure's width
+  (`CourtPortrait.framed`, ≤ 1.8 × the area's shape) and `CourtCardPhoto
+  (natural: true)` draws it that wide, running under the words; the words keep
+  their column. Opaque photos are unchanged. Test:
+  CourtPortraitTests.testACutOutKeepsItsWholeWidth. Seen on the iPad mini: the layout,
   cut-out portraits on the card colour. NOT seen: a real opaque photo cut
   out (Vision is device-only), the fade on screen.
 - TEAMS ARE ANIMALS (8 Dec 2026, Luther: "each team color should be

@@ -738,6 +738,17 @@ struct LiveTeamPanel: View {
 
     // MARK: Card (the court board)
 
+    /// DEBUG HOOPWISE_LIVE_HOLD_DEMO=1: the second floor player of each team
+    /// shows the hold light as if held (a screenshot cannot catch a hold).
+    static func demoHeld(_ id: UUID, in players: [Student]) -> Bool {
+        #if DEBUG
+        guard ProcessInfo.processInfo.environment["HOOPWISE_LIVE_HOLD_DEMO"] == "1", players.count > 1 else { return false }
+        return players[1].id == id
+        #else
+        return false
+        #endif
+    }
+
     private func courtCard(_ student: Student, height: CGFloat, compact: Bool) -> some View {
         let mine = press?.player == student.id ? press : nil
         let subTargeted = subDrag.map { subTarget(at: $0.at) == student.id } ?? false
@@ -752,7 +763,7 @@ struct LiveTeamPanel: View {
                          style: CourtCardStyle(hex: team.colorHex),
                          photoLeading: photoLeading, compact: compact, height: height,
                          holding: scheme == .tapMiss && mine != nil && mine?.moved == false,
-                         held: mine?.held == true, holdDuration: holdSeconds,
+                         held: mine?.held == true || Self.demoHeld(student.id, in: players), holdDuration: holdSeconds,
                          highlight: highlight, lifted: mine?.moved == true,
                          pressed: mine != nil && mine?.moved == false,
                          fx: court?.fx[student.id])
