@@ -707,6 +707,20 @@ struct CreateGameSheet: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
+                    // A team with none of a key badge while another has two.
+                    let missing = PlayerBadges.gaps(filled.map { index in teams[index].playerIds.compactMap { dataManager.badge(for: $0) } })
+                    if !missing.isEmpty {
+                        Text(missing.map { gap in
+                            let without = GameTeam.localizedColorName(teams[filled[gap.without]].name)
+                            let holder = GameTeam.localizedColorName(teams[filled[gap.holder]].name)
+                            let role = gap.archetype.title(chinese: isChinese)
+                            return isChinese ? "\(without)没有\(role)，\(holder)有 \(gap.count) 个"
+                                             : "\(without) has no \(role.lowercased()) · \(holder) has \(gap.count)"
+                        }.joined(separator: isChinese ? "；" : " · "))
+                            .font(.caption)
+                            .foregroundStyle(.orange)
+                            .accessibilityIdentifier("setup.balance.badges")
+                    }
                 }
                 Spacer(minLength: 0)
             }
@@ -792,7 +806,7 @@ struct CreateGameSheet: View {
         guard teams.count >= 2, pool.count >= teams.count else { return }
         beforeBalance = (teams, unassignedIds, benchIds)
         let split = TeamBalance.balanced(players: pool, teamCount: teams.count,
-                                         profiles: profiles, links: chemistryLinks)
+                                         profiles: profiles, links: chemistryLinks, badges: dataManager.badges)
         withAnimation(.snappy(duration: 0.3)) {
             benchIds = []
             for i in teams.indices {
@@ -845,6 +859,14 @@ struct CreateGameSheet: View {
     private func playerBubble(_ s: Student, ring: Color?, solidRing: Bool, highlighted: Bool) -> some View {
         VStack(spacing: 4) {
             StudentAvatarView(student: s, size: slotSize)
+                // Their badge (8 Dec 2026): who handles, who shoots, who rebounds.
+                .overlay(alignment: .bottomTrailing) {
+                    if let badge = dataManager.badge(for: s.id) {
+                        ArchetypeBadge(archetype: badge, size: max(20, slotSize * 0.42))
+                            .offset(x: 4, y: 4)
+                            .accessibilityIdentifier("setup.badge.\(badge.rawValue)")
+                    }
+                }
                 .overlay {
                     if let ring {
                         Circle().strokeBorder(ring, style: StrokeStyle(lineWidth: 2.5, dash: solidRing ? [] : [4, 3]))

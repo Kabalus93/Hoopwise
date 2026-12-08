@@ -200,6 +200,15 @@ enum SheetGalleryDebug {
             let _ = InsightsDemo.seed(dm)
             NavigationStack { RatingPresetView() }
 
+        case "playerBadge":
+            // The badge sheet of a demo athlete (8 Dec 2026).
+            if InsightsDemo.seed(dm) != nil,
+               let student = dm.students.first(where: { $0.name == ProcessInfo.processInfo.environment["HOOPWISE_STUDENT"] ?? "Demo Ava" }) {
+                PlayerBadgeSheet(studentId: student.id)
+            } else {
+                missing("playerBadge: the demo store only (HOOPWISE_SCREENSHOT_STORE=1)")
+            }
+
         case "athleteData", "classData":
             // All the data behind an athlete, and the class's advanced stats
             // (8 Dec 2026), on the demo class.

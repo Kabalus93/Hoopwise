@@ -85,6 +85,10 @@ class SwiftDataManager: ObservableObject {
     /// out with the levels — what a focus suggestion reads without a pass
     /// over the sessions of its own. Not published: the levels are.
     private(set) var classBlends: [UUID: SkillBlend.ClassBlend] = [:]
+    /// Every athlete's badge (Models/PlayerArchetype.swift): the coach's
+    /// pick, else what their class's blend gives. Rebuilt with the levels,
+    /// published only when one changes.
+    @Published private(set) var badges: [UUID: PlayerArchetype] = [:]
     private var pendingSkillTiers: Task<Void, Never>?
     
     // Legacy compatibility aliases
@@ -734,6 +738,9 @@ class SwiftDataManager: ObservableObject {
                                                evaluations: evaluations, now: now)
         let map = SkillTierMap.build(students: cachedStudents, programs: cachedPrograms, blends: classBlends)
         if map != skillTiers { skillTiers = map }
+        let given = PlayerBadges.build(students: cachedStudents, programs: cachedPrograms,
+                                       evaluations: evaluations, blends: classBlends)
+        if given != badges { badges = given }
     }
 
     /// The athlete's level in `program` (nil = their primary program).

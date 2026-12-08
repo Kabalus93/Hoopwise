@@ -491,7 +491,10 @@ struct StudentQuickPeepView: View {
             VStack(spacing: 10) {
                 AthleteCardFlip(student: student)
                 // Their level in the group, for the coach — beside the card, not on it.
-                SkillLevelMark(studentId: student.id)
+                HStack(spacing: 8) {
+                    SkillLevelMark(studentId: student.id)
+                    PlayerBadgeMark(studentId: student.id)
+                }
             }
         }
     }

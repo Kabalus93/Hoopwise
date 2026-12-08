@@ -143,7 +143,7 @@ enum TeamBalance {
 
     /// How uneven a split is — 0 is perfectly even.
     static func cost(_ teams: [[UUID]], profiles: [UUID: Profile], links: [Pair: Int],
-                     groupAxes: [DrillAttribute: Double]) -> Double {
+                     groupAxes: [DrillAttribute: Double], badges: [UUID: PlayerArchetype] = [:]) -> Double {
         guard teams.count >= 2 else { return 0 }
         func spread(_ values: [Double]) -> Double { (values.max() ?? 0) - (values.min() ?? 0) }
         func mean(_ values: [Double]) -> Double { values.isEmpty ? 0 : values.reduce(0, +) / Double(values.count) }
@@ -168,14 +168,38 @@ enum TeamBalance {
             }
             chemistry = spread(inside) / Double(total)
         }
-        return 3 * strength + 2 * skills + 0.5 * chemistry
+        return 3 * strength + 2 * skills + 0.5 * chemistry + badgeWeight * badgeCost(teams, badges: badges)
+    }
+
+    /// What two of a key badge on one team is worth against strength: 0.2
+    /// per point guard too many — about what 0.7 of a rating point of team
+    /// strength costs, so badges are spread unless that unbalances the teams.
+    static let badgeWeight = 0.2
+
+    /// How unevenly the badges are spread (8 Dec 2026, Luther: "when
+    /// splitting teams, I want each team to have one of those"): for each
+    /// badge, how far the fullest team is from the emptiest BEYOND what the
+    /// count makes unavoidable (three point guards over two teams is 2 + 1),
+    /// weighted by how much a team needs that badge.
+    static func badgeCost(_ teams: [[UUID]], badges: [UUID: PlayerArchetype]) -> Double {
+        guard !badges.isEmpty, teams.count >= 2 else { return 0 }
+        var out = 0.0
+        for archetype in PlayerArchetype.allCases where archetype.balanceWeight > 0 {
+            let counts = teams.map { team in team.filter { badges[$0] == archetype }.count }
+            let total = counts.reduce(0, +)
+            guard total > 0 else { continue }
+            let unavoidable = total % teams.count == 0 ? 0 : 1
+            let spread = (counts.max() ?? 0) - (counts.min() ?? 0)
+            out += archetype.balanceWeight * Double(max(0, spread - unavoidable))
+        }
+        return out
     }
 
     /// The players split into `teamCount` teams, sizes at most one apart,
     /// each team's strongest first (they take the starter slots).
     /// Deterministic: the same players and data give the same teams.
     static func balanced(players: [UUID], teamCount: Int, profiles: [UUID: Profile],
-                         links: [Pair: Int] = [:]) -> [[UUID]] {
+                         links: [Pair: Int] = [:], badges: [UUID: PlayerArchetype] = [:]) -> [[UUID]] {
         guard teamCount >= 1 else { return [] }
         func strength(_ id: UUID) -> Double { profiles[id]?.strength ?? 0.5 }
         let order = players.sorted {
@@ -194,7 +218,7 @@ enum TeamBalance {
             if !values.isEmpty { groupAxes[axis] = values.reduce(0, +) / Double(values.count) }
         }
 
-        var best = cost(teams, profiles: profiles, links: links, groupAxes: groupAxes)
+        var best = cost(teams, profiles: profiles, links: links, groupAxes: groupAxes, badges: badges)
         var passes = 0
         while passes < 60 {
             passes += 1
@@ -206,7 +230,7 @@ enum TeamBalance {
                             var trial = teams
                             trial[i][a] = teams[j][b]
                             trial[j][b] = teams[i][a]
-                            let c = cost(trial, profiles: profiles, links: links, groupAxes: groupAxes)
+                            let c = cost(trial, profiles: profiles, links: links, groupAxes: groupAxes, badges: badges)
                             if c < (improved?.cost ?? best) - 1e-9 { improved = (c, trial) }
                         }
                     }

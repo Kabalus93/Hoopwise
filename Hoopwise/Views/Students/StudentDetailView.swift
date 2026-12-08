@@ -62,8 +62,11 @@ struct StudentDetailView: View {
                     .padding(.horizontal, 16)
                     .padding(.top, 12)
                 // Their level in the group, for the coach — beside the card, not on it.
-                SkillLevelMark(studentId: student.id)
-                    .padding(.top, 10)
+                HStack(spacing: 8) {
+                    SkillLevelMark(studentId: student.id)
+                    PlayerBadgeMark(studentId: student.id)
+                }
+                .padding(.top, 10)
                 }
                 // Quick stats row
                 quickStatsRow

@@ -843,6 +843,10 @@ struct SkillsEvaluation: Codable, Hashable, Sendable {
     /// skills (DrillAttribute raw values). Empty = not picked — the app
     /// suggests (AthleteFocus). In the same JSON, written only when set.
     var focus: [String] = []
+    /// THE COACH'S PICK OF A BADGE (PlayerArchetype raw value; 8 Dec 2026).
+    /// Nil = not picked — the app gives one from the blended skills
+    /// (PlayerBadges). In the same JSON, written only when set.
+    var badge: String?
     /// True once this evaluation holds only ratings the coach set skill by
     /// skill (26 Nov 2026). Until then Edit filled every unrated skill with
     /// a 5 and Save stored all eight; `sweepUnsetRatings` clears those once
@@ -994,6 +998,7 @@ struct SkillsEvaluation: Codable, Hashable, Sendable {
         axes = try container.decodeIfPresent([String: Int].self, forKey: .axes) ?? [:]
         history = (try? container.decodeIfPresent([EvaluationSnapshot].self, forKey: .history)) ?? []
         focus = (try? container.decodeIfPresent([String].self, forKey: .focus)) ?? []
+        badge = try? container.decodeIfPresent(String.self, forKey: .badge)
         swept = (try? container.decodeIfPresent(Bool.self, forKey: .swept)) ?? false
     }
     
@@ -1009,6 +1014,7 @@ struct SkillsEvaluation: Codable, Hashable, Sendable {
         // Every evaluation as it stood (25 Nov 2026)
         case history
         case focus
+        case badge
         case swept
     }
     
@@ -1024,6 +1030,7 @@ struct SkillsEvaluation: Codable, Hashable, Sendable {
         if !axes.isEmpty { try container.encode(axes, forKey: .axes) }
         if !history.isEmpty { try container.encode(history, forKey: .history) }
         if !focus.isEmpty { try container.encode(focus, forKey: .focus) }
+        if let badge { try container.encode(badge, forKey: .badge) }
         if swept { try container.encode(true, forKey: .swept) }
     }
     

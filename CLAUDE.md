@@ -7928,3 +7928,64 @@ Data Map"); the record for code is this section.
   demo class. NOT seen: a game with a real history (OREB / DREB, PPS, usage
   on screen — covered by tests), the class table on an iPad, the Mac, Chinese.
 Tests: GameLedgerTests.
+
+## Player badges: seven animals, one a player (8 Dec 2026, Luther)
+"A small in app badge for each player — shooter, passer, rebounder, playmaker,
+point guard (can handle the ball) … when splitting teams, I want each team to
+have one of those … assigning an animal to each archetype to keep it fun, but
+also let the psychology of each animal correspond to the archetype." He sent a
+sheet of 24 ink animals: "pick the animals from here, and go ahead and use
+these".
+- THE SEVEN (Models/PlayerArchetype.swift, `PlayerArchetype`): Point guard =
+  Seal 海豹 (keeps the ball balanced) · Shooter = Hummingbird 蜂鸟 (holds
+  still, hits a tiny target) · Playmaker = Orca 虎鲸 (hunts as a team, sets
+  others up; PASSER AND PLAYMAKER ARE ONE BADGE) · Finisher = Ram 公羊
+  (charges in, not shy of contact) · Rebounder = Gorilla 大猩猩 · Defender =
+  Bear 熊 · All-rounder = Octopus 章鱼. None repeats a team mascot. All
+  positive: players may see them (unlike level names). NOT the llama on the
+  sheet: 草泥马 is a rude pun in Chinese.
+- THE ART IS CUT FROM HIS SHEET (a screenshot, ~200 px an animal): Assets.
+  xcassets/Badges/badge-<animal>.imageset, black ink with the darkness as
+  alpha, template images (`ArchetypeBadge` draws them near-black on a white
+  disc). I DO NOT KNOW THE SHEET'S SOURCE OR LICENCE — it looks like a
+  published illustration pack. The standing rule is "no bundled third-party
+  images" (App Review 4.1(a), 29 Oct 2026); he chose to use these, so before
+  an App Store build he must confirm the pack's licence covers use in an app
+  (and send the original files — they will be sharper), or the art is
+  replaced. Swapping art = replacing the seven PNGs.
+- HOW A PLAYER GETS ONE (`PlayerBadges.automatic`, pure): the trait furthest
+  above THEIR OWN average of the blended skills (so a weaker player has one
+  too): Ball handling → Seal, Shooting → Hummingbird, the mean of Passing /
+  Playmaking / Game IQ → Orca, Finishing → Ram, Defense → Bear; REBOUNDER is
+  not a skill — their rebounds standing ≥ 0.75 class spreads above the class
+  (the blend's own rebound signal) with that distance as its edge. Widest
+  edge wins; under 0.5 of a rating point = Octopus. Fewer than four skills
+  with a value = no badge. THE COACH'S PICK WINS: `SkillsEvaluation.badge`
+  (raw value, in the synced skills JSON, written only when set — no schema
+  change); writer `setAthleteBadge(_:for:)` (nil = back to automatic).
+  `DataManager.badges` is rebuilt with the levels (rebuildSkillTiers) from
+  each athlete's comparison class, published only when one changes.
+  NO HYSTERESIS: an automatic badge follows the data (nothing is stored to
+  hold it); a pick pins it.
+- SPLITTING TEAMS (TeamBalance): `badgeCost` — per badge, how far the fullest
+  team is from the emptiest beyond what the count makes unavoidable (three
+  point guards over two teams is 2 + 1, no cost), weighted point guard 1.0,
+  shooter and rebounder 0.6, playmaker / defender / finisher 0.3, all-rounder
+  0 — added to `cost` at `badgeWeight` 0.2 (two point guards on one team costs
+  what ~0.7 of a rating point of team strength does). `balanced(… badges:)`;
+  Create Game passes `dataManager.badges`. The verdict gains an orange line
+  when a team has none of point guard / shooter / rebounder while another has
+  two or more (`setup.balance.badges`, `PlayerBadges.gaps`).
+- ON SCREEN: the badge on the corner of each player's photo on Create Game
+  (`setup.badge.<raw>`); a pill beside the level mark on the profile and the
+  Quick Peep (`athlete.badge`: "Octopus · All-rounder") → PlayerBadgeSheet
+  (`badge.sheet`: the animal, why, "Automatic: …" or "Picked by you", the
+  seven to pick `badge.pick.<raw>`, Back to automatic `badge.automatic`).
+  NOT on the live game cards, the roster or the Mac athlete header (another
+  session was in the live-game files that night), and not on the player card.
+- DEBUG HOOPWISE_SHOT=playerBadge (demo store).
+- Seen on the iPhone simulator: the pill on the profile and the badge sheet.
+  NOT seen: badges on Create Game's photos (the demo roster came up empty and
+  the page would not scroll from here), a pick being made, the iPad, the Mac,
+  Chinese.
+Tests: PlayerArchetypeTests.
