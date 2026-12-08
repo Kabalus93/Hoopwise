@@ -76,7 +76,6 @@ final class GameLedgerTests: XCTestCase {
         XCTAssertEqual(lineX?.rebounds, 2)
         XCTAssertEqual(lineX?.offensiveRebounds, 0)
         XCTAssertEqual(lineX?.defensiveRebounds, 0)
-        XCTAssertEqual(lineX?.reboundsNotOffensive, 2, "unknown rebounds stay with Defense")
         XCTAssertEqual(line(y, s)?.defensiveRebounds, 1)
     }
 
@@ -255,7 +254,9 @@ final class GameLedgerTests: XCTestCase {
         return out
     }
 
-    func testOffensiveReboundsSpeakForFootworkAndTheRestForDefense() {
+    /// 9 Dec 2026: every rebound, offensive or defensive, speaks for Defense
+    /// in full and for Footwork & athleticism at a quarter.
+    func testEveryReboundSpeaksForDefenseAndAQuarterForFootwork() {
         // Five games: a takes three offensive rebounds a game, x one
         // defensive; b and y none.
         let sessions = (0..<5).map { day in
@@ -267,15 +268,54 @@ final class GameLedgerTests: XCTestCase {
         let four = [a, b, x, y]
         let blend = SkillBlend.make(members: four, evaluations: rated(four), sessions: sessions,
                                     now: day0.addingTimeInterval(30 * 86_400))
-        let footwork = blend.skill(a, .footwork)?.signals.first { $0.measure == .game(.offensiveRebounds, .perGame) }
+        let footwork = blend.skill(a, .footwork)?.signals.first { $0.measure == .game(.rebounds, .perGame) }
         XCTAssertEqual(footwork?.value ?? 0, 3, accuracy: 0.0001)
-        XCTAssertEqual(footwork?.sample ?? 0, 15, accuracy: 0.0001, "half of five games' sample")
-        XCTAssertGreaterThan(blend.value(a, .footwork) ?? 0, 5)
-        // Defense reads the rebounds that are not offensive: none for a.
+        XCTAssertEqual(footwork?.sample ?? 0, 7.5, accuracy: 0.0001, "a quarter of five games' sample")
         let defense = blend.skill(a, .defense)?.signals.first { $0.measure == .game(.rebounds, .perGame) }
-        XCTAssertEqual(defense?.value ?? 9, 0, accuracy: 0.0001)
-        XCTAssertGreaterThan(blend.value(x, .defense) ?? 0, 5)
-        XCTAssertTrue(SkillBlend.text(footwork!, chinese: false).contains("offensive rebounds a game"))
+        XCTAssertEqual(defense?.value ?? 0, 3, accuracy: 0.0001, "offensive rebounds count for Defense too")
+        XCTAssertEqual(defense?.sample ?? 0, 30, accuracy: 0.0001)
+        // The same rebounds move Defense more than Footwork.
+        let moved = (blend.value(a, .footwork) ?? 0) - 5
+        XCTAssertGreaterThan(moved, 0)
+        XCTAssertGreaterThan((blend.value(a, .defense) ?? 0) - 5, moved)
+    }
+
+    /// 9 Dec 2026: Game IQ reads assists against turnovers and stocks
+    /// against fouls, each as a share, at half weight.
+    func testGameIQReadsDecisionsAndDefensiveJudgement() {
+        // Five games. a: 3 assists, 1 turnover, 2 steals, no foul a game.
+        // b: 1 assist, 3 turnovers, 1 steal, 2 fouls. x and y in between.
+        let steal = { (p: UUID, t: UUID) in GameStatAction(playerId: p, teamId: t, kind: .steal) }
+        let sessions = (0..<5).map { day -> SessionEvent in
+            var events: [GameStatAction] = []
+            for _ in 0..<3 { events.append(basket(b, black, assist: a)) }
+            events += [turnover(a, black), steal(a, black), steal(a, black)]
+            events += [basket(a, black, assist: b), turnover(b, black), turnover(b, black), turnover(b, black)]
+            events += [steal(b, black), foul(b, black), foul(b, black)]
+            for p in [x, y] {
+                let mate = p == x ? y : x
+                events += [basket(mate, white, assist: p), basket(mate, white, assist: p), turnover(p, white), turnover(p, white)]
+                events += [steal(p, white), foul(p, white)]
+            }
+            return game(day: day, events)
+        }
+        let four = [a, b, x, y]
+        let blend = SkillBlend.make(members: four, evaluations: rated(four), sessions: sessions,
+                                    now: day0.addingTimeInterval(30 * 86_400))
+        let decisions = blend.skill(a, .gameIQ)?.signals.first { $0.measure == .decisionShare }
+        XCTAssertEqual(decisions?.value ?? 0, 0.75, accuracy: 0.0001, "15 assists of 15 + 5 turnovers")
+        XCTAssertEqual(decisions?.sample ?? 0, 15, accuracy: 0.0001, "half of five games' sample")
+        let gambles = blend.skill(a, .gameIQ)?.signals.first { $0.measure == .gambleShare }
+        XCTAssertEqual(gambles?.value ?? 0, 1, accuracy: 0.0001, "ten steals, no foul")
+        XCTAssertEqual(blend.skill(b, .gameIQ)?.signals.first { $0.measure == .gambleShare }?.value ?? 0, 1.0 / 3, accuracy: 0.0001)
+        XCTAssertGreaterThan(blend.value(a, .gameIQ) ?? 0, 5)
+        XCTAssertLessThan(blend.value(b, .gameIQ) ?? 9, 5)
+        XCTAssertNil(blend.skill(a, .passing)?.signals.first { $0.measure == .decisionShare }, "the ratios speak for Game IQ only")
+        XCTAssertTrue(SkillBlend.text(decisions!, chinese: false).hasPrefix("Decisions: 75% of their assists + turnovers are assists"))
+        // Under ten assists + turnovers the ratio says nothing.
+        let few = Array(sessions.prefix(1))
+        let thin = SkillBlend.make(members: four, evaluations: rated(four), sessions: few, now: day0.addingTimeInterval(30 * 86_400))
+        XCTAssertNil(thin.skill(a, .gameIQ)?.signals.first { $0.measure == .decisionShare })
     }
 
     func testTurnoversAreReadPerPlayWhereShotsAreCounted() {

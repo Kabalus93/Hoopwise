@@ -122,10 +122,6 @@ enum GameLedger {
             return max(0, attempts - made)
         }
 
-        /// Rebounds that are not known to be offensive: the defensive ones
-        /// and the ones without a kind.
-        var reboundsNotOffensive: Int { max(0, rebounds - (offensiveRebounds ?? 0)) }
-
         /// Baskets as standard points (two a basket), so games played for
         /// ones, twos or threes add up.
         var standardPoints: Double { baskets * 2 }

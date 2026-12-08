@@ -7878,21 +7878,35 @@ Data Map"); the record for code is this section.
   TO RATE HERE IS TO ÷ (SHOTS + ASSISTS + TO) — his table said TO ÷ (shots +
   TO); assists are in so a passer is not marked down for passing, and it is
   the same number the graph reads.
-- WHAT CHANGED IN THE SKILL GRAPH (SkillBlend) — two things, because only two
-  things are NEW information; every other advanced number is the same events
-  counted another way and would count a basket twice:
-  · REBOUNDS: Defense's rebound facet reads rebounds NOT known to be
-    offensive (defensive + no kind); a known OFFENSIVE rebound speaks for
-    Footwork & athleticism at half weight (`offensiveReboundShare`,
-    GameStat `.offensiveRebounds`) — that skill's first game number.
+- WHAT THE SKILL GRAPH TAKES FROM IT (SkillBlend). REVISED 9 Dec 2026 after
+  Luther reasoned it through ("shouldn't Game IQ be linked to AST / TO, stocks
+  / fouls … Footwork and athleticism should be mainly derived from the coach's
+  eval and added to that in smaller quantity, def and off rebounds" → "build
+  it that way"):
   · TURNOVERS PER PLAY: in a game that counts both turnovers and shots, ball
-    security is TO ÷ (shots + assists + TO) (`Basis.perPlay`, ≥ 10 plays),
-    so the player who has the ball most is not marked down for having it;
-    games that count turnovers but not shots keep a minute / a game. Still
-    half weight each to Ball handling and Passing.
+    security is TO ÷ (shots + assists + TO) (`Basis.perPlay`, ≥ 10 plays), so
+    the player who has the ball most is not marked down for having it; games
+    that count turnovers but not shots keep a minute / a game. Half weight
+    each to Ball handling and Passing.
+  · GAME IQ FROM GAMES (it had no game number): DECISIONS = assists ÷
+    (assists + turnovers) over games that counted turnovers
+    (`Measure.decisionShare`), and DEFENSIVE JUDGEMENT = stocks ÷ (stocks +
+    fouls) over games that counted fouls (`.gambleShare`) — shares, so no
+    dividing by zero; ≥ 10 events each (`minimumJudgements`); half weight
+    each (`judgementShare`). The same events asked how well judged, not how
+    many. Accepted cost: an assist now touches Passing, Playmaking and Game
+    IQ, so the level leans a little toward passers; and the decisions ratio
+    only sees passing decisions (a pure scorer reads low).
+  · REBOUNDS: EVERY rebound, offensive or defensive, speaks for Defense in
+    full (its facet, as before 8 Dec) and for Footwork & athleticism at a
+    QUARTER (`reboundFootworkShare`) — about 0.4 of a rating point at most
+    over ten games. The 8 Dec rule (known offensive rebounds leave Defense
+    for Footwork at half weight) lasted one build (260/261) and is gone:
+    the KIND of a rebound is a number to read, not a different skill.
   Levels, card graphs, team balance, Insights follow by themselves (they read
-  the blend). The Rating Preset page's words (`sources`, `feeds`) say both.
-  NOT fed, on purpose: plus-minus, usage, EFF, consistency, fatigue, AST/TO.
+  the blend). The Rating Preset page's words (`sources`, `feeds`) say all
+  three. NOT fed, on purpose: plus-minus, usage, points per shot, EFF,
+  consistency, fatigue.
 - ON SCREEN (Views/Components/AthleteDataViews.swift): "All data"
   (`athlete.allData`) on the Why this graph card → AthleteDataSheet
   (`athleteData.sheet`): Recent form | All games (`athleteData.scope`), game

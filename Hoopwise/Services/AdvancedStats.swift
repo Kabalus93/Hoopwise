@@ -17,14 +17,17 @@ import Foundation
 // · consistency: `consistencyGames`; fatigue: enough shots on both sides of
 //   the player's own median minutes, and the long games really longer.
 //
-// WHAT THE SKILL GRAPH TAKES FROM THIS: almost nothing new, by design. Most
-// of these numbers are the SAME events counted another way (points per shot
-// is the shooting percentage; shot share − point share is points per shot
-// against the team's; AST/TO is assists and turnovers, which already speak),
-// and feeding them in again would count one basket twice. The two things that
-// ARE new information changed the graph in SkillBlend: the kind of a rebound
-// (offensive → Footwork & athleticism, the rest → Defense) and turnovers read
-// per play. Everything else is for the coach to read.
+// WHAT THE SKILL GRAPH TAKES FROM THIS (SkillBlend), and what it does not:
+// · turnovers read PER PLAY (ball security, for Ball handling and Passing);
+// · assists against turnovers and stocks against fouls, each as a share, for
+//   GAME IQ at half weight (9 Dec 2026, Luther) — the same events asked how
+//   well judged, not how many;
+// · every rebound, offensive or defensive, for Defense in full and for
+//   Footwork & athleticism at a quarter. The KIND of a rebound is a number to
+//   read here, not a different skill.
+// Points per shot, usage, shot share − point share, EFF, plus-minus,
+// consistency and fatigue are for the coach to read: they are the shooting
+// percentage and the counts said another way, a role, or too noisy.
 
 enum AdvancedStats {
     static let minimumGames = SkillBlend.minimumGames

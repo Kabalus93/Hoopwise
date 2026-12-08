@@ -45,14 +45,14 @@ import Foundation
 //   Passing       assists; turnovers (half weight); passing drills; the
 //                 Guide's passing check
 //   Playmaking    the share of their scoring plays that are assists
-//   Defense       steals, blocks and rebounds (those not known to be
-//                 offensive), each its own facet; fouls (half weight, fewer
-//                 is better) a facet of their own; the Guide's team-defence
-//                 and rebounding ratings
+//   Defense       steals, blocks and rebounds, each its own facet; fouls
+//                 (half weight, fewer is better) a facet of their own; the
+//                 Guide's team-defence and rebounding ratings
 //   Ball handling turnovers (half weight); its drills and Guide check
-//   Footwork      offensive rebounds (half weight, where the game can tell);
-//                 its drills and Guide check
-//   Game IQ       the Guide's team-offence rating; its drills
+//   Footwork      rebounds, offensive and defensive (a quarter); its drills
+//                 and Guide check
+//   Game IQ       assists against turnovers and stocks against fouls (half
+//                 weight each); the Guide's team-offence rating; its drills
 //
 // GAME NUMBERS are read A MINUTE on court in a game the clock timed, and A
 // GAME in a game it did not (5 Dec 2026, Luther: "use per-game numbers for
@@ -146,8 +146,8 @@ enum SkillBlend {
         return [
             SourceNote(id: "games", title: zh ? "比赛数据" : "Game stats",
                        detail: zh
-                        ? "现场记录的进球、助攻、抢断、盖帽、篮板、失误和犯规。计时的比赛按上场每分钟算，未计时的按每场算。失误和犯规只算记录过的比赛；记录了出手的比赛里，失误按回合算（失误 ÷ 出手 + 助攻 + 失误）。篮板的进攻 / 防守之分来自比赛记录：投丢一方抢到的是进攻篮板。每场比赛按 \(n(rules.gameSample)) 次训练投篮计。"
-                        : "Baskets, assists, steals, blocks, rebounds, turnovers and fouls scored on the live game screen. A minute on court in a game the clock timed, a game where it did not. Turnovers and fouls only from games where one was recorded; where the game also counts its shots, turnovers are read per play (turnovers ÷ shots + assists + turnovers). A rebound is offensive or defensive by who missed the shot before it, read from the game's history. A game weighs \(n(rules.gameSample)) drill shots."),
+                        ? "现场记录的进球、助攻、抢断、盖帽、篮板、失误和犯规。计时的比赛按上场每分钟算，未计时的按每场算。失误和犯规只算记录过的比赛；记录了出手的比赛里，失误按回合算（失误 ÷ 出手 + 助攻 + 失误）。助攻对失误、抢断盖帽对犯规这两个比例算球商（各半额）。每场比赛按 \(n(rules.gameSample)) 次训练投篮计。"
+                        : "Baskets, assists, steals, blocks, rebounds, turnovers and fouls scored on the live game screen. A minute on court in a game the clock timed, a game where it did not. Turnovers and fouls only from games where one was recorded; where the game also counts its shots, turnovers are read per play (turnovers ÷ shots + assists + turnovers). Assists against turnovers, and steals + blocks against fouls, are read as two ratios for Game IQ (half weight each). A game weighs \(n(rules.gameSample)) drill shots."),
             SourceNote(id: "gameShots", title: zh ? "比赛投篮" : "Game shots",
                        detail: zh
                         ? "命中数 ÷ 出手数，只来自设置为「命中 + 不中」的比赛。每次出手按 \(n(rules.gameShotSample)) 次训练投篮计。"
@@ -175,9 +175,9 @@ enum SkillBlend {
         case .shooting: zh ? "训练投篮 · 比赛投篮 · 进球数" : "Drill shots · game shots · baskets"
         case .finishing: zh ? "上篮和 Mikan 训练 · 指南 · 进球数" : "Lay-up and Mikan drills · the Guide · baskets"
         case .playmaking: zh ? "参与得分中助攻所占的比例（助攻 ÷ 助攻加自己进球）" : "The share of their scoring plays that are assists (assists ÷ assists + own baskets)"
-        case .gameIQ: zh ? "指南的团队进攻评定 · 关联的记录训练" : "The Guide's team-offence ratings · its tracked drills"
-        case .defense: zh ? "抢断、盖帽、篮板（各自计算；已知的进攻篮板不算在内）· 犯规（半额，越少越好）· 指南的团队防守和篮板评定" : "Steals, blocks and rebounds, each on its own (known offensive rebounds left out) · fouls (half weight, fewer is better) · the Guide's team-defence and rebounding ratings"
-        case .footwork: zh ? "进攻篮板（半额，只算能分辨的比赛）· 脚步和体能类记录训练 · 指南的脚步测试" : "Offensive rebounds (half weight, where the game can tell) · its tracked drills · the Guide's footwork check"
+        case .gameIQ: zh ? "助攻 ÷（助攻 + 失误）· 抢断盖帽 ÷（抢断盖帽 + 犯规），各半额 · 指南的团队进攻评定 · 关联的记录训练" : "Assists ÷ (assists + turnovers) and stocks ÷ (stocks + fouls), half weight each · the Guide's team-offence ratings · its tracked drills"
+        case .defense: zh ? "抢断、盖帽、篮板（各自计算）· 犯规（半额，越少越好）· 指南的团队防守和篮板评定" : "Steals, blocks and rebounds, each on its own · fouls (half weight, fewer is better) · the Guide's team-defence and rebounding ratings"
+        case .footwork: zh ? "篮板，进攻和防守都算（四分之一）· 脚步和体能类记录训练 · 指南的脚步测试" : "Rebounds, offensive and defensive (a quarter) · its tracked drills · the Guide's footwork check"
         }
     }
 
@@ -241,6 +241,12 @@ enum SkillBlend {
         /// A game number: a minute on court (timed games) or a game (untimed).
         case game(GameStat, Basis)
         case assistShare
+        /// DECISIONS: of their assists and turnovers, the share that are
+        /// assists (games that counted turnovers).
+        case decisionShare
+        /// DEFENSIVE JUDGEMENT: of their steals, blocks and fouls, the share
+        /// that are steals or blocks (games that counted fouls).
+        case gambleShare
         /// The Guide's three words on the rungs that speak for a skill.
         case guideRating(DrillAttribute)
 
@@ -252,9 +258,7 @@ enum SkillBlend {
     }
 
     /// Baskets are counted, not points (a three is one basket).
-    /// `rebounds` are the ones not known to be offensive (defensive, and those
-    /// whose kind the game cannot tell); `offensiveRebounds` only where it can.
-    enum GameStat: String, CaseIterable, Hashable { case scoring, assists, steals, blocks, rebounds, offensiveRebounds, turnovers, fouls }
+    enum GameStat: String, CaseIterable, Hashable { case scoring, assists, steals, blocks, rebounds, turnovers, fouls }
     /// `perPlay` is turnovers only: of the plays they ended or made (shots,
     /// assists, turnovers), the share that were turnovers.
     enum Basis: String, Hashable { case perMinute, perGame, perPlay }
@@ -265,9 +269,15 @@ enum SkillBlend {
     static let turnoverShare = 0.5
     /// How much of a foul count's sample Defense gets.
     static let foulShare = 0.5
-    /// How much of an offensive-rebound count's sample Footwork & athleticism
-    /// gets: second-chance effort and position, not footwork technique itself.
-    static let offensiveReboundShare = 0.5
+    /// How much of a rebound count's sample Footwork & athleticism gets
+    /// (9 Dec 2026, Luther: "mainly derived from the coach's eval and added to
+    /// that in smaller quantity, def and off rebounds"): a nudge — timing,
+    /// jumping and effort at both ends — beside Defense's full reading.
+    static let reboundFootworkShare = 0.25
+    /// How much of the games' sample each of Game IQ's two ratios gets.
+    static let judgementShare = 0.5
+    /// Assists + turnovers (or stocks + fouls) before their ratio says anything.
+    static let minimumJudgements = 10.0
     /// Shots + assists + turnovers before a turnover rate says anything.
     static let minimumPlays = 10.0
 
@@ -538,12 +548,11 @@ enum SkillBlend {
                 rate(.assists, [.passing: 1]) { Double($0.assists) }
                 rate(.steals, [.defense: 1]) { Double($0.steals) }
                 rate(.blocks, [.defense: 1]) { Double($0.blocks) }
-                // Defense reads the rebounds that are not known to be
-                // offensive; an offensive rebound (only where the game can
-                // tell — a missed shot in its history) is second-chance
-                // effort, and speaks for Footwork & athleticism at half weight.
-                rate(.rebounds, [.defense: 1]) { Double($0.reboundsNotOffensive) }
-                rate(.offensiveRebounds, [.footwork: offensiveReboundShare]) { $0.offensiveRebounds.map(Double.init) }
+                // Every rebound speaks for Defense in full (its own facet)
+                // and, at a quarter, for Footwork & athleticism. The kind of
+                // a rebound (offensive / defensive) is a number to read, not
+                // a different skill.
+                rate(.rebounds, [.defense: 1, .footwork: reboundFootworkShare]) { Double($0.rebounds) }
                 // BALL SECURITY: only the games where turnovers were counted.
                 // Where the game also counts its shots it is read PER PLAY —
                 // of the plays they ended or made (shots, assists, turnovers),
@@ -565,6 +574,28 @@ enum SkillBlend {
                 }
                 // Discipline: only the games where fouls were counted.
                 rate(.fouls, [.defense: foulShare], lowerIsBetter: true) { $0.fouls.map(Double.init) }
+                // GAME IQ FROM GAMES (9 Dec 2026, Luther: "shouldn't Game IQ be
+                // linked to AST / TO, stocks / fouls"): the same events asked
+                // a different question — not how much, but how well judged.
+                // Both as a share (no dividing by zero), half weight each.
+                let decisionLines = used.filter { $0.turnovers != nil }
+                let passes = Double(decisionLines.reduce(0) { $0 + $1.assists })
+                let lost = Double(decisionLines.reduce(0) { $0 + ($1.turnovers ?? 0) })
+                if passes + lost >= minimumJudgements {
+                    let n = Double(decisionLines.count)
+                    readings[id, default: []].append(Reading(source: .games, measure: .decisionShare,
+                                                             value: passes / (passes + lost), count: n, unit: .games,
+                                                             sample: n * gameSample, axes: [.gameIQ: judgementShare]).dated(decisionLines.map(\.date)))
+                }
+                let gambleLines = used.filter { $0.fouls != nil }
+                let stocks = Double(gambleLines.reduce(0) { $0 + $1.steals + $1.blocks })
+                let fouled = Double(gambleLines.reduce(0) { $0 + ($1.fouls ?? 0) })
+                if stocks + fouled >= minimumJudgements {
+                    let n = Double(gambleLines.count)
+                    readings[id, default: []].append(Reading(source: .games, measure: .gambleShare,
+                                                             value: stocks / (stocks + fouled), count: n, unit: .games,
+                                                             sample: n * gameSample, axes: [.gameIQ: judgementShare]).dated(gambleLines.map(\.date)))
+                }
                 if assists + baskets >= minimumInvolvements {
                     let count = Double(used.count)
                     readings[id, default: []].append(Reading(source: .games, measure: .assistShare,
@@ -765,7 +796,6 @@ enum SkillBlend {
             case .steals: ("steals", "抢断")
             case .blocks: ("blocks", "盖帽")
             case .rebounds: ("rebounds", "篮板")
-            case .offensiveRebounds: ("offensive rebounds", "进攻篮板")
             case .turnovers: ("turnovers", "失误")
             case .fouls: ("fouls", "犯规")
             }
@@ -806,6 +836,12 @@ enum SkillBlend {
         case .assistShare:
             return zh ? "参与得分中 \(pct(signal.value)) 是助攻 · \(games) · 全班 \(pct(signal.classAverage))"
                       : "\(pct(signal.value)) of their scoring plays are assists · \(games) · class \(pct(signal.classAverage))"
+        case .decisionShare:
+            return zh ? "决策：助攻加失误中 \(pct(signal.value)) 是助攻 · \(games) · 全班 \(pct(signal.classAverage))"
+                      : "Decisions: \(pct(signal.value)) of their assists + turnovers are assists · \(games) · class \(pct(signal.classAverage))"
+        case .gambleShare:
+            return zh ? "防守判断：抢断、盖帽加犯规中 \(pct(signal.value)) 是抢断或盖帽 · \(games) · 全班 \(pct(signal.classAverage))"
+                      : "Defensive judgement: \(pct(signal.value)) of their steals, blocks and fouls are steals or blocks · \(games) · class \(pct(signal.classAverage))"
         case .guideRating:
             return zh ? "训练指南评价：\(pct(signal.value)) · \(n) 次 · 全班 \(pct(signal.classAverage))"
                       : "Guide rating: \(pct(signal.value)) · \(n) rating\(n == 1 ? "" : "s") · class \(pct(signal.classAverage))"
