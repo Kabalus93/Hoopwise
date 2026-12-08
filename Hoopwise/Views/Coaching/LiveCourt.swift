@@ -348,7 +348,7 @@ struct CourtCard: View {
 
     static let holdRing = Color(red: 0.20, green: 0.78, blue: 0.35)   // system green
 
-    private var photoWidth: CGFloat { compact ? height * 0.8 : height * 1.15 }
+    private var photoWidth: CGFloat { compact ? height * 0.9 : height * 1.2 }
     /// A short card (an iPad mini on its side): smaller type so the name, the
     /// second name and the numbers fit inside it.
     private var tight: Bool { !compact && height < 86 }
@@ -466,100 +466,77 @@ struct CourtCard: View {
 
     // MARK: Words and numbers
 
-    @ViewBuilder
+    /// Laid out like a broadcast player card (8 Dec 2026, Luther, with an NBA
+    /// card as the model): the name, the second name small under it, then
+    /// PTS · REB · AST as big figures with their labels UNDER them, then
+    /// STL · BLK (and FG, TO, PF once there are any) smaller. Zeros stay,
+    /// dimmed, so every card reads the same way.
     private var content: some View {
-        if compact {
-            // The points beside the name (inner side), not over it — on its
-            // own line the number read as a jersey number and pushed the
-            // stats out of the card.
-            HStack(alignment: .center, spacing: 8) {
-                if !photoLeading { points }
-                VStack(alignment: .leading, spacing: 3) {
-                    names(lines: 2)
-                    figures
-                }
-                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
-                if photoLeading { points }
+        let lines = CourtFigures.lines(stats: stats, shooting: shooting, chinese: zh)
+        return ViewThatFits(in: .vertical) {
+            card(lines, secondName: true)
+            card(lines, secondName: false)
+            VStack(alignment: .leading, spacing: 2) {
+                names(secondName: false)
+                statRow(lines.main + lines.more, size: smallSize, scales: true)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 10)
-            .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        } else {
-            HStack(spacing: 10) {
-                if !photoLeading { points }
-                VStack(alignment: .leading, spacing: tight ? 1 : 3) {
-                    names(lines: 1)
-                    figures
-                }
-                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
-                if photoLeading { points }
-            }
-            .padding(.leading, photoLeading ? 12 : 18)
-            .padding(.trailing, photoLeading ? 18 : 12)
+        }
+        .padding(.leading, photoLeading ? 6 : 16)
+        .padding(.trailing, photoLeading ? 16 : 6)
+        .padding(.vertical, tight ? 6 : 10)
+        .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+    }
+
+    /// Big figures: about a fifth of the card's height, as on the model.
+    private var bigSize: CGFloat { min(42, max(20, height * 0.21)) }
+    private var smallSize: CGFloat { (bigSize * 0.62).rounded() }
+
+    private func card(_ lines: (main: [CourtFigures.Item], more: [CourtFigures.Item]), secondName: Bool) -> some View {
+        VStack(alignment: .leading, spacing: tight ? 2 : max(4, height * 0.035)) {
+            names(secondName: secondName)
+            statRow(lines.main, size: bigSize, scales: false)
+            statRow(lines.more, size: smallSize, scales: true)
         }
     }
 
-    private func names(lines: Int) -> some View {
+    private func names(secondName: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(student.primaryDisplayName)
-                .font(.system(size: compact ? 20 : (tight ? 19 : 24), weight: .heavy))
-                .lineLimit(lines)
-                .minimumScaleFactor(0.55)
-            if let second = student.secondaryNameLine {
-                Text(second)
-                    .font(.system(size: tight ? 11 : 13, weight: .semibold))
-                    .lineLimit(1)
-                    .opacity(0.82)
-            }
-        }
-        .foregroundStyle(style.ink)
-    }
-
-    private var points: some View {
-        VStack(spacing: -2) {
-            Text("\(stats?.points ?? 0)")
-                .font(.system(size: compact ? 38 : (tight ? 36 : 46), weight: .heavy, design: .rounded))
-                .monospacedDigit()
-                .contentTransition(.numericText())
+                .font(.system(size: tight ? 16 : min(22, max(16, height * 0.12)), weight: .heavy))
                 .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .accessibilityIdentifier("live.points")
-            Text(zh ? "得分" : "PTS")
-                .font(.system(size: 9, weight: .heavy))
-                .tracking(0.8)
-                .opacity(0.6)
+                .minimumScaleFactor(0.55)
+            if secondName, let second = student.secondaryNameLine {
+                Text(second)
+                    .font(.system(size: tight ? 10 : 12, weight: .semibold))
+                    .lineLimit(1)
+                    .opacity(0.75)
+            }
         }
         .foregroundStyle(style.ink)
-        .fixedSize()
     }
 
-    /// The numbers: one line when it fits, else two even lines, else one
-    /// line made smaller — never wider than the card, never clipped.
-    private var figures: some View {
-        let items = CourtFigures.items(stats: stats, shooting: shooting, chinese: zh)
-        let half = (items.count + 1) / 2
-        return ViewThatFits(in: .horizontal) {
-            figureLine(items)
-            VStack(alignment: .leading, spacing: 2) {
-                figureLine(Array(items.prefix(half)))
-                figureLine(Array(items.dropFirst(half)))
-            }
-            figureLine(items).minimumScaleFactor(0.6)
-        }
-        .frame(minWidth: 0, maxWidth: .infinity, minHeight: tight ? 14 : 18, alignment: .leading)
-    }
-
-    private func figureLine(_ items: [CourtFigures.Item]) -> some View {
-        HStack(spacing: 10) {
+    /// One row of figures; a row too wide for the card shrinks rather than clips.
+    private func statRow(_ items: [CourtFigures.Item], size: CGFloat, scales: Bool) -> some View {
+        HStack(alignment: .top, spacing: size * 0.62) {
             ForEach(items, id: \.label) { item in
-                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                    Text(item.value).font(.system(size: tight ? 14 : 17, weight: .heavy, design: .rounded)).monospacedDigit()
-                    Text(item.label).font(.system(size: 10, weight: .heavy)).tracking(0.6).opacity(item.warn == nil ? 0.78 : 1)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(item.value)
+                        .font(.system(size: size, weight: .heavy, design: .rounded))
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                        .accessibilityIdentifier(item.label == "PTS" || item.label == "得分" ? "live.points" : "")
+                    Text(item.label)
+                        .font(.system(size: max(8, size * 0.3), weight: .heavy))
+                        .tracking(0.6)
+                        .opacity(0.7)
                 }
                 .foregroundStyle(item.warn.map { $0 == .out ? Color.red : Color.orange } ?? style.ink)
+                .opacity(item.value == "0" ? 0.45 : 1)
             }
         }
         .lineLimit(1)
+        .minimumScaleFactor(scales ? 0.6 : 0.8)
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -605,6 +582,22 @@ struct CourtCard: View {
 enum CourtFigures {
     enum Warn { case trouble, out }
     struct Item { let value: String; let label: String; var warn: Warn? = nil }
+
+    /// The card's two rows: PTS · REB · AST always (big), then STL · BLK
+    /// always and FG, TO, PF once there are any (small).
+    static func lines(stats: SessionPlayerStats?, shooting: (made: Int, attempts: Int)?, chinese zh: Bool)
+        -> (main: [Item], more: [Item]) {
+        let s = stats
+        let main = [Item(value: "\(s?.points ?? 0)", label: zh ? "得分" : "PTS"),
+                    Item(value: "\(s?.rebounds ?? 0)", label: zh ? "篮板" : "REB"),
+                    Item(value: "\(s?.assists ?? 0)", label: zh ? "助攻" : "AST")]
+        var more = [Item(value: "\(s?.steals ?? 0)", label: zh ? "抢断" : "STL"),
+                    Item(value: "\(s?.blocks ?? 0)", label: zh ? "盖帽" : "BLK")]
+        let rest = items(stats: stats, shooting: shooting, chinese: zh)
+        let extra: Set<String> = zh ? ["投篮", "失误", "犯规"] : ["FG", "TO", "PF"]
+        more += rest.filter { extra.contains($0.label) }
+        return (main, more)
+    }
 
     static func items(stats: SessionPlayerStats?, shooting: (made: Int, attempts: Int)?, chinese zh: Bool) -> [Item] {
         var out: [Item] = []
@@ -769,9 +762,11 @@ struct CourtCardPhoto: View {
 /// Crops a portrait to the card's photo area (pure apart from Vision).
 nonisolated enum CourtPortrait {
     /// The face's height as a share of the photo area's height.
-    static let faceShare = 0.42
+    /// 0.28: head AND both shoulders in the frame, as on a broadcast player
+    /// card (8 Dec 2026, Luther: the shoulders were cut off at 0.42).
+    static let faceShare = 0.28
     /// Where the face's middle sits, from the top.
-    static let faceY = 0.42
+    static let faceY = 0.36
 
     static func framed(_ image: UIImage, aspect: Double) -> UIImage? {
         guard let cg = image.cgImage, aspect > 0 else { return nil }
@@ -785,9 +780,11 @@ nonisolated enum CourtPortrait {
             crop = CGRect(x: r.midX * w - outW / 2, y: r.midY * h - outH * faceY, width: outW, height: outH)
         } else if ProfilePhotoEncoding.isTransparent(cg), let body = alphaBounds(cg) {
             // Head and shoulders: as wide as the figure's top, from just above the head.
-            let outW = min(body.width, body.height) * 0.95
-            let outH = outW / aspect
-            crop = CGRect(x: body.midX - outW / 2, y: body.minY - outH * 0.12, width: outW, height: outH)
+            // The figure's whole width (both shoulders) and a little air.
+            var outW = body.width * 1.08
+            var outH = outW / aspect
+            if outH > body.height * 1.1 { outH = body.height * 1.1; outW = outH * aspect }
+            crop = CGRect(x: body.midX - outW / 2, y: body.minY - outH * 0.08, width: outW, height: outH)
         }
         guard var rect = crop, rect.width > 4, rect.height > 4 else { return nil }
         // An opaque photo stays inside its own pixels (no empty margins).
