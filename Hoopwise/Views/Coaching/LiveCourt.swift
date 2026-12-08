@@ -684,6 +684,8 @@ struct CourtCardPhoto: View {
     let size: CGSize
     /// Which edge faces the card's words (an opaque photo fades there).
     var fadeLeading = false
+    /// An opaque photo fades at its foot instead (the recap's roster tiles).
+    var fadesBottom = false
     @State private var image: UIImage?
     @State private var opaque = false
 
@@ -700,8 +702,8 @@ struct CourtCardPhoto: View {
                             LinearGradient(stops: [.init(color: .black, location: 0),
                                                    .init(color: .black, location: 0.62),
                                                    .init(color: .clear, location: 1)],
-                                           startPoint: fadeLeading ? .trailing : .leading,
-                                           endPoint: fadeLeading ? .leading : .trailing)
+                                           startPoint: fadesBottom ? .top : (fadeLeading ? .trailing : .leading),
+                                           endPoint: fadesBottom ? .bottom : (fadeLeading ? .leading : .trailing))
                         } else {
                             Rectangle()
                         }

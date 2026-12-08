@@ -118,47 +118,54 @@ struct GameRecapView: View {
     private func student(_ id: UUID) -> Student? { students.first { $0.id == id } }
     private func name(_ id: UUID) -> String { student(id)?.primaryName(chinese: isChinese) ?? (isChinese ? "队员" : "Player") }
 
-    /// A wide Mac window: the story beside the box score.
-    @State private var macWide = false
+    /// A wide page (iPad on its side, a big iPad upright, the Mac): the story
+    /// in a column beside the roster and the box score.
+    @State private var wide = false
 
     // MARK: - Body
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                if macWide {
-                    // THE MAC (2 Dec 2026): the hero across, then the story
-                    // (player of the game, how they scored, awards) beside
-                    // the box score.
-                    VStack(spacing: 16) {
-                        hero
-                        HStack(alignment: .top, spacing: 16) {
-                            VStack(spacing: 14) {
-                                if let mvp, student(mvp.playerId) != nil { playerOfTheGame(mvp) }
-                                scoringCard
-                                if !awards.isEmpty { awardsCard }
-                            }
-                            .frame(maxWidth: .infinity)
-                            boxScore.frame(maxWidth: .infinity)
+                if wide {
+                    // 8 Dec 2026, Luther, with a team app's roster page as the
+                    // direction: the game's story on the left — the score with
+                    // each team's totals, the player of the game as a broadcast
+                    // card, how they scored, awards — and the ROSTER on the
+                    // right, every player a tile with their points huge behind
+                    // the photo, then the box score.
+                    HStack(alignment: .top, spacing: 18) {
+                        VStack(spacing: 14) {
+                            hero
+                            if let mvp, student(mvp.playerId) != nil { playerOfTheGame(mvp) }
+                            scoringCard
+                            if !awards.isEmpty { awardsCard }
                         }
+                        .frame(width: 440)
+                        VStack(spacing: 14) {
+                            roster
+                            boxScore
+                        }
+                        .frame(maxWidth: .infinity)
                     }
-                    .padding(24)
-                    .frame(maxWidth: 1240)
+                    .padding(20)
+                    .frame(maxWidth: 1400)
                     .frame(maxWidth: .infinity)
                 } else {
                     VStack(spacing: 14) {
                         hero
                         if let mvp, student(mvp.playerId) != nil { playerOfTheGame(mvp) }
+                        roster
                         scoringCard
                         if !awards.isEmpty { awardsCard }
                         boxScore
                     }
                     .padding(16)
-                    .frame(maxWidth: 720)
+                    .frame(maxWidth: 760)
                     .frame(maxWidth: .infinity)
                 }
             }
-            .onGeometryChange(for: Bool.self) { FilmRoom.isOn && $0.size.width >= 1000 } action: { macWide = $0 }
+            .onGeometryChange(for: Bool.self) { $0.size.width >= 900 } action: { wide = $0 }
             .filmRoomPage()
             .navigationTitle(isChinese ? "比赛回顾" : "Game Recap")
             .navigationBarTitleDisplayMode(.inline)
@@ -263,8 +270,28 @@ struct GameRecapView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
                 .contentTransition(.numericText(value: Double(score)))
+            teamTotals(team, alignment: alignment)
         }
         .frame(maxWidth: .infinity, alignment: alignment == .leading ? .leading : .trailing)
+    }
+
+    /// The team's totals under its score, numbers over their labels.
+    private func teamTotals(_ team: GameTeam, alignment: HorizontalAlignment) -> some View {
+        let mine = game.participantLines.filter { $0.teamId == team.id || team.playerIds.contains($0.playerId) }
+        func sum(_ k: KeyPath<SessionPlayerStats, Int>) -> Int { mine.reduce(0) { $0 + $1[keyPath: k] } }
+        let items: [(Int, String)] = [(sum(\.rebounds), isChinese ? "篮板" : "REB"),
+                                      (sum(\.assists), isChinese ? "助攻" : "AST"),
+                                      (sum(\.steals), isChinese ? "抢断" : "STL"),
+                                      (sum(\.blocks), isChinese ? "盖帽" : "BLK")]
+        return HStack(spacing: 14) {
+            ForEach(items, id: \.1) { value, label in
+                VStack(alignment: alignment, spacing: 0) {
+                    Text("\(value)").font(.system(size: 17, weight: .heavy, design: .rounded).monospacedDigit())
+                    Text(label).font(.system(size: 9, weight: .heavy)).tracking(0.6).opacity(0.65)
+                }
+                .foregroundStyle(.white.opacity(value > 0 ? 1 : 0.5))
+            }
+        }
     }
 
     @ViewBuilder
@@ -305,56 +332,199 @@ struct GameRecapView: View {
 
     // MARK: - Player of the game
 
+    /// A photo, or a drawn face standing in for one.
+    private func hasPhoto(_ s: Student) -> Bool {
+        s.photoData(for: .appPhotos) != nil || s.thumbnailData(for: .appPhotos) != nil
+    }
+
+    private func team(of id: UUID) -> GameTeam? {
+        game.teams.first { $0.id == game.participants[id] } ?? game.teams.first { $0.playerIds.contains(id) }
+    }
+
+    /// The player of the game as a broadcast player card, in their team's
+    /// colour: the photo on the right with head and shoulders, the name, then
+    /// PTS · REB · AST big and STL · BLK smaller — the court board's card.
     private func playerOfTheGame(_ line: SessionPlayerStats) -> some View {
         let prev = previousLine(for: line.playerId)
-        return card(isChinese ? "本场最佳" : "PLAYER OF THE GAME", icon: "crown.fill", tint: .orange) {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(spacing: 14) {
-                    if let s = student(line.playerId) {
-                        StudentAvatarView(student: s, size: 64)
-                            .overlay(Circle().strokeBorder(Color.orange, lineWidth: 2.5).padding(-3))
-                    }
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(name(line.playerId))
-                            .font(.title3.weight(.bold))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                        if let second = student(line.playerId)?.secondaryNameLine {
-                            Text(second).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
-                        }
-                        if let team = game.teams.first(where: { $0.id == line.teamId || $0.playerIds.contains(line.playerId) }) {
-                            HStack(spacing: 5) {
-                                Circle().fill(team.displayColor(for: scheme)).frame(width: 8, height: 8)
-                                Text(GameTeam.localizedColorName(team.name))
-                            }
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        }
-                    }
-                    Spacer(minLength: 0)
-                }
-                HStack(spacing: 0) {
-                    ForEach(statColumns(line), id: \.label) { col in
-                        VStack(spacing: 2) {
-                            Text("\(col.value)")
-                                .font(.title2.weight(.bold).monospacedDigit())
-                                .foregroundStyle(col.value > 0 ? AnyShapeStyle(.primary) : AnyShapeStyle(.quaternary))
-                            Text(col.label)
-                                .font(.caption2.weight(.semibold))
-                                .foregroundStyle(.secondary)
-                            if let p = prev {
-                                deltaLabel(col.value - col.previous(p))
-                            }
-                        }
-                        .frame(maxWidth: .infinity)
-                    }
-                }
-                if prev != nil {
-                    Text(isChinese ? "箭头：与本节课上一场比较" : "Arrows: against this player's previous game today")
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
+        let team = team(of: line.playerId)
+        let style = CourtCardStyle(hex: team?.colorHex ?? "#1F6FEB")
+        let cols = statColumns(line)
+        let height: CGFloat = 214
+        return ZStack(alignment: .leading) {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(LinearGradient(colors: style.fill, startPoint: .topLeading, endPoint: .bottomTrailing))
+            HStack(spacing: 0) {
+                Spacer(minLength: 0)
+                if let s = student(line.playerId), hasPhoto(s) {
+                    CourtCardPhoto(student: s, ink: style.ink, size: CGSize(width: height * 0.95, height: height))
+                        .frame(width: height * 0.95, height: height)
+                } else if student(line.playerId) != nil {
+                    avatar(line.playerId, 120)
+                        .overlay(Circle().strokeBorder(style.ink.opacity(0.35), lineWidth: 2))
+                        .padding(.trailing, 28)
                 }
             }
+            VStack(alignment: .leading, spacing: 10) {
+                Label(isChinese ? "本场最佳" : "PLAYER OF THE GAME", systemImage: "crown.fill")
+                    .font(.system(size: 11, weight: .heavy))
+                    .tracking(1)
+                    .foregroundStyle(Color.orange)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(name(line.playerId))
+                        .font(.system(size: 24, weight: .heavy))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                    Text([student(line.playerId)?.secondaryNameLine, team.map { GameTeam.localizedColorName($0.name) }]
+                            .compactMap { $0 }.joined(separator: " · "))
+                        .opacity(0.75)
+                    .font(.system(size: 13, weight: .semibold))
+                    .lineLimit(1)
+                }
+                statRow(Array(cols.prefix(3)), prev: prev, size: 36, ink: style.ink)
+                statRow(Array(cols.dropFirst(3)), prev: prev, size: 21, ink: style.ink)
+            }
+            .foregroundStyle(style.ink)
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.trailing, height * 0.55)
+        }
+        .frame(height: height)
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay {
+            if let edge = style.edge {
+                RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(edge, lineWidth: 1)
+            }
+        }
+        .accessibilityIdentifier("recap.playerOfTheGame")
+    }
+
+    private func statRow(_ cols: [StatColumn], prev: SessionPlayerStats?, size: CGFloat, ink: Color) -> some View {
+        HStack(alignment: .top, spacing: size * 0.6) {
+            ForEach(cols, id: \.label) { col in
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                        Text("\(col.value)")
+                            .font(.system(size: size, weight: .heavy, design: .rounded).monospacedDigit())
+                            .opacity(col.value > 0 ? 1 : 0.45)
+                        if let p = prev { deltaLabel(col.value - col.previous(p)) }
+                    }
+                    Text(col.label)
+                        .font(.system(size: max(9, size * 0.28), weight: .heavy))
+                        .tracking(0.6)
+                        .opacity(0.7)
+                }
+            }
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+    }
+
+    // MARK: - Roster
+
+    /// Every player who played, a tile each, by team: their points huge
+    /// behind the photo in the team's colour, the name (given name small,
+    /// family name bold), what else they did on one line.
+    private var roster: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 8) {
+                        if let team = group.team {
+                            if let mascot = team.mascot { TeamMascotBadge(mascot: mascot, size: 24) }
+                            Text(GameTeam.localizedColorName(team.name).uppercased())
+                                .font(.system(size: 15, weight: .heavy))
+                                .tracking(0.8)
+                            Text("\(game.score(for: team.id))")
+                                .font(.system(size: 15, weight: .heavy, design: .rounded).monospacedDigit())
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Text(isChinese ? "球员" : "ROSTER").font(.system(size: 15, weight: .heavy)).tracking(0.8)
+                        }
+                    }
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 132, maximum: 220), spacing: 10)], spacing: 10) {
+                        ForEach(group.lines, id: \.playerId) { line in
+                            rosterTile(line, team: group.team)
+                        }
+                    }
+                }
+            }
+        }
+        .accessibilityIdentifier("recap.roster")
+    }
+
+    private func rosterTile(_ line: SessionPlayerStats, team: GameTeam?) -> some View {
+        let isMVP = line.playerId == mvp?.playerId
+        let numberColor = team?.displayColor(for: scheme) ?? .accentColor
+        let rest: [String] = [(line.rebounds, isChinese ? "篮板" : "REB"), (line.assists, isChinese ? "助攻" : "AST"),
+                              (line.steals, isChinese ? "抢断" : "STL"), (line.blocks, isChinese ? "盖帽" : "BLK")]
+            .filter { $0.0 > 0 }.map { "\($0.0) \($0.1)" }
+        return VStack(spacing: 6) {
+            ZStack(alignment: .bottom) {
+                Text("\(line.points)")
+                    .font(.system(size: 108, weight: .black, design: .rounded).monospacedDigit())
+                    .foregroundStyle(numberColor.opacity(line.points > 0 ? 0.55 : 0.18))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .frame(maxHeight: .infinity, alignment: .top)
+                if let s = student(line.playerId), hasPhoto(s) {
+                    CourtCardPhoto(student: s, ink: .secondary, size: CGSize(width: 100, height: 96), fadesBottom: true)
+                        .frame(width: 100, height: 96)
+                } else if student(line.playerId) != nil {
+                    avatar(line.playerId, 52)
+                        .overlay(Circle().strokeBorder(numberColor.opacity(0.6), lineWidth: 2))
+                        .padding(.bottom, 4)
+                } else {
+                    Circle().fill(Color.secondary.opacity(0.2)).frame(width: 80, height: 80)
+                }
+            }
+            .frame(height: 128)
+            .overlay(alignment: .topTrailing) {
+                if isMVP {
+                    Image(systemName: "crown.fill")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(.white)
+                        .padding(5)
+                        .background(Color.orange, in: Circle())
+                } else {
+                    Text(isChinese ? "得分" : "PTS")
+                        .font(.system(size: 9, weight: .heavy))
+                        .tracking(0.6)
+                        .foregroundStyle(numberColor.opacity(0.8))
+                }
+            }
+            nameLines(line.playerId)
+            Text(rest.isEmpty ? "—" : rest.joined(separator: " · "))
+                .font(.system(size: 11, weight: .semibold).monospacedDigit())
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity)
+        .filmGlass(.regular, in: .rect(cornerRadius: 16))
+        .overlay {
+            if isMVP {
+                RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.orange.opacity(0.7), lineWidth: 1.5)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("recap.tile")
+    }
+
+    /// Given name small over the family name bold, as a roster prints it.
+    @ViewBuilder
+    private func nameLines(_ id: UUID) -> some View {
+        if let s = student(id) {
+            let parts = AthletePostFacts.nameParts(s, chinese: isChinese)
+            VStack(spacing: 0) {
+                Text(parts.first.isEmpty ? (isChinese ? (s.secondaryName(chinese: true) ?? " ") : " ") : parts.first)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(.secondary)
+                Text(parts.last)
+                    .font(.system(size: 15, weight: .heavy))
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
         }
     }
 
