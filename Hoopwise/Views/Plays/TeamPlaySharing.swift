@@ -219,7 +219,7 @@ struct PlaySheetShareSheet: View {
             Form {
                 assignSection
                 if hasPeople {
-                    Section(isChinese ? "战术单" : "Sheet") {
+                    Section {
                         Picker(isChinese ? "给谁" : "For", selection: $kind) {
                             Text(isChinese ? "全队" : "The team").tag(Kind.team)
                             ForEach(numbers.filter { person(for: $0) != nil }, id: \.self) { number in
@@ -228,6 +228,15 @@ struct PlaySheetShareSheet: View {
                             Text(isChinese ? "每人一份" : "Sheets for everyone").tag(Kind.everyone)
                         }
                         .accessibilityIdentifier("playSheet.kind")
+                    } header: {
+                        Text(isChinese ? "战术单" : "Sheet")
+                    } footer: {
+                        if kind == .everyone {
+                            let count = numbers.filter { person(for: $0) != nil }.count
+                            Text(isChinese ? "PDF 和长图：每位球员一个文件，共 \(count) 个，以号位和姓名命名。打印仍是一次打印全部。"
+                                           : "PDF and Image make one file per player (\(count) files), each named after the role and player. Print still prints them all in one job.")
+                                .accessibilityIdentifier("playSheet.everyoneNote")
+                        }
                     }
                     Section {
                         Picker(isChinese ? "球场上" : "On the court", selection: $people) {
@@ -501,23 +510,23 @@ struct PlaySheetShareSheet: View {
         var parts = [play.name]
         if let team = team?.name { parts.append(team) }
         if case .player(let n) = kind, let name = person(for: n)?.name { parts.append(name) }
-        let raw = parts.joined(separator: "_")
-        return raw.components(separatedBy: CharacterSet(charactersIn: "/\\:?%*|\"<>")).joined(separator: "-")
+        return PlaySheetDocument.safeFileName(parts.joined(separator: "_"))
     }
 
+    /// One file for the team's or one player's sheet; "Sheets for everyone"
+    /// hands over a file a player (PlaySheetDocument.files).
     private func share(pdfFile: Bool) {
-        guard let pdf else { return }
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("PlaySheets", isDirectory: true)
+        guard pdf != nil else { return }
+        // A folder of its own each time, so an earlier share's files never ride along.
+        let dir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("PlaySheets", isDirectory: true)
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        if pdfFile {
-            let url = dir.appendingPathComponent("Play_\(fileStem).pdf")
-            try? pdf.write(to: url)
-            sharing = [url]
-        } else if let jpeg = PlaySheetDocument.longImage(pdf: pdf) {
-            let url = dir.appendingPathComponent("Play_\(fileStem).jpg")
-            try? jpeg.write(to: url)
-            sharing = [url]
+        let urls = PlaySheetDocument.files(sheets(), stem: "Play_\(fileStem)", image: !pdfFile).compactMap { file -> URL? in
+            let url = dir.appendingPathComponent(file.name)
+            return (try? file.data.write(to: url)) != nil ? url : nil
         }
+        if !urls.isEmpty { sharing = urls }
     }
 
     private func print() {

@@ -5406,6 +5406,16 @@ consent.
   playSheet) opens the page with no team. Seen on the iPad mini simulator
   (sample season: initials, no photos). NOT seen: a real photo on a printed
   court, the phone, the Mac. Tests: SearchTextTests, PlaySheetAssignUITests.
+  SHEETS FOR EVERYONE = A FILE A PLAYER (8 Dec 2026, Luther: "can the
+  engine export multiple PDF for each players? right now it stitched together
+  everything into one"). `PlaySheetDocument.files(_:stem:image:)`: one sheet
+  is one file as before; several sheets are one PDF (or long JPEG) EACH,
+  named "<stem>_<role>-<player>" (the role keeps two players of one name
+  apart; `safeFileName`), and the share sheet gets them all. Each share
+  writes into a folder of its own. PRINT is still one job with every
+  player's pages. The "For" row says so under it when Sheets for everyone is
+  picked (`playSheet.everyoneNote`). Not seen: the system share sheet
+  carrying several files on a device.
 - PLAY DRAWING THEMES — HOOPWISE | CLASSIC (7 Dec 2026, Luther: "add this
   style to hoopwise play editor as a theme … one would be original Hoopwise
   style and the other be this style let's call it classic … the

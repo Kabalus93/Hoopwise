@@ -129,6 +129,38 @@ enum PlaySheetDocument {
     }
 
     /// The pages stacked as one long JPEG (WeChat), 1242 px wide.
+    /// The files a share hands over. One sheet (the team's, one player's) is
+    /// one file named `stem`. SEVERAL sheets — "Sheets for everyone" — are ONE
+    /// FILE A PLAYER (Luther, 8 Dec 2026: "can the engine export multiple PDF
+    /// for each players? right now it stitched together everything into
+    /// one"), each named after its role and player, so each can be sent to
+    /// the player it is for. `image` makes long JPEGs instead of PDFs.
+    static func files(_ sheets: [PlaySheet], stem: String, image: Bool) -> [(name: String, data: Data)] {
+        func made(_ part: [PlaySheet]) -> Data? {
+            let data = pdf(part)
+            return image ? longImage(pdf: data) : data
+        }
+        let ext = image ? "jpg" : "pdf"
+        guard sheets.count > 1 else {
+            return made(sheets).map { [(name: "\(stem).\(ext)", data: $0)] } ?? []
+        }
+        var used = Set<String>()
+        return sheets.enumerated().compactMap { index, sheet in
+            guard let data = made([sheet]) else { return nil }
+            // "3-Leo": the role keeps two players of one name apart.
+            var who = [sheet.focus.map(String.init), sheet.focusName].compactMap { $0 }.joined(separator: "-")
+            if who.isEmpty { who = "\(index + 1)" }
+            var name = safeFileName("\(stem)_\(who)")
+            if !used.insert(name).inserted { name += "-\(index + 1)"; used.insert(name) }
+            return (name: "\(name).\(ext)", data: data)
+        }
+    }
+
+    /// A name a file system and a chat app both take.
+    static func safeFileName(_ raw: String) -> String {
+        raw.components(separatedBy: CharacterSet(charactersIn: "/\\:?%*|\"<>")).joined(separator: "-")
+    }
+
     static func longImage(pdf data: Data, width: CGFloat = 1242) -> Data? {
         guard let document = PDFDocument(data: data), document.pageCount > 0 else { return nil }
         let scale = width / pageSize.width

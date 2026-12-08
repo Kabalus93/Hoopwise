@@ -142,6 +142,22 @@ struct PlaySheetTests {
 
         let everyone = try #require(PDFDocument(data: PlaySheetDocument.pdf([sheet, sheet, sheet])))
         #expect(everyone.pageCount == 3 * player.pageCount, "a page set per player")
+
+        // SHEETS FOR EVERYONE: a file a player, named after role and player —
+        // never one stitched document.
+        var leo = sheet, mia = sheet, twin = sheet
+        mia.focus = 3; mia.focusName = "Mia"
+        twin.focus = 4; twin.focusName = "Leo"
+        let files = PlaySheetDocument.files([leo, mia, twin], stem: "Play_Wing Entry_Hawks", image: false)
+        #expect(files.map(\.name) == ["Play_Wing Entry_Hawks_2-Leo.pdf", "Play_Wing Entry_Hawks_3-Mia.pdf", "Play_Wing Entry_Hawks_4-Leo.pdf"])
+        for file in files {
+            #expect(try #require(PDFDocument(data: file.data)).pageCount == player.pageCount, "one player's pages in each file")
+        }
+        leo.focusName = "Le/o"
+        #expect(PlaySheetDocument.files([leo, mia], stem: "S", image: false).first?.name == "S_2-Le-o.pdf", "a name a file can carry")
+        // One sheet is one file, named as before; an image is a JPEG.
+        #expect(PlaySheetDocument.files([sheet], stem: "Play_Wing Entry_Hawks_Leo", image: false).map(\.name) == ["Play_Wing Entry_Hawks_Leo.pdf"])
+        #expect(PlaySheetDocument.files([leo, mia], stem: "S", image: true).map(\.name) == ["S_2-Le-o.jpg", "S_3-Mia.jpg"])
         #expect(PlaySheetDocument.longImage(pdf: PlaySheetDocument.pdf([sheet])) != nil)
     }
 
