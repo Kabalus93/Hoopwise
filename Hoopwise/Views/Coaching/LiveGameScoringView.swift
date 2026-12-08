@@ -666,8 +666,8 @@ struct LiveGameScoringView: View {
     /// another team on (WHO IS UP); else just the name.
     @ViewBuilder
     private func teamScoreSwitchLabel(team: GameTeam, index: Int) -> some View {
-        let label = HStack(spacing: 7) {
-            TeamMark(team: team, size: 34)
+        let label = HStack(spacing: 10) {
+            TeamMark(team: team, size: 68)
 
             Text(GameTeam.localizedColorName(team.name)).font(.title3.weight(.bold))
                 .lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
@@ -809,7 +809,7 @@ struct LiveGameScoringView: View {
         let color = team.displayColor(for: colorScheme)
         return Group {
             HStack(spacing: 8) {
-                TeamMark(team: team, size: 26)
+                TeamMark(team: team, size: 40)
 
                 Text(GameTeam.localizedColorName(team.name))
                     .font(.subheadline.weight(.semibold))
