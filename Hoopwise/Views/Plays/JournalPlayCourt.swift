@@ -77,6 +77,10 @@ enum JournalPlayCourt {
         static let clearance = 0.6        // a hand-off's gap round each player
         static let numberClearance = 0.45 // a line leaves a bare number this close
         static let passReach = 0.32       // a pass's arrow tip this far from its receiver
+        static let shotReach = 0.25       // a shot's arrow tip this far from the rim's centre
+        static let shotHead = 0.6         // a shot's arrowhead, as a share of the others'
+        static let smallestHead = 0.5     // a head on a short line shrinks this far, no further
+        static let minimumTail = 0.45     // line showing behind every arrowhead
         static let screenBar = 0.75
         static let frame = 0.19
         static let handoffMark = 0.85
@@ -643,11 +647,18 @@ struct JournalPlayDiagramView: View {
             // the player goes to — nothing is drawn there to stop short of.
             // A pass stops short of its receiver's number.
             let holds = diagram.balls.contains(action.player)
-            let start = (holds ? JournalPlayCourt.Sheet.ringRadius + 0.1 : JournalPlayCourt.Sheet.numberClearance) * s
-            points[0] = Self.moved(points[0], toward: points[1], by: start)
+            // A player who has already moved in this step (a cut to the rim,
+            // then the shot) acts from a spot where no number is drawn: the
+            // line starts there, with nothing to stand clear of.
+            let standing = diagram.offense.first { $0.number == action.player }
+                .map { hypot($0.at.x - action.path[0].x, $0.at.y - action.path[0].y) < 0.3 } ?? true
+            if standing {
+                let start = (holds ? JournalPlayCourt.Sheet.ringRadius + 0.1 : JournalPlayCourt.Sheet.numberClearance) * s
+                points[0] = Self.moved(points[0], toward: points[1], by: start)
+            }
             let n = points.count - 1
             if action.kind == .pass || action.kind == .shot {
-                let gap = action.kind == .pass ? JournalPlayCourt.Sheet.passReach * s : 0.25 * s
+                let gap = action.kind == .pass ? JournalPlayCourt.Sheet.passReach * s : JournalPlayCourt.Sheet.shotReach * s
                 points[n] = Self.moved(points[n], toward: points[n - 1], by: gap)
             }
         } else {
@@ -658,7 +669,7 @@ struct JournalPlayDiagramView: View {
                 points[n] = Self.moved(points[n], toward: points[n - 1], by: r + width)
             }
         }
-        let curve = action.isStraight ? Self.polyline(points) : Self.smooth(points)
+        var curve = action.isStraight ? Self.polyline(points) : Self.smooth(points)
         // A shot is red, and so is a dribble that finishes at the rim (a drive).
         let toRim = action.kind == .shot
             || (action.kind == .dribble && action.path.last.map(court.isAtBasket) == true)
@@ -668,32 +679,52 @@ struct JournalPlayDiagramView: View {
         // way the line arrives (Luther, November 2026: a dribble's last tooth
         // ran into the triangle's corner).
         // A printed sheet's head is notched: the line runs into the notch.
+        // On a sheet an arrowhead never stands without its line (Luther, 8 Dec
+        // 2026: a short shot at the rim was a red head and nothing else): a
+        // shot's head is smaller, any head shrinks — to half at most — when
+        // its line is short, and a line still too short is drawn back past
+        // its start until a tail shows.
+        var headScale: CGFloat = 1
+        if sheetStyle, action.kind != .screen, action.kind != .handoff {
+            let full = JournalPlayCourt.Sheet.arrowLength * (1 - JournalPlayCourt.Sheet.arrowNotch) * s * k
+            let tail = JournalPlayCourt.Sheet.minimumTail * s * k
+            if action.kind == .shot { headScale = JournalPlayCourt.Sheet.shotHead }
+            let total = Self.length(of: curve)
+            if total < full * headScale + tail {
+                headScale = max(JournalPlayCourt.Sheet.smallestHead, min(headScale, (total - tail) / full))
+            }
+            let missing = full * headScale + tail - total
+            if missing > 0.5, points.count >= 2 {
+                points[0] = Self.moved(points[0], toward: points[1], by: -missing)
+                curve = action.isStraight ? Self.polyline(points) : Self.smooth(points)
+            }
+        }
         let headLength = sheetStyle
-            ? JournalPlayCourt.Sheet.arrowLength * (1 - JournalPlayCourt.Sheet.arrowNotch) * s * k
+            ? JournalPlayCourt.Sheet.arrowLength * (1 - JournalPlayCourt.Sheet.arrowNotch) * s * k * headScale
             : JournalPlayCourt.arrowLength * s * k
         let head = Self.arrowFit(curve, length: headLength)
         let line = head?.line ?? curve
         switch action.kind {
         case .cut, .shot:
             context.stroke(line, with: shading, style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
-            if let head { arrow(head, in: &context, scale: s, k: k, shading: shading) }
+            if let head { arrow(head, in: &context, scale: s, k: k, shading: shading, size: headScale) }
         case .pass where sheetStyle:
             context.stroke(line, with: shading,
                            style: StrokeStyle(lineWidth: max(0.8, JournalPlayCourt.Sheet.thinWidth * s * k), lineCap: .butt,
                                               dash: [JournalPlayCourt.Sheet.passDash * s * k, JournalPlayCourt.Sheet.passGap * s * k]))
-            if let head { arrow(head, in: &context, scale: s, k: k, shading: shading) }
+            if let head { arrow(head, in: &context, scale: s, k: k, shading: shading, size: headScale) }
         case .dribble where sheetStyle:
             context.stroke(Self.wave(along: line, scale: s * k), with: shading,
                            style: StrokeStyle(lineWidth: max(0.8, JournalPlayCourt.Sheet.waveWidth * s * k), lineCap: .round, lineJoin: .round))
-            if let head { arrow(head, in: &context, scale: s, k: k, shading: shading) }
+            if let head { arrow(head, in: &context, scale: s, k: k, shading: shading, size: headScale) }
         case .pass:
             context.stroke(line, with: shading,
                            style: StrokeStyle(lineWidth: width, lineCap: .round, dash: [5 * width / 1.5, 4 * width / 1.5]))
-            if let head { arrow(head, in: &context, scale: s, k: k, shading: shading) }
+            if let head { arrow(head, in: &context, scale: s, k: k, shading: shading, size: headScale) }
         case .dribble:
             context.stroke(Self.zigzag(along: line, scale: s * k), with: shading,
                            style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
-            if let head { arrow(head, in: &context, scale: s, k: k, shading: shading) }
+            if let head { arrow(head, in: &context, scale: s, k: k, shading: shading, size: headScale) }
         case .handoff:
             // The hand-off mark — two bars struck through (Luther's reference) —
             // midway between the two circles, with a line from the giver
@@ -795,11 +826,12 @@ struct JournalPlayDiagramView: View {
     }
 
     private func arrow(_ fit: ArrowFit, in context: inout GraphicsContext, scale s: CGFloat, k: CGFloat,
-                       shading: GraphicsContext.Shading) {
+                       shading: GraphicsContext.Shading, size: CGFloat = 1) {
         let end = fit.tip, ux = fit.ux, uy = fit.uy
         if sheetStyle {
             // The club sheet's dart: a notched back.
-            let l = JournalPlayCourt.Sheet.arrowLength * s * k, w = JournalPlayCourt.Sheet.arrowHalfWidth * s * k
+            let l = JournalPlayCourt.Sheet.arrowLength * s * k * size
+            let w = JournalPlayCourt.Sheet.arrowHalfWidth * s * k * size
             let n = l * (1 - JournalPlayCourt.Sheet.arrowNotch)
             var dart = Path()
             dart.move(to: end)
@@ -817,6 +849,13 @@ struct JournalPlayDiagramView: View {
         head.addLine(to: CGPoint(x: end.x - ux * l + uy * w, y: end.y - uy * l - ux * w))
         head.closeSubpath()
         context.fill(head, with: shading)
+    }
+
+    static func length(of curve: Path) -> CGFloat {
+        let points = sample(curve, step: 1)
+        var total: CGFloat = 0
+        for i in points.indices.dropFirst() { total += hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y) }
+        return total
     }
 
     static func moved(_ p: CGPoint, toward q: CGPoint, by distance: CGFloat) -> CGPoint {

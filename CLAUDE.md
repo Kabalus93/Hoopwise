@@ -5356,6 +5356,16 @@ consent.
   (the ball handler's ring + 0.1), a cut / dribble / screen's arrow reaches
   the spot itself, a pass stops 0.32 m short of its receiver — the fixed
   0.6 m gap at both ends left a short cut nothing but its arrowhead.
+  FIFTH PASS (8 Dec 2026, Luther, a "Smash" sheet: "there goes again the red
+  arrow head without its tails. For shots to the basket make the arrow head
+  smaller"). Classic only (`drawAction`): a SHOT's head is 0.6 of the
+  others' (`Sheet.shotHead`); a player who already moved in the step (a cut
+  to the rim, then the shot) acts from a spot with no number, so the line
+  starts AT that spot (no start clearance); every arrowed line keeps
+  `Sheet.minimumTail` (0.45 m) of line behind its head — the head shrinks
+  for a short line (to `smallestHead`, half, at most) and a line still too
+  short is drawn back past its start. PlaySheetTests.
+  aShortShotIsDrawnWithItsLine writes shot-sheet.png with the render flag.
 - PLAY DRAWING THEMES — HOOPWISE | CLASSIC (7 Dec 2026, Luther: "add this
   style to hoopwise play editor as a theme … one would be original Hoopwise
   style and the other be this style let's call it classic … the

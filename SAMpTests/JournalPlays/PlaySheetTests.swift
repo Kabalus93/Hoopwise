@@ -220,6 +220,46 @@ struct PlaySheetTests {
         }
     }
 
+    /// A cut to the rim, then the shot from there (Luther's "Smash" step, 8
+    /// Dec 2026): the shot is about a metre long, and used to print as a red
+    /// arrowhead with no line. TEST_RUNNER_HOOPWISE_RENDER_PLAYSHEET=1 writes
+    /// shot-sheet.png.
+    @MainActor
+    @Test func aShortShotIsDrawnWithItsLine() throws {
+        var step = JournalPlayDiagram(offense: [
+            .init(number: 2, at: P(1.05, 1.1)), .init(number: 5, at: P(4.7, 2.5)), .init(number: 4, at: P(9.95, 5.75)),
+            .init(number: 3, at: P(4.5, 8.8)), .init(number: 1, at: P(10.5, 8.8)),
+        ], ball: 3)
+        step.actions = [
+            .init(kind: .screen, player: 5, path: [P(4.7, 2.5), P(7.05, 3.4)]),
+            .init(kind: .cut, player: 4, path: [P(9.95, 5.75), P(10.2, 3.4), P(6.85, 1.9)], highlight: true),
+            .init(kind: .pass, player: 3, path: [P(4.5, 8.8), P(6.85, 1.9)], receiver: 4, highlight: true),
+            .init(kind: .shot, player: 4, path: [P(6.85, 1.9), P(7.5, 1.575)]),
+        ]
+        var standing = JournalPlayDiagram(offense: [.init(number: 5, at: P(6.3, 2.4)), .init(number: 1, at: P(7.5, 9.0))], ball: 5)
+        standing.actions = [.init(kind: .shot, player: 5, path: [P(6.3, 2.4), P(7.5, 1.575)])]
+        var long = JournalPlayDiagram(offense: [.init(number: 2, at: P(1.2, 6.5)), .init(number: 1, at: P(7.5, 9.0))], ball: 2)
+        long.actions = [.init(kind: .shot, player: 2, path: [P(1.2, 6.5), P(7.5, 1.575)])]
+        let steps = [PlaySheet.Step(diagram: step, caption: "Smash", text: "4 dives under the screen to the rim. 3 hits 4 for the lay-up."),
+                     PlaySheet.Step(diagram: standing, caption: "", text: "A shot from the block, standing."),
+                     PlaySheet.Step(diagram: long, caption: "", text: "A shot from the wing.")]
+        let sheet = PlaySheet(
+            playName: "Smash", category: .zoneOffense, court: .half, situation: "", idea: "",
+            parts: [.init(kind: .concept, name: "Smash", notes: "", steps: steps)],
+            teamName: nil, teamColor: .systemBlue, academy: "",
+            roles: [1, 2, 3, 4, 5].map { PlaySheet.Role(number: $0, name: nil) },
+            bubbles: [:], showsDefense: true, chinese: false)
+        let data = PlaySheetDocument.pdf([sheet])
+        #expect(try #require(PDFDocument(data: data)).pageCount == 1)
+        if ProcessInfo.processInfo.environment["HOOPWISE_RENDER_PLAYSHEET"] == "1" {
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("playsheet-render", isDirectory: true)
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            if let image = PlaySheetDocument.preview(pdf: data, width: 3462), let png = image.pngData() {
+                try png.write(to: dir.appendingPathComponent("shot-sheet.png"))
+            }
+        }
+    }
+
     /// One bend draws ONE smooth arc through it (7 Dec 2026: the old ends
     /// ran straight and kinked at the bend): every point of the drawn
     /// line lies on the bend's side of the chord, and the line passes the bend.
