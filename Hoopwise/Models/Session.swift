@@ -398,23 +398,13 @@ struct GameTeam: Codable, Hashable, Identifiable {
         ("Cyan",   "#06B6D4")
     ]
     
-    /// Get localized color name
+    /// The team's name as shown: a preset colour's name reads as its animal
+    /// ("Red" → "Red Dragons" / 红龙队, TeamMascot — 8 Dec 2026); a name the
+    /// coach typed stays as typed.
     static func localizedColorName(_ englishName: String) -> String {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        guard isChinese else { return englishName }
-        switch englishName.lowercased() {
-        case "yellow": return "黄队"
-        case "blue": return "蓝队"
-        case "red": return "红队"
-        case "green": return "绿队"
-        case "purple": return "紫队"
-        case "orange": return "橙队"
-        case "pink": return "粉队"
-        case "cyan": return "青队"
-        case "black": return "黑队"
-        case "white": return "白队"
-        default: return englishName
-        }
+        if let mascot = TeamMascot(colorName: englishName) { return mascot.name(chinese: isChinese) }
+        return englishName
     }
 }
 

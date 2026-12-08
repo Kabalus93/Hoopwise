@@ -243,10 +243,14 @@ struct GameRecapView: View {
         VStack(alignment: alignment, spacing: 4) {
             HStack(spacing: 6) {
                 if alignment == .trailing { winPill(won) }
-                Circle()
-                    .fill(Color(hex: team.colorHex))
-                    .overlay(Circle().strokeBorder(.white.opacity(0.8), lineWidth: 1.5))
-                    .frame(width: 14, height: 14)
+                if let mascot = team.mascot {
+                    TeamMascotBadge(mascot: mascot, size: 26, solid: true)
+                } else {
+                    Circle()
+                        .fill(Color(hex: team.colorHex))
+                        .overlay(Circle().strokeBorder(.white.opacity(0.8), lineWidth: 1.5))
+                        .frame(width: 14, height: 14)
+                }
                 Text(GameTeam.localizedColorName(team.name))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white)
@@ -516,7 +520,11 @@ struct GameRecapView: View {
                     VStack(spacing: 6) {
                         HStack(spacing: 8) {
                             if let team = group.team {
-                                Circle().fill(team.displayColor(for: scheme)).frame(width: 10, height: 10)
+                                if let mascot = team.mascot {
+                                    TeamMascotBadge(mascot: mascot, size: 24)
+                                } else {
+                                    Circle().fill(team.displayColor(for: scheme)).frame(width: 10, height: 10)
+                                }
                                 Text(GameTeam.localizedColorName(team.name)).font(.subheadline.weight(.bold))
                                 Text("\(game.score(for: team.id))")
                                     .font(.subheadline.weight(.bold).monospacedDigit())

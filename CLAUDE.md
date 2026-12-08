@@ -7533,6 +7533,26 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   4v4 with the rest on a common bench. Seen on the iPad mini: the layout,
   cut-out portraits on the card colour. NOT seen: a real opaque photo cut
   out (Vision is device-only), the fade on screen.
+- TEAMS ARE ANIMALS (8 Dec 2026, Luther: "each team color should be
+  associated to a ferocious animal that chinese would love … with a logo …
+  in the same Notion style"; he left the choice to me). Models/TeamMascot.
+  swift: Black Wolves 黑狼队 · White Tigers 白虎队 (the Four Symbols) ·
+  Golden Lions 金狮队 (lion dance) · Red Dragons 红龙队 · Blue Sharks 蓝鲨队
+  (Shanghai Sharks) · Green Pythons 绿蟒队 · Fire Phoenix 火凤队 · Purple
+  Qilin 紫麒麟队 · Pink Panthers 粉豹队 · Cyan Eagles 青鹰队. DISPLAY ONLY:
+  the stored team name stays the preset colour ("Red"); `GameTeam.
+  localizedColorName` turns a preset name into the animal in both languages
+  (every screen that showed "红队" now shows "红龙队"); a name the coach typed
+  is left alone and has no animal (`GameTeam.mascot` nil). LOGOS: drawn like
+  the Hub's icons (24-point grid, 1.6 stroke, round caps, the animal's Notion
+  colour on a 17 % tint) as SVG path data parsed by `MascotPath`;
+  `TeamMascotBadge` (`solid:` = a white tile, for the recap's coloured hero),
+  `TeamMark` (badge, else the colour dot). Shown on the live scoreboard (both
+  layouts, waiting teams, team tabs, Next teams chooser), Create Game's team
+  header (the badge IS the colour picker) and the recap. The designs were
+  iterated in tools-free SVG in the scratchpad; edit the strings in
+  `TeamMascot.parts`. Seen on the iPad mini (dark): scoreboard, Create Game.
+  NOT seen: the recap, the phone, light mode, Chinese.
 - DEBUG: HOOPWISE_SHOT=liveGame + HOOPWISE_LIVE_SCRATCH=1 shows the board on an
   iPad. Seen on the iPad mini simulator: upright and on its side, a tap = miss
   with "Rebound?", the clock started by a tap, a hold = basket ("+2" rising,

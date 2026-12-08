@@ -500,7 +500,7 @@ struct LiveGameScoringView: View {
                         .foregroundStyle(.secondary)
                     ForEach(game.waitingTeams) { team in
                         HStack(spacing: 4) {
-                            Circle().fill(Color(hex: team.colorHex)).frame(width: 14, height: 14)
+                            TeamMark(team: team, size: 22)
                             Text(GameTeam.localizedColorName(team.name))
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(.secondary)
@@ -599,7 +599,7 @@ struct LiveGameScoringView: View {
                     Text(isChinese ? "候场" : "Next").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
                     ForEach(game.waitingTeams) { team in
                         HStack(spacing: 4) {
-                            Circle().fill(Color(hex: team.colorHex)).frame(width: 12, height: 12)
+                            TeamMark(team: team, size: 22)
                             Text(GameTeam.localizedColorName(team.name)).font(.caption.weight(.medium)).foregroundStyle(.secondary)
                         }
                     }
@@ -667,9 +667,11 @@ struct LiveGameScoringView: View {
     @ViewBuilder
     private func teamScoreSwitchLabel(team: GameTeam, index: Int) -> some View {
         let label = HStack(spacing: 7) {
-            Circle().fill(Color(hex: team.colorHex)).frame(width: 14, height: 14)
-                .overlay(Circle().strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
-            Text(GameTeam.localizedColorName(team.name)).font(.title3.weight(.bold)).lineLimit(1)
+            TeamMark(team: team, size: 34)
+
+            Text(GameTeam.localizedColorName(team.name)).font(.title3.weight(.bold))
+                .lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
             if lineupEditable { Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold)).foregroundStyle(.secondary) }
         }
         if lineupEditable {
@@ -723,7 +725,7 @@ struct LiveGameScoringView: View {
                     Text(isChinese ? "候场" : "Next").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
                     ForEach(game.waitingTeams) { team in
                         HStack(spacing: 4) {
-                            Circle().fill(Color(hex: team.colorHex)).frame(width: 12, height: 12)
+                            TeamMark(team: team, size: 22)
                             Text(GameTeam.localizedColorName(team.name)).font(.caption.weight(.medium)).foregroundStyle(.secondary)
                         }
                     }
@@ -807,8 +809,8 @@ struct LiveGameScoringView: View {
         let color = team.displayColor(for: colorScheme)
         return Group {
             HStack(spacing: 8) {
-                Circle().fill(Color(hex: team.colorHex)).frame(width: 14, height: 14)
-                    .overlay(Circle().stroke(Color.primary.opacity(0.2), lineWidth: 0.5))
+                TeamMark(team: team, size: 26)
+
                 Text(GameTeam.localizedColorName(team.name))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(selected ? .primary : .secondary)
@@ -1077,7 +1079,7 @@ struct LiveGameScoringView: View {
     private func teamTabButton(team: GameTeam, index: Int) -> some View {
         let isSelected = selectedTeamIndex == index
         let label = HStack(spacing: 6) {
-            Circle().fill(Color(hex: team.colorHex)).frame(width: 12, height: 12)
+            TeamMark(team: team, size: 22)
             Text(GameTeam.localizedColorName(team.name))
                 .font(.footnote.weight(.semibold))
         }
@@ -1702,8 +1704,8 @@ struct NextTeamsChooser: View {
                     else if picked.count < required { picked.insert(team.id) }
                 } label: {
                     HStack(spacing: 10) {
-                        Circle().fill(Color(hex: team.colorHex)).frame(width: 18, height: 18)
-                            .overlay(Circle().stroke(Color.primary.opacity(0.2), lineWidth: 0.5))
+                        TeamMark(team: team, size: 30)
+
                         Text(GameTeam.localizedColorName(team.name)).foregroundStyle(.primary)
                         if game.activeTeamIds.contains(team.id) {
                             Text("\(game.score(for: team.id))")

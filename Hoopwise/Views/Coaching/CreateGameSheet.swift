@@ -967,6 +967,15 @@ struct CreateGameSheet: View {
                 .disabled(taken)
             }
         } label: {
+            if let mascot = TeamMascot(colorName: teams.indices.contains(index) ? teams[index].name : "") {
+                TeamMascotBadge(mascot: mascot, size: 38)
+                    .overlay(alignment: .bottomTrailing) {
+                        Image(systemName: "chevron.down.circle.fill")
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(.white, Color(.systemGray))
+                            .offset(x: 4, y: 4)
+                    }
+            } else {
             ZStack {
                 Circle()
                     .fill(Color(hex: currentHex))
@@ -978,6 +987,7 @@ struct CreateGameSheet: View {
                     .font(.system(size: 9, weight: .bold))
                     .foregroundStyle(.white)
                     .shadow(radius: 1)
+            }
             }
         }
     }
