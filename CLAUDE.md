@@ -7836,8 +7836,8 @@ being used where … I want every data collected in game, evaluation by coach
 and by the guide exposed … consolidate the app's data pool … offensive versus
 defensive rebound is great, add that interpretation from the misses". Free
 throws (TS%, FT rate) and the TYPE of a steal are NOT recorded — his call.
-The plain-language report: claude.ai artifact "HoopWise Data Map" (the link is
-in that session's last message); docs of record are this section.
+The plain-language report: claude.ai/artifact/Bg3h8LWnHt4YjouGopMbtX ("HoopWise
+Data Map"); the record for code is this section.
 - THE GAME LEDGER (Services/GameLedger.swift, pure): ONE reading of a played
   game — a `GameLedger.Line` per player per game with everything the live
   screen recorded and their team's totals. "Not recorded" stays NIL, never 0:
