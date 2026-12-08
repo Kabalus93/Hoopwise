@@ -7315,6 +7315,12 @@ its evidence.
     a player's USUAL = their latest ten games before the session, five
     needed; a number STANDS OUT a point AND half the usual away.
     `SkillBlend.Signal` gained `first` / `last` (the days it stands on).
+  · WHY THIS GRAPH IS ONE ROW (8 Dec 2026, Luther, markup on the Quick Peep:
+    "collapse all this under a single button that opens the page"): the
+    profile and the peep show one row (`athlete.why`: "Why this graph", Work
+    on … · Strongest …, chevron) → WhyThisGraphPage (a sheet: the class, All
+    data, Work on / Strongest, EVERY skill's row — no "more skills" — page
+    `why.page`). What follows describes that page.
   · ATHLETE PAGE AND QUICK PEEP: `WhyThisGraphCard` (Views/Components/
     WhyThisGraph.swift, `athlete.why`) above the evaluation card — "WORK ON"
     (the coach's pick, else the skills 0.5 or more behind the class, else
@@ -7598,6 +7604,16 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   CourtPortraitTests.testACutOutKeepsItsWholeWidth. Seen on the iPad mini: the layout,
   cut-out portraits on the card colour. NOT seen: a real opaque photo cut
   out (Vision is device-only), the fade on screen.
+  ON THE DEVICE THE PHOTOS CAME OUT SMALL (same night, Luther, build 258 on
+  his iPad): Vision finds a face there (never on the simulator), and the
+  face path zoomed out to face ÷ 0.28 — past the foot of a head-and-shoulders
+  photo, so the lower half of every card was empty. A CUT-OUT is now framed
+  by the figure itself: from 5 % of its height above the hair down to where it
+  ends, the face (when found) only setting the middle and the limits — never
+  bigger than 0.42 of the height, never smaller than 0.2 (a full-body picture
+  stops at the chest). The face-only framing is left for opaque photos.
+  `framed(_:aspect:face:)` takes a face so the simulator can test it:
+  CourtPortraitTests.testWithAFaceFoundTheCutOutStillFillsTheHeight.
 - TEAMS ARE ANIMALS (8 Dec 2026, Luther: "each team color should be
   associated to a ferocious animal that chinese would love … with a logo …
   in the same Notion style"; he left the choice to me). Models/TeamMascot.
