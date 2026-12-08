@@ -287,6 +287,15 @@ struct MediaAssetStatus: Codable, Hashable, Sendable {
     /// this existing synced JSON — no schema change; older builds ignore it.
     /// Written only through `SwiftDataManager.setVault`.
     var vault: [VaultPhoto] = []
+    /// The athlete's DRAWN FACE as the coach chose it (8 Dec 2026 — a face in
+    /// place of the photo for children without publication consent;
+    /// Models/Faces/DrawnFace.swift). nil = the automatic face from their id.
+    /// In this existing synced JSON — no schema change; older builds ignore
+    /// it. Written only through `SwiftDataManager.setDrawnFace`.
+    var drawnFace: DrawnFace?
+    /// Where that face replaces the photo (`DrawnFacePlace` raw values);
+    /// nil / empty = nowhere — the photo everywhere. Same writer rules.
+    var drawnFacePlaces: [String]?
     
     init(photoReady: Bool = false, videoHighlightPending: Bool = false,
          lastPhotoDate: Date? = nil, lastVideoDate: Date? = nil, notes: String? = nil,
@@ -312,6 +321,8 @@ struct MediaAssetStatus: Codable, Hashable, Sendable {
         photoUrls = try container.decodeIfPresent([String].self, forKey: .photoUrls) ?? []
         videoUrls = try container.decodeIfPresent([String].self, forKey: .videoUrls) ?? []
         vault = (try? container.decodeIfPresent([VaultPhoto].self, forKey: .vault)) ?? []
+        drawnFace = try? container.decodeIfPresent(DrawnFace.self, forKey: .drawnFace)
+        drawnFacePlaces = try? container.decodeIfPresent([String].self, forKey: .drawnFacePlaces)
     }
 }
 

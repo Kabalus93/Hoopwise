@@ -148,7 +148,7 @@ extension DataManager {
     func playPerson(id: UUID, chinese zh: Bool) -> TeamPlayCast.Person? {
         if let s = students.first(where: { $0.id == id }) {
             return .init(id: id, name: s.primaryName(chinese: zh), secondName: s.secondaryName(chinese: zh),
-                         imageData: s.thumbnailImageData ?? s.profileImageData,
+                         imageData: s.thumbnailData(for: .plays),
                          backdropHex: photoBackdropHex(for: id),
                          isCoach: false, mayPublish: mayPublishMedia(for: id))
         }

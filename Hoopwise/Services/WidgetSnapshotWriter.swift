@@ -472,7 +472,8 @@ enum WidgetSnapshotWriter {
 
         for id in Set(ids) {
             guard let student = dataManager.students.first(where: { $0.id == id }),
-                  let source = student.profileImageData ?? student.thumbnailImageData
+                  // The drawn face where the coach chose it for widgets.
+                  let source = student.photoData(for: .widgets) ?? student.thumbnailImageData
             else { continue }
             let filename = "\(id.uuidString).jpg"
             let fileURL = directory.appendingPathComponent(filename)

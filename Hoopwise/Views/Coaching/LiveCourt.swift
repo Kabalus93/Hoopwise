@@ -710,12 +710,14 @@ struct CourtCardPhoto: View {
     /// Framing depends on the photo area's shape (narrow and wide cards).
     private var aspect: Double { size.height > 0 ? Double(size.width / size.height) : 1 }
     private var aspectKey: Int { Int((aspect * 10).rounded()) }
-    private var cacheId: String { "court.\(aspectKey)." + ImageCacheManager.studentImageId(student.id) }
+    private var cacheId: String {
+        "court.\(aspectKey)\(student.usesDrawnFace(.appPhotos) ? ".face" : "")." + ImageCacheManager.studentImageId(student.id)
+    }
 
     private func load() async {
         if let cached = ImageCacheManager.shared.image(for: cacheId) { image = cached; return }
-        if let thumb = student.thumbnailImageData, image == nil { image = UIImage(data: thumb) }
-        guard let data = student.profileImageData ?? student.thumbnailImageData else { return }
+        if let thumb = student.thumbnailData(for: .appPhotos), image == nil { image = UIImage(data: thumb) }
+        guard let data = student.photoData(for: .appPhotos) ?? student.thumbnailImageData else { return }
         let aspect = self.aspect
         let framed = await Task.detached(priority: .userInitiated) { () -> UIImage? in
             guard let decoded = decodedProfileImage(data) else { return nil }

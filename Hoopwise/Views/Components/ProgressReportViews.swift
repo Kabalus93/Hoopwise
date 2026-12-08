@@ -277,7 +277,7 @@ struct ProgressReportSheet: View {
         if period == .all {
             start = dataManager.sessionEvents.map(\.startTime).min() ?? Date()
         }
-        var f = ProgressReportFacts.make(student: student, players: dataManager.players, programs: dataManager.programs,
+        var f = ProgressReportFacts.make(student: dataManager.withStoredFace(student), players: dataManager.players, programs: dataManager.programs,
                                          sessions: dataManager.sessionEvents, drills: dataManager.drills,
                                          from: start, coachWords: coachWords, focus: chosenFocus,
                                          coach: coach, academy: ProgramGuideStore.academyName,

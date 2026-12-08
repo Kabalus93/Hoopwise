@@ -49,7 +49,7 @@ struct ProgressReportFacts {
         var f = ProgressReportFacts()
         f.chinese = chinese
         f.name = student.primaryName(chinese: chinese)
-        f.photo = student.profileImageData
+        f.photo = student.photoData(for: .report)  // the drawn face where the coach chose it
         f.secondName = student.secondaryName(chinese: chinese)
         f.schoolGrade = student.currentSchoolGrade(asOf: end)?.shortName(chinese: chinese)
         let program = student.programId.flatMap { id in programs.first { $0.id == id } }

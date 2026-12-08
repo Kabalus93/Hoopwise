@@ -124,6 +124,12 @@ struct EditStudentView: View {
     @State private var isUploadingImage = false
     @State private var uploadError: String?
     @State private var headerImageURL: String?
+    /// The drawn face the coach chose (nil = automatic). Stored on Save.
+    @State private var drawnFaceChoice: DrawnFace?
+    @State private var showingFaceBuilder = false
+    /// Where the drawn face replaces the photo. Stored on Save.
+    @State private var drawnFacePlaces: Set<DrawnFacePlace>
+    @State private var showingFacePlaces = false
 
     // Section expansion states
     @State private var showParentSection = false
@@ -166,6 +172,8 @@ struct EditStudentView: View {
         _selectedProgramId = State(initialValue: student.programId)
         _profileImageUrl = State(initialValue: student.profileImageUrl)
         _headerImageURL = State(initialValue: player?.headerImageURL)
+        _drawnFaceChoice = State(initialValue: student.mediaAssets.drawnFace)
+        _drawnFacePlaces = State(initialValue: student.drawnFacePlaces)
 
         #if os(iOS)
         // Restore previously saved photo so it shows on reopen.
@@ -193,6 +201,10 @@ struct EditStudentView: View {
                 VStack(spacing: 20) {
                     // Profile Photo Section
                     profilePhotoSection
+
+                    // The drawn face (8 Dec 2026) — what stands in for the
+                    // photo where it may not be published.
+                    drawnFaceSection
 
                     // Basic Info (name, chinese name, school grade)
                     basicInfoSection
@@ -362,6 +374,89 @@ struct EditStudentView: View {
         }
     }
     
+    // MARK: - Drawn face (8 Dec 2026)
+    private var drawnFaceSection: some View {
+        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
+        let automatic = DrawnFace.automatic(seed: student.id)
+        let backdrop = Color(hex: dataManager.photoBackdropHex(for: student.id))
+        return VStack(spacing: 0) {
+            Button {
+                showingFaceBuilder = true
+            } label: {
+                HStack(spacing: 14) {
+                    DrawnFaceView(face: drawnFaceChoice ?? automatic, background: backdrop)
+                        .frame(width: 56, height: 56)
+                        .clipShape(Circle())
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(isChinese ? "绘制头像" : "Drawn face")
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundStyle(.primary)
+                        Text(drawnFaceChoice == nil
+                             ? (isChinese ? "自动 · 可在不能公开照片的地方代替照片" : "Automatic · can stand in for the photo where it can't be published")
+                             : (isChinese ? "你选的 · 可在不能公开照片的地方代替照片" : "Chosen by you · can stand in for the photo where it can't be published"))
+                            .font(.system(size: 12))
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 0)
+                    Text(isChinese ? "更改" : "Change")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(AppTheme.accentColor)
+                }
+                .padding(14)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("editStudent.drawnFace")
+
+            Divider().padding(.leading, 84)
+
+            Button {
+                showingFacePlaces = true
+            } label: {
+                HStack(spacing: 10) {
+                    Text(isChinese ? "代替照片" : "Use instead of the photo")
+                        .font(.system(size: 14))
+                        .foregroundStyle(.primary)
+                    Spacer(minLength: 8)
+                    Text(facePlacesSummary(chinese: isChinese))
+                        .font(.system(size: 14))
+                        .foregroundStyle(drawnFacePlaces.isEmpty ? Color.secondary : AppTheme.accentColor)
+                        .lineLimit(1)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .padding(.leading, 70)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("editStudent.facePlaces")
+            .popover(isPresented: $showingFacePlaces) {
+                DrawnFacePlacesMenu(places: $drawnFacePlaces)
+                    .presentationCompactAdaptation(.popover)
+            }
+        }
+        .background(Color.filmCard, in: .rect(cornerRadius: 14))
+        .sheet(isPresented: $showingFaceBuilder) {
+            DrawnFaceBuilder(chosen: drawnFaceChoice, automatic: automatic, background: backdrop) { choice in
+                drawnFaceChoice = choice
+            }
+        }
+    }
+
+    /// "Nowhere", "Everywhere", one place's short name, or "3 places".
+    private func facePlacesSummary(chinese: Bool) -> String {
+        switch drawnFacePlaces.count {
+        case 0: return chinese ? "无" : "Nowhere"
+        case DrawnFacePlace.allCases.count: return chinese ? "所有地方" : "Everywhere"
+        case 1: return DrawnFacePlacesMenu.short(drawnFacePlaces.first!, chinese: chinese)
+        default: return chinese ? "\(drawnFacePlaces.count) 个地方" : "\(drawnFacePlaces.count) places"
+        }
+    }
+
     // MARK: - Sharing Section (Phase 2 of export/import)
     /// Toggle to mark this student as private — excluded from organization
     /// share bundles. Default off. Modeled after iOS Settings privacy rows.
@@ -1170,6 +1265,12 @@ struct EditStudentView: View {
         updatedStudent.updatedAt = Date()
 
         dataManager.updateStudent(updatedStudent)
+        if drawnFaceChoice != student.mediaAssets.drawnFace {
+            dataManager.setDrawnFace(studentId: student.id, drawnFaceChoice)
+        }
+        if drawnFacePlaces != student.drawnFacePlaces {
+            dataManager.setDrawnFacePlaces(studentId: student.id, drawnFacePlaces)
+        }
 
         // Persist the exclude-from-export flag on the SDStudent.
         dataManager.setExcludedFromExport(studentId: student.id, excludeFromExport)
@@ -1234,6 +1335,9 @@ struct EditStudentView: View {
         newStudent.chineseName = finalChineseName.isEmpty ? nil : finalChineseName
         newStudent.setSchoolGrade(selectedSchoolGrade)
         newStudent.createdByCoachId = dataManager.loggedInCoachId
+        newStudent.mediaAssets.drawnFace = drawnFaceChoice?.forChild
+        newStudent.mediaAssets.drawnFacePlaces = drawnFacePlaces.isEmpty ? nil
+            : DrawnFacePlace.allCases.filter(drawnFacePlaces.contains).map(\.rawValue)
         #if os(iOS)
         if let imageData = localImageData {
             newStudent.profileImageData = imageData

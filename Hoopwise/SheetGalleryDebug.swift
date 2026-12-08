@@ -850,6 +850,17 @@ enum SheetGalleryDebug {
                 missing("videoPost: needs a demo athlete")
             }
 
+        case "drawnFaces":
+            DrawnFacesGallery()
+
+        case "faceBuilder":
+            if let student = dm.students.first(where: { s in dm.programs.contains { $0.enrolledStudentIds.contains(s.id) } }) {
+                DrawnFaceBuilder(chosen: student.mediaAssets.drawnFace, automatic: .automatic(seed: student.id),
+                                 background: Color(hex: dm.photoBackdropHex(for: student.id))) { _ in }
+            } else {
+                missing("faceBuilder: no enrolled student")
+            }
+
         case "athleteCard", "athleteCardExport":
             // The player card share sheet for an enrolled demo athlete with a
             // photo. =athleteCardExport also writes, 2 s later, the share image

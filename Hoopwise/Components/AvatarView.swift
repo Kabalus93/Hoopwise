@@ -121,8 +121,15 @@ struct StudentAvatarView: View {
     
     var body: some View {
         ZStack {
-            // Use cached image or placeholder (centered)
-            if let image = displayImage {
+            // The drawn face where the coach chose it for photos in the app.
+            if imageOverride == nil, student.usesDrawnFace(.appPhotos) {
+                Circle()
+                    .fill(Color(hex: backdropOverride ?? dataManager.photoBackdropHex(for: student.id, program: levelProgram)))
+                    .frame(width: size, height: size)
+                DrawnFaceView(face: student.drawnFace)
+                    .frame(width: size, height: size)
+                    .clipShape(Circle())
+            } else if let image = displayImage {
                 #if os(iOS)
                 // A cut-out photo is transparent: its skill level's colour
                 // shows through (Models/SkillTier.swift). Hidden behind an
@@ -264,7 +271,11 @@ struct StudentImageView<Placeholder: View>: View {
 
     var body: some View {
         Group {
-            if let cachedImage {
+            if student.usesDrawnFace(.appPhotos) {
+                DrawnFaceView(face: student.drawnFace)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color(hex: backdropOverride ?? dataManager.photoBackdropHex(for: student.id, program: levelProgram)))
+            } else if let cachedImage {
                 #if canImport(UIKit)
                 Image(uiImage: cachedImage).resizable().aspectRatio(contentMode: contentMode)
                     .background(Color(hex: backdropOverride ?? dataManager.photoBackdropHex(for: student.id, program: levelProgram)))

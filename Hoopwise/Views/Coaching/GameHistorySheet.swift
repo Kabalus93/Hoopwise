@@ -354,7 +354,7 @@ enum MenuAvatar {
     private static var cache: [String: UIImage] = [:]
 
     static func image(for student: Student, side: CGFloat = 28) -> UIImage? {
-        guard let data = student.thumbnailImageData ?? student.profileImageData else { return nil }
+        guard let data = student.thumbnailData(for: .appPhotos) else { return nil }
         let key = "\(student.id.uuidString)-\(data.count)-\(side)"
         if let hit = cache[key] { return hit }
         guard let photo = UIImage(data: data) else { return nil }

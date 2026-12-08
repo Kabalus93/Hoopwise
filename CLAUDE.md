@@ -7646,3 +7646,77 @@ then:
 - iOS:  ~/.claude/bin/xcb -project Hoopwise.xcodeproj -scheme Hoopwise -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
 - Everywhere else in this file that says `xcodebuild …` for a build, archive
   or test, read `~/.claude/bin/xcb …`.
+
+## Drawn faces — steps 1–4 (8 Dec 2026, Luther)
+"For kids whom I don't have permission to publish pictures": a drawn face in
+place of the photo, like Notion Faces. The drawings are "Notionists" by Zoish,
+CC0 1.0, from DiceBear's definition files (tools/faces/src/, licence note
+there). Plan, agreed in steps: (1) converter + renderer [DONE]; (2) automatic
+faces + a stored choice + child rules [DONE]; (3) a builder off Edit Athlete
+[DONE]; (4) where the face replaces the photo [DONE — see PLACES]. Posts
+are a separate design job (they use vault photos, not the profile photo).
+- `python3 tools/faces/gen.py` (`--check`) writes Resources/DrawnFaces.json:
+  per style (`notionists` = head and shoulders, `neutral` = face only) the
+  layer order and every part already placed on the canvas, paths rewritten as
+  absolute M / L / C / Z (arcs, quadratics, smooth curves and the one ellipse
+  converted there). Masks and difference blends only ever wrap the shirt icons
+  (`clothesGraphic`), which are left out; the script fails if that changes.
+  Regenerate, never hand-edit. Checked against the original SVGs side by side.
+- Models/Faces/DrawnFace.swift: `DrawnFace` (style + part → variant name),
+  `DrawnFaceLibrary` (the resource decoded once into CGPaths), `draw(in:rect:
+  framing:)` — .portrait (head and shoulders, for circles and the card),
+  .face (zoomed, the builder's small-part tiles), .whole.
+- CHILD RULES (reviewed on a contact sheet of every part): NEVER, not even by
+  hand — beards, hand gestures, the nurse-style cap (hair 14) (`neverParts`,
+  `neverVariants`; `forChild` strips them, `setDrawnFace` stores only that).
+  Left out of AUTOMATIC faces only (`notAutomatic`) — the cap, the mohawk,
+  the head-wrap and two headscarves (a family's choice, not chance), the
+  blazers and the tie, sunglasses, grumpy / tongue-out / kissing mouths, the
+  worried brows. Glasses on ~15 % of automatic faces, clear ones only.
+- `automatic(seed:)` = SplitMix64 over the athlete's id: the same face on every
+  device with nothing stored. `Student.drawnFace` = the coach's choice, else
+  that. THE CHOICE is `MediaAssetStatus.drawnFace` in the athlete's synced
+  media JSON (no schema change; older builds ignore it; written only when
+  chosen). THE writer `setDrawnFace(studentId:_:)` (nil = back to automatic);
+  `updateStudent` keeps the stored face, as it keeps the vault.
+- BUILDER: Views/Faces/DrawnFaceBuilder.swift (page-sized sheet): preview on
+  the level colour, Shuffle (`faceBuilder.shuffle`), "Use the automatic face"
+  (`faceBuilder.automatic`), part chips (`faceBuilder.part.<part>`), a grid of
+  every variant drawn on this face (`faceBuilder.choice.<variant>`, "None" for
+  glasses). Edit Athlete's "Drawn face" row (`editStudent.drawnFace`, under the
+  photo) opens it; the page stores the choice on Save (new athletes with
+  their record, existing ones through setDrawnFace).
+- PLACES (step 4; Luther: a switch per athlete, NOT recorded consent — most
+  kids have no consent on record and going by it would have switched most
+  cards at once — and "let me toggle all the places their face happen to
+  appear in a special small menu"). Models/Faces/DrawnFacePlace.swift:
+  cardShared (share image + A4 sheets), report, plays (court + play sheets),
+  widgets, cardInApp (profile, Quick Peep), appPhotos (roster, lists, Home,
+  live game, menus). Stored as raw values in `MediaAssetStatus.
+  drawnFacePlaces` (nil = nowhere — every athlete keeps the photo until the
+  coach turns a place on); THE writer `setDrawnFacePlaces`; updateStudent
+  keeps it. Edit Athlete's Drawn face row has "Use instead of the photo ·
+  Nowhere ⌄" (`editStudent.facePlaces`) → DrawnFacePlacesMenu popover
+  (switches `facePlaces.<place>`, All / None; it keeps its own copy — a
+  binding into a popover from a sheet did not redraw). Each place asks
+  `Student.photoData(for:)` / `thumbnailData(for:)` / `showingDrawnFace(in:)`
+  (the face as a CLEAR PNG, cached per face and size — `DrawnFace.
+  cachedPNG`): athleteCard(for:shared:) (`shared: true` from the share sheet
+  and athleteCards(forSession:/forProgram:)), ProgressReportFacts, playPerson,
+  WidgetSnapshotWriter, LiveCourt, MenuAvatar, StudentAvatarView /
+  StudentImageView (draw DrawnFaceView). `withStoredFace` reads the stored
+  face and places over a screen's older copy. The shot-chart share card has
+  no photo; posts are untouched. Simulator taps from the agent tool do not
+  flip a system switch — DrawnFaceUITests does.
+- DEBUG
+  HOOPWISE_SHOT=drawnFaces (+ HOOPWISE_GALLERY_FULL=1): the store's athletes
+  in both styles, then the real card front with the photo beside the same
+  card with the face (`pngData()` = a CLEAR PNG, read as a cut-out, level
+  colour behind). HOOPWISE_SHOT=faceBuilder opens the builder.
+- Seen on the iPad mini simulator: both styles, the face on the card, the
+  builder (hair, mouth tiles), Edit Athlete's row → builder → Done → "Chosen
+  by you". NOT seen: saving an athlete with a chosen face on screen (the
+  writer is tested), the phone, the Mac, Chinese, the dark-mode builder (the
+  gallery draws sheets light). The face-only style has no head outline —
+  features on the coloured circle, emoji-like.
+Tests: DrawnFaceTests, DrawnFaceUITests (iPad mini).

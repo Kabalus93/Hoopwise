@@ -1259,6 +1259,9 @@ class SwiftDataManager: ObservableObject {
                 // added since, here or on another device.
                 var assets = student.mediaAssets
                 assets.vault = sdStudent.mediaAssets.vault
+                // So has the drawn face (setDrawnFace).
+                assets.drawnFace = sdStudent.mediaAssets.drawnFace
+                assets.drawnFacePlaces = sdStudent.mediaAssets.drawnFacePlaces
                 sdStudent.mediaAssets = assets
                 sdStudent.personalBests = student.personalBests
                 sdStudent.updatedAt = Date()
@@ -1270,6 +1273,44 @@ class SwiftDataManager: ObservableObject {
         }
     }
     
+    // MARK: - Drawn face (8 Dec 2026)
+
+    /// THE writer of an athlete's drawn face: only that field changes. nil =
+    /// back to the automatic face. Parts a child's face never shows are
+    /// dropped (`DrawnFace.forChild`).
+    func setDrawnFace(studentId: UUID, _ face: DrawnFace?) {
+        do {
+            let descriptor = FetchDescriptor<SDStudent>(predicate: #Predicate { $0.id == studentId })
+            guard let sdStudent = try modelContext.fetch(descriptor).first else { return }
+            var assets = sdStudent.mediaAssets
+            let new = face?.forChild
+            guard assets.drawnFace != new else { return }
+            assets.drawnFace = new
+            sdStudent.mediaAssets = assets
+            sdStudent.updatedAt = Date()
+            saveAndRefresh()
+        } catch {
+            debugLog("❌ Failed to update the drawn face: \(error)")
+        }
+    }
+
+    /// THE writer of where an athlete's drawn face replaces their photo.
+    func setDrawnFacePlaces(studentId: UUID, _ places: Set<DrawnFacePlace>) {
+        do {
+            let descriptor = FetchDescriptor<SDStudent>(predicate: #Predicate { $0.id == studentId })
+            guard let sdStudent = try modelContext.fetch(descriptor).first else { return }
+            var assets = sdStudent.mediaAssets
+            let new: [String]? = places.isEmpty ? nil : DrawnFacePlace.allCases.filter(places.contains).map(\.rawValue)
+            guard assets.drawnFacePlaces != new else { return }
+            assets.drawnFacePlaces = new
+            sdStudent.mediaAssets = assets
+            sdStudent.updatedAt = Date()
+            saveAndRefresh()
+        } catch {
+            debugLog("❌ Failed to update the drawn face places: \(error)")
+        }
+    }
+
     // MARK: - Media vault (26 Nov 2026)
 
     /// THE writer of an athlete's media vault: only that list changes.

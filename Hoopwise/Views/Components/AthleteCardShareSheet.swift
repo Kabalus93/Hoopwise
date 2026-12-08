@@ -14,11 +14,14 @@ enum CardBackdrop: Equatable {
 extension DataManager {
     /// The athlete's card for this month (Services/AthleteCardFacts.swift).
     /// `levelProgram` = the group whose level colours the photo (nil = their
-    /// primary program).
-    func athleteCard(for student: Student, coachLine: String = "", backdrop: CardBackdrop = .level,
+    /// primary program). `shared` = the card leaves the app (share image, A4):
+    /// the athlete's drawn face stands in for the photo where they chose it
+    /// (DrawnFacePlace .cardShared, else .cardInApp).
+    func athleteCard(for original: Student, coachLine: String = "", backdrop: CardBackdrop = .level,
                      levelProgram: UUID? = nil, now: Date = Date(),
                      period: AthleteCardFacts.Period = .live,
-                     blend: SkillBlend.ClassBlend? = nil) -> AthleteCardFacts {
+                     blend: SkillBlend.ClassBlend? = nil, shared: Bool = false) -> AthleteCardFacts {
+        let student = withStoredFace(original).showingDrawnFace(in: shared ? .cardShared : .cardInApp)
         let academy = ProgramGuideStore.academyName.trimmingCharacters(in: .whitespacesAndNewlines)
         let backdropHex: String
         switch backdrop {
@@ -66,7 +69,7 @@ extension DataManager {
         return ids.compactMap { id in students.first { $0.id == id } }
             .sorted { $0.primaryDisplayName < $1.primaryDisplayName }
             .map { athleteCard(for: $0, backdrop: backdrop, levelProgram: session.programId,
-                               period: month.map { .month($0) } ?? .byDate) }
+                               period: month.map { .month($0) } ?? .byDate, shared: true) }
     }
 
     /// Cards for a program's enrolled athletes.
@@ -80,7 +83,7 @@ extension DataManager {
             .map { student in
                 athleteCard(for: student, backdrop: backdrop, levelProgram: program.id,
                             period: month.map { .month($0) } ?? .byDate,
-                            blend: cardProgramId(of: student) == program.id ? blend : nil)
+                            blend: cardProgramId(of: student) == program.id ? blend : nil, shared: true)
             }
     }
 }
@@ -104,7 +107,7 @@ struct AthleteCardShareSheet: View {
     @State private var month: Date?
     private var card: AthleteCardFacts {
         dataManager.athleteCard(for: student, coachLine: coachLine, backdrop: backdrop,
-                                period: month.map { .month($0) } ?? .live)
+                                period: month.map { .month($0) } ?? .live, shared: true)
     }
     /// Only a cut-out photo has a background to choose.
     private var photoIsCutOut: Bool { card.backdropHex != nil }
