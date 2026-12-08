@@ -2224,12 +2224,7 @@ struct ReclassifyKeeperPicker: View {
 
     private var filtered: [Student] {
         guard !search.isEmpty else { return candidates }
-        let q = search.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
-        return candidates.filter { s in
-            let name = s.name.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
-            let chinese = (s.chineseName ?? "").folding(options: [.caseInsensitive], locale: .current)
-            return name.contains(q) || chinese.contains(q)
-        }
+        return candidates.filter { $0.matchesSearch(search) }
     }
 
     var body: some View {

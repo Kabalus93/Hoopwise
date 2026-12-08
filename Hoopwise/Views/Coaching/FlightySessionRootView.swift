@@ -285,9 +285,9 @@ struct FlightyProgramsListView: View {
             // location/name fields so coaches can find programs by
             // location even when their resolved title is a team-style name.
             let filtered = group.programs.filter { program in
-                program.resolvedDisplayName(in: roster).lowercased().contains(query)
-                    || program.name.lowercased().contains(query)
-                    || (program.locationName ?? "").lowercased().contains(query)
+                SearchText.matches(program.resolvedDisplayName(in: roster), query)
+                    || SearchText.matches(program.name, query)
+                    || SearchText.matches(program.locationName ?? "", query)
             }
             return filtered.isEmpty ? nil : (group: group.group, programs: filtered)
         }

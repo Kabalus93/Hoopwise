@@ -24,8 +24,7 @@ struct AddAthleteFromAttendanceView: View {
             .filter { !enrolledIds.contains($0.id) }
             .filter { student in
                 if searchText.isEmpty { return true }
-                return student.name.localizedStandardContains(searchText) ||
-                       (student.chineseName ?? "").localizedStandardContains(searchText)
+                return student.matchesSearch(searchText)
             }
             .sorted { $0.createdAt > $1.createdAt }
     }

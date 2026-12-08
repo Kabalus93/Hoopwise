@@ -122,8 +122,7 @@ struct AthletePickerSheet: View {
         let needle = searchText.trimmingCharacters(in: .whitespaces)
         let filtered: [Student] = students.filter { student in
             if needle.isEmpty { return true }
-            return student.name.localizedStandardContains(needle)
-                || (student.chineseName ?? "").localizedStandardContains(needle)
+            return student.matchesSearch(needle)
         }
         switch sortMode {
         case .recentlyAdded:
@@ -148,8 +147,7 @@ struct AthletePickerSheet: View {
     private var visibleCoaches: [Student] {
         let needle = searchText.trimmingCharacters(in: .whitespaces)
         return coaches
-            .filter { needle.isEmpty || $0.name.localizedStandardContains(needle)
-                || ($0.chineseName ?? "").localizedStandardContains(needle) }
+            .filter { needle.isEmpty || $0.matchesSearch(needle) }
             .sorted { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
     }
 

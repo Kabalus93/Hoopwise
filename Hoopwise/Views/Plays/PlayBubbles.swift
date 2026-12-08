@@ -105,13 +105,16 @@ struct TeamPlayCast: Equatable {
         var out: [Int: PlayBubble] = [:]
         for seat in seats {
             guard let p = person(for: seat.number) else { continue }
-            let showPhoto = photos && (!onlyConsented || p.mayPublish)
-            let image = showPhoto ? p.imageData.flatMap { decodedProfileImage($0) } : nil
-            out[seat.number] = PlayBubble(number: seat.number, personId: p.id, name: p.name,
-                                          initials: PlayBubble.initials(of: p.name), image: image,
-                                          backdrop: p.backdropHex.map { Color(hex: $0) })
+            out[seat.number] = Self.bubble(number: seat.number, person: p, photo: photos && (!onlyConsented || p.mayPublish))
         }
         return out
+    }
+
+    /// One person on one number.
+    static func bubble(number: Int, person p: Person, photo: Bool) -> PlayBubble {
+        PlayBubble(number: number, personId: p.id, name: p.name, initials: PlayBubble.initials(of: p.name),
+                   image: photo ? p.imageData.flatMap { decodedProfileImage($0) } : nil,
+                   backdrop: p.backdropHex.map { Color(hex: $0) })
     }
 
     // Device-local lineup.
@@ -140,6 +143,23 @@ struct TeamPlayCast: Equatable {
 }
 
 extension DataManager {
+    /// An athlete or an organization coach as someone who can stand at a
+    /// play's number.
+    func playPerson(id: UUID, chinese zh: Bool) -> TeamPlayCast.Person? {
+        if let s = students.first(where: { $0.id == id }) {
+            return .init(id: id, name: s.primaryName(chinese: zh), secondName: s.secondaryName(chinese: zh),
+                         imageData: s.thumbnailImageData ?? s.profileImageData,
+                         backdropHex: photoBackdropHex(for: id),
+                         isCoach: false, mayPublish: mayPublishMedia(for: id))
+        }
+        if let c = staffCoaches.first(where: { $0.id == id }) {
+            let g = c.asGuestPlayer(dataManager: self)
+            return .init(id: id, name: g.primaryName(chinese: zh), secondName: g.secondaryName(chinese: zh),
+                         imageData: g.thumbnailImageData, backdropHex: nil, isCoach: true, mayPublish: true)
+        }
+        return nil
+    }
+
     /// The cast of `ref` on team `teamId`, nil when the play is not broken
     /// down there.
     func teamPlayCast(teamId: UUID, ref: SessionPlayRef, chinese: Bool? = nil) -> TeamPlayCast? {
@@ -147,25 +167,51 @@ extension DataManager {
               let breakdown = team.playbook.breakdowns[ref.key] else { return nil }
         let zh = chinese ?? (LocalizationManager.shared.currentLanguage == .chinese)
         let seats = breakdown.roles.sorted { $0.number < $1.number }.map { role -> TeamPlayCast.Seat in
-            let people = role.playerIds.compactMap { id -> TeamPlayCast.Person? in
-                if let s = students.first(where: { $0.id == id }) {
-                    let second = s.secondaryName(chinese: zh)
-                    return .init(id: id, name: s.primaryName(chinese: zh), secondName: second,
-                                 imageData: s.thumbnailImageData ?? s.profileImageData,
-                                 backdropHex: photoBackdropHex(for: id),
-                                 isCoach: false, mayPublish: mayPublishMedia(for: id))
-                }
-                if let c = staffCoaches.first(where: { $0.id == id }) {
-                    let g = c.asGuestPlayer(dataManager: self)
-                    return .init(id: id, name: g.primaryName(chinese: zh), secondName: g.secondaryName(chinese: zh),
-                                 imageData: g.thumbnailImageData, backdropHex: nil, isCoach: true, mayPublish: true)
-                }
-                return nil
-            }
+            let people = role.playerIds.compactMap { playPerson(id: $0, chinese: zh) }
             let drills = role.drillIds.compactMap { id in drills.first { $0.id == id }?.localizedName }
             return .init(number: role.number, people: people, standard: role.standard, drillNames: drills)
         }
         return TeamPlayCast(teamId: teamId, playKey: ref.key, seats: seats,
                             lineup: TeamPlayCast.storedLineup(team: teamId, play: ref.key))
+    }
+}
+
+// MARK: - Anyone on a number (the export page)
+
+/// WHO STANDS AT EACH NUMBER ON A SHEET (8 Dec 2026, Luther: "on the export
+/// setup page, give me an option where I can assign any athlete or coach to
+/// a player on the court, so the number would show the profile picture").
+/// Number → an athlete's or a coach's id, remembered per play (and team) on
+/// the device — a sheet's dressing, not the team's breakdown, which it never
+/// changes. An assignment wins over the breakdown's player for that number.
+enum PlaySheetAssignments {
+    private static func key(play: String, team: UUID?) -> String {
+        "playSheet.assigned.\(team?.uuidString ?? "hub").\(play)"
+    }
+
+    static func stored(play: String, team: UUID?) -> [Int: UUID] {
+        guard let raw = UserDefaults.standard.dictionary(forKey: key(play: play, team: team)) as? [String: String] else { return [:] }
+        var out: [Int: UUID] = [:]
+        for (k, v) in raw { if let n = Int(k), let id = UUID(uuidString: v) { out[n] = id } }
+        return out
+    }
+
+    static func store(_ assigned: [Int: UUID], play: String, team: UUID?) {
+        let k = key(play: play, team: team)
+        if assigned.isEmpty { UserDefaults.standard.removeObject(forKey: k); return }
+        UserDefaults.standard.set(Dictionary(uniqueKeysWithValues: assigned.map { (String($0.key), $0.value.uuidString) }), forKey: k)
+    }
+
+    /// `person` put on `number`: one person stands at one number, so they
+    /// leave any other; nil clears the number.
+    static func assigning(_ person: UUID?, to number: Int, in assigned: [Int: UUID]) -> [Int: UUID] {
+        var out = assigned
+        if let person {
+            for (n, id) in out where id == person && n != number { out[n] = nil }
+            out[number] = person
+        } else {
+            out[number] = nil
+        }
+        return out
     }
 }

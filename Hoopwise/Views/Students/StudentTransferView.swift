@@ -81,10 +81,7 @@ private struct TransferExportView: View {
 
     private var filteredStudents: [Student] {
         guard !searchText.isEmpty else { return sortedStudents }
-        return sortedStudents.filter {
-            $0.name.localizedStandardContains(searchText)
-                || ($0.chineseName ?? "").localizedStandardContains(searchText)
-        }
+        return sortedStudents.filter { $0.matchesSearch(searchText) }
     }
 
     private var selectedStudents: [Student] {

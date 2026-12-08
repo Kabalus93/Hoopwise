@@ -4559,11 +4559,7 @@ struct ManageSessionStudentsSheet: View {
         if searchText.isEmpty {
             return allStudents
         }
-        let search = searchText.lowercased()
-        return allStudents.filter { student in
-            student.name.lowercased().contains(search) ||
-            (student.chineseName?.lowercased().contains(search) ?? false)
-        }
+        return allStudents.filter { $0.matchesSearch(searchText) }
     }
     
     private var enrolledStudents: [Student] {

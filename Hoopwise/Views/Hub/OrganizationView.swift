@@ -89,12 +89,12 @@ struct OrganizationView: View {
     private var query: String { searchText.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     private func matches(_ fields: String?...) -> Bool {
-        query.isEmpty || fields.contains { ($0 ?? "").localizedCaseInsensitiveContains(query) }
+        query.isEmpty || fields.contains { SearchText.matches($0 ?? "", query) }
     }
 
     private var coaches: [StaffCoach] {
         dataManager.staffCoaches
-            .filter { matches($0.name, $0.chineseName, $0.role.rawValue) }
+            .filter { query.isEmpty || $0.matchesSearch(query) || matches($0.role.rawValue) }
             .sorted { a, b in
                 // You first, then head coaches, then by name.
                 let me = dataManager.loggedInCoachId

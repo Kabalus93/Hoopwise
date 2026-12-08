@@ -189,14 +189,11 @@ struct StudentIntelligenceListView: View {
         let riskCache = churnRiskCache  // Pre-computed risk scores
         
         // Search filter - use debounced text for performance.
-        // `localizedStandardContains` is case- AND diacritic-insensitive, so
-        // typing "li yuzhe" matches a stored pinyin like "Lǐ Yǔzhé".
+        // Tones, case and spaces never matter: "liyuzhe" finds "Lǐ Yǔ Zhé",
+        // and so do the hanzi and the pinyin initials (NameIndex).
         let searchQuery = debouncedSearchText
         if !searchQuery.isEmpty {
-            students = students.filter {
-                $0.name.localizedStandardContains(searchQuery) ||
-                ($0.chineseName?.localizedStandardContains(searchQuery) ?? false)
-            }
+            students = students.filter { $0.matchesSearch(searchQuery) }
         }
         
         // Category filter - use O(1) contract lookup

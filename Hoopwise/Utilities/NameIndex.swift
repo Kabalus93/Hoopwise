@@ -19,6 +19,9 @@ struct NameIndex {
     /// latin name, hanzi, full plain pinyin, and pinyin initials (so "cym"
     /// finds 蔡一明 too, like Contacts).
     let searchBlob: String
+    /// The same lines with everything but letters and digits taken out, so a
+    /// name typed in one piece ("qidong") is found.
+    let compactBlob: String
 
     init(name: String, secondary: String?) {
         let romanName: String
@@ -58,14 +61,19 @@ struct NameIndex {
             blob.append(String(initials))
         }
         searchBlob = blob.joined(separator: "\n")
+        compactBlob = blob.map(SearchText.compact).joined(separator: "\n")
     }
 
     /// Whether a query matches: any line of the blob containing the folded
-    /// query, or any word starting with it — "cai" hits "cai yi ming".
+    /// query — "cai" hits "cai yi ming" — or, with the spaces and marks taken
+    /// out of both, "qidong" hits "Qí Dōng Dōng" (Luther, 8 Dec 2026: a name
+    /// typed without tones or spaces must still be found).
     func matches(_ query: String) -> Bool {
         let folded = Self.fold(query)
         guard !folded.isEmpty else { return true }
-        return searchBlob.contains(folded)
+        if searchBlob.contains(folded) { return true }
+        let compact = SearchText.compact(query)
+        return !compact.isEmpty && compactBlob.contains(compact)
     }
 
     /// The full A–Z rail plus the overflow bucket, in display order.
@@ -92,5 +100,53 @@ struct NameIndex {
                      locale: Locale(identifier: "en_US"))
             .lowercased()
             .trimmingCharacters(in: .whitespaces)
+    }
+}
+
+// MARK: - Search text
+//
+// ONE rule for every search bar that can hold a person's name (Luther, 8 Dec
+// 2026: "search bars should ignore the tones and spaces when searching for
+// Pinyin names — writing qidong should still show Qí Dōng Dōng"): case and
+// tone marks never matter, and a query also matches when the spaces (and
+// dots, hyphens, apostrophes) are taken out of both sides.
+enum SearchText {
+    /// Lowercased, tone marks and width folded.
+    nonisolated static func fold(_ text: String) -> String {
+        text.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive],
+                     locale: Locale(identifier: "en_US"))
+            .lowercased()
+    }
+
+    /// Folded, letters and digits only: "Qí Dōng Dōng" → "qidongdong".
+    nonisolated static func compact(_ text: String) -> String {
+        String(String.UnicodeScalarView(fold(text).unicodeScalars.filter {
+            CharacterSet.alphanumerics.contains($0)
+        }))
+    }
+
+    /// Whether `query` is found in `text`: as typed (folded), or in one piece.
+    nonisolated static func matches(_ text: String, _ query: String) -> Bool {
+        let folded = fold(query).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !folded.isEmpty else { return true }
+        if fold(text).contains(folded) { return true }
+        let piece = compact(query)
+        return !piece.isEmpty && compact(text).contains(piece)
+    }
+}
+
+extension Student {
+    /// Name search: name, Chinese name, pinyin, initials — tones and spaces
+    /// ignored (NameIndex).
+    @MainActor
+    func matchesSearch(_ query: String) -> Bool {
+        NameIndex.cached(name: name, secondary: chineseName).matches(query)
+    }
+}
+
+extension StaffCoach {
+    @MainActor
+    func matchesSearch(_ query: String) -> Bool {
+        NameIndex.cached(name: name, secondary: chineseName).matches(query)
     }
 }

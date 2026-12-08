@@ -172,6 +172,12 @@ struct PlaySheetShareSheet: View {
     @State private var pdf: Data?
     @State private var sharing: [Any]?
     @State private var cast: TeamPlayCast?
+    /// Number → the athlete or coach the coach put there for this sheet
+    /// (PlaySheetAssignments); wins over the team breakdown's player.
+    @State private var assigned: [Int: UUID] = [:]
+    @State private var picking: PickedNumber?
+
+    struct PickedNumber: Identifiable { let number: Int; var id: Int { number } }
 
     private var chinese: Bool { AreaLanguage.isChinese(.exports) }
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
@@ -184,10 +190,22 @@ struct PlaySheetShareSheet: View {
     /// A play sheet goes to the team itself, so "Players" means their photos;
     /// the switch stays to leave them off, and the footer says who has no
     /// media consent on record (a reminder before posting it anywhere public).
-    private var hasPhotos: Bool { cast?.seats.contains { $0.people.contains { $0.imageData != nil } } ?? false }
+    private var hasPhotos: Bool { numbers.contains { person(for: $0)?.imageData != nil } }
     private var withoutConsent: Int {
-        cast.map { c in c.seats.compactMap { c.person(for: $0.number) }.filter { $0.imageData != nil && !$0.mayPublish }.count } ?? 0
+        numbers.compactMap(person(for:)).filter { $0.imageData != nil && !$0.mayPublish }.count
     }
+    /// Every number the play draws, and every role of the team's breakdown.
+    private var numbers: [Int] {
+        let drawn = play.sortedParts.flatMap { $0.sortedSteps.flatMap { $0.diagram.offense.map(\.number) } }
+        return Set(drawn + (cast?.seats.map(\.number) ?? [])).sorted()
+    }
+    /// Who stands at a number: the coach's pick for this sheet, else the
+    /// team breakdown's player.
+    private func person(for number: Int) -> TeamPlayCast.Person? {
+        if let id = assigned[number], let p = dataManager.playPerson(id: id, chinese: chinese) { return p }
+        return cast?.person(for: number)
+    }
+    private var hasPeople: Bool { numbers.contains { person(for: $0) != nil } }
     private var ready: Bool { !hasDefense || defenders != nil }
 
     var body: some View {
@@ -199,12 +217,13 @@ struct PlaySheetShareSheet: View {
                 .padding(.vertical, 12)
                 .filmRoomPage()
             Form {
-                if let cast, cast.hasPeople {
+                assignSection
+                if hasPeople {
                     Section(isChinese ? "战术单" : "Sheet") {
                         Picker(isChinese ? "给谁" : "For", selection: $kind) {
                             Text(isChinese ? "全队" : "The team").tag(Kind.team)
-                            ForEach(cast.seats.filter { !$0.people.isEmpty }) { seat in
-                                Text("\(seat.number) · \(cast.person(for: seat.number)?.name ?? "")").tag(Kind.player(seat.number))
+                            ForEach(numbers.filter { person(for: $0) != nil }, id: \.self) { number in
+                                Text("\(number) · \(person(for: number)?.name ?? "")").tag(Kind.player(number))
                             }
                             Text(isChinese ? "每人一份" : "Sheets for everyone").tag(Kind.everyone)
                         }
@@ -275,14 +294,22 @@ struct PlaySheetShareSheet: View {
             .sheet(isPresented: Binding(get: { sharing != nil }, set: { if !$0 { sharing = nil } })) {
                 if let sharing { ShareSheet(items: sharing) }
             }
+            .sheet(item: $picking) { target in
+                PlayPersonPicker(number: target.number, current: assigned[target.number] ?? cast?.person(for: target.number)?.id,
+                                 standing: standing) { id in
+                    assign(id, to: target.number)
+                }
+                .environmentObject(dataManager)
+            }
         }
         .presentationSizing(.page)
         .onAppear {
             cast = teamId.flatMap { dataManager.teamPlayCast(teamId: $0, ref: play.planRef, chinese: chinese) }
-            if let cast {
-                people = cast.hasPeople
-                if let initialFocus, cast.person(for: initialFocus) != nil { kind = .player(initialFocus) }
-            }
+            // People who have since been deleted leave their number.
+            assigned = PlaySheetAssignments.stored(play: play.planRef.key, team: teamId)
+                .filter { dataManager.playPerson(id: $0.value, chinese: chinese) != nil }
+            people = hasPeople
+            if let initialFocus, person(for: initialFocus) != nil { kind = .player(initialFocus) }
             render()
             #if DEBUG
             debugExport()
@@ -293,6 +320,79 @@ struct PlaySheetShareSheet: View {
         .onChange(of: people) { render() }
         .onChange(of: photos) { render() }
         .onChange(of: style) { render() }
+        .onChange(of: assigned) { render() }
+    }
+
+    // MARK: - Anyone on a number
+
+    /// Number → who the picker should show as already standing somewhere.
+    private var standing: [UUID: Int] {
+        var out: [UUID: Int] = [:]
+        for n in numbers { if let p = person(for: n) { out[p.id] = n } }
+        return out
+    }
+
+    private func assign(_ id: UUID?, to number: Int) {
+        // A player sheet for someone who just left their number falls back
+        // to the team's.
+        assigned = PlaySheetAssignments.assigning(id, to: number, in: assigned)
+        PlaySheetAssignments.store(assigned, play: play.planRef.key, team: teamId)
+        if id != nil { people = true }
+        if !hasPeople { people = false }
+        if case .player(let n) = kind, person(for: n) == nil { kind = .team }
+        if kind == .everyone, !hasPeople { kind = .team }
+    }
+
+    /// PLAYERS ON THE COURT: one row a number; a tap picks any athlete or
+    /// coach, whose photo then stands in for the number.
+    private var assignSection: some View {
+        Section {
+            ForEach(numbers, id: \.self) { number in
+                let who = person(for: number)
+                HStack(spacing: 12) {
+                    Button { picking = PickedNumber(number: number) } label: {
+                        HStack(spacing: 12) {
+                            Text(verbatim: "\(number)")
+                                .font(.subheadline.weight(.bold)).monospacedDigit()
+                                .frame(width: 26, height: 26)
+                                .background(Circle().strokeBorder(Color.primary.opacity(0.55), lineWidth: 1.5))
+                            if let who {
+                                PlayPersonFace(person: who, size: 34)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(verbatim: who.name).foregroundStyle(.primary)
+                                    if let second = who.secondName, !second.isEmpty {
+                                        Text(verbatim: second).font(.caption).foregroundStyle(.secondary)
+                                    } else if who.isCoach {
+                                        Text(isChinese ? "教练" : "Coach").font(.caption).foregroundStyle(.secondary)
+                                    }
+                                }
+                            } else {
+                                Text(isChinese ? "选择学员或教练" : "Choose an athlete or coach").foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("playSheet.assign.\(number)")
+                    if assigned[number] != nil {
+                        Button { assign(nil, to: number) } label: {
+                            Image(systemName: "xmark.circle.fill").font(.title3).foregroundStyle(.tertiary)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(isChinese ? "恢复为号码 \(number)" : "Back to number \(number)")
+                        .accessibilityIdentifier("playSheet.assign.clear.\(number)")
+                    } else {
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    }
+                }
+            }
+        } header: {
+            Text(isChinese ? "场上球员" : "Players on the court")
+        } footer: {
+            Text(isChinese ? "任何学员或教练都可以站到一个号位上：球场上该号码换成其头像。仅保存在本设备上的这套战术里。"
+                           : "Put any athlete or coach on a number: their photo stands in for it on the court. Remembered for this play on this device.")
+        }
     }
 
     /// Always in reach under the options.
@@ -340,12 +440,13 @@ struct PlaySheetShareSheet: View {
 
     private func sheets() -> [PlaySheet] {
         let zh = chinese
-        let bubbles = people ? (cast?.bubbles(photos: photos, onlyConsented: false) ?? [:]) : [:]
-        let roles: [PlaySheet.Role] = {
-            let numbers = play.conceptPart?.sortedSteps.first?.diagram.offense.map(\.number).sorted() ?? []
-            let all = Set(numbers + (cast?.seats.map(\.number) ?? [])).sorted()
-            return all.map { PlaySheet.Role(number: $0, name: people ? cast?.person(for: $0)?.name : nil) }
-        }()
+        var bubbles: [Int: PlayBubble] = [:]
+        if people {
+            for n in numbers {
+                if let p = person(for: n) { bubbles[n] = TeamPlayCast.bubble(number: n, person: p, photo: photos) }
+            }
+        }
+        let roles = numbers.map { PlaySheet.Role(number: $0, name: people ? person(for: $0)?.name : nil) }
         var base = PlaySheet(
             playName: play.name, category: play.category, court: play.court,
             situation: play.situation, idea: play.concept, parts: PlaySheet.parts(of: play),
@@ -357,7 +458,7 @@ struct PlaySheetShareSheet: View {
             var s = base
             s.focus = n
             let seat = cast?.seats.first { $0.number == n }
-            s.focusName = cast?.person(for: n)?.name
+            s.focusName = person(for: n)?.name
             s.focusStandard = seat?.standard ?? ""
             s.focusDrills = seat?.drillNames ?? []
             return s
@@ -366,8 +467,8 @@ struct PlaySheetShareSheet: View {
         case .team: return [base]
         case .player(let n): return [forPlayer(n)]
         case .everyone:
-            let numbers = cast?.seats.filter { !$0.people.isEmpty }.map(\.number) ?? []
-            return numbers.isEmpty ? [base] : numbers.map(forPlayer)
+            let filled = numbers.filter { person(for: $0) != nil }
+            return filled.isEmpty ? [base] : filled.map(forPlayer)
         }
     }
 
@@ -380,7 +481,7 @@ struct PlaySheetShareSheet: View {
         defenders = ProcessInfo.processInfo.environment["HOOPWISE_PLAYSHEET_DEFENSE"] != "0"
         photos = true
         switch which {
-        case "player": kind = cast?.seats.first(where: { !$0.people.isEmpty }).map { .player($0.number) } ?? .team
+        case "player": kind = numbers.first(where: { person(for: $0) != nil }).map { .player($0) } ?? .team
         case "everyone": kind = .everyone
         default: kind = .team
         }
@@ -399,7 +500,7 @@ struct PlaySheetShareSheet: View {
     private var fileStem: String {
         var parts = [play.name]
         if let team = team?.name { parts.append(team) }
-        if case .player(let n) = kind, let name = cast?.person(for: n)?.name { parts.append(name) }
+        if case .player(let n) = kind, let name = person(for: n)?.name { parts.append(name) }
         let raw = parts.joined(separator: "_")
         return raw.components(separatedBy: CharacterSet(charactersIn: "/\\:?%*|\"<>")).joined(separator: "-")
     }

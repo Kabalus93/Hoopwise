@@ -16,10 +16,7 @@ struct StudentMultiPickerView: View {
         if searchText.isEmpty {
             return students.sorted { $0.name < $1.name }
         }
-        return students.filter {
-            $0.name.localizedStandardContains(searchText) ||
-            ($0.chineseName ?? "").localizedStandardContains(searchText)
-        }.sorted { $0.name < $1.name }
+        return students.filter { $0.matchesSearch(searchText) }.sorted { $0.name < $1.name }
     }
     
     var body: some View {

@@ -130,6 +130,9 @@ struct HomeSearchIndex {
         let text: String
         /// Folded name alone (ranking).
         let name: String
+        /// Letters and digits only, where a person's name can be in the text
+        /// (a private client's class, a session): "qidong" finds "Qí Dōng".
+        var compact: String = ""
     }
     var sessions: [Item<SessionEvent>] = []
     var programs: [Item<Program>] = []
@@ -144,6 +147,11 @@ struct HomeSearchIndex {
     /// Every word of the query somewhere in `text`.
     static func matches(_ words: [String], _ text: String) -> Bool {
         words.allSatisfy { text.contains($0) }
+    }
+
+    /// Every word found, or the whole query found in one piece.
+    static func matches<V>(_ words: [String], piece: String, _ item: Item<V>) -> Bool {
+        matches(words, item.text) || (!piece.isEmpty && item.compact.contains(piece))
     }
 
     static func words(_ query: String) -> [String] {
@@ -358,12 +366,15 @@ struct HomeSearchView: View {
         var index = HomeSearchIndex()
         index.sessions = dataManager.cachedSessionEvents.map { session in
             let program = session.programId.flatMap { programNames[$0] } ?? ""
-            return .init(value: session, text: fold([session.title, program, session.location ?? ""].joined(separator: " ")),
-                         name: fold(session.title))
+            let text = [session.title, program, session.location ?? ""].joined(separator: " ")
+            return .init(value: session, text: fold(text), name: fold(session.title), compact: SearchText.compact(text))
         }
-        index.programs = dataManager.programs.map { .init(value: $0, text: fold($0.name), name: fold($0.name)) }
+        index.programs = dataManager.programs.map {
+            .init(value: $0, text: fold($0.name), name: fold($0.name), compact: SearchText.compact($0.name))
+        }
         index.teams = dataManager.teams.map { team in
-            .init(value: team, text: fold([team.name, team.shortName].joined(separator: " ")), name: fold(team.name))
+            let text = [team.name, team.shortName].joined(separator: " ")
+            return .init(value: team, text: fold(text), name: fold(team.name), compact: SearchText.compact(text))
         }
         let plays = (try? modelContext.fetch(FetchDescriptor<JournalPlay>(sortBy: [SortDescriptor(\.name)]))) ?? []
         index.plays = plays.map { play in
@@ -420,12 +431,13 @@ struct HomeSearchView: View {
 
         let words = HomeSearchIndex.words(q)
         let folded = HomeSearchIndex.fold(q)
+        let piece = SearchText.compact(q)
         let idx = index ?? HomeSearchIndex()
 
         // Sessions: name, program, venue — upcoming soonest first, then the
         // most recent.
         let now = Date()
-        let sessions = idx.sessions.filter { HomeSearchIndex.matches(words, $0.text) }.map(\.value)
+        let sessions = idx.sessions.filter { HomeSearchIndex.matches(words, piece: piece, $0) }.map(\.value)
             .sorted { a, b in
                 let au = a.startTime >= now, bu = b.startTime >= now
                 if au != bu { return au }
@@ -439,7 +451,7 @@ struct HomeSearchView: View {
         })
 
         add(.programs, idx.programs
-            .filter { HomeSearchIndex.matches(words, $0.text) }
+            .filter { HomeSearchIndex.matches(words, piece: piece, $0) }
             .sorted { ($0.name.hasPrefix(folded) ? 0 : 1, $0.name) < ($1.name.hasPrefix(folded) ? 0 : 1, $1.name) }
             .map(\.value)
             .map { program in
@@ -450,7 +462,7 @@ struct HomeSearchView: View {
             })
 
         add(.teams, idx.teams
-            .filter { HomeSearchIndex.matches(words, $0.text) }
+            .filter { HomeSearchIndex.matches(words, piece: piece, $0) }
             .map(\.value)
             .map { team in
                 HomeSearch.Hit(id: "t\(team.id)", title: team.name,

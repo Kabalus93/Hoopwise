@@ -652,13 +652,18 @@ struct JournalPlayDiagramView: View {
             // line starts there, with nothing to stand clear of.
             let standing = diagram.offense.first { $0.number == action.player }
                 .map { hypot($0.at.x - action.path[0].x, $0.at.y - action.path[0].y) < 0.3 } ?? true
+            // A photo in place of the number (a sheet with people on it) is a
+            // wider circle: lines leave it, and a pass stops at its edge.
+            let photo = (JournalPlayCourt.Sheet.clearance * 1.25 + 0.1) * s
             if standing {
-                let start = (holds ? JournalPlayCourt.Sheet.ringRadius + 0.1 : JournalPlayCourt.Sheet.numberClearance) * s
+                let start = bubbles[action.player] != nil ? photo
+                    : (holds ? JournalPlayCourt.Sheet.ringRadius + 0.1 : JournalPlayCourt.Sheet.numberClearance) * s
                 points[0] = Self.moved(points[0], toward: points[1], by: start)
             }
             let n = points.count - 1
             if action.kind == .pass || action.kind == .shot {
-                let gap = action.kind == .pass ? JournalPlayCourt.Sheet.passReach * s : JournalPlayCourt.Sheet.shotReach * s
+                var gap = action.kind == .pass ? JournalPlayCourt.Sheet.passReach * s : JournalPlayCourt.Sheet.shotReach * s
+                if action.kind == .pass, let to = action.receiver, bubbles[to] != nil { gap = photo }
                 points[n] = Self.moved(points[n], toward: points[n - 1], by: gap)
             }
         } else {

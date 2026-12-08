@@ -5381,6 +5381,31 @@ consent.
   frame and covered a number drawn first) — the number is drawn after the
   court. PlaySheetTests.sheetsAreA4AndAWrinkleFollowsWhenItFits (writes
   flow-sheet.pdf / .jpg with the render flag).
+  ANYONE ON A NUMBER (8 Dec 2026, Luther: "on the export setup page, give
+  me an option where I can assign any athlete or coach to a player on the
+  court, so the number would show the profile picture. Navigating the list
+  … by either names, class, or coach. It would carry a search bar").
+  PlaySheetShareSheet opens on PLAYERS ON THE COURT: a row a number
+  (`playSheet.assign.<n>`; ✕ `playSheet.assign.clear.<n>` = back to the
+  number) → `PlayPersonPicker` (Views/Plays/PlayPersonPicker.swift): every
+  athlete and active organization coach, By name (A–Z, pinyin initial) | By
+  class (each class's roster, private clients together, "Not in a class",
+  Coaches) | By coach (each coach, then the athletes of the classes they
+  run; "No coach assigned") — `playPerson.arrangement`, remembered —, a
+  search bar, rows `playPerson.row` ("on 2" when they already stand
+  somewhere: picking moves them), `playPerson.clear`. The pick shows as
+  their photo (initials without one) on every court of the sheet and their
+  name in the Players line; "For" (the team / that player / everyone),
+  Numbers | Players and Include photos now appear as soon as anyone stands
+  at a number, with or without a team. `PlaySheetAssignments` (PlayBubbles.
+  swift): number → person id, DEVICE-LOCAL per play and team
+  (`playSheet.assigned.<team|hub>.<play key>`); it wins over the team
+  breakdown's player for that number and never changes the breakdown.
+  `DataManager.playPerson(id:chinese:)`. In Classic a line leaves a photo at
+  its edge and a pass stops there. DEBUG HOOPWISE_PLAYSHEET_HUB=1 (shot
+  playSheet) opens the page with no team. Seen on the iPad mini simulator
+  (sample season: initials, no photos). NOT seen: a real photo on a printed
+  court, the phone, the Mac. Tests: SearchTextTests, PlaySheetAssignUITests.
 - PLAY DRAWING THEMES — HOOPWISE | CLASSIC (7 Dec 2026, Luther: "add this
   style to hoopwise play editor as a theme … one would be original Hoopwise
   style and the other be this style let's call it classic … the
@@ -7492,6 +7517,27 @@ completed sample session is more than ten days old the sample is deleted and
 written again around today. Not seeded by HOOPWISE_SCREENSHOT_STORE=1 alone
 (App Store screenshots keep their own data). To turn it off for a simulator,
 delete the marker file.
+
+## Name search: tones and spaces never matter (8 Dec 2026, Luther)
+"App wide, search bars should ignore the tones and spaces when searching for
+Pinyin names. Example: writing qidong should still show Qí Dōng Dōng."
+- THE RULE lives in Utilities/NameIndex.swift. `NameIndex.matches` also
+  compares with everything but letters and digits taken out of both sides
+  (`compactBlob`), so "qidong", "qi dong", "qídōng", the hanzi and the
+  initials all find the athlete. `Student.matchesSearch(_:)` /
+  `StaffCoach.matchesSearch(_:)` are what a screen calls;
+  `SearchText.matches(text, query)` is the same rule for text that can hold a
+  name (a class's name, a venue, a session title).
+- NEVER search a person's name with `localizedStandardContains`, `.contains`
+  on a lowercased string or a hand-rolled fold — they ignore tones at best,
+  never spaces, and never find a hanzi name by its pinyin. Twelve screens did
+  (the Athletes list, the athlete pickers, Add Athlete, the session's Manage
+  Students, Today's athletes, transfer, the Hub's private-client picker,
+  Organization, the class list); all call the rule now. Home search's
+  sessions, classes and teams match in one piece too (`Item.compact`).
+- Not changed: drills, plays, lexicon and phases search (not names), the
+  Claude connector's lookups (already NameIndex for athletes).
+Tests: SearchTextTests.
 
 ## Build commands — ALWAYS through ~/.claude/bin/xcb (4 Dec 2026, Luther)
 The Mac has 16 GB. On 4 Dec 2026 three Claude sessions built at once: five

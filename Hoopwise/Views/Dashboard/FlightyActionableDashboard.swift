@@ -1640,10 +1640,7 @@ struct AllPlayersSheet: View {
 
     private var filtered: [Student] {
         guard !searchText.isEmpty else { return players }
-        return players.filter {
-            $0.name.localizedStandardContains(searchText)
-                || ($0.chineseName ?? "").localizedStandardContains(searchText)
-        }
+        return players.filter { $0.matchesSearch(searchText) }
     }
 
     var body: some View {

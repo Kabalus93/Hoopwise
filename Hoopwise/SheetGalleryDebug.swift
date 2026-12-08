@@ -680,6 +680,7 @@ enum SheetGalleryDebug {
             // follows role n); =playSheet the share sheet, and with
             // HOOPWISE_PLAYSHEET_EXPORT=team|player|everyone it writes
             // playsheet.pdf + playsheet.jpg to the App Group Library/Caches.
+            // HOOPWISE_PLAYSHEET_HUB=1 opens it with no team.
             if ScreenshotStore.isActive, TeamPracticeDemo.seed(dm) != nil,
                let team = dm.teams.first(where: { $0.name == TeamPracticeDemo.teamName }),
                let key = team.playbook.focus.first,
@@ -691,7 +692,8 @@ enum SheetGalleryDebug {
                 if shot == "teamPlay" {
                     NavigationStack { PlayBreakdownView(teamId: team.id, ref: play.planRef, debugFollow: env["HOOPWISE_TEAMPLAY_FOLLOW"].flatMap(Int.init)) }
                 } else {
-                    PlaySheetShareSheet(play: play, teamId: team.id, initialFocus: nil)
+                    // HOOPWISE_PLAYSHEET_HUB=1: as exported from Hub → Plays (no team).
+                    PlaySheetShareSheet(play: play, teamId: env["HOOPWISE_PLAYSHEET_HUB"] == "1" ? nil : team.id, initialFocus: nil)
                 }
             } else {
                 missing("teamPlay: needs HOOPWISE_SCREENSHOT_STORE=1")
