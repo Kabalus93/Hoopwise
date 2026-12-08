@@ -153,10 +153,10 @@ enum FilmRoomPlace: Int, CaseIterable, Identifiable {
         case .hub: chinese ? "收入" : "Revenue"
         case .plays: chinese ? "战术" : "Plays"
         case .drills: chinese ? "训练" : "Drills"
-        case .lexicon: chinese ? "术语" : "Lexicon"
+        case .lexicon: chinese ? "术语词典" : "Glossary"
         case .teams: chinese ? "球队" : "Teams"
-        case .organization: chinese ? "机构" : "Organization"
-        case .ageCategories: chinese ? "年龄组" : "Age categories"
+        case .organization: chinese ? "教练与场馆" : "Staff & venues"
+        case .ageCategories: chinese ? "训练指南" : "Guide"
         }
     }
 

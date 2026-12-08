@@ -2140,6 +2140,33 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   Identifiers hub.plays / hub.drills / hub.lexicon / hub.teams /
   hub.organization / hub.revenue. Tests: PlaysUITests (Drills,
   Organization open), TeamsUITests, LexiconUITests, OrganizationUITests.
+- THE HUB AS A QUIET LIST (8 Dec 2026, Luther, picking direction A of two
+  canvas mockups — claude.ai/artifact/B7Kb8dDVmJK6HBJs2nkveZ — after calling
+  the icons "absolutely tasteless", the header "massive" and the
+  private-lessons card a hero). REPLACES the court hero and the tiles above:
+  a plain large "Hub" title (nav bar hidden; the theme switch stays, top
+  right), then three groups named for what they are for — TACTICS (Plays,
+  Coach board — a Resume pill while a drawing waits), TRAINING (Drills,
+  Glossary, Guide across with the ages' colours) and CLUB (Teams, Staff &
+  venues, then PRIVATE LESSONS as its own block: the top line opens Revenue —
+  bundles, this month, last month (wide only) — and under it each client with
+  a ring of the bundle left, nearest renewal first, "Renew soon" at ≤ 2, then
+  bundles used up in the last 30 days dimmed with "Renew?"
+  (`DataManager.recentlyUsedUpPrivateBundles`, also the Revenue page's), five
+  shown then "Show all N"; a row opens the contract card). Rows are 78 pt glass
+  cards, two a row in regular width, one a row on a phone. RENAMES, tile AND
+  page title AND Mac sidebar / Go menu: Lexicon → Glossary (术语词典),
+  Organization → Staff & venues (教练与场馆), Age categories → Guide (训练指南).
+  ICONS (HubGlyphs.swift, rewritten — "inspired by the Notion pack"): a
+  24-point grid, one 1.6 stroke, round caps and joins, each glyph in its own
+  Notion colour (darker shade in light, lighter in dark) on a 17 % tint of it
+  (`HubGlyphTile`): a play (O, cut, X), the coach board, a cone, a book with a
+  ribbon, a path to a flag, a jersey, the club house, a session pass.
+  Identifiers unchanged (hub.plays, hub.board, hub.drills, hub.lexicon,
+  hub.ages, hub.teams, hub.organization, hub.revenue, hub.client). Seen on the
+  iPad mini (dark) and the iPhone (light gallery sheet); PlaysUITests.
+  testHubCardsOpen and AgeCategoryGuideUITests' Hub tile test pass. Not seen:
+  the Mac, Chinese, more than one client.
 - DELETE AN ATHLETE (15 November 2026, Luther: "I have no ability to
   delete students"). It existed only behind Athletes → + → Select Multiple.
   Edit Athlete (EditStudentView, existing athletes) ends with a red DELETE

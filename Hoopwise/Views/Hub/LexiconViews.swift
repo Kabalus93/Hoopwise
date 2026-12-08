@@ -59,7 +59,7 @@ struct LexiconScreen: View {
                 results
             }
         }
-        .navigationTitle(isChinese ? "术语词典" : "Lexicon")
+        .navigationTitle(isChinese ? "术语词典" : "Glossary")
         .searchable(text: $search, prompt: isChinese ? "搜索术语、别名、定义" : "Search terms, other names, definitions")
         .accessibilityIdentifier("lexicon.screen")
     }

@@ -185,7 +185,7 @@ struct OrganizationView: View {
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { pageWidth = $0 }
             }
         }
-        .navigationTitle(isChinese ? "组织" : "Organization")
+        .navigationTitle(isChinese ? "教练与场馆" : "Staff & venues")
         .navigationBarTitleDisplayModeCompat(.large)
         .searchable(text: $searchText, prompt: isChinese ? "搜索教练、场地、学校" : "Search coaches, venues, schools")
         .sheet(isPresented: $showingAddCoach) { AddEditCoachView(coach: nil) }

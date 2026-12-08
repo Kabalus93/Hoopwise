@@ -1,160 +1,173 @@
 import SwiftUI
+import UIKit
 
-/// The Hub's own icons, drawn to the play editor's tool standard (18 Nov
-/// 2026, Luther: "give these icons the same treatment as the tools icon" —
-/// EditorToolGlyph): one unit grid, ONE stroke weight (1/12 of the side,
-/// never under 1.5 pt), round caps and joins, no tinted fills, the same
-/// filled dart arrowhead, and the diagram's one colour cue — the offensive
-/// player's ring in blue. A play, a cone, a book, a jersey, an org chart, a
-/// board.
+/// The Hub's icons (8 Dec 2026, Luther: the old ones were "absolutely
+/// tasteless" — "icon quality should be top notch, try inspiring from the
+/// Notion pack"). Drawn on a 24-point grid with ONE thin stroke (1.6 of 24),
+/// round caps and joins, no fills; each glyph in its own colour (Notion's
+/// palette, a lighter shade in the dark) on a soft tint of that colour.
+/// What each one is: a play (an O, its cut, an X), the coach board, a
+/// training cone, a book with its ribbon (Glossary), a path to a flag
+/// (Guide), a jersey, the club house (Staff & venues), a session pass
+/// (Private lessons).
 struct HubGlyph: View {
-    enum Kind { case plays, teams, lexicon, drills, organization, board, ages }
+    enum Kind: CaseIterable { case plays, board, drills, glossary, guide, teams, staff, privateLessons }
 
     let kind: Kind
-    var tint: Color = .primary
+    /// nil = the kind's own colour.
+    var tint: Color? = nil
     var size: CGFloat = 26
 
     var body: some View {
         Canvas { context, canvas in
-            let s = min(canvas.width, canvas.height)
-            let ink = GraphicsContext.Shading.color(tint)
-            let blue = GraphicsContext.Shading.color(JPalette.play)
-            let weight = max(1.5, s / 12)
-            let stroke = StrokeStyle(lineWidth: weight, lineCap: .round, lineJoin: .round)
+            let s = min(canvas.width, canvas.height) / 24
+            let ink = GraphicsContext.Shading.color(tint ?? kind.color)
+            let stroke = StrokeStyle(lineWidth: 1.6 * s, lineCap: .round, lineJoin: .round)
             func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * s, y: y * s) }
-            func circle(_ c: CGPoint, _ r: CGFloat) -> Path {
-                Path(ellipseIn: CGRect(x: c.x - r * s, y: c.y - r * s, width: 2 * r * s, height: 2 * r * s))
+            func circle(_ x: CGFloat, _ y: CGFloat, _ r: CGFloat) -> Path {
+                Path(ellipseIn: CGRect(x: (x - r) * s, y: (y - r) * s, width: 2 * r * s, height: 2 * r * s))
             }
-            /// The house dart (EditorToolGlyph's), tip at `tip`, arriving from `from`.
-            func head(from: CGPoint, tip: CGPoint) {
-                let a = atan2(tip.y - from.y, tip.x - from.x)
-                let length = s * 0.26, half = s * 0.13
-                let back = CGPoint(x: tip.x - cos(a) * length, y: tip.y - sin(a) * length)
-                let notch = CGPoint(x: tip.x - cos(a) * length * 0.72, y: tip.y - sin(a) * length * 0.72)
-                var dart = Path()
-                dart.move(to: tip)
-                dart.addLine(to: CGPoint(x: back.x + sin(a) * half, y: back.y - cos(a) * half))
-                dart.addLine(to: notch)
-                dart.addLine(to: CGPoint(x: back.x - sin(a) * half, y: back.y + cos(a) * half))
-                dart.closeSubpath()
-                context.fill(dart, with: ink)
-                context.stroke(dart, with: ink, style: StrokeStyle(lineWidth: weight * 0.5, lineJoin: .round))
+            func line(_ points: [(CGFloat, CGFloat)]) -> Path {
+                var path = Path()
+                path.addLines(points.map { p($0.0, $0.1) })
+                return path
             }
-            func x(at c: CGPoint, _ r: CGFloat) {
-                var mark = Path()
-                mark.move(to: CGPoint(x: c.x - r * s, y: c.y - r * s)); mark.addLine(to: CGPoint(x: c.x + r * s, y: c.y + r * s))
-                mark.move(to: CGPoint(x: c.x + r * s, y: c.y - r * s)); mark.addLine(to: CGPoint(x: c.x - r * s, y: c.y + r * s))
-                context.stroke(mark, with: ink, style: stroke)
-            }
+            func draw(_ path: Path) { context.stroke(path, with: ink, style: stroke) }
 
             switch kind {
             case .plays:
-                // O cuts around the X: a smooth run ending in the dart.
-                context.stroke(circle(p(0.22, 0.76), 0.15), with: blue, style: stroke)
-                let from = p(0.30, 0.59), tip = p(0.90, 0.14), bend = p(0.34, 0.14)
-                var run = Path()
-                run.move(to: from)
-                // Stop under the dart, along the way the curve arrives.
-                let a = atan2(tip.y - bend.y, tip.x - bend.x)
-                run.addQuadCurve(to: CGPoint(x: tip.x - cos(a) * s * 0.18, y: tip.y - sin(a) * s * 0.18), control: bend)
-                context.stroke(run, with: ink, style: stroke)
-                head(from: bend, tip: tip)
-                x(at: p(0.74, 0.76), 0.12)
-
-            case .drills:
-                // A training cone: body, one band, the base (the Cone tool).
-                var body = Path()
-                body.move(to: p(0.5, 0.12))
-                body.addLine(to: p(0.74, 0.78))
-                body.addLine(to: p(0.26, 0.78))
-                body.closeSubpath()
-                context.stroke(body, with: ink, style: stroke)
-                var lines = Path()
-                lines.move(to: p(0.38, 0.46)); lines.addLine(to: p(0.62, 0.46))
-                lines.move(to: p(0.12, 0.88)); lines.addLine(to: p(0.88, 0.88))
-                context.stroke(lines, with: ink, style: stroke)
-
-            case .lexicon:
-                // An open book: two pages from one spine, a line of text each.
-                var book = Path()
-                book.move(to: p(0.5, 0.24))
-                book.addQuadCurve(to: p(0.10, 0.20), control: p(0.30, 0.12))
-                book.addLine(to: p(0.10, 0.78))
-                book.addQuadCurve(to: p(0.5, 0.84), control: p(0.30, 0.70))
-                book.addQuadCurve(to: p(0.90, 0.78), control: p(0.70, 0.70))
-                book.addLine(to: p(0.90, 0.20))
-                book.addQuadCurve(to: p(0.5, 0.24), control: p(0.70, 0.12))
-                book.move(to: p(0.5, 0.24)); book.addLine(to: p(0.5, 0.84))
-                context.stroke(book, with: ink, style: stroke)
-                var text = Path()
-                text.move(to: p(0.22, 0.40)); text.addLine(to: p(0.38, 0.42))
-                text.move(to: p(0.22, 0.56)); text.addLine(to: p(0.38, 0.58))
-                text.move(to: p(0.62, 0.42)); text.addLine(to: p(0.78, 0.40))
-                text.move(to: p(0.62, 0.58)); text.addLine(to: p(0.78, 0.56))
-                context.stroke(text, with: ink, style: StrokeStyle(lineWidth: weight * 0.8, lineCap: .round))
-
-            case .teams:
-                // A tank-top jersey: straps, scoop neck, armholes, hem.
-                var jersey = Path()
-                jersey.move(to: p(0.30, 0.10))
-                jersey.addLine(to: p(0.38, 0.10))
-                jersey.addQuadCurve(to: p(0.62, 0.10), control: p(0.50, 0.34))
-                jersey.addLine(to: p(0.70, 0.10))
-                jersey.addQuadCurve(to: p(0.84, 0.40), control: p(0.70, 0.36))
-                jersey.addLine(to: p(0.84, 0.90))
-                jersey.addLine(to: p(0.16, 0.90))
-                jersey.addLine(to: p(0.16, 0.40))
-                jersey.addQuadCurve(to: p(0.30, 0.10), control: p(0.30, 0.36))
-                jersey.closeSubpath()
-                context.stroke(jersey, with: ink, style: stroke)
-                context.draw(Text("23").font(.system(size: s * 0.30, weight: .bold, design: .rounded))
-                                .foregroundStyle(tint),
-                             at: p(0.5, 0.62))
-
-            case .organization:
-                // An org chart: one node over two.
-                let node = CGSize(width: 0.30 * s, height: 0.22 * s)
-                let nodes = [p(0.35, 0.08), p(0.06, 0.70), p(0.64, 0.70)].map {
-                    Path(roundedRect: CGRect(origin: $0, size: node), cornerRadius: 0.06 * s, style: .continuous)
-                }
-                for n in nodes { context.stroke(n, with: ink, style: stroke) }
-                var links = Path()
-                links.move(to: p(0.50, 0.30)); links.addLine(to: p(0.50, 0.50))
-                links.move(to: p(0.21, 0.70)); links.addLine(to: p(0.21, 0.50))
-                links.addLine(to: p(0.79, 0.50)); links.addLine(to: p(0.79, 0.70))
-                context.stroke(links, with: ink, style: stroke)
-
-            case .ages:
-                // Age categories (2 Dec 2026): steps climbing to the right —
-                // the Guide's pathway — and an O on the top step.
-                var steps = Path()
-                steps.move(to: p(0.10, 0.88))
-                steps.addLine(to: p(0.10, 0.68)); steps.addLine(to: p(0.36, 0.68))
-                steps.addLine(to: p(0.36, 0.50)); steps.addLine(to: p(0.62, 0.50))
-                steps.addLine(to: p(0.62, 0.32)); steps.addLine(to: p(0.90, 0.32))
-                steps.addLine(to: p(0.90, 0.88)); steps.closeSubpath()
-                context.stroke(steps, with: ink, style: stroke)
-                context.stroke(circle(p(0.76, 0.16), 0.08), with: blue, style: stroke)
+                draw(circle(6, 17.5, 2.4))
+                var cut = Path()
+                cut.move(to: p(7.6, 15.4))
+                cut.addCurve(to: p(15.6, 6), control1: p(8.8, 10.6), control2: p(11.6, 7.3))
+                draw(cut)
+                draw(line([(13, 4.9), (15.9, 5.9), (14.9, 8.8)]))
+                draw(line([(15.5, 15.5), (19.5, 19.5)]))
+                draw(line([(19.5, 15.5), (15.5, 19.5)]))
 
             case .board:
-                // A coach's board: the frame and its clip, an O, a dashed pass, an X.
-                let frame = Path(roundedRect: CGRect(x: 0.12 * s, y: 0.16 * s, width: 0.76 * s, height: 0.76 * s),
-                                 cornerRadius: 0.10 * s, style: .continuous)
-                context.stroke(frame, with: ink, style: stroke)
+                draw(Path(roundedRect: CGRect(x: 5 * s, y: 4.5 * s, width: 14 * s, height: 16.5 * s),
+                          cornerRadius: 3 * s, style: .continuous))
                 var clip = Path()
-                clip.move(to: p(0.38, 0.16)); clip.addLine(to: p(0.38, 0.08))
-                clip.addLine(to: p(0.62, 0.08)); clip.addLine(to: p(0.62, 0.16))
-                context.stroke(clip, with: ink, style: stroke)
-                context.stroke(circle(p(0.34, 0.68), 0.11), with: blue, style: stroke)
-                x(at: p(0.67, 0.42), 0.09)
+                clip.move(to: p(9, 4.5)); clip.addLine(to: p(9, 3.8))
+                clip.addQuadCurve(to: p(9.8, 3), control: p(9, 3))
+                clip.addLine(to: p(14.2, 3))
+                clip.addQuadCurve(to: p(15, 3.8), control: p(15, 3))
+                clip.addLine(to: p(15, 4.5))
+                draw(clip)
+                draw(line([(9.5, 9), (14.5, 9)]))
+                draw(line([(9.5, 12), (12.5, 12)]))
+                draw(line([(9.5, 21), (9.5, 17.4), (14.5, 17.4), (14.5, 21)]))
+
+            case .drills:
+                var cone = line([(10.3, 4.5), (13.7, 4.5), (17.4, 18), (6.6, 18)])
+                cone.closeSubpath()
+                draw(cone)
+                draw(line([(8.5, 11), (15.5, 11)]))
+                draw(Path(roundedRect: CGRect(x: 4 * s, y: 18 * s, width: 16 * s, height: 2.5 * s),
+                          cornerRadius: 1 * s, style: .continuous))
+
+            case .glossary:
+                var cover = Path()
+                cover.move(to: p(5.5, 19.5)); cover.addLine(to: p(5.5, 6))
+                cover.addQuadCurve(to: p(7, 4.5), control: p(5.5, 4.5))
+                cover.addLine(to: p(18.5, 4.5)); cover.addLine(to: p(18.5, 17.5))
+                draw(cover)
+                var pages = Path()
+                pages.move(to: p(18.5, 17.5)); pages.addLine(to: p(7.5, 17.5))
+                pages.addCurve(to: p(5.5, 19.5), control1: p(6.4, 17.5), control2: p(5.5, 18.4))
+                pages.addCurve(to: p(7.5, 21.5), control1: p(5.5, 20.6), control2: p(6.4, 21.5))
+                pages.addLine(to: p(18.5, 21.5))
+                draw(pages)
+                draw(line([(12.5, 4.5), (12.5, 11), (14.25, 9.7), (16, 11), (16, 4.5)]))
+
+            case .guide:
+                draw(circle(6, 18, 2))
+                let k: CGFloat = 1.517   // a quarter circle of radius 2.75
+                var path = Path()
+                path.move(to: p(8, 18)); path.addLine(to: p(15, 18))
+                path.addCurve(to: p(17.75, 15.25), control1: p(15 + k, 18), control2: p(17.75, 15.25 + k))
+                path.addCurve(to: p(15, 12.5), control1: p(17.75, 15.25 - k), control2: p(15 + k, 12.5))
+                path.addLine(to: p(9, 12.5))
+                path.addCurve(to: p(6.25, 9.75), control1: p(9 - k, 12.5), control2: p(6.25, 9.75 + k))
+                path.addCurve(to: p(9, 7), control1: p(6.25, 9.75 - k), control2: p(9 - k, 7))
+                path.addLine(to: p(14, 7))
+                draw(path)
+                draw(line([(17.5, 10), (17.5, 3.5), (20.5, 5.1), (17.5, 6.7)]))
+
+            case .teams:
+                draw(line([(9, 4), (5.2, 5.8), (3.5, 10), (6.3, 11.1), (6.3, 20),
+                           (17.7, 20), (17.7, 11.1), (20.5, 10), (18.8, 5.8), (15, 4)]))
+                var neck = Path()
+                neck.move(to: p(9, 4))
+                neck.addCurve(to: p(12, 6.3), control1: p(9.6, 5.5), control2: p(10.6, 6.3))
+                neck.addCurve(to: p(15, 4), control1: p(13.4, 6.3), control2: p(14.4, 5.5))
+                draw(neck)
+
+            case .staff:
+                draw(line([(3.5, 20.5), (20.5, 20.5)]))
+                draw(line([(5.5, 20.5), (5.5, 9.2), (12, 5), (18.5, 9.2), (18.5, 20.5)]))
+                draw(line([(10, 20.5), (10, 16), (14, 16), (14, 20.5)]))
+                context.fill(circle(9.5, 11.5, 1.1), with: ink)
+                context.fill(circle(14.5, 11.5, 1.1), with: ink)
+
+            case .privateLessons:
                 var pass = Path()
-                pass.move(to: p(0.44, 0.59))
-                pass.addLine(to: p(0.58, 0.50))
-                context.stroke(pass, with: ink, style: StrokeStyle(lineWidth: weight, lineCap: .round,
-                                                                   dash: [s * 0.05, s * 0.06]))
+                pass.move(to: p(4.5, 6.5)); pass.addLine(to: p(19.5, 6.5))
+                pass.addQuadCurve(to: p(20.5, 7.5), control: p(20.5, 6.5))
+                pass.addLine(to: p(20.5, 10))
+                pass.addCurve(to: p(18.5, 12), control1: p(19.4, 10), control2: p(18.5, 10.9))
+                pass.addCurve(to: p(20.5, 14), control1: p(18.5, 13.1), control2: p(19.4, 14))
+                pass.addLine(to: p(20.5, 16.5))
+                pass.addQuadCurve(to: p(19.5, 17.5), control: p(20.5, 17.5))
+                pass.addLine(to: p(4.5, 17.5))
+                pass.addQuadCurve(to: p(3.5, 16.5), control: p(3.5, 17.5))
+                pass.addLine(to: p(3.5, 14))
+                pass.addCurve(to: p(5.5, 12), control1: p(4.6, 14), control2: p(5.5, 13.1))
+                pass.addCurve(to: p(3.5, 10), control1: p(5.5, 10.9), control2: p(4.6, 10))
+                pass.addLine(to: p(3.5, 7.5))
+                pass.addQuadCurve(to: p(4.5, 6.5), control: p(3.5, 6.5))
+                pass.closeSubpath()
+                draw(pass)
+                context.stroke(line([(15, 6.5), (15, 17.5)]), with: ink,
+                               style: StrokeStyle(lineWidth: 1.6 * s, lineCap: .round, dash: [1.4 * s, 2.2 * s]))
+                draw(line([(7.5, 10.5), (11.5, 10.5)]))
+                draw(line([(7.5, 13.5), (10, 13.5)]))
             }
         }
         .frame(width: size, height: size)
         .accessibilityHidden(true)
+    }
+}
+
+extension HubGlyph.Kind {
+    /// Notion's colours: the darker shade in the light, the lighter in the dark.
+    var color: Color {
+        let (light, dark): (String, String) = {
+            switch self {
+            case .plays:          return ("#337EA9", "#529CCA")   // blue
+            case .board:          return ("#448361", "#4DAB9A")   // green
+            case .drills:         return ("#D9730D", "#FFA344")   // orange
+            case .glossary:       return ("#9F6B53", "#C29A84")   // brown
+            case .guide:          return ("#C14C8A", "#E255A1")   // pink
+            case .teams:          return ("#D44C47", "#FF7369")   // red
+            case .staff:          return ("#9065B0", "#A982E0")   // purple
+            case .privateLessons: return ("#CB912F", "#FFDC49")   // yellow
+            }
+        }()
+        return Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: dark)) : UIColor(Color(hex: light)) })
+    }
+}
+
+/// The glyph on a soft tint of its colour, the corner a quarter-ish of the side.
+struct HubGlyphTile: View {
+    let kind: HubGlyph.Kind
+    var size: CGFloat = 42
+
+    var body: some View {
+        HubGlyph(kind: kind, size: size * 0.62)
+            .frame(width: size, height: size)
+            .background(kind.color.opacity(0.17),
+                        in: RoundedRectangle(cornerRadius: size * 0.28, style: .continuous))
     }
 }

@@ -208,11 +208,11 @@ struct SAMApp: App {
                 Divider()
                 Button(zh ? "战术" : "Plays") { selectTab(4) }.keyboardShortcut("5")
                 Button(zh ? "训练" : "Drills") { selectTab(5) }.keyboardShortcut("6")
-                Button(zh ? "术语" : "Lexicon") { selectTab(6) }.keyboardShortcut("7")
-                Button(zh ? "年龄组" : "Age categories") { selectTab(9) }.keyboardShortcut("0")
+                Button(zh ? "术语词典" : "Glossary") { selectTab(6) }.keyboardShortcut("7")
+                Button(zh ? "训练指南" : "Guide") { selectTab(9) }.keyboardShortcut("0")
                 Divider()
                 Button(zh ? "球队" : "Teams") { selectTab(7) }.keyboardShortcut("8")
-                Button(zh ? "机构" : "Organization") { selectTab(8) }.keyboardShortcut("9")
+                Button(zh ? "教练与场馆" : "Staff & venues") { selectTab(8) }.keyboardShortcut("9")
             }
             // HELP ▸ where Claude is set up (the system Help had no book to open).
             CommandGroup(replacing: .help) {

@@ -253,7 +253,7 @@ struct AgeCategoriesScreen: View {
             .padding(.vertical, 12)
         }
         .guidePageColumn()
-        .navigationTitle(zhGuide ? "年龄组" : "Age categories")
+        .navigationTitle(zhGuide ? "训练指南" : "Guide")
         .sheet(isPresented: $adding) { AddEditCategoryView(category: nil) }
         .filmRoomPage()
         .accessibilityIdentifier("ages.screen")

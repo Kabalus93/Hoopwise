@@ -49,7 +49,7 @@ struct FlightyHubView: View {
 
     var body: some View {
         // Full page everywhere (15 Nov 2026, Luther: on the iPad "let the hub
-        // landing page be the full page rather than a side bar"); its tiles
+        // landing page be the full page rather than a side bar"); its rows
         // push their pages.
         NavigationStack { hubColumn }
             .fullScreenCover(isPresented: $boardOpen) {
@@ -58,98 +58,55 @@ struct FlightyHubView: View {
             }
     }
 
-    // THE HUB, REDESIGNED (15 November 2026, Luther: "the command center bar
-    // should be more like a header that occupies the upper half … change
-    // Coach to Drills … a better set of icons, bespoke to the app … the
-    // private class tracker deserves to be better presented"). A court hero
-    // in the session page's language carries the title and the PRIVATE
-    // LESSONS tracker (this month, against last month, six months of bars,
-    // bundles and sessions left); under it two groups of tiles with the
-    // Hub's own glyphs (HubGlyphs.swift): LIBRARY — Plays, Drills, Lexicon —
-    // and PEOPLE — Teams, Organization.
+    // THE HUB, A QUIET LIST (8 Dec 2026, Luther, choosing direction A of two
+    // mockups: the court hero was "massive", the private-lessons card a
+    // hero, the icons "tasteless"). A plain large title, then three groups
+    // named for what the tools are for — TACTICS (Plays, Coach board),
+    // TRAINING (Drills, Glossary, Guide), CLUB (Teams, Staff & venues,
+    // Private lessons with its clients listed in its own block) — as rows
+    // with the Hub's line icons on a soft tint (HubGlyphs.swift). Two
+    // columns in regular width, one on a phone.
     private var hubColumn: some View {
-        GeometryReader { outer in
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 22) {
-                    hubHero(topInset: outer.safeAreaInsets.top)
-                    navigationGrid
-                        .padding(.horizontal, 16)
-                    Spacer(minLength: 100)
-                }
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 28) {
+                header
+                tacticsSection
+                trainingSection
+                clubSection
+                Spacer(minLength: 100)
             }
-            .ignoresSafeArea(edges: .top)
-            .scrollEdgeEffectHidden(true, for: .top)
-            .filmRoomPage()
+            .padding(.horizontal, wide ? 28 : 16)
+            .padding(.top, 12)
+            .frame(maxWidth: 1100, alignment: .leading)
+            .frame(maxWidth: .infinity)
         }
+        .filmRoomPage()
+        .toolbar(.hidden, for: .navigationBar)
         .onReceive(timer) { _ in currentTime = Date() }
         // Revenue is a full page (15 Nov 2026, Luther: it opened in a popup).
         .navigationDestination(isPresented: $showingRevenueHistory) {
             MonthlyRevenueHistoryView(pushed: true)
                 .modifier(FilmRoomDestination())
         }
-        // A client in the header opens their private contract card: history,
-        // sessions, Schedule.
+        // A client opens their private contract card: history, sessions, Schedule.
         .sheet(item: $presentedClient) { contract in
             PrivateClientDetailSheet(contract: contract)
                 .environmentObject(dataManager)
         }
     }
 
-    // MARK: - Hero
-
+    private var wide: Bool { horizontalSizeClass == .regular }
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
-    /// Title on the left and the theme switch on one line on a phone, the
-    /// tracker under them; on a wide screen the switch top right, the title
-    /// bottom left and the tracker beside it.
-    private func hubHero(topInset: CGFloat) -> some View {
-        let wide = horizontalSizeClass == .regular
-        return Group {
-            if wide {
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack {
-                        Spacer()
-                        themeButton
-                    }
-                    Spacer(minLength: 24)
-                    HStack(alignment: .bottom, spacing: 28) {
-                        heroTitle
-                        Spacer(minLength: 0)
-                        privateLessonsPanel
-                            .frame(maxWidth: 560)
-                    }
-                }
-                .frame(minHeight: 300, alignment: .bottom)
-            } else {
-                VStack(alignment: .leading, spacing: 18) {
-                    HStack(alignment: .center) {
-                        heroTitle
-                        Spacer()
-                        themeButton
-                    }
-                    privateLessonsPanel
-                }
-            }
-        }
-        .padding(.horizontal, wide ? 32 : 20)
-        .padding(.top, topInset + (wide ? 20 : 12))
-        .padding(.bottom, wide ? 28 : 22)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            CardCourtBackground(color: Color(red: 0.08, green: 0.3, blue: 0.75), style: .fullCourt)
-        )
-        .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 28, bottomTrailingRadius: 28, style: .continuous))
-    }
+    // MARK: - Header
 
-    private var heroTitle: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(isChinese ? "控制中心" : "COMMAND CENTER")
-                .font(.caption.weight(.bold))
-                .tracking(1.2)
-                .foregroundStyle(.white.opacity(0.75))
+    private var header: some View {
+        HStack(alignment: .center) {
             Text(isChinese ? "中心" : "Hub")
                 .font(.largeTitle.weight(.bold))
-                .foregroundStyle(.white)
+                .accessibilityAddTraits(.isHeader)
+            Spacer()
+            themeButton
         }
     }
 
@@ -159,370 +116,370 @@ struct FlightyHubView: View {
         } label: {
             Image(systemName: themeManager.isDarkMode ? "moon.fill" : "sun.max.fill")
                 .font(.body.weight(.semibold))
-                .foregroundStyle(.white)
-                .frame(width: 40, height: 40)
+                .foregroundStyle(.primary)
+                .frame(width: 44, height: 44)
+                .background(Color.primary.opacity(0.08), in: Circle())
         }
         .buttonStyle(.plain)
-        .filmGlass(.regular.interactive(), in: .circle)
         .sensoryFeedback(.impact(weight: .light), trigger: themeManager.isDarkMode)
         .accessibilityLabel(isChinese ? "切换外观" : "Switch appearance")
-        // The Mac's film room is always dark: no switch there.
+        // The Mac's room follows the app's focus: no switch there.
         .opacity(FilmRoom.isOn ? 0 : 1)
         .allowsHitTesting(!FilmRoom.isOn)
         .accessibilityHidden(FilmRoom.isOn)
     }
 
-    // MARK: - Private lessons tracker
+    // MARK: - Sections
+
+    private var tacticsSection: some View {
+        let playCount = (try? modelContext.fetchCount(FetchDescriptor<JournalPlay>())) ?? 0
+        let boardWaiting = CoachBoardStore.load() != nil
+        return section(isChinese ? "战术" : "Tactics") {
+            pair {
+                NavigationLink(destination: JournalPlaysScreen()) {
+                    hubRow(.plays, title: jp("Plays"),
+                           detail: isChinese ? "\(playCount) 个战术" : "\(playCount) \(playCount == 1 ? "play" : "plays")")
+                }
+                .hubRowStyle()
+                .accessibilityIdentifier("hub.plays")
+            } _: {
+                // The Coach board (17 Nov 2026): a court that keeps what is
+                // drawn until Clear; Resume when a drawing is waiting.
+                Button { boardOpen = true } label: {
+                    hubRow(.board, title: isChinese ? "战术板" : "Coach board",
+                           detail: boardWaiting ? (isChinese ? "有未保存的画板" : "Drawing in progress")
+                                                : (isChinese ? "空白" : "Empty"),
+                           chevron: !boardWaiting) {
+                        if boardWaiting {
+                            Text(isChinese ? "继续" : "Resume")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(HubGlyph.Kind.board.color)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 6)
+                                .background(HubGlyph.Kind.board.color.opacity(0.16), in: Capsule())
+                        }
+                    }
+                }
+                .hubRowStyle()
+                .accessibilityIdentifier("hub.board")
+            }
+        }
+    }
+
+    private var trainingSection: some View {
+        let entries = Lexicon.shared.entryCount
+        let ages = dataManager.ageCategories
+        let pathways = Guide.shared.pathways.count
+        return section(isChinese ? "训练体系" : "Training") {
+            pair {
+                NavigationLink(destination: DrillsLibraryView()) {
+                    hubRow(.drills, title: isChinese ? "训练" : "Drills",
+                           detail: isChinese ? "\(dataManager.drills.count) 个训练" : "\(dataManager.drills.count) drills")
+                }
+                .hubRowStyle()
+                .accessibilityIdentifier("hub.drills")
+            } _: {
+                NavigationLink(destination: LexiconScreen()) {
+                    hubRow(.glossary, title: isChinese ? "术语词典" : "Glossary",
+                           detail: isChinese ? "\(entries) 个术语" : "\(entries) terms")
+                }
+                .hubRowStyle()
+                .accessibilityIdentifier("hub.lexicon")
+            }
+            // Age categories and the HoopWise Guide (2 Dec 2026), one row
+            // across, the ages' own colours on its right.
+            NavigationLink(destination: AgeCategoriesScreen()) {
+                hubRow(.guide, title: isChinese ? "训练指南" : "Guide",
+                       detail: isChinese ? "\(ages.count) 个年龄组 · \(pathways) 条路径"
+                                         : "\(ages.count) age groups · \(pathways) pathways") {
+                    if wide {
+                        HStack(spacing: 5) {
+                            ForEach(ages.sorted { $0.minAge < $1.minAge }) { age in
+                                Circle().fill(Color(hex: age.colorHex)).frame(width: 10, height: 10)
+                            }
+                        }
+                        .accessibilityHidden(true)
+                    }
+                }
+            }
+            .hubRowStyle()
+            .accessibilityIdentifier("hub.ages")
+        }
+    }
+
+    private var clubSection: some View {
+        let teams = dataManager.teams.count
+        let coaches = dataManager.staffCoaches.count
+        return section(isChinese ? "俱乐部" : "Club") {
+            pair {
+                NavigationLink(destination: TeamsScreen()) {
+                    hubRow(.teams, title: isChinese ? "球队" : "Teams",
+                           detail: isChinese ? "\(teams) 支球队" : "\(teams) \(teams == 1 ? "team" : "teams")")
+                }
+                .hubRowStyle()
+                .accessibilityIdentifier("hub.teams")
+            } _: {
+                NavigationLink(destination: OrganizationView()) {
+                    hubRow(.staff, title: isChinese ? "教练与场馆" : "Staff & venues",
+                           detail: isChinese ? "\(coaches) 名教练" : "\(coaches) \(coaches == 1 ? "coach" : "coaches")")
+                }
+                .hubRowStyle()
+                .accessibilityIdentifier("hub.organization")
+            }
+            privateLessonsBlock
+        }
+    }
+
+    // MARK: - Private lessons
 
     private var privateBundles: [Contract] {
         dataManager.contracts.filter { $0.kind == .privateBundle && ($0.bundleRedemptionsRemaining ?? 0) > 0 }
     }
 
-    /// PRIVATE LESSONS, second version (15 Nov 2026, Luther: not convinced
-    /// by the month total + bars — bundle sales arrive in lumps, so the bars
-    /// were mostly zero). Money is one small line; the body is the CLIENTS:
-    /// each private client with an active bundle as their photo in a ring of
-    /// what is left (orange at ≤ 2), nearest to renewal first.
-    private var privateLessonsPanel: some View {
+    /// Who is listed under Private lessons: every client with a bundle
+    /// running, nearest to renewal first, then bundles used up in the last
+    /// 30 days (the Revenue page's "Private clients", same rules).
+    private enum ClientLine: Identifiable {
+        case running(Contract)
+        case usedUp(Contract, last: Date)
+        var contract: Contract {
+            switch self { case .running(let c), .usedUp(let c, _): c }
+        }
+        var id: UUID { contract.id }
+    }
+
+    private static let shownClients = 5
+
+    /// PRIVATE LESSONS (8 Dec 2026, Luther: "Private session should show
+    /// the clients under it, in its block"). The top line opens Revenue —
+    /// the bundles, this month and last; under it a row per client with a
+    /// ring of the bundle left (orange at 2 or fewer, "Renew soon"); a
+    /// used-up bundle dimmed with "Renew?". A row opens the contract card.
+    private var privateLessonsBlock: some View {
         let history = dataManager.coachRevenueHistory(months: 2)   // newest first
         let last = history.count > 1 ? history[1].amount : 0
         let bundles = privateBundles.sorted { ($0.bundleRedemptionsRemaining ?? 0) < ($1.bundleRedemptionsRemaining ?? 0) }
         let sessionsLeft = bundles.reduce(0) { $0 + ($1.bundleRedemptionsRemaining ?? 0) }
-        let monthName = Date().formatted(.dateTime.month(.wide))
-        let lastName = Calendar.current.date(byAdding: .month, value: -1, to: Date())?.formatted(.dateTime.month(.wide)) ?? ""
-        let shown = Array(bundles.prefix(5))
-        return VStack(alignment: .leading, spacing: 14) {
-            // The money line and the footer open Revenue; each client opens
-            // their contract card.
-            Button {
-                showingRevenueHistory = true
-            } label: {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(isChinese ? "私教课" : "PRIVATE LESSONS")
-                        .font(.caption2.weight(.bold))
-                        .tracking(1)
-                        .foregroundStyle(.white.opacity(0.7))
-                    Spacer(minLength: 4)
-                    Text("\(monthName) \(money(monthlyEarnings)) · \(lastName) \(money(last))")
-                        .font(.caption.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(.white.opacity(0.85))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                    Image(systemName: "chevron.right")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.white.opacity(0.6))
+        let lines = bundles.map(ClientLine.running)
+            + dataManager.recentlyUsedUpPrivateBundles().map { ClientLine.usedUp($0.contract, last: $0.last) }
+        let shown = Array(lines.prefix(Self.shownClients))
+        let thisMonth = Date().formatted(.dateTime.month(.abbreviated))
+        let lastMonth = (Calendar.current.date(byAdding: .month, value: -1, to: Date()) ?? Date())
+            .formatted(.dateTime.month(.abbreviated))
+        let summary: String = bundles.isEmpty
+            ? (isChinese ? "没有进行中的课包" : "No bundles running")
+            : (isChinese ? "\(bundles.count) 个课包 · 剩余 \(sessionsLeft) 节"
+                         : "\(bundles.count) active \(bundles.count == 1 ? "bundle" : "bundles") · \(sessionsLeft) \(sessionsLeft == 1 ? "session" : "sessions") left")
+
+        return VStack(spacing: 0) {
+            Button { showingRevenueHistory = true } label: {
+                hubRow(.privateLessons, title: isChinese ? "私教课" : "Private lessons", detail: summary) {
+                    HStack(spacing: 18) {
+                        monthFigure(thisMonth, monthlyEarnings, current: true)
+                        if wide { monthFigure(lastMonth, last, current: false) }
+                    }
                 }
-                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("hub.revenue")
 
-            if shown.isEmpty {
-                Text(isChinese ? "没有进行中的私教课包" : "No private bundles running")
-                    .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.75))
-            } else {
-                HStack(alignment: .top, spacing: 10) {
-                    ForEach(shown) { contract in
-                        Button {
-                            presentedClient = contract
-                        } label: {
-                            clientBubble(contract)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("hub.client")
+            ForEach(shown) { line in
+                Divider().padding(.leading, shown.first?.id == line.id ? 16 : 72)
+                Button { presentedClient = line.contract } label: { clientRow(line) }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("hub.client")
+            }
+            if lines.count > shown.count {
+                Divider().padding(.leading, 72)
+                Button { showingRevenueHistory = true } label: {
+                    HStack {
+                        Text(isChinese ? "查看全部 \(lines.count) 位学员" : "Show all \(lines.count) clients")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(Color.accentColor)
+                        Spacer()
                     }
-                    if bundles.count > shown.count {
-                        Button {
-                            showingRevenueHistory = true
-                        } label: {
-                            Text("+\(bundles.count - shown.count)")
-                                .font(.subheadline.weight(.bold))
-                                .foregroundStyle(.white)
-                                .frame(width: 52, height: 52)
-                                .background(.white.opacity(0.15), in: Circle())
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    Spacer(minLength: 0)
-                }
-                Button {
-                    showingRevenueHistory = true
-                } label: {
-                    Text(isChinese ? "\(bundles.count) 个课包 · 剩余 \(sessionsLeft) 节"
-                                   : "\(bundles.count) \(bundles.count == 1 ? "bundle" : "bundles") · \(sessionsLeft) \(sessionsLeft == 1 ? "session" : "sessions") left")
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.white.opacity(0.75))
+                    .padding(.leading, 72)
+                    .padding(.trailing, 16)
+                    .frame(minHeight: 48)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .filmGlass(.regular.tint(.white.opacity(0.06)), in: .rect(cornerRadius: 20))
+        .filmGlass(.regular, in: .rect(cornerRadius: 18))
         .sensoryFeedback(.selection, trigger: showingRevenueHistory)
+    }
+
+    private func monthFigure(_ month: String, _ amount: Double, current: Bool) -> some View {
+        VStack(alignment: .trailing, spacing: 1) {
+            Text(month.uppercased())
+                .font(.caption2.weight(.semibold))
+                .tracking(0.4)
+                .foregroundStyle(.secondary)
+            Text(money(amount))
+                .font(.headline.weight(current ? .semibold : .medium).monospacedDigit())
+                .foregroundStyle(current ? .primary : .secondary)
+        }
+    }
+
+    private func clientRow(_ line: ClientLine) -> some View {
+        let contract = line.contract
+        let student = dataManager.students.first { $0.id == contract.studentId }
+        let left = contract.bundleRedemptionsRemaining ?? 0
+        let size = max(1, contract.bundleSize)
+        let usedUp: Bool
+        let detail: String
+        switch line {
+        case .running:
+            usedUp = false
+            detail = isChinese ? "剩余 \(left) 节" : "\(left) \(left == 1 ? "session" : "sessions") left"
+        case .usedUp(_, let last):
+            usedUp = true
+            let day = last.formatted(.dateTime.month(.abbreviated).day())
+            detail = isChinese ? "课包已用完 · 最后一节 \(day)" : "Bundle used up · last session \(day)"
+        }
+        let low = !usedUp && left <= 2
+        return HStack(spacing: 14) {
+            ZStack {
+                Circle().stroke(Color.primary.opacity(0.12), lineWidth: 2.5)
+                if !usedUp {
+                    Circle()
+                        .trim(from: 0, to: CGFloat(left) / CGFloat(size))
+                        .stroke(low ? Color.orange : HubGlyph.Kind.plays.color,
+                                style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                }
+                if let student {
+                    StudentAvatarView(student: student, size: 34)
+                } else {
+                    Circle().fill(Color.primary.opacity(0.1)).frame(width: 34, height: 34)
+                }
+            }
+            .frame(width: 42, height: 42)
+            .opacity(usedUp ? 0.55 : 1)
+
+            VStack(alignment: .leading, spacing: 1) {
+                Text(student?.primaryDisplayName ?? "—")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(usedUp ? .secondary : .primary)
+                    .lineLimit(1)
+                Text(detail)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 8)
+            if low {
+                statusChip(isChinese ? "即将续费" : "Renew soon", color: .orange)
+            } else if usedUp {
+                statusChip(isChinese ? "续费？" : "Renew?", color: .secondary)
+            }
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 16)
+        .frame(minHeight: 62)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
+
+    private func statusChip(_ text: String, color: Color) -> some View {
+        Text(text)
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(color)
+            .padding(.horizontal, 11)
+            .padding(.vertical, 5)
+            .background(color.opacity(0.14), in: Capsule())
     }
 
     private func money(_ amount: Double) -> String {
         amount.formatted(.currency(code: currency.currencyCode).precision(.fractionLength(0)))
     }
 
-    /// A client's photo inside a ring of the bundle still to use.
-    private func clientBubble(_ contract: Contract) -> some View {
-        let left = contract.bundleRedemptionsRemaining ?? 0
-        let size = max(1, contract.bundleSize)
-        let low = left <= 2
-        let student = dataManager.students.first { $0.id == contract.studentId }
-        let firstName = student.map { $0.primaryDisplayName.components(separatedBy: " ").first ?? $0.primaryDisplayName } ?? "—"
-        return VStack(spacing: 4) {
-            ZStack {
-                Circle().stroke(.white.opacity(0.18), lineWidth: 3)
-                Circle()
-                    .trim(from: 0, to: CGFloat(left) / CGFloat(size))
-                    .stroke(low ? Color.orange : .white, style: StrokeStyle(lineWidth: 3, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                if let student {
-                    StudentAvatarView(student: student, size: 44)
-                } else {
-                    Circle().fill(.white.opacity(0.2)).frame(width: 44, height: 44)
-                }
-            }
-            .frame(width: 52, height: 52)
-            Text(firstName)
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(.white)
-                .lineLimit(1)
-                .frame(width: 60)
-            Text(isChinese ? "剩 \(left) 节" : "\(left) left")
-                .font(.caption2.weight(.medium).monospacedDigit())
-                .foregroundStyle(low ? Color.orange : .white.opacity(0.7))
+    // MARK: - Building blocks
+
+    private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title)
+                .font(.footnote.weight(.semibold))
+                .textCase(.uppercase)
+                .foregroundStyle(.secondary)
+                .padding(.leading, 6)
+                .accessibilityAddTraits(.isHeader)
+            VStack(spacing: wide ? 12 : 10) { content() }
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(student?.primaryDisplayName ?? ""), \(left) of \(size)")
     }
 
-
-    // MARK: - Tiles
-
-    private var navigationGrid: some View {
-        let playCount = (try? modelContext.fetchCount(FetchDescriptor<JournalPlay>())) ?? 0
-        let teams = dataManager.teams.count
-        let wide = horizontalSizeClass == .regular
-        let lexiconTitle = isChinese ? "术语词典" : "Lexicon"
-        let lexiconCount = "\(Lexicon.shared.entryCount)"
-        // The glass goes on the LINK, never inside its label: a glassEffect in
-        // a NavigationLink's label swallowed every tap on iOS 26.
-        return VStack(alignment: .leading, spacing: 24) {
-            VStack(alignment: .leading, spacing: 10) {
-                sectionLabel(isChinese ? "资料库" : "LIBRARY")
-                if wide {
-                    HStack(spacing: 12) {
-                        playsLink(playCount)
-                        drillsLink
-                        NavigationLink(destination: LexiconScreen()) {
-                            hubTile(.lexicon, title: lexiconTitle, count: lexiconCount, unit: isChinese ? "个术语" : "terms")
-                        }
-                        .buttonStyle(.plain)
-                        .filmGlass(.regular.interactive(), in: .rect(cornerRadius: 20))
-                        .accessibilityIdentifier("hub.lexicon")
-                    }
-                } else {
-                    HStack(spacing: 10) {
-                        playsLink(playCount)
-                        drillsLink
-                    }
-                    NavigationLink(destination: LexiconScreen()) {
-                        hubWideTile(.lexicon, title: lexiconTitle,
-                                    detail: isChinese ? "\(lexiconCount) 个篮球术语 · 战术、动作、规则、防守"
-                                                      : "\(lexiconCount) terms · plays, actions, rules, defenses")
-                    }
-                    .buttonStyle(.plain)
-                    .filmGlass(.regular.interactive(), in: .rect(cornerRadius: 20))
-                    .accessibilityIdentifier("hub.lexicon")
-                }
-            }
-
-            VStack(alignment: .leading, spacing: 10) {
-                sectionLabel(isChinese ? "人员" : "PEOPLE")
-                HStack(spacing: wide ? 12 : 10) {
-                    NavigationLink(destination: TeamsScreen()) {
-                        hubTile(.teams, title: isChinese ? "球队" : "Teams", count: "\(teams)",
-                                unit: isChinese ? "支球队" : (teams == 1 ? "team" : "teams"))
-                    }
-                    .buttonStyle(.plain)
-                    .filmGlass(.regular.interactive(), in: .rect(cornerRadius: 20))
-                    .accessibilityIdentifier("hub.teams")
-
-                    NavigationLink(destination: OrganizationView()) {
-                        hubTile(.organization, title: isChinese ? "组织" : "Organization",
-                                count: "\(dataManager.staffCoaches.count)",
-                                unit: isChinese ? "名教练" : (dataManager.staffCoaches.count == 1 ? "coach" : "coaches"))
-                    }
-                    .buttonStyle(.plain)
-                    .filmGlass(.regular.interactive(), in: .rect(cornerRadius: 20))
-                    .accessibilityIdentifier("hub.organization")
-
-                    // The Coach board takes the third slot on a wide screen.
-                    if wide { boardLink(wide: true) }
-                }
-                if !wide { boardLink(wide: false) }
-            }
-
-            // Age categories (2 Dec 2026, Luther: "Move Age category here"),
-            // each holding its part of the HoopWise Guide.
-            VStack(alignment: .leading, spacing: 10) {
-                sectionLabel(isChinese ? "训练指南" : "GUIDE")
-                if wide {
-                    HStack(spacing: 12) {
-                        ageCategoriesLink(wide: true)
-                        Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
-                        Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
-                    }
-                } else {
-                    ageCategoriesLink(wide: false)
-                }
-            }
-        }
-        .frame(maxWidth: 1100, alignment: .leading)
-        .frame(maxWidth: .infinity)
-    }
-
-    /// The Coach board (17 Nov 2026, Luther): a court that keeps what is drawn
-    /// until Clear, saved as a play or a drill when it is worth keeping.
+    /// Two rows side by side in regular width, one under the other on a phone.
     @ViewBuilder
-    private func boardLink(wide: Bool) -> some View {
-        let title = isChinese ? "战术板" : "Coach board"
-        let detail = CoachBoardStore.load() == nil
-            ? (isChinese ? "空白" : "Empty")
-            : (isChinese ? "有未保存的画板" : "Drawing in progress")
-        Button { boardOpen = true } label: {
-            if wide {
-                hubTile(.board, title: title, count: detail, unit: "")
-            } else {
-                hubWideTile(.board, title: title,
-                            detail: isChinese ? "\(detail) · 画战术，存为战术或训练"
-                                              : "\(detail) · draw it out, save it as a play or a drill")
-            }
+    private func pair<A: View, B: View>(@ViewBuilder _ a: () -> A, @ViewBuilder _ b: () -> B) -> some View {
+        if wide {
+            HStack(spacing: 12) { a(); b() }
+        } else {
+            VStack(spacing: 10) { a(); b() }
         }
-        .buttonStyle(.plain)
-        .filmGlass(.regular.interactive(), in: .rect(cornerRadius: 20))
-        .accessibilityIdentifier("hub.board")
     }
 
-    private func ageCategoriesLink(wide: Bool) -> some View {
-        let count = dataManager.ageCategories.count
-        let pathways = Guide.shared.pathways.count
-        let title = isChinese ? "年龄组" : "Age categories"
-        return NavigationLink(destination: AgeCategoriesScreen()) {
-            if wide {
-                hubTile(.ages, title: title, count: "\(count)",
-                        unit: isChinese ? "个年龄组 · \(pathways) 条路径" : "categories · \(pathways) pathways")
-            } else {
-                hubWideTile(.ages, title: title,
-                            detail: isChinese ? "\(count) 个年龄组 · 训练指南的路径和阶段"
-                                              : "\(count) categories · the Guide's pathways and phases")
-            }
-        }
-        .buttonStyle(.plain)
-        .filmGlass(.regular.interactive(), in: .rect(cornerRadius: 20))
-        .accessibilityIdentifier("hub.ages")
+    private func hubRow(_ kind: HubGlyph.Kind, title: String, detail: String, chevron: Bool = true) -> some View {
+        hubRow(kind, title: title, detail: detail, chevron: chevron) { EmptyView() }
     }
 
-    private func playsLink(_ count: Int) -> some View {
-        NavigationLink(destination: JournalPlaysScreen()) {
-            hubTile(.plays, title: jp("Plays"), count: "\(count)",
-                    unit: isChinese ? "个战术" : (count == 1 ? "play" : "plays"))
-        }
-        .buttonStyle(.plain)
-        .filmGlass(.regular.interactive(), in: .rect(cornerRadius: 20))
-        .accessibilityIdentifier("hub.plays")
-    }
-
-    private var drillsLink: some View {
-        NavigationLink(destination: DrillsLibraryView()) {
-            hubTile(.drills, title: isChinese ? "训练" : "Drills",
-                    count: "\(dataManager.drills.count)", unit: isChinese ? "个训练" : "drills")
-        }
-        .buttonStyle(.plain)
-        .filmGlass(.regular.interactive(), in: .rect(cornerRadius: 20))
-        .accessibilityIdentifier("hub.drills")
-    }
-
-    private func sectionLabel(_ text: String) -> some View {
-        Text(text)
-            .font(.caption2.weight(.bold))
-            .monospaced()
-            .foregroundStyle(.secondary)
-            .padding(.leading, 4)
-    }
-
-    /// Icons in the ink colour on a neutral tile (15 Nov 2026, Luther: "we
-    /// can do without the colors" — the cone too, the same day).
-    private func glyphTile(_ kind: HubGlyph.Kind, tint: Color?, size: CGFloat) -> some View {
-        HubGlyph(kind: kind, tint: tint ?? .primary, size: size * 0.56)
-            .frame(width: size, height: size)
-            .background((tint ?? .primary).opacity(tint == nil ? 0.07 : 0.15),
-                        in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
-            // The editor rail's hairline edge (18 Nov 2026 — same treatment).
-            .overlay(RoundedRectangle(cornerRadius: size * 0.3, style: .continuous)
-                .strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.5))
-    }
-
-    private func hubTile(_ kind: HubGlyph.Kind, tint: Color? = nil, title: String, count: String, unit: String) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top) {
-                glyphTile(kind, tint: tint, size: 48)
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-            }
+    private func hubRow<Trailing: View>(_ kind: HubGlyph.Kind, title: String, detail: String,
+                                        chevron: Bool = true,
+                                        @ViewBuilder trailing: () -> Trailing) -> some View {
+        HStack(spacing: 14) {
+            HubGlyphTile(kind: kind, size: 42)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.headline)
                     .foregroundStyle(.primary)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(count)
-                        .font(.subheadline.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(.primary)
-                    Text(unit)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-            }
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .contentShape(.rect(cornerRadius: 20))
-        .filmRoomHover(cornerRadius: 20)
-    }
-
-    private func hubWideTile(_ kind: HubGlyph.Kind, tint: Color? = nil, title: String, detail: String) -> some View {
-        HStack(spacing: 14) {
-            glyphTile(kind, tint: tint, size: 48)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.headline)
-                    .foregroundStyle(.primary)
                 Text(detail)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                    .lineLimit(1)
             }
-            Spacer(minLength: 4)
-            Image(systemName: "chevron.right")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.tertiary)
+            Spacer(minLength: 8)
+            trailing()
+            if chevron {
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .contentShape(.rect(cornerRadius: 20))
+        .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity, minHeight: 78)
+        .contentShape(.rect(cornerRadius: 18))
+        .filmRoomHover(cornerRadius: 18)
     }
 }
 
+private extension View {
+    /// The glass goes on the LINK, never inside its label: a glassEffect in a
+    /// NavigationLink's label swallowed every tap on iOS 26.
+    func hubRowStyle() -> some View {
+        buttonStyle(.plain)
+            .filmGlass(.regular.interactive(), in: .rect(cornerRadius: 18))
+    }
+}
+
+extension DataManager {
+    /// Private bundles used up whose last session was within `days` days,
+    /// most recent first — the Hub's client list and the Revenue page agree.
+    func recentlyUsedUpPrivateBundles(days: Int = 30) -> [(contract: Contract, last: Date)] {
+        let cutoff = Calendar.current.date(byAdding: .day, value: -days, to: Date()) ?? Date()
+        return contracts
+            .filter { $0.kind == .privateBundle && $0.bundleSize > 0 && ($0.bundleRedemptionsRemaining ?? 0) == 0 }
+            .compactMap { contract -> (contract: Contract, last: Date)? in
+                let ids = Set(contract.bundleSessionIds)
+                guard let last = cachedSessionEvents.filter({ ids.contains($0.id) }).map(\.startTime).max(),
+                      last >= cutoff else { return nil }
+                return (contract, last)
+            }
+            .sorted { $0.last > $1.last }
+    }
+}
 
 // MARK: - Monthly Revenue History View
 /// Coach-pocket revenue. Pinpoints a single month at a time with prev/next
@@ -959,16 +916,7 @@ struct MonthlyRevenueHistoryView: View {
 
     /// Bundles with nothing left whose last session was within 30 days.
     private var recentlyUsedUp: [(contract: Contract, last: Date)] {
-        let cutoff = Calendar.current.date(byAdding: .day, value: -30, to: Date()) ?? Date()
-        return dataManager.contracts
-            .filter { $0.kind == .privateBundle && $0.bundleSize > 0 && ($0.bundleRedemptionsRemaining ?? 0) == 0 }
-            .compactMap { contract -> (Contract, Date)? in
-                let ids = Set(contract.bundleSessionIds)
-                guard let last = dataManager.cachedSessionEvents.filter({ ids.contains($0.id) }).map(\.startTime).max(),
-                      last >= cutoff else { return nil }
-                return (contract, last)
-            }
-            .sorted { $0.1 > $1.1 }
+        dataManager.recentlyUsedUpPrivateBundles()
     }
 
     private var privateClientsSection: some View {
