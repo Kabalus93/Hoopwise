@@ -32,11 +32,13 @@ struct ClassInsightsCard: View {
         case evidence(Student, DrillAttribute)
         case rerate(Student)
         case skill(DrillAttribute)
+        case advanced
         var id: String {
             switch self {
             case .evidence(let s, let a): "e\(s.id)\(a.rawValue)"
             case .rerate(let s): "r\(s.id)"
             case .skill(let a): "s\(a.rawValue)"
+            case .advanced: "advanced"
             }
         }
     }
@@ -95,6 +97,8 @@ struct ClassInsightsCard: View {
                     ReRateSheet(student: student).environmentObject(dataManager)
                 case .skill(let axis):
                     ClassSkillSheet(program: program, axis: axis, report: report).environmentObject(dataManager)
+                case .advanced:
+                    ClassDataSheet(program: program).environmentObject(dataManager)
                 }
             }
         }
@@ -107,6 +111,13 @@ struct ClassInsightsCard: View {
             } icon: {
                 Image(systemName: "chart.bar.doc.horizontal").font(.caption).foregroundStyle(Color.accentColor)
             }
+            // The class's advanced stats, a player a row (8 Dec 2026).
+            Button { sheet = .advanced } label: {
+                Label(zh ? "进阶数据" : "Advanced stats", systemImage: "tablecells")
+                    .font(.caption.weight(.semibold))
+            }
+            .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
+            .accessibilityIdentifier("insights.advanced")
             Spacer()
             if ready {
                 Text(zh ? "\(report.rated)/\(report.members) 人已评分 · 最近 8 周 · \(SkillBlend.Preset.current.title(chinese: true))"

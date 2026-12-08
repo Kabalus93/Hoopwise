@@ -64,15 +64,15 @@ enum SessionGameSummary {
         var turnovers = 0, turnoverGames = 0
         var fouls = 0, foulGames = 0
 
-        mutating func add(_ game: SessionGame, _ player: UUID) {
+        /// One line of the game ledger (Services/GameLedger.swift).
+        mutating func add(_ line: GameLedger.Line) {
             games += 1
-            let line = game.stats(for: player)
-            points += line?.points ?? 0
-            rebounds += line?.rebounds ?? 0
-            assists += line?.assists ?? 0
-            steals += line?.steals ?? 0
-            if game.countsTurnovers { turnoverGames += 1; turnovers += line?.turnovers ?? 0 }
-            if game.countsFouls { foulGames += 1; fouls += line?.fouls ?? 0 }
+            points += line.points
+            rebounds += line.rebounds
+            assists += line.assists
+            steals += line.steals
+            if let lost = line.turnovers { turnoverGames += 1; turnovers += lost }
+            if let committed = line.fouls { foulGames += 1; fouls += committed }
         }
 
         var perGame: [Stat: Double] {
@@ -101,26 +101,26 @@ enum SessionGameSummary {
 
         var tonight: [UUID: Tally] = [:]
         for game in played {
-            for player in game.participants.keys where !excluding.contains(player) {
-                tonight[player, default: Tally()].add(game, player)
+            for line in GameLedger.lines(of: game, in: session) where !excluding.contains(line.playerId) {
+                tonight[line.playerId, default: Tally()].add(line)
             }
         }
 
         // Every earlier game of tonight's players, newest first.
-        var before: [UUID: [(date: Date, game: SessionGame)]] = [:]
+        var before: [UUID: [GameLedger.Line]] = [:]
         for other in sessions where other.id != session.id && other.startTime < session.startTime
             && !SessionLifecycle.didNotHappen(other) {
             for game in other.games where GameStatsReport.played(game) {
-                for player in game.participants.keys where tonight[player] != nil {
-                    before[player, default: []].append((other.startTime, game))
+                for line in GameLedger.lines(of: game, in: other) where tonight[line.playerId] != nil {
+                    before[line.playerId, default: []].append(line)
                 }
             }
         }
 
         for (player, tally) in tonight {
             var usual = Tally()
-            for item in (before[player] ?? []).sorted(by: { $0.date > $1.date }).prefix(usualGames) {
-                usual.add(item.game, player)
+            for line in (before[player] ?? []).sorted(by: { $0.date > $1.date }).prefix(usualGames) {
+                usual.add(line)
             }
             let now = tally.perGame
             let typical = usual.games >= minimumUsualGames ? usual.perGame : [:]

@@ -116,42 +116,38 @@ enum GameLeaderboard {
         }
     }
 
-    /// Every player who took part in a played game of these sessions.
+    /// Every player who took part in a played game of these sessions — read
+    /// from the game ledger (Services/GameLedger.swift), like every other
+    /// reader of game numbers.
     static func rows(sessions: [SessionEvent], excluding: Set<UUID> = []) -> [Row] {
-        var out: [UUID: Row] = [:]
-        for session in sessions where !SessionLifecycle.didNotHappen(session) {
-            for game in session.games where GameStatsReport.played(game) {
-                for player in game.participants.keys where !excluding.contains(player) {
-                    var row = out[player] ?? Row(playerId: player)
-                    row.games += 1
-                    if let timed = game.secondsOnCourt, !timed.isEmpty {
-                        row.seconds += timed[player] ?? 0
-                        row.timedGames += 1
-                    }
-                    if game.countsTurnovers {
-                        row.turnoverGames += 1
-                        row.turnovers += game.stats(for: player)?.turnovers ?? 0
-                    }
-                    if game.countsFouls {
-                        row.foulGames += 1
-                        row.fouls += game.stats(for: player)?.fouls ?? 0
-                    }
-                    if let line = game.stats(for: player) {
-                        row.points += line.points
-                        row.rebounds += line.rebounds
-                        row.assists += line.assists
-                        row.steals += line.steals
-                        row.blocks += line.blocks
-                    }
-                    if let shot = game.shooting(for: player), shot.attempts > 0 {
-                        row.made += shot.made
-                        row.attempts += shot.attempts
-                    }
-                    out[player] = row
+        GameLedger.lines(sessions: sessions, excluding: excluding).map { player, lines in
+            var row = Row(playerId: player)
+            for line in lines {
+                row.games += 1
+                if line.timed {
+                    row.seconds += Int((line.minutes * 60).rounded())
+                    row.timedGames += 1
+                }
+                if let turnovers = line.turnovers {
+                    row.turnoverGames += 1
+                    row.turnovers += turnovers
+                }
+                if let fouls = line.fouls {
+                    row.foulGames += 1
+                    row.fouls += fouls
+                }
+                row.points += line.points
+                row.rebounds += line.rebounds
+                row.assists += line.assists
+                row.steals += line.steals
+                row.blocks += line.blocks
+                if let attempts = line.attempts, attempts > 0 {
+                    row.made += line.made ?? 0
+                    row.attempts += attempts
                 }
             }
+            return row
         }
-        return Array(out.values)
     }
 
     /// Highest first; a player without a value (no FG%) goes last. Ties by

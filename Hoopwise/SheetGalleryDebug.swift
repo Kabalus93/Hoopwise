@@ -200,6 +200,21 @@ enum SheetGalleryDebug {
             let _ = InsightsDemo.seed(dm)
             NavigationStack { RatingPresetView() }
 
+        case "athleteData", "classData":
+            // All the data behind an athlete, and the class's advanced stats
+            // (8 Dec 2026), on the demo class.
+            if let program = InsightsDemo.seed(dm) {
+                if shot == "classData" {
+                    ClassDataSheet(program: program)
+                } else if let student = dm.students.first(where: { $0.name == ProcessInfo.processInfo.environment["HOOPWISE_STUDENT"] ?? "Demo Ava" }) {
+                    AthleteDataSheet(student: student)
+                } else {
+                    missing("athleteData: no demo athlete")
+                }
+            } else {
+                missing("athleteData: the demo store only (HOOPWISE_SCREENSHOT_STORE=1)")
+            }
+
         case "insightsClass", "insightsAthlete", "insightsGame":
             // The three insight pages on a demo class written once into the
             // DEMO store (InsightsDemoDebug.swift, 5 Dec 2026).

@@ -77,6 +77,7 @@ struct WhyThisGraphCard: View {
     @State private var blend = SkillBlend.ClassBlend()
     @State private var showsAll = false
     @State private var opened: DrillAttribute?
+    @State private var showsAllData = false
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var program: Program? { AthleteCardFacts.comparisonClass(of: student, in: dataManager.programs) }
@@ -114,6 +115,9 @@ struct WhyThisGraphCard: View {
                 blend = both.now
                 why = ClassInsights.why(student.id, pick: pick, blend: both.now, earlier: both.earlier)
             }
+            .sheet(isPresented: $showsAllData) {
+                AthleteDataSheet(student: student).environmentObject(dataManager)
+            }
             .sheet(item: $opened) { axis in
                 SkillEvidenceSheet(student: student, axis: axis, className: program.name,
                                    skill: blend.athletes[student.id]?[axis], classAverage: blend.average[axis])
@@ -129,6 +133,13 @@ struct WhyThisGraphCard: View {
             Spacer(minLength: 8)
             Text(program.name)
                 .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            // Every number behind the athlete, on one page (8 Dec 2026).
+            Button { showsAllData = true } label: {
+                Label(zh ? "全部数据" : "All data", systemImage: "tablecells")
+                    .font(.caption.weight(.semibold))
+            }
+            .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
+            .accessibilityIdentifier("athlete.allData")
         }
     }
 

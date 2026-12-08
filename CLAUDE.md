@@ -7829,3 +7829,88 @@ are a separate design job (they use vault photos, not the profile photo).
   gallery draws sheets light). The face-only style has no head outline —
   features on the coloured circle, emoji-like.
 Tests: DrawnFaceTests, DrawnFaceUITests (iPad mini).
+
+## One data pool: the game ledger, advanced stats, all data on a page (8 Dec 2026, Luther)
+From a table of what each stat tells a coach: "start with the audit of what is
+being used where … I want every data collected in game, evaluation by coach
+and by the guide exposed … consolidate the app's data pool … offensive versus
+defensive rebound is great, add that interpretation from the misses". Free
+throws (TS%, FT rate) and the TYPE of a steal are NOT recorded — his call.
+The plain-language report: claude.ai artifact "HoopWise Data Map" (the link is
+in that session's last message); docs of record are this section.
+- THE GAME LEDGER (Services/GameLedger.swift, pure): ONE reading of a played
+  game — a `GameLedger.Line` per player per game with everything the live
+  screen recorded and their team's totals. "Not recorded" stays NIL, never 0:
+  shots only in a game that counts misses, turnovers / fouls only where one
+  was recorded, minutes only where the clock ran, a rebound's kind only where
+  the history holds a miss. `lines(sessions:)`, `lines(of:in:)`,
+  `recent(_:)` (the graph's window: 8 weeks, or the latest 10). READERS MOVED
+  ONTO IT: SkillBlend.gather, GameLeaderboard.rows, SessionGameSummary. NOT
+  moved (they still walk the sessions themselves, same counting rules):
+  GameStatsReport (profile / card / posts / report per-game numbers),
+  AthleteStrengths, SkillEvidence (Quick Peep's scoring rank), GameChemistry,
+  GameImpact, GameRecapFacts, the plan engine's signals. New game readers
+  use the ledger.
+- OFFENSIVE / DEFENSIVE REBOUNDS are DERIVED, nothing new is tapped or stored:
+  `SessionGame.reboundKinds` walks the game's history (`events`, kept since
+  6 Dec) in order — a rebound belongs to the latest missed shot before it;
+  the rebounder's team missed = offensive, the other team = defensive. A
+  basket, turnover, steal or another rebound closes the miss; a block or foul
+  leaves it open; a rebound with no open miss has NO kind (it stays a
+  rebound). Editing the history changes the kind. A game with no miss in its
+  history cannot tell (nil) — makes-only games and everything before 6 Dec.
+- ADVANCED STATS (Services/AdvancedStats.swift, pure): `numbers(lines)` →
+  points per shot (baskets × 2 ÷ shots), usage share ((shots + TO) ÷ the
+  team's, beside an EVEN share = their minutes over the team's
+  player-minutes, else 1 ÷ players), shot share − point share, AST/TO,
+  TO rate, pass-first (AST ÷ shots), stocks a minute (a game without a
+  clock), stocks ÷ fouls, fouls projected over a full game, rebounds and
+  OREB / DREB, EFF a game and a minute (games that count misses), plus-minus
+  a timed game, baskets off a pass, turnovers that were steals, consistency
+  (baskets a game: variance ÷ mean, ≥ 8 games), fatigue (their long games
+  against their short ones, split at their own median minutes). EVERY NUMBER
+  HAS A FLOOR (10 shots, 10 plays, 10 timed minutes, 5 games, 20 team plays)
+  and under it the row says what is missing. `rows(_:classAverage:chinese:)`
+  = value, the class's (≥ 4 athletes with it), what it stands on, and — past
+  the table's lines (PPS < 0.9 / > 1.1, AST/TO < 1, TO rate > 20 %, stocks ÷
+  fouls < 1, 4+ projected fouls, usage 1.4× / 0.6× an even share …) — what
+  to do, in neutral words. `stealPairs` = who took the ball from whom.
+  TO RATE HERE IS TO ÷ (SHOTS + ASSISTS + TO) — his table said TO ÷ (shots +
+  TO); assists are in so a passer is not marked down for passing, and it is
+  the same number the graph reads.
+- WHAT CHANGED IN THE SKILL GRAPH (SkillBlend) — two things, because only two
+  things are NEW information; every other advanced number is the same events
+  counted another way and would count a basket twice:
+  · REBOUNDS: Defense's rebound facet reads rebounds NOT known to be
+    offensive (defensive + no kind); a known OFFENSIVE rebound speaks for
+    Footwork & athleticism at half weight (`offensiveReboundShare`,
+    GameStat `.offensiveRebounds`) — that skill's first game number.
+  · TURNOVERS PER PLAY: in a game that counts both turnovers and shots, ball
+    security is TO ÷ (shots + assists + TO) (`Basis.perPlay`, ≥ 10 plays),
+    so the player who has the ball most is not marked down for having it;
+    games that count turnovers but not shots keep a minute / a game. Still
+    half weight each to Ball handling and Passing.
+  Levels, card graphs, team balance, Insights follow by themselves (they read
+  the blend). The Rating Preset page's words (`sources`, `feeds`) say both.
+  NOT fed, on purpose: plus-minus, usage, EFF, consistency, fatigue, AST/TO.
+- ON SCREEN (Views/Components/AthleteDataViews.swift): "All data"
+  (`athlete.allData`) on the Why this graph card → AthleteDataSheet
+  (`athleteData.sheet`): Recent form | All games (`athleteData.scope`), game
+  numbers a game (tiles, OREB / DREB once a game can tell), ADVANCED (a row a
+  number, the one accent on a number past its line, tap = formula and what
+  it shows; `athleteData.metric.<raw>`), who took the ball, the coach's
+  evaluation (ratings, change, date, focus), WHAT SPEAKS FOR THE GRAPH by
+  source — games / tracked drills / the Guide — with the skills each counts
+  for, and THE GRAPH (You · Data · Weight · Graph · Class + what feeds each
+  skill). "Advanced stats" (`insights.advanced`) on the class Insights card →
+  ClassDataSheet (`classData.sheet`): athletes × PPS, USG, AST/TO, TO%,
+  PASS, STK, STK/PF, OREB, DREB, EFF, +/−; tap a column to sort
+  (`classData.sort.<raw>`), an athlete for their page; class average row.
+  NOT changed: the leaderboard, recap and box score still show REB as one
+  number (another session was redesigning those files that night).
+- DEBUG HOOPWISE_SHOT=athleteData | classData (demo store, the insights demo
+  class; its games have no history, so no rebound kinds or shot numbers).
+- Seen on the iPhone simulator (dark): the athlete page top to bottom on the
+  demo class. NOT seen: a game with a real history (OREB / DREB, PPS, usage
+  on screen — covered by tests), the class table on an iPad, the Mac, Chinese.
+Tests: GameLedgerTests.
