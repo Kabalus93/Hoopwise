@@ -546,21 +546,32 @@ struct LiveTeamPanel: View {
     // MARK: Bench — subs
 
     private var benchStrip: some View {
-        HStack(spacing: 10) {
-            VStack(spacing: 2) {
-                Image(systemName: "arrow.left.arrow.right")
-                    .font(.caption.weight(.bold))
-                Text(LocalizationManager.shared.currentLanguage == .chinese ? "替补" : "BENCH")
-                    .font(.system(size: 10, weight: .heavy))
+        // The strip never grows past the panel (8 Dec 2026, Luther's iPad
+        // screenshot: six on the bench made it wider than its half of the
+        // screen — the left team ran under the stat island and the right
+        // team off the edge). Photos shrink to fit instead.
+        GeometryReader { proxy in
+            let spacing: CGFloat = bench.count > 5 ? 6 : 10
+            let label: CGFloat = 44
+            let room = proxy.size.width - 20 - label - spacing * CGFloat(bench.count)
+            let chip = max(30, min(54, room / CGFloat(max(1, bench.count))))
+            HStack(spacing: spacing) {
+                VStack(spacing: 2) {
+                    Image(systemName: "arrow.left.arrow.right")
+                        .font(.caption.weight(.bold))
+                    Text(LocalizationManager.shared.currentLanguage == .chinese ? "替补" : "BENCH")
+                        .font(.system(size: 10, weight: .heavy))
+                }
+                .foregroundStyle(.secondary)
+                .frame(width: label)
+                ForEach(bench) { student in
+                    benchChip(student, width: chip)
+                }
+                Spacer(minLength: 0)
             }
-            .foregroundStyle(.secondary)
-            .frame(width: 44)
-            ForEach(bench) { student in
-                benchChip(student)
-            }
-            Spacer(minLength: 0)
+            .padding(.horizontal, 10)
+            .frame(width: proxy.size.width, height: proxy.size.height)
         }
-        .padding(.horizontal, 10)
         .frame(height: court == nil ? 76 : 66)
         // On the court board both benches wear the same quiet edge (a pale
         // team colour made one faint and the other grey).
@@ -571,11 +582,23 @@ struct LiveTeamPanel: View {
         .accessibilityIdentifier("live.bench")
     }
 
-    private func benchChip(_ student: Student) -> some View {
+    /// The short name under a bench photo: the given name for a pinyin name
+    /// (family name first — two "Wú" on one bench told nobody apart), the
+    /// first word otherwise.
+    private func benchName(_ student: Student) -> String {
+        let name = student.primaryDisplayName
+        let parts = name.split(separator: " ").map(String.init)
+        guard parts.count > 1 else { return name }
+        let pinyin = !(student.chineseName ?? "").trimmingCharacters(in: .whitespaces).isEmpty
+        return pinyin ? parts.dropFirst().joined(separator: " ") : parts[0]
+    }
+
+    private func benchChip(_ student: Student, width: CGFloat = 54) -> some View {
+        let avatar = min(44, width - 8)
         let dragging = subDrag?.id == student.id
         let benchPoints = game.stats(for: student.id)?.points ?? 0
         return VStack(spacing: 3) {
-            StudentAvatarView(student: student, size: 44)
+            StudentAvatarView(student: student, size: avatar)
                 .overlay(Circle().strokeBorder(teamColor, style: StrokeStyle(lineWidth: 2, dash: [3, 2])).padding(-2))
                 // Their points so far, so the cards plus the bench add up to
                 // the team's score (court board).
@@ -590,10 +613,11 @@ struct LiveTeamPanel: View {
                             .accessibilityLabel("\(benchPoints) points")
                     }
                 }
-            Text(student.primaryDisplayName.components(separatedBy: " ").first ?? student.primaryDisplayName)
+            Text(benchName(student))
                 .font(.system(size: 11, weight: .semibold))
                 .lineLimit(1)
-                .frame(maxWidth: 64)
+                .minimumScaleFactor(0.7)
+                .frame(width: width)
         }
         .opacity(dragging ? 0.35 : 1)
         .contentShape(Rectangle())

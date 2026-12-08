@@ -452,14 +452,16 @@ struct CourtCard: View {
 
     // MARK: Photo
 
+    /// The photo stands on the card's own colour — no glow, no panel of its
+    /// own (8 Dec 2026, Luther: "one continuous uniform color"). A photo
+    /// with its background still in it is cut out on the device; where that
+    /// cannot be done (no subject found, the simulator) its inner edge fades
+    /// into the card so there is no seam.
     private var photo: some View {
-        ZStack {
-            RadialGradient(colors: [style.glow, style.glow.opacity(0)], center: UnitPoint(x: 0.5, y: 0.4),
-                           startRadius: 2, endRadius: height * 0.75)
-            CourtCardPhoto(student: student, ink: style.ink, size: CGSize(width: photoWidth, height: height))
-        }
-        .frame(width: photoWidth, height: height)
-        .clipped()
+        CourtCardPhoto(student: student, ink: style.ink, size: CGSize(width: photoWidth, height: height),
+                       fadeLeading: !photoLeading)
+            .frame(width: photoWidth, height: height)
+            .clipped()
     }
 
     // MARK: Words and numbers
@@ -682,7 +684,10 @@ struct CourtCardPhoto: View {
     let student: Student
     let ink: Color
     let size: CGSize
+    /// Which edge faces the card's words (an opaque photo fades there).
+    var fadeLeading = false
     @State private var image: UIImage?
+    @State private var opaque = false
 
     var body: some View {
         Group {
@@ -692,6 +697,17 @@ struct CourtCardPhoto: View {
                     .aspectRatio(contentMode: .fill)
                     .frame(width: size.width, height: size.height, alignment: .top)
                     .clipped()
+                    .mask {
+                        if opaque {
+                            LinearGradient(stops: [.init(color: .black, location: 0),
+                                                   .init(color: .black, location: 0.62),
+                                                   .init(color: .clear, location: 1)],
+                                           startPoint: fadeLeading ? .trailing : .leading,
+                                           endPoint: fadeLeading ? .leading : .trailing)
+                        } else {
+                            Rectangle()
+                        }
+                    }
             } else {
                 Text(student.initials)
                     .font(.system(size: size.height * 0.34, weight: .heavy, design: .rounded))
@@ -711,22 +727,42 @@ struct CourtCardPhoto: View {
     private var aspect: Double { size.height > 0 ? Double(size.width / size.height) : 1 }
     private var aspectKey: Int { Int((aspect * 10).rounded()) }
     private var cacheId: String {
-        "court.\(aspectKey)\(student.usesDrawnFace(.appPhotos) ? ".face" : "")." + ImageCacheManager.studentImageId(student.id)
+        "court.cut.\(aspectKey)\(student.usesDrawnFace(.appPhotos) ? ".face" : "")." + ImageCacheManager.studentImageId(student.id)
     }
 
     private func load() async {
-        if let cached = ImageCacheManager.shared.image(for: cacheId) { image = cached; return }
-        if let thumb = student.thumbnailData(for: .appPhotos), image == nil { image = UIImage(data: thumb) }
+        if let cached = ImageCacheManager.shared.image(for: cacheId) {
+            image = cached
+            opaque = !Self.hasAlpha(cached)
+            return
+        }
+        if let thumb = student.thumbnailData(for: .appPhotos), image == nil, let first = UIImage(data: thumb) {
+            image = first
+            opaque = !ProfilePhotoEncoding.isTransparent(data: thumb)
+        }
         guard let data = student.photoData(for: .appPhotos) ?? student.thumbnailImageData else { return }
         let aspect = self.aspect
         let framed = await Task.detached(priority: .userInitiated) { () -> UIImage? in
-            guard let decoded = decodedProfileImage(data) else { return nil }
+            guard var decoded = decodedProfileImage(data) else { return nil }
+            // A photo with its background: cut the athlete out (Vision, on
+            // the device; nothing leaves it). Kept only in memory.
+            if let cg = decoded.cgImage, !ProfilePhotoEncoding.isTransparent(cg),
+               let cut = ProfileBackgroundRemoval.cutOut(cg),
+               let clear = ProfileBackgroundRemoval.transparent(cut) {
+                decoded = UIImage(cgImage: clear)
+            }
             return CourtPortrait.framed(decoded, aspect: aspect) ?? decoded
         }.value
         if let framed {
             image = framed
+            opaque = !Self.hasAlpha(framed)
             ImageCacheManager.shared.cacheInMemory(framed, for: cacheId)
         }
+    }
+
+    private static func hasAlpha(_ image: UIImage) -> Bool {
+        guard let cg = image.cgImage else { return false }
+        return ProfilePhotoEncoding.isTransparent(cg)
     }
 }
 

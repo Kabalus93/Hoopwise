@@ -7517,6 +7517,22 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   the empty half below a 3v3's cards, the drag line and target ring.
   Seen on the iPad mini simulator, upright and on its side. Not seen: real
   photos framed by Vision (device only), the Mac.
+- ONE COLOUR, BENCH INSIDE ITS HALF (8 Dec 2026, Luther's iPad screenshot of
+  a 4v4 with six on a common bench). (1) The bench strip was an HStack of
+  44 pt photos that grew past its half of the screen, so the left team's
+  cards ran under the stat island and the right team's off the edge. The
+  strip now measures its width and SHRINKS the photos to fit (≥ 30 pt, never
+  wider than the panel); a bench photo's name is the GIVEN name for a pinyin
+  name ("Chén Lín", not two "Wú"), the first word otherwise. (2) "The
+  student's background … one continuous uniform color": the photo area has
+  no glow or panel of its own; an opaque photo is CUT OUT on the device
+  (ProfileBackgroundRemoval, kept in memory only, cache "court.cut.…") so
+  the card's colour runs behind the athlete; where Vision finds nothing (and
+  always on the simulator) the photo's inner edge fades into the card.
+  DEBUG HOOPWISE_LIVE_COMMON=1 (liveGame, demo store with ≥ 10 athletes) =
+  4v4 with the rest on a common bench. Seen on the iPad mini: the layout,
+  cut-out portraits on the card colour. NOT seen: a real opaque photo cut
+  out (Vision is device-only), the fade on screen.
 - DEBUG: HOOPWISE_SHOT=liveGame + HOOPWISE_LIVE_SCRATCH=1 shows the board on an
   iPad. Seen on the iPad mini simulator: upright and on its side, a tap = miss
   with "Rebound?", the clock started by a tap, a hold = basket ("+2" rising,

@@ -784,7 +784,11 @@ enum SheetGalleryDebug {
                    : [])
             // Built once the roster has loaded — its @State game would keep
             // a half-empty first build.
-            if dm.students.count >= 5 {
+            if ProcessInfo.processInfo.environment["HOOPWISE_LIVE_COMMON"] == "1", dm.students.count >= 10 {
+                // HOOPWISE_LIVE_COMMON=1: 4v4 from the demo roster with
+                // everyone else on a common bench (the iPad bench overflow).
+                LiveGameGalleryHost(students: Array(dm.students.prefix(14)))
+            } else if dm.students.count >= 5 {
                 LiveGameGalleryHost(students: Array(dm.students.prefix(5)) + scratch)
             } else if ProcessInfo.processInfo.environment["HOOPWISE_LIVE_SCRATCH"] == "1" {
                 // HOOPWISE_LIVE_SCRATCH=1: a demo store with fewer than five
@@ -968,6 +972,16 @@ private struct LiveGameGalleryHost: View {
         var home = GameTeam(name: black ? "Black" : "Blue", colorHex: black ? "#1C1C1E" : "#007AFF",
                             playerIds: Array(ids.prefix(5)))
         var away = GameTeam(name: "White", colorHex: "#F5F5F5", playerIds: Array(ids.dropFirst(5).prefix(5)))
+        if ProcessInfo.processInfo.environment["HOOPWISE_LIVE_COMMON"] == "1", ids.count >= 10 {
+            var a = GameTeam(name: "Black", colorHex: "#1C1C1E", playerIds: Array(ids.prefix(4)))
+            var b = GameTeam(name: "White", colorHex: "#F5F5F5", playerIds: Array(ids.dropFirst(4).prefix(4)))
+            a.starters = 4; b.starters = 4
+            var g = SessionGame(sessionId: UUID(), teams: [a, b], status: .ready)
+            g.playersPerSide = 4
+            g.commonBench = Array(ids.dropFirst(8))
+            _game = State(initialValue: g)
+            return
+        }
         // HOOPWISE_LIVE_BENCH=1: 3v3 — three on the floor, two on each bench.
         let benched = ProcessInfo.processInfo.environment["HOOPWISE_LIVE_BENCH"] == "1"
         if benched { home.starters = 3; away.starters = 3 }
