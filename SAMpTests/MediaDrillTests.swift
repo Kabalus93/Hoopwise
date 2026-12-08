@@ -97,6 +97,29 @@ final class MediaDrillTests: XCTestCase {
         XCTAssertEqual(ClipPlayback.speedLabel(0.25), "¼×")
         XCTAssertEqual(ClipPlayback.speedLabel(0.5), "½×")
         XCTAssertEqual(ClipPlayback.speedLabel(1), "1×")
-        XCTAssertEqual(ClipPlayback.speeds, [0.25, 0.5, 1])
+        XCTAssertEqual(ClipPlayback.speedLabel(0.125), "⅛×")
+        XCTAssertEqual(ClipPlayback.speeds, [0.125, 0.25, 0.5, 1])
+    }
+
+    /// A moment marked to repeat: both ends, in order, far enough apart.
+    func testALoopNeedsBothEndsInOrder() {
+        let frame = 1.0 / 30
+        XCTAssertNil(ClipPlayback.loopRange(start: 2, end: nil, frame: frame, duration: 10))
+        XCTAssertNil(ClipPlayback.loopRange(start: nil, end: 4, frame: frame, duration: 10))
+        XCTAssertEqual(ClipPlayback.loopRange(start: 2, end: 4.5, frame: frame, duration: 10), 2...4.5)
+        XCTAssertNil(ClipPlayback.loopRange(start: 4, end: 2, frame: frame, duration: 10), "an end before its start is no loop")
+        XCTAssertNil(ClipPlayback.loopRange(start: 2, end: 2.03, frame: frame, duration: 10), "one frame is not a moment")
+        XCTAssertEqual(ClipPlayback.loopRange(start: 8, end: 14, frame: frame, duration: 10), 8...10, "held inside the clip")
+    }
+
+    /// Zooming into the picture: 1× to 5×, and the picture always covers its frame.
+    func testZoomAndPanStayOnThePicture() {
+        XCTAssertEqual(ClipPlayback.zoomed(1, by: 2), 2)
+        XCTAssertEqual(ClipPlayback.zoomed(2, by: 4), 5, "never past 5×")
+        XCTAssertEqual(ClipPlayback.zoomed(2, by: 0.2), 1, "never smaller than the frame")
+        let size = CGSize(width: 400, height: 200)
+        XCTAssertEqual(ClipPlayback.panned(CGSize(width: 90, height: -40), zoom: 1, in: size), .zero, "nothing to move at 1×")
+        XCTAssertEqual(ClipPlayback.panned(CGSize(width: 900, height: -900), zoom: 2, in: size), CGSize(width: 200, height: -100))
+        XCTAssertEqual(ClipPlayback.panned(CGSize(width: 50, height: 20), zoom: 2, in: size), CGSize(width: 50, height: 20))
     }
 }

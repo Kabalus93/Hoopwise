@@ -622,6 +622,7 @@ class SwiftDataManager: ObservableObject {
         // First load local data for immediate display (fast path)
         await refreshAllCaches()
         loadOrganization()
+        loadPlayFootage()
         
         // Run one-time migrations
         migrateSessionDurationsTo30()
@@ -2331,6 +2332,7 @@ class SwiftDataManager: ObservableObject {
         switch owner {
         case .session(let id): return sessionEvents.first { $0.id == id }?.curriculum.clips ?? []
         case .drill(let id): return drills.first { $0.id == id }?.clips ?? []
+        case .play(let key): return playClips(key)
         }
     }
 
@@ -2338,6 +2340,7 @@ class SwiftDataManager: ObservableObject {
         switch owner {
         case .session(let id): setSessionClips(sessionId: id, change)
         case .drill(let id): setDrillClips(id, change)
+        case .play(let key): setPlayClips(key, change)
         }
     }
 
@@ -5162,6 +5165,8 @@ class SwiftDataManager: ObservableObject {
             cachedDrills = sdDrills.map { $0.toStruct() }
             // Another device may have changed the organization (4 Dec 2026).
             loadOrganization()
+            // … or a play's game footage (8 Dec 2026).
+            loadPlayFootage()
 
             let sdMeasurements = try modelContext.fetch(FetchDescriptor<SDMeasurement>())
             cachedMeasurements = sdMeasurements.map { $0.toStruct() }

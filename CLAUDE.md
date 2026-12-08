@@ -7518,6 +7518,50 @@ written again around today. Not seeded by HOOPWISE_SCREENSHOT_STORE=1 alone
 (App Store screenshots keep their own data). To turn it off for a simulator,
 delete the marker file.
 
+## Game footage on a play (8 Dec 2026, Luther)
+"Give me the ability to add short game footage to a play in plays — an actual
+visual representation of the play beyond the schema. Being able to scrub
+through, slow down and other tools to study footage is very important."
+- THE CLIPS are the same `SessionClip` a private session and a media drill
+  keep (a video or photo NAMED in the coach's Photos library — device id +
+  iCloud Photos id — never copied, with an optional "what to look for").
+  `ClipOwner.play(<plan key>)` joins `.session` / `.drill`, so the one
+  `ClipsCard` and `ClipViewer` serve a play too (ids `play.clips.*`).
+- STORAGE, NO SCHEMA CHANGE (Models/JournalPlays/PlayFootage.swift): JournalPlay
+  has no spare field, so each play's list is ONE SDDrillMedia row with NO
+  drill — `kindRaw` "playFootage", `caption` = "hoopwise-playclips:" + base64
+  JSON {key, clips}. Media rows are only read through their drill, so no
+  screen of this or an older build lists it; it syncs like any row. The play
+  is named by `planRef.key` ("starter:<key>" / "created:<ms>", matched within
+  a millisecond — `PlayFootage.sameKey`). Two devices' rows for one play are
+  read together (a clip never twice) and folded into one by the next write.
+  `PlayFootageStore.shared` (@Observable) holds what was last read —
+  `loadPlayFootage` at launch and after every sync refresh; THE writer is
+  `setPlayClips(_ key:_:)` (Managers/SwiftDataManager+PlayFootage.swift),
+  which removes the row when the list is empty. Deleting a play leaves its
+  row (so Undo keeps the footage); nothing prunes it.
+- ON SCREEN: the play page shows GAME FOOTAGE under the step's words
+  (`play.clips`, + `play.clips.add`: videos and photos from Photos, From Files
+  on the Mac); a tap opens the clip viewer. A play with footage shows a film
+  mark and the count on its library row (JournalPlayContents).
+- STUDY TOOLS in the coaching player (CoachingVideoPlayer — every clip viewer:
+  sessions, media drills, plays): ⅛× joins ¼× · ½× · 1× (`.speed.12`); LOOP A
+  MOMENT — A (`.loop.start`, key A) and B (`.loop.end`, key B) mark the frame
+  on screen, with both the clip repeats just that, drawn in orange on the
+  scrub bar, ✕ `.loop.clear` (`ClipPlayback.loopRange`: in order, two frames
+  apart); ZOOM — pinch the picture to 5×, drag to move around while zoomed
+  (the drag scrubs again at 1×), double-tap = 2.5× / back; badges on the
+  picture say the speed, LOOP and the zoom. The controls are one row where
+  they fit, two on a phone (ViewThatFits).
+- DEBUG (demo store): HOOPWISE_DEMO_CLIPS=1 | clear on a play page files the
+  newest library videos as its footage; HOOPWISE_CLIPS_OPEN=1 opens a clips
+  card's first clip by itself.
+- Seen on the iPad mini simulator (its 4-second test video): the card on the
+  play page, the player, ⅛×, a marked loop. NOT seen: the pinch and the pan
+  (no pinch from here), a real game clip, iCloud bringing a clip to a second
+  device, the phone's two-row controls, the Mac.
+Tests: PlayFootageTests, MediaDrillTests (loop, zoom), PlayFootageUITests.
+
 ## Name search: tones and spaces never matter (8 Dec 2026, Luther)
 "App wide, search bars should ignore the tones and spaces when searching for
 Pinyin names. Example: writing qidong should still show Qí Dōng Dōng."

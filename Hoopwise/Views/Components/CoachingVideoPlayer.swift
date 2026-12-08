@@ -7,6 +7,13 @@ import AVFoundation
 // wide scrub bar that lands on the exact frame both ways, a frame back and a
 // frame on, slow motion (¼× and ½×), and a drag across the picture itself
 // that moves through a few seconds slowly. The clip loops.
+//
+// STUDY TOOLS (8 Dec 2026, Luther, game footage on a play: "being able to scrub
+// through, slow down and other tools to study footage is very important"):
+// ⅛× joins the speeds; LOOP A MOMENT — mark where it starts (A) and ends (B)
+// and the clip repeats just that, shown on the scrub bar; ZOOM — pinch the
+// picture (to 5×) to look at one player, drag to move around while zoomed
+// (the drag scrubs again at 1×), double-tap to go back.
 
 /// One clip's playback: where it is, how fast it runs, exact seeking.
 @Observable
@@ -25,7 +32,14 @@ final class ClipPlayback {
     @ObservationIgnored private var seeking = false
     @ObservationIgnored private var wanted: Double?
 
-    static let speeds: [Double] = [0.25, 0.5, 1]
+    static let speeds: [Double] = [0.125, 0.25, 0.5, 1]
+
+    /// The moment being repeated: where it starts and ends, in seconds.
+    /// Either end alone is a mark waiting for the other.
+    private(set) var loopStart: Double?
+    private(set) var loopEnd: Double?
+    /// Both ends marked, far enough apart to play.
+    var loop: ClosedRange<Double>? { ClipPlayback.loopRange(start: loopStart, end: loopEnd, frame: frame, duration: duration) }
 
     func load(_ asset: AVAsset) async {
         stop()
@@ -34,6 +48,8 @@ final class ClipPlayback {
         duration = length.isFinite ? max(0, length) : 0
         frame = ClipPlayback.frameLength(rate: Double(rate))
         time = 0
+        loopStart = nil
+        loopEnd = nil
         let item = AVPlayerItem(asset: asset)
         // Slow motion keeps the sound's pitch.
         item.audioTimePitchAlgorithm = .timeDomain
@@ -43,13 +59,18 @@ final class ClipPlayback {
             MainActor.assumeIsolated {
                 guard let self, !self.seeking, self.wanted == nil else { return }
                 self.time = ClipPlayback.clamped(now.seconds, to: self.duration)
+                // The marked moment repeats: past its end, back to its start.
+                if self.isPlaying, let loop = self.loop, self.time >= loop.upperBound || self.time < loop.lowerBound - self.frame {
+                    self.seek(to: loop.lowerBound)
+                }
             }
         }
         endObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
                 // The clip loops, at the speed it was running.
                 guard let self, self.isPlaying else { return }
-                self.player.seek(to: .zero, toleranceBefore: .zero, toleranceAfter: .zero)
+                let from = self.loop?.lowerBound ?? 0
+                self.player.seek(to: CMTime(seconds: from, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
                 self.player.rate = Float(self.speed)
             }
         }
@@ -58,7 +79,8 @@ final class ClipPlayback {
 
     func play() {
         guard player.currentItem != nil else { return }
-        if duration > 0, time >= duration - frame { seek(to: 0) }
+        if let loop, time >= loop.upperBound - frame || time < loop.lowerBound { seek(to: loop.lowerBound) }
+        else if duration > 0, time >= duration - frame { seek(to: 0) }
         isPlaying = true
         player.rate = Float(speed)
     }
@@ -96,6 +118,25 @@ final class ClipPlayback {
                 if self.wanted != nil { self.chase() }
             }
         }
+    }
+
+    /// Marks where the repeated moment starts (the frame on screen). A start
+    /// at or after the end drops the end.
+    func markLoopStart() {
+        loopStart = time
+        if let end = loopEnd, end <= time + frame { loopEnd = nil }
+    }
+
+    /// Marks where it ends. An end at or before the start drops the start.
+    func markLoopEnd() {
+        loopEnd = time
+        if let start = loopStart, start >= time - frame { loopStart = nil }
+        if loop != nil, isPlaying { seek(to: loopStart ?? 0) }
+    }
+
+    func clearLoop() {
+        loopStart = nil
+        loopEnd = nil
     }
 
     /// One frame back (−1) or on (+1); the clip stops there.
@@ -148,8 +189,31 @@ final class ClipPlayback {
         return "\(tenths / 600):" + String(format: "%02d", (tenths / 10) % 60) + ".\(tenths % 10)"
     }
 
+    /// The moment to repeat: both ends marked, in order, at least two frames
+    /// apart, inside the clip — else nil.
+    nonisolated static func loopRange(start: Double?, end: Double?, frame: Double, duration: Double) -> ClosedRange<Double>? {
+        guard let start, let end else { return nil }
+        let a = clamped(start, to: duration), b = clamped(end, to: duration)
+        guard b - a >= max(frame, 0) * 2, b > a else { return nil }
+        return a...b
+    }
+
+    /// A pinch on the picture: between 1× and `most`.
+    nonisolated static func zoomed(_ base: CGFloat, by magnification: CGFloat, most: CGFloat = 5) -> CGFloat {
+        guard base.isFinite, magnification.isFinite else { return 1 }
+        return min(max(1, base * magnification), most)
+    }
+
+    /// How far a picture of `size` zoomed `zoom` times may be moved and
+    /// still cover its frame.
+    nonisolated static func panned(_ offset: CGSize, zoom: CGFloat, in size: CGSize) -> CGSize {
+        let x = max(0, (zoom - 1) * size.width / 2), y = max(0, (zoom - 1) * size.height / 2)
+        return CGSize(width: min(max(-x, offset.width), x), height: min(max(-y, offset.height), y))
+    }
+
     nonisolated static func speedLabel(_ speed: Double) -> String {
         switch speed {
+        case 0.125: return "⅛×"
         case 0.25: return "¼×"
         case 0.5: return "½×"
         default: return speed == speed.rounded() ? "\(Int(speed))×" : "\(speed)×"
@@ -187,6 +251,11 @@ struct CoachingVideoPlayer: View {
     var identifier = "clip.player"
     @State private var playback = ClipPlayback()
     @State private var dragStart: Double?
+    /// The picture's zoom (pinch) and where it has been moved to.
+    @State private var zoom: CGFloat = 1
+    @State private var zoomBase: CGFloat = 1
+    @State private var pan: CGSize = .zero
+    @State private var panBase: CGSize = .zero
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
@@ -194,83 +263,194 @@ struct CoachingVideoPlayer: View {
         VStack(spacing: 10) {
             GeometryReader { geo in
                 PlayerSurface(player: playback.player)
+                    .scaleEffect(zoom)
+                    .offset(pan)
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
+                    .background(Color.black)
                     .contentShape(Rectangle())
+                    // Two taps: back to the whole picture (or in, to 2.5×).
+                    .onTapGesture(count: 2) {
+                        withAnimation(.easeOut(duration: 0.2)) {
+                            zoom = zoom > 1 ? 1 : 2.5
+                            pan = .zero
+                        }
+                        zoomBase = zoom; panBase = pan
+                    }
                     .onTapGesture { playback.toggle() }
                     // A drag across the picture moves through the clip slowly,
                     // either way; it stops on the frame under the finger.
+                    // Zoomed in, the drag moves the picture instead.
                     .gesture(
                         DragGesture(minimumDistance: 8)
                             .onChanged { value in
+                                if zoom > 1 {
+                                    pan = ClipPlayback.panned(CGSize(width: panBase.width + value.translation.width,
+                                                                     height: panBase.height + value.translation.height),
+                                                              zoom: zoom, in: geo.size)
+                                    return
+                                }
                                 if dragStart == nil { dragStart = playback.time; playback.pause() }
                                 playback.seek(to: ClipPlayback.dragged(from: dragStart ?? 0, translation: value.translation.width,
                                                                        width: geo.size.width, duration: playback.duration))
                             }
-                            .onEnded { _ in dragStart = nil }
+                            .onEnded { _ in dragStart = nil; panBase = pan }
+                    )
+                    .simultaneousGesture(
+                        MagnifyGesture()
+                            .onChanged { value in
+                                zoom = ClipPlayback.zoomed(zoomBase, by: value.magnification)
+                                pan = ClipPlayback.panned(panBase, zoom: zoom, in: geo.size)
+                            }
+                            .onEnded { _ in zoomBase = zoom; panBase = pan }
                     )
                     .overlay(alignment: .topLeading) {
-                        if playback.speed != 1 {
-                            Text(ClipPlayback.speedLabel(playback.speed))
-                                .font(.caption.weight(.bold).monospacedDigit())
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 8).padding(.vertical, 4)
-                                .background(Capsule().fill(.black.opacity(0.55)))
-                                .padding(10)
+                        HStack(spacing: 6) {
+                            if playback.speed != 1 { badge(ClipPlayback.speedLabel(playback.speed)) }
+                            if playback.loop != nil { badge(isChinese ? "循环" : "LOOP", symbol: "repeat") }
+                            if zoom > 1.01 { badge(String(format: "%.1f×", Double(zoom)), symbol: "plus.magnifyingglass") }
                         }
+                        .padding(10)
+                        .allowsHitTesting(false)
                     }
             }
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             .accessibilityIdentifier("\(identifier).picture")
 
-            ClipScrubBar(time: playback.time, duration: playback.duration) { seconds in
+            ClipScrubBar(time: playback.time, duration: playback.duration,
+                        loopStart: playback.loopStart, loopEnd: playback.loopEnd) { seconds in
                 playback.pause()
                 playback.seek(to: seconds)
             }
             .accessibilityIdentifier("\(identifier).scrub")
 
-            HStack(spacing: 12) {
-                Text(ClipPlayback.label(playback.time) + " / " + ClipPlayback.label(playback.duration))
-                    .font(.footnote.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .accessibilityIdentifier("\(identifier).time")
-                Spacer(minLength: 4)
-                control("backward.frame.fill", isChinese ? "后退一帧" : "Back one frame") { playback.step(-1) }
-                    .keyboardShortcut(",", modifiers: [])
-                    .accessibilityIdentifier("\(identifier).back")
-                Button { playback.toggle() } label: {
-                    Image(systemName: playback.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.title3.weight(.bold))
-                        .frame(width: 56, height: 46)
-                        .foregroundStyle(.white)
-                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.accentColor))
+            // One row where it fits (iPad, Mac); on a phone the transport,
+            // then the speeds and the loop marks under it.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    timeLabel
+                    Spacer(minLength: 4)
+                    transport
+                    Spacer(minLength: 4)
+                    loopControls
+                    speedControls
                 }
-                .buttonStyle(.plain)
-                .keyboardShortcut(.space, modifiers: [])
-                .accessibilityLabel(playback.isPlaying ? (isChinese ? "暂停" : "Pause") : (isChinese ? "播放" : "Play"))
-                .accessibilityIdentifier("\(identifier).play")
-                control("forward.frame.fill", isChinese ? "前进一帧" : "Forward one frame") { playback.step(1) }
-                    .keyboardShortcut(".", modifiers: [])
-                    .accessibilityIdentifier("\(identifier).forward")
-                Spacer(minLength: 4)
-                HStack(spacing: 4) {
-                    ForEach(ClipPlayback.speeds, id: \.self) { speed in
-                        let on = playback.speed == speed
-                        Button { playback.setSpeed(speed) } label: {
-                            Text(ClipPlayback.speedLabel(speed))
-                                .font(.subheadline.weight(.semibold).monospacedDigit())
-                                .frame(minWidth: 40, minHeight: 36)
-                                .foregroundStyle(on ? Color.white : Color.primary)
-                                .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                    .fill(on ? Color.accentColor : Color(.tertiarySystemFill)))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(on ? .isSelected : [])
-                        .accessibilityIdentifier("\(identifier).speed.\(Int(speed * 100))")
+                VStack(spacing: 10) {
+                    HStack(spacing: 12) {
+                        timeLabel
+                        Spacer(minLength: 4)
+                        transport
+                    }
+                    HStack(spacing: 12) {
+                        loopControls
+                        Spacer(minLength: 4)
+                        speedControls
                     }
                 }
             }
         }
         .task(id: ObjectIdentifier(asset)) { await playback.load(asset) }
         .onDisappear { playback.stop() }
+    }
+
+    private var timeLabel: some View {
+        Text(ClipPlayback.label(playback.time) + " / " + ClipPlayback.label(playback.duration))
+            .font(.footnote.monospacedDigit())
+            .foregroundStyle(.secondary)
+            .fixedSize()
+            .accessibilityIdentifier("\(identifier).time")
+    }
+
+    private var transport: some View {
+        HStack(spacing: 12) {
+            control("backward.frame.fill", isChinese ? "后退一帧" : "Back one frame") { playback.step(-1) }
+                .keyboardShortcut(",", modifiers: [])
+                .accessibilityIdentifier("\(identifier).back")
+            Button { playback.toggle() } label: {
+                Image(systemName: playback.isPlaying ? "pause.fill" : "play.fill")
+                    .font(.title3.weight(.bold))
+                    .frame(width: 56, height: 46)
+                    .foregroundStyle(.white)
+                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.accentColor))
+            }
+            .buttonStyle(.plain)
+            .keyboardShortcut(.space, modifiers: [])
+            .accessibilityLabel(playback.isPlaying ? (isChinese ? "暂停" : "Pause") : (isChinese ? "播放" : "Play"))
+            .accessibilityIdentifier("\(identifier).play")
+            control("forward.frame.fill", isChinese ? "前进一帧" : "Forward one frame") { playback.step(1) }
+                .keyboardShortcut(".", modifiers: [])
+                .accessibilityIdentifier("\(identifier).forward")
+        }
+    }
+
+    /// LOOP A MOMENT: A marks its start and B its end at the frame on
+    /// screen; with both, the clip repeats just that until cleared.
+    private var loopControls: some View {
+        HStack(spacing: 4) {
+            mark("A", on: playback.loopStart != nil, label: isChinese ? "循环起点" : "Loop starts here") { playback.markLoopStart() }
+                .keyboardShortcut("a", modifiers: [])
+                .accessibilityIdentifier("\(identifier).loop.start")
+            mark("B", on: playback.loopEnd != nil, label: isChinese ? "循环终点" : "Loop ends here") { playback.markLoopEnd() }
+                .keyboardShortcut("b", modifiers: [])
+                .accessibilityIdentifier("\(identifier).loop.end")
+            if playback.loopStart != nil || playback.loopEnd != nil {
+                Button { playback.clearLoop() } label: {
+                    Image(systemName: "xmark")
+                        .font(.footnote.weight(.bold))
+                        .frame(width: 32, height: 36)
+                        .foregroundStyle(.secondary)
+                        .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color(.tertiarySystemFill)))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isChinese ? "取消循环" : "Clear the loop")
+                .accessibilityIdentifier("\(identifier).loop.clear")
+            }
+        }
+    }
+
+    private func mark(_ letter: String, on: Bool, label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 3) {
+                if letter == "A" { Image(systemName: "repeat").font(.caption2.weight(.bold)) }
+                Text(letter).font(.subheadline.weight(.bold))
+            }
+            .frame(minWidth: letter == "A" ? 46 : 36, minHeight: 36)
+            .foregroundStyle(on ? Color.white : Color.primary)
+            .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .fill(on ? Color.orange : Color(.tertiarySystemFill)))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    private var speedControls: some View {
+        HStack(spacing: 4) {
+            ForEach(ClipPlayback.speeds, id: \.self) { speed in
+                let on = playback.speed == speed
+                Button { playback.setSpeed(speed) } label: {
+                    Text(ClipPlayback.speedLabel(speed))
+                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                        .frame(minWidth: 38, minHeight: 36)
+                        .foregroundStyle(on ? Color.white : Color.primary)
+                        .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
+                            .fill(on ? Color.accentColor : Color(.tertiarySystemFill)))
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(on ? .isSelected : [])
+                .accessibilityIdentifier("\(identifier).speed.\(Int((speed * 1000).rounded()) % 10 == 0 ? Int(speed * 100) : 12)")
+            }
+        }
+    }
+
+    private func badge(_ text: String, symbol: String? = nil) -> some View {
+        HStack(spacing: 4) {
+            if let symbol { Image(systemName: symbol).font(.caption2.weight(.bold)) }
+            Text(text).font(.caption.weight(.bold).monospacedDigit())
+        }
+        .foregroundStyle(.white)
+        .padding(.horizontal, 8).padding(.vertical, 4)
+        .background(Capsule().fill(.black.opacity(0.55)))
     }
 
     private func control(_ symbol: String, _ label: String, action: @escaping () -> Void) -> some View {
@@ -291,6 +471,9 @@ struct CoachingVideoPlayer: View {
 struct ClipScrubBar: View {
     let time: Double
     let duration: Double
+    /// The marked moment's ends (CoachingVideoPlayer's loop), drawn on the bar.
+    var loopStart: Double? = nil
+    var loopEnd: Double? = nil
     let onScrub: (Double) -> Void
 
     var body: some View {
@@ -300,6 +483,19 @@ struct ClipScrubBar: View {
             ZStack(alignment: .leading) {
                 Capsule().fill(Color(.tertiarySystemFill)).frame(height: 6).padding(.horizontal, 11)
                 Capsule().fill(Color.accentColor).frame(width: 11 + width * share, height: 6)
+                if duration > 0 {
+                    // The moment being repeated, and each mark on its own.
+                    if let a = loopStart, let b = loopEnd, b > a {
+                        RoundedRectangle(cornerRadius: 3).fill(Color.orange.opacity(0.55))
+                            .frame(width: max(2, width * CGFloat((b - a) / duration)), height: 12)
+                            .offset(x: 11 + width * CGFloat(a / duration))
+                    }
+                    ForEach([loopStart, loopEnd].compactMap { $0 }, id: \.self) { mark in
+                        RoundedRectangle(cornerRadius: 1.5).fill(Color.orange)
+                            .frame(width: 3, height: 20)
+                            .offset(x: 11 + width * CGFloat(min(max(0, mark / duration), 1)) - 1.5)
+                    }
+                }
                 Circle().fill(Color.white)
                     .frame(width: 22, height: 22)
                     .shadow(color: .black.opacity(0.25), radius: 2, y: 1)

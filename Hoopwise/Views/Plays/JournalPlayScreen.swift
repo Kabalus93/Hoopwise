@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import Photos
 
 /// Where a part opens: its study pages, or straight into drawing its first
 /// step (a new play or part).
@@ -63,6 +64,10 @@ struct JournalPlayScreen: View {
                 if let concept = play.conceptPart {
                     hero(concept)
                 }
+                // The play as it really ran: short clips from Photos, studied
+                // in the coaching player (PlayFootage.swift).
+                ClipsCard(owner: .play(play.planRef.key))
+                    .environmentObject(DataManager.shared)
                 about
                 parts(.wrinkle)
                 parts(.variation)
@@ -149,6 +154,21 @@ struct JournalPlayScreen: View {
             case "newpart": partSheet = .add(.wrinkle)
             default: break
             }
+        }
+        // HOOPWISE_DEMO_CLIPS=1 (demo store only): the newest library videos
+        // filed as this play's game footage; =clear takes them off.
+        .task {
+            guard ScreenshotStore.isActive, let demo = ProcessInfo.processInfo.environment["HOOPWISE_DEMO_CLIPS"] else { return }
+            let key = play.planRef.key
+            if demo == "clear" { DataManager.shared.setPlayClips(key) { $0 = [] }; return }
+            guard demo == "1", DataManager.shared.playClips(key).isEmpty, await PhotoVault.requestAccess() else { return }
+            let options = PHFetchOptions()
+            options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+            options.fetchLimit = 3
+            var ids: [String] = []
+            PHAsset.fetchAssets(with: .video, options: options).enumerateObjects { a, _, _ in ids.append(a.localIdentifier) }
+            let new = PhotoVault.entries(localIds: ids, sessionId: nil)
+            DataManager.shared.setPlayClips(key) { $0 = SessionClips.adding(new, to: $0) }
         }
         #endif
     }

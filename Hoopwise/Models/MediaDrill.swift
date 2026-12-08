@@ -55,12 +55,15 @@ nonisolated extension DrillItem {
 nonisolated enum ClipOwner: Hashable, Sendable {
     case session(UUID)
     case drill(UUID)
+    /// A play's game footage, by its plan key (PlayFootage.swift).
+    case play(String)
 
     /// The prefix of the accessibility identifiers on its screens.
     var idPrefix: String {
         switch self {
         case .session: return "session.clips"
         case .drill: return "drill.clips"
+        case .play: return "play.clips"
         }
     }
 }

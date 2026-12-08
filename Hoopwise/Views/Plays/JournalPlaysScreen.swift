@@ -676,10 +676,13 @@ struct JournalPlayContents: View {
         let steps = play.conceptPart?.sortedSteps.count ?? 0
         let wrinkles = play.parts(.wrinkle).count
         let variations = play.parts(.variation).count
+        // Game footage filed on the play (PlayFootage.swift).
+        let clips = PlayFootageStore.shared.clips(for: play.planRef.key).count
         let parts: [Text] = [
             JText("\(steps) steps"),
             wrinkles > 0 ? JText("\(wrinkles) wrinkles") : nil,
             variations > 0 ? JText("\(variations) variations") : nil,
+            clips > 0 ? Text(Image(systemName: "film")) + Text(verbatim: " \(clips)") : nil,
         ].compactMap { $0 }
         return parts.dropFirst().reduce(parts[0]) { line, part in line + Text(verbatim: " · ") + part }
     }

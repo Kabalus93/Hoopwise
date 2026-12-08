@@ -24,6 +24,10 @@ struct ClipsCard: View {
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var clips: [SessionClip] { dataManager.clips(of: owner) }
     private var id: String { owner.idPrefix }
+    private var title: String {
+        if case .play = owner { return isChinese ? "比赛录像" : "Game footage" }
+        return isChinese ? "视频片段" : "Clips"
+    }
     private var emptyText: String {
         switch owner {
         case .session:
@@ -34,6 +38,10 @@ struct ClipsCard: View {
             return isChinese
                 ? "这个训练的视频：用 + 从“照片”添加。视频仍在“照片”里，通过 iCloud 照片在你的其他设备上也能看到。"
                 : "This drill's footage: add clips from Photos with +. They stay in Photos and show on your other devices through iCloud Photos."
+        case .play:
+            return isChinese
+                ? "用 + 从“照片”添加这套战术的比赛短片，看它在场上真正跑出来的样子：可拖动、慢放、逐帧、循环一段。"
+                : "Add short clips of this play from Photos with + to study it as it really ran: scrub, slow down, step by frame, loop a moment."
         }
     }
 
@@ -42,7 +50,7 @@ struct ClipsCard: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 6) {
                 Label {
-                    Text((isChinese ? "视频片段" : "Clips").uppercased()).font(.caption2.weight(.bold)).monospaced()
+                    Text(title.uppercased()).font(.caption2.weight(.bold)).monospaced()
                 } icon: {
                     Image(systemName: "film.stack").font(.caption)
                 }
@@ -120,6 +128,15 @@ struct ClipsCard: View {
                 .presentationSizing(.page)
         }
         .task { if !clips.isEmpty && !access { access = await PhotoVault.requestAccess() } }
+        #if DEBUG
+        // HOOPWISE_CLIPS_OPEN=1: the first clip opens in the viewer by itself.
+        .task(id: clips.count) {
+            if opened == nil, ProcessInfo.processInfo.environment["HOOPWISE_CLIPS_OPEN"] == "1", let first = clips.first {
+                try? await Task.sleep(for: .seconds(1))
+                opened = first
+            }
+        }
+        #endif
     }
 
     private func file(_ ids: [String]) {
@@ -280,12 +297,14 @@ struct ClipViewer: View {
         switch owner {
         case .session: return isChinese ? "从这节课移出（“照片”中保留）" : "Remove from this session (stays in Photos)"
         case .drill: return isChinese ? "从这个训练移出（“照片”中保留）" : "Remove from this drill (stays in Photos)"
+        case .play: return isChinese ? "从这套战术移出（“照片”中保留）" : "Remove from this play (stays in Photos)"
         }
     }
     private var removeTitle: String {
         switch owner {
         case .session: return isChinese ? "从这节课移出？" : "Remove from this session?"
         case .drill: return isChinese ? "从这个训练移出？" : "Remove from this drill?"
+        case .play: return isChinese ? "从这套战术移出？" : "Remove from this play?"
         }
     }
 
