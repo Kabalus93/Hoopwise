@@ -5276,7 +5276,8 @@ consent.
   Models/JournalPlays/PlayRoleJob.swift (cut / dribble / pass / hand-off /
   shot / screen for whom / catch from whom, spots named "the left wing", "the
   right elbow", "the top"…; nothing drawn = "Stay at …"; bilingual, pure);
-  each wrinkle / variation from a new page; footer = the line legend (+ "Your
+  each wrinkle / variation from a new page (since 8 Dec 2026 only when it
+  does not fit — see SIXTH PASS); footer = the line legend (+ "Your
   moves" on a player sheet), academy, page n of m. Long image for WeChat =
   the pages stacked (1242 px JPEG). Language: Languages by Area → Exported
   PDFs.
@@ -5366,6 +5367,20 @@ consent.
   for a short line (to `smallestHead`, half, at most) and a line still too
   short is drawn back past its start. PlaySheetTests.
   aShortShotIsDrawnWithItsLine writes shot-sheet.png with the render flag.
+  SIXTH PASS (8 Dec 2026, Luther, his exported "Smash" sheet — four pages,
+  three of them mostly empty: "when there is space on the same page, add the
+  title than the wrinkle to it"). `PlaySheetDocument.layout` FLOWS: a
+  wrinkle or variation follows on the same page — `partGap` (28 pt) under the
+  last row, its title (WRINKLE / VARIATION, name, notes), then its courts —
+  when the title and its FIRST ROW fit above the footer; otherwise it starts
+  the next page. Rows go to a new page when they do not fit (no fixed four a
+  page); a part's courts are sized as on a page of its own, so they are the
+  same size wherever it lands; the 317 pt row pitch gives way when the next
+  row only fits closer. FOUND WITH IT: the step NUMBERS above the courts had
+  been missing since the themes (Classic's white paper reaches past the
+  frame and covered a number drawn first) — the number is drawn after the
+  court. PlaySheetTests.sheetsAreA4AndAWrinkleFollowsWhenItFits (writes
+  flow-sheet.pdf / .jpg with the render flag).
 - PLAY DRAWING THEMES — HOOPWISE | CLASSIC (7 Dec 2026, Luther: "add this
   style to hoopwise play editor as a theme … one would be original Hoopwise
   style and the other be this style let's call it classic … the

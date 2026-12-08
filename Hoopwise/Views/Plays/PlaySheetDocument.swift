@@ -177,45 +177,58 @@ enum PlaySheetDocument {
         // needs more room.
         y = max(y, firstCourtTop - numberRow)
 
+        // Where the last row drawn on this page ends.
+        var rowEnd = y
+        func newPage() {
+            pages.append([])
+            y = margin
+            pages[pages.count - 1] += continuation(sheet, y: &y)
+            rowEnd = y
+        }
+        // A page of its own starts its courts here.
+        var freshTop = margin
+        _ = continuation(sheet, y: &freshTop)
+
+        let cols = columns
+        let column = (contentWidth - CGFloat(cols - 1) * gutter) / CGFloat(cols)
         for (index, part) in sheet.parts.enumerated() {
+            let hasHeading = part.kind != .concept || !part.notes.isEmpty
+            var headingHeight: CGFloat = 0
+            if hasHeading { _ = partHeading(part, sheet: sheet, y: &headingHeight) }
+            // A wrinkle's courts are sized as on a page of its own, so they
+            // are the same size wherever it lands.
+            let width = courtWidth(for: part, sheet: sheet, top: (index == 0 ? y : freshTop) + headingHeight)
+            let numbered = Array(part.steps.enumerated())
+            let rows = stride(from: 0, to: numbered.count, by: cols).map { Array(numbered[$0..<min($0 + cols, numbered.count)]) }
+            let heights = rows.map { row in
+                row.map { cellHeight($0.element, number: $0.offset + 1, sheet: sheet, width: width) }.max() ?? 0
+            }
             if index > 0 {
-                // A wrinkle or variation starts a page of its own.
-                pages.append([])
-                y = margin
-                pages[pages.count - 1] += continuation(sheet, y: &y)
+                // A wrinkle or variation follows on the same page — its title,
+                // then its courts — when the title and its first row fit
+                // under what is already there (Luther, 8 Dec 2026); otherwise
+                // it starts the next page.
+                let start = rowEnd + partGap
+                if start + headingHeight + (heights.first ?? 0) <= bottom + 1 { y = start } else { newPage() }
             }
-            if part.kind != .concept || !part.notes.isEmpty {
-                pages[pages.count - 1] += partHeading(part, sheet: sheet, y: &y)
-            }
-            let cols = columns
-            let rows = rowsPerPage(sheet.court)
-            let width = courtWidth(for: part, sheet: sheet, top: y)
-            let chunks = stride(from: 0, to: part.steps.count, by: cols * rows).map {
-                Array(part.steps.enumerated())[$0..<min($0 + cols * rows, part.steps.count)]
-            }
-            for (c, chunk) in chunks.enumerated() {
-                if c > 0 {
-                    pages.append([])
-                    y = margin
-                    pages[pages.count - 1] += continuation(sheet, y: &y)
-                }
-                let cells = Array(chunk)
-                for start in stride(from: 0, to: cells.count, by: cols) {
-                    let row = cells[start..<min(start + cols, cells.count)]
-                    let height = row.map { cellHeight($0.element, number: $0.offset + 1, sheet: sheet, width: width) }.max() ?? 0
-                    let rowY = y
-                    let column = (contentWidth - CGFloat(cols - 1) * gutter) / CGFloat(cols)
-                    for (i, (offset, step)) in row.enumerated() {
-                        // Each court centred in its column, as on a coach's sheet.
-                        let x = margin + CGFloat(i) * (column + gutter) + (column - width) / 2
-                        pages[pages.count - 1].append { cg in
-                            drawCell(step, number: offset + 1, sheet: sheet, at: CGPoint(x: x, y: rowY), width: width, in: cg)
-                        }
+            if hasHeading { pages[pages.count - 1] += partHeading(part, sheet: sheet, y: &y) }
+            for (r, row) in rows.enumerated() {
+                let height = heights[r]
+                if r > 0, y + height > bottom + 1 { newPage() }
+                let rowY = y
+                for (i, (offset, step)) in row.enumerated() {
+                    // Each court centred in its column, as on a coach's sheet.
+                    let x = margin + CGFloat(i) * (column + gutter) + (column - width) / 2
+                    pages[pages.count - 1].append { cg in
+                        drawCell(step, number: offset + 1, sheet: sheet, at: CGPoint(x: x, y: rowY), width: width, in: cg)
                     }
-                    // Rows a fixed pitch apart, as on the club sheet, unless
-                    // long words need more.
-                    y += max(height + rowGap, sheet.court == .half ? rowPitch : 0)
                 }
+                rowEnd = rowY + height
+                // Rows a fixed pitch apart, as on the club sheet, unless long
+                // words need more — or the next row only fits when closer.
+                var next = rowY + max(height + rowGap, sheet.court == .half ? rowPitch : 0)
+                if r + 1 < rows.count, next + heights[r + 1] > bottom + 1 { next = rowY + height + rowGap }
+                y = next
             }
         }
         return pages
@@ -230,6 +243,8 @@ enum PlaySheetDocument {
     /// Two courts across, always (two 75 mm courts fit A4).
     private static let columns = 2
     private static let rowGap: CGFloat = 22
+    /// Between the last row of one part and the title of the next on the same page.
+    private static let partGap: CGFloat = 28
 
     private static func rowsPerPage(_ court: JournalCourtKind) -> Int { court == .full ? 1 : 2 }
 
@@ -311,7 +326,6 @@ enum PlaySheetDocument {
         // The court narrower than its words, centred over them.
         let courtW = width * courtFraction
         let courtX = origin.x + (width - courtW) / 2
-        draw("\(number)", Font.stepNumber, color: .label, at: CGPoint(x: courtX, y: origin.y), width: courtW, maxLines: 1)
         var y = origin.y + numberRow
         let height = courtHeight(sheet.court, width: courtW)
         let framed = CGRect(x: courtX, y: y, width: courtW, height: height)
@@ -319,6 +333,9 @@ enum PlaySheetDocument {
         let inset = JournalPlayCourt.margin * metre
         // (Classic draws the court's firm frame itself.)
         drawCourt(step.diagram, sheet: sheet, in: framed.insetBy(dx: -inset, dy: -inset), context: cg)
+        // After the court: the drawing's white paper reaches past the frame
+        // and covered a number drawn first (8 Dec 2026).
+        draw("\(number)", Font.stepNumber, color: .label, at: CGPoint(x: courtX, y: origin.y), width: courtW, maxLines: 1)
         y += height + wordsGap
         y += draw(words(step, number: number, sheet: sheet), at: CGPoint(x: origin.x, y: y), width: width, maxLines: 12)
         if let job = jobText(step, sheet: sheet), !job.isEmpty {

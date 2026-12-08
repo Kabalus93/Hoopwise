@@ -90,7 +90,7 @@ struct PlaySheetTests {
     }
 
     @MainActor
-    @Test func sheetsAreA4AndAWrinkleStartsAPage() throws {
+    @Test func sheetsAreA4AndAWrinkleFollowsWhenItFits() throws {
         let step = PlaySheet.Step(diagram: diagram, caption: "Entry", text: "1 pushes to the wing.")
         var sheet = PlaySheet(
             playName: "Wing Entry", category: .setSeries, court: .half, situation: "Against man", idea: "Get 2 a corner three.",
@@ -100,13 +100,37 @@ struct PlaySheetTests {
             roles: [1, 2, 3, 4].map { PlaySheet.Role(number: $0, name: names($0)) },
             bubbles: [:], showsDefense: true, chinese: false)
         let team = try #require(PDFDocument(data: PlaySheetDocument.pdf([sheet])))
-        #expect(team.pageCount == 2, "the concept on page 1, the wrinkle on its own")
+        #expect(team.pageCount == 1, "one row of the concept leaves room: the wrinkle follows on the same page")
         let bounds = try #require(team.page(at: 0)).bounds(for: .mediaBox)
         #expect(abs(bounds.width - 595.28) < 0.5 && abs(bounds.height - 841.89) < 0.5)
         let text = team.page(at: 0)?.string ?? ""
         #expect(text.contains("Hawks") && text.contains("Wing Entry") && text.contains("Entry") && text.contains("Leo"),
                 "text is real text — the sheet is vector, not a picture")
-        #expect(team.page(at: 1)?.string?.contains("Back door") == true)
+        #expect(text.contains("WRINKLE") && text.contains("Back door") && text.contains("If 2 is denied."),
+                "the wrinkle's title, then the wrinkle")
+
+        // A full page of the concept: the wrinkle starts the next one. Five
+        // steps: the fifth on page 2, the wrinkle under it, and the variation
+        // (no room left) on page 3.
+        var long = sheet
+        long.parts[0].steps = [step, step, step, step]
+        let full = try #require(PDFDocument(data: PlaySheetDocument.pdf([long])))
+        #expect(full.pageCount == 2)
+        #expect(full.page(at: 0)?.string?.contains("Back door") == false && full.page(at: 1)?.string?.contains("Back door") == true)
+        long.parts[0].steps = [step, step, step, step, step]
+        long.parts.append(.init(kind: .variation, name: "Wing Down", notes: "", steps: [step, step]))
+        let flowed = try #require(PDFDocument(data: PlaySheetDocument.pdf([long])))
+        #expect(flowed.pageCount == 3)
+        #expect(flowed.page(at: 1)?.string?.contains("Back door") == true)
+        #expect(flowed.page(at: 2)?.string?.contains("Wing Down") == true)
+        if ProcessInfo.processInfo.environment["HOOPWISE_RENDER_PLAYSHEET"] == "1" {
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("playsheet-render", isDirectory: true)
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try PlaySheetDocument.pdf([long]).write(to: dir.appendingPathComponent("flow-sheet.pdf"))
+            if let image = PlaySheetDocument.longImage(pdf: PlaySheetDocument.pdf([long])) {
+                try image.write(to: dir.appendingPathComponent("flow-sheet.jpg"))
+            }
+        }
 
         sheet.focus = 2
         sheet.focusName = "Leo"
@@ -117,7 +141,7 @@ struct PlaySheetTests {
         #expect(page.contains("Sprint to the corner"))
 
         let everyone = try #require(PDFDocument(data: PlaySheetDocument.pdf([sheet, sheet, sheet])))
-        #expect(everyone.pageCount == 6, "a page set per player")
+        #expect(everyone.pageCount == 3 * player.pageCount, "a page set per player")
         #expect(PlaySheetDocument.longImage(pdf: PlaySheetDocument.pdf([sheet])) != nil)
     }
 
