@@ -2037,6 +2037,32 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   player of the game's row tinted with a crown on the photo). The random tip
   line and the CTR column are deleted. ≤ 720 pt wide. HOOPWISE_SHOT=gameRecap
   (a scratch Black v White game with a basket log).
+  REMODELLED (8 Dec 2026, Luther, with a sports app's pages as the guide for
+  design and disposition: "a total remodel … not redundant … the highlight
+  should be each team's stat leader … aware of record-breaking performances
+  … consulted live by athletes right after the game, or I read it out").
+  Dark page always, condensed heavy figures, gold = a lead, orange = a
+  record. SCOREBOARD "28 ◀ 22" with each team's record today and a strip of
+  the session's games; RECORDS & STANDOUTS (milestone cards, ≤ 6, most
+  remarkable first): class records (a single-game PTS/REB/AST/STL/BLK above
+  every earlier game of the class, ≥ 5 earlier games, floors 6 pts / 3
+  others), triple- and double-doubles, team records (points, biggest win,
+  team assists), career highs (≥ 3 earlier games; not where a class record
+  says it), perfect shooting (≥ 3, none missed), first points, a filled stat
+  sheet, everyone scored, the best connection (≥ 3); each TEAM'S LEADERS —
+  ONE card per player whatever they lead ("LEADS IN PTS · AST"), a tie goes
+  to the better game overall and says "(TIED)", the player of the game
+  crowned (added when they lead nothing), every number with its place in
+  the game ("#1"); TEAM COMPARISON (paired bars: FG%, REB, AST, STL, BLK,
+  TO, PF, baskets off a pass); the BOX SCORE as a standings table (a phone
+  keeps five columns, FG · TO · PF under the name). From 900 pt: score +
+  comparison | records, then each team's leaders and box score in its own
+  column. History = the class's earlier played games (SwiftDataManager.
+  shared, skipped sessions out, staff coaches stripped). Services/
+  GameRecapFacts.swift (pure); tests GameRecapFactsTests. DEBUG
+  HOOPWISE_RECAP=class (gameRecap) opens the newest real class game of the
+  demo store. Seen on the iPad mini (both ways) and iPhone 17 Pro. Not seen
+  with real photos.
 - SESSION NOTES TAB REDONE (14 November 2026, Luther: "the weakest point of
   the session. have lines like a notebook. change the reflection tab for
   reminders. redo this notes section to be more aligned with the app", all

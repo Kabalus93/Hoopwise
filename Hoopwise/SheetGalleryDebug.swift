@@ -758,8 +758,16 @@ enum SheetGalleryDebug {
         case "gameRecap":
             // A finished 2-team game over the demo roster, with a basket log
             // (scratch, never saved) — the Game Recap sheet.
+            // HOOPWISE_RECAP=class: the newest played game of a real class in
+            // the demo store (the sample season), so records and career highs
+            // read against its history.
             let players = Array(dm.students.prefix(6))
-            if players.count >= 2 {
+            let real = ProcessInfo.processInfo.environment["HOOPWISE_RECAP"] == "class"
+                ? dm.sessionEvents.filter { $0.programId != nil && $0.games.contains(where: GameStatsReport.played) }
+                    .max { $0.startTime < $1.startTime } : nil
+            if let real, let game = real.games.filter(GameStatsReport.played).max(by: { $0.gameNumber < $1.gameNumber }) {
+                GameRecapView(game: game, students: dm.students, allGamesInSession: real.games)
+            } else if players.count >= 2 {
                 GameRecapView(game: demoRecapGame(players.map(\.id)), students: players, allGamesInSession: [])
             } else {
                 missing("gameRecap: no students")

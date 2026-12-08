@@ -1,417 +1,542 @@
 import SwiftUI
 
-// THE GAME RECAP (14 November 2026, Luther: "another page that's a weak point
-// of our design. make it match the vision we're moving with"). The session
-// page's language: a hero card over a drawn court with the final score, then
-// glass cards under caps headers — player of the game, how they scored (the
-// basket log), awards, and a box score by team. The random "tip" line and the
-// opaque "Contribution / CTR" numbers are gone; contribution still picks the
-// player of the game.
+// THE GAME RECAP — REMODELLED (8 Dec 2026, Luther, with a sports app's
+// pages as the guide for design and disposition: "a total remodel … use
+// space in a smart way and not be redundant … the highlight should be each
+// team's stat leader … aware of record-breaking performances … consulted
+// live by athletes right after the game, or I read it out to them").
+// Dark, condensed type, numbers first. In order: the SCOREBOARD (28 ◀ 22,
+// each team's record today, the session's other games), the RECORDS and
+// outstanding performances (milestone cards), each team's LEADERS (one card
+// per player, the categories they lead in gold — never a second card), the
+// TEAM COMPARISON (paired bars), and the BOX SCORE set like a standings
+// table. Facts: Services/GameRecapFacts.swift.
 
 struct GameRecapView: View {
-    @AppStorage(GameTeamBackdrop.key) private var teamBackdrop = true
     let game: SessionGame
     let students: [Student]
     let allGamesInSession: [SessionGame]
     @Environment(\.dismiss) var dismiss
-    @Environment(\.colorScheme) private var scheme
 
-    private var isChinese: Bool { AreaLanguage.isChinese(.gameRecap) }
+    private var zh: Bool { AreaLanguage.isChinese(.gameRecap) }
+    @State private var wide = false
+    @State private var history: [SessionGame] = []
 
-    // MARK: - Awards
+    // MARK: Palette and type (the guide: deep navy panes, gold for a lead,
+    // orange for a record, condensed heavy figures)
 
-    enum GameAward: CaseIterable {
-        case mvp, sharpshooter, playmaker, wall, pickpocket, boardBoss, allAround
+    static let page = Color(red: 0.035, green: 0.04, blue: 0.055)
+    static let pane = Color(red: 0.085, green: 0.095, blue: 0.13)
+    static let navy = Color(red: 0.10, green: 0.13, blue: 0.27)
+    static let gold = Color(red: 0.99, green: 0.76, blue: 0.24)
+    static let orange = Color(red: 1.0, green: 0.42, blue: 0.20)
 
-        var icon: String {
-            switch self {
-            case .mvp: return "crown.fill"
-            case .sharpshooter: return "scope"
-            case .playmaker: return "arrow.triangle.branch"
-            case .wall: return "hand.raised.fill"
-            case .pickpocket: return "hand.point.up.left.fill"
-            case .boardBoss: return "arrow.down.to.line"
-            case .allAround: return "seal.fill"
-            }
-        }
-
-        var color: Color {
-            switch self {
-            case .mvp, .sharpshooter: return .orange
-            case .playmaker: return .blue
-            case .wall: return .teal
-            case .pickpocket: return .red
-            case .boardBoss: return .purple
-            case .allAround: return .green
-            }
-        }
-
-        func name(chinese: Bool) -> String {
-            switch self {
-            case .mvp: return "MVP"
-            case .sharpshooter: return chinese ? "得分王" : "Top Scorer"
-            case .playmaker: return chinese ? "助攻王" : "Playmaker"
-            case .wall: return chinese ? "盖帽王" : "The Wall"
-            case .pickpocket: return chinese ? "抢断王" : "Pickpocket"
-            case .boardBoss: return chinese ? "篮板王" : "Board Boss"
-            case .allAround: return chinese ? "全能之星" : "All-Around"
-            }
-        }
-
-        func unit(_ n: Int, chinese: Bool) -> String {
-            switch self {
-            case .mvp: return ""
-            case .sharpshooter: return chinese ? "分" : (n == 1 ? "pt" : "pts")
-            case .playmaker: return chinese ? "助攻" : (n == 1 ? "assist" : "assists")
-            case .wall: return chinese ? "盖帽" : (n == 1 ? "block" : "blocks")
-            case .pickpocket: return chinese ? "抢断" : (n == 1 ? "steal" : "steals")
-            case .boardBoss: return chinese ? "篮板" : (n == 1 ? "board" : "boards")
-            case .allAround: return chinese ? "项数据" : "stats"
-            }
-        }
+    static func cond(_ size: CGFloat, _ weight: Font.Weight = .heavy) -> Font {
+        .system(size: size, weight: weight).width(.condensed)
     }
 
-    private func contribution(_ s: SessionPlayerStats) -> Double {
-        let scoring = Double(s.points) + Double(s.rebounds) * 1.2
-        let defense: Double = Double(s.steals + s.blocks) * 1.5
-        return scoring + Double(s.assists) * 1.5 + defense
-    }
+    // MARK: Data
 
-    private var lines: [SessionPlayerStats] { game.playerStats.filter(\.hasStats) }
+    private var teams: [GameTeam] { game.activeTeams.isEmpty ? game.teams : game.activeTeams }
+    private var isTeamGame: Bool { !game.gameType.isIndividual && teams.count == 2 }
+    private var lines: [SessionPlayerStats] { game.participantLines }
 
-    private var mvp: SessionPlayerStats? {
-        lines.max { contribution($0) < contribution($1) }
-    }
-
-    private var awards: [(award: GameAward, playerId: UUID, value: Int)] {
-        guard !lines.isEmpty else { return [] }
-        var out: [(GameAward, UUID, Int)] = []
-        func top(_ key: KeyPath<SessionPlayerStats, Int>, min: Int) -> SessionPlayerStats? {
-            guard let best = lines.max(by: { $0[keyPath: key] < $1[keyPath: key] }), best[keyPath: key] >= min else { return nil }
-            // A tie is nobody's award.
-            return lines.filter { $0[keyPath: key] == best[keyPath: key] }.count == 1 ? best : nil
-        }
-        if let t = top(\.points, min: 2) { out.append((.sharpshooter, t.playerId, t.points)) }
-        if let t = top(\.assists, min: 1) { out.append((.playmaker, t.playerId, t.assists)) }
-        if let t = top(\.rebounds, min: 2) { out.append((.boardBoss, t.playerId, t.rebounds)) }
-        if let t = top(\.steals, min: 1) { out.append((.pickpocket, t.playerId, t.steals)) }
-        if let t = top(\.blocks, min: 1) { out.append((.wall, t.playerId, t.blocks)) }
-        if let all = lines.first(where: { s in
-            s.playerId != mvp?.playerId
-                && [s.points >= 2, s.rebounds >= 1, s.assists >= 1, s.steals >= 1, s.blocks >= 1].filter { $0 }.count >= 3
-        }) {
-            let n = [all.points >= 2, all.rebounds >= 1, all.assists >= 1, all.steals >= 1, all.blocks >= 1].filter { $0 }.count
-            out.append((.allAround, all.playerId, n))
-        }
-        return out
-    }
-
-    private func previousLine(for playerId: UUID) -> SessionPlayerStats? {
-        let earlier = allGamesInSession.filter { $0.id != game.id && $0.gameNumber < game.gameNumber && $0.status == .completed }
-            .sorted { $0.gameNumber < $1.gameNumber }
-        for g in earlier.reversed() {
-            if let s = g.playerStats.first(where: { $0.playerId == playerId && $0.hasStats }) { return s }
-        }
-        return nil
+    private func contribution(_ s: SessionPlayerStats) -> Double { GameRecapFacts.contribution(s) }
+    private var mvp: UUID? {
+        game.playerStats.filter(\.hasStats).max { contribution($0) < contribution($1) }?.playerId
     }
 
     private func student(_ id: UUID) -> Student? { students.first { $0.id == id } }
-    private func name(_ id: UUID) -> String { student(id)?.primaryName(chinese: isChinese) ?? (isChinese ? "队员" : "Player") }
+    private func name(_ id: UUID) -> String { student(id)?.primaryName(chinese: zh) ?? (zh ? "队员" : "Player") }
+    private func teamName(_ t: GameTeam) -> String { GameTeam.localizedColorName(t.name) }
+    private func team(of id: UUID) -> GameTeam? {
+        game.teams.first { $0.id == game.participants[id] } ?? game.teams.first { $0.playerIds.contains(id) }
+    }
+    private func tint(_ t: GameTeam?) -> Color { t?.displayColor(for: .dark) ?? .accentColor }
 
-    /// A wide page (iPad on its side, a big iPad upright, the Mac): the story
-    /// in a column beside the roster and the box score.
-    @State private var wide = false
+    private var groups: [(team: GameTeam?, lines: [SessionPlayerStats])] {
+        let sorted = lines.sorted { contribution($0) > contribution($1) }
+        guard isTeamGame else { return [(nil, sorted)] }
+        return teams.map { t in (t, sorted.filter { team(of: $0.playerId)?.id == t.id }) }.filter { !$0.lines.isEmpty }
+    }
 
-    // MARK: - Body
+    private var achievements: [GameRecapFacts.Achievement] {
+        Array(GameRecapFacts.achievements(game: game, history: history, name: name, teamName: teamName, chinese: zh).prefix(6))
+    }
+
+    // MARK: Body
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                if wide {
-                    // 8 Dec 2026, Luther, with a team app's roster page as the
-                    // direction: the game's story on the left — the score with
-                    // each team's totals, the player of the game as a broadcast
-                    // card, how they scored, awards — and the ROSTER on the
-                    // right, every player a tile with their points huge behind
-                    // the photo, then the box score.
-                    HStack(alignment: .top, spacing: 18) {
-                        VStack(spacing: 14) {
-                            hero
-                            if let mvp, student(mvp.playerId) != nil { playerOfTheGame(mvp) }
-                            scoringCard
-                            if !awards.isEmpty { awardsCard }
+                VStack(alignment: .leading, spacing: 18) {
+                    header
+                    if wide {
+                        // The score and how the teams compared | what stood
+                        // out; then each team's leaders in its own column,
+                        // over its own box score.
+                        HStack(alignment: .top, spacing: 18) {
+                            VStack(spacing: 18) {
+                                scoreboard
+                                if isTeamGame && !achievements.isEmpty { comparison }
+                            }
+                            .frame(width: 460)
+                            VStack(alignment: .leading, spacing: 18) {
+                                if achievements.isEmpty {
+                                    if isTeamGame { comparison }
+                                } else {
+                                    records
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        .frame(width: 440)
-                        VStack(spacing: 14) {
-                            roster
-                            boxScore
-                        }
-                        .frame(maxWidth: .infinity)
-                    }
-                    .padding(20)
-                    .frame(maxWidth: 1400)
-                    .frame(maxWidth: .infinity)
-                } else {
-                    VStack(spacing: 14) {
-                        hero
-                        if let mvp, student(mvp.playerId) != nil { playerOfTheGame(mvp) }
-                        roster
-                        scoringCard
-                        if !awards.isEmpty { awardsCard }
+                        leaders
+                        boxScore
+                    } else {
+                        scoreboard
+                        records
+                        leaders
+                        if isTeamGame { comparison }
                         boxScore
                     }
-                    .padding(16)
-                    .frame(maxWidth: 760)
-                    .frame(maxWidth: .infinity)
                 }
+                .padding(.horizontal, wide ? 24 : 16)
+                .padding(.bottom, 32)
+                .frame(maxWidth: 1400)
+                .frame(maxWidth: .infinity)
             }
             .onGeometryChange(for: Bool.self) { $0.size.width >= 900 } action: { wide = $0 }
-            .filmRoomPage()
-            .navigationTitle(isChinese ? "比赛回顾" : "Game Recap")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(isChinese ? "完成" : "Done") { dismiss() }
-                        .fontWeight(.semibold)
-                }
-            }
+            .background(pageBackground.ignoresSafeArea())
+            .toolbar(.hidden, for: .navigationBar)
+            .environment(\.colorScheme, .dark)
+            .task(id: game.id) { history = loadHistory() }
         }
         .accessibilityIdentifier("game.recap")
     }
 
-    // MARK: - Hero
-
-    private var teams: [GameTeam] { game.activeTeams.isEmpty ? game.teams : game.activeTeams }
-
-    private var hero: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 6) {
-                Text(eyebrow)
-                    .font(.caption.weight(.bold))
-                    .tracking(1.2)
-                    .foregroundStyle(.white.opacity(0.75))
-                Spacer()
-            }
-            if game.gameType.isIndividual || teams.count != 2 {
-                podium
-            } else {
-                scoreRow(teams[0], teams[1])
-            }
-            if let result = resultLine {
-                Text(result)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white.opacity(0.9))
-            }
+    private var pageBackground: some View {
+        ZStack {
+            Self.page
+            RadialGradient(colors: [tint(winner).opacity(0.22), .clear], center: .topLeading, startRadius: 0, endRadius: 700)
+            RadialGradient(colors: [Self.orange.opacity(0.10), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 600)
         }
-        .padding(20)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            CardCourtBackground(color: Color(red: 0.08, green: 0.3, blue: 0.75), style: .fullCourt)
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+
+    private var winner: GameTeam? {
+        guard isTeamGame else { return nil }
+        let a = game.score(for: teams[0].id), b = game.score(for: teams[1].id)
+        return a == b ? nil : (a > b ? teams[0] : teams[1])
+    }
+
+    // MARK: Header
+
+    private var header: some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(eyebrow)
+                    .font(Self.cond(13, .bold))
+                    .tracking(1.2)
+                    .foregroundStyle(Self.orange)
+                Text(zh ? "比赛回顾" : "GAME RECAP")
+                    .font(Self.cond(34))
+                    .foregroundStyle(.white)
+            }
+            Spacer()
+            Button { dismiss() } label: {
+                Text(zh ? "完成" : "Done")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 9)
+                    .background(.white.opacity(0.12), in: Capsule())
+            }
+            .accessibilityLabel(zh ? "完成" : "Done")
+        }
+        .padding(.top, 14)
     }
 
     private var eyebrow: String {
-        var parts = [isChinese ? "第\(game.gameNumber)场 · 终场" : "GAME \(game.gameNumber) · FINAL"]
+        var parts = [zh ? "第\(game.gameNumber)场 · 终场" : "GAME \(game.gameNumber) · FINAL"]
         if let start = game.startedAt, let end = game.endedAt, end > start {
-            let minutes = max(1, Int(end.timeIntervalSince(start) / 60))
-            parts.append(isChinese ? "\(minutes) 分钟" : "\(minutes) MIN")
+            parts.append(zh ? "\(max(1, Int(end.timeIntervalSince(start) / 60))) 分钟" : "\(max(1, Int(end.timeIntervalSince(start) / 60))) MIN")
         }
         return parts.joined(separator: " · ")
     }
 
-    private var resultLine: String? {
-        guard !game.gameType.isIndividual, teams.count == 2 else {
-            if let first = game.individualLeaderboard.first, first.points > 0 {
-                return isChinese ? "\(name(first.playerId)) 以 \(first.points) 分胜出" : "\(name(first.playerId)) wins with \(first.points)"
-            }
-            return nil
-        }
-        let a = game.score(for: teams[0].id), b = game.score(for: teams[1].id)
-        if a == b { return isChinese ? "\(a) 平" : "Tied at \(a)" }
-        let (winner, margin) = a > b ? (teams[0], a - b) : (teams[1], b - a)
-        let team = GameTeam.localizedColorName(winner.name)
-        return isChinese ? "\(team)队 \(margin) 分胜出" : "\(team) won by \(margin)"
-    }
+    // MARK: Scoreboard
 
-    private func scoreRow(_ left: GameTeam, _ right: GameTeam) -> some View {
-        let l = game.score(for: left.id), r = game.score(for: right.id)
-        return HStack(alignment: .center, spacing: 0) {
-            teamScore(left, score: l, won: l > r, alignment: .leading)
-            Text("–")
-                .font(.system(size: 34, weight: .light, design: .rounded))
-                .foregroundStyle(.white.opacity(0.5))
-                .padding(.horizontal, 12)
-            teamScore(right, score: r, won: r > l, alignment: .trailing)
-        }
-    }
-
-    private func teamScore(_ team: GameTeam, score: Int, won: Bool, alignment: HorizontalAlignment) -> some View {
-        VStack(alignment: alignment, spacing: 4) {
-            HStack(spacing: 6) {
-                if alignment == .trailing { winPill(won) }
-                if let mascot = team.mascot {
-                    TeamMascotBadge(mascot: mascot, size: 26, solid: true)
-                } else {
-                    Circle()
-                        .fill(Color(hex: team.colorHex))
-                        .overlay(Circle().strokeBorder(.white.opacity(0.8), lineWidth: 1.5))
-                        .frame(width: 14, height: 14)
+    private var scoreboard: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            if isTeamGame {
+                scorePill(teams[0], teams[1])
+                if let line = resultLine {
+                    Text(line)
+                        .font(Self.cond(20, .bold))
+                        .foregroundStyle(.white)
                 }
-                Text(GameTeam.localizedColorName(team.name))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                if alignment == .leading { winPill(won) }
+                sessionStrip
+            } else {
+                podium
             }
-            Text("\(score)")
-                .font(.system(size: 60, weight: .bold, design: .rounded).monospacedDigit())
-                .foregroundStyle(.white.opacity(won ? 1 : 0.6))
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            ZStack {
+                LinearGradient(colors: [Self.navy, Self.pane], startPoint: .topLeading, endPoint: .bottomTrailing)
+                RadialGradient(colors: [tint(winner).opacity(0.35), .clear], center: winner?.id == teams.last?.id ? .topTrailing : .topLeading,
+                               startRadius: 0, endRadius: 320)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(.white.opacity(0.07)))
+    }
+
+    /// Side by side where it fits; on a phone each team's badge stands over its name.
+    private func scorePill(_ left: GameTeam, _ right: GameTeam) -> some View {
+        ViewThatFits(in: .horizontal) {
+            scorePill(left, right, stacked: false)
+            scorePill(left, right, stacked: true)
+        }
+    }
+
+    private func stackedTag(_ t: GameTeam) -> some View {
+        let record = GameRecapFacts.sessionRecord(of: t, through: game, in: allGamesInSession)
+        return VStack(spacing: 3) {
+            if let m = t.mascot { TeamMascotBadge(mascot: m, size: 40) } else { Circle().fill(tint(t)).frame(width: 30, height: 30) }
+            Text((t.mascot?.name(chinese: zh) ?? teamName(t)).uppercased())
+                .font(Self.cond(14))
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            if let record {
+                Text("\(record.wins)-\(record.losses)")
+                    .font(Self.cond(12, .semibold))
+                    .foregroundStyle(.white.opacity(0.5))
+            }
+        }
+        .frame(width: 70)
+    }
+
+    private func scorePill(_ left: GameTeam, _ right: GameTeam, stacked: Bool) -> some View {
+        let l = game.score(for: left.id), r = game.score(for: right.id)
+        return HStack(spacing: 10) {
+            if stacked { stackedTag(left) } else { teamTag(left, alignment: .leading) }
+            Spacer(minLength: 4)
+            HStack(spacing: 10) {
+                Text("\(l)").foregroundStyle(.white.opacity(l >= r ? 1 : 0.42))
+                Image(systemName: l >= r ? "arrowtriangle.left.fill" : "arrowtriangle.right.fill")
+                    .font(.system(size: 14))
+                    .foregroundStyle(.white.opacity(l == r ? 0 : 0.85))
+                Text("\(r)").foregroundStyle(.white.opacity(r >= l ? 1 : 0.42))
+            }
+            .font(Self.cond(stacked ? 54 : 60))
+            .monospacedDigit()
+            .lineLimit(1)
+            .modifier(ScoreSizing(fixed: !stacked))
+            Spacer(minLength: 4)
+            if stacked { stackedTag(right) } else { teamTag(right, alignment: .trailing) }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: stacked ? 24 : 40, style: .continuous))
+    }
+
+    private func teamTag(_ t: GameTeam, alignment: HorizontalAlignment) -> some View {
+        let record = GameRecapFacts.sessionRecord(of: t, through: game, in: allGamesInSession)
+        let badge = Group {
+            if let m = t.mascot { TeamMascotBadge(mascot: m, size: 42) } else { Circle().fill(tint(t)).frame(width: 30, height: 30) }
+        }
+        return HStack(spacing: 8) {
+            if alignment == .leading { badge }
+            VStack(alignment: alignment, spacing: 0) {
+                Text(teamName(t).uppercased())
+                    .font(Self.cond(17))
+                    .foregroundStyle(.white)
+                    .lineLimit(2)
+                    .multilineTextAlignment(alignment == .leading ? .leading : .trailing)
+                    .frame(minWidth: 70, alignment: alignment == .leading ? .leading : .trailing)
+                if let record {
+                    Text(zh ? "今日 \(record.wins)胜\(record.losses)负" : "\(record.wins)-\(record.losses) TODAY")
+                        .font(Self.cond(13, .semibold))
+                        .foregroundStyle(.white.opacity(0.5))
+                }
+            }
+            if alignment == .trailing { badge }
+        }
+        .frame(maxWidth: 150, alignment: alignment == .leading ? .leading : .trailing)
+    }
+
+    private var resultLine: String? {
+        guard isTeamGame else { return nil }
+        let a = game.score(for: teams[0].id), b = game.score(for: teams[1].id)
+        if a == b { return zh ? "\(a) 平" : "Tied at \(a)" }
+        guard let w = winner else { return nil }
+        return zh ? "\(teamName(w)) \(abs(a - b)) 分胜出" : "\(teamName(w)) won by \(abs(a - b))"
+    }
+
+    /// The session's games, this one marked — like the guide's schedule strip.
+    @ViewBuilder
+    private var sessionStrip: some View {
+        let played = allGamesInSession.filter { GameStatsReport.played($0) && !$0.gameType.isIndividual }
+            .sorted { $0.gameNumber < $1.gameNumber }
+        if played.count > 1 {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 14) {
+                    ForEach(played, id: \.id) { g in
+                        let ts = g.activeTeams.isEmpty ? g.teams : g.activeTeams
+                        HStack(spacing: 8) {
+                            Rectangle().fill(g.id == game.id ? Self.orange : Color.white.opacity(0.25)).frame(width: 2)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(zh ? "第\(g.gameNumber)场" : "GAME \(g.gameNumber)")
+                                    .font(Self.cond(13, .bold))
+                                    .foregroundStyle(g.id == game.id ? Self.orange : .white.opacity(0.55))
+                                if ts.count == 2 {
+                                    let a = g.score(for: ts[0].id), b = g.score(for: ts[1].id)
+                                    stripLine(ts[0], a, won: a > b)
+                                    stripLine(ts[1], b, won: b > a)
+                                }
+                            }
+                        }
+                        .fixedSize()
+                    }
+                }
+            }
+        }
+    }
+
+    private func stripLine(_ t: GameTeam, _ score: Int, won: Bool) -> some View {
+        HStack(spacing: 6) {
+            Text((t.mascot?.name(chinese: zh) ?? teamName(t)).uppercased()).lineLimit(1)
+            Text("\(score)").monospacedDigit()
+        }
+        .font(Self.cond(14, won ? .heavy : .medium))
+        .foregroundStyle(.white.opacity(won ? 1 : 0.5))
+    }
+
+    private var podium: some View {
+        let top = Array(game.individualLeaderboard.prefix(5))
+        return VStack(alignment: .leading, spacing: 10) {
+            Text(zh ? "得分榜" : "POINTS").font(Self.cond(30)).foregroundStyle(.white)
+            ForEach(Array(top.enumerated()), id: \.element.playerId) { i, entry in
+                rankedRow(rank: i + 1, id: entry.playerId, value: "\(entry.points)", highlight: i == 0)
+            }
+        }
+    }
+
+    // MARK: Records and outstanding performances
+
+    @ViewBuilder
+    private var records: some View {
+        let list = achievements
+        if !list.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                sectionTitle(zh ? "纪录与亮点" : "RECORDS & STANDOUTS")
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 270), spacing: 12)], spacing: 12) {
+                    ForEach(list) { a in milestoneCard(a) }
+                }
+            }
+            .accessibilityIdentifier("recap.records")
+        }
+    }
+
+    private func milestoneCard(_ a: GameRecapFacts.Achievement) -> some View {
+        let t = a.playerId.flatMap(team(of:)) ?? a.teamId.flatMap { id in game.teams.first { $0.id == id } }
+        let isRecord = a.kind == .classRecord || a.kind == .teamRecord
+        return HStack(spacing: 0) {
+            ZStack(alignment: .bottom) {
+                if let id = a.playerId, let s = student(id) {
+                    portrait(s, size: CGSize(width: 116, height: 132), fadeLeading: false)
+                } else if let t, let m = t.mascot {
+                    TeamMascotBadge(mascot: m, size: 76).padding(.bottom, 28)
+                }
+            }
+            .frame(width: 116, height: 132)
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(a.playerId.map(name) ?? t.map(teamName) ?? "")
+                    .font(Self.cond(14, .semibold))
+                    .foregroundStyle(.white.opacity(0.7))
+                    .lineLimit(1)
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Text(a.figure)
+                        .font(Self.cond(a.figure.count > 5 ? 34 : 50))
+                        .foregroundStyle(.white)
+                        .monospacedDigit()
+                    Text(a.unit)
+                        .font(Self.cond(13, .bold))
+                        .foregroundStyle(.white.opacity(0.6))
+                }
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-                .contentTransition(.numericText(value: Double(score)))
-            teamTotals(team, alignment: alignment)
+                Text(a.title)
+                    .font(Self.cond(15))
+                    .foregroundStyle(isRecord ? Self.orange : Self.gold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                Text(a.detail)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.62))
+                    .multilineTextAlignment(.trailing)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+            }
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            .padding(.trailing, 16)
+            .padding(.vertical, 12)
         }
-        .frame(maxWidth: .infinity, alignment: alignment == .leading ? .leading : .trailing)
+        .frame(height: 132)
+        .background {
+            ZStack {
+                Self.pane
+                RadialGradient(colors: [tint(t).opacity(0.32), .clear], center: .leading, startRadius: 0, endRadius: 220)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(.white.opacity(0.06)))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("recap.record")
     }
 
-    /// The team's totals under its score, numbers over their labels.
-    private func teamTotals(_ team: GameTeam, alignment: HorizontalAlignment) -> some View {
-        let mine = game.participantLines.filter { $0.teamId == team.id || team.playerIds.contains($0.playerId) }
-        func sum(_ k: KeyPath<SessionPlayerStats, Int>) -> Int { mine.reduce(0) { $0 + $1[keyPath: k] } }
-        let items: [(Int, String)] = [(sum(\.rebounds), isChinese ? "篮板" : "REB"),
-                                      (sum(\.assists), isChinese ? "助攻" : "AST"),
-                                      (sum(\.steals), isChinese ? "抢断" : "STL"),
-                                      (sum(\.blocks), isChinese ? "盖帽" : "BLK")]
-        return HStack(spacing: 14) {
-            ForEach(items, id: \.1) { value, label in
-                VStack(alignment: alignment, spacing: 0) {
-                    Text("\(value)").font(.system(size: 17, weight: .heavy, design: .rounded).monospacedDigit())
-                    Text(label).font(.system(size: 9, weight: .heavy)).tracking(0.6).opacity(0.65)
+    // MARK: Leaders
+
+    @ViewBuilder
+    private var leaders: some View {
+        if wide && groups.count == 2 {
+            HStack(alignment: .top, spacing: 14) {
+                ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
+                    teamLeaders(group, columns: [GridItem(.flexible())])
+                        .frame(maxWidth: .infinity, alignment: .topLeading)
                 }
-                .foregroundStyle(.white.opacity(value > 0 ? 1 : 0.5))
             }
+            .accessibilityIdentifier("recap.leaders")
+        } else {
+            VStack(alignment: .leading, spacing: 18) {
+                ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
+                    teamLeaders(group, columns: [GridItem(.adaptive(minimum: 290), spacing: 12)])
+                }
+            }
+            .accessibilityIdentifier("recap.leaders")
         }
     }
 
     @ViewBuilder
-    private func winPill(_ won: Bool) -> some View {
-        if won {
-            Text(isChinese ? "胜" : "WIN")
-                .font(.caption2.weight(.heavy))
-                .tracking(0.8)
-                .foregroundStyle(.white)
-                .padding(.horizontal, 7)
-                .padding(.vertical, 3)
-                .filmGlass(.regular.tint(.green.opacity(0.5)), in: .capsule)
-        }
-    }
-
-    private var podium: some View {
-        let top = Array(game.individualLeaderboard.prefix(3))
-        return HStack(alignment: .bottom, spacing: 12) {
-            ForEach(Array(top.enumerated()), id: \.element.playerId) { index, entry in
-                VStack(spacing: 6) {
-                    if let s = student(entry.playerId) {
-                        StudentAvatarView(student: s, size: index == 0 ? 64 : 48)
-                            .overlay(Circle().strokeBorder(.white.opacity(index == 0 ? 0.9 : 0.4), lineWidth: index == 0 ? 3 : 1.5))
+    private func teamLeaders(_ group: (team: GameTeam?, lines: [SessionPlayerStats]), columns: [GridItem]) -> some View {
+        let list = leaderList(group.lines)
+        VStack(alignment: .leading, spacing: 18) {
+                if !list.isEmpty {
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack(spacing: 8) {
+                            if let t = group.team, let m = t.mascot { TeamMascotBadge(mascot: m, size: 24) }
+                            sectionTitle(group.team.map { zh ? "\(teamName($0)) · 领袖" : "\(teamName($0).uppercased()) LEADERS" }
+                                         ?? (zh ? "本场领袖" : "GAME LEADERS"))
+                        }
+                        LazyVGrid(columns: columns, spacing: 12) {
+                            ForEach(list, id: \.playerId) { leader in
+                                if let line = group.lines.first(where: { $0.playerId == leader.playerId }) {
+                                    leaderCard(line, leader: leader, team: group.team)
+                                }
+                            }
+                        }
                     }
-                    Text("\(entry.points)")
-                        .font(.system(size: index == 0 ? 34 : 24, weight: .bold, design: .rounded).monospacedDigit())
-                        .foregroundStyle(.white.opacity(index == 0 ? 1 : 0.75))
-                    Text(name(entry.playerId))
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.white.opacity(0.85))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
                 }
-                .frame(maxWidth: .infinity)
-            }
         }
     }
 
-    // MARK: - Player of the game
-
-    /// A photo, or a drawn face standing in for one.
-    private func hasPhoto(_ s: Student) -> Bool {
-        s.photoData(for: .appPhotos) != nil || s.thumbnailData(for: .appPhotos) != nil
+    /// The team's leaders, with the player of the game added when they lead nothing.
+    private func leaderList(_ lines: [SessionPlayerStats]) -> [GameRecapFacts.Leader] {
+        var list = GameRecapFacts.leaders(of: lines)
+        if let mvp, lines.contains(where: { $0.playerId == mvp }), !list.contains(where: { $0.playerId == mvp }) {
+            list.insert(.init(playerId: mvp, leads: [], shared: []), at: 0)
+        }
+        return list
     }
 
-    private func team(of id: UUID) -> GameTeam? {
-        game.teams.first { $0.id == game.participants[id] } ?? game.teams.first { $0.playerIds.contains(id) }
-    }
-
-    /// The player of the game as a broadcast player card, in their team's
-    /// colour: the photo on the right with head and shoulders, the name, then
-    /// PTS · REB · AST big and STL · BLK smaller — the court board's card.
-    private func playerOfTheGame(_ line: SessionPlayerStats) -> some View {
-        let prev = previousLine(for: line.playerId)
-        let team = team(of: line.playerId)
-        let style = CourtCardStyle(hex: team?.colorHex ?? "#1F6FEB")
-        let cols = statColumns(line)
-        let height: CGFloat = 214
-        return ZStack(alignment: .leading) {
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(LinearGradient(colors: style.fill, startPoint: .topLeading, endPoint: .bottomTrailing))
+    /// The guide's player card: the name over "leads in …", PTS · REB · AST
+    /// big and STL · BLK smaller, each with its place in the game ("#1");
+    /// a category they lead in gold; the photo on the right in the team's light.
+    private func leaderCard(_ line: SessionPlayerStats, leader: GameRecapFacts.Leader, team t: GameTeam?) -> some View {
+        let isMVP = line.playerId == mvp
+        let height: CGFloat = 186
+        return ZStack(alignment: .topLeading) {
+            ZStack {
+                LinearGradient(colors: [Self.navy.opacity(0.9), Self.pane], startPoint: .topLeading, endPoint: .bottomTrailing)
+                RadialGradient(colors: [tint(t).opacity(0.42), .clear], center: .trailing, startRadius: 0, endRadius: 240)
+                if let art = t?.mascot?.artName {
+                    Image(art).resizable().scaledToFit().frame(width: 200).opacity(0.07)
+                        .frame(maxWidth: .infinity, alignment: .trailing).offset(x: 40)
+                }
+            }
             HStack(spacing: 0) {
                 Spacer(minLength: 0)
-                if let s = student(line.playerId), hasPhoto(s) {
-                    CourtCardPhoto(student: s, ink: style.ink, size: CGSize(width: height * 0.95, height: height))
-                        .frame(width: height * 0.95, height: height)
-                } else if student(line.playerId) != nil {
-                    avatar(line.playerId, 120)
-                        .overlay(Circle().strokeBorder(style.ink.opacity(0.35), lineWidth: 2))
-                        .padding(.trailing, 28)
+                if let s = student(line.playerId) {
+                    portrait(s, size: CGSize(width: height * 0.8, height: height), fadeLeading: true)
                 }
             }
-            VStack(alignment: .leading, spacing: 10) {
-                Label(isChinese ? "本场最佳" : "PLAYER OF THE GAME", systemImage: "crown.fill")
-                    .font(.system(size: 11, weight: .heavy))
-                    .tracking(1)
-                    .foregroundStyle(Color.orange)
+            VStack(alignment: .leading, spacing: 8) {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(name(line.playerId))
-                        .font(.system(size: 24, weight: .heavy))
+                        .font(Self.cond(20))
+                        .foregroundStyle(.white)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                    Text([student(line.playerId)?.secondaryNameLine, team.map { GameTeam.localizedColorName($0.name) }]
-                            .compactMap { $0 }.joined(separator: " · "))
-                        .opacity(0.75)
-                    .font(.system(size: 13, weight: .semibold))
-                    .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                    leadsLine(leader, isMVP: isMVP)
                 }
-                statRow(Array(cols.prefix(3)), prev: prev, size: 36, ink: style.ink)
-                statRow(Array(cols.dropFirst(3)), prev: prev, size: 21, ink: style.ink)
+                figureRow(line, stats: [.points, .rebounds, .assists], leads: leader.leads, size: 34)
+                figureRow(line, stats: [.steals, .blocks], leads: leader.leads, size: 22, shooting: game.shooting(for: line.playerId))
             }
-            .foregroundStyle(style.ink)
-            .padding(18)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.trailing, height * 0.55)
+            .padding(16)
+            .padding(.trailing, height * 0.5)
         }
         .frame(height: height)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay {
-            if let edge = style.edge {
-                RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(edge, lineWidth: 1)
-            }
-        }
-        .accessibilityIdentifier("recap.playerOfTheGame")
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
+            .strokeBorder(isMVP ? Self.gold.opacity(0.55) : .white.opacity(0.06), lineWidth: isMVP ? 1.5 : 1))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("recap.leader")
     }
 
-    private func statRow(_ cols: [StatColumn], prev: SessionPlayerStats?, size: CGFloat, ink: Color) -> some View {
-        HStack(alignment: .top, spacing: size * 0.6) {
-            ForEach(cols, id: \.label) { col in
+    private func leadsLine(_ leader: GameRecapFacts.Leader, isMVP: Bool) -> some View {
+        let names = leader.leads.map { stat in
+            stat.short(chinese: zh) + (leader.shared.contains(stat) ? (zh ? "(并列)" : " (TIED)") : "")
+        }.joined(separator: " · ")
+        return VStack(alignment: .leading, spacing: 1) {
+            if isMVP {
+                Label(zh ? "本场最佳" : "PLAYER OF THE GAME", systemImage: "crown.fill").foregroundStyle(Self.gold)
+            }
+            if !leader.leads.isEmpty {
+                Text(zh ? "队内最多 \(names)" : "LEADS IN \(names)").foregroundStyle(.white.opacity(0.6))
+            }
+        }
+        .font(Self.cond(12, .bold))
+        .tracking(0.4)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+    }
+
+    private func figureRow(_ line: SessionPlayerStats, stats: [RecapStat], leads: [RecapStat], size: CGFloat,
+                           shooting: (made: Int, attempts: Int)? = nil) -> some View {
+        HStack(alignment: .top, spacing: size * 0.7) {
+            ForEach(stats, id: \.self) { stat in
+                let v = stat.value(line)
+                let leading = leads.contains(stat)
+                let place = GameRecapFacts.rank(stat, v, in: lines)
                 VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text("\(col.value)")
-                            .font(.system(size: size, weight: .heavy, design: .rounded).monospacedDigit())
-                            .opacity(col.value > 0 ? 1 : 0.45)
-                        if let p = prev { deltaLabel(col.value - col.previous(p)) }
+                    Text("\(v)")
+                        .font(Self.cond(size))
+                        .monospacedDigit()
+                        .foregroundStyle(leading ? Self.gold : .white.opacity(v > 0 ? 1 : 0.4))
+                    HStack(spacing: 3) {
+                        Text(stat.short(chinese: zh)).foregroundStyle(.white.opacity(0.7))
+                        if v > 0 { Text("#\(place)").foregroundStyle(leading ? Self.gold : .white.opacity(0.45)) }
                     }
-                    Text(col.label)
-                        .font(.system(size: max(9, size * 0.28), weight: .heavy))
-                        .tracking(0.6)
-                        .opacity(0.7)
+                    .font(Self.cond(max(11, size * 0.36), .semibold))
+                }
+            }
+            if let s = shooting, s.attempts > 0 {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("\(s.made)/\(s.attempts)").font(Self.cond(size)).monospacedDigit().foregroundStyle(.white)
+                    Text("FG \(Int((Double(s.made) / Double(s.attempts) * 100).rounded()))%")
+                        .font(Self.cond(max(11, size * 0.36), .semibold)).foregroundStyle(.white.opacity(0.7))
                 }
             }
         }
@@ -419,374 +544,237 @@ struct GameRecapView: View {
         .minimumScaleFactor(0.7)
     }
 
-    // MARK: - Roster
+    // MARK: Team comparison
 
-    /// Every player who played, a tile each, by team: their points huge
-    /// behind the photo in the team's colour, the name (given name small,
-    /// family name bold), what else they did on one line.
-    private var roster: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack(spacing: 8) {
-                        if let team = group.team {
-                            if let mascot = team.mascot { TeamMascotBadge(mascot: mascot, size: 24) }
-                            Text(GameTeam.localizedColorName(team.name).uppercased())
-                                .font(.system(size: 15, weight: .heavy))
-                                .tracking(0.8)
-                            Text("\(game.score(for: team.id))")
-                                .font(.system(size: 15, weight: .heavy, design: .rounded).monospacedDigit())
-                                .foregroundStyle(.secondary)
-                        } else {
-                            Text(isChinese ? "球员" : "ROSTER").font(.system(size: 15, weight: .heavy)).tracking(0.8)
-                        }
-                    }
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 132, maximum: 220), spacing: 10)], spacing: 10) {
-                        ForEach(group.lines, id: \.playerId) { line in
-                            rosterTile(line, team: group.team)
-                        }
-                    }
-                }
-            }
-        }
-        .accessibilityIdentifier("recap.roster")
-    }
-
-    private func rosterTile(_ line: SessionPlayerStats, team: GameTeam?) -> some View {
-        let isMVP = line.playerId == mvp?.playerId
-        let numberColor = team?.displayColor(for: scheme) ?? .accentColor
-        let rest: [String] = [(line.rebounds, isChinese ? "篮板" : "REB"), (line.assists, isChinese ? "助攻" : "AST"),
-                              (line.steals, isChinese ? "抢断" : "STL"), (line.blocks, isChinese ? "盖帽" : "BLK")]
-            .filter { $0.0 > 0 }.map { "\($0.0) \($0.1)" }
-        return VStack(spacing: 6) {
-            ZStack(alignment: .bottom) {
-                Text("\(line.points)")
-                    .font(.system(size: 108, weight: .black, design: .rounded).monospacedDigit())
-                    .foregroundStyle(numberColor.opacity(line.points > 0 ? 0.55 : 0.18))
+    private var comparison: some View {
+        let rows = GameRecapFacts.comparison(game: game, left: teams[0], right: teams[1], chinese: zh)
+        let lc = tint(teams[0]), rc = tint(teams[1])
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                compareTeam(teams[0], alignment: .leading)
+                Spacer()
+                Text(zh ? "球队对比" : "Team Comparison")
+                    .font(Self.cond(14, .semibold))
+                    .foregroundStyle(.white.opacity(0.55))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                    .frame(maxHeight: .infinity, alignment: .top)
-                if let s = student(line.playerId), hasPhoto(s) {
-                    CourtCardPhoto(student: s, ink: .secondary, size: CGSize(width: 100, height: 96), fadesBottom: true)
-                        .frame(width: 100, height: 96)
-                } else if student(line.playerId) != nil {
-                    avatar(line.playerId, 52)
-                        .overlay(Circle().strokeBorder(numberColor.opacity(0.6), lineWidth: 2))
-                        .padding(.bottom, 4)
-                } else {
-                    Circle().fill(Color.secondary.opacity(0.2)).frame(width: 80, height: 80)
-                }
+                    .minimumScaleFactor(0.6)
+                Spacer()
+                compareTeam(teams[1], alignment: .trailing)
             }
-            .frame(height: 128)
-            .overlay(alignment: .topTrailing) {
-                if isMVP {
-                    Image(systemName: "crown.fill")
-                        .font(.system(size: 11, weight: .bold))
-                        .foregroundStyle(.white)
-                        .padding(5)
-                        .background(Color.orange, in: Circle())
-                } else {
-                    Text(isChinese ? "得分" : "PTS")
-                        .font(.system(size: 9, weight: .heavy))
-                        .tracking(0.6)
-                        .foregroundStyle(numberColor.opacity(0.8))
-                }
-            }
-            nameLines(line.playerId)
-            Text(rest.isEmpty ? "—" : rest.joined(separator: " · "))
-                .font(.system(size: 11, weight: .semibold).monospacedDigit())
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-        }
-        .padding(10)
-        .frame(maxWidth: .infinity)
-        .filmGlass(.regular, in: .rect(cornerRadius: 16))
-        .overlay {
-            if isMVP {
-                RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.orange.opacity(0.7), lineWidth: 1.5)
-            }
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("recap.tile")
-    }
-
-    /// Given name small over the family name bold, as a roster prints it.
-    @ViewBuilder
-    private func nameLines(_ id: UUID) -> some View {
-        if let s = student(id) {
-            let parts = AthletePostFacts.nameParts(s, chinese: isChinese)
-            VStack(spacing: 0) {
-                Text(parts.first.isEmpty ? (isChinese ? (s.secondaryName(chinese: true) ?? " ") : " ") : parts.first)
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(.secondary)
-                Text(parts.last)
-                    .font(.system(size: 15, weight: .heavy))
-            }
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
-        }
-    }
-
-    private struct StatColumn {
-        let label: String
-        let value: Int
-        let previous: (SessionPlayerStats) -> Int
-    }
-
-    private func statColumns(_ s: SessionPlayerStats) -> [StatColumn] {
-        [StatColumn(label: isChinese ? "得分" : "PTS", value: s.points, previous: { $0.points }),
-         StatColumn(label: isChinese ? "篮板" : "REB", value: s.rebounds, previous: { $0.rebounds }),
-         StatColumn(label: isChinese ? "助攻" : "AST", value: s.assists, previous: { $0.assists }),
-         StatColumn(label: isChinese ? "抢断" : "STL", value: s.steals, previous: { $0.steals }),
-         StatColumn(label: isChinese ? "盖帽" : "BLK", value: s.blocks, previous: { $0.blocks })]
-    }
-
-    @ViewBuilder
-    private func deltaLabel(_ diff: Int) -> some View {
-        if diff == 0 {
-            Text("–").font(.caption2.weight(.semibold)).foregroundStyle(.tertiary)
-        } else {
-            Text(diff > 0 ? "↑\(diff)" : "↓\(-diff)")
-                .font(.caption2.weight(.bold).monospacedDigit())
-                .foregroundStyle(diff > 0 ? Color.green : Color.red)
-        }
-    }
-
-    // MARK: - How they scored (the basket log)
-
-    @ViewBuilder
-    private var scoringCard: some View {
-        let chem = GameChemistry.summary(games: [game])
-        if !chem.isEmpty {
-            card(isChinese ? "如何得分" : "HOW THEY SCORED", icon: "basketball.fill", tint: .blue) {
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text("\(Int((chem.assistedShare * 100).rounded()))%")
-                            .font(.system(size: 34, weight: .bold, design: .rounded).monospacedDigit())
-                        Text(isChinese ? "的进球来自队友传球 · \(chem.assisted)/\(chem.baskets)"
-                                       : "of baskets came off a pass · \(chem.assisted) of \(chem.baskets)")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+            ForEach(rows) { row in
+                let leftBetter = row.lowerIsBetter ? row.left < row.right : row.left > row.right
+                let rightBetter = row.lowerIsBetter ? row.right < row.left : row.right > row.left
+                VStack(spacing: 5) {
+                    HStack(alignment: .lastTextBaseline) {
+                        Text(row.text.left).font(Self.cond(22)).foregroundStyle(.white.opacity(leftBetter || row.left == row.right ? 1 : 0.5))
+                        Spacer()
+                        Text(row.label).font(Self.cond(13, .medium)).foregroundStyle(.white.opacity(0.55))
+                        Spacer()
+                        Text(row.text.right).font(Self.cond(22)).foregroundStyle(.white.opacity(rightBetter || row.left == row.right ? 1 : 0.5))
                     }
-                    GeometryReader { proxy in
-                        HStack(spacing: 2) {
-                            if chem.assisted > 0 {
-                                Capsule().fill(Color.accentColor)
-                                    .frame(width: proxy.size.width * chem.assistedShare)
-                            }
-                            if chem.assisted < chem.baskets { Capsule().fill(Color.orange) }
+                    .monospacedDigit()
+                    GeometryReader { geo in
+                        let total = max(row.left + row.right, 0.0001)
+                        let lw = (geo.size.width - 4) * (row.left + row.right == 0 ? 0.5 : row.left / total)
+                        HStack(spacing: 4) {
+                            Capsule().fill(lc.opacity(leftBetter ? 1 : 0.35)).frame(width: lw)
+                            Capsule().fill(rc.opacity(rightBetter ? 1 : 0.35))
                         }
                     }
-                    .frame(height: 8)
-                    HStack(spacing: 14) {
-                        legend(.accentColor, isChinese ? "接队友传球" : "Off a pass")
-                        legend(.orange, isChinese ? "自己创造" : "Self-created")
-                    }
-                    if let duo = chem.duos.first, duo.count >= 2 {
-                        Divider()
-                        HStack(spacing: 8) {
-                            avatar(duo.passer, 28)
-                            Image(systemName: "arrow.right").font(.caption.weight(.bold)).foregroundStyle(Color.accentColor)
-                            avatar(duo.scorer, 28)
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text("\(name(duo.passer)) → \(name(duo.scorer))")
-                                    .font(.subheadline.weight(.semibold)).lineLimit(1)
-                                Text(isChinese ? "本场最默契的传球组合" : "The game's strongest connection")
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer(minLength: 4)
-                            Text("×\(duo.count)").font(.headline.monospacedDigit()).foregroundStyle(Color.accentColor)
-                        }
-                    }
+                    .frame(height: 4)
                 }
             }
         }
+        .padding(18)
+        .background(Self.pane, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(.white.opacity(0.06)))
+        .accessibilityIdentifier("recap.comparison")
     }
 
-    private func legend(_ color: Color, _ text: String) -> some View {
-        HStack(spacing: 5) {
-            Circle().fill(color).frame(width: 7, height: 7)
-            Text(text)
+    private func compareTeam(_ t: GameTeam, alignment: HorizontalAlignment) -> some View {
+        HStack(spacing: 6) {
+            if alignment == .trailing { Text((t.mascot?.name(chinese: zh) ?? teamName(t)).uppercased()).font(Self.cond(14)) }
+            if let m = t.mascot { TeamMascotBadge(mascot: m, size: 22) }
+            if alignment == .leading { Text((t.mascot?.name(chinese: zh) ?? teamName(t)).uppercased()).font(Self.cond(14)) }
         }
-        .font(.caption2)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.white)
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
     }
 
-    // MARK: - Awards
+    // MARK: Box score
 
-    private var awardsCard: some View {
-        card(isChinese ? "荣誉" : "AWARDS", icon: "rosette", tint: .purple) {
-            VStack(spacing: 10) {
-                ForEach(awards, id: \.award) { item in
-                    HStack(spacing: 12) {
-                        Image(systemName: item.award.icon)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(item.award.color)
-                            .frame(width: 34, height: 34)
-                            .background(item.award.color.opacity(0.15), in: Circle())
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(item.award.name(chinese: isChinese))
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(item.award.color)
-                            HStack(spacing: 6) {
-                                avatar(item.playerId, 22)
-                                Text(name(item.playerId))
-                                    .font(.subheadline.weight(.semibold))
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.8)
-                            }
-                        }
-                        Spacer(minLength: 4)
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text("\(item.value)").font(.headline.monospacedDigit())
-                            Text(item.award.unit(item.value, chinese: isChinese))
-                                .font(.caption).foregroundStyle(.secondary)
-                                .lineLimit(1)
-                                .fixedSize()
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    // MARK: - Box score
-
-    private var groups: [(team: GameTeam?, lines: [SessionPlayerStats])] {
-        // Everyone who played, zeros for those with no stat (20 Nov 2026).
-        let sorted = game.participantLines.sorted { contribution($0) > contribution($1) }
-        guard !game.gameType.isIndividual, !teams.isEmpty else { return [(nil, sorted)] }
-        var used = Set<UUID>()
-        var out: [(GameTeam?, [SessionPlayerStats])] = []
-        for team in teams {
-            let mine = sorted.filter { $0.teamId == team.id || team.playerIds.contains($0.playerId) }
-                .filter { !used.contains($0.playerId) }
-            mine.forEach { used.insert($0.playerId) }
-            if !mine.isEmpty { out.append((team, mine)) }
-        }
-        let rest = sorted.filter { !used.contains($0.playerId) }
-        if !rest.isEmpty { out.append((nil, rest)) }
-        return out
-    }
-
-    private var columnLabels: [String] {
-        // TO and PF only when the game recorded them (6 Dec 2026).
-        (isChinese ? ["分", "板", "助", "断", "帽"] : ["PTS", "REB", "AST", "STL", "BLK"])
-            + (game.countsTurnovers ? [isChinese ? "失" : "TO"] : [])
-            + (game.countsFouls ? [isChinese ? "犯" : "PF"] : [])
-    }
-
-    private func boxValues(_ line: SessionPlayerStats) -> [Int] {
-        [line.points, line.rebounds, line.assists, line.steals, line.blocks]
-            + (game.countsTurnovers ? [line.turnovers] : [])
-            + (game.countsFouls ? [line.fouls] : [])
+    private var columns: [String] {
+        RecapStat.allCases.map { $0.short(chinese: zh) }
+            + (game.tracksShots == true ? [zh ? "投篮" : "FG"] : [])
+            + (game.countsTurnovers ? [zh ? "失误" : "TO"] : [])
+            + (game.countsFouls ? [zh ? "犯规" : "PF"] : [])
     }
 
     private var boxScore: some View {
-        card(isChinese ? "技术统计" : "BOX SCORE", icon: "tablecells", tint: .secondary) {
-            VStack(spacing: 14) {
-                ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
-                    VStack(spacing: 6) {
-                        HStack(spacing: 8) {
-                            if let team = group.team {
-                                if let mascot = team.mascot {
-                                    TeamMascotBadge(mascot: mascot, size: 24)
-                                } else {
-                                    Circle().fill(team.displayColor(for: scheme)).frame(width: 10, height: 10)
-                                }
-                                Text(GameTeam.localizedColorName(team.name)).font(.subheadline.weight(.bold))
-                                Text("\(game.score(for: team.id))")
-                                    .font(.subheadline.weight(.bold).monospacedDigit())
-                                    .foregroundStyle(.secondary)
-                            } else {
-                                Text(isChinese ? "球员" : "Players").font(.subheadline.weight(.bold))
-                            }
-                            Spacer()
-                            ForEach(columnLabels, id: \.self) { label in
-                                Text(label)
-                                    .font(.caption2.weight(.semibold))
-                                    .foregroundStyle(.secondary)
-                                    .frame(width: 31)
-                            }
-                        }
-                        ForEach(group.lines, id: \.playerId) { line in
-                            boxRow(line)
-                        }
-                    }
+        VStack(alignment: .leading, spacing: 10) {
+            sectionTitle(zh ? "技术统计" : "BOX SCORE")
+            if wide && groups.count == 2 {
+                HStack(alignment: .top, spacing: 14) {
+                    ForEach(Array(groups.enumerated()), id: \.offset) { _, g in boxTable(g.team, g.lines) }
+                }
+            } else {
+                VStack(spacing: 14) {
+                    ForEach(Array(groups.enumerated()), id: \.offset) { _, g in boxTable(g.team, g.lines) }
                 }
             }
         }
+        .accessibilityIdentifier("recap.box")
     }
 
-    private func boxRow(_ line: SessionPlayerStats) -> some View {
-        let isMVP = line.playerId == mvp?.playerId
-        return HStack(spacing: 8) {
-            avatar(line.playerId, 30)
-                .overlay(alignment: .topTrailing) {
-                    if isMVP {
-                        Image(systemName: "crown.fill")
-                            .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(.white)
-                            .padding(3)
-                            .background(Color.orange, in: Circle())
-                            .offset(x: 5, y: -5)
-                    }
-                }
-            VStack(alignment: .leading, spacing: 1) {
-                Text(name(line.playerId))
-                    .font(.subheadline.weight(isMVP ? .semibold : .regular))
+    /// The full table where it fits; on a phone the five counting columns,
+    /// with FG · TO · PF under the name.
+    private func boxTable(_ t: GameTeam?, _ rows: [SessionPlayerStats]) -> some View {
+        ViewThatFits(in: .horizontal) {
+            boxTable(t, rows, narrow: false)
+            boxTable(t, rows, narrow: true)
+        }
+    }
+
+    private func extrasLine(_ line: SessionPlayerStats) -> String? {
+        var parts: [String] = []
+        if game.tracksShots == true, let s = game.shooting(for: line.playerId), s.attempts > 0 { parts.append("FG \(s.made)/\(s.attempts)") }
+        if game.countsTurnovers { parts.append("\(zh ? "失误" : "TO") \(line.turnovers)") }
+        if game.countsFouls { parts.append("\(zh ? "犯规" : "PF") \(line.fouls)") }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
+    private func boxTable(_ t: GameTeam?, _ rows: [SessionPlayerStats], narrow: Bool) -> some View {
+        let shown = narrow ? Array(columns.prefix(5)) : columns
+        let teamLeads = Set(GameRecapFacts.leaders(of: rows).flatMap { l in l.leads.map { "\(l.playerId)\($0)" } })
+        return VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                if let t, let m = t.mascot { TeamMascotBadge(mascot: m, size: 26) }
+                Text((t.map(teamName) ?? (zh ? "球员" : "Players")).uppercased())
+                    .font(Self.cond(18))
+                    .foregroundStyle(.white)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.75)
-                // The shooting line, in a game that counted misses.
-                if let shot = game.shooting(for: line.playerId), shot.attempts > 0 {
-                    Text("\(isChinese ? "投篮" : "FG") \(shot.made)/\(shot.attempts) · \(Int((Double(shot.made) / Double(shot.attempts) * 100).rounded()))%")
-                        .font(.caption2.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                        .accessibilityIdentifier("recap.shooting")
+                    .minimumScaleFactor(0.6)
+                if let t {
+                    Text("\(game.score(for: t.id))").font(Self.cond(18)).foregroundStyle(.white.opacity(0.5)).monospacedDigit()
+                }
+                Spacer(minLength: 6)
+                ForEach(shown, id: \.self) { c in
+                    Text(c).font(Self.cond(12, .semibold)).foregroundStyle(.white.opacity(0.5)).frame(width: c == "FG" || c == "投篮" ? 40 : 30)
                 }
             }
-            Spacer(minLength: 4)
-            ForEach(Array(boxValues(line).enumerated()), id: \.offset) { _, v in
-                Text("\(v)")
-                    .font(.subheadline.monospacedDigit().weight(v > 0 ? .semibold : .regular))
-                    .foregroundStyle(v > 0 ? AnyShapeStyle(.primary) : AnyShapeStyle(.quaternary))
-                    .frame(width: 31)
+            .padding(.bottom, 8)
+            ForEach(Array(rows.enumerated()), id: \.element.playerId) { i, line in
+                HStack(spacing: 8) {
+                    if !narrow { Text("\(i + 1)").font(Self.cond(13, .semibold)).foregroundStyle(.white.opacity(0.35)).frame(width: 14) }
+                    avatar(line.playerId, narrow ? 26 : 30)
+                    VStack(alignment: .leading, spacing: 0) {
+                        HStack(spacing: 4) {
+                            Text(name(line.playerId))
+                                .font(Self.cond(16, line.playerId == mvp ? .heavy : .semibold))
+                                .foregroundStyle(.white)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.75)
+                            if line.playerId == mvp { Image(systemName: "crown.fill").font(.system(size: 10)).foregroundStyle(Self.gold) }
+                        }
+                        if narrow, let extras = extrasLine(line) {
+                            Text(extras).font(Self.cond(12, .medium)).foregroundStyle(.white.opacity(0.5)).lineLimit(1)
+                        }
+                    }
+                    .frame(minWidth: narrow ? 0 : 130, alignment: .leading)
+                    Spacer(minLength: 6)
+                    ForEach(RecapStat.allCases, id: \.self) { stat in
+                        let v = stat.value(line)
+                        Text("\(v)")
+                            .font(Self.cond(17, v > 0 ? .bold : .regular))
+                            .foregroundStyle(teamLeads.contains("\(line.playerId)\(stat)") ? Self.gold : .white.opacity(v > 0 ? 1 : 0.3))
+                            .frame(width: 30)
+                    }
+                    if !narrow && game.tracksShots == true {
+                        let s = game.shooting(for: line.playerId) ?? (0, 0)
+                        Text(s.attempts > 0 ? "\(s.made)/\(s.attempts)" : "–")
+                            .font(Self.cond(15, .semibold)).foregroundStyle(.white.opacity(s.attempts > 0 ? 0.9 : 0.3)).frame(width: 40)
+                            .accessibilityIdentifier("recap.shooting")
+                    }
+                    if !narrow && game.countsTurnovers {
+                        Text("\(line.turnovers)").font(Self.cond(17, .regular)).foregroundStyle(.white.opacity(line.turnovers > 0 ? 0.85 : 0.3)).frame(width: 30)
+                    }
+                    if !narrow && game.countsFouls {
+                        Text("\(line.fouls)").font(Self.cond(17, .regular)).foregroundStyle(.white.opacity(line.fouls > 0 ? 0.85 : 0.3)).frame(width: 30)
+                    }
+                }
+                .monospacedDigit()
+                .padding(.vertical, 7)
+                .overlay(alignment: .top) { Rectangle().fill(.white.opacity(0.06)).frame(height: 1) }
             }
-        }
-        .padding(.vertical, 5)
-        .padding(.horizontal, 8)
-        .background(isMVP ? Color.orange.opacity(0.1) : Color.clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .padding(.horizontal, -8)
-    }
-
-    // MARK: - Pieces
-
-    private func card<Content: View>(_ title: String, icon: String, tint: Color,
-                                     @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Label {
-                Text(title).font(.caption2.weight(.bold)).monospaced()
-            } icon: {
-                Image(systemName: icon).font(.caption).foregroundStyle(tint)
-            }
-            .foregroundStyle(.secondary)
-            content()
         }
         .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .filmGlass(.regular, in: .rect(cornerRadius: 18))
+        .frame(maxWidth: .infinity)
+        .background(Self.pane, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(.white.opacity(0.06)))
+    }
+
+    // MARK: Pieces
+
+    private func sectionTitle(_ text: String) -> some View {
+        Text(text)
+            .font(Self.cond(18))
+            .tracking(0.6)
+            .foregroundStyle(Self.orange)
+    }
+
+    private func rankedRow(rank: Int, id: UUID, value: String, highlight: Bool) -> some View {
+        HStack(spacing: 10) {
+            Text("\(rank)").font(Self.cond(18)).foregroundStyle(.white.opacity(0.6)).frame(width: 18)
+            Rectangle().fill(highlight ? Self.orange : .clear).frame(width: 2, height: 30)
+            avatar(id, 34)
+            Text(name(id)).font(Self.cond(18, .semibold)).foregroundStyle(.white).lineLimit(1)
+            Spacer()
+            Text(value).font(Self.cond(26)).foregroundStyle(.white).monospacedDigit()
+        }
+    }
+
+    @ViewBuilder
+    private func portrait(_ s: Student, size: CGSize, fadeLeading: Bool) -> some View {
+        if s.photoData(for: .appPhotos) != nil || s.thumbnailData(for: .appPhotos) != nil {
+            CourtCardPhoto(student: s, ink: .white, size: size, fadeLeading: fadeLeading)
+                .frame(width: size.width, height: size.height)
+        } else {
+            avatar(s.id, min(size.width, size.height) * 0.62)
+                .frame(width: size.width, height: size.height)
+        }
     }
 
     @ViewBuilder
     private func avatar(_ id: UUID, _ size: CGFloat) -> some View {
         if let s = student(id) {
-            // Their team's colour behind the photo, as in the live game.
-            let team = game.participants[id].flatMap { teamId in game.teams.first { $0.id == teamId } }
             StudentAvatarView(student: s, size: size)
-                .environment(\.photoBackdropOverride, GameTeamBackdrop.hex(for: team, on: teamBackdrop))
+                .environment(\.photoBackdropOverride, GameTeamBackdrop.hex(for: team(of: id), on: true))
         } else {
-            Circle().fill(Color.secondary.opacity(0.2)).frame(width: size, height: size)
+            Circle().fill(Color.white.opacity(0.12)).frame(width: size, height: size)
         }
+    }
+
+    // MARK: History (records and career highs)
+
+    /// The class's played games before this one: earlier sessions of the
+    /// same class (sessions that did not happen left out, staff coaches'
+    /// lines stripped) and this session's earlier games.
+    private func loadHistory() -> [SessionGame] {
+        let dm = SwiftDataManager.shared
+        let earlierHere = allGamesInSession.filter { $0.id != game.id && $0.gameNumber < game.gameNumber && GameStatsReport.played($0) }
+        guard let me = dm.sessionEvents.first(where: { $0.id == game.sessionId }), let pid = me.programId else { return earlierHere }
+        let coachIds = Set(dm.staffCoaches.map(\.id))
+        let earlier = dm.sessionEvents.filter { $0.programId == pid && $0.id != me.id && $0.startTime < me.startTime && !SessionLifecycle.didNotHappen($0) }
+        return earlier.flatMap { GameStatsReport.withoutPlayers(coachIds, in: $0).games.filter(GameStatsReport.played) } + earlierHere
+    }
+}
+
+/// The side-by-side score keeps its size (so the layout is rejected when it
+/// does not fit); the stacked one shrinks to the room it has.
+private struct ScoreSizing: ViewModifier {
+    let fixed: Bool
+    func body(content: Content) -> some View {
+        if fixed { content.fixedSize() } else { content.minimumScaleFactor(0.5) }
     }
 }
