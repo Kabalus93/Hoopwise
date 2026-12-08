@@ -68,22 +68,22 @@ final class InsightsUITests: XCTestCase {
     func testTheAthletePageSaysWhyTheGraphLooksAsItDoes() {
         let app = launch("insightsAthlete")
         let card = element(app, "athlete.why")
-        XCTAssertTrue(card.waitForExistence(timeout: 30), "no Why this graph card")
+        XCTAssertTrue(card.waitForExistence(timeout: 30), "no Why this graph row")
+        XCTAssertFalse(element(app, "why.workOn").exists, "the table sits behind one button")
+        scroll(app, to: card)
+        attach(app, "why-row")
+        card.tap()
         XCTAssertTrue(element(app, "why.workOn").waitForExistence(timeout: 15))
         let row = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'why.row.'")).firstMatch
-        scroll(app, to: row)
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
         attach(app, "why")
-        XCTAssertEqual(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'why.row.'")).count, 4,
-                       "four rows, the rest a tap away")
+        XCTAssertEqual(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'why.row.'")).count, 8,
+                       "the page shows every skill")
         row.tap()
         XCTAssertTrue(element(app, "evidence.strip").waitForExistence(timeout: 10))
         XCTAssertTrue(element(app, "evidence.ratings").exists)
         attach(app, "why-evidence")
         app.buttons["Done"].firstMatch.tap()
-        let more = element(app, "why.more")
-        scroll(app, to: more)
-        more.tap()
-        XCTAssertEqual(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'why.row.'")).count, 8)
         // The old evidence block and the phase-1 tool are gone.
         XCTAssertFalse(element(app, "athlete.blendReview").exists)
         XCTAssertFalse(element(app, "peep.evidence").exists)

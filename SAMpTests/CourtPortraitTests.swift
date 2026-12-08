@@ -67,4 +67,30 @@ final class CourtPortraitTests: XCTestCase {
         }
         XCTAssertGreaterThanOrEqual(widest, 1.19)
     }
+
+    /// On a device Vision finds the face. A head-and-shoulders cut-out must
+    /// still fill the card's height (8 Dec 2026: framing by the face alone
+    /// left the lower half empty and the child small on his iPad).
+    func testWithAFaceFoundTheCutOutStillFillsTheHeight() throws {
+        let side = 800.0
+        // A drawn head-and-shoulders: head 30 % of the photo, shoulders to its foot.
+        let image = UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: {
+            let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = false; return f
+        }()).image { _ in
+            UIColor.black.setFill()
+            UIBezierPath(ovalIn: CGRect(x: 280, y: 120, width: 240, height: 290)).fill()
+            UIBezierPath(roundedRect: CGRect(x: 60, y: 440, width: 680, height: 360), cornerRadius: 160).fill()
+        }
+        let data = try XCTUnwrap(image.pngData())
+        let decoded = try XCTUnwrap(UIImage(data: data))
+        // Vision's face box: eyebrows to chin.
+        let face = CGRect(x: 310 / side, y: 210 / side, width: 180 / side, height: 180 / side)
+        let framed = try XCTUnwrap(CourtPortrait.framed(decoded, aspect: 1.2, face: face))
+        let w = Int(framed.cgImage!.width), h = Int(framed.cgImage!.height)
+        // The shoulders reach the bottom of the frame: no empty lower half.
+        XCTAssertGreaterThan(alpha(framed, x: w / 2, y: h - 3), 0, "the figure stops before the card's foot")
+        // The head sits near the top, not lost in air above it.
+        XCTAssertGreaterThan(alpha(framed, x: w / 2, y: h / 5), 0, "too much air above the head")
+        XCTAssertEqual(alpha(framed, x: w / 2, y: 2), 0, "the hair is cut at the top")
+    }
 }

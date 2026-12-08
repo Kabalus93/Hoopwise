@@ -70,12 +70,45 @@ struct InsightHeading: View {
 
 // MARK: - The card
 
+/// "Why this graph" as a page of its own.
+struct WhyThisGraphPage: View {
+    let student: Student
+    @EnvironmentObject private var dataManager: DataManager
+    @Environment(\.dismiss) private var dismiss
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                WhyThisGraphCard(student: student, asPage: true)
+                    .frame(maxWidth: 720)
+                    .frame(maxWidth: .infinity)
+                    .padding(16)
+            }
+            .background(AppTheme.background.ignoresSafeArea())
+            .navigationTitle(zh ? "为什么是这张图" : "Why this graph")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(zh ? "完成" : "Done") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.large])
+    }
+}
+
+/// On the profile and the Quick Peep: ONE row — "Why this graph", what to
+/// work on and the strongest skill — that opens the whole page (8 Dec 2026,
+/// Luther, markup: "collapse all this under a single button that opens the
+/// page 'Why this graph'"). The page is the same view with `asPage`.
 struct WhyThisGraphCard: View {
     let student: Student
+    var asPage = false
+    @State private var showsPage = false
     @EnvironmentObject private var dataManager: DataManager
     @State private var why = ClassInsights.Why()
     @State private var blend = SkillBlend.ClassBlend()
-    @State private var showsAll = false
     @State private var opened: DrillAttribute?
     @State private var showsAllData = false
 
@@ -90,22 +123,9 @@ struct WhyThisGraphCard: View {
 
     var body: some View {
         if let program {
-            VStack(alignment: .leading, spacing: 12) {
-                header(program)
-                if !why.isRated {
-                    Text(zh ? "还没有评估。数据只会移动评分，不能代替评分。" : "Not rated yet. Data moves a rating; it does not stand in for one.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                } else {
-                    summary
-                    table
-                }
+            Group {
+                if asPage { page(program) } else { row }
             }
-            .padding(16)
-            .background(AppTheme.cardBackground)
-            .cornerRadius(16)
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("athlete.why")
             .task(id: key) {
                 let players = dataManager.players
                 let evaluations = Dictionary(players.map { ($0.studentId, $0.skills) }, uniquingKeysWith: { a, _ in a })
@@ -114,6 +134,9 @@ struct WhyThisGraphCard: View {
                 let pick = (evaluations[student.id]?.focus ?? []).compactMap(DrillAttribute.init(rawValue:))
                 blend = both.now
                 why = ClassInsights.why(student.id, pick: pick, blend: both.now, earlier: both.earlier)
+            }
+            .sheet(isPresented: $showsPage) {
+                WhyThisGraphPage(student: student).environmentObject(dataManager)
             }
             .sheet(isPresented: $showsAllData) {
                 AthleteDataSheet(student: student).environmentObject(dataManager)
@@ -126,13 +149,70 @@ struct WhyThisGraphCard: View {
         }
     }
 
+    /// The collapsed row.
+    private var row: some View {
+        Button { showsPage = true } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "chart.bar.doc.horizontal")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 34, height: 34)
+                    .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(zh ? "为什么是这张图" : "Why this graph")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text(rowLine)
+                        .font(.caption).foregroundStyle(.secondary)
+                        .lineLimit(1).minimumScaleFactor(0.85)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(14)
+            .background(AppTheme.cardBackground)
+            .cornerRadius(16)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("athlete.why")
+    }
+
+    private var rowLine: String {
+        guard why.isRated else { return zh ? "还没有评估" : "Not rated yet" }
+        var parts: [String] = []
+        if !why.workOn.isEmpty { parts.append((zh ? "练习重点：" : "Work on ") + names(why.workOn)) }
+        if let s = why.strongest { parts.append((zh ? "最强：" : "Strongest ") + s.title(chinese: zh)) }
+        return parts.isEmpty ? (zh ? "每项技能和它的依据" : "Every skill and what it stands on") : parts.joined(separator: " · ")
+    }
+
+    /// The whole page.
+    private func page(_ program: Program) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            header(program)
+            if !why.isRated {
+                Text(zh ? "还没有评估。数据只会移动评分，不能代替评分。" : "Not rated yet. Data moves a rating; it does not stand in for one.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                summary
+                table
+            }
+        }
+        .padding(16)
+        .background(AppTheme.cardBackground)
+        .cornerRadius(16)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("why.page")
+    }
+
     private func header(_ program: Program) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(zh ? "为什么是这张图" : "WHY THIS GRAPH")
-                .font(.system(size: 13, weight: .bold))
-            Spacer(minLength: 8)
             Text(program.name)
-                .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary).lineLimit(1)
+            Spacer(minLength: 8)
             // Every number behind the athlete, on one page (8 Dec 2026).
             Button { showsAllData = true } label: {
                 Label(zh ? "全部数据" : "All data", systemImage: "tablecells")
@@ -182,8 +262,7 @@ struct WhyThisGraphCard: View {
     }
 
     private var table: some View {
-        let rows = why.ordered
-        let shown = showsAll ? rows : Array(rows.prefix(4))
+        let shown = why.ordered
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
                 InsightHeading(text: zh ? "技能" : "Skill", alignment: .leading)
@@ -201,17 +280,6 @@ struct WhyThisGraphCard: View {
             }
             Divider()
             HStack {
-                if rows.count > 4 {
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.2)) { showsAll.toggle() }
-                    } label: {
-                        Text(showsAll ? (zh ? "收起" : "Show fewer") : (zh ? "另外 \(rows.count - 4) 项技能" : "\(rows.count - 4) more skills"))
-                            .font(.footnote.weight(.semibold))
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.secondary)
-                    .accessibilityIdentifier("why.more")
-                }
                 Spacer(minLength: 8)
                 Text(zh ? "点一行看依据" : "Tap a row for the evidence")
                     .font(.caption2).foregroundStyle(.tertiary)

@@ -819,24 +819,43 @@ nonisolated enum CourtPortrait {
     static let faceShare = 0.28
     /// Where the face's middle sits, from the top.
     static let faceY = 0.36
+    /// A cut-out's face is never bigger than this share of the height…
+    static let maxFaceShare = 0.42
+    /// …nor smaller (a full-body picture is cut at the chest).
+    static let minFaceShare = 0.2
 
-    static func framed(_ image: UIImage, aspect: Double) -> UIImage? {
+    /// `face` (normalised, top-left) stands in for the face Vision finds on
+    /// a device — the simulator finds none, so tests pass one.
+    static func framed(_ image: UIImage, aspect: Double, face faceOverride: CGRect? = nil) -> UIImage? {
         guard let cg = image.cgImage, aspect > 0 else { return nil }
         let w = Double(cg.width), h = Double(cg.height)
         var crop: CGRect?
-        if let face = FaceIndex.athleteFace(in: cg) {
-            let r = face.rect
+        let face: CGRect? = faceOverride ?? FaceIndex.athleteFace(in: cg)?.rect
+        if ProfilePhotoEncoding.isTransparent(cg), let body = alphaBounds(cg) {
+            // A CUT-OUT is framed by the figure itself: from a little air over
+            // the hair down to where the figure ends, so it fills the card's
+            // height. A profile photo ends at the shoulders — framing by the
+            // face alone (the device finds one, the simulator does not) left
+            // the lower half of the card empty and the child small (8 Dec
+            // 2026, Luther: "the photos are strangely small" on his iPad).
+            let top = body.minY - body.height * 0.05
+            var outH = body.maxY - top
+            if let face {
+                let fh = face.height * h
+                // A full-body picture stops at the chest; a tight headshot
+                // never shows the face bigger than this.
+                outH = min(max(outH, fh / maxFaceShare), fh / minFaceShare)
+            } else {
+                outH = min(outH, body.width * 1.3)
+            }
+            let midX = face.map { $0.midX * w } ?? body.midX
+            let outW = outH * aspect
+            crop = CGRect(x: midX - outW / 2, y: top, width: outW, height: outH)
+        } else if let r = face {
             let fh = r.height * h
             let outH = fh / faceShare
             let outW = outH * aspect
             crop = CGRect(x: r.midX * w - outW / 2, y: r.midY * h - outH * faceY, width: outW, height: outH)
-        } else if ProfilePhotoEncoding.isTransparent(cg), let body = alphaBounds(cg) {
-            // Head and shoulders: as wide as the figure's top, from just above the head.
-            // The figure's whole width (both shoulders) and a little air.
-            var outW = body.width * 1.08
-            var outH = outW / aspect
-            if outH > body.height * 1.1 { outH = body.height * 1.1; outW = outH * aspect }
-            crop = CGRect(x: body.midX - outW / 2, y: body.minY - outH * 0.08, width: outW, height: outH)
         }
         // A cut-out keeps its whole width — hair, shoulders — within 1.8 ×
         // the area's shape; the card shows it at its natural width.
