@@ -8018,11 +8018,9 @@ basket … in the hub a new card that opens player study. It's a repository of a
 player's series of clips by aspects of the game: his jump shot, footwork etc.
 media centred but also with room to write down observations about the
 particular clip and the category." Direction agreed in four steps; "go ahead
-with step 1". WRITTEN IN A CLOUD SESSION WITH NO XCODE: NOT COMPILED BY XCODE,
-NOT RUN, NOT SEEN ON ANY SIMULATOR — build it on the Mac (xcb) before trusting
-any line below. (A second cloud session the same day, also without a Mac,
-checked what a Linux Swift toolchain can: see "WHAT WAS CHECKED WITHOUT XCODE"
-in the step 2 section. Step 2 is written on top of it, as unverified.)
+with step 1". Written in a cloud session with no Xcode, then BUILT, RUN AND
+LOOKED AT ON THE MAC the same day (see "BUILT AND SEEN" at the end of this
+section).
 - WHAT IT IS: a STUDIED PLAYER is somebody the coach watches, never a Student
   or Player record. Player → ASPECTS ("Jump shot", "Footwork") → CLIPS + CUES.
   Notes at three levels: a clip's "what to look for" (the shared
@@ -8074,9 +8072,10 @@ in the step 2 section. Step 2 is written on top of it, as unverified.)
   Playmaking, Off-ball movement, Defense, Pace & deception — stored in the
   app language at the moment they are added; an aspect is never there twice
   (either language for a starter). Bilingual.
-- DEBUG: HOOPWISE_SHOT=playerStudy; HOOPWISE_STUDY_DEMO=1 | clear (demo store
-  only) files "Demo Guard" with two aspects, cues and the newest three
-  library videos.
+- DEBUG: HOOPWISE_SHOT=playerStudy; HOOPWISE_STUDY_DEMO=1 | bare | clear (demo
+  store only) files "Demo Guard" with two aspects, cues and the newest three
+  library videos. =bare files it with NO clips and never asks Photos — the one
+  to use on the Mac, where a demo copy shares the real Photos library.
 - NOT BUILT (the agreed later steps; (2) MOMENTS and TRIM are written — the
   next section): (3) the ASPECT LENS —
   one aspect across every studied player — and showing studied footage where
@@ -8095,10 +8094,22 @@ in the step 2 section. Step 2 is written on top of it, as unverified.)
   organization and a play's footage) changed on another device showed only
   after some local write. It calls loadOrganization / loadPlayFootage /
   loadPlayerStudy now, like the synchronous refresh.
-Tests: PlayerStudyTests (record, portrait, starters, aspects, cues, the
-writers, two rows folded) — the record / starters / aspects / cues / list
-tests PASS on Linux (see step 2); the portrait picture test and the three
-store tests have never run.
+- BUILT AND SEEN (9 Dec 2026, on the Mac): it compiled first time, iOS
+  simulator and Mac Catalyst — the compiler changed nothing. Changed after
+  looking: the cue card's "+" sat a line above "Add a cue" (the row is centred
+  now), and the =bare demo mode. SEEN on the iPad mini simulator: the Hub row
+  and glyph, the list (empty and with a player), Hub → list → player page, a
+  starter aspect added from its chip, a cue added (Return keeps the line open)
+  and one edited in place, a photo added from the Photos picker, clips
+  opening in the viewer. iPhone 17 Pro: the player page, English and Chinese.
+  Mac demo copy (=bare): the Hub row, the empty list, the player page — as
+  popups of the gallery, in the light room. NOT SEEN: the player form (a new
+  player, a portrait), the "Other…" aspect form, moving and deleting an
+  aspect, deleting a player, the Hub row's portraits with real photos, a
+  device, the Mac's clip viewer.
+Tests: PlayerStudyTests (15: record, portrait, starters, aspects, cues, the
+writers, two rows folded, moments through the clip writer) — all pass on the
+simulator, the portrait and store tests included.
 
 ## Player Study — step 2: moments and trim (9 Dec 2026, Luther)
 "go ahead with step 2". A studied clip is often a long screen recording of a

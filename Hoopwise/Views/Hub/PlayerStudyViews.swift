@@ -136,8 +136,8 @@ struct PlayerStudyScreen: View {
         }
         #if DEBUG
         // HOOPWISE_STUDY_DEMO=1 (demo store only): a made-up studied player
-        // with two aspects, cues and the newest library videos as clips;
-        // =clear removes it.
+        // with two aspects, cues and the newest library videos as clips
+        // (=bare: no clips, Photos never asked); =clear removes it.
         .task {
             guard ScreenshotStore.isActive,
                   let demo = ProcessInfo.processInfo.environment["HOOPWISE_STUDY_DEMO"] else { return }
@@ -464,7 +464,9 @@ private struct StudyCuesCard: View {
                 StudyCueRow(text: cue) { set(index, from: cue, to: $0) }
                     .id("\(index)|\(cue)")
             }
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
+            // (Centred: against a first-baseline row the + sat a line above
+            // the field's placeholder — seen on the iPad mini.)
+            HStack(alignment: .center, spacing: 10) {
                 Image(systemName: "plus")
                     .font(.footnote.weight(.bold))
                     .foregroundStyle(.secondary)
@@ -803,7 +805,9 @@ struct StudyAspectForm: View {
 /// HOOPWISE_STUDY_DEMO (demo store only) — see PlayerStudyScreen. "1" files
 /// the demo player; its first clip carries two moments (a single frame at
 /// 1.0 s, a stretch 2.0–3.0 s — the iPad mini's test video is four seconds).
-/// "trim" also trims that clip to 0.5–3.5 s. "clear" removes the player.
+/// "trim" also trims that clip to 0.5–3.5 s. "bare" files the player WITHOUT
+/// asking Photos for anything (no clips) — the one to use on the Mac, where a
+/// demo copy shares the real Photos library. "clear" removes the player.
 enum PlayerStudyDemo {
     static let name = "Demo Guard"
 
@@ -813,9 +817,9 @@ enum PlayerStudyDemo {
             for player in existing { dataManager.deleteStudyPlayer(player.id) }
             return
         }
-        guard mode == "1" || mode == "trim", existing.isEmpty else { return }
+        guard mode == "1" || mode == "trim" || mode == "bare", existing.isEmpty else { return }
         var clips: [SessionClip] = []
-        if await PhotoVault.requestAccess() {
+        if mode != "bare", await PhotoVault.requestAccess() {
             let options = PHFetchOptions()
             options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
             options.fetchLimit = 3
