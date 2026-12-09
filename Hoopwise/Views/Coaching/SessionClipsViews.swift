@@ -250,7 +250,7 @@ struct ClipViewer: View {
         VStack(spacing: 12) {
             Group {
                 if let video {
-                    CoachingVideoPlayer(asset: video, identifier: "\(id).player", shared: playback,
+                    CoachingVideoPlayer(asset: video, identifier: "\(id).player", playback: playback,
                                         trim: showsWhole ? nil : shown?.trim,
                                         marks: (shown?.moments ?? []).map(\.time))
                 } else {
@@ -270,8 +270,9 @@ struct ClipViewer: View {
             .accessibilityIdentifier("\(id).stage")
 
             // A video's trim and moments (a photo has neither). Read-only,
-            // the bar shows only when there are moments to open.
-            if video != nil, canEdit || !(shown?.moments ?? []).isEmpty {
+            // the bar shows only when there is something to open: moments,
+            // or a trim to look past.
+            if video != nil, canEdit || !(shown?.moments ?? []).isEmpty || shown?.trim != nil {
                 ClipStudyBar(owner: owner, clipId: current, canEdit: canEdit, playback: playback, showsWhole: $showsWhole)
                     .id(current)
             }
@@ -400,6 +401,10 @@ struct ClipViewer: View {
     private func show(_ id: UUID) {
         guard id != current else { return }
         saveNote()
+        // The picture goes first: the old clip's player must never be handed
+        // the next clip's trim and moments.
+        video = nil
+        image = nil
         current = id
     }
 

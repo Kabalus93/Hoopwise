@@ -95,9 +95,12 @@ final class PlayerStudyMomentsUITests: XCTestCase {
         keep(app, "moments")
 
         // Trim: the clip starts at the stretch. The moment before it is kept.
+        // (Paused while the loop still holds the picture inside 2.0–3.0 s —
+        // cleared first, the clip would run on to wherever the taps find it.)
         moment(app, named: "Release").tap()
-        if clearLoop.waitForExistence(timeout: 3) { clearLoop.tap() }
+        XCTAssertTrue(clearLoop.waitForExistence(timeout: 3))
         if play.label == "Pause" { play.tap() }
+        clearLoop.tap()
         let trim = element(app, "study.clips.player.trim")
         trim.tap()
         let start = element(app, "study.clips.player.trim.start")
@@ -129,7 +132,9 @@ final class PlayerStudyMomentsUITests: XCTestCase {
         let delete = element(app, "study.clips.momentForm.delete")
         XCTAssertTrue(delete.waitForExistence(timeout: 5))
         delete.tap()
-        app.buttons["Delete"].firstMatch.tap()
+        let confirm = app.buttons["Delete"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 3), "the delete was not asked about")
+        confirm.tap()
         XCTAssertFalse(moment(app, named: "Plant").waitForExistence(timeout: 2))
         XCTAssertEqual(moments(app).count, 2)
     }

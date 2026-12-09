@@ -58,6 +58,18 @@ struct ClipStudyBar: View {
                                     onOpen: { open($0) }, onEdit: { edit($0) }, onDelete: { delete($0.id) })
                 }
             }
+            // Read-only (a clip opened from a plan row): the trim cannot be
+            // changed there, but the whole clip can still be looked at.
+            if !canEdit, stored != nil, !showsWhole {
+                Button { showsWhole = true } label: {
+                    Label(isChinese ? "这段视频已剪辑 · 显示整段" : "This clip is trimmed · Show the whole clip",
+                          systemImage: "scissors")
+                        .font(.footnote.weight(.semibold))
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("\(id).player.trim.whole")
+            }
             if showsWhole, stored != nil {
                 Button { showsWhole = false } label: {
                     Label(isChinese ? "正在显示整段视频 · 回到剪辑部分" : "Showing the whole clip · Back to the trimmed part",
@@ -209,7 +221,7 @@ struct ClipStudyBar: View {
     /// repeats. One outside the trimmed part shows the whole clip for now.
     private func open(_ moment: ClipMoment) {
         selected = moment.id
-        if !ClipMoments.isInside(moment, window: playback.window, frame: playback.frame) {
+        if clip?.trim != nil, !ClipMoments.isInside(moment, window: playback.window, frame: playback.frame) {
             showsWhole = true
             playback.setTrim(nil)
         }

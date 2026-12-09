@@ -8189,9 +8189,9 @@ MediaDrillTests + SessionClipsTests + PlayFootageTests, and look at it.
   Rename, re-note, move to the frame on screen, take the marked loop, keep
   only the first frame and delete (asks) are all in that form. The scrub bar
   ticks every moment in the part that plays (`ClipScrubBar(window:ticks:)`).
-  `CoachingVideoPlayer(asset:identifier:shared:trim:marks:)` — `shared` is
-  the viewer's own `ClipPlayback`, so the bar reads the frame on screen and
-  sends the picture to a moment. The bar itself never reads the playhead (it
+  `CoachingVideoPlayer(asset:identifier:playback:trim:marks:)` — `playback`
+  is the VIEWER'S own `ClipPlayback` (one for all its clips), so the bar
+  reads the frame on screen and sends the picture to a moment. The bar itself never reads the playhead (it
   would redraw thirty times a second); the chips and the line under them do.
 - ON THE PAGES: a clip's thumbnail in every clips card carries a badge at its
   bottom left (scissors when trimmed, a bookmark and the moments' count) and,
@@ -8204,6 +8204,20 @@ MediaDrillTests + SessionClipsTests + PlayFootageTests, and look at it.
   step 1 demo player is still in the demo store); HOOPWISE_STUDY_OPEN=1 with
   HOOPWISE_SHOT=playerStudy shows that player's page (`PlayerStudyDemoPage`)
   so HOOPWISE_CLIPS_OPEN=1 opens its first clip in the viewer.
+- ONE PLAYBACK A VIEWER, AND WHAT THAT NEEDED (found by a read-through the
+  same day, fixed before any build): before step 2 each clip's player made
+  its own playback, which died between clips; now one serves the viewer, so
+  (1) `load` sets the sound OFF again — every clip opens silent, the next
+  one in the same viewer too (the speed is kept on purpose); (2) `stop()`
+  clears the clip's length, place, trim and loop marks, so nothing is worked
+  out from the last clip while the next one loads; (3) a `generation`
+  counter makes a load that was overtaken (its view went, the next clip
+  started) give up after reading the footage instead of installing an item
+  and playing unseen; (4) the viewer's `show(_:)` takes the picture down
+  before it changes clip, so the old player is never handed the next clip's
+  trim. A READ-ONLY viewer (a clip opened from a plan row) shows the bar
+  when the clip has moments OR a trim, with "This clip is trimmed · Show
+  the whole clip" (`<owner>.player.trim.whole`) and the way back.
 - NOT SEEN, NOT RUN: everything on screen — the bar, the form, the trimmed
   player and its scrub bar, the badge, a phone's layout, the Mac, Chinese;
   the store tests; the UI test. NOT BUILT: dragging the trim's ends on the

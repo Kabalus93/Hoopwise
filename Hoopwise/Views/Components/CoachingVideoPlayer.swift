@@ -22,8 +22,8 @@ import AVFoundation
 // every seek stays inside it. Times stay those of the WHOLE clip (the label
 // reads "0:49.3 / 0:55.0" in a part that runs 0:42–0:55), so a moment's time
 // means the same thing whatever the trim. The clip's MOMENTS are ticks on the
-// scrub bar. Whoever shows the player may hand it its own `ClipPlayback`
-// (`shared`) to read the frame on screen and to send it to a moment.
+// scrub bar. Whoever shows the player hands it its own `ClipPlayback`, to
+// read the frame on screen from and to send the picture to a moment.
 
 /// One clip's playback: where it is, how fast it runs, exact seeking.
 @Observable
@@ -45,6 +45,10 @@ final class ClipPlayback {
     @ObservationIgnored private var endObserver: NSObjectProtocol?
     @ObservationIgnored private var seeking = false
     @ObservationIgnored private var wanted: Double?
+    /// Counts the clips loaded and stopped: a load that was overtaken (its
+    /// view went, or the next clip started) gives up when it comes back from
+    /// reading the footage. One playback now serves a whole viewer.
+    @ObservationIgnored private var generation = 0
 
     static let speeds: [Double] = [0.125, 0.25, 0.5, 1]
 
@@ -67,8 +71,13 @@ final class ClipPlayback {
 
     func load(_ asset: AVAsset, trim: ClipTrim? = nil) async {
         stop()
+        let mine = generation
+        // Every clip opens silent, also the next one in the same viewer.
+        isMuted = true
         let length = (try? await asset.load(.duration))?.seconds ?? 0
         let rate = (try? await asset.loadTracks(withMediaType: .video).first?.load(.nominalFrameRate)) ?? 30
+        // Stopped or overtaken while the footage was being read.
+        guard mine == generation else { return }
         duration = length.isFinite ? max(0, length) : 0
         frame = ClipPlayback.frameLength(rate: Double(rate))
         self.trim = trim
@@ -219,6 +228,15 @@ final class ClipPlayback {
         wanted = nil
         seeking = false
         player.replaceCurrentItem(with: nil)
+        generation += 1
+        // Nothing of this clip is left for the next one to be read against:
+        // its length, its place, its trim and its marks (a trim or a moment
+        // set while the next clip loads would be worked out from them).
+        duration = 0
+        time = 0
+        trim = nil
+        loopStart = nil
+        loopEnd = nil
     }
 
     // MARK: The arithmetic (pure — ClipPlaybackTests)
@@ -302,18 +320,16 @@ private struct PlayerSurface: UIViewRepresentable {
 
 /// The picture with its controls under it. `identifier` prefixes the
 /// accessibility ids ("<identifier>.play", ".scrub", ".back", ".forward",
-/// ".speed.<n>", ".time"). `shared` is the caller's own playback, when it
-/// needs to read the frame on screen or send the picture to a moment; `trim`
-/// the clip's in and out points; `marks` its moments' times, ticked on the
-/// scrub bar.
+/// ".speed.<n>", ".time"). `playback` belongs to whoever shows the player
+/// (the clip viewer keeps one in its @State), which reads the frame on screen
+/// from it and sends the picture to a moment; `trim` is the clip's in and
+/// out points; `marks` its moments' times, ticked on the scrub bar.
 struct CoachingVideoPlayer: View {
     let asset: AVAsset
     var identifier = "clip.player"
-    var shared: ClipPlayback? = nil
+    let playback: ClipPlayback
     var trim: ClipTrim? = nil
     var marks: [Double] = []
-    @State private var own = ClipPlayback()
-    private var playback: ClipPlayback { shared ?? own }
     @State private var dragStart: Double?
     /// The picture's zoom (pinch) and where it has been moved to.
     @State private var zoom: CGFloat = 1
