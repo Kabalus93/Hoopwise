@@ -6,8 +6,11 @@ import XCTest
 /// repeats, the clip is trimmed from a frame on (a moment before it is kept and
 /// reads as outside), the whole clip comes back, the new moment is deleted.
 ///
-/// WRITTEN WITHOUT XCODE (a cloud session): never compiled, never run. Run it
-/// on the iPad mini simulator, whose Photos holds the four-second test video.
+/// Run it on the iPad mini simulator, whose Photos holds a four-second test
+/// video. The first launch of a UI test run sometimes comes up WITHOUT its
+/// environment there (no gallery, so no clear): the demo player is cleared in
+/// a loop until the page says so, and the test checks it starts on an
+/// untrimmed clip — its first run passed on a player left trimmed by hand.
 final class PlayerStudyMomentsUITests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
@@ -43,17 +46,25 @@ final class PlayerStudyMomentsUITests: XCTestCase {
         add(shot)
     }
 
+    /// Removes the demo player; true once the page says there is none.
+    @discardableResult
+    private func clearDemoPlayer() -> Bool {
+        for _ in 0..<3 {
+            let app = launch(["HOOPWISE_STUDY_DEMO": "clear"])
+            let cleared = app.staticTexts["No demo player"].waitForExistence(timeout: 12)
+            app.terminate()
+            if cleared { return true }
+        }
+        return false
+    }
+
     func testMomentsAreMarkedOpenedAndTheClipIsTrimmed() throws {
         // A fresh demo player, its first clip open in the viewer.
-        let reset = launch(["HOOPWISE_STUDY_DEMO": "clear"])
-        _ = reset.staticTexts["No demo player"].waitForExistence(timeout: 20)
-        reset.terminate()
+        XCTAssertTrue(clearDemoPlayer(), "the demo player could not be cleared")
         let app = launch(["HOOPWISE_STUDY_DEMO": "1", "HOOPWISE_CLIPS_OPEN": "1"])
         defer {
             app.terminate()
-            let clean = launch(["HOOPWISE_STUDY_DEMO": "clear"])
-            _ = clean.staticTexts["No demo player"].waitForExistence(timeout: 20)
-            clean.terminate()
+            clearDemoPlayer()
         }
         XCTAssertTrue(element(app, "study.header").waitForExistence(timeout: 25), "the demo player's page did not open")
         let play = element(app, "study.clips.player.play")
@@ -61,6 +72,10 @@ final class PlayerStudyMomentsUITests: XCTestCase {
             throw XCTSkip("no video in this simulator's Photos library (the iPad mini has a test clip)")
         }
         if play.label == "Pause" { play.tap() }
+
+        // A fresh clip: not trimmed yet.
+        let trim = element(app, "study.clips.player.trim")
+        XCTAssertEqual(trim.label, "Trim", "the demo clip is not a fresh one")
 
         // The clip's two demo moments are listed under the player.
         XCTAssertTrue(moment(app, named: "Feet set").waitForExistence(timeout: 5), "the moments are not listed")
@@ -101,12 +116,14 @@ final class PlayerStudyMomentsUITests: XCTestCase {
         XCTAssertTrue(clearLoop.waitForExistence(timeout: 3))
         if play.label == "Pause" { play.tap() }
         clearLoop.tap()
-        let trim = element(app, "study.clips.player.trim")
         trim.tap()
         let start = element(app, "study.clips.player.trim.start")
         XCTAssertTrue(start.waitForExistence(timeout: 3), "no trim menu")
         start.tap()
         XCTAssertEqual(trim.label, "Trim (trimmed)")
+        // The part runs from the frame on screen to the clip's own end, and
+        // the label under the picture reads whole-clip time.
+        XCTAssertTrue(element(app, "study.clips.player.time").label.hasSuffix("/ 0:04.0"), "the out point is not the clip's end")
         XCTAssertEqual(moments(app).count, 3, "a moment outside the trim is never deleted")
         XCTAssertEqual(moment(app, named: "Feet set").value as? String, "Outside the trimmed part")
         keep(app, "trimmed")

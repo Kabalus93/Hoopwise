@@ -151,6 +151,8 @@ struct ClipStudyBar: View {
     private func trimToLoop() {
         guard let loop = playback.loop else { return }
         store(ClipMoments.trim(start: loop.lowerBound, end: loop.upperBound, duration: playback.duration, frame: playback.frame))
+        // The part repeats by itself now: the marks that made it are done.
+        playback.clearLoop()
     }
 
     /// Two times on the clip's record — the footage is never edited or copied.
@@ -319,42 +321,59 @@ private struct ClipMomentDetail: View {
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
     var body: some View {
-        if let moment = shownMoment(moments, selected: selected, playback: playback) {
-            let outside = !ClipMoments.isInside(moment, window: window, frame: playback.frame)
-            HStack(alignment: .top, spacing: 8) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(ClipMoments.label(moment) + (moment.name.isEmpty ? "" : " · " + moment.name))
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                    if let note = moment.trimmedNote {
-                        Text(note)
-                            .font(.subheadline)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("\(identifier).moment.note")
-                    }
-                    if outside {
-                        Text(isChinese ? "在剪辑部分之外" : "Outside the trimmed part")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                Spacer(minLength: 4)
-                if canEdit {
-                    Button { onEdit(moment) } label: {
-                        Image(systemName: "pencil")
-                            .font(.subheadline.weight(.semibold))
-                            .frame(width: 44, height: 36)
-                            .foregroundStyle(Color.primary)
-                            .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color(.tertiarySystemFill)))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(isChinese ? "编辑这个标记" : "Edit this moment")
-                    .accessibilityIdentifier("\(identifier).moment.edit")
+        // A clip with moments always keeps this line's room: the line comes
+        // and goes as the clip plays through a moment, and without the room
+        // the picture and every control above it jumped each time (seen on
+        // the iPad mini: a tap aimed at a chip landed on the frame-step button).
+        if !moments.isEmpty {
+            Group {
+                if let moment = shownMoment(moments, selected: selected, playback: playback) {
+                    detail(moment)
+                } else {
+                    Text(isChinese ? "点一个标记，画面就会跳到那里。" : "Tap a moment to go to it.")
+                        .font(.footnote)
+                        .foregroundStyle(.tertiary)
                 }
             }
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("\(identifier).moment.detail")
+            .frame(maxWidth: .infinity, minHeight: 40, alignment: .topLeading)
         }
+    }
+
+    private func detail(_ moment: ClipMoment) -> some View {
+        let outside = !ClipMoments.isInside(moment, window: window, frame: playback.frame)
+        return HStack(alignment: .top, spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(ClipMoments.label(moment) + (moment.name.isEmpty ? "" : " · " + moment.name))
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                if let note = moment.trimmedNote {
+                    Text(note)
+                        .font(.subheadline)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("\(identifier).moment.note")
+                }
+                if outside {
+                    Text(isChinese ? "在剪辑部分之外" : "Outside the trimmed part")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Spacer(minLength: 4)
+            if canEdit {
+                Button { onEdit(moment) } label: {
+                    Image(systemName: "pencil")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(width: 44, height: 36)
+                        .foregroundStyle(Color.primary)
+                        .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color(.tertiarySystemFill)))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isChinese ? "编辑这个标记" : "Edit this moment")
+                .accessibilityIdentifier("\(identifier).moment.edit")
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("\(identifier).moment.detail")
     }
 }
 

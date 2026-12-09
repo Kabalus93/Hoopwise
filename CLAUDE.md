@@ -8083,7 +8083,7 @@ section).
   player beside one of the coach's own athletes). Also not built: a Photos
   album a studied player, Home search over studied players, a UI test, the
   Claude connector.
-- FOUND BY A READ-THROUGH OF THE CODE (same day, still no Xcode), fixed in
+- FOUND BY A READ-THROUGH OF THE CODE (same day, before the build), fixed in
   their own commit: (1) ON THE MAC PLAYER STUDY COULD NOT BE REACHED — the
   film room never shows the Hub page (the sidebar's fourth item is Revenue,
   FilmRoomShell.page), so `hub.study` did not exist there. It is a sidebar
@@ -8103,7 +8103,10 @@ section).
   and one edited in place, a photo added from the Photos picker, clips
   opening in the viewer. iPhone 17 Pro: the player page, English and Chinese.
   Mac demo copy (=bare): the Hub row, the empty list, the player page — as
-  popups of the gallery, in the light room. NOT SEEN: the player form (a new
+  popups of the gallery, in the light room — and the SIDEBAR PLACE (Library ▸
+  Player Study, opened with HOOPWISE_FILM_PLACE=10: selected row, the empty
+  page, + at the top right). The Go menu item and the refresh from another
+  device were not seen. NOT SEEN: the player form (a new
   player, a portrait), the "Other…" aspect form, moving and deleting an
   aspect, deleting a player, the Hub row's portraits with real photos, a
   device, the Mac's clip viewer.
@@ -8113,21 +8116,10 @@ simulator, the portrait and store tests included.
 
 ## Player Study — step 2: moments and trim (9 Dec 2026, Luther)
 "go ahead with step 2". A studied clip is often a long screen recording of a
-game, and the thing worth studying is a few seconds inside it. WRITTEN IN A
-CLOUD SESSION WITH NO MAC ATTACHED (no Xcode, no xcb, no simulator): the views,
-the player changes and the store tests are NOT COMPILED BY XCODE, NOT RUN, NOT
-SEEN. The first thing to do on the Mac is build (xcb), fix what the compiler
-finds in steps 1 and 2, run PlayerStudyTests + ClipMomentsTests +
-MediaDrillTests + SessionClipsTests + PlayFootageTests, and look at it.
-- WHAT WAS CHECKED WITHOUT XCODE (a Swift 6.2 Linux toolchain in Docker, the
-  app's settings: Swift 5 mode, MainActor by default, the approachable-
-  concurrency features, MemberImportVisibility): Models/ClipMoments.swift,
-  SessionClips.swift, PlayFootage.swift, VaultPhoto and the Foundation half
-  of PlayerStudy.swift COMPILE with no warning, and 25 tests PASS —
-  ClipMomentsTests (12), ten pure PlayerStudyTests (step 1's nine, never
-  run before, and one new), three PlayFootageTests. Every changed Swift file of both steps
-  passes the Swift parser (syntax). NOTHING that imports SwiftUI, SwiftData,
-  AVFoundation, Photos or UIKit was type-checked.
+game, and the thing worth studying is a few seconds inside it. Written in a
+cloud session with no Mac (only the Foundation-only models were compiled, on a
+Linux toolchain), then BUILT, RUN AND LOOKED AT ON THE MAC the same day — see
+"BUILT AND SEEN" at the end of this section.
 - A MOMENT (`ClipMoment`: id, name, time, optional `end`, optional note) is a
   named time mark inside a clip: "0:07 — plants the outside foot". One with
   an END is a STRETCH: opening it repeats just that, through the coaching
@@ -8197,6 +8189,8 @@ MediaDrillTests + SessionClipsTests + PlayFootageTests, and look at it.
   the picture is on, else the one last opened; hold / right-click = Edit… /
   Delete); under them the shown moment's place, name and NOTE
   (`<owner>.moment.detail`, `.moment.note`) with a pencil (`.moment.edit`).
+  A clip with moments ALWAYS keeps that line's room ("Tap a moment to go to
+  it." until one is shown).
   Rename, re-note, move to the frame on screen, take the marked loop, keep
   only the first frame and delete (asks) are all in that form. The scrub bar
   ticks every moment in the part that plays (`ClipScrubBar(window:ticks:)`).
@@ -8229,15 +8223,64 @@ MediaDrillTests + SessionClipsTests + PlayFootageTests, and look at it.
   trim. A READ-ONLY viewer (a clip opened from a plan row) shows the bar
   when the clip has moments OR a trim, with "This clip is trimmed · Show
   the whole clip" (`<owner>.player.trim.whole`) and the way back.
-- NOT SEEN, NOT RUN: everything on screen — the bar, the form, the trimmed
-  player and its scrub bar, the badge, a phone's layout, the Mac, Chinese;
-  the store tests; the UI test. NOT BUILT: dragging the trim's ends on the
-  scrub bar (the in and out points are set from the frame on screen), a
-  moment's time typed by hand, moments on a photo, the connector.
-Tests: ClipMomentsTests (the clock, trim, window, in / out points, the scrub
-bar's mapping, a moment stored clean, order, inside / loop / label / current
-/ summary, the clip's JSON with and without the keys, unreadable keys, the
-list helpers) — PASS on Linux; PlayerStudyTests.testAPlayerCountsItsClipsAnd
-TheirMoments (passes on Linux) and .testMomentsAndTrimAreWrittenThroughThe
-ClipWriter (store — never run); PlayerStudyMomentsUITests (iPad mini — never
-compiled, never run).
+- NOT BUILT: dragging the trim's ends on the scrub bar (the in and out points
+  are set from the frame on screen), a moment's time typed by hand, moments on
+  a photo, the connector.
+- BUILT AND SEEN (9 Dec 2026, on the Mac). It compiled first time, iOS
+  simulator and Mac Catalyst, no new warning: the compiler changed nothing,
+  and `ClipPlayback` (load with a trim, setTrim, seek clamped into the
+  window, the two observers on a trimmed clip) behaved as written.
+  CHANGED AFTER LOOKING: (1) the line under the chips came and went as the
+  clip played through a moment, and the picture and every control above it
+  jumped each time — a clip with moments keeps the line's room; (2) "Trim to
+  the marked loop" clears the A/B marks (the part repeats by itself);
+  (3) PlayerStudyMomentsUITests' FIRST pass ran on a demo player left trimmed
+  by hand — the first launch of a UI test run came up without its
+  environment, so "clear" never ran: it clears in a loop until the page says
+  "No demo player", asserts the clip starts untrimmed, and checks the label
+  reads whole-clip time after "Start the clip here".
+  SEEN on the iPad mini simulator (a silent 4-second clip with a frame counter
+  on the picture, so every frame could be read): the bar (scissors, Moment,
+  chips), none on a photo; a single frame stops on frame 30 at 1.000; a
+  stretch repeats with LOOP and ✕; a moment marked on the frame on screen and,
+  with A and B, as a stretch; the form (new: keyboard up, Return saves; edit:
+  "Move to the frame on screen", Delete); trim — Start here, End here, Trim
+  to the loop: the scissors orange, the badge on the picture, the bar covering
+  the part, the label in whole-clip time, the part repeating (2.0–3.0, and
+  2.2–4.0 — a trim ending at the clip's end wraps to its in point, never to
+  0), a frame step back at the in point staying there; a moment outside
+  dimmed, "Outside the trimmed part", opening it shows the whole clip with
+  "Back to the trimmed part"; Remove the trim (the UI test); ticks on the
+  bar; the badge and the moments' names on the thumbnail; "· N moments". The
+  same viewer on a PLAY's footage: a moment marked, moved and a trim set
+  there. iPhone 17 Pro: the viewer (two rows of controls, the chips scroll),
+  English and Chinese, a trimmed clip's ticks.
+  NOT SEEN: a real drag on the scrub bar (single touches land where the
+  arithmetic says — logged), the K / A / B keys, hold → Edit / Delete on a
+  chip, "Use the marked loop" and "Keep only its first frame" being tapped,
+  "Save as a media drill…" carrying moments, a session's or media drill's
+  clip with moments, a read-only viewer, the Mac's clip viewer (a demo copy
+  would read the real Photos library), a device. The moment form at its
+  medium height is iOS 26 glass: the picture shows through it.
+  THE READ-THROUGH'S CHANGES (one playback a viewer) compiled as pushed and
+  were run with the rest: the tests below pass on them, and on the iPad mini a
+  trimmed clip → the next clip (no trim badge, no moments carried over) → back
+  (trimmed again, playing) behaved. Not seen: the sound switching off again
+  on the next clip, the read-only "This clip is trimmed" line.
+- TRAPS met. (1) On this Mac the simulator cannot play a clip WITH A SOUND
+  TRACK while the default output is a virtual device ("Background Music"):
+  the audio pipeline fails (FAQRP err -12746), the picture stays black, the
+  time stays 0:00.0 and the button says playing. The silent clip
+  (`ffmpeg -f lavfi -i testsrc2=duration=4:size=1280x720:rate=30 … -an`) was
+  added to the iPad mini's and the iPhone 17 Pro's Photos with
+  `simctl addmedia`; the newest video is what the demo files first.
+  (2) Simulator taps sent to the agent tool in ONE batch arrive out of order
+  (a Moment tap ran before the scrub sent before it, and looked like a moment
+  saved on the wrong frame) — send dependent taps one at a time.
+  (3) `simctl privacy grant photos` did not stop the Photos prompt on the
+  iPhone 17 Pro simulator; Allow Full Access was tapped there.
+Tests: ClipMomentsTests (12), PlayerStudyTests.testAPlayerCountsItsClipsAnd
+TheirMoments and .testMomentsAndTrimAreWrittenThroughTheClipWriter,
+MediaDrillTests (ClipPlayback's statics forward to ClipTime) — all pass on the
+simulator; PlayerStudyMomentsUITests (iPad mini, five runs) and
+PlayFootageUITests pass on the final code.
