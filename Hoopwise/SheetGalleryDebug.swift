@@ -647,8 +647,13 @@ enum SheetGalleryDebug {
 
         case "playerStudy":
             // Hub → Player Study. HOOPWISE_STUDY_DEMO=1 files a made-up
-            // studied player (=clear removes it).
-            NavigationStack { PlayerStudyScreen() }
+            // studied player (=trim also trims its first clip, =clear removes
+            // it); HOOPWISE_STUDY_OPEN=1 shows that player's page.
+            if ProcessInfo.processInfo.environment["HOOPWISE_STUDY_OPEN"] == "1" {
+                NavigationStack { PlayerStudyDemoPage() }
+            } else {
+                NavigationStack { PlayerStudyScreen() }
+            }
 
         case "rateLibrary":
             // One-time: Claude rates every plannable library activity on the

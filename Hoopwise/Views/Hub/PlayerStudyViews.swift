@@ -15,10 +15,15 @@ private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chi
 private func studyCounts(_ player: StudyPlayer) -> String {
     let aspects = player.aspects.count
     let clips = player.clipCount
-    if isChinese { return "\(aspects) 个方面 · \(clips) 个片段" }
+    // Moments (step 2) are counted once there are some.
+    let moments = player.momentCount
+    if isChinese {
+        return "\(aspects) 个方面 · \(clips) 个片段" + (moments > 0 ? " · \(moments) 个标记" : "")
+    }
     let aspectWord = aspects == 1 ? "aspect" : "aspects"
     let clipWord = clips == 1 ? "clip" : "clips"
-    return "\(aspects) \(aspectWord) · \(clips) \(clipWord)"
+    let momentWord = moments == 1 ? "moment" : "moments"
+    return "\(aspects) \(aspectWord) · \(clips) \(clipWord)" + (moments > 0 ? " · \(moments) \(momentWord)" : "")
 }
 
 /// The caps line that opens a card, as on the clips card.
@@ -795,7 +800,10 @@ struct StudyAspectForm: View {
 // MARK: - Demo
 
 #if DEBUG
-/// HOOPWISE_STUDY_DEMO (demo store only) — see PlayerStudyScreen.
+/// HOOPWISE_STUDY_DEMO (demo store only) — see PlayerStudyScreen. "1" files
+/// the demo player; its first clip carries two moments (a single frame at
+/// 1.0 s, a stretch 2.0–3.0 s — the iPad mini's test video is four seconds).
+/// "trim" also trims that clip to 0.5–3.5 s. "clear" removes the player.
 enum PlayerStudyDemo {
     static let name = "Demo Guard"
 
@@ -805,7 +813,7 @@ enum PlayerStudyDemo {
             for player in existing { dataManager.deleteStudyPlayer(player.id) }
             return
         }
-        guard mode == "1", existing.isEmpty else { return }
+        guard mode == "1" || mode == "trim", existing.isEmpty else { return }
         var clips: [SessionClip] = []
         if await PhotoVault.requestAccess() {
             let options = PHFetchOptions()
@@ -817,6 +825,13 @@ enum PlayerStudyDemo {
             }
             clips = SessionClips.adding(PhotoVault.entries(localIds: ids), to: [])
         }
+        if !clips.isEmpty {
+            clips[0].moments = [
+                ClipMoment(name: "Feet set", time: 1.0, note: "Both feet down before the catch"),
+                ClipMoment(name: "Release", time: 2.0, end: 3.0, note: "Elbow under the ball"),
+            ]
+            if mode == "trim" { clips[0].trim = ClipTrim(start: 0.5, end: 3.5) }
+        }
         let player = StudyPlayer(
             name: name, detail: "Point guard · made up",
             signature: "Changes speed before changing direction.",
@@ -826,6 +841,28 @@ enum PlayerStudyDemo {
                 StudyAspect(name: "Footwork", skill: "footwork", cues: ["Plants the outside foot to stop"]),
             ])
         dataManager.addStudyPlayer(player)
+    }
+}
+
+/// HOOPWISE_STUDY_OPEN=1 with HOOPWISE_SHOT=playerStudy: the demo player's own
+/// page instead of the list (HOOPWISE_CLIPS_OPEN=1 then opens its first clip).
+struct PlayerStudyDemoPage: View {
+    @EnvironmentObject var dataManager: DataManager
+
+    var body: some View {
+        Group {
+            if let player = dataManager.studyPlayers.first(where: { $0.name == PlayerStudyDemo.name }) {
+                StudyPlayerPage(playerId: player.id)
+            } else {
+                ContentUnavailableView("No demo player", systemImage: "person.crop.rectangle.stack",
+                                       description: Text(verbatim: "HOOPWISE_STUDY_DEMO=1, on the demo store"))
+            }
+        }
+        .task {
+            guard ScreenshotStore.isActive,
+                  let demo = ProcessInfo.processInfo.environment["HOOPWISE_STUDY_DEMO"] else { return }
+            await PlayerStudyDemo.run(demo, dataManager: dataManager)
+        }
     }
 }
 #endif

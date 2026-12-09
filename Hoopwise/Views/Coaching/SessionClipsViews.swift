@@ -80,29 +80,9 @@ struct ClipsCard: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(alignment: .top, spacing: 10) {
                         ForEach(Array(found.enumerated()), id: \.element.clip.id) { index, item in
-                            Button { opened = item.clip } label: {
-                                VStack(alignment: .leading, spacing: 5) {
-                                    VaultThumbnail(asset: item.asset, side: 340)
-                                        .frame(width: 168, height: 108)
-                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                        .overlay(alignment: .topLeading) {
-                                            Text("\(index + 1)")
-                                                .font(.caption2.weight(.bold).monospacedDigit())
-                                                .foregroundStyle(.white)
-                                                .frame(minWidth: 20, minHeight: 20)
-                                                .background(Circle().fill(.black.opacity(0.55)))
-                                                .padding(6)
-                                        }
-                                    if let note = item.clip.trimmedNote {
-                                        Text(note)
-                                            .font(.caption).foregroundStyle(.primary)
-                                            .lineLimit(2).multilineTextAlignment(.leading)
-                                            .frame(width: 168, alignment: .leading)
-                                    }
-                                }
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("\(id).clip")
+                            Button { opened = item.clip } label: { tile(index, item.clip, item.asset) }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("\(id).clip")
                         }
                     }
                 }
@@ -143,6 +123,70 @@ struct ClipsCard: View {
         #endif
     }
 
+    /// One clip in the strip: its picture (numbered; trimmed and how many
+    /// moments), what to look for, and the moments marked in it — where the
+    /// observations about this clip live.
+    private func tile(_ index: Int, _ clip: SessionClip, _ asset: PHAsset) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            VaultThumbnail(asset: asset, side: 340)
+                .frame(width: 168, height: 108)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(alignment: .topLeading) {
+                    Text("\(index + 1)")
+                        .font(.caption2.weight(.bold).monospacedDigit())
+                        .foregroundStyle(.white)
+                        .frame(minWidth: 20, minHeight: 20)
+                        .background(Circle().fill(.black.opacity(0.55)))
+                        .padding(6)
+                }
+                .overlay(alignment: .bottomLeading) { studyBadge(clip) }
+            if let note = clip.trimmedNote {
+                Text(note)
+                    .font(.caption).foregroundStyle(.primary)
+                    .lineLimit(2).multilineTextAlignment(.leading)
+                    .frame(width: 168, alignment: .leading)
+            }
+            if let marks = ClipMoments.summary(clip.allMoments) {
+                Text(marks)
+                    .font(.caption).foregroundStyle(.secondary)
+                    .lineLimit(3).multilineTextAlignment(.leading)
+                    .frame(width: 168, alignment: .leading)
+            }
+        }
+    }
+
+    /// On a thumbnail: scissors when the clip is trimmed, and its moments' count.
+    @ViewBuilder
+    private func studyBadge(_ clip: SessionClip) -> some View {
+        let count = clip.moments?.count ?? 0
+        if count > 0 || clip.trim != nil {
+            HStack(spacing: 4) {
+                if clip.trim != nil {
+                    Image(systemName: "scissors").font(.system(size: 9, weight: .bold))
+                }
+                if count > 0 {
+                    Image(systemName: "bookmark.fill").font(.system(size: 9, weight: .bold))
+                    Text("\(count)").font(.caption2.weight(.semibold).monospacedDigit())
+                }
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 6).padding(.vertical, 3)
+            .background(Capsule().fill(.black.opacity(0.55)))
+            .padding(5)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(studyBadgeLabel(moments: count, trimmed: clip.trim != nil))
+        }
+    }
+
+    private func studyBadgeLabel(moments: Int, trimmed: Bool) -> String {
+        var parts: [String] = []
+        if trimmed { parts.append(isChinese ? "已剪辑" : "trimmed") }
+        if moments > 0 {
+            parts.append(isChinese ? "\(moments) 个标记" : (moments == 1 ? "1 moment" : "\(moments) moments"))
+        }
+        return parts.joined(separator: isChinese ? "，" : ", ")
+    }
+
     private func file(_ ids: [String]) {
         guard !ids.isEmpty else { return }
         Task {
@@ -167,7 +211,9 @@ enum SessionClipAssets {
 /// The clips one at a time, large. A video opens in the COACHING PLAYER
 /// (CoachingVideoPlayer: scrub bar, frame steps, slow motion, a drag across
 /// the picture) and loops; ‹ › and the strip underneath move between clips;
-/// the line under the picture is what to look for.
+/// the line under the picture is what to look for. Under a video's player
+/// sits the STUDY BAR (ClipMomentsViews.swift — 9 Dec 2026): the clip's trim
+/// and its moments. A photo has neither.
 struct ClipViewer: View {
     let owner: ClipOwner
     var canEdit = true
@@ -179,6 +225,12 @@ struct ClipViewer: View {
     @State private var savingAsDrill: SessionClip?
     @State private var note = ""
     @State private var confirmingRemove = false
+    /// The viewer's own playback, shared with the player: the study bar reads
+    /// the frame on screen from it and sends the picture to a moment.
+    @State private var playback = ClipPlayback()
+    /// The whole clip is on screen for now although it is trimmed (a moment
+    /// outside the trim was opened, or the coach asked). Never stored.
+    @State private var showsWhole = false
     @FocusState private var noteFocused: Bool
 
     init(owner: ClipOwner, start: UUID, canEdit: Bool = true) {
@@ -194,10 +246,13 @@ struct ClipViewer: View {
     var body: some View {
         let found = SessionClipAssets.resolve(clips)
         let index = found.firstIndex { $0.clip.id == current }
+        let shown = clips.first { $0.id == current }
         VStack(spacing: 12) {
             Group {
                 if let video {
-                    CoachingVideoPlayer(asset: video, identifier: "\(id).player")
+                    CoachingVideoPlayer(asset: video, identifier: "\(id).player", shared: playback,
+                                        trim: showsWhole ? nil : shown?.trim,
+                                        marks: (shown?.moments ?? []).map(\.time))
                 } else {
                     ZStack {
                         Color.black
@@ -213,6 +268,13 @@ struct ClipViewer: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("\(id).stage")
+
+            // A video's trim and moments (a photo has neither). Read-only,
+            // the bar shows only when there are moments to open.
+            if video != nil, canEdit || !(shown?.moments ?? []).isEmpty {
+                ClipStudyBar(owner: owner, clipId: current, canEdit: canEdit, playback: playback, showsWhole: $showsWhole)
+                    .id(current)
+            }
 
             if canEdit {
                 TextField(isChinese ? "要看什么（可选）" : "What to look for (optional)", text: $note, axis: .vertical)
@@ -343,6 +405,7 @@ struct ClipViewer: View {
 
     private func load() async {
         video = nil; image = nil
+        showsWhole = false
         note = clips.first { $0.id == current }?.note ?? ""
         guard let clip = clips.first(where: { $0.id == current }),
               let asset = PhotoVault.assets(for: [clip.media]).first?.asset else { return }

@@ -99,6 +99,9 @@ nonisolated struct StudyPlayer: Codable, Hashable, Identifiable, Sendable {
     /// Every clip filed under this player.
     var clipCount: Int { aspects.reduce(0) { $0 + $1.clips.count } }
 
+    /// Every moment marked in this player's clips (step 2 — ClipMoments.swift).
+    var momentCount: Int { aspects.reduce(0) { $0 + SessionClips.momentCount($1.clips) } }
+
     func aspect(_ id: UUID) -> StudyAspect? { aspects.first { $0.id == id } }
 }
 

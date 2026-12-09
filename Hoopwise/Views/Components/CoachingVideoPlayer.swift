@@ -15,6 +15,15 @@ import AVFoundation
 // picture (to 5×) to look at one player, drag to move around while zoomed
 // (the drag scrubs again at 1×), double-tap to go back.
 // SOUND IS OFF until the speaker button on the picture turns it on (key M).
+//
+// THE PART THAT PLAYS (9 Dec 2026, Player Study step 2 — Models/ClipMoments.
+// swift): a clip may carry a TRIM, an in and an out point. The player then
+// opens on the in point, repeats just that part, and the scrub bar covers it;
+// every seek stays inside it. Times stay those of the WHOLE clip (the label
+// reads "0:49.3 / 0:55.0" in a part that runs 0:42–0:55), so a moment's time
+// means the same thing whatever the trim. The clip's MOMENTS are ticks on the
+// scrub bar. Whoever shows the player may hand it its own `ClipPlayback`
+// (`shared`) to read the frame on screen and to send it to a moment.
 
 /// One clip's playback: where it is, how fast it runs, exact seeking.
 @Observable
@@ -46,13 +55,24 @@ final class ClipPlayback {
     /// Both ends marked, far enough apart to play.
     var loop: ClosedRange<Double>? { ClipPlayback.loopRange(start: loopStart, end: loopEnd, frame: frame, duration: duration) }
 
-    func load(_ asset: AVAsset) async {
+    /// The clip's in and out points, when it has them (never the footage
+    /// itself — two times).
+    private(set) var trim: ClipTrim?
+    /// The part that plays: a usable trim, else the whole clip.
+    var window: ClosedRange<Double> { ClipMoments.window(trim, duration: duration, frame: frame) }
+    var isTrimmed: Bool { ClipMoments.isTrimmed(trim, duration: duration, frame: frame) }
+    /// What repeats while it plays: the marked moment, else the trimmed
+    /// part. Nil = the whole clip, which repeats at its own end.
+    private var repeated: ClosedRange<Double>? { loop ?? (isTrimmed ? window : nil) }
+
+    func load(_ asset: AVAsset, trim: ClipTrim? = nil) async {
         stop()
         let length = (try? await asset.load(.duration))?.seconds ?? 0
         let rate = (try? await asset.loadTracks(withMediaType: .video).first?.load(.nominalFrameRate)) ?? 30
         duration = length.isFinite ? max(0, length) : 0
         frame = ClipPlayback.frameLength(rate: Double(rate))
-        time = 0
+        self.trim = trim
+        time = window.lowerBound
         loopStart = nil
         loopEnd = nil
         let item = AVPlayerItem(asset: asset)
@@ -65,9 +85,11 @@ final class ClipPlayback {
             MainActor.assumeIsolated {
                 guard let self, !self.seeking, self.wanted == nil else { return }
                 self.time = ClipPlayback.clamped(now.seconds, to: self.duration)
-                // The marked moment repeats: past its end, back to its start.
-                if self.isPlaying, let loop = self.loop, self.time >= loop.upperBound || self.time < loop.lowerBound - self.frame {
-                    self.seek(to: loop.lowerBound)
+                // The marked moment (else the trimmed part) repeats: past its
+                // end, back to its start.
+                if self.isPlaying, let part = self.repeated,
+                   self.time >= part.upperBound || self.time < part.lowerBound - self.frame {
+                    self.seek(to: part.lowerBound)
                 }
             }
         }
@@ -75,17 +97,19 @@ final class ClipPlayback {
             MainActor.assumeIsolated {
                 // The clip loops, at the speed it was running.
                 guard let self, self.isPlaying else { return }
-                let from = self.loop?.lowerBound ?? 0
+                let from = self.repeated?.lowerBound ?? 0
                 self.player.seek(to: CMTime(seconds: from, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
                 self.player.rate = Float(self.speed)
             }
         }
+        // A trimmed clip opens on its in point.
+        if window.lowerBound > 0 { seek(to: window.lowerBound) }
         play()
     }
 
     func play() {
         guard player.currentItem != nil else { return }
-        if let loop, time >= loop.upperBound - frame || time < loop.lowerBound { seek(to: loop.lowerBound) }
+        if let part = repeated, time >= part.upperBound - frame || time < part.lowerBound { seek(to: part.lowerBound) }
         else if duration > 0, time >= duration - frame { seek(to: 0) }
         isPlaying = true
         player.rate = Float(speed)
@@ -112,7 +136,8 @@ final class ClipPlayback {
     /// While a seek is running the newest request waits and replaces any
     /// older one, so a fast drag never queues up.
     func seek(to seconds: Double) {
-        let target = ClipPlayback.clamped(seconds, to: duration)
+        // Inside the clip, and inside the part of it that plays.
+        let target = ClipMoments.clamped(ClipPlayback.clamped(seconds, to: duration), to: window)
         time = target
         wanted = target
         if !seeking { chase() }
@@ -150,6 +175,34 @@ final class ClipPlayback {
         loopEnd = nil
     }
 
+    /// The clip's in and out points change (nil = the whole clip again). A
+    /// marked loop that no longer lies in the part is dropped, and a picture
+    /// left outside it goes to the in point.
+    func setTrim(_ new: ClipTrim?) {
+        guard new != trim else { return }
+        trim = new
+        let part = window
+        if let loop, loop.lowerBound < part.lowerBound - frame || loop.upperBound > part.upperBound + frame { clearLoop() }
+        if time < part.lowerBound || time > part.upperBound { seek(to: part.lowerBound) }
+    }
+
+    /// Goes to one frame and stops there (a moment that is a single frame).
+    /// Any marked loop is dropped: the coach asked for this frame.
+    func jump(to seconds: Double) {
+        pause()
+        clearLoop()
+        seek(to: seconds)
+    }
+
+    /// Repeats just this stretch (a moment with an end) — the same loop the
+    /// A and B marks make, so ✕ clears it like any other.
+    func repeatStretch(_ range: ClosedRange<Double>) {
+        loopStart = range.lowerBound
+        loopEnd = range.upperBound
+        seek(to: range.lowerBound)
+        play()
+    }
+
     /// One frame back (−1) or on (+1); the clip stops there.
     func step(_ frames: Int) {
         pause()
@@ -171,8 +224,7 @@ final class ClipPlayback {
     // MARK: The arithmetic (pure — ClipPlaybackTests)
 
     nonisolated static func clamped(_ seconds: Double, to duration: Double) -> Double {
-        guard seconds.isFinite else { return 0 }
-        return min(max(0, seconds), max(0, duration))
+        ClipTime.clamped(seconds, to: duration)
     }
 
     /// A frame's length; an unknown or absurd rate reads as 30 a second.
@@ -195,18 +247,12 @@ final class ClipPlayback {
     }
 
     /// "0:03.4" — tenths matter when a moment is being shown.
-    nonisolated static func label(_ seconds: Double) -> String {
-        let tenths = Int((max(0, seconds.isFinite ? seconds : 0) * 10).rounded())
-        return "\(tenths / 600):" + String(format: "%02d", (tenths / 10) % 60) + ".\(tenths % 10)"
-    }
+    nonisolated static func label(_ seconds: Double) -> String { ClipTime.label(seconds) }
 
     /// The moment to repeat: both ends marked, in order, at least two frames
     /// apart, inside the clip — else nil.
     nonisolated static func loopRange(start: Double?, end: Double?, frame: Double, duration: Double) -> ClosedRange<Double>? {
-        guard let start, let end else { return nil }
-        let a = clamped(start, to: duration), b = clamped(end, to: duration)
-        guard b - a >= max(frame, 0) * 2, b > a else { return nil }
-        return a...b
+        ClipTime.loopRange(start: start, end: end, frame: frame, duration: duration)
     }
 
     /// A pinch on the picture: between 1× and `most`.
@@ -256,11 +302,18 @@ private struct PlayerSurface: UIViewRepresentable {
 
 /// The picture with its controls under it. `identifier` prefixes the
 /// accessibility ids ("<identifier>.play", ".scrub", ".back", ".forward",
-/// ".speed.<n>", ".time").
+/// ".speed.<n>", ".time"). `shared` is the caller's own playback, when it
+/// needs to read the frame on screen or send the picture to a moment; `trim`
+/// the clip's in and out points; `marks` its moments' times, ticked on the
+/// scrub bar.
 struct CoachingVideoPlayer: View {
     let asset: AVAsset
     var identifier = "clip.player"
-    @State private var playback = ClipPlayback()
+    var shared: ClipPlayback? = nil
+    var trim: ClipTrim? = nil
+    var marks: [Double] = []
+    @State private var own = ClipPlayback()
+    private var playback: ClipPlayback { shared ?? own }
     @State private var dragStart: Double?
     /// The picture's zoom (pinch) and where it has been moved to.
     @State private var zoom: CGFloat = 1
@@ -319,6 +372,10 @@ struct CoachingVideoPlayer: View {
                         HStack(spacing: 6) {
                             if playback.speed != 1 { badge(ClipPlayback.speedLabel(playback.speed)) }
                             if playback.loop != nil { badge(isChinese ? "循环" : "LOOP", symbol: "repeat") }
+                            if playback.isTrimmed {
+                                badge(ClipPlayback.label(playback.window.lowerBound) + "–" + ClipPlayback.label(playback.window.upperBound),
+                                      symbol: "scissors")
+                            }
                             if zoom > 1.01 { badge(String(format: "%.1f×", Double(zoom)), symbol: "plus.magnifyingglass") }
                         }
                         .padding(10)
@@ -346,7 +403,8 @@ struct CoachingVideoPlayer: View {
             .accessibilityIdentifier("\(identifier).picture")
 
             ClipScrubBar(time: playback.time, duration: playback.duration,
-                        loopStart: playback.loopStart, loopEnd: playback.loopEnd) { seconds in
+                        loopStart: playback.loopStart, loopEnd: playback.loopEnd,
+                        window: playback.window, ticks: marks) { seconds in
                 playback.pause()
                 playback.seek(to: seconds)
             }
@@ -377,12 +435,14 @@ struct CoachingVideoPlayer: View {
                 }
             }
         }
-        .task(id: ObjectIdentifier(asset)) { await playback.load(asset) }
+        .task(id: ObjectIdentifier(asset)) { await playback.load(asset, trim: trim) }
+        .onChange(of: trim) { _, new in playback.setTrim(new) }
         .onDisappear { playback.stop() }
     }
 
     private var timeLabel: some View {
-        Text(ClipPlayback.label(playback.time) + " / " + ClipPlayback.label(playback.duration))
+        // The end of the part that plays — the clip's own end when untrimmed.
+        Text(ClipPlayback.label(playback.time) + " / " + ClipPlayback.label(playback.window.upperBound))
             .font(.footnote.monospacedDigit())
             .foregroundStyle(.secondary)
             .fixedSize()
@@ -494,34 +554,53 @@ struct CoachingVideoPlayer: View {
     }
 }
 
-/// The scrub bar: the whole width is the clip; touch or drag anywhere on it
-/// and the picture goes to that moment, forwards or back.
+/// The scrub bar: the whole width is the part of the clip that plays (all of
+/// it unless it is trimmed); touch or drag anywhere on it and the picture
+/// goes to that moment, forwards or back.
 struct ClipScrubBar: View {
     let time: Double
     let duration: Double
     /// The marked moment's ends (CoachingVideoPlayer's loop), drawn on the bar.
     var loopStart: Double? = nil
     var loopEnd: Double? = nil
+    /// The part that plays, when the clip is trimmed (nil = the whole clip).
+    var window: ClosedRange<Double>? = nil
+    /// The clip's moments, ticked on the bar (those in the part that plays).
+    var ticks: [Double] = []
     let onScrub: (Double) -> Void
+
+    /// What the bar's width stands for.
+    private var part: ClosedRange<Double> { window ?? 0...max(0, duration) }
+    private var length: Double { part.upperBound - part.lowerBound }
 
     var body: some View {
         GeometryReader { geo in
             let width = max(1, geo.size.width - 22)
-            let share = duration > 0 ? CGFloat(min(max(0, time / duration), 1)) : 0
+            let share = CGFloat(ClipMoments.share(of: time, in: part))
             ZStack(alignment: .leading) {
                 Capsule().fill(Color(.tertiarySystemFill)).frame(height: 6).padding(.horizontal, 11)
                 Capsule().fill(Color.accentColor).frame(width: 11 + width * share, height: 6)
-                if duration > 0 {
+                if length > 0 {
+                    // The clip's moments.
+                    ForEach(Array(ticks.enumerated()), id: \.offset) { _, tick in
+                        if tick >= part.lowerBound, tick <= part.upperBound {
+                            RoundedRectangle(cornerRadius: 1).fill(Color.primary.opacity(0.75))
+                                .frame(width: 2, height: 14)
+                                .offset(x: 11 + width * CGFloat(ClipMoments.share(of: tick, in: part)) - 1)
+                        }
+                    }
                     // The moment being repeated, and each mark on its own.
                     if let a = loopStart, let b = loopEnd, b > a {
+                        let from = CGFloat(ClipMoments.share(of: a, in: part))
+                        let to = CGFloat(ClipMoments.share(of: b, in: part))
                         RoundedRectangle(cornerRadius: 3).fill(Color.orange.opacity(0.55))
-                            .frame(width: max(2, width * CGFloat((b - a) / duration)), height: 12)
-                            .offset(x: 11 + width * CGFloat(a / duration))
+                            .frame(width: max(2, width * (to - from)), height: 12)
+                            .offset(x: 11 + width * from)
                     }
                     ForEach([loopStart, loopEnd].compactMap { $0 }, id: \.self) { mark in
                         RoundedRectangle(cornerRadius: 1.5).fill(Color.orange)
                             .frame(width: 3, height: 20)
-                            .offset(x: 11 + width * CGFloat(min(max(0, mark / duration), 1)) - 1.5)
+                            .offset(x: 11 + width * CGFloat(ClipMoments.share(of: mark, in: part)) - 1.5)
                     }
                 }
                 Circle().fill(Color.white)
@@ -534,8 +613,8 @@ struct ClipScrubBar: View {
             .gesture(
                 DragGesture(minimumDistance: 0)
                     .onChanged { value in
-                        guard duration > 0 else { return }
-                        onScrub(Double(min(max(0, (value.location.x - 11) / width), 1)) * duration)
+                        guard length > 0 else { return }
+                        onScrub(ClipMoments.time(atShare: Double((value.location.x - 11) / width), in: part))
                     }
             )
         }
@@ -544,8 +623,8 @@ struct ClipScrubBar: View {
         .accessibilityLabel(LocalizationManager.shared.currentLanguage == .chinese ? "进度" : "Position")
         .accessibilityValue(ClipPlayback.label(time))
         .accessibilityAdjustableAction { direction in
-            let jump = max(0.5, duration / 20)
-            onScrub(ClipPlayback.clamped(time + (direction == .increment ? jump : -jump), to: duration))
+            let jump = max(0.5, length / 20)
+            onScrub(ClipMoments.clamped(time + (direction == .increment ? jump : -jump), to: part))
         }
     }
 }

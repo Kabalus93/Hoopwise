@@ -150,7 +150,74 @@ final class PlayerStudyTests: XCTestCase {
         XCTAssertEqual(listed.last?.signature, "newest", "of two records of one player the first given leads")
     }
 
+    func testAPlayerCountsItsClipsAndTheirMoments() {
+        var clips = SessionClips.adding([photo("a"), photo("b")], to: [])
+        clips = SessionClips.setting(ClipMoment(name: "Feet set", time: 1), onClip: clips[0].id, in: clips)
+        clips = SessionClips.setting(ClipMoment(name: "Release", time: 2, end: 3), onClip: clips[0].id, in: clips)
+        clips = SessionClips.setting(ClipMoment(name: "Plant", time: 4), onClip: clips[1].id, in: clips)
+        let player = StudyPlayer(name: "Demo Guard", aspects: [
+            StudyAspect(name: "Jump shot", clips: clips),
+            StudyAspect(name: "Footwork", clips: SessionClips.adding([photo("c")], to: [])),
+        ], createdAt: made)
+        XCTAssertEqual(player.clipCount, 3)
+        XCTAssertEqual(player.momentCount, 3)
+        XCTAssertEqual(StudyPlayer(name: "Demo Wing", createdAt: made).momentCount, 0)
+        // The moments and a trim ride in the player's own record.
+        var trimmed = player
+        trimmed.aspects[0].clips[0].trim = ClipTrim(start: 0.5, end: 3.5)
+        XCTAssertEqual(PlayerStudy.decode(caption: PlayerStudy.caption(trimmed)), trimmed)
+    }
+
     // MARK: The writers
+
+    /// Step 2: a clip's moments and its trim go through the same writer as
+    /// its note — the stored record is edited, nothing else on it is lost.
+    func testMomentsAndTrimAreWrittenThroughTheClipWriter() throws {
+        let manager = cleanManager()
+        var player = StudyPlayer(name: "Demo Guard", createdAt: made)
+        player = PlayerStudy.adding(aspect: "Jump shot", skill: "shooting", to: player)
+        manager.addStudyPlayer(player)
+        let owner = ClipOwner.study(player: player.id, aspect: player.aspects[0].id)
+        manager.setClips(of: owner) { $0 = SessionClips.adding([self.photo("a"), self.photo("b")], to: $0) }
+        let clip = try XCTUnwrap(manager.clips(of: owner).first).id
+
+        let release = ClipMoment(name: "Release", time: 12, end: 14, note: "Elbow under the ball")
+        let plant = ClipMoment(name: "Plants the outside foot", time: 7)
+        manager.setClips(of: owner) { $0 = SessionClips.setting(release, onClip: clip, in: $0) }
+        manager.setClips(of: owner) { $0 = SessionClips.setting(plant, onClip: clip, in: $0) }
+        manager.setClips(of: owner) { $0 = SessionClips.setting(trim: ClipTrim(start: 10, end: 15), onClip: clip, in: $0) }
+
+        // What the ROW holds, not what was handed in.
+        var stored = try XCTUnwrap(PlayerStudy.decode(caption: try rows(manager).first?.caption))
+        XCTAssertEqual(stored.aspects[0].clips[0].allMoments, [plant, release])
+        XCTAssertEqual(stored.aspects[0].clips[0].trim, ClipTrim(start: 10, end: 15))
+        XCTAssertNil(stored.aspects[0].clips[1].moments)
+        XCTAssertEqual(manager.studyPlayer(player.id)?.momentCount, 2)
+
+        // The viewer's note field and a reorder leave them alone.
+        manager.setClips(of: owner) { $0[0].note = "Feet set before the catch" }
+        manager.setClips(of: owner) { $0 = SessionClips.moving(clip, by: 1, in: $0) }
+        let moved = manager.clips(of: owner)
+        XCTAssertEqual(moved.map(\.media.localId), ["b", "a"])
+        XCTAssertEqual(moved[1].allMoments, [plant, release], "a moment outside the trim is kept")
+        XCTAssertEqual(moved[1].trim, ClipTrim(start: 10, end: 15))
+        XCTAssertEqual(moved[1].note, "Feet set before the catch")
+
+        // Renamed and re-noted in place; then the trim and the moments come off.
+        var renamed = plant
+        renamed.name = "Plant"
+        renamed.note = "Toes in"
+        manager.setClips(of: owner) { $0 = SessionClips.setting(renamed, onClip: clip, in: $0) }
+        XCTAssertEqual(manager.clips(of: owner)[1].allMoments.map(\.name), ["Plant", "Release"])
+        manager.setClips(of: owner) { $0 = SessionClips.setting(trim: nil, onClip: clip, in: $0) }
+        manager.setClips(of: owner) { $0 = SessionClips.removing(moment: release.id, fromClip: clip, in: $0) }
+        manager.setClips(of: owner) { $0 = SessionClips.removing(moment: plant.id, fromClip: clip, in: $0) }
+        stored = try XCTUnwrap(PlayerStudy.decode(caption: try rows(manager).first?.caption))
+        XCTAssertNil(stored.aspects[0].clips[1].trim)
+        XCTAssertNil(stored.aspects[0].clips[1].moments, "no moments: nothing stored")
+        XCTAssertEqual(stored.aspects[0].clips.count, 2, "the clips themselves are untouched")
+        XCTAssertEqual(try rows(manager).count, 1)
+    }
 
     func testAPlayerIsOneRowWithNoDrillAndClipsAreReadByOwner() throws {
         let manager = cleanManager()

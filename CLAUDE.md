@@ -7718,6 +7718,8 @@ through, slow down and other tools to study footage is very important."
   (same day, Luther: "footage by default should be on mute. add an unmute
   button"): the speaker button at the picture's top right (`.mute`, key M)
   turns it on; every clip opens muted again.
+- MOMENTS AND TRIM (9 Dec 2026): every clip viewer — a play's footage too —
+  has named time marks and in / out points; see "Player Study — step 2".
 - DEBUG (demo store): HOOPWISE_DEMO_CLIPS=1 | clear on a play page files the
   newest library videos as its footage; HOOPWISE_CLIPS_OPEN=1 opens a clips
   card's first clip by itself.
@@ -8016,9 +8018,11 @@ basket … in the hub a new card that opens player study. It's a repository of a
 player's series of clips by aspects of the game: his jump shot, footwork etc.
 media centred but also with room to write down observations about the
 particular clip and the category." Direction agreed in four steps; "go ahead
-with step 1". WRITTEN IN A CLOUD SESSION WITH NO XCODE: NOT COMPILED, NOT RUN,
-NOT SEEN ON ANY SIMULATOR — build it on the Mac (xcb) before trusting any line
-below.
+with step 1". WRITTEN IN A CLOUD SESSION WITH NO XCODE: NOT COMPILED BY XCODE,
+NOT RUN, NOT SEEN ON ANY SIMULATOR — build it on the Mac (xcb) before trusting
+any line below. (A second cloud session the same day, also without a Mac,
+checked what a Linux Swift toolchain can: see "WHAT WAS CHECKED WITHOUT XCODE"
+in the step 2 section. Step 2 is written on top of it, as unverified.)
 - WHAT IT IS: a STUDIED PLAYER is somebody the coach watches, never a Student
   or Player record. Player → ASPECTS ("Jump shot", "Footwork") → CLIPS + CUES.
   Notes at three levels: a clip's "what to look for" (the shared
@@ -8073,8 +8077,8 @@ below.
 - DEBUG: HOOPWISE_SHOT=playerStudy; HOOPWISE_STUDY_DEMO=1 | clear (demo store
   only) files "Demo Guard" with two aspects, cues and the newest three
   library videos.
-- NOT BUILT (the agreed later steps): (2) MOMENTS — named time marks inside a
-  clip, each with its note — and trimming to a moment; (3) the ASPECT LENS —
+- NOT BUILT (the agreed later steps; (2) MOMENTS and TRIM are written — the
+  next section): (3) the ASPECT LENS —
   one aspect across every studied player — and showing studied footage where
   an athlete works on that skill; (4) two clips SIDE BY SIDE (a studied
   player beside one of the coach's own athletes). Also not built: a Photos
@@ -8083,4 +8087,123 @@ below.
   on the Hub page MainTabView shows behind the sidebar's Revenue item — read
   from the code, not looked at).
 Tests: PlayerStudyTests (record, portrait, starters, aspects, cues, the
-writers, two rows folded) — written, never run.
+writers, two rows folded) — the record / starters / aspects / cues / list
+tests PASS on Linux (see step 2); the portrait picture test and the three
+store tests have never run.
+
+## Player Study — step 2: moments and trim (9 Dec 2026, Luther)
+"go ahead with step 2". A studied clip is often a long screen recording of a
+game, and the thing worth studying is a few seconds inside it. WRITTEN IN A
+CLOUD SESSION WITH NO MAC ATTACHED (no Xcode, no xcb, no simulator): the views,
+the player changes and the store tests are NOT COMPILED BY XCODE, NOT RUN, NOT
+SEEN. The first thing to do on the Mac is build (xcb), fix what the compiler
+finds in steps 1 and 2, run PlayerStudyTests + ClipMomentsTests +
+MediaDrillTests + SessionClipsTests + PlayFootageTests, and look at it.
+- WHAT WAS CHECKED WITHOUT XCODE (a Swift 6.2 Linux toolchain in Docker, the
+  app's settings: Swift 5 mode, MainActor by default, the approachable-
+  concurrency features, MemberImportVisibility): Models/ClipMoments.swift,
+  SessionClips.swift, PlayFootage.swift, VaultPhoto and the Foundation half
+  of PlayerStudy.swift COMPILE with no warning, and 25 tests PASS —
+  ClipMomentsTests (12), ten pure PlayerStudyTests (step 1's nine, never
+  run before, and one new), three PlayFootageTests. Every changed Swift file of both steps
+  passes the Swift parser (syntax). NOTHING that imports SwiftUI, SwiftData,
+  AVFoundation, Photos or UIKit was type-checked.
+- A MOMENT (`ClipMoment`: id, name, time, optional `end`, optional note) is a
+  named time mark inside a clip: "0:07 — plants the outside foot". One with
+  an END is a STRETCH: opening it repeats just that, through the coaching
+  player's own A/B loop (`ClipPlayback.repeatStretch` sets loopStart/loopEnd
+  — no second loop; ✕ clears it like any marked loop). A single frame stops
+  the clip on that frame (`jump(to:)`).
+- A TRIM (`ClipTrim`: start, end) is an in and an out point. The clip opens
+  on the in point, repeats just that part, every seek / frame step / scrub
+  stays inside it and the scrub bar's width IS that part. The footage in
+  Photos is never edited or copied — two times are stored.
+- EVERY TIME IS IN SECONDS FROM THE START OF THE WHOLE CLIP, never of the
+  trimmed part, on screen too (trimmed to 0:42–0:55 the label reads "0:49.3 /
+  0:55.0" and a scissors badge on the picture says "0:42.0–0:55.0"). So a
+  moment keeps its place and its label whatever the trim does, and a moment
+  OUTSIDE a new trim is KEPT: its chip is dimmed, says "Outside the trimmed
+  part", and opening it shows the whole clip for now (`showsWhole`, view
+  state, nothing stored) with "Showing the whole clip · Back to the trimmed
+  part" to return.
+- WHERE THEY ARE KEPT — ON THE SHARED `SessionClip` (`moments: [ClipMoment]?`,
+  `trim: ClipTrim?`; optional keys written only when set, a clip without them
+  encodes byte for byte as before; no schema change), NOT study-only. Chosen
+  because the viewer is one for every owner and a play's game footage wants
+  moments as much as a studied player's: a private session's clips, a media
+  drill's, a play's footage and a studied player's all get both from the same
+  bar. THE COST, accepted (the precedent of `ratingPreset`, shots and
+  hand-offs): AN OLDER BUILD THAT REWRITES A CLIP LIST DROPS THE KEYS IT DOES
+  NOT KNOW — on a private SESSION that is any save of its plan from a device
+  still on an older build, on a play or a media drill an edit of its clips
+  there. Player Study itself first ships in the same build, so studied clips
+  are exposed only if a build with step 1 alone ever ships. Update every
+  device before marking moments on session, play or drill clips.
+  `SessionClip.init(from:)` (in an extension, so the memberwise initializer
+  stays) reads `id` / `media` / `note` as always and the two new keys
+  tolerantly: a moments list or a trim this build cannot read is none, never
+  a clip list that fails to load; `ClipMoment` decodes tolerantly.
+- THE ARITHMETIC IS PURE (Models/ClipMoments.swift): `ClipTime` (clamped,
+  label, loopRange — `ClipPlayback`'s statics of those names now forward to
+  it), `ClipMoments.trim` (in order, inside the clip, at least TWO FRAMES;
+  nil when unusable or when it is the whole clip within half a frame),
+  `window` (a usable trim, else the whole clip — a trim the clip cannot
+  honour shows everything), `settingStart` / `settingEnd` (an in point past
+  the out point puts the out point back at the clip's end, and the reverse;
+  one that would leave less than two frames changes NOTHING), `share` /
+  `time(atShare:)` (the scrub bar), `moment(...)` (name required and trimmed,
+  time clamped into the clip, an end kept only when two frames later),
+  `sorted` / `setting` / `removing`, `isInside`, `loop(of:)`, `label`,
+  `current(at:)` (the stretch the picture is in, else a single frame within a
+  frame and a half), `summary`. `SessionClips.setting(_:onClip:in:)`,
+  `removing(moment:fromClip:in:)`, `setting(trim:onClip:in:)`, `momentCount`.
+- WRITES go through the existing writers only: `setClips(of:)` → for a study
+  clip `setStudyClips` → `setStudyPlayer` (the STORED record is edited). No
+  new writer, no whole-record save from a view's copy.
+- ON SCREEN (Views/Coaching/ClipMomentsViews.swift), in the clip viewer under
+  a VIDEO's player (`ClipStudyBar`, `<owner>.moments`; a photo has neither;
+  read-only viewers show it only when the clip has moments): the SCISSORS
+  (`<owner>.player.trim`, orange while trimmed, label "Trim" / "Trim
+  (trimmed)") — a menu: Start the clip here `.trim.start`, End the clip here
+  `.trim.end`, Trim to the marked loop (A–B) `.trim.loop` (with a loop
+  marked), then when trimmed Show the whole clip for now / Back to the
+  trimmed part `.trim.whole` and Remove the trim (whole clip) `.trim.clear`;
+  "Moment" (`<owner>.moment.add`, key K) marks the frame on screen — with A
+  and B marked, the stretch between them — and opens `ClipMomentForm`
+  (`<owner>.momentForm.name` / `.note` / `.place` / `.moveHere` / `.useLoop`
+  / `.singleFrame` / `.save` / `.delete`; a name is required; Return in the
+  name saves); the clip's moments as chips in the clip's order
+  (`<owner>.moment`: ⟳ for a stretch, its time, its name; selected = the one
+  the picture is on, else the one last opened; hold / right-click = Edit… /
+  Delete); under them the shown moment's place, name and NOTE
+  (`<owner>.moment.detail`, `.moment.note`) with a pencil (`.moment.edit`).
+  Rename, re-note, move to the frame on screen, take the marked loop, keep
+  only the first frame and delete (asks) are all in that form. The scrub bar
+  ticks every moment in the part that plays (`ClipScrubBar(window:ticks:)`).
+  `CoachingVideoPlayer(asset:identifier:shared:trim:marks:)` — `shared` is
+  the viewer's own `ClipPlayback`, so the bar reads the frame on screen and
+  sends the picture to a moment. The bar itself never reads the playhead (it
+  would redraw thirty times a second); the chips and the line under them do.
+- ON THE PAGES: a clip's thumbnail in every clips card carries a badge at its
+  bottom left (scissors when trimmed, a bookmark and the moments' count) and,
+  under its note, the moments' names ("0:07.0 Plants the outside foot ·
+  0:12.0 Release", three then "+N"); a studied player's counts add "· N
+  moments". "Save as a media drill…" takes the clip's moments and trim along.
+- DEBUG: HOOPWISE_STUDY_DEMO=1 now gives the demo player's first clip two
+  moments ("Feet set" at 1.0 s; "Release" 2.0–3.0 s, a stretch), =trim also
+  trims it to 0.5–3.5 s, =clear removes the player (clear first when the
+  step 1 demo player is still in the demo store); HOOPWISE_STUDY_OPEN=1 with
+  HOOPWISE_SHOT=playerStudy shows that player's page (`PlayerStudyDemoPage`)
+  so HOOPWISE_CLIPS_OPEN=1 opens its first clip in the viewer.
+- NOT SEEN, NOT RUN: everything on screen — the bar, the form, the trimmed
+  player and its scrub bar, the badge, a phone's layout, the Mac, Chinese;
+  the store tests; the UI test. NOT BUILT: dragging the trim's ends on the
+  scrub bar (the in and out points are set from the frame on screen), a
+  moment's time typed by hand, moments on a photo, the connector.
+Tests: ClipMomentsTests (the clock, trim, window, in / out points, the scrub
+bar's mapping, a moment stored clean, order, inside / loop / label / current
+/ summary, the clip's JSON with and without the keys, unreadable keys, the
+list helpers) — PASS on Linux; PlayerStudyTests.testAPlayerCountsItsClipsAnd
+TheirMoments (passes on Linux) and .testMomentsAndTrimAreWrittenThroughThe
+ClipWriter (store — never run); PlayerStudyMomentsUITests (iPad mini — never
+compiled, never run).

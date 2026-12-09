@@ -25,7 +25,10 @@ struct MediaDrillForm: View {
 
     init(clips: [SessionClip] = []) {
         // A copy of its own: the session's clip keeps its id and its note.
-        _clips = State(initialValue: clips.map { SessionClip(media: $0.media, note: $0.note) })
+        // The copy takes the clip's moments and its trim with it.
+        _clips = State(initialValue: clips.map {
+            SessionClip(media: $0.media, note: $0.note, moments: $0.moments, trim: $0.trim)
+        })
         _description = State(initialValue: clips.count == 1 ? (clips[0].trimmedNote ?? "") : "")
     }
 
