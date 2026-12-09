@@ -42,6 +42,10 @@ struct ClipsCard: View {
             return isChinese
                 ? "用 + 从“照片”添加这套战术的比赛短片，看它在场上真正跑出来的样子：可拖动、慢放、逐帧、循环一段。"
                 : "Add short clips of this play from Photos with + to study it as it really ran: scrub, slow down, step by frame, loop a moment."
+        case .study:
+            return isChinese
+                ? "这一项的片段：你录屏或保存的比赛画面。用 + 从“照片”添加，打开后可拖动、慢放、逐帧、循环一段；视频仍在“照片”里，通过 iCloud 照片在你的其他设备上也能看到。"
+                : "Clips of this part of the player's game: footage you screen-recorded or saved. Add them from Photos with +, then scrub, slow down, step by frame, loop a moment. They stay in Photos and show on your other devices through iCloud Photos."
         }
     }
 
@@ -266,7 +270,7 @@ struct ClipViewer: View {
                             .disabled(clips.first?.id == current)
                         Button { move(1) } label: { Label(isChinese ? "往后移" : "Move later", systemImage: "arrow.right") }
                             .disabled(clips.last?.id == current)
-                        if case .session = owner {
+                        if canSaveAsDrill {
                             Button {
                                 saveNote()
                                 savingAsDrill = clips.first { $0.id == current }
@@ -293,11 +297,21 @@ struct ClipViewer: View {
         .task(id: current) { await load() }
     }
 
+    /// A session's clip or a studied player's can become a media drill —
+    /// the way footage reaches a session's plan.
+    private var canSaveAsDrill: Bool {
+        switch owner {
+        case .session, .study: return true
+        case .drill, .play: return false
+        }
+    }
+
     private var removeLabel: String {
         switch owner {
         case .session: return isChinese ? "从这节课移出（“照片”中保留）" : "Remove from this session (stays in Photos)"
         case .drill: return isChinese ? "从这个训练移出（“照片”中保留）" : "Remove from this drill (stays in Photos)"
         case .play: return isChinese ? "从这套战术移出（“照片”中保留）" : "Remove from this play (stays in Photos)"
+        case .study: return isChinese ? "从这项研究移出（“照片”中保留）" : "Remove from this study (stays in Photos)"
         }
     }
     private var removeTitle: String {
@@ -305,6 +319,7 @@ struct ClipViewer: View {
         case .session: return isChinese ? "从这节课移出？" : "Remove from this session?"
         case .drill: return isChinese ? "从这个训练移出？" : "Remove from this drill?"
         case .play: return isChinese ? "从这套战术移出？" : "Remove from this play?"
+        case .study: return isChinese ? "从这项研究移出？" : "Remove from this study?"
         }
     }
 

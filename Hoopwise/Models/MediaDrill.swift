@@ -51,12 +51,15 @@ nonisolated extension DrillItem {
     }
 }
 
-/// Whose clips: a session's (its curriculum) or a media drill's (its tag).
+/// Whose clips: a session's (its curriculum), a media drill's (its tag), a
+/// play's footage or one aspect of a studied player.
 nonisolated enum ClipOwner: Hashable, Sendable {
     case session(UUID)
     case drill(UUID)
     /// A play's game footage, by its plan key (PlayFootage.swift).
     case play(String)
+    /// One aspect of a studied player's game (PlayerStudy.swift).
+    case study(player: UUID, aspect: UUID)
 
     /// The prefix of the accessibility identifiers on its screens.
     var idPrefix: String {
@@ -64,6 +67,7 @@ nonisolated enum ClipOwner: Hashable, Sendable {
         case .session: return "session.clips"
         case .drill: return "drill.clips"
         case .play: return "play.clips"
+        case .study: return "study.clips"
         }
     }
 }

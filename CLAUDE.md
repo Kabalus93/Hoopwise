@@ -8008,3 +8008,79 @@ these".
   the page would not scroll from here), a pick being made, the iPad, the Mac,
   Chinese.
 Tests: PlayerArchetypeTests.
+
+## Player Study — step 1 (9 Dec 2026, Luther)
+"As I'm watching NBA games and really appreciate a player, I had an idea to
+break down favourite players and learn the way they move, shoot, attack the
+basket … in the hub a new card that opens player study. It's a repository of a
+player's series of clips by aspects of the game: his jump shot, footwork etc.
+media centred but also with room to write down observations about the
+particular clip and the category." Direction agreed in four steps; "go ahead
+with step 1". WRITTEN IN A CLOUD SESSION WITH NO XCODE: NOT COMPILED, NOT RUN,
+NOT SEEN ON ANY SIMULATOR — build it on the Mac (xcb) before trusting any line
+below.
+- WHAT IT IS: a STUDIED PLAYER is somebody the coach watches, never a Student
+  or Player record. Player → ASPECTS ("Jump shot", "Footwork") → CLIPS + CUES.
+  Notes at three levels: a clip's "what to look for" (the shared
+  `SessionClip.note`), an aspect's CUES (one short line each — the observation
+  about the category), the player's SIGNATURE line (what makes their game
+  theirs). An aspect may name one of the eight skills (`StudyAspect.skill` =
+  a DrillAttribute raw value; shown as a chip, read by nothing else yet).
+- STORAGE, NO SCHEMA CHANGE (Models/PlayerStudy.swift; the PlayFootage /
+  organization idiom): ONE SDDrillMedia row a studied player with NO drill —
+  `kindRaw` "playerStudy", the row's id = the player's, the player as JSON in
+  `caption` ("hoopwise-study:" + base64, sorted keys, tolerant decoders) and
+  the portrait, a JPEG ≤ 480 px and ≤ 120 KB (`PlayerStudy.preparedPortrait`),
+  in `remoteURL` ("hoopwise-studyface:" + base64). Media rows are only read
+  through their drill, so no screen of this or an older build lists it.
+  `PlayerStudyStore.shared` (@Observable: players by name, portraits, decoded
+  images) is filled by `loadPlayerStudy` at launch and after every sync
+  refresh (both refresh paths, beside loadPlayFootage). WRITERS
+  (Managers/SwiftDataManager+PlayerStudy.swift): `addStudyPlayer(_:portrait:)`,
+  `setStudyPlayer(_ id:_ change:)` — THE writer: edits the STORED record, keeps
+  the id, folds two rows of one player (two devices before syncing) into the
+  newest —, `setStudyPortrait`, `deleteStudyPlayer` (the footage stays in
+  Photos), `setStudyClips(player:aspect:_:)` through it.
+- CLIPS ARE THE SHARED ONES: `ClipOwner.study(player:aspect:)` (ids
+  `study.clips.*`), so the one ClipsCard, ClipViewer and coaching player
+  (scrub, frame step, ⅛×–1×, A/B loop, zoom, muted) serve an aspect; the
+  footage is NAMED in Photos, never copied. The viewer's "Save as a media
+  drill…" is offered from a study clip too (`canSaveAsDrill`: session, study)
+  — how studied footage reaches a session's plan today.
+- ON SCREEN (Views/Hub/PlayerStudyViews.swift): Hub → TRAINING → "Player
+  Study" 球员研究, a full-width row under Guide (`hub.study`; glyph
+  `HubGlyph.Kind.study` — a player in a viewfinder, the pack's grey; "N
+  players · M clips", up to five portraits at its right when wide).
+  PlayerStudyScreen: cards (`study.row`: portrait or initials, name, detail,
+  counts, aspect names), + `study.new` (empty state `study.new.empty`).
+  StudyPlayerPage: header (`study.header`; the signature, or
+  `study.signature.add`), one section an aspect (`study.aspect`: name, skill
+  chip, ⋯ `study.aspect.more` = Name and skill… / Move up / Move down /
+  Delete, then the ClipsCard and the cues card `study.cues` — each cue edited
+  where it stands `study.cue`, emptied = removed, a new one from the last
+  line `study.cue.add`, Return adds and keeps the line open), the add-aspect
+  card (`study.aspect.add`: starter chips `study.aspect.suggestion` for the
+  starters the player lacks, "Other…" `study.aspect.new`), ⋯
+  `study.player.more` = Edit / Delete (both deletes confirm).
+  StudyPlayerForm (`study.form.name` / `.detail` / `.signature` / `.photo` /
+  `.save`; a NEW player ticks starter aspects `study.form.starter`, Jump shot
+  · Footwork · Finishing preselected — the three he named), StudyAspectForm
+  (`study.aspectForm.name` / `.skill` / `.save`). STARTERS
+  (`PlayerStudy.starters`): Jump shot, Footwork, Finishing, Handle, Passing,
+  Playmaking, Off-ball movement, Defense, Pace & deception — stored in the
+  app language at the moment they are added; an aspect is never there twice
+  (either language for a starter). Bilingual.
+- DEBUG: HOOPWISE_SHOT=playerStudy; HOOPWISE_STUDY_DEMO=1 | clear (demo store
+  only) files "Demo Guard" with two aspects, cues and the newest three
+  library videos.
+- NOT BUILT (the agreed later steps): (2) MOMENTS — named time marks inside a
+  clip, each with its note — and trimming to a moment; (3) the ASPECT LENS —
+  one aspect across every studied player — and showing studied footage where
+  an athlete works on that skill; (4) two clips SIDE BY SIDE (a studied
+  player beside one of the coach's own athletes). Also not built: a Photos
+  album a studied player, Home search over studied players, a UI test, the
+  Claude connector, a Mac sidebar place of its own (on the Mac the row sits
+  on the Hub page MainTabView shows behind the sidebar's Revenue item — read
+  from the code, not looked at).
+Tests: PlayerStudyTests (record, portrait, starters, aspects, cues, the
+writers, two rows folded) — written, never run.

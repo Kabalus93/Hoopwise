@@ -62,7 +62,7 @@ struct FlightyHubView: View {
     // mockups: the court hero was "massive", the private-lessons card a
     // hero, the icons "tasteless"). A plain large title, then three groups
     // named for what the tools are for — TACTICS (Plays, Coach board),
-    // TRAINING (Drills, Glossary, Guide), CLUB (Teams, Staff & venues,
+    // TRAINING (Drills, Glossary, Guide, Player Study), CLUB (Teams, Staff & venues,
     // Private lessons with its clients listed in its own block) — as rows
     // with the Hub's line icons on a soft tint (HubGlyphs.swift). Two
     // columns in regular width, one on a phone.
@@ -170,6 +170,8 @@ struct FlightyHubView: View {
         let entries = Lexicon.shared.entryCount
         let ages = dataManager.ageCategories
         let pathways = Guide.shared.pathways.count
+        let studied = dataManager.studyPlayers
+        let studyLine = studyDetail(players: studied.count, clips: studied.reduce(0) { $0 + $1.clipCount })
         return section(isChinese ? "训练体系" : "Training") {
             pair {
                 NavigationLink(destination: DrillsLibraryView()) {
@@ -204,7 +206,34 @@ struct FlightyHubView: View {
             }
             .hubRowStyle()
             .accessibilityIdentifier("hub.ages")
+            // Player Study (9 Dec 2026, Luther: "in the hub a new card that
+            // opens player study"): one row across like the Guide, the
+            // studied players' faces on its right.
+            NavigationLink(destination: PlayerStudyScreen()) {
+                hubRow(.study, title: isChinese ? "球员研究" : "Player Study", detail: studyLine) {
+                    if wide {
+                        HStack(spacing: -8) {
+                            ForEach(studied.prefix(5)) { player in
+                                StudyPortrait(playerId: player.id, name: player.name, size: 28)
+                            }
+                        }
+                        .accessibilityHidden(true)
+                    }
+                }
+            }
+            .hubRowStyle()
+            .accessibilityIdentifier("hub.study")
         }
+    }
+
+    private func studyDetail(players: Int, clips: Int) -> String {
+        if players == 0 {
+            return isChinese ? "按技术拆解你欣赏的球员" : "Break down the players you admire, clip by clip"
+        }
+        if isChinese { return "\(players) 名球员 · \(clips) 个片段" }
+        let playerWord = players == 1 ? "player" : "players"
+        let clipWord = clips == 1 ? "clip" : "clips"
+        return "\(players) \(playerWord) · \(clips) \(clipWord)"
     }
 
     private var clubSection: some View {

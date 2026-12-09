@@ -9,9 +9,10 @@ import UIKit
 /// What each one is: a play (an O, its cut, an X), the coach board, a
 /// training cone, a book with its ribbon (Glossary), a path to a flag
 /// (Guide), a jersey, the club house (Staff & venues), a session pass
-/// (Private lessons).
+/// (Private lessons), a player in a viewfinder (Player Study — 9 Dec 2026,
+/// in the pack's grey, the one colour of it the others had left).
 struct HubGlyph: View {
-    enum Kind: CaseIterable { case plays, board, drills, glossary, guide, teams, staff, privateLessons }
+    enum Kind: CaseIterable { case plays, board, drills, glossary, guide, study, teams, staff, privateLessons }
 
     let kind: Kind
     /// nil = the kind's own colour.
@@ -95,6 +96,20 @@ struct HubGlyph: View {
                 draw(path)
                 draw(line([(17.5, 10), (17.5, 3.5), (20.5, 5.1), (17.5, 6.7)]))
 
+            case .study:
+                // The viewfinder's four corners …
+                draw(line([(4, 8.5), (4, 5), (7.5, 5)]))
+                draw(line([(16.5, 5), (20, 5), (20, 8.5)]))
+                draw(line([(4, 15.5), (4, 19), (7.5, 19)]))
+                draw(line([(16.5, 19), (20, 19), (20, 15.5)]))
+                // … and the player in it.
+                draw(circle(12, 9.9, 2.2))
+                var shoulders = Path()
+                shoulders.move(to: p(8, 16.6))
+                shoulders.addCurve(to: p(12, 13.7), control1: p(8, 14.8), control2: p(9.8, 13.7))
+                shoulders.addCurve(to: p(16, 16.6), control1: p(14.2, 13.7), control2: p(16, 14.8))
+                draw(shoulders)
+
             case .teams:
                 draw(line([(9, 4), (5.2, 5.8), (3.5, 10), (6.3, 11.1), (6.3, 20),
                            (17.7, 20), (17.7, 11.1), (20.5, 10), (18.8, 5.8), (15, 4)]))
@@ -150,6 +165,7 @@ extension HubGlyph.Kind {
             case .drills:         return ("#D9730D", "#FFA344")   // orange
             case .glossary:       return ("#9F6B53", "#C29A84")   // brown
             case .guide:          return ("#C14C8A", "#E255A1")   // pink
+            case .study:          return ("#787774", "#9B9A97")   // grey
             case .teams:          return ("#D44C47", "#FF7369")   // red
             case .staff:          return ("#9065B0", "#A982E0")   // purple
             case .privateLessons: return ("#CB912F", "#FFDC49")   // yellow

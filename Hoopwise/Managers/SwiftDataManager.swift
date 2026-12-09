@@ -627,6 +627,7 @@ class SwiftDataManager: ObservableObject {
         await refreshAllCaches()
         loadOrganization()
         loadPlayFootage()
+        loadPlayerStudy()
         
         // Run one-time migrations
         migrateSessionDurationsTo30()
@@ -2381,6 +2382,7 @@ class SwiftDataManager: ObservableObject {
         case .session(let id): return sessionEvents.first { $0.id == id }?.curriculum.clips ?? []
         case .drill(let id): return drills.first { $0.id == id }?.clips ?? []
         case .play(let key): return playClips(key)
+        case .study(let player, let aspect): return studyClips(player: player, aspect: aspect)
         }
     }
 
@@ -2389,6 +2391,7 @@ class SwiftDataManager: ObservableObject {
         case .session(let id): setSessionClips(sessionId: id, change)
         case .drill(let id): setDrillClips(id, change)
         case .play(let key): setPlayClips(key, change)
+        case .study(let player, let aspect): setStudyClips(player: player, aspect: aspect, change)
         }
     }
 
@@ -5215,6 +5218,8 @@ class SwiftDataManager: ObservableObject {
             loadOrganization()
             // … or a play's game footage (8 Dec 2026).
             loadPlayFootage()
+            // … or a studied player (9 Dec 2026).
+            loadPlayerStudy()
 
             let sdMeasurements = try modelContext.fetch(FetchDescriptor<SDMeasurement>())
             cachedMeasurements = sdMeasurements.map { $0.toStruct() }

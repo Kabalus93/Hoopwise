@@ -645,6 +645,11 @@ enum SheetGalleryDebug {
             // Hub → Teams.
             NavigationStack { TeamsScreen() }
 
+        case "playerStudy":
+            // Hub → Player Study. HOOPWISE_STUDY_DEMO=1 files a made-up
+            // studied player (=clear removes it).
+            NavigationStack { PlayerStudyScreen() }
+
         case "rateLibrary":
             // One-time: Claude rates every plannable library activity on the
             // eight attribute axes; each rating is logged to hoopwise.mac /
