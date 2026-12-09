@@ -85,6 +85,8 @@ extension DataManager {
 
 struct CoachProfileDetailView: View {
     let coach: StaffCoach
+    /// DEBUG gallery only: games held in memory, never saved (HOOPWISE_COACH_GAMES=1).
+    var scratchSessions: [SessionEvent] = []
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var dataManager: DataManager
     @State private var showingEdit = false
@@ -92,9 +94,15 @@ struct CoachProfileDetailView: View {
     /// The stored coach, so an edit shows at once.
     private var current: StaffCoach { dataManager.staffCoaches.first { $0.id == coach.id } ?? coach }
     private var programs: [Program] { dataManager.programs.filter { $0.coachId == coach.id } }
-    private var played: [SessionEvent] { dataManager.sessionsPlayed(byCoach: coach.id) }
+    private var played: [SessionEvent] { dataManager.sessionsPlayed(byCoach: coach.id) + scratchSessions }
     private var lastPlayed: SessionEvent? { played.last { $0.startTime <= Date() } }
     private var report: GameStatsReport.PlayerReport { GameStatsReport.player(coach.id, sessions: played) }
+    /// Their games by format (3v3, 5v5 …), from the game ledger.
+    private var formats: GameBox.Formats {
+        GameBox.formats(coach.id, GameLedger.lines(sessions: played, now: Date())[coach.id] ?? [])
+    }
+    /// 0 = every game, 1…5 = that many a side, −1 = games without a format.
+    @State private var formatChoice = 0
 
     private var names: (primary: String, secondary: String?) {
         let zh = current.chineseName?.trimmingCharacters(in: .whitespaces) ?? ""
@@ -109,10 +117,9 @@ struct CoachProfileDetailView: View {
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
 
-                if report.games > 0 {
-                    Section { statTiles }
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+                let formats = formats
+                if formats.all.games > 0 {
+                    CoachGameStatsSections(formats: formats, choice: $formatChoice)
                 }
 
                 onTheFloor
@@ -175,32 +182,6 @@ struct CoachProfileDetailView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
-    }
-
-    private var statTiles: some View {
-        let avg = report.average
-        return HStack(spacing: 10) {
-            tile("\(report.games)", isChinese ? "比赛" : "Games")
-            tile(String(format: "%.1f", avg[.points] ?? 0), isChinese ? "场均得分" : "PTS / game")
-            tile(String(format: "%.1f", avg[.rebounds] ?? 0), isChinese ? "场均篮板" : "REB / game")
-            tile(String(format: "%.1f", avg[.assists] ?? 0), isChinese ? "场均助攻" : "AST / game")
-        }
-        .accessibilityIdentifier("coach.statTiles")
-    }
-
-    private func tile(_ value: String, _ label: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(value)
-                .font(.title2.weight(.bold).monospacedDigit())
-            Text(label)
-                .font(.caption.weight(.medium))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(12)
-        .background(Color.filmCard, in: .rect(cornerRadius: 14, style: .continuous))
     }
 
     // MARK: On the floor
@@ -286,7 +267,8 @@ struct CoachProfileDetailView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(item.date.formatted(.dateTime.day().month(.abbreviated)))
                                 .font(.subheadline.weight(.medium))
-                            Text(isChinese ? "第 \(item.game.gameNumber) 场" : "Game \(item.game.gameNumber)")
+                            Text((isChinese ? "第 \(item.game.gameNumber) 场" : "Game \(item.game.gameNumber)")
+                                 + (item.game.sideSize.map { " · " + GameBox.formatLabel($0) } ?? ""))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }

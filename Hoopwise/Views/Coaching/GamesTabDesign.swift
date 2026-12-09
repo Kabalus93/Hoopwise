@@ -48,6 +48,8 @@ struct GameTile: View {
     let game: SessionGame
     let students: [Student]
     let onOpen: () -> Void
+    /// The one-page stats sheet of this game (nil = not offered).
+    var onExport: (() -> Void)? = nil
     let onDelete: () -> Void
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
@@ -64,6 +66,11 @@ struct GameTile: View {
                     Button(action: onOpen) {
                         Label(game.status == .completed ? (zh ? "比赛回顾" : "Game Recap") : (zh ? "继续记分" : "Keep Scoring"),
                               systemImage: game.status == .completed ? "chart.bar.fill" : "play.fill")
+                    }
+                    if let onExport, GameStatsReport.played(game) {
+                        Button(action: onExport) {
+                            Label(zh ? "导出技术统计单" : "Export Stats Sheet", systemImage: "square.and.arrow.up")
+                        }
                     }
                     Button(role: .destructive, action: onDelete) {
                         Label(zh ? "删除比赛" : "Delete Game", systemImage: "trash")

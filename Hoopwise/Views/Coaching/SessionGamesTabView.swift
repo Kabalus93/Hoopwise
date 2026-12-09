@@ -39,6 +39,9 @@ struct SessionGamesTabView: View {
     @State private var deleteAfterClose: SessionGame?
     @Environment(\.scenePhase) private var scenePhase
     @State private var selectedRecapGame: SessionGame?
+    /// The stats sheet: which games it opens on (empty = every game played).
+    @State private var statsExport: StatsExport?
+    private struct StatsExport: Identifiable { let id = UUID(); var games: Set<UUID> }
 
     /// Every played game of this session's program so far (just this
     /// session's when it has no program) — GameStatsReport.
@@ -180,6 +183,9 @@ struct SessionGamesTabView: View {
         .fullScreenCover(item: $selectedRecapGame) { game in
             GameRecapView(game: game, students: players, allGamesInSession: session.games)
         }
+        .sheet(item: $statsExport) { export in
+            GameStatsShareSheet(games: session.games, selected: export.games, people: players)
+        }
 
     }
     
@@ -214,6 +220,7 @@ struct SessionGamesTabView: View {
                     ForEach(session.games, id: \.id) { game in
                         GameTile(game: game, students: players,
                                  onOpen: { openGame(game) },
+                                 onExport: { statsExport = StatsExport(games: [game.id]) },
                                  onDelete: { gameToDelete = game })
                     }
                 }
@@ -250,6 +257,19 @@ struct SessionGamesTabView: View {
                     .contentTransition(.numericText(value: Double(session.games.count)))
             }
             Spacer()
+            if session.games.contains(where: GameStatsReport.played) {
+                // Every game of the session on one page, for the group chat.
+                Button { statsExport = StatsExport(games: []) } label: {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(GamesInk.orange)
+                        .frame(width: 38, height: 36)
+                        .background(GamesInk.orange.opacity(0.14), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isChinese ? "导出技术统计单" : "Export stats sheet")
+                .accessibilityIdentifier("games.export")
+            }
             Button {
                 newGameTapped()
             } label: {

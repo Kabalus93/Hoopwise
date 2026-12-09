@@ -21,6 +21,8 @@ struct GameRecapView: View {
     private var zh: Bool { AreaLanguage.isChinese(.gameRecap) }
     @State private var wide = false
     @State private var history: [SessionGame] = []
+    /// The one-page stats sheet for the group chat (9 Dec 2026).
+    @State private var exporting = false
 
     // MARK: Palette and type (the guide: deep navy panes, gold for a lead,
     // orange for a record, condensed heavy figures)
@@ -110,6 +112,10 @@ struct GameRecapView: View {
             .toolbar(.hidden, for: .navigationBar)
             .environment(\.colorScheme, .dark)
             .task(id: game.id) { history = loadHistory() }
+            .sheet(isPresented: $exporting) {
+                GameStatsShareSheet(games: allGamesInSession.contains { $0.id == game.id } ? allGamesInSession : allGamesInSession + [game],
+                                    selected: [game.id], people: students)
+            }
         }
         .accessibilityIdentifier("game.recap")
     }
@@ -142,6 +148,20 @@ struct GameRecapView: View {
                     .foregroundStyle(.white)
             }
             Spacer()
+            Button { exporting = true } label: {
+                // The word only where there is room: a phone keeps the icon.
+                Group {
+                    if wide { Label(zh ? "导出" : "Export", systemImage: "square.and.arrow.up") }
+                    else { Image(systemName: "square.and.arrow.up") }
+                }
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, wide ? 16 : 13)
+                    .padding(.vertical, 9)
+                    .background(Self.orange.opacity(0.9), in: Capsule())
+            }
+            .accessibilityLabel(zh ? "导出技术统计单" : "Export stats sheet")
+            .accessibilityIdentifier("recap.export")
             Button { dismiss() } label: {
                 Text(zh ? "完成" : "Done")
                     .font(.system(size: 16, weight: .semibold))

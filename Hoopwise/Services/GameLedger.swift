@@ -71,6 +71,8 @@ enum GameLedger {
         let sessionId: UUID
         let programId: UUID?
         let date: Date
+        /// Players a side in this game (3 = 3v3), when the teams show it.
+        var side: Int?
 
         /// The clock ran on the court: `minutes` is their time on the floor
         /// and `gameMinutes` the timed length of the game.
@@ -152,6 +154,7 @@ enum GameLedger {
         let countsFouls = game.countsFouls
         let tracksShots = game.tracksShots == true
         let kinds = game.reboundKinds
+        let side = game.sideSize
         let value = Double(max(1, game.basketValue))
 
         // The result, when two teams met.
@@ -185,6 +188,7 @@ enum GameLedger {
         for (player, team) in participants.sorted(by: { $0.key.uuidString < $1.key.uuidString }) {
             var line = Line(playerId: player, teamId: team, gameId: game.id, sessionId: session.id,
                             programId: session.programId, date: session.startTime)
+            line.side = side
             line.timed = timed
             if timed {
                 line.minutes = Double(game.secondsOnCourt?[player] ?? 0) / 60

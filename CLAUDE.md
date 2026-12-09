@@ -8284,3 +8284,75 @@ TheirMoments and .testMomentsAndTrimAreWrittenThroughTheClipWriter,
 MediaDrillTests (ClipPlayback's statics forward to ClipTime) — all pass on the
 simulator; PlayerStudyMomentsUITests (iPad mini, five runs) and
 PlayFootageUITests pass on the final code.
+
+## The game stats sheet; a coach's games by format (9 Dec 2026, Luther)
+After a 3v3 to 100 between the coaches, shared to the group chat as three
+screenshots of the recap: "I'd like a way to export stats in a sheet post
+games. Also let each coach profile keep track of their performances in
+different formats of games. 3v3, 4v4, 5v5 … as adults they might be interested
+in knowing their advanced stats. nothing too crazy but something decent. just
+one page export that can be shared in the group chat. clean with each's stats."
+- THE NUMBERS (Services/GameBox.swift, pure): `GameBox.Line` = one player over
+  ONE game or SEVERAL, built on the game ledger and `AdvancedStats.Numbers`
+  (so a number here is the number everywhere). TWO DIFFERENCES FROM THE
+  ATHLETES' ADVANCED PAGE, on purpose: NO FLOORS (that page advises a coach
+  about a child and hides thin numbers; this is a stat sheet for the people
+  who played — every number from the first game, with what it was counted
+  from), while "not recorded" STILL stays "–", never 0 (shots only in a game
+  counting misses, TO / PF only where one was recorded, minutes and +/− only
+  where the clock ran, a rebound's kind only where the history holds a miss).
+  Worked out: FG%, points per shot (two a basket), usage (their share of the
+  team's shots + turnovers, beside an even share), assists per turnover
+  ("5:0" with none to divide by), turnover rate, efficiency (PTS + REB + AST +
+  STL + BLK − missed − TO), plus-minus, offensive – defensive rebounds,
+  baskets off a pass.
+- THE FORMAT: `SessionGame.sideSize` = players a side ON THE FLOOR (each team
+  on court's starters, 1…5), and only where that says nothing the setup's
+  `playersPerSide` — the chip keeps its last value, so three a side under a
+  chip still reading 5v5 is a 3v3. Nil for a game without teams or with more
+  than five a side. `GameLedger.Line.side` carries it; `GameBox.formats` =
+  all · by side · other.
+- THE SHEET (`GameBox.sheet(games:in:advanced:)` → Views/Coaching/
+  GameStatsSheet.swift): ONE A4 page — academy + logo, the score with the
+  teams' animals (several games: the session's name and each game's score as
+  a chip), LEADERS (five tiles), TEAM COMPARISON (the recap's paired rows —
+  full rows, two columns, or left out, by the room the players leave), then
+  each team's table: photo, name, crown on the best game overall, the counted
+  stats, a shaded ADVANCED band (O-D · PPS · USG · AST/TO · EFF · +/−), a
+  TEAM row (its shares and +/− print empty), and a footnote saying what each
+  advanced column means. A COLUMN SHOWS ONLY WHEN A PLAYER HAS IT. One game —
+  or several between the same two teams with nobody changing side (W–L in
+  the header) — is a table a team; otherwise everyone in one table, most
+  points first, with GP. Row height and type follow the number of players
+  (6 to 30+ fit). Light or dark. A SwiftUI page drawn by ImageRenderer into
+  the PDF context (text stays text); the picture is the same page at 3×.
+  Language = Languages by Area → Game recap. Photos = `thumbnailData(for:
+  .report)` (a drawn face where the athlete uses one there).
+- WHERE: the recap's header (`recap.export`, beside Done; the icon alone on
+  a narrow page) opens it on THAT game; the Games tab's header
+  (`games.export`) on every game with something recorded; a game tile's ⋯ →
+  Export Stats Sheet. `GameStatsShareSheet`: game chips to add up or leave
+  out (`gameStats.game.<n>`; never none), Options (`gameStats.options`:
+  Advanced stats · Photos · Dark page — device settings `gameStats.sheet.
+  advanced|photos|dark`), the page as it will go (`gameStats.preview`), then
+  Image (`gameStats.image`, JPEG) · PDF · Print.
+- COACH PROFILE (Views/Hub/CoachGameStats.swift, `CoachGameStatsSections`):
+  All · 3v3 · 5v5 … (`coach.format`, only formats they played; Other = games
+  without one), the four tiles for that format (games + W–L, PTS / REB / AST
+  a game — `coach.statTiles`), PER GAME (STL · BLK · TO · PF · MIN where
+  recorded, field goals made/taken · %), ADVANCED rows each with what it
+  stands on (`coach.advanced.<id>`). Recent games name their format. Coaches
+  stay OUT of every athlete stat, as before; this reads their own ledger lines
+  over `sessionsPlayed(byCoach:)`.
+- DEBUG: HOOPWISE_SHOT=statsSheet (the demo store's newest played game;
+  HOOPWISE_STATS_ALL=1 = every game of that session; "gameStats" was already
+  taken by the Games tab shot); HOOPWISE_COACH_GAMES=1 on coachProfile =
+  made-up 3v3 / 5v5 games in memory (`scratchSessions`, never saved).
+- Seen: eight rendered pages (3v3, 4v4 timed, 5v5 with benches, four games
+  added up, makes-only, basic, Chinese, dark); on the iPad mini and iPhone 17
+  Pro simulators the share screen over the sample season, the recap's button,
+  the coach profile by format. NOT seen: the system share sheet handing the
+  picture to WeChat, a print, real photos on the page, the Mac, his real
+  3v3 (whether the clock ran there decides MIN and +/−).
+Tests: GameBoxTests (TEST_RUNNER_HOOPWISE_RENDER_STATS=1 writes the sample
+pages and prints the folder).

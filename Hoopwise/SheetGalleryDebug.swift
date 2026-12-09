@@ -636,7 +636,15 @@ enum SheetGalleryDebug {
         case "coachProfile", "coachEdit":
             // The first coach's profile (or the edit form), as Organization opens them.
             if let coach = dm.staffCoaches.first {
-                if shot == "coachEdit" { AddEditCoachView(coach: coach) } else { CoachProfileDetailView(coach: coach) }
+                if shot == "coachEdit" {
+                    AddEditCoachView(coach: coach)
+                } else {
+                    // HOOPWISE_COACH_GAMES=1: made-up 3v3 and 5v5 games in memory, so
+                    // the stats by format can be seen (nothing is saved).
+                    CoachProfileDetailView(coach: coach,
+                                           scratchSessions: ProcessInfo.processInfo.environment["HOOPWISE_COACH_GAMES"] == "1"
+                                               ? Self.demoCoachSessions(coach: coach.id) : [])
+                }
             } else {
                 missing("coachProfile: no coach")
             }
@@ -805,6 +813,20 @@ enum SheetGalleryDebug {
                 GameRecapView(game: demoRecapGame(players.map(\.id)), students: players, allGamesInSession: [])
             } else {
                 missing("gameRecap: no students")
+            }
+
+        case "statsSheet":
+            // The one-page stats sheet's share screen. The newest played game
+            // of the demo store's class (the sample season), else the recap's
+            // scratch game. HOOPWISE_STATS_ALL=1 opens on every game of that session.
+            let real = dm.sessionEvents.filter { $0.games.contains(where: GameStatsReport.played) }.max { $0.startTime < $1.startTime }
+            if let real, let game = real.games.filter(GameStatsReport.played).max(by: { $0.gameNumber < $1.gameNumber }) {
+                GameStatsShareSheet(games: real.games,
+                                    selected: ProcessInfo.processInfo.environment["HOOPWISE_STATS_ALL"] == "1" ? [] : [game.id],
+                                    people: dm.students)
+            } else {
+                let players = Array(dm.students.prefix(6))
+                GameStatsShareSheet(games: [demoRecapGame(players.map(\.id))], people: players)
             }
 
         case "liveGame":
@@ -1059,6 +1081,55 @@ private struct LiveGameGalleryHost: View {
 extension SheetGalleryDebug {
     /// One finished Black v White game: the first half of the players on
     /// Black, the rest on White, baskets logged with their passers.
+    /// Three scrimmages a coach played in — two of 3v3, one of 5v5 — with
+    /// shots, turnovers, fouls and the clock, for the coach profile's stats
+    /// by format. Scratch: never saved.
+    static func demoCoachSessions(coach: UUID) -> [SessionEvent] {
+        var out: [SessionEvent] = []
+        for (n, side) in [3, 5, 3].enumerated() {
+            let start = fixedDate.addingTimeInterval(Double(n - 3) * 7 * 86_400)
+            var s = SessionEvent(programId: nil, title: "Coaches' scrimmage", date: start, startTime: start,
+                                 endTime: start.addingTimeInterval(3600), status: .completed, attendeeIds: [])
+            s.sessionType = .scrimmage
+            s.curriculum.coachIds = [coach]
+            var red = GameTeam(name: "Red", colorHex: "#E74C3C", playerIds: [coach] + (1..<side).map { _ in UUID() })
+            red.starters = side
+            var green = GameTeam(name: "Green", colorHex: "#22C55E", playerIds: (0..<side).map { _ in UUID() })
+            green.starters = side
+            var game = SessionGame(sessionId: s.id, gameNumber: 1, teams: [red, green], durationMinutes: 20)
+            game.activeTeamIds = [red.id, green.id]
+            game.tracksShots = true
+            func log(_ p: UUID, _ t: UUID, _ kind: GameStatAction.Kind, _ times: Int, assist: UUID? = nil) {
+                for _ in 0..<times {
+                    let action = GameStatAction(playerId: p, teamId: t, kind: kind, assistId: assist)
+                    action.apply(to: &game)
+                    game.events = (game.events ?? []) + [action]
+                }
+            }
+            log(coach, red.id, .points(2), 9 - n * 2, assist: nil)
+            log(coach, red.id, .points(2), 3, assist: red.playerIds[1])
+            log(coach, red.id, .miss, 6 + n)
+            log(coach, red.id, .rebound, 5 + n)
+            log(red.playerIds[1], red.id, .points(2), 4, assist: coach)
+            log(red.playerIds[1], red.id, .miss, 5)
+            log(coach, red.id, .turnover, 1 + n)
+            log(coach, red.id, .steal, 2)
+            log(coach, red.id, .foul, 1)
+            log(green.playerIds[0], green.id, .points(2), 11 + n * 3)
+            log(green.playerIds[0], green.id, .miss, 8)
+            log(green.playerIds[1], green.id, .miss, 2)
+            log(coach, red.id, .rebound, 2)
+            game.teamScores = [red.id: game.playerStats.filter { $0.teamId == red.id }.reduce(0) { $0 + $1.points },
+                               green.id: game.playerStats.filter { $0.teamId == green.id }.reduce(0) { $0 + $1.points }]
+            game.secondsOnCourt = Dictionary(uniqueKeysWithValues: (red.playerIds + green.playerIds).map { ($0, 1200) })
+            game.plusMinus = [coach: (game.teamScores[red.id] ?? 0) - (game.teamScores[green.id] ?? 0)]
+            game.status = .completed
+            s.games = [game]
+            out.append(s)
+        }
+        return out
+    }
+
     static func demoRecapGame(_ ids: [UUID]) -> SessionGame {
         let black = GameTeam(name: "Black", colorHex: "#1C1C1E", playerIds: Array(ids.prefix((ids.count + 1) / 2)))
         let white = GameTeam(name: "White", colorHex: "#F2F2F7", playerIds: Array(ids.dropFirst((ids.count + 1) / 2)))
