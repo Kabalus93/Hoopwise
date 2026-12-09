@@ -210,6 +210,7 @@ struct SAMApp: App {
                 Button(zh ? "训练" : "Drills") { selectTab(5) }.keyboardShortcut("6")
                 Button(zh ? "术语词典" : "Glossary") { selectTab(6) }.keyboardShortcut("7")
                 Button(zh ? "训练指南" : "Guide") { selectTab(9) }.keyboardShortcut("0")
+                Button(zh ? "球员研究" : "Player Study") { selectTab(10) }
                 Divider()
                 Button(zh ? "球队" : "Teams") { selectTab(7) }.keyboardShortcut("8")
                 Button(zh ? "教练与场馆" : "Staff & venues") { selectTab(8) }.keyboardShortcut("9")

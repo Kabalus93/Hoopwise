@@ -877,6 +877,14 @@ class SwiftDataManager: ObservableObject {
             // write or an iCloud change happened to run that path — a
             // session's reminders "vanished" on reopening.
             loadReminders()
+            // The rows that ride a drill-less media record load here too
+            // (9 Dec 2026): the iCloud import observer and Reload Data run
+            // THIS refresh, and only the synchronous one read them — the
+            // organization, a play's footage or a studied player changed on
+            // another device showed only after some local write.
+            loadOrganization()
+            loadPlayFootage()
+            loadPlayerStudy()
         } catch {
             debugLog("❌ Failed to refresh caches: \(error)")
             errorMessage = "Failed to load data: \(error.localizedDescription)"

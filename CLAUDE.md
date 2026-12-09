@@ -8083,9 +8083,18 @@ in the step 2 section. Step 2 is written on top of it, as unverified.)
   an athlete works on that skill; (4) two clips SIDE BY SIDE (a studied
   player beside one of the coach's own athletes). Also not built: a Photos
   album a studied player, Home search over studied players, a UI test, the
-  Claude connector, a Mac sidebar place of its own (on the Mac the row sits
-  on the Hub page MainTabView shows behind the sidebar's Revenue item — read
-  from the code, not looked at).
+  Claude connector.
+- FOUND BY A READ-THROUGH OF THE CODE (same day, still no Xcode), fixed in
+  their own commit: (1) ON THE MAC PLAYER STUDY COULD NOT BE REACHED — the
+  film room never shows the Hub page (the sidebar's fourth item is Revenue,
+  FilmRoomShell.page), so `hub.study` did not exist there. It is a sidebar
+  place now: `FilmRoomPlace.study` (raw 10, `filmRoom.place.10`, LIBRARY,
+  after Guide; no ⌘ number) and Go ▸ Player Study. (2) `refreshAllCaches()`
+  — the refresh the iCloud import observer and Reload Data run — never read
+  the drill-less media rows: a studied player (and, since 4 and 8 Dec, the
+  organization and a play's footage) changed on another device showed only
+  after some local write. It calls loadOrganization / loadPlayFootage /
+  loadPlayerStudy now, like the synchronous refresh.
 Tests: PlayerStudyTests (record, portrait, starters, aspects, cues, the
 writers, two rows folded) — the record / starters / aspects / cues / list
 tests PASS on Linux (see step 2); the portrait picture test and the three

@@ -141,6 +141,9 @@ extension View {
 /// already uses (⌘1–⌘4), carried on for the pages that were inside the Hub.
 enum FilmRoomPlace: Int, CaseIterable, Identifiable {
     case home = 0, sessions, athletes, hub, plays, drills, lexicon, teams, organization, ageCategories
+    /// Player Study (9 Dec 2026): on the Mac the Hub page is not shown — its
+    /// rows ARE the sidebar — so the Hub's row needs a place of its own here.
+    case study
     var id: Int { rawValue }
 
     func title(chinese: Bool) -> String {
@@ -157,6 +160,7 @@ enum FilmRoomPlace: Int, CaseIterable, Identifiable {
         case .teams: chinese ? "球队" : "Teams"
         case .organization: chinese ? "教练与场馆" : "Staff & venues"
         case .ageCategories: chinese ? "训练指南" : "Guide"
+        case .study: chinese ? "球员研究" : "Player Study"
         }
     }
 
@@ -172,11 +176,12 @@ enum FilmRoomPlace: Int, CaseIterable, Identifiable {
         case .teams: "tshirt"
         case .organization: "building.2"
         case .ageCategories: "figure.and.child.holdinghands"
+        case .study: "person.crop.rectangle.stack"
         }
     }
 
     static let work: [FilmRoomPlace] = [.home, .sessions, .athletes, .hub]
-    static let library: [FilmRoomPlace] = [.plays, .drills, .lexicon, .ageCategories]
+    static let library: [FilmRoomPlace] = [.plays, .drills, .lexicon, .ageCategories, .study]
     static let people: [FilmRoomPlace] = [.teams, .organization]
 }
 
@@ -268,7 +273,7 @@ struct FilmRoomShell<Main: View>: View {
         .filmWindowExpression()
         .onAppear {
             #if DEBUG
-            // HOOPWISE_FILM_PLACE=<0–8> opens on that sidebar place (for looking at pages).
+            // HOOPWISE_FILM_PLACE=<0–10> opens on that sidebar place (for looking at pages).
             if let raw = ProcessInfo.processInfo.environment["HOOPWISE_FILM_PLACE"], let n = Int(raw),
                FilmRoomPlace(rawValue: n) != nil { selection = n }
             #endif
@@ -348,6 +353,7 @@ struct FilmRoomShell<Main: View>: View {
         case .teams: NavigationStack { TeamsScreen() }
         case .organization: NavigationStack { OrganizationView() }
         case .ageCategories: NavigationStack { AgeCategoriesScreen() }
+        case .study: NavigationStack { PlayerStudyScreen() }
         }
     }
 }
@@ -429,7 +435,7 @@ struct FilmRoomSidebar: View {
     }
 
     private func row(_ place: FilmRoomPlace) -> some View {
-        SidebarButton(symbol: place.symbol, title: place.title(chinese: zh), hint: place.rawValue < 9 ? "⌘\(place.rawValue + 1)" : "⌘0",
+        SidebarButton(symbol: place.symbol, title: place.title(chinese: zh), hint: place.rawValue < 9 ? "⌘\(place.rawValue + 1)" : (place == .ageCategories ? "⌘0" : ""),
                       selected: selection == place.rawValue) {
             selection = place.rawValue
         }
