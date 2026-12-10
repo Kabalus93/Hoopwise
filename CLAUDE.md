@@ -101,6 +101,7 @@ and it lives in a service. New code CALLS these; it does not re-derive them.
 | who is expected? | `AttendanceMath.expectedIds` |
 | what does it charge? | `redeemPrivateAttendance` — the ONE authority |
 | are the pointers sane? | `SessionReconciler` (repairs), `SessionIntegrity` (counts) |
+| which organization? | `OrganizationScope` (empty = home; ORGANIZATIONS.md) |
 
 TWO RULES FOR NEW CODE, both greppable:
 1. NEVER construct a `SessionEvent` outside `SessionCreation`. Creation
@@ -8182,6 +8183,72 @@ these".
   the page would not scroll from here), a pick being made, the iPad, the Mac,
   Chinese.
 Tests: PlayerArchetypeTests.
+
+## Two organizations (11 Dec 2026, Luther)
+"I am soon going to be working for two organizations at the same time …
+only the drills library and plays should be shared." Plan and record:
+ORGANIZATIONS.md (read it before touching this). Built phases 1–6 on the
+night of 11 Dec 2026; SHIPPING (phase 7) WAITS FOR LUTHER — see below.
+- THE FIVE RULES. (1) No migration: an EMPTY `organizationId` = the HOME
+  organization (today's identity row, `OrganizationStore.recordId`); home is
+  ALWAYS stored as nil. (2) The switch only hides: `dataManager.scoped`
+  (`OrganizationProjection`) is for SCREENS; every writer, background job,
+  the reconciler, redemption, census and export read the complete lists — a
+  lint test (OrganizationScopeTests) fails if a file under Managers/ or
+  Services/ reads `scoped`. (3) `setOrganization(_:of:)` is THE writer of
+  the field; whole-record saves (updateStudent/Program/Team/Location/
+  StaffCoach, SDSessionEvent.apply) never write it. (4) Nothing hidden
+  without a way back: Both shows everything, an unknown id reads as home, an
+  organization is deleted only when empty. (5) No record for the second
+  organization until every device runs a build that knows the field.
+- SCHEMA CHANGE (approved 11 Dec 2026): `organizationId: UUID?` on SDStudent,
+  SDProgram, SDTeam, SDLocation, SDSessionEvent (ONE-OFFS only — a class's
+  or team's session follows it). SDStaffCoach already had one (all nil in his
+  data). NOT YET IN CLOUDKIT PRODUCTION: before any TestFlight/App Store
+  build, run HOOPWISE_INIT_CLOUDKIT_SCHEMA=1 on the Mac, Luther deploys
+  Development → Production, then upload (rule 7).
+- ORGANIZATIONS THEMSELVES: drill-less SDDrillMedia rows of the identity kind
+  (no new record type); `OrganizationStore.organizations` (home first),
+  `identity(for:)`, `logo(for:)`, `printing(for:) { }` (TaskLocal);
+  `identity` / `logo` = the one being printed for, else home;
+  `homeIdentity` for the RATING PRESET, which is ONE for both (Luther).
+- `OrganizationScope` precedence: athlete / class / team / venue / coach
+  carry their own; session → class → team → own field → home; contract →
+  class → athlete; phase → class; reminder → session → tagged athletes →
+  class → both. The coach's own staff row is in every organization.
+- `OrganizationSelection` (.all / .only) is a DEVICE setting
+  (`organization.selection`), starts on .all. With one organization nothing
+  shows (no switch, no tags, no pickers) — the app looks as before.
+- SCREENS: OrganizationSwitcher on Sessions, Athletes, Home, the Hub, Staff &
+  venues and the Mac sidebar; Settings → Coaching → Organizations
+  (OrganizationsSettingsView). Lists read `scoped`; pickers INSIDE a class,
+  session or team follow that record's organization (a class roster picker
+  also keeps anyone already on it). Creation: new athlete, class, team,
+  venue, coach and one-off take `organizationForNewRecords` (the one shown;
+  nil with Both + several = the form asks — OrganizationPickerRow); a private
+  client's own class is made in the client's organization (SessionCreation).
+  MOVE: athlete form, class page ⋯ (with its athletes in no other class
+  there), team page ⋯ — OrganizationMoveSheet says what moves first.
+- OUTPUTS: cards, progress report, game stats sheet, game sheet, posters,
+  team posters, shot-chart cards, play sheets, Guide sheets and the Parent
+  Guide print the SUBJECT'S organization's name (`ProgramGuideStore.
+  academyName(for:)`) and logo (`.environment(\.academyOrganization, id)` —
+  AcademyLogo reads it). Revenue counts per organization
+  (`coachRevenue(in:organization:)`). Notifications, Live Activities,
+  widgets, Apple Calendar and attention ALWAYS cover both. Class list
+  import/export and the .hoopwise bundle (export and import) work on ONE
+  organization — with Both shown they ask to choose first. The connector:
+  lists name the organization (`organization` filter), create_athlete /
+  create_session take `organization` (refused when it cannot be derived),
+  roster tools refuse an athlete of another organization.
+- CENSUS: OrganizationIntegrity (report only) rides HOOPWISE_ORPHAN_CENSUS.
+- REHEARSED on a copy of the iPhone's Production store (11 Dec 2026): 27
+  tables identical column by column, 5 new empty columns, 32 photo files
+  identical. Backup: ~/HoopwiseBackups/2026-12-11-before-organizations
+  (read-only) + its census file. OrganizationRehearsalTests reruns it with
+  TEST_RUNNER_HOOPWISE_ORG_REHEARSAL=<folder holding a COPY>.
+Tests: OrganizationFieldTests, OrganizationScopeTests,
+OrganizationRehearsalTests, SessionRoundTripTests.
 
 ## Player Study — step 1 (9 Dec 2026, Luther)
 "As I'm watching NBA games and really appreciate a player, I had an idea to

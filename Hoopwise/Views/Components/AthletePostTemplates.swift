@@ -116,6 +116,7 @@ struct AthletePostCanvas: View {
         .frame(width: size.width, height: size.height)
         .clipped()
         .environment(\.colorScheme, .dark)
+        .environment(\.academyOrganization, facts.organizationId)
     }
 }
 

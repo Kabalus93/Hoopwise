@@ -270,6 +270,68 @@ final class OrganizationScopeTests: XCTestCase {
         XCTAssertGreaterThan(home, other)
     }
 
+    // MARK: - From the independent review
+
+    func testASelectionOfADeletedOrganizationGoesBackToBoth() {
+        let dm = SwiftDataManager.inMemoryForTesting()
+        let ghost = UUID()
+        OrganizationSelection.store(.only(ghost))
+        dm.organizationSelection = .only(ghost)
+        dm.loadOrganization()
+        XCTAssertEqual(dm.organizationSelection, .all)
+        XCTAssertEqual(dm.organizationForNewRecords, OrganizationStore.recordId, "never a dead id for new records")
+    }
+
+    func testMovingAPrivateClientTakesTheirOwnClassAlong() {
+        let dm = SwiftDataManager.inMemoryForTesting()
+        var identity = OrganizationIdentity(); identity.name = "Second Club"
+        let second = dm.addOrganization(identity)
+        let client = Student(name: "Mover Client")
+        dm.addStudent(client)
+        let lesson = dm.createSession(.init(group: .privateClient(client.id), start: Date().addingTimeInterval(86_400),
+                                            durationMinutes: 60)).session
+        let plan = dm.organizationMovePlan(forStudent: dm.students.first { $0.id == client.id }!)
+        dm.setOrganization(second, of: plan.members)
+        XCTAssertEqual(dm.organizationScope.of(lesson), second, "their private lessons follow them")
+    }
+
+    // MARK: - Phase 5: what leaves the app
+
+    func testABundleCarriesOneOrganizationOnly() {
+        let dm = SwiftDataManager.inMemoryForTesting()
+        var identity = OrganizationIdentity(); identity.name = "Second Club"
+        let second = dm.addOrganization(identity)
+        let homeKid = Student(name: "Home Kid")
+        let otherKid = Student(name: "Other Kid")
+        dm.addStudent(homeKid)
+        dm.addStudent(otherKid)
+        dm.setOrganization(second, of: .student(otherKid.id))
+        XCTAssertEqual(HoopwiseBundleExporter(dataManager: dm, organization: OrganizationStore.recordId).previewStats().studentCount, 1)
+        XCTAssertEqual(HoopwiseBundleExporter(dataManager: dm, organization: second).previewStats().studentCount, 1)
+        XCTAssertEqual(HoopwiseBundleExporter(dataManager: dm).previewStats().studentCount, 2)
+    }
+
+    func testEachOrganizationPrintsItsOwnName() {
+        let dm = SwiftDataManager.inMemoryForTesting()
+        let before = OrganizationStore.homeIdentity
+        defer { dm.saveOrganization(before, logo: nil) }
+        var homeIdentity = OrganizationIdentity(); homeIdentity.name = "Home Academy"
+        dm.saveOrganization(homeIdentity, logo: nil)
+        var identity = OrganizationIdentity(); identity.name = "Second Club"
+        let second = dm.addOrganization(identity)
+        XCTAssertEqual(ProgramGuideStore.academyName(for: second), "Second Club")
+        XCTAssertEqual(ProgramGuideStore.academyName(for: OrganizationStore.recordId), "Home Academy")
+        XCTAssertEqual(OrganizationStore.printing(for: second) { OrganizationStore.identity.name }, "Second Club")
+        XCTAssertEqual(OrganizationStore.identity.name, "Home Academy", "outside printing, home")
+
+        let kid = Student(name: "Card Kid")
+        dm.addStudent(kid)
+        dm.setOrganization(second, of: .student(kid.id))
+        let card = dm.athleteCard(for: dm.students.first { $0.id == kid.id }!)
+        XCTAssertEqual(card.academy, "Second Club")
+        XCTAssertEqual(card.organizationId, second)
+    }
+
     // MARK: - The lint: writers never read the screens' projection
 
     func testNoWriterOrServiceReadsTheScreensProjection() throws {

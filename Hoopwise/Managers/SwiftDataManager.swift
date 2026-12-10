@@ -76,7 +76,7 @@ class SwiftDataManager: ObservableObject {
     @Published private(set) var cachedSessionEvents: [SessionEvent] = [] { didSet { organizationProjectionStale = true } }
     @Published private(set) var cachedDrills: [DrillItem] = []
     @Published private(set) var cachedMeasurements: [PlayerMeasurement] = []
-    @Published private(set) var cachedCoach: Coach = Coach.default
+    @Published private(set) var cachedCoach: Coach = Coach.default { didSet { organizationProjectionStale = true } }
     @Published private(set) var cachedAppSettings: AppSettings = AppSettings.default
     /// Every athlete's skill level per group program (Models/SkillTier.swift),
     /// rebuilt after data changes and published only when a level moves.

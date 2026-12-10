@@ -7,6 +7,8 @@ import Foundation
 // what was recorded; a stat of zero is never put on show in the headline row.
 
 nonisolated struct AthletePostFacts: Equatable {
+    /// The athlete's organization (ORGANIZATIONS.md): its logo on the post.
+    var organizationId: UUID? = nil
     enum Source: String, CaseIterable, Identifiable {
         case lastGame, month, allTime
         var id: String { rawValue }

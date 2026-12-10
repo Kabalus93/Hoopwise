@@ -641,7 +641,10 @@ extension SwiftDataManager {
     /// (addStudent, addContract, addProgram, addStudentEnrollment,
     /// createSession), so the import obeys the same rules as a hand entry.
     @discardableResult
-    func applyClassListImport(_ plan: ClassList.Plan) -> ClassListImportResult {
+    /// `organization`: where new athletes and classes go (nil = home) —
+    /// ORGANIZATIONS.md.
+    func applyClassListImport(_ plan: ClassList.Plan, organization: UUID? = nil) -> ClassListImportResult {
+        let storedOrganization = SwiftDataManager.storedOrganization(organization)
         var result = ClassListImportResult()
         let now = Date()
         let stamp: String = {
@@ -657,9 +660,11 @@ extension SwiftDataManager {
                 // the name is toned pinyin — the same pair AddStudentView
                 // stores when a coach types a Chinese name.
                 let romanized = PinyinConverter.romanizedHanziName(name: student.name, chineseName: nil)
-                addStudent(Student(id: student.id,
+                var made = Student(id: student.id,
                                    name: romanized?.name ?? student.name,
-                                   chineseName: romanized?.chineseName))
+                                   chineseName: romanized?.chineseName)
+                made.organizationId = storedOrganization
+                addStudent(made)
                 result.createdStudentIds.append(student.id)
             }
             guard let sessions = student.balanceSessions else { continue }
@@ -686,12 +691,13 @@ extension SwiftDataManager {
                 let time = Calendar.current.date(bySettingHour: hour, minute: minute, second: 0,
                                                  of: plan.options.from) ?? plan.options.from
                 let weeks = max(1, Int((plan.options.through.timeIntervalSince(plan.options.from) / (7 * 86_400)).rounded(.up)))
-                let program = Program(id: planned.id, name: block.canonicalTitle, programType: .group,
+                var program = Program(id: planned.id, name: block.canonicalTitle, programType: .group,
                                       ageGroup: block.ageGroup ?? .u10, durationWeeks: weeks,
                                       coachId: planned.coachId, status: .active,
                                       startDate: plan.options.from, endDate: plan.options.through,
                                       recurringDays: [weekday], defaultSessionTime: time,
                                       defaultSessionDurationMinutes: plan.options.durationMinutes)
+                program.organizationId = storedOrganization
                 addProgram(program)
                 result.createdProgramIds.append(program.id)
             }

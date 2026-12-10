@@ -419,6 +419,8 @@ struct FlightyProgramsListView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
                         .lineLimit(1)
+                    // Which organization — only with two, while Both show.
+                    OrganizationRowTag(organization: dataManager.scoped.scope.of(program))
 
                     if !otherDays.isEmpty {
                         multiDayChip(otherDays: otherDays)
@@ -1174,6 +1176,7 @@ struct CompactSessionRow: View {
                         .foregroundStyle(isCancelled || isCompleted || isSkipped ? AnyShapeStyle(HierarchicalShapeStyle.tertiary) : AnyShapeStyle(HierarchicalShapeStyle.primary))
                         .strikethrough(isCancelled)
                         .lineLimit(1)
+                    OrganizationRowTag(organization: dataManager.scoped.scope.of(session))
                     if isNow {
                         Text(LocalizationManager.shared.currentLanguage == .chinese ? "进行中" : "NOW")
                             .font(.system(size: 9, weight: .bold))

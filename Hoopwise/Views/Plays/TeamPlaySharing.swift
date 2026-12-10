@@ -182,6 +182,10 @@ struct PlaySheetShareSheet: View {
     private var chinese: Bool { AreaLanguage.isChinese(.exports) }
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var team: Team? { teamId.flatMap { id in dataManager.teams.first { $0.id == id } } }
+    /// The team's organization, else the one shown, else home (ORGANIZATIONS.md).
+    private var sheetOrganization: UUID? {
+        team.map { dataManager.organizationScope.of($0) } ?? dataManager.organizationSelection.organization
+    }
     private var hasDefense: Bool {
         play.sortedParts.contains { $0.sortedSteps.contains { !$0.diagram.defense.isEmpty } }
     }
@@ -460,9 +464,10 @@ struct PlaySheetShareSheet: View {
             playName: play.name, category: play.category, court: play.court,
             situation: play.situation, idea: play.concept, parts: PlaySheet.parts(of: play),
             teamName: team?.name, teamColor: UIColor(Color(hex: team?.colorHex ?? "#2A78D6")),
-            academy: ProgramGuideStore.academyName, roles: roles, bubbles: bubbles,
+            academy: ProgramGuideStore.academyName(for: sheetOrganization), roles: roles, bubbles: bubbles,
             showsDefense: defenders ?? true, chinese: zh)
         base.theme = style
+        base.organizationId = sheetOrganization
         func forPlayer(_ n: Int) -> PlaySheet {
             var s = base
             s.focus = n

@@ -91,6 +91,9 @@ struct AthleteCardFacts: Equatable {
     let coachLine: String
     let coach: String
     let academy: String
+    /// The athlete's organization (ORGANIZATIONS.md): its logo is drawn on
+    /// the back. nil = home.
+    var organizationId: UUID? = nil
 
     enum TrainedScope: Equatable { case month, allTime, none }
 

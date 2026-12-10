@@ -29,6 +29,8 @@ struct GameSheetFacts {
     var threats: [Threat] = []
     var warmUp: [String] = []
     var academy = ""
+    /// The session's organization (ORGANIZATIONS.md).
+    var organizationId: UUID?
     var chinese = false
 
     @MainActor
@@ -78,7 +80,8 @@ struct GameSheetFacts {
         f.warmUp = session.curriculum.warmupDrillIds.compactMap { id in
             dataManager.drills.first { $0.id == id }?.localizedName
         }
-        f.academy = ProgramGuideStore.academyName
+        f.organizationId = dataManager.organizationScope.of(session)
+        f.academy = ProgramGuideStore.academyName(for: f.organizationId)
         return f
     }
 
@@ -219,7 +222,7 @@ struct GameSheetPage: View {
             .frame(maxHeight: .infinity)
 
             HStack {
-                Text(facts.academy).withAcademyLogo(12, spacing: 4).font(.system(size: 8.5, weight: .semibold)).foregroundStyle(soft)
+                Text(facts.academy).withAcademyLogo(12, spacing: 4).environment(\.academyOrganization, facts.organizationId).font(.system(size: 8.5, weight: .semibold)).foregroundStyle(soft)
                 Spacer()
                 Text(facts.teamName).font(.system(size: 8.5, weight: .semibold)).foregroundStyle(soft)
             }

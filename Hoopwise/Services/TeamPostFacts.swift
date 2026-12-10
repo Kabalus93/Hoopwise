@@ -8,6 +8,8 @@ import Foundation
 // another.
 
 struct TeamPostFacts {
+    /// The team's organization (ORGANIZATIONS.md): its logo on the post.
+    var organizationId: UUID? = nil
     enum Kind: String, CaseIterable, Identifiable {
         case final, gameDay, season
         var id: String { rawValue }

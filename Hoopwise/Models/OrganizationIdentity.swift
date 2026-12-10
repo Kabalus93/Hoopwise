@@ -235,12 +235,27 @@ nonisolated enum OrganizationStore {
     }
 }
 
+/// The organization a page or card is drawn for (ORGANIZATIONS.md): set it
+/// at the root of anything that names the academy, so `AcademyLogo` draws
+/// that organization's logo. nil = the one being printed for, else home.
+private struct AcademyOrganizationKey: EnvironmentKey {
+    static let defaultValue: UUID? = nil
+}
+
+extension EnvironmentValues {
+    var academyOrganization: UUID? {
+        get { self[AcademyOrganizationKey.self] }
+        set { self[AcademyOrganizationKey.self] = newValue }
+    }
+}
+
 /// The organization's logo at a given height, or nothing when there is none.
 struct AcademyLogo: View {
     var height: CGFloat
+    @Environment(\.academyOrganization) private var organization
 
     var body: some View {
-        if let logo = OrganizationStore.logo {
+        if let logo = OrganizationStore.logo(for: organization) {
             Image(uiImage: logo)
                 .resizable()
                 .interpolation(.high)

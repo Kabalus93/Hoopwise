@@ -38,6 +38,8 @@ struct ProgressReportFacts {
     var coachWords = ""
     var coach = ""
     var academy = ""
+    /// The athlete's organization (ORGANIZATIONS.md) — its logo on the page.
+    var organizationId: UUID?
     var chinese = false
 
     var attendanceShare: Double? { classesTaken > 0 ? Double(classesPresent) / Double(classesTaken) : nil }

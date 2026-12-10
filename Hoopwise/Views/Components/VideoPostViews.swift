@@ -121,7 +121,7 @@ struct VideoPostComposer: View {
         let program = dataManager.programs.first { $0.id == student.programId }
         var f = AthletePostFacts.make(student: student, jersey: dataManager.player(for: student.id)?.jerseyNumber,
                                       colorHex: program?.colorHex ?? "#2A78D6",
-                                      academy: ProgramGuideStore.academyName,
+                                      academy: ProgramGuideStore.academyName(for: dataManager.organizationScope.of(student)),
                                       sessions: dataManager.sessionEvents, source: stats, chinese: chinese)
         #if DEBUG
         if !f.hasStats, ProcessInfo.processInfo.environment["HOOPWISE_POST_SAMPLE"] == "1" { f = AthletePostDebug.sample(f) }

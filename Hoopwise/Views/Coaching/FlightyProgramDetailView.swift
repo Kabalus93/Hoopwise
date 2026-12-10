@@ -375,10 +375,11 @@ struct FlightyProgramDetailView: View {
                     ? "管理学员" : "Enrolled Students",
                 // The class's organization's athletes — and anyone already on
                 // the roster, so nobody is dropped by not being listed.
-                students: dataManager.students.filter {
-                    dataManager.organizationScope.of($0) == dataManager.organizationScope.of(program)
-                        || selectedStudentIds.contains($0.id)
-                },
+                students: { () -> [Student] in
+                    let scope = dataManager.organizationScope
+                    let org = scope.of(program)
+                    return dataManager.students.filter { scope.of($0) == org || selectedStudentIds.contains($0.id) }
+                }(),
                 initialSelection: selectedStudentIds,
                 accentColor: Color(hex: program.colorHex)
             ) { ids in

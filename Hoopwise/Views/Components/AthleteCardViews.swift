@@ -461,6 +461,7 @@ struct AthleteCardBack: View {
             if !card.academy.isEmpty {
                 Text(card.academy)
                     .withAcademyLogo(14, spacing: 5)
+                    .environment(\.academyOrganization, card.organizationId)
                     .font(.system(size: 10, weight: .semibold))
                     .foregroundStyle(AthleteCardStyle.label)
                     .lineLimit(1)

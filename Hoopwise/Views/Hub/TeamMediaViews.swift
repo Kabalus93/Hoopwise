@@ -213,8 +213,10 @@ struct TeamPostComposer: View {
     private var game: SessionEvent? { games.first { $0.id == gameId } ?? games.first }
 
     private var facts: TeamPostFacts {
-        TeamPostFacts.make(kind: kind, team: team, game: game, sessions: dataManager.sessionEvents,
-                           academy: ProgramGuideStore.academyName, chinese: isChinese)
+        var f = TeamPostFacts.make(kind: kind, team: team, game: game, sessions: dataManager.sessionEvents,
+                                   academy: ProgramGuideStore.academyName(for: dataManager.organizationScope.of(team)), chinese: isChinese)
+        f.organizationId = dataManager.organizationScope.of(team)
+        return f
     }
 
     var body: some View {

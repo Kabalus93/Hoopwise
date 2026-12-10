@@ -329,6 +329,9 @@ struct SAMApp: App {
         ClassListDebug.previewIfRequested(dataManager: dataManager)
         AttentionDebugReport.runIfRequested(dataManager: dataManager)
         runOrphanCensusIfRequested()
+        #if DEBUG
+        OrganizationDemoDebug.runIfRequested(dataManager: dataManager)
+        #endif
         SessionInspectorDebug.runIfRequested(dataManager: dataManager)
         SessionInspectorDebug.seriesReportIfRequested(dataManager: dataManager)
         SessionInspectorDebug.seedFridayProgramIfRequested(dataManager: dataManager)
@@ -377,7 +380,14 @@ struct SAMApp: App {
         let phasePlan = PhaseAssignment.plan(sessions: dataManager.sessionEvents,
                                              phases: dataManager.microCycles)
 
-        let text = SessionIntegrity.report(census)
+        // The organizations census rides along (ORGANIZATIONS.md) — read-only.
+        let orgCensus = OrganizationIntegrity.census(
+            scope: dataManager.organizationScope, students: dataManager.students, programs: dataManager.programs,
+            sessions: dataManager.sessionEvents, contracts: dataManager.contracts, teams: dataManager.teams,
+            locations: dataManager.locations, coaches: dataManager.staffCoaches)
+        let orgNames = Dictionary(OrganizationStore.organizations.map { ($0.id, $0.identity.displayName(chinese: false)) },
+                                  uniquingKeysWith: { a, _ in a })
+        let text = SessionIntegrity.report(census) + "\n\n" + OrganizationIntegrity.report(orgCensus, names: orgNames)
             + "\n\n" + SessionDedupe.report(plan)
             + "\n\n" + SessionAdoption.report(adoption)
             + "\n\n" + PhaseAssignment.report(phasePlan)

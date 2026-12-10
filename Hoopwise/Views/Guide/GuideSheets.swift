@@ -54,6 +54,8 @@ struct GuidePhaseSheetFacts {
     }
     var className: String
     var academy: String
+    /// The class's organization (ORGANIZATIONS.md): its logo in the footer.
+    var organizationId: UUID? = nil
     var title: GuideLine
     var purpose: GuideLine
     var ageLine: GuideLine
@@ -62,7 +64,12 @@ struct GuidePhaseSheetFacts {
     var fileStem: String
 
     static func make(program: Program, guide: GuideClass) -> GuidePhaseSheetFacts? {
-        make(age: guide.age, track: guide.track, phaseNumber: guide.phase, className: program.displayName)
+        var facts = make(age: guide.age, track: guide.track, phaseNumber: guide.phase, className: program.displayName)
+        // The class's organization's name (ORGANIZATIONS.md).
+        let organization = SwiftDataManager.shared.organizationScope.of(program)
+        facts?.organizationId = organization
+        facts?.academy = ProgramGuideStore.academyName(for: organization)
+        return facts
     }
 
     /// A phase as the Guide writes it, with no class (the age category page).
@@ -197,6 +204,7 @@ struct GuideSessionSheetFacts {
     }
     var className: String
     var academy: String
+    var organizationId: UUID? = nil
     var when: String
     var venue: String?
     var title: GuideLine
@@ -265,7 +273,8 @@ struct GuideSessionSheetFacts {
         dayStem.dateFormat = "yyyy-MM-dd"
         return GuideSessionSheetFacts(
             className: session.title,
-            academy: ProgramGuideStore.academyName,
+            academy: ProgramGuideStore.academyName(for: SwiftDataManager.shared.organizationScope.of(session)),
+            organizationId: SwiftDataManager.shared.organizationScope.of(session),
             when: df.string(from: session.startTime),
             venue: session.location,
             title: line("\(age) \(pathway.track) · Phase \(plan.phase) · Session \(plan.session) of \(plan.sessions)",
@@ -284,6 +293,7 @@ private struct SheetFrame<Content: View>: View {
     var subtitle: String
     var page: String
     var academy: String
+    var organization: UUID? = nil
     @ViewBuilder var content: Content
 
     var body: some View {
@@ -302,6 +312,7 @@ private struct SheetFrame<Content: View>: View {
             HStack {
                 Text(academy.isEmpty ? "HoopWise Guide" : "\(academy) · HoopWise Guide")
                     .withAcademyLogo(academy.isEmpty ? 0 : 11, spacing: 4)
+                    .environment(\.academyOrganization, organization)
                 Spacer()
                 Text("中文译文尚未审核 · Chinese not yet reviewed")
                 Spacer()
@@ -346,7 +357,7 @@ struct GuidePhaseSheetPage: View {
 
     var body: some View {
         SheetFrame(eyebrow: line("Phase sheet", "阶段计划单"), title: facts.className,
-                   subtitle: "\(facts.title.en)  ·  \(facts.title.zh ?? "")", page: "1/1", academy: facts.academy) {
+                   subtitle: "\(facts.title.en)  ·  \(facts.title.zh ?? "")", page: "1/1", academy: facts.academy, organization: facts.organizationId) {
             VStack(alignment: .leading, spacing: 5) {
                 HStack(alignment: .top) {
                     Bilingual(l: facts.purpose, size: 11, weight: .semibold)
@@ -419,7 +430,7 @@ struct GuideSessionOverviewPage: View {
     var body: some View {
         SheetFrame(eyebrow: line("Session sheet", "课程单"), title: facts.className,
                    subtitle: "\(facts.when)\(facts.venue.map { "  ·  \($0)" } ?? "")  ·  \(facts.title.en)  ·  \(facts.title.zh ?? "")",
-                   page: pageLabel, academy: facts.academy) {
+                   page: pageLabel, academy: facts.academy, organization: facts.organizationId) {
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(Array(facts.blocks.enumerated()), id: \.offset) { _, b in
                     VStack(alignment: .leading, spacing: 5) {
@@ -464,7 +475,7 @@ struct GuideActivityPage: View {
 
     var body: some View {
         SheetFrame(eyebrow: line("Activity", "练习"), title: item.name,
-                   subtitle: "\(item.nameZh ?? "")  ·  \(item.sourceLine)", page: pageLabel, academy: facts.academy) {
+                   subtitle: "\(item.nameZh ?? "")  ·  \(item.sourceLine)", page: pageLabel, academy: facts.academy, organization: facts.organizationId) {
             VStack(alignment: .leading, spacing: 10) {
                 pair("HOW IT RUNS", "怎么做", [item.howItRuns], item.howItRunsZh.map { [$0] })
                 if let steps = item.steps, !steps.isEmpty {

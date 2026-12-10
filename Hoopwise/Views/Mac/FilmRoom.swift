@@ -386,11 +386,16 @@ struct FilmRoomSidebar: View {
             Color.clear.frame(height: 14)
             VStack(alignment: .leading, spacing: 2) {
                 Text("HOOPWISE").font(.system(size: 10, weight: .heavy)).kerning(2).foregroundStyle(Color.filmInk.opacity(0.45))
-                if !ProgramGuideStore.academyName.trimmingCharacters(in: .whitespaces).isEmpty {
-                    Text(ProgramGuideStore.academyName).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.filmInk.opacity(0.92))
+                // The organization shown, else home (ORGANIZATIONS.md).
+                let shownOrg = SwiftDataManager.shared.organizationSelection.organization
+                let academy = ProgramGuideStore.academyName(for: shownOrg)
+                if !academy.trimmingCharacters(in: .whitespaces).isEmpty {
+                    Text(academy).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.filmInk.opacity(0.92))
                         .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                         .withAcademyLogo(26, spacing: 8)
+                        .environment(\.academyOrganization, shownOrg)
                 }
+                OrganizationSwitcher(compact: true).padding(.top, 6)
             }
             .padding(.horizontal, 14).padding(.bottom, 14)
 

@@ -71,7 +71,7 @@ enum ProgramGuideStore {
     /// the seed the organization takes its name from the first time).
     static var academyName: String {
         get {
-            let org = OrganizationStore.identity
+            let org = OrganizationStore.homeIdentity
             let name = org.name.trimmingCharacters(in: .whitespacesAndNewlines)
             if !name.isEmpty { return name }
             let zh = org.chineseName.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -82,12 +82,22 @@ enum ProgramGuideStore {
             UserDefaults.standard.set(newValue, forKey: activeAcademyKey)
             let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
             Task { @MainActor in
-                var identity = OrganizationStore.identity
+                var identity = OrganizationStore.homeIdentity
                 guard identity.name != trimmed else { return }
                 identity.name = trimmed
-                SwiftDataManager.shared.saveOrganization(identity, logo: OrganizationStore.logoData)
+                SwiftDataManager.shared.saveOrganization(identity, logo: OrganizationStore.entry(for: OrganizationStore.recordId).logoData)
             }
         }
+    }
+
+    /// The name to print for one organization (ORGANIZATIONS.md): its name,
+    /// else its Chinese name; for home, the older fallbacks as above.
+    static func academyName(for organization: UUID?) -> String {
+        guard let organization, organization != OrganizationStore.recordId else { return academyName }
+        let org = OrganizationStore.identity(for: organization)
+        let name = org.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !name.isEmpty { return name }
+        return org.chineseName.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     /// The name typed for the Parent Guide before the organization existed

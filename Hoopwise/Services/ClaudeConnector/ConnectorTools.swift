@@ -197,6 +197,7 @@ final class ConnectorToolRegistry {
         // left unmarked they were inferred absent and charged.
         var unique: [UUID] = []
         for id in ids where !unique.contains(id) { unique.append(id) }
+        try refuseOtherOrganization(unique, dataManager.organizationScope.of(session), "this session")
         dataManager.addStudentsToSessionOnly(sessionId: session.id, studentIds: unique)
         return dataManager.sessionEvents.first { $0.id == session.id }
             .map { AttendanceMath.expectedIds(of: $0, programs: dataManager.programs).count } ?? 0
@@ -209,6 +210,17 @@ final class ConnectorToolRegistry {
         if SessionPrivacy.isPrivate(program) {
             throw ConnectorToolError.ruleViolation("\(program.name) is a private client's own program — to put someone in one of its lessons use add_to_session.")
         }
+    }
+
+    /// An athlete belongs to ONE organization (Luther, 11 Dec 2026): never
+    /// put them on another organization's class or session from here.
+    private func refuseOtherOrganization(_ studentIds: [UUID], _ organization: UUID, _ what: String) throws {
+        guard OrganizationStore.hasSeveral else { return }
+        let scope = dataManager.organizationScope
+        let outsiders = studentIds.filter { scope.of(student: $0) != organization }
+        guard !outsiders.isEmpty else { return }
+        let names = outsiders.compactMap { id in dataManager.students.first { $0.id == id }?.displayName }
+        throw ConnectorToolError.ruleViolation("\(names.joined(separator: ", ")) belong\(names.count == 1 ? "s" : "") to another organization than \(what) (\(organizationName(organization))) — an athlete belongs to one organization; move them in the app first.")
     }
 
     /// Athlete ids or refs (or exact names) → ids; any that resolve to nothing
@@ -254,7 +266,41 @@ final class ConnectorToolRegistry {
            let program = dataManager.programs.first(where: { $0.id == programId }) {
             brief["program"] = program.name
         }
+        if OrganizationStore.hasSeveral { brief["organization"] = organizationName(dataManager.organizationScope.of(student)) }
         return brief
+    }
+
+    // MARK: Organizations (11 Dec 2026, ORGANIZATIONS.md)
+
+    func organizationName(_ id: UUID) -> String {
+        OrganizationStore.identity(for: id).displayName(chinese: false)
+    }
+
+    /// The organization a caller named (name, Chinese name, short name or a
+    /// short ref). nil when none was given.
+    func findOrganization(_ value: Any?) throws -> UUID? {
+        guard let raw = (value as? String)?.trimmingCharacters(in: .whitespaces), !raw.isEmpty else { return nil }
+        let orgs = OrganizationStore.organizations
+        if let id = Self.resolve(raw, in: orgs.map(\.id)) { return id }
+        let exact = orgs.filter { [$0.identity.name, $0.identity.chineseName, $0.identity.shortName]
+            .contains { $0.caseInsensitiveCompare(raw) == .orderedSame } }
+        if exact.count == 1 { return exact[0].id }
+        let hits = orgs.filter { $0.identity.name.localizedCaseInsensitiveContains(raw) || $0.identity.chineseName.contains(raw) }
+        if hits.count == 1 { return hits[0].id }
+        throw ConnectorToolError.notFound("No single organization matches \"\(raw)\". Organizations: "
+            + orgs.map { "\(organizationName($0.id)) [\(Self.ref($0.id))]" }.joined(separator: ", "))
+    }
+
+    /// The organization of something new that no class or team decides:
+    /// the one named, else home when there is
+    /// only one — and with several and none named, a refusal that lists them.
+    func organizationForNew(_ value: Any?) throws -> UUID? {
+        if let named = try findOrganization(value) { return named }
+        // Never whatever the Mac's screen happens to show: with one
+        // organization it is home, with several it must be named.
+        if !OrganizationStore.hasSeveral { return OrganizationStore.recordId }
+        throw ConnectorToolError.badArguments("There are several organizations — pass organization: "
+            + OrganizationStore.organizations.map { organizationName($0.id) }.joined(separator: " or "))
     }
 
     func sessionBrief(_ session: SessionEvent) -> [String: Any] {
@@ -270,6 +316,7 @@ final class ConnectorToolRegistry {
            let program = dataManager.programs.first(where: { $0.id == programId }) {
             brief["program"] = program.name
         }
+        if OrganizationStore.hasSeveral { brief["organization"] = organizationName(dataManager.organizationScope.of(session)) }
         return brief
     }
 
@@ -307,13 +354,17 @@ final class ConnectorToolRegistry {
             // ---------------- READ ----------------
             ConnectorTool(
                 name: "search_athletes",
-                description: "Search the roster by name in English, 中文, or pinyin (e.g. 'cai' finds 蔡一铭). Returns brief matches with athlete_id.",
-                schema: objectSchema(["query": ["type": "string", "description": "Name fragment in any script, or empty for all"]], []),
+                description: "Search the roster by name in English, 中文, or pinyin (e.g. 'cai' finds 蔡一铭). Returns brief matches with athlete_id. With several organizations each match names its organization; organization narrows to one.",
+                schema: objectSchema(["query": ["type": "string", "description": "Name fragment in any script, or empty for all"],
+                                      "organization": ["type": "string", "description": "Only this organization's athletes (optional)"]], []),
                 category: .read,
                 run: { [self] args in
                     let query = (args["query"] as? String) ?? ""
+                    let org = try findOrganization(args["organization"])
+                    let scope = dataManager.organizationScope
                     let matches = dataManager.students.filter {
-                        query.isEmpty || NameIndex.cached(name: $0.name, secondary: $0.chineseName).matches(query)
+                        (query.isEmpty || NameIndex.cached(name: $0.name, secondary: $0.chineseName).matches(query))
+                            && (org == nil || scope.of($0) == org)
                     }
                     let list = matches.prefix(25).map { studentBrief($0) }
                     return ConnectorToolResult(
@@ -369,14 +420,19 @@ final class ConnectorToolRegistry {
                     "to": ["type": "string", "description": "ISO date, default +7 days"],
                     "status": ["type": "string"],
                     "program": ["type": "string"],
+                    "organization": ["type": "string", "description": "Only this organization's sessions (optional)"],
                 ], []),
                 category: .read,
                 run: { [self] args in
+                    let orgFilter = try findOrganization(args["organization"])
                     let from = Self.parseDate(args["from"] as? String)
                         ?? Calendar.current.startOfDay(for: Date())
                     let to = Self.parseDate(args["to"] as? String)
                         ?? Calendar.current.date(byAdding: .day, value: 7, to: from)!
-                    var sessions = dataManager.sessionEvents.filter { $0.date >= from && $0.date <= to }
+                    let orgScope = dataManager.organizationScope
+                    var sessions = dataManager.sessionEvents.filter {
+                        $0.date >= from && $0.date <= to && (orgFilter == nil || orgScope.of($0) == orgFilter)
+                    }
                     if let status = args["status"] as? String {
                         sessions = sessions.filter { $0.status.rawValue == status }
                     }
@@ -423,16 +479,20 @@ final class ConnectorToolRegistry {
 
             ConnectorTool(
                 name: "list_programs",
-                description: "All programs with type, status, and enrolled count.",
-                schema: objectSchema([:], []),
+                description: "All programs (classes) with type, status, enrolled count and — with several organizations — the organization each belongs to.",
+                schema: objectSchema(["organization": ["type": "string", "description": "Only this organization's classes (optional)"]], []),
                 category: .read,
-                run: { [self] _ in
-                    let list = dataManager.programs.map { program -> [String: Any] in
-                        ["program_id": Self.ref(program.id),
+                run: { [self] args in
+                    let orgFilter = try findOrganization(args["organization"])
+                    let scope = dataManager.organizationScope
+                    let list = dataManager.programs.filter { orgFilter == nil || scope.of($0) == orgFilter }.map { program -> [String: Any] in
+                        var row: [String: Any] = ["program_id": Self.ref(program.id),
                          "name": program.name,
                          "type": program.programType.rawValue,
                          "status": program.status.rawValue,
                          "enrolled": program.enrolledStudentIds.count]
+                        if OrganizationStore.hasSeveral { row["organization"] = organizationName(scope.of(program)) }
+                        return row
                     }
                     return ConnectorToolResult(payload: Self.encode(["programs": list]),
                                                summary: "listed \(list.count) programs")
@@ -492,6 +552,7 @@ final class ConnectorToolRegistry {
                     "program": ["type": "string"],
                     "athlete_ids": ["type": "array", "items": ["type": "string"]],
                     "notes": ["type": "string", "description": "The session's notes: what was worked on, how it went"],
+                    "organization": ["type": "string", "description": "Only for a session with NO program, when there are several organizations (a program's session follows the program)"],
                 ], ["title", "starts"]),
                 category: .sessionWrite,
                 run: { [self] args in
@@ -503,6 +564,10 @@ final class ConnectorToolRegistry {
                     let program = try (args["program"] as? String).map { try findProgram($0) }
                     let given = try resolveAthletes(args["athlete_ids"] as? [String] ?? [])
                     let attendees = given.isEmpty ? (program?.enrolledStudentIds ?? []) : given
+                    // A one-off belongs to an organization; a program's session follows it.
+                    let organization = program == nil ? try organizationForNew(args["organization"]) : nil
+                    try refuseOtherOrganization(given, program.map { dataManager.organizationScope.of($0) }
+                                                    ?? organization ?? OrganizationStore.recordId, "this session")
                     // Through the shared creation service, so the assistant
                     // gets the same phase derivation, venue default and series
                     // handling as the app — the rule that it never touches the
@@ -514,7 +579,8 @@ final class ConnectorToolRegistry {
                         title: title,
                         location: args["location"] as? String,
                         roster: attendees.isEmpty ? nil : attendees,
-                        createdByCoachId: dataManager.loggedInCoachId))
+                        createdByCoachId: dataManager.loggedInCoachId,
+                        organization: organization))
                     var session = result.session
                     if let notes = (args["notes"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), !notes.isEmpty {
                         session.notes = Self.appending(notes, to: session.notes)
@@ -614,6 +680,7 @@ final class ConnectorToolRegistry {
                     "school_grade": ["type": "string", "description": "School grade: K1–K3 kindergarten, P1–P6 primary (小学一至六年级), H1–H6 secondary (初一=H1, 初二=H2, 初三=H3, 高一=H4, 高二=H5, 高三=H6). It promotes itself each 1 September."],
                     "program": ["type": "string"],
                     "session_id": ["type": "string", "description": "ref from list_sessions"],
+                    "organization": ["type": "string", "description": "With several organizations: which one (a program given decides it)"],
                 ], []),
                 category: .athleteWrite,
                 run: { [self] args in
@@ -630,6 +697,11 @@ final class ConnectorToolRegistry {
                     let session = (args["session_id"] as? String).flatMap { $0.isEmpty ? nil : $0 } != nil
                         ? try findSession(args) : nil
                     var student = Student(id: UUID(), name: name)
+                    // The program's organization, else the session's, else the one named / shown.
+                    let scope = dataManager.organizationScope
+                    let organization = try program.map { scope.of($0) } ?? session.map { scope.of($0) }
+                        ?? organizationForNew(args["organization"])
+                    student.organizationId = SwiftDataManager.storedOrganization(organization)
                     if let chinese, !chinese.isEmpty { student.chineseName = chinese }
                     if let grade { student.setSchoolGrade(grade) }
                     dataManager.addStudent(student)
@@ -700,6 +772,7 @@ final class ConnectorToolRegistry {
                     let student = try findStudent(args)
                     let program = try findProgram(args["program"] as? String ?? "")
                     try refusePrivate(program)
+                    try refuseOtherOrganization([student.id], dataManager.organizationScope.of(program), program.name)
                     dataManager.addStudentEnrollment(studentId: student.id, programId: program.id)
                     return ConnectorToolResult(payload: Self.encode(["enrolled": true, "program": program.name]),
                                                summary: "\(student.displayName) → \(program.name)")
@@ -747,6 +820,7 @@ final class ConnectorToolRegistry {
                     if let programQuery = args["program"] as? String {
                         let program = try findProgram(programQuery)
                         try refusePrivate(program)
+                        try refuseOtherOrganization([student.id], dataManager.organizationScope.of(program), program.name)
                         newProgramId = program.id
                     } else if !(args["program"] is NSNull) {
                         throw ConnectorToolError.badArguments("program must be a program name or null")

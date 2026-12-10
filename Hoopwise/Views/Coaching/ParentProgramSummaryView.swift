@@ -38,7 +38,24 @@ struct ParentProgramSummaryView: View {
     init(program: Program, selectedPhase: MicroCycle? = nil) {
         self.program = program
         _notes = State(initialValue: ProgramGuideStore.notes(for: program.id))
-        _academyName = State(initialValue: ProgramGuideStore.academyName)
+        // The class's OWN organization's name (ORGANIZATIONS.md).
+        _academyName = State(initialValue: ProgramGuideStore.academyName(
+            for: SwiftDataManager.shared.organizationScope.of(program)))
+    }
+
+    /// Saves the name typed here onto the class's organization — never onto
+    /// the other one (the home organization keeps its device-local fallback).
+    private func saveAcademyName() {
+        let organization = dataManager.organizationScope.of(program)
+        if organization == OrganizationStore.recordId {
+            ProgramGuideStore.academyName = academyName
+            return
+        }
+        let trimmed = academyName.trimmingCharacters(in: .whitespacesAndNewlines)
+        var identity = OrganizationStore.identity(for: organization)
+        guard !trimmed.isEmpty, identity.name != trimmed else { return }
+        identity.name = trimmed
+        dataManager.saveOrganization(identity, logo: OrganizationStore.entry(for: organization).logoData, id: organization)
     }
 
     /// Re-read from the manager so edits made elsewhere are picked up.
@@ -82,7 +99,7 @@ struct ParentProgramSummaryView: View {
                                academyName: $academyName,
                                isChinese: isChinese) {
                 ProgramGuideStore.save(notes, for: program.id)
-                ProgramGuideStore.academyName = academyName
+                saveAcademyName()
                 regenerate()
             }
         }

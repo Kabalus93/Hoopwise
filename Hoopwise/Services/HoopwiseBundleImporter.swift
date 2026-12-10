@@ -20,6 +20,9 @@ import SwiftData
 /// safety net is the per-entity Version History that Phase 1 already wired.
 struct HoopwiseBundleImporter {
     let dataManager: SwiftDataManager
+    /// Where NEW athletes, coaches and venues go (ORGANIZATIONS.md); records
+    /// already here keep theirs. nil = home.
+    var organization: UUID? = nil
 
     static let supportedSchemaVersion = 1
 
@@ -264,6 +267,7 @@ struct HoopwiseBundleImporter {
                 // applyStudent overwrites every field — pass minimal required args.
                 let new = SDStudent(id: r.id, name: r.name)
                 applyStudent(r, to: new, isInsert: true)
+                new.organizationId = SwiftDataManager.storedOrganization(organization)
                 context.insert(new)
             }
             // Linked player + measurements
@@ -505,6 +509,7 @@ struct HoopwiseBundleImporter {
             } else {
                 let new = SDStaffCoach(id: r.id, name: r.name)
                 applyCoach(r, to: new)
+                new.organizationId = SwiftDataManager.storedOrganization(organization)
                 context.insert(new)
             }
         }
@@ -541,6 +546,7 @@ struct HoopwiseBundleImporter {
             } else {
                 let new = SDLocation(id: r.id, name: r.name)
                 applyLocation(r, to: new)
+                new.organizationId = SwiftDataManager.storedOrganization(organization)
                 context.insert(new)
             }
         }

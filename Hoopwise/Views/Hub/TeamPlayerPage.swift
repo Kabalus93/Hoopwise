@@ -608,11 +608,12 @@ struct PlayerPlaysShareSheet: View {
                 playName: play.name, category: play.category, court: play.court,
                 situation: play.situation, idea: play.concept, parts: PlaySheet.parts(of: play),
                 teamName: team.name, teamColor: UIColor(Color(hex: team.colorHex)),
-                academy: ProgramGuideStore.academyName,
+                academy: ProgramGuideStore.academyName(for: dataManager.organizationScope.of(team)),
                 roles: all.map { PlaySheet.Role(number: $0, name: cast?.person(for: $0)?.name) },
                 bubbles: faces ? (cast?.bubbles(photos: true) ?? [:]) : [:],
                 showsDefense: defenders ?? true, chinese: chinese)
             sheet.focus = role.role.number
+            sheet.organizationId = dataManager.organizationScope.of(team)
             sheet.focusName = cast?.person(for: role.role.number)?.name ?? playerName
             sheet.focusStandard = seat?.standard ?? role.role.standard
             sheet.focusDrills = seat?.drillNames ?? []

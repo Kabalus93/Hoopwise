@@ -430,6 +430,12 @@ private struct TransferImportView: View {
     }
 
     private func performImport(bundle: StudentTransferBundle) {
+        // With two organizations, athletes go into ONE: the one shown.
+        guard dataManager.organizationForNewRecords != nil else {
+            errorMessage = LocalizationManager.shared.currentLanguage == .chinese
+                ? "先用切换选择一个机构，再导入。" : "Choose one organization with the switch first, then import."
+            return
+        }
         let existingStudentIds = Set(dataManager.students.map(\.id))
         let existingPlayerIds = Set(dataManager.players.map(\.id))
         let existingContractIds = Set(dataManager.contracts.map(\.id))

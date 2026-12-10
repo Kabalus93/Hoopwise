@@ -49,6 +49,8 @@ struct PlaySheet {
     var teamName: String?
     var teamColor: UIColor
     var academy: String
+    /// The organization the sheet is printed for (ORGANIZATIONS.md): its logo.
+    var organizationId: UUID? = nil
     var roles: [Role]
     var bubbles: [Int: PlayBubble]
     var showsDefense: Bool
@@ -414,7 +416,7 @@ enum PlaySheetDocument {
         let team = sheet.teamName?.trimmingCharacters(in: .whitespaces) ?? ""
         if firstPage {
             let side: CGFloat = 25
-            if let logo = OrganizationStore.logo, logo.size.width > 0, logo.size.height > 0 {
+            if let logo = OrganizationStore.logo(for: sheet.organizationId), logo.size.width > 0, logo.size.height > 0 {
                 let ratio = logo.size.width / logo.size.height
                 let h = ratio > 2.5 ? side * 2.5 / ratio : side
                 let lw = h * ratio

@@ -852,6 +852,7 @@ struct StudentIntelligenceListView: View {
                 }
             }
             Spacer(minLength: 8)
+            OrganizationRowTag(organization: dataManager.scoped.scope.of(student))
             FormatBadge(format: dataManager.studentFormat(student), size: .mini)
         }
         .padding(.horizontal, 10)

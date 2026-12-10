@@ -226,6 +226,21 @@ struct ExportedAttendanceSnapshot: Codable {
 /// confirmation UI can surface it.
 struct HoopwiseBundleExporter {
     let dataManager: SwiftDataManager
+    /// ONE organization's athletes, coaches and venues (ORGANIZATIONS.md), so
+    /// a bundle shared with one organization's coaches never carries the
+    /// other's. nil = everything (only possible with one organization).
+    var organization: UUID? = nil
+
+    private func belongs(_ stored: UUID?) -> Bool {
+        guard let organization else { return true }
+        return dataManager.organizationScope.resolve(stored) == organization
+    }
+
+    private func coachBelongs(_ coach: SDStaffCoach) -> Bool {
+        guard organization != nil else { return true }
+        if coach.id == dataManager.cachedCoach.id || coach.id == dataManager.myStaffCoach?.id { return true }
+        return belongs(coach.organizationId)
+    }
 
     enum ExportError: Error {
         case noOwnerCoach
@@ -247,13 +262,15 @@ struct HoopwiseBundleExporter {
     /// struct without the `excludeFromExport` flag.
     func previewStats() -> BundleStats {
         let context = dataManager.modelContext
-        let allStudents = (try? context.fetch(FetchDescriptor<SDStudent>())) ?? []
+        let allStudents = ((try? context.fetch(FetchDescriptor<SDStudent>())) ?? []).filter { belongs($0.organizationId) }
         let included = allStudents.filter { !$0.excludeFromExport }
+        let coaches = ((try? context.fetch(FetchDescriptor<SDStaffCoach>())) ?? []).filter(coachBelongs)
+        let venues = ((try? context.fetch(FetchDescriptor<SDLocation>())) ?? []).filter { belongs($0.organizationId) }
         return BundleStats(
             studentCount: included.count,
             drillCount: dataManager.drills.count,
-            coachCount: dataManager.staffCoaches.count,
-            locationCount: dataManager.locations.count,
+            coachCount: coaches.count,
+            locationCount: venues.count,
             attendanceCount: included.count,
             excludedStudentCount: allStudents.count - included.count
         )
@@ -267,7 +284,7 @@ struct HoopwiseBundleExporter {
         let now = Date()
 
         // Students — only non-excluded
-        let allStudents = try context.fetch(FetchDescriptor<SDStudent>())
+        let allStudents = try context.fetch(FetchDescriptor<SDStudent>()).filter { belongs($0.organizationId) }
         let exportableStudents = allStudents.filter { !$0.excludeFromExport }
         let excludedCount = allStudents.count - exportableStudents.count
         let exportableStudentIds = Set(exportableStudents.map(\.id))
@@ -291,8 +308,8 @@ struct HoopwiseBundleExporter {
 
         // Drills, coaches, locations — all included as-is
         let drills = try context.fetch(FetchDescriptor<SDDrill>())
-        let staffCoaches = try context.fetch(FetchDescriptor<SDStaffCoach>())
-        let locations = try context.fetch(FetchDescriptor<SDLocation>())
+        let staffCoaches = try context.fetch(FetchDescriptor<SDStaffCoach>()).filter(coachBelongs)
+        let locations = try context.fetch(FetchDescriptor<SDLocation>()).filter { belongs($0.organizationId) }
 
         let exportedStudents = exportableStudents.map { sd -> ExportedStudent in
             ExportedStudent(

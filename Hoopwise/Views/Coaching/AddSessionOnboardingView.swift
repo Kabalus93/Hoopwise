@@ -409,7 +409,10 @@ struct AddSessionOnboardingView: View {
                             let trimmed = newLocationName.trimmingCharacters(in: .whitespaces)
                             guard !trimmed.isEmpty else { return }
                             var loc = Location(name: trimmed)
-                            loc.organizationId = SwiftDataManager.storedOrganization(dataManager.organizationForNewRecords)
+                            // The class's organization, else the one chosen for this one-off.
+                            let venueOrg = programId.map { dataManager.organizationScope.of(program: $0) }
+                                ?? organization ?? dataManager.organizationForNewRecords
+                            loc.organizationId = SwiftDataManager.storedOrganization(venueOrg)
                             dataManager.addLocation(loc)
                             locationId = loc.id
                             newLocationName = ""

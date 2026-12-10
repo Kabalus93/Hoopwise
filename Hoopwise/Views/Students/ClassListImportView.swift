@@ -28,12 +28,13 @@ struct ClassListImportView: View {
 
     private var plan: ClassList.Plan? {
         guard let sheet else { return nil }
+        // Matched against the organization shown only (ORGANIZATIONS.md).
         return ClassList.plan(sheet,
-                              students: dataManager.students,
-                              contracts: dataManager.contracts,
-                              programs: dataManager.programs,
-                              sessions: dataManager.sessionEvents,
-                              coaches: dataManager.staffCoaches,
+                              students: dataManager.scoped.students,
+                              contracts: dataManager.scoped.contracts,
+                              programs: dataManager.scoped.programs,
+                              sessions: dataManager.scoped.sessionEvents,
+                              coaches: dataManager.scoped.staffCoaches,
                               accountCoach: (dataManager.coach.id, dataManager.coach.name),
                               options: ClassList.Options(from: Calendar.current.startOfDay(for: Date()),
                                                          through: through))
@@ -44,6 +45,15 @@ struct ClassListImportView: View {
             Group {
                 if let importedSummary {
                     doneView(importedSummary)
+                } else if OrganizationStore.hasSeveral && dataManager.organizationForNewRecords == nil {
+                    // With two organizations a class list goes into ONE.
+                    ContentUnavailableView {
+                        Label(isChinese ? "先选择机构" : "Choose an organization first", systemImage: "building.2")
+                    } description: {
+                        Text(isChinese ? "上课名单只导入一个机构：选择要导入的机构。" : "A class list goes into one organization: pick which one.")
+                    } actions: {
+                        OrganizationSwitcher()
+                    }
                 } else if let plan {
                     preview(plan)
                 } else if let errorMessage {
@@ -236,7 +246,7 @@ struct ClassListImportView: View {
     }
 
     private func apply(_ plan: ClassList.Plan) {
-        imported = dataManager.applyClassListImport(plan)
+        imported = dataManager.applyClassListImport(plan, organization: dataManager.organizationForNewRecords)
         importedSummary = isChinese
             ? "已导入 \(plan.students.count) 名学员、\(plan.classes.count) 个班级、\(plan.sessionCount) 节课。"
             : "Imported \(plan.students.count) students, \(plan.classes.count) classes and \(plan.sessionCount) sessions."
@@ -246,10 +256,11 @@ struct ClassListImportView: View {
 /// Writes the class list for the share sheet (WeChat, Files, AirDrop).
 enum ClassListExport {
     static func file(dataManager: DataManager) throws -> URL {
-        let sheets = ClassList.export(programs: dataManager.programs,
-                                      students: dataManager.students,
-                                      contracts: dataManager.contracts,
-                                      coaches: dataManager.staffCoaches,
+        // The organization shown — both with Both (ORGANIZATIONS.md).
+        let sheets = ClassList.export(programs: dataManager.scoped.programs,
+                                      students: dataManager.scoped.students,
+                                      contracts: dataManager.scoped.contracts,
+                                      coaches: dataManager.scoped.staffCoaches,
                                       accountCoach: (dataManager.coach.id, dataManager.coach.name))
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent(ClassList.exportFilename())

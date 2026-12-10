@@ -22,7 +22,9 @@ extension DataManager {
                      period: AthleteCardFacts.Period = .live,
                      blend: SkillBlend.ClassBlend? = nil, shared: Bool = false) -> AthleteCardFacts {
         let student = withStoredFace(original).showingDrawnFace(in: shared ? .cardShared : .cardInApp)
-        let academy = ProgramGuideStore.academyName.trimmingCharacters(in: .whitespacesAndNewlines)
+        // The athlete's own organization's name and logo (ORGANIZATIONS.md).
+        let organization = organizationScope.of(student)
+        let academy = ProgramGuideStore.academyName(for: organization).trimmingCharacters(in: .whitespacesAndNewlines)
         let backdropHex: String
         switch backdrop {
         case .level: backdropHex = photoBackdropHex(for: student.id, program: levelProgram)
@@ -35,11 +37,13 @@ extension DataManager {
         let cached = blend ?? AthleteCardFacts.comparisonClass(of: student, in: programs).flatMap { program in
             program.enrolledStudentIds.contains(student.id) ? classBlends[program.id] : nil
         }
-        return AthleteCardFacts.make(
+        var facts = AthleteCardFacts.make(
             student: student, players: players, programs: programs, sessions: sessionEvents, drills: drills,
             categoryHex: ageCategory(for: student)?.colorHex ?? "#007AFF",
             coach: coach.name, academy: academy, coachLine: coachLine, backdropHex: backdropHex,
             blend: cached, now: now, period: period)
+        facts.organizationId = organization
+        return facts
     }
 
     /// The class an athlete's card is compared with (as AthleteCardFacts picks it).

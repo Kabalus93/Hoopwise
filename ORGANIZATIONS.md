@@ -9,8 +9,37 @@ its own coaches, athletes, classes, sessions, venues and money. The drills
 library and the plays are shared. He wants to see one organization or both
 (Settings, and the Sessions page).
 
-Nothing in this file is built yet. Read it top to bottom before starting any
-phase. Each phase ends with a check that must pass before the next one starts.
+## Status — 11 December 2026 (overnight, Luther: "accept all … you're in charge")
+
+Luther accepted every recommendation below and approved the schema change.
+Everything that existed belongs to organization 1 (the home organization);
+nothing from the second organization exists yet.
+
+BUILT: phases 0–6 (commits on `claude/player-study` — the branch every
+session here commits to; a separate branch would have moved the checkout
+other sessions use). Phase 0's backup is
+`~/HoopwiseBackups/2026-12-11-before-organizations` (the iPhone's Production
+store, read-only) with a census file beside it. The Mac's store could not be
+copied from the terminal (macOS protects the app group); the iPhone copy is
+the same iCloud data.
+
+NOT DONE — PHASE 7, YOURS (the order matters):
+1. On the Mac, run the app once with `HOOPWISE_INIT_CLOUDKIT_SCHEMA=1` (I can
+   do this when you say so — it writes sample records to Development and
+   deletes them).
+2. YOU deploy the CloudKit schema Development → Production in CloudKit
+   Console.
+3. Only then: TestFlight builds (iOS + Mac). Install on the Mac first, then
+   the iPhone and iPad.
+4. Only when all three run it: Settings → Coaching → Organizations → Add an
+   organization.
+
+Known gaps (small, none touch data): notifications and widgets do not yet
+name the organization in their text; the video overlay templates and the
+game recap page draw no organization logo; Home's pinned teams and the Mac
+sidebar's Up Next list show both organizations whatever is selected.
+
+Read the rest top to bottom before changing anything here.
 
 ---
 

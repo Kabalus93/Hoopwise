@@ -166,6 +166,11 @@ struct ShotChartBreakdown: View {
 /// the numbers.
 struct SessionShotChartShareCard: View {
     let student: Student?
+    /// The athlete's organization, else the one shown (ORGANIZATIONS.md).
+    private var organization: UUID? {
+        let dm = SwiftDataManager.shared
+        return student.map { dm.organizationScope.of($0) } ?? dm.organizationSelection.organization
+    }
     let groupName: String
     let date: Date
     let zones: [ShotZoneValue?]
@@ -193,7 +198,7 @@ struct SessionShotChartShareCard: View {
             if colour == .bands { ShotChartLegend(forImage: true) }
             ShotChartBreakdown(name: chinese ? "本次训练" : "This session", zones: zones,
                                comparison: comparison, forImage: true, chinese: chinese)
-            Text(ProgramGuideStore.academyName)
+            Text(ProgramGuideStore.academyName(for: organization))
                 .withAcademyLogo(18, spacing: 6)
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(.black.opacity(0.45))
@@ -203,6 +208,7 @@ struct SessionShotChartShareCard: View {
         .frame(width: 600)
         .background(Color.white)
         .environment(\.colorScheme, .light)
+        .environment(\.academyOrganization, organization)
     }
 
     @MainActor

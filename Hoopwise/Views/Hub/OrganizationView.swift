@@ -186,6 +186,7 @@ struct OrganizationView: View {
             }
         }
         .navigationTitle(isChinese ? "教练与场馆" : "Staff & venues")
+        .toolbar { ToolbarItem(placement: .primaryAction) { OrganizationSwitcher(compact: true) } }
         .navigationBarTitleDisplayModeCompat(.large)
         .searchable(text: $searchText, prompt: isChinese ? "搜索教练、场地、学校" : "Search coaches, venues, schools")
         .sheet(isPresented: $showingAddCoach) { AddEditCoachView(coach: nil) }
@@ -365,9 +366,13 @@ struct OrganizationView: View {
 
     /// Sharing the organization's data with another coach, and taking
     /// theirs in — what leaves the device is said in the row and footer.
+    /// With two organizations a bundle is ONE organization's (the one shown).
+    private var bundleOrganization: UUID? { dataManager.organizationSelection.organization }
+    private var mustChooseOrganization: Bool { OrganizationStore.hasSeveral && bundleOrganization == nil }
+
     private var shareSection: some View {
-        let stats = HoopwiseBundleExporter(dataManager: dataManager).previewStats()
-        let canShare = !isExporting && stats.studentCount > 0
+        let stats = HoopwiseBundleExporter(dataManager: dataManager, organization: bundleOrganization).previewStats()
+        let canShare = !isExporting && stats.studentCount > 0 && !mustChooseOrganization
         return Section {
             Button(action: startExport) {
                 HStack(spacing: 12) {
@@ -376,7 +381,9 @@ struct OrganizationView: View {
                         Text(isChinese ? "共享组织数据…" : "Share organization data…")
                             .font(.body.weight(.medium))
                             .foregroundStyle(.primary)
-                        Text(isChinese
+                        Text(mustChooseOrganization
+                             ? (isChinese ? "先用顶部的切换选择一个机构" : "Choose one organization with the switch first")
+                             : isChinese
                              ? "\(stats.studentCount) 名学员 · \(stats.drillCount) 个训练 · \(stats.coachCount) 名教练 · \(stats.locationCount) 个场地"
                              : "\(stats.studentCount) athletes · \(stats.drillCount) drills · \(stats.coachCount) coaches · \(stats.locationCount) venues")
                             .font(.caption)
@@ -408,6 +415,7 @@ struct OrganizationView: View {
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
+            .disabled(mustChooseOrganization)
             .disabled(isAnalyzingImport)
         } header: {
             Text(isChinese ? "共享与导入" : "Share & import")
@@ -428,7 +436,7 @@ struct OrganizationView: View {
             defer { if accessing { url.stopAccessingSecurityScopedResource() } }
 
             do {
-                let importer = HoopwiseBundleImporter(dataManager: dataManager)
+                let importer = HoopwiseBundleImporter(dataManager: dataManager, organization: bundleOrganization)
                 let plan = try importer.analyze(url: url)
                 await MainActor.run {
                     importPlan = plan
@@ -447,7 +455,7 @@ struct OrganizationView: View {
         importPlan = nil
         Task {
             do {
-                let importer = HoopwiseBundleImporter(dataManager: dataManager)
+                let importer = HoopwiseBundleImporter(dataManager: dataManager, organization: bundleOrganization)
                 try importer.apply(plan)
                 await MainActor.run {
                     importSuccessMessage = importSuccessText(plan: plan)
@@ -481,7 +489,7 @@ struct OrganizationView: View {
         isExporting = true
         Task {
             do {
-                let exporter = HoopwiseBundleExporter(dataManager: dataManager)
+                let exporter = HoopwiseBundleExporter(dataManager: dataManager, organization: bundleOrganization)
                 let url = try exporter.exportToTempFile()
                 await MainActor.run {
                     pendingShare = ExportedBundleHandle(url: url)

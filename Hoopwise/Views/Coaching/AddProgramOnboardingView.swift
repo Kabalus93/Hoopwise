@@ -1187,7 +1187,7 @@ struct AddProgramOnboardingView: View {
     /// Athletes and venues of that organization only.
     private var organizationStudents: [Student] {
         guard OrganizationStore.hasSeveral, let org = chosenOrganization else { return dataManager.students }
-        let scope = dataManager.organizationScope
+        let scope = dataManager.organizationScope  // built once
         return dataManager.students.filter { scope.of($0) == org }
     }
 

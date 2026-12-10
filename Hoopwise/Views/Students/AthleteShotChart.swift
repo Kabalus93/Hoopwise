@@ -209,6 +209,8 @@ private struct SharedImage: Identifiable {
 /// player card when the app is in Chinese.
 private struct ShotChartShareCard: View {
     let student: Student
+    /// The athlete's organization (ORGANIZATIONS.md).
+    private var organization: UUID { SwiftDataManager.shared.organizationScope.of(student) }
     let data: AthleteShotChartData
     let colour: ShotChartColour
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
@@ -239,7 +241,7 @@ private struct ShotChartShareCard: View {
                         .font(.system(size: 13, weight: .semibold))
                 }
             }
-            Text(ProgramGuideStore.academyName)
+            Text(ProgramGuideStore.academyName(for: organization))
                 .withAcademyLogo(18, spacing: 6)
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(.black.opacity(0.45))
@@ -249,5 +251,6 @@ private struct ShotChartShareCard: View {
         .frame(width: 600)
         .background(Color.white)
         .environment(\.colorScheme, .light)
+        .environment(\.academyOrganization, organization)
     }
 }

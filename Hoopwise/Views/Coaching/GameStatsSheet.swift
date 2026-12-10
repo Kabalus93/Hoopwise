@@ -24,6 +24,8 @@ struct GameStatsSheetFacts {
     var title = ""
     var whenLine = ""
     var academy = ""
+    /// The session's organization (ORGANIZATIONS.md) — its logo on the page.
+    var organizationId: UUID?
     /// One game between two teams: the recap's paired rows.
     var comparison: [GameRecapFacts.Comparison] = []
     var chinese = false
@@ -39,7 +41,7 @@ struct GameStatsSheetFacts {
     @MainActor
     static func make(games: [SessionGame], session: SessionEvent?, name: (UUID) -> String?,
                      faces: [UUID: UIImage] = [:], advanced: Bool = true,
-                     chinese: Bool, dark: Bool = false) -> GameStatsSheetFacts {
+                     chinese: Bool, dark: Bool = false, organization: UUID? = nil) -> GameStatsSheetFacts {
         let now = Date()
         let host = session ?? SessionEvent(programId: nil, title: "", date: now, startTime: now,
                                            endTime: now.addingTimeInterval(3600), status: .completed, attendeeIds: [])
@@ -51,7 +53,8 @@ struct GameStatsSheetFacts {
             if let n = name(id), !n.isEmpty { f.names[id] = n }
         }
         f.faces = faces
-        f.academy = ProgramGuideStore.academyName
+        f.academy = ProgramGuideStore.academyName(for: organization)
+        f.organizationId = organization
         f.title = (session?.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
 
         var parts: [String] = []
@@ -207,7 +210,7 @@ struct GameStatsSheetPage: View {
 
     private var topLine: some View {
         HStack(alignment: .center) {
-            Text(facts.academy).withAcademyLogo(16, spacing: 5)
+            Text(facts.academy).withAcademyLogo(16, spacing: 5).environment(\.academyOrganization, facts.organizationId)
                 .font(cond(11, .semibold)).foregroundStyle(soft).lineLimit(1)
             Spacer(minLength: 8)
             Text(zh ? "技术统计" : "GAME STATS")
@@ -620,7 +623,8 @@ struct GameStatsShareSheet: View {
         let zh = AreaLanguage.isChinese(.gameRecap)
         return GameStatsSheetFacts.make(games: played.filter { chosen.contains($0.id) }, session: session,
                                         name: { name($0, chinese: zh) }, faces: showsPhotos ? faces : [:],
-                                        advanced: advanced, chinese: zh, dark: dark)
+                                        advanced: advanced, chinese: zh, dark: dark,
+                                        organization: session.map { SwiftDataManager.shared.organizationScope.of($0) })
     }
 
     var body: some View {

@@ -306,7 +306,8 @@ extension SwiftDataManager {
     func organizationMovePlan(forProgram program: Program, to destination: UUID) -> OrganizationMovePlan {
         let scope = organizationScope
         let from = scope.of(program)
-        let others = programs.filter { $0.id != program.id && scope.of($0) == from && $0.status != .archived }
+        // Archived classes count too: an athlete still on one stays with it.
+        let others = programs.filter { $0.id != program.id && scope.of($0) == from }
         let staying = Set(others.flatMap(\.enrolledStudentIds))
         let movers = students.filter { program.enrolledStudentIds.contains($0.id) && !staying.contains($0.id) && scope.of($0) == from }
         let kept = program.enrolledStudentIds.count - movers.count
@@ -325,12 +326,22 @@ extension SwiftDataManager {
         let scope = organizationScope
         let from = scope.of(student)
         let classes = programs.filter { $0.enrolledStudentIds.contains(student.id) && scope.of($0) == from }
+        // Their OWN private class (only them on it) goes with them, so their
+        // private lessons and bundles follow — it is theirs, not a group's.
+        let ownPrivate = SessionCreation.privatePrograms(for: student.id, in: classes)
+            .filter { $0.enrolledStudentIds == [student.id] }
+        let groupClasses = classes.filter { c in !ownPrivate.contains { $0.id == c.id } }
         var lines = [isChinese ? "学员 \(student.primaryDisplayName)" : student.primaryDisplayName]
-        if !classes.isEmpty {
-            lines.append(isChinese ? "仍在原机构的 \(classes.count) 个训练班名单上（训练班不移动）"
-                                   : "Still on \(classes.count) class roster(s) there — the classes do not move")
+        if !ownPrivate.isEmpty {
+            let lessons = sessionEvents.filter { s in ownPrivate.contains { $0.id == s.programId } }.count
+            lines.append(isChinese ? "他们自己的私教课（\(lessons) 节）和课包一起移动"
+                                   : "Their own private lessons (\(lessons)) and bundles move with them")
         }
-        return OrganizationMovePlan(members: [.student(student.id)], lines: lines)
+        if !groupClasses.isEmpty {
+            lines.append(isChinese ? "仍在原机构的 \(groupClasses.count) 个训练班名单上（训练班不移动）"
+                                   : "Still on \(groupClasses.count) class roster(s) there — those classes do not move")
+        }
+        return OrganizationMovePlan(members: [.student(student.id)] + ownPrivate.map { .program($0.id) }, lines: lines)
     }
 
 }

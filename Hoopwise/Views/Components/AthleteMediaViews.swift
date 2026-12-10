@@ -399,9 +399,10 @@ struct AthletePostComposer: View {
         let program = dataManager.programs.first { $0.id == student.programId }
         var made = AthletePostFacts.make(student: student, jersey: dataManager.player(for: student.id)?.jerseyNumber,
                                      colorHex: program?.colorHex ?? "#2A78D6",
-                                     academy: ProgramGuideStore.academyName,
+                                     academy: ProgramGuideStore.academyName(for: dataManager.organizationScope.of(student)),
                                      sessions: dataManager.sessionEvents, source: source, chinese: chinese)
         made.age = turning
+        made.organizationId = dataManager.organizationScope.of(student)
         return made
     }
 

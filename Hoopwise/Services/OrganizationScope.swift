@@ -119,7 +119,14 @@ enum OrganizationSelection: Equatable, Hashable {
     case all
     case only(UUID)
 
-    static let key = "organization.selection"
+    /// The demo copy on the Mac shares the real app's preferences (CLAUDE.md),
+    /// so a demo store keeps its own key.
+    static var key: String {
+        #if DEBUG
+        if ScreenshotStore.url != nil { return "organization.selection.demo" }
+        #endif
+        return "organization.selection"
+    }
 
     static var stored: OrganizationSelection {
         let raw = UserDefaults.standard.string(forKey: key) ?? "all"

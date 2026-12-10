@@ -42,12 +42,20 @@ extension SwiftDataManager {
             let legacy = ProgramGuideStore.legacyAcademyName.trimmingCharacters(in: .whitespacesAndNewlines)
             if !legacy.isEmpty && !isEphemeralTestInstance {
                 home.identity.name = legacy
-                if !isDemoStore { saveOrganization(home.identity, logo: home.logoData); return }
+                if !isDemoStore { saveOrganization(home.identity, logo: home.logoData) }
             }
         }
         byId[home.id] = home
         let before = OrganizationStore.organizations
         OrganizationStore.setAll(Array(byId.values))
+        // A selection naming an organization deleted elsewhere goes back to
+        // Both — it must never hand its dead id to new records.
+        let known = Set(OrganizationStore.organizations.map(\.id))
+        if organizationSelection.normalized(known: known) != organizationSelection {
+            OrganizationSelection.store(.all)
+            organizationSelection = .all
+            organizationProjectionStale = true
+        }
         if before != OrganizationStore.organizations {
             objectWillChange.send()
             organizationProjectionStale = true
@@ -150,7 +158,9 @@ extension SwiftDataManager {
     /// the one shown, else — with Both shown — nil (the caller must ask when
     /// there are several; with one organization it is home).
     var organizationForNewRecords: UUID? {
-        if let id = organizationSelection.organization { return id }
+        if let id = organizationSelection.organization {
+            return OrganizationStore.organizations.contains { $0.id == id } ? id : nil
+        }
         return OrganizationStore.hasSeveral ? nil : OrganizationStore.recordId
     }
 
