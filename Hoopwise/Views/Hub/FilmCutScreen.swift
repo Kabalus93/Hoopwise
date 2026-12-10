@@ -18,6 +18,10 @@ private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chi
 
 struct FilmCutScreen: View {
     let filmId: UUID
+    /// Opened from a reel: each clip added also goes at the end of it.
+    var reelId: UUID? = nil
+    /// Where the playhead starts (film seconds).
+    var startAt: Double? = nil
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
     @State private var playback = ClipPlayback()
@@ -324,7 +328,8 @@ struct FilmCutScreen: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
             Button { save(film, valid) } label: {
-                Text(editing == nil ? (isChinese ? "添加片段" : "Add clip") : (isChinese ? "保存修改" : "Save changes"))
+                Text(editing != nil ? (isChinese ? "保存修改" : "Save changes")
+                     : (reelId != nil ? (isChinese ? "加到剪辑里" : "Add to the reel") : (isChinese ? "添加片段" : "Add clip")))
                     .font(.body.weight(.semibold))
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
@@ -491,6 +496,7 @@ struct FilmCutScreen: View {
         video = av
         await playback.load(av)
         playback.pause()
+        if let startAt { playback.seek(to: startAt) }
         // The film's length, read once (a film added without it).
         if film.duration <= 0, playback.duration > 0 {
             let length = playback.duration
@@ -545,6 +551,10 @@ struct FilmCutScreen: View {
                           start: valid.start, end: valid.end, tags: tags, result: result,
                           createdAt: old?.createdAt ?? Date())
         dataManager.saveCut(cut, in: filmId)
+        if old == nil, let reelId, let stored = dataManager.studyFilm(filmId), let saved = stored.cut(cut.id) {
+            let clip = ReelClip(cut: saved, of: stored)
+            dataManager.setReel(reelId) { $0.clips.append(clip) }
+        }
         if old == nil {
             startNew()
         } else {

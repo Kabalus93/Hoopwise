@@ -629,6 +629,7 @@ class SwiftDataManager: ObservableObject {
         loadPlayFootage()
         loadPlayerStudy()
         loadFilms()
+        loadReels()
         
         // Run one-time migrations
         migrateSessionDurationsTo30()
@@ -887,6 +888,7 @@ class SwiftDataManager: ObservableObject {
             loadPlayFootage()
             loadPlayerStudy()
             loadFilms()
+            loadReels()
         } catch {
             debugLog("❌ Failed to refresh caches: \(error)")
             errorMessage = "Failed to load data: \(error.localizedDescription)"
@@ -5232,8 +5234,9 @@ class SwiftDataManager: ObservableObject {
             loadPlayFootage()
             // … or a studied player (9 Dec 2026).
             loadPlayerStudy()
-            // … or a film (10 Dec 2026).
+            // … or a film or a reel (10 Dec 2026).
             loadFilms()
+            loadReels()
 
             let sdMeasurements = try modelContext.fetch(FetchDescriptor<SDMeasurement>())
             cachedMeasurements = sdMeasurements.map { $0.toStruct() }

@@ -1,0 +1,255 @@
+import Foundation
+import AVFoundation
+import Photos
+import Observation
+import UIKit
+
+// A REEL AS ONE VIDEO (Film Study, 10 Dec 2026). `ReelComposition.build`
+// lays the reel's segments (ReelTimeline) on one AVMutableComposition: each
+// clip's part of its film at its speed, each freeze as one frame held for its
+// hold, the film's sound only where a clip has it on, the voice-over on its
+// own track. Every film is turned upright and fitted (or filled) into one
+// picture size. The editor plays it (ReelPlayback); the export (step 4)
+// renders the same composition with the drawings burned in.
+
+@MainActor
+enum ReelComposition {
+    struct Built {
+        let composition: AVMutableComposition
+        let videoComposition: AVMutableVideoComposition
+        let duration: Double
+        let renderSize: CGSize
+    }
+
+    /// The film behind every clip of the reel, by the clip's media (resolved on
+    /// this device; a film not in Photos here is left out).
+    static func assets(for reel: StudyReel, cache: [String: AVAsset] = [:]) async -> [String: AVAsset] {
+        var out = cache
+        for clip in reel.clips where out[clip.media.localId] == nil {
+            guard let found = PhotoVault.assets(for: [clip.media]).first?.asset,
+                  let av = await VideoPost.asset(for: found) else { continue }
+            out[clip.media.localId] = av
+        }
+        return out
+    }
+
+    static func build(_ reel: StudyReel, assets: [String: AVAsset], render: CGSize, fill: Bool = false,
+                      voice: URL? = nil) async throws -> Built {
+        let timeline = ReelTimeline(reel)
+        let composition = AVMutableComposition()
+        guard let video = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else {
+            throw NSError(domain: "Reel", code: 1)
+        }
+        let sound = composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)
+        let layer = AVMutableVideoCompositionLayerInstruction(assetTrack: video)
+        let scale: CMTimeScale = 600
+        var cursor = CMTime.zero
+        var frameRate: Float = 30
+
+        for segment in timeline.segments {
+            let clip = reel.clips[segment.clip]
+            let length = CMTime(seconds: segment.length, preferredTimescale: scale)
+            guard length > .zero else { continue }
+            guard let asset = assets[clip.media.localId],
+                  let source = try? await asset.loadTracks(withMediaType: .video).first else {
+                // A film not on this device: black for its time.
+                video.insertEmptyTimeRange(CMTimeRange(start: cursor, duration: length))
+                cursor = cursor + length
+                continue
+            }
+            let total = (try? await asset.load(.duration))?.seconds ?? 0
+            let natural = (try? await source.load(.naturalSize)) ?? render
+            let preferred = (try? await source.load(.preferredTransform)) ?? .identity
+            let rate = (try? await source.load(.nominalFrameRate)) ?? 30
+            if rate > 0 { frameRate = max(frameRate, min(rate, 60)) }
+            let frame = 1.0 / Double(rate > 0 ? rate : 30)
+            let transform = fill ? VideoPost.fill(natural: natural, preferred: preferred, into: render)
+                                 : fit(natural: natural, preferred: preferred, into: render)
+            layer.setTransform(transform, at: cursor)
+
+            let piece: CMTimeRange
+            switch segment.kind {
+            case .film(let from, let to):
+                let a = max(0, min(from, total)), b = max(a, min(to, total))
+                piece = CMTimeRange(start: CMTime(seconds: a, preferredTimescale: scale),
+                                    end: CMTime(seconds: b, preferredTimescale: scale))
+            case .freeze(_, let at):
+                let a = max(0, min(at, max(0, total - frame)))
+                piece = CMTimeRange(start: CMTime(seconds: a, preferredTimescale: scale),
+                                    duration: CMTime(seconds: frame, preferredTimescale: scale))
+            }
+            guard piece.duration > .zero else {
+                video.insertEmptyTimeRange(CMTimeRange(start: cursor, duration: length))
+                cursor = cursor + length
+                continue
+            }
+            do {
+                try video.insertTimeRange(piece, of: source, at: cursor)
+                video.scaleTimeRange(CMTimeRange(start: cursor, duration: piece.duration), toDuration: length)
+            } catch {
+                video.insertEmptyTimeRange(CMTimeRange(start: cursor, duration: length))
+            }
+            if case .film = segment.kind, clip.sound, let sound,
+               let audio = try? await asset.loadTracks(withMediaType: .audio).first {
+                if (try? sound.insertTimeRange(piece, of: audio, at: cursor)) != nil {
+                    sound.scaleTimeRange(CMTimeRange(start: cursor, duration: piece.duration), toDuration: length)
+                }
+            }
+            cursor = cursor + length
+        }
+
+        if let voice, let place = reel.voice,
+           let track = try? await AVURLAsset(url: voice).loadTracks(withMediaType: .audio).first,
+           let voiceTrack = composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) {
+            let voiceLength = (try? await AVURLAsset(url: voice).load(.duration)) ?? .zero
+            let room = CMTime(seconds: max(0, timeline.duration - place.start), preferredTimescale: scale)
+            let span = CMTimeMinimum(voiceLength, room)
+            if span > .zero {
+                try? voiceTrack.insertTimeRange(CMTimeRange(start: .zero, duration: span), of: track,
+                                                at: CMTime(seconds: place.start, preferredTimescale: scale))
+            }
+        }
+
+        let instruction = AVMutableVideoCompositionInstruction()
+        instruction.timeRange = CMTimeRange(start: .zero, duration: cursor)
+        instruction.layerInstructions = [layer]
+        let videoComposition = AVMutableVideoComposition()
+        videoComposition.renderSize = render
+        videoComposition.frameDuration = CMTime(value: 1, timescale: CMTimeScale(frameRate.rounded()))
+        videoComposition.instructions = [instruction]
+        return Built(composition: composition, videoComposition: videoComposition,
+                     duration: cursor.seconds, renderSize: render)
+    }
+
+    /// The transform that turns a track upright and fits it inside `render`,
+    /// centred (black bars where the shapes differ).
+    nonisolated static func fit(natural: CGSize, preferred: CGAffineTransform, into render: CGSize) -> CGAffineTransform {
+        let oriented = CGRect(origin: .zero, size: natural).applying(preferred)
+        let upright = preferred.concatenating(CGAffineTransform(translationX: -oriented.minX, y: -oriented.minY))
+        let w = abs(oriented.width), h = abs(oriented.height)
+        guard w > 0, h > 0 else { return preferred }
+        let s = min(render.width / w, render.height / h)
+        return upright
+            .concatenating(CGAffineTransform(scaleX: s, y: s))
+            .concatenating(CGAffineTransform(translationX: (render.width - w * s) / 2, y: (render.height - h * s) / 2))
+    }
+}
+
+/// The reel playing in the editor: one AVPlayer over the composition, rebuilt
+/// when the reel changes (keeping where it was).
+@MainActor
+@Observable
+final class ReelPlayback {
+    let player = AVPlayer()
+    private(set) var time: Double = 0
+    private(set) var duration: Double = 0
+    private(set) var isPlaying = false
+    private(set) var isMuted = false
+    private(set) var loading = true
+    /// The films not in Photos on this device.
+    private(set) var missing = 0
+    /// Repeat this part of the reel while playing.
+    var loop: ClosedRange<Double>?
+    /// Seconds a frame lasts on the reel.
+    let frame = 1.0 / 30
+
+    @ObservationIgnored private var assets: [String: AVAsset] = [:]
+    @ObservationIgnored private var observer: Any?
+    @ObservationIgnored private var generation = 0
+    @ObservationIgnored private var built: StudyReel?
+    @ObservationIgnored private var statusWatch: NSKeyValueObservation?
+
+    static let render = CGSize(width: 1920, height: 1080)
+
+    /// Loads (or reloads) the reel; the playhead stays where it was.
+    func load(_ reel: StudyReel, voice: URL?) async {
+        guard reel != built || player.currentItem == nil else { return }
+        generation += 1
+        let mine = generation
+        let keep = time
+        let wasPlaying = isPlaying
+        assets = await ReelComposition.assets(for: reel, cache: assets)
+        guard mine == generation else { return }
+        missing = reel.clips.filter { assets[$0.media.localId] == nil }.count
+        guard let made = try? await ReelComposition.build(reel, assets: assets, render: Self.render, voice: voice),
+              mine == generation else { loading = false; return }
+        built = reel
+        let item = AVPlayerItem(asset: made.composition)
+        item.videoComposition = made.videoComposition
+        item.audioTimePitchAlgorithm = .timeDomain
+        if let observer { player.removeTimeObserver(observer) }
+        player.replaceCurrentItem(with: item)
+        player.isMuted = isMuted
+        // A safety net: if the composed picture cannot be played (the
+        // simulator never can, -12784), play the clips without the
+        // fitting step rather than nothing.
+        let composition = made.composition
+        statusWatch = item.observe(\.status, options: [.new]) { [weak self] item, _ in
+            guard item.status == .failed, item.videoComposition != nil else { return }
+            debugLog("🎞️ reel item failed: \(String(describing: item.error)) — retrying unfitted")
+            DispatchQueue.main.async {
+                guard let self, self.player.currentItem === item else { return }
+                let plain = AVPlayerItem(asset: composition)
+                plain.audioTimePitchAlgorithm = .timeDomain
+                let at = self.time
+                self.player.replaceCurrentItem(with: plain)
+                self.seek(to: at)
+            }
+        }
+        player.actionAtItemEnd = .pause
+        duration = made.duration
+        observer = player.addPeriodicTimeObserver(forInterval: CMTime(value: 1, timescale: 30), queue: .main) { [weak self] now in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.time = min(max(0, now.seconds), self.duration)
+                if self.isPlaying, let loop = self.loop, self.time >= loop.upperBound {
+                    self.seek(to: loop.lowerBound)
+                } else if self.isPlaying, self.time >= self.duration - 0.02 {
+                    self.isPlaying = false
+                }
+            }
+        }
+        loading = false
+        seek(to: min(keep, duration))
+        if wasPlaying { play() }
+    }
+
+    func play() {
+        guard player.currentItem != nil, duration > 0 else { return }
+        if time >= duration - 0.05 { seek(to: loop?.lowerBound ?? 0) }
+        player.rate = 1
+        isPlaying = true
+    }
+
+    func pause() {
+        player.pause()
+        isPlaying = false
+    }
+
+    func toggle() { isPlaying ? pause() : play() }
+
+    func seek(to seconds: Double) {
+        let t = min(max(0, seconds), max(0, duration))
+        time = t
+        player.seek(to: CMTime(seconds: t, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
+    }
+
+    func step(_ frames: Int) {
+        pause()
+        seek(to: time + Double(frames) * frame)
+    }
+
+    func setMuted(_ muted: Bool) {
+        isMuted = muted
+        player.isMuted = muted
+    }
+
+    func stop() {
+        pause()
+        if let observer { player.removeTimeObserver(observer) }
+        observer = nil
+        player.replaceCurrentItem(with: nil)
+        built = nil
+        generation += 1
+    }
+}

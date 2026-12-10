@@ -32,6 +32,7 @@ struct FilmStudyScreen: View {
     @State private var showingPhotos = false
     @State private var importingFiles = false
     @State private var opened: StudyFilm?
+    @State private var openedReel: StudyReel?
     @State private var access = PhotoVault.hasAccess
     @State private var width: CGFloat = 0
 
@@ -72,6 +73,7 @@ struct FilmStudyScreen: View {
         }
         .vaultFileImport(isPresented: $importingFiles) { ids in add(ids) }
         .navigationDestination(item: $opened) { film in FilmCutScreen(filmId: film.id) }
+        .navigationDestination(item: $openedReel) { reel in ReelScreen(reelId: reel.id) }
         .task { if !access && !films.isEmpty { access = await PhotoVault.requestAccess() } }
         #if DEBUG
         // HOOPWISE_FILM_DEMO=1 (demo store only): the newest library video as a
@@ -84,6 +86,10 @@ struct FilmStudyScreen: View {
             if env["HOOPWISE_FILM_OPEN"] == "1", let first = dataManager.studyFilms.first {
                 try? await Task.sleep(for: .seconds(0.6))
                 opened = first
+            }
+            if env["HOOPWISE_REEL_OPEN"] == "1", let first = dataManager.studyReels.first(where: { $0.title == FilmStudyDemo.reelTitle }) {
+                try? await Task.sleep(for: .seconds(0.6))
+                openedReel = first
             }
         }
         #endif
@@ -133,6 +139,7 @@ struct FilmStudyScreen: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .filmGlass(.regular, in: .rect(cornerRadius: 22))
             } else {
+                reelsSection
                 sectionHeader(isChinese ? "录像 · 点一段开始剪辑" : "FILMS · TAP ONE TO START CUTTING")
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: 14, alignment: .top)], spacing: 16) {
                     ForEach(films) { film in
@@ -158,6 +165,41 @@ struct FilmStudyScreen: View {
                 }
             }
         }
+    }
+
+    /// The reels to keep editing, and a new one.
+    @ViewBuilder
+    private var reelsSection: some View {
+        let reels = dataManager.studyReels
+        HStack {
+            sectionHeader(isChinese ? "继续编辑" : "CONTINUE EDITING")
+            Spacer()
+            Button { newReel() } label: { Label(isChinese ? "新剪辑" : "New reel", systemImage: "plus") }
+                .font(.footnote.weight(.semibold))
+                .accessibilityIdentifier("reel.new")
+        }
+        if reels.isEmpty {
+            Text(isChinese ? "剪辑把多个片段（也可以来自不同录像）连在一起，可以定格、标注、配旁白，再发送出去。"
+                           : "A reel puts clips end to end — from one film or several — to freeze, draw on, talk over and send.")
+                .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        } else {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(reels) { reel in
+                        Button { openedReel = reel } label: { ReelCard(reel: reel, access: access) }
+                            .buttonStyle(.plain)
+                            .accessibilityElement(children: .combine)
+                            .accessibilityIdentifier("reel.card")
+                    }
+                }
+            }
+        }
+    }
+
+    private func newReel() {
+        let reel = StudyReel(title: Reels.defaultTitle(chinese: isChinese, count: dataManager.studyReels.count))
+        dataManager.addReel(reel)
+        openedReel = reel
     }
 
     private func sectionHeader(_ text: String) -> some View {
@@ -205,6 +247,45 @@ struct FilmStudyScreen: View {
             }
             if made.count == 1 { opened = made[0] }
         }
+    }
+}
+
+/// A reel to keep editing: its first clip's picture, name and counts.
+private struct ReelCard: View {
+    let reel: StudyReel
+    let access: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ZStack {
+                Color(.tertiarySystemFill)
+                if access, let media = reel.clips.first?.media, let asset = PhotoVault.assets(for: [media]).first?.asset {
+                    VaultThumbnail(asset: asset, side: 420)
+                } else {
+                    Image(systemName: "film.stack").font(.title2).foregroundStyle(.tertiary)
+                }
+            }
+            .frame(width: 220, height: 124)
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(alignment: .bottomTrailing) {
+                if reel.duration > 0 {
+                    Text(FilmStudy.length(reel.duration)).font(.caption2.weight(.bold).monospacedDigit()).foregroundStyle(.white)
+                        .padding(.horizontal, 6).padding(.vertical, 2)
+                        .background(RoundedRectangle(cornerRadius: 5).fill(.black.opacity(0.62))).padding(6)
+                }
+            }
+            Text(reel.title).font(.subheadline.weight(.semibold)).lineLimit(1)
+            Text(line).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+        }
+        .frame(width: 220, alignment: .leading)
+        .contentShape(Rectangle())
+        .filmRoomHover(cornerRadius: 12)
+    }
+
+    private var line: String {
+        let n = reel.clips.count, d = reel.drawingCount
+        if isChinese { return "\(n) 个片段 · \(d) 个标注" + (reel.voice != nil ? " · 旁白" : "") }
+        return "\(n) \(n == 1 ? "clip" : "clips") · \(d) \(d == 1 ? "drawing" : "drawings")" + (reel.voice != nil ? " · voice-over" : "")
     }
 }
 
@@ -470,12 +551,17 @@ private struct FilmPlacesPanel: View {
 /// two cuts; =clear removes it.
 enum FilmStudyDemo {
     static let title = "Demo film"
+    static let reelTitle = "Demo reel"
 
     static func run(_ mode: String, dataManager: DataManager) async {
         let existing = dataManager.studyFilms.filter { $0.title == title }
         if mode == "clear" {
             for film in existing { dataManager.deleteFilm(film.id) }
+            for reel in dataManager.studyReels where reel.title == reelTitle { dataManager.deleteReel(reel.id) }
             return
+        }
+        if mode == "1", let film = existing.first, !dataManager.studyReels.contains(where: { $0.title == reelTitle }) {
+            addReel(from: film, dataManager: dataManager)
         }
         guard mode == "1", existing.isEmpty, await PhotoVault.requestAccess() else { return }
         let options = PHFetchOptions()
@@ -490,6 +576,25 @@ enum FilmStudyDemo {
             FilmCut(name: "Release", start: min(length, 2.0), end: min(length, 3.4)),
         ])
         dataManager.addFilm(film)
+        addReel(from: film, dataManager: dataManager)
+    }
+
+    /// A reel of the demo film's two clips: a freeze stop with an arrow and a
+    /// note, a spotlight over the moving film, a moment.
+    static func addReel(from film: StudyFilm, dataManager: DataManager) {
+        var clips = film.cutsInOrder.map { ReelClip(cut: $0, of: film) }
+        guard !clips.isEmpty else { return }
+        let freezeAt = (clips[0].start + clips[0].end) / 2
+        clips[0].freezes = [ReelFreeze(at: freezeAt, hold: 2, drawings: [
+            ReelDrawing(kind: .arrow, points: [ReelPoint(0.2, 0.75), ReelPoint(0.42, 0.62), ReelPoint(0.62, 0.42)], arrow: .cut),
+            ReelDrawing(kind: .text, points: [ReelPoint(0.6, 0.2)], color: ReelColors.white, text: "Reads X5 up high"),
+        ])]
+        if clips.count > 1 { clips[1].speed = 0.5 }
+        let reel = StudyReel(title: reelTitle, clips: clips,
+                             moments: [ReelMoment(name: "Feet set", time: 0.4)],
+                             drawings: [ReelDrawing(kind: .spotlight, points: [ReelPoint(0.36, 0.5), ReelPoint(0.5, 0.75)],
+                                                    start: 0.1, end: 0.9)])
+        dataManager.addReel(reel)
     }
 }
 #endif
