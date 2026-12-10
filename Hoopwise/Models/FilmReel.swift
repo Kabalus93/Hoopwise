@@ -477,8 +477,21 @@ nonisolated enum Reels {
 
     /// The drawings to show at a reel second: a held freeze's (each once its
     /// turn came, with how far it has drawn on, 0…1) or the timed ones.
-    static func visible(at time: Double, in reel: StudyReel, timeline: ReelTimeline) -> [(drawing: ReelDrawing, progress: Double)] {
+    /// `editing` (paused in the editor): a held freeze shows all its marks and
+    /// every mark is drawn whole.
+    static func visible(at time: Double, in reel: StudyReel, timeline: ReelTimeline,
+                        editing: Bool = false) -> [(drawing: ReelDrawing, progress: Double)] {
         var out: [(ReelDrawing, Double)] = []
+        if editing {
+            if let held = timeline.freeze(at: time), let freeze = freeze(held.id, in: reel) {
+                out += freeze.drawings.map { ($0, 1.0) }
+            }
+            for d in reel.drawings {
+                guard let s = d.start, let e = d.end, time >= s - 0.0001, time <= e else { continue }
+                out.append((d, 1))
+            }
+            return out
+        }
         if let held = timeline.freeze(at: time), let freeze = freeze(held.id, in: reel) {
             let hold = max(0.001, held.end - held.start)
             let into = (time - held.start) / hold

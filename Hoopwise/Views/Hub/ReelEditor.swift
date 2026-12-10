@@ -54,6 +54,15 @@ struct ReelEditorScreen: View {
     @State private var confirmDelete = false
     @State private var pixelsPerSecond: CGFloat = 0
     @State private var width: CGFloat = 0
+    // Step 3: marking up and the voice-over.
+    @State var tool: ReelDrawTool?
+    @State var inkColor = ReelColors.yellow
+    @State var arrowKind: ReelArrowKind = .cut
+    @State private var textTarget: ReelDrawing?
+    @State private var textDraft = ""
+    @State var recorder = ReelVoiceRecorder()
+    @State private var moveOrigin: ReelDrawing?
+    @State private var micRefused = false
 
     var reel: StudyReel? { dataManager.studyReel(reelId) }
 
@@ -86,7 +95,7 @@ struct ReelEditorScreen: View {
                                      onMoveDrawing: { id, start, end in edit { r in
                                          if let i = r.drawings.firstIndex(where: { $0.id == id }) { r.drawings[i].start = start; r.drawings[i].end = end }
                                      } })
-                        .frame(height: 210)
+                        .frame(height: 226)
                     if !side {
                         rightPanel(reel, timeline).frame(maxHeight: .infinity)
                     }
@@ -125,7 +134,26 @@ struct ReelEditorScreen: View {
         } message: {
             Text(isChinese ? "录像和已剪的片段都保留；已发送的副本留在原处。" : "The films and their clips stay; copies already sent stay where they went.")
         }
-        .onDisappear { playback.stop() }
+        .alert(isChinese ? "文字" : "Text", isPresented: Binding(get: { textTarget != nil }, set: { if !$0 { textTarget = nil } })) {
+            TextField(isChinese ? "写什么" : "What it says", text: $textDraft)
+            Button(isChinese ? "添加" : "Add") {
+                if var d = textTarget, let reel {
+                    let words = textDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if !words.isEmpty { d.text = words; place(d, reel: reel, timeline: ReelTimeline(reel)) }
+                }
+                textTarget = nil
+            }
+            Button(isChinese ? "取消" : "Cancel", role: .cancel) { textTarget = nil }
+        }
+        .alert(isChinese ? "需要麦克风" : "Microphone needed", isPresented: $micRefused) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(isChinese ? "在“设置”里允许 HoopWise 使用麦克风后才能录旁白。" : "Allow HoopWise to use the microphone in Settings to record a voice-over.")
+        }
+        .onDisappear {
+            if recorder.isRecording { _ = recorder.stop() }
+            playback.stop()
+        }
         .background { keys }
     }
 
@@ -157,18 +185,29 @@ struct ReelEditorScreen: View {
 
     @ViewBuilder
     func picture(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
-        let items = Reels.visible(at: playback.time, in: reel, timeline: timeline)
+        // Paused, every mark that shows here is drawn whole (and a held
+        // freeze shows all its marks), so what was just drawn can be seen.
+        let items = Reels.visible(at: playback.time, in: reel, timeline: timeline, editing: !playback.isPlaying)
         let zoom = Reels.zoom(at: playback.time, in: reel, timeline: timeline)
         GeometryReader { geo in
             ZStack {
                 Color.black
                 ZStack {
                     PlayerSurface(player: playback.player)
-                    ReelDrawingOverlay(items: items.filter { $0.drawing.kind != .zoom }, selected: selectedDrawingId)
+                    ReelDrawingOverlay(items: items.filter { $0.drawing.kind != .zoom || tool != nil }, selected: selectedDrawingId)
                 }
-                .modifier(ReelZoomModifier(box: zoom, size: geo.size))
+                .modifier(ReelZoomModifier(box: tool == nil ? zoom : nil, size: geo.size))
                 .contentShape(Rectangle())
                 .onTapGesture { playback.toggle() }
+                if let tool, !playback.isPlaying, !reel.clips.isEmpty {
+                    ReelDrawingInput(tool: tool, color: inkColor, arrow: arrowKind,
+                                     onDraw: { d in place(d, reel: reel, timeline: timeline) },
+                                     onSelect: { p in
+                                         if let hit = Reels.hit(p, in: items) { selection = .drawing(hit.id); applyPicked(hit) }
+                                         else { selection = timeline.freeze(at: playback.time).map { .freeze($0.id) } ?? .none }
+                                     },
+                                     onMove: { p, dx, dy, done in moveDrawing(from: p, dx: dx, dy: dy, done: done, items: items) })
+                }
                 if playback.loading { ProgressView().tint(.white) }
             }
             .clipped()
@@ -176,6 +215,24 @@ struct ReelEditorScreen: View {
         .aspectRatio(16 / 9, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(alignment: .topLeading) { pictureBadges(reel, timeline).padding(10) }
+        .overlay(alignment: .bottom) {
+            if !playback.isPlaying, !reel.clips.isEmpty {
+                ReelToolStrip(tool: $tool, color: $inkColor) { tool = nil }
+                    .padding(.bottom, 10)
+                    .transition(.opacity)
+            }
+        }
+        .overlay(alignment: .bottomLeading) {
+            if recorder.isRecording {
+                Label(isChinese ? "正在录音 · \(FilmStudy.label(playback.time - recorder.started))"
+                                : "Recording · \(FilmStudy.label(playback.time - recorder.started))", systemImage: "mic.fill")
+                    .font(.footnote.weight(.bold)).foregroundStyle(.white)
+                    .padding(.horizontal, 12).frame(height: 30)
+                    .background(Capsule().fill(Color.red.opacity(0.85 + Double(recorder.level) * 0.15)))
+                    .padding(12)
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: playback.isPlaying)
         .overlay(alignment: .topTrailing) {
             Button { playback.setMuted(!playback.isMuted) } label: {
                 Image(systemName: playback.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
@@ -245,9 +302,21 @@ struct ReelEditorScreen: View {
         }
     }
 
-    /// Room for step 3's Voice button.
+    /// Voice: record over the reel from the playhead; again to stop.
     @ViewBuilder
-    func extraTransport(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View { EmptyView() }
+    func extraTransport(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
+        Button { toggleRecording(reel) } label: {
+            Label(recorder.isRecording ? (isChinese ? "停止" : "Stop") : (isChinese ? "旁白" : "Voice"),
+                  systemImage: recorder.isRecording ? "stop.fill" : "mic")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(recorder.isRecording ? Color.white : Color.primary)
+                .padding(.horizontal, 10).frame(minHeight: 36)
+                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(recorder.isRecording ? Color.red : Color(.tertiarySystemFill)))
+        }
+        .buttonStyle(.plain)
+        .disabled(reel.clips.isEmpty)
+        .accessibilityIdentifier("reel.voice")
+    }
 
     func transportButton(_ title: String, key: String?, id: String, on: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
@@ -298,9 +367,108 @@ struct ReelEditorScreen: View {
         .accessibilityIdentifier("reel.panel")
     }
 
-    /// Step 3 fills freeze, drawing and voice panels in here.
+    /// The freeze, drawing and voice panels.
     @ViewBuilder
-    func markupPanel(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View { summary(reel, timeline) }
+    func markupPanel(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
+        switch selection {
+        case .freeze(let id):
+            if let freeze = Reels.freeze(id, in: reel) {
+                ReelFreezePanel(freeze: freeze, selectedDrawing: nil, edit: { edit($0) },
+                                onSelectDrawing: { selection = .drawing($0) }, onDelete: { selection = .none })
+            } else { summary(reel, timeline) }
+        case .drawing(let id):
+            switch Reels.place(ofDrawing: id, in: reel) {
+            case .freeze(let freezeId):
+                if let freeze = Reels.freeze(freezeId, in: reel) {
+                    ReelFreezePanel(freeze: freeze, selectedDrawing: id, edit: { edit($0) },
+                                    onSelectDrawing: { selection = .drawing($0) }, onDelete: { selection = .none })
+                    Button(role: .destructive) {
+                        edit { $0 = Reels.removingDrawing(id, from: $0) }
+                        selection = .freeze(freezeId)
+                    } label: { Text(isChinese ? "删除这个标注" : "Delete this drawing").frame(maxWidth: .infinity, minHeight: 38) }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("reel.drawing.delete")
+                }
+            case .timed:
+                if let d = Reels.drawing(id, in: reel) {
+                    ReelTimedDrawingPanel(drawing: d, playhead: playback.time, edit: { edit($0) }, onDelete: { selection = .none })
+                }
+            case nil:
+                summary(reel, timeline)
+            }
+        case .voice:
+            if let voice = reel.voice {
+                ReelVoicePanel(voice: voice, recording: recorder.isRecording,
+                               onRecordAgain: { playback.seek(to: voice.start); toggleRecording(reel) },
+                               onDelete: { dataManager.setReelVoice(reelId, audio: nil, start: 0, length: 0); selection = .none })
+            } else { summary(reel, timeline) }
+        default:
+            summary(reel, timeline)
+        }
+    }
+
+    // MARK: Marking up
+
+    /// A new mark: into the freeze being held, else over the moving film for
+    /// two seconds from the playhead. A text mark asks for its words first.
+    func place(_ drawing: ReelDrawing, reel: StudyReel, timeline: ReelTimeline) {
+        if drawing.kind == .text, (drawing.text ?? "").isEmpty {
+            textDraft = ""
+            textTarget = drawing
+            return
+        }
+        if let held = timeline.freeze(at: playback.time), drawing.kind != .zoom {
+            edit { $0 = Reels.changingFreeze(held.id, in: $0) { $0.drawings.append(drawing) } }
+        } else {
+            var timed = drawing
+            timed.start = playback.time
+            timed.end = min(timeline.duration, playback.time + (drawing.kind == .zoom ? 2.5 : 2))
+            edit { $0.drawings.append(timed) }
+        }
+        selection = .drawing(drawing.id)
+    }
+
+    /// The colour and arrow kind of a picked mark become the tools'.
+    private func applyPicked(_ d: ReelDrawing) {
+        inkColor = d.color
+        if let a = d.arrow { arrowKind = a }
+    }
+
+    private func moveDrawing(from p: ReelPoint, dx: Double, dy: Double, done: Bool, items: [(drawing: ReelDrawing, progress: Double)]) {
+        if moveOrigin == nil {
+            guard let hit = Reels.hit(p, in: items) else { return }
+            moveOrigin = hit
+            selection = .drawing(hit.id)
+        }
+        guard let origin = moveOrigin else { return }
+        if done {
+            let moved = Reels.moved(origin, dx: dx, dy: dy)
+            edit { $0 = Reels.changingDrawing(origin.id, in: $0) { $0.points = moved.points } }
+            moveOrigin = nil
+        }
+    }
+
+    // MARK: Voice-over
+
+    private func toggleRecording(_ reel: StudyReel) {
+        if recorder.isRecording {
+            playback.pause()
+            playback.setMuted(false)
+            if let made = recorder.stop() {
+                dataManager.setReelVoice(reelId, audio: made.data, start: recorder.started, length: made.length)
+                selection = .voice
+            }
+            return
+        }
+        Task {
+            guard await recorder.permitted() else { micRefused = true; return }
+            playback.pause()
+            if playback.time >= playback.duration - 0.2 { playback.seek(to: 0) }
+            // The film's own sound off while recording, so it is not recorded twice.
+            playback.setMuted(true)
+            if recorder.start(at: playback.time) { playback.play() } else { playback.setMuted(false) }
+        }
+    }
 
     @ViewBuilder
     func summary(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
@@ -717,7 +885,7 @@ struct ReelTimelineView: View {
     private enum Edge { case start, end }
 
     private let header: CGFloat = 84
-    private let rows: (ruler: CGFloat, moments: CGFloat, draw: CGFloat, film: CGFloat, voice: CGFloat) = (22, 28, 46, 58, 32)
+    private let rows: (ruler: CGFloat, moments: CGFloat, draw: CGFloat, film: CGFloat, voice: CGFloat) = (22, 28, 60, 58, 32)
 
     var body: some View {
         GeometryReader { geo in
@@ -837,22 +1005,23 @@ struct ReelTimelineView: View {
                             playback.pause()
                             playback.seek(to: range.lowerBound + 0.01)
                         } label: {
-                            VStack(spacing: 0) {
-                                Text(isChinese ? "定格" : "Freeze").font(.caption.weight(.bold))
+                            HStack(spacing: 4) {
+                                Text(isChinese ? "定格" : "Freeze").font(.caption2.weight(.bold))
                                 Text(String(format: "%.1f s · %d", freeze.hold, freeze.drawings.count)).font(.caption2)
                             }
+                            .lineLimit(1).minimumScaleFactor(0.7)
                             .foregroundStyle(Color.black)
-                            .frame(width: max(30, CGFloat(range.upperBound - range.lowerBound) * pps), height: 36)
+                            .frame(width: max(30, CGFloat(range.upperBound - range.lowerBound) * pps), height: 26)
                             .background(RoundedRectangle(cornerRadius: 8).fill(Color.yellow))
                             .overlay(RoundedRectangle(cornerRadius: 8).stroke(on ? Color.white : .clear, lineWidth: 2))
                         }
                         .buttonStyle(.plain)
-                        .offset(x: CGFloat(range.lowerBound) * pps, y: 5)
+                        .offset(x: CGFloat(range.lowerBound) * pps, y: 2)
                         .accessibilityIdentifier("reel.freeze.block")
                     }
                 }
             }
-            // Drawings over the moving film.
+            // Drawings over the moving film, on the lower row.
             ForEach(reel.drawings) { d in
                 let start = drawDrag?.id == d.id ? drawDrag!.start : (d.start ?? 0)
                 let end = drawDrag?.id == d.id ? drawDrag!.end : (d.end ?? start + 2)
@@ -861,10 +1030,10 @@ struct ReelTimelineView: View {
                 Text(d.title(chinese: isChinese)).font(.caption.weight(.bold)).lineLimit(1)
                     .foregroundStyle(color)
                     .padding(.horizontal, 6)
-                    .frame(width: max(24, CGFloat(end - start) * pps), height: 36)
+                    .frame(width: max(24, CGFloat(end - start) * pps), height: 26)
                     .background(RoundedRectangle(cornerRadius: 8).fill(color.opacity(0.2)))
                     .overlay(RoundedRectangle(cornerRadius: 8).stroke(on ? Color.white : color.opacity(0.45), lineWidth: on ? 2 : 1))
-                    .offset(x: CGFloat(start) * pps, y: 5)
+                    .offset(x: CGFloat(start) * pps, y: 31)
                     .onTapGesture { selection = .drawing(d.id); playback.pause(); playback.seek(to: start) }
                     .gesture(DragGesture(minimumDistance: 6).onChanged { value in
                         let shift = Double(value.translation.width / pps)
