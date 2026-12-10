@@ -336,6 +336,9 @@ struct ProgramSkillTargets: Codable, Hashable {
 
 struct Program: Identifiable, Codable, Hashable {
     let id: UUID
+    /// The organization (ORGANIZATIONS.md). nil = the home organization.
+    /// Read through `OrganizationScope`; written only by `setOrganization`.
+    var organizationId: UUID? = nil
     var name: String
     var programType: ProgramType  // Type of program (group, private, team, clinic)
     var ageGroup: AgeGroup

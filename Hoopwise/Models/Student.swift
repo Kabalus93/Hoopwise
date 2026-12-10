@@ -328,6 +328,9 @@ struct MediaAssetStatus: Codable, Hashable, Sendable {
 
 struct Student: Identifiable, Codable, Hashable {
     let id: UUID
+    /// The organization (ORGANIZATIONS.md). nil = the home organization.
+    /// Read through `OrganizationScope`; written only by `setOrganization`.
+    var organizationId: UUID? = nil
     var name: String
     var chineseName: String?
     var avatarColor: AvatarColor
@@ -416,6 +419,7 @@ struct Student: Identifiable, Codable, Hashable {
         lastParentContact = try container.decodeIfPresent(Date.self, forKey: .lastParentContact)
         mediaAssets = try container.decodeIfPresent(MediaAssetStatus.self, forKey: .mediaAssets) ?? MediaAssetStatus()
         personalBests = try container.decodeIfPresent([String: Double].self, forKey: .personalBests) ?? [:]
+        organizationId = try container.decodeIfPresent(UUID.self, forKey: .organizationId)
     }
     
     /// Check if student has a profile image

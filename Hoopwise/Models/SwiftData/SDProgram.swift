@@ -41,6 +41,14 @@ final class SDProgram {
 
     // Phase-less programs
     var usesPhases: Bool = true  // If false, sessions are created directly without phases
+
+    /// The organization this belongs to (11 Dec 2026, ORGANIZATIONS.md).
+    /// EMPTY = the home organization (the one in Settings before there were
+    /// two) — so nothing that existed before needed rewriting. Read it only
+    /// through `OrganizationScope`; write it only through `setOrganization`
+    /// (whole-record saves never touch it). SCHEMA CHANGE approved by Luther,
+    /// 11 Dec 2026: optional, additive (rule 7).
+    var organizationId: UUID?
     
     // Relationships
     @Relationship(deleteRule: .cascade, inverse: \SDMicroCycle.program)
@@ -204,7 +212,7 @@ final class SDProgram {
     
     /// Convert to legacy Program struct
     func toStruct() -> Program {
-        Program(
+        var program = Program(
             id: id,
             name: name,
             programType: programType,
@@ -233,6 +241,8 @@ final class SDProgram {
             schoolId: schoolId,
             usesPhases: usesPhases
         )
+        program.organizationId = organizationId
+        return program
     }
 
     /// Create from legacy Program struct
@@ -269,6 +279,7 @@ final class SDProgram {
         sd.locationId = program.locationId
         sd.locationName = program.locationName
         sd.schoolId = program.schoolId
+        sd.organizationId = program.organizationId
         return sd
     }
 }

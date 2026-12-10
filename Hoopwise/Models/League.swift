@@ -4,6 +4,9 @@ import SwiftUI
 // MARK: - Team
 struct Team: Identifiable, Codable, Hashable {
     let id: UUID
+    /// The organization (ORGANIZATIONS.md). nil = the home organization.
+    /// Read through `OrganizationScope`; written only by `setOrganization`.
+    var organizationId: UUID? = nil
     var name: String
     var shortName: String
     var colorHex: String

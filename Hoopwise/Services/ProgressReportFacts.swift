@@ -230,10 +230,11 @@ extension SwiftDataManager {
     /// The organization's rating preset. Changing it re-reads every level,
     /// graph and suggestion (nothing blended is stored).
     func setRatingPreset(_ preset: SkillBlend.Preset) {
-        var identity = OrganizationStore.identity
+        // One preset for both organizations: it lives on the HOME record.
+        var identity = OrganizationStore.homeIdentity
         guard SkillBlend.Preset.current != preset else { return }
         identity.ratingPreset = preset == .balanced ? "" : preset.rawValue
-        saveOrganization(identity, logo: OrganizationStore.logoData)
+        saveOrganization(identity, logo: OrganizationStore.entry(for: OrganizationStore.recordId).logoData)
         rebuildSkillTiers()
     }
 

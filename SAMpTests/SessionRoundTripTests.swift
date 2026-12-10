@@ -29,6 +29,9 @@ final class SessionRoundTripTests: XCTestCase {
         "unexcusedAbsences", "attendancePhotoPath", "notes", "coachNotes",
         "developmentFocus", "manOfTheMatchId", "drillsCompleted", "rating",
         "createdByCoachId", "games", "headerImageURL", "createdAt", "updatedAt",
+        // Written on creation and by `setOrganization` only — never by apply
+        // (ORGANIZATIONS.md rule 3). Pinned by the two tests below.
+        "organizationId",
     ]
 
     /// Identity, not content: `apply` deliberately does not overwrite these.
@@ -110,6 +113,25 @@ final class SessionRoundTripTests: XCTestCase {
             A session created from a struct differs from the same struct applied \
             to an existing record, in: \(differing.joined(separator: ", ")).
             """)
+    }
+
+    /// ORGANIZATIONS.md rule 3: a whole-record save never moves a session to
+    /// another organization — a stale copy (nil = home) applied over a
+    /// one-off of the second organization leaves it where it is.
+    func testApplyNeverWritesTheOrganization() {
+        let other = UUID()
+        var event = Self.populated()
+        event.organizationId = other
+        let sd = SDSessionEvent.from(event)
+        XCTAssertEqual(sd.organizationId, other, "creation keeps the organization")
+        XCTAssertEqual(sd.toStruct().organizationId, other, "reading keeps it")
+
+        var stale = Self.populated()
+        stale.organizationId = nil
+        stale.title = "Edited elsewhere"
+        sd.apply(stale)
+        XCTAssertEqual(sd.title, "Edited elsewhere")
+        XCTAssertEqual(sd.organizationId, other, "apply must never write the organization")
     }
 
     /// A session with no header image has none. The initializer used to mint a

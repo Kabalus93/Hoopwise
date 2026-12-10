@@ -68,12 +68,12 @@ class SwiftDataManager: ObservableObject {
     var hasSkippedLogin: Bool { false }
     
     // MARK: - Cached Data (for computed properties and quick access)
-    @Published private(set) var cachedStudents: [Student] = []
+    @Published private(set) var cachedStudents: [Student] = [] { didSet { organizationProjectionStale = true } }
     @Published private(set) var cachedPlayers: [Player] = []
-    @Published private(set) var cachedContracts: [Contract] = []
-    @Published private(set) var cachedPrograms: [Program] = []
-    @Published private(set) var cachedMicroCycles: [MicroCycle] = []
-    @Published private(set) var cachedSessionEvents: [SessionEvent] = []
+    @Published private(set) var cachedContracts: [Contract] = [] { didSet { organizationProjectionStale = true } }
+    @Published private(set) var cachedPrograms: [Program] = [] { didSet { organizationProjectionStale = true } }
+    @Published private(set) var cachedMicroCycles: [MicroCycle] = [] { didSet { organizationProjectionStale = true } }
+    @Published private(set) var cachedSessionEvents: [SessionEvent] = [] { didSet { organizationProjectionStale = true } }
     @Published private(set) var cachedDrills: [DrillItem] = []
     @Published private(set) var cachedMeasurements: [PlayerMeasurement] = []
     @Published private(set) var cachedCoach: Coach = Coach.default
@@ -204,14 +204,14 @@ class SwiftDataManager: ObservableObject {
     var enrollments: [ProgramEnrollment] = []
     
     // League data (in-memory for now, can be migrated to SwiftData later)
-    @Published var teams: [Team] = []
+    @Published var teams: [Team] = [] { didSet { organizationProjectionStale = true } }
     @Published var games: [Game] = []
     @Published var teamStandings: [TeamStanding] = []
     @Published var seasonStats: [SeasonStats] = []
     
     // Organization data
-    @Published var staffCoaches: [StaffCoach] = []
-    @Published var locations: [Location] = []
+    @Published var staffCoaches: [StaffCoach] = [] { didSet { organizationProjectionStale = true } }
+    @Published var locations: [Location] = [] { didSet { organizationProjectionStale = true } }
     @Published var schools: [School] = []
     @Published var ageCategories: [CustomAgeCategory] = CustomAgeCategory.defaults
     
@@ -219,7 +219,25 @@ class SwiftDataManager: ObservableObject {
     @Published var courtSchemes: [CourtScheme] = []
     
     // Reminders (local storage with UserDefaults for now)
-    @Published var reminders: [Reminder] = []
+    @Published var reminders: [Reminder] = [] { didSet { organizationProjectionStale = true } }
+
+    // MARK: Organizations (11 Dec 2026, ORGANIZATIONS.md)
+    /// Which organization this device shows (device setting, not synced).
+    @Published var organizationSelection: OrganizationSelection = OrganizationSelection.stored  // set only through setOrganizationSelection
+    /// The lists as the selection shows them. ONLY SCREENS read this — every
+    /// writer, background job, the reconciler, redemption, the census and
+    /// exports read the complete lists. OrganizationScopeTests fails if a
+    /// file under Managers/ or Services/ reads it. Rebuilt after every cache
+    /// refresh and on a selection change (`rebuildOrganizationView`).
+    var scoped: OrganizationProjection {
+        if organizationProjectionStale { rebuildOrganizationView() }
+        return organizationProjection
+    }
+    /// Built by `rebuildOrganizationView`; stale whenever a list it is made
+    /// from changes (their didSet) — so a writer that patches one list in
+    /// place without a full refresh never leaves a screen reading old data.
+    var organizationProjection = OrganizationProjection()
+    var organizationProjectionStale = true
 
 
     // Phase 2.8: deleteLocalDatabase() and getLocalStorageURL() are GONE.
@@ -332,7 +350,19 @@ class SwiftDataManager: ObservableObject {
         try? modelContext.delete(model: JournalPlay.self)
         try? modelContext.delete(model: JournalPlayPart.self)
         try? modelContext.delete(model: JournalPlayStep.self)
+        // Organizations other than home (ORGANIZATIONS.md): rows of the
+        // organization kind with no drill. The list and the selection are
+        // process-wide, so they go back to "one organization, all shown".
+        let mediaRows = (try? modelContext.fetch(FetchDescriptor<SDDrillMedia>())) ?? []
+        for row in mediaRows where row.drill == nil && row.id != OrganizationStore.recordId
+            && (row.caption ?? "").hasPrefix(OrganizationIdentity.identityPrefix) {
+            modelContext.delete(row)
+        }
         try? modelContext.save()
+        OrganizationStore.setAll(OrganizationStore.organizations.filter(\.isHome))
+        OrganizationSelection.store(.all)
+        organizationSelection = .all
+        organizationProjectionStale = true
         refreshCachesSync()
     }
 
@@ -5170,7 +5200,7 @@ class SwiftDataManager: ObservableObject {
     }
     
     // MARK: - Helper
-    private func saveAndRefresh() {
+    func saveAndRefresh() {
         do {
             try modelContext.save()
             debugLog("✅ Data saved to SwiftData")
@@ -5295,6 +5325,7 @@ class SwiftDataManager: ObservableObject {
         } catch {
             debugLog("❌ Failed to load reminders: \(error)")
         }
+
     }
     
     /// Add a new reminder (with sync)

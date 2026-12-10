@@ -127,40 +127,111 @@ nonisolated struct OrganizationIdentity: Codable, Equatable, Sendable {
     }
 }
 
-/// What this device knows of the organization right now — read by every
+/// One organization this device knows: its identity and logo.
+nonisolated struct OrganizationEntry: Equatable, Sendable, Identifiable {
+    let id: UUID
+    var identity: OrganizationIdentity
+    var logoData: Data?
+
+    var isHome: Bool { id == OrganizationStore.recordId }
+
+    /// "KX" for a row tag: the short name, else the name's first letters.
+    func tag(chinese: Bool) -> String {
+        let short = identity.shortName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !short.isEmpty { return short }
+        let name = identity.displayName(chinese: chinese)
+        if chinese { return String(name.prefix(2)) }
+        let letters = name.split(separator: " ").compactMap(\.first).prefix(3)
+        return letters.isEmpty ? String(name.prefix(3)) : String(letters).uppercased()
+    }
+}
+
+/// What this device knows of the organizations right now — read by every
 /// renderer (cards and posters are drawn off screen, where the store is not
 /// at hand). Filled by the manager when it loads and when the coach saves.
+///
+/// TWO ORGANIZATIONS (11 Dec 2026, ORGANIZATIONS.md): the HOME organization
+/// is the original record (`recordId`); a second one is another record of
+/// the same kind with its own id. `identity` / `logo` stay the HOME one; an
+/// output drawn for a given organization asks `identity(for:)` /
+/// `logo(for:)`, or runs inside `printing(for:)`.
 nonisolated enum OrganizationStore {
-    /// The one record's id (fixed, so every device writes the same record).
+    /// The HOME organization's record id (fixed, so every device writes the
+    /// same record). Records with an empty organization belong to it.
     static let recordId = UUID(uuidString: "0A6A11E5-0000-4000-8000-0000000000C1")!
 
     private static let lock = NSLock()
-    nonisolated(unsafe) private static var _identity = OrganizationIdentity()
-    nonisolated(unsafe) private static var _logoData: Data?
-    nonisolated(unsafe) private static var _logo: UIImage?
+    nonisolated(unsafe) private static var _entries: [OrganizationEntry] = [OrganizationEntry(id: recordId, identity: OrganizationIdentity())]
+    nonisolated(unsafe) private static var _logos: [UUID: UIImage] = [:]
 
-    static var identity: OrganizationIdentity {
+    /// The organization an output is being drawn for (`printing(for:)`).
+    @TaskLocal static var printingFor: UUID?
+
+    /// Every organization, home first.
+    static var organizations: [OrganizationEntry] {
         lock.lock(); defer { lock.unlock() }
-        return _identity
+        return _entries
     }
 
-    static var logoData: Data? {
-        lock.lock(); defer { lock.unlock() }
-        return _logoData
+    static var hasSeveral: Bool { organizations.count > 1 }
+
+    static func entry(for id: UUID?) -> OrganizationEntry {
+        let entries = organizations
+        let wanted = id ?? printingFor ?? recordId
+        return entries.first { $0.id == wanted } ?? entries.first { $0.id == recordId } ?? entries[0]
     }
 
-    static var logo: UIImage? {
+    /// The organization drawn for (inside `printing(for:)`), else home.
+    static var identity: OrganizationIdentity { entry(for: nil).identity }
+    static var logoData: Data? { entry(for: nil).logoData }
+    static var logo: UIImage? { logo(for: nil) }
+
+    static func identity(for id: UUID?) -> OrganizationIdentity { entry(for: id).identity }
+    static func logo(for id: UUID?) -> UIImage? {
+        let e = entry(for: id)
         lock.lock(); defer { lock.unlock() }
-        return _logo
+        return _logos[e.id]
     }
 
+    /// The HOME organization's identity, whatever is being drawn (the rating
+    /// preset is one for both organizations — Luther, 11 Dec 2026).
+    static var homeIdentity: OrganizationIdentity { entry(for: recordId).identity }
+
+    /// Draws `body` as for `organization`: every `identity`, `logo` and
+    /// `AcademyLogo` read inside it is that organization's.
+    static func printing<T>(for organization: UUID?, _ body: () throws -> T) rethrows -> T {
+        try $printingFor.withValue(organization ?? recordId, operation: body)
+    }
+
+    /// The home organization only (kept for the callers from before).
     static func set(_ identity: OrganizationIdentity, logo: Data?) {
-        lock.lock(); defer { lock.unlock() }
-        _identity = identity
-        if logo != _logoData {
-            _logoData = logo
-            _logo = logo.flatMap { UIImage(data: $0) }
+        var entries = organizations
+        if let i = entries.firstIndex(where: { $0.id == recordId }) {
+            entries[i].identity = identity
+            entries[i].logoData = logo
+        } else {
+            entries.insert(OrganizationEntry(id: recordId, identity: identity, logoData: logo), at: 0)
         }
+        setAll(entries)
+    }
+
+    static func setAll(_ entries: [OrganizationEntry]) {
+        var entries = entries
+        if !entries.contains(where: { $0.id == recordId }) {
+            entries.insert(OrganizationEntry(id: recordId, identity: OrganizationIdentity()), at: 0)
+        }
+        entries.sort { a, b in a.isHome != b.isHome ? a.isHome : a.identity.name < b.identity.name }
+        lock.lock(); defer { lock.unlock() }
+        var logos: [UUID: UIImage] = [:]
+        for e in entries {
+            if let old = _entries.first(where: { $0.id == e.id }), old.logoData == e.logoData, let image = _logos[e.id] {
+                logos[e.id] = image
+            } else if let data = e.logoData {
+                logos[e.id] = UIImage(data: data)
+            }
+        }
+        _entries = entries
+        _logos = logos
     }
 }
 

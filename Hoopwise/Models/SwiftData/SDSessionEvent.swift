@@ -56,6 +56,16 @@ final class SDSessionEvent {
     /// existed, the round-trip through `toStruct()` regenerated a random
     /// URL every read.
     var headerImageURL: String?
+    /// The organization of a session that belongs to NO class and NO team
+    /// (a one-off). A class's or team's session leaves it empty and follows
+    /// its class / team (11 Dec 2026, ORGANIZATIONS.md). `apply` never
+    /// writes it.
+    /// EMPTY = the home organization (the one in Settings before there were
+    /// two) — so nothing that existed before needed rewriting. Read it only
+    /// through `OrganizationScope`; write it only through `setOrganization`
+    /// (whole-record saves never touch it). SCHEMA CHANGE approved by Luther,
+    /// 11 Dec 2026: optional, additive (rule 7).
+    var organizationId: UUID?
     var createdAt: Date = Date()
     var updatedAt: Date = Date()
     
@@ -237,7 +247,9 @@ final class SDSessionEvent {
         // SessionEvent.init substitutes a random URL when the stored value
         // is nil; the view's `.onAppear` saves that URL back via
         // `setSessionHeaderImageURL` so the next load is sticky.
-        return event
+        var withOrganization = event
+        withOrganization.organizationId = organizationId
+        return withOrganization
     }
 
     /// Create from legacy SessionEvent struct
@@ -251,6 +263,9 @@ final class SDSessionEvent {
                                      endTime: event.endTime)
         sdEvent.apply(event)
         sdEvent.createdAt = event.createdAt
+        // Set on creation only; `apply` (every whole-record save) never
+        // writes it — `setOrganization` does.
+        sdEvent.organizationId = event.organizationId
         return sdEvent
     }
 

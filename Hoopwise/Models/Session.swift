@@ -1024,6 +1024,9 @@ struct SessionGame: Codable, Hashable, Identifiable {
 
 struct SessionEvent: Identifiable, Codable, Hashable {
     let id: UUID
+    /// The organization (ORGANIZATIONS.md). nil = the home organization.
+    /// Read through `OrganizationScope`; written only by `setOrganization`.
+    var organizationId: UUID? = nil
     var microCycleId: UUID?      // Parent Phase (required for architect flow)
     var programId: UUID?          // Parent Program (for quick lookup)
     /// The generated recurring series this session belongs to (Phase 2.2),

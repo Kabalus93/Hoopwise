@@ -124,7 +124,7 @@ enum SkillBlend {
         }
 
         /// The organization's choice (Balanced until one is made).
-        static var current: Preset { Preset(rawValue: OrganizationStore.identity.ratingPreset) ?? .balanced }
+        static var current: Preset { Preset(rawValue: OrganizationStore.homeIdentity.ratingPreset) ?? .balanced }  // one for both organizations (11 Dec 2026)
     }
 
     // MARK: What the data IS, in words (5 Dec 2026, Luther, on the Rating

@@ -25,6 +25,13 @@ final class SDStudent {
     var lastModifiedByCoachName: String?
     var lastModifiedAt: Date?
     var originBundleId: UUID?  // Non-nil if record was first introduced via an import bundle
+    /// The organization this belongs to (11 Dec 2026, ORGANIZATIONS.md).
+    /// EMPTY = the home organization (the one in Settings before there were
+    /// two) — so nothing that existed before needed rewriting. Read it only
+    /// through `OrganizationScope`; write it only through `setOrganization`
+    /// (whole-record saves never touch it). SCHEMA CHANGE approved by Luther,
+    /// 11 Dec 2026: optional, additive (rule 7).
+    var organizationId: UUID?
     /// When true, this student is excluded from export bundles (Phase 2+).
     /// Use for private 1-on-1 clients whose roster shouldn't be shared with other coaches.
     var excludeFromExport: Bool = false
@@ -178,7 +185,7 @@ final class SDStudent {
     
     /// Convert to legacy Student struct for compatibility
     func toStruct() -> Student {
-        Student(
+        var student = Student(
             id: id,
             name: name,
             chineseName: chineseName,
@@ -202,6 +209,8 @@ final class SDStudent {
             mediaAssets: mediaAssets,
             personalBests: personalBests
         )
+        student.organizationId = organizationId
+        return student
     }
     
     /// Create from legacy Student struct
@@ -230,6 +239,7 @@ final class SDStudent {
         sd.lastParentContact = student.lastParentContact
         sd.mediaAssets = student.mediaAssets
         sd.personalBests = student.personalBests
+        sd.organizationId = student.organizationId
         return sd
     }
 }
