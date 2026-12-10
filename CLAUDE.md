@@ -8204,9 +8204,9 @@ night of 11 Dec 2026; SHIPPING (phase 7) WAITS FOR LUTHER — see below.
 - SCHEMA CHANGE (approved 11 Dec 2026): `organizationId: UUID?` on SDStudent,
   SDProgram, SDTeam, SDLocation, SDSessionEvent (ONE-OFFS only — a class's
   or team's session follows it). SDStaffCoach already had one (all nil in his
-  data). NOT YET IN CLOUDKIT PRODUCTION: before any TestFlight/App Store
-  build, run HOOPWISE_INIT_CLOUDKIT_SCHEMA=1 on the Mac, Luther deploys
-  Development → Production, then upload (rule 7).
+  data). NOT YET IN CLOUDKIT PRODUCTION: HOOPWISE_INIT_CLOUDKIT_SCHEMA=1 ran
+  on the Mac 11 Dec 2026 ("initialized in Development — 27 record types");
+  next Luther deploys Development → Production, then upload (rule 7).
 - ORGANIZATIONS THEMSELVES: drill-less SDDrillMedia rows of the identity kind
   (no new record type); `OrganizationStore.organizations` (home first),
   `identity(for:)`, `logo(for:)`, `printing(for:) { }` (TaskLocal);

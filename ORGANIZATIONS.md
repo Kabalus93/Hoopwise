@@ -24,9 +24,11 @@ copied from the terminal (macOS protects the app group); the iPhone copy is
 the same iCloud data.
 
 NOT DONE — PHASE 7, YOURS (the order matters):
-1. On the Mac, run the app once with `HOOPWISE_INIT_CLOUDKIT_SCHEMA=1` (I can
-   do this when you say so — it writes sample records to Development and
-   deletes them).
+1. DONE 11 Dec 2026, 07:20: the Mac debug build ran with
+   `HOOPWISE_INIT_CLOUDKIT_SCHEMA=1` and logged "schema: initialized in
+   Development — 27 record types" (a temporary empty store; sample records
+   written to Development and deleted). Development now has every field,
+   the five `organizationId` columns included.
 2. YOU deploy the CloudKit schema Development → Production in CloudKit
    Console.
 3. Only then: TestFlight builds (iOS + Mac). Install on the Mac first, then
