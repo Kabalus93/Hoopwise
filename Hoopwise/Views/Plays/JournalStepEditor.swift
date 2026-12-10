@@ -60,6 +60,8 @@ struct JournalPlayStepEditor: View {
     @State private var boardStepsOpen = false
     /// The board's Defense dock, open above its capsule (20 Nov 2026).
     @State private var defenseOpen = false
+    /// The defense bubble's content height, so it is as tall as it needs.
+    @State private var defensePanelHeight: CGFloat = 400
     @State private var offenseOpen = false
     /// The Mac: the editor's own width — a wide window names every tool.
     @State private var macWidth: CGFloat = 0
@@ -71,6 +73,13 @@ struct JournalPlayStepEditor: View {
     @State private var boardPlaying = false
     @State private var boardScribble = false
     @State private var boardPlayToken = 0
+    /// The scrub bar's moment on the whole play's clock (nil = drawing). While
+    /// it is set the court shows the play at that moment and takes no input;
+    /// a tap on the court, a tool, an edit or ▶ goes back to drawing.
+    @State private var scrubSeconds: Double?
+    /// True while the scrub bar itself moves to another step (that change of
+    /// `diagram` is not an edit).
+    @State private var scrubMovingStep = false
 
     /// Every step, in order, as values: the one on screen is `current`, and
     /// `diagram`, `caption`, `text` and the undo stacks are its working copy;
@@ -638,6 +647,7 @@ struct JournalPlayStepEditor: View {
             // The Pencil's "previous tool" (double-tap) goes back to this.
             .onChange(of: tool) { old, _ in
                 previousTool = old
+                scrubSeconds = nil
                 paletteAt = nil
                 annotating = false
                 // On the board, picking a tool goes back to drawing.
@@ -660,6 +670,8 @@ struct JournalPlayStepEditor: View {
             // A moved end spot carries into the later steps' starts.
             .onChange(of: diagram) { old, new in carryForward(from: old, to: new) }
             .onChange(of: diagram) { _, _ in reportDrawing() }
+            // An edit goes back to drawing (the scrub bar's own step moves don't).
+            .onChange(of: diagram) { _, _ in if !scrubMovingStep { scrubSeconds = nil } }
             .onChange(of: caption) { _, _ in reportDrawing() }
             .onChange(of: text) { _, _ in reportDrawing() }
             .onChange(of: pages.map(\.id)) { _, _ in reportDrawing() }
@@ -747,6 +759,8 @@ struct JournalPlayStepEditor: View {
                 compactStepsBar
                 canvas
                     .frame(maxHeight: .infinity, alignment: .top)
+                editorScrubBar
+                    .padding(.horizontal, JSpacing.s)
                 tools
                 HStack(alignment: .top, spacing: JSpacing.s) {
                     JText(tool.hint(drill: isDrill))
@@ -789,18 +803,23 @@ struct JournalPlayStepEditor: View {
                     if boardPlayer { boardStage } else { canvas }
                 }
                     .padding(JSpacing.m)
-                    .padding(.bottom, 52)
+                    .padding(.bottom, 96)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     // Offense · Defense · the play bar (22 Nov 2026, Luther:
                     // the steps moved to the rail, the offense presets took
-                    // their place).
+                    // their place), the scrub bar over them (11 Dec 2026).
                     .overlay(alignment: .bottom) {
-                        HStack(alignment: .bottom, spacing: JSpacing.s) {
-                            offenseDock
-                            Spacer(minLength: 0)
-                            defenseDock
-                            Spacer(minLength: 0)
-                            boardTransport
+                        VStack(spacing: JSpacing.xs) {
+                            editorScrubBar
+                                .frame(maxWidth: 720)
+                                .padding(.horizontal, JSpacing.l)
+                            HStack(alignment: .bottom, spacing: JSpacing.s) {
+                                offenseDock
+                                Spacer(minLength: 0)
+                                defenseDock
+                                Spacer(minLength: 0)
+                                boardTransport
+                            }
                         }
                         .padding(JSpacing.m)
                     }
@@ -1114,6 +1133,7 @@ struct JournalPlayStepEditor: View {
     private func boardPlayPause() {
         stash()
         selection = nil
+        scrubSeconds = nil
         if boardPlayer {
             boardPlayToken += 1
         } else {
@@ -1129,6 +1149,7 @@ struct JournalPlayStepEditor: View {
 
     /// ‹ ›: the step before or after, on the court at once (playing stops).
     private func boardStep(by offset: Int) {
+        scrubSeconds = nil
         if boardPlayer && !boardScribble { boardPlayer = false }
         go(by: offset)
     }
@@ -1470,6 +1491,7 @@ struct JournalPlayStepEditor: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                if !diagram.defense.isEmpty { defenseColorRow.padding(.top, JSpacing.xs) }
             }
             if diagram.defenseMode == .man {
                 defenseGroup("Coverage") {
@@ -1605,6 +1627,7 @@ struct JournalPlayStepEditor: View {
 
     private var defenseExplanation: JPString {
         switch diagram.defenseMode {
+        case nil where diagram.defense.isEmpty: "No defense: the court shows the offense alone. Pick Man or a zone to bring the defenders back."
         case nil: "By hand: defenders stay where you put them."
         case .man: "Man-to-man: on the ball an arm's length off; one pass away in the gap or denying; two passes away on the split line. Drag a defender to nudge him."
         case .zone23: "2-3 zone: the defenders slide with the ball as the chart says — top, wing, corner, high post, low post. Drag one to nudge him."
@@ -1646,9 +1669,9 @@ struct JournalPlayStepEditor: View {
         .buttonStyle(.plain)
         .filmGlass(.regular.interactive(), in: Capsule())
         .accessibilityIdentifier("plays.editor.offenseDock")
-        .overlay(alignment: .bottomLeading) {
-            if offenseOpen {
-                ScrollView {
+        // A bubble over the dock, like the defense's (11 Dec 2026).
+        .popover(isPresented: $offenseOpen, arrowEdge: .bottom) {
+            ScrollView {
                     VStack(alignment: .leading, spacing: JSpacing.m) {
                         JEyebrowLabel(title: "Offense")
                         ForEach([5, 4, 3, 2, 1], id: \.self) { n in
@@ -1676,14 +1699,9 @@ struct JournalPlayStepEditor: View {
                     }
                     .padding(JSpacing.m)
                 }
-                .frame(width: 400)
-                .frame(maxHeight: 520)
-                .fixedSize(horizontal: false, vertical: true)
-                .filmGlass(.regular, in: .rect(cornerRadius: 20))
-                .offset(y: -56)
-                .transition(.opacity.combined(with: .move(edge: .bottom)))
-                .accessibilityIdentifier("plays.editor.offensePanel")
-            }
+            .frame(width: 440, height: 560)
+            .presentationCompactAdaptation(.popover)
+            .accessibilityIdentifier("plays.editor.offensePanel")
         }
     }
 
@@ -1748,23 +1766,20 @@ struct JournalPlayStepEditor: View {
         .buttonStyle(.plain)
         .filmGlass(.regular.interactive(), in: Capsule())
         .accessibilityIdentifier("plays.editor.defenseDock")
-        .overlay(alignment: .bottom) {
-            if defenseOpen {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: JSpacing.s) {
-                        JEyebrowLabel(title: "Defense")
-                        defenseControls
-                    }
-                    .padding(JSpacing.m)
+        // A bubble over the dock (11 Dec 2026, Luther: "open option in a
+        // bubble … tapping outside the box dismisses"), a little wider.
+        .popover(isPresented: $defenseOpen, arrowEdge: .bottom) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: JSpacing.s) {
+                    JEyebrowLabel(title: "Defense")
+                    defenseControls
                 }
-                .frame(width: 420)
-                .frame(maxHeight: 460)
-                .fixedSize(horizontal: false, vertical: true)
-                .filmGlass(.regular, in: .rect(cornerRadius: 20))
-                .offset(y: -56)
-                .transition(.opacity.combined(with: .move(edge: .bottom)))
-                .accessibilityIdentifier("plays.editor.defensePanel")
+                .padding(JSpacing.m)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { defensePanelHeight = $0 }
             }
+            .frame(width: 500, height: min(680, max(160, defensePanelHeight)))
+            .presentationCompactAdaptation(.popover)
+            .accessibilityIdentifier("plays.editor.defensePanel")
         }
     }
 
@@ -1779,7 +1794,7 @@ struct JournalPlayStepEditor: View {
 
     private var defenseModeName: String {
         switch diagram.defenseMode {
-        case nil: jp("By hand")
+        case nil: diagram.defense.isEmpty ? jp("No defense") : jp("By hand")
         case .man:
             switch scheme.screens {
             case .switchAll: jp("Man") + " · " + jp("Switch")
@@ -1815,8 +1830,12 @@ struct JournalPlayStepEditor: View {
     /// 2-3 / 3-2 zone. Changing it re-matches from the first step on.
     private var defensePicker: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Picker(selection: Binding(get: { diagram.defenseMode?.rawValue ?? "off" },
-                                      set: { setDefense(JournalPlayDiagram.DefenseMode(rawValue: $0)) })) {
+            Picker(selection: Binding(get: { diagram.defenseMode?.rawValue ?? (diagram.defense.isEmpty ? "none" : "off") },
+                                      set: { raw in
+                                          if raw == "none" { removeDefense() } else { setDefense(JournalPlayDiagram.DefenseMode(rawValue: raw)) }
+                                      })) {
+                // No defense (11 Dec 2026, Luther): the defenders leave every step.
+                JText("None").tag("none")
                 JText("By hand").tag("off")
                 JText("Man").tag(JournalPlayDiagram.DefenseMode.man.rawValue)
                 // Zones need five attackers (22 Nov 2026): a 2-3 in a 3v3 put
@@ -1839,6 +1858,77 @@ struct JournalPlayStepEditor: View {
 
     private var zonesOffered: Bool {
         JournalPlayMath.zonesFit(diagram) || diagram.defenseMode == .zone23 || diagram.defenseMode == .zone32
+    }
+
+    /// No defense: every step of the part loses its defenders, their drawn
+    /// cuts and the auto defense. Man or a zone brings defenders back.
+    private func removeDefense() {
+        guard !diagram.defense.isEmpty || diagram.defenseMode != nil else { return }
+        pushUndo()
+        stash()
+        func stripped(_ d: JournalPlayDiagram) -> JournalPlayDiagram {
+            var d = d
+            d.defense = []
+            d.defenseMode = nil
+            d.actions.removeAll { JournalPlayDiagram.defenderIndex($0.player) != nil }
+            d.areas = d.areas.map { var a = $0; if (a.owner ?? 0) < 0 { a.owner = nil }; return a }
+            return d
+        }
+        for i in pages.indices where i != currentIndex {
+            let d = stripped(pages[i].draft.diagram)
+            if pages[i].draft.diagram != d {
+                pages[i].draft.undo.append(pages[i].draft.diagram)
+                pages[i].draft.diagram = d
+            }
+        }
+        diagram = stripped(diagram)
+        selection = nil
+    }
+
+    /// The defenders' colour on every step of the part (nil = the style's own).
+    private func setDefenseColor(_ hex: String?) {
+        guard hex != diagram.defenseColor else { return }
+        pushUndo()
+        stash()
+        for i in pages.indices where i != currentIndex {
+            var d = pages[i].draft.diagram
+            d.defenseColor = hex
+            if pages[i].draft.diagram != d {
+                pages[i].draft.undo.append(pages[i].draft.diagram)
+                pages[i].draft.diagram = d
+            }
+        }
+        diagram.defenseColor = hex
+    }
+
+    static let defenseColors: [String] = ["#E5484D", "#F5821F", "#F0B429", "#2FA58C", "#3D7BEB", "#8E7CE0", "#6B7785"]
+
+    private var defenseColorRow: some View {
+        HStack(spacing: 10) {
+            JText("Colour").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            Spacer(minLength: 0)
+            Button { setDefenseColor(nil) } label: {
+                Text(verbatim: "X")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(.primary)
+                    .frame(width: 30, height: 30)
+                    .background(Circle().fill(JPalette.ink.opacity(0.08)))
+                    .overlay(Circle().strokeBorder(diagram.defenseColor == nil ? Color.accentColor : .clear, lineWidth: 2))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(JText("Default colour"))
+            .accessibilityIdentifier("plays.editor.defense.color.default")
+            ForEach(Self.defenseColors, id: \.self) { hex in
+                Button { setDefenseColor(hex) } label: {
+                    Circle().fill(Color(hex: hex))
+                        .frame(width: 30, height: 30)
+                        .overlay(Circle().strokeBorder(Color.white, lineWidth: diagram.defenseColor == hex ? 2.5 : 0))
+                        .overlay(Circle().strokeBorder(diagram.defenseColor == hex ? Color.accentColor : .clear, lineWidth: 2).padding(-3))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("plays.editor.defense.color.\(hex.dropFirst())")
+            }
+        }
     }
 
     private func setDefense(_ mode: JournalPlayDiagram.DefenseMode?) {
@@ -2091,7 +2181,9 @@ struct JournalPlayStepEditor: View {
     // MARK: - Canvas
 
     private var canvas: some View {
-        JournalPlayDiagramView(diagram: shown, court: court, showsBends: tool == .move, highlight: selection?.hit,
+        JournalPlayDiagramView(diagram: shown, court: court, frame: scrubFrame,
+                               showsBends: tool == .move && scrubSeconds == nil,
+                               highlight: scrubSeconds == nil ? selection?.hit : nil,
                                showsInk: !annotating)
             .overlay {
                 GeometryReader { proxy in
@@ -2106,6 +2198,13 @@ struct JournalPlayStepEditor: View {
                     .overlay {
                         if annotating { annotationCanvas(size: proxy.size) }
                     }
+                }
+            }
+            .overlay {
+                if scrubSeconds != nil {
+                    // Scrubbing: the court is a picture; a tap goes back to drawing.
+                    Color.clear.contentShape(Rectangle())
+                        .onTapGesture { scrubSeconds = nil }
                 }
             }
             .padding(JSpacing.xs)
@@ -2531,6 +2630,44 @@ struct JournalPlayStepEditor: View {
     }
 
     /// Every step as it stands, the one on screen included (no state written).
+    // MARK: - Scrub bar (11 Dec 2026, Luther: "a scrub bar to every play viewer and editor")
+
+    private var stepDurations: [Double] { drawingNow.steps.map { PlayScrub.duration($0.diagram) } }
+
+    /// The play at the scrubbed moment, drawn on the step on screen.
+    private var scrubFrame: JournalPlayMath.PlayFrame? {
+        guard let scrubSeconds else { return nil }
+        let (_, t) = PlayScrub.locate(scrubSeconds, stepDurations)
+        return JournalPlayMath.frame(diagram, at: t, court: court)
+    }
+
+    private var editorScrubBar: some View {
+        let durations = stepDurations
+        return PlayScrubBar(
+            durations: durations,
+            position: scrubSeconds ?? PlayScrub.start(of: currentIndex, durations),
+            onScrub: { scrubEditor(to: $0, durations) })
+            .padding(.horizontal, 8)
+            .filmGlass(.regular, in: Capsule())
+            .sensoryFeedback(.selection, trigger: currentIndex)
+    }
+
+    private func scrubEditor(to seconds: Double, _ durations: [Double]) {
+        if boardPlayer {
+            boardScribble = false
+            boardPlayer = false
+        }
+        cancelDrag()
+        selection = nil
+        let (i, _) = PlayScrub.locate(seconds, durations)
+        if i != currentIndex, pages.indices.contains(i) {
+            scrubMovingStep = true
+            show(pages[i].id)
+            DispatchQueue.main.async { scrubMovingStep = false }
+        }
+        scrubSeconds = seconds
+    }
+
     private var drawingNow: DrillDrawing {
         DrillDrawing(court: court, steps: pages.map { page in
             let draft = page.id == current ? Draft(diagram: diagram, caption: caption, text: text) : page.draft
@@ -2624,6 +2761,9 @@ extension JournalPlayStepEditor {
                 .overlay(alignment: .top) {
                     if annotating { annotationPalette.padding(.top, JSpacing.xs) }
                 }
+                editorScrubBar
+                    .frame(maxWidth: 820)
+                    .padding(.horizontal, JSpacing.l)
                 macPlayBar
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

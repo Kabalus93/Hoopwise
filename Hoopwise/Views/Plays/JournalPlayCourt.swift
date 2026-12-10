@@ -509,7 +509,8 @@ struct JournalPlayDiagramView: View {
             let at = frame.flatMap { i < $0.defense.count ? $0.defense[i] : nil } ?? defender.at
             let c = JournalPlayCourt.point(at, scale: s, court: court)
             let size = JournalPlayCourt.defenderSize * s * (compact ? 1.4 : k)
-            let base = defender.isRead ? JPalette.read : (sheetStyle ? Color.black : Color.secondary)
+            let base = defender.isRead ? JPalette.read
+                : (diagram.defenseColor.map { Color(hex: $0) } ?? (sheetStyle ? Color.black : Color.secondary))
             // Caught on a screen: yellow, with a soft halo, until he is back
             // in position.
             let caught = frame.flatMap { i < $0.caught.count ? $0.caught[i] : nil } ?? 0

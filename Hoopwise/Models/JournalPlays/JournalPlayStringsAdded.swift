@@ -160,6 +160,12 @@ nonisolated enum JournalPlayStringsAdded {
                   enOne: nil, zh: "Apple Pencil 和手指都使用当前工具。轻点两下或捏一下笔可切换橡皮、上一个工具或打开工具栏。两指轻点撤销，三指轻点重做。"),
         // Marking up a play with the Pencil (16 Nov 2026).
         "Clear ink": .init(en: "Clear ink", enOne: nil, zh: "清除笔迹"),
+        "Scrub through the play": .init(en: "Scrub through the play", enOne: nil, zh: "拖动查看战术过程"),
+        "None": .init(en: "None", enOne: nil, zh: "无"),
+        "No defense": .init(en: "No defense", enOne: nil, zh: "无防守"),
+        "Colour": .init(en: "Colour", enOne: nil, zh: "颜色"),
+        "Default colour": .init(en: "Default colour", enOne: nil, zh: "默认颜色"),
+        "No defense: the court shows the offense alone. Pick Man or a zone to bring the defenders back.": .init(en: "No defense: the court shows the offense alone. Pick Man or a zone to bring the defenders back.", enOne: nil, zh: "无防守：球场上只显示进攻方。选择人盯人或区域联防即可恢复防守队员。"),
         "Reset ink": .init(en: "Reset ink", enOne: nil, zh: "重置笔迹"),
         "Scribble": .init(en: "Scribble", enOne: nil, zh: "手绘战术"),
         "Draw from a player: arrow = cut, dashes = pass, bar = screen, zigzag = dribble":

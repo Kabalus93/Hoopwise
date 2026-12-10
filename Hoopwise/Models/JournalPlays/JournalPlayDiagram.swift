@@ -186,6 +186,10 @@ nonisolated struct JournalPlayDiagram: Codable, Equatable, Sendable {
     /// The five lanes of the floor drawn over the court (19 Nov 2026, Luther:
     /// "lanes — 5 lanes that can be toggled on or off"). Written only when on.
     var lanes = false
+    /// The defenders' colour (hex, "#E5484D"), the same on every step of a
+    /// part (11 Dec 2026, Luther: "a way to choose a color to the defense").
+    /// nil = the drawing style's own; written only when set.
+    var defenseColor: String? = nil
     /// The coach's annotations KEPT with the step (19 Nov 2026, Luther:
     /// "annotations can stay saved if I so choose"): a PencilKit drawing in
     /// the court drawing's own space at `inkScale` points a metre (margins
@@ -236,7 +240,7 @@ nonisolated struct JournalPlayDiagram: Codable, Equatable, Sendable {
     // Stored as before with `ball` (the first holder) beside `balls`, so a
     // build from before several balls still reads a drawing's first ball,
     // and a drawing it saved (no `balls`) reads back as that one ball.
-    private enum CodingKeys: String, CodingKey { case offense, defense, ball, balls, actions, notes, cones, defenseMode, defenseScheme, lanes, ink, areas }
+    private enum CodingKeys: String, CodingKey { case offense, defense, ball, balls, actions, notes, cones, defenseMode, defenseScheme, lanes, ink, areas, defenseColor }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -253,6 +257,7 @@ nonisolated struct JournalPlayDiagram: Codable, Equatable, Sendable {
         lanes = (try? c.decodeIfPresent(Bool.self, forKey: .lanes)) ?? false
         ink = try? c.decodeIfPresent(Data.self, forKey: .ink)
         areas = (try? c.decodeIfPresent([Area].self, forKey: .areas)) ?? []
+        defenseColor = try? c.decodeIfPresent(String.self, forKey: .defenseColor)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -269,6 +274,7 @@ nonisolated struct JournalPlayDiagram: Codable, Equatable, Sendable {
         if lanes { try c.encode(true, forKey: .lanes) }
         try c.encodeIfPresent(ink, forKey: .ink)
         if !areas.isEmpty { try c.encode(areas, forKey: .areas) }
+        try c.encodeIfPresent(defenseColor, forKey: .defenseColor)
     }
 
     /// The number a new player takes: one past the highest on the court.

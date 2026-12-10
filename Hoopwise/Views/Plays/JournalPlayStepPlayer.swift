@@ -51,6 +51,8 @@ struct JournalPlayStepPlayer<Leading: View>: View {
     /// The index playback last moved to, to tell its own moves from the host's.
     @State private var playedIndex: Int?
     @State private var frozen: Double?
+    /// The step the scrub bar last moved to (a swipe elsewhere drops the hold).
+    @State private var scrubbedIndex: Int?
     /// Pencil ink per step, while the page is open (PlayInkLayer).
     @State private var ink: [Int: PKDrawing] = [:]
     /// Scribble mode: what is drawn from a player is read as a cut, pass,
@@ -78,6 +80,7 @@ struct JournalPlayStepPlayer<Leading: View>: View {
                         VStack(alignment: .leading, spacing: JSpacing.s) {
                             header
                             pager
+                            scrubBar
                             controls
                         }
                     }
@@ -102,6 +105,7 @@ struct JournalPlayStepPlayer<Leading: View>: View {
         .onChange(of: paused) { _, isPaused in if isPaused { stop() } }
         .onChange(of: index) { _, newIndex in
             if playing, newIndex != playedIndex { stop() }
+            if newIndex != scrubbedIndex, frozenT == nil { frozen = nil }
         }
     }
 
@@ -256,6 +260,44 @@ struct JournalPlayStepPlayer<Leading: View>: View {
         }
     }
 
+    // MARK: - Scrub bar (11 Dec 2026)
+
+    private var durations: [Double] { steps.map { PlayScrub.duration($0.diagram) } }
+
+    /// The whole play on one bar: follows playback, and a drag stops it and
+    /// holds the players at that moment (PlayScrubBar.swift).
+    @ViewBuilder
+    private var scrubBar: some View {
+        if !scribbleOn, steps.count > 0 {
+            let durations = durations
+            TimelineView(.animation(paused: !playing)) { timeline in
+                PlayScrubBar(durations: durations, position: scrubPosition(at: timeline.date, durations),
+                             onScrub: { scrub(to: $0, durations) })
+            }
+            .sensoryFeedback(.selection, trigger: index)
+        }
+    }
+
+    private func scrubPosition(at date: Date, _ durations: [Double]) -> Double {
+        let start = PlayScrub.start(of: index, durations)
+        let d = durations.indices.contains(index) ? durations[index] : 0
+        if let frozen { return start + min(1, max(0, frozen)) * d }
+        if playing { return start + min(d, max(0, date.timeIntervalSince(stepStart))) }
+        return start
+    }
+
+    private func scrub(to seconds: Double, _ durations: [Double]) {
+        if playing { stop() }
+        let (i, t) = PlayScrub.locate(seconds, durations)
+        scrubbedIndex = i
+        if i != index {
+            var transaction = Transaction()
+            transaction.disablesAnimations = true
+            withTransaction(transaction) { index = i }
+        }
+        frozen = t
+    }
+
     private var controls: some View {
         HStack(spacing: JSpacing.s) {
             stepButton("chevron.left", label: "Previous step", enabled: index > 0) { go(to: index - 1) }
@@ -311,11 +353,12 @@ struct JournalPlayStepPlayer<Leading: View>: View {
 
     /// Seconds a step plays: 1.2 s a beat (`JournalPlayMath.playBeats`).
     private static func duration(_ diagram: JournalPlayDiagram) -> Double {
-        max(1.2, 1.2 * JournalPlayMath.playBeats(diagram))
+        PlayScrub.duration(diagram)
     }
 
     private func go(to newIndex: Int) {
         stop()
+        frozen = nil
         guard steps.indices.contains(newIndex) else { return }
         withAnimation(JMotion.expand) { index = newIndex }
     }
@@ -326,14 +369,19 @@ struct JournalPlayStepPlayer<Leading: View>: View {
             replayScribble()
             return
         }
+        // Played on from where the scrub bar left it (the last step's end
+        // starts again from the top).
+        var from = frozen ?? 0
         frozen = nil
-        if index >= steps.count - 1 { setIndex(0) }
+        if index >= steps.count - 1, from >= 1 || from == 0 { setIndex(0); from = 0 }
         playing = true
         playedIndex = index
         playback = Task { @MainActor in
             while !Task.isCancelled, steps.indices.contains(index) {
-                stepStart = .now
-                let hold = reduceMotion ? 2.4 : Self.duration(steps[index].diagram) + 0.8
+                let length = Self.duration(steps[index].diagram)
+                stepStart = Date.now.addingTimeInterval(-from * length)
+                let hold = reduceMotion ? 2.4 : length * (1 - from) + 0.8
+                from = 0
                 try? await Task.sleep(for: .seconds(hold))
                 guard !Task.isCancelled else { return }
                 guard index < steps.count - 1 else { break }

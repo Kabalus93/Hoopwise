@@ -2189,7 +2189,36 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   Identifiers hub.plays / hub.drills / hub.lexicon / hub.teams /
   hub.organization / hub.revenue. Tests: PlaysUITests (Drills,
   Organization open), TeamsUITests, LexiconUITests, OrganizationUITests.
-- THE HUB AS A QUIET LIST (8 Dec 2026, Luther, picking direction A of two
+- THE HUB FROM LUTHER'S MOCKUP (11 Dec 2026, his iPad mockup: "redesign the
+  hub from this mockup … use our established design language"). REPLACES the
+  quiet list below. FlightyHubView: large "Hub" title, the theme switch and a
+  SEARCH button (`hub.search`, ⌘K — Home's HomeSearchView over the page, its
+  results opened from the Hub's own stack). Then: the COACH BOARD as the
+  page's one hero — the board's last step drawn (thumbnail scale, so it reads
+  in Classic), "CONTINUE · COACH BOARD / Drawing in progress" with Resume
+  (`hub.board`) and New board (`hub.board.new`, asks, then clears and opens),
+  or "A blank court" with Open board; STUDY — three glass cards with a
+  picture: Film Study (`hub.study`: the newest film's frame dimmed, a play
+  button, its cuts as blue stretches on a timeline), Plays (`hub.plays`: the
+  pinned / last edited / last opened play's first step, else the first drawn
+  play — fetched on appear, never a @Query), Drills (`hub.drills`: a drawn
+  cone drill); CLIENTS — header "N active bundles ›" opens Revenue
+  (`hub.revenue`); a row per running bundle (nearest renewal first, then used
+  up in 30 days dimmed with "Renew?"), photo, name, "N sessions left" (orange
+  at ≤ 2), ONE DASH A SESSION of the bundle (a bar beyond 24), STATEMENT
+  (`hub.client.statement` → AttendanceStatementDocument PDF share) and LOG
+  SESSION (`hub.client.log` → SchedulePrivateSessionSheet(logging: true):
+  today, starting an hour ago on the quarter hour, marked attended — its
+  footer already says what it redeems); the row opens the contract card
+  (`hub.client`); five then "Show all"; REFERENCE — Glossary, Guide, Teams,
+  Staff & venues as a quiet 2×2 glass grid (one column on a phone). Phone:
+  the hero stacks, Study stays three across, client buttons under the name.
+  Private lessons' month figures left the page (they are on Revenue). The
+  Hub glyph tiles are no longer used here. Seen on the iPad mini (light,
+  Classic; blank and in-progress board; Log Session sheet) and iPhone 17 Pro
+  (dark, demo store). NOT seen: Chinese, the search on the Hub, Statement's
+  share sheet, the Mac (the film room shows no Hub page).
+- (HISTORY, replaced 11 Dec) THE HUB AS A QUIET LIST (8 Dec 2026, Luther, picking direction A of two
   canvas mockups — claude.ai/artifact/B7Kb8dDVmJK6HBJs2nkveZ — after calling
   the icons "absolutely tasteless", the header "massive" and the
   private-lessons card a hero). REPLACES the court hero and the tiles above:
@@ -5851,6 +5880,60 @@ team's Hoopwise album and added to the vault like a picked photo, so it
 reaches the iPhone and iPad. iPhone / iPad unchanged. Seen: the card on the
 Mac demo copy. NOT run: an actual import (it would land in the real Photos
 library the demo copy shares), the drop.
+
+## The play scrub bar (11 Dec 2026, Luther)
+Markups on the play page and the step editor: "add a scrub bar to every play
+viewer and editor. It should allow me to scrub through smoothly to show
+slowly." Views/Plays/PlayScrubBar.swift: ONE bar for the WHOLE play — every
+step end to end on the playback's own clock (`PlayScrub.duration` = 1.2 s a
+beat, the same numbers ▶ uses; `start(of:)`, `locate`), a tick where each step
+begins, a white thumb, the played part in the accent (`plays.scrub`, VoiceOver
+adjustable by 5 %, a selection tick as it crosses into another step).
+- VIEWER (JournalPlayStepPlayer — the play page, the step screen, drill
+  drawings, team breakdowns): under the court, above ‹ ▶ ›. It follows
+  playback; a drag stops it and HOLDS the players at that moment (`frozen`)
+  when the finger lifts; crossing a tick changes step without the pager's
+  slide; ▶ plays ON from the held moment; ‹ ›, a swipe to another step or
+  Scribble drop the hold. Hidden while Scribble is on.
+- EDITOR (JournalPlayStepEditor — plays, the Coach board, drill drawings): a
+  glass bar above the Offense / Defense / transport row (iPad), above the play
+  bar (Mac), under the court (phone). Scrubbing draws the step on screen at
+  that moment on the editable court (`scrubSeconds`, `scrubFrame`) and the
+  court takes no input; a tap on the court, picking a tool, any edit, ‹ › or ▶
+  goes back to drawing. Moving into another step through the bar is not an
+  edit (`scrubMovingStep`; undo stays as it was). While the board plays in
+  place, the bar does not follow it (a drag stops the playback and scrubs).
+Seen on the iPad mini simulator (Classic): the viewer through both steps of a
+play, held mid-cut and mid-pass; the editor across two steps, back to drawing
+by a tap. NOT seen: the phone layouts, the Mac, Chinese.
+
+## The defense dock as a bubble; no defense; defense colour (11 Dec 2026, Luther)
+iPad markup on the board's defense panel: "open option in a bubble like this"
+(the Annotate menu), "make it a bit wider", "add No defense so the defense
+disappears", "add a way to choose a color to the defense", "make tapping
+outside the box dismiss the window". JournalStepEditor:
+- The DEFENSE dock (and the OFFENSE dock beside it, for the same feel) open a
+  system POPOVER anchored to the dock with an arrow (`.popover(isPresented:)`,
+  `.presentationCompactAdaptation(.popover)`); a tap outside closes it. The
+  defense bubble is 500 pt wide (was a 420 pt panel) and as tall as its
+  content (`defensePanelHeight`, ≤ 680, scrolls past that); offense 440 × 560.
+  Ids unchanged (`plays.editor.defensePanel`, `.offensePanel`).
+- NONE (`removeDefense`): the picker reads None · By hand · Man · 2-3 · 3-2; None
+  takes every defender, their drawn cuts and the auto defense off EVERY step of
+  the part (one undo step on each); defenders' areas become nobody's. Man or a
+  zone brings defenders back (one per attacker). The dock says "No defense".
+  "None" is shown whenever a step has no defenders and no auto defense.
+- COLOUR: `JournalPlayDiagram.defenseColor` (hex, in the step JSON, written only
+  when set — no schema change; older builds ignore it), set on every step of
+  the part (`setDefenseColor`, carried to new steps by startOfNextStep's copy);
+  the X's draw in it everywhere a play is drawn (a "read" defender keeps his
+  own colour; caught-on-a-screen yellow still mixes in). The row under the
+  explanation: the style's own X, then red, orange, amber, teal, blue, purple,
+  slate (`plays.editor.defense.color.<hex>` / `.default`). The connector does
+  not set it.
+Seen on the iPad mini simulator: the bubble, red defenders, None, a tap outside
+closing it. NOT seen: the offense bubble, the phone's Defender tool panel (it
+shows the same controls), the Mac inspector, Chinese.
 
 ## The ball rule (17 Nov 2026, Luther)
 "A pass can only be drawn from a player with a ball, otherwise nothing is
