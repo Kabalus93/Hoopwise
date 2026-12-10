@@ -160,7 +160,7 @@ enum FilmRoomPlace: Int, CaseIterable, Identifiable {
         case .teams: chinese ? "球队" : "Teams"
         case .organization: chinese ? "教练与场馆" : "Staff & venues"
         case .ageCategories: chinese ? "训练指南" : "Guide"
-        case .study: chinese ? "球员研究" : "Player Study"
+        case .study: chinese ? "录像研究" : "Film Study"
         }
     }
 
@@ -176,7 +176,7 @@ enum FilmRoomPlace: Int, CaseIterable, Identifiable {
         case .teams: "tshirt"
         case .organization: "building.2"
         case .ageCategories: "figure.and.child.holdinghands"
-        case .study: "person.crop.rectangle.stack"
+        case .study: "film.stack"
         }
     }
 
@@ -353,7 +353,7 @@ struct FilmRoomShell<Main: View>: View {
         case .teams: NavigationStack { TeamsScreen() }
         case .organization: NavigationStack { OrganizationView() }
         case .ageCategories: NavigationStack { AgeCategoriesScreen() }
-        case .study: NavigationStack { PlayerStudyScreen() }
+        case .study: NavigationStack { FilmStudyScreen() }
         }
     }
 }

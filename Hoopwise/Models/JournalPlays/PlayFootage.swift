@@ -62,7 +62,9 @@ nonisolated enum PlayFootage {
     static func merged(_ records: [PlayFootageRecord]) -> [SessionClip] {
         var out: [SessionClip] = []
         for clip in records.flatMap(\.clips)
-        where !out.contains(where: { $0.id == clip.id || $0.media.sameAsset(as: clip.media) }) {
+        // Same footage = the same asset AND the same part of it: two cuts of
+        // one film (Film Study, 10 Dec 2026) are two clips.
+        where !out.contains(where: { $0.id == clip.id || ($0.media.sameAsset(as: clip.media) && $0.trim == clip.trim) }) {
             out.append(clip)
         }
         return out

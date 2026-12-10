@@ -97,18 +97,18 @@ struct HubGlyph: View {
                 draw(line([(17.5, 10), (17.5, 3.5), (20.5, 5.1), (17.5, 6.7)]))
 
             case .study:
-                // The viewfinder's four corners …
-                draw(line([(4, 8.5), (4, 5), (7.5, 5)]))
-                draw(line([(16.5, 5), (20, 5), (20, 8.5)]))
-                draw(line([(4, 15.5), (4, 19), (7.5, 19)]))
-                draw(line([(16.5, 19), (20, 19), (20, 15.5)]))
-                // … and the player in it.
-                draw(circle(12, 9.9, 2.2))
-                var shoulders = Path()
-                shoulders.move(to: p(8, 16.6))
-                shoulders.addCurve(to: p(12, 13.7), control1: p(8, 14.8), control2: p(9.8, 13.7))
-                shoulders.addCurve(to: p(16, 16.6), control1: p(14.2, 13.7), control2: p(16, 14.8))
-                draw(shoulders)
+                // Film Study (10 Dec 2026): a strip of film with its
+                // perforations and a play mark.
+                draw(Path(roundedRect: CGRect(x: 3.5 * s, y: 5.5 * s, width: 17 * s, height: 13 * s),
+                          cornerRadius: 2 * s, style: .continuous))
+                for x: CGFloat in [6.6, 10.2, 13.8, 17.4] {
+                    context.fill(circle(x, 7.7, 0.8), with: ink)
+                    context.fill(circle(x, 16.3, 0.8), with: ink)
+                }
+                var mark = Path()
+                mark.move(to: p(10.4, 9.9)); mark.addLine(to: p(10.4, 14.1)); mark.addLine(to: p(14.2, 12))
+                mark.closeSubpath()
+                draw(mark)
 
             case .teams:
                 draw(line([(9, 4), (5.2, 5.8), (3.5, 10), (6.3, 11.1), (6.3, 20),

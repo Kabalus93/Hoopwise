@@ -628,6 +628,7 @@ class SwiftDataManager: ObservableObject {
         loadOrganization()
         loadPlayFootage()
         loadPlayerStudy()
+        loadFilms()
         
         // Run one-time migrations
         migrateSessionDurationsTo30()
@@ -885,6 +886,7 @@ class SwiftDataManager: ObservableObject {
             loadOrganization()
             loadPlayFootage()
             loadPlayerStudy()
+            loadFilms()
         } catch {
             debugLog("❌ Failed to refresh caches: \(error)")
             errorMessage = "Failed to load data: \(error.localizedDescription)"
@@ -2928,6 +2930,8 @@ class SwiftDataManager: ObservableObject {
                     fresh.tags += sd.tags.filter { $0.hasPrefix(DrillItem.trackPrefix) }
                     // And a reviewed edit (LibraryEdit) laid over the library text.
                     fresh.tags += sd.tags.filter { $0.hasPrefix(DrillItem.libraryEditPrefix) }
+                    // Footage filed from Film Study (10 Dec 2026) survives the refresh.
+                    fresh.tags += sd.tags.filter { $0.hasPrefix(DrillItem.clipsPrefix) }
                     guard sd.lastModifiedAt == nil,
                           sd.name != fresh.name || sd.drillDescription != fresh.description
                             || sd.instructions != fresh.instructions || sd.keyPoints != fresh.keyPoints
@@ -5228,6 +5232,8 @@ class SwiftDataManager: ObservableObject {
             loadPlayFootage()
             // … or a studied player (9 Dec 2026).
             loadPlayerStudy()
+            // … or a film (10 Dec 2026).
+            loadFilms()
 
             let sdMeasurements = try modelContext.fetch(FetchDescriptor<SDMeasurement>())
             cachedMeasurements = sdMeasurements.map { $0.toStruct() }

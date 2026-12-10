@@ -1532,8 +1532,9 @@ struct DrillDetailView: View {
                     // Compact Hero Header
                     heroHeader
 
-                    // A media drill's clips (3 Dec 2026): the footage first.
-                    if currentDrill.isMediaDrill {
+                    // A media drill's clips (3 Dec 2026): the footage first —
+                    // and any drill's footage filed from Film Study (10 Dec 2026).
+                    if currentDrill.isMediaDrill || !currentDrill.clips.isEmpty {
                         ClipsCard(owner: .drill(currentDrill.id))
                             .padding(.horizontal, AppTheme.spacing)
                             .padding(.top, 14)

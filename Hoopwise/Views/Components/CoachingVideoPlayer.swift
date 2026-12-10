@@ -297,7 +297,7 @@ final class ClipPlayback {
 }
 
 /// The picture: an AVPlayerLayer, whole frame visible.
-private struct PlayerSurface: UIViewRepresentable {
+struct PlayerSurface: UIViewRepresentable {
     let player: AVPlayer
 
     final class Surface: UIView {

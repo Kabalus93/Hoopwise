@@ -653,6 +653,12 @@ enum SheetGalleryDebug {
             // Hub → Teams.
             NavigationStack { TeamsScreen() }
 
+        case "filmStudy":
+            // Hub → Film Study. HOOPWISE_FILM_DEMO=1 files a demo film (=clear
+            // removes it); HOOPWISE_FILM_OPEN=1 opens it in the cutting screen
+            // (HOOPWISE_FILM_EDIT=1 then opens its first clip).
+            NavigationStack { FilmStudyScreen() }
+
         case "playerStudy":
             // Hub → Player Study. HOOPWISE_STUDY_DEMO=1 files a made-up
             // studied player (=trim also trims its first clip, =clear removes

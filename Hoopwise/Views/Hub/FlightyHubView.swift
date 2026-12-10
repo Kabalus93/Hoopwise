@@ -171,7 +171,7 @@ struct FlightyHubView: View {
         let ages = dataManager.ageCategories
         let pathways = Guide.shared.pathways.count
         let studied = dataManager.studyPlayers
-        let studyLine = studyDetail(players: studied.count, clips: studied.reduce(0) { $0 + $1.clipCount })
+        let studyLine = filmDetail(films: dataManager.studyFilms, players: studied.count)
         return section(isChinese ? "训练体系" : "Training") {
             pair {
                 NavigationLink(destination: DrillsLibraryView()) {
@@ -206,11 +206,10 @@ struct FlightyHubView: View {
             }
             .hubRowStyle()
             .accessibilityIdentifier("hub.ages")
-            // Player Study (9 Dec 2026, Luther: "in the hub a new card that
-            // opens player study"): one row across like the Guide, the
-            // studied players' faces on its right.
-            NavigationLink(destination: PlayerStudyScreen()) {
-                hubRow(.study, title: isChinese ? "球员研究" : "Player Study", detail: studyLine) {
+            // Film Study (10 Dec 2026 — was Player Study, 9 Dec): one row
+            // across like the Guide, the studied players' faces on its right.
+            NavigationLink(destination: FilmStudyScreen()) {
+                hubRow(.study, title: isChinese ? "录像研究" : "Film Study", detail: studyLine) {
                     if wide {
                         HStack(spacing: -8) {
                             ForEach(studied.prefix(5)) { player in
@@ -226,14 +225,16 @@ struct FlightyHubView: View {
         }
     }
 
-    private func studyDetail(players: Int, clips: Int) -> String {
-        if players == 0 {
-            return isChinese ? "按技术拆解你欣赏的球员" : "Break down the players you admire, clip by clip"
+    private func filmDetail(films: [StudyFilm], players: Int) -> String {
+        let clips = films.reduce(0) { $0 + $1.cuts.count }
+        if films.isEmpty && players == 0 {
+            return isChinese ? "剪辑录像，归档给学员、战术、训练和球员" : "Cut film and file it to athletes, plays, drills and players"
         }
-        if isChinese { return "\(players) 名球员 · \(clips) 个片段" }
-        let playerWord = players == 1 ? "player" : "players"
+        if isChinese { return "\(films.count) 段录像 · \(clips) 个片段 · \(players) 名球员" }
+        let filmWord = films.count == 1 ? "film" : "films"
         let clipWord = clips == 1 ? "clip" : "clips"
-        return "\(players) \(playerWord) · \(clips) \(clipWord)"
+        let playerWord = players == 1 ? "player" : "players"
+        return "\(films.count) \(filmWord) · \(clips) \(clipWord) · \(players) \(playerWord)"
     }
 
     private var clubSection: some View {
