@@ -52,9 +52,8 @@ import Foundation
 // defender: Pressure (just inside the line, shading the pass to the rim) or
 // Protect the rim (free safety in front of the rim / at the ball-side
 // elbow). Once the ball is inside, the live rules take over by themselves.
-// In playback each defender reacts a fraction of a beat late (his spot is
-// averaged over the last `reactionBeats`), so a closeout, a switch or a
-// rotation slides instead of jumping. The attacked basket is the court's
+// In playback each defender CHASES his spot as a body and screens catch
+// (JournalPlayDefenseMotion.swift, 10 Dec 2026). The attacked basket is the court's
 // first (half court: the one; full court: the right).
 
 /// How the man-to-man defense plays (per part, inside each step's drawing —
@@ -67,6 +66,8 @@ nonisolated struct DefenseScheme: Codable, Equatable, Sendable {
     enum Situation: String, Codable, CaseIterable, Sendable { case auto, live, inbound }
     /// The inbounder's defender: on the passer, or protecting the rim.
     enum Inbounder: String, Codable, CaseIterable, Sendable { case pressure, protectRim }
+    /// How long a screen holds the defender it catches (10 Dec 2026).
+    enum ScreenFight: String, Codable, CaseIterable, Sendable { case fights, average, caught }
 
     var onBall: OnBall = .contain
     var offBall: OffBall = .gap
@@ -75,17 +76,19 @@ nonisolated struct DefenseScheme: Codable, Equatable, Sendable {
     var helpRotate = true
     var situation: Situation = .auto
     var inbounder: Inbounder = .pressure
+    var screenFight: ScreenFight = .average
 
     static let standard = DefenseScheme()
 
     init(onBall: OnBall = .contain, offBall: OffBall = .gap, screens: Screens = .switchAll, helpRotate: Bool = true,
-         situation: Situation = .auto, inbounder: Inbounder = .pressure) {
+         situation: Situation = .auto, inbounder: Inbounder = .pressure, screenFight: ScreenFight = .average) {
         self.onBall = onBall
         self.offBall = offBall
         self.screens = screens
         self.helpRotate = helpRotate
         self.situation = situation
         self.inbounder = inbounder
+        self.screenFight = screenFight
     }
 
     // Tolerant: an unknown value (a newer build's) reads as the default.
@@ -97,11 +100,11 @@ nonisolated struct DefenseScheme: Codable, Equatable, Sendable {
         helpRotate = (try? c.decodeIfPresent(Bool.self, forKey: .helpRotate)) ?? true
         situation = (try? c.decodeIfPresent(Situation.self, forKey: .situation)) ?? .auto
         inbounder = (try? c.decodeIfPresent(Inbounder.self, forKey: .inbounder)) ?? .pressure
+        screenFight = (try? c.decodeIfPresent(ScreenFight.self, forKey: .screenFight)) ?? .average
     }
 }
 
 nonisolated extension JournalPlayMath {
-    static let reactionBeats = 0.35
 
     // MARK: - The court's frame of reference
 
@@ -163,7 +166,11 @@ nonisolated extension JournalPlayMath {
     /// The attacker holding the ball (within 0.6 m of it), if any.
     static func ballHolder(players: [Int: JournalCourtPoint], ball: JournalCourtPoint?) -> Int? {
         guard let ball else { return nil }
-        let nearest = players.min { $0.value.distance(to: ball) < $1.value.distance(to: ball) }
+        // Ties go to the lower number (dictionary order is not stable).
+        let nearest = players.min {
+            let a = $0.value.distance(to: ball), b = $1.value.distance(to: ball)
+            return a == b ? $0.key < $1.key : a < b
+        }
         guard let n = nearest, n.value.distance(to: ball) < 0.6 else { return nil }
         return n.key
     }
@@ -627,12 +634,22 @@ nonisolated extension JournalPlayMath {
         // Off the ball: shade the attacker in your area — the one nearest
         // your spot, if he is nearer it than any other spot — between him and
         // the rim, without leaving the area.
+        // ONE attacker per area, chosen the same way every time: the
+        // players were read in dictionary order, which Swift changes from one
+        // dictionary to the next — with two attackers in an area the spot
+        // came out different at the same moment, and the zone shook
+        // (10 Dec 2026).
         let holder = ballHolder(players: players, ball: ballAt)
-        for (number, at) in players where number != holder && at.distance(to: g.basket) <= 9.5 {
+        var marked: [Int: JournalCourtPoint] = [:]
+        for (number, at) in players.sorted(by: { $0.key < $1.key })
+        where number != holder && at.distance(to: g.basket) <= 9.5 {
             guard let i = anchors.indices.min(by: { anchors[$0].distance(to: at) < anchors[$1].distance(to: at) }),
                   onBallness[i] < 0.5, anchors[i].distance(to: at) < 4.0 else { continue }
-            let mark = plus(at, unit(at, g.basket), 0.9)
-            spots[i] = lerp(spots[i], mark, 0.4)
+            if let other = marked[i], other.distance(to: anchors[i]) <= at.distance(to: anchors[i]) { continue }
+            marked[i] = at
+        }
+        for (i, at) in marked {
+            spots[i] = lerp(spots[i], plus(at, unit(at, g.basket), 0.9), 0.4)
         }
 
         // The rim: someone always within 2.5 m of the front of it.
@@ -670,7 +687,7 @@ nonisolated extension JournalPlayMath {
         let basket = defenseFrame(court).basket
         return diagram.defense.enumerated().map { i, defender in
             guard var base = bases[i] else { return defender.at }
-            base = clearOf(players.values, base, basket: basket)
+            base = clearOf(players.sorted { $0.key < $1.key }.map(\.value), base, basket: basket)
             let n = defender.nudge ?? JournalCourtPoint(0, 0)
             return clamp(JournalCourtPoint(base.x + n.x, base.y + n.y), court)
         }
@@ -708,8 +725,10 @@ nonisolated extension JournalPlayMath {
     /// The screens used in this step: the screener and the player whose move,
     /// drawn after the screen, passes within 1.5 m of where it was set — at
     /// the moment he goes past it.
-    static func screenUses(_ diagram: JournalPlayDiagram, plan: Schedule? = nil) -> [ScreenUse] {
-        guard diagram.defenseMode == .man else { return [] }
+    /// `allModes`: zones too — a screen on a zone defender holds him the
+    /// same way (the motion's screen catches).
+    static func screenUses(_ diagram: JournalPlayDiagram, plan: Schedule? = nil, allModes: Bool = false) -> [ScreenUse] {
+        guard diagram.defenseMode == .man || (allModes && diagram.defenseMode != nil) else { return [] }
         let plan = plan ?? schedule(diagram)
         var out: [ScreenUse] = []
         for screen in plan.items where diagram.actions[screen.index].kind == .screen {

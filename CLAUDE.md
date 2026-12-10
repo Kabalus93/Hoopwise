@@ -4898,6 +4898,69 @@ tool only sees the coach's real app's window, never a demo copy's).
   demo store is nearly empty. Background clicks are refused while his screen
   is in a full-screen Space; the View menu (app_menu) still works.
 
+## The defense moves like bodies, screens catch, an advantage map (10 Dec 2026, Luther)
+"They jiggle when they have to move … they always perfectly defend so it's
+impossible to see the effect of a screen … one stays caught in a screen for a
+second before chasing or switching … somewhat organic … his colour should go
+yellow and recover the normal colour when he is back in position … an optional
+toggle that creates a sort of heat map of the floor … zone defenses too."
+- WHY THEY JIGGLED (measured, JournalPlayDefenseMotionTests: 21–39 reversals of
+  direction per play): (1) playback averaged each worked-out spot over the last
+  0.35 beat — a spot that jumps (help, tag, on-ball handed between defenders)
+  averaged at a moving window shakes; (2) the ZONE read the players in
+  DICTIONARY ORDER, which Swift changes from one dictionary to the next: with
+  two attackers in an area the off-ball shading came out different at the same
+  moment (now one attacker per area, nearest the anchor, players sorted);
+  `clearOf` and `ballHolder` ties likewise. RULE: never let a Dictionary's
+  iteration order decide a result in the play engine — sort first.
+- NOW (Models/JournalPlays/JournalPlayDefenseMotion.swift): playback reads a
+  SIMULATED track — the step run once in 0.04-beat ticks and CACHED
+  (`DefenseTrackCache`, 12 steps): each defender reads his spot a moment late
+  (0.07–0.14 beat, his own, `organic` hash), smoothed (0.1 beat), and chases it
+  as a critically damped spring (stiffness 12/beat) that matches the spot's
+  speed, capped at 7.5 m/beat. Result ≤ 2 reversals a play, every defense.
+  `reactionBeats` is gone. The static spots (editor, still diagrams,
+  placingDefense) are unchanged.
+- SCREENS CATCH: when a screen is used (`screenUses(allModes: true)` — zones
+  too) the user's defender (zone: the defender nearest the screen) is HELD
+  against the screener (0.85 m off him, on the side he came from) for
+  `catchBeats` = (0.3 + 0.55 × closeness) × setting × (0.75…1.25 chance seeded
+  by who is involved); closeness from 1 (ran into the screener) to 0 at 3 m (he
+  was under it — no catch). Then he chases or switches as the coverage says.
+  `PlayFrame.caught` 0…1: 1 while held, fading as he closes on his spot, 0 back
+  in position — drawn as a YELLOW X with a soft halo
+  (`JournalPlayDiagramView.caughtColor`). `PlayFrame.guards`: the X's small
+  number follows switches during playback. DefenseScheme gained `screenFight`
+  (fights · average · caught = ×0.5 / ×1 / ×1.6; JSON tolerant, default
+  average) — "Through screens" in the controls.
+- ADVANTAGE MAP (Models/JournalPlays/JournalPlayAdvantage.swift): every 0.5 m
+  of floor = OPEN (nearest defender, ×0.85 when he is on the rim side, ×1.05
+  beside, ×1.25 behind; 1 m covered → 4.2 m wide open) × WORTH (rim 1, short
+  paint 1→0.7, long two 0.7→0.45, arc 0.9, corner three 1, fading beyond 8.2 m,
+  nothing behind the rim). Drawn under the court lines as blurred warm cells
+  (value > 0.3), clipped to the court, from the defenders' positions at that
+  moment — so it moves in playback (a caught defender opens the floor). Device
+  setting `plays.advantageMap` (`PlayAdvantageStore`, off); shown only where a
+  host sets env `playShowsAdvantage` (the step editor, JournalPlayStepPlayer) —
+  never thumbnails or sheets. Switches: the editor's top controls ("Advantage
+  map", `board.advantageMap`), the defense controls' READ THE FLOOR
+  (`plays.advantageMap`, any mode, hand-drawn defenders too) and the play page's
+  ⋯ (`plays.advantageMap.menu`).
+- CONTROLS regrouped (defense dock on iPad, inspector on the Mac, Defender tool
+  on the phone): mode + what it does, then COVERAGE (on the ball, one pass
+  away, help), SCREENS (ball screens + its line, Through screens + the yellow X
+  line — zones get Through screens too), SITUATION, READ THE FLOOR.
+- FOUND WITH IT: Classic's white paper was painted OVER the areas (and the
+  map) — it is painted first now.
+- Seen: renders of a 5v5 pick-and-roll (switch, chase, 2-3) at eight moments
+  (TEST_RUNNER_HOOPWISE_RENDER_DEFENSE=1 writes defense-motion-*.png to the
+  test host's tmp); the map in the iPad mini editor; the controls on the Mac.
+  NOT seen: a catch during live playback on a device, the map in dark mode,
+  the phone's Defender tool panel. Pre-existing failure, not from this:
+  PlaySheetTests.sheetsAreA4AndAWrinkleFollowsWhenItFits fails on the HEAD
+  before it too. Tests: JournalPlayDefenseMotionTests (+ every defense test,
+  BoardDefenseUITests, PlayDefenseUITests pass).
+
 ## The step editor on the Mac is a desktop editor (10 Dec 2026, Luther)
 "The box in the lower corner is not appropriate to mac … we got more space to
 properly display tools. Why does the mac version feel like an iPad version?"

@@ -188,6 +188,11 @@ struct JournalPlayScreen: View {
                 Label { JText("Edit details") } icon: { Image(systemName: "pencil") }
             }
             PlayThemeMenu()
+            // The advantage map on the courts here and in the editor.
+            Toggle(isOn: Binding(get: { PlayAdvantageStore.shared.isOn }, set: { PlayAdvantageStore.shared.isOn = $0 })) {
+                Label { JText("Advantage map") } icon: { Image(systemName: "flame") }
+            }
+            .accessibilityIdentifier("plays.advantageMap.menu")
             if !isUndrawn, play.conceptPart != nil {
                 Button { editingSteps = true } label: {
                     Label { JText("Edit steps") } icon: { Image(systemName: "list.number") }

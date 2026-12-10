@@ -85,6 +85,8 @@ struct JournalPlayStepPlayer<Leading: View>: View {
                 }
             }
         }
+        // The advantage map may show here (the device's switch decides).
+        .environment(\.playShowsAdvantage, true)
         .onChange(of: playToken) { _, _ in if playing { stop() } else { play() } }
         .onChange(of: playing) { _, now in onPlayingChange?(now) }
         .onChange(of: scribbling) { _, on in if let on, on != scribbleOn { setScribble(on) } }

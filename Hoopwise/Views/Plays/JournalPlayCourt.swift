@@ -234,6 +234,7 @@ struct JournalPlayDiagramView: View {
     @Environment(\.playHidesDefense) private var hidesDefense
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.playThemeOverride) private var themeOverride
+    @Environment(\.playShowsAdvantage) private var showsAdvantage
 
     /// The Classic theme (PlayTheme.swift): a coaching sheet's look. Named
     /// `sheetStyle` because it began as the printed sheet's style.
@@ -249,16 +250,21 @@ struct JournalPlayDiagramView: View {
     var body: some View {
         // Read here so the court redraws when the device's theme changes.
         let classic = sheetStyle
+        // Read here so the map comes and goes with the device's switch.
+        let advantage = showsAdvantage && PlayAdvantageStore.shared.isOn && !compact && !hidesDefense
+            && !diagram.defense.isEmpty
         Canvas { context, size in
             let s = JournalPlayCourt.scale(court, width: size.width)
             let lines = JournalPlayCourtLines(kind: court).path(in: CGRect(origin: .zero, size: size))
+            // Classic's white paper first — it hid the areas and the map
+            // when it was painted over them (10 Dec 2026).
+            if classic { context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.white)) }
             // Areas first: a wash on the floor, under the court's own lines.
             if !diagram.areas.isEmpty { drawAreas(in: &context, scale: s) }
+            if advantage { drawAdvantage(in: &context, scale: s) }
             if classic {
                 let w = max(0.4, JournalPlayCourt.Sheet.courtLine * s)
                 let rect = CGRect(origin: .zero, size: size)
-                // White paper, whatever the app's appearance.
-                context.fill(Path(rect), with: .color(.white))
                 context.stroke(lines, with: .color(.black), lineWidth: w)
                 context.stroke(JournalPlayCourtDetails(kind: court).path(in: rect), with: .color(.black), lineWidth: w)
                 context.stroke(JournalPlayCourtDetails(kind: court, dashed: true).path(in: rect), with: .color(.black),
@@ -325,6 +331,37 @@ struct JournalPlayDiagramView: View {
                                             lineJoin: .round, dash: selected ? [s * 0.3, s * 0.2] : []))
         }
     }
+
+    /// THE ADVANTAGE MAP (JournalPlayAdvantage): warm where a catch would be
+    /// open and worth taking, against where the defenders are at this moment.
+    /// Soft (blurred cells) and under the court lines.
+    private func drawAdvantage(in context: inout GraphicsContext, scale s: CGFloat) {
+        let defense: [JournalCourtPoint] = {
+            if let frame, frame.defense.count == diagram.defense.count { return frame.defense }
+            return diagram.defense.map(\.at)
+        }()
+        let cell = 0.5
+        let lift: Double = colorScheme == .dark && !sheetStyle ? 1.25 : 1
+        // Kept inside the court's lines (the blur spread past them).
+        let a0 = JournalPlayCourt.point(JournalCourtPoint(0, 0), scale: s, court: court)
+        let a1 = JournalPlayCourt.point(court == .full ? JournalCourtPoint(28, 15) : JournalCourtPoint(15, 14), scale: s, court: court)
+        var clipped = context
+        clipped.clip(to: Path(CGRect(x: min(a0.x, a1.x), y: min(a0.y, a1.y), width: abs(a1.x - a0.x), height: abs(a1.y - a0.y))))
+        clipped.drawLayer { layer in
+            layer.addFilter(.blur(radius: max(2, CGFloat(cell) * s * 0.9)))
+            for (at, value) in JournalPlayAdvantage.grid(defense: defense, court: court, cell: cell) where value > 0.3 {
+                let t = (value - 0.3) / 0.7
+                let color = Color(red: 0.98, green: 0.72 - 0.42 * t, blue: 0.18 - 0.05 * t)
+                let a = JournalPlayCourt.point(JournalCourtPoint(at.x - cell / 2, at.y - cell / 2), scale: s, court: court)
+                let b = JournalPlayCourt.point(JournalCourtPoint(at.x + cell / 2, at.y + cell / 2), scale: s, court: court)
+                let rect = CGRect(x: min(a.x, b.x), y: min(a.y, b.y), width: abs(b.x - a.x) + 0.5, height: abs(b.y - a.y) + 0.5)
+                layer.fill(Path(rect), with: .color(color.opacity(min(0.62, t * 0.55 * lift))))
+            }
+        }
+    }
+
+    /// A defender caught on a screen (JournalPlayDefenseMotion).
+    static let caughtColor = Color(red: 0.98, green: 0.78, blue: 0.02)
 
     /// The colour of an area: who covers it.
     static func areaColor(owner: Int?) -> Color {
@@ -472,10 +509,23 @@ struct JournalPlayDiagramView: View {
             let at = frame.flatMap { i < $0.defense.count ? $0.defense[i] : nil } ?? defender.at
             let c = JournalPlayCourt.point(at, scale: s, court: court)
             let size = JournalPlayCourt.defenderSize * s * (compact ? 1.4 : k)
-            let tint = defender.isRead ? JPalette.read : (sheetStyle ? Color.black : Color.secondary)
-            defenseLayer.draw(Text(verbatim: "X").font(.system(size: size, weight: sheetStyle ? .bold : .semibold)).foregroundStyle(tint), at: c)
-            // Man-to-man: the man he guards, small beside the X.
-            if !compact, diagram.defenseMode == .man, let man = defender.guards {
+            let base = defender.isRead ? JPalette.read : (sheetStyle ? Color.black : Color.secondary)
+            // Caught on a screen: yellow, with a soft halo, until he is back
+            // in position.
+            let caught = frame.flatMap { i < $0.caught.count ? $0.caught[i] : nil } ?? 0
+            let tint = caught > 0.01 ? base.mix(with: Self.caughtColor, by: min(1, caught * 1.15)) : base
+            if caught > 0.01 {
+                let h = size * 0.78
+                defenseLayer.fill(Path(ellipseIn: CGRect(x: c.x - h, y: c.y - h, width: 2 * h, height: 2 * h)),
+                                  with: .radialGradient(Gradient(colors: [Self.caughtColor.opacity(0.42 * caught),
+                                                                         Self.caughtColor.opacity(0)]),
+                                                        center: c, startRadius: 0, endRadius: h))
+            }
+            defenseLayer.draw(Text(verbatim: "X").font(.system(size: size, weight: caught > 0.01 || sheetStyle ? .bold : .semibold)).foregroundStyle(tint), at: c)
+            // Man-to-man: the man he guards, small beside the X (after a
+            // switch, his new man).
+            let current = frame.flatMap { i < $0.guards.count ? $0.guards[i] : nil } ?? defender.guards
+            if !compact, diagram.defenseMode == .man, let man = current {
                 defenseLayer.draw(Text(verbatim: "\(man)").font(.system(size: size * 0.5, weight: .semibold, design: .rounded))
                     .foregroundStyle(tint), at: CGPoint(x: c.x + size * 0.48, y: c.y + size * 0.36))
             }

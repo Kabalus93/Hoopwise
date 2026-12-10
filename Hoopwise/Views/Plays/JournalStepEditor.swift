@@ -612,6 +612,8 @@ struct JournalPlayStepEditor: View {
                 if isWorkspace { if isMacLayout { macWorkspace } else { workspace } } else { compactLayout }
             }
             .background(JPalette.background)
+            // The editor's court may show the advantage map.
+            .environment(\.playShowsAdvantage, true)
             #if DEBUG
             // HOOPWISE_PLAYS_DEFENSE=man|zone23|zone32 opens on the Defender
             // tool with that defense (screenshots, checks).
@@ -1160,6 +1162,16 @@ struct JournalPlayStepEditor: View {
         .tint(diagram.lanes ? Color.accentColor : (isMacLayout ? Color.primary : nil))
         .accessibilityIdentifier("board.lanes")
         .accessibilityAddTraits(diagram.lanes ? .isSelected : [])
+        // The advantage map (10 Dec 2026): where the floor is open.
+        if !diagram.defense.isEmpty {
+            let map = PlayAdvantageStore.shared.isOn
+            Button { PlayAdvantageStore.shared.isOn.toggle() } label: {
+                Label { JText("Advantage map") } icon: { Image(systemName: map ? "flame.fill" : "flame") }
+            }
+            .tint(map ? Color.orange : (isMacLayout ? Color.primary : nil))
+            .accessibilityIdentifier("board.advantageMap")
+            .accessibilityAddTraits(map ? .isSelected : [])
+        }
         Menu {
             Toggle(isOn: Binding(get: { annotating }, set: { on in
                 annotating = on
@@ -1447,62 +1459,116 @@ struct JournalPlayStepEditor: View {
         inspectorSection("Defense") { defenseControls }
     }
 
-    /// The mode, what it does, and — for man-to-man — how it plays.
+    /// The mode, what it does, how it plays, how screens hold it, and the
+    /// advantage map — grouped, each group with a small heading (10 Dec 2026).
     @ViewBuilder
     private var defenseControls: some View {
-        VStack(alignment: .leading, spacing: JSpacing.s) {
-            defensePicker
-            JText(defenseExplanation)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            if diagram.defenseMode == .man {
-                schemeRow("On the ball", id: "onBall", selection: Binding(
-                    get: { scheme.onBall }, set: { new in setScheme { $0.onBall = new } })) {
-                    JText("Contain").tag(DefenseScheme.OnBall.contain)
-                    JText("No middle").tag(DefenseScheme.OnBall.noMiddle)
-                }
-                schemeRow("One pass away", id: "offBall", selection: Binding(
-                    get: { scheme.offBall }, set: { new in setScheme { $0.offBall = new } })) {
-                    JText("Gap").tag(DefenseScheme.OffBall.gap)
-                    JText("Deny").tag(DefenseScheme.OffBall.deny)
-                }
-                schemeRow("Ball screens", id: "screens", selection: Binding(
-                    get: { scheme.screens }, set: { new in setScheme { $0.screens = new } })) {
-                    JText("Switch").tag(DefenseScheme.Screens.switchAll)
-                    JText("Drop").tag(DefenseScheme.Screens.drop)
-                    JText("Hedge").tag(DefenseScheme.Screens.hedge)
-                    JText("Trap").tag(DefenseScheme.Screens.trap)
-                    JText("Chase").tag(DefenseScheme.Screens.chase)
-                }
-                Toggle(isOn: Binding(get: { scheme.helpRotate }, set: { new in setScheme { $0.helpRotate = new } })) {
-                    JText("Help and rotate on drives")
-                }
-                .font(.subheadline)
-                .accessibilityIdentifier("plays.editor.defense.help")
-                JText(screensExplanation)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                // Live ball or an inbound (22 Nov 2026, Luther).
-                schemeRow("Situation", id: "situation", selection: Binding(
-                    get: { scheme.situation }, set: { new in setScheme { $0.situation = new } })) {
-                    JText("Auto").tag(DefenseScheme.Situation.auto)
-                    JText("Live ball").tag(DefenseScheme.Situation.live)
-                    JText("Inbound").tag(DefenseScheme.Situation.inbound)
-                }
-                if inboundNow != nil || scheme.situation == .inbound {
-                    schemeRow("Inbounder's defender", id: "inbounder", selection: Binding(
-                        get: { scheme.inbounder }, set: { new in setScheme { $0.inbounder = new } })) {
-                        JText("Pressure the pass").tag(DefenseScheme.Inbounder.pressure)
-                        JText("Protect the rim").tag(DefenseScheme.Inbounder.protectRim)
-                    }
-                }
-                JText(situationExplanation)
+        VStack(alignment: .leading, spacing: JSpacing.m) {
+            VStack(alignment: .leading, spacing: JSpacing.xs) {
+                defensePicker
+                JText(defenseExplanation)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            if diagram.defenseMode == .man {
+                defenseGroup("Coverage") {
+                    schemeRow("On the ball", id: "onBall", selection: Binding(
+                        get: { scheme.onBall }, set: { new in setScheme { $0.onBall = new } })) {
+                        JText("Contain").tag(DefenseScheme.OnBall.contain)
+                        JText("No middle").tag(DefenseScheme.OnBall.noMiddle)
+                    }
+                    schemeRow("One pass away", id: "offBall", selection: Binding(
+                        get: { scheme.offBall }, set: { new in setScheme { $0.offBall = new } })) {
+                        JText("Gap").tag(DefenseScheme.OffBall.gap)
+                        JText("Deny").tag(DefenseScheme.OffBall.deny)
+                    }
+                    Toggle(isOn: Binding(get: { scheme.helpRotate }, set: { new in setScheme { $0.helpRotate = new } })) {
+                        JText("Help and rotate on drives")
+                    }
+                    .font(.subheadline)
+                    .accessibilityIdentifier("plays.editor.defense.help")
+                }
+            }
+            if diagram.defenseMode != nil {
+                defenseGroup("Screens") {
+                    if diagram.defenseMode == .man {
+                        schemeRow("Ball screens", id: "screens", selection: Binding(
+                            get: { scheme.screens }, set: { new in setScheme { $0.screens = new } })) {
+                            JText("Switch").tag(DefenseScheme.Screens.switchAll)
+                            JText("Drop").tag(DefenseScheme.Screens.drop)
+                            JText("Hedge").tag(DefenseScheme.Screens.hedge)
+                            JText("Trap").tag(DefenseScheme.Screens.trap)
+                            JText("Chase").tag(DefenseScheme.Screens.chase)
+                        }
+                        JText(screensExplanation)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    schemeRow("Through screens", id: "screenFight", selection: Binding(
+                        get: { scheme.screenFight }, set: { new in setScheme { $0.screenFight = new } })) {
+                        JText("Fights through").tag(DefenseScheme.ScreenFight.fights)
+                        JText("Average").tag(DefenseScheme.ScreenFight.average)
+                        JText("Gets caught").tag(DefenseScheme.ScreenFight.caught)
+                    }
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(verbatim: "X")
+                            .font(.footnote.weight(.bold))
+                            .foregroundStyle(JournalPlayDiagramView.caughtColor)
+                        JText(screenFightExplanation)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+            if diagram.defenseMode == .man {
+                // Live ball or an inbound (22 Nov 2026, Luther).
+                defenseGroup("Situation") {
+                    schemeRow("Situation", id: "situation", selection: Binding(
+                        get: { scheme.situation }, set: { new in setScheme { $0.situation = new } })) {
+                        JText("Auto").tag(DefenseScheme.Situation.auto)
+                        JText("Live ball").tag(DefenseScheme.Situation.live)
+                        JText("Inbound").tag(DefenseScheme.Situation.inbound)
+                    }
+                    if inboundNow != nil || scheme.situation == .inbound {
+                        schemeRow("Inbounder's defender", id: "inbounder", selection: Binding(
+                            get: { scheme.inbounder }, set: { new in setScheme { $0.inbounder = new } })) {
+                            JText("Pressure the pass").tag(DefenseScheme.Inbounder.pressure)
+                            JText("Protect the rim").tag(DefenseScheme.Inbounder.protectRim)
+                        }
+                    }
+                    JText(situationExplanation)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            if !diagram.defense.isEmpty {
+                defenseGroup("Read the floor") { PlayAdvantageToggle() }
+            }
+        }
+    }
+
+    /// A small heading over a group of defense controls.
+    private func defenseGroup<Content: View>(_ title: JPString, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: JSpacing.s) {
+            Rectangle().fill(JPalette.ink.opacity(0.08)).frame(height: 0.5)
+            JText(title)
+                .font(.caption2.weight(.semibold))
+                .textCase(.uppercase)
+                .tracking(0.6)
+                .foregroundStyle(.secondary)
+            content()
+        }
+    }
+
+    private var screenFightExplanation: JPString {
+        switch scheme.screenFight {
+        case .fights: "Fights through: a screened defender is held only a moment, then is back on his man."
+        case .average: "A screened defender is held about a second, then chases or switches. Yellow until he is back in position."
+        case .caught: "Gets caught: a screened defender is held a long moment — the screen's advantage shows."
         }
     }
 

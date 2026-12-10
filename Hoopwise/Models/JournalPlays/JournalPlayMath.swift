@@ -200,6 +200,11 @@ nonisolated extension JournalPlayMath {
         /// Auto defense: where each defender is (empty when drawn by hand —
         /// they stand where the drawing puts them).
         var defense: [JournalCourtPoint] = []
+        /// Auto defense: 0…1 a defender — caught on a screen (1) until he is
+        /// back in position (0). Drawn yellow.
+        var caught: [Double] = []
+        /// Man-to-man: who each defender guards now (switches applied).
+        var guards: [Int?] = []
 
         /// The first ball: the play's ball when there is only one.
         var ball: JournalCourtPoint? { balls.first?.at }
@@ -224,23 +229,12 @@ nonisolated extension JournalPlayMath {
         let now = t * plan.total
         var frame = rawFrame(diagram, plan: plan, at: now)
         if diagram.defenseMode != nil, !diagram.defense.isEmpty {
-            let swaps = switches(diagram, plan: plan)
-            let uses = screenUses(diagram, plan: plan)
-            // Each defender's spot averaged over the last reactionBeats: he
-            // follows, a switch or a closeout slides.
-            let samples = 6
-            var sum = [JournalCourtPoint](repeating: JournalCourtPoint(0, 0), count: diagram.defense.count)
-            for k in 0..<samples {
-                let at = max(0, now - reactionBeats * Double(k) / Double(samples - 1))
-                let moment = k == 0 ? frame : rawFrame(diagram, plan: plan, at: at)
-                let screens = activeScreens(uses, at: at,
-                                            ballHolder: ballHolder(players: moment.players, ball: moment.ball))
-                let spots = defenseSpots(diagram, players: moment.players, ball: moment.ball,
-                                         guards: guards(diagram, at: at, switches: swaps), court: court,
-                                         screens: screens)
-                for i in spots.indices { sum[i].x += spots[i].x; sum[i].y += spots[i].y }
-            }
-            frame.defense = sum.map { JournalCourtPoint($0.x / Double(samples), $0.y / Double(samples)) }
+            // Each defender chases his spot as a body; screens catch
+            // (JournalPlayDefenseMotion.swift).
+            let state = defenseTrack(diagram, court: court).sample(at: now)
+            frame.defense = state.positions
+            frame.caught = state.caught
+            frame.guards = state.guards
         }
         // Hand-drawn defenders with a cut of their own run it.
         if diagram.defenseMode == nil,
