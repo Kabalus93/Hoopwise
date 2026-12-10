@@ -4898,6 +4898,32 @@ tool only sees the coach's real app's window, never a demo copy's).
   demo store is nearly empty. Background clicks are refused while his screen
   is in a full-screen Space; the View menu (app_menu) still works.
 
+## The step editor on the Mac is a desktop editor (10 Dec 2026, Luther)
+"The box in the lower corner is not appropriate to mac … we got more space to
+properly display tools. Why does the mac version feel like an iPad version?"
+WHY IT DID: the board layout (plays, the Coach board, drill drawings — every
+regular-width step editor since 23 Nov) was built for a touchscreen held in the
+hands: icon-only rail, steps + words + selection tucked in a POPOVER from the
+rail's foot (a popover on Catalyst is its own clipped window), offense and
+defense in floating docks, the court / lanes / annotate / save controls as bare
+icons in the navigation bar (Catalyst draws toolbar items icon-only). The Mac
+had its own branch on most pages, never on the editor.
+NOW, Mac only (`isMacLayout` = FilmRoom.isOn && board != nil; extension at the
+end of Views/Plays/JournalStepEditor.swift): TOOL PALETTE (196 pt) naming each
+tool with its key, grouped under LINES and ON THE COURT, the tool's hint as
+the pointer tooltip (icon rail below 1100 app points of editor width);
+a NAMED CONTROL STRIP over the court (Court, Style · <theme>, Lanes, Annotate,
+Clear, Save — bordered buttons; icons only if the column is too narrow) in
+place of the toolbar icons; the PLAY BAR under the court ("Step N of M", ‹ ▶ ›
++); an INSPECTOR (320 pt) always open — Steps, This step, the selection, the
+tool, OFFENSE SETS (folded under the set on court; presets two across) and
+Defense. No steps popover, no docks. Ids kept (`plays.editor.offenseDock` is
+the offense row). The Coach board window opens at 1500 × 1000 app points (was
+1100 × 820). iPhone and iPad unchanged. Seen on the Mac demo copy: the play
+editor full-window (named palette) and the Coach board window at its old size
+(icon rail). NOT seen: Chinese, a selection in the inspector, opened offense
+sets, the board window at its new default size, a real mouse session.
+
 ## After the audit (25 Nov 2026, Luther: "build all of them, in that order")
 The audit of 24 Nov found: ratings without history, no per-athlete focus, no
 progress report, nothing noticing an athlete outgrowing a program, fields

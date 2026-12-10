@@ -61,6 +61,9 @@ struct JournalPlayStepEditor: View {
     /// The board's Defense dock, open above its capsule (20 Nov 2026).
     @State private var defenseOpen = false
     @State private var offenseOpen = false
+    /// The Mac: the editor's own width — a wide window names every tool.
+    @State private var macWidth: CGFloat = 0
+    @State private var macOffenseOpen = false
     /// The board's court plays in place: the step player replaces the
     /// editable court while it plays or while Scribble is on.
     @State private var boardPlayer = false
@@ -606,7 +609,7 @@ struct JournalPlayStepEditor: View {
     var body: some View {
         NavigationStack {
             SwiftUI.Group {
-                if isWorkspace { workspace } else { compactLayout }
+                if isWorkspace { if isMacLayout { macWorkspace } else { workspace } } else { compactLayout }
             }
             .background(JPalette.background)
             #if DEBUG
@@ -670,7 +673,13 @@ struct JournalPlayStepEditor: View {
                         JText(board.title).font(.headline)
                     }
                     if isWorkspace {
-                        ToolbarItemGroup(placement: .topBarLeading) { boardControls(board) }
+                        // The Mac names each control (an icon row read as a
+                        // tablet's).
+                        // On the Mac they are a named strip over the court
+                        // (`macControlStrip`); a toolbar there draws icons only.
+                        if !isMacLayout {
+                            ToolbarItemGroup(placement: .topBarLeading) { boardControls(board) }
+                        }
                     } else {
                         // On a phone the row of controls pushed Done into the
                         // overflow (22 Nov 2026): one menu keeps Cancel, undo,
@@ -1143,11 +1152,12 @@ struct JournalPlayStepEditor: View {
             .accessibilityIdentifier("board.court")
         }
         // HoopWise or Classic, for every court on this device.
-        PlayThemeMenu(compactLabel: true)
+        PlayThemeMenu(compactLabel: !isMacLayout)
         Button(action: toggleLanes) {
             Label { JText("Lanes") } icon: { Image(systemName: "rectangle.split.3x1") }
         }
-        .tint(diagram.lanes ? Color.accentColor : nil)
+        // The Mac's named strip is bordered: off reads as ink, not blue.
+        .tint(diagram.lanes ? Color.accentColor : (isMacLayout ? Color.primary : nil))
         .accessibilityIdentifier("board.lanes")
         .accessibilityAddTraits(diagram.lanes ? .isSelected : [])
         Menu {
@@ -1173,7 +1183,7 @@ struct JournalPlayStepEditor: View {
         } label: {
             Label { JText("Annotate") } icon: { Image(systemName: annotating ? "pencil.tip.crop.circle.fill" : "pencil.tip.crop.circle") }
         }
-        .tint(annotating ? Color.accentColor : nil)
+        .tint(annotating ? Color.accentColor : (isMacLayout ? Color.primary : nil))
         .accessibilityIdentifier("board.annotations")
         if let clear = board.clear {
             Button(role: .destructive, action: clear) {
@@ -1293,8 +1303,9 @@ struct JournalPlayStepEditor: View {
                 ForEach(group) { item in railButton(item) }
             }
             Spacer(minLength: 0)
-            // The board's steps live at the foot of the rail (22 Nov 2026).
-            if board != nil { boardStepsButton }
+            // The board's steps live at the foot of the rail (22 Nov 2026);
+            // on the Mac they are in the inspector, always open.
+            if board != nil, !isMacLayout { boardStepsButton }
         }
         .padding(.vertical, 12)
         .frame(width: 56)
@@ -2516,3 +2527,249 @@ struct JournalPlayStepEditor: View {
     }
 }
 
+// MARK: - The Mac editor (10 Dec 2026, Luther: "the box in the lower corner is
+// not appropriate to mac … we got more space to properly display tools").
+// The board layout was made for a touch screen held in the hands: a rail of
+// bare icons, the steps tucked in a popover, the offense and defense in
+// floating docks. On the Mac it is a desktop editor instead: a TOOL PALETTE
+// that names each tool and its key (icons only in a narrow window), the court,
+// the play bar under the court, and an INSPECTOR that is always open — steps,
+// this step's words, the selection, the tool's options, offense sets, defense.
+extension JournalPlayStepEditor {
+
+    /// The Mac's desktop layout: every board-style editor (plays, the Coach
+    /// board, drill drawings) in the Mac app. iPhone and iPad are unchanged.
+    var isMacLayout: Bool { FilmRoom.isOn && board != nil }
+
+    /// Wide enough to name the tools beside their icons.
+    private var macLabelsTools: Bool { macWidth >= 1100 }
+
+    var macWorkspace: some View {
+        HStack(spacing: 0) {
+            if macLabelsTools { macToolPalette } else { toolRail }
+            VStack(spacing: 0) {
+                if let board { macControlStrip(board) }
+                SwiftUI.Group {
+                    if boardPlayer { boardStage } else { canvas }
+                }
+                .padding(.horizontal, JSpacing.l)
+                .padding(.vertical, JSpacing.m)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .overlay(alignment: .top) {
+                    if annotating { annotationPalette.padding(.top, JSpacing.xs) }
+                }
+                macPlayBar
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            macInspector
+                .frame(width: 320)
+                .overlay(alignment: .leading) {
+                    Rectangle().fill(JPalette.ink.opacity(0.10)).frame(width: 0.5)
+                }
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { macWidth = $0 }
+        .background { shortcutKeys }
+    }
+
+    // MARK: Tool palette
+
+    /// Tools by what they do, each with its icon, its name and its key.
+    private var macToolPalette: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 2) {
+                ForEach(Array(Tool.railGroups(drill: isDrill).enumerated()), id: \.offset) { i, group in
+                    if let title = macGroupTitle(i, of: Tool.railGroups(drill: isDrill).count) {
+                        JEyebrowLabel(title: title)
+                            .padding(.horizontal, 10)
+                            .padding(.top, i == 0 ? 0 : 14)
+                            .padding(.bottom, 4)
+                    } else if i > 0 {
+                        Rectangle()
+                            .fill(JPalette.ink.opacity(0.12))
+                            .frame(height: 0.5)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 10)
+                    }
+                    ForEach(group) { item in macToolRow(item) }
+                }
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 14)
+        }
+        .frame(width: 196)
+        .background(JPalette.card)
+        .overlay(alignment: .trailing) {
+            Rectangle().fill(JPalette.ink.opacity(0.10)).frame(width: 0.5)
+        }
+    }
+
+    /// The line tools and the things on the court get a heading; Move and
+    /// Erase say what they are.
+    private func macGroupTitle(_ i: Int, of count: Int) -> JPString? {
+        switch i {
+        case 1: "Lines"
+        case 2: "On the court"
+        default: nil
+        }
+    }
+
+    private func macToolRow(_ item: Tool) -> some View {
+        let on = tool == item
+        let hovered = hoveredTool == item
+        return Button { select(tool: item) } label: {
+            HStack(spacing: 10) {
+                icon(item, colored: !on)
+                    .frame(width: 24, height: 24)
+                JText(item.label)
+                    .font(.callout.weight(on ? .semibold : .regular))
+                    .lineLimit(1)
+                Spacer(minLength: 4)
+                Text(verbatim: String(item.key).uppercased())
+                    .font(.caption.weight(.semibold).monospaced())
+                    .foregroundStyle(on ? Color.white.opacity(0.85) : Color.secondary)
+                    .frame(minWidth: 20, minHeight: 18)
+                    .background(on ? Color.white.opacity(0.18) : JPalette.ink.opacity(0.07),
+                                in: .rect(cornerRadius: 4, style: .continuous))
+            }
+            .foregroundStyle(on ? Color.white : JPalette.ink.opacity(hovered ? 1 : 0.86))
+            .padding(.horizontal, 10)
+            .frame(height: 34)
+            .background {
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(on ? Color.accentColor : JPalette.ink.opacity(hovered ? 0.07 : 0))
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .keyboardShortcut(keysActive ? KeyboardShortcut(KeyEquivalent(item.key), modifiers: []) : nil)
+        .onHover { inside in
+            if inside { hoveredTool = item } else if hoveredTool == item { hoveredTool = nil }
+        }
+        .help(JText(item.hint(drill: isDrill)))
+        .accessibilityLabel(JText(item.label))
+        .accessibilityAddTraits(on ? .isSelected : [])
+        .accessibilityIdentifier("plays.editor.tool.\(item.rawValue)")
+    }
+
+    // MARK: Control strip
+
+    /// Over the court: Court, Style, Lanes, Annotate, Clear, Save — each
+    /// named, as a Mac toolbar would.
+    private func macControlStrip(_ board: BoardActions) -> some View {
+        // Named when the column has room, icons alone when it has not —
+        // never a word broken over three lines.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: JSpacing.s) {
+                boardControls(board).fixedSize()
+                Spacer(minLength: 0)
+            }
+            .labelStyle(.titleAndIcon)
+            HStack(spacing: JSpacing.s) {
+                boardControls(board).fixedSize()
+                Spacer(minLength: 0)
+            }
+            .labelStyle(.iconOnly)
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.regular)
+        .padding(.horizontal, JSpacing.l)
+        .padding(.top, JSpacing.s)
+    }
+
+    // MARK: Play bar
+
+    /// Under the court: which step, then ‹ ▶ › + — a bar, not a floating box.
+    private var macPlayBar: some View {
+        HStack(spacing: JSpacing.m) {
+            JText("Step \(number) of \(pages.count)")
+                .font(.callout.weight(.semibold).monospacedDigit())
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .fixedSize()
+                .frame(maxWidth: .infinity, alignment: .leading)
+            boardTransport
+            Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
+        }
+        .padding(.horizontal, JSpacing.l)
+        .padding(.bottom, JSpacing.m)
+    }
+
+    // MARK: Inspector
+
+    private var macInspector: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: JSpacing.l) {
+                stepsSection
+                macDivider
+                inspectorSection("This step") { stepFields(notesLines: 3...8) }
+                if let selection {
+                    macDivider
+                    selectionSection(selection)
+                }
+                macDivider
+                toolSection
+                macDivider
+                macOffenseSection
+                macDivider
+                defenseSection
+            }
+            .padding(JSpacing.m)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .background(JPalette.card)
+    }
+
+    private var macDivider: some View {
+        Rectangle().fill(JPalette.ink.opacity(0.10)).frame(height: 0.5)
+    }
+
+    /// The offense sets, folded under the set on the court; open, the
+    /// presets two across as small courts.
+    private var macOffenseSection: some View {
+        VStack(alignment: .leading, spacing: JSpacing.s) {
+            Button {
+                withAnimation(.easeOut(duration: 0.2)) { macOffenseOpen.toggle() }
+            } label: {
+                HStack(spacing: JSpacing.s) {
+                    JEyebrowLabel(title: "Offense sets")
+                    Spacer(minLength: 0)
+                    Text(verbatim: offenseShortName)
+                        .font(.callout.weight(.semibold))
+                        .lineLimit(1)
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .rotationEffect(.degrees(macOffenseOpen ? 90 : 0))
+                }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("plays.editor.offenseDock")
+            if macOffenseOpen {
+                VStack(alignment: .leading, spacing: JSpacing.m) {
+                    ForEach([5, 4, 3, 2, 1], id: \.self) { n in
+                        VStack(alignment: .leading, spacing: JSpacing.xs) {
+                            Text(verbatim: "\(n)v\(n)")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                            let presets = OffensePresets.with(players: n)
+                            Grid(horizontalSpacing: JSpacing.s, verticalSpacing: JSpacing.s) {
+                                ForEach(Array(stride(from: 0, to: presets.count, by: 2)), id: \.self) { start in
+                                    GridRow {
+                                        ForEach(presets[start..<min(start + 2, presets.count)]) { preset in
+                                            presetTile(preset).frame(maxWidth: .infinity)
+                                        }
+                                        if presets.count - start < 2 {
+                                            Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                .accessibilityIdentifier("plays.editor.offensePanel")
+            }
+        }
+    }
+}

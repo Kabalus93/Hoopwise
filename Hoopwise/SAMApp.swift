@@ -231,7 +231,9 @@ struct SAMApp: App {
                 .environmentObject(dataManager)
                 .modelContainer(dataManager.modelContainer)
         }
-        .defaultSize(width: 1100, height: 820)
+        // Wide enough that the board names its tools and keeps its
+        // inspector open (10 Dec 2026).
+        .defaultSize(width: 1500, height: 1000)
 
         // Settings: a window of its own on the Mac.
         WindowGroup(id: FilmRoom.settingsWindowId, for: String.self) { _ in

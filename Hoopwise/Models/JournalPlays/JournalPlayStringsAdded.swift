@@ -8,6 +8,9 @@ nonisolated enum JournalPlayStringsAdded {
 
     static let table: [String: Entry] = [
         "Coach board": .init(en: "Coach board", enOne: nil, zh: "战术板"),
+        "Lines": .init(en: "Lines", enOne: nil, zh: "线路"),
+        "On the court": .init(en: "On the court", enOne: nil, zh: "场上"),
+        "Offense sets": .init(en: "Offense sets", enOne: nil, zh: "进攻站位"),
         "Drill drawing": .init(en: "Drill drawing", enOne: nil, zh: "训练图示"),
         "Pause": .init(en: "Pause", enOne: nil, zh: "暂停"),
         "Clear": .init(en: "Clear", enOne: nil, zh: "清空"),
