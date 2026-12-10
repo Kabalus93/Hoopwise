@@ -63,6 +63,8 @@ struct ReelEditorScreen: View {
     @State var recorder = ReelVoiceRecorder()
     @State private var moveOrigin: ReelDrawing?
     @State private var micRefused = false
+    @State private var sending = false
+    @State private var exporting = false
 
     var reel: StudyReel? { dataManager.studyReel(reelId) }
 
@@ -145,6 +147,8 @@ struct ReelEditorScreen: View {
             }
             Button(isChinese ? "取消" : "Cancel", role: .cancel) { textTarget = nil }
         }
+        .sheet(isPresented: $sending) { ReelSendSheet(reelId: reelId).environmentObject(dataManager) }
+        .sheet(isPresented: $exporting) { ReelExportSheet(reelId: reelId).environmentObject(dataManager) }
         .alert(isChinese ? "需要麦克风" : "Microphone needed", isPresented: $micRefused) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -172,6 +176,12 @@ struct ReelEditorScreen: View {
                 .accessibilityLabel(isChinese ? "重做" : "Redo")
             Button { addingClips = true } label: { Label(isChinese ? "录像" : "Films", systemImage: "film") }
                 .accessibilityIdentifier("reel.films")
+            Button { exporting = true } label: { Label(isChinese ? "导出" : "Export", systemImage: "square.and.arrow.up") }
+                .disabled(reel?.clips.isEmpty ?? true)
+                .accessibilityIdentifier("reel.export")
+            Button { sending = true } label: { Label(isChinese ? "发送剪辑…" : "Send reel…", systemImage: "paperplane") }
+                .disabled(reel?.clips.isEmpty ?? true)
+                .accessibilityIdentifier("reel.send")
             Menu {
                 Button(role: .destructive) { confirmDelete = true } label: {
                     Label(isChinese ? "删除剪辑" : "Delete reel", systemImage: "trash")
@@ -1174,6 +1184,7 @@ struct ReelWatchScreen: View {
     @State private var namingMoment = false
     @State private var momentName = ""
     @State private var rate: Float = 1
+    @State private var sending = false
 
     private var reel: StudyReel? { dataManager.studyReel(reelId) }
 
@@ -1295,6 +1306,14 @@ struct ReelWatchScreen: View {
         .navigationDestination(item: $cutting) { target in
             FilmCutScreen(filmId: target.filmId, reelId: reelId, startAt: target.at)
         }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button { sending = true } label: { Text(isChinese ? "发送剪辑…" : "Send reel…") }
+                    .disabled(reel?.clips.isEmpty ?? true)
+                    .accessibilityIdentifier("reel.send")
+            }
+        }
+        .sheet(isPresented: $sending) { ReelSendSheet(reelId: reelId).environmentObject(dataManager) }
         .alert(isChinese ? "标记" : "Moment", isPresented: $namingMoment) {
             TextField(isChinese ? "名称" : "Name", text: $momentName)
             Button(isChinese ? "添加" : "Add") {

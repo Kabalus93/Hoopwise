@@ -23,8 +23,16 @@ enum ReelComposition {
 
     /// The film behind every clip of the reel, by the clip's media (resolved on
     /// this device; a film not in Photos here is left out).
+    #if DEBUG
+    /// DEBUG: films given directly (the export self-check), by media localId.
+    static var debugAssets: [String: AVAsset] = [:]
+    #endif
+
     static func assets(for reel: StudyReel, cache: [String: AVAsset] = [:]) async -> [String: AVAsset] {
         var out = cache
+        #if DEBUG
+        for (key, asset) in debugAssets where out[key] == nil { out[key] = asset }
+        #endif
         for clip in reel.clips where out[clip.media.localId] == nil {
             guard let found = PhotoVault.assets(for: [clip.media]).first?.asset,
                   let av = await VideoPost.asset(for: found) else { continue }
@@ -110,15 +118,21 @@ enum ReelComposition {
             }
         }
 
+        // An empty track (no clip with its sound on) makes an export fail
+        // (-11838): take it out.
+        for track in composition.tracks where track.segments.isEmpty || track.timeRange.duration == .zero {
+            composition.removeTrack(track)
+        }
         let instruction = AVMutableVideoCompositionInstruction()
-        instruction.timeRange = CMTimeRange(start: .zero, duration: cursor)
+        // The instruction covers the composition exactly (scaled pieces round).
+        instruction.timeRange = CMTimeRange(start: .zero, duration: composition.duration)
         instruction.layerInstructions = [layer]
         let videoComposition = AVMutableVideoComposition()
         videoComposition.renderSize = render
         videoComposition.frameDuration = CMTime(value: 1, timescale: CMTimeScale(frameRate.rounded()))
         videoComposition.instructions = [instruction]
         return Built(composition: composition, videoComposition: videoComposition,
-                     duration: cursor.seconds, renderSize: render)
+                     duration: composition.duration.seconds, renderSize: render)
     }
 
     /// The transform that turns a track upright and fits it inside `render`,

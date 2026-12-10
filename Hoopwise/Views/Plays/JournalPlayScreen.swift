@@ -68,6 +68,9 @@ struct JournalPlayScreen: View {
                 // in the coaching player (PlayFootage.swift).
                 ClipsCard(owner: .play(play.planRef.key))
                     .environmentObject(DataManager.shared)
+                // Reels sent here from Film Study (linked — they follow edits).
+                ReelsSentCard(kind: .play, ref: play.planRef.key)
+                    .environmentObject(DataManager.shared)
                 about
                 parts(.wrinkle)
                 parts(.variation)

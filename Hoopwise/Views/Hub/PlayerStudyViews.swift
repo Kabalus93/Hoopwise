@@ -435,6 +435,7 @@ private struct StudyAspectSection: View {
             .padding(.leading, 6)
 
             ClipsCard(owner: .study(player: playerId, aspect: aspect.id))
+            ReelsSentCard(kind: .study, ref: playerId.uuidString, aspect: aspect.id)
             StudyCuesCard(playerId: playerId, aspect: aspect)
         }
         .accessibilityElement(children: .contain)

@@ -143,7 +143,7 @@ final class FilmStudyTests: XCTestCase {
         let film = StudyFilm(media: photo("f"), title: "Practice", kind: .practice, duration: 300, createdAt: made)
         manager.addFilm(film)
         XCTAssertEqual(try rows(manager).count, 1)
-        XCTAssertNil(try rows(manager).first?.drillId)
+        XCTAssertNil(try rows(manager).first?.drill, "no drill — no older screen lists it")
         manager.setFilm(film.id) { $0.title = "Tuesday practice"; $0.id = UUID() }
         XCTAssertEqual(manager.studyFilm(film.id)?.title, "Tuesday practice", "a change keeps the film's identity")
         manager.deleteFilm(film.id)

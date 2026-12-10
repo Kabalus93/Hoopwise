@@ -1539,6 +1539,10 @@ struct DrillDetailView: View {
                             .padding(.horizontal, AppTheme.spacing)
                             .padding(.top, 14)
                     }
+                    // Reels sent here from Film Study.
+                    ReelsSentCard(kind: .drill, ref: currentDrill.id.uuidString)
+                        .padding(.horizontal, AppTheme.spacing)
+                        .padding(.top, 14)
 
                     // The library's own diagram (30 Nov 2026), until the
                     // coach draws his own.

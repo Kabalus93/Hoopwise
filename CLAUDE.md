@@ -8356,3 +8356,97 @@ one page export that can be shared in the group chat. clean with each's stats."
   3v3 (whether the clock ran there decides MIN and +/−).
 Tests: GameBoxTests (TEST_RUNNER_HOOPWISE_RENDER_STATS=1 writes the sample
 pages and prints the folder).
+
+## Film Study — Player Study grows into cutting, marking up and filing film (10 Dec 2026, Luther)
+"Change the Player study into Film study … where I go to cut and edit film be it
+for highlight or study … associate it to a player that I'm studying … an athlete
+that I coach (then it would go into the athletes media vault) … a play or a drill
+… a timeline with a couple of layers, a way to annotate … like Hudl but with the
+fluidity of … iMovie." Designed on the canvas claude.ai/artifact/Wnby2ntSjGAoDtoAoMNB8E
+(his three corrected screens + seven resolutions), answers: iPhone = the bare
+minimum, voice-over where it fits, mixing films yes, Chinese 录像研究. Built in four
+steps in one go ("continue until you have done all 4 steps").
+- RENAMED: Hub → Training row, Mac sidebar place (raw 10, symbol film.stack) and
+  Go menu say Film Study / 录像研究; the Hub glyph `.study` is a film strip.
+  Studied players, aspects, cues, clips, moments and trims are untouched — they
+  are the home's "Players" tab.
+- STEP 1, FILMS AND CUTTING (Models/FilmStudy.swift, Managers/SwiftDataManager+
+  FilmStudy.swift, Views/Hub/FilmStudyViews.swift + FilmCutScreen.swift). A FILM =
+  a video named in Photos (VaultPhoto, never copied), title, kind (game · player ·
+  practice · reference), duration, CUTS. One SDDrillMedia row a film, no drill,
+  kind "studyFilm", caption "hoopwise-film:" + base64 — no schema change. THE
+  writer `setFilm`; `saveCut` writes a cut AND files it through the places' own
+  writers: a play / drill / studied player's aspect get a LINKED SessionClip (id =
+  the cut's, trim = in/out; a later change of the cut updates it there, keeping
+  moments marked there and a note written there; losing the tag removes it); an
+  athlete gets a COPY — `FilmCopy.make` exports the part (AVAssetExportSession,
+  highest quality, time range) into Photos › Hoopwise › <athlete> and their vault
+  (`addToVaults`); the copy stays as made (removing the tag or the cut leaves it).
+  RESULT (make / miss / TO / foul) is a filter tag, never the box score.
+  The cutting screen: picture, whole-film bar (blue = cut clips, yellow = this
+  one), a zoomed strip of 10 frames (AVAssetImageGenerator) with yellow in/out
+  handles, −5 s / +5 s, frame steps that repeat when held (`RepeatStepButton`),
+  speed, Mark in [ / Mark out ] (keys I O, Space/K, J L, , .), the clip form
+  (in/out, name, File under → `FilmTagPicker`: Plays · Athletes · Drills · Players
+  with their aspects, starter aspects added on the spot), the clips already cut.
+  Home: continue editing (reels), films (tap one to cut), recently filed, WHERE
+  YOUR CLIPS LIVE (Players · Athletes · Plays · Drills). FOUND ON THE WAY: two
+  cuts of one film filed to one play were MERGED into one clip (PlayFootage.merged
+  deduped by asset) — it now needs the same asset AND trim; library drills dropped
+  a `clips:` tag on refresh (now kept); the drill page showed footage only on media
+  drills (now any drill with clips).
+- STEP 2, THE REEL (Models/FilmReel.swift, SwiftDataManager+FilmReel.swift,
+  Services/ReelComposition.swift, Views/Hub/ReelEditor.swift). A reel = clips end
+  to end (any films — mixing), each with speed ⅛×…2×, film sound, FREEZES; reel
+  MOMENTS; timed DRAWINGS; a VOICE; `sentTo`. One row, kind "studyReel". Clip
+  times are FILM seconds; moments, timed marks and the voice are REEL seconds —
+  `ReelTimeline` lays out film segments and freeze holds and converts both ways.
+  `ReelComposition.build` = one AVMutableComposition (film pieces scaled for
+  speed, a freeze = one frame scaled to its hold, sound only where on, voice on its
+  own track, every film upright and fitted into 1920×1080); EMPTY TRACKS ARE
+  REMOVED and the instruction covers `composition.duration` exactly — without that
+  the Mac export failed (-11838). `ReelPlayback` plays it; the simulator cannot
+  play a composed picture (-12784), so a failed item is retried WITHOUT the
+  video composition (plays, unfitted). Regular width = `ReelEditorScreen`: picture,
+  transport (frame steps, play, Split ⌘B, + Moment K, Voice, Loop), the right panel
+  (reel / clip / moment / freeze / mark / voice; under the timeline when the page
+  is < 1000 pt — an upright iPad), the TIMELINE (Moments · Draw · Film · Voice,
+  ± zoom, ruler seeks, trim handles on the selected clip, freezes hatched, a freeze
+  row over a marks row on Draw), undo / redo (50 steps, every change through
+  `edit` → `setReel`). Compact = `ReelWatchScreen` (Luther: bare minimum): watch
+  with drawings, scrub bar with moment ticks, ¼ ½ 1×, frame steps, loop a clip,
+  "Cut a clip here" (opens the film's cutting screen at that film second), +
+  Moment, Send. The cutting screen takes `reelId` (its Add puts the clip on the
+  reel) and `startAt`.
+- STEP 3, MARKING UP AND VOICE (Views/Hub/ReelMarkup.swift,
+  ReelDrawingRenderer.swift). Paused, a tool strip floats over the picture
+  (select, pen, arrow, line, circle, spotlight, text, zoom, colour, Done). A mark
+  made while a FREEZE holds the picture joins it (drawn in order: appear at 0, 30,
+  60 % of the hold, arrows draw on over 0.6 s); over moving film it is TIMED, two
+  seconds from the playhead (zoom 2.5 s), a bar to drag on the Draw track. Paused,
+  the editor draws every mark shown WHOLE (`visible(editing:)`) so what was just
+  drawn can be seen. Arrows mean Cut (solid) · Pass (dashed) · Dribble (zigzag) ·
+  Screen (T end). Zoom scales the picture into its box. Voice (`ReelVoiceRecorder`,
+  AAC 22 kHz mono 32 kb/s, ≤ 180 s) records from the playhead while the reel plays
+  muted; the audio rides a second row (kind "studyReelVoice", base64 in remoteURL)
+  and a local cache file. MAC SANDBOX: ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = YES.
+- STEP 4, SEND AND EXPORT (Services/ReelExport.swift, Views/Hub/ReelSendViews.swift).
+  Export: 16:9 (fitted) · 9:16 · 1:1 (filled, centred), drawings BURNED IN as CA
+  layers timed like the editor (opacity windows, strokeEnd draw-on, zoom = the
+  video layer's transform), voice mixed; Save to Photos (Hoopwise › Film Study) or
+  Share. Send reel…: LINKED (studied player's aspect, play, drill → `sentTo`; a
+  REELS card on that page opens it — follows edits) and COPY (athletes: the 16:9
+  export filed in Photos and their vault). The simulator cannot burn layers (and
+  says so); it exports the clips plain.
+- VERIFIED: iPad mini simulator — home, cutting (mark in/out, add), the reel
+  editor (timeline, freeze holding frame 1.000 with its arrow and note, reel 3.1 s
+  = film 1.467), drawing an arrow (timed) and a circle into a freeze, the panels.
+  Mac (DEBUG HOOPWISE_REEL_EXPORT_CHECK=1 with HOOPWISE_SHOT=filmStudy: a
+  synthetic grey film in tmp, never Photos): 16:9 and 9:16 exports 5.00 s, the
+  pixel under the arrow yellow 252 214 14, the film grey. NOT verified: voice
+  recording (no real mic test), an athlete copy into a real vault, Send on screen,
+  the phone layouts on a device, zoom in an export, text layers in an export,
+  pinch/Pencil, a real game film. DEBUG HOOPWISE_FILM_DEMO=1 (demo film + demo
+  reel from the newest library video), HOOPWISE_FILM_OPEN=1, HOOPWISE_REEL_OPEN=1,
+  HOOPWISE_FILM_EDIT=1.
+Tests: FilmStudyTests, FilmReelTests.

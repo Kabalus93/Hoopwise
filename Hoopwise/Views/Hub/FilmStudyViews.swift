@@ -81,6 +81,7 @@ struct FilmStudyScreen: View {
         .task {
             guard ScreenshotStore.isActive else { return }
             let env = ProcessInfo.processInfo.environment
+            if env["HOOPWISE_REEL_EXPORT_CHECK"] == "1" { await ReelExportCheck.run(); return }
             if let demo = env["HOOPWISE_FILM_DEMO"] { await FilmStudyDemo.run(demo, dataManager: dataManager) }
             access = PhotoVault.hasAccess
             if env["HOOPWISE_FILM_OPEN"] == "1", let first = dataManager.studyFilms.first {
