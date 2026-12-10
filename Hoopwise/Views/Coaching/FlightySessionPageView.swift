@@ -2468,8 +2468,11 @@ struct FlightySessionPageView: View {
             let takenIds = Set(AttendanceMath.expectedIds(of: session, programs: dataManager.programs))
                 .union(session.actualAttendeeIds)
             // Without a program there is no roster to join: coaches only.
+            // Only the session's organization's athletes (ORGANIZATIONS.md).
+            let orgScope = dataManager.organizationScope
+            let sessionOrg = orgScope.of(session)
             let available = (parentProgram == nil && !isPrivateSession) ? []
-                : dataManager.students.filter { !takenIds.contains($0.id) }
+                : dataManager.students.filter { !takenIds.contains($0.id) && orgScope.of($0) == sessionOrg }
             let banner = isPrivateSession
                 ? AthletePickerSheet.Banner(
                     title: isChinese ? "仅加入本节课" : "This Session Only",

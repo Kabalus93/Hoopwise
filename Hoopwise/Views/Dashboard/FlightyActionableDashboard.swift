@@ -46,7 +46,7 @@ struct FlightyActionableDashboard: View {
     // MARK: - Computed Properties
     
     private var todaySessions: [SessionEvent] {
-        dataManager.sessionEvents
+        dataManager.scoped.sessionEvents  // the organization shown (ORGANIZATIONS.md)
             .filter { Calendar.current.isDateInToday($0.date) && !SessionLifecycle.didNotHappen($0) }
             .sorted { $0.startTime < $1.startTime }
     }
@@ -349,6 +349,12 @@ struct FlightyActionableDashboard: View {
                 ToolbarItem(placement: .topBarLeading) {
                     profileToolbarButton
                 }
+                // Which organization this device shows — only with two.
+                if OrganizationStore.hasSeveral {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        OrganizationSwitcher(compact: true)
+                    }
+                }
                 #else
                 ToolbarItem(placement: .navigation) {
                     profileToolbarButton
@@ -489,6 +495,7 @@ struct FlightyActionableDashboard: View {
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 12)
+            OrganizationSwitcher()
             Button { showingSearch = true } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass")

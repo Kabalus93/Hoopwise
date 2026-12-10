@@ -56,12 +56,12 @@ struct FlightyHubView: View {
     }
     
     private var activeContracts: Int {
-        dataManager.contracts.filter { $0.status == .active }.count
+        dataManager.scoped.contracts.filter { $0.status == .active }.count
     }
     
     
     private var upcomingSessions: Int {
-        dataManager.sessionEvents.filter { $0.isUpcoming }.count
+        dataManager.scoped.sessionEvents.filter { $0.isUpcoming }.count
     }
     
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -218,6 +218,7 @@ struct FlightyHubView: View {
                 .font(.largeTitle.weight(.bold))
                 .accessibilityAddTraits(.isHeader)
             Spacer()
+            OrganizationSwitcher(compact: true)
             themeButton
             Button { showingSearch = true } label: {
                 Image(systemName: "magnifyingglass")
@@ -393,7 +394,7 @@ struct FlightyHubView: View {
     // MARK: - Clients (private lessons)
 
     private var privateBundles: [Contract] {
-        dataManager.contracts.filter { $0.kind == .privateBundle && ($0.bundleRedemptionsRemaining ?? 0) > 0 }
+        dataManager.scoped.contracts.filter { $0.kind == .privateBundle && ($0.bundleRedemptionsRemaining ?? 0) > 0 }
     }
 
     /// Who is listed under Clients: every client with a bundle running,
@@ -566,8 +567,8 @@ struct FlightyHubView: View {
         let entries = Lexicon.shared.entryCount
         let ages = dataManager.ageCategories.count
         let pathways = Guide.shared.pathways.count
-        let teams = dataManager.teams.count
-        let coaches = dataManager.staffCoaches.count
+        let teams = dataManager.scoped.teams.count
+        let coaches = dataManager.scoped.staffCoaches.count
         let glossary = NavigationLink(destination: LexiconScreen()) {
             referenceRow(isChinese ? "术语词典" : "Glossary", isChinese ? "\(entries) 个术语" : "\(entries) terms")
         }
@@ -796,7 +797,7 @@ extension DataManager {
     /// most recent first — the Hub's client list and the Revenue page agree.
     func recentlyUsedUpPrivateBundles(days: Int = 30) -> [(contract: Contract, last: Date)] {
         let cutoff = Calendar.current.date(byAdding: .day, value: -days, to: Date()) ?? Date()
-        return contracts
+        return scoped.contracts  // the organization shown (ORGANIZATIONS.md)
             .filter { $0.kind == .privateBundle && $0.bundleSize > 0 && ($0.bundleRedemptionsRemaining ?? 0) == 0 }
             .compactMap { contract -> (contract: Contract, last: Date)? in
                 let ids = Set(contract.bundleSessionIds)
@@ -835,11 +836,15 @@ struct MonthlyRevenueHistoryView: View {
     }
 
     private var focusedEvents: [SwiftDataManager.RevenueEvent] {
-        dataManager.revenueEvents(in: focusedMonth)
+        dataManager.revenueEvents(in: focusedMonth, organization: shownOrganization)
     }
 
+    /// The organization shown (nil = all) — Revenue is each organization's
+    /// own, and the total of both in Both (ORGANIZATIONS.md).
+    private var shownOrganization: UUID? { dataManager.organizationSelection.organization }
+
     private var focusedTotal: Double {
-        dataManager.coachRevenue(in: focusedMonth)
+        dataManager.coachRevenue(in: focusedMonth, organization: shownOrganization)
     }
 
     // MARK: - Financial breakdown / forecast
@@ -865,7 +870,7 @@ struct MonthlyRevenueHistoryView: View {
     }
 
     private var previousMonthDate: Date { previousMonth(focusedMonth) }
-    private var previousMonthTotal: Double { dataManager.coachRevenue(in: previousMonthDate) }
+    private var previousMonthTotal: Double { dataManager.coachRevenue(in: previousMonthDate, organization: shownOrganization) }
     private var monthOverMonthDelta: Double { focusedTotal - previousMonthTotal }
     /// Returns nil when prior month is zero (percent change is undefined).
     private var monthOverMonthPercent: Double? {
@@ -890,7 +895,7 @@ struct MonthlyRevenueHistoryView: View {
 
     /// 6 months oldest-first for left-to-right charting.
     private var trendHistory: [(month: Date, amount: Double)] {
-        Array(dataManager.coachRevenueHistory(months: 6).reversed())
+        Array(dataManager.coachRevenueHistory(months: 6, organization: shownOrganization).reversed())
     }
 
     private var trendAverage: Double {
@@ -911,7 +916,7 @@ struct MonthlyRevenueHistoryView: View {
     /// month is in focus — coaches need to see redemption progress at a glance.
     /// Sorted by remaining sessions ascending so near-empty bundles bubble up.
     private var activeBundles: [Contract] {
-        dataManager.contracts
+        dataManager.scoped.contracts
             .filter { $0.kind == .privateBundle }
             .filter { ($0.bundleRedemptionsRemaining ?? 0) > 0 }
             .sorted { ($0.bundleRedemptionsRemaining ?? 0) < ($1.bundleRedemptionsRemaining ?? 0) }
@@ -1238,7 +1243,7 @@ struct MonthlyRevenueHistoryView: View {
     // Every row opens the contract card.
 
     private var payPerSessionClients: [Contract] {
-        dataManager.contracts.filter { $0.kind == .privatePayPerSession && $0.status == .active }
+        dataManager.scoped.contracts.filter { $0.kind == .privatePayPerSession && $0.status == .active }
     }
 
     /// Bundles with nothing left whose last session was within 30 days.
@@ -2147,7 +2152,7 @@ struct PrivateClientsListView: View {
     private var currencyCode: String { currency.currencyCode }
 
     private var activeContracts: [Contract] {
-        dataManager.contracts
+        dataManager.scoped.contracts
             .filter { ($0.kind == .privateBundle || $0.kind == .privatePayPerSession)
                        && $0.status == .active }
             .sorted { lhs, rhs in

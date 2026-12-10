@@ -28,6 +28,10 @@ struct AddSessionOnboardingView: View {
     @State private var recurringWeeks: Int = 12
     // Step 6
     @State private var programId: UUID?
+    /// A ONE-OFF's organization (ORGANIZATIONS.md): the one shown, else
+    /// asked on the class step when Both are shown. A class's session
+    /// follows its class.
+    @State private var organization: UUID?
     /// A team practice's team (Hub → Teams).
     @State private var teamId: UUID?
 
@@ -187,7 +191,8 @@ struct AddSessionOnboardingView: View {
         case .type:      return sessionType != nil
         case .location:  return locationId != nil || inheritedVenue != nil
         case .recurring: return !isRecurring || !recurringDays.isEmpty
-        case .program:   return sessionType != .teamPractice || teamId != nil
+        case .program:   return (sessionType != .teamPractice || teamId != nil)
+                                && (programId != nil || sessionType == .teamPractice || OrganizationPickerRow.isChosen(organization))
         default:         return true
         }
     }
@@ -403,7 +408,8 @@ struct AddSessionOnboardingView: View {
                         Button {
                             let trimmed = newLocationName.trimmingCharacters(in: .whitespaces)
                             guard !trimmed.isEmpty else { return }
-                            let loc = Location(name: trimmed)
+                            var loc = Location(name: trimmed)
+                            loc.organizationId = SwiftDataManager.storedOrganization(dataManager.organizationForNewRecords)
                             dataManager.addLocation(loc)
                             locationId = loc.id
                             newLocationName = ""
@@ -417,7 +423,7 @@ struct AddSessionOnboardingView: View {
                     .padding(20)
                 } else {
                     VStack(spacing: 10) {
-                        ForEach(dataManager.locations.filter { $0.name != inheritedVenue }) { loc in
+                        ForEach(dataManager.scoped.locations.filter { $0.name != inheritedVenue }) { loc in
                             let on = locationId == loc.id
                             Button {
                                 locationId = loc.id
@@ -522,6 +528,18 @@ struct AddSessionOnboardingView: View {
                 stepHeader(.program)
                 VStack(spacing: 10) {
                     programOptionRow(programId: nil, title: isChinese ? "不属于训练班（单独一节）" : "No class — a one-off session")
+                    if programId == nil && OrganizationStore.hasSeveral {
+                        HStack {
+                            Label(isChinese ? "机构" : "Organization", systemImage: "building.2")
+                                .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                            Spacer()
+                            OrganizationPickerRow(organization: $organization).labelsHidden()
+                        }
+                        .padding(14)
+                        .background(RoundedRectangle(cornerRadius: 12).fill(Color.filmCard))
+                        .accessibilityIdentifier("addSession.organization")
+                        .onAppear { if organization == nil { organization = dataManager.organizationForNewRecords } }
+                    }
                     ForEach(activePrograms) { program in
                         programOptionRow(programId: program.id, title: program.displayName)
                     }
@@ -532,7 +550,7 @@ struct AddSessionOnboardingView: View {
     }
 
     private var activePrograms: [Program] {
-        dataManager.programs.filter { $0.status != .archived }
+        dataManager.scoped.programs.filter { $0.status != .archived }  // the organization shown
             .sorted { $0.displayName < $1.displayName }
     }
 
@@ -627,7 +645,7 @@ struct AddSessionOnboardingView: View {
                         Text(isChinese ? "还没有球队。先在 Hub → 球队 中新建一支。" : "No teams yet. Create one in Hub → Teams first.")
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
-                    ForEach(dataManager.teams.sorted { $0.name < $1.name }) { team in
+                    ForEach(dataManager.scoped.teams.sorted { $0.name < $1.name }) { team in
                         let on = teamId == team.id
                         Button { teamId = team.id } label: {
                             HStack(spacing: 12) {
@@ -838,7 +856,8 @@ struct AddSessionOnboardingView: View {
                 title: title,
                 location: location?.name ?? inheritedVenue,
                 seriesId: seriesId,
-                createdByCoachId: dataManager.loggedInCoachId))
+                createdByCoachId: dataManager.loggedInCoachId,
+                organization: organization ?? dataManager.organizationForNewRecords))
         }
         // A class on the Guide: the new sessions are matched to its phases
         // and filled (they sat empty with a Generate Plan button).

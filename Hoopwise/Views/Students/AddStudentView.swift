@@ -87,6 +87,11 @@ struct EditStudentView: View {
     /// Luther), over a fresh record that is only written on Save.
     let isNew: Bool
     @State private var confirmingDelete = false
+    /// The organization of a NEW athlete (ORGANIZATIONS.md): the one shown,
+    /// else the coach picks when Both are shown. An existing athlete moves
+    /// through the Move sheet (setOrganization), never through Save.
+    @State private var organization: UUID?
+    @State private var movingOrganization = false
 
     // Basic Info
     @State private var name: String
@@ -208,6 +213,9 @@ struct EditStudentView: View {
 
                     // Basic Info (name, chinese name, school grade)
                     basicInfoSection
+
+                    // Which organization — only with two (11 Dec 2026).
+                    if OrganizationStore.hasSeveral { organizationCard }
 
                     // Note: Assignment (category / coach / program) is set
                     // automatically based on the program the student is
@@ -1237,7 +1245,50 @@ struct EditStudentView: View {
     private var canSave: Bool {
         let hasName = !name.trimmingCharacters(in: .whitespaces).isEmpty
         // A new athlete may be entered by Chinese name alone; pinyin is derived.
-        return isNew ? hasName || !chineseName.trimmingCharacters(in: .whitespaces).isEmpty : !name.isEmpty
+        // With two organizations a new athlete needs one.
+        return isNew ? (hasName || !chineseName.trimmingCharacters(in: .whitespaces).isEmpty)
+                        && OrganizationPickerRow.isChosen(organization)
+                     : !name.isEmpty
+    }
+
+    /// The organization card: a picker for a new athlete, the current one and
+    /// Move… for an existing one.
+    private var organizationCard: some View {
+        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
+        return VStack(alignment: .leading, spacing: 8) {
+            Label(isChinese ? "机构" : "Organization", systemImage: "building.2")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(.secondary)
+            if isNew {
+                OrganizationPickerRow(organization: $organization)
+                if organization == nil {
+                    Text(isChinese ? "请选择这名学员属于哪个机构。" : "Choose which organization this athlete belongs to.")
+                        .font(.system(size: 12)).foregroundStyle(.orange)
+                }
+            } else {
+                let current = dataManager.organizationScope.of(student)
+                HStack {
+                    Circle().fill(OrganizationStyle.color(for: current)).frame(width: 8, height: 8)
+                    Text(OrganizationStore.identity(for: current).displayName(chinese: isChinese))
+                    Spacer()
+                    Button(isChinese ? "移到…" : "Move…") { movingOrganization = true }
+                        .accessibilityIdentifier("editStudent.moveOrganization")
+                }
+                .font(.system(size: 15))
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.quaternary.opacity(0.5))
+        .cornerRadius(12)
+        .accessibilityIdentifier("editStudent.organization")
+        .onAppear { if isNew && organization == nil { organization = dataManager.organizationForNewRecords } }
+        .sheet(isPresented: $movingOrganization) {
+            OrganizationMoveSheet(title: student.primaryDisplayName,
+                                  current: dataManager.organizationScope.of(student),
+                                  plan: { _ in dataManager.organizationMovePlan(forStudent: student) })
+                .environmentObject(dataManager)
+        }
     }
 
     private func saveStudent() {
@@ -1335,6 +1386,7 @@ struct EditStudentView: View {
         newStudent.chineseName = finalChineseName.isEmpty ? nil : finalChineseName
         newStudent.setSchoolGrade(selectedSchoolGrade)
         newStudent.createdByCoachId = dataManager.loggedInCoachId
+        newStudent.organizationId = SwiftDataManager.storedOrganization(organization ?? dataManager.organizationForNewRecords)
         newStudent.mediaAssets.drawnFace = drawnFaceChoice?.forChild
         newStudent.mediaAssets.drawnFacePlaces = drawnFacePlaces.isEmpty ? nil
             : DrawnFacePlace.allCases.filter(drawnFacePlaces.contains).map(\.rawValue)

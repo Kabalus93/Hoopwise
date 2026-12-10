@@ -4066,14 +4066,22 @@ class SwiftDataManager: ObservableObject {
 
     /// Coach revenue collected in the calendar month containing `monthStart`.
     /// Group contracts contribute zero (company billing).
-    func coachRevenue(in monthStart: Date) -> Double {
+    /// The contracts whose money counts: every one, or one organization's
+    /// (ORGANIZATIONS.md — a contract follows its class, else its athlete).
+    func revenueContracts(_ organization: UUID?) -> [Contract] {
+        guard let organization else { return cachedContracts }
+        let scope = organizationScope
+        return cachedContracts.filter { scope.of($0) == organization }
+    }
+
+    func coachRevenue(in monthStart: Date, organization: UUID? = nil) -> Double {
         let cal = Calendar.current
         let comp = cal.dateComponents([.year, .month], from: monthStart)
         guard let month = cal.date(from: comp),
               let nextMonth = cal.date(byAdding: .month, value: 1, to: month) else { return 0 }
 
         var total: Double = 0
-        for contract in cachedContracts {
+        for contract in revenueContracts(organization) {
             switch contract.kind {
             case .privatePayPerSession:
                 let attendedThisMonth = cachedSessionEvents.filter { event in
@@ -4118,7 +4126,7 @@ class SwiftDataManager: ObservableObject {
     /// - Bundle: one event per bundle whose purchase date falls in the month
     ///           (amount = pricePerSession × bundleSize).
     /// Group contracts contribute nothing.
-    func revenueEvents(in monthStart: Date) -> [RevenueEvent] {
+    func revenueEvents(in monthStart: Date, organization: UUID? = nil) -> [RevenueEvent] {
         let cal = Calendar.current
         let comps = cal.dateComponents([.year, .month], from: monthStart)
         guard let month = cal.date(from: comps),
@@ -4126,7 +4134,7 @@ class SwiftDataManager: ObservableObject {
 
         var events: [RevenueEvent] = []
 
-        for contract in cachedContracts {
+        for contract in revenueContracts(organization) {
             switch contract.kind {
             case .privatePayPerSession:
                 let attended = cachedSessionEvents.filter { event in
@@ -4173,10 +4181,10 @@ class SwiftDataManager: ObservableObject {
     /// Months (descending) for which we have any revenue activity, plus the
     /// current month even if empty.
     func revenueMonthsWithActivity(includeCurrentMonth: Bool = true,
-                                   limit: Int = 24) -> [Date] {
+                                   limit: Int = 24, organization: UUID? = nil) -> [Date] {
         let cal = Calendar.current
         var months = Set<Date>()
-        for contract in cachedContracts {
+        for contract in revenueContracts(organization) {
             switch contract.kind {
             case .privatePayPerSession:
                 for event in cachedSessionEvents
@@ -4213,14 +4221,14 @@ class SwiftDataManager: ObservableObject {
     }
 
     /// Revenue per month for the past `months` calendar months (newest first).
-    func coachRevenueHistory(months: Int = 6) -> [(month: Date, amount: Double)] {
+    func coachRevenueHistory(months: Int = 6, organization: UUID? = nil) -> [(month: Date, amount: Double)] {
         let cal = Calendar.current
         let now = Date()
         return (0..<months).compactMap { offset -> (Date, Double)? in
             guard let monthDate = cal.date(byAdding: .month, value: -offset, to: now),
                   let monthStart = cal.date(from: cal.dateComponents([.year, .month], from: monthDate))
             else { return nil }
-            return (monthStart, coachRevenue(in: monthStart))
+            return (monthStart, coachRevenue(in: monthStart, organization: organization))
         }
     }
 

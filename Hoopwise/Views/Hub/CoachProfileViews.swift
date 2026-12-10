@@ -369,6 +369,8 @@ struct AddEditCoachView: View {
     @State private var photo: UIImage?
     @State private var confirmingDelete = false
     @State private var programToReassign: Program?
+    /// A NEW coach's organization (ORGANIZATIONS.md).
+    @State private var organization: UUID?
 
     private var isEditing: Bool { coach != nil }
 
@@ -383,13 +385,20 @@ struct AddEditCoachView: View {
         return dataManager.programs.filter { $0.coachId == coach.id }
     }
 
-    private var canSave: Bool { !draft.name.trimmingCharacters(in: .whitespaces).isEmpty }
+    private var canSave: Bool {
+        !draft.name.trimmingCharacters(in: .whitespaces).isEmpty
+            && (isEditing || OrganizationPickerRow.isChosen(organization))
+    }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section { photoHeader }
                     .listRowBackground(Color.clear)
+
+                if !isEditing && OrganizationStore.hasSeveral {
+                    Section { OrganizationPickerRow(organization: $organization) }
+                }
 
                 Section(isChinese ? "姓名" : "Name") {
                     TextField(isChinese ? "英文名（必填）" : "English name (required)", text: $draft.name)
@@ -459,6 +468,7 @@ struct AddEditCoachView: View {
                 }
             }
             .navigationTitle(isEditing ? (isChinese ? "编辑教练" : "Edit Coach") : (isChinese ? "添加教练" : "Add Coach"))
+            .onAppear { if !isEditing && organization == nil { organization = dataManager.organizationForNewRecords } }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -619,7 +629,12 @@ struct AddEditCoachView: View {
         saved.updatedAt = Date()
         if saved.hireDate == nil { saved.hireDate = Date() }
         let mine = isEditing && dataManager.isMe(saved)
-        if isEditing { dataManager.updateStaffCoach(saved) } else { dataManager.addStaffCoach(saved) }
+        if isEditing {
+            dataManager.updateStaffCoach(saved)
+        } else {
+            saved.organizationId = SwiftDataManager.storedOrganization(organization ?? dataManager.organizationForNewRecords)
+            dataManager.addStaffCoach(saved)
+        }
         // Your own row is your profile too (6 Dec 2026).
         if mine { dataManager.copyMyStaffRowToProfile(saved) }
         HapticFeedback.notification(.success)

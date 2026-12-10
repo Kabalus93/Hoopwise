@@ -12,12 +12,15 @@ struct OrganizationIdentitySection: View {
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
+    /// The organization being shown (the switch), else home.
+    private var shownId: UUID { dataManager.organizationSelection.organization ?? OrganizationStore.recordId }
+
     var body: some View {
-        let identity = OrganizationStore.identity
+        let identity = OrganizationStore.identity(for: shownId)
         Section {
             Button { editing = true } label: {
                 HStack(spacing: 14) {
-                    OrganizationLogoTile(size: 64)
+                    OrganizationLogoTile(size: 64, logo: OrganizationStore.logo(for: shownId))
                     VStack(alignment: .leading, spacing: 3) {
                         if identity.isEmpty {
                             Text(isChinese ? "添加你的机构" : "Add your organization")
@@ -52,7 +55,7 @@ struct OrganizationIdentitySection: View {
             Text(isChinese ? "你的机构" : "Your organization")
         }
         .sheet(isPresented: $editing) {
-            OrganizationIdentitySheet().environmentObject(dataManager)
+            OrganizationIdentitySheet(organizationId: shownId).environmentObject(dataManager)
         }
     }
 }
@@ -83,13 +86,26 @@ struct OrganizationLogoTile: View {
 struct OrganizationIdentitySheet: View {
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
-    @State private var draft = OrganizationStore.identity
-    @State private var logoData: Data? = OrganizationStore.logoData
+    /// Which organization (home by default); nil = a NEW organization
+    /// (11 Dec 2026, ORGANIZATIONS.md).
+    let organizationId: UUID?
+    @State private var draft: OrganizationIdentity
+    @State private var logoData: Data?
     @State private var pickedPhoto: PhotosPickerItem?
     @State private var importingFile = false
     @State private var logoProblem: String?
-    @State private var color: Color = OrganizationStore.identity.brandColor ?? .accentColor
-    @State private var hasColor = OrganizationStore.identity.brandColor != nil
+    @State private var color: Color
+    @State private var hasColor: Bool
+
+    init(organizationId: UUID? = OrganizationStore.recordId) {
+        self.organizationId = organizationId
+        let entry = organizationId.map { OrganizationStore.entry(for: $0) }
+        let identity = entry?.identity ?? OrganizationIdentity()
+        _draft = State(initialValue: identity)
+        _logoData = State(initialValue: entry?.logoData)
+        _color = State(initialValue: identity.brandColor ?? .accentColor)
+        _hasColor = State(initialValue: identity.brandColor != nil)
+    }
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private func t(_ en: String, _ zh: String) -> String { isChinese ? zh : en }
@@ -159,7 +175,8 @@ struct OrganizationIdentitySheet: View {
                         .lineLimit(2...6)
                 }
             }
-            .navigationTitle(t("Your organization", "你的机构"))
+            .navigationTitle(organizationId == nil ? t("New organization", "新机构")
+                             : (OrganizationStore.hasSeveral ? draft.displayName(chinese: isChinese) : t("Your organization", "你的机构")))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -213,7 +230,11 @@ struct OrganizationIdentitySheet: View {
                      \.city, \.phone, \.email, \.website, \.wechat, \.notes] {
             identity[keyPath: path] = identity[keyPath: path].trimmingCharacters(in: .whitespacesAndNewlines)
         }
-        dataManager.saveOrganization(identity, logo: logoData)
+        if let organizationId {
+            dataManager.saveOrganization(identity, logo: logoData, id: organizationId)
+        } else {
+            dataManager.addOrganization(identity, logo: logoData)
+        }
         dismiss()
     }
 }

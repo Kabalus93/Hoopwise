@@ -214,6 +214,62 @@ final class OrganizationScopeTests: XCTestCase {
         XCTAssertTrue(dm.programs.first { $0.id == homeClass2.id }!.enrolledStudentIds.contains(kid.id))
     }
 
+    // MARK: - Creation lands in the right organization
+
+    func testOneOffsAndPrivateClassesLandInTheirOrganization() {
+        let dm = SwiftDataManager.inMemoryForTesting()
+        var identity = OrganizationIdentity(); identity.name = "Second Club"
+        let second = dm.addOrganization(identity)
+        let start = Date().addingTimeInterval(86_400)
+
+        // A one-off made while the second organization is chosen.
+        let oneOff = dm.createSession(.init(group: .unassigned, start: start, durationMinutes: 60,
+                                            title: "Scrimmage", organization: second)).session
+        XCTAssertEqual(dm.organizationScope.of(oneOff), second)
+        // A home one-off stores nothing.
+        let homeOneOff = dm.createSession(.init(group: .unassigned, start: start, durationMinutes: 60,
+                                                title: "Home scrimmage", organization: OrganizationStore.recordId)).session
+        XCTAssertNil(dm.sessionEvents.first { $0.id == homeOneOff.id }?.organizationId)
+
+        // A private client of the second organization gets a private class there.
+        let client = Student(name: "Second Client")
+        dm.addStudent(client)
+        dm.setOrganization(second, of: .student(client.id))
+        let lesson = dm.createSession(.init(group: .privateClient(client.id), start: start, durationMinutes: 60)).session
+        let program = dm.programs.first { $0.id == lesson.programId }
+        XCTAssertNotNil(program)
+        XCTAssertEqual(program.map { dm.organizationScope.of($0) }, second, "the client's own class is in the client's organization")
+        XCTAssertEqual(dm.organizationScope.of(lesson), second)
+
+        // A home client's private class stays home, whatever is shown.
+        dm.setOrganizationSelection(.only(second))
+        let homeClient = Student(name: "Home Client")
+        dm.addStudent(homeClient)
+        let homeLesson = dm.createSession(.init(group: .privateClient(homeClient.id), start: start, durationMinutes: 60)).session
+        XCTAssertEqual(dm.organizationScope.of(homeLesson), OrganizationStore.recordId)
+    }
+
+    func testRevenueCountsPerOrganization() {
+        let dm = SwiftDataManager.inMemoryForTesting()
+        var identity = OrganizationIdentity(); identity.name = "Second Club"
+        let second = dm.addOrganization(identity)
+        let homeKid = Student(name: "Home Payer")
+        let otherKid = Student(name: "Other Payer")
+        dm.addStudent(homeKid)
+        dm.addStudent(otherKid)
+        dm.setOrganization(second, of: .student(otherKid.id))
+        let homeContract = Contract(studentId: homeKid.id, kind: .privateBundle, pricePerSession: 100, bundleSize: 10, bundlePurchaseDate: Date())
+        let otherContract = Contract(studentId: otherKid.id, kind: .privateBundle, pricePerSession: 50, bundleSize: 10, bundlePurchaseDate: Date())
+        dm.addContract(homeContract)
+        dm.addContract(otherContract)
+        let all = dm.coachRevenue(in: Date())
+        let home = dm.coachRevenue(in: Date(), organization: OrganizationStore.recordId)
+        let other = dm.coachRevenue(in: Date(), organization: second)
+        XCTAssertGreaterThan(all, 0)
+        XCTAssertEqual(home + other, all, accuracy: 0.001, "the two organizations add up to the total")
+        XCTAssertGreaterThan(home, other)
+    }
+
     // MARK: - The lint: writers never read the screens' projection
 
     func testNoWriterOrServiceReadsTheScreensProjection() throws {

@@ -444,7 +444,11 @@ private struct TransferImportView: View {
                 continue
             }
             let pairedPlayer = bundle.players.first(where: { $0.studentId == student.id })
-            dataManager.addStudent(student, player: pairedPlayer)
+            // Into the organization shown here — an id from the sender's app
+            // means nothing on this one (ORGANIZATIONS.md).
+            var arriving = student
+            arriving.organizationId = SwiftDataManager.storedOrganization(dataManager.organizationForNewRecords)
+            dataManager.addStudent(arriving, player: pairedPlayer)
             added += 1
         }
 

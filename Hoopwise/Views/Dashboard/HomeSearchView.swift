@@ -364,15 +364,16 @@ struct HomeSearchView: View {
         let fold = HomeSearchIndex.fold
         let programNames = Dictionary(dataManager.programs.map { ($0.id, $0.name) }, uniquingKeysWith: { a, _ in a })
         var index = HomeSearchIndex()
-        index.sessions = dataManager.cachedSessionEvents.map { session in
+        // The organization shown (ORGANIZATIONS.md).
+        index.sessions = dataManager.scoped.sessionEvents.map { session in
             let program = session.programId.flatMap { programNames[$0] } ?? ""
             let text = [session.title, program, session.location ?? ""].joined(separator: " ")
             return .init(value: session, text: fold(text), name: fold(session.title), compact: SearchText.compact(text))
         }
-        index.programs = dataManager.programs.map {
+        index.programs = dataManager.scoped.programs.map {
             .init(value: $0, text: fold($0.name), name: fold($0.name), compact: SearchText.compact($0.name))
         }
-        index.teams = dataManager.teams.map { team in
+        index.teams = dataManager.scoped.teams.map { team in
             let text = [team.name, team.shortName].joined(separator: " ")
             return .init(value: team, text: fold(text), name: fold(team.name), compact: SearchText.compact(text))
         }
@@ -401,7 +402,7 @@ struct HomeSearchView: View {
         }
 
         // Athletes: name, Chinese name, pinyin, initials.
-        let athletes = dataManager.students
+        let athletes = dataManager.scoped.students
             .filter { NameIndex.cached(name: $0.name, secondary: $0.chineseName).matches(lower) }
             .sorted { $0.primaryDisplayName < $1.primaryDisplayName }
         add(.athletes, athletes.map { student in
@@ -413,7 +414,7 @@ struct HomeSearchView: View {
 
         // Private clients: an active private contract whose athlete matches.
         let matched = Set(athletes.map(\.id))
-        let privateContracts = dataManager.contracts
+        let privateContracts = dataManager.scoped.contracts
             .filter { ($0.kind == .privateBundle || $0.kind == .privatePayPerSession) && $0.status == .active }
             .filter { matched.contains($0.studentId) }
         add(.privateClients, privateContracts.compactMap { contract in
@@ -470,7 +471,7 @@ struct HomeSearchView: View {
                                target: .team(team.id))
             })
 
-        add(.coaches, dataManager.staffCoaches
+        add(.coaches, dataManager.scoped.staffCoaches
             .filter { NameIndex.cached(name: $0.name, secondary: $0.chineseName).matches(lower) }
             .map { coach in
                 let name = isChinese ? (coach.chineseName?.isEmpty == false ? coach.chineseName! : coach.name) : coach.name

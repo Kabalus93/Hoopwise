@@ -54,7 +54,7 @@ struct FlightySessionRootView: View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         let parts: [(Int, String, Int)] = [
             (1, isChinese ? "日历" : "Calendar", todaySessionsCount),
-            (0, isChinese ? "训练班" : "Classes", dataManager.programs.filter { $0.status != .archived }.count)
+            (0, isChinese ? "训练班" : "Classes", dataManager.scoped.programs.filter { $0.status != .archived }.count)
         ]
         return HStack(spacing: 16) {
             Text(isChinese ? "课程" : "Sessions")
@@ -85,6 +85,7 @@ struct FlightySessionRootView: View {
             }
             .padding(2)
             .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(FilmGlass.fill))
+            OrganizationSwitcher()
             Spacer(minLength: 12)
             Button {
                 if selectedSegment == 0 { showingAddProgram = true }
@@ -130,7 +131,7 @@ struct FlightySessionRootView: View {
                             .font(.system(size: 15, weight: .regular))
                         
                         // Count badge - pure glass
-                        Text("\(dataManager.programs.filter { $0.status != .archived }.count)")
+                        Text("\(dataManager.scoped.programs.filter { $0.status != .archived }.count)")
                             .font(.system(size: 11, weight: .semibold, design: .rounded))
                             .foregroundColor(selectedSegment == 0 ? .blue : Color.gray)
                             .padding(.horizontal, 6)
@@ -195,6 +196,16 @@ struct FlightySessionRootView: View {
             }
             .frame(maxWidth: .infinity)
 
+            // Which organization this device shows — only with two
+            // (11 Dec 2026, ORGANIZATIONS.md).
+            if OrganizationStore.hasSeveral {
+                HStack {
+                    OrganizationSwitcher(compact: true)
+                        .padding(.leading, 12)
+                    Spacer()
+                }
+            }
+
             // Trailing "+" pill — only meaningful while viewing Programs.
             if selectedSegment == 0 {
                 HStack {
@@ -235,7 +246,7 @@ struct FlightySessionRootView: View {
     }
     
     private var todaySessionsCount: Int {
-        dataManager.sessionEvents.filter { Calendar.current.isDateInToday($0.date) }.count
+        dataManager.scoped.sessionEvents.filter { Calendar.current.isDateInToday($0.date) }.count
     }
     
 }
@@ -248,17 +259,17 @@ struct FlightyProgramsListView: View {
     private let isChinese = LocalizationManager.shared.currentLanguage == .chinese
 
     private var activePrograms: [Program] {
-        dataManager.programs.filter { $0.status != .archived }
+        dataManager.scoped.programs.filter { $0.status != .archived }
     }
 
     private var archivedProgramsCount: Int {
-        dataManager.programs.filter { $0.status == .archived }.count
+        dataManager.scoped.programs.filter { $0.status == .archived }.count
     }
 
     /// Number of unique students with at least one active private contract
     /// (bundle or pay-per-session). Drives the "Private clients" pseudo-tile.
     private var privateClientsCount: Int {
-        let ids = dataManager.contracts
+        let ids = dataManager.scoped.contracts
             .filter { ($0.kind == .privateBundle || $0.kind == .privatePayPerSession)
                        && $0.status == .active }
             .map(\.studentId)
@@ -620,13 +631,13 @@ struct FlightySessionsCalendarView: View {
     }
 
     var sessionsForSelectedDate: [SessionEvent] {
-        dataManager.sessionEvents
+        dataManager.scoped.sessionEvents
             .filter { calendar.isDate($0.date, inSameDayAs: selectedDate) }
             .sorted { $0.startTime < $1.startTime }
     }
 
     func sessionsForDate(_ date: Date) -> [SessionEvent] {
-        dataManager.sessionEvents.filter { calendar.isDate($0.date, inSameDayAs: date) }
+        dataManager.scoped.sessionEvents.filter { calendar.isDate($0.date, inSameDayAs: date) }
     }
     
     var body: some View {

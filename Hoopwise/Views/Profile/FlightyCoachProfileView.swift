@@ -837,9 +837,34 @@ struct FlightyCoachProfileView: View {
         }
     }
 
+    /// "Both" / the one shown / the one organization's name.
+    private var organizationsSummary: String {
+        let orgs = OrganizationStore.organizations
+        if orgs.count < 2 { return orgs.first?.identity.displayName(chinese: isChinese) ?? "" }
+        if let id = dataManager.organizationSelection.organization {
+            return OrganizationStore.identity(for: id).displayName(chinese: isChinese)
+        }
+        return isChinese ? "全部 \(orgs.count) 个" : "Both (\(orgs.count))"
+    }
+
     // MARK: - Coaching Section
     private var coachingSection: some View {
         Section {
+            // Two organizations (11 Dec 2026, ORGANIZATIONS.md): which ones
+            // there are, and which this device shows.
+            NavigationLink {
+                OrganizationsSettingsView()
+                    .environmentObject(dataManager)
+            } label: {
+                HStack {
+                    Label(isChinese ? "机构" : "Organizations", systemImage: "building.2")
+                    Spacer()
+                    Text(organizationsSummary).foregroundStyle(.secondary).lineLimit(1)
+                }
+                .macSettingsLinkLabel()
+            }
+            .accessibilityIdentifier("profile.organizations")
+
             // How far data may move a rating — one choice for the whole
             // organization (5 Dec 2026).
             NavigationLink {

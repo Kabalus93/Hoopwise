@@ -75,6 +75,10 @@ enum SessionCreation {
         /// Pre-marked attendance. A passthrough only — see the note above.
         var actualAttendeeIds: [UUID] = []
         var createdByCoachId: UUID?
+        /// The organization of a ONE-OFF (`.unassigned` with no team) — nil
+        /// = home. A class's or team's session follows its class / team and
+        /// ignores this (ORGANIZATIONS.md).
+        var organization: UUID?
 
         init(group: Group,
              sessionType: SessionType = .training,
@@ -90,7 +94,9 @@ enum SessionCreation {
              developmentFocus: [TrainingFocus] = [],
              seriesId: UUID? = nil,
              actualAttendeeIds: [UUID] = [],
-             createdByCoachId: UUID? = nil) {
+             createdByCoachId: UUID? = nil,
+             organization: UUID? = nil) {
+            self.organization = organization
             self.group = group
             self.sessionType = sessionType
             self.start = start
@@ -152,12 +158,17 @@ enum SessionCreation {
 
         switch intent.group {
         case .unassigned:
-            return Plan(event: bareEvent(intent, programId: nil, phaseId: nil,
-                                         location: intent.location,
-                                         roster: intent.roster ?? [],
-                                         title: intent.title ?? "",
-                                         defaultCoachId: defaultCoachId),
-                        programToCreate: nil, reactivate: nil, enroll: nil)
+            var oneOff = bareEvent(intent, programId: nil, phaseId: nil,
+                                   location: intent.location,
+                                   roster: intent.roster ?? [],
+                                   title: intent.title ?? "",
+                                   defaultCoachId: defaultCoachId)
+            // A team's session follows the team; a true one-off carries the
+            // organization it was made in (home stored as nil).
+            if oneOff.curriculum.teamId == nil {
+                oneOff.organizationId = SwiftDataManager.storedOrganization(intent.organization)
+            }
+            return Plan(event: oneOff, programToCreate: nil, reactivate: nil, enroll: nil)
 
         case .program(let id):
             guard let found = programs.first(where: { $0.id == id }) else {
@@ -279,15 +290,19 @@ enum SessionCreation {
             band = programs.first { $0.enrolledStudentIds.contains(clientId) }?.ageGroup
         }
 
-        return Program(name: "Private · \(display.isEmpty ? "Athlete" : display)",
-                       programType: .privateSessions,
-                       ageGroup: band ?? .adult,
-                       enrolledStudentIds: [clientId],
-                       createdByCoachId: coachId,
-                       status: .active,
-                       recurringDays: [],
-                       defaultSessionTime: nil,
-                       usesPhases: false)
+        var program = Program(name: "Private · \(display.isEmpty ? "Athlete" : display)",
+                              programType: .privateSessions,
+                              ageGroup: band ?? .adult,
+                              enrolledStudentIds: [clientId],
+                              createdByCoachId: coachId,
+                              status: .active,
+                              recurringDays: [],
+                              defaultSessionTime: nil,
+                              usesPhases: false)
+        // A private client's own class is in the client's organization
+        // (ORGANIZATIONS.md) — the same stored value, nil = home.
+        program.organizationId = student?.organizationId
+        return program
     }
 
     // MARK: - Assembly

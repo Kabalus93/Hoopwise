@@ -69,7 +69,7 @@ struct TeamsScreen: View {
     @State private var creating = false
 
     private var teams: [Team] {
-        dataManager.teams.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        dataManager.scoped.teams.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
     var body: some View {
@@ -220,6 +220,7 @@ struct TeamDetailView: View {
     }
     @State private var pinTick = 0
     @State private var confirmingDelete = false
+    @State private var movingOrganization = false
     @State private var openStudent: Student?
     @State private var openCoach: StaffCoach?
     @State private var pickingFor: TeamPlaybook.Kind?
@@ -272,6 +273,12 @@ struct TeamDetailView: View {
                     }
                     .accessibilityIdentifier("team.pin")
                     Button { editing = true } label: { Label(isChinese ? "编辑球队" : "Edit Team", systemImage: "pencil") }
+                    if OrganizationStore.hasSeveral {
+                        Button { movingOrganization = true } label: {
+                            Label(isChinese ? "移到其他机构…" : "Move to Another Organization…", systemImage: "building.2")
+                        }
+                        .accessibilityIdentifier("team.moveOrganization")
+                    }
                     Button(role: .destructive) { confirmingDelete = true } label: {
                         Label(isChinese ? "删除球队" : "Delete Team", systemImage: "trash")
                     }
@@ -280,6 +287,14 @@ struct TeamDetailView: View {
             }
         }
         .sheet(isPresented: $editing) { TeamEditorSheet(team: team) }
+        .sheet(isPresented: $movingOrganization) {
+            OrganizationMoveSheet(title: team.name, current: dataManager.organizationScope.of(team)) { _ in
+                OrganizationMovePlan(members: [.team(team.id)],
+                                     lines: [isChinese ? "球队「\(team.name)」及其训练和比赛（队员不移动）"
+                                                       : "\(team.name), its practices and games — its players stay where they are"])
+            }
+            .environmentObject(dataManager)
+        }
         .sheet(isPresented: $editingFocus) { TeamFocusSheet(team: team) }
         .sheet(isPresented: $addingPlayers) { TeamAddPlayersSheet(team: team) }
         .sheet(item: $openStudent) { student in
@@ -837,9 +852,12 @@ struct TeamAddPlayersSheet: View {
 
     var body: some View {
         let taken = Set(team.playerIds)
+        // Only the team's organization's athletes and coaches (and you).
+        let scope = dataManager.organizationScope
+        let org = scope.of(team)
         AthletePickerSheet(
             title: isChinese ? "添加队员" : "Add Players",
-            students: dataManager.students.filter { !taken.contains($0.id) },
+            students: dataManager.students.filter { !taken.contains($0.id) && scope.of($0) == org },
             accentColor: Color(hex: team.colorHex),
             banner: AthletePickerSheet.Banner(
                 title: isChinese ? "加入 \(team.name)" : "Join \(team.name)",
@@ -850,7 +868,7 @@ struct TeamAddPlayersSheet: View {
             confirmLabel: isChinese ? "添加" : "Add",
             showSelectionCounter: false,
             coaches: dataManager.staffCoaches
-                .filter { $0.isActive && !taken.contains($0.id) }
+                .filter { $0.isActive && !taken.contains($0.id) && (scope.of($0).map { $0 == org } ?? true) }
                 .map { $0.asGuestPlayer(dataManager: dataManager) }
         ) { ids in
             TeamStore.update(team.id, in: dataManager) { team in

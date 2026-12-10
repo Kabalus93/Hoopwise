@@ -49,6 +49,10 @@ struct AddProgramOnboardingView: View {
     @State private var cyclePreview: [CyclePhasePreview] = []
     /// Left blank, the class is named `Location · Age`.
     @State private var customName: String = ""
+    /// The new class's organization (ORGANIZATIONS.md): the one shown, else
+    /// asked on the first step when Both are shown.
+    @State private var organization: UUID?
+    @State private var organizationSet = false
 
     private let isChinese = LocalizationManager.shared.currentLanguage == .chinese
 
@@ -166,12 +170,15 @@ struct AddProgramOnboardingView: View {
             .sheet(isPresented: $showingStudentPicker) {
                 AthletePickerSheet(
                     title: isChinese ? "选择学员" : "Select Athletes",
-                    students: dataManager.students,
+                    students: organizationStudents,
                     initialSelection: selectedStudentIds,
                     accentColor: .accentColor
                 ) { ids in
                     selectedStudentIds = Set(ids)
                 }
+            }
+            .onAppear {
+                if organization == nil { organization = dataManager.organizationForNewRecords }
             }
             #if DEBUG
             .onAppear(perform: debugJump)
@@ -280,6 +287,8 @@ struct AddProgramOnboardingView: View {
     /// Why Continue is off, said in words under the content.
     private var blockedReason: String? {
         switch step {
+        case .type where !OrganizationPickerRow.isChosen(organization):
+            return isChinese ? "先选择这个训练班属于哪个机构。" : "First choose which organization this class belongs to."
         case .dates where (hasEndDate || isCamp) && endDate < startDate:
             return isChinese ? "结束日期早于开始日期。" : "The end date is before the start."
         case .schedule where recurringDays.isEmpty && !isPrivate && !isCamp:
@@ -381,6 +390,20 @@ struct AddProgramOnboardingView: View {
         ScrollView {
             VStack(spacing: 0) {
                 stepHeader(.type)
+                if OrganizationStore.hasSeveral {
+                    HStack {
+                        Label(isChinese ? "机构" : "Organization", systemImage: "building.2")
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                        Spacer()
+                        OrganizationPickerRow(organization: $organization)
+                            .labelsHidden()
+                    }
+                    .padding(14)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Color.filmCard))
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 12)
+                    .accessibilityIdentifier("newClass.organization")
+                }
                 VStack(spacing: 12) {
                     typeCard(.group, title: isChinese ? "团体训练班" : "Group class",
                              detail: isChinese ? "每周固定时间上课的一组学员" : "A group that meets every week on the same days")
@@ -599,7 +622,7 @@ struct AddProgramOnboardingView: View {
                     schoolPickerSection.padding(.top, 4)
                 } else {
                     VStack(spacing: 10) {
-                        ForEach(dataManager.locations) { loc in
+                        ForEach(organizationLocations) { loc in
                             let on = locationId == loc.id
                             Button { locationId = loc.id } label: {
                                 HStack {
@@ -630,7 +653,8 @@ struct AddProgramOnboardingView: View {
                             Button(isChinese ? "添加" : "Add") {
                                 let trimmed = newLocationName.trimmingCharacters(in: .whitespaces)
                                 guard !trimmed.isEmpty else { return }
-                                let loc = Location(name: trimmed)
+                                var loc = Location(name: trimmed)
+                                loc.organizationId = SwiftDataManager.storedOrganization(chosenOrganization)
                                 dataManager.addLocation(loc)
                                 locationId = loc.id
                                 newLocationName = ""
@@ -1157,6 +1181,22 @@ struct AddProgramOnboardingView: View {
         )
     }
 
+    /// The organization the class goes in.
+    private var chosenOrganization: UUID? { organization ?? dataManager.organizationForNewRecords }
+
+    /// Athletes and venues of that organization only.
+    private var organizationStudents: [Student] {
+        guard OrganizationStore.hasSeveral, let org = chosenOrganization else { return dataManager.students }
+        let scope = dataManager.organizationScope
+        return dataManager.students.filter { scope.of($0) == org }
+    }
+
+    private var organizationLocations: [Location] {
+        guard OrganizationStore.hasSeveral, let org = chosenOrganization else { return dataManager.locations }
+        let scope = dataManager.organizationScope
+        return dataManager.locations.filter { scope.of($0) == org }
+    }
+
     private func cycleInput(for program: Program) -> CyclePlanner.Input {
         CyclePlanner.Input(program: program, start: startDate, target: effectiveEndDate,
                            level: levelSuggestion?.level ?? 3, emphasis: [])
@@ -1166,7 +1206,8 @@ struct AddProgramOnboardingView: View {
         guard let type = programType else { return }
         if type != .school, locationId == nil { return }
 
-        let program = draftProgram(id: UUID())
+        var program = draftProgram(id: UUID())
+        program.organizationId = SwiftDataManager.storedOrganization(chosenOrganization)
         dataManager.addProgram(program)
 
         let chosen: PlanChoice = steps.contains(.plan) ? plan : .none

@@ -93,7 +93,7 @@ struct OrganizationView: View {
     }
 
     private var coaches: [StaffCoach] {
-        dataManager.staffCoaches
+        dataManager.scoped.staffCoaches  // the organization shown (ORGANIZATIONS.md)
             .filter { query.isEmpty || $0.matchesSearch(query) || matches($0.role.rawValue) }
             .sorted { a, b in
                 // You first, then head coaches, then by name.
@@ -105,7 +105,7 @@ struct OrganizationView: View {
     }
 
     private var venues: [Location] {
-        dataManager.locations
+        dataManager.scoped.locations
             .filter { matches($0.name, $0.address, $0.city) }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
@@ -263,10 +263,10 @@ struct OrganizationView: View {
     /// What the organization holds, three tiles; a tap scrolls to the section.
     private func summaryStrip(_ proxy: ScrollViewProxy) -> some View {
         HStack(spacing: 10) {
-            summaryTile(dataManager.staffCoaches.count, isChinese ? "教练" : "Coaches", "person.2.fill", .accentColor) {
+            summaryTile(dataManager.scoped.staffCoaches.count, isChinese ? "教练" : "Coaches", "person.2.fill", .accentColor) {
                 withAnimation { proxy.scrollTo(Anchor.coaches, anchor: .top) }
             }
-            summaryTile(dataManager.locations.count, isChinese ? "场地" : "Venues", "mappin.and.ellipse", .orange) {
+            summaryTile(dataManager.scoped.locations.count, isChinese ? "场地" : "Venues", "mappin.and.ellipse", .orange) {
                 withAnimation { proxy.scrollTo(Anchor.venues, anchor: .top) }
             }
             summaryTile(dataManager.schools.count, isChinese ? "学校" : "Schools", "building.columns.fill", SessionFormat.school.tint) {
@@ -722,7 +722,7 @@ struct ReassignProgramSheet: View {
     
     /// Other coaches to reassign to (excluding current coach)
     var availableCoaches: [StaffCoach] {
-        dataManager.staffCoaches.filter { $0.id != currentCoachId && $0.isActive }
+        dataManager.scoped.staffCoaches.filter { $0.id != currentCoachId && $0.isActive }
     }
     
     var body: some View {
@@ -881,6 +881,8 @@ struct AddEditLocationView: View {
     @State private var newAmenity: String = ""
     @State private var isActive: Bool
     @State private var notes: String
+    /// A NEW venue's organization (ORGANIZATIONS.md).
+    @State private var organization: UUID?
     
     var isEditing: Bool { location != nil }
     
@@ -902,6 +904,17 @@ struct AddEditLocationView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
+                    if !isEditing && OrganizationStore.hasSeveral {
+                        HStack {
+                            Label(LocalizationManager.shared.currentLanguage == .chinese ? "机构" : "Organization",
+                                  systemImage: "building.2")
+                                .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                            Spacer()
+                            OrganizationPickerRow(organization: $organization).labelsHidden()
+                        }
+                        .padding(14)
+                        .background(RoundedRectangle(cornerRadius: 12).fill(Color.filmCard))
+                    }
                     // Preview
                     VStack(spacing: 8) {
                         ZStack {
@@ -1113,9 +1126,10 @@ struct AddEditLocationView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") { saveLocation() }
                         .fontWeight(.semibold)
-                        .disabled(name.isEmpty)
+                        .disabled(name.isEmpty || (!isEditing && !OrganizationPickerRow.isChosen(organization)))
                 }
             }
+            .onAppear { if !isEditing && organization == nil { organization = dataManager.organizationForNewRecords } }
         }
     }
     
@@ -1140,7 +1154,9 @@ struct AddEditLocationView: View {
         if isEditing {
             dataManager.updateLocation(updatedLocation)
         } else {
-            dataManager.addLocation(updatedLocation)
+            var made = updatedLocation
+            made.organizationId = SwiftDataManager.storedOrganization(organization ?? dataManager.organizationForNewRecords)
+            dataManager.addLocation(made)
         }
         HapticFeedback.notification(.success)
         dismiss()

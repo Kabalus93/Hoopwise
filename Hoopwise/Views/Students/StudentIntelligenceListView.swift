@@ -170,7 +170,7 @@ struct StudentIntelligenceListView: View {
     // MARK: - Performance: Cached churn risk scores (computed once per render cycle)
     private var churnRiskCache: [UUID: (level: StudentIntelligence.ChurnRiskLevel, score: Double)] {
         var cache: [UUID: (level: StudentIntelligence.ChurnRiskLevel, score: Double)] = [:]
-        for student in dataManager.students {
+        for student in dataManager.scoped.students {
             let contract = contractLookup[student.id]
             let assessment = StudentIntelligence.analyzeChurnRisk(
                 student: student,
@@ -184,7 +184,7 @@ struct StudentIntelligenceListView: View {
     }
     
     var filteredStudents: [Student] {
-        var students = dataManager.students
+        var students = dataManager.scoped.students
         let contracts = contractLookup  // Single O(1) dictionary access
         let riskCache = churnRiskCache  // Pre-computed risk scores
         
@@ -326,8 +326,8 @@ struct StudentIntelligenceListView: View {
                         .font(.headline)
                         .foregroundStyle(.secondary)
                     Text(LocalizationManager.shared.currentLanguage == .chinese
-                         ? "共 \(dataManager.students.count) 名学员"
-                         : dataManager.students.count == 1 ? "1 athlete in the list" : "\(dataManager.students.count) athletes in the list")
+                         ? "共 \(dataManager.scoped.students.count) 名学员"
+                         : dataManager.scoped.students.count == 1 ? "1 athlete in the list" : "\(dataManager.scoped.students.count) athletes in the list")
                         .font(.subheadline)
                         .foregroundStyle(.tertiary)
                 }
@@ -345,7 +345,7 @@ struct StudentIntelligenceListView: View {
     
     // MARK: - Recently Added Students
     private var recentlyAddedStudents: [Student] {
-        dataManager.students
+        dataManager.scoped.students
             .sorted { $0.createdAt > $1.createdAt }
             .prefix(8)
             .map { $0 }
@@ -445,6 +445,14 @@ struct StudentIntelligenceListView: View {
                         isSelecting = false
                         selectedStudentIds.removeAll()
                     }
+                }
+            }
+
+            // Which organization this device shows — only with two
+            // (11 Dec 2026, ORGANIZATIONS.md).
+            if !isSelecting && OrganizationStore.hasSeveral {
+                ToolbarItem(placement: .navigationBarLeadingCompat) {
+                    OrganizationSwitcher(compact: true)
                 }
             }
 
@@ -579,7 +587,7 @@ struct StudentIntelligenceListView: View {
         return HStack(spacing: 0) {
             // Total
             statItem(
-                value: "\(dataManager.students.count)",
+                value: "\(dataManager.scoped.students.count)",
                 label: isChinese ? "学员" : "Athletes",
                 color: .blue
             )

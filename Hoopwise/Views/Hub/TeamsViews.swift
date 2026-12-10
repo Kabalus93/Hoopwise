@@ -43,6 +43,9 @@ struct TeamEditorSheet: View {
     @State private var colorHex: String
     @State private var venue: String
     @State private var coachId: UUID?
+    /// A NEW team's organization (ORGANIZATIONS.md); an existing team keeps
+    /// its own (moved only through setOrganization).
+    @State private var organization: UUID?
 
     static let colors = ["#E94560", "#FF7A00", "#F2C200", "#2DB55D", "#0FA3B1", "#007AFF",
                          "#5856D6", "#AF52DE", "#1C1C1E", "#8E8E93"]
@@ -67,6 +70,9 @@ struct TeamEditorSheet: View {
             Form {
                 Section { TeamBadge(team: preview, size: 76).frame(maxWidth: .infinity) }
                     .listRowBackground(Color.clear)
+                if team == nil && OrganizationStore.hasSeveral {
+                    Section { OrganizationPickerRow(organization: $organization) }
+                }
                 Section(isChinese ? "球队" : "Team") {
                     TextField(isChinese ? "队名" : "Team name", text: $name)
                         .accessibilityIdentifier("team.form.name")
@@ -92,13 +98,14 @@ struct TeamEditorSheet: View {
                 Section(isChinese ? "教练" : "Coach") {
                     Picker(isChinese ? "主教练" : "Head coach", selection: $coachId) {
                         Text(isChinese ? "无" : "None").tag(UUID?.none)
-                        ForEach(dataManager.staffCoaches) { coach in
+                        ForEach(coachChoices) { coach in
                             Text(coach.name).tag(UUID?.some(coach.id))
                         }
                     }
                 }
             }
             .navigationTitle(team == nil ? (isChinese ? "新建球队" : "New Team") : (isChinese ? "编辑球队" : "Edit Team"))
+            .onAppear { if team == nil && organization == nil { organization = dataManager.organizationForNewRecords } }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -106,11 +113,20 @@ struct TeamEditorSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(team == nil ? (isChinese ? "创建" : "Create") : (isChinese ? "保存" : "Save")) { save() }
-                        .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
+                        .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty
+                                  || (team == nil && !OrganizationPickerRow.isChosen(organization)))
                         .accessibilityIdentifier("team.form.save")
                 }
             }
         }
+    }
+
+    /// The team's organization's coaches (and you).
+    private var coachChoices: [StaffCoach] {
+        let scope = dataManager.organizationScope
+        let org = team.map { scope.of($0) } ?? (organization ?? dataManager.organizationForNewRecords)
+        guard let org else { return dataManager.staffCoaches }
+        return dataManager.staffCoaches.filter { scope.of($0).map { $0 == org } ?? true }
     }
 
     private func save() {
@@ -127,10 +143,12 @@ struct TeamEditorSheet: View {
             existing.updatedAt = Date()
             dataManager.updateTeam(existing)
         } else {
-            dataManager.addTeam(Team(name: cleanName, shortName: short, colorHex: colorHex,
-                                     coachId: coachId, coachName: coachName,
-                                     homeVenue: venue.isEmpty ? nil : venue,
-                                     createdByCoachId: dataManager.loggedInCoachId))
+            var made = Team(name: cleanName, shortName: short, colorHex: colorHex,
+                            coachId: coachId, coachName: coachName,
+                            homeVenue: venue.isEmpty ? nil : venue,
+                            createdByCoachId: dataManager.loggedInCoachId)
+            made.organizationId = SwiftDataManager.storedOrganization(organization ?? dataManager.organizationForNewRecords)
+            dataManager.addTeam(made)
         }
         HapticFeedback.notification(.success)
         dismiss()

@@ -11,6 +11,9 @@ struct FlightyProgramDetailView: View {
     @State private var showingEditStudents = false
     @State private var showingAddPhase = false
     @State private var showingEditProgram = false
+    /// Move the class (and its athletes in no other class there) to another
+    /// organization (ORGANIZATIONS.md).
+    @State private var showingMoveOrganization = false
     @State private var showingDeleteConfirmation = false
     @State private var showingSkillTargets = false
     @State private var showingParentSummary = false
@@ -304,6 +307,16 @@ struct FlightyProgramDetailView: View {
                         )
                     }
 
+                    if OrganizationStore.hasSeveral {
+                        Button(action: { showingMoveOrganization = true }) {
+                            Label(
+                                LocalizationManager.shared.currentLanguage == .chinese ? "移到其他机构…" : "Move to Another Organization…",
+                                systemImage: "building.2"
+                            )
+                        }
+                        .accessibilityIdentifier("program.moveOrganization")
+                    }
+
                     if duplicateSessionCount > 0 {
                         Button(action: { showingDedupeConfirmation = true }) {
                             Label(
@@ -360,7 +373,12 @@ struct FlightyProgramDetailView: View {
             AthletePickerSheet(
                 title: LocalizationManager.shared.currentLanguage == .chinese
                     ? "管理学员" : "Enrolled Students",
-                students: dataManager.students,
+                // The class's organization's athletes — and anyone already on
+                // the roster, so nobody is dropped by not being listed.
+                students: dataManager.students.filter {
+                    dataManager.organizationScope.of($0) == dataManager.organizationScope.of(program)
+                        || selectedStudentIds.contains($0.id)
+                },
                 initialSelection: selectedStudentIds,
                 accentColor: Color(hex: program.colorHex)
             ) { ids in
@@ -394,6 +412,12 @@ struct FlightyProgramDetailView: View {
         }
         .sheet(isPresented: $showingEditProgram) {
             EditProgramView(program: $program)
+        }
+        .sheet(isPresented: $showingMoveOrganization) {
+            OrganizationMoveSheet(title: program.name,
+                                  current: dataManager.organizationScope.of(program),
+                                  plan: { dataManager.organizationMovePlan(forProgram: program, to: $0) })
+                .environmentObject(dataManager)
         }
         .onChange(of: showingEditProgram) { _, isShowing in
             if !isShowing {
