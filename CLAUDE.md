@@ -8406,8 +8406,10 @@ steps in one go ("continue until you have done all 4 steps").
   own track, every film upright and fitted into 1920×1080); EMPTY TRACKS ARE
   REMOVED and the instruction covers `composition.duration` exactly — without that
   the Mac export failed (-11838). `ReelPlayback` plays it; the simulator cannot
-  play a composed picture (-12784), so a failed item is retried WITHOUT the
-  video composition (plays, unfitted). Regular width = `ReelEditorScreen`: picture,
+  show a composed picture (-12784 on the iPad sim, a black "ready" item on the
+  iPhone sim), so on the SIMULATOR playback skips the video composition (plays,
+  unfitted); on devices a failed item, or one not ready in 3 s, is retried the
+  same way. Regular width = `ReelEditorScreen`: picture,
   transport (frame steps, play, Split ⌘B, + Moment K, Voice, Loop), the right panel
   (reel / clip / moment / freeze / mark / voice; under the timeline when the page
   is < 1000 pt — an upright iPad), the TIMELINE (Moments · Draw · Film · Voice,

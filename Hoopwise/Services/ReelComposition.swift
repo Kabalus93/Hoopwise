@@ -185,11 +185,16 @@ final class ReelPlayback {
         assets = await ReelComposition.assets(for: reel, cache: assets)
         guard mine == generation else { return }
         missing = reel.clips.filter { assets[$0.media.localId] == nil }.count
+        debugLog("🎞️ reel load: \(reel.clips.count) clips, \(missing) not on this device, access \(PhotoVault.hasAccess)")
         guard let made = try? await ReelComposition.build(reel, assets: assets, render: Self.render, voice: voice),
               mine == generation else { loading = false; return }
         built = reel
         let item = AVPlayerItem(asset: made.composition)
+        #if !targetEnvironment(simulator)
+        // The simulator cannot show a composed picture (-12784, or a black
+        // "ready" item): there the clips play without the fitting step.
         item.videoComposition = made.videoComposition
+        #endif
         item.audioTimePitchAlgorithm = .timeDomain
         if let observer { player.removeTimeObserver(observer) }
         player.replaceCurrentItem(with: item)
@@ -201,14 +206,14 @@ final class ReelPlayback {
         statusWatch = item.observe(\.status, options: [.new]) { [weak self] item, _ in
             guard item.status == .failed, item.videoComposition != nil else { return }
             debugLog("🎞️ reel item failed: \(String(describing: item.error)) — retrying unfitted")
-            DispatchQueue.main.async {
-                guard let self, self.player.currentItem === item else { return }
-                let plain = AVPlayerItem(asset: composition)
-                plain.audioTimePitchAlgorithm = .timeDomain
-                let at = self.time
-                self.player.replaceCurrentItem(with: plain)
-                self.seek(to: at)
-            }
+            DispatchQueue.main.async { self?.playPlain(composition, replacing: item) }
+        }
+        // … and if it never becomes ready (the iPhone simulator stalls).
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(3))
+            guard let self, self.player.currentItem === item, item.status != .readyToPlay else { return }
+            debugLog("🎞️ reel item not ready after 3 s — playing unfitted")
+            self.playPlain(composition, replacing: item)
         }
         player.actionAtItemEnd = .pause
         duration = made.duration
@@ -226,6 +231,18 @@ final class ReelPlayback {
         loading = false
         seek(to: min(keep, duration))
         if wasPlaying { play() }
+    }
+
+    /// The clips without the fitting step, in place of an item that cannot play.
+    private func playPlain(_ composition: AVComposition, replacing item: AVPlayerItem) {
+        guard player.currentItem === item else { return }
+        let plain = AVPlayerItem(asset: composition)
+        plain.audioTimePitchAlgorithm = .timeDomain
+        let at = time
+        let wasPlaying = isPlaying
+        player.replaceCurrentItem(with: plain)
+        seek(to: at)
+        if wasPlaying { player.rate = 1 }
     }
 
     func play() {
