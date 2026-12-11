@@ -814,6 +814,7 @@ class SwiftDataManager: ObservableObject {
             if !isEphemeralTestInstance {
                 scheduleSkillTiers()
                 WidgetSnapshotWriter.scheduleWrite(dataManager: self)
+                SpotlightIndex.scheduleRefresh(dataManager: self)
                 AttentionEngine.scheduleAutomation(dataManager: self)
                 SessionReconciler.scheduleReconcile(dataManager: self)
                 #if os(iOS)
@@ -5230,6 +5231,7 @@ class SwiftDataManager: ObservableObject {
             if !isEphemeralTestInstance {
                 scheduleSkillTiers()
                 WidgetSnapshotWriter.scheduleWrite(dataManager: self)
+                SpotlightIndex.scheduleRefresh(dataManager: self)
                 AttentionEngine.scheduleAutomation(dataManager: self)
                 #if os(iOS)
                 CalendarSync.scheduleSync(dataManager: self)

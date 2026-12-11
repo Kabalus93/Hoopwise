@@ -23,16 +23,37 @@ struct MainTabView: View {
     @State private var showingRollCallFromBanner = false
     @State private var widgetDeepLink: WidgetDeepLink?
 
-    /// Widget tap-through target. One item drives one sheet so a session tap
-    /// arriving while an athlete sheet is up just swaps the content.
+    /// Where a link, a Spotlight result or Siri lands (AppRoute). One item
+    /// drives one sheet so a second tap arriving while a page is up just
+    /// swaps the content.
     enum WidgetDeepLink: Identifiable {
         case session(SessionEvent)
         case athlete(Student)
+        case privateClient(Contract)
+        case program(Program)
+        case team(UUID)
+        case coach(StaffCoach)
+        case play(JournalPlay)
+        case drill(DrillItem)
+        case lexicon(Lexicon.Located)
+        case studyPlayer(UUID)
+        case film(UUID)
+        case reel(UUID)
 
-        var id: UUID {
+        var id: String {
             switch self {
-            case .session(let session): return session.id
-            case .athlete(let student): return student.id
+            case .session(let session): return "s" + session.id.uuidString
+            case .athlete(let student): return "a" + student.id.uuidString
+            case .privateClient(let contract): return "c" + contract.id.uuidString
+            case .program(let program): return "p" + program.id.uuidString
+            case .team(let id): return "t" + id.uuidString
+            case .coach(let coach): return "k" + coach.id.uuidString
+            case .play(let play): return "y" + play.planRef.key
+            case .drill(let drill): return "d" + drill.id.uuidString
+            case .lexicon(let item): return "l" + item.id
+            case .studyPlayer(let id): return "u" + id.uuidString
+            case .film(let id): return "f" + id.uuidString
+            case .reel(let id): return "r" + id.uuidString
             }
         }
     }
@@ -131,53 +152,7 @@ struct MainTabView: View {
         // Widget deep links (the one sanctioned freeze exception). onReceive
         // handles warm taps; onAppear drains a route queued during cold start,
         // when the URL arrived before this view existed.
-        .onAppear {
-            consumePendingWidgetRoute()
-            if FilmRoom.isOn { MacFocus.set(active: MacFocus.isActive) }
-            // Roll-call photos still kept only on this device go into Photos
-            // (never asks for permission; never from a demo store, which
-            // shares the real Photos library).
-            #if DEBUG
-            let demoStore = ScreenshotStore.isActive
-            #else
-            let demoStore = false
-            #endif
-            if !demoStore {
-                Task { @MainActor in
-                    try? await Task.sleep(for: .seconds(8))
-                    await RollCallPhotos.upgradeStoredPhotos(dataManager)
-                }
-            }
-            #if DEBUG
-            ProfileBackgroundDebugShot.importDemoCutouts(dataManager: dataManager)
-            ProfileBackgroundBatch.debugRunIfAsked(dataManager: dataManager)
-            #endif
-            #if targetEnvironment(macCatalyst)
-            MacWindow.configure()
-            #if DEBUG
-            // Agent check of the Mac commands without a keyboard:
-            // HOOPWISE_MAC_COMMAND=newSession|newAthlete|find.
-            // Also any MacMenuAction (settings, search, newProgram, newDrill,
-            // newPlay, newTeam, today): its place, then the action.
-            if let command = ProcessInfo.processInfo.environment["HOOPWISE_MAC_COMMAND"] {
-                if let action = MacMenuAction(rawValue: command) {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                        NotificationCenter.default.post(name: .hoopwiseSelectTab, object: action.place)
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                            NotificationCenter.default.post(name: .hoopwiseMenuAction, object: action.rawValue)
-                        }
-                    }
-                } else {
-                    let name: Notification.Name = command == "newSession" ? .hoopwiseNewSessionCommand
-                        : command == "newAthlete" ? .hoopwiseNewAthlete : .hoopwiseFindAthlete
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                        NotificationCenter.default.post(name: name, object: nil)
-                    }
-                }
-            }
-            #endif
-            #endif
-        }
+        .onAppear { handleAppear() }
         // ⌘1–⌘4 (the Mac's View menu).
         .onReceive(NotificationCenter.default.publisher(for: .hoopwiseSelectTab)) { note in
             if let tab = note.object as? Int { selectedTab = tab }
@@ -192,26 +167,17 @@ struct MainTabView: View {
             switchThenPost(tab: 1, .hoopwiseNewSession)
         }
         .onReceive(NotificationCenter.default.publisher(for: .hoopwiseOpenSessionRequest)) { note in
-            PendingWidgetRoute.pending = nil
             if let id = note.object as? UUID { openWidgetSession(id) }
         }
         .onReceive(NotificationCenter.default.publisher(for: .hoopwiseOpenAthleteRequest)) { note in
-            PendingWidgetRoute.pending = nil
             if let id = note.object as? UUID { openWidgetAthlete(id) }
         }
-        .makeUpOfferAlert()
-        .sheet(item: $widgetDeepLink) { link in
-            switch link {
-            case .session(let session):
-                NavigationStack {
-                    FlightySessionPageView(session: session, accessMode: .execution)
-                }
-            case .athlete(let student):
-                NavigationStack {
-                    StudentDetailView(student: student)
-                }
-            }
+        .onReceive(NotificationCenter.default.publisher(for: .hoopwiseOpenRoute)) { note in
+            AppRouter.pending = nil
+            if let route = note.object as? AppRoute { open(route) }
         }
+        .makeUpOfferAlert()
+        .sheet(item: $widgetDeepLink) { link in deepLinkPage(link) }
         .sheet(isPresented: $showingRollCallFromBanner, onDismiss: {
             liveEngine.dismissRollCallPrompt()
         }) {
@@ -240,13 +206,133 @@ struct MainTabView: View {
 
     // MARK: - Widget deep-link routing
 
-    private func consumePendingWidgetRoute() {
-        guard let route = PendingWidgetRoute.pending else { return }
-        PendingWidgetRoute.pending = nil
-        WidgetSnapshotWriter.traceDeepLink("cold-start pending route consumed")
+    /// Widget / Spotlight / Siri routes queued during a cold start, and the
+    /// one-time launch work (kept out of `body`: the Mac compiler ran out of
+    /// type-checking time on the inline closure).
+    private func handleAppear() {
+        if let route = AppRouter.takePending() { open(route) }
+        if FilmRoom.isOn { MacFocus.set(active: MacFocus.isActive) }
+        // Roll-call photos still kept only on this device go into Photos
+        // (never asks for permission; never from a demo store, which
+        // shares the real Photos library).
+        #if DEBUG
+        let demoStore = ScreenshotStore.isActive
+        #else
+        let demoStore = false
+        #endif
+        if !demoStore {
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(8))
+                await RollCallPhotos.upgradeStoredPhotos(dataManager)
+            }
+        }
+        #if DEBUG
+        ProfileBackgroundDebugShot.importDemoCutouts(dataManager: dataManager)
+        ProfileBackgroundBatch.debugRunIfAsked(dataManager: dataManager)
+        #endif
+        #if targetEnvironment(macCatalyst)
+        MacWindow.configure()
+        #if DEBUG
+        // Agent check of the Mac commands without a keyboard:
+        // HOOPWISE_MAC_COMMAND=newSession|newAthlete|find.
+        // Also any MacMenuAction (settings, search, newProgram, newDrill,
+        // newPlay, newTeam, today): its place, then the action.
+        if let command = ProcessInfo.processInfo.environment["HOOPWISE_MAC_COMMAND"] {
+            if let action = MacMenuAction(rawValue: command) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                    NotificationCenter.default.post(name: .hoopwiseSelectTab, object: action.place)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                        NotificationCenter.default.post(name: .hoopwiseMenuAction, object: action.rawValue)
+                    }
+                }
+            } else {
+                // Statements, not a nested ternary: the Mac compiler ran
+                // out of type-checking time on this body.
+                var name = Notification.Name.hoopwiseFindAthlete
+                if command == "newSession" { name = .hoopwiseNewSessionCommand }
+                if command == "newAthlete" { name = .hoopwiseNewAthlete }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                    NotificationCenter.default.post(name: name, object: nil)
+                }
+            }
+        }
+        #endif
+        #endif
+    }
+
+    /// The page a route opens, in the route sheet.
+    @ViewBuilder
+    private func deepLinkPage(_ link: WidgetDeepLink) -> some View {
+        switch link {
+        case .session(let session):
+            NavigationStack {
+                FlightySessionPageView(session: session, accessMode: .execution)
+            }
+        case .athlete(let student):
+            NavigationStack {
+                StudentDetailView(student: student)
+            }
+        case .privateClient(let contract):
+            PrivateClientDetailSheet(contract: contract)
+        case .coach(let coach):
+            CoachProfileDetailView(coach: coach)
+        case .program(let program):
+            routedPage { FlightyProgramDetailView(program: program) }
+        case .team(let id):
+            routedPage { TeamDetailView(teamId: id) }
+        case .play(let play):
+            routedPage { JournalPlayScreen(play: play) }
+        case .drill(let drill):
+            routedPage { DrillDetailView(drill: drill) }
+        case .lexicon(let item):
+            routedPage { LexiconEntryView(item: item) }
+        case .studyPlayer(let id):
+            routedPage { StudyPlayerPage(playerId: id) }
+        case .film(let id):
+            routedPage { FilmCutScreen(filmId: id) }
+        case .reel(let id):
+            routedPage { ReelScreen(reelId: id) }
+        }
+    }
+
+    /// A routed page in a sheet of its own, with a Done to close it.
+    private func routedPage<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        NavigationStack {
+            content()
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(isChinese ? "完成" : "Done") { widgetDeepLink = nil }
+                    }
+                }
+        }
+    }
+
+    /// Opens a route's page. A record that no longer exists is dropped.
+    private func open(_ route: AppRoute) {
+        WidgetSnapshotWriter.traceDeepLink("route \(route.spotlightIdentifier)")
         switch route {
         case .session(let id): openWidgetSession(id)
         case .athlete(let id): openWidgetAthlete(id)
+        case .privateClient(let id):
+            if let contract = dataManager.contracts.first(where: { $0.id == id }) { widgetDeepLink = .privateClient(contract) }
+        case .program(let id):
+            if let program = dataManager.programs.first(where: { $0.id == id }) { widgetDeepLink = .program(program) }
+        case .team(let id):
+            if dataManager.teams.contains(where: { $0.id == id }) { widgetDeepLink = .team(id) }
+        case .coach(let id):
+            if let coach = dataManager.staffCoaches.first(where: { $0.id == id }) { widgetDeepLink = .coach(coach) }
+        case .play(let key):
+            if let play = SpotlightIndex.play(key: key, in: dataManager) { widgetDeepLink = .play(play) }
+        case .drill(let id):
+            if let drill = dataManager.drills.first(where: { $0.id == id }) { widgetDeepLink = .drill(drill) }
+        case .lexicon(let key):
+            if let item = Lexicon.shared.located(stableId: key) { widgetDeepLink = .lexicon(item) }
+        case .studyPlayer(let id):
+            if PlayerStudyStore.shared.player(id) != nil { widgetDeepLink = .studyPlayer(id) }
+        case .film(let id):
+            if FilmStudyStore.shared.film(id) != nil { widgetDeepLink = .film(id) }
+        case .reel(let id):
+            if ReelStore.shared.reel(id) != nil { widgetDeepLink = .reel(id) }
         }
     }
 

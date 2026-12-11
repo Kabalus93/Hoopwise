@@ -8034,6 +8034,63 @@ Pinyin names. Example: writing qidong should still show Qí Dōng Dōng."
   Claude connector's lookups (already NameIndex for athletes).
 Tests: SearchTextTests.
 
+## Spotlight & Siri (12 Dec 2026, Luther)
+"Index the full app, rich — typing a student's name must show their face."
+- THE INDEX (Services/SpotlightIndex.swift): ON-DEVICE Core Spotlight
+  (`CSSearchableIndex.default()`) — athletes (photo, Chinese name, pinyin with
+  and without tones / spaces, initials, class, school grade; the level only as
+  a hidden keyword — level names are coach-only), private clients (sessions
+  left — a count, never money), classes (age, days, time, venue, next session),
+  sessions (upcoming + the last 60 days, never one that did not happen; title
+  = the derived name), teams, coaches (photo), plays (the first step drawn),
+  drills (library + personal: age · block · type), the glossary, studied
+  players, films and reels. BOTH organizations (the name is a keyword when
+  there are two). NEVER in it: guardians' names / phones / emails / WeChat,
+  prices, payments, medical notes, coach notes, session notes
+  (SpotlightIndexTests checks with a store holding all of them).
+- PICTURES: `SpotlightItems.photo(of:)` — a child with a drawn face in the
+  app's photos OR the widgets (both seen by others) is drawn here too; no photo
+  = initials (a Chinese name's last character) on the level colour, as the
+  avatars. Square 180 px JPEGs, cached by what they were made from.
+- FED by `SpotlightIndex.scheduleRefresh` after both cache refreshes —
+  COALESCED, never restarted (a restarting debounce starved on a busy launch).
+  A manifest of digests (Application Support/Spotlight/manifest.json) sends
+  only what changed and deletes what is gone; bump `SpotlightIndex.version`
+  when the item shape changes (forces a full re-index). Pure builders in
+  `SpotlightItems`.
+- THE SWITCH: Profile → Preferences → "Show in Spotlight & Siri"
+  (`profile.spotlight`, UserDefaults `spotlight.enabled`, ON by default); off
+  deletes everything it indexed. The footer points at Settings → Siri.
+- ROUTES (Services/AppRoute.swift): ONE `AppRoute` for links, Spotlight and
+  Siri — `hoopwise://athlete|client|session|class|team|coach|play|drill|
+  lexicon|study|film|reel/<value>` (a play by its plan key, a glossary entry by
+  `Lexicon.stableId`); the Spotlight identifier is `<host>:<value>`.
+  `AppRouter.open` → MainTabView opens the page in its route sheet (a session on
+  the Mac goes to the film room); a cold start waits in `AppRouter.pending`
+  (PendingWidgetRoute is gone). Spotlight taps arrive through
+  `onContinueUserActivity(CSSearchableItemActionType)` in SAMApp.
+- SIRI / SHORTCUTS (Services/HoopwiseAppIntents.swift): entities Athlete,
+  Class, Play, Drill (queries read the store, names matched like the app's
+  search); intents Open Athlete / Class / Play / Drill, Next Class (says "Your
+  next class is U10 Development, today at 17:00 at Riverside Court" — the one
+  under way first; never a skipped one), Open Today's Session. NO NAME INSIDE A
+  PHRASE: with "Open \(athlete) in Hoopwise" Spotlight lists every athlete as
+  a SHORTCUT row (grey icon, no detail) IN PLACE OF the rich row with the face
+  — seen on the iPad mini. The phrases are "Open an athlete in Hoopwise" and
+  Siri asks which. Items are NOT associated with the entities for the same
+  reason (`deleteEntityEntries` clears a first build's). ENGLISH PHRASES ONLY:
+  Chinese ones need a zh-Hans AppShortcuts strings file, and a zh-Hans .lproj
+  changes the language iOS runs the app in on a Chinese phone — Luther's call.
+- DEBUG HOOPWISE_SPOTLIGHT_QUERY="wang,u10" writes what the index returns
+  for each word to the app's Library/Caches/spotlight-query.txt; the log is
+  subsystem hoopwise.spotlight. Typing into the simulator's Spotlight from the
+  agent tool drops the first keystrokes — type twice.
+- Seen on the iPad mini (demo store): an athlete found by pinyin with their
+  picture, Chinese name, class and grade, the tap opening the profile; links to
+  a class and a glossary entry. NOT seen: a real photo, a device, the Mac's
+  Spotlight, Siri speaking (intents covered by tests), the switch on screen.
+Tests: SpotlightIndexTests.
+
 ## Build commands — ALWAYS through ~/.claude/bin/xcb (4 Dec 2026, Luther)
 The Mac has 16 GB. On 4 Dec 2026 three Claude sessions built at once: five
 swift-frontend processes took ~21 GB, swap reached 9.5 GB and the Mac ran out

@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 import UserNotifications
+import CoreSpotlight
 
 extension Notification.Name {
     /// Fired by SAMApp's `.onOpenURL` when the user taps a `.hoopwise`
@@ -13,17 +14,6 @@ extension Notification.Name {
     static let hoopwiseOpenAthleteRequest = Notification.Name("hoopwiseOpenAthleteRequest")
     /// An athlete was deleted (object: the UUID) — pages showing them close.
     static let hoopwiseStudentDeleted = Notification.Name("hoopwiseStudentDeleted")
-}
-
-/// A widget deep link that arrived before MainTabView's observers existed —
-/// on a cold start the URL lands while the splash is still up, so posting
-/// the notification alone would drop it into a void. SAMApp stores the route
-/// here as well; MainTabView consumes it once navigation is ready.
-enum PendingWidgetRoute {
-    case session(UUID)
-    case athlete(UUID)
-
-    static var pending: PendingWidgetRoute?
 }
 
 @main
@@ -102,22 +92,18 @@ struct SAMApp: App {
                 }
             }
             .task { await initializeApp() }
+            // A Spotlight result tapped (its identifier is the route).
+            .onContinueUserActivity(CSSearchableItemActionType) { activity in
+                if let id = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String,
+                   let route = AppRoute(spotlightIdentifier: id) {
+                    AppRouter.open(route)
+                }
+            }
             .onOpenURL { url in
-                // Widget deep links use the hoopwise:// scheme.
-                if url.scheme == "hoopwise" {
-                    let id = UUID(uuidString: url.lastPathComponent)
-                    switch url.host {
-                    case "session":
-                        PendingWidgetRoute.pending = id.map { .session($0) }
-                        NotificationCenter.default.post(
-                            name: .hoopwiseOpenSessionRequest, object: id)
-                    case "athlete":
-                        PendingWidgetRoute.pending = id.map { .athlete($0) }
-                        NotificationCenter.default.post(
-                            name: .hoopwiseOpenAthleteRequest, object: id)
-                    default:
-                        break
-                    }
+                // hoopwise:// links (widgets, Spotlight, Shortcuts, Siri):
+                // every page with an AppRoute.
+                if url.scheme == AppRoute.scheme {
+                    if let route = AppRoute(url: url) { AppRouter.open(route) }
                     return
                 }
                 // External `.hoopwise` files (AirDrop, Mail, Files, Messages, etc.)

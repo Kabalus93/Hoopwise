@@ -18,6 +18,8 @@ struct FlightyCoachProfileView: View {
     @State private var localSettings: AppSettings = AppSettings.default
     @State private var calendarSyncOn = UserDefaults.standard.bool(forKey: CalendarSync.enabledKey)
     @AppStorage(ProfileBackgroundRemoval.enabledKey) private var removePhotoBackgrounds = true
+    /// "Show in Spotlight & Siri" (SpotlightIndex.isEnabled).
+    @State private var spotlightEnabled = SpotlightIndex.isEnabled
     @State private var calendarSyncMessage: String?
     @StateObject private var syncMonitor = CloudSyncMonitor.shared
     @State private var iCloudAccountLabel: String?
@@ -828,12 +830,22 @@ struct FlightyCoachProfileView: View {
                 Label(isChinese ? "去除照片背景" : "Remove Photo Backgrounds", systemImage: "person.crop.circle.badge.minus")
             }
             .accessibilityIdentifier("profile.removePhotoBackgrounds")
+
+            // SpotlightIndex: athletes, classes, sessions, plays, drills … in
+            // this device's Spotlight and known to Siri. Off empties it.
+            Toggle(isOn: Binding(get: { spotlightEnabled }, set: { on in
+                spotlightEnabled = on
+                SpotlightIndex.setEnabled(on, dataManager: dataManager)
+            })) {
+                Label(isChinese ? "在聚焦搜索和 Siri 中显示" : "Show in Spotlight & Siri", systemImage: "magnifyingglass")
+            }
+            .accessibilityIdentifier("profile.spotlight")
         } header: {
             Text(isChinese ? "偏好设置" : "Preferences")
         } footer: {
             Text(isChinese
-                 ? "战术画法用于本机上所有战术和训练图：HoopWise 为应用自身风格，经典为教练战术单风格（白底黑线球场、粗体号码、深蓝线条）。\n\n拍学员头像后，在本机自动抠出人物。背景颜色显示该学员在组内的水平：红 最佳 · 黄 较好 · 绿 平均 · 蓝 低于平均 · 紫 组内末位。分享或打印卡片时可另选颜色。照片不会离开设备。"
-                 : "Play Drawing Style applies to every play and drill drawing on this device: HoopWise is the app's own look; Classic is a coaching sheet's (black court on white, bold numbers, navy lines).\n\nAfter you take an athlete's photo, the person is cut out on this device. The colour behind them shows their level in their group: red best · yellow better · green average · blue below average · purple bottom of the group. When sharing or printing a card you can keep it or pick another. Photos never leave the device.")
+                 ? "在聚焦搜索和 Siri 中显示：学员（含照片，使用卡通头像的学员显示头像）、训练班、课程、战术、训练和术语可在本机搜索中找到，Siri 可以打开它们或告诉你下一节课。只保存在本机，不包含家长联系方式、金额或健康备注。关闭后清除。Siri 的其他权限在 设置 → Siri → Hoopwise。\n\n战术画法用于本机上所有战术和训练图：HoopWise 为应用自身风格，经典为教练战术单风格（白底黑线球场、粗体号码、深蓝线条）。\n\n拍学员头像后，在本机自动抠出人物。背景颜色显示该学员在组内的水平：红 最佳 · 黄 较好 · 绿 平均 · 蓝 低于平均 · 紫 组内末位。分享或打印卡片时可另选颜色。照片不会离开设备。"
+                 : "Show in Spotlight & Siri: athletes (with their photo — a drawn face where the app uses one), classes, sessions, plays, drills and the glossary can be found from this device's search, and Siri can open them or tell you your next class. Kept on this device only; never guardian contacts, money or medical notes. Turning it off clears it. Siri's own settings are in Settings → Siri → Hoopwise.\n\nPlay Drawing Style applies to every play and drill drawing on this device: HoopWise is the app's own look; Classic is a coaching sheet's (black court on white, bold numbers, navy lines).\n\nAfter you take an athlete's photo, the person is cut out on this device. The colour behind them shows their level in their group: red best · yellow better · green average · blue below average · purple bottom of the group. When sharing or printing a card you can keep it or pick another. Photos never leave the device.")
         }
     }
 
