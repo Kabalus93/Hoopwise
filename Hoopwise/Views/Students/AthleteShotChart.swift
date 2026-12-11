@@ -59,7 +59,8 @@ struct AthleteShotChartCard: View {
     var body: some View {
         let scope = ShotChartScope(rawValue: scopeRaw) ?? .all
         let data = AthleteShotChartData(studentId: studentId, sessions: dataManager.sessionEvents, scope: scope)
-        if !ShootingHistory.zoneMap(for: studentId, sessions: dataManager.sessionEvents).allSatisfy({ $0 == nil }) {
+        if !ShootingHistory.zoneMap(for: studentId, sessions: dataManager.sessionEvents).allSatisfy({ $0 == nil })
+            || ShootingHistory.freeThrows(for: studentId, sessions: dataManager.sessionEvents) != nil {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     Text(isChinese ? "热区图" : "SHOT CHART")
@@ -73,7 +74,8 @@ struct AthleteShotChartCard: View {
                 }
                 Button { fullScreen = true } label: {
                     ShotChartMap(zones: data.zones, deltas: data.deltas,
-                                 colour: ShotChartColour(rawValue: colourRaw) ?? .bands)
+                                 colour: ShotChartColour(rawValue: colourRaw) ?? .bands,
+                                 freeThrow: data.freeThrows)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("athlete.shotChart")
@@ -89,10 +91,11 @@ struct AthleteShotChartCard: View {
     private func footer(_ data: AthleteShotChartData) -> some View {
         HStack(spacing: 10) {
             if let t = data.total {
-                Text((isChinese ? "合计 " : "All zones ") + "\(Int(t.made))/\(Int(t.attempted)) · \(Int((t.share * 100).rounded()))%")
+                Text((isChinese ? "投篮 " : "Field goals ") + "\(Int(t.made))/\(Int(t.attempted)) · \(Int((t.share * 100).rounded()))%")
             }
             if let ft = data.freeThrows {
-                Text((isChinese ? "罚球 " : "FT ") + "\(Int((ft.share * 100).rounded()))%")
+                Text((isChinese ? "罚球 " : "Free throws ") + "\(Int(ft.made))/\(Int(ft.attempted))")
+                    .foregroundStyle(.secondary)
             }
             Spacer()
             Image(systemName: "arrow.up.left.and.arrow.down.right").foregroundStyle(.secondary)
@@ -124,7 +127,7 @@ struct AthleteShotChartScreen: View {
                         ForEach(ShotChartScope.allCases, id: \.rawValue) { Text($0.title(chinese: isChinese)).tag($0.rawValue) }
                     }
                     .pickerStyle(.segmented)
-                    ShotChartMap(zones: data.zones, deltas: data.deltas, colour: colour)
+                    ShotChartMap(zones: data.zones, deltas: data.deltas, colour: colour, freeThrow: data.freeThrows)
                         .frame(maxWidth: 760)
                     HStack {
                         Picker("", selection: $colourRaw) {
@@ -232,7 +235,7 @@ private struct ShotChartShareCard: View {
                     }
                 }
             }
-            ShotChartMap(zones: data.zones, colour: colour, forImage: true)
+            ShotChartMap(zones: data.zones, colour: colour, forImage: true, freeThrow: data.freeThrows)
             HStack {
                 if colour == .bands { ShotChartLegend(forImage: true) }
                 Spacer()

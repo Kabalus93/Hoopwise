@@ -1,9 +1,14 @@
 import SwiftUI
 import Charts
 
-/// The athlete's tracked shooting (20 Nov 2026): one row per test — latest,
-/// best, the trend over sessions, and (five-spot drills) the spots tinted by
-/// the athlete's own hot and cold. Hidden until there is a result.
+/// The athlete's tracked shooting. Since 11 Dec 2026 (Luther, markup on the
+/// Quick Peep: "combine all trackable shooting on court in one map: 3pt,
+/// 2pts, free throw" and, on the row of spot dots under it, "remove this part
+/// and make it a combined shooting graph that shows trends"): ONE map — every
+/// drill with a place on the floor, free throws on their line — then ONE
+/// graph: threes, twos and free throws session by session, each with its
+/// figure. Drills on the clock make no percentage; they keep a short line
+/// each under the graph. Hidden until there is a result.
 struct ShootingProfileSection: View {
     @EnvironmentObject var dataManager: DataManager
     let studentId: UUID
@@ -12,15 +17,16 @@ struct ShootingProfileSection: View {
     var body: some View {
         let series = ShootingHistory.series(for: studentId, sessions: dataManager.sessionEvents)
         if !series.isEmpty {
-            VStack(alignment: .leading, spacing: 14) {
+            let trend = ShootingHistory.trend(for: studentId, sessions: dataManager.sessionEvents)
+            let timed = series.filter { $0.setup.mode == .timed }
+            VStack(alignment: .leading, spacing: 18) {
                 Label(isChinese ? "投篮记录" : "Shooting", systemImage: "gauge.with.dots.needle.67percent")
                     .font(.headline)
-                // Every drill with a place on the floor, on one map.
                 AthleteShotChartCard(studentId: studentId)
-                ForEach(series) { s in
-                    row(s)
-                    if s.id != series.last?.id { Divider() }
+                if !trend.isEmpty {
+                    ShootingTrendView(points: trend)
                 }
+                if !timed.isEmpty { timedRows(timed) }
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -30,94 +36,155 @@ struct ShootingProfileSection: View {
         }
     }
 
-    private func row(_ s: ShootingHistory.Series) -> some View {
-        let mode = s.setup.mode
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(s.setup.drill.title(chinese: isChinese)).font(.subheadline.weight(.semibold))
-                    Text(s.setup.summary(chinese: isChinese)).font(.caption).foregroundStyle(.secondary)
-                }
-                Spacer()
-                if let latest = s.latest {
-                    VStack(alignment: .trailing, spacing: 2) {
-                        Text(ShootingResult.text(latest.value, mode: mode, chinese: isChinese))
-                            .font(.title3.weight(.bold)).monospacedDigit()
-                        Text(latest.date.formatted(.dateTime.month(.abbreviated).day()))
-                            .font(.caption2).foregroundStyle(.secondary)
+    /// Drills on the clock: makes a minute, a line each.
+    private func timedRows(_ list: [ShootingHistory.Series]) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(isChinese ? "限时投篮" : "ON THE CLOCK")
+                .font(.caption.weight(.bold)).foregroundStyle(.secondary)
+            ForEach(list) { s in
+                HStack(alignment: .firstTextBaseline) {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(s.setup.drill.title(chinese: isChinese)).font(.subheadline.weight(.semibold))
+                        Text(s.setup.summary(chinese: isChinese)).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if let latest = s.latest {
+                        Text(ShootingResult.text(latest.value, mode: .timed, chinese: isChinese))
+                            .font(.subheadline.weight(.bold)).monospacedDigit()
+                    }
+                    if let best = s.best, s.points.count > 1 {
+                        Text((isChinese ? "最佳 " : "best ") + ShootingResult.text(best, mode: .timed, chinese: isChinese))
+                            .font(.caption).foregroundStyle(.secondary).monospacedDigit()
                     }
                 }
             }
-            HStack(spacing: 14) {
-                if let best = s.best {
-                    stat(isChinese ? "最佳" : "Best", ShootingResult.text(best, mode: mode, chinese: isChinese))
-                }
-                if let recent = s.recent(), s.points.count > 1 {
-                    stat(isChinese ? "近 3 次" : "Last 3", ShootingResult.text(recent, mode: mode, chinese: isChinese))
-                }
-                stat(isChinese ? "次数" : "Sessions", "\(s.points.count)")
-                Spacer()
-                if s.setup.drill.spotCount > 1 { spots(s) }
+        }
+    }
+}
+
+/// Threes, twos and free throws over the sessions: a figure for each (every
+/// shot so far, and how the latest session compares with before it), then
+/// one line each on one graph.
+struct ShootingTrendView: View {
+    let points: [ShootingHistory.SessionShooting]
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    enum Kind: String, CaseIterable, Identifiable {
+        case threes, twos, freeThrows
+        var id: String { rawValue }
+        var colour: Color {
+            switch self {
+            case .threes: Color(red: 1.0, green: 0.58, blue: 0.2)
+            case .twos: Color(red: 0.27, green: 0.72, blue: 0.85)
+            case .freeThrows: Color(red: 0.69, green: 0.45, blue: 0.96)
             }
-            if s.points.count >= 2 {
-                Chart(Array(s.points.enumerated()), id: \.offset) { i, p in
-                    LineMark(x: .value("#", i), y: .value("v", p.value))
-                        .interpolationMethod(.monotone)
-                        .foregroundStyle(Color.orange)
-                    PointMark(x: .value("#", i), y: .value("v", p.value))
-                        .foregroundStyle(Color.orange)
-                        .symbolSize(24)
-                }
-                .chartXAxis(.hidden)
-                .chartYAxis {
-                    AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { v in
-                        AxisGridLine()
-                        AxisValueLabel {
-                            if let d = v.as(Double.self) {
-                                Text(mode.isShare ? "\(Int((d * 100).rounded()))%" : String(format: "%.0f", d))
+        }
+        func title(chinese: Bool) -> String {
+            switch self {
+            case .threes: chinese ? "三分" : "3PT"
+            case .twos: chinese ? "两分" : "2PT"
+            case .freeThrows: chinese ? "罚球" : "FT"
+            }
+        }
+        func value(_ p: ShootingHistory.SessionShooting) -> ShotZoneValue? {
+            switch self {
+            case .threes: p.threes
+            case .twos: p.twos
+            case .freeThrows: p.freeThrows
+            }
+        }
+    }
+
+    private func total(_ kind: Kind, _ list: some Sequence<ShootingHistory.SessionShooting>) -> ShotZoneValue? {
+        let v = list.compactMap(kind.value)
+        let att = v.reduce(0) { $0 + $1.attempted }
+        return att > 0 ? ShotZoneValue(made: v.reduce(0) { $0 + $1.made }, attempted: att) : nil
+    }
+
+    var body: some View {
+        let kinds = Kind.allCases.filter { k in points.contains { k.value($0) != nil } }
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text(isChinese ? "趋势" : "TREND")
+                    .font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                Spacer()
+                Text(isChinese ? "\(points.count) 次训练" : "\(points.count) session\(points.count == 1 ? "" : "s")")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            HStack(alignment: .top, spacing: 10) {
+                ForEach(kinds) { figure($0) }
+            }
+            if points.count >= 2 {
+                Chart {
+                    ForEach(kinds) { kind in
+                        ForEach(Array(points.enumerated()), id: \.offset) { i, p in
+                            if let v = kind.value(p) {
+                                LineMark(x: .value("Session", p.date), y: .value("%", v.share),
+                                         series: .value("Kind", kind.title(chinese: isChinese)))
+                                    .interpolationMethod(.monotone)
+                                    .foregroundStyle(kind.colour)
+                                    .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                                PointMark(x: .value("Session", p.date), y: .value("%", v.share))
+                                    .foregroundStyle(kind.colour)
+                                    .symbolSize(i == points.count - 1 ? 46 : 20)
                             }
                         }
                     }
                 }
-                .chartYScale(domain: mode.isShare ? 0...1 : 0...max(1, (s.best ?? 1) * 1.2))
-                .frame(height: 70)
-            }
-        }
-    }
-
-    private func stat(_ title: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Text(title.uppercased()).font(.system(size: 9, weight: .semibold)).foregroundStyle(.secondary)
-            Text(value).font(.footnote.weight(.semibold)).monospacedDigit()
-        }
-    }
-
-    /// A dot per spot (left corner to right corner; right / left), tinted
-    /// against the athlete's own average: red hot, blue cold.
-    private func spots(_ s: ShootingHistory.Series) -> some View {
-        let averages = s.spotAverages
-        let known = averages.compactMap { $0 }
-        let mean = known.isEmpty ? 0 : known.reduce(0, +) / Double(known.count)
-        return HStack(spacing: 4) {
-            ForEach(0..<averages.count, id: \.self) { i in
-                let v = averages[i]
-                let tint: Color = {
-                    guard let v, mean > 0 else { return Color(.tertiarySystemFill) }
-                    if v >= mean * 1.15 { return .red.opacity(0.85) }      // hot
-                    if v <= mean * 0.85 { return .blue.opacity(0.7) }      // cold
-                    return .orange.opacity(0.5)
-                }()
-                VStack(spacing: 2) {
-                    Circle().fill(tint).frame(width: 14, height: 14)
-                    Text(s.setup.drill.spotShort(i, chinese: isChinese))
-                        .font(.system(size: 8, weight: .semibold))
-                        .foregroundStyle(.secondary)
+                .chartYScale(domain: 0...1)
+                .chartYAxis {
+                    AxisMarks(position: .trailing, values: [0, 0.25, 0.5, 0.75, 1]) { v in
+                        AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5, dash: [2, 3]))
+                        AxisValueLabel {
+                            if let d = v.as(Double.self) { Text("\(Int(d * 100))%") }
+                        }
+                    }
                 }
-                .frame(minWidth: 18)
-                .accessibilityLabel(s.setup.drill.spotName(i, chinese: isChinese))
+                .chartXAxis {
+                    AxisMarks(values: .automatic(desiredCount: 4)) { _ in
+                        AxisValueLabel(format: .dateTime.month(.abbreviated).day())
+                    }
+                }
+                .frame(height: 150)
+                .accessibilityIdentifier("athlete.shootingTrend")
             }
         }
+    }
+
+    /// The kind's figure: its share over every session, ↑/↓ how the latest
+    /// session compares with every one before it.
+    private func figure(_ kind: Kind) -> some View {
+        let all = total(kind, points)
+        let latestIndex = points.lastIndex { kind.value($0) != nil }
+        let before = latestIndex.flatMap { total(kind, points[..<$0]) }
+        let latest = latestIndex.flatMap { kind.value(points[$0]) }
+        let delta = (latest != nil && before != nil) ? latest!.share - before!.share : nil
+        return VStack(alignment: .leading, spacing: 3) {
+            HStack(spacing: 5) {
+                Circle().fill(kind.colour).frame(width: 8, height: 8)
+                Text(kind.title(chinese: isChinese)).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            }
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(all.map { "\(Int(($0.share * 100).rounded()))%" } ?? "—")
+                    .font(.system(size: 26, weight: .bold, design: .rounded)).monospacedDigit()
+                if let delta, abs(delta) >= 0.005 {
+                    Label("\(Int((abs(delta) * 100).rounded()))", systemImage: delta > 0 ? "arrow.up" : "arrow.down")
+                        .labelStyle(.titleAndIcon)
+                        .font(.caption.weight(.bold)).monospacedDigit()
+                        .foregroundStyle(delta > 0 ? Color.green : Color.red)
+                        .accessibilityLabel(isChinese ? "最近一次与之前相比" : "latest session against before")
+                }
+            }
+            if let all {
+                Text("\(Int(all.made.rounded()))/\(Int(all.attempted.rounded()))")
+                    .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.primary.opacity(0.05)))
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("athlete.shootingTrend.\(kind.rawValue)")
     }
 }
 

@@ -135,8 +135,8 @@ struct ShootingStationSheet: View {
                              canAdd: !run.round(run.roundCount - 1).entries.isEmpty,
                              onAdd: { var all = run; round = all.addRound(); run = all },
                              onDelete: { var all = run; all.removeRound(shown); run = all; round = max(0, shown - 1) })
-                    if drill == .shotChart {
-                        ShotChartAddOnCard(run: roundRun, students: students, sessionDate: sessionDate,
+                    if drill.courtLayout != nil {
+                        ShotChartAddOnCard(drill: drill, run: roundRun, students: students, sessionDate: sessionDate,
                                            allSessions: allSessions, canEdit: canEdit, station: true,
                                            previousRound: before, previousRoundNumber: shown, lockSetup: run.hasResults)
                             .id(shown)

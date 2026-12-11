@@ -113,21 +113,52 @@ final class ShootingAddOnUITests: XCTestCase {
         attach("plan after")
     }
 
-    func testFiveSpotsLogAthleteByAthleteFromLogMakes() {
+    /// 5-Spot Twos log on their own court (11 Dec 2026): Log opens the pad
+    /// on the first zone, ✓ walks the athlete's five zones.
+    func testFiveSpotsLogOnTheirCourtFromLog() {
         let app = launch("1")
         defer { _ = launch("clear") }
         let addon = openStation(app, "twos")
+        XCTAssertTrue(addon.descendants(matching: .any).matching(identifier: "shotchart.zone.4").firstMatch.exists,
+                      "five zones inside the arc")
+        XCTAssertFalse(addon.descendants(matching: .any).matching(identifier: "shotchart.zone.5").firstMatch.exists)
         addon.buttons["shooting.log"].tap()
-        // One athlete's five spots: 3, ✓ — the pad walks the spots.
         for i in 0..<5 {
-            key(app, "shooting.keys", "3")
+            key(app, "shotchart.keys", "3")
             if i == 0 { attach("pad") }
-            key(app, "shooting.keys", "confirm")
+            key(app, "shotchart.keys", "confirm")
         }
-        attach("next athlete")
         closePad(app)
-        let filled = addon.buttons.matching(NSPredicate(format: "identifier == 'shooting.cell' AND label MATCHES '.* [0-9]+$'"))
-        XCTAssertGreaterThanOrEqual(filled.count, 5, "five spots logged")
+        let group = addon.buttons["shotchart.group"]
+        if group.exists { group.tap() }
+        let zone = addon.descendants(matching: .any).matching(identifier: "shotchart.zone.2").firstMatch
+        XCTAssertTrue(zone.label.contains("30%"), "3 of 10 at the top: \(zone.label)")
+        attach("logged")
+    }
+
+    /// Target makes (11 Dec 2026): make 10 a spot, log the shots it took.
+    func testThreesTargetMakesOnTheCourt() {
+        let app = launch("1")
+        defer { _ = launch("clear") }
+        let addon = openStation(app, "threes")
+        addon.buttons["shooting.setup"].tap()
+        let mode = app.segmentedControls["shootingSetup.mode"]
+        XCTAssertTrue(mode.waitForExistence(timeout: 5))
+        mode.buttons.element(boundBy: 2).tap()           // target makes
+        app.buttons["shootingSetup.chip.10"].tap()
+        attach("setup")
+        app.buttons["shootingSetup.done"].tap()
+        XCTAssertTrue(addon.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Make 10 a spot'")).firstMatch
+            .waitForExistence(timeout: 5), "the station shows the target")
+        addon.buttons["shooting.log"].tap()
+        for k in ["2", "5"] { key(app, "shotchart.keys", k) }
+        attach("pad")
+        key(app, "shotchart.keys", "confirm")
+        closePad(app)
+        let group = addon.buttons["shotchart.group"]
+        if group.exists { group.tap() }
+        let corner = addon.descendants(matching: .any).matching(identifier: "shotchart.zone.0").firstMatch
+        XCTAssertTrue(corner.label.contains("40%"), "10 made in 25 shots: \(corner.label)")
         attach("logged")
     }
 

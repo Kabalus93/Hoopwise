@@ -52,6 +52,18 @@ enum ShootingDrill: String, Codable, CaseIterable, Identifiable {
 
     var spotCount: Int { spots.count }
 
+    /// The court the station logs on (11 Dec 2026, Luther: "instead of this
+    /// [table], a shot chart … only with 3 pts zones" / "same for 2s"). Nil =
+    /// the drill has no place on a chart (free throws, lay-ups …).
+    var courtLayout: ShotChartLayout? {
+        switch self {
+        case .shotChart: .full
+        case .twos: .twos
+        case .threes: .threes
+        default: nil
+        }
+    }
+
     /// Deterministic: every device seeds the same record.
     var drillId: UUID {
         let n: Int
@@ -223,8 +235,44 @@ enum ShootingMode: String, Codable, CaseIterable {
     /// different number of shots in each zone).
     case chart
 
-    /// A share of shots (attempts, chart) rather than makes a minute.
+    /// TARGET MAKES (11 Dec 2026, Luther: "a choice between track makes out
+    /// of reps, makes in time, target makes"): make N at each spot and count
+    /// the shots it took. `shots` = the target; an entry's `attempts` = the
+    /// shots taken, its `makes` = the target (written with them). A share
+    /// like made of N, so it joins the shot chart and the trend.
+    /// AN OLDER BUILD CANNOT DECODE "target": it reads that session's
+    /// tracked shooting as none (it never rewrites it — the writer is
+    /// field-level), so update every device before using it.
+    case target
+
+    /// A share of shots (attempts, chart, target) rather than makes a minute.
     var isShare: Bool { self != .timed }
+
+    /// The choices the setup offers for a drill.
+    static func choices(for drill: ShootingDrill) -> [ShootingMode] {
+        drill == .shotChart ? [.chart, .attempts] : [.attempts, .timed, .target]
+    }
+
+    func title(chinese: Bool, drill: ShootingDrill) -> String {
+        switch self {
+        case .chart: return chinese ? "命中 / 出手" : "Made / attempted"
+        case .attempts: return drill == .shotChart ? (chinese ? "每区固定出手" : "Same shots each zone")
+                                                   : (chinese ? "固定出手" : "Makes out of reps")
+        case .timed: return chinese ? "限时命中" : "Makes in a time"
+        case .target: return chinese ? "目标命中" : "Target makes"
+        }
+    }
+
+    /// One line under the choice.
+    func explanation(chinese: Bool, perSpot: Bool) -> String {
+        let spot = perSpot ? (chinese ? "每个点" : " at each spot") : ""
+        switch self {
+        case .chart: return chinese ? "每区记录命中和出手，出手数可以不同。" : "Log made and attempted in each zone — any number of shots."
+        case .attempts: return chinese ? "\(spot)投固定的球数，记录投进几个。" : "A set number of shots\(spot); log how many go in."
+        case .timed: return chinese ? "\(spot)限时投篮，记录投进几个。" : "A set time\(spot); log how many go in."
+        case .target: return chinese ? "\(spot)投进目标数为止，记录一共投了几次。" : "Keep shooting until the target goes in\(spot); log how many shots it took."
+        }
+    }
 }
 
 enum TwosRange: String, Codable, CaseIterable {
@@ -268,6 +316,7 @@ struct ShootingSetup: Codable, Hashable {
         case .attempts: amount = "n\(shots)"
         case .timed: amount = "s\(seconds)"
         case .chart: amount = ""
+        case .target: amount = "t\(shots)"
         }
         return [drill.rawValue, mode.rawValue, amount, range?.rawValue ?? ""].joined(separator: "|")
             + (court.map { "|" + $0.rawValue } ?? "")
@@ -287,6 +336,9 @@ struct ShootingSetup: Codable, Hashable {
         case .timed:
             let t = Self.time(seconds, chinese: chinese)
             parts.append(chinese ? (perSpot ? "每点 \(t)" : t) : (perSpot ? "\(t) a spot" : t))
+        case .target:
+            parts.append(chinese ? (perSpot ? "每点投进 \(shots) 球" : "投进 \(shots) 球")
+                                 : (perSpot ? "Make \(shots) a spot" : "Make \(shots)"))
         }
         if let range, drill == .twos { parts.append(range.title(chinese: chinese)) }
         if let court, drill == .dribbleShoot { parts.append(court.title(chinese: chinese)) }
@@ -435,6 +487,26 @@ struct ShootingRun: Codable, Hashable, Identifiable {
         }
     }
 
+    /// The number typed for a spot: the shots it took (target makes), else
+    /// the makes.
+    func logged(_ student: UUID, spot: Int) -> Int? {
+        setup.mode == .target ? attempts(student, spot: spot) : makes(student, spot: spot)
+    }
+
+    /// Writes the typed number. Target makes: the shots taken, the target
+    /// as the makes (never more makes than shots).
+    mutating func setLogged(_ value: Int?, for student: UUID, spot: Int) {
+        guard setup.mode == .target else { set(value, for: student, spot: spot); return }
+        if let value {
+            let v = max(1, value)
+            set(min(setup.shots, v), for: student, spot: spot)
+            setAttempts(v, for: student, spot: spot)
+        } else {
+            setAttempts(nil, for: student, spot: spot)
+            set(nil, for: student, spot: spot)
+        }
+    }
+
     func attempts(_ student: UUID, spot: Int) -> Int? {
         guard let e = entry(for: student), let a = e.attempts, spot < a.count else { return nil }
         return a[spot]
@@ -480,7 +552,7 @@ struct ShootingResult: Hashable {
             // Several rounds pooled carry their own total (see ShootingRun.entry).
             if let a = attempts, spot < a.count, let n = a[spot], n > 0 { return (min(m, n), n) }
             return (m, max(setup.shots, 1))
-        case .chart:
+        case .chart, .target:
             guard let a = attempts, spot < a.count, let n = a[spot], n > 0 else { return nil }
             return (min(m, n), n)
         case .timed: return nil
@@ -500,14 +572,14 @@ struct ShootingResult: Hashable {
     /// Attempts / chart: made ÷ shots (0…1). Timed: makes a minute.
     var value: Double {
         switch setup.mode {
-        case .attempts, .chart: return Double(made) / Double(max(attempted, 1))
+        case .attempts, .chart, .target: return Double(made) / Double(max(attempted, 1))
         case .timed: return Double(made) / (Double(max(setup.seconds, 1)) * Double(max(spotsReported, 1)) / 60)
         }
     }
 
     func spotValue(_ spot: Int) -> Double? {
         switch setup.mode {
-        case .attempts, .chart:
+        case .attempts, .chart, .target:
             return shots(at: spot).map { Double($0.made) / Double($0.attempted) }
         case .timed:
             guard spot < makes.count, let m = makes[spot] else { return nil }
@@ -518,7 +590,7 @@ struct ShootingResult: Hashable {
     /// "64%" / "4.5/min".
     static func text(_ value: Double, mode: ShootingMode, chinese: Bool) -> String {
         switch mode {
-        case .attempts, .chart: return "\(Int((value * 100).rounded()))%"
+        case .attempts, .chart, .target: return "\(Int((value * 100).rounded()))%"
         case .timed:
             let v = String(format: value < 10 ? "%.1f" : "%.0f", value)
             return chinese ? "每分钟 \(v) 中" : "\(v)/min"
@@ -530,7 +602,7 @@ struct ShootingResult: Hashable {
     /// "7/10" (made of shots) or "7 made" (timed).
     func madeText(chinese: Bool) -> String {
         switch setup.mode {
-        case .attempts, .chart: return "\(made)/\(attempted)"
+        case .attempts, .chart, .target: return "\(made)/\(attempted)"
         case .timed: return chinese ? "进 \(made)" : "\(made) made"
         }
     }

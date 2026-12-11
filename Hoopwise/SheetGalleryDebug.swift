@@ -371,7 +371,7 @@ enum SheetGalleryDebug {
                     dm.setSessionNotes(sessionId: session.id, notes: text.isEmpty ? nil : text, coachNotes: session.coachNotes)
                 }()
                 // HOOPWISE_DEMO_SHOOTING=1 | clear (demo store only): Free
-                // Throws and 5-Spot Twos in this session's Skills with no
+                // Throws, 5-Spot Twos and 5-Spot Threes in this session's Skills with no
                 // results yet, or out again (20 Nov 2026).
                 let _ = {
                     guard ScreenshotStore.isActive, !DemoShootingOnce.done,
@@ -386,7 +386,7 @@ enum SheetGalleryDebug {
                     // =chart: the Shot Chart instead.
                     let all = ShootingDrill.allCases.map(\.drillId)
                     let ids = mode == "chart" ? [ShootingDrill.shotChart.drillId]
-                        : [ShootingDrill.freeThrows.drillId, ShootingDrill.twos.drillId]
+                        : [ShootingDrill.freeThrows.drillId, ShootingDrill.twos.drillId, ShootingDrill.threes.drillId]
                     copy.curriculum.skillDrillIds.removeAll { all.contains($0) }
                     copy.curriculum.warmupDrillIds.removeAll { all.contains($0) }
                     copy.curriculum.shooting = []

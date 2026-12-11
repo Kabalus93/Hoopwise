@@ -5882,6 +5882,71 @@ reaches the iPhone and iPad. iPhone / iPad unchanged. Seen: the card on the
 Mac demo copy. NOT run: an actual import (it would land in the real Photos
 library the demo copy shares), the drop.
 
+## Tracked shooting, second pass (11 Dec 2026, Luther)
+Four iPad markups: on 5-Spot Threes' table "instead of this, a shot chart where
+I can track (like the shot chart drill but only with 3pts zones)" and on the
+setup's Change "a choice between track makes out of reps, makes in time,
+target makes"; on 5-Spot Twos "same … chart should show 2pts zones"; on the
+Shot Chart station "touch up and improve appearance"; on the Quick Peep's
+Shooting "combine all trackable shooting on court in one map: 3pt, 2pts, free
+throw" and, on the spot dots under it, "remove this part and make it a
+combined shooting graph that shows trends". Asked to design it "as if Apple's
+design team took it on".
+- TARGET MAKES: `ShootingMode.target` — make N at each spot, log the SHOTS IT
+  TOOK. `shots` = the target; an entry's `attempts` = shots taken and its
+  `makes` = the target (`ShootingRun.logged` / `setLogged` are what every pad
+  reads and writes — the shots for a target, the makes otherwise). A share,
+  so it pools across rounds, joins the shot chart, the trend and the plan
+  engine like made of N; key `target|t<N>` (never compared with made of N).
+  Summary "Make 10 a spot". OLDER BUILDS CANNOT DECODE "target": a session
+  holding one reads as no tracked shooting there (try? on the whole array) —
+  update every device first. `ShootingMode.choices(for:)` (Shot Chart: made /
+  attempted · same shots each zone; every other drill: makes out of reps ·
+  makes in a time · target makes), `title`, `explanation` (the setup's footer).
+- FIVE-SPOT DRILLS LOG ON A COURT: `ShootingDrill.courtLayout` — .full (Shot
+  Chart), .threes (the five three-point zones), .twos (five sectors inside the
+  arc — corner, wing, top — the rim's circle left out). `ShotChartLayout`
+  (ShotChartMap.swift: zones, labels, the quiet `backdrop` of the floor that is
+  not the drill's, corner zones, names). The station sends any drill with a
+  layout to the court card (ShotChartAddOnCard(drill:)): every mode logs there
+  — made / attempted, made of N, target (one box "shots to make 10"), on the
+  clock (`SpotClock` above the court, the makes on the zones via
+  `ShotChartMap.counts`). ✓ walks the athlete's empty zones, then the next
+  athlete (the strip follows); on the clock, the next athlete at the same
+  zone. Zone ids stay `shotchart.zone.<i>` (local index). The table
+  (ShootingAddOnCard) stays for free throws, lay-ups, Mikan, mid-range,
+  pull-ups and dribble out — with target makes too.
+- SETUP BESIDE LOG: `ShootingHeaderButtons` (SpotClock.swift) — Setup (bordered
+  capsule, `shooting.setup`, gone once results exist) and Log
+  (`shooting.log`) at the top right of both cards; the summary line under the
+  title (`shooting.summary`). The clock is `SpotClock` in both cards.
+- THE COURT'S LOOK: the system's own hues for the bands, dark ink on every
+  coloured zone, empty zones a faint fill, hairline seams, the court lines
+  quieter, rounded corners with a hairline edge, the zone being logged lifted
+  with a white edge and shadow; the athlete strip hidden with one athlete
+  (Group means nothing then), photos 48 pt with today's number (green once
+  every zone is in); the numbers in a quiet panel; Share a small capsule.
+  ShotChartBreakdown / SessionShotChartShareCard take the layout (the five
+  zones' names, no range tiles) and a title.
+- THE ATHLETE: ONE MAP — free throws sit ON THE LINE as a pill in their band
+  (`ShotChartMap.freeThrow`, `shotchart.freeThrows`; profile, Quick Peep,
+  full screen, the shared picture). ONE GRAPH (`ShootingTrendView`,
+  `athlete.shootingTrend`): 3PT · 2PT · FT figures (every shot so far, ↑/↓ the
+  latest session against all before it) over one line each, session by
+  session (`ShootingHistory.trend`: threes = the map's three-point zones;
+  twos = rim + mid zones plus short twos, mid-range shooting and pull-ups;
+  free throws). The per-drill rows and their spot dots are gone; drills on
+  the clock keep a short line each under "On the clock".
+- DEBUG HOOPWISE_DEMO_SHOOTING=1 now also puts 5-Spot Threes in the plan.
+- Seen on the iPad mini simulator: Twos and Threes on their courts (made of
+  10, target makes, the setup sheet's three choices); the profile map with FT
+  and the trend as renders (TEST_RUNNER_HOOPWISE_RENDER_SHOOTING=1). NOT
+  seen: the trend inside the real profile / Quick Peep, the clock on a court,
+  a group of several athletes walking the pad, the phone, Chinese, the Mac.
+  ShootingAddOnUITests.testFreeThrowsLogFromThePad fails on the mini's demo
+  store because today's session has one athlete (it wants two) — data.
+Tests: ShootingTestTests (target, layouts, trend, renders), ShootingAddOnUITests.
+
 ## The play scrub bar (11 Dec 2026, Luther)
 Markups on the play page and the step editor: "add a scrub bar to every play
 viewer and editor. It should allow me to scrub through smoothly to show

@@ -1,4 +1,5 @@
 import XCTest
+import SwiftUI
 @testable import Hoopwise
 
 /// Tracked shooting drills (20 Nov 2026): scoring, comparability, history,
@@ -237,5 +238,103 @@ final class ShootingTestTests: XCTestCase {
         XCTAssertEqual(r.result(for: a)?.made, 8, "round 2 became the only round")
         r.removeRound(0)
         XCTAssertEqual(r.roundCount, 1, "never the only one")
+    }
+
+    // MARK: Target makes, the five-spot courts, the trend (11 Dec 2026)
+
+    func testTargetMakesCountsTheShotsItTook() throws {
+        let setup = ShootingSetup(drill: .threes, mode: .target, shots: 10)
+        XCTAssertNotEqual(setup.key, ShootingSetup(drill: .threes, mode: .attempts, shots: 10).key, "never compared with made of 10")
+        var r = ShootingRun(setup: setup)
+        r.setLogged(25, for: a, spot: 0)
+        r.setLogged(20, for: a, spot: 4)
+        XCTAssertEqual(r.logged(a, spot: 0), 25, "the number typed is the shots it took")
+        XCTAssertEqual(r.makes(a, spot: 0), 10, "the target is the makes")
+        let result = try XCTUnwrap(r.result(for: a))
+        XCTAssertEqual(result.value, 20.0 / 45.0, accuracy: 0.0001)
+        XCTAssertEqual(result.madeText(chinese: false), "20/45")
+        // Fewer shots than the target is not possible: the makes follow.
+        r.setLogged(4, for: a, spot: 2)
+        XCTAssertEqual(r.makes(a, spot: 2), 4)
+        r.setLogged(nil, for: a, spot: 2)
+        XCTAssertNil(r.logged(a, spot: 2))
+        r.setLogged(nil, for: a, spot: 0); r.setLogged(nil, for: a, spot: 4)
+        XCTAssertTrue(r.entries.isEmpty, "cleared: no entry left")
+        // It joins the map like any made-of drill.
+        r.setLogged(25, for: a, spot: 2)
+        let map = ShootingHistory.zones(of: r, student: a)
+        XCTAssertEqual(map[7]?.made, 10); XCTAssertEqual(map[7]?.attempted, 25)
+        // And round-trips through the plan's JSON.
+        let back = try JSONDecoder().decode(ShootingRun.self, from: JSONEncoder().encode(r))
+        XCTAssertEqual(back, r)
+    }
+
+    func testFiveSpotDrillsLogOnTheirOwnCourt() {
+        XCTAssertEqual(ShootingDrill.threes.courtLayout, .threes)
+        XCTAssertEqual(ShootingDrill.twos.courtLayout, .twos)
+        XCTAssertEqual(ShootingDrill.shotChart.courtLayout, .full)
+        XCTAssertNil(ShootingDrill.freeThrows.courtLayout)
+        for layout in [ShotChartLayout.twos, .threes] {
+            XCTAssertEqual(layout.zones.count, 5)
+            XCTAssertEqual(layout.labels.count, 5)
+            XCTAssertNotNil(layout.backdrop)
+            // Each label sits inside its own zone.
+            for (i, z) in layout.zones.enumerated() {
+                XCTAssertFalse(z.isEmpty, "\(layout) zone \(i) is drawn")
+                XCTAssertTrue(z.contains(layout.labels[i].0), "\(layout) label \(i) inside its zone")
+            }
+        }
+        XCTAssertEqual(ShotChartLayout.threes.name(0, chinese: false), "Left corner three")
+        XCTAssertEqual(ShootingMode.choices(for: .threes), [.attempts, .timed, .target])
+        XCTAssertEqual(ShootingMode.choices(for: .shotChart), [.chart, .attempts])
+    }
+
+    func testTheTrendSplitsThreesTwosAndFreeThrows() {
+        let threes = ShootingSetup(drill: .threes, mode: .attempts, shots: 10)
+        let short = ShootingSetup(drill: .twos, mode: .attempts, shots: 10, range: .short)
+        let timed = ShootingSetup(drill: .threes, mode: .timed, seconds: 30)
+        let s1 = session(day: 1, [run(threes, [a: [3, 3, 3, 3, 3]]), run(ft10, [a: [6]])])
+        let s2 = session(day: 2, [run(twosMid10, [a: [5, 5, 5, 5, 5]]), run(short, [a: [8, nil, nil, nil, nil]])])
+        let s3 = session(day: 3, [run(timed, [a: [4, 4, 4, 4, 4]])])
+        let skipped = session(day: 4, [run(threes, [a: [9, 9, 9, 9, 9]])], status: .skipped)
+        let t = ShootingHistory.trend(for: a, sessions: [skipped, s3, s2, s1])
+        XCTAssertEqual(t.count, 2, "a timed drill and a skipped session make no point")
+        XCTAssertEqual(t[0].threes?.share ?? 0, 0.3, accuracy: 0.0001)
+        XCTAssertEqual(t[0].freeThrows?.share ?? 0, 0.6, accuracy: 0.0001)
+        XCTAssertNil(t[0].twos)
+        XCTAssertEqual(t[1].twos?.made ?? 0, 33, accuracy: 0.0001, "mid twos on the map + short twos off it")
+        XCTAssertEqual(t[1].twos?.attempted ?? 0, 60, accuracy: 0.0001)
+    }
+
+    /// TEST_RUNNER_HOOPWISE_RENDER_SHOOTING=1 writes the athlete's combined
+    /// map and trend, and the two five-spot courts, as pictures.
+    func testTheProfilePiecesDraw() throws {
+        let threes = ShootingSetup(drill: .threes, mode: .attempts, shots: 10)
+        let sessions = (1...6).map { d in
+            session(day: d, [run(threes, [a: [2 + d % 3, 3, 4, 3 + d % 2, 2]]),
+                             run(twosMid10, [a: [5, 6, 4 + d % 3, 5, 6]]),
+                             run(ft10, [a: [5 + d % 4]])])
+        }
+        let trend = ShootingHistory.trend(for: a, sessions: sessions)
+        XCTAssertEqual(trend.count, 6)
+        let map = ShootingHistory.zoneMap(for: a, sessions: sessions)
+        let ft = ShootingHistory.freeThrows(for: a, sessions: sessions)
+        let views: [(String, AnyView)] = [
+            ("profile-map", AnyView(ShotChartMap(zones: map, freeThrow: ft).frame(width: 600))),
+            ("profile-trend", AnyView(ShootingTrendView(points: trend).frame(width: 600).padding())),
+            ("court-threes", AnyView(ShotChartMap(zones: [ShotZoneValue(made: 4, attempted: 10), nil, ShotZoneValue(made: 6, attempted: 10), nil, ShotZoneValue(made: 2, attempted: 10)], layout: .threes).frame(width: 600))),
+            ("court-twos-timed", AnyView(ShotChartMap(zones: Array(repeating: nil, count: 5), layout: .twos, counts: [4, 6, nil, 3, 5]).frame(width: 600))),
+        ]
+        let write = ProcessInfo.processInfo.environment["HOOPWISE_RENDER_SHOOTING"] == "1"
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("shooting-render")
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        for (name, view) in views {
+            let r = ImageRenderer(content: view.background(Color(white: 0.12)).environment(\.colorScheme, .dark))
+            r.scale = 2
+            let image = try XCTUnwrap(r.uiImage, name)
+            XCTAssertGreaterThan(image.size.height, 50, name)
+            if write { try image.pngData()?.write(to: folder.appendingPathComponent("\(name).png")) }
+        }
+        if write { print("SHOOTING RENDER: \(folder.path)") }
     }
 }

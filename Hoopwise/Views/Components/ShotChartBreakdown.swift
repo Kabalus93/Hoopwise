@@ -15,13 +15,15 @@ nonisolated struct ShotChartTotals {
     }
 
     let zones: [ShotZoneValue?]
+    /// Zones on the map: ten, or a five-spot drill's five (11 Dec 2026).
+    var zoneCount = 10
 
     private func part(_ id: String, _ range: [Int]) -> Part {
         let z = range.compactMap { zones.indices.contains($0) ? zones[$0] : nil }
         return Part(id: id, made: z.reduce(0) { $0 + $1.made }, attempted: z.reduce(0) { $0 + $1.attempted })
     }
 
-    var total: Part { part("total", Array(0..<10)) }
+    var total: Part { part("total", Array(0..<zoneCount)) }
     var threes: Part { part("threes", [5, 6, 7, 8, 9]) }
     var mid: Part { part("mid", [1, 2, 3, 4]) }
     var rim: Part { part("rim", [0]) }
@@ -49,17 +51,18 @@ struct ShotChartBreakdown: View {
     var comparison: (text: String, up: Bool?)? = nil
     var forImage = false
     var chinese = false
+    var layout: ShotChartLayout = .full
 
     private var ink: Color { forImage ? .black : .primary }
     private var soft: Color { forImage ? Color.black.opacity(0.55) : .secondary }
     private var panel: Color { forImage ? Color(white: 0.955) : Color(.tertiarySystemFill) }
-    private var totals: ShotChartTotals { ShotChartTotals(zones: zones) }
+    private var totals: ShotChartTotals { ShotChartTotals(zones: zones, zoneCount: layout.count) }
 
     var body: some View {
         let t = totals
         VStack(alignment: .leading, spacing: 14) {
             headline(t)
-            parts(t)
+            if layout == .full { parts(t) }
             if let e = t.extremes { extremes(e) }
             zoneRows(t)
         }
@@ -129,7 +132,7 @@ struct ShotChartBreakdown: View {
         HStack(spacing: 6) {
             Image(systemName: symbol).font(.subheadline.weight(.bold)).foregroundStyle(tint)
             Text(title + (chinese ? "：" : ": ")).font(.subheadline).foregroundStyle(soft)
-            + Text(ShootingDrill.shotChart.spotName(zone, chinese: chinese) + " "
+            + Text(layout.name(zone, chinese: chinese) + " "
                    + ShotChartTotals.percent(zones[zone]?.share ?? 0)).font(.subheadline.weight(.semibold))
         }
     }
@@ -139,7 +142,7 @@ struct ShotChartBreakdown: View {
             ForEach(t.logged, id: \.self) { i in
                 let z = zones[i]!
                 HStack(spacing: 10) {
-                    Text(ShootingDrill.shotChart.spotName(i, chinese: chinese))
+                    Text(layout.name(i, chinese: chinese))
                         .font(.body).lineLimit(1).minimumScaleFactor(0.75)
                         .frame(width: 132, alignment: .leading)
                     GeometryReader { geo in
@@ -177,6 +180,9 @@ struct SessionShotChartShareCard: View {
     let colour: ShotChartColour
     var comparison: (text: String, up: Bool?)? = nil
     var chinese = false
+    var layout: ShotChartLayout = .full
+    /// The drill's name in place of "Shot chart" (a five-spot drill).
+    var title: String? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -189,15 +195,15 @@ struct SessionShotChartShareCard: View {
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(chinese ? "投篮热区图" : "SHOT CHART").font(.system(size: 13, weight: .heavy)).foregroundStyle(.orange)
+                    Text(title?.uppercased() ?? (chinese ? "投篮热区图" : "SHOT CHART")).font(.system(size: 13, weight: .heavy)).foregroundStyle(.orange)
                     Text(date.formatted(.dateTime.year().month(.abbreviated).day()))
                         .font(.system(size: 12)).foregroundStyle(.black.opacity(0.55))
                 }
             }
-            ShotChartMap(zones: zones, colour: colour, forImage: true)
+            ShotChartMap(zones: zones, colour: colour, forImage: true, layout: layout)
             if colour == .bands { ShotChartLegend(forImage: true) }
             ShotChartBreakdown(name: chinese ? "本次训练" : "This session", zones: zones,
-                               comparison: comparison, forImage: true, chinese: chinese)
+                               comparison: comparison, forImage: true, chinese: chinese, layout: layout)
             Text(ProgramGuideStore.academyName(for: organization))
                 .withAcademyLogo(18, spacing: 6)
                 .font(.system(size: 11, weight: .semibold))

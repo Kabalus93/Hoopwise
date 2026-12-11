@@ -179,6 +179,54 @@ enum ShootingHistory {
         return total.attempted > 0 ? total : nil
     }
 
+    // MARK: The trend (11 Dec 2026, Luther: "make it a combined shooting
+    // graph that shows trends")
+    //
+    // One point a session for each kind of shot: THREES (the three-point
+    // zones of the map), TWOS (the map's rim and mid-range zones, plus the
+    // two-point drills with no zone — short-range twos, mid-range shooting,
+    // pull-ups) and FREE THROWS. Only results that make a percentage; a drill
+    // on the clock stays off it.
+
+    struct SessionShooting: Hashable {
+        let date: Date
+        let sessionId: UUID
+        let twos: ShotZoneValue?
+        let threes: ShotZoneValue?
+        let freeThrows: ShotZoneValue?
+    }
+
+    private static func add(_ a: ShotZoneValue?, _ made: Double, _ att: Double) -> ShotZoneValue? {
+        guard att > 0 else { return a }
+        return ShotZoneValue(made: (a?.made ?? 0) + made, attempted: (a?.attempted ?? 0) + att)
+    }
+
+    /// Oldest first; sessions with nothing of the athlete's are left out.
+    static func trend(for student: UUID, sessions: [SessionEvent]) -> [SessionShooting] {
+        sessions
+            .filter { !SessionLifecycle.didNotHappen($0) }
+            .sorted { $0.startTime < $1.startTime }
+            .compactMap { s -> SessionShooting? in
+                var map = [ShotZoneValue?](repeating: nil, count: 10)
+                var twos: ShotZoneValue?
+                for run in s.curriculum.shooting {
+                    map = merge(map, zones(of: run, student: student))
+                    // Two-point drills without a zone on the map.
+                    guard run.setup.mode.isShare, let r = run.result(for: student) else { continue }
+                    let offMap = (run.setup.drill == .twos && run.setup.range == .short)
+                        || run.setup.drill == .midRange || run.setup.drill == .pullUps
+                    if offMap { twos = add(twos, Double(r.made), Double(r.attempted)) }
+                }
+                for run in s.curriculum.tracked { map = merge(map, zones(of: run, student: student)) }
+                for z in map[0...4].compactMap({ $0 }) { twos = add(twos, z.made, z.attempted) }
+                var threes: ShotZoneValue?
+                for z in map[5...9].compactMap({ $0 }) { threes = add(threes, z.made, z.attempted) }
+                let ft = freeThrows(for: student, sessions: [s])
+                guard twos != nil || threes != nil || ft != nil else { return nil }
+                return SessionShooting(date: s.startTime, sessionId: s.id, twos: twos, threes: threes, freeThrows: ft)
+            }
+    }
+
     // MARK: Evidence beside the Shooting rating
 
     struct Evidence: Hashable {

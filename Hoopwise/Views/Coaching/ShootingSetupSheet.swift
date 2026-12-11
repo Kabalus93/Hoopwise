@@ -38,23 +38,24 @@ struct ShootingSetupSheet: View {
                     Text(isChinese ? "下次加入这个训练时默认使用这一设置。"
                                    : "Used again the next time this drill is in a plan.")
                 }
-                Section(isChinese ? "计分方式" : "Scoring") {
+                Section {
                     Picker(isChinese ? "计分方式" : "Scoring", selection: $draft.mode) {
-                        if drill == .shotChart {
-                            Text(isChinese ? "每区命中 / 出手" : "Made / attempted").tag(ShootingMode.chart)
-                            Text(isChinese ? "每区固定出手" : "Same shots each zone").tag(ShootingMode.attempts)
-                        } else {
-                            Text(isChinese ? "命中 / 出手" : "Made of shots").tag(ShootingMode.attempts)
-                            Text(isChinese ? "限时命中" : "Makes in a time").tag(ShootingMode.timed)
+                        ForEach(ShootingMode.choices(for: drill), id: \.self) { mode in
+                            Text(mode.title(chinese: isChinese, drill: drill)).tag(mode)
                         }
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("shootingSetup.mode")
+                } header: {
+                    Text(isChinese ? "计分方式" : "Scoring")
+                } footer: {
+                    Text(draft.mode.explanation(chinese: isChinese, perSpot: perSpot))
                 }
 
                 switch draft.mode {
                 case .attempts: shotsSection
                 case .timed: timeSection
+                case .target: targetSection
                 case .chart: EmptyView()
                 }
 
@@ -105,6 +106,18 @@ struct ShootingSetupSheet: View {
                 Text("\(draft.shots)").font(.title2.weight(.bold)).monospacedDigit()
             }
             .accessibilityIdentifier("shootingSetup.shots")
+            chips(Self.shotChips, selected: draft.shots, label: { "\($0)" }) { draft.shots = $0 }
+        }
+    }
+
+    // MARK: Target makes
+
+    private var targetSection: some View {
+        Section(perSpot ? (isChinese ? "每点目标命中" : "Makes a spot") : (isChinese ? "目标命中" : "Makes")) {
+            Stepper(value: $draft.shots, in: 1...500) {
+                Text("\(draft.shots)").font(.title2.weight(.bold)).monospacedDigit()
+            }
+            .accessibilityIdentifier("shootingSetup.target")
             chips(Self.shotChips, selected: draft.shots, label: { "\($0)" }) { draft.shots = $0 }
         }
     }

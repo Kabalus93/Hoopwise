@@ -47,11 +47,7 @@ struct ShootingAddOnCard: View {
     @State private var editingSetup = false
     @State private var expanded = true
     @State private var clockSpot = 0
-    @State private var remaining: Int?
-    @State private var running = false
-    @State private var buzz = 0
     @AppStorage("shooting.sort") private var sortRaw = Sort.roster.rawValue
-    private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
     enum Sort: String, CaseIterable { case roster, best, toLog }
@@ -92,22 +88,8 @@ struct ShootingAddOnCard: View {
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
             .strokeBorder(station ? Color.clear : Color.orange.opacity(0.22), lineWidth: 1))
         .sheet(isPresented: $editingSetup) {
-            ShootingSetupSheet(setup: run.setup) { new in
-                run.setup = new
-                remaining = nil
-                running = false
-            }
+            ShootingSetupSheet(setup: run.setup) { new in run.setup = new }
         }
-        .onReceive(tick) { _ in
-            guard running, let r = remaining else { return }
-            if r <= 1 {
-                remaining = 0; running = false; buzz += 1
-                AudioServicesPlayAlertSound(SystemSoundID(1005))
-            } else {
-                remaining = r - 1
-            }
-        }
-        .sensoryFeedback(.warning, trigger: buzz)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("shooting.addon.\(drill.rawValue)")
     }
@@ -122,29 +104,18 @@ struct ShootingAddOnCard: View {
                 .frame(width: 34, height: 34)
                 .background(Circle().fill(Color.orange.opacity(0.14)))
             VStack(alignment: .leading, spacing: 2) {
-                Text(drill.title(chinese: isChinese).uppercased())
-                    .font(.subheadline.weight(.bold))
+                Text(drill.title(chinese: isChinese))
+                    .font(.headline)
                     .lineLimit(1)
-                HStack(spacing: 4) {
-                    Text(setup.summary(chinese: isChinese))
-                    if canEdit && !locked { setupMenu }
-                }
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                Text(setup.summary(chinese: isChinese))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("shooting.summary")
             }
             Spacer(minLength: 6)
-            if canEdit && !students.isEmpty {
-                Button {
-                    openPadAtNext()
-                } label: {
-                    Label(isChinese ? "记录" : "Log makes", systemImage: "square.and.pencil")
-                        .font(.subheadline.weight(.semibold))
-                }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.capsule)
-                .tint(.orange)
-                .accessibilityIdentifier("shooting.log")
-            }
+            ShootingHeaderButtons(canSetUp: canEdit && !locked, canLog: canEdit && !students.isEmpty,
+                                  logTitle: isChinese ? "记录" : "Log makes",
+                                  onSetup: { editingSetup = true }, onLog: openPadAtNext)
             if !station {
                 Button {
                     withAnimation(.snappy) { expanded.toggle() }
@@ -159,19 +130,6 @@ struct ShootingAddOnCard: View {
                 .accessibilityLabel(expanded ? (isChinese ? "收起" : "Fold") : (isChinese ? "展开" : "Unfold"))
             }
         }
-    }
-
-    /// The setup opens a sheet (23 Nov 2026 — a menu of fixed values capped
-    /// the time at 3 minutes).
-    private var setupMenu: some View {
-        Button { editingSetup = true } label: {
-            Label(isChinese ? "更改" : "Change", systemImage: "slider.horizontal.3")
-                .labelStyle(.titleAndIcon)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Color.accentColor)
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("shooting.setup")
     }
 
     // MARK: Summary — readable folded
@@ -237,56 +195,12 @@ struct ShootingAddOnCard: View {
     // MARK: Clock — one per spot
 
     private var clock: some View {
-        let total = setup.seconds
-        let left = remaining ?? total
-        return HStack(spacing: 10) {
-            if drill.spotCount > 1 {
-                Button { moveClock(-1) } label: { Image(systemName: "chevron.left") }
-                    .disabled(clockSpot == 0 || running)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(isChinese ? "第 \(clockSpot + 1)/\(drill.spotCount) 点" : "SPOT \(clockSpot + 1) OF \(drill.spotCount)")
-                        .font(.caption2.weight(.bold)).foregroundStyle(.secondary)
-                    Text(drill.spotName(clockSpot, chinese: isChinese)).font(.subheadline.weight(.semibold))
-                }
-                Button { moveClock(1) } label: { Image(systemName: "chevron.right") }
-                    .disabled(clockSpot >= drill.spotCount - 1 || running)
-            }
-            Spacer()
-            Text(String(format: "%d:%02d", left / 60, left % 60))
-                .font(.system(size: 30, weight: .heavy, design: .monospaced))
-                .foregroundStyle(left == 0 ? .red : (left <= 5 && running ? .orange : .primary))
-                .contentTransition(.numericText())
-            Button {
-                if left == 0 {
-                    // Time's up: log this spot.
-                    let first = students.first { run.makes($0.id, spot: clockSpot) == nil } ?? students.first
-                    if let first { open(PadCell(student: first.id, spot: clockSpot)) }
-                } else {
-                    if remaining == nil { remaining = total }
-                    running.toggle()
-                }
-            } label: {
-                Image(systemName: left == 0 ? "square.and.pencil" : (running ? "pause.fill" : "play.fill"))
-                    .font(.system(size: 17, weight: .heavy))
-                    .foregroundStyle(.white)
-                    .frame(width: 44, height: 44)
-                    .background(Circle().fill(left == 0 ? Color.orange : (running ? Color.orange : Color.green)))
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("shooting.clock")
-            if remaining != nil && !running {
-                Button { remaining = nil } label: { Image(systemName: "arrow.counterclockwise") }
-                    .buttonStyle(.bordered).buttonBorderShape(.circle)
-            }
-        }
-        .padding(10)
-        .background(RoundedRectangle(cornerRadius: 14).fill(Color(.tertiarySystemFill).opacity(0.6)))
-    }
-
-    private func moveClock(_ d: Int) {
-        clockSpot = min(max(0, clockSpot + d), drill.spotCount - 1)
-        remaining = nil
-        running = false
+        SpotClock(spot: $clockSpot, seconds: setup.seconds, spotCount: drill.spotCount,
+                  spotName: { drill.spotName($0, chinese: isChinese) },
+                  onLog: { spot in
+                      let first = students.first { run.makes($0.id, spot: spot) == nil } ?? students.first
+                      if let first { open(PadCell(student: first.id, spot: spot)) }
+                  })
     }
 
     // MARK: Table
@@ -308,7 +222,7 @@ struct ShootingAddOnCard: View {
         }
     }
 
-    private func filled(_ id: UUID) -> Int { (0..<drill.spotCount).filter { run.makes(id, spot: $0) != nil }.count }
+    private func filled(_ id: UUID) -> Int { (0..<drill.spotCount).filter { run.logged(id, spot: $0) != nil }.count }
 
     private func table(_ last: [UUID: ShootingResult]) -> some View {
         VStack(spacing: 0) {
@@ -392,6 +306,7 @@ struct ShootingAddOnCard: View {
     private func strength(_ makes: Int) -> Double {
         switch setup.mode {
         case .attempts, .chart: return Double(makes) / Double(max(setup.shots, 1))
+        case .target: return Double(setup.shots) / Double(max(makes, 1))   // fewer shots = stronger
         case .timed:
             let top = run.entries.flatMap { $0.makes.compactMap { $0 } }.max() ?? 1
             return Double(makes) / Double(max(top, 1))
@@ -399,7 +314,7 @@ struct ShootingAddOnCard: View {
     }
 
     private func cell(student: UUID, spot: Int) -> some View {
-        let value = run.makes(student, spot: spot)
+        let value = run.logged(student, spot: spot)
         let here = PadCell(student: student, spot: spot)
         let editing = active == here
         let shown = editing ? (draft.text.isEmpty ? "·" : draft.text) : (value.map(String.init) ?? "·")
@@ -452,11 +367,15 @@ struct ShootingAddOnCard: View {
 
     /// The most a cell takes: the shots (made of N), else a generous count.
     private var maximum: Int {
-        setup.mode == .timed ? 200 : max(1, setup.shots)
+        switch setup.mode {
+        case .timed: 200
+        case .target: ShotChartAddOnCard.mostShots
+        default: max(1, setup.shots)
+        }
     }
 
     private func open(_ cell: PadCell) {
-        draft = .cell(run.makes(cell.student, spot: cell.spot).map(Double.init), maximum: Double(maximum))
+        draft = .cell(run.logged(cell.student, spot: cell.spot).map(Double.init), maximum: Double(maximum))
         active = cell
     }
 
@@ -470,7 +389,7 @@ struct ShootingAddOnCard: View {
 
     private func commit(_ cell: PadCell) {
         guard draft.typed else { return }
-        run.set(draft.text.isEmpty ? nil : Int(draft.value), for: cell.student, spot: cell.spot)
+        run.setLogged(draft.text.isEmpty ? nil : Int(draft.value), for: cell.student, spot: cell.spot)
     }
 
     /// ✓: log, then the next empty cell opens.
@@ -494,13 +413,13 @@ struct ShootingAddOnCard: View {
         guard let i = ids.firstIndex(of: cell.student) else { return nil }
         let after = Array(ids[(i + 1)...] + ids[..<i])
         if setup.mode == .timed || drill.spotCount == 1 {
-            return after.first { run.makes($0, spot: cell.spot) == nil }.map { PadCell(student: $0, spot: cell.spot) }
+            return after.first { run.logged($0, spot: cell.spot) == nil }.map { PadCell(student: $0, spot: cell.spot) }
         }
-        if let s = (0..<drill.spotCount).first(where: { run.makes(cell.student, spot: $0) == nil }) {
+        if let s = (0..<drill.spotCount).first(where: { run.logged(cell.student, spot: $0) == nil }) {
             return PadCell(student: cell.student, spot: s)
         }
         for id in after {
-            if let s = (0..<drill.spotCount).first(where: { run.makes(id, spot: $0) == nil }) {
+            if let s = (0..<drill.spotCount).first(where: { run.logged(id, spot: $0) == nil }) {
                 return PadCell(student: id, spot: s)
             }
         }
@@ -509,12 +428,12 @@ struct ShootingAddOnCard: View {
 
     private func openPadAtNext() {
         if setup.mode == .timed {
-            let first = students.first { run.makes($0.id, spot: clockSpot) == nil } ?? students.first
+            let first = students.first { run.logged($0.id, spot: clockSpot) == nil } ?? students.first
             if let first { open(PadCell(student: first.id, spot: clockSpot)) }
             return
         }
         for s in students {
-            if let spot = (0..<drill.spotCount).first(where: { run.makes(s.id, spot: $0) == nil }) {
+            if let spot = (0..<drill.spotCount).first(where: { run.logged(s.id, spot: $0) == nil }) {
                 open(PadCell(student: s.id, spot: spot)); return
             }
         }
