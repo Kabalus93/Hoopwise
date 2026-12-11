@@ -4527,6 +4527,33 @@ on MIN "should not be total minutes but average minutes played per game".
   (testTheCardMovesToThisMonthOnceTheAthleteHasSomethingInIt),
   GameLeaderboardTests (testMinutesAreAnAverageInTotalsToo).
 
+## A private client's card: workout front, shot chart back (12 Dec 2026, Luther)
+Two iPad markups on a private client's Quick Peep card: "for private sessions
+client, their cards should carry their workout stats, like their shooting
+stats, 3pts/2pts and relevant things related to their performance", and on
+the back "here the shot chart with the trend"; then "the chart is too small.
+it should be the hero". A client with no group class plays no games (the
+front read — — — 0) and the octagon stood against nobody.
+- `AthleteCardFacts.isPrivateClient` = no comparison class (no group class)
+  and on a private program → `facts.workout` (`AthleteCardFacts.Workout`):
+  threes / twos / free throws as the shooting trend splits them
+  (`ShootingHistory.trend`), the ten-zone map (`zoneMap`), the trend, sessions
+  present at (all time), shots in the card's month. Anyone in a group class
+  keeps the game card.
+- FRONT: 3PT · 2PT · FT / FG% · SHOTS · SESSIONS (课时), over every session.
+- BACK, once there is a shot: the SHOT CHART across the card's width (the
+  hero, free throws on the line, counts under each %), then 3PT · 2PT · FT
+  figures with ↑/↓ (latest session against the ones before) and the three
+  lines session by session from two sessions (`AthleteCardShooting`); "This
+  month" is one line (sessions, shots); a strength is one line; a coach's word
+  takes the graph's place. No shots yet = the old back.
+- `ShotChartMap(chineseLabels:)` follows the Player card language.
+- Not built: the coach's own tracked drills (non-shooting) on the card.
+Seen as renders (made-up client, English and Chinese, with a strength and
+with a coach's word). NOT seen in the app, on paper, or with Frank's data.
+Tests: AthleteCardWorkoutTests (TEST_RUNNER_HOOPWISE_RENDER_CARDS=1 writes
+the samples).
+
 ## Who gets a card: the class print setup (1 Dec 2026, Luther)
 "On the printing setup page let me select things like: only print for student
 that have game data, or that attended at least a session this month, or a

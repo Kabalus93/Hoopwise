@@ -95,6 +95,66 @@ struct AthleteCardFacts: Equatable {
     /// the back. nil = home.
     var organizationId: UUID? = nil
 
+    /// A PRIVATE CLIENT'S CARD (12 Dec 2026, Luther, markup on a private
+    /// client's card: "for private sessions client, their cards should carry
+    /// their workout stats, like their shooting stats, 3pts/2pts and relevant
+    /// things related to their performance", and on the back: "here the shot
+    /// chart with the trend"). A client with no group class plays no games —
+    /// the front's game numbers were all dashes — and the back's octagon
+    /// stood against nobody. nil for anyone in a group class.
+    var workout: Workout? = nil
+
+    /// A private client's tracked shooting, over every session they had.
+    struct Workout: Equatable {
+        /// Shots that make a percentage (made of N, the shot chart, target
+        /// makes), as the athlete's shooting trend splits them.
+        let threes: ShotZoneValue?
+        let twos: ShotZoneValue?
+        let freeThrows: ShotZoneValue?
+        /// The athlete's shot chart: the ten zones.
+        let zones: [ShotZoneValue?]
+        /// Session by session, oldest first.
+        let trend: [ShootingHistory.SessionShooting]
+        /// Sessions they were present at, every one so far.
+        let sessionsAttended: Int
+        /// Shots taken in the card's month.
+        let shotsThisMonth: Int
+
+        /// Every shot together.
+        var all: ShotZoneValue? {
+            let parts = [threes, twos, freeThrows].compactMap { $0 }
+            let attempted = parts.reduce(0) { $0 + $1.attempted }
+            return attempted > 0 ? ShotZoneValue(made: parts.reduce(0) { $0 + $1.made }, attempted: attempted) : nil
+        }
+        var hasShots: Bool { all != nil }
+
+        static func make(student: UUID, sessions: [SessionEvent], attended: Int,
+                         month: ClosedRange<Date>) -> Workout {
+            let trend = ShootingHistory.trend(for: student, sessions: sessions)
+            func total(_ pick: (ShootingHistory.SessionShooting) -> ShotZoneValue?,
+                       _ points: [ShootingHistory.SessionShooting]) -> ShotZoneValue? {
+                let values = points.compactMap(pick)
+                let attempted = values.reduce(0) { $0 + $1.attempted }
+                return attempted > 0 ? ShotZoneValue(made: values.reduce(0) { $0 + $1.made }, attempted: attempted) : nil
+            }
+            let inMonth = trend.filter { month.contains($0.date) }
+            let monthShots = [total(\.threes, inMonth), total(\.twos, inMonth), total(\.freeThrows, inMonth)]
+                .compactMap { $0 }.reduce(0) { $0 + $1.attempted }
+            return Workout(threes: total(\.threes, trend), twos: total(\.twos, trend),
+                           freeThrows: total(\.freeThrows, trend),
+                           zones: ShootingHistory.zoneMap(for: student, sessions: sessions),
+                           trend: trend, sessionsAttended: attended,
+                           shotsThisMonth: Int(monthShots.rounded()))
+        }
+    }
+
+    /// A private client: their lessons are their only class.
+    static func isPrivateClient(_ student: Student, in programs: [Program]) -> Bool {
+        guard comparisonClass(of: student, in: programs) == nil else { return false }
+        return programs.contains { $0.programType == .privateSessions
+            && ($0.id == student.programId || $0.enrolledStudentIds.contains(student.id)) }
+    }
+
     enum TrainedScope: Equatable { case month, allTime, none }
 
     /// The chart never reaches less than this far either side of the average
@@ -342,6 +402,11 @@ struct AthleteCardFacts: Equatable {
             coach: coach,
             academy: academy)
         facts.ratingPreset = usedPreset
+        if Self.isPrivateClient(student, in: programs) {
+            facts.workout = Workout.make(
+                student: student.id, sessions: sessions.filter { $0.startTime <= now },
+                attended: theirs.filter { $0.actualAttendeeIds.contains(student.id) }.count, month: month)
+        }
         return facts
     }
 

@@ -1,4 +1,5 @@
 import SwiftUI
+import Charts
 #if canImport(UIKit)
 import UIKit
 #endif
@@ -260,24 +261,44 @@ struct AthleteCardFront: View {
             .frame(height: 44)
     }
 
-    // PPG APG RPG / STL BLK GAMES — averages over every game.
+    // PPG APG RPG / STL BLK GAMES — averages over every game. A private
+    // client's card (12 Dec 2026, Luther): their workout instead —
+    // 3PT 2PT FT / FG% SHOTS SESSIONS, over every session they had.
     private var statsGrid: some View {
         VStack(spacing: 0) {
             Rectangle().fill(AthleteCardStyle.rule).frame(height: 1).padding(.horizontal, -edge.bleed)
-            HStack(spacing: 0) {
-                statCell(average(.points), w.zh ? "得分" : "PPG")
-                divider
-                statCell(average(.assists), w.zh ? "助攻" : "APG")
-                divider
-                statCell(average(.rebounds), w.zh ? "篮板" : "RPG")
-            }
-            Rectangle().fill(AthleteCardStyle.rule).frame(height: 1).padding(.horizontal, -edge.bleed)
-            HStack(spacing: 0) {
-                statCell(average(.steals), w.zh ? "抢断" : "STL")
-                lastRowDivider
-                statCell(average(.blocks), w.zh ? "盖帽" : "BLK")
-                lastRowDivider
-                statCell("\(card.gamesPlayed)", w.zh ? "比赛" : "GAMES")
+            if let workout = card.workout {
+                HStack(spacing: 0) {
+                    statCell(percent(workout.threes), w.zh ? "三分" : "3PT")
+                    divider
+                    statCell(percent(workout.twos), w.zh ? "两分" : "2PT")
+                    divider
+                    statCell(percent(workout.freeThrows), w.zh ? "罚球" : "FT")
+                }
+                Rectangle().fill(AthleteCardStyle.rule).frame(height: 1).padding(.horizontal, -edge.bleed)
+                HStack(spacing: 0) {
+                    statCell(percent(workout.all), w.zh ? "总命中率" : "FG%")
+                    lastRowDivider
+                    statCell(workout.all.map { "\(Int($0.attempted.rounded()))" } ?? "—", w.zh ? "出手" : "SHOTS")
+                    lastRowDivider
+                    statCell("\(workout.sessionsAttended)", w.zh ? "课时" : "SESSIONS")
+                }
+            } else {
+                HStack(spacing: 0) {
+                    statCell(average(.points), w.zh ? "得分" : "PPG")
+                    divider
+                    statCell(average(.assists), w.zh ? "助攻" : "APG")
+                    divider
+                    statCell(average(.rebounds), w.zh ? "篮板" : "RPG")
+                }
+                Rectangle().fill(AthleteCardStyle.rule).frame(height: 1).padding(.horizontal, -edge.bleed)
+                HStack(spacing: 0) {
+                    statCell(average(.steals), w.zh ? "抢断" : "STL")
+                    lastRowDivider
+                    statCell(average(.blocks), w.zh ? "盖帽" : "BLK")
+                    lastRowDivider
+                    statCell("\(card.gamesPlayed)", w.zh ? "比赛" : "GAMES")
+                }
             }
         }
         .frame(maxHeight: .infinity)
@@ -293,6 +314,11 @@ struct AthleteCardFront: View {
     private var lastRowDivider: some View {
         Rectangle().fill(AthleteCardStyle.rule).frame(width: 1)
             .padding(.bottom, -(edge.bleed + AthleteCardStyle.frameWidth))
+    }
+
+    private func percent(_ value: ShotZoneValue?) -> String {
+        guard let value, value.attempted > 0 else { return "—" }
+        return "\(Int((value.share * 100).rounded()))%"
     }
 
     private func average(_ metric: GameStatsReport.Metric) -> String {
@@ -346,6 +372,9 @@ struct AthleteCardBack: View {
             // the group's average (the dashed line). It was what the classes
             // worked on with the athlete's ratings dashed over it; an athlete
             // who is not rated yet still gets what their classes worked on.
+            if let workout = card.workout, workout.hasShots {
+                AthleteCardShooting(workout: workout, zh: w.zh, compact: !card.coachLine.isEmpty)
+            } else {
             VStack(spacing: 2) {
                 if !card.evaluation.isEmpty {
                     // With the preset the graph was read under, when there
@@ -389,17 +418,32 @@ struct AthleteCardBack: View {
                     }
                 }
             }
+            }
 
+            if let workout = card.workout, workout.hasShots {
+                // The shot chart is the hero (12 Dec 2026, Luther: "the chart
+                // is too small, it should be the hero"): the month is one line.
+                Text("\(Text((w.zh ? "本月" : "THIS MONTH")).font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundStyle(AthleteCardStyle.label))   \(Text(card.classesExpected > 0 ? "\(card.classesAttended)/\(card.classesExpected)" : "—").font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(.black)) \(Text(w.zh ? "到课" : "sessions").font(.system(size: 11, weight: .medium)).foregroundStyle(AthleteCardStyle.label))   \(Text("\(workout.shotsThisMonth)").font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(.black)) \(Text(w.zh ? "出手" : "shots").font(.system(size: 11, weight: .medium)).foregroundStyle(AthleteCardStyle.label))")
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .frame(maxWidth: .infinity)
+            } else {
             VStack(spacing: 6) {
                 sectionHeader(w.zh ? "本月" : "This month")
                 HStack(spacing: 0) {
                     figure(card.classesExpected > 0 ? "\(card.classesAttended)/\(card.classesExpected)" : "—",
                            w.zh ? "到课" : "SESSIONS")
                     Rectangle().fill(AthleteCardStyle.rule).frame(width: 1, height: 34)
-                    figure("\(card.gamesThisMonth)", w.zh ? "比赛" : "GAMES")
+                    if let workout = card.workout {
+                        figure("\(workout.shotsThisMonth)", w.zh ? "出手" : "SHOTS")
+                    } else {
+                        figure("\(card.gamesThisMonth)", w.zh ? "比赛" : "GAMES")
+                    }
                 }
                 .padding(.vertical, 6)
                 .background(Color.white.opacity(0.6), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            }
             }
 
             // WHAT THEY ARE GOOD AT (1 Dec 2026, Luther: the empty lower half
@@ -413,7 +457,9 @@ struct AthleteCardBack: View {
             // the front's stats. Two lines; one line of running text when the
             // coach also wrote something, so both fit.
             if !card.strengths.isEmpty {
-                if card.coachLine.isEmpty {
+                // The shot chart takes the room the table had: a private
+                // client's strength is one line, as beside a coach's line.
+                if card.coachLine.isEmpty && card.workout?.hasShots != true {
                     VStack(spacing: 6) {
                         sectionHeader(w.zh ? "亮点" : "Strengths")
                         VStack(spacing: 0) {
@@ -430,7 +476,8 @@ struct AthleteCardBack: View {
                     // the stack offered this block less than it needs and
                     // the lines shrank to 70 % with room to spare below.
                     .fixedSize(horizontal: false, vertical: true)
-                } else if let strength = card.strengths.first {
+                } else if let strength = card.strengths.first,
+                          card.workout?.hasShots != true || card.coachLine.isEmpty {
                     Text("\(Text(strength.title).font(.system(size: 12, weight: .heavy)).foregroundStyle(.black))  \(Text(strength.short).font(.system(size: 11, weight: .medium)).foregroundStyle(AthleteCardStyle.label))")
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -550,6 +597,113 @@ struct AthleteCardBack: View {
         }
         .frame(maxWidth: .infinity)
     }
+}
+
+/// A private client's back (12 Dec 2026, Luther: "here the shot chart with
+/// the trend"): their shot chart — every session, free throws on the line —
+/// then 3PT · 2PT · FT, each with how the latest session stands against the
+/// ones before, and the three lines session by session once there are two.
+private struct AthleteCardShooting: View {
+    let workout: AthleteCardFacts.Workout
+    let zh: Bool
+    /// The coach's word shares the back: the graph steps aside (the map never
+    /// shrinks — it is the back's hero).
+    var compact = false
+    private typealias Kind = ShootingTrendView.Kind
+
+    var body: some View {
+        VStack(spacing: 8) {
+            // The back's hero: the whole width of the card.
+            ShotChartMap(zones: workout.zones, showCounts: true, forImage: true,
+                         freeThrow: workout.freeThrows, chineseLabels: zh)
+                .frame(maxWidth: .infinity)
+            VStack(spacing: 2) {
+                HStack(spacing: 6) {
+                    ForEach(Kind.allCases) { figure($0) }
+                }
+                if workout.trend.count >= 2 && !compact { chart }
+            }
+        }
+    }
+
+    private var kinds: [Kind] { Kind.allCases.filter { k in workout.trend.contains { k.value($0) != nil } } }
+
+    private var chart: some View {
+        Chart {
+            ForEach(kinds) { kind in
+                ForEach(Array(workout.trend.enumerated()), id: \.offset) { i, p in
+                    if let v = kind.value(p) {
+                        LineMark(x: .value("Session", i), y: .value("%", v.share),
+                                 series: .value("Kind", kind.rawValue))
+                            .interpolationMethod(.monotone)
+                            .foregroundStyle(kind.colour)
+                            .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+                        PointMark(x: .value("Session", i), y: .value("%", v.share))
+                            .foregroundStyle(kind.colour)
+                            .symbolSize(i == workout.trend.count - 1 ? 28 : 12)
+                    }
+                }
+            }
+        }
+        .chartYScale(domain: 0...1)
+        .chartXScale(domain: -0.3...(Double(workout.trend.count - 1) + 0.3))
+        .chartXAxis(.hidden)
+        .chartYAxis {
+            AxisMarks(position: .trailing, values: [0, 0.5, 1]) { v in
+                AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5, dash: [2, 3])).foregroundStyle(Color.black.opacity(0.25))
+                AxisValueLabel {
+                    if let d = v.as(Double.self) {
+                        Text("\(Int(d * 100))%").font(.system(size: 8, weight: .medium)).foregroundStyle(AthleteCardStyle.label)
+                    }
+                }
+            }
+        }
+        .frame(height: 44)
+    }
+
+    /// The kind's share over every session, ↑/↓ the latest session against
+    /// the ones before it.
+    private func figure(_ kind: Kind) -> some View {
+        let points = workout.trend
+        func total(_ list: ArraySlice<ShootingHistory.SessionShooting>) -> ShotZoneValue? {
+            let v = list.compactMap(kind.value)
+            let att = v.reduce(0) { $0 + $1.attempted }
+            return att > 0 ? ShotZoneValue(made: v.reduce(0) { $0 + $1.made }, attempted: att) : nil
+        }
+        let all = total(points[...])
+        let latestIndex = points.lastIndex { kind.value($0) != nil }
+        let before = latestIndex.flatMap { total(points[..<$0]) }
+        let latest = latestIndex.flatMap { kind.value(points[$0]) }
+        let delta: Double? = (latest != nil && before != nil) ? latest!.share - before!.share : nil
+        return VStack(spacing: 1) {
+            HStack(spacing: 4) {
+                Circle().fill(kind.colour).frame(width: 7, height: 7)
+                Text(kind.title(chinese: zh))
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(AthleteCardStyle.label)
+            }
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
+                Text(all.map { "\(Int(($0.share * 100).rounded()))%" } ?? "—")
+                    .font(.system(size: 18, weight: .bold, design: .rounded))
+                    .foregroundStyle(.black)
+                    .monospacedDigit()
+                if let delta, abs(delta) >= 0.005 {
+                    Text((delta > 0 ? "↑" : "↓") + "\(Int((abs(delta) * 100).rounded()))")
+                        .font(.system(size: 10, weight: .heavy))
+                        .monospacedDigit()
+                        .foregroundStyle(delta > 0 ? Color(red: 0.05, green: 0.5, blue: 0.2) : Color(red: 0.75, green: 0.1, blue: 0.1))
+                }
+            }
+            Text(all.map { "\(Int($0.made.rounded()))/\(Int($0.attempted.rounded()))" } ?? " ")
+                .font(.system(size: 9, weight: .medium))
+                .foregroundStyle(AthleteCardStyle.label)
+                .monospacedDigit()
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .frame(maxWidth: .infinity)
+    }
+
 }
 
 /// Front and back side by side: the image shared on WeChat.

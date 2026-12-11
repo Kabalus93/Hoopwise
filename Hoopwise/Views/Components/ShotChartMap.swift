@@ -242,6 +242,9 @@ struct ShotChartMap: View {
     /// Free throws, on the line (11 Dec 2026, Luther: "combine all trackable
     /// shooting on court in one map: 3pt, 2pts, free throw").
     var freeThrow: ShotZoneValue? = nil
+    /// The words' language when it is not the app's (the player card follows
+    /// its own Languages by Area setting).
+    var chineseLabels: Bool? = nil
 
     struct ZonePad {
         var isPresented: (Int) -> Binding<Bool>
@@ -289,7 +292,7 @@ struct ShotChartMap: View {
         }
     }
 
-    private var chinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+    private var chinese: Bool { chineseLabels ?? (LocalizationManager.shared.currentLanguage == .chinese) }
 
     var body: some View {
         GeometryReader { geo in
