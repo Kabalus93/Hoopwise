@@ -1068,7 +1068,7 @@ struct PlayBreakdownView: View {
             }
         }
         .fullScreenCover(item: $editingStep) { step in
-            if let play { JournalPlayStepEditor(step: step, court: play.court) }
+            if let play { JournalPlayPartEditor(step: step, court: play.court) }
         }
         .sheet(isPresented: $openPlay) {
             if let play {

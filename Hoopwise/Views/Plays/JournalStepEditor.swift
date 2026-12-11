@@ -57,6 +57,12 @@ struct JournalPlayStepEditor: View {
         var showsCourt = true
     }
     private let board: BoardActions?
+    /// A play's editor opens a new wrinkle or variation in place of itself
+    /// (`JournalPlayPartEditor`); nil hides "Wrinkle / Variation from here".
+    private let onBranch: ((JournalPlayStep) -> Void)?
+    /// "Wrinkle from here" / "Variation from here" asked for, waiting for a name.
+    @State private var branching: JournalPlayPartKind?
+    @State private var branchName = ""
     @State private var boardStepsOpen = false
     /// The board's Defense dock, open above its capsule (20 Nov 2026).
     @State private var defenseOpen = false
@@ -201,7 +207,7 @@ struct JournalPlayStepEditor: View {
     /// mode), else the selected one.
     private var activeTool: Tool { gestureTool ?? tool }
     /// Single-key shortcuts only in the workspace, and never while typing.
-    private var keysActive: Bool { isWorkspace && focus == nil }
+    private var keysActive: Bool { isWorkspace && focus == nil && branching == nil }
     /// Straight or curved for new lines; remembered on this device.
     @AppStorage("plays.lineShape") private var lineShapeRaw = JournalPlayDiagram.PathShape.straight.rawValue
 
@@ -321,8 +327,9 @@ struct JournalPlayStepEditor: View {
     }
 
     /// Opens on `step`; its part's other steps are a menu away.
-    init(step: JournalPlayStep, court: JournalCourtKind) {
+    init(step: JournalPlayStep, court: JournalCourtKind, onBranch: ((JournalPlayStep) -> Void)? = nil) {
         self.court = court
+        self.onBranch = onBranch
         part = step.part
         onSaveDrill = nil
         onDrawingChange = nil
@@ -351,6 +358,7 @@ struct JournalPlayStepEditor: View {
          onSave: @escaping (DrillDrawing) -> Void) {
         court = drawing.court
         part = nil
+        onBranch = nil
         onSaveDrill = onSave
         onDrawingChange = onChange
         self.board = board
@@ -417,6 +425,65 @@ struct JournalPlayStepEditor: View {
         let i = currentIndex
         guard pages.indices.contains(i + offset) else { return }
         show(pages[i + offset].id)
+    }
+
+    // MARK: - Wrinkle / variation from here (11 Dec 2026, Luther: "add wrinkles
+    // and variations to the overlapping steps window … start after the action,
+    // like a new step would"). Plays only. The new part starts where the step
+    // on screen LEAVES everyone (`startOfNextStep`: offense at their end spots,
+    // the ball where it ended, the defense and its settings, lanes, defenders'
+    // areas — no lines, notes or ink). The drafts are saved first, as Done
+    // does, then the editor opens on the new part.
+
+    @ViewBuilder
+    private var branchMenu: some View {
+        if onBranch != nil, part?.play != nil {
+            Menu {
+                branchItems
+            } label: {
+                Label { JText("Wrinkle or variation from here") } icon: { Image(systemName: "arrow.triangle.branch") }
+                    .labelStyle(.iconOnly)
+                    .font(.subheadline)
+                    .foregroundStyle(JPalette.ink)
+                    .frame(width: 40, height: 32)
+                    .background(JPalette.fill, in: Capsule())
+            }
+            .help(jp("Wrinkle or variation from here"))
+            .accessibilityIdentifier("plays.editor.branch")
+        }
+    }
+
+    @ViewBuilder
+    private var branchItems: some View {
+        if onBranch != nil, part?.play != nil {
+            Button { askBranch(.wrinkle) } label: {
+                Label { JText("Wrinkle from here") } icon: { Image(systemName: "arrow.turn.down.right") }
+            }
+            .accessibilityIdentifier("plays.editor.branch.wrinkle")
+            Button { askBranch(.variation) } label: {
+                Label { JText("Variation from here") } icon: { Image(systemName: "arrow.triangle.branch") }
+            }
+            .accessibilityIdentifier("plays.editor.branch.variation")
+        }
+    }
+
+    private func askBranch(_ kind: JournalPlayPartKind) {
+        boardStepsOpen = false
+        branchName = ""
+        // The popover closes first; an alert asked from inside it is refused.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { branching = kind }
+    }
+
+    private func createBranch() {
+        guard let kind = branching, let play = part?.play, let onBranch else { return }
+        let name = branchName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return }
+        branching = nil
+        let start = JournalPlayMath.startOfNextStep(after: diagram, court: court)
+        writeDrafts()
+        let new = play.addPart(kind, name: name, start: start, in: context)
+        try? context.save()
+        if let step = new.sortedSteps.first { onBranch(step) }
     }
 
     /// A step after this one, starting where this one's DRAFT ends.
@@ -494,6 +561,7 @@ struct JournalPlayStepEditor: View {
             Button(action: addStep) {
                 Label { JText("Add a step after this one") } icon: { Image(systemName: "plus") }
             }
+            branchItems
             if pages.count > 1 {
                 Button { moveStep(by: -1) } label: {
                     Label { JText("Move step earlier") } icon: { Image(systemName: "arrow.up") }
@@ -743,6 +811,16 @@ struct JournalPlayStepEditor: View {
                                 titleVisibility: .visible) {
                 Button(role: .destructive, action: discard) { JText("Discard changes") }
             }
+            .alert(branching == .wrinkle ? JText("New wrinkle") : JText("New variation"),
+                   isPresented: Binding(get: { branching != nil }, set: { if !$0 { branching = nil } })) {
+                TextField(text: $branchName) { JText("Name") }
+                    .accessibilityIdentifier("plays.editor.branch.name")
+                Button(role: .cancel) { branching = nil } label: { JText("Cancel") }
+                Button(action: createBranch) { JText("Create") }
+                    .disabled(branchName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            } message: {
+                JText("It starts where step \(number) leaves everyone. Your changes to these steps are saved first.")
+            }
         }
         .interactiveDismissDisabled(changed && onDrawingChange == nil)
     }
@@ -913,6 +991,7 @@ struct JournalPlayStepEditor: View {
                 .font(.caption.weight(.semibold).monospacedDigit())
                 .foregroundStyle(.secondary)
             Spacer(minLength: 0)
+            branchMenu
             if pages.count > 1 {
                 HStack(spacing: 0) {
                     Menu {
@@ -2690,6 +2769,13 @@ struct JournalPlayStepEditor: View {
 
     /// Every step's draft is written, then saved once.
     private func save() {
+        writeDrafts()
+        dismiss()
+    }
+
+    /// Writes every draft (Done without closing). A drill's drawing is
+    /// handed back and closes.
+    private func writeDrafts() {
         stash()
         func trimmed(_ string: String) -> String { string.trimmingCharacters(in: .whitespacesAndNewlines) }
         if let onSaveDrill {
@@ -2720,13 +2806,31 @@ struct JournalPlayStepEditor: View {
             model.diagram = content.diagram
         }
         try? context.save()
+        deleted = []
         if let play = part?.play { PlayActivity.edited(play) }
-        dismiss()
     }
 
     /// Cancel: the drafts are dropped. Nothing was written, so nothing to undo.
     private func discard() {
         dismiss()
+    }
+}
+
+/// A play's step editor that can turn into the editor of a new wrinkle or
+/// variation ("Wrinkle / Variation from here"): the drafts are saved, the
+/// part is made, and this host shows the new part's first step.
+struct JournalPlayPartEditor: View {
+    @State private var step: JournalPlayStep
+    let court: JournalCourtKind
+
+    init(step: JournalPlayStep, court: JournalCourtKind) {
+        _step = State(initialValue: step)
+        self.court = court
+    }
+
+    var body: some View {
+        JournalPlayStepEditor(step: step, court: court) { new in step = new }
+            .id(ObjectIdentifier(step))
     }
 }
 

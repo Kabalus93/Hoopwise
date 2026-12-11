@@ -5936,6 +5936,25 @@ Seen on the iPad mini simulator: the bubble, red defenders, None, a tap outside
 closing it. NOT seen: the offense bubble, the phone's Defender tool panel (it
 shows the same controls), the Mac inspector, Chinese.
 
+## Wrinkle / variation from here (11 Dec 2026, Luther)
+"Add wrinkles and variations to the overlapping steps window the way you
+suggested it. For the choice, start after the action, like a new step would."
+In a PLAY's step editor (not the Coach board, not drill drawings) the steps
+panel's header has a branch button (`plays.editor.branch` → "Wrinkle from
+here" `.wrinkle` / "Variation from here" `.variation`; also in the phone's
+steps menu). An alert asks the name; Create writes every draft (as Done does,
+`writeDrafts`), makes the part with `JournalPlay.addPart(_:name:start:in:)`
+whose first step is `startOfNextStep` of the step ON SCREEN (offense at their
+end spots, the ball where it ended, the defense and its settings, lanes,
+defenders' areas — no lines, notes or ink), and the editor turns into the new
+part's editor: hosts present `JournalPlayPartEditor` (keeps the step in
+@State, `.id` per step). The one-key tool shortcuts stand down while the name
+is asked (they took typed letters). Closing the new part returns to whatever
+opened the editor (from a part's step screen, that part — the wrinkle is on
+the play page). Seen on the iPad mini simulator. NOT seen: the phone's menu,
+the Mac inspector, Chinese. Test: PlayBranchUITests (it leaves its wrinkle in
+the demo store).
+
 ## The ball rule (17 Nov 2026, Luther)
 "A pass can only be drawn from a player with a ball, otherwise nothing is
 drawn; a dribble same." In the step editor (every play and drill, not only

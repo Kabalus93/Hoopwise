@@ -37,11 +37,14 @@ extension JournalPlay {
     /// A wrinkle or variation at the end of its kind. Its first step starts
     /// from the concept's set, without the concept's lines.
     @discardableResult
-    func addPart(_ kind: JournalPlayPartKind, name: String, in context: ModelContext) -> JournalPlayPart {
+    /// `start` (11 Dec 2026, "Wrinkle / Variation from here" in the step
+    /// editor) begins it where a given step leaves everyone instead.
+    func addPart(_ kind: JournalPlayPartKind, name: String, start given: JournalPlayDiagram? = nil,
+                 in context: ModelContext) -> JournalPlayPart {
         let part = JournalPlayPart(kind: kind, name: name, order: (sortedParts.map(\.order).max() ?? -1) + 1)
         context.insert(part)
         parts?.append(part)
-        var start = conceptPart?.sortedSteps.first?.diagram ?? JournalPlayMath.defaultAlignment(court)
+        var start = given ?? conceptPart?.sortedSteps.first?.diagram ?? JournalPlayMath.defaultAlignment(court)
         start.actions = []
         start.notes = []
         let step = JournalPlayStep(order: 0, diagram: start)

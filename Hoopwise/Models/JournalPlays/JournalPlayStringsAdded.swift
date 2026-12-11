@@ -238,5 +238,11 @@ nonisolated enum JournalPlayStringsAdded {
             .init(en: "%lld plays were placed by their name. Hold a play and choose Move to if one is in the wrong place.",
                   enOne: "One play was placed by its name. Hold it and choose Move to if it is in the wrong place.",
                   zh: "有 %lld 个战术是按名称归类的。如果放错了，长按战术，选择“移到”。"),
+        "Wrinkle or variation from here": .init(en: "Wrinkle or variation from here", enOne: nil, zh: "从这里开始小变化或变体"),
+        "Wrinkle from here": .init(en: "Wrinkle from here", enOne: nil, zh: "从这里开始小变化"),
+        "Variation from here": .init(en: "Variation from here", enOne: nil, zh: "从这里开始变体"),
+        "It starts where step %lld leaves everyone. Your changes to these steps are saved first.":
+            .init(en: "It starts where step %lld leaves everyone. Your changes to these steps are saved first.",
+                  enOne: nil, zh: "从第 %lld 步结束时各人的位置开始。会先保存你对这些步骤的修改。"),
     ]
 }

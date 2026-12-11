@@ -93,7 +93,7 @@ struct JournalPlayStudyScreen: View {
             JournalPlayPartSheet(mode: .edit(part))
         }
         .fullScreenCover(item: $editingStep) { step in
-            JournalPlayStepEditor(step: step, court: court)
+            JournalPlayPartEditor(step: step, court: court)
         }
         .confirmationDialog(JText("Delete this step?"), isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button(role: .destructive, action: deleteStep) { JText("Delete step") }

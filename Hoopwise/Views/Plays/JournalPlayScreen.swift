@@ -121,7 +121,7 @@ struct JournalPlayScreen: View {
             teamState.showsPeople = (cast?.hasPeople ?? false) && TeamPlayCast.showsPeople(team: teamId)
         }
         .fullScreenCover(item: $editingStep) { step in
-            JournalPlayStepEditor(step: step, court: play.court)
+            JournalPlayPartEditor(step: step, court: play.court)
         }
         .sheet(isPresented: $editingDetails) {
             JournalPlayDetailsSheet(play: play)
