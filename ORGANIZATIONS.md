@@ -29,10 +29,11 @@ NOT DONE — PHASE 7, YOURS (the order matters):
    Development — 27 record types" (a temporary empty store; sample records
    written to Development and deleted). Development now has every field,
    the five `organizationId` columns included.
-2. YOU deploy the CloudKit schema Development → Production in CloudKit
-   Console.
-3. Only then: TestFlight builds (iOS + Mac). Install on the Mac first, then
-   the iPhone and iPad.
+2. DONE 11 Dec 2026: Luther deployed the schema Development → Production in
+   CloudKit Console.
+3. DONE 11 Dec 2026: TestFlight 3.0 (280) iOS and 3.0 (281) Mac uploaded
+   (clean export of 9c6bbbf). Install on the Mac first, then the iPhone and
+   iPad.
 4. Only when all three run it: Settings → Coaching → Organizations → Add an
    organization.
 
