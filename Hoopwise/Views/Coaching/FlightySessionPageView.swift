@@ -336,6 +336,17 @@ struct FlightySessionPageView: View {
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("session.workspace.roster")
             }
+            // On a Duo the right page is one surface to the screen's edge,
+            // under iOS's column — so the column stops reading as a sidebar.
+            .background(alignment: .trailing) {
+                if isBookSpread {
+                    // Under the column too: as wide as the page plus it,
+                    // so it still starts on the fold.
+                    Color.filmCard
+                        .frame(width: rosterColumnWidth + spreadWindow.trailingInset)
+                        .ignoresSafeArea(edges: [.trailing, .bottom])
+                }
+            }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(isBookSpread ? "session.spread" : "session.workspace")
@@ -396,14 +407,17 @@ struct FlightySessionPageView: View {
         .padding(.top, floatingButtonsTop)
         .padding(.bottom, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
+        // The class colour runs on under iOS's column at the right edge (the
+        // status bar and tab bar live there, ~84 pt, reserved for as long as
+        // the Duo is open on its side): only the colour, never the words.
         .background {
             ZStack {
                 heroMapBackground
                 LinearGradient(colors: [Color.black.opacity(0.55), Color.black.opacity(0.75)],
                                startPoint: .top, endPoint: .bottom)
             }
+            .ignoresSafeArea(edges: .trailing)
         }
-        .clipped()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("session.spread.header")
     }
@@ -2896,7 +2910,7 @@ struct FlightySessionPageView: View {
             )
         }
         .padding(.vertical, 14)
-        .background(FilmRoom.isOn ? AnyShapeStyle(Color.clear) : AnyShapeStyle(.filmMaterial))
+        .background(FilmRoom.isOn || isBookSpread ? AnyShapeStyle(Color.clear) : AnyShapeStyle(.filmMaterial))
     }
 
     private func attendanceStat(value: String, label: String, tint: AnyShapeStyle) -> some View {

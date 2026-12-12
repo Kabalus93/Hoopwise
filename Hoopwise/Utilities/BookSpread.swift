@@ -1,4 +1,5 @@
 import SwiftUI
+import os
 
 /// AN OPEN iPHONE DUO (12 December 2026, Luther: "the duo version of
 /// Hoopwise … not just an adaptation but a conscious effort").
@@ -23,6 +24,7 @@ import SwiftUI
 /// so the content area ends about 84 pt short of the screen's edge.
 enum BookSpread {
     static let minimumWidth: CGFloat = 860
+    static let log = Logger(subsystem: "hoopwise.duo", category: "spread")
     static let heights: ClosedRange<CGFloat> = 600...720
 
     /// Whether a window of this size is an open Duo's spread.
@@ -56,6 +58,10 @@ enum BookSpread {
 
         /// The fold's x in the page's own coordinates.
         var fold: CGFloat { (size.width / 2 - leadingInset).rounded() }
+
+        /// iOS's column at the right edge (status bar, tab bar): the window
+        /// past the page's trailing edge.
+        var trailingInset: CGFloat { max(0, size.width - leadingInset - contentWidth) }
 
         /// The right page: from the fold to the page's trailing edge.
         var rightPage: CGFloat { BookSpread.rightPage(pageWidth: contentWidth, fold: fold) }
@@ -108,6 +114,10 @@ struct BookSpreadReader: UIViewRepresentable {
                                             contentWidth: bounds.width)
             guard reading != last else { return }
             last = reading
+            #if DEBUG
+            let i = window.safeAreaInsets
+            BookSpread.log.info("window \(Int(reading.size.width), privacy: .public)×\(Int(reading.size.height), privacy: .public) page x \(Int(reading.leadingInset), privacy: .public) w \(Int(reading.contentWidth), privacy: .public) insets t\(Int(i.top), privacy: .public) l\(Int(i.left), privacy: .public) b\(Int(i.bottom), privacy: .public) r\(Int(i.right), privacy: .public)")
+            #endif
             let onChange = onChange
             DispatchQueue.main.async { onChange?(reading) }
         }

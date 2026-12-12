@@ -289,6 +289,20 @@ skill is in ~/.claude/skills.
   the left page, status / format / date / time on the right. Folding and
   unfolding switch in place, same tab. Seen on the simulator: on its side,
   folded, upright (upright keeps the ordinary wide page).
+- THE COLUMN ON THE RIGHT (12 Dec 2026, Luther: "the side bar is annoying and
+  gets in the way — any way to use that space?"): it is iOS's, not Hoopwise's —
+  a vertical system bar (status bar + tab bar) that the open Duo reserves as a
+  TRAILING SAFE AREA INSET of 84 pt for as long as it is open on its side.
+  Tested: hiding the status bar removes the clock but the inset stays (r84);
+  Apple's guidance says the same. So nothing readable or touchable goes under
+  it; BACKGROUNDS do: on the spread the header's class colour and court
+  (`.ignoresSafeArea(edges: .trailing)` on its background) and the right
+  page's surface (`Color.filmCard`, width = right page + `Window.
+  trailingInset`, ignoring trailing/bottom — a fixed width ignoring the safe
+  area MOVES rather than widens) run to the screen's edge; the roster's stats
+  band is clear there. iOS turns the clock white over the colour by itself.
+  Do the same on every later spread. The probe logs the window and insets to
+  hoopwise.duo / spread (DEBUG; `log show --info`).
 - NEXT (agreed with Luther, in this order after the session page): Sessions
   (month | day), Athletes (list = left page, profile = right page), the live
   game's bottom bar fitting 669 pt, then Plays / Coach board / Film Study
