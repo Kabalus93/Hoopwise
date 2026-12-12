@@ -1705,12 +1705,18 @@ struct PrivateClientDetailSheet: View {
     /// rows the statement prints). Pay as you go: the private sessions they
     /// came to. Newest first.
     private var history: [SessionEvent] {
-        if isBundle {
-            return live.bundleSessionIds
-                .compactMap { id in dataManager.sessionEvents.first { $0.id == id } }
-                .sorted { $0.startTime > $1.startTime }
+        let paid = isBundle
+            ? live.bundleSessionIds.compactMap { id in dataManager.sessionEvents.first { $0.id == id } }
+            : AttendanceStatementDocument.paygSessions(studentId: live.studentId, dataManager: dataManager)
+        // Bonus shooting sessions they came to, tagged — never charged.
+        let bonus = dataManager.sessionEvents.filter { event in
+            event.curriculum.bonus
+                && event.actualAttendeeIds.contains(live.studentId)
+                && !SessionLifecycle.didNotHappen(event)
+                && dataManager.eventIsPrivate(event)
         }
-        return AttendanceStatementDocument.paygSessions(studentId: live.studentId, dataManager: dataManager)
+        let paidIds = Set(paid.map(\.id))
+        return (paid + bonus.filter { !paidIds.contains($0.id) }).sorted { $0.startTime > $1.startTime }
     }
 
     /// Private sessions that have ended, that the client was expected at, and
@@ -1897,7 +1903,7 @@ struct PrivateClientDetailSheet: View {
             Text(isChinese ? "未记考勤" : "Attendance not marked")
         } footer: {
             Text(isBundle
-                 ? (isChinese ? "到场会扣除课包中的一节课；请假不扣。" : "Present uses a session from the bundle. Excused does not.")
+                 ? (isChinese ? "到场会扣除课包中的一节课（赠送课除外）；请假不扣。" : "Present uses a session from the bundle (not a bonus one). Excused does not.")
                  : (isChinese ? "到场计为一节付费课；请假不计。" : "Present counts as a paid session. Excused does not."))
         }
     }
@@ -1935,6 +1941,10 @@ struct PrivateClientDetailSheet: View {
             }
         } header: {
             Text(isChinese ? "上课记录 · \(history.count)" : "Attendance history · \(history.count)")
+        } footer: {
+            if history.contains(where: { $0.curriculum.bonus }) {
+                Text(isChinese ? "赠送课不扣课包。" : "Bonus sessions are not deducted.")
+            }
         }
     }
 
@@ -1950,9 +1960,12 @@ struct PrivateClientDetailSheet: View {
             }
             .frame(width: 40)
             VStack(alignment: .leading, spacing: 2) {
-                Text(event.startTime.formatted(.dateTime.weekday(.wide)))
-                    .font(.body.weight(.medium))
-                    .foregroundStyle(.primary)
+                HStack(spacing: 8) {
+                    Text(event.startTime.formatted(.dateTime.weekday(.wide)))
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(.primary)
+                    if event.curriculum.bonus { BonusBadge() }
+                }
                 HStack(spacing: 6) {
                     Text(event.startTime.formatted(date: .omitted, time: .shortened))
                     if let location = event.location, !location.isEmpty {
@@ -1997,9 +2010,13 @@ struct SchedulePrivateSessionSheet: View {
     @State private var markAttended: Bool
     @State private var startEdited = false
     @State private var prepared = false
+    /// A BONUS SHOOTING SESSION (12 Dec 2026, Luther): an hour or an hour and
+    /// a half, never deducted, planned with Threes, Twos and Free Throws.
+    @State private var bonus = false
 
     private static let otherVenue = "\u{1}other"
     private static let lengths = [30, 45, 60, 75, 90, 120]
+    private static let bonusLengths = [60, 90]
 
     init(student: Student, contract: Contract, logging: Bool = false) {
         self.student = student
@@ -2042,7 +2059,8 @@ struct SchedulePrivateSessionSheet: View {
     }
 
     private var lengthChoices: [Int] {
-        Self.lengths.contains(duration) ? Self.lengths : (Self.lengths + [duration]).sorted()
+        if bonus { return Self.bonusLengths }
+        return Self.lengths.contains(duration) ? Self.lengths : (Self.lengths + [duration]).sorted()
     }
 
     private var venueNames: [String] {
@@ -2058,12 +2076,13 @@ struct SchedulePrivateSessionSheet: View {
 
     private var end: Date { Calendar.current.date(byAdding: .minute, value: duration, to: start) ?? start }
     private var isPast: Bool { start < Date() }
-    private var charges: Bool { logging || (isPast && markAttended) }
+    private var charges: Bool { !bonus && (logging || (isPast && markAttended)) }
 
     var body: some View {
         NavigationStack {
             Form {
                 clientSection
+                kindSection
                 whenSection
                 whereSection
                 if !logging && isPast {
@@ -2145,6 +2164,28 @@ struct SchedulePrivateSessionSheet: View {
         }
     }
 
+    private var kindSection: some View {
+        Section {
+            Picker(isChinese ? "类型" : "Kind", selection: Binding(get: { bonus }, set: { setBonus($0) })) {
+                Text(isChinese ? "常规课" : "Regular session").tag(false)
+                Text(isChinese ? "赠送投篮课" : "Bonus shooting").tag(true)
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("logSession.kind")
+        } footer: {
+            if bonus {
+                Text(isChinese ? "不扣课包。计划里已放好三分、两分和罚球的记录练习。"
+                               : "Not deducted from the bundle. The plan comes with 3PT, 2PT and free throw tracked drills.")
+            }
+        }
+    }
+
+    /// A bonus session is an hour or an hour and a half.
+    private func setBonus(_ on: Bool) {
+        bonus = on
+        if on, !Self.bonusLengths.contains(duration) { duration = duration > 75 ? 90 : 60 }
+    }
+
     private var lowAfter: Bool {
         guard charges, let left = contract.bundleRedemptionsRemaining else { return false }
         return left - 1 <= 2
@@ -2153,6 +2194,12 @@ struct SchedulePrivateSessionSheet: View {
     /// What creating this does, in one line.
     private var effectLine: String {
         let left = contract.bundleRedemptionsRemaining
+        if bonus {
+            if let left, contract.kind == .privateBundle {
+                return isChinese ? "赠送 · 不扣课 · 剩余 \(left) 节" : "Bonus · not deducted · \(left) left"
+            }
+            return isChinese ? "赠送 · 不计费" : "Bonus · not charged"
+        }
         if contract.kind == .privatePayPerSession {
             return charges ? (isChinese ? "记为一节付费课" : "Counts as a paid session")
                            : (isChinese ? "上课后再记考勤" : "Mark attendance after the session")
@@ -2213,9 +2260,11 @@ struct SchedulePrivateSessionSheet: View {
             durationMinutes: duration,
             location: resolvedLocation,
             notes: notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : notes,
+            curriculum: bonus ? .bonusShooting(minutes: duration) : SessionCurriculum(),
             actualAttendeeIds: attended ? [student.id] : [],
             createdByCoachId: dataManager.loggedInCoachId))
-        // Marked attended: the one redemption authority charges it now.
+        // Marked attended: the one redemption authority charges it now (a
+        // bonus session it never charges — sessionIsBilled).
         if attended {
             dataManager.redeemPrivateAttendance(sessionId: result.session.id, studentId: student.id)
         }

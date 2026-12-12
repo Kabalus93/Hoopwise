@@ -157,6 +157,18 @@ enum SampleSeason {
                                     bundlePurchaseDate: bought,
                                     bundleSessionIds: (0..<plan.used).map { _ in UUID() }))
         }
+        // …and a bonus shooting session yesterday evening, attended, 90 min.
+        let bonusClient = studentIds[1]
+        if dm.students.contains(where: { $0.id == bonusClient }),
+           !dm.sessionEvents.contains(where: { $0.curriculum.bonus && $0.actualAttendeeIds.contains(bonusClient) }) {
+            let cal = Calendar.current
+            let day = cal.date(byAdding: .day, value: -1, to: cal.startOfDay(for: Date())) ?? Date()
+            let start = cal.date(bySettingHour: 18, minute: 0, second: 0, of: day) ?? day
+            _ = dm.createSession(SessionCreation.Intent(
+                group: .privateClient(bonusClient), start: start, durationMinutes: 90,
+                location: "Riverside Court", curriculum: .bonusShooting(minutes: 90),
+                actualAttendeeIds: [bonusClient]))
+        }
         // The second client gets two real private sessions: three days ago,
         // attended and charged; yesterday, attendance not marked.
         let client = studentIds[1]

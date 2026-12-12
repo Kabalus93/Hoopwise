@@ -681,10 +681,14 @@ class SwiftDataManager: ObservableObject {
         // Warm the avatar cache so rows render synchronously on first scroll.
         warmAvatarCache()
 
-        // Migrate stale auto-PAYG contracts → group, then ensure every student
-        // has at least one tracking contract (now defaulting to group).
+        // Migrate stale auto-PAYG contracts → group. The launch-time
+        // "ensure every student has a tracking contract" sweep is GONE (12 Dec
+        // 2026): run before iCloud had delivered an athlete's contract, it made
+        // one on each device — 29 athletes ended up with two or three. An
+        // athlete with no contract shows their class enrolment on the profile
+        // anyway; the duplicates already made are folded together by
+        // ContractConsolidation after each refresh.
         migrateLegacyAutoContractsToGroup()
-        ensureDefaultContractsForAllStudents()
         if romanizeHanziNames() > 0 { refreshCachesSync() }
         if sweepUnsetRatings() > 0 { refreshCachesSync() }
         // Hand-offs the connector could only draw as short passes (30 Nov 2026).
@@ -817,6 +821,7 @@ class SwiftDataManager: ObservableObject {
                 SpotlightIndex.scheduleRefresh(dataManager: self)
                 AttentionEngine.scheduleAutomation(dataManager: self)
                 SessionReconciler.scheduleReconcile(dataManager: self)
+                ContractConsolidation.schedule(dataManager: self)
                 #if os(iOS)
                 CalendarSync.scheduleSync(dataManager: self)
                 #endif
@@ -2236,6 +2241,8 @@ class SwiftDataManager: ObservableObject {
                     // The coach's refunds too (audit #1): only
                     // refundAndRemember writes them.
                     event.curriculum.refundedAthletes = sdSession.curriculum.refundedAthletes
+                    // A bonus session stays one (12 Dec 2026).
+                    event.curriculum.bonus = sdSession.curriculum.bonus
                     event.games = sdSession.games
                     event.actualAttendeeIds = sdSession.actualAttendeeIds
                     event.excusedAbsences = sdSession.excusedAbsences
@@ -3844,34 +3851,6 @@ class SwiftDataManager: ObservableObject {
             .map { enriched($0) }
     }
     
-    /// Get or create a default group contract for students without contracts.
-    /// Group is the right default because it carries no money or expiry —
-    /// the coach can promote it to a private kind explicitly when appropriate.
-    func getOrCreateDefaultContract(for studentId: UUID) -> Contract {
-        if let existing = currentContract(for: studentId) {
-            return existing
-        }
-        let studentSessions = cachedSessionEvents.filter {
-            $0.actualAttendeeIds.contains(studentId)
-        }.sorted { $0.date < $1.date }
-        let enrollmentDate = studentSessions.first?.date ?? Date()
-        // Pick a program if the student is enrolled in any group program; nil otherwise.
-        let firstGroupProgramId = cachedPrograms.first(where: {
-            $0.programType != .privateSessions && $0.enrolledStudentIds.contains(studentId)
-        })?.id
-        let defaultContract = Contract(
-            studentId: studentId,
-            contractNumber: 1,
-            kind: .group,
-            enrollmentDate: enrollmentDate,
-            pricePerSession: 0,
-            programId: firstGroupProgramId,
-            notes: "Auto-created tracking contract"
-        )
-        addContract(defaultContract)
-        return defaultContract
-    }
-
     /// One-time migration: promote any auto-created PAYG-with-zero-price
     /// contracts to `.group` so existing students stop showing PAYG / Weeks
     /// chrome. Safe to run on every launch — it's a no-op for non-default rows.
@@ -3890,28 +3869,6 @@ class SwiftDataManager: ObservableObject {
         if changed > 0 {
             debugLog("🔄 Migrated \(changed) legacy default contracts → group")
         }
-    }
-    
-    /// Ensure all students have at least a default contract
-    func ensureDefaultContractsForAllStudents() {
-        var created = 0
-        for student in cachedStudents {
-            if currentContract(for: student.id) == nil {
-                _ = getOrCreateDefaultContract(for: student.id)
-                created += 1
-            }
-        }
-        if created > 0 {
-            debugLog("✅ Created \(created) default contracts for students without contracts")
-        }
-    }
-    
-    /// Get attended session details for a student's contract
-    func attendedSessionDetails(for studentId: UUID) -> [SessionEvent] {
-        guard let contract = currentContract(for: studentId) else { return [] }
-        return cachedSessionEvents
-            .filter { contract.attendedSessionIds.contains($0.id) }
-            .sorted { $0.date > $1.date }
     }
     
     // MARK: - Contract CRUD (rebuilt for ContractKind model)
@@ -3993,6 +3950,40 @@ class SwiftDataManager: ObservableObject {
         } catch {
             debugLog("❌ Failed to delete contract: \(error)")
         }
+    }
+
+    /// Folds an athlete's duplicate no-balance group contracts into one
+    /// (ContractConsolidation). The survivor is written FIRST, with everything
+    /// the others held, then the others are deleted — one save. It is written
+    /// straight onto its row: the enrolment side effect of `updateContract`
+    /// would put an athlete who has left a class back on its roster.
+    /// Returns how many contracts went.
+    @discardableResult
+    func consolidateGroupContracts() -> Int {
+        let merges = ContractConsolidation.plan(cachedContracts)
+        guard !merges.isEmpty else { return 0 }
+        var removed = 0
+        do {
+            let rows = try modelContext.fetch(FetchDescriptor<SDContract>())
+            for merge in merges {
+                // Every row with the survivor's id (two devices may each hold one).
+                guard let survivor = rows.first(where: { $0.id == merge.survivor.id }) else { continue }
+                applyContract(merge.survivor, to: survivor)
+                let gone = Set(merge.removed.map(\.id))
+                for row in rows where gone.contains(row.id) && row !== survivor {
+                    modelContext.delete(row)
+                    removed += 1
+                }
+            }
+            try modelContext.save()
+            invalidateContractCache()
+            refreshCachesSync()
+            objectWillChange.send()
+            debugLog("🧹 contracts: folded \(removed) duplicate group contracts into \(merges.count)")
+        } catch {
+            debugLog("❌ contract consolidation failed: \(error)")
+        }
+        return removed
     }
 
     /// For group contracts, ensure the student is also in the program's roster
@@ -4088,7 +4079,7 @@ class SwiftDataManager: ObservableObject {
                 let attendedThisMonth = cachedSessionEvents.filter { event in
                     event.date >= month && event.date < nextMonth
                         && event.actualAttendeeIds.contains(contract.studentId)
-                        && eventIsPrivate(event)
+                        && eventIsPrivate(event) && !event.curriculum.bonus
                 }.count
                 total += Double(attendedThisMonth) * contract.pricePerSession
             case .privateBundle:
@@ -4141,7 +4132,7 @@ class SwiftDataManager: ObservableObject {
                 let attended = cachedSessionEvents.filter { event in
                     event.date >= month && event.date < nextMonth
                         && event.actualAttendeeIds.contains(contract.studentId)
-                        && eventIsPrivate(event)
+                        && eventIsPrivate(event) && !event.curriculum.bonus
                 }
                 for event in attended {
                     events.append(RevenueEvent(
@@ -4189,7 +4180,7 @@ class SwiftDataManager: ObservableObject {
             switch contract.kind {
             case .privatePayPerSession:
                 for event in cachedSessionEvents
-                where event.actualAttendeeIds.contains(contract.studentId) && eventIsPrivate(event) {
+                where event.actualAttendeeIds.contains(contract.studentId) && eventIsPrivate(event) && !event.curriculum.bonus {
                     if let m = cal.date(from: cal.dateComponents([.year, .month], from: event.date)) {
                         months.insert(m)
                     }
@@ -4290,6 +4281,8 @@ class SwiftDataManager: ObservableObject {
     /// always.
     func sessionIsBilled(_ event: SessionEvent) -> Bool {
         guard event.sessionType != .teamPractice, event.sessionType != .game else { return false }
+        // A bonus shooting session is a gift: never charged (12 Dec 2026).
+        guard !event.curriculum.bonus else { return false }
         return eventIsPrivate(event) || event.programId != nil
     }
 
@@ -5233,6 +5226,7 @@ class SwiftDataManager: ObservableObject {
                 WidgetSnapshotWriter.scheduleWrite(dataManager: self)
                 SpotlightIndex.scheduleRefresh(dataManager: self)
                 AttentionEngine.scheduleAutomation(dataManager: self)
+                ContractConsolidation.schedule(dataManager: self)
                 #if os(iOS)
                 CalendarSync.scheduleSync(dataManager: self)
                 #endif

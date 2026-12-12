@@ -119,6 +119,7 @@ enum AttendanceStatementDocument {
         dataManager.sessionEvents
             .filter { event in
                 event.actualAttendeeIds.contains(studentId)
+                    && !event.curriculum.bonus  // a bonus session is not a paid one
                     && !SessionLifecycle.didNotHappen(event)
                     && dataManager.eventIsPrivate(event)
             }

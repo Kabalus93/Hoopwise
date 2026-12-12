@@ -20,6 +20,8 @@ struct StudentDetailView: View {
     struct ContractEdit: Identifiable {
         let id: UUID
         let contract: Contract?
+        /// A new contract's kind — the class enrolment row starts a group one.
+        var kind: ContractKind? = nil
     }
 
     var player: Player? {
@@ -34,6 +36,16 @@ struct StudentDetailView: View {
         dataManager.contracts
             .filter { $0.studentId == student.id }
             .sorted { $0.createdAt > $1.createdAt }
+    }
+
+    /// The group classes this athlete is on, when no group contract records
+    /// it — the enrolment is shown anyway (no contract is made at launch any
+    /// more; 12 Dec 2026).
+    var classesWithoutContract: [Program] {
+        guard !allContracts.contains(where: { $0.kind == .group }) else { return [] }
+        return dataManager.programs
+            .filter { $0.enrolledStudentIds.contains(student.id)
+                && $0.programType != .privateSessions && $0.status != .archived }
     }
     
     var measurementSummary: MeasurementSummary {
@@ -181,7 +193,7 @@ struct StudentDetailView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { dismissProfile() }
         }
         .sheet(item: $contractEdit) { edit in
-            AddEditContractSheet(studentId: student.id, existing: edit.contract)
+            AddEditContractSheet(studentId: student.id, existing: edit.contract, kind: edit.kind)
         }
     }
     
@@ -211,7 +223,10 @@ struct StudentDetailView: View {
 
             Divider().frame(height: 32)
 
-            let attendedCount = contract.map { dataManager.sessionsAttended(for: $0) } ?? 0
+            // Sessions attended, from the session marks — the number the
+            // Attendance History page and the Quick Peep show.
+            let attendedCount = AthleteAttendance.totals(AthleteAttendance.entries(
+                for: student.id, sessions: dataManager.sessionEvents, programs: dataManager.programs)).present
             quickStatItem(
                 value: "\(attendedCount)",
                 label: isChinese ? "已上" : "Done"
@@ -271,7 +286,37 @@ struct StudentDetailView: View {
                 .controlSize(.small)
             }
 
-            if allContracts.isEmpty {
+            if !classesWithoutContract.isEmpty {
+                Button {
+                    contractEdit = ContractEdit(id: UUID(), contract: nil, kind: .group)
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: ContractKind.group.icon)
+                            .font(.title3)
+                            .foregroundStyle(Color.accentColor)
+                            .frame(width: 28)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(isChinese ? ContractKind.group.displayNameChinese : ContractKind.group.displayName)
+                                .font(.subheadline.weight(.semibold))
+                            Text(classesWithoutContract
+                                    .map { $0.resolvedDisplayName(in: dataManager.programs) }
+                                    .sorted().joined(separator: isChinese ? "、" : ", "))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                    }
+                    .padding(12)
+                    .background(Color(.tertiarySystemGroupedBackground), in: .rect(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("athlete.groupEnrollment")
+            }
+
+            if allContracts.isEmpty && classesWithoutContract.isEmpty {
                 Button {
                     contractEdit = ContractEdit(id: UUID(), contract: nil)
                 } label: {
@@ -303,20 +348,19 @@ struct StudentDetailView: View {
             // lives here beside the contracts.
             TeamPracticeRecordRow(memberId: student.id)
 
-            if !allContracts.isEmpty {
-                NavigationLink(destination: AttendedSessionsListView(studentId: student.id)) {
-                    HStack {
-                        Image(systemName: "list.bullet.rectangle").font(.caption)
-                        Text(isChinese ? "查看出勤记录" : "View attendance history")
-                            .font(.footnote.weight(.medium))
-                        Spacer()
-                        Image(systemName: "chevron.right").font(.caption2)
-                    }
-                    .foregroundStyle(Color.accentColor)
-                    .padding(12)
-                    .background(Color.accentColor.opacity(0.08), in: .rect(cornerRadius: 10))
+            NavigationLink(destination: AttendedSessionsListView(studentId: student.id)) {
+                HStack {
+                    Image(systemName: "list.bullet.rectangle").font(.caption)
+                    Text(isChinese ? "查看出勤记录" : "View attendance history")
+                        .font(.footnote.weight(.medium))
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.caption2)
                 }
+                .foregroundStyle(Color.accentColor)
+                .padding(12)
+                .background(Color.accentColor.opacity(0.08), in: .rect(cornerRadius: 10))
             }
+            .accessibilityIdentifier("athlete.attendanceHistory")
         }
         .padding(16)
         .background(Color.filmCard, in: .rect(cornerRadius: 16))

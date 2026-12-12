@@ -75,6 +75,7 @@ enum SessionPlanShift {
             plan.teamId = own.teamId
             plan.gamePlan = own.gamePlan
             plan.prep = own.prep
+            plan.bonus = own.bonus
             follow[i].curriculum = plan
         }
         return Forward(updated: follow, overflow: chain[chain.count - 1])
@@ -88,13 +89,18 @@ enum SessionPlanShift {
         var follow = all.filter { $0.id != makeUp?.id }
         var chain = follow.map(\.curriculum)
         if let makeUp { chain.append(makeUp.curriculum) }
-        for i in follow.indices where i + 1 < chain.count { follow[i].curriculum = chain[i + 1] }
+        for i in follow.indices where i + 1 < chain.count {
+            let bonus = follow[i].curriculum.bonus  // the session's, not the plan's
+            follow[i].curriculum = chain[i + 1]
+            follow[i].curriculum.bonus = bonus
+        }
         var needsPlan: UUID?
         if makeUp == nil, let last = follow.indices.last {
             follow[last].curriculum = SessionCurriculum(
                 warmupMinutes: follow[last].curriculum.warmupMinutes,
                 skillsMinutes: follow[last].curriculum.skillsMinutes,
                 gameMinutes: follow[last].curriculum.gameMinutes)
+            follow[last].curriculum.bonus = all.first { $0.id == follow[last].id }?.curriculum.bonus ?? false
             needsPlan = follow[last].id
         }
         return Backward(updated: follow, makeUp: makeUp, needsPlan: needsPlan)

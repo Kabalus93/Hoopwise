@@ -275,6 +275,7 @@ struct FlightySessionPageView: View {
                 FlowLayout(spacing: 8) {
                     heroStatusPill
                     FormatBadge(format: dataManager.sessionFormat(session), size: .compact)
+                    if session.curriculum.bonus { BonusBadge() }
                     heroMetaPill(icon: "calendar",
                                  value: session.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
                     heroMetaPill(icon: "clock",
@@ -728,6 +729,7 @@ struct FlightySessionPageView: View {
         if session.curriculum.guideRatings != fresh.curriculum.guideRatings { session.curriculum.guideRatings = fresh.curriculum.guideRatings }
         if session.curriculum.clips != fresh.curriculum.clips { session.curriculum.clips = fresh.curriculum.clips }
         if session.curriculum.refundedAthletes != fresh.curriculum.refundedAthletes { session.curriculum.refundedAthletes = fresh.curriculum.refundedAthletes }
+        if session.curriculum.bonus != fresh.curriculum.bonus { session.curriculum.bonus = fresh.curriculum.bonus }
 
         // Bail early when nothing else has changed downstream.
         guard fresh.updatedAt != (storeStamp ?? session.updatedAt) else { return }
@@ -846,6 +848,7 @@ struct FlightySessionPageView: View {
             FlowLayout(spacing: 8) {
                 heroStatusPill
                 FormatBadge(format: dataManager.sessionFormat(session), size: .compact)
+                if session.curriculum.bonus { BonusBadge() }
                 heroMetaPill(
                     icon: "calendar",
                     value: session.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
@@ -1620,6 +1623,7 @@ struct FlightySessionPageView: View {
         merged.teamId = session.curriculum.teamId
         merged.gamePlan = session.curriculum.gamePlan
         merged.prep = session.curriculum.prep
+        merged.bonus = session.curriculum.bonus
         // Tracked shooting drills stay in the plan, and their results stay
         // (the old Regenerate dropped both).
         let tracked = Set(ShootingDrill.allCases.map(\.drillId))

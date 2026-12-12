@@ -144,6 +144,13 @@ struct SessionCurriculum: Codable, Hashable {
     /// are some; only refundAndRemember writes it, and whole-session saves
     /// keep the stored list.
     var refundedAthletes: [UUID] = []
+    /// A BONUS SHOOTING SESSION (12 Dec 2026, Luther: "bonus shooting sessions
+    /// that last an hour or an hour and a half … aren't deducted from the
+    /// bundle"): never charged, never pay-per-session revenue, tagged Bonus.
+    /// Its own key, written only when true; set at creation and kept by every
+    /// save, Regenerate and a plan that moves on (it is the session's, not the
+    /// plan's). An older build ignores it and would charge a mark made there.
+    var bonus = false
     
     init(warmupDrillIds: [UUID] = [], skillDrillIds: [UUID] = [], gameDrillIds: [UUID] = [],
          warmupMinutes: Int = 30, skillsMinutes: Int = 30, gameMinutes: Int = 30, notes: String? = nil,
@@ -162,7 +169,7 @@ struct SessionCurriculum: Codable, Hashable {
 
     private enum CodingKeys: String, CodingKey {
         case warmupDrillIds, skillDrillIds, gameDrillIds, warmupMinutes, skillsMinutes, gameMinutes, notes, plays
-        case coachIds, teamId, shooting, tracked, gamePlan, rules, guide, guideRatings, clips, prep, refundedAthletes
+        case coachIds, teamId, shooting, tracked, gamePlan, rules, guide, guideRatings, clips, prep, refundedAthletes, bonus
     }
 
     init(from decoder: Decoder) throws {
@@ -186,6 +193,7 @@ struct SessionCurriculum: Codable, Hashable {
         clips = (try? c.decodeIfPresent([SessionClip].self, forKey: .clips)) ?? []
         prep = try? c.decodeIfPresent(GamePrep.self, forKey: .prep)
         refundedAthletes = (try? c.decodeIfPresent([UUID].self, forKey: .refundedAthletes)) ?? []
+        bonus = (try? c.decodeIfPresent(Bool.self, forKey: .bonus)) ?? false
     }
 
     func encode(to encoder: Encoder) throws {
@@ -209,6 +217,16 @@ struct SessionCurriculum: Codable, Hashable {
         if !clips.isEmpty { try c.encode(clips, forKey: .clips) }
         if let prep, !prep.isEmpty { try c.encode(prep, forKey: .prep) }
         if !refundedAthletes.isEmpty { try c.encode(refundedAthletes, forKey: .refundedAthletes) }
+        if bonus { try c.encode(true, forKey: .bonus) }
+    }
+
+    /// The bonus shooting plan: 5-Spot Threes, 5-Spot Twos and Free Throws
+    /// as Skills for the whole length.
+    static func bonusShooting(minutes: Int) -> SessionCurriculum {
+        var plan = SessionCurriculum(skillDrillIds: [ShootingDrill.threes, .twos, .freeThrows].map(\.drillId),
+                                     warmupMinutes: 0, skillsMinutes: minutes, gameMinutes: 0)
+        plan.bonus = true
+        return plan
     }
     
     var totalDrillCount: Int { warmupDrillIds.count + skillDrillIds.count + gameDrillIds.count }

@@ -2281,6 +2281,35 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   opening its session, Share statement's share sheet), Log session; the
   iPhone 17 Pro: Log session. NOT seen: a pay-as-you-go card or statement,
   the profile opening from a Hub row, Chinese, light mode.
+  BONUS SHOOTING SESSIONS (12 Dec 2026, Luther: "bonus shooting sessions
+  that last an hour or an hour and a half … aren't deducted from the total
+  contract bundle … the bonus tag in the session page … preloaded in the
+  plan with 3pts, 2pts and free throws tracked drills"). Log / Schedule
+  opens with Regular session | Bonus shooting (`logSession.kind`); Bonus
+  offers 60 · 90 only, the line reads "Bonus · not deducted · N left", the
+  footer says what the plan holds. NO SCHEMA CHANGE: `SessionCurriculum.
+  bonus` (its own key, written only when true; tolerant decode;
+  StoredJSON's optional keys). `SessionCurriculum.bonusShooting(minutes:)`
+  = Skills [5-Spot Threes, 5-Spot Twos, Free Throws] (ShootingDrill
+  drillIds), the whole length as Skills. NEVER CHARGED: `sessionIsBilled`
+  is false for a bonus session, so the one redemption authority skips it
+  (present, inferred or marked absence alike); pay-as-you-go revenue
+  (coachRevenue, revenueEvents, revenueMonthsWithActivity) and
+  `AttendanceStatementDocument.paygSessions` leave it out. It STAYS BONUS:
+  whole-session saves keep the stored flag (keepLiveFields), the page
+  refresh copies it, Regenerate keeps it, a plan that moves on (either
+  way) leaves each session its own flag. ON SCREEN: `BonusBadge` (gift,
+  "Bonus" / 赠送, pink; FormatBadge.swift, `session.bonus`) beside the
+  format pill in the session header (both layouts); the contract card's
+  history adds bonus sessions attended, tagged, footer "Bonus sessions are
+  not deducted"; unmarked rows carry the tag too. An OLDER BUILD ignores the
+  flag and would charge a mark made there. Seen on the iPad mini: the
+  choice and lengths, the card's tagged row (balance unchanged), the
+  session header's tag and the preloaded plan. NOT seen: a real Log tap
+  creating one (the gallery sheet does not close; covered by
+  BonusSessionTests), Chinese. DEBUG HOOPWISE_DEMO_CLIENTS=1 now also writes
+  a 90-minute bonus session for the second sample client. Tests:
+  BonusSessionTests.
 - (HISTORY, replaced 11 Dec) THE HUB AS A QUIET LIST (8 Dec 2026, Luther, picking direction A of two
   canvas mockups — claude.ai/artifact/B7Kb8dDVmJK6HBJs2nkveZ — after calling
   the icons "absolutely tasteless", the header "massive" and the
@@ -8153,6 +8182,63 @@ Tests: SearchTextTests.
   a class and a glossary entry. NOT seen: a real photo, a device, the Mac's
   Spotlight, Siri speaking (intents covered by tests), the switch on screen.
 Tests: SpotlightIndexTests.
+
+## One enrolment per athlete; attendance read from the sessions (12 Dec 2026, Luther)
+Qí Dōng Dōng was present on 4 Nov; the Quick Peep said 11 attended, Attendance
+History listed 3 in eleven months. Then: "why do so many students have 2 to 3
+contracts … consolidate if that doesn't compromise data … keep private + group
+separate … the group contract should display useful data on attendance … quickly
+change an attended session into excused … overview and clarity".
+- THE HISTORY BUG: AttendedSessionsListView read `bundleSessionIds` of the
+  NEWEST contract (`attendedSessionDetails`, deleted) — what was CHARGED. A group
+  enrolment with no balance is never charged, so it held only what the launch
+  rewrite deleted in October had last written. Services/AthleteAttendance.swift
+  (pure) reads the SESSION MARKS: one entry per session that started and
+  happened where the athlete has a mark, or was expected and has none (only
+  from their first mark on — classes before they joined are not gaps); `mark` =
+  the effective mark (inferred absence shown), `totals` = attended / excused /
+  absent / not marked + rate (present over recorded marks, AttendanceMath's
+  rule). The profile's "Done" reads it too.
+- THE DUPLICATE CONTRACTS: `ensureDefaultContractsForAllStudents` ran at every
+  launch and made an "Auto-created tracking contract" (group, no balance) for an
+  athlete with none — before iCloud had delivered theirs on a fresh install or
+  for an athlete just synced. A copy of the iPhone store (11 Dec 2026): 229
+  contracts for 183 athletes, 28 with 2–3 identical enrolments made at the same
+  minutes (13 / 20 Feb, then one a device for athletes added in Nov). The sweep
+  and `getOrCreateDefaultContract` are DELETED. An athlete on a class with no
+  group contract shows a "Group enrollment" row on the profile
+  (`athlete.groupEnrollment`) that opens the sheet to make one.
+- CONSOLIDATION (Services/ContractConsolidation.swift, pure plan + the writer
+  `consolidateGroupContracts`, scheduled after both refreshes, debounced 3 s,
+  once in 5 min): an athlete's GROUP contracts with NO BALANCE (bundleSize 0)
+  fold into one. Never private contracts (two bundles are two purchases), never
+  a group balance. Survivor = earliest created, then smallest id — the same on
+  every device, so two devices never delete each other's. It takes the union of
+  charged ids, payments and consents, the earliest joined / handover dates,
+  every distinct note, a class when it had none; written straight onto its row
+  (updateContract's auto-enrol would put a child back on a class they left),
+  then the others deleted, one save. Dry run on the store copy: 28 athletes, 45
+  contracts folded, none holding a payment, consent or handover date.
+- THE GROUP CONTRACT SHEET (AddEditContractSheet, kind .group): OVERVIEW
+  (Attended · Excused · Absent · Not marked, rate, classes, last attended, the
+  balance), NOT MARKED (ended, expected, no mark), ATTENDANCE (the latest 12,
+  Show all) — each row the roster's own control (Excused · — · Present) writing
+  through setStudentAttendanceState at once, a long-press menu, and on a balance
+  "1 session used · Refund" (refundAndRemember); a row opens the session. Then
+  Enrolment (joined date), the balance, documents (no statement for an enrolment
+  without a balance — it would print the legacy charged list), notes, the kind.
+  The old "Sessions deducted" list is not shown for group contracts.
+- ATTENDANCE HISTORY (AttendedSessionsListView, rebuilt): All time by default
+  (period menu `attendance.range`), the summary, a filter (`attendance.show`),
+  month sections, the same editable rows (Views/Students/
+  AthleteAttendanceViews.swift: AthleteAttendanceSummary / Row / Sections). The
+  link on the profile shows always.
+- DELETED with it: Edit Athlete's ContractEditSheet and its contract section
+  (defined, never shown).
+- NOT CHANGED: the Quick Peep's Contract Status card; `isSessionRedeemed` still
+  reads every contract's list (legacy ids on a no-balance enrolment can still
+  block a group balance from charging that session — pre-existing).
+Tests: ContractConsolidationTests.
 
 ## Build commands — ALWAYS through ~/.claude/bin/xcb (4 Dec 2026, Luther)
 The Mac has 16 GB. On 4 Dec 2026 three Claude sessions built at once: five

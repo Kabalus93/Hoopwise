@@ -87,3 +87,26 @@ struct FormatBadge: View {
     }
     .padding()
 }
+
+/// The BONUS tag (12 Dec 2026, Luther): a bonus shooting session, never
+/// charged. Drawn like a compact FormatBadge, beside it.
+struct BonusBadge: View {
+    var size: CGFloat = 10
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Image(systemName: "gift.fill")
+                .font(.system(size: size, weight: .semibold))
+            Text(isChinese ? "赠送" : "Bonus")
+                .font(.system(size: size, weight: .semibold))
+                .lineLimit(1)
+        }
+        .foregroundStyle(Color.pink)
+        .padding(.horizontal, 7)
+        .padding(.vertical, 4)
+        .background(Capsule().fill(Color.pink.opacity(0.14)))
+        .accessibilityLabel(isChinese ? "赠送课" : "Bonus session")
+        .accessibilityIdentifier("session.bonus")
+    }
+}

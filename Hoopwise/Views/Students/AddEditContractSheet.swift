@@ -30,6 +30,8 @@ struct AddEditContractSheet: View {
     @State private var newPaymentAmount: Double = 0
     @State private var newPaymentDate: Date = Date()
     @State private var shareURL: URL?
+    @State private var openedSession: SessionEvent?
+    @State private var showsAllRecent = false
 
     private var isChinese: Bool {
         LocalizationManager.shared.currentLanguage == .chinese
@@ -52,10 +54,10 @@ struct AddEditContractSheet: View {
         }
     }
 
-    init(studentId: UUID, existing: Contract? = nil) {
+    init(studentId: UUID, existing: Contract? = nil, kind: ContractKind? = nil) {
         self.studentId = studentId
         self.existing = existing
-        _kind = State(initialValue: existing?.kind ?? .privatePayPerSession)
+        _kind = State(initialValue: existing?.kind ?? kind ?? .privatePayPerSession)
         _enrollmentDate = State(initialValue: existing?.enrollmentDate ?? Date())
         _pricePerSession = State(initialValue: existing?.pricePerSession ?? 0)
         _bundleSize = State(initialValue: max(existing?.bundleSize ?? 10, 1))
@@ -90,21 +92,36 @@ struct AddEditContractSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                kindSection
-                fieldsSection
-                if kind != .group {
+                if kind == .group {
+                    // A GROUP ENROLMENT IS ITS ATTENDANCE (12 Dec 2026, Luther:
+                    // "display useful data on attendance … quickly change an
+                    // attended session into excused … overview and clarity").
+                    groupOverviewSection
+                    groupAttendanceSections
+                    fieldsSection
+                    documentsSection
+                    notesSection
+                    kindSection
+                } else {
+                    kindSection
+                    fieldsSection
                     paymentsSection
                     travelSection
+                    redeemedSection
+                    documentsSection
+                    notesSection
                 }
-                redeemedSection
-                documentsSection
-                notesSection
                 if existing != nil { dangerSection }
+            }
+            .navigationDestination(item: $openedSession) { event in
+                FlightySessionPageView(session: event, accessMode: .architect)
             }
             .sheet(item: $shareURL) { url in
                 DocumentShareSheet(url: url)
             }
-            .navigationTitle(existing == nil
+            .navigationTitle(kind == .group
+                             ? (isChinese ? "训练班报名" : "Group Enrollment")
+                             : existing == nil
                              ? (isChinese ? "新合同" : "New Contract")
                              : (isChinese ? "编辑合同" : "Edit Contract"))
             .navigationBarTitleDisplayModeCompat(.inline)
@@ -122,6 +139,115 @@ struct AddEditContractSheet: View {
     }
 
     // MARK: - Sections
+
+    // MARK: Group: overview and attendance
+
+    /// Every group session this athlete was marked at, or expected at and not
+    /// marked — private lessons are their own contract's. Read from the
+    /// sessions (AthleteAttendance), newest first.
+    private var groupEntries: [AthleteAttendance.Entry] {
+        AthleteAttendance.entries(for: studentId,
+                                  sessions: dataManager.sessionEvents,
+                                  programs: dataManager.programs,
+                                  include: { !dataManager.eventIsPrivate($0) })
+    }
+
+    private var liveContract: Contract? { existing.map { dataManager.storedContract($0) } }
+
+    private var groupOverviewSection: some View {
+        let entries = groupEntries
+        let totals = AthleteAttendance.totals(entries)
+        return Section {
+            AthleteAttendanceSummary(totals: totals)
+            if !studentClasses.isEmpty {
+                LabeledContent(isChinese ? "训练班" : "Classes") {
+                    Text(studentClasses.map { $0.resolvedDisplayName(in: dataManager.programs) }
+                            .joined(separator: isChinese ? "、" : ", "))
+                        .multilineTextAlignment(.trailing)
+                }
+            }
+            if let last = entries.first(where: { $0.mark == .present }) {
+                LabeledContent(isChinese ? "最近出席" : "Last attended") {
+                    Text(last.session.startTime.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
+                }
+            }
+            if let live = liveContract, live.hasSessionBalance, let left = live.bundleRedemptionsRemaining {
+                LabeledContent(isChinese ? "剩余课时" : "Sessions left") {
+                    Text(isChinese ? "\(left) · 已用 \(live.bundleSessionIds.count)/\(live.bundleSize)"
+                                   : "\(left) · \(live.bundleSessionIds.count) of \(live.bundleSize) used")
+                        .monospacedDigit()
+                        .foregroundStyle(left <= 1 ? .orange : .primary)
+                }
+            }
+        } header: {
+            Text(isChinese ? "概览" : "Overview")
+        }
+    }
+
+    @ViewBuilder
+    private var groupAttendanceSections: some View {
+        let entries = groupEntries
+        let unmarked = entries.filter(\.needsMark)
+        let marked = entries.filter { !$0.needsMark }
+        let recent = showsAllRecent ? marked : Array(marked.prefix(12))
+        if !unmarked.isEmpty {
+            Section {
+                ForEach(unmarked) { entry in groupRow(entry) }
+            } header: {
+                Text(isChinese ? "未记考勤 · \(unmarked.count)" : "Not marked · \(unmarked.count)")
+            } footer: {
+                Text(isChinese ? "这些课已结束，但没有为该学员记录考勤。"
+                               : "These sessions have ended with no mark for this athlete.")
+            }
+            .accessibilityIdentifier("contract.group.unmarked")
+        }
+        Section {
+            if recent.isEmpty {
+                Text(isChinese ? "还没有考勤记录。" : "No attendance recorded yet.")
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(recent) { entry in groupRow(entry) }
+                if marked.count > recent.count {
+                    Button(isChinese ? "显示全部 \(marked.count) 节" : "Show all \(marked.count) sessions") {
+                        showsAllRecent = true
+                    }
+                    .accessibilityIdentifier("contract.group.showAll")
+                }
+            }
+        } header: {
+            Text(isChinese ? "考勤" : "Attendance")
+        } footer: {
+            Text(liveContract?.hasSessionBalance == true
+                 ? (isChinese ? "更改即时保存。出席和缺席扣 1 课时，请假和未记录不扣；改为请假不会自动退回，需点“退回”。"
+                              : "Changes save at once. Present and absent use a session, excused and not marked do not; changing a charged session to excused does not return it — tap Refund.")
+                 : (isChinese ? "更改即时保存，与在课程名单中更改相同。"
+                              : "Changes save at once, the same as on the session's roster."))
+        }
+        .accessibilityIdentifier("contract.group.attendance")
+    }
+
+    private func groupRow(_ entry: AthleteAttendance.Entry) -> some View {
+        let charged = liveContract.map { $0.hasSessionBalance && $0.bundleSessionIds.contains(entry.session.id) } ?? false
+        return AthleteAttendanceRow(
+            entry: entry,
+            className: className(of: entry.session),
+            isCharged: charged,
+            onChange: { mark in
+                dataManager.setStudentAttendanceState(sessionId: entry.session.id,
+                                                      studentId: studentId, state: mark.triState)
+            },
+            onRefund: charged ? {
+                dataManager.refundAndRemember(sessionId: entry.session.id, studentId: studentId)
+            } : nil,
+            onOpen: { openedSession = entry.session })
+    }
+
+    private func className(of session: SessionEvent) -> String {
+        if let pid = session.programId, let program = dataManager.programs.first(where: { $0.id == pid }) {
+            return program.resolvedDisplayName(in: dataManager.programs)
+        }
+        return session.title
+    }
 
     private var kindSection: some View {
         Section {
@@ -195,28 +321,15 @@ struct AddEditContractSheet: View {
 
         case .group:
             Section {
-                if studentClasses.isEmpty {
-                    Text(isChinese ? "尚未加入任何训练班。" : "Not on any class roster yet.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                } else {
-                    ForEach(studentClasses) { program in
-                        LabeledContent {
-                            Text(program.ageGroup.rawValue)
-                        } label: {
-                            Text(program.resolvedDisplayName(in: dataManager.programs))
-                        }
-                    }
-                }
                 DatePicker(isChinese ? "加入日期" : "Joined date",
                            selection: $enrollmentDate,
                            displayedComponents: .date)
             } header: {
-                Text(isChinese ? "训练班" : "Classes")
+                Text(isChinese ? "报名" : "Enrolment")
             } footer: {
-                Text(isChinese
-                     ? "来自训练班名单。在训练班页面中添加或移除学员。"
-                     : "From the class rosters. Add or remove the student on the class's page.")
+                Text(studentClasses.isEmpty
+                     ? (isChinese ? "尚未加入任何训练班。在训练班页面中添加学员。" : "Not on any class roster yet. Add the athlete on the class's page.")
+                     : (isChinese ? "训练班来自名单。在训练班页面中添加或移除学员。" : "Classes come from the rosters. Add or remove the athlete on the class's page."))
             }
 
             Section {
@@ -418,11 +531,15 @@ struct AddEditContractSheet: View {
     private var documentsSection: some View {
         if let existing {
             Section {
-                Button {
-                    exportStatement(existing)
-                } label: {
-                    Label(isChinese ? "出席与账户结算单" : "Attendance & Account Statement",
-                          systemImage: "doc.text")
+                // The statement lists the sessions a balance was charged for —
+                // an enrolment with no balance has none.
+                if existing.kind != .group || existing.hasSessionBalance {
+                    Button {
+                        exportStatement(existing)
+                    } label: {
+                        Label(isChinese ? "出席与账户结算单" : "Attendance & Account Statement",
+                              systemImage: "doc.text")
+                    }
                 }
                 Button {
                     exportAgreement(existing, blank: false)
