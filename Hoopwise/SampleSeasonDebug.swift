@@ -101,6 +101,7 @@ enum SampleSeason {
         guard ScreenshotStore.isActive, isWanted else { return }
         UserDefaults.standard.set(true, forKey: "hasOnboarded")
         fillOrganization(dm)
+        demoClients(dm)
 
         if dm.programs.contains(where: { $0.id == programId }) {
             let newest = dm.sessionEvents
@@ -131,6 +132,31 @@ enum SampleSeason {
         fill(\.email, "hello@riverside.example")
         fill(\.website, "riverside.example")
         if org != before { dm.saveOrganization(org, logo: OrganizationStore.logoData) }
+    }
+
+    /// HOOPWISE_DEMO_CLIENTS=1 gives three sample athletes a private bundle
+    /// (3 of 10 left, 2 of 8 left — the orange case — and 22 of 30), so the
+    /// Hub's client rings can be looked at; =clear takes them away. Demo
+    /// store only (the seed's own guard); fixed ids, written once.
+    private static func demoClients(_ dm: DataManager) {
+        let mode = ProcessInfo.processInfo.environment["HOOPWISE_DEMO_CLIENTS"] ?? ""
+        let plans = [(size: 10, used: 7), (size: 8, used: 6), (size: 30, used: 8)]
+        let ids = plans.indices.map { id(300 + $0) }
+        if mode == "clear" {
+            for contract in dm.contracts where ids.contains(contract.id) { dm.deleteContract(contract) }
+            return
+        }
+        guard mode == "1" else { return }
+        let bought = Calendar.current.date(byAdding: .day, value: -20, to: Date()) ?? Date()
+        for (i, plan) in plans.enumerated() where !dm.contracts.contains(where: { $0.id == ids[i] }) {
+            let studentId = studentIds[i]
+            guard dm.students.contains(where: { $0.id == studentId }) else { continue }
+            let next = (dm.allContracts(for: studentId).map(\.contractNumber).max() ?? 0) + 1
+            dm.addContract(Contract(id: ids[i], studentId: studentId, contractNumber: next, kind: .privateBundle,
+                                    enrollmentDate: bought, pricePerSession: 300, bundleSize: plan.size,
+                                    bundlePurchaseDate: bought,
+                                    bundleSessionIds: (0..<plan.used).map { _ in UUID() }))
+        }
     }
 
     /// Deletes everything the sample wrote (its records carry fixed ids).

@@ -22,6 +22,9 @@ struct FlightyHubView: View {
     @State private var boardDrawing: DrillDrawing?
     @State private var previewPlay: JournalPlay?
     @State private var playCount = 0
+    /// The drill the Drills card draws: the coach's most recently drawn
+    /// drill, else a library drill with a bundled diagram.
+    @State private var previewDrill: DrillDrawing?
     // Search (the same search as Home's pull-down) and where it leads.
     @State private var showingSearch = false
     @State private var searchSession: SessionEvent?
@@ -82,8 +85,9 @@ struct FlightyHubView: View {
     // page's one hero (the drawing as it was left, Resume / New board);
     // STUDY — Film Study, Plays and Drills as three cards, each with a
     // picture of what is inside (the newest film with its cuts on a bar, the
-    // last play touched, a cone drill); CLIENTS — each running bundle with a
-    // segment a session left, Statement and Log session; REFERENCE —
+    // last play touched, a drill's diagram); CLIENTS — each running bundle
+    // as a ring round the photo, two across when wide, Statement and Log
+    // session; REFERENCE —
     // Glossary, Guide, Teams, Staff & venues as a quiet grid.
     private var hubColumn: some View {
         ScrollView(showsIndicators: false) {
@@ -205,6 +209,7 @@ struct FlightyHubView: View {
         let keys = [PlayActivity.pinned?.key, PlayActivity.lastEdited?.key, PlayActivity.lastOpened?.key].compactMap { $0 }
         let recent = keys.lazy.compactMap { key in plays.first { $0.planRef.key == key } }.first
         previewPlay = recent ?? plays.first { $0.conceptPart?.sortedSteps.first != nil }
+        previewDrill = HubDrillPreview.drawing(drills: dataManager.drills)
     }
 
     private var wide: Bool { horizontalSizeClass == .regular }
@@ -355,7 +360,10 @@ struct FlightyHubView: View {
                 NavigationLink(destination: DrillsLibraryView()) {
                     studyCard(title: isChinese ? "训练" : "Drills",
                               detail: isChinese ? "\(drills) 个训练" : "\(drills) drills") {
-                        ConeDrillPreview().background(JPalette.courtTile)
+                        JournalPlayDiagramView(diagram: previewDrill?.steps.first?.diagram ?? JournalPlayDiagram(),
+                                               court: previewDrill?.court ?? .half, compact: true)
+                            .padding(4)
+                            .background(JPalette.courtTile)
                     }
                 }
                 .studyCardStyle()
@@ -445,12 +453,30 @@ struct FlightyHubView: View {
                     .padding(.horizontal, 20)
                     .frame(minHeight: 64)
                 }
-                ForEach(shown) { line in
-                    if line.id != shown.first?.id { Divider().padding(.leading, wide ? 104 : 72) }
-                    clientRow(line)
+                if wide {
+                    // Two across, like the Reference grid (12 Dec 2026, Luther).
+                    let pairs = stride(from: 0, to: shown.count, by: 2).map { Array(shown[$0..<min($0 + 2, shown.count)]) }
+                    ForEach(Array(pairs.enumerated()), id: \.offset) { index, pair in
+                        if index > 0 { Divider() }
+                        HStack(spacing: 0) {
+                            clientRow(pair[0]).frame(maxWidth: .infinity)
+                            Divider()
+                            if pair.count > 1 {
+                                clientRow(pair[1]).frame(maxWidth: .infinity)
+                            } else {
+                                Color.clear.frame(maxWidth: .infinity)
+                            }
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
+                } else {
+                    ForEach(shown) { line in
+                        if line.id != shown.first?.id { Divider().padding(.leading, 76) }
+                        clientRow(line)
+                    }
                 }
                 if lines.count > shown.count {
-                    Divider().padding(.leading, wide ? 104 : 72)
+                    Divider().padding(.leading, wide ? 0 : 76)
                     Button { showingRevenueHistory = true } label: {
                         HStack {
                             Text(isChinese ? "查看全部 \(lines.count) 位客户" : "Show all \(lines.count) clients")
@@ -458,7 +484,7 @@ struct FlightyHubView: View {
                                 .foregroundStyle(Color.accentColor)
                             Spacer()
                         }
-                        .padding(.leading, wide ? 104 : 72)
+                        .padding(.leading, wide ? 22 : 76)
                         .padding(.trailing, 16)
                         .frame(minHeight: 48)
                         .contentShape(Rectangle())
@@ -486,32 +512,40 @@ struct FlightyHubView: View {
             }
         }()
         let low = !usedUp && left <= 2
-        let identity = Button { presentedClient = contract } label: {
-            HStack(spacing: wide ? 18 : 12) {
-                Group {
-                    if let student {
-                        StudentAvatarView(student: student, size: wide ? 66 : 44)
-                    } else {
-                        Circle().fill(Color.primary.opacity(0.1)).frame(width: wide ? 66 : 44, height: wide ? 66 : 44)
-                    }
+        // The bundle as a RING round the photo (12 Dec 2026, Luther: it was a
+        // strip of dashes beside the name): a segment a session, the ones
+        // left in colour, orange at two or fewer.
+        let photo: CGFloat = wide ? 58 : 44
+        let ringed = ZStack {
+            BundleRing(left: usedUp ? 0 : left, total: max(1, contract.bundleSize),
+                       tint: low ? .orange : .accentColor,
+                       lineWidth: wide ? 4 : 3.5)
+            Group {
+                if let student {
+                    StudentAvatarView(student: student, size: photo)
+                } else {
+                    Circle().fill(Color.primary.opacity(0.1)).frame(width: photo, height: photo)
                 }
-                .opacity(usedUp ? 0.55 : 1)
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text(student?.primaryDisplayName ?? "—")
-                            .font(wide ? .title3.weight(.semibold) : .headline)
-                            .foregroundStyle(usedUp ? .secondary : .primary)
-                            .lineLimit(1)
-                        Text(detail)
-                            .font(wide ? .subheadline : .footnote)
-                            .foregroundStyle(low ? Color.orange : .secondary)
-                            .lineLimit(1)
-                    }
-                    if !usedUp {
-                        SessionDashes(left: left, total: max(1, contract.bundleSize),
-                                      tint: low ? .orange : .accentColor)
-                            .frame(maxWidth: 300, alignment: .leading)
-                    }
+            }
+            .opacity(usedUp ? 0.55 : 1)
+        }
+        .frame(width: photo + (wide ? 16 : 14), height: photo + (wide ? 16 : 14))
+        let name = Text(student?.primaryDisplayName ?? "—")
+            .font(wide ? .title3.weight(.semibold) : .headline)
+            .foregroundStyle(usedUp ? .secondary : .primary)
+            .lineLimit(1)
+        let detailText = Text(detail)
+            .font(wide ? .subheadline : .footnote)
+            .foregroundStyle(low ? Color.orange : .secondary)
+            .lineLimit(1)
+        let identity = Button { presentedClient = contract } label: {
+            HStack(spacing: wide ? 14 : 12) {
+                ringed
+                // "N sessions left" beside the name, under it when the
+                // column is too narrow for both.
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 10) { name; detailText }
+                    VStack(alignment: .leading, spacing: 3) { name; detailText }
                 }
                 Spacer(minLength: 8)
             }
@@ -522,13 +556,13 @@ struct FlightyHubView: View {
 
         let actions = HStack(spacing: 10) {
             Button { exportStatement(contract) } label: {
-                Text(isChinese ? "对账单" : "Statement").clientButton(primary: false)
+                Text(isChinese ? "对账单" : "Statement").clientButton(primary: false, stretch: wide)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("hub.client.statement")
             if !usedUp {
                 Button { loggingClient = contract } label: {
-                    Text(isChinese ? "记录课时" : "Log session").clientButton(primary: true)
+                    Text(isChinese ? "记录课时" : "Log session").clientButton(primary: true, stretch: wide)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("hub.client.log")
@@ -537,21 +571,18 @@ struct FlightyHubView: View {
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 12)
+                    .frame(maxWidth: wide ? .infinity : nil)
             }
         }
 
-        Group {
-            if wide {
-                HStack(spacing: 12) { identity; actions }
-            } else {
-                VStack(alignment: .leading, spacing: 12) {
-                    identity
-                    actions.padding(.leading, 56)
-                }
-            }
+        // Wide: a cell of the two-column grid — photo and name, the two
+        // buttons sharing the cell's width under them. Phone: one column.
+        VStack(alignment: .leading, spacing: wide ? 16 : 12) {
+            identity
+            if wide { actions } else { actions.padding(.leading, 70) }
         }
-        .padding(.horizontal, wide ? 26 : 14)
-        .padding(.vertical, wide ? 20 : 14)
+        .padding(.horizontal, wide ? 22 : 14)
+        .padding(.vertical, wide ? 18 : 14)
     }
 
     private func exportStatement(_ contract: Contract) {
@@ -649,33 +680,37 @@ struct FlightyHubView: View {
 
 // MARK: - Hub pieces
 
-/// One dash a session in the bundle: the sessions left in colour, the ones
-/// used faint. A large bundle becomes one bar (dashes would turn to dust).
-private struct SessionDashes: View {
+/// A private bundle as a ring round the client's photo: one segment a
+/// session from the top, clockwise — the sessions left in colour, the ones
+/// used faint. A large bundle is one continuous arc (segments would turn
+/// to dust).
+private struct BundleRing: View {
     let left: Int
     let total: Int
     let tint: Color
+    let lineWidth: CGFloat
 
     var body: some View {
-        if total <= 24 {
-            HStack(spacing: 6) {
+        let style = StrokeStyle(lineWidth: lineWidth, lineCap: .round)
+        let share = CGFloat(min(left, total)) / CGFloat(max(1, total))
+        ZStack {
+            if total <= 24 {
+                // A gap between segments the size of the round caps plus air.
+                let gap = min(0.02, 0.3 / CGFloat(total))
                 ForEach(0..<total, id: \.self) { i in
-                    Capsule()
-                        .fill(i < left ? tint : Color.primary.opacity(0.1))
-                        .frame(height: 6)
+                    Circle()
+                        .trim(from: CGFloat(i) / CGFloat(total) + gap,
+                              to: CGFloat(i + 1) / CGFloat(total) - gap)
+                        .stroke(i < left ? tint : Color.primary.opacity(0.12), style: style)
                 }
+            } else {
+                Circle().stroke(Color.primary.opacity(0.12), style: style)
+                Circle().trim(from: 0, to: share).stroke(tint, style: style)
             }
-            .accessibilityHidden(true)
-        } else {
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Color.primary.opacity(0.1))
-                    Capsule().fill(tint).frame(width: geo.size.width * CGFloat(left) / CGFloat(total))
-                }
-            }
-            .frame(height: 6)
-            .accessibilityHidden(true)
         }
+        .rotationEffect(.degrees(-90))
+        .padding(lineWidth / 2)
+        .accessibilityHidden(true)
     }
 }
 
@@ -731,36 +766,35 @@ private struct FilmPreview: View {
     }
 }
 
-/// The Drills card's picture: a dribble line weaving through cones.
-private struct ConeDrillPreview: View {
-    var body: some View {
-        Canvas { context, size in
-            let w = size.width, h = size.height
-            let start = CGPoint(x: w * 0.14, y: h * 0.78)
-            let cones = [CGPoint(x: w * 0.36, y: h * 0.32), CGPoint(x: w * 0.56, y: h * 0.70),
-                         CGPoint(x: w * 0.78, y: h * 0.28)]
-            let end = CGPoint(x: w * 0.92, y: h * 0.55)
-            var path = Path()
-            path.move(to: start)
-            for p in cones { path.addLine(to: CGPoint(x: p.x, y: p.y + h * 0.04)) }
-            path.addLine(to: end)
-            context.stroke(path, with: .color(JPalette.shot.opacity(0.85)),
-                           style: StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round, dash: [0.1, 7]))
-            let r = min(w, h) * 0.075
-            for p in cones {
-                var cone = Path()
-                cone.move(to: CGPoint(x: p.x, y: p.y - r))
-                cone.addLine(to: CGPoint(x: p.x + r * 0.85, y: p.y + r * 0.7))
-                cone.addLine(to: CGPoint(x: p.x - r * 0.85, y: p.y + r * 0.7))
-                cone.closeSubpath()
-                context.fill(cone, with: .color(.orange))
+/// The Drills card's picture (12 Dec 2026, Luther: the drawn cone drill was
+/// "ugly"): a real drill diagram on the framed court, like the Plays card —
+/// the drill the coach drew most recently, else a library drill whose
+/// source shows its set-up. Read on appear, never through a @Query.
+enum HubDrillPreview {
+    @MainActor
+    static func drawing(drills: [DrillItem]) -> DrillDrawing? {
+        var newest: (date: Date, drawing: DrillDrawing)?
+        for drill in drills {
+            for media in drill.media where media.kind == .courtDiagram {
+                guard newest == nil || media.updatedAt > newest!.date,
+                      let drawing = DrillDrawingMedia.drawing(for: media),
+                      drawing.steps.first.map({ !$0.diagram.offense.isEmpty }) == true else { continue }
+                newest = (media.updatedAt, drawing)
             }
-            let dot = min(w, h) * 0.05
-            context.fill(Path(ellipseIn: CGRect(x: start.x - dot, y: start.y - dot, width: dot * 2, height: dot * 2)),
-                         with: .color(.primary))
         }
-        .accessibilityHidden(true)
+        return newest?.drawing ?? library
     }
+
+    /// The first library drill on a half court that reads at card size:
+    /// four to six players and three to six lines in its first step.
+    static let library: DrillDrawing? = {
+        let diagrams = ActivityLibrary.shared.plannable.compactMap(\.diagram)
+        let readable = diagrams.first { drawing in
+            guard drawing.court == .half, let step = drawing.steps.first?.diagram else { return false }
+            return (4...6).contains(step.offense.count) && (3...6).contains(step.actions.count)
+        }
+        return readable ?? diagrams.first
+    }()
 }
 
 private extension View {
@@ -782,11 +816,13 @@ private extension Text {
             .contentShape(Capsule())
     }
 
-    func clientButton(primary: Bool) -> some View {
+    func clientButton(primary: Bool, stretch: Bool = false) -> some View {
         font(.subheadline.weight(.semibold))
             .foregroundStyle(primary ? Color.white : Color.accentColor)
+            .lineLimit(1)
+            .minimumScaleFactor(0.85)
             .padding(.horizontal, 18)
-            .frame(minHeight: 40)
+            .frame(maxWidth: stretch ? .infinity : nil, minHeight: 40)
             .background(primary ? Color.accentColor : Color.accentColor.opacity(0.12), in: Capsule())
             .contentShape(Capsule())
     }

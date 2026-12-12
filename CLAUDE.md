@@ -2202,11 +2202,12 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   picture: Film Study (`hub.study`: the newest film's frame dimmed, a play
   button, its cuts as blue stretches on a timeline), Plays (`hub.plays`: the
   pinned / last edited / last opened play's first step, else the first drawn
-  play — fetched on appear, never a @Query), Drills (`hub.drills`: a drawn
-  cone drill); CLIENTS — header "N active bundles ›" opens Revenue
+  play — fetched on appear, never a @Query), Drills (`hub.drills`: a drill
+  diagram since 12 Dec — below); CLIENTS — header "N active bundles ›" opens Revenue
   (`hub.revenue`); a row per running bundle (nearest renewal first, then used
   up in 30 days dimmed with "Renew?"), photo, name, "N sessions left" (orange
-  at ≤ 2), ONE DASH A SESSION of the bundle (a bar beyond 24), STATEMENT
+  at ≤ 2), ONE DASH A SESSION of the bundle (a RING round the photo since
+  12 Dec — below), STATEMENT
   (`hub.client.statement` → AttendanceStatementDocument PDF share) and LOG
   SESSION (`hub.client.log` → SchedulePrivateSessionSheet(logging: true):
   today, starting an hour ago on the quarter hour, marked attended — its
@@ -2219,6 +2220,24 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   Classic; blank and in-progress board; Log Session sheet) and iPhone 17 Pro
   (dark, demo store). NOT seen: Chinese, the search on the Hub, Statement's
   share sheet, the Mac (the film room shows no Hub page).
+  THREE MARKUPS (12 Dec 2026, Luther, iPad): (1) the Drills card's drawn
+  cone drill was "Ugly" — it now draws a REAL DRILL DIAGRAM on the framed
+  court in the play theme, like the Plays card (`HubDrillPreview`): the
+  coach's most recently drawn drill (its newest `.courtDiagram` visual with
+  players on it), else the first half-court library drill whose diagram has
+  4–6 players and 3–6 lines in step 1 (Four Corners today); read on appear,
+  never a @Query. (2) The dash strip is gone: the bundle is a RING ROUND THE
+  CLIENT'S PHOTO (`BundleRing` — a segment a session from the top,
+  clockwise, those left in colour, orange at ≤ 2, one continuous arc beyond
+  24; a used-up bundle's ring is all faint), "N sessions left" beside the
+  name (under it when the column is too narrow). (3) In regular width the
+  clients sit TWO ACROSS in one glass card, like Reference — each cell the
+  ringed photo and name, then Statement and Log session sharing the cell's
+  width; an odd last cell is empty. The phone keeps one column. DEBUG
+  HOOPWISE_DEMO_CLIENTS=1 | clear (demo store with the sample season) gives
+  three sample athletes private bundles (3 of 10, 2 of 8, 22 of 30 left).
+  Seen on the iPad mini (dark, upright) and iPhone 17 Pro (dark). NOT seen:
+  light mode, landscape, a coach-drawn drill on the card, Chinese.
 - (HISTORY, replaced 11 Dec) THE HUB AS A QUIET LIST (8 Dec 2026, Luther, picking direction A of two
   canvas mockups — claude.ai/artifact/B7Kb8dDVmJK6HBJs2nkveZ — after calling
   the icons "absolutely tasteless", the header "massive" and the
