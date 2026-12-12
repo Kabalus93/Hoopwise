@@ -60,7 +60,7 @@ enum SessionType: String, Codable, CaseIterable {
 
     /// Scrimmages, game prep and team practice can have organization coaches
     /// on the floor.
-    var takesCoachesAsPlayers: Bool { self == .scrimmage || self == .gamePrep || self == .teamPractice }
+    var takesCoachesAsPlayers: Bool { self == .scrimmage || self == .gamePrep || self == .teamPractice || self == .game }
     
     var displayName: String {
         switch self {

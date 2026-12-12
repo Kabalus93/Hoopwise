@@ -386,8 +386,19 @@ struct SessionGamesTabView: View {
             return
         }
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
+        // The team's coaches play too (13 Dec 2026, Luther: a team of coaches
+        // played a scrimmage). A game scheduled before this had none on it.
+        let missingCoaches = dataManager.teamCoachIds(team).filter { !session.curriculum.coachIds.contains($0) }
+        if !missingCoaches.isEmpty {
+            session.curriculum.coachIds.append(contentsOf: missingCoaches)
+            onSave()
+        }
         let present = enrolledStudents.filter { session.actualAttendeeIds.contains($0.id) }
-        let pool = (present.isEmpty ? enrolledStudents : present).map(\.id)
+        // Coaches take no roll call: always in the pool.
+        let coaches = session.curriculum.coachIds
+        let pool = (present.isEmpty ? enrolledStudents : present).map(\.id) + coaches.filter { id in
+            !enrolledStudents.contains { $0.id == id }
+        }
         let teams = GameDay.teams(team: team, plan: session.curriculum.gamePlan ?? GamePlan(), pool: pool, chinese: isChinese)
         var newGame = SessionGame(
             sessionId: session.id,

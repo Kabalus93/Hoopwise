@@ -37,9 +37,10 @@ struct GameSheetFacts {
     static func make(session: SessionEvent, dataManager: DataManager, chinese: Bool) -> GameSheetFacts {
         let plan = session.curriculum.gamePlan ?? GamePlan()
         let team = session.curriculum.teamId.flatMap { id in dataManager.teams.first { $0.id == id } }
-        let roster = AttendanceMath.expectedIds(of: session, programs: dataManager.programs)
+        let kids = AttendanceMath.expectedIds(of: session, programs: dataManager.programs)
+        let roster = kids + session.curriculum.coachIds.filter { !kids.contains($0) }
         func name(_ id: UUID?) -> String {
-            guard let id, let s = dataManager.students.first(where: { $0.id == id }) else { return "" }
+            guard let s = dataManager.gamePerson(id) else { return "" }
             return s.primaryName(chinese: chinese)
         }
         var f = GameSheetFacts()

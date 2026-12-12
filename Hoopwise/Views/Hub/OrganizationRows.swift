@@ -224,3 +224,20 @@ extension StaffCoach {
         return player
     }
 }
+
+extension DataManager {
+    /// Anyone who can be on a game's floor: an athlete, else an organization
+    /// coach as a display-only player (`asGuestPlayer`).
+    func gamePerson(_ id: UUID?) -> Student? {
+        guard let id else { return nil }
+        if let s = students.first(where: { $0.id == id }) { return s }
+        return staffCoaches.first { $0.id == id }?.asGuestPlayer(dataManager: self)
+    }
+
+    /// A team's coaches (members of its roster who are organization coaches).
+    func teamCoachIds(_ team: Team) -> [UUID] {
+        team.playerIds.filter { id in
+            !students.contains { $0.id == id } && staffCoaches.contains { $0.id == id }
+        }
+    }
+}

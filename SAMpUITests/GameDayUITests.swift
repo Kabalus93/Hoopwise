@@ -29,8 +29,8 @@ final class GameDayUITests: XCTestCase {
     }
 
     /// Removes the test team and its game.
-    private func cleanUp(_ app: XCUIApplication) {
-        let rows = app.buttons.matching(identifier: "teams.row").matching(NSPredicate(format: "label CONTAINS 'UITest Gamers'"))
+    private func cleanUp(_ app: XCUIApplication, team: String = "UITest Gamers") {
+        let rows = app.buttons.matching(identifier: "teams.row").matching(NSPredicate(format: "label CONTAINS %@", team))
         while rows.firstMatch.waitForExistence(timeout: 3) {
             rows.firstMatch.tap()
             let plan = app.buttons["team.gameDay.plan"]
@@ -160,5 +160,63 @@ final class GameDayUITests: XCTestCase {
         app = launch()
         XCTAssertTrue(app.buttons["teams.new"].waitForExistence(timeout: 20))
         cleanUp(app)
+    }
+
+    /// A team of coaches (13 Dec 2026, Luther: the coaches played a scrimmage
+    /// as a team; the lineup said "The team has no athletes yet" and the
+    /// game had nobody to score).
+    func testCoachesOnTheTeamAreInTheLineupAndTheGame() {
+        continueAfterFailure = false
+        var app = launch()
+        XCTAssertTrue(app.buttons["teams.new"].waitForExistence(timeout: 20))
+        cleanUp(app, team: "UITest Coaches")
+
+        app.buttons["teams.new"].tap()
+        let name = app.textFields["team.form.name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap(); name.typeText("UITest Coaches")
+        app.buttons["team.form.save"].tap()
+        let row = app.buttons.matching(identifier: "teams.row").matching(NSPredicate(format: "label CONTAINS 'UITest Coaches'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.tap()
+        app.buttons["team.addPlayers"].tap()
+        let coach = app.staticTexts["Marcus Lee"].firstMatch
+        XCTAssertTrue(coach.waitForExistence(timeout: 5), "the sample season's head coach is offered")
+        coach.tap()
+        // The picker's confirm button reads "Add" (the team page's media + has an identifier).
+        app.buttons.matching(NSPredicate(format: "label == 'Add' AND identifier == ''")).firstMatch.tap()
+
+        let schedule = app.buttons["team.gameDay.schedule"]
+        for _ in 0..<4 where !schedule.exists || !schedule.isHittable { app.swipeUp() }
+        XCTAssertTrue(schedule.waitForExistence(timeout: 5))
+        schedule.tap()
+        let opponent = app.textFields["gameDay.opponent"]
+        XCTAssertTrue(opponent.waitForExistence(timeout: 5))
+        opponent.tap(); opponent.typeText("Visitors\n")
+        let players = app.buttons.matching(identifier: "gameDay.player")
+        XCTAssertEqual(players.count, 1, "the coach is in the lineup")
+        players.element(boundBy: 0).tap()
+        XCTAssertTrue(players.element(boundBy: 0).label.contains("Coach"), players.element(boundBy: 0).label)
+        XCTAssertTrue(players.element(boundBy: 0).label.contains("Starter 1"), players.element(boundBy: 0).label)
+        attach(app, "coach in the lineup")
+        app.buttons["gameDay.save"].tap()
+
+        XCTAssertTrue(app.buttons["team.gameDay.open"].waitForExistence(timeout: 5))
+        app.buttons["team.gameDay.open"].tap()
+        XCTAssertTrue(any(app, "gameDay.planCard").waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Marcus Lee"].firstMatch.exists, "the plan shows the coach starting")
+        attach(app, "plan with the coach")
+        app.buttons["Games"].firstMatch.tap()
+        let start = app.buttons.matching(NSPredicate(format: "label == 'Start the game'")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        start.tap()
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Marcus'")).firstMatch
+                        .waitForExistence(timeout: 8), "the coach is on the live screen")
+        attach(app, "live game with the coach")
+
+        app.terminate()
+        app = launch()
+        XCTAssertTrue(app.buttons["teams.new"].waitForExistence(timeout: 20))
+        cleanUp(app, team: "UITest Coaches")
     }
 }

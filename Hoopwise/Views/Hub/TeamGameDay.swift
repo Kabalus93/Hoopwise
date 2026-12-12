@@ -67,9 +67,14 @@ struct GameDaySheet: View {
         return next
     }
 
+    /// Everyone on the team who can play: athletes, then the team's
+    /// organization coaches as display-only players (13 Dec 2026, Luther: a
+    /// team of coaches played a scrimmage and could not be put in the lineup).
     private var athletes: [Student] {
-        team.playerIds.compactMap { id in dataManager.students.first { $0.id == id } }
+        let kids = team.playerIds.compactMap { id in dataManager.students.first { $0.id == id } }
+        return kids + coachIds.compactMap { dataManager.gamePerson($0) }
     }
+    private var coachIds: [UUID] { dataManager.teamCoachIds(team) }
 
     private var playbookSections: [(TeamPlaybook.Kind, [SessionPlayRef])] {
         let book = team.playbook
@@ -105,7 +110,7 @@ struct GameDaySheet: View {
 
                 Section {
                     if athletes.isEmpty {
-                        Text(isChinese ? "球队还没有学员。" : "The team has no athletes yet.")
+                        Text(isChinese ? "球队还没有球员。" : "The team has no players yet.")
                             .foregroundStyle(.secondary)
                     }
                     ForEach(athletes) { student in
@@ -346,7 +351,16 @@ struct GameDaySheet: View {
         return HStack(spacing: 12) {
             StudentAvatarView(student: student, size: 36)
             VStack(alignment: .leading, spacing: 1) {
-                Text(student.primaryDisplayName).foregroundStyle(.primary)
+                HStack(spacing: 6) {
+                    Text(student.primaryDisplayName).foregroundStyle(.primary)
+                    if coachIds.contains(student.id) {
+                        Text(isChinese ? "教练" : "Coach")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 6).padding(.vertical, 2)
+                            .background(Capsule().fill(Color.indigo))
+                    }
+                }
                 if let second = student.secondaryNameLine {
                     Text(second).font(.caption).foregroundStyle(.secondary)
                 }
@@ -404,11 +418,15 @@ struct GameDaySheet: View {
             session.startTime = start
             session.endTime = start.addingTimeInterval(TimeInterval(minutes * 60))
             session.location = place.isEmpty ? nil : place
+            for id in coachIds where !session.curriculum.coachIds.contains(id) {
+                session.curriculum.coachIds.append(id)
+            }
             dataManager.updateSessionEvent(session)
             onSaved(session)
         } else {
             var curriculum = SessionCurriculum()
             curriculum.teamId = team.id
+            curriculum.coachIds = coachIds
             curriculum.gamePlan = plan
             curriculum.plays = plays
             let result = dataManager.createSession(SessionCreation.Intent(
@@ -418,7 +436,7 @@ struct GameDaySheet: View {
                 durationMinutes: minutes,
                 title: title,
                 location: place.isEmpty ? nil : place,
-                roster: athletes.map(\.id),
+                roster: athletes.map(\.id).filter { !coachIds.contains($0) },
                 curriculum: curriculum,
                 createdByCoachId: dataManager.loggedInCoachId))
             onSaved(result.session)
@@ -435,7 +453,7 @@ struct GameDayLineupStrip: View {
     var showsNames = false
 
     var body: some View {
-        let people = starters.compactMap { id in dataManager.students.first { $0.id == id } }
+        let people = starters.compactMap { dataManager.gamePerson($0) }
         HStack(alignment: .top, spacing: showsNames ? 12 : -8) {
             ForEach(people) { student in
                 VStack(spacing: 4) {
@@ -469,14 +487,21 @@ struct SessionGamePlanCard: View {
     private var team: Team? { session.curriculum.teamId.flatMap { id in dataManager.teams.first { $0.id == id } } }
     private var plan: GamePlan { session.curriculum.gamePlan ?? GamePlan() }
     private var tint: Color { team.map { Color(hex: $0.colorHex) } ?? .red }
-    private var roster: [UUID] { AttendanceMath.expectedIds(of: session, programs: dataManager.programs) }
-    private func student(_ id: UUID?) -> Student? { id.flatMap { id in dataManager.students.first { $0.id == id } } }
+    /// The athletes expected, then the coaches on the floor.
+    private var roster: [UUID] {
+        let kids = AttendanceMath.expectedIds(of: session, programs: dataManager.programs)
+        return kids + session.curriculum.coachIds.filter { !kids.contains($0) }
+    }
+    private func student(_ id: UUID?) -> Student? { dataManager.gamePerson(id) }
 
     /// Roll call has started: someone carries a mark.
     private var rollCallStarted: Bool {
         !session.actualAttendeeIds.isEmpty || !session.excusedAbsences.isEmpty || !session.unexcusedAbsences.isEmpty
     }
-    private func notHere(_ id: UUID) -> Bool { rollCallStarted && !session.actualAttendeeIds.contains(id) }
+    /// Coaches take no roll call, so they are never "not here".
+    private func notHere(_ id: UUID) -> Bool {
+        rollCallStarted && !session.curriculum.coachIds.contains(id) && !session.actualAttendeeIds.contains(id)
+    }
 
     var body: some View {
         let hasOpponent = !plan.opponentNotes.isEmpty || !plan.cleanThreats.isEmpty
