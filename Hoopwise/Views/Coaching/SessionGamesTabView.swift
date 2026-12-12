@@ -57,7 +57,7 @@ struct SessionGamesTabView: View {
 
     
     private var isIPad: Bool {
-        UIDevice.current.userInterfaceIdiom == .pad && horizontalSizeClass == .regular
+        horizontalSizeClass == .regular
     }
     
     @State private var gameToDelete: SessionGame?

@@ -337,7 +337,7 @@ struct StudentIntelligenceListView: View {
 
     private var shouldUseSplitView: Bool {
         #if os(iOS)
-        return UIDevice.current.userInterfaceIdiom == .pad && horizontalSizeClass == .regular
+        return horizontalSizeClass == .regular
         #else
         return false
         #endif

@@ -252,6 +252,49 @@ bundle consuming sessions is an open money decision (see RESTRUCTURE.md).
   mini is the iPad he uses and the narrowest regular width. The iPad Air 13
   M4 sim's demo store is nearly empty — data-dependent tests fail there.
 
+## iPhone Duo (12 Dec 2026, Luther: "the duo version of hoopwise … not just an adaptation but a conscious effort to make it the best version")
+Apple's foldable iPhone. Test on the `iPhone Duo` simulator 983E03DF-6D44-4441-
+A1C4-7F86550236FD (demo-store marker set, sample season seeded); drive the
+hinge with the simulator tool's duo_pose / duo_hinge; the app-resizability
+skill is in ~/.claude/skills.
+- THE DEVICE: folded, the outer screen is 466 × 678 pt — Hoopwise is the
+  phone app there, untouched. Open, the inner screen is 951 × 669 pt on its
+  side (669 × 951 upright), the idiom is still .phone, the horizontal size
+  class is REGULAR, and it folds like a BOOK down the middle (the hinge at the
+  screen's middle, x ≈ 476 — the outer screen is half the inner one's width;
+  NOT verified on a real device). iOS draws the status bar and the tab bar as
+  a COLUMN down the right edge (≈ 84 pt), so the content's middle is ~40 pt
+  left of the fold. Half-open draws exactly like open: iOS gives an app no
+  hinge angle or posture.
+- IDIOM CHECKS GONE (Apple: ask about room, not the device): the Quick Peep,
+  the Athletes split view, the Games tab and the live game read
+  `horizontalSizeClass == .regular` alone (they also required `.pad`, so the
+  open Duo got phone screens). Side effect: a Pro Max on its side gets them
+  too, like every other regular-width page already did. The two Scribble
+  checks still ask for .pad (a Pencil question, not room).
+- THE SPREAD: `BookSpread` (Utilities/BookSpread.swift) — a window ≥ 860 pt
+  wide and 600–720 pt tall is an open Duo on its side (no iPad window is
+  under 744 pt tall; a phone on its side is under 450), never on the Mac;
+  `BookSpreadReader` / `.readingBookSpread($window)` reads the page's own
+  window from a UIKit probe (window size, the page's x in it, its width —
+  never UIScreen / UIApplication); `Window.isSpread` also needs the page to
+  fill ≥ 80 % of the window, so a popup is never a spread; `Window.fold` /
+  `rightPage` put the gutter ON the fold. DEBUG HOOPWISE_BOOK_SPREAD=1 forces
+  it on any simulator, =0 turns it off. Tests: BookSpreadTests.
+- SESSION PAGE (first spread): the Mac workspace (`macWorkspace`) with
+  `isWorkspace` true on a spread — the plan / games / notes on the left page,
+  the roster (phone list, swipes) on the right page from the fold
+  (`session.spread`), under `bookHeader` (`session.spread.header`): the hero's
+  class colour and court at ~95 pt (was 200 of the 669): title and where on
+  the left page, status / format / date / time on the right. Folding and
+  unfolding switch in place, same tab. Seen on the simulator: on its side,
+  folded, upright (upright keeps the ordinary wide page).
+- NEXT (agreed with Luther, in this order after the session page): Sessions
+  (month | day), Athletes (list = left page, profile = right page), the live
+  game's bottom bar fitting 669 pt, then Plays / Coach board / Film Study
+  (court or video | tools), the Quick Peep on the right page. Upright (fold
+  across the middle) is an open idea — top page / bottom page.
+
 ## The Mac app IS the iPad app — Mac Catalyst (6 November 2026, Luther)
 "Make this a Mac app: everything as it is for the iPad — views, aesthetic,
 functionality." The app target has SUPPORTS_MACCATALYST = YES (SUPPORTED_

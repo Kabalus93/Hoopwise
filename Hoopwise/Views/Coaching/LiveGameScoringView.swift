@@ -108,7 +108,7 @@ struct LiveGameScoringView: View {
     private let isChinese = LocalizationManager.shared.currentLanguage == .chinese
     
     private var isIPad: Bool {
-        UIDevice.current.userInterfaceIdiom == .pad && horizontalSizeClass == .regular
+        horizontalSizeClass == .regular
     }
 
     private var scheme: GameScoringScheme { GameScoringScheme(rawValue: schemeRaw) ?? .tapMiss }

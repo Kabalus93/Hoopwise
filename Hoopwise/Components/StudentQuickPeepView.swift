@@ -39,7 +39,7 @@ struct StudentQuickPeepView: View {
     @State private var showingEditStudent = false
     
     private var isIPad: Bool {
-        UIDevice.current.userInterfaceIdiom == .pad && horizontalSizeClass == .regular
+        horizontalSizeClass == .regular
     }
     
 

@@ -126,7 +126,13 @@ struct FlightySessionPageView: View {
     /// billboard — a compact header, the work (plan · games · notes) on the
     /// left and the roster always in sight on the right.
     @State private var workspaceWidth: CGFloat = 0
-    private var isWorkspace: Bool { FilmRoom.isOn && workspaceWidth >= 860 }
+    /// AN OPEN iPHONE DUO (12 Dec 2026, Luther: "session first"): the same
+    /// workspace as a two-page spread — the plan on the left page, the roster
+    /// on the right one from the fold, under a low header in the class's
+    /// colour (BookSpread). Folded, the page is the phone page again, in place.
+    @State private var spreadWindow = BookSpread.Window()
+    private var isBookSpread: Bool { spreadWindow.isSpread }
+    private var isWorkspace: Bool { (FilmRoom.isOn && workspaceWidth >= 860) || isBookSpread }
     /// DEBUG HOOPWISE_NOTES_WIDE_AT=<pt> moves the threshold (checking the
     /// wide layout on an iPad simulator in portrait).
     private var notesWideAt: CGFloat {
@@ -255,6 +261,9 @@ struct FlightySessionPageView: View {
     private var macWorkspace: some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         return VStack(spacing: 0) {
+            if isBookSpread {
+                bookHeader
+            } else {
             // Compact header: the title and its facts on one band, room left
             // for the floating back and ⋯ buttons.
             VStack(alignment: .leading, spacing: 6) {
@@ -286,6 +295,7 @@ struct FlightySessionPageView: View {
             .padding(.top, floatingButtonsTop).padding(.bottom, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
             Rectangle().fill(Color.filmInk.opacity(0.08)).frame(height: 1)
+            }
 
             HStack(alignment: .top, spacing: 0) {
                 // The work.
@@ -321,14 +331,81 @@ struct FlightySessionPageView: View {
                         attendanceTab
                     }
                 }
-                .frame(width: workspaceWidth >= 1100 ? 400 : 340)
+                .frame(width: rosterColumnWidth)
                 .frame(maxHeight: .infinity, alignment: .top)
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("session.workspace.roster")
             }
         }
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("session.workspace")
+        .accessibilityIdentifier(isBookSpread ? "session.spread" : "session.workspace")
+    }
+
+    /// The roster column: on a Duo the right page, from the fold (the 1 pt
+    /// rule before it sits on the fold); on the Mac a fixed column.
+    private var rosterColumnWidth: CGFloat {
+        if isBookSpread { return spreadWindow.rightPage }
+        return workspaceWidth >= 1100 ? 400 : 340
+    }
+
+    /// The Duo spread's header (12 Dec 2026): the hero's class colour and
+    /// court, a fifth of its height — the title and where on the left page,
+    /// status, format, date and time on the right page; Back and ⋯ float
+    /// at its corners as on the phone.
+    private var bookHeader: some View {
+        HStack(alignment: .top, spacing: 0) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(session.title)
+                    .font(.title3.bold())
+                    .foregroundStyle(.white)
+                    .opacity(session.status == .cancelled ? 0.6 : 1)
+                    .strikethrough(session.status == .cancelled)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                HStack(spacing: 10) {
+                    if let location = session.location, !location.isEmpty {
+                        Label(location, systemImage: "mappin.circle.fill")
+                            .lineLimit(1)
+                    }
+                    if let phase = parentPhase {
+                        Text(phaseLine(phase, separator: " · "))
+                            .lineLimit(1)
+                            .foregroundStyle(.white.opacity(0.7))
+                    }
+                }
+                .font(.caption.weight(.medium))
+                .foregroundStyle(.white.opacity(0.9))
+            }
+            .padding(.leading, embeddedInSplit ? 16 : 68)
+            .padding(.trailing, 16)
+            .frame(width: spreadWindow.fold, alignment: .leading)
+
+            FlowLayout(spacing: 6) {
+                heroStatusPill
+                FormatBadge(format: dataManager.sessionFormat(session), size: .compact)
+                if session.curriculum.bonus { BonusBadge() }
+                heroMetaPill(icon: "calendar",
+                             value: session.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
+                heroMetaPill(icon: "clock",
+                             value: "\(session.startTime.formatted(date: .omitted, time: .shortened)) – \(session.endTime.formatted(date: .omitted, time: .shortened))")
+            }
+            .padding(.leading, 16)
+            .padding(.trailing, 68)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.top, floatingButtonsTop)
+        .padding(.bottom, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            ZStack {
+                heroMapBackground
+                LinearGradient(colors: [Color.black.opacity(0.55), Color.black.opacity(0.75)],
+                               startPoint: .top, endPoint: .bottom)
+            }
+        }
+        .clipped()
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("session.spread.header")
     }
 
     /// Plan · Games · Notes — the roster has its own column.
@@ -550,6 +627,11 @@ struct FlightySessionPageView: View {
                     .onChange(of: g.safeAreaInsets.top) { _, top in windowSafeTop = top }
             }
         }
+        // Folding and unfolding resize the window: the page turns between
+        // the phone page and the Duo spread in place.
+        #if os(iOS)
+        .readingBookSpread($spreadWindow)
+        #endif
         // `.navigationBarHidden(true)` (the legacy API) disables the
         // interactive edge-swipe back gesture. The modern equivalent hides
         // the bar visually while keeping the swipe-to-pop gesture alive.
@@ -2236,7 +2318,7 @@ struct FlightySessionPageView: View {
         } else {
             attendanceList
                 // The Mac workspace's rows are panes already.
-                .background(isWorkspace ? Color.clear : Color.filmCard)
+                .background(isWorkspace && FilmRoom.isOn ? Color.clear : Color.filmCard)
         }
     }
 

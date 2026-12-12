@@ -155,7 +155,7 @@ struct CourtDiagramEditor: View {
 
         // 1) Compose court underlay + strokes into a single JPEG.
         let format = UIGraphicsImageRendererFormat()
-        format.scale = max(UIScreen.main.scale, 2)
+        format.scale = max(canvasView.traitCollection.displayScale, 2)
         format.opaque = true
 
         let renderer = UIGraphicsImageRenderer(size: bounds.size, format: format)

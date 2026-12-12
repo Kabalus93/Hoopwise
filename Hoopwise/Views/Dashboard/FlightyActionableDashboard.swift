@@ -831,6 +831,8 @@ struct FlightyActionableDashboard: View {
                     Text(session.startTime.formatted(date: .omitted, time: .shortened))
                         .font(.footnote.bold())
                         .monospacedDigit()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                         .foregroundStyle(isNow ? AnyShapeStyle(Color.accentColor) : (isPast ? AnyShapeStyle(HierarchicalShapeStyle.tertiary) : AnyShapeStyle(HierarchicalShapeStyle.primary)))
                         .frame(width: 55, alignment: .leading)
 
