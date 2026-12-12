@@ -8080,7 +8080,8 @@ Tests: SearchTextTests.
   Siri asks which. Items are NOT associated with the entities for the same
   reason (`deleteEntityEntries` clears a first build's). ENGLISH PHRASES ONLY:
   Chinese ones need a zh-Hans AppShortcuts strings file, and a zh-Hans .lproj
-  changes the language iOS runs the app in on a Chinese phone — Luther's call.
+  changes the language iOS runs the app in on a Chinese phone. DECIDED 12 Dec
+  2026 (Luther: "Leave English only") — do not add a zh-Hans .lproj for Siri.
 - DEBUG HOOPWISE_SPOTLIGHT_QUERY="wang,u10" writes what the index returns
   for each word to the app's Library/Caches/spotlight-query.txt; the log is
   subsystem hoopwise.spotlight. Typing into the simulator's Spotlight from the
