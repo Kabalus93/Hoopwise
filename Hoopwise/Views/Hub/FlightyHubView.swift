@@ -15,7 +15,6 @@ struct FlightyHubView: View {
     @State private var boardOpen = false
     @State private var presentedClient: Contract?
     @State private var loggingClient: Contract?
-    @State private var statementURL: URL?
     @State private var confirmingNewBoard = false
     /// The board as it was left (nil = blank), and the play the Plays card
     /// draws — read on appear, never through a @Query.
@@ -125,9 +124,6 @@ struct FlightyHubView: View {
                 SchedulePrivateSessionSheet(student: student, contract: contract, logging: true)
                     .environmentObject(dataManager)
             }
-        }
-        .sheet(item: $statementURL) { url in
-            DocumentShareSheet(url: url)
         }
         .confirmationDialog(isChinese ? "开始新的战术板？" : "Start a new board?",
                             isPresented: $confirmingNewBoard, titleVisibility: .visible) {
@@ -538,7 +534,11 @@ struct FlightyHubView: View {
             .font(wide ? .subheadline : .footnote)
             .foregroundStyle(low ? Color.orange : .secondary)
             .lineLimit(1)
-        let identity = Button { presentedClient = contract } label: {
+        // The row opens the client's PROFILE, as the Athletes list does; the
+        // contract is its own button (12 Dec 2026, Luther).
+        let identity = Button {
+            if let student { searchStudent = student } else { presentedClient = contract }
+        } label: {
             HStack(spacing: wide ? 14 : 12) {
                 ringed
                 // "N sessions left" beside the name, under it when the
@@ -555,11 +555,11 @@ struct FlightyHubView: View {
         .accessibilityIdentifier("hub.client")
 
         let actions = HStack(spacing: 10) {
-            Button { exportStatement(contract) } label: {
-                Text(isChinese ? "对账单" : "Statement").clientButton(primary: false, stretch: wide)
+            Button { presentedClient = contract } label: {
+                Text(isChinese ? "合同" : "Contract").clientButton(primary: false, stretch: wide)
             }
             .buttonStyle(.plain)
-            .accessibilityIdentifier("hub.client.statement")
+            .accessibilityIdentifier("hub.client.contract")
             if !usedUp {
                 Button { loggingClient = contract } label: {
                     Text(isChinese ? "记录课时" : "Log session").clientButton(primary: true, stretch: wide)
@@ -583,13 +583,6 @@ struct FlightyHubView: View {
         }
         .padding(.horizontal, wide ? 22 : 14)
         .padding(.vertical, wide ? 18 : 14)
-    }
-
-    private func exportStatement(_ contract: Contract) {
-        guard let input = AttendanceStatementDocument.makeInput(
-            studentId: contract.studentId, contract: contract, dataManager: dataManager) else { return }
-        do { statementURL = try AttendanceStatementDocument.render(input) }
-        catch { debugLog("❌ statement export failed: \(error)") }
     }
 
     // MARK: - Reference
@@ -1684,276 +1677,282 @@ struct PrivateClientDetailSheet: View {
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
 
+    // A PRIVATE CONTRACT, SIMPLE AND CLEAR (12 Dec 2026, Luther: "too busy
+    // with unnecessary stuff"). A bundle: its balance, sessions whose
+    // attendance is not marked, the attendance history, Schedule, Share
+    // statement. Pay as you go: the same without a balance. No price,
+    // purchase date or kind label here — those are on the profile's
+    // contract editor.
     let contract: Contract
     @State private var showingScheduler = false
+    @State private var statementURL: URL?
+    @State private var openedSession: SessionEvent?
+
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    /// The stored contract, so a mark made here shows in the balance at once.
+    private var live: Contract {
+        dataManager.contracts.first { $0.id == contract.id } ?? contract
+    }
+
+    private var isBundle: Bool { live.kind == .privateBundle }
 
     private var student: Student? {
-        dataManager.students.first { $0.id == contract.studentId }
+        dataManager.students.first { $0.id == live.studentId }
     }
 
-    private var currency: CurrencyType { dataManager.appSettings.currency }
-    private var currencyCode: String { currency.currencyCode }
+    /// The attendance history. A bundle: the sessions it was charged for (the
+    /// rows the statement prints). Pay as you go: the private sessions they
+    /// came to. Newest first.
+    private var history: [SessionEvent] {
+        if isBundle {
+            return live.bundleSessionIds
+                .compactMap { id in dataManager.sessionEvents.first { $0.id == id } }
+                .sorted { $0.startTime > $1.startTime }
+        }
+        return AttendanceStatementDocument.paygSessions(studentId: live.studentId, dataManager: dataManager)
+    }
 
-    /// Sessions this student has actually attended on a private program.
-    /// For bundles we strictly follow `bundleSessionIds`; for PAYG we look at
-    /// any private SessionEvent the student showed up to.
-    private var attendedSessions: [SessionEvent] {
-        let all = dataManager.sessionEvents
-        switch contract.kind {
-        case .privateBundle:
-            let ids = Set(contract.bundleSessionIds)
-            return all.filter { ids.contains($0.id) }
-                      .sorted { $0.date > $1.date }
-        case .privatePayPerSession:
-            return all.filter { event in
-                event.actualAttendeeIds.contains(contract.studentId)
-                    && isPrivate(event)
+    /// Private sessions that have ended, that the client was expected at, and
+    /// where they have no mark at all — nothing charged, nothing recorded yet.
+    private var unmarked: [SessionEvent] {
+        let now = Date()
+        let charged = Set(history.map(\.id))
+        let id = live.studentId
+        return dataManager.sessionEvents
+            .filter { event in
+                event.endTime < now
+                    && !charged.contains(event.id)
+                    && !SessionLifecycle.didNotHappen(event)
+                    && !event.actualAttendeeIds.contains(id)
+                    && !event.excusedAbsences.contains(id)
+                    && !event.unexcusedAbsences.contains(id)
+                    && dataManager.eventIsPrivate(event)
+                    && AttendanceMath.expectedIds(of: event, programs: dataManager.programs).contains(id)
             }
-            .sorted { $0.date > $1.date }
-        case .group:
-            return []
-        }
+            .sorted { $0.startTime > $1.startTime }
     }
 
-    /// Upcoming scheduled sessions for this student on a private program
-    /// (created here or elsewhere) that haven't happened yet.
-    private var upcomingSessions: [SessionEvent] {
+    /// The next private session on the calendar, shown under Schedule.
+    private var nextSession: SessionEvent? {
         let now = Date()
-        return dataManager.sessionEvents.filter { event in
-            event.date >= now
-                && event.attendeeIds.contains(contract.studentId)
-                && isPrivate(event)
-        }
-        .sorted { $0.date < $1.date }
-    }
-
-    /// Past sessions where the student is on the roster but attendance was
-    /// never marked. These don't count toward bundle redemption / PAYG
-    /// revenue yet — surface them so the coach can fix the record.
-    private var pastUnmarkedSessions: [SessionEvent] {
-        let now = Date()
-        let attendedIds = Set(attendedSessions.map(\.id))
-        return dataManager.sessionEvents.filter { event in
-            event.date < now
-                && event.attendeeIds.contains(contract.studentId)
-                && !event.actualAttendeeIds.contains(contract.studentId)
-                && !attendedIds.contains(event.id)
-                && isPrivate(event)
-        }
-        .sorted { $0.date > $1.date }
-    }
-
-    /// The shared rule. This used to be a local copy whose comment claimed to
-    /// mirror the money authority while omitting its contract check, so every
-    /// program-less group session — including the legacy orphan recurring
-    /// series — read as private here and appeared in a client's history.
-    private func isPrivate(_ event: SessionEvent) -> Bool {
-        dataManager.eventIsPrivate(event)
+        let id = live.studentId
+        return dataManager.sessionEvents
+            .filter { event in
+                event.startTime > now
+                    && !SessionLifecycle.didNotHappen(event)
+                    && dataManager.eventIsPrivate(event)
+                    && AttendanceMath.expectedIds(of: event, programs: dataManager.programs).contains(id)
+            }
+            .min { $0.startTime < $1.startTime }
     }
 
     var body: some View {
         NavigationStack {
             List {
-                headerSection
-                if !upcomingSessions.isEmpty {
-                    upcomingSection
-                }
-                if !pastUnmarkedSessions.isEmpty {
-                    pastUnmarkedSection
-                }
-                attendedSection
+                if isBundle { balanceSection }
+                actionsSection
+                if !unmarked.isEmpty { unmarkedSection }
+                historySection
             }
             .listStyle(.insetGrouped)
-        .filmRoomList()
-            .navigationTitle(student?.name ?? "Client")
+            .filmRoomList()
+            .navigationTitle(student?.primaryDisplayName ?? (isChinese ? "客户" : "Client"))
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
-                }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button {
-                        showingScheduler = true
-                    } label: {
-                        Label("Schedule", systemImage: "calendar.badge.plus")
-                    }
-                    .fontWeight(.semibold)
+                    Button(isChinese ? "完成" : "Done") { dismiss() }
+                        .fontWeight(.semibold)
                 }
+            }
+            .navigationDestination(item: $openedSession) { event in
+                FlightySessionPageView(session: event, accessMode: .architect)
             }
             .sheet(isPresented: $showingScheduler) {
                 if let s = student {
-                    SchedulePrivateSessionSheet(student: s, contract: contract)
+                    SchedulePrivateSessionSheet(student: s, contract: live)
+                        .environmentObject(dataManager)
                 }
+            }
+            .sheet(item: $statementURL) { url in
+                DocumentShareSheet(url: url)
             }
         }
     }
 
-    // MARK: - Sections
+    // MARK: - Balance (bundle)
 
-    @ViewBuilder
-    private var headerSection: some View {
-        Section {
-            VStack(spacing: 14) {
-                if let s = student {
-                    StudentAvatarView(student: s, size: 64)
+    private var balanceSection: some View {
+        let total = max(1, live.bundleSize)
+        let left = live.bundleRedemptionsRemaining ?? 0
+        let used = min(total, live.bundleSessionIds.count)
+        let low = left <= 2
+        return Section {
+            HStack(spacing: 18) {
+                ZStack {
+                    BundleRing(left: left, total: total,
+                               tint: low ? .orange : .accentColor, lineWidth: 6)
+                    Text("\(left)")
+                        .font(.system(.title, design: .rounded).weight(.bold))
+                        .monospacedDigit()
+                        .foregroundStyle(low ? Color.orange : .primary)
                 }
-
-                VStack(spacing: 4) {
-                    Text(student?.primaryDisplayName ?? "—")
+                .frame(width: 76, height: 76)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(isChinese ? "剩余 \(left) 节" : "\(left) \(left == 1 ? "session" : "sessions") left")
                         .font(.title3.weight(.semibold))
-                        .foregroundStyle(.primary)
-                    Text(kindLabel)
-                        .font(.caption)
+                        .foregroundStyle(low ? Color.orange : .primary)
+                    Text(isChinese ? "共 \(live.bundleSize) 节 · 已用 \(used) 节"
+                                   : "\(used) of \(live.bundleSize) used")
+                        .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
+                Spacer(minLength: 0)
+            }
+            .padding(.vertical, 6)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("contract.balance")
+        }
+    }
 
-                if contract.kind == .privateBundle {
-                    bundleProgressBlock
-                } else if contract.kind == .privatePayPerSession {
-                    paygBlock
+    // MARK: - Schedule · Share statement
+
+    private var actionsSection: some View {
+        Section {
+            Button { showingScheduler = true } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "calendar.badge.plus")
+                        .font(.body.weight(.semibold))
+                        .frame(width: 28)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(isChinese ? "安排课程" : "Schedule a session")
+                            .foregroundStyle(Color.accentColor)
+                        if let next = nextSession {
+                            Text((isChinese ? "下一节 " : "Next: ") + Self.dayTime(next.startTime))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                 }
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 8)
-        }
-    }
-
-    private var kindLabel: String {
-        switch contract.kind {
-        case .privateBundle: return "Bundle"
-        case .privatePayPerSession: return "Pay per session"
-        case .group: return "Group"
-        }
-    }
-
-    private var bundleProgressBlock: some View {
-        let used = contract.bundleSessionIds.count
-        let total = max(contract.bundleSize, 1)
-        let remaining = max(0, contract.bundleSize - used)
-        let progress = Double(used) / Double(total)
-        let lowStock = remaining <= 2
-
-        return VStack(spacing: 8) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("\(used) / \(contract.bundleSize)")
-                    .font(.system(.title, design: .rounded).weight(.bold))
-                    .monospacedDigit()
-                Text("sessions used")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-
-            ProgressView(value: progress)
-                .tint(lowStock ? .orange : .accentColor)
-                .padding(.horizontal, 8)
-
-            HStack(spacing: 12) {
-                Label("\(remaining) left", systemImage: "calendar")
-                    .foregroundStyle(lowStock ? AnyShapeStyle(Color.orange) : AnyShapeStyle(HierarchicalShapeStyle.secondary))
-                Text("·").foregroundStyle(.tertiary)
-                Text(contract.bundleAmount, format: .currency(code: currencyCode))
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
-                Text("·").foregroundStyle(.tertiary)
-                Text("Purchased \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day().year()))")
-                    .foregroundStyle(.secondary)
-            }
-            .font(.caption)
-            .lineLimit(1)
-        }
-    }
-
-    private var paygBlock: some View {
-        HStack(spacing: 16) {
-            VStack(spacing: 2) {
-                Text(contract.pricePerSession, format: .currency(code: currencyCode))
-                    .font(.title3.weight(.semibold).monospacedDigit())
-                Text("per session")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Divider().frame(height: 32)
-            VStack(spacing: 2) {
-                Text("\(attendedSessions.count)")
-                    .font(.title3.weight(.semibold).monospacedDigit())
-                Text("attended total")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var upcomingSection: some View {
-        Section {
-            ForEach(upcomingSessions) { event in
-                NavigationLink(destination: FlightySessionPageView(session: event, accessMode: .architect)) {
-                    sessionRow(event, isUpcoming: true)
+            .accessibilityIdentifier("contract.schedule")
+            Button(action: shareStatement) {
+                HStack(spacing: 12) {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.body.weight(.semibold))
+                        .frame(width: 28)
+                    Text(isChinese ? "分享对账单" : "Share statement")
+                        .foregroundStyle(Color.accentColor)
                 }
-                .buttonStyle(.plain)
             }
-        } header: {
-            Text("Upcoming")
+            .accessibilityIdentifier("contract.statement")
         }
     }
 
-    @ViewBuilder
-    private var pastUnmarkedSection: some View {
-        Section {
-            ForEach(pastUnmarkedSessions) { event in
-                NavigationLink(destination: FlightySessionPageView(session: event, accessMode: .architect)) {
-                    sessionRow(event, isUpcoming: false, unmarked: true)
-                }
-                .buttonStyle(.plain)
-            }
-        } header: {
-            Text("Past · attendance not marked")
-        } footer: {
-            Text("These sessions don't count toward bundle redemption or pay-per-session revenue until the student is marked attended. Tap a row to fix.")
-                .font(.caption2)
-        }
+    private func shareStatement() {
+        guard let input = AttendanceStatementDocument.makeInput(
+            studentId: live.studentId, contract: live, dataManager: dataManager) else { return }
+        do { statementURL = try AttendanceStatementDocument.render(input) }
+        catch { debugLog("❌ statement export failed: \(error)") }
     }
 
-    @ViewBuilder
-    private var attendedSection: some View {
+    // MARK: - Attendance not marked
+
+    private var unmarkedSection: some View {
         Section {
-            if attendedSessions.isEmpty {
-                ContentUnavailableView(
-                    "No sessions yet",
-                    systemImage: "calendar.badge.clock",
-                    description: Text("Tap Schedule to add the first private session.")
-                )
-                .listRowBackground(Color.clear)
-            } else {
-                ForEach(attendedSessions) { event in
-                    NavigationLink(destination: FlightySessionPageView(session: event, accessMode: .architect)) {
-                        sessionRow(event, isUpcoming: false)
+            ForEach(unmarked) { event in
+                HStack(spacing: 12) {
+                    Button { openedSession = event } label: {
+                        sessionRow(event)
                     }
                     .buttonStyle(.plain)
+                    Menu {
+                        Button {
+                            mark(event, .present)
+                        } label: {
+                            Label(isChinese ? "到场" : "Present", systemImage: "checkmark.circle")
+                        }
+                        Button {
+                            mark(event, .excused)
+                        } label: {
+                            Label(isChinese ? "请假" : "Excused", systemImage: "clock")
+                        }
+                        Divider()
+                        Button { openedSession = event } label: {
+                            Label(isChinese ? "打开课程" : "Open session", systemImage: "arrow.up.right")
+                        }
+                    } label: {
+                        Text(isChinese ? "标记" : "Mark")
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 6)
+                            .background(Color.orange.opacity(0.15), in: Capsule())
+                            .foregroundStyle(.orange)
+                    }
+                    .accessibilityIdentifier("contract.mark")
                 }
+                .accessibilityIdentifier("contract.unmarked")
             }
         } header: {
-            Text(contract.kind == .privateBundle ? "Bundle history" : "Attended sessions")
+            Text(isChinese ? "未记考勤" : "Attendance not marked")
+        } footer: {
+            Text(isBundle
+                 ? (isChinese ? "到场会扣除课包中的一节课；请假不扣。" : "Present uses a session from the bundle. Excused does not.")
+                 : (isChinese ? "到场计为一节付费课；请假不计。" : "Present counts as a paid session. Excused does not."))
         }
     }
 
-    private func sessionRow(_ event: SessionEvent, isUpcoming: Bool, unmarked: Bool = false) -> some View {
+    private func mark(_ event: SessionEvent, _ state: AttendanceTriState) {
+        dataManager.setStudentAttendanceState(sessionId: event.id, studentId: live.studentId, state: state)
+        HapticFeedback.notification(.success)
+    }
+
+    // MARK: - Attendance history
+
+    private var historySection: some View {
+        Section {
+            if history.isEmpty {
+                Text(isChinese ? "还没有上过课。" : "No sessions yet.")
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(history) { event in
+                    Button { openedSession = event } label: {
+                        HStack(spacing: 12) {
+                            sessionRow(event)
+                            if event.unexcusedAbsences.contains(live.studentId) {
+                                Text(isChinese ? "缺席" : "Absent")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.red)
+                            } else {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundStyle(.green)
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("contract.history")
+                }
+            }
+        } header: {
+            Text(isChinese ? "上课记录 · \(history.count)" : "Attendance history · \(history.count)")
+        }
+    }
+
+    private func sessionRow(_ event: SessionEvent) -> some View {
         HStack(spacing: 12) {
             VStack(spacing: 0) {
-                Text(event.date.formatted(.dateTime.month(.abbreviated)))
+                Text(event.startTime.formatted(.dateTime.month(.abbreviated)))
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
-                Text("\(Calendar.current.component(.day, from: event.date))")
+                Text("\(Calendar.current.component(.day, from: event.startTime))")
                     .font(.title3.weight(.bold))
                     .monospacedDigit()
             }
             .frame(width: 40)
-
             VStack(alignment: .leading, spacing: 2) {
-                Text(event.title.isEmpty ? "Private session" : event.title)
+                Text(event.startTime.formatted(.dateTime.weekday(.wide)))
                     .font(.body.weight(.medium))
                     .foregroundStyle(.primary)
-                    .lineLimit(1)
                 HStack(spacing: 6) {
                     Text(event.startTime.formatted(date: .omitted, time: .shortened))
                     if let location = event.location, !location.isEmpty {
@@ -1964,213 +1963,262 @@ struct PrivateClientDetailSheet: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             }
-
             Spacer(minLength: 8)
-
-            if isUpcoming {
-                Text("Scheduled")
-                    .font(.caption2.weight(.semibold))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(Color.accentColor.opacity(0.15), in: Capsule())
-                    .foregroundStyle(Color.accentColor)
-            } else if unmarked {
-                Image(systemName: "exclamationmark.circle.fill")
-                    .foregroundStyle(.orange)
-                    .font(.subheadline)
-            } else {
-                Image(systemName: "checkmark.circle.fill")
-                    .foregroundStyle(.green)
-                    .font(.subheadline)
-            }
         }
-        .padding(.vertical, 2)
+        .contentShape(Rectangle())
+    }
+
+    private static func dayTime(_ date: Date) -> String {
+        date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute())
     }
 }
 
-// MARK: - Schedule Private Session Sheet
-/// Minimal scheduling form: pick date/time/duration, attach optional location,
-/// and create a SessionEvent attributed to one of the coach's private programs
-/// so the new session counts toward bundle redemption / PAYG revenue.
+// MARK: - Schedule / Log Private Session Sheet
+/// Books a private session, or logs one that just happened (the Hub's "Log
+/// session"). LESS TEDIOUS (12 Dec 2026, Luther): no title to type (the name
+/// is derived), one date-and-time row, the length as a segmented choice, the
+/// venue as a menu — each starting from this client's LAST private session —
+/// and one line saying what it does to the bundle. Logging marks the client
+/// present; its start follows the length so the session ends about now.
 struct SchedulePrivateSessionSheet: View {
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
 
     let student: Student
     let contract: Contract
-
-    @State private var date: Date
-    @State private var startTime: Date
-    @State private var duration: Int  // minutes
-    @State private var selectedLocationId: UUID?
-    @State private var customLocation: String = ""
-    @State private var title: String
-    @State private var notes: String = ""
-    @State private var markAttended: Bool
-
-    /// Opened from the Hub's "Log session": a session that just happened —
-    /// today, ending now, marked attended (the footer says what it redeems).
+    /// Opened from the Hub's "Log session": a session that just happened.
     let logging: Bool
+
+    @State private var start: Date
+    @State private var duration: Int
+    @State private var venue = ""
+    @State private var customVenue = ""
+    @State private var notes = ""
+    @State private var markAttended: Bool
+    @State private var startEdited = false
+    @State private var prepared = false
+
+    private static let otherVenue = "\u{1}other"
+    private static let lengths = [30, 45, 60, 75, 90, 120]
 
     init(student: Student, contract: Contract, logging: Bool = false) {
         self.student = student
         self.contract = contract
         self.logging = logging
-
         let cal = Calendar.current
-        // Default: tomorrow at 6:30 PM, 60 min duration.
-        let tomorrow = cal.date(byAdding: .day, value: 1, to: Date()) ?? Date()
-        let defaultDate = cal.startOfDay(for: tomorrow)
-        let defaultStart = cal.date(bySettingHour: 18, minute: 30, second: 0, of: defaultDate) ?? defaultDate
-
-        _date = State(initialValue: defaultDate)
-        _startTime = State(initialValue: defaultStart)
-        _duration = State(initialValue: 60)
-        _title = State(initialValue: "Private — \(student.name)")
-        // Future date by default → not attended yet. Coach can flip to
-        // pre-mark if they want; past dates flip it on automatically below.
-        _markAttended = State(initialValue: false)
         if logging {
-            let now = Date()
-            let hourAgo = cal.date(byAdding: .minute, value: -60, to: now) ?? now
-            let minute = cal.component(.minute, from: hourAgo)
-            let start = cal.date(byAdding: .minute, value: -(minute % 15), to: hourAgo) ?? hourAgo
-            _date = State(initialValue: cal.startOfDay(for: start))
-            _startTime = State(initialValue: start)
-            _markAttended = State(initialValue: true)
+            _start = State(initialValue: Self.endingNow(minutes: 60))
+        } else {
+            let tomorrow = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: Date())) ?? Date()
+            _start = State(initialValue: cal.date(bySettingHour: 18, minute: 30, second: 0, of: tomorrow) ?? tomorrow)
         }
+        _duration = State(initialValue: 60)
+        _markAttended = State(initialValue: logging)
     }
 
-    private var isPastDate: Bool { combinedStart < Date() }
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    /// A start that puts the session's end at about now, on the quarter hour.
+    private static func endingNow(minutes: Int) -> Date {
+        let cal = Calendar.current
+        let begin = cal.date(byAdding: .minute, value: -minutes, to: Date()) ?? Date()
+        let minute = cal.component(.minute, from: begin)
+        let rounded = cal.date(byAdding: .minute, value: -(minute % 15), to: begin) ?? begin
+        // Whole minutes (date(bySetting: .second) jumps to the NEXT minute).
+        return cal.date(from: cal.dateComponents([.year, .month, .day, .hour, .minute], from: rounded)) ?? rounded
+    }
+
+    /// This client's most recent private session — where the defaults come from.
+    private var lastSession: SessionEvent? {
+        dataManager.sessionEvents
+            .filter { event in
+                event.startTime < Date()
+                    && !SessionLifecycle.didNotHappen(event)
+                    && dataManager.eventIsPrivate(event)
+                    && (event.actualAttendeeIds.contains(student.id)
+                        || AttendanceMath.expectedIds(of: event, programs: dataManager.programs).contains(student.id))
+            }
+            .max { $0.startTime < $1.startTime }
+    }
+
+    private var lengthChoices: [Int] {
+        Self.lengths.contains(duration) ? Self.lengths : (Self.lengths + [duration]).sorted()
+    }
+
+    private var venueNames: [String] {
+        var names = dataManager.locations.map(\.name)
+        if !venue.isEmpty, venue != Self.otherVenue, !names.contains(venue) { names.insert(venue, at: 0) }
+        return names
+    }
 
     private var resolvedLocation: String? {
-        if let id = selectedLocationId,
-           let loc = dataManager.locations.first(where: { $0.id == id }) {
-            return loc.name
-        }
-        let trimmed = customLocation.trimmingCharacters(in: .whitespaces)
-        return trimmed.isEmpty ? nil : trimmed
+        let name = venue == Self.otherVenue ? customVenue.trimmingCharacters(in: .whitespaces) : venue
+        return name.isEmpty ? nil : name
     }
 
-    private var endTime: Date {
-        Calendar.current.date(byAdding: .minute, value: duration, to: combinedStart) ?? combinedStart
-    }
-
-    private var combinedStart: Date {
-        let cal = Calendar.current
-        let hm = cal.dateComponents([.hour, .minute], from: startTime)
-        return cal.date(bySettingHour: hm.hour ?? 18, minute: hm.minute ?? 30, second: 0, of: date) ?? date
-    }
-
-    private var canSave: Bool {
-        !title.trimmingCharacters(in: .whitespaces).isEmpty
-    }
+    private var end: Date { Calendar.current.date(byAdding: .minute, value: duration, to: start) ?? start }
+    private var isPast: Bool { start < Date() }
+    private var charges: Bool { logging || (isPast && markAttended) }
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("Session") {
-                    TextField("Title", text: $title)
-                    DatePicker("Date", selection: $date, displayedComponents: .date)
-                    DatePicker("Start", selection: $startTime, displayedComponents: .hourAndMinute)
-                    Stepper(value: $duration, in: 15...240, step: 15) {
-                        HStack {
-                            Text("Duration")
-                            Spacer()
-                            Text("\(duration) min")
-                                .foregroundStyle(.secondary)
-                                .monospacedDigit()
-                        }
+                clientSection
+                whenSection
+                whereSection
+                if !logging && isPast {
+                    Section {
+                        Toggle(isChinese ? "已到场" : "Attended", isOn: $markAttended)
+                    } footer: {
+                        Text(isChinese ? "已过去的课程：到场会马上记入。" : "A past session: marking it attended records it now.")
                     }
                 }
-
-                Section("Location") {
-                    if !dataManager.locations.isEmpty {
-                        Picker("Saved location", selection: $selectedLocationId) {
-                            Text("None").tag(UUID?.none)
-                            ForEach(dataManager.locations) { loc in
-                                Text(loc.name).tag(UUID?.some(loc.id))
-                            }
-                        }
-                    }
-                    TextField("Or type a place", text: $customLocation)
-                }
-
                 Section {
-                    Toggle(isOn: $markAttended) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Mark as attended")
-                            Text(isPastDate
-                                 ? "Counts toward bundle redemption / revenue right away."
-                                 : "Pre-marks the session — leave off if you'd rather record attendance later.")
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                } header: {
-                    Text("Attendance")
-                } footer: {
-                    // Consent, not surprise: this toggle moves a prepaid
-                    // session the moment Create is tapped, and it used to do
-                    // so silently (it auto-switches on for past dates).
-                    // Contract work, so permitted under the iOS UI freeze.
-                    if markAttended, let remaining = contract.bundleRedemptionsRemaining {
-                        Text("Creating this session redeems 1 prepaid session — \(max(0, remaining - 1)) of \(contract.bundleSize) will remain. Deleting the session returns it.")
-                    }
-                }
-
-                Section("Notes") {
-                    TextField("Optional", text: $notes, axis: .vertical)
-                        .lineLimit(2...4)
+                    TextField(isChinese ? "备注（可选）" : "Note (optional)", text: $notes, axis: .vertical)
+                        .lineLimit(1...4)
                 }
             }
-            .navigationTitle(logging ? (LocalizationManager.shared.currentLanguage == .chinese ? "记录课时" : "Log Session") : "Schedule Session")
+            .navigationTitle(logging ? (isChinese ? "记录课时" : "Log Session")
+                                     : (isChinese ? "安排课程" : "Schedule Session"))
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(isChinese ? "取消" : "Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Create") { createSession() }
-                        .fontWeight(.semibold)
-                        .disabled(!canSave)
+                    Button(logging ? (isChinese ? "记录" : "Log") : (isChinese ? "安排" : "Schedule")) {
+                        createSession()
+                    }
+                    .fontWeight(.semibold)
+                    .disabled(venue == Self.otherVenue && resolvedLocation == nil)
+                    .accessibilityIdentifier("logSession.save")
                 }
             }
-            // Flip the toggle on automatically the first moment the date
-            // resolves to the past so retroactive entries "just work."
-            .onChange(of: isPastDate) { _, nowPast in
-                if nowPast { markAttended = true }
+            .onAppear(perform: prepare)
+            .onChange(of: duration) { _, minutes in
+                // Logging: the session still ends about now unless the coach
+                // moved the start themself.
+                if logging && !startEdited { start = Self.endingNow(minutes: minutes) }
             }
-            .onAppear {
-                if isPastDate { markAttended = true }
+            .onChange(of: isPast) { _, past in if past { markAttended = true } }
+        }
+    }
+
+    /// Defaults from the client's last private session: its length, venue
+    /// and (when booking) its time of day.
+    private func prepare() {
+        guard !prepared else { return }
+        prepared = true
+        guard let last = lastSession else {
+            venue = dataManager.locations.first?.name ?? ""
+            return
+        }
+        let minutes = Int(last.endTime.timeIntervalSince(last.startTime) / 60)
+        if (15...240).contains(minutes) { duration = minutes }
+        venue = last.location ?? (dataManager.locations.first?.name ?? "")
+        let cal = Calendar.current
+        if logging {
+            start = Self.endingNow(minutes: duration)
+        } else {
+            let hm = cal.dateComponents([.hour, .minute], from: last.startTime)
+            start = cal.date(bySettingHour: hm.hour ?? 18, minute: hm.minute ?? 30, second: 0, of: start) ?? start
+        }
+    }
+
+    // MARK: Sections
+
+    private var clientSection: some View {
+        Section {
+            HStack(spacing: 14) {
+                StudentAvatarView(student: student, size: 48)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(student.primaryDisplayName)
+                        .font(.headline)
+                    Text(effectLine)
+                        .font(.subheadline)
+                        .foregroundStyle(lowAfter ? Color.orange : .secondary)
+                }
             }
+            .padding(.vertical, 2)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("logSession.client")
+        }
+    }
+
+    private var lowAfter: Bool {
+        guard charges, let left = contract.bundleRedemptionsRemaining else { return false }
+        return left - 1 <= 2
+    }
+
+    /// What creating this does, in one line.
+    private var effectLine: String {
+        let left = contract.bundleRedemptionsRemaining
+        if contract.kind == .privatePayPerSession {
+            return charges ? (isChinese ? "记为一节付费课" : "Counts as a paid session")
+                           : (isChinese ? "上课后再记考勤" : "Mark attendance after the session")
+        }
+        guard let left else { return "" }
+        if charges {
+            if left == 0 { return isChinese ? "课包已用完" : "The bundle is used up" }
+            return isChinese ? "扣 1 节 · 剩余 \(left) → \(left - 1)" : "Uses 1 session · \(left) left → \(left - 1)"
+        }
+        return isChinese ? "剩余 \(left) 节 · 上课后才扣" : "\(left) left · charged once attended"
+    }
+
+    private var whenSection: some View {
+        Section {
+            DatePicker(logging ? (isChinese ? "开始" : "Started") : (isChinese ? "开始" : "Starts"),
+                       selection: Binding(get: { start }, set: { start = $0; startEdited = true }))
+                .accessibilityIdentifier("logSession.start")
+            Picker(isChinese ? "时长" : "Length", selection: $duration) {
+                ForEach(lengthChoices, id: \.self) { minutes in
+                    Text("\(minutes)").tag(minutes)
+                }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("logSession.length")
+        } header: {
+            Text(isChinese ? "时间" : "When")
+        } footer: {
+            Text(start.formatted(.dateTime.weekday(.wide).month(.abbreviated).day())
+                 + " · " + start.formatted(date: .omitted, time: .shortened)
+                 + " – " + end.formatted(date: .omitted, time: .shortened)
+                 + (isChinese ? " · \(duration) 分钟" : " · \(duration) min"))
+        }
+    }
+
+    private var whereSection: some View {
+        Section {
+            Picker(isChinese ? "场地" : "Venue", selection: $venue) {
+                Text(isChinese ? "无" : "None").tag("")
+                ForEach(venueNames, id: \.self) { Text($0).tag($0) }
+                Text(isChinese ? "其他地点…" : "Other place…").tag(Self.otherVenue)
+            }
+            .pickerStyle(.menu)
+            .accessibilityIdentifier("logSession.venue")
+            if venue == Self.otherVenue {
+                TextField(isChinese ? "地点名称" : "Place name", text: $customVenue)
+            }
+        } header: {
+            Text(isChinese ? "地点" : "Where")
         }
     }
 
     private func createSession() {
-        guard canSave else { return }
-
-        // A 1:1 belongs to the client's private micro-group. It used to be
-        // deliberately program-less, with privateness inferred downstream from
-        // the attendee's contract — the encoding Phase 1 replaced with the
-        // program's TYPE, and Phase 2.5 stopped minting here.
+        // A 1:1 belongs to the client's private micro-group (SessionCreation).
+        let attended = logging || (isPast && markAttended)
         let result = dataManager.createSession(SessionCreation.Intent(
             group: .privateClient(student.id),
-            start: combinedStart,
-            durationMinutes: Int(endTime.timeIntervalSince(combinedStart) / 60),
-            title: title.trimmingCharacters(in: .whitespaces),
+            start: start,
+            durationMinutes: duration,
             location: resolvedLocation,
-            notes: notes.isEmpty ? nil : notes,
-            actualAttendeeIds: markAttended ? [student.id] : [],
+            notes: notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : notes,
+            actualAttendeeIds: attended ? [student.id] : [],
             createdByCoachId: dataManager.loggedInCoachId))
-        let event = result.session
-
-        // If pre-marking attendance, redeem a bundle slot right away so the
-        // counter ticks down without a second trip through the attendance UI.
-        if markAttended {
-            dataManager.redeemPrivateAttendance(sessionId: event.id, studentId: student.id)
+        // Marked attended: the one redemption authority charges it now.
+        if attended {
+            dataManager.redeemPrivateAttendance(sessionId: result.session.id, studentId: student.id)
         }
-
         HapticFeedback.notification(.success)
         dismiss()
     }

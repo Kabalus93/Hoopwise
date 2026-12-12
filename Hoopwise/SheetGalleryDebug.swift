@@ -138,6 +138,21 @@ enum SheetGalleryDebug {
                 missing("privateBooking: fixture student/contract not found")
             }
 
+        // The Hub's private contract card and Log session (12 Dec 2026): the
+        // demo store's first private bundle (HOOPWISE_DEMO_CLIENTS=1 writes some).
+        case "privateContract", "logSession":
+            if let contract = dm.contracts.first(where: { $0.kind == .privateBundle && $0.studentId == SampleSeason.studentIds[1] })
+                ?? dm.contracts.first(where: { $0.kind == .privateBundle && ($0.bundleRedemptionsRemaining ?? 0) > 0 }),
+               let student = dm.students.first(where: { $0.id == contract.studentId }) {
+                if shot == "logSession" {
+                    SchedulePrivateSessionSheet(student: student, contract: contract, logging: true)
+                } else {
+                    PrivateClientDetailSheet(contract: contract)
+                }
+            } else {
+                missing("\(shot): no private bundle with sessions left in the store")
+            }
+
         case "createSession":
             if let phase = dm.microCycles.first(where: { $0.id == phaseId }) {
                 if let program = dm.programs.first(where: { $0.id == programId }) {

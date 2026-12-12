@@ -2238,6 +2238,49 @@ Whistle assistant, Mac directory pages, Mac Settings). Consequences:
   three sample athletes private bundles (3 of 10, 2 of 8, 22 of 30 left).
   Seen on the iPad mini (dark, upright) and iPhone 17 Pro (dark). NOT seen:
   light mode, landscape, a coach-drawn drill on the card, Chinese.
+  THE CLIENT ROW AND THE CONTRACT CARD (12 Dec 2026, Luther: "private
+  contract is too busy with unnecessary stuff … simple and clear"; "clicking
+  on a client in the hub should open the client's profile"; "the two buttons
+  … contracts and log session. remove statement. improve the log session
+  page"). A client row opens the PROFILE (StudentDetailView, the Hub's
+  existing profile sheet); its buttons are CONTRACT (`hub.client.contract`)
+  and Log session — Statement left the Hub (`hub.client.statement` is gone).
+  PrivateClientDetailSheet (also opened from Revenue, Home search and the
+  `client` route) is REWRITTEN: a BUNDLE = the BALANCE (`contract.balance`:
+  the BundleRing with the number left inside, "N sessions left", "N of M
+  used", orange at ≤ 2), SCHEDULE A SESSION (`contract.schedule`, the next
+  booked session under it) and SHARE STATEMENT (`contract.statement`),
+  ATTENDANCE NOT MARKED (`contract.unmarked`: private sessions that ended,
+  the client expected, no mark at all; a MARK menu `contract.mark` — Present
+  / Excused through setStudentAttendanceState, so the one redemption
+  authority charges it — and Open session; the footer says which uses a
+  session) and ATTENDANCE HISTORY (`contract.history`: a bundle's charged
+  sessions = the statement's rows, a red "Absent" on a charged absence; a
+  row opens the session). PAY AS YOU GO = the same without the balance; its
+  history is `AttendanceStatementDocument.paygSessions` (private sessions
+  that happened, marked present). No price, purchase date or kind label.
+  THE STATEMENT FOR PAY AS YOU GO: `Input.payPerSession` — its rows are those
+  sessions, the summary one figure (已上课 Attended), the closing line says
+  how many were attended (a PAYG statement used to print an empty table and
+  Purchased / Remaining 0). LOG SESSION (SchedulePrivateSessionSheet, also
+  the card's Schedule) REWRITTEN: the client and ONE line saying what it
+  does ("Uses 1 session · 3 left → 2", orange when ≤ 2 will remain; pay as
+  you go "Counts as a paid session"), WHEN = one date-and-time row
+  (`logSession.start`) + the length as a segmented 30 · 45 · 60 · 75 · 90 ·
+  120 (`logSession.length`) with "Saturday, Dec 12 · 12:45 – 1:45 PM · 60
+  min" under it, WHERE = a venue menu (`logSession.venue`, Other place… adds
+  a field), a note; no title field (SessionNaming names it). Defaults come
+  from the client's LAST private session (length, venue; when booking its
+  time of day); logging starts at now − length on the quarter hour and moves
+  with the length until the coach sets the start. Logging marks present; a
+  booking in the past offers Attended. Toolbar Log / Schedule
+  (`logSession.save`). DEBUG HOOPWISE_SHOT=privateContract | logSession
+  (+ HOOPWISE_GALLERY_FULL=1); HOOPWISE_DEMO_CLIENTS=1 also gives the second
+  sample client one charged private session and one unmarked. Seen on the
+  iPad mini: the card (balance, Mark → Present charging it, the history row
+  opening its session, Share statement's share sheet), Log session; the
+  iPhone 17 Pro: Log session. NOT seen: a pay-as-you-go card or statement,
+  the profile opening from a Hub row, Chinese, light mode.
 - (HISTORY, replaced 11 Dec) THE HUB AS A QUIET LIST (8 Dec 2026, Luther, picking direction A of two
   canvas mockups — claude.ai/artifact/B7Kb8dDVmJK6HBJs2nkveZ — after calling
   the icons "absolutely tasteless", the header "massive" and the

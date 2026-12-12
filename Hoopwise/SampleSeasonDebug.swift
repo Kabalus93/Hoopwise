@@ -157,6 +157,21 @@ enum SampleSeason {
                                     bundlePurchaseDate: bought,
                                     bundleSessionIds: (0..<plan.used).map { _ in UUID() }))
         }
+        // The second client gets two real private sessions: three days ago,
+        // attended and charged; yesterday, attendance not marked.
+        let client = studentIds[1]
+        guard dm.students.contains(where: { $0.id == client }),
+              !dm.sessionEvents.contains(where: { $0.attendeeIds.contains(client) && dm.eventIsPrivate($0) }) else { return }
+        let cal = Calendar.current
+        for (days, attended) in [(3, true), (1, false)] {
+            let day = cal.date(byAdding: .day, value: -days, to: cal.startOfDay(for: Date())) ?? Date()
+            let start = cal.date(bySettingHour: 16, minute: 0, second: 0, of: day) ?? day
+            let result = dm.createSession(SessionCreation.Intent(
+                group: .privateClient(client), start: start, durationMinutes: 60,
+                location: "Riverside Court",
+                actualAttendeeIds: attended ? [client] : []))
+            if attended { dm.redeemPrivateAttendance(sessionId: result.session.id, studentId: client) }
+        }
     }
 
     /// Deletes everything the sample wrote (its records carry fixed ids).

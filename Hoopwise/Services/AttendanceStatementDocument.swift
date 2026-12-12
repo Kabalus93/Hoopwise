@@ -47,6 +47,10 @@ enum AttendanceStatementDocument {
         var sessions: [SessionLine]
         /// Written by the coach. Never generated.
         var coachNote: String?
+        /// A pay-as-you-go client has no balance: the rows are the sessions
+        /// attended and the summary says how many, nothing about remaining
+        /// (12 Dec 2026, Luther: share a statement from either kind).
+        var payPerSession = false
 
         /// Consumed DERIVES from the rows, always. The table and the summary
         /// number cannot disagree because they are the same thing.
@@ -74,8 +78,10 @@ enum AttendanceStatementDocument {
                           coachNote: String? = nil) -> Input? {
         guard let student = dataManager.students.first(where: { $0.id == studentId }) else { return nil }
 
-        let lines: [SessionLine] = contract.bundleSessionIds
-            .compactMap { id in dataManager.sessionEvents.first(where: { $0.id == id }) }
+        let events: [SessionEvent] = contract.kind == .privatePayPerSession
+            ? paygSessions(studentId: studentId, dataManager: dataManager)
+            : contract.bundleSessionIds.compactMap { id in dataManager.sessionEvents.first(where: { $0.id == id }) }
+        let lines: [SessionLine] = events
             .filter { event in
                 if let periodStart, event.date < periodStart { return false }
                 if let periodEnd, event.date > periodEnd { return false }
@@ -100,8 +106,23 @@ enum AttendanceStatementDocument {
             periodStart: periodStart,
             periodEnd: periodEnd,
             sessions: lines,
-            coachNote: coachNote
+            coachNote: coachNote,
+            payPerSession: contract.kind == .privatePayPerSession
         )
+    }
+
+    /// A pay-as-you-go client's sessions: private sessions that happened and
+    /// where they were marked present (what pay-per-session revenue counts),
+    /// newest first. The contract card's history reads the same list.
+    @MainActor
+    static func paygSessions(studentId: UUID, dataManager: SwiftDataManager) -> [SessionEvent] {
+        dataManager.sessionEvents
+            .filter { event in
+                event.actualAttendeeIds.contains(studentId)
+                    && !SessionLifecycle.didNotHappen(event)
+                    && dataManager.eventIsPrivate(event)
+            }
+            .sorted { $0.startTime > $1.startTime }
     }
 
     // MARK: - Filename
@@ -208,13 +229,15 @@ enum AttendanceStatementDocument {
         let band = doc.reserve(height: 48)
         let third = band.width / 3
 
-        let stats: [(String, String, CGColor)] = [
-            ("\(input.bundleSize)", "购买 Purchased", ink),
-            ("\(input.sessionsConsumed)", "已消 Consumed", ink),
-            ("\(input.sessionsRemaining)", "剩余 Remaining", accent)
-        ]
+        let stats: [(String, String, CGColor)] = input.payPerSession
+            ? [("\(input.sessionsConsumed)", "已上课 Attended", accent)]
+            : [("\(input.bundleSize)", "购买 Purchased", ink),
+               ("\(input.sessionsConsumed)", "已消 Consumed", ink),
+               ("\(input.sessionsRemaining)", "剩余 Remaining", accent)]
+        // One figure sits in the middle third.
+        let firstColumn = stats.count == 1 ? 1 : 0
         for (index, stat) in stats.enumerated() {
-            let x = band.minX + third * CGFloat(index)
+            let x = band.minX + third * CGFloat(index + firstColumn)
             var number = PDFTextStyle(font: PDFFont.bilingual(size: 22, bold: true),
                                       color: stat.2)
             number.alignment = .center
@@ -325,11 +348,17 @@ enum AttendanceStatementDocument {
     private static func drawClosing(_ doc: PDFDocumentRenderer, _ input: Input) {
         doc.ensureSpace(64)
         doc.spacer(18)
-        doc.text("截至 \(dateString(input.statementDate))，剩余课时 \(input.sessionsRemaining) 节。",
+        let zh = input.payPerSession
+            ? "截至 \(dateString(input.statementDate))，已上课 \(input.sessionsConsumed) 节。"
+            : "截至 \(dateString(input.statementDate))，剩余课时 \(input.sessionsRemaining) 节。"
+        let en = input.payPerSession
+            ? "Sessions attended as of \(dateString(input.statementDate)): \(input.sessionsConsumed)."
+            : "Sessions remaining as of \(dateString(input.statementDate)): \(input.sessionsRemaining)."
+        doc.text(zh,
                  style: PDFTextStyle(font: PDFFont.bilingual(size: 11, bold: true),
                                      color: ink, lineSpacing: 3))
         doc.spacer(2)
-        doc.text("Sessions remaining as of \(dateString(input.statementDate)): \(input.sessionsRemaining).",
+        doc.text(en,
                  style: PDFTextStyle(font: PDFFont.bilingual(size: 9.5),
                                      color: secondary, lineSpacing: 3))
 
