@@ -273,7 +273,7 @@ struct MainTabView: View {
                 StudentDetailView(student: student)
             }
         case .privateClient(let contract):
-            PrivateClientDetailSheet(contract: contract)
+            ContractPage(contract: contract)
         case .coach(let coach):
             CoachProfileDetailView(coach: coach)
         case .program(let program):

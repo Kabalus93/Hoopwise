@@ -8240,6 +8240,81 @@ change an attended session into excused … overview and clarity".
   block a group balance from charging that session — pre-existing).
 Tests: ContractConsolidationTests.
 
+## Contracts, one way everywhere (12 Dec 2026, Luther)
+"Unify the logic in the way they function seamlessly, the visual language …
+see if some can reuse other views or link to them … a unified mechanism so
+that one always knows how they work. Contracts data should show in a
+consistent way and have a solid build behind." Found first: the Quick Peep
+showed a client's GROUP balance ("11 remaining") while the profile showed
+their private bundle ("3 left"); six screens each picked "the" contract their
+own way (highest number, first active, first in the store); "low" was 3, 2 or
+1 by screen; a private contract opened a read-only card from the Hub and an
+editor from the profile.
+- THE READING: Services/ContractStanding.swift (pure). `Line` = one contract
+  (or a class enrolment with no contract) as every screen shows it: kind,
+  `Balance` (used / total / left), `State` (running · low · usedUp · open =
+  pay as you go · enrolled = no balance · closed = manual status), paid
+  sessions (pay as you go), class names, the class a balance is kept to,
+  last charged, `unresolvedCharges` (charged ids with no session), expiry.
+  Words: `title` ("Private bundle" / "Pay as you go" / "Group sessions" /
+  "Group enrollment"), `headline` ("3 sessions left", "Used up", "8 paid
+  sessions", "Attendance only"), `detail` ("7 of 10 used · bought Nov 22",
+  "¥300 a session", the classes; used up: "10-pack · last session Dec 11"),
+  `rule` (the charging rule, once).
+- ONE LOW LINE: `ContractStanding.lowRemaining` = `AttentionRules.
+  bundleLowRemaining`, now 2 (was 3; the Hub said 2, the group sheet 1).
+  Orange at or under it, everywhere, the widget too. The attention ALERT
+  ("bundle running out", renewalRemaining 1 + a session in 7 days) is
+  separate and unchanged.
+- WHICH CONTRACT SPEAKS FOR AN ATHLETE: `headlineContract` = the one the
+  next session uses (redemption's own order): a private bundle with
+  sessions left (oldest purchase first), else a group balance with sessions
+  left, else pay as you go, else the newest of the rest. Read by the
+  profile's "Left" tile, the Quick Peep, Home's hero, the Athletes list
+  (`contractsByStudentId` now holds it, and is cleared whenever the
+  contracts change — it went stale after a sync), the add-athlete picker.
+  `currentContract(for:)` (newest) still decides the athlete's FORMAT dot
+  and the attention rules — do not use it to show a balance.
+- ONE LIST OF PRIVATE CLIENTS: `ContractStanding.privateClients` —
+  bundles running (nearest renewal first), pay as you go, bundles used up
+  within 30 days of their last session. The Hub's Clients (pay as you go
+  joined it), Revenue's Private clients and the Sessions tab's list read it
+  through `dataManager.privateClientLines()` (Views — it reads `scoped`).
+- SHARED VIEWS (Views/Students/ContractViews.swift): `BundleRing` (moved out
+  of the Hub), `ContractDial` (ring with the number inside, or the kind's
+  icon), `ContractLineRow`, `ContractClientRow` (photo in the ring — Revenue,
+  Sessions tab), `ContractPhotoRing` (the Hub), `AthleteContractsCard` (THE
+  card on the profile AND the Quick Peep — the Quick Peep's "Contract
+  Status" card is gone), `ContractPage`.
+- ONE PAGE PER CONTRACT: `ContractPage` opens from the profile, the Quick
+  Peep, the Hub's Contract button, Revenue, search, the Sessions tab and the
+  `client` route. Where it stands (dial, kind, headline, detail, Expired),
+  the attendance summary, Schedule a session (private), Share statement,
+  Training agreement (from the contract / blank), Edit terms; NOT MARKED and
+  ATTENDANCE rows with the roster's control (AthleteAttendanceRow — "charged
+  · Refund", a Bonus tag), which sessions it covers by
+  `ContractStanding.covers` (a private contract: private sessions, a bundle
+  from its purchase day; a group one: class sessions, a balance kept to one
+  class that class's; anything charged to it always); "Used, with no session
+  on record" with Refund; the charging rule as the footer. An enrolment with
+  no contract opens the same page with "Add a prepaid balance". The page
+  closes itself if Edit terms deletes the contract. PrivateClientDetailSheet,
+  the old ContractDetailSheet and `recentlyUsedUpPrivateBundles` are DELETED.
+- EDIT TERMS: AddEditContractSheet is the terms only — kind, price / bundle
+  / joined date / prepaid balance, payments, travel, notes, Delete (now asks
+  first and says what goes: the sessions used and the payments). Its group
+  attendance, "Sessions deducted" and Documents moved to the page.
+- Also: Cards.swift (950 lines, nothing used it — an old StudentCard with
+  its own contract display) DELETED; the pay-as-you-go list has one
+  definition (`ContractStanding.paygSessions`; the statement forwards to it);
+  Spotlight says "Pay as you go" / "Private bundle · Used up".
+- NOT CHANGED: the session roster still does not say in words whether a
+  mark uses a session (`AttendanceMark.consequence` reaches VoiceOver only).
+- DEBUG: HOOPWISE_SHOT=privateContract (+ HOOPWISE_CONTRACT=running for a
+  bundle with sessions left) / contractTerms / groupContract (a scratch group
+  balance on the page).
+Tests: ContractStandingTests.
+
 ## Build commands — ALWAYS through ~/.claude/bin/xcb (4 Dec 2026, Luther)
 The Mac has 16 GB. On 4 Dec 2026 three Claude sessions built at once: five
 swift-frontend processes took ~21 GB, swap reached 9.5 GB and the Mac ran out

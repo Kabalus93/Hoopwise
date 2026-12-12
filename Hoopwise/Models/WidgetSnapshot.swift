@@ -55,8 +55,11 @@ enum WidgetShared {
 /// student selection, the Whistle's Today curation, and any future alert
 /// surface must read these, never re-invent the numbers.
 enum AttentionRules {
-    /// A private bundle with this many redemptions left (or fewer) is "low".
-    static let bundleLowRemaining = 3
+    /// A session balance with this many left (or fewer) is "low" — orange on
+    /// every screen (ContractStanding.lowRemaining reads this). It was 3 here
+    /// while the Hub and Revenue said 2 and the group sheet 1; one number
+    /// since 12 Dec 2026.
+    static let bundleLowRemaining = 2
     /// Attendance below this percent is a risk…
     static let attendanceRiskPercent = 50
     /// …but only once the student has this many relevant sessions.

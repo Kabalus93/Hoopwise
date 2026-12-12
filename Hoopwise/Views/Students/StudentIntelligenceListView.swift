@@ -204,7 +204,7 @@ struct StudentIntelligenceListView: View {
             students = students.filter { student in
                 let contract = contracts[student.id]
                 let remaining = contract.map { dataManager.sessionsRemaining(for: $0) } ?? 0
-                let lowSessions = remaining <= 3
+                let lowSessions = remaining <= ContractStanding.lowRemaining
                 let noRecentContact = student.lastParentContact == nil ||
                     Calendar.current.dateComponents([.day], from: student.lastParentContact!, to: Date()).day ?? 0 > 21
                 return lowSessions || noRecentContact
@@ -1161,11 +1161,16 @@ struct StudentIntelligenceListView: View {
                     Text(isChinese ? "按次" : "PAYG")
                         .font(.system(size: 10, weight: .medium))
                         .foregroundColor(.blue)
-                } else {
-                    let remaining = contract.remainingSessions ?? 0
+                } else if let remaining = contract.remainingSessions {
+                    // A balance (the headline contract's — ContractStanding).
                     Text(isChinese ? "\(remaining)节" : "\(remaining)")
                         .font(.system(size: 11, weight: .medium))
-                        .foregroundColor(remaining <= 3 ? .orange : AppTheme.textTertiary)
+                        .foregroundColor(remaining <= ContractStanding.lowRemaining ? .orange : AppTheme.textTertiary)
+                } else {
+                    // A class enrolment with no balance: nothing to count down.
+                    Text("—")
+                        .font(.system(size: 11))
+                        .foregroundStyle(.tertiary)
                 }
             } else {
                 Text(isChinese ? "无" : "—")
@@ -1241,11 +1246,10 @@ struct StudentIntelligenceListView: View {
                             Text("∞")
                                 .font(.system(size: 13, weight: .medium))
                                 .foregroundColor(.blue)
-                        } else {
-                            let remaining = contract.remainingSessions ?? 0
+                        } else if let remaining = contract.remainingSessions {
                             Text("\(remaining) left")
                                 .font(.system(size: 13))
-                                .foregroundColor(remaining <= 3 ? .orange : AppTheme.textTertiary)
+                                .foregroundColor(remaining <= ContractStanding.lowRemaining ? .orange : AppTheme.textTertiary)
                         }
                     }
                     
@@ -1407,11 +1411,13 @@ struct StudentIntelligenceListView: View {
                 if contract.isPayAsYouGo {
                     return "Pay As You Go"
                 }
-                let remaining = dataManager.sessionsRemaining(for: contract)
-                if remaining <= 3 {
-                    return "Low Sessions (≤3)"
+                guard let remaining = contract.bundleRedemptionsRemaining else {
+                    return "Class Enrollment"
+                }
+                if remaining <= ContractStanding.lowRemaining {
+                    return "Low Sessions (≤\(ContractStanding.lowRemaining))"
                 } else if remaining <= 10 {
-                    return "Medium Sessions (4-10)"
+                    return "Medium Sessions (\(ContractStanding.lowRemaining + 1)-10)"
                 } else {
                     return "High Sessions (>10)"
                 }

@@ -55,8 +55,11 @@ struct StudentQuickPeepView: View {
         dataManager.player(for: student.id)
     }
     
+    /// The contract that speaks for the athlete — the profile's (12 Dec 2026:
+    /// this read the first ACTIVE contract, so a client with a group balance
+    /// beside a private bundle read "11 remaining" here and "3 left" there).
     private var contract: Contract? {
-        dataManager.contracts.first { $0.studentId == student.id && $0.status == .active }
+        dataManager.headlineContract(for: student.id)
     }
 
     private var enrolledProgram: Program? {
@@ -608,118 +611,12 @@ struct StudentQuickPeepView: View {
         .padding(16)
     }
     
-    // MARK: - Contract Info Section
+    // MARK: - Contracts
+    /// The profile's own card (ContractViews) — the same rows, the same page.
     private var contractInfoSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            // Header with type badge
-            HStack {
-                HStack(spacing: 6) {
-                    Image(systemName: "doc.text.fill")
-                        .font(.system(size: 14))
-                        .foregroundColor(.green)
-                    Text(isChinese ? "合同状态" : "Contract Status")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundColor(.primary)
-                }
-                
-                Spacer()
-                
-                if let contract = contract {
-                    Text(isChinese ? contract.typeLabelChinese : contract.typeLabel)
-                        .font(.system(size: 11, weight: .bold))
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(Color.indigo)
-                        .cornerRadius(8)
-                }
-            }
-            
-            if let contract = contract {
-                // Main stats row
-                HStack(spacing: 0) {
-                    // A balance shows sessions USED (deducted — present and
-                    // unexcused absences); anything else shows classes
-                    // attended. It used to print the deducted count labelled
-                    // "Attended".
-                    VStack(spacing: 4) {
-                        Text("\(contract.hasSessionBalance ? contract.bundleSessionIds.count : attendanceRecords.filter { $0.status == .present }.count)")
-                            .font(.system(size: 32, weight: .bold, design: .rounded))
-                            .foregroundColor(.green)
-                        Text(contract.hasSessionBalance
-                             ? (isChinese ? "已用" : "Used")
-                             : (isChinese ? "已参加" : "Attended"))
-                            .font(.system(size: 11))
-                            .foregroundColor(.secondary)
-                    }
-                    .frame(maxWidth: .infinity)
-                    
-                    Rectangle().fill(Color.gray.opacity(0.2)).frame(width: 1, height: 50)
-                    
-                    VStack(spacing: 4) {
-                        if !contract.isPayAsYouGo, let remaining = contract.remainingSessions {
-                            Text("\(remaining)")
-                                .font(.system(size: 32, weight: .bold, design: .rounded))
-                                .foregroundColor(remaining <= 3 ? .orange : .blue)
-                            Text(isChinese ? "剩余" : "Remaining")
-                                .font(.system(size: 11))
-                                .foregroundColor(.secondary)
-                        } else {
-                            Text(contract.enrollmentDate.formatted(.dateTime.month(.abbreviated).day()))
-                                .font(.system(size: 20, weight: .bold, design: .rounded))
-                                .foregroundColor(.blue)
-                            Text(isChinese ? "入学日期" : "Enrolled")
-                                .font(.system(size: 11))
-                                .foregroundColor(.secondary)
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
-                    
-                    Rectangle().fill(Color.gray.opacity(0.2)).frame(width: 1, height: 50)
-                    
-                    VStack(spacing: 4) {
-                        if !contract.isPayAsYouGo, let expiry = contract.expiryDate {
-                            Text(expiry.formatted(.dateTime.month(.abbreviated).day()))
-                                .font(.system(size: 20, weight: .bold, design: .rounded))
-                                .foregroundColor(contract.isExpired ? .red : .secondary)
-                            Text(contract.isExpired ? (isChinese ? "已过期" : "Expired") : (isChinese ? "到期日" : "Expires"))
-                                .font(.system(size: 11))
-                                .foregroundColor(contract.isExpired ? .red : .secondary)
-                        } else {
-                            let weeks = Calendar.current.dateComponents([.weekOfYear], from: contract.enrollmentDate, to: Date()).weekOfYear ?? 0
-                            Text("\(weeks)")
-                                .font(.system(size: 32, weight: .bold, design: .rounded))
-                                .foregroundColor(.purple)
-                            Text(isChinese ? "周" : "Weeks")
-                                .font(.system(size: 11))
-                                .foregroundColor(.secondary)
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-                .padding(.vertical, 12)
-                .background(Color.gray.opacity(0.1))
-                .cornerRadius(12)
-            } else {
-                HStack {
-                    Image(systemName: "info.circle")
-                        .font(.system(size: 14))
-                        .foregroundColor(.secondary)
-                    Text(isChinese ? "暂无合同" : "No contract")
-                        .font(.system(size: 13))
-                        .foregroundColor(.secondary)
-                    Spacer()
-                }
-                .padding(12)
-                .background(Color.gray.opacity(0.1))
-                .cornerRadius(10)
-            }
-        }
-        .padding(16)
-        .background(AppTheme.cardBackground)
-        .cornerRadius(16)
+        AthleteContractsCard(student: student)
     }
-    
+
     // MARK: - Churn Risk (for profile card)
     private var churnRisk: StudentIntelligence.ChurnRiskAssessment {
         StudentIntelligence.analyzeChurnRisk(
@@ -1140,12 +1037,13 @@ struct StudentInsightEngine {
         
         // MARK: - Contract Insights
         if let contract = contract {
+            // The low line every contract screen uses (ContractStanding).
             let remaining = contract.remainingSessions ?? 0
-            if remaining <= 3 && remaining > 0 {
+            if remaining <= ContractStanding.lowRemaining && remaining > 0 {
                 insights.append(StudentInsight(
-                    title: "Contract Ending Soon",
-                    titleChinese: "合同即将到期",
-                    description: "Only \(remaining) sessions remaining. Good time to discuss renewal.",
+                    title: "Balance Running Low",
+                    titleChinese: "课时即将用完",
+                    description: "Only \(remaining) \(remaining == 1 ? "session" : "sessions") left. Good time to discuss renewal.",
                     descriptionChinese: "仅剩 \(remaining) 节课。适合讨论续约。",
                     icon: "doc.text.fill",
                     color: .orange,

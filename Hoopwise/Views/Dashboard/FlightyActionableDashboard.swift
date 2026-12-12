@@ -131,7 +131,7 @@ struct FlightyActionableDashboard: View {
     ///
     /// 1. **Returning after dormancy** — a today's player who hasn't
     ///    attended a session in 14+ days. They get re-engaged today.
-    /// 2. **Bundle running low** — private bundle ≤ 3 sessions left;
+    /// 2. **Balance running low** — ≤ ContractStanding.lowRemaining left;
     ///    coach should mention renewal.
     /// 3. **Brand-new** — student created in the last 14 days with zero
     ///    past attendance; this is their first session.
@@ -172,13 +172,14 @@ struct FlightyActionableDashboard: View {
             )
         }
 
-        // 2. Bundle running low (≤3 sessions)
+        // 2. Balance running low — the headline contract (the one the next
+        // session uses) at or under ContractStanding.lowRemaining.
         if let lowBundle = todaysPlayers.first(where: { student in
-            guard let contract = dataManager.currentContract(for: student.id),
-                  contract.kind == .privateBundle else { return false }
-            return (contract.bundleRedemptionsRemaining ?? .max) <= 3
+            guard let contract = dataManager.headlineContract(for: student.id),
+                  let left = contract.bundleRedemptionsRemaining else { return false }
+            return left <= ContractStanding.lowRemaining
         }) {
-            let remaining = dataManager.currentContract(for: lowBundle.id)?
+            let remaining = dataManager.headlineContract(for: lowBundle.id)?
                 .bundleRedemptionsRemaining ?? 0
             return HeroPick(
                 student: lowBundle,
@@ -404,7 +405,7 @@ struct FlightyActionableDashboard: View {
                 }
             }
             .sheet(item: $searchContract) { contract in
-                PrivateClientDetailSheet(contract: contract)
+                ContractPage(contract: contract)
             }
             .sheet(item: $searchCoach) { coach in
                 CoachProfileDetailView(coach: coach)

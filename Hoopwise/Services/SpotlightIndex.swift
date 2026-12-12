@@ -170,10 +170,13 @@ enum SpotlightItems {
                               organization: String?, photo: Data?, backdropHex: String?, chinese: Bool) -> SpotlightItem {
         let what: String
         if payPerSession {
-            what = chinese ? "私教 · 按次" : "Private · pay per session"
+            what = chinese ? "私教 · 按次付费" : "Pay as you go"
         } else {
+            // The contract screens' words (ContractStanding.Line title · headline).
             let left = sessionsLeft ?? 0
-            what = chinese ? "私教课时包 · 剩 \(left) 节" : "Private bundle · \(left) session\(left == 1 ? "" : "s") left"
+            what = left == 0
+                ? (chinese ? "私教课包 · 已用完" : "Private bundle · Used up")
+                : (chinese ? "私教课包 · 剩余 \(left) 节" : "Private bundle · \(left) session\(left == 1 ? "" : "s") left")
         }
         return SpotlightItem(
             kind: .privateClient, route: .privateClient(contractId),

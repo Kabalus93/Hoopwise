@@ -116,14 +116,9 @@ enum AttendanceStatementDocument {
     /// newest first. The contract card's history reads the same list.
     @MainActor
     static func paygSessions(studentId: UUID, dataManager: SwiftDataManager) -> [SessionEvent] {
-        dataManager.sessionEvents
-            .filter { event in
-                event.actualAttendeeIds.contains(studentId)
-                    && !event.curriculum.bonus  // a bonus session is not a paid one
-                    && !SessionLifecycle.didNotHappen(event)
-                    && dataManager.eventIsPrivate(event)
-            }
-            .sorted { $0.startTime > $1.startTime }
+        // One definition: the contract page counts the same list.
+        ContractStanding.paygSessions(studentId: studentId, sessions: dataManager.sessionEvents,
+                                      programs: dataManager.programs, contracts: dataManager.contracts)
     }
 
     // MARK: - Filename

@@ -8,46 +8,22 @@ struct StudentDetailView: View {
     /// The player card (AthleteCardShareSheet): share image or A3 sheet.
     @State private var showingCard = false
     @State private var showingReport = false
-    @State private var contractEdit: ContractEdit?
 
     // Section expansion states
     @State private var showParent = false
 
     private let isChinese = LocalizationManager.shared.currentLanguage == .chinese
 
-    /// Wraps either an existing contract to edit, or `nil` for "create new".
-    /// `Identifiable` so it drives a sheet(item:).
-    struct ContractEdit: Identifiable {
-        let id: UUID
-        let contract: Contract?
-        /// A new contract's kind — the class enrolment row starts a group one.
-        var kind: ContractKind? = nil
-    }
-
     var player: Player? {
         dataManager.player(for: student.id)
     }
 
+    /// The contract the "Left" tile speaks for — the one the next session
+    /// uses (ContractStanding.headlineContract; every screen agrees).
     var contract: Contract? {
-        dataManager.currentContract(for: student.id)
+        dataManager.headlineContract(for: student.id)
     }
 
-    var allContracts: [Contract] {
-        dataManager.contracts
-            .filter { $0.studentId == student.id }
-            .sorted { $0.createdAt > $1.createdAt }
-    }
-
-    /// The group classes this athlete is on, when no group contract records
-    /// it — the enrolment is shown anyway (no contract is made at launch any
-    /// more; 12 Dec 2026).
-    var classesWithoutContract: [Program] {
-        guard !allContracts.contains(where: { $0.kind == .group }) else { return [] }
-        return dataManager.programs
-            .filter { $0.enrolledStudentIds.contains(student.id)
-                && $0.programType != .privateSessions && $0.status != .archived }
-    }
-    
     var measurementSummary: MeasurementSummary {
         dataManager.measurementSummary(for: student.id)
     }
@@ -192,9 +168,6 @@ struct StudentDetailView: View {
             guard (note.object as? UUID) == student.id else { return }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { dismissProfile() }
         }
-        .sheet(item: $contractEdit) { edit in
-            AddEditContractSheet(studentId: student.id, existing: edit.contract, kind: edit.kind)
-        }
     }
     
     // MARK: - Quick Stats Row
@@ -215,7 +188,7 @@ struct StudentDetailView: View {
                 quickStatItem(
                     value: "\(remaining)",
                     label: isChinese ? "剩余" : "Left",
-                    valueColor: remaining <= 3 ? .red : .primary
+                    valueColor: remaining <= ContractStanding.lowRemaining ? .orange : .primary
                 )
             } else {
                 quickStatItem(value: "∞", label: isChinese ? "剩余" : "Left")
@@ -260,169 +233,10 @@ struct StudentDetailView: View {
     
     // MARK: - Contracts Section
     private var contractAndRiskSection: some View {
-        contractsCard
+        // The same card the Quick Peep shows (ContractViews).
+        AthleteContractsCard(student: student)
     }
 
-    /// Lists all contracts for this student. Tap any row to edit; the
-    /// "Add Contract" row at the bottom opens a fresh sheet.
-    private var contractsCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                HStack(spacing: 6) {
-                    Image(systemName: "doc.text.fill")
-                        .foregroundStyle(.green)
-                    Text(isChinese ? "合同" : "Contracts")
-                        .font(.headline)
-                }
-                Spacer()
-                Button {
-                    contractEdit = ContractEdit(id: UUID(), contract: nil)
-                } label: {
-                    Label(isChinese ? "添加" : "Add", systemImage: "plus")
-                        .font(.subheadline.weight(.semibold))
-                        .labelStyle(.titleAndIcon)
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-            }
-
-            if !classesWithoutContract.isEmpty {
-                Button {
-                    contractEdit = ContractEdit(id: UUID(), contract: nil, kind: .group)
-                } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: ContractKind.group.icon)
-                            .font(.title3)
-                            .foregroundStyle(Color.accentColor)
-                            .frame(width: 28)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(isChinese ? ContractKind.group.displayNameChinese : ContractKind.group.displayName)
-                                .font(.subheadline.weight(.semibold))
-                            Text(classesWithoutContract
-                                    .map { $0.resolvedDisplayName(in: dataManager.programs) }
-                                    .sorted().joined(separator: isChinese ? "、" : ", "))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(.tertiary)
-                    }
-                    .padding(12)
-                    .background(Color(.tertiarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("athlete.groupEnrollment")
-            }
-
-            if allContracts.isEmpty && classesWithoutContract.isEmpty {
-                Button {
-                    contractEdit = ContractEdit(id: UUID(), contract: nil)
-                } label: {
-                    HStack {
-                        Image(systemName: "plus.circle.fill")
-                        Text(isChinese ? "添加第一份合同" : "Add the first contract")
-                            .font(.subheadline.weight(.medium))
-                        Spacer()
-                    }
-                    .foregroundStyle(Color.accentColor)
-                    .padding(12)
-                    .background(Color.accentColor.opacity(0.08), in: .rect(cornerRadius: 10))
-                }
-                .buttonStyle(.plain)
-            } else {
-                VStack(spacing: 8) {
-                    ForEach(allContracts) { c in
-                        Button {
-                            contractEdit = ContractEdit(id: c.id, contract: c)
-                        } label: {
-                            contractRow(c)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-            }
-
-            // Team practices are never billed; their attendance record
-            // lives here beside the contracts.
-            TeamPracticeRecordRow(memberId: student.id)
-
-            NavigationLink(destination: AttendedSessionsListView(studentId: student.id)) {
-                HStack {
-                    Image(systemName: "list.bullet.rectangle").font(.caption)
-                    Text(isChinese ? "查看出勤记录" : "View attendance history")
-                        .font(.footnote.weight(.medium))
-                    Spacer()
-                    Image(systemName: "chevron.right").font(.caption2)
-                }
-                .foregroundStyle(Color.accentColor)
-                .padding(12)
-                .background(Color.accentColor.opacity(0.08), in: .rect(cornerRadius: 10))
-            }
-            .accessibilityIdentifier("athlete.attendanceHistory")
-        }
-        .padding(16)
-        .background(Color.filmCard, in: .rect(cornerRadius: 16))
-    }
-
-    @ViewBuilder
-    private func contractRow(_ c: Contract) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: c.kind.icon)
-                .font(.title3)
-                .foregroundStyle(Color.accentColor)
-                .frame(width: 28)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(isChinese ? c.kind.displayNameChinese : c.kind.displayName)
-                    .font(.subheadline.weight(.semibold))
-                Text(contractMetric(c))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            Spacer()
-
-            Image(systemName: "chevron.right")
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(.tertiary)
-        }
-        .padding(12)
-        .background(Color(.tertiarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-    }
-
-    /// One-line headline for a contract row, varying by kind.
-    private func contractMetric(_ c: Contract) -> String {
-        let symbol = dataManager.appSettings.currency.symbol
-        switch c.kind {
-        case .privatePayPerSession:
-            let attended = dataManager.sessionsAttended(for: c)
-            return isChinese
-                ? "\(symbol)\(Int(c.pricePerSession))/课 · 已出席 \(attended)"
-                : "\(symbol)\(Int(c.pricePerSession))/session · \(attended) attended"
-        case .privateBundle:
-            let used = c.bundleSessionIds.count
-            let total = c.bundleSize
-            return isChinese
-                ? "\(used)/\(total) 已用 · \(symbol)\(Int(c.bundleAmount)) 套餐"
-                : "\(used)/\(total) used · \(symbol)\(Int(c.bundleAmount)) bundle"
-        case .group:
-            let classes = dataManager.programs
-                .filter { $0.enrolledStudentIds.contains(c.studentId)
-                    && $0.programType != .privateSessions && $0.status != .archived }
-                .map { $0.resolvedDisplayName(in: dataManager.programs) }
-                .sorted()
-                .joined(separator: isChinese ? "、" : ", ")
-            let where_ = classes.isEmpty ? (isChinese ? "未加入训练班" : "No class") : classes
-            if let left = c.bundleRedemptionsRemaining {
-                return isChinese ? "剩余 \(left) 课时 · \(where_)" : "\(left) sessions left · \(where_)"
-            }
-            return where_
-        }
-    }
-    
-    // MARK: - Contract Section (Simplified - Legacy)
 
     // MARK: - Parent Section
     private func parentSection(_ player: Player) -> some View {

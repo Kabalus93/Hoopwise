@@ -114,9 +114,9 @@ struct FlightyHubView: View {
             MonthlyRevenueHistoryView(pushed: true)
                 .modifier(FilmRoomDestination())
         }
-        // A client opens their private contract card: history, sessions, Schedule.
+        // A client's Contract opens the contract page every contract opens.
         .sheet(item: $presentedClient) { contract in
-            PrivateClientDetailSheet(contract: contract)
+            ContractPage(contract: contract)
                 .environmentObject(dataManager)
         }
         .sheet(item: $loggingClient) { contract in
@@ -397,31 +397,20 @@ struct FlightyHubView: View {
 
     // MARK: - Clients (private lessons)
 
-    private var privateBundles: [Contract] {
-        dataManager.scoped.contracts.filter { $0.kind == .privateBundle && ($0.bundleRedemptionsRemaining ?? 0) > 0 }
-    }
-
-    /// Who is listed under Clients: every client with a bundle running,
-    /// nearest to renewal first, then bundles used up in the last 30 days
-    /// (the Revenue page's "Private clients", same rules).
-    private enum ClientLine: Identifiable {
-        case running(Contract)
-        case usedUp(Contract, last: Date)
-        var contract: Contract {
-            switch self { case .running(let c), .usedUp(let c, _): c }
-        }
-        var id: UUID { contract.id }
-    }
+    /// Who is listed under Clients: ContractStanding.privateClients — the
+    /// same list, in the same order, as Revenue and the Sessions tab
+    /// (bundles running, nearest renewal first; pay as you go; bundles used
+    /// up within 30 days). 12 Dec 2026: pay-as-you-go clients joined it.
+    private var clientLines: [ContractStanding.Line] { dataManager.privateClientLines() }
 
     private static let shownClients = 5
 
     private var clientsSection: some View {
-        let bundles = privateBundles.sorted { ($0.bundleRedemptionsRemaining ?? 0) < ($1.bundleRedemptionsRemaining ?? 0) }
-        let lines = bundles.map(ClientLine.running)
-            + dataManager.recentlyUsedUpPrivateBundles().map { ClientLine.usedUp($0.contract, last: $0.last) }
+        let lines = clientLines
+        let running = lines.filter { $0.kind == .privateBundle && ($0.state == .running || $0.state == .low) }.count
         let shown = Array(lines.prefix(Self.shownClients))
-        let summary = isChinese ? "\(bundles.count) 个进行中的课包"
-            : "\(bundles.count) active \(bundles.count == 1 ? "bundle" : "bundles")"
+        let summary = isChinese ? "\(running) 个进行中的课包"
+            : "\(running) active \(running == 1 ? "bundle" : "bundles")"
         return VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
                 sectionTitle(isChinese ? "私教客户" : "Clients")
@@ -493,46 +482,29 @@ struct FlightyHubView: View {
     }
 
     @ViewBuilder
-    private func clientRow(_ line: ClientLine) -> some View {
-        let contract = line.contract
-        let student = dataManager.students.first { $0.id == contract.studentId }
-        let left = contract.bundleRedemptionsRemaining ?? 0
-        let usedUp: Bool = { if case .usedUp = line { return true } else { return false } }()
+    private func clientRow(_ line: ContractStanding.Line) -> some View {
+        let contract = line.contract ?? Contract(studentId: line.studentId)
+        let student = dataManager.students.first { $0.id == line.studentId }
+        let usedUp = line.isUsedUp
+        // The number in words — the same words as every contract screen.
         let detail: String = {
-            switch line {
-            case .running:
-                return isChinese ? "剩余 \(left) 节" : "\(left) \(left == 1 ? "session" : "sessions") left"
-            case .usedUp(_, let last):
-                let day = last.formatted(.dateTime.month(.abbreviated).day())
-                return isChinese ? "课包已用完 · 最后一节 \(day)" : "Used up · last \(day)"
-            }
+            let words = line.headline(chinese: isChinese)
+            guard usedUp, let last = line.lastCharged else { return words }
+            let day = last.formatted(.dateTime.month(.abbreviated).day())
+            return isChinese ? "\(words) · 最后一节 \(day)" : "\(words) · last \(day)"
         }()
-        let low = !usedUp && left <= 2
-        // The bundle as a RING round the photo (12 Dec 2026, Luther: it was a
-        // strip of dashes beside the name): a segment a session, the ones
-        // left in colour, orange at two or fewer.
+        let low = line.needsRenewal && !usedUp
+        // The bundle as a RING round the photo (ContractPhotoRing — Revenue
+        // and the Sessions tab draw the same one).
         let photo: CGFloat = wide ? 58 : 44
-        let ringed = ZStack {
-            BundleRing(left: usedUp ? 0 : left, total: max(1, contract.bundleSize),
-                       tint: low ? .orange : .accentColor,
-                       lineWidth: wide ? 4 : 3.5)
-            Group {
-                if let student {
-                    StudentAvatarView(student: student, size: photo)
-                } else {
-                    Circle().fill(Color.primary.opacity(0.1)).frame(width: photo, height: photo)
-                }
-            }
-            .opacity(usedUp ? 0.55 : 1)
-        }
-        .frame(width: photo + (wide ? 16 : 14), height: photo + (wide ? 16 : 14))
+        let ringed = ContractPhotoRing(line: line, student: student, photo: photo)
         let name = Text(student?.primaryDisplayName ?? "—")
             .font(wide ? .title3.weight(.semibold) : .headline)
             .foregroundStyle(usedUp ? .secondary : .primary)
             .lineLimit(1)
         let detailText = Text(detail)
             .font(wide ? .subheadline : .footnote)
-            .foregroundStyle(low ? Color.orange : .secondary)
+            .foregroundStyle(low ? line.tint : .secondary)
             .lineLimit(1)
         // The row opens the client's PROFILE, as the Athletes list does; the
         // contract is its own button (12 Dec 2026, Luther).
@@ -677,36 +649,6 @@ struct FlightyHubView: View {
 /// session from the top, clockwise — the sessions left in colour, the ones
 /// used faint. A large bundle is one continuous arc (segments would turn
 /// to dust).
-private struct BundleRing: View {
-    let left: Int
-    let total: Int
-    let tint: Color
-    let lineWidth: CGFloat
-
-    var body: some View {
-        let style = StrokeStyle(lineWidth: lineWidth, lineCap: .round)
-        let share = CGFloat(min(left, total)) / CGFloat(max(1, total))
-        ZStack {
-            if total <= 24 {
-                // A gap between segments the size of the round caps plus air.
-                let gap = min(0.02, 0.3 / CGFloat(total))
-                ForEach(0..<total, id: \.self) { i in
-                    Circle()
-                        .trim(from: CGFloat(i) / CGFloat(total) + gap,
-                              to: CGFloat(i + 1) / CGFloat(total) - gap)
-                        .stroke(i < left ? tint : Color.primary.opacity(0.12), style: style)
-                }
-            } else {
-                Circle().stroke(Color.primary.opacity(0.12), style: style)
-                Circle().trim(from: 0, to: share).stroke(tint, style: style)
-            }
-        }
-        .rotationEffect(.degrees(-90))
-        .padding(lineWidth / 2)
-        .accessibilityHidden(true)
-    }
-}
-
 /// The Film Study card's picture: the newest film's frame, dimmed, a play
 /// button, and its cut clips as blue stretches on its timeline.
 private struct FilmPreview: View {
@@ -821,22 +763,6 @@ private extension Text {
     }
 }
 
-extension DataManager {
-    /// Private bundles used up whose last session was within `days` days,
-    /// most recent first — the Hub's client list and the Revenue page agree.
-    func recentlyUsedUpPrivateBundles(days: Int = 30) -> [(contract: Contract, last: Date)] {
-        let cutoff = Calendar.current.date(byAdding: .day, value: -days, to: Date()) ?? Date()
-        return scoped.contracts  // the organization shown (ORGANIZATIONS.md)
-            .filter { $0.kind == .privateBundle && $0.bundleSize > 0 && ($0.bundleRedemptionsRemaining ?? 0) == 0 }
-            .compactMap { contract -> (contract: Contract, last: Date)? in
-                let ids = Set(contract.bundleSessionIds)
-                guard let last = cachedSessionEvents.filter({ ids.contains($0.id) }).map(\.startTime).max(),
-                      last >= cutoff else { return nil }
-                return (contract, last)
-            }
-            .sorted { $0.last > $1.last }
-    }
-}
 
 // MARK: - Monthly Revenue History View
 /// Coach-pocket revenue. Pinpoints a single month at a time with prev/next
@@ -941,15 +867,9 @@ struct MonthlyRevenueHistoryView: View {
         let paygCount: Int
     }
 
-    /// Bundles with sessions still on the clock, surfaced regardless of which
-    /// month is in focus — coaches need to see redemption progress at a glance.
-    /// Sorted by remaining sessions ascending so near-empty bundles bubble up.
-    private var activeBundles: [Contract] {
-        dataManager.scoped.contracts
-            .filter { $0.kind == .privateBundle }
-            .filter { ($0.bundleRedemptionsRemaining ?? 0) > 0 }
-            .sorted { ($0.bundleRedemptionsRemaining ?? 0) < ($1.bundleRedemptionsRemaining ?? 0) }
-    }
+    /// Every private client, regardless of the month in focus — the Hub's
+    /// list (ContractStanding.privateClients).
+    private var clientLines: [ContractStanding.Line] { dataManager.privateClientLines() }
 
     private var studentSlices: [StudentRevenueSlice] {
         let grouped = Dictionary(grouping: focusedEvents, by: { $0.studentId })
@@ -994,7 +914,7 @@ struct MonthlyRevenueHistoryView: View {
                     .listStyle(.insetGrouped)
                     .filmRoomList()
                     List {
-                        if !activeBundles.isEmpty || !payPerSessionClients.isEmpty || !recentlyUsedUp.isEmpty {
+                        if !clientLines.isEmpty {
                             privateClientsSection
                         }
                         if focusedEvents.isEmpty { emptyMonthSection } else { eventsSection }
@@ -1010,7 +930,7 @@ struct MonthlyRevenueHistoryView: View {
                     if breakdown.total > 0 {
                         breakdownSection
                     }
-                    if !activeBundles.isEmpty || !payPerSessionClients.isEmpty || !recentlyUsedUp.isEmpty {
+                    if !clientLines.isEmpty {
                         privateClientsSection
                     }
                     trendSection
@@ -1049,7 +969,8 @@ struct MonthlyRevenueHistoryView: View {
                 }
             }
             .sheet(item: $presentedContract) { contract in
-                PrivateClientDetailSheet(contract: contract)
+                ContractPage(contract: contract)
+                    .environmentObject(dataManager)
             }
             .sheet(isPresented: $showingReclassify) {
                 ReclassifyContractsSheet()
@@ -1271,32 +1192,20 @@ struct MonthlyRevenueHistoryView: View {
     // bundles used up in the last 30 days, dimmed, so a renewal does not slip.
     // Every row opens the contract card.
 
-    private var payPerSessionClients: [Contract] {
-        dataManager.scoped.contracts.filter { $0.kind == .privatePayPerSession && $0.status == .active }
-    }
-
-    /// Bundles with nothing left whose last session was within 30 days.
-    private var recentlyUsedUp: [(contract: Contract, last: Date)] {
-        dataManager.recentlyUsedUpPrivateBundles()
-    }
-
     private var privateClientsSection: some View {
-        let count = activeBundles.count + payPerSessionClients.count + recentlyUsedUp.count
+        let lines = clientLines
         return Section {
-            ForEach(activeBundles) { contract in
-                activeBundleRow(contract)
-            }
-            ForEach(payPerSessionClients) { contract in
-                payPerSessionRow(contract)
-            }
-            ForEach(recentlyUsedUp, id: \.contract.id) { item in
-                usedUpRow(item.contract, last: item.last)
+            ForEach(lines) { line in
+                Button { presentedContract = line.contract } label: {
+                    ContractClientRow(line: line)
+                }
+                .buttonStyle(.plain)
             }
         } header: {
             HStack {
                 Text("Private clients")
                 Spacer()
-                Text("^[\(count) client](inflect: true)")
+                Text("^[\(lines.count) client](inflect: true)")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .textCase(nil)
@@ -1305,108 +1214,6 @@ struct MonthlyRevenueHistoryView: View {
             Text("A bundle is paid up front and counts in the month it is bought; its sessions tick down as the student attends. Pay-per-session adds the price each time the student attends.")
                 .font(.caption2)
         }
-    }
-
-    private func payPerSessionRow(_ contract: Contract) -> some View {
-        let student = dataManager.students.first { $0.id == contract.studentId }
-        let thisMonth = dataManager.revenueEvents(in: Date())
-            .filter { $0.contractId == contract.id && $0.kind == .paygAttendance }.count
-        return Button {
-            presentedContract = contract
-        } label: {
-            HStack(spacing: 12) {
-                if let s = student { StudentAvatarView(student: s, size: 36) }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(student?.primaryDisplayName ?? "—")
-                        .font(.body.weight(.medium))
-                        .foregroundStyle(.primary)
-                    Text("Pay per session · \(contract.pricePerSession.formatted(.currency(code: currencyCode).precision(.fractionLength(0)))) each")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text("\(thisMonth)")
-                        .font(.subheadline.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(.primary)
-                    Text("this month")
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
-                }
-            }
-            .padding(.vertical, 2)
-        }
-        .buttonStyle(.plain)
-    }
-
-    private func usedUpRow(_ contract: Contract, last: Date) -> some View {
-        let student = dataManager.students.first { $0.id == contract.studentId }
-        return Button {
-            presentedContract = contract
-        } label: {
-            HStack(spacing: 12) {
-                if let s = student { StudentAvatarView(student: s, size: 36).opacity(0.6) }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(student?.primaryDisplayName ?? "—")
-                        .font(.body.weight(.medium))
-                        .foregroundStyle(.secondary)
-                    Text("\(contract.bundleSize)-pack used up · last session \(last.formatted(.dateTime.month(.abbreviated).day()))")
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
-                }
-                Spacer()
-                Text("Renew?")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.orange)
-            }
-            .padding(.vertical, 2)
-        }
-        .buttonStyle(.plain)
-    }
-
-    private func activeBundleRow(_ contract: Contract) -> some View {
-        let student = dataManager.students.first { $0.id == contract.studentId }
-        let used = contract.bundleSessionIds.count
-        let total = max(contract.bundleSize, 1)
-        let remaining = max(0, contract.bundleSize - used)
-        let progress = Double(used) / Double(total)
-        let lowStock = remaining <= 2
-        let barColor: Color = lowStock ? .orange : .accentColor
-
-        return Button {
-            presentedContract = contract
-        } label: {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 12) {
-                    if let s = student {
-                        StudentAvatarView(student: s, size: 36)
-                    }
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(student?.primaryDisplayName ?? "—")
-                            .font(.body.weight(.medium))
-                            .foregroundStyle(.primary)
-                        Text("\(contract.bundleSize)-pack · purchased \(contract.effectiveBundlePurchaseDate.formatted(.dateTime.month(.abbreviated).day()))")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 2) {
-                        Text("\(used) / \(contract.bundleSize)")
-                            .font(.subheadline.weight(.semibold).monospacedDigit())
-                            .foregroundStyle(.primary)
-                        Text("\(remaining) left")
-                            .font(.caption2)
-                            .foregroundStyle(lowStock ? AnyShapeStyle(Color.orange) : AnyShapeStyle(HierarchicalShapeStyle.tertiary))
-                            .fontWeight(lowStock ? .semibold : .regular)
-                    }
-                }
-
-                ProgressView(value: progress)
-                    .tint(barColor)
-            }
-            .padding(.vertical, 2)
-        }
-        .buttonStyle(.plain)
     }
 
     // MARK: - 6-month trend
@@ -1666,323 +1473,6 @@ struct MonthlyRevenueHistoryView: View {
             get: { selectedStudentId.map(StudentBox.init) },
             set: { selectedStudentId = $0?.id }
         )
-    }
-}
-
-// MARK: - Private Client Detail Sheet
-/// Focused view for a single private contract — bundle progress (or PAYG
-/// status), the list of sessions this student has attended on the contract,
-/// and an inline scheduler that creates a real SessionEvent on save.
-struct PrivateClientDetailSheet: View {
-    @EnvironmentObject var dataManager: DataManager
-    @Environment(\.dismiss) private var dismiss
-
-    // A PRIVATE CONTRACT, SIMPLE AND CLEAR (12 Dec 2026, Luther: "too busy
-    // with unnecessary stuff"). A bundle: its balance, sessions whose
-    // attendance is not marked, the attendance history, Schedule, Share
-    // statement. Pay as you go: the same without a balance. No price,
-    // purchase date or kind label here — those are on the profile's
-    // contract editor.
-    let contract: Contract
-    @State private var showingScheduler = false
-    @State private var statementURL: URL?
-    @State private var openedSession: SessionEvent?
-
-    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
-
-    /// The stored contract, so a mark made here shows in the balance at once.
-    private var live: Contract {
-        dataManager.contracts.first { $0.id == contract.id } ?? contract
-    }
-
-    private var isBundle: Bool { live.kind == .privateBundle }
-
-    private var student: Student? {
-        dataManager.students.first { $0.id == live.studentId }
-    }
-
-    /// The attendance history. A bundle: the sessions it was charged for (the
-    /// rows the statement prints). Pay as you go: the private sessions they
-    /// came to. Newest first.
-    private var history: [SessionEvent] {
-        let paid = isBundle
-            ? live.bundleSessionIds.compactMap { id in dataManager.sessionEvents.first { $0.id == id } }
-            : AttendanceStatementDocument.paygSessions(studentId: live.studentId, dataManager: dataManager)
-        // Bonus shooting sessions they came to, tagged — never charged.
-        let bonus = dataManager.sessionEvents.filter { event in
-            event.curriculum.bonus
-                && event.actualAttendeeIds.contains(live.studentId)
-                && !SessionLifecycle.didNotHappen(event)
-                && dataManager.eventIsPrivate(event)
-        }
-        let paidIds = Set(paid.map(\.id))
-        return (paid + bonus.filter { !paidIds.contains($0.id) }).sorted { $0.startTime > $1.startTime }
-    }
-
-    /// Private sessions that have ended, that the client was expected at, and
-    /// where they have no mark at all — nothing charged, nothing recorded yet.
-    private var unmarked: [SessionEvent] {
-        let now = Date()
-        let charged = Set(history.map(\.id))
-        let id = live.studentId
-        return dataManager.sessionEvents
-            .filter { event in
-                event.endTime < now
-                    && !charged.contains(event.id)
-                    && !SessionLifecycle.didNotHappen(event)
-                    && !event.actualAttendeeIds.contains(id)
-                    && !event.excusedAbsences.contains(id)
-                    && !event.unexcusedAbsences.contains(id)
-                    && dataManager.eventIsPrivate(event)
-                    && AttendanceMath.expectedIds(of: event, programs: dataManager.programs).contains(id)
-            }
-            .sorted { $0.startTime > $1.startTime }
-    }
-
-    /// The next private session on the calendar, shown under Schedule.
-    private var nextSession: SessionEvent? {
-        let now = Date()
-        let id = live.studentId
-        return dataManager.sessionEvents
-            .filter { event in
-                event.startTime > now
-                    && !SessionLifecycle.didNotHappen(event)
-                    && dataManager.eventIsPrivate(event)
-                    && AttendanceMath.expectedIds(of: event, programs: dataManager.programs).contains(id)
-            }
-            .min { $0.startTime < $1.startTime }
-    }
-
-    var body: some View {
-        NavigationStack {
-            List {
-                if isBundle { balanceSection }
-                actionsSection
-                if !unmarked.isEmpty { unmarkedSection }
-                historySection
-            }
-            .listStyle(.insetGrouped)
-            .filmRoomList()
-            .navigationTitle(student?.primaryDisplayName ?? (isChinese ? "客户" : "Client"))
-            .navigationBarTitleDisplayModeCompat(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(isChinese ? "完成" : "Done") { dismiss() }
-                        .fontWeight(.semibold)
-                }
-            }
-            .navigationDestination(item: $openedSession) { event in
-                FlightySessionPageView(session: event, accessMode: .architect)
-            }
-            .sheet(isPresented: $showingScheduler) {
-                if let s = student {
-                    SchedulePrivateSessionSheet(student: s, contract: live)
-                        .environmentObject(dataManager)
-                }
-            }
-            .sheet(item: $statementURL) { url in
-                DocumentShareSheet(url: url)
-            }
-        }
-    }
-
-    // MARK: - Balance (bundle)
-
-    private var balanceSection: some View {
-        let total = max(1, live.bundleSize)
-        let left = live.bundleRedemptionsRemaining ?? 0
-        let used = min(total, live.bundleSessionIds.count)
-        let low = left <= 2
-        return Section {
-            HStack(spacing: 18) {
-                ZStack {
-                    BundleRing(left: left, total: total,
-                               tint: low ? .orange : .accentColor, lineWidth: 6)
-                    Text("\(left)")
-                        .font(.system(.title, design: .rounded).weight(.bold))
-                        .monospacedDigit()
-                        .foregroundStyle(low ? Color.orange : .primary)
-                }
-                .frame(width: 76, height: 76)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(isChinese ? "剩余 \(left) 节" : "\(left) \(left == 1 ? "session" : "sessions") left")
-                        .font(.title3.weight(.semibold))
-                        .foregroundStyle(low ? Color.orange : .primary)
-                    Text(isChinese ? "共 \(live.bundleSize) 节 · 已用 \(used) 节"
-                                   : "\(used) of \(live.bundleSize) used")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.vertical, 6)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("contract.balance")
-        }
-    }
-
-    // MARK: - Schedule · Share statement
-
-    private var actionsSection: some View {
-        Section {
-            Button { showingScheduler = true } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: "calendar.badge.plus")
-                        .font(.body.weight(.semibold))
-                        .frame(width: 28)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(isChinese ? "安排课程" : "Schedule a session")
-                            .foregroundStyle(Color.accentColor)
-                        if let next = nextSession {
-                            Text((isChinese ? "下一节 " : "Next: ") + Self.dayTime(next.startTime))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                }
-            }
-            .accessibilityIdentifier("contract.schedule")
-            Button(action: shareStatement) {
-                HStack(spacing: 12) {
-                    Image(systemName: "square.and.arrow.up")
-                        .font(.body.weight(.semibold))
-                        .frame(width: 28)
-                    Text(isChinese ? "分享对账单" : "Share statement")
-                        .foregroundStyle(Color.accentColor)
-                }
-            }
-            .accessibilityIdentifier("contract.statement")
-        }
-    }
-
-    private func shareStatement() {
-        guard let input = AttendanceStatementDocument.makeInput(
-            studentId: live.studentId, contract: live, dataManager: dataManager) else { return }
-        do { statementURL = try AttendanceStatementDocument.render(input) }
-        catch { debugLog("❌ statement export failed: \(error)") }
-    }
-
-    // MARK: - Attendance not marked
-
-    private var unmarkedSection: some View {
-        Section {
-            ForEach(unmarked) { event in
-                HStack(spacing: 12) {
-                    Button { openedSession = event } label: {
-                        sessionRow(event)
-                    }
-                    .buttonStyle(.plain)
-                    Menu {
-                        Button {
-                            mark(event, .present)
-                        } label: {
-                            Label(isChinese ? "到场" : "Present", systemImage: "checkmark.circle")
-                        }
-                        Button {
-                            mark(event, .excused)
-                        } label: {
-                            Label(isChinese ? "请假" : "Excused", systemImage: "clock")
-                        }
-                        Divider()
-                        Button { openedSession = event } label: {
-                            Label(isChinese ? "打开课程" : "Open session", systemImage: "arrow.up.right")
-                        }
-                    } label: {
-                        Text(isChinese ? "标记" : "Mark")
-                            .font(.subheadline.weight(.semibold))
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 6)
-                            .background(Color.orange.opacity(0.15), in: Capsule())
-                            .foregroundStyle(.orange)
-                    }
-                    .accessibilityIdentifier("contract.mark")
-                }
-                .accessibilityIdentifier("contract.unmarked")
-            }
-        } header: {
-            Text(isChinese ? "未记考勤" : "Attendance not marked")
-        } footer: {
-            Text(isBundle
-                 ? (isChinese ? "到场会扣除课包中的一节课（赠送课除外）；请假不扣。" : "Present uses a session from the bundle (not a bonus one). Excused does not.")
-                 : (isChinese ? "到场计为一节付费课；请假不计。" : "Present counts as a paid session. Excused does not."))
-        }
-    }
-
-    private func mark(_ event: SessionEvent, _ state: AttendanceTriState) {
-        dataManager.setStudentAttendanceState(sessionId: event.id, studentId: live.studentId, state: state)
-        HapticFeedback.notification(.success)
-    }
-
-    // MARK: - Attendance history
-
-    private var historySection: some View {
-        Section {
-            if history.isEmpty {
-                Text(isChinese ? "还没有上过课。" : "No sessions yet.")
-                    .foregroundStyle(.secondary)
-            } else {
-                ForEach(history) { event in
-                    Button { openedSession = event } label: {
-                        HStack(spacing: 12) {
-                            sessionRow(event)
-                            if event.unexcusedAbsences.contains(live.studentId) {
-                                Text(isChinese ? "缺席" : "Absent")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.red)
-                            } else {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .foregroundStyle(.green)
-                            }
-                        }
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("contract.history")
-                }
-            }
-        } header: {
-            Text(isChinese ? "上课记录 · \(history.count)" : "Attendance history · \(history.count)")
-        } footer: {
-            if history.contains(where: { $0.curriculum.bonus }) {
-                Text(isChinese ? "赠送课不扣课包。" : "Bonus sessions are not deducted.")
-            }
-        }
-    }
-
-    private func sessionRow(_ event: SessionEvent) -> some View {
-        HStack(spacing: 12) {
-            VStack(spacing: 0) {
-                Text(event.startTime.formatted(.dateTime.month(.abbreviated)))
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                Text("\(Calendar.current.component(.day, from: event.startTime))")
-                    .font(.title3.weight(.bold))
-                    .monospacedDigit()
-            }
-            .frame(width: 40)
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 8) {
-                    Text(event.startTime.formatted(.dateTime.weekday(.wide)))
-                        .font(.body.weight(.medium))
-                        .foregroundStyle(.primary)
-                    if event.curriculum.bonus { BonusBadge() }
-                }
-                HStack(spacing: 6) {
-                    Text(event.startTime.formatted(date: .omitted, time: .shortened))
-                    if let location = event.location, !location.isEmpty {
-                        Text("·").foregroundStyle(.tertiary)
-                        Text(location).lineLimit(1)
-                    }
-                }
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            }
-            Spacer(minLength: 8)
-        }
-        .contentShape(Rectangle())
-    }
-
-    private static func dayTime(_ date: Date) -> String {
-        date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute())
     }
 }
 
@@ -2281,25 +1771,11 @@ struct PrivateClientsListView: View {
     @EnvironmentObject var dataManager: DataManager
     @State private var presentedContract: Contract?
 
-    private var currency: CurrencyType { dataManager.appSettings.currency }
-    private var currencyCode: String { currency.currencyCode }
-
-    private var activeContracts: [Contract] {
-        dataManager.scoped.contracts
-            .filter { ($0.kind == .privateBundle || $0.kind == .privatePayPerSession)
-                       && $0.status == .active }
-            .sorted { lhs, rhs in
-                let lname = dataManager.students.first(where: { $0.id == lhs.studentId })?.name ?? ""
-                let rname = dataManager.students.first(where: { $0.id == rhs.studentId })?.name ?? ""
-                if lname != rname { return lname < rname }
-                // Bundles before PAYG for the same student
-                return lhs.kind == .privateBundle && rhs.kind != .privateBundle
-            }
-    }
-
     var body: some View {
+        // The Hub's and Revenue's list (ContractStanding.privateClients).
+        let lines = dataManager.privateClientLines()
         List {
-            if activeContracts.isEmpty {
+            if lines.isEmpty {
                 Section {
                     ContentUnavailableView(
                         "No private clients",
@@ -2310,16 +1786,14 @@ struct PrivateClientsListView: View {
                 }
             } else {
                 Section {
-                    ForEach(activeContracts) { contract in
-                        Button {
-                            presentedContract = contract
-                        } label: {
-                            row(for: contract)
+                    ForEach(lines) { line in
+                        Button { presentedContract = line.contract } label: {
+                            ContractClientRow(line: line, photo: 40)
                         }
                         .buttonStyle(.plain)
                     }
                 } footer: {
-                    Text("Sessions scheduled from a client's detail page belong to no class. They count toward bundle redemption and pay-per-session revenue automatically.")
+                    Text("Sessions scheduled from a client's contract belong to no class. They count toward bundle redemption and pay-per-session revenue automatically.")
                         .font(.caption2)
                 }
             }
@@ -2329,74 +1803,8 @@ struct PrivateClientsListView: View {
         .navigationTitle("Private clients")
         .navigationBarTitleDisplayModeCompat(.inline)
         .sheet(item: $presentedContract) { contract in
-            PrivateClientDetailSheet(contract: contract)
-        }
-    }
-
-    @ViewBuilder
-    private func row(for contract: Contract) -> some View {
-        let student = dataManager.students.first { $0.id == contract.studentId }
-        HStack(spacing: 12) {
-            if let s = student {
-                StudentAvatarView(student: s, size: 40)
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(student?.primaryDisplayName ?? "—")
-                    .font(.body.weight(.medium))
-                    .foregroundStyle(.primary)
-                Text(secondaryLine(for: contract))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 8)
-            trailing(for: contract)
-        }
-        .padding(.vertical, 2)
-    }
-
-    private func secondaryLine(for contract: Contract) -> String {
-        switch contract.kind {
-        case .privateBundle:
-            let used = contract.bundleSessionIds.count
-            let total = contract.bundleSize
-            let remaining = max(0, total - used)
-            return "Bundle · \(used)/\(total) used · \(remaining) left"
-        case .privatePayPerSession:
-            let attended = contract.bundleSessionIds.count  // legacy field also tracks PAYG attendances elsewhere; safe fallback
-            _ = attended
-            return "Pay per session"
-        case .group:
-            return ""
-        }
-    }
-
-    @ViewBuilder
-    private func trailing(for contract: Contract) -> some View {
-        switch contract.kind {
-        case .privateBundle:
-            let remaining = contract.bundleRedemptionsRemaining ?? 0
-            let lowStock = remaining <= 2
-            VStack(alignment: .trailing, spacing: 1) {
-                Text("\(contract.bundleSessionIds.count)/\(contract.bundleSize)")
-                    .font(.subheadline.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(.primary)
-                Text("\(remaining) left")
-                    .font(.caption2)
-                    .foregroundStyle(lowStock ? AnyShapeStyle(Color.orange) : AnyShapeStyle(HierarchicalShapeStyle.tertiary))
-                    .fontWeight(lowStock ? .semibold : .regular)
-            }
-        case .privatePayPerSession:
-            VStack(alignment: .trailing, spacing: 1) {
-                Text(contract.pricePerSession, format: .currency(code: currencyCode))
-                    .font(.subheadline.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(.primary)
-                Text("/session")
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
-            }
-        case .group:
-            EmptyView()
+            ContractPage(contract: contract)
+                .environmentObject(dataManager)
         }
     }
 }
@@ -2701,163 +2109,6 @@ struct ReclassifyKeeperPicker: View {
                         .fontWeight(.semibold)
                 }
             }
-        }
-    }
-}
-
-// MARK: - Contract Detail Sheet
-struct ContractDetailSheet: View {
-    let contract: Contract
-    let currency: CurrencyType
-    @EnvironmentObject var dataManager: DataManager
-    @Environment(\.dismiss) private var dismiss
-    
-    private var student: Student? {
-        dataManager.students.first { $0.id == contract.studentId }
-    }
-    
-    private var enrollingCoach: Coach? {
-        if contract.createdByCoachId == dataManager.coach.id {
-            return dataManager.coach
-        }
-        return nil
-    }
-    
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 20) {
-                    // Student Info
-                    studentInfoCard
-                    
-                    // Contract Details
-                    contractDetailsCard
-                    
-                    // Enrolling Coach Info
-                    enrollingCoachCard
-                }
-                .padding(16)
-            }
-            .background(AppTheme.background)
-        .modifier(FilmRoomDestination())
-            .navigationTitle("Contract Details")
-            .navigationBarTitleDisplayModeCompat(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
-                        .foregroundColor(AppTheme.accentColor)
-                }
-            }
-        }
-    }
-    
-    // MARK: - Student Info Card
-    private var studentInfoCard: some View {
-        VStack(spacing: 12) {
-            HStack(spacing: 16) {
-                Circle()
-                    .fill(Color(student?.avatarColor.color ?? .blue).opacity(0.2))
-                    .frame(width: 56, height: 56)
-                    .overlay(
-                        Text(student?.initials ?? "?")
-                            .font(.system(size: 20, weight: .bold))
-                            .foregroundColor(Color(student?.avatarColor.color ?? .blue))
-                    )
-                
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(student?.primaryDisplayName ?? "Unknown Student")
-                        .font(.system(size: 18, weight: .bold))
-                        .foregroundStyle(.primary)
-                    
-                    if let chineseName = student?.secondaryNameLine {
-                        Text(chineseName)
-                            .font(.system(size: 14))
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                
-                Spacer()
-            }
-        }
-        .padding(16)
-        .background(.filmMaterial)
-        .cornerRadius(16)
-    }
-    
-    // MARK: - Contract Details Card
-    private var contractDetailsCard: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("Contract Information")
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(.secondary)
-            
-            VStack(spacing: 12) {
-                detailRow(label: "Contract #", value: contract.contractLabel)
-                detailRow(label: "Signed Date", value: contract.createdAt.formatted(.dateTime.month(.abbreviated).day().year()))
-                detailRow(label: "Total Sessions", value: "\(contract.totalSessions)")
-                detailRow(label: "Price per Session", value: contract.pricePerSession.formatted(.currency(code: currency.currencyCode)))
-                
-                Divider()
-                
-                HStack {
-                    Text("Amount Paid")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    Text(contract.amountPaid, format: .currency(code: currency.currencyCode))
-                        .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(AppTheme.successColor)
-                }
-            }
-        }
-        .padding(16)
-        .background(.filmMaterial)
-        .cornerRadius(16)
-    }
-    
-    // MARK: - Enrolling Coach Card
-    private var enrollingCoachCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Enrolled By")
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(.secondary)
-            
-            HStack(spacing: 12) {
-                Circle()
-                    .fill(AppTheme.accentColor.opacity(0.2))
-                    .frame(width: 44, height: 44)
-                    .overlay(
-                        Text(enrollingCoach?.initials ?? "?")
-                            .font(.system(size: 14, weight: .bold))
-                            .foregroundColor(AppTheme.accentColor)
-                    )
-                
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(enrollingCoach?.name ?? "Unknown Coach")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.primary)
-                    Text("Coach")
-                        .font(.system(size: 12))
-                        .foregroundStyle(.tertiary)
-                }
-                
-                Spacer()
-            }
-        }
-        .padding(16)
-        .background(.filmMaterial)
-        .cornerRadius(16)
-    }
-    
-    private func detailRow(label: String, value: String) -> some View {
-        HStack {
-            Text(label)
-                .font(.system(size: 14))
-                .foregroundStyle(.secondary)
-            Spacer()
-            Text(value)
-                .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(.primary)
         }
     }
 }

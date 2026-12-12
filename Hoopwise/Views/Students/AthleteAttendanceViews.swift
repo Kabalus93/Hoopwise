@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - The shared pieces of an athlete's attendance
 //
-// Used by the Attendance History page and the group contract (12 Dec 2026).
+// Used by the Attendance History page and the contract page (ContractViews).
 // Every mark goes through `setStudentAttendanceState` — the same writer the
 // session roster uses, so the one redemption authority charges or not — and
 // the control is the roster's own (Excused · — · Present).
@@ -84,10 +84,14 @@ struct AthleteAttendanceRow: View {
                     }
                     .frame(width: 38)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(className)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.primary)
-                            .lineLimit(1)
+                        HStack(spacing: 6) {
+                            Text(className)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.primary)
+                                .lineLimit(1)
+                            // A bonus session is never charged — say so where it is listed.
+                            if entry.session.curriculum.bonus { BonusBadge() }
+                        }
                         Text(when)
                             .font(.caption)
                             .foregroundStyle(.secondary)

@@ -70,7 +70,7 @@ class SwiftDataManager: ObservableObject {
     // MARK: - Cached Data (for computed properties and quick access)
     @Published private(set) var cachedStudents: [Student] = [] { didSet { organizationProjectionStale = true } }
     @Published private(set) var cachedPlayers: [Player] = []
-    @Published private(set) var cachedContracts: [Contract] = [] { didSet { organizationProjectionStale = true } }
+    @Published private(set) var cachedContracts: [Contract] = [] { didSet { organizationProjectionStale = true; _contractsByStudentId = nil } }
     @Published private(set) var cachedPrograms: [Program] = [] { didSet { organizationProjectionStale = true } }
     @Published private(set) var cachedMicroCycles: [MicroCycle] = [] { didSet { organizationProjectionStale = true } }
     @Published private(set) var cachedSessionEvents: [SessionEvent] = [] { didSet { organizationProjectionStale = true } }
@@ -142,13 +142,13 @@ class SwiftDataManager: ObservableObject {
             .sorted { $0.date < $1.date }
     }
     
-    /// Low session contracts (3 or fewer remaining) - excludes pay-as-you-go contracts
+    /// Low session contracts (ContractStanding.lowRemaining or fewer) - excludes pay-as-you-go contracts
     /// Uses event-based session consumption calculation
     var lowSessionContracts: [Contract] {
         cachedContracts.filter { contract in
             guard !contract.isPayAsYouGo else { return false }
             let remaining = sessionsRemaining(for: contract)
-            return remaining <= 3 && remaining > 0
+            return remaining <= ContractStanding.lowRemaining && remaining > 0
         }
     }
     
@@ -156,10 +156,15 @@ class SwiftDataManager: ObservableObject {
     /// Cached dictionary for O(1) contract lookups by student ID
     private var _contractsByStudentId: [UUID: Contract]?
     
-    /// Get contracts indexed by student ID for fast lookups
+    /// Each athlete's HEADLINE contract (ContractStanding.headlineContract —
+    /// the balance the next session uses), for fast lookups. It held
+    /// whichever contract came first in the store, so the Athletes list could
+    /// show a group enrolment for a client with a bundle (12 Dec 2026).
+    /// Cleared whenever the contracts change (cachedContracts' didSet).
     var contractsByStudentId: [UUID: Contract] {
         if let cached = _contractsByStudentId { return cached }
-        let dict = Dictionary(cachedContracts.map { ($0.studentId, $0) }, uniquingKeysWith: { first, _ in first })
+        let dict = Dictionary(grouping: cachedContracts, by: \.studentId)
+            .compactMapValues { ContractStanding.headlineContract($0) }
         _contractsByStudentId = dict
         return dict
     }
@@ -179,7 +184,7 @@ class SwiftDataManager: ObservableObject {
         cachedStudents.filter { student in
             let contract = contractsByStudentId[student.id]
             let remaining = contract.map { sessionsRemaining(for: $0) } ?? 0
-            return remaining <= 3
+            return remaining <= ContractStanding.lowRemaining
         }.count
     }
     
@@ -3836,6 +3841,9 @@ class SwiftDataManager: ObservableObject {
         objectWillChange.send()
     }
 
+    /// The NEWEST contract — what the athlete's FORMAT (private / group dot)
+    /// and the attention rules read. Screens that show a balance read
+    /// `headlineContract(for:)` instead (ContractStanding).
     func currentContract(for studentId: UUID) -> Contract? {
         cachedContracts
             .filter { $0.studentId == studentId }

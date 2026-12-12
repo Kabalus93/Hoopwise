@@ -183,7 +183,7 @@ struct AddAthleteFromAttendanceView: View {
                         }
                         
                         // Show contract info if available
-                        if let contract = dataManager.currentContract(for: student.id) {
+                        if let contract = dataManager.headlineContract(for: student.id) {
                             HStack(spacing: 4) {
                                 Image(systemName: "doc.text.fill")
                                     .font(.system(size: 9))

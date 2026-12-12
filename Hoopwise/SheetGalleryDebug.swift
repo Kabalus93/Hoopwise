@@ -138,16 +138,21 @@ enum SheetGalleryDebug {
                 missing("privateBooking: fixture student/contract not found")
             }
 
-        // The Hub's private contract card and Log session (12 Dec 2026): the
-        // demo store's first private bundle (HOOPWISE_DEMO_CLIENTS=1 writes some).
-        case "privateContract", "logSession":
-            if let contract = dm.contracts.first(where: { $0.kind == .privateBundle && $0.studentId == SampleSeason.studentIds[1] })
+        // The contract page and Log session (12 Dec 2026): the demo store's
+        // first private bundle (HOOPWISE_DEMO_CLIENTS=1 writes some).
+        // HOOPWISE_CONTRACT=running picks a bundle with sessions left;
+        // contractTerms is its Edit terms sheet.
+        case "privateContract", "logSession", "contractTerms":
+            let running = ProcessInfo.processInfo.environment["HOOPWISE_CONTRACT"] == "running"
+            if let contract = (running ? nil : dm.contracts.first(where: { $0.kind == .privateBundle && $0.studentId == SampleSeason.studentIds[1] }))
                 ?? dm.contracts.first(where: { $0.kind == .privateBundle && ($0.bundleRedemptionsRemaining ?? 0) > 0 }),
                let student = dm.students.first(where: { $0.id == contract.studentId }) {
                 if shot == "logSession" {
                     SchedulePrivateSessionSheet(student: student, contract: contract, logging: true)
+                } else if shot == "contractTerms" {
+                    AddEditContractSheet(studentId: student.id, existing: contract)
                 } else {
-                    PrivateClientDetailSheet(contract: contract)
+                    ContractPage(contract: contract)
                 }
             } else {
                 missing("\(shot): no private bundle with sessions left in the store")
@@ -296,10 +301,10 @@ enum SheetGalleryDebug {
 
         case "groupContract":
             // An imported-shape group balance (shared, 12 left), NOT saved:
-            // the sheet only renders it.
+            // the contract page only renders it.
             if let program = dm.programs.first,
                let studentId = program.enrolledStudentIds.first {
-                AddEditContractSheet(studentId: studentId, existing: Contract(
+                ContractPage(contract: Contract(
                     studentId: studentId, contractNumber: 99, kind: .group,
                     bundleSize: 12, bundlePurchaseDate: fixedDate,
                     notes: "Imported from 上课名单 on 2026-10-15: 12 sessions left."))

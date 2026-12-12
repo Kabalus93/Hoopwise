@@ -419,13 +419,9 @@ struct HomeSearchView: View {
             .filter { matched.contains($0.studentId) }
         add(.privateClients, privateContracts.compactMap { contract in
             guard let student = dataManager.students.first(where: { $0.id == contract.studentId }) else { return nil }
-            let detail: String
-            if contract.kind == .privateBundle {
-                let left = contract.bundleRedemptionsRemaining ?? 0
-                detail = isChinese ? "课时包 · 剩 \(left) 节" : "Bundle · \(left) left"
-            } else {
-                detail = isChinese ? "按次付费" : "Pay per session"
-            }
+            // The words every contract screen uses (ContractStanding).
+            let line = dataManager.contractLine(for: contract)
+            let detail = "\(line.title(chinese: isChinese)) · \(line.headline(chinese: isChinese))"
             return HomeSearch.Hit(id: "c\(contract.id)", title: student.primaryDisplayName, subtitle: detail,
                                   student: student, target: .privateClient(contract))
         })
