@@ -303,7 +303,10 @@ skill is in ~/.claude/skills.
   band is clear there. iOS turns the clock white over the colour by itself.
   Do the same on every later spread. The probe logs the window and insets to
   hoopwise.duo / spread (DEBUG; `log show --info`).
-- NEXT (agreed with Luther, in this order after the session page): Sessions
+- SUSPENDED (13 Dec 2026, Luther: "suspend iPhone Duo work until I actually
+  buy it"). Do not start the spreads below, or raise them, until he says he
+  has the Duo. What is built stays (TestFlight 298–301).
+- NEXT, once he has it (agreed with Luther, in this order after the session page): Sessions
   (month | day), Athletes (list = left page, profile = right page), the live
   game's bottom bar fitting 669 pt, then Plays / Coach board / Film Study
   (court or video | tools), the Quick Peep on the right page. Upright (fold
