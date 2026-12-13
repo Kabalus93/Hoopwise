@@ -409,6 +409,11 @@ struct SessionGamesTabView: View {
             basketValue: 2,
             status: .ready)
         newGame.playersPerSide = teams.first?.starters
+        // QUARTERS chosen when the game was planned (13 Dec 2026).
+        if let periods = session.curriculum.gamePlan?.periods {
+            newGame.periods = periods
+            if periods.mode == .time { newGame.durationMinutes = periods.count * periods.minutes }
+        }
         // Planned subs made or skipped in earlier periods are not asked again.
         let done = session.games.flatMap { $0.plannedSubsDone ?? [] }
         if !done.isEmpty { newGame.plannedSubsDone = Array(Set(done)) }

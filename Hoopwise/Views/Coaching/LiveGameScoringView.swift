@@ -72,8 +72,32 @@ struct LiveGameScoringView: View {
 
     // MARK: - Countdown helpers
 
-    /// Total seconds the game is configured to run.
-    private var totalSeconds: Int { game.durationMinutes * 60 }
+    /// Total seconds the game is configured to run (in quarters by time:
+    /// every quarter together).
+    private var totalSeconds: Int {
+        if let p = game.periods, p.mode == .time { return p.quarterSeconds * p.count }
+        return game.durationMinutes * 60
+    }
+
+    /// QUARTERS (13 Dec 2026): the game's periods, the top score on court and
+    /// the quarter being played.
+    private var periods: GamePeriods? { game.periods }
+    private var playedToPoints: Bool { periods?.mode == .points }
+    private var topScore: Int { activeTeamsForScoring.map { game.score(for: $0.id) }.max() ?? 0 }
+    private var quarter: Int { periods?.quarter(clock: timerSeconds, topScore: topScore) ?? 1 }
+
+    /// The badge over the clock: "Q2", "Q2 · to 60", "Final".
+    private var periodBadge: String? {
+        guard let p = periods else { return nil }
+        if p.finished(topScore: topScore) || (p.mode == .time && timerSeconds >= totalSeconds) {
+            return isChinese ? "终场" : "Final"
+        }
+        let q = GamePeriods.label(quarter, chinese: isChinese)
+        if p.mode == .points {
+            return isChinese ? "\(q) · 到 \(p.milestone(topScore: topScore)) 分" : "\(q) · to \(p.milestone(topScore: topScore))"
+        }
+        return q
+    }
 
     /// Seconds left on the clock. Goes negative once we're in overtime;
     /// the game does not auto-end at zero — the coach decides.
@@ -82,6 +106,15 @@ struct LiveGameScoringView: View {
     /// Display string. Counts down to 00:00, then keeps going as "OT MM:SS"
     /// so coaches can see how much extra they're letting it run.
     private var formattedClock: String {
+        // Played to points: the clock counts up, it never runs out.
+        if playedToPoints {
+            return String(format: "%02d:%02d", timerSeconds / 60, timerSeconds % 60)
+        }
+        // By time: what is left of the quarter being played.
+        if let p = periods, p.mode == .time, timerSeconds < totalSeconds {
+            let left = p.quarterSeconds - timerSeconds % p.quarterSeconds
+            return String(format: "%02d:%02d", left / 60, left % 60)
+        }
         if remainingSeconds >= 0 {
             return String(format: "%02d:%02d", remainingSeconds / 60, remainingSeconds % 60)
         }
@@ -91,11 +124,16 @@ struct LiveGameScoringView: View {
 
     /// True once we've crossed zero — drives the red-flash colour and the
     /// reset of the alarm guard.
-    private var isExpired: Bool { timerSeconds >= totalSeconds }
+    private var isExpired: Bool { !playedToPoints && timerSeconds >= totalSeconds }
 
     /// Has the clock entered the warning window (last 30s)? Used for tint.
     private var isWarningWindow: Bool {
-        remainingSeconds > 0 && remainingSeconds <= 30
+        if playedToPoints { return false }
+        if let p = periods, p.mode == .time, timerSeconds < totalSeconds {
+            let left = p.quarterSeconds - timerSeconds % p.quarterSeconds
+            return left <= 30
+        }
+        return remainingSeconds > 0 && remainingSeconds <= 30
     }
 
     private var clockTint: Color {
@@ -239,8 +277,33 @@ struct LiveGameScoringView: View {
                 clockMark = step.mark
                 guard step.seconds > 0 else { return }
                 let before = timerSeconds
-                timerSeconds += step.seconds
-                for p in game.floorPlayers.keys { pendingCourtSeconds[p, default: 0] += step.seconds }
+                var seconds = step.seconds
+                // QUARTERS BY TIME: the clock stops at the end of each quarter
+                // (a gap of several seconds — the app in the background — is
+                // cut at the buzzer).
+                var quarterEnded: Int?
+                if let p = periods, p.mode == .time, before < totalSeconds {
+                    let boundary = (before / p.quarterSeconds + 1) * p.quarterSeconds
+                    if before + seconds >= boundary {
+                        seconds = boundary - before
+                        quarterEnded = boundary / p.quarterSeconds
+                    }
+                }
+                timerSeconds += seconds
+                for p in game.floorPlayers.keys { pendingCourtSeconds[p, default: 0] += seconds }
+                if let ended = quarterEnded {
+                    isTimerRunning = false
+                    flushCourtSeconds()
+                    game.status = .paused
+                    onSave()
+                    if ended < (periods?.count ?? 1) {
+                        CourtHaptics.play(.heavy)
+                        AudioServicesPlayAlertSound(SystemSoundID(1005))
+                        court.say(isChinese ? "第\(ended)节结束 · 点时钟开始第\(ended + 1)节"
+                                            : "End of Q\(ended) · tap the clock for Q\(ended + 1)")
+                        return
+                    }
+                }
                 if timerSeconds / 15 != before / 15 { flushCourtSeconds() }
                 // First tick that crosses the duration: ring + vibrate but
                 // keep ticking. Coach manually ends the game from the toolbar.
@@ -254,6 +317,7 @@ struct LiveGameScoringView: View {
             // (Undo takes it back the same way).
             .onChange(of: game.teamScores) { old, new in
                 if scoresResetting { scoresResetting = false; return }
+                announceQuarter(old: old, new: new)
                 guard game.startedAt != nil else { return }
                 for team in Set(old.keys).union(new.keys) {
                     game.recordScoreChange(team: team, by: (new[team] ?? 0) - (old[team] ?? 0))
@@ -582,12 +646,12 @@ struct LiveGameScoringView: View {
                     } else if screenWidth >= 1000 {
                         HStack(spacing: 16) {
                             CourtClock(text: formattedClock, tint: clockTint, running: isTimerRunning,
-                                       started: timerSeconds > 0 || game.startedAt != nil, action: toggleTimer)
+                                       started: timerSeconds > 0 || game.startedAt != nil, period: periodBadge, action: toggleTimer)
                             basketValueStrip.frame(width: 200)
                         }
                     } else {
                         CourtClock(text: formattedClock, tint: clockTint, running: isTimerRunning,
-                                   started: timerSeconds > 0 || game.startedAt != nil, action: toggleTimer)
+                                   started: timerSeconds > 0 || game.startedAt != nil, period: periodBadge, action: toggleTimer)
                         basketValueStrip
                             .frame(width: 220)
                     }
@@ -698,6 +762,14 @@ struct LiveGameScoringView: View {
                     .font(.system(size: 30, weight: .heavy, design: .monospaced))
                     .foregroundStyle(clockTint)
                     .contentTransition(.numericText())
+                if let periodBadge {
+                    Text(periodBadge)
+                        .font(.system(size: 12, weight: .heavy)).tracking(0.6)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .background(Capsule().fill(Color.accentColor))
+                        .accessibilityIdentifier("live.period")
+                }
                 Spacer()
                 if game.status != .completed {
                     Button(action: resetTimer) {
@@ -847,7 +919,8 @@ struct LiveGameScoringView: View {
                 }
                 LiveTeamPanel(game: $game, team: team, students: students,
                               pointValue: basketValue, onAction: log,
-                              plannedSubs: plannedSubs, period: period, elapsedSeconds: timerSeconds)
+                              plannedSubs: plannedSubs, period: period, elapsedSeconds: timerSeconds,
+                              onTypedScore: typeScore)
                     .id(team.id)
                     .transition(.asymmetric(
                         insertion: .move(edge: selectedTeamIndex == 0 ? .leading : .trailing),
@@ -916,8 +989,11 @@ struct LiveGameScoringView: View {
                       pointValue: basketValue, onAction: log,
                       plannedSubs: plannedSubs, period: period, elapsedSeconds: timerSeconds,
                       court: court, photoLeading: leading, scheme: scheme,
-                      holdSeconds: GameScoringSettings.clampHold(holdSeconds))
-            .allowsHitTesting(game.status != .completed)
+                      holdSeconds: GameScoringSettings.clampHold(holdSeconds),
+                      onTypedScore: typeScore)
+            // A finished game stays read-only — but the opponent's score can
+            // still be typed in after the game (13 Dec 2026).
+            .allowsHitTesting(game.status != .completed || team.playerIds.isEmpty)
     }
 
     /// A stat from the island dropped on a player.
@@ -1419,6 +1495,63 @@ struct LiveGameScoringView: View {
         game.addCourtSeconds(seconds)
     }
 
+    /// A score typed in for a team (the opponent's, often after the game):
+    /// written as it is, not credited to the floor's plus-minus, no quarter
+    /// announced. A finished game's result follows the new score.
+    private func typeScore(_ team: UUID, _ value: Int) {
+        guard game.score(for: team) != value else { return }
+        scoresResetting = true
+        game.teamScores[team] = value
+        game.updatedAt = Date()
+        if game.status == .completed {
+            let ids = game.activeTeamIds
+            let scores = ids.map { game.score(for: $0) }
+            var winner: UUID?
+            if let top = scores.max(), scores.filter({ $0 == top }).count == 1 {
+                winner = ids.first { game.score(for: $0) == top }
+            }
+            if winner != game.winningTeamId {
+                // The record follows the new result: the old one taken back,
+                // the new one counted (as End Game counts it).
+                func record(_ w: UUID?, _ step: Int) {
+                    guard let w else { return }
+                    for id in ids {
+                        guard let i = game.teams.firstIndex(where: { $0.id == id }) else { continue }
+                        if id == w { game.teams[i].wins = max(0, game.teams[i].wins + step) }
+                        else { game.teams[i].losses = max(0, game.teams[i].losses + step) }
+                    }
+                }
+                record(game.winningTeamId, -1)
+                record(winner, 1)
+                game.winningTeamId = winner
+            }
+        }
+        onSave()
+    }
+
+    /// QUARTERS BY POINTS: a team reaching the next milestone ends the
+    /// quarter ("Q1 to Red Dragons · 30"); the winning total ends the game
+    /// (the clock stops; End Game stays the coach's).
+    private func announceQuarter(old: [UUID: Int], new: [UUID: Int]) {
+        guard let p = periods, p.mode == .points else { return }
+        let ids = activeTeamsForScoring.map(\.id)
+        let before = ids.map { old[$0] ?? 0 }.max() ?? 0
+        let after = ids.map { new[$0] ?? 0 }.max() ?? 0
+        guard after > before, after / p.points > before / p.points, before < p.target else { return }
+        let leader = activeTeamsForScoring.max { (new[$0.id] ?? 0) < (new[$1.id] ?? 0) }
+        let name = leader.map { GameTeam.localizedColorName($0.name) } ?? ""
+        if after >= p.target {
+            if isTimerRunning { toggleTimer() }
+            fireExpirationAlarm()
+            court.say(isChinese ? "\(name) 先到 \(p.target) 分 · 比赛结束" : "\(name) reach \(p.target) first · game over")
+        } else {
+            let ended = min(p.count, after / p.points)
+            CourtHaptics.play(.heavy)
+            court.say(isChinese ? "第\(ended)节 · \(name) 先到 \(ended * p.points) 分"
+                                : "Q\(ended) to \(name) · \(ended * p.points)")
+        }
+    }
+
     private func toggleTimer() {
         if isTimerRunning { flushCourtSeconds() }
         isTimerRunning.toggle()
@@ -1645,6 +1778,7 @@ struct LiveGameScoringView: View {
         next.playersPerSide = game.playersPerSide
         next.plannedSubsDone = game.plannedSubsDone
         next.tracksShots = game.tracksShots
+        next.periods = game.periods
         next.commonBench = game.commonBench
         HapticFeedback.impact(.medium)
         onNextGame?(next)

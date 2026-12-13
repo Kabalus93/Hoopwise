@@ -121,6 +121,7 @@ struct OrgCoachRow: View {
                 .resizable()
                 .scaledToFill()
                 .frame(width: 40, height: 40)
+                .background(Color.avatarColor(coach.avatarColor))
                 .clipShape(Circle())
         } else {
             PanelAvatar(initials: coach.initials, color: Color.avatarColor(coach.avatarColor), size: 40)

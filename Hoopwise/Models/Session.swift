@@ -542,6 +542,63 @@ struct SessionPlayerStats: Codable, Hashable, Identifiable {
     var hasStats: Bool { points > 0 || rebounds > 0 || assists > 0 || steals > 0 || blocks > 0 || misses > 0 || turnovers > 0 || fouls > 0 }
 }
 
+/// A GAME IN QUARTERS (13 Dec 2026, Luther). By TIME: `count` quarters of
+/// `minutes` each — the clock stops at the end of each one. By POINTS: a
+/// quarter ends when a team reaches the next milestone (`points` × quarter —
+/// 30, 60, 90, 120), and the first team to `points` × `count` wins.
+nonisolated struct GamePeriods: Codable, Hashable, Sendable {
+    enum Mode: String, Codable, CaseIterable { case time, points }
+    var mode: Mode
+    var count: Int = 4
+    var minutes: Int = 10
+    var points: Int = 30
+
+    init(mode: Mode, count: Int = 4, minutes: Int = 10, points: Int = 30) {
+        self.mode = mode
+        self.count = max(1, count)
+        self.minutes = max(1, minutes)
+        self.points = max(1, points)
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        mode = (try? c.decode(Mode.self, forKey: .mode)) ?? .time
+        count = max(1, (try? c.decode(Int.self, forKey: .count)) ?? 4)
+        minutes = max(1, (try? c.decode(Int.self, forKey: .minutes)) ?? 10)
+        points = max(1, (try? c.decode(Int.self, forKey: .points)) ?? 30)
+    }
+
+    /// The winning total in a game played to points ("first to 120").
+    var target: Int { points * count }
+    var quarterSeconds: Int { minutes * 60 }
+
+    /// The quarter being played: by time from the clock's seconds, by points
+    /// from the highest score. Past the last one it stays the last.
+    func quarter(clock seconds: Int, topScore: Int) -> Int {
+        switch mode {
+        case .time: return min(count, seconds / quarterSeconds + 1)
+        case .points: return min(count, topScore / points + 1)
+        }
+    }
+
+    /// Played to points and a team has reached the winning total.
+    func finished(topScore: Int) -> Bool { mode == .points && topScore >= target }
+
+    /// The milestone the quarter being played ends at (points only).
+    func milestone(topScore: Int) -> Int { min(target, quarter(clock: 0, topScore: topScore) * points) }
+
+    /// "Q2" — or the quarter's name in Chinese ("第2节").
+    static func label(_ q: Int, chinese: Bool) -> String { chinese ? "第\(q)节" : "Q\(q)" }
+
+    /// What the settings chip says: "4 × 10 min", "To 120 · 30 a quarter".
+    func summary(chinese: Bool) -> String {
+        switch mode {
+        case .time: return chinese ? "\(count) 节 × \(minutes) 分钟" : "\(count) × \(minutes) min"
+        case .points: return chinese ? "先到 \(target) 分 · 每节 \(points)" : "To \(target) · \(points) a quarter"
+        }
+    }
+}
+
 /// Shots of one kind: made of taken.
 struct ShotTally: Hashable {
     var made = 0
@@ -698,6 +755,11 @@ struct SessionGame: Codable, Hashable, Identifiable {
     /// what Undo and the history sheet reverse or edit, so it survives the
     /// screen closing. Older games have none.
     var events: [GameStatAction]?
+    /// QUARTERS (13 Dec 2026, Luther: "some games are played to a set amount
+    /// of points per quarter … 30, 60, 90, 120 … first to 120. Some games are
+    /// time based"). nil = one game, as before. Games JSON, written only when
+    /// set; an older build plays it as one game.
+    var periods: GamePeriods?
     
     init(id: UUID = UUID(), sessionId: UUID, gameNumber: Int = 1,
          gameType: SessionGameType = .twoTeam, teams: [GameTeam] = [], 
@@ -762,6 +824,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
         plusMinus = try? container.decodeIfPresent([UUID: Int].self, forKey: .plusMinus)
         stealLog = try? container.decodeIfPresent([GameSteal].self, forKey: .stealLog)
         events = try? container.decodeIfPresent([GameStatAction].self, forKey: .events)
+        periods = try? container.decodeIfPresent(GamePeriods.self, forKey: .periods)
     }
     
     private enum CodingKeys: String, CodingKey {
@@ -769,6 +832,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
         case playerStats, durationMinutes, basketValue, roundNumber, status, startedAt, endedAt
         case winningTeamId, notes, createdAt, updatedAt, baskets, playersPerSide, subbedIds
         case plannedSubsDone, tracksShots, commonBench, benchTeams, secondsOnCourt, plusMinus, stealLog, events
+        case periods
     }
 
     /// Turnovers were recorded in this game (any player). A game with none is

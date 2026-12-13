@@ -273,6 +273,12 @@ struct LiveTeamPanel: View {
     @AppStorage(GameTeamBackdrop.key) private var teamBackdrop = true
     /// One tick a player each time they score — their row lights up.
     @State private var basketTicks: [UUID: Int] = [:]
+    /// The opponent's score being typed.
+    @State private var typingScore = false
+    @State private var typedScore = NumberPadEntry(text: "")
+    /// Who writes a typed score (the live screen, so it is not counted as
+    /// points scored while the floor was on). nil = written here.
+    var onTypedScore: ((UUID, Int) -> Void)? = nil
 
     var body: some View {
         if team.playerIds.isEmpty {
@@ -292,11 +298,51 @@ struct LiveTeamPanel: View {
         return VStack(spacing: 18) {
             VStack(spacing: 4) {
                 Text(team.name).font(.title3.weight(.semibold)).foregroundStyle(teamColor).lineLimit(1)
-                Text("\(score)")
-                    .font(.system(size: 64, weight: .bold, design: .rounded)).monospacedDigit()
-                    .contentTransition(.numericText(value: Double(score)))
-                    .accessibilityIdentifier("live.opponent.score")
-                Text(isChinese ? "对手得分" : "Their points").font(.footnote).foregroundStyle(.secondary)
+                // TYPE THEIR SCORE (13 Dec 2026, Luther: "give me the option
+                // to simply write their score if I fill this post game"): a
+                // tap on the number opens the number pad.
+                Button {
+                    typedScore = NumberPadEntry(text: "", maximum: 999)
+                    typedScore.reset(to: Double(score))
+                    typingScore = true
+                } label: {
+                    Text("\(score)")
+                        .font(.system(size: 64, weight: .bold, design: .rounded)).monospacedDigit()
+                        .contentTransition(.numericText(value: Double(score)))
+                        .padding(.horizontal, 18)
+                        .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .fill(typingScore ? Color.accentColor.opacity(0.15) : Color.clear))
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("live.opponent.score")
+                .accessibilityHint(isChinese ? "输入对手的比分" : "Type their score")
+                .popover(isPresented: $typingScore, arrowEdge: .top) {
+                    VStack(spacing: 10) {
+                        Text(isChinese ? "\(team.name) 的比分" : "\(team.name)'s score")
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                        Text(typedScore.text.isEmpty ? "0" : typedScore.text)
+                            .font(.system(size: 34, weight: .bold, design: .rounded)).monospacedDigit()
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                            .padding(.horizontal, 14)
+                            .accessibilityIdentifier("live.opponent.typed")
+                        FloatingNumberPad(onKey: { k in
+                            if k == "✓" {
+                                setOpponentScore(Int(typedScore.value))
+                                typingScore = false
+                            } else if k == "⌫" {
+                                typedScore.delete()
+                            } else {
+                                typedScore.press(k)
+                            }
+                        }, confirmKey: true, keyHeight: 48, identifier: "live.opponent.pad", chrome: false)
+                    }
+                    .padding(12)
+                    .frame(width: 300)
+                    .presentationCompactAdaptation(.popover)
+                }
+                Text(isChinese ? "对手得分 · 点数字可直接输入" : "Their points · tap the number to type it")
+                    .font(.footnote).foregroundStyle(.secondary)
             }
             HStack(spacing: 12) {
                 ForEach([1, 2, 3], id: \.self) { n in
@@ -337,6 +383,19 @@ struct LiveTeamPanel: View {
             }
         }
         .sensoryFeedback(.impact(weight: .light), trigger: score)
+    }
+
+    /// Their score typed in: written as it is, and not read as points scored
+    /// against the players on the floor (no plus-minus).
+    private func setOpponentScore(_ value: Int) {
+        if let onTypedScore {
+            onTypedScore(team.id, max(0, value))
+            return
+        }
+        var g = game
+        g.teamScores[team.id] = max(0, value)
+        g.updatedAt = Date()
+        withAnimation(.snappy) { game = g }
     }
 
     private func addOpponent(_ points: Int) {

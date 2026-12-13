@@ -118,6 +118,42 @@ final class CourtBoardTests: XCTestCase {
         XCTAssertEqual(ones.shooting(for: c)?.attempts, 1)
     }
 
+    func testQuartersByTimeAndByPoints() throws {
+        // 13 Dec 2026 (Luther): 30 a quarter — 30, 60, 90, 120, first to 120.
+        let points = GamePeriods(mode: .points, points: 30)
+        XCTAssertEqual(points.target, 120)
+        XCTAssertEqual(points.quarter(clock: 999, topScore: 0), 1)
+        XCTAssertEqual(points.quarter(clock: 0, topScore: 29), 1)
+        XCTAssertEqual(points.quarter(clock: 0, topScore: 30), 2, "reaching 30 ends the first quarter")
+        XCTAssertEqual(points.milestone(topScore: 45), 60)
+        XCTAssertEqual(points.quarter(clock: 0, topScore: 119), 4)
+        XCTAssertEqual(points.quarter(clock: 0, topScore: 130), 4, "never past the last quarter")
+        XCTAssertFalse(points.finished(topScore: 119))
+        XCTAssertTrue(points.finished(topScore: 120))
+        XCTAssertEqual(points.milestone(topScore: 125), 120)
+
+        let time = GamePeriods(mode: .time, minutes: 10)
+        XCTAssertEqual(time.quarter(clock: 0, topScore: 50), 1)
+        XCTAssertEqual(time.quarter(clock: 599, topScore: 0), 1)
+        XCTAssertEqual(time.quarter(clock: 600, topScore: 0), 2, "the second quarter is ready at the buzzer")
+        XCTAssertEqual(time.quarter(clock: 2400, topScore: 0), 4)
+        XCTAssertFalse(time.finished(topScore: 500), "a timed game is never won by points")
+
+        // Stored in the game and read back; a game without it is one game.
+        var g = game()
+        XCTAssertNil(g.periods)
+        g.periods = points
+        let back = try JSONDecoder().decode(SessionGame.self, from: JSONEncoder().encode(g))
+        XCTAssertEqual(back.periods, points)
+        let plain = try JSONEncoder().encode(game())
+        XCTAssertFalse(String(decoding: plain, as: UTF8.self).contains("periods"), "written only when set")
+        // A value this build does not know reads as unset, never a lost game.
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(g)) as? [String: Any])
+        json["periods"] = "nonsense"
+        let odd = try JSONDecoder().decode(SessionGame.self, from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertNil(odd.periods)
+    }
+
     func testClassicKeepsTapForABasket() {
         XCTAssertEqual(CourtGesture.outcome(scheme: .classic, moved: false, held: false, team: blue, target: nil, reboundOpen: false), .bucket(assist: nil))
         XCTAssertEqual(CourtGesture.outcome(scheme: .classic, moved: false, held: false, team: blue, target: nil, reboundOpen: true), .rebound)

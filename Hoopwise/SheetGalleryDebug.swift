@@ -1088,6 +1088,17 @@ private struct LiveGameGalleryHost: View {
         }
         var g = SessionGame(sessionId: UUID(), teams: [home, away], status: .inProgress, startedAt: Date())
         if benched { g.playersPerSide = 3 }
+        // HOOPWISE_LIVE_QUARTERS=points|time: four quarters (30 a quarter, or
+        // 10 minutes); points starts 42–35 (the second quarter, to 60).
+        switch ProcessInfo.processInfo.environment["HOOPWISE_LIVE_QUARTERS"] {
+        case "points":
+            g.periods = GamePeriods(mode: .points, points: 30)
+            g.teamScores = [home.id: 42, away.id: 35]
+        case "time":
+            g.periods = GamePeriods(mode: .time, minutes: 10)
+            g.durationMinutes = 40
+        default: break
+        }
         _game = State(initialValue: g)
     }
 

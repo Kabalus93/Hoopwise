@@ -226,6 +226,11 @@ struct MainTabView: View {
                 await RollCallPhotos.upgradeStoredPhotos(dataManager)
             }
         }
+        // Coaches' photos without their background (13 Dec 2026), once per photo.
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(6))
+            await CoachPhotoCutout.run(dataManager)
+        }
         #if DEBUG
         ProfileBackgroundDebugShot.importDemoCutouts(dataManager: dataManager)
         ProfileBackgroundBatch.debugRunIfAsked(dataManager: dataManager)

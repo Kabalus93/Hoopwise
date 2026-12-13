@@ -28,11 +28,13 @@ nonisolated struct GamePlan: Codable, Hashable, Sendable {
     var defenseNote = ""
     /// Their players to watch, and who guards each.
     var threats: [OpponentPlayer] = []
+    /// QUARTERS (13 Dec 2026): how the game is played — nil = one game.
+    var periods: GamePeriods?
 
     init() {}
 
     private enum CodingKeys: String, CodingKey {
-        case opponent, isHome, starters, keys, opponentNotes, subs, defense, defenseNote, threats
+        case opponent, isHome, starters, keys, opponentNotes, subs, defense, defenseNote, threats, periods
     }
 
     init(from decoder: Decoder) throws {
@@ -48,6 +50,7 @@ nonisolated struct GamePlan: Codable, Hashable, Sendable {
         defense = (try? c.decodeIfPresent(String.self, forKey: .defense)).flatMap { $0 }.flatMap(GameDefense.init)
         defenseNote = (try? c.decodeIfPresent(String.self, forKey: .defenseNote)) ?? ""
         threats = (try? c.decodeIfPresent([OpponentPlayer].self, forKey: .threats)) ?? []
+        periods = try? c.decodeIfPresent(GamePeriods.self, forKey: .periods)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -62,6 +65,7 @@ nonisolated struct GamePlan: Codable, Hashable, Sendable {
         if let defense { try c.encode(defense.rawValue, forKey: .defense) }
         if !defenseNote.isEmpty { try c.encode(defenseNote, forKey: .defenseNote) }
         if !threats.isEmpty { try c.encode(threats, forKey: .threats) }
+        if let periods { try c.encode(periods, forKey: .periods) }
     }
 
     /// The planned subs that still make sense: the player coming in is on the

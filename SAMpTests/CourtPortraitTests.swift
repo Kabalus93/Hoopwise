@@ -93,4 +93,26 @@ final class CourtPortraitTests: XCTestCase {
         XCTAssertGreaterThan(alpha(framed, x: w / 2, y: h / 5), 0, "too much air above the head")
         XCTAssertEqual(alpha(framed, x: w / 2, y: 2), 0, "the hair is cut at the top")
     }
+    /// A tight headshot (a big face, short shoulders) — the face cap made the
+    /// frame taller than the figure and left empty space under the shoulders.
+    /// 13 Dec 2026 (Luther, a broadcast card as the model): the figure starts
+    /// at the foot and the head ends a few pixels under the top.
+    func testATightHeadshotStartsAtTheFootAndEndsJustUnderTheTop() throws {
+        let side = 800.0
+        let image = UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: {
+            let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = false; return f
+        }()).image { _ in
+            UIColor.black.setFill()
+            UIBezierPath(ovalIn: CGRect(x: 230, y: 60, width: 340, height: 400)).fill()
+            UIBezierPath(roundedRect: CGRect(x: 120, y: 430, width: 560, height: 130), cornerRadius: 50).fill()
+        }
+        let decoded = try XCTUnwrap(UIImage(data: try XCTUnwrap(image.pngData())))
+        let face = CGRect(x: 270 / side, y: 200 / side, width: 260 / side, height: 240 / side)
+        let framed = try XCTUnwrap(CourtPortrait.framed(decoded, aspect: 1.2, face: face))
+        let w = Int(framed.cgImage!.width), h = Int(framed.cgImage!.height)
+        XCTAssertGreaterThan(alpha(framed, x: w / 2, y: h - 2), 0, "empty space under the shoulders")
+        let firstInk = try XCTUnwrap((0..<h).first { alpha(framed, x: w / 2, y: $0) > 0 })
+        XCTAssertGreaterThan(firstInk, 0, "the hair is cut at the top")
+        XCTAssertLessThan(Double(firstInk) / Double(h), 0.06, "too much air above the head")
+    }
 }

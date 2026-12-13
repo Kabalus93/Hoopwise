@@ -77,6 +77,11 @@ struct CreateGameSheet: View {
     @State private var benchIds: [UUID] = []
     /// Count missed shots too, so the game has a shooting percentage.
     @AppStorage("game.tracksShots") private var tracksShots = false
+    /// QUARTERS (13 Dec 2026): "" = one game, "time" or "points"; the length
+    /// of a quarter and the points a quarter. Remembered on the device.
+    @AppStorage("game.periods.mode") private var periodsMode = ""
+    @AppStorage("game.periods.minutes") private var quarterMinutes = 10
+    @AppStorage("game.periods.points") private var quarterPoints = 30
     /// Each team's colour behind its players' photos, to find them at a
     /// glance (display only — the level underneath is untouched).
     @AppStorage(GameTeamBackdrop.key) private var teamBackdrop = true
@@ -390,12 +395,14 @@ struct CreateGameSheet: View {
                         }
                     }
                 }
+                if isBattleRoyal || periodsMode.isEmpty {
                 settingChip(isChinese ? "时长" : "Time", value: isChinese ? "\(durationMinutes) 分钟" : "\(durationMinutes) min", id: "setup.duration") {
                     Picker("", selection: Binding(get: { durationMinutes }, set: { durationMinutes = $0; durationManuallyEdited = true })) {
                         ForEach(durationChoices, id: \.self) { m in
                             Text(isChinese ? "\(m) 分钟" : "\(m) min").tag(m)
                         }
                     }
+                }
                 }
                 settingChip(isChinese ? "每球" : "Basket", value: isChinese ? "\(basketValue) 分" : "\(basketValue) pt\(basketValue == 1 ? "" : "s")", id: "setup.basket") {
                     Picker("", selection: $basketValue) {
@@ -421,6 +428,26 @@ struct CreateGameSheet: View {
                         Picker("", selection: $tracksShots) {
                             Text(isChinese ? "只记进球" : "Makes only").tag(false)
                             Text(isChinese ? "进球和不中（命中率）" : "Makes and misses (shooting %)").tag(true)
+                        }
+                    }
+                    settingChip(isChinese ? "分节" : "Quarters", value: quartersSummary, id: "setup.quarters") {
+                        Picker("", selection: $periodsMode) {
+                            Text(isChinese ? "一场到底" : "One game").tag("")
+                            Text(isChinese ? "按时间分 4 节" : "4 quarters by time").tag(GamePeriods.Mode.time.rawValue)
+                            Text(isChinese ? "按分数分 4 节" : "4 quarters by points").tag(GamePeriods.Mode.points.rawValue)
+                        }
+                        if periodsMode == GamePeriods.Mode.time.rawValue {
+                            Picker(isChinese ? "每节时长" : "Each quarter", selection: $quarterMinutes) {
+                                ForEach([2, 3, 4, 5, 6, 8, 10, 12], id: \.self) { m in
+                                    Text(isChinese ? "每节 \(m) 分钟" : "\(m) min a quarter").tag(m)
+                                }
+                            }
+                        } else if periodsMode == GamePeriods.Mode.points.rawValue {
+                            Picker(isChinese ? "每节分数" : "Points a quarter", selection: $quarterPoints) {
+                                ForEach([5, 7, 10, 11, 15, 20, 21, 25, 30], id: \.self) { n in
+                                    Text(isChinese ? "每节 \(n) 分 · 先到 \(n * 4)" : "\(n) a quarter · first to \(n * 4)").tag(n)
+                                }
+                            }
                         }
                     }
                     settingChip(isChinese ? "替补席" : "Bench",
@@ -475,6 +502,16 @@ struct CreateGameSheet: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(id)
+    }
+
+    /// The quarters the setup asks for (nil = one game).
+    private var chosenPeriods: GamePeriods? {
+        guard !isBattleRoyal, let mode = GamePeriods.Mode(rawValue: periodsMode) else { return nil }
+        return GamePeriods(mode: mode, minutes: quarterMinutes, points: quarterPoints)
+    }
+
+    private var quartersSummary: String {
+        chosenPeriods?.summary(chinese: isChinese) ?? (isChinese ? "一场到底" : "One game")
     }
 
     private var durationChoices: [Int] {
@@ -1493,6 +1530,11 @@ struct CreateGameSheet: View {
         durationMinutes = game.durationMinutes
         basketValue = game.basketValue
         if let n = game.playersPerSide { playersPerSide = n }
+        if let p = game.periods {
+            periodsMode = p.mode.rawValue
+            quarterMinutes = p.minutes
+            quarterPoints = p.points
+        }
         let pool = Set(availableStudents.map(\.id))
         teams = game.teams.map { team in
             GameTeam(
@@ -1611,6 +1653,12 @@ struct CreateGameSheet: View {
             )
             newGame.playersPerSide = playersPerSide
             if tracksShots { newGame.tracksShots = true }
+            if let periods = chosenPeriods {
+                newGame.periods = periods
+                // By time, the game lasts all its quarters (minutes on the
+                // leaderboard, the recap's length).
+                if periods.mode == .time { newGame.durationMinutes = periods.count * periods.minutes }
+            }
             if commonBench { newGame.commonBench = benchIds }
         }
         // Optimistic local append for the binding-driven UI, then a

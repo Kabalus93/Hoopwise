@@ -26,6 +26,10 @@ struct GameDaySheet: View {
     @State private var subs: [PlannedSub]
     @State private var defense: GameDefense?
     @State private var defenseNote: String
+    /// QUARTERS (13 Dec 2026): "" = one game, "time" or "points".
+    @State private var periodsMode: String
+    @State private var quarterMinutes: Int
+    @State private var quarterPoints: Int
     @State private var threats: [OpponentPlayer]
     @State private var confirmingDelete = false
     @FocusState private var focusedKey: Int?
@@ -49,6 +53,9 @@ struct GameDaySheet: View {
         _subs = State(initialValue: plan.subs)
         _defense = State(initialValue: plan.defense)
         _defenseNote = State(initialValue: plan.defenseNote)
+        _periodsMode = State(initialValue: plan.periods?.mode.rawValue ?? "")
+        _quarterMinutes = State(initialValue: plan.periods?.minutes ?? 10)
+        _quarterPoints = State(initialValue: plan.periods?.points ?? 30)
         _threats = State(initialValue: plan.threats)
     }
 
@@ -106,6 +113,25 @@ struct GameDaySheet: View {
                         }
                     }
                     TextField(isChinese ? "场地" : "Venue", text: $venue)
+                    Picker(isChinese ? "分节" : "Quarters", selection: $periodsMode) {
+                        Text(isChinese ? "一场到底" : "One game").tag("")
+                        Text(isChinese ? "按时间分 4 节" : "4 quarters by time").tag(GamePeriods.Mode.time.rawValue)
+                        Text(isChinese ? "按分数分 4 节" : "4 quarters by points").tag(GamePeriods.Mode.points.rawValue)
+                    }
+                    .accessibilityIdentifier("gameDay.quarters")
+                    if periodsMode == GamePeriods.Mode.time.rawValue {
+                        Picker(isChinese ? "每节时长" : "Each quarter", selection: $quarterMinutes) {
+                            ForEach([5, 6, 8, 10, 12], id: \.self) { m in
+                                Text(isChinese ? "\(m) 分钟" : "\(m) min").tag(m)
+                            }
+                        }
+                    } else if periodsMode == GamePeriods.Mode.points.rawValue {
+                        Picker(isChinese ? "每节分数" : "Points a quarter", selection: $quarterPoints) {
+                            ForEach([10, 15, 20, 21, 25, 30], id: \.self) { n in
+                                Text(isChinese ? "\(n) 分 · 先到 \(n * 4)" : "\(n) · first to \(n * 4)").tag(n)
+                            }
+                        }
+                    }
                 }
 
                 Section {
@@ -401,6 +427,9 @@ struct GameDaySheet: View {
             }
         plan.defense = defense
         plan.defenseNote = defenseNote.trimmingCharacters(in: .whitespacesAndNewlines)
+        plan.periods = GamePeriods.Mode(rawValue: periodsMode).map {
+            GamePeriods(mode: $0, minutes: quarterMinutes, points: quarterPoints)
+        }
         plan.threats = threats.filter { t in
             !t.number.trimmingCharacters(in: .whitespaces).isEmpty || !t.note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }

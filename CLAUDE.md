@@ -8119,6 +8119,54 @@ Tests: CourtBoardTests (shots by kind, the pad), CourtBoardUITests,
 GameDayUITests.testCoachesOnTheTeamAreInTheLineupAndTheGame (drags the coach
 onto the opponent's pad).
 
+## Quarters; the opponent's score typed in; coaches cut out (13 Dec 2026, Luther)
+"Add quarters too in the pregame settings … to a set amount of points per
+quarter (30 … 60, 90, 120) first to 120. Some games are time based … for the
+opposing team give me the option to simply write their score if I fill this
+post game … profile pictures are still inconsistently showing … background
+should be removed for the coaches too … start at the bottom and end a few
+pixels from the very top" (a broadcast player card as the model).
+- QUARTERS: `GamePeriods` (Session.swift: mode time | points, count 4,
+  minutes, points; `target`, `quarter(clock:topScore:)`, `finished`,
+  `milestone`, `summary`) in `SessionGame.periods` (games JSON, written only
+  when set; an unknown value reads as one game). Create Game's second chip row
+  has QUARTERS (`setup.quarters`: One game · 4 quarters by time · by points,
+  then minutes or points a quarter; device settings `game.periods.*`); with
+  quarters the TIME chip goes, and by time the game's `durationMinutes` =
+  every quarter. Game Day: GameDaySheet's Quarters row (`gameDay.quarters`) →
+  `GamePlan.periods`, applied by `startTeamGamePeriod`. Next Game carries it.
+  LIVE: by time the clock shows what is left of the quarter and STOPS at each
+  buzzer ("End of Q1 · tap the clock for Q2"; wall-time gaps are cut at the
+  buzzer), the last one rings the end alarm; by points the clock counts up and
+  never runs out, a team reaching the next milestone says "Q1 to <team> · 30",
+  the winning total stops the clock and says who got there first (End Game
+  stays the coach's). A badge on the clock (`live.period`): "Q2", "Q2 · to 60",
+  "Final" — the court clock and the phone's scoreboard.
+- THE OPPONENT'S SCORE TYPED: a tap on the number on a team without players
+  (the Game Day score pad) opens the number pad (`live.opponent.score` →
+  `live.opponent.pad`, ✓ writes). Written by the live screen's `typeScore`:
+  not credited to the floor's plus-minus, no quarter announced; on a finished
+  game the winner and each team's W–L follow the new score. The pad stays
+  tappable on a finished game (the rest of the screen does not).
+- COACHES WITHOUT THEIR BACKGROUND: `CoachPhotoCutout` — a photo picked in the
+  coach form is cut out before it is saved; 6 s after launch every
+  organization coach's photo still with its background (the signed-in coach's
+  profile photo stands in when their row has none) is cut out ONCE per photo
+  (fingerprint remembered; a photo with no person found is not retried), the
+  original kept in Application Support/PhotoOriginals (no undo screen yet),
+  written by `setStaffCoachPhoto` (the photo alone). Governed by the device
+  setting Remove Photo Backgrounds. Coach avatars draw on the coach's colour.
+  Vision runs on devices only — the simulator changes nothing.
+- FRAMING: a cut-out on the court cards and the recap starts at the card's
+  FOOT and its hair ends just under the top (`CourtPortrait.headroom` 3 %); the
+  face cap only shortens a full-body picture and never stretches the frame
+  below the figure (a tight headshot left empty space under the shoulders).
+- DEBUG HOOPWISE_LIVE_QUARTERS=points|time (liveGame).
+Seen on the iPad mini: the badge "Q2 · to 60" on the court clock. NOT seen:
+the buzzer stopping the clock, the milestone messages, the chips, typing the
+score, any coach cut-out (device only). Tests: CourtBoardTests (quarters),
+CourtPortraitTests (the tight headshot).
+
 ## A sample season on the simulator (6 Dec 2026, Luther)
 "Loads with at least 10 sample students and an organization … a month of
 practice with games in it … instead of having to go from 0 every time I open

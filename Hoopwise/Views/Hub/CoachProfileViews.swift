@@ -64,6 +64,9 @@ private struct CoachAvatar: View {
                 .resizable()
                 .scaledToFill()
                 .frame(width: size, height: size)
+                // A cut-out stands on the coach's colour, as an athlete's
+                // stands on theirs.
+                .background(Color.avatarColor(coach.avatarColor))
                 .clipShape(Circle())
         } else {
             PanelAvatar(initials: coach.initials.isEmpty ? "?" : coach.initials,
@@ -616,9 +619,14 @@ struct AddEditCoachView: View {
             let scale = min(1, side / max(image.size.width, image.size.height))
             let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
             let resized = UIGraphicsImageRenderer(size: size).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
+            guard let jpeg = resized.jpegData(compressionQuality: 0.85) else { return }
+            // Without its background, like the athletes' (13 Dec 2026): the
+            // coach stands on colour on the court, the recap and every avatar.
+            let cutOut = await MainActor.run { ProfileBackgroundRemoval.isEnabled }
+            let stored = await Task.detached(priority: .userInitiated) { CoachPhotoCutout.prepared(jpeg, cutOut: cutOut) }.value
             await MainActor.run {
-                photo = resized
-                draft.profileImageData = resized.jpegData(compressionQuality: 0.8)
+                photo = UIImage(data: stored) ?? resized
+                draft.profileImageData = stored
             }
         }
     }

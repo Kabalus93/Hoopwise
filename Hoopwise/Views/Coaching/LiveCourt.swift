@@ -849,6 +849,8 @@ nonisolated enum CourtPortrait {
     static let maxFaceShare = 0.42
     /// …nor smaller (a full-body picture is cut at the chest).
     static let minFaceShare = 0.2
+    /// Air over the hair, as a share of the figure's height.
+    static let headroom = 0.03
 
     /// `face` (normalised, top-left) stands in for the face Vision finds on
     /// a device — the simulator finds none, so tests pass one.
@@ -864,16 +866,20 @@ nonisolated enum CourtPortrait {
             // face alone (the device finds one, the simulator does not) left
             // the lower half of the card empty and the child small (8 Dec
             // 2026, Luther: "the photos are strangely small" on his iPad).
-            let top = body.minY - body.height * 0.05
-            var outH = body.maxY - top
+            // 13 Dec 2026 (Luther, with a broadcast player card as the model):
+            // the figure STARTS AT THE FOOT and its head ends a few pixels
+            // under the top — a little air (3 %), never empty space under the
+            // shoulders. The face cap only shortens a full-body picture (cut
+            // at the chest); it never stretches the frame below the figure.
+            let top = body.minY - body.height * headroom
+            let figure = body.maxY - top
+            var outH = figure
             if let face {
-                let fh = face.height * h
-                // A full-body picture stops at the chest; a tight headshot
-                // never shows the face bigger than this.
-                outH = min(max(outH, fh / maxFaceShare), fh / minFaceShare)
+                outH = min(outH, face.height * h / minFaceShare)
             } else {
                 outH = min(outH, body.width * 1.3)
             }
+            outH = min(outH, figure)
             let midX = face.map { $0.midX * w } ?? body.midX
             let outW = outH * aspect
             crop = CGRect(x: midX - outW / 2, y: top, width: outW, height: outH)
@@ -1271,6 +1277,8 @@ struct CourtClock: View {
     let tint: Color
     let running: Bool
     let started: Bool
+    /// The quarter, when the game is played in quarters ("Q2", "Q2 · to 60").
+    var period: String? = nil
     let action: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let zh = LocalizationManager.shared.currentLanguage == .chinese
@@ -1323,6 +1331,18 @@ struct CourtClock: View {
                         .padding(.horizontal, 7).padding(.vertical, 3)
                         .background(Capsule().fill(Color.orange))
                         .offset(x: 10, y: -8)
+                }
+            }
+            .overlay(alignment: .topTrailing) {
+                if let period {
+                    Text(period)
+                        .font(.system(size: 11, weight: .black)).tracking(0.6)
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .background(Capsule().fill(Color.accentColor))
+                        .offset(x: -10, y: -8)
+                        .accessibilityIdentifier("live.period")
                 }
             }
             .contentShape(RoundedRectangle(cornerRadius: 18))

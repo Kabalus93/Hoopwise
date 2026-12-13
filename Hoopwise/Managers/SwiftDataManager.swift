@@ -4988,6 +4988,20 @@ class SwiftDataManager: ObservableObject {
         saveAndRefresh()
     }
     
+    /// A coach's photo alone (the background cut-out, CoachPhotoCutout) —
+    /// nothing else on the record is written.
+    func setStaffCoachPhoto(_ id: UUID, data: Data) {
+        do {
+            let descriptor = FetchDescriptor<SDStaffCoach>(predicate: #Predicate { $0.id == id })
+            guard let sdCoach = try modelContext.fetch(descriptor).first else { return }
+            sdCoach.profileImageData = data
+            sdCoach.updatedAt = Date()
+            saveAndRefresh()
+        } catch {
+            debugLog("❌ Failed to set coach photo: \(error)")
+        }
+    }
+
     func updateStaffCoach(_ coach: StaffCoach) {
         do {
             let descriptor = FetchDescriptor<SDStaffCoach>(predicate: #Predicate { $0.id == coach.id })
