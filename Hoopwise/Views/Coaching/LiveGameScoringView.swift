@@ -1003,7 +1003,10 @@ struct LiveGameScoringView: View {
         case .miss:
             court.emit(.miss, on: player)
             court.openRebound()
-        case .rebound, .turnover:
+        case .rebound, .turnover, .steal:
+            // STL on its own (14 Dec 2026, Luther): a steal from an opponent
+            // with no cards (a Game Day's score pad) or by a coach — nobody
+            // to drag the lost ball from.
             court.closeRebound()
             court.emit(.stat(chip), on: player)
         case .block, .foul:

@@ -270,19 +270,42 @@ struct SessionGamesTabView: View {
                 .accessibilityLabel(isChinese ? "导出技术统计单" : "Export stats sheet")
                 .accessibilityIdentifier("games.export")
             }
-            Button {
-                newGameTapped()
-            } label: {
-                Label(isTeamGame ? (session.games.isEmpty ? (isChinese ? "开始比赛" : "Start the game") : (isChinese ? "下一节" : "Next period"))
-                                 : (isChinese ? "新比赛" : "New Game"), systemImage: "plus")
-                    .font(GamesInk.cond(16, .bold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 9)
-                    .background(GamesInk.orange, in: Capsule())
+            if isTeamGame {
+                // A team's game: the next period against the opponent, or —
+                // a scrimmage among the team itself (14 Dec 2026, Luther: the
+                // setup page was skipped on a coaches' scrimmage) — the setup
+                // page. Games set up there never count in the game's score.
+                Menu {
+                    Button {
+                        startTeamGamePeriod()
+                    } label: {
+                        Label(session.games.isEmpty
+                              ? (isChinese ? "对阵\(opponentName)" : "Against \(opponentName)")
+                              : (isChinese ? "下一节 · 对阵\(opponentName)" : "Next period vs \(opponentName)"),
+                              systemImage: "flag.checkered")
+                    }
+                    .accessibilityIdentifier("games.new.period")
+                    Button {
+                        showingCreateGame = true
+                    } label: {
+                        Label(isChinese ? "设置比赛（自己分队）…" : "Set up teams…", systemImage: "person.2.badge.gearshape")
+                    }
+                    .accessibilityIdentifier("games.new.setup")
+                } label: {
+                    newGameLabel(session.games.isEmpty ? (isChinese ? "开始比赛" : "Start the game") : (isChinese ? "新比赛" : "New Game"))
+                }
+                .accessibilityIdentifier("games.new")
+                .sensoryFeedback(.selection, trigger: showingCreateGame)
+            } else {
+                Button {
+                    newGameTapped()
+                } label: {
+                    newGameLabel(isChinese ? "新比赛" : "New Game")
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("games.new")
+                .sensoryFeedback(.selection, trigger: showingCreateGame)
             }
-            .buttonStyle(.plain)
-            .sensoryFeedback(.selection, trigger: showingCreateGame)
         }
     }
     
@@ -371,6 +394,19 @@ struct SessionGamesTabView: View {
     // MARK: A team's game against an opponent (23 Nov 2026 — GamePlan.swift)
 
     private var isTeamGame: Bool { session.sessionType == .game && session.curriculum.teamId != nil }
+
+    private var opponentName: String {
+        (session.curriculum.gamePlan ?? GamePlan()).opponentName(chinese: LocalizationManager.shared.currentLanguage == .chinese)
+    }
+
+    private func newGameLabel(_ title: String) -> some View {
+        Label(title, systemImage: "plus")
+            .font(GamesInk.cond(16, .bold))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 9)
+            .background(GamesInk.orange, in: Capsule())
+    }
 
     /// New Game: a team's game starts its next PERIOD against the opponent;
     /// everything else opens the setup page.

@@ -119,7 +119,7 @@ enum CourtHaptics {
 
 /// A stat on the island, dragged onto a player.
 enum CourtChip: String, CaseIterable, Identifiable {
-    case miss, rebound, block, turnover, foul
+    case miss, rebound, block, steal, turnover, foul
 
     var id: String { rawValue }
 
@@ -128,6 +128,7 @@ enum CourtChip: String, CaseIterable, Identifiable {
         case .miss: .miss
         case .rebound: .rebound
         case .block: .block
+        case .steal: .steal
         case .turnover: .turnover
         case .foul: .foul
         }
@@ -138,6 +139,7 @@ enum CourtChip: String, CaseIterable, Identifiable {
         case .miss: zh ? "不中" : "MISS"
         case .rebound: zh ? "篮板" : "REB"
         case .block: zh ? "盖帽" : "BLK"
+        case .steal: zh ? "抢断" : "STL"
         case .turnover: zh ? "失误" : "TO"
         case .foul: zh ? "犯规" : "FOUL"
         }
@@ -148,6 +150,7 @@ enum CourtChip: String, CaseIterable, Identifiable {
         case .miss: .red
         case .rebound: .purple
         case .block: .teal
+        case .steal: .orange
         case .turnover: .indigo
         case .foul: .pink
         }
@@ -155,7 +158,7 @@ enum CourtChip: String, CaseIterable, Identifiable {
 
     /// The island for a scheme: MISS only in Classic (a tap is a miss otherwise).
     static func island(for scheme: GameScoringScheme) -> [CourtChip] {
-        scheme == .classic ? [.miss, .rebound, .block, .turnover, .foul] : [.rebound, .block, .turnover, .foul]
+        scheme == .classic ? [.miss, .rebound, .block, .steal, .turnover, .foul] : [.rebound, .block, .steal, .turnover, .foul]
     }
 }
 
@@ -1073,6 +1076,7 @@ struct CourtChipIcon: View {
         case .miss: Image(systemName: "xmark").font(.system(size: 18, weight: .heavy)).foregroundStyle(chip.color)
         case .rebound: Image(systemName: "arrow.down.to.line").font(.system(size: 18, weight: .heavy)).foregroundStyle(chip.color)
         case .block: Image(systemName: "hand.raised.slash.fill").font(.system(size: 18, weight: .heavy)).foregroundStyle(chip.color)
+        case .steal: Image(systemName: "hand.raised.fill").font(.system(size: 18, weight: .heavy)).foregroundStyle(chip.color)
         case .turnover: Image(systemName: "arrow.uturn.left").font(.system(size: 18, weight: .heavy)).foregroundStyle(chip.color)
         }
     }

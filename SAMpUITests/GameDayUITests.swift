@@ -65,9 +65,11 @@ final class GameDayUITests: XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.tap()
         app.buttons["team.addPlayers"].tap()
-        XCTAssertTrue(app.staticTexts["Maya Chen"].firstMatch.waitForExistence(timeout: 5))
-        app.staticTexts["Maya Chen"].firstMatch.tap()
-        app.staticTexts["Leo Martin"].firstMatch.tap()
+        // The first two athletes listed (whoever the demo store holds).
+        let athletes = app.buttons.matching(NSPredicate(format: "label CONTAINS ', Age '"))
+        XCTAssertTrue(athletes.firstMatch.waitForExistence(timeout: 5))
+        athletes.element(boundBy: 0).tap()
+        athletes.element(boundBy: 1).tap()
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Add ('")).firstMatch.tap()
 
         // Schedule and plan.
@@ -138,7 +140,18 @@ final class GameDayUITests: XCTestCase {
         app.buttons["Games"].firstMatch.tap()
         let start = app.buttons.matching(NSPredicate(format: "label == 'Start the game'")).firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 5))
+        // The button asks: the opponent, or our own teams on the setup page.
         start.tap()
+        let setup = app.buttons["games.new.setup"]
+        XCTAssertTrue(setup.waitForExistence(timeout: 5), "a scrimmage can open the setup page")
+        setup.tap()
+        XCTAssertTrue(app.buttons["setup.balance"].firstMatch.waitForExistence(timeout: 8)
+                      || app.staticTexts["Roster"].firstMatch.waitForExistence(timeout: 2),
+                      "Set up teams opens Create Game")
+        attach(app, "setup page from a game day")
+        app.buttons["Cancel"].firstMatch.tap()
+        start.tap()
+        app.buttons["games.new.period"].tap()
         // The planned sub is prompted above the bench; one tap makes it.
         let planned = app.buttons["live.planned.sub"]
         XCTAssertTrue(planned.waitForExistence(timeout: 8), "the live screen lists the planned sub")
@@ -210,14 +223,16 @@ final class GameDayUITests: XCTestCase {
         let start = app.buttons.matching(NSPredicate(format: "label == 'Start the game'")).firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         start.tap()
+        app.buttons["games.new.period"].tap()
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Marcus'")).firstMatch
                         .waitForExistence(timeout: 8), "the coach is on the live screen")
         attach(app, "live game with the coach")
 
         // Dragging our player onto the opponent's score pad = a lost ball.
         let card = app.descendants(matching: .any).matching(identifier: "live.card").firstMatch
-        let pad = app.staticTexts["live.opponent.score"]
-        XCTAssertTrue(card.exists && pad.exists, "the board shows our card and the opponent's score pad")
+        let pad = app.descendants(matching: .any).matching(identifier: "live.opponent.score").firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 5) && pad.waitForExistence(timeout: 5),
+                      "the board shows our card and the opponent's score pad")
         card.press(forDuration: 0.05, thenDragTo: pad)
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'lost the ball to'"))
                         .firstMatch.waitForExistence(timeout: 4), "the drop onto the pad is a turnover")

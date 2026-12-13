@@ -7906,8 +7906,7 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   in the rebound window is a basket (a put-back). DRAG (moved > 10 pt before
   the hold closed) onto a TEAMMATE = basket + assist; onto an OPPONENT = the
   player LOST THE BALL to them: `.steal` on the opponent with the dragged
-  player as counterpart (their turnover, the steal log) — the STL button is
-  gone; let go away from every card = nothing (a completed hold stays a
+  player as counterpart (their turnover, the steal log); let go away from every card = nothing (a completed hold stays a
   basket). Classic: tap = basket, MISS sits on the island, a drag let go
   anywhere stays the basket. Any basket, steal, REB or TO closes the window;
   BLK and FOUL leave it open; Undo closes it.
@@ -7917,7 +7916,7 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   release), so the hold ring never showed and every hold came out a miss.
   The hold is also decided by how long the finger was down before it moved,
   not only by the timer. Do not put the cards back on a SwiftUI gesture.
-- THE ISLAND between the teams: REB · BLK · TO · FOUL (MISS first in
+- THE ISLAND between the teams: REB · BLK · STL · TO · FOUL (MISS first in
   Classic) on one glass pill, each a tinted circle; DRAG one onto any player
   (the chip rides under the finger, the card is outlined); a tap only says
   "Drag REB onto a player". Ids `live.island`, `live.chip.<raw>`.
@@ -9226,3 +9225,21 @@ steps in one go ("continue until you have done all 4 steps").
   reel from the newest library video), HOOPWISE_FILM_OPEN=1, HOOPWISE_REEL_OPEN=1,
   HOOPWISE_FILM_EDIT=1.
 Tests: FilmStudyTests, FilmReelTests.
+
+## Game Day: set up teams; a steal on its own (14 Dec 2026, Luther)
+"The setup page is being skipped when I start a game in a coach's practice /
+scheduled scrimmage. Also add a way to attribute steals to the coach, maybe
+just the button next to blocks."
+- A Game Day (`.game` with a team) started its period against the opponent's
+  score pad straight away — a coaches' scrimmage scheduled from the team page
+  never reached Create Game. The Games tab's button on a Game Day is now a
+  MENU (`games.new`): "Against <opponent>" / "Next period vs <opponent>"
+  (`games.new.period`) or "Set up teams…" (`games.new.setup` → CreateGameSheet).
+  Games set up there have no opponent team, so `GameDay.score` leaves them
+  out of the game's score. Other sessions open setup as before.
+- STL on the island (CourtChip.steal, orange, between BLK and TO): dragged
+  onto any player = a steal with nobody named as losing the ball — for a
+  steal from the opponent's score pad (no cards to drag from) or one the coach
+  makes. Dragging the player who lost it onto the taker still records both.
+Tests: GameDayUITests (setup from a Game Day), CourtBoardTests.
+

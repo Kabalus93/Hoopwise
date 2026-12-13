@@ -161,7 +161,7 @@ final class CourtBoardTests: XCTestCase {
                        "Classic's drag let go anywhere stays the basket it always was")
         XCTAssertEqual(CourtChip.island(for: .classic).first, .miss)
         XCTAssertFalse(CourtChip.island(for: .tapMiss).contains(.miss))
-        XCTAssertEqual(CourtChip.island(for: .tapMiss), [.rebound, .block, .turnover, .foul])
+        XCTAssertEqual(CourtChip.island(for: .tapMiss), [.rebound, .block, .steal, .turnover, .foul])
     }
 
     func testTheStealOfADragIsTheStealersAndTheDraggedPlayersTurnover() {
