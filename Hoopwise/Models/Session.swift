@@ -479,6 +479,12 @@ struct SessionPlayerStats: Codable, Hashable, Identifiable {
     /// before then requires it), so older builds read the real count too.
     /// Games that recorded none are never read as "no fouls" (`countsFouls`).
     var fouls: Int = 0
+    /// MISSES BY THE SHOT'S VALUE (13 Dec 2026, Luther: "when 1 is selected a
+    /// missed shot is a missed free throw, a missed 2 when 2 pts is selected
+    /// and a missed 3 when 3pts"): "1" / "2" / "3" → count. `misses` stays the
+    /// total (older builds read it); misses logged before this have no value
+    /// here and are read at the game's standard value. Written only when set.
+    var missesByValue: [String: Int]? = nil
 
     init(id: UUID = UUID(), playerId: UUID, gameId: UUID, teamId: UUID,
          points: Int = 0, rebounds: Int = 0, assists: Int = 0,
@@ -496,6 +502,7 @@ struct SessionPlayerStats: Codable, Hashable, Identifiable {
 
     private enum CodingKeys: String, CodingKey {
         case id, playerId, gameId, teamId, points, rebounds, assists, steals, blocks, fouls, misses, turnovers
+        case missesByValue
     }
 
     init(from decoder: Decoder) throws {
@@ -512,6 +519,7 @@ struct SessionPlayerStats: Codable, Hashable, Identifiable {
         misses = (try? c.decodeIfPresent(Int.self, forKey: .misses)) ?? 0
         turnovers = (try? c.decodeIfPresent(Int.self, forKey: .turnovers)) ?? 0
         fouls = (try? c.decodeIfPresent(Int.self, forKey: .fouls)) ?? 0
+        missesByValue = try? c.decodeIfPresent([String: Int].self, forKey: .missesByValue)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -528,9 +536,19 @@ struct SessionPlayerStats: Codable, Hashable, Identifiable {
         try c.encode(fouls, forKey: .fouls)   // always written: builds from before 26 Nov 2026 require it
         if misses > 0 { try c.encode(misses, forKey: .misses) }
         if turnovers > 0 { try c.encode(turnovers, forKey: .turnovers) }
+        if let missesByValue, !missesByValue.isEmpty { try c.encode(missesByValue, forKey: .missesByValue) }
     }
     
     var hasStats: Bool { points > 0 || rebounds > 0 || assists > 0 || steals > 0 || blocks > 0 || misses > 0 || turnovers > 0 || fouls > 0 }
+}
+
+/// Shots of one kind: made of taken.
+struct ShotTally: Hashable {
+    var made = 0
+    var attempts = 0
+    static func + (a: ShotTally, b: ShotTally) -> ShotTally { ShotTally(made: a.made + b.made, attempts: a.attempts + b.attempts) }
+    /// "3/7".
+    var text: String { "\(made)/\(attempts)" }
 }
 
 /// One steal with the player it was taken from (5 Dec 2026): who stole the
@@ -887,15 +905,86 @@ struct SessionGame: Codable, Hashable, Identifiable {
         return out
     }
 
-    /// A player's shooting in this game, when it counts misses: baskets made
-    /// (the basket log when it has them, else points ÷ the basket value) and
-    /// shots taken. Nil in a game that only counts makes.
+    /// A player's FIELD GOALS in this game, when it counts misses: made and
+    /// taken, free throws left out (13 Dec 2026 — +1 is a free throw in a
+    /// game whose standard basket is 2 or 3). Nil in a game that only
+    /// counts makes.
     func shooting(for playerId: UUID) -> (made: Int, attempts: Int)? {
+        guard let byValue = shotsByValue(for: playerId) else { return nil }
+        let field = byValue.filter { !($0.key == 1 && oneIsFreeThrow) }.values
+        return (field.reduce(0) { $0 + $1.made }, field.reduce(0) { $0 + $1.attempts })
+    }
+
+    /// Free throws made and taken (nil when +1 is not a free throw here, or
+    /// the game does not count misses).
+    func freeThrows(for playerId: UUID) -> ShotTally? {
+        guard oneIsFreeThrow, let byValue = shotsByValue(for: playerId) else { return nil }
+        return byValue[1] ?? ShotTally()
+    }
+
+    /// Three-point shots made and taken (nil when the game does not count misses).
+    func threes(for playerId: UUID) -> ShotTally? {
+        shotsByValue(for: playerId).map { $0[3] ?? ShotTally() }
+    }
+
+    /// Whether anyone in this game took a shot of this value.
+    func anyoneShot(_ value: Int) -> Bool {
+        playerStats.contains { (shotsByValue(for: $0.playerId)?[value]?.attempts ?? 0) > 0 }
+    }
+
+    /// A player's shots BY VALUE (1 = a free throw when the game's standard
+    /// basket is 2 or 3; else a 1-point shot), when the game counts misses:
+    /// value → made and attempted. Made = the basket log's baskets of that
+    /// value (no log: points ÷ the standard value, all at the standard);
+    /// missed = the misses logged at that value, and misses with no value
+    /// (logged before 13 Dec 2026) at the standard. Only values shot appear.
+    func shotsByValue(for playerId: UUID) -> [Int: ShotTally]? {
         guard tracksShots == true else { return nil }
         let line = stats(for: playerId)
-        let logged = baskets.filter { $0.scorerId == playerId }.count
-        let made = logged > 0 ? logged : (line?.points ?? 0) / max(1, basketValue)
-        return (made, made + (line?.misses ?? 0))
+        let standard = min(3, max(1, basketValue))
+        var made: [Int: Int] = [:]
+        let logged = baskets.filter { $0.scorerId == playerId }
+        if logged.isEmpty {
+            let n = (line?.points ?? 0) / standard
+            if n > 0 { made[standard] = n }
+        } else {
+            for b in logged { made[min(3, max(1, b.points)), default: 0] += 1 }
+        }
+        var missed: [Int: Int] = [:]
+        var valued = 0
+        for (key, n) in line?.missesByValue ?? [:] {
+            guard let v = Int(key), n > 0 else { continue }
+            missed[min(3, max(1, v)), default: 0] += n
+            valued += n
+        }
+        let unvalued = max(0, (line?.misses ?? 0) - valued)
+        if unvalued > 0 { missed[standard, default: 0] += unvalued }
+        var out: [Int: ShotTally] = [:]
+        for v in Set(made.keys).union(missed.keys) {
+            let m = made[v] ?? 0
+            out[v] = ShotTally(made: m, attempts: m + (missed[v] ?? 0))
+        }
+        return out
+    }
+
+    /// Whether a 1-point shot in this game is a free throw (the standard
+    /// basket is worth 2 or 3).
+    var oneIsFreeThrow: Bool { basketValue >= 2 }
+
+    /// Logs (or takes back) one miss at a value on a player's line.
+    mutating func noteMissValue(_ value: Int, for playerId: UUID, delta: Int) {
+        guard let index = playerStats.firstIndex(where: { $0.playerId == playerId }) else { return }
+        let key = String(min(3, max(1, value)))
+        var map = playerStats[index].missesByValue ?? [:]
+        if delta < 0, (map[key] ?? 0) == 0 {
+            // Taken back with none at that value: from any value logged.
+            guard let other = map.first(where: { $0.value > 0 })?.key else { return }
+            map[other] = (map[other] ?? 0) - 1
+        } else {
+            map[key] = max(0, (map[key] ?? 0) + delta)
+        }
+        map = map.filter { $0.value > 0 }
+        playerStats[index].missesByValue = map.isEmpty ? nil : map
     }
 
     /// Every participant's stat line — an empty one for those who played

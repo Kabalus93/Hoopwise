@@ -1027,7 +1027,11 @@ struct LiveGameScoringView: View {
             let from = last.counterpartId.map { isChinese ? " · 断 \(name($0))" : " · from \(name($0))" } ?? ""
             return (isChinese ? "抢断 " : "Steal ") + who + from
         case .block: return (isChinese ? "盖帽 " : "Block ") + who
-        case .miss: return (isChinese ? "不中 " : "Miss ") + who
+        case .miss:
+            // The kind of shot missed (13 Dec 2026): +1 = a free throw.
+            let v = last.shotValue ?? game.basketValue
+            let kind = v == 1 && game.oneIsFreeThrow ? (isChinese ? "罚球" : "free throw") : (isChinese ? "\(v)分" : "\(v)")
+            return isChinese ? "\(kind)不中 \(who)" : "Missed \(kind) · \(who)"
         case .turnover:
             let by = last.counterpartId.map { isChinese ? " · 被 \(name($0)) 断" : " · taken by \(name($0))" } ?? ""
             return (isChinese ? "失误 " : "Turnover ") + who + by
@@ -1042,6 +1046,8 @@ struct LiveGameScoringView: View {
         if action.kind == .miss, game.tracksShots != true { game.tracksShots = true }
         var action = action
         action.clock = timerSeconds
+        // A miss is a miss of the value selected (+1 = a free throw).
+        if action.kind == .miss, action.shotValue == nil { action.shotValue = basketValue }
         action.apply(to: &game)
         game.events = (game.events ?? []) + [action]
         if case .points = action.kind { basketValue = game.basketValue }

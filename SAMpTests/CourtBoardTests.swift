@@ -44,6 +44,80 @@ final class CourtBoardTests: XCTestCase {
                        "a completed hold stays a basket")
     }
 
+    func testADragOntoTheOpponentsScorePadIsALostBall() {
+        // 13 Dec 2026 (Luther): a Game Day opponent has no players, only its
+        // score pad — dragging onto it is our player's turnover.
+        XCTAssertEqual(CourtGesture.outcome(scheme: .tapMiss, moved: true, held: false, team: blue, target: nil,
+                                            reboundOpen: true, pad: white), .lost(to: white))
+        XCTAssertEqual(CourtGesture.outcome(scheme: .classic, moved: true, held: true, team: blue, target: nil,
+                                            reboundOpen: false, pad: white), .lost(to: white), "Classic too, held or not")
+        XCTAssertEqual(CourtGesture.outcome(scheme: .tapMiss, moved: true, held: false, team: blue, target: (b, blue),
+                                            reboundOpen: false, pad: white), .bucket(assist: b), "a card wins over the pad")
+        XCTAssertEqual(CourtGesture.outcome(scheme: .tapMiss, moved: false, held: false, team: blue, target: nil,
+                                            reboundOpen: false, pad: white), .miss, "a tap is never a drop")
+
+        let board = CourtBoard()
+        board.pads = [white: CGRect(x: 400, y: 0, width: 300, height: 400)]
+        XCTAssertEqual(board.pad(at: CGPoint(x: 500, y: 200)), white)
+        XCTAssertNil(board.pad(at: CGPoint(x: 500, y: 200), excluding: white), "never a team's own pad")
+        XCTAssertNil(board.pad(at: CGPoint(x: 100, y: 200)))
+
+        var g = game()
+        let action = GameStatAction(playerId: a, teamId: blue, kind: .turnover, counterpartTeamId: white)
+        action.apply(to: &g)
+        XCTAssertEqual(g.stats(for: a)?.turnovers, 1)
+        XCTAssertTrue(g.stealLog?.isEmpty ?? true, "no player took it, so no steal is logged")
+        action.undo(on: &g)
+        XCTAssertEqual(g.stats(for: a)?.turnovers ?? 0, 0)
+    }
+
+    func testAMissIsTheValueSelectedAndShotsAreSplitByKind() throws {
+        // 13 Dec 2026 (Luther): +1 selected = a missed free throw, +2 a missed
+        // two, +3 a missed three; the breakdown is made of taken by kind.
+        var g = game()
+        g.tracksShots = true
+        g.basketValue = 2
+        let actions = [
+            GameStatAction(playerId: a, teamId: blue, kind: .points(2)),
+            GameStatAction(playerId: a, teamId: blue, kind: .points(3)),
+            GameStatAction(playerId: a, teamId: blue, kind: .points(1)),
+            GameStatAction(playerId: a, teamId: blue, kind: .miss, shotValue: 1),
+            GameStatAction(playerId: a, teamId: blue, kind: .miss, shotValue: 3),
+            GameStatAction(playerId: a, teamId: blue, kind: .miss, shotValue: 3),
+            GameStatAction(playerId: a, teamId: blue, kind: .miss, shotValue: 2),
+        ]
+        for action in actions { action.apply(to: &g) }
+        XCTAssertEqual(g.stats(for: a)?.misses, 4)
+        XCTAssertEqual(g.threes(for: a), ShotTally(made: 1, attempts: 3))
+        XCTAssertEqual(g.freeThrows(for: a), ShotTally(made: 1, attempts: 2))
+        let fg = try XCTUnwrap(g.shooting(for: a))
+        XCTAssertEqual(fg.made, 2, "field goals leave free throws out")
+        XCTAssertEqual(fg.attempts, 5)
+        XCTAssertTrue(g.anyoneShot(3))
+
+        // Stored and read back; Undo takes the miss from its own kind.
+        let back = try JSONDecoder().decode(SessionGame.self, from: JSONEncoder().encode(g))
+        XCTAssertEqual(back.threes(for: a), ShotTally(made: 1, attempts: 3))
+        actions[4].undo(on: &g)
+        XCTAssertEqual(g.threes(for: a), ShotTally(made: 1, attempts: 2))
+
+        // A miss logged before this (no value) counts at the standard value.
+        var old = game()
+        old.tracksShots = true
+        old.basketValue = 2
+        GameStatAction(playerId: b, teamId: blue, kind: .miss).apply(to: &old)
+        XCTAssertEqual(old.shooting(for: b)?.attempts, 1)
+        XCTAssertEqual(old.freeThrows(for: b), ShotTally(), "no free throws")
+
+        // In a game played for ones, +1 is an ordinary shot.
+        var ones = game()
+        ones.tracksShots = true
+        ones.basketValue = 1
+        GameStatAction(playerId: c, teamId: white, kind: .miss, shotValue: 1).apply(to: &ones)
+        XCTAssertNil(ones.freeThrows(for: c))
+        XCTAssertEqual(ones.shooting(for: c)?.attempts, 1)
+    }
+
     func testClassicKeepsTapForABasket() {
         XCTAssertEqual(CourtGesture.outcome(scheme: .classic, moved: false, held: false, team: blue, target: nil, reboundOpen: false), .bucket(assist: nil))
         XCTAssertEqual(CourtGesture.outcome(scheme: .classic, moved: false, held: false, team: blue, target: nil, reboundOpen: true), .rebound)

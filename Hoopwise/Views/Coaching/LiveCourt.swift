@@ -184,6 +184,9 @@ enum CourtGesture {
         case bucket(assist: UUID?)
         /// The player lost the ball to `by` (their steal, the player's turnover).
         case steal(by: UUID, team: UUID)
+        /// The player lost the ball to a team with no players in the app (a
+        /// Game Day opponent's score pad): their turnover, nobody's steal.
+        case lost(to: UUID)
         case miss
         case rebound
         case nothing
@@ -193,11 +196,13 @@ enum CourtGesture {
     static let dragThreshold: CGFloat = 10
 
     static func outcome(scheme: GameScoringScheme, moved: Bool, held: Bool, team: UUID,
-                        target: (player: UUID, team: UUID)?, reboundOpen: Bool) -> Outcome {
+                        target: (player: UUID, team: UUID)?, reboundOpen: Bool,
+                        pad: UUID? = nil) -> Outcome {
         if moved {
             if let target {
                 return target.team == team ? .bucket(assist: target.player) : .steal(by: target.player, team: target.team)
             }
+            if let pad, pad != team { return .lost(to: pad) }
             // Let go away from every card: a completed hold is still a basket.
             return scheme == .classic || held ? .bucket(assist: nil) : .nothing
         }
@@ -221,6 +226,10 @@ enum CourtGesture {
     /// other team's (a steal).
     var target: UUID?
     var targetIsOpponent = false
+    /// The opponent's score pad under a drag (a team with no players).
+    var padTarget: UUID?
+    /// Team → its score pad's frame on screen (teams with no players).
+    @ObservationIgnored var pads: [UUID: CGRect] = [:]
     /// The stat being dragged from the island, and where the finger is.
     var chip: CourtChip?
     var chipAt: CGPoint = .zero
@@ -246,7 +255,17 @@ enum CourtGesture {
     /// player whose card had stood in the same place — "Steal <someone not
     /// playing>" instead of an assist (6 Dec 2026, Luther's recording).
     @ObservationIgnored var onCourt: Set<UUID> = [] {
-        didSet { if !onCourt.isEmpty { rows = rows.filter { onCourt.contains($0.key) } } }
+        didSet {
+            if !onCourt.isEmpty {
+                rows = rows.filter { onCourt.contains($0.key) }
+                pads = pads.filter { onCourt.contains($0.key) }
+            }
+        }
+    }
+
+    /// The score pad under a point on screen (not `excluding`'s own team).
+    func pad(at point: CGPoint, excluding team: UUID? = nil) -> UUID? {
+        pads.first { $0.key != team && (onCourt.isEmpty || onCourt.contains($0.key)) && $0.value.contains(point) }?.key
     }
 
     /// The card under a point on screen, and its team (not `excluding`).
@@ -316,6 +335,9 @@ struct CourtCard: View {
     let student: Student
     let stats: SessionPlayerStats?
     let shooting: (made: Int, attempts: Int)?
+    /// Three-pointers and free throws, shown once taken (13 Dec 2026).
+    var threes: ShotTally? = nil
+    var freeThrows: ShotTally? = nil
     let style: CourtCardStyle
     /// The photo on the card's leading edge (the left team), else trailing.
     let photoLeading: Bool
@@ -508,7 +530,7 @@ struct CourtCard: View {
     /// STL · BLK (and FG, TO, PF once there are any) smaller. Zeros stay,
     /// dimmed, so every card reads the same way.
     private var content: some View {
-        let lines = CourtFigures.lines(stats: stats, shooting: shooting, chinese: zh)
+        let lines = CourtFigures.lines(stats: stats, shooting: shooting, threes: threes, freeThrows: freeThrows, chinese: zh)
         return ViewThatFits(in: .vertical) {
             card(lines, secondName: true)
             card(lines, secondName: false)
@@ -626,7 +648,8 @@ enum CourtFigures {
 
     /// The card's two rows: PTS · REB · AST always (big), then STL · BLK
     /// always and FG, TO, PF once there are any (small).
-    static func lines(stats: SessionPlayerStats?, shooting: (made: Int, attempts: Int)?, chinese zh: Bool)
+    static func lines(stats: SessionPlayerStats?, shooting: (made: Int, attempts: Int)?,
+                      threes: ShotTally? = nil, freeThrows: ShotTally? = nil, chinese zh: Bool)
         -> (main: [Item], more: [Item]) {
         let s = stats
         let main = [Item(value: "\(s?.points ?? 0)", label: zh ? "得分" : "PTS"),
@@ -634,15 +657,18 @@ enum CourtFigures {
                     Item(value: "\(s?.assists ?? 0)", label: zh ? "助攻" : "AST")]
         var more = [Item(value: "\(s?.steals ?? 0)", label: zh ? "抢断" : "STL"),
                     Item(value: "\(s?.blocks ?? 0)", label: zh ? "盖帽" : "BLK")]
-        let rest = items(stats: stats, shooting: shooting, chinese: zh)
-        let extra: Set<String> = zh ? ["投篮", "失误", "犯规"] : ["FG", "TO", "PF"]
+        let rest = items(stats: stats, shooting: shooting, threes: threes, freeThrows: freeThrows, chinese: zh)
+        let extra: Set<String> = zh ? ["投篮", "三分", "罚球", "失误", "犯规"] : ["FG", "3PT", "FT", "TO", "PF"]
         more += rest.filter { extra.contains($0.label) }
         return (main, more)
     }
 
-    static func items(stats: SessionPlayerStats?, shooting: (made: Int, attempts: Int)?, chinese zh: Bool) -> [Item] {
+    static func items(stats: SessionPlayerStats?, shooting: (made: Int, attempts: Int)?,
+                      threes: ShotTally? = nil, freeThrows: ShotTally? = nil, chinese zh: Bool) -> [Item] {
         var out: [Item] = []
         if let s = shooting, s.attempts > 0 { out.append(Item(value: "\(s.made)/\(s.attempts)", label: zh ? "投篮" : "FG")) }
+        if let t = threes, t.attempts > 0 { out.append(Item(value: t.text, label: zh ? "三分" : "3PT")) }
+        if let f = freeThrows, f.attempts > 0 { out.append(Item(value: f.text, label: zh ? "罚球" : "FT")) }
         guard let stats else { return out }
         func add(_ n: Int, _ en: String, _ cn: String) { if n > 0 { out.append(Item(value: "\(n)", label: zh ? cn : en)) } }
         add(stats.rebounds, "REB", "篮板")

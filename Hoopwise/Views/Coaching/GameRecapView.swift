@@ -627,9 +627,17 @@ struct GameRecapView: View {
     private var columns: [String] {
         RecapStat.allCases.map { $0.short(chinese: zh) }
             + (game.tracksShots == true ? [zh ? "投篮" : "FG"] : [])
+            + (showsThrees ? [zh ? "三分" : "3PT"] : [])
+            + (showsFreeThrows ? [zh ? "罚球" : "FT"] : [])
             + (game.countsTurnovers ? [zh ? "失误" : "TO"] : [])
             + (game.countsFouls ? [zh ? "犯规" : "PF"] : [])
     }
+
+    /// By kind of shot (13 Dec 2026): a column only when someone took one.
+    private var showsThrees: Bool { game.tracksShots == true && game.anyoneShot(3) }
+    private var showsFreeThrows: Bool { game.tracksShots == true && game.oneIsFreeThrow && game.anyoneShot(1) }
+
+    private static let shotColumns: Set<String> = ["FG", "投篮", "3PT", "三分", "FT", "罚球"]
 
     private var boxScore: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -656,9 +664,17 @@ struct GameRecapView: View {
         }
     }
 
+    private func shotCell(_ t: ShotTally?) -> some View {
+        let t = t ?? ShotTally()
+        return Text(t.attempts > 0 ? t.text : "–")
+            .font(Self.cond(15, .semibold)).foregroundStyle(.white.opacity(t.attempts > 0 ? 0.9 : 0.3)).frame(width: 40)
+    }
+
     private func extrasLine(_ line: SessionPlayerStats) -> String? {
         var parts: [String] = []
         if game.tracksShots == true, let s = game.shooting(for: line.playerId), s.attempts > 0 { parts.append("FG \(s.made)/\(s.attempts)") }
+        if let t = game.threes(for: line.playerId), t.attempts > 0 { parts.append("\(zh ? "三分" : "3PT") \(t.text)") }
+        if let f = game.freeThrows(for: line.playerId), f.attempts > 0 { parts.append("\(zh ? "罚球" : "FT") \(f.text)") }
         if game.countsTurnovers { parts.append("\(zh ? "失误" : "TO") \(line.turnovers)") }
         if game.countsFouls { parts.append("\(zh ? "犯规" : "PF") \(line.fouls)") }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
@@ -680,7 +696,7 @@ struct GameRecapView: View {
                 }
                 Spacer(minLength: 6)
                 ForEach(shown, id: \.self) { c in
-                    Text(c).font(Self.cond(12, .semibold)).foregroundStyle(.white.opacity(0.5)).frame(width: c == "FG" || c == "投篮" ? 40 : 30)
+                    Text(c).font(Self.cond(12, .semibold)).foregroundStyle(.white.opacity(0.5)).frame(width: Self.shotColumns.contains(c) ? 40 : 30)
                 }
             }
             .padding(.bottom, 8)
@@ -716,6 +732,8 @@ struct GameRecapView: View {
                             .font(Self.cond(15, .semibold)).foregroundStyle(.white.opacity(s.attempts > 0 ? 0.9 : 0.3)).frame(width: 40)
                             .accessibilityIdentifier("recap.shooting")
                     }
+                    if !narrow && showsThrees { shotCell(game.threes(for: line.playerId)) }
+                    if !narrow && showsFreeThrows { shotCell(game.freeThrows(for: line.playerId)) }
                     if !narrow && game.countsTurnovers {
                         Text("\(line.turnovers)").font(Self.cond(17, .regular)).foregroundStyle(.white.opacity(line.turnovers > 0 ? 0.85 : 0.3)).frame(width: 30)
                     }

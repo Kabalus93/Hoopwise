@@ -46,7 +46,7 @@ final class CourtBoardUITests: XCTestCase {
         let shooter = cards.element(boundBy: 0)
         let rebounder = cards.allElementsBoundByIndex.first { $0.frame.minX > shooter.frame.maxX } ?? cards.element(boundBy: 5)
         shooter.tap()
-        XCTAssertTrue(waitFor("Miss "), last.label)
+        XCTAssertTrue(waitFor("Missed 2 "), last.label)   // the value selected (+2)
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "live.rebound").firstMatch.waitForExistence(timeout: 2))
         rebounder.tap()
         XCTAssertTrue(waitFor("Rebound "), last.label)

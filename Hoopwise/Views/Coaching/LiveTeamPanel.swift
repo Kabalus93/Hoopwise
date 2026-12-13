@@ -47,6 +47,9 @@ struct GameStatAction: Hashable, Codable {
     /// from?" after the steal), so this adds the turnover and the link only.
     var counterpartId: UUID? = nil
     var counterpartTeamId: UUID? = nil
+    /// A miss's value — the value selected on the strip (1 = a free throw in
+    /// a game whose standard basket is 2 or 3). Nil on everything else.
+    var shotValue: Int? = nil
     /// The steal's entry in the game's log, so Undo removes exactly it.
     var stealId = UUID()
     /// When it was logged, and the game clock then (the history's times).
@@ -81,6 +84,7 @@ struct GameStatAction: Hashable, Codable {
             return
         }
         game.addStat(stat, for: playerId, teamId: teamId)
+        if kind == .miss, let shotValue { game.noteMissValue(shotValue, for: playerId, delta: 1) }
         if let assistId { game.addStat(.assist, for: assistId, teamId: teamId) }
         if case .points(let n) = kind {
             game.baskets.append(GameBasket(id: basketId, scorerId: playerId, assisterId: assistId,
@@ -100,6 +104,7 @@ struct GameStatAction: Hashable, Codable {
             }
             return
         }
+        if kind == .miss { game.noteMissValue(shotValue ?? game.basketValue, for: playerId, delta: -1) }
         game.removeStat(stat, for: playerId, teamId: teamId)
         if let assistId { game.removeStat(.assist, for: assistId, teamId: teamId) }
         game.baskets.removeAll { $0.id == basketId }
@@ -317,6 +322,20 @@ struct LiveTeamPanel: View {
         }
         .padding(.top, 12)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        // A player dragged here from the other side lost the ball to them
+        // (13 Dec 2026, Luther: "make it so dragging to the opposite team
+        // gives a steal") — the pad is a drop target on the board.
+        .background {
+            if let court {
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .fill(Color.orange.opacity(court.padTarget == team.id ? 0.12 : 0))
+                    .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .strokeBorder(Color.orange.opacity(court.padTarget == team.id ? 0.9 : 0), lineWidth: 3))
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { court.pads[team.id] = $0 }
+                    .onDisappear { court.pads[team.id] = nil }
+                    .animation(.snappy(duration: 0.15), value: court.padTarget)
+            }
+        }
         .sensoryFeedback(.impact(weight: .light), trigger: score)
     }
 
@@ -760,6 +779,7 @@ struct LiveTeamPanel: View {
         }()
         return CourtCard(student: student, stats: game.stats(for: student.id),
                          shooting: game.shooting(for: student.id),
+                         threes: game.threes(for: student.id), freeThrows: game.freeThrows(for: student.id),
                          style: CourtCardStyle(hex: team.colorHex),
                          photoLeading: photoLeading, compact: compact, height: height,
                          holding: scheme == .tapMiss && mine != nil && mine?.moved == false,
@@ -816,28 +836,33 @@ struct LiveTeamPanel: View {
             if p.moved {
                 court.line = CourtBoard.Line(from: p.start, to: touch.location)
                 let hit = court.card(at: touch.location, excluding: student.id)
-                if court.target != hit?.player {
+                let pad = hit == nil ? court.pad(at: touch.location, excluding: team.id) : nil
+                if court.target != hit?.player || court.padTarget != pad {
                     court.target = hit?.player
-                    court.targetIsOpponent = hit.map { $0.team != team.id } ?? false
+                    court.padTarget = pad
+                    court.targetIsOpponent = hit.map { $0.team != team.id } ?? (pad != nil)
                 }
             }
         case .ended:
             guard let p = press, p.player == student.id else { press = nil; return }
             let hit = p.moved ? court.card(at: touch.location, excluding: student.id) : nil
+            let pad = p.moved && hit == nil ? court.pad(at: touch.location, excluding: team.id) : nil
             court.line = nil
             court.target = nil
+            court.padTarget = nil
             press = nil
             // The hold is decided by how long the finger was down before it
             // moved (the timer only draws the tick).
             let held = p.held || (scheme == .tapMiss
                                   && (p.movedAt ?? Date()).timeIntervalSince(p.began) >= holdSeconds)
             let outcome = CourtGesture.outcome(scheme: scheme, moved: p.moved, held: held, team: team.id,
-                                               target: hit, reboundOpen: court.rebound != nil)
+                                               target: hit, reboundOpen: court.rebound != nil, pad: pad)
             perform(outcome, on: student, at: p.at)
         case .cancelled:
             if press?.player == student.id { press = nil }
             court.line = nil
             court.target = nil
+            court.padTarget = nil
         }
     }
 
@@ -872,6 +897,15 @@ struct LiveTeamPanel: View {
             court?.emit(.lost, on: student.id)
             onAction(GameStatAction(playerId: by, teamId: byTeam, kind: .steal,
                                     counterpartId: student.id, counterpartTeamId: team.id))
+        case .lost(let to):
+            CourtHaptics.play(.medium)
+            court?.closeRebound()
+            court?.emit(.lost, on: student.id)
+            let other = game.teams.first { $0.id == to }.map { GameTeam.localizedColorName($0.name) } ?? ""
+            court?.say(zh ? "\(student.primaryDisplayName) 被\(other)抢断 · 失误"
+                          : "\(student.primaryDisplayName) lost the ball to \(other) · TO")
+            onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .turnover,
+                                    counterpartTeamId: to))
         case .miss:
             CourtHaptics.play(.light)
             court?.emit(.miss, on: student.id, at: point)
@@ -981,8 +1015,15 @@ struct LiveTeamPanel: View {
         if let turnovers = stats?.turnovers, turnovers > 0 { parts.append((zh ? "失" : "TO", turnovers)) }
         let item = { (part: (String, Int)) in "\(part.1) \(part.0)" }
         // With misses counted: "FG 3/7 · 43%" leads the line.
-        let shooting: String? = stats.flatMap { game.shooting(for: $0.playerId) }.flatMap { s in
-            s.attempts > 0 ? "\(zh ? "投" : "FG") \(s.made)/\(s.attempts) · \(Int((Double(s.made) / Double(s.attempts) * 100).rounded()))%" : nil
+        let shooting: String? = stats.flatMap { line -> String? in
+            var parts: [String] = []
+            if let s = game.shooting(for: line.playerId), s.attempts > 0 {
+                parts.append("\(zh ? "投" : "FG") \(s.made)/\(s.attempts) · \(Int((Double(s.made) / Double(s.attempts) * 100).rounded()))%")
+            }
+            // By kind of shot, once taken (13 Dec 2026).
+            if let t = game.threes(for: line.playerId), t.attempts > 0 { parts.append("\(zh ? "三分" : "3PT") \(t.text)") }
+            if let f = game.freeThrows(for: line.playerId), f.attempts > 0 { parts.append("\(zh ? "罚球" : "FT") \(f.text)") }
+            return parts.isEmpty ? nil : parts.joined(separator: " · ")
         }
         // One line when it fits, else two even lines (REB · AST / STL · BLK)
         // — never cut off (Luther, November 2026: the iPad mini's narrower

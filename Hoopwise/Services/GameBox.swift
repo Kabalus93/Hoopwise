@@ -52,6 +52,9 @@ enum GameBox {
         var numbers = AdvancedStats.Numbers()
         var wins = 0
         var losses = 0
+        /// Three-pointers and free throws over the games that counted them.
+        var threes: ShotTally?
+        var freeThrows: ShotTally?
 
         var games: Int { numbers.games }
         var points: Int { numbers.points }
@@ -122,6 +125,10 @@ enum GameBox {
         out.numbers = AdvancedStats.numbers(lines)
         out.wins = lines.filter { $0.won == true }.count
         out.losses = lines.filter { $0.won == false }.count
+        let threes = lines.compactMap(\.threes)
+        if !threes.isEmpty { out.threes = threes.reduce(ShotTally(), +) }
+        let freeThrows = lines.compactMap(\.freeThrows)
+        if !freeThrows.isEmpty { out.freeThrows = freeThrows.reduce(ShotTally(), +) }
         let teams = Set(lines.map(\.teamId))
         out.teamId = teams.count == 1 ? teams.first : nil
         return out
@@ -151,7 +158,7 @@ enum GameBox {
     // MARK: The sheet
 
     enum Column: String, CaseIterable, Identifiable {
-        case games, minutes, points, fieldGoals, fieldGoalShare, rebounds, reboundKinds
+        case games, minutes, points, fieldGoals, fieldGoalShare, threes, freeThrows, rebounds, reboundKinds
         case assists, steals, blocks, turnovers, fouls
         case pointsPerShot, usage, assistTurnover, efficiency, plusMinus
 
@@ -172,6 +179,8 @@ enum GameBox {
             case .points: zh ? "得分" : "PTS"
             case .fieldGoals: zh ? "投篮" : "FG"
             case .fieldGoalShare: zh ? "命中率" : "FG%"
+            case .threes: zh ? "三分" : "3PT"
+            case .freeThrows: zh ? "罚球" : "FT"
             case .rebounds: zh ? "篮板" : "REB"
             case .reboundKinds: zh ? "前-后" : "O-D"
             case .assists: zh ? "助攻" : "AST"
@@ -320,6 +329,9 @@ enum GameBox {
         columns.append(.points)
         let shots = everyone.contains { $0.attempts != nil }
         if shots { columns += [.fieldGoals, .fieldGoalShare] }
+        // By kind of shot (13 Dec 2026): only kinds somebody took.
+        if everyone.contains(where: { ($0.threes?.attempts ?? 0) > 0 }) { columns.append(.threes) }
+        if everyone.contains(where: { ($0.freeThrows?.attempts ?? 0) > 0 }) { columns.append(.freeThrows) }
         columns.append(.rebounds)
         if played.count == 1, everyone.contains(where: { ($0.offensive ?? 0) + ($0.defensive ?? 0) > 0 }) { columns.append(.reboundKinds) }
         columns += [.assists, .steals, .blocks]
@@ -381,6 +393,8 @@ enum GameBox {
             guard let made = line.made, let attempts = line.attempts, attempts > 0 else { return "–" }
             return "\(made)/\(attempts)"
         case .fieldGoalShare: return line.fieldGoalShare.map(percent) ?? "–"
+        case .threes: return line.threes.flatMap { $0.attempts > 0 ? $0.text : nil } ?? "–"
+        case .freeThrows: return line.freeThrows.flatMap { $0.attempts > 0 ? $0.text : nil } ?? "–"
         case .rebounds: return "\(line.rebounds)"
         case .reboundKinds:
             guard let o = line.offensive, let d = line.defensive else { return "–" }

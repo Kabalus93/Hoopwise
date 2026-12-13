@@ -164,7 +164,7 @@ struct GameStatsSheetPage: View {
         switch c {
         case .games: 0.8
         case .minutes, .points, .rebounds: 0.9
-        case .fieldGoals: 1.3
+        case .fieldGoals, .threes, .freeThrows: 1.3
         case .fieldGoalShare, .pointsPerShot: 1.1
         case .reboundKinds, .assistTurnover: 1.15
         case .assists, .steals, .blocks: 0.85

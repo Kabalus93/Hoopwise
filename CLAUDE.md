@@ -8086,6 +8086,39 @@ The phone keeps its screen unchanged (rows, one team at a time, "Taken from?").
   CourtBoardUITests (iPad); LiveGameStatUITests / LiveGameStealUITests skip on
   the iPad (their buttons are the phone's now).
 
+## Shots by kind; the opponent's pad takes a lost ball (13 Dec 2026, Luther)
+iPad markups on a Game Day live game: "Make it so dragging to the opposite
+team gives a steal" (the opponent is a score pad, no players) and "when 1 is
+selected a missed shot is a missed free throw, a missed 2 when 2 pts … a
+missed 3 when 3pts … in the stats breakdown … shots attempted vs made by type".
+- THE PAD IS A DROP TARGET: CourtBoard.pads (team → the pad's frame on
+  screen) / `pad(at:excluding:)` / `padTarget` (orange ring while over it).
+  A card dragged onto the OTHER team's pad = `CourtGesture.Outcome.lost(to:)`
+  = a `.turnover` on the dragged player with `counterpartTeamId` = that team
+  and no counterpart player (no steal log entry — nobody in the app took it);
+  footer "<name> lost the ball to <team> · TO". A card under the finger wins
+  over the pad.
+- A MISS HAS A VALUE: `GameStatAction.shotValue` (set in LiveGameScoringView.
+  log from the strip's selected value when nil — every miss path goes through
+  it) and `SessionPlayerStats.missesByValue` ("1"/"2"/"3" → count, games
+  JSON, written only when set; `misses` stays the total so older builds read
+  it). `noteMissValue` writes it; Undo takes from the miss's own value.
+  `SessionGame.shotsByValue(for:)` → value → ShotTally (made from the basket
+  log by points — no log: points ÷ standard; misses without a value = the
+  standard value). +1 IS A FREE THROW only when the game's standard basket is
+  2 or 3 (`oneIsFreeThrow`); in a game played for ones it is a field goal.
+  `shooting(for:)` = FIELD GOALS ONLY now (free throws left out) — FG%, PPS,
+  usage, efficiency and the blend read it. `threes(for:)`, `freeThrows(for:)`,
+  `anyoneShot(_:)`. The footer says "Missed 3 · name" / "Missed free throw".
+- SHOWN: the court card's small row (FG, 3PT, FT once taken), the phone's
+  stat line, the recap's box score (3PT / FT columns when anyone took one;
+  the narrow table's extras line), the game stats sheet (GameBox columns
+  `.threes` / `.freeThrows`; GameLedger.Line.threes / freeThrows). NOT on the
+  leaderboard, the athlete pages or the shot chart.
+Tests: CourtBoardTests (shots by kind, the pad), CourtBoardUITests,
+GameDayUITests.testCoachesOnTheTeamAreInTheLineupAndTheGame (drags the coach
+onto the opponent's pad).
+
 ## A sample season on the simulator (6 Dec 2026, Luther)
 "Loads with at least 10 sample students and an organization … a month of
 practice with games in it … instead of having to go from 0 every time I open

@@ -92,6 +92,11 @@ enum GameLedger {
         /// Nil in a game that only counts makes.
         var made: Int?
         var attempts: Int?
+        /// Three-pointers and free throws, made of taken (13 Dec 2026). Nil
+        /// where the game does not count misses (free throws also where +1
+        /// is not a free throw).
+        var threes: ShotTally?
+        var freeThrows: ShotTally?
         /// Nil in a game where nobody counted them.
         var turnovers: Int?
         var fouls: Int?
@@ -203,6 +208,8 @@ enum GameLedger {
                 line.blocks = stats.blocks
             }
             if let shots = game.shooting(for: player) { line.made = shots.made; line.attempts = shots.attempts }
+            line.threes = game.threes(for: player)
+            line.freeThrows = game.freeThrows(for: player)
             if countsTurnovers { line.turnovers = game.stats(for: player)?.turnovers ?? 0 }
             if countsFouls { line.fouls = game.stats(for: player)?.fouls ?? 0 }
             if let kinds {

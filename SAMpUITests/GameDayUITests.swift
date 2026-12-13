@@ -214,6 +214,15 @@ final class GameDayUITests: XCTestCase {
                         .waitForExistence(timeout: 8), "the coach is on the live screen")
         attach(app, "live game with the coach")
 
+        // Dragging our player onto the opponent's score pad = a lost ball.
+        let card = app.descendants(matching: .any).matching(identifier: "live.card").firstMatch
+        let pad = app.staticTexts["live.opponent.score"]
+        XCTAssertTrue(card.exists && pad.exists, "the board shows our card and the opponent's score pad")
+        card.press(forDuration: 0.05, thenDragTo: pad)
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'lost the ball to'"))
+                        .firstMatch.waitForExistence(timeout: 4), "the drop onto the pad is a turnover")
+        attach(app, "lost the ball to the opponent")
+
         app.terminate()
         app = launch()
         XCTAssertTrue(app.buttons["teams.new"].waitForExistence(timeout: 20))
