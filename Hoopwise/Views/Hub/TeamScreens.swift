@@ -12,30 +12,7 @@ import SwiftUI
 
 private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
-/// A team's members resolved: athletes, then organization coaches.
-struct TeamRoster {
-    let athletes: [Student]
-    let coaches: [StaffCoach]
-    var count: Int { athletes.count + coaches.count }
-
-    @MainActor
-    init(team: Team, dataManager: DataManager) {
-        athletes = team.playerIds.compactMap { id in dataManager.students.first { $0.id == id } }
-        coaches = team.playerIds.compactMap { id in dataManager.staffCoaches.first { $0.id == id } }
-    }
-
-    /// Everyone as display players (coaches as `asGuestPlayer`).
-    @MainActor
-    func everyone(_ dataManager: DataManager) -> [Student] {
-        athletes + coaches.map { $0.asGuestPlayer(dataManager: dataManager) }
-    }
-}
-
-extension ActivityType {
-    /// The skills a role can need — the library's types without the warm-up,
-    /// games and rule options.
-    static var skills: [ActivityType] { allCases.filter { ![.warmup, .games, .rules].contains($0) } }
-}
+// TeamRoster and ActivityType.skills live in Shared/Services/TeamWriting.swift.
 
 /// One block of a team page: a glass card with a small header.
 private struct TeamBlock<Content: View>: View {
@@ -771,15 +748,7 @@ struct TeamDetailView: View {
 
 // MARK: - Writing a team
 
-enum TeamStore {
-    @MainActor
-    static func update(_ teamId: UUID, in dataManager: DataManager, _ change: (inout Team) -> Void) {
-        guard var team = dataManager.teams.first(where: { $0.id == teamId }) else { return }
-        change(&team)
-        team.updatedAt = Date()
-        dataManager.updateTeam(team)
-    }
-}
+// TeamStore lives in Shared/Services/TeamWriting.swift.
 
 // MARK: - Focus
 
@@ -1133,10 +1102,8 @@ struct PlayBreakdownView: View {
 
     /// Roles from the play's numbered players (step 1), else 1–5.
     private func startBreakdown() {
-        let numbers = play?.conceptPart?.sortedSteps.first?.diagram.offense.map(\.number).sorted() ?? []
-        let roles = (numbers.isEmpty ? Array(1...5) : numbers).map { PlayBreakdown.Role(number: $0) }
         TeamStore.update(teamId, in: dataManager) {
-            $0.playbook.breakdowns[ref.key] = PlayBreakdown(playName: play?.name ?? ref.name, roles: roles)
+            $0.playbook.breakdowns[ref.key] = PlayBreakdown.starting(play: play, ref: ref)
         }
     }
 }
@@ -1260,14 +1227,8 @@ struct RoleEditorSheet: View {
 
     private func save() {
         TeamStore.update(teamId, in: dataManager) { team in
-            var breakdown = team.playbook.breakdowns[ref.key] ?? PlayBreakdown(playName: ref.name)
-            if let i = breakdown.roles.firstIndex(where: { $0.number == number }) {
-                breakdown.roles[i] = role
-            } else {
-                breakdown.roles.append(role)
-                breakdown.roles.sort { $0.number < $1.number }
-            }
-            team.playbook.breakdowns[ref.key] = breakdown
+            let breakdown = team.playbook.breakdowns[ref.key] ?? PlayBreakdown(playName: ref.name)
+            team.playbook.breakdowns[ref.key] = breakdown.setting(role)
         }
         dismiss()
     }
@@ -1560,22 +1521,7 @@ struct AdaptiveLabelStyle: LabelStyle {
 
 // MARK: - On a profile
 
-/// Team practices a person was expected at (roster or team coach) or marked
-/// at, that happened and have begun. Never billed — this is the record.
-@MainActor
-func teamPractices(of memberId: UUID, in dataManager: DataManager) -> [SessionEvent] {
-    dataManager.sessionEvents
-        .filter { session in
-            session.sessionType == .teamPractice
-                && !SessionLifecycle.didNotHappen(session)
-                && session.startTime <= Date()
-                && (session.attendeeIds.contains(memberId)
-                    || session.curriculum.coachIds.contains(memberId)
-                    || session.actualAttendeeIds.contains(memberId)
-                    || session.excusedAbsences.contains(memberId))
-        }
-        .sorted { $0.startTime > $1.startTime }
-}
+// teamPractices(of:in:) lives in Shared/Services/TeamWriting.swift.
 
 /// "Team practices · 6 of 8" with a list behind it — in the athlete
 /// profile's contract section and on the coach profile.

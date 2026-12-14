@@ -16,6 +16,8 @@ struct PlaySheetExport: View {
     @Environment(\.dismiss) private var dismiss
     let play: JournalPlay
     var teamId: UUID?
+    /// Opened following a role (the team breakdown's followed player).
+    var initialFocus: Int?
 
     enum Kind: Hashable { case team, player(Int), everyone }
     @State private var kind: Kind = .team
@@ -134,6 +136,7 @@ struct PlaySheetExport: View {
             assigned = PlaySheetAssignments.stored(play: play.planRef.key, team: teamId)
             if let teamId { cast = data.teamPlayCast(teamId: teamId, ref: play.planRef, chinese: zh) }
             if !hasDefense { defenders = true }
+            if let initialFocus { kind = .player(initialFocus) }
         }
         .onChange(of: assigned) { _, new in PlaySheetAssignments.store(new, play: play.planRef.key, team: teamId) }
         .task(id: "\(kind)|\(defenders.map(String.init) ?? "-")|\(people)|\(photos)|\(style.rawValue)|\(assigned)") {

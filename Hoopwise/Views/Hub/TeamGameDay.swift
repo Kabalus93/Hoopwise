@@ -61,18 +61,9 @@ struct GameDaySheet: View {
 
     private var benchAthletes: [Student] { athletes.filter { !starters.contains($0.id) } }
     private var startingAthletes: [Student] { starters.compactMap { id in athletes.first { $0.id == id } } }
-    private static let whenPresets: [(String, String)] = [
-        ("Early first half", "上半场开始不久"), ("Mid first half", "上半场中段"), ("Late first half", "上半场末"),
-        ("Start of second half", "下半场开始"), ("Mid second half", "下半场中段"), ("Late in the game", "比赛末段"),
-    ]
-
+    private static let whenPresets: [(String, String)] = GameDayDraft.whenPresets.map { ($0.en, $0.zh) }
     /// Next Saturday at 10:00 — a likely game slot, changed in one tap.
-    private static func defaultStart() -> Date {
-        let cal = Calendar.current
-        let next = cal.nextDate(after: Date(), matching: DateComponents(hour: 10, minute: 0, weekday: 7),
-                                matchingPolicy: .nextTime) ?? Date()
-        return next
-    }
+    private static func defaultStart() -> Date { GameDayDraft.defaultStart() }
 
     /// Everyone on the team who can play: athletes, then the team's
     /// organization coaches as display-only players (13 Dec 2026, Luther: a
@@ -418,64 +409,27 @@ struct GameDaySheet: View {
     }
 
     private func save() {
-        var plan = editing?.curriculum.gamePlan ?? GamePlan()
-        plan.opponent = opponent.trimmingCharacters(in: .whitespacesAndNewlines)
-        plan.isHome = isHome
-        plan.starters = starters.filter { id in athletes.contains { $0.id == id } }
-        plan.keys = keys.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
-        plan.opponentNotes = opponentNotes.trimmingCharacters(in: .whitespacesAndNewlines)
-        plan.subs = subs.filter { sub in athletes.contains { $0.id == sub.playerIn } && !plan.starters.contains(sub.playerIn) }
-            .map { sub in
-                var s = sub
-                s.when = s.when.trimmingCharacters(in: .whitespacesAndNewlines)
-                if let out = s.playerOut, !plan.starters.contains(out) { s.playerOut = nil }
-                return s
-            }
-        plan.defense = defense
-        plan.defenseNote = defenseNote.trimmingCharacters(in: .whitespacesAndNewlines)
-        plan.periods = GamePeriods.Mode(rawValue: periodsMode).map {
-            GamePeriods(mode: $0, minutes: quarterMinutes, points: quarterPoints)
-        }
-        plan.threats = threats.filter { t in
-            !t.number.trimmingCharacters(in: .whitespaces).isEmpty || !t.note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        }
-        let place = venue.trimmingCharacters(in: .whitespacesAndNewlines)
-        let title = plan.title(team: team.name, chinese: isChinese)
-
-        if let editing {
-            // Onto the STORED session (never a rebuilt record); games, marks
-            // and results keep the store's values (keepLiveFields).
-            var session = dataManager.sessionEvents.first { $0.id == editing.id } ?? editing
-            session.curriculum.gamePlan = plan
-            session.curriculum.plays = plays
-            session.title = title
-            session.date = start
-            session.startTime = start
-            session.endTime = start.addingTimeInterval(TimeInterval(minutes * 60))
-            session.location = place.isEmpty ? nil : place
-            for id in coachIds where !session.curriculum.coachIds.contains(id) {
-                session.curriculum.coachIds.append(id)
-            }
-            dataManager.updateSessionEvent(session)
-            onSaved(session)
-        } else {
-            var curriculum = SessionCurriculum()
-            curriculum.teamId = team.id
-            curriculum.coachIds = coachIds
-            curriculum.gamePlan = plan
-            curriculum.plays = plays
-            let result = dataManager.createSession(SessionCreation.Intent(
-                group: .unassigned,
-                sessionType: .game,
-                start: start,
-                durationMinutes: minutes,
-                title: title,
-                location: place.isEmpty ? nil : place,
-                roster: athletes.map(\.id).filter { !coachIds.contains($0) },
-                curriculum: curriculum,
-                createdByCoachId: dataManager.loggedInCoachId))
-            onSaved(result.session)
-        }
+        // The one Game Day writer (Shared/Services/GameDayDraft.swift).
+        var draft = GameDayDraft(team: team, editing: editing)
+        draft.opponent = opponent
+        draft.isHome = isHome
+        draft.start = start
+        draft.minutes = minutes
+        draft.venue = venue
+        draft.starters = starters
+        draft.plays = plays
+        draft.keys = keys
+        draft.opponentNotes = opponentNotes
+        draft.subs = subs
+        draft.defense = defense
+        draft.defenseNote = defenseNote
+        draft.periodsMode = periodsMode
+        draft.quarterMinutes = quarterMinutes
+        draft.quarterPoints = quarterPoints
+        draft.threats = threats
+        let saved = dataManager.saveGameDay(draft, team: team, editing: editing,
+                                            people: athletes.map(\.id), coachIds: coachIds, chinese: isChinese)
+        onSaved(saved)
         dismiss()
     }
 }

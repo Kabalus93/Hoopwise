@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; Revenue & Clients done; next Teams and Game Day |
+| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; Revenue & Clients done; Teams and Game Day done; next Film |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -418,3 +418,45 @@ commit that builds and passes (D7).
   revenue-edit-terms-light.png, selftest-revenue.txt.
 - Not seen: the PDF preview sheet on screen, Print, the Reclassify sheet,
   Chinese.
+
+## Step 4 · Teams and Game Day (14 Dec 2026)
+
+- Shared (iOS calls them; its screens unchanged): `TeamRoster`,
+  `ActivityType.skills`, `TeamStore`, `PlayBreakdown.starting` / `setting`,
+  `teamPractices(of:in:)`, `schedulePositionWorkout`
+  (Shared/Services/TeamWriting.swift); `GameDayDraft` + `saveGameDay` — THE
+  Game Day writer (Shared/Services/GameDayDraft.swift).
+- Mac: the Teams place: a shelf of TEAM TILES (badge, colour wash, faces,
+  what is next, the focus plays, the playbook's sections; hover outline),
+  then the TEAM (back to All Teams): hero; FOCUS NOW (plays with roles and
+  drills, the skills they need; Choose / Change); PLAYBOOK as shelves, one a
+  section (plays drawn; click = the breakdown; right-click Move Left / Right,
+  Remove; Add Plays; Add a Section; notes saved as typed); STANDARDS; the
+  ROSTER as a table (roles, drills; double-click = the player's page;
+  Open Athlete; Remove from Team, ⌫); GAME DAY (next game with starters,
+  Plan… / Open, other games with results; Schedule a Game…); PRACTICES
+  (→ the session); MEDIA (Photos / Files, open, remove — stays in Photos).
+  ⋯: Pin to Home, Edit Team, Add Players, Delete Team (asks). File ▸ New
+  Team. BREAKDOWN sheet: the play's step player with Numbers | Players and
+  Follow a Role, Edit Play (the editor window on the step on screen),
+  Export Sheet (the team's, or the followed player's); Break It Down; ROLE
+  editor (standard, skills as chips, drills with the skill-filtered picker,
+  who plays it). PLAYER page: header with Roles · Plays · Drills · Minutes,
+  Schedule a Workout (never billed, undoable), Export Plays (one PDF, their
+  role followed: Save PDF, Print, Share), skills needed, roles, workout,
+  position workouts. GAME DAY editor: game, quarters, lineup in click order,
+  rotation with prompts, defense, plays to run, keys, the opponent and their
+  players. Every change undoable except Delete Team / Delete Game (they ask).
+- Checked: self-test teams (15 pass: roster, broken down by the play's
+  numbers, workout, roles, focus and its skill, standards, the cast on the
+  court, a Game Day saved tidy and re-planned in place, never billed, a
+  position workout and its undo, the practice record, cleaned up); evidence
+  teams-dark.png, team-detail-light.png, team-breakdown-light.png,
+  team-player-light.png, team-gameday-dark.png, selftest-teams.txt. DEBUG
+  HOOPWISE_MAC_DEMO_TEAM=1|clear (demo store: "Demo Hawks"),
+  HOOPWISE_MAC_TEAM=first, HOOPWISE_MAC_TEAM_SHEET=breakdown|player|gameday|focus.
+- Not built here: team posts (with the exports step), Move to another
+  organization (with the Organizations work), the team practice's Plan card
+  on the session page (TEM-073…075 — with the session page's team practice).
+- Not seen: media from Photos (the dev copy must not read the real
+  library), the export PDF on screen, Chinese.

@@ -44,6 +44,8 @@ struct HoopwiseCommands: Commands {
             }
             .keyboardShortcut("d", modifiers: [.command, .shift])
             .disabled(window == nil && drillLibrary == nil)
+            Button(tr("New Team…", "新建球队…")) { window?.go(.place(.teams)); window?.pendingNewTeam = true }
+                .disabled(window == nil)
             Divider()
             Button(tr("Save Board as Play…", "把战术板存为战术…")) { board?.saveAsPlay() }.disabled(board == nil)
             Button(tr("Save Board as Drill…", "把战术板存为训练…")) { board?.saveAsDrill() }.disabled(board == nil)

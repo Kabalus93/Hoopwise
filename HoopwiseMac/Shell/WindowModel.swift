@@ -41,6 +41,7 @@ final class WindowModel {
     var pendingNewClass = false
     var pendingNewPlay = false
     var pendingNewDrill = false
+    var pendingNewTeam = false
     /// An athlete asked for by a link, the palette or another page: Athletes
     /// opens with them selected.
     var pendingAthlete: UUID?

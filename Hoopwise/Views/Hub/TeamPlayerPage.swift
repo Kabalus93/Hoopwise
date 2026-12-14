@@ -454,24 +454,10 @@ struct PositionWorkoutSheet: View {
     }
 
     private func save() {
-        var curriculum = SessionCurriculum()
-        curriculum.teamId = team.id
-        curriculum.skillDrillIds = drills.filter { chosen.contains($0.id) }.map(\.id)
-        curriculum.skillsMinutes = max(chosenMinutes, 10)
-        curriculum.warmupMinutes = 0
-        curriculum.gameMinutes = 0
-        if includePlays { curriculum.plays = plays }
-        let place = venue.trimmingCharacters(in: .whitespacesAndNewlines)
-        dataManager.createSession(SessionCreation.Intent(
-            group: .unassigned,
-            sessionType: .teamPractice,
-            start: start,
-            durationMinutes: minutes,
-            title: isChinese ? "\(athlete.primaryDisplayName) · 个人训练" : "\(athlete.primaryDisplayName) · Position workout",
-            location: place.isEmpty ? nil : place,
-            roster: [athlete.id],
-            curriculum: curriculum,
-            createdByCoachId: dataManager.loggedInCoachId))
+        dataManager.schedulePositionWorkout(team: team, athlete: athlete, start: start, minutes: minutes, venue: venue,
+                                            drillIds: drills.filter { chosen.contains($0.id) }.map(\.id),
+                                            drillMinutes: chosenMinutes, plays: includePlays ? plays : nil,
+                                            chinese: isChinese)
         dismiss()
     }
 }

@@ -77,3 +77,10 @@ On the iPhone Refund acts at once. A refund is remembered on the session so
 the session never charges that athlete again, which Edit ▸ Undo cannot take
 back cleanly; on the Mac the button reads "Refund…" and a dialog says what it
 does. Marks, terms, logged sessions and new contracts are undoable instead.
+
+**D12 — 14 Dec 2026. A team opens in place; its sheets are windows' sheets.**
+SPEC.md §4.7 asks for a shelf of tiles and a team detail. The team opens in
+the place (All Teams goes back), as a play does in Plays; its breakdown, a
+player's page and the Game Day form are sheets over it, because each is one
+task finished before going back to the team. The play itself still opens in
+its own editor window.

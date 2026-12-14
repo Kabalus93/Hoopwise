@@ -1,0 +1,15 @@
+PASS roster of three
+PASS broken down by the play's numbers ([1, 2, 3, 4, 5])
+PASS their workout: the role's drill
+PASS their role named
+PASS focus play and its skill
+PASS standards: shooting by one role
+PASS on the court as themselves
+PASS game: a .game session of the team
+PASS plan kept tidy (keys, a starter's sub dropped)
+PASS never billed
+PASS re-planned in place
+PASS position workout: only them, the drill, never billed
+PASS undo removes the workout
+PASS practice record
+PASS cleaned up

@@ -876,84 +876,84 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| TEM-001 | Teams screen: grid of team cards | screen | Views/Hub/TeamScreens.swift:67 `TeamsScreen` | all | adaptive ≥300 pt (≥400 Mac) | open |
-| TEM-002 | Team card (badge, name, players, cluster); Mac adds facts: next practice/game, focus plays, playbook sections | screen | TeamScreens.swift:118 `TeamCard` / `macFacts` | all / Mac-catalyst | `teams.row` | open |
-| TEM-003 | Empty state "No teams" + New Team button | state | TeamScreens.swift:78 | all | | open |
-| TEM-004 | + New Team (toolbar) | action | TeamScreens.swift:107 `teams.new` | all | | open |
-| TEM-005 | File ▸ New Team menu command reaches the Teams page | shortcut | TeamScreens.swift:112 `.onMacMenu(.newTeam)` | Mac-catalyst | | open (Mac today) |
-| TEM-006 | Team editor sheet (New / Edit Team): name, short name (≤3), home venue, colour swatches, head coach, organization picker | screen | Views/Hub/TeamsViews.swift:36 `TeamEditorSheet` | all | `team.form.name`, `team.form.save`; Create disabled until name + organization chosen | open |
-| TEM-007 | TeamBadge (colour + short name) | screen | TeamsViews.swift:14 | all | reused widely | open |
+| TEM-001 | Teams screen: grid of team cards | screen | Views/Hub/TeamScreens.swift:67 `TeamsScreen` | all | adaptive ≥300 pt (≥400 Mac) | done (Mac) |
+| TEM-002 | Team card (badge, name, players, cluster); Mac adds facts: next practice/game, focus plays, playbook sections | screen | TeamScreens.swift:118 `TeamCard` / `macFacts` | all / Mac-catalyst | `teams.row` | done (Mac) |
+| TEM-003 | Empty state "No teams" + New Team button | state | TeamScreens.swift:78 | all | | done (Mac) |
+| TEM-004 | + New Team (toolbar) | action | TeamScreens.swift:107 `teams.new` | all | | done (Mac) |
+| TEM-005 | File ▸ New Team menu command reaches the Teams page | shortcut | TeamScreens.swift:112 `.onMacMenu(.newTeam)` | Mac-catalyst | | done (Mac): File ▸ New Team |
+| TEM-006 | Team editor sheet (New / Edit Team): name, short name (≤3), home venue, colour swatches, head coach, organization picker | screen | Views/Hub/TeamsViews.swift:36 `TeamEditorSheet` | all | `team.form.name`, `team.form.save`; Create disabled until name + organization chosen | done (Mac) |
+| TEM-007 | TeamBadge (colour + short name) | screen | TeamsViews.swift:14 | all | reused widely | done (Mac) |
 
 ## Teams · Team page
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| TEM-010 | Team page (blocks; two columns in regular width) | screen | TeamScreens.swift:204 `TeamDetailView` | all | Order: hero, Focus now, Playbook, Standards · Roster, Media, Game Day, Practices | open |
-| TEM-011 | Hero: team colour + roster cluster; Mac = glass header with colour wash | screen | TeamScreens.swift:329 `team.macHeader` | all / Mac-catalyst | | open |
-| TEM-012 | "Team deleted" state | state | TeamScreens.swift:234 | all | | open |
-| TEM-013 | ⋯ menu: Pin to Home / Unpin from Home | action | TeamScreens.swift:267 `team.pin` | all | HomePins (UserDefaults `home.pinnedTeams`) | open |
-| TEM-014 | ⋯ Edit Team | action | TeamScreens.swift:275 | all | TeamEditorSheet | open |
-| TEM-015 | ⋯ Move to Another Organization… | action | TeamScreens.swift:277 `team.moveOrganization` | all | only with 2+ orgs; OrganizationMoveSheet | open |
-| TEM-016 | ⋯ Delete Team → alert "Delete this team?" | action | TeamScreens.swift:282,316 `team.menu` | all | deleteTeam | open |
-| TEM-017 | FOCUS NOW block: focus plays (roles · drills / "Not broken down yet") → PlayBreakdownView; skills they need | screen | TeamScreens.swift:397 `team.focus.play` | all | | open |
-| TEM-018 | Choose plays / Change focus → TeamFocusSheet (tick plays from playbook, Save) | action | TeamScreens.swift:444,787 `team.focus.edit`, `team.focus.option`, `team.focus.save` | all | | open |
-| TEM-019 | PLAYBOOK tiles per filled section → TeamSectionView | action | TeamScreens.swift:461 `team.section.<kind>` | all | kinds: base offense, transition, vs zone, BLOB, SLOB, press break, defense, other | open |
-| TEM-020 | "Add a section" menu (empty kinds) → play picker | action | TeamScreens.swift:468 `team.addSection` | all | SessionPlayPicker | open |
-| TEM-021 | STANDARDS block ("Our system leans on") → TeamStandardsView | action | TeamScreens.swift:520,1367 `team.standards` | all | skill demands across roles | open |
-| TEM-022 | ROSTER block row: photo, name, Coach tag, roles, drill count → TeamWorkoutView | action | TeamScreens.swift:563 `team.athlete`/`team.coach` | all | | open |
-| TEM-023 | Roster row ⋯: View profile (athlete → StudentDetailView sheet; coach → CoachProfileDetailView) | action | TeamScreens.swift:592 `team.member.menu` | all | | open |
-| TEM-024 | Roster row ⋯: Remove from team (destructive) | action | TeamScreens.swift:596 | all | | open |
-| TEM-025 | Add Players → AthletePickerSheet (athletes + org coaches, same organization) | action | TeamScreens.swift:608,849 `team.addPlayers` | all | | open |
-| TEM-026 | GAME DAY block: next game (vs/@, when, where, starters' photos), other upcoming + played with result | screen | TeamScreens.swift:622 `team.gameDay.next`, `team.gameDay.row` | all | | open |
-| TEM-027 | Schedule a game → GameDaySheet | action | TeamScreens.swift:642 `team.gameDay.schedule` | all | | open |
-| TEM-028 | Next game: Plan (edit GameDaySheet) / Open (session page) | action | TeamScreens.swift:687,695 `team.gameDay.plan`, `team.gameDay.open` | all | | open |
-| TEM-029 | PRACTICES block: team practice sessions → session page; empty hint "create Team Practice in Sessions" | screen | TeamScreens.swift:734 | all | | open |
-| TEM-030 | MEDIA block (TeamMediaBlock) | screen | Views/Hub/TeamMediaViews.swift:12 `team.media` | all | see TMD | open |
+| TEM-010 | Team page (blocks; two columns in regular width) | screen | TeamScreens.swift:204 `TeamDetailView` | all | Order: hero, Focus now, Playbook, Standards · Roster, Media, Game Day, Practices | done (Mac) |
+| TEM-011 | Hero: team colour + roster cluster; Mac = glass header with colour wash | screen | TeamScreens.swift:329 `team.macHeader` | all / Mac-catalyst | | done (Mac) |
+| TEM-012 | "Team deleted" state | state | TeamScreens.swift:234 | all | | done (Mac) |
+| TEM-013 | ⋯ menu: Pin to Home / Unpin from Home | action | TeamScreens.swift:267 `team.pin` | all | HomePins (UserDefaults `home.pinnedTeams`) | done (Mac) |
+| TEM-014 | ⋯ Edit Team | action | TeamScreens.swift:275 | all | TeamEditorSheet | done (Mac) |
+| TEM-015 | ⋯ Move to Another Organization… | action | TeamScreens.swift:277 `team.moveOrganization` | all | only with 2+ orgs; OrganizationMoveSheet | open (Mac): with the Organizations work |
+| TEM-016 | ⋯ Delete Team → alert "Delete this team?" | action | TeamScreens.swift:282,316 `team.menu` | all | deleteTeam | done (Mac) |
+| TEM-017 | FOCUS NOW block: focus plays (roles · drills / "Not broken down yet") → PlayBreakdownView; skills they need | screen | TeamScreens.swift:397 `team.focus.play` | all | | done (Mac) |
+| TEM-018 | Choose plays / Change focus → TeamFocusSheet (tick plays from playbook, Save) | action | TeamScreens.swift:444,787 `team.focus.edit`, `team.focus.option`, `team.focus.save` | all | | done (Mac) |
+| TEM-019 | PLAYBOOK tiles per filled section → TeamSectionView | action | TeamScreens.swift:461 `team.section.<kind>` | all | kinds: base offense, transition, vs zone, BLOB, SLOB, press break, defense, other | done (Mac) |
+| TEM-020 | "Add a section" menu (empty kinds) → play picker | action | TeamScreens.swift:468 `team.addSection` | all | SessionPlayPicker | done (Mac) |
+| TEM-021 | STANDARDS block ("Our system leans on") → TeamStandardsView | action | TeamScreens.swift:520,1367 `team.standards` | all | skill demands across roles | done (Mac) |
+| TEM-022 | ROSTER block row: photo, name, Coach tag, roles, drill count → TeamWorkoutView | action | TeamScreens.swift:563 `team.athlete`/`team.coach` | all | | done (Mac) |
+| TEM-023 | Roster row ⋯: View profile (athlete → StudentDetailView sheet; coach → CoachProfileDetailView) | action | TeamScreens.swift:592 `team.member.menu` | all | | done (Mac) |
+| TEM-024 | Roster row ⋯: Remove from team (destructive) | action | TeamScreens.swift:596 | all | | done (Mac) |
+| TEM-025 | Add Players → AthletePickerSheet (athletes + org coaches, same organization) | action | TeamScreens.swift:608,849 `team.addPlayers` | all | | done (Mac) |
+| TEM-026 | GAME DAY block: next game (vs/@, when, where, starters' photos), other upcoming + played with result | screen | TeamScreens.swift:622 `team.gameDay.next`, `team.gameDay.row` | all | | done (Mac) |
+| TEM-027 | Schedule a game → GameDaySheet | action | TeamScreens.swift:642 `team.gameDay.schedule` | all | | done (Mac) |
+| TEM-028 | Next game: Plan (edit GameDaySheet) / Open (session page) | action | TeamScreens.swift:687,695 `team.gameDay.plan`, `team.gameDay.open` | all | | done (Mac) |
+| TEM-029 | PRACTICES block: team practice sessions → session page; empty hint "create Team Practice in Sessions" | screen | TeamScreens.swift:734 | all | | done (Mac) |
+| TEM-030 | MEDIA block (TeamMediaBlock) | screen | Views/Hub/TeamMediaViews.swift:12 `team.media` | all | see TMD | done (Mac) |
 
 ## Teams · Playbook section, breakdown, roles
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| TEM-040 | Playbook section page: plays with thumbnails → PlayBreakdownView | screen | TeamScreens.swift:883 `TeamSectionView` `team.play` | all | | open |
-| TEM-041 | Swipe to Remove a play from the section | action | TeamScreens.swift:922 | all | | open |
-| TEM-042 | Reorder plays (onMove) | gesture | TeamScreens.swift:928 | all | List edit | open |
-| TEM-043 | Add plays → SessionPlayPicker | action | TeamScreens.swift:931,957 | all | | open |
-| TEM-044 | Section notes field (saved 0.7 s after typing and on leaving) | setting | TeamScreens.swift:938,964 | all | | open |
-| TEM-045 | Play breakdown page: step player of the play + numbered roles | screen | TeamScreens.swift:973 `PlayBreakdownView` | all | With TeamPlayCastBar (faces/follow) | open |
-| TEM-046 | Edit play (opens step editor on the step on screen, full-screen) | action | TeamScreens.swift:1003,1070 `team.play.edit` | all | | open |
-| TEM-047 | Play page (sheet with Done) | action | TeamScreens.swift:1011,1073 `team.play.open` | all | | open |
-| TEM-048 | Break it down (creates roles from step-1 offense numbers, else 1–5) | action | TeamScreens.swift:1039,1135 `breakdown.start` | all | | open |
-| TEM-049 | Role card → RoleEditorSheet | action | TeamScreens.swift:1029 `breakdown.role.<n>` | all | | open |
-| TEM-050 | Share play sheet from breakdown (PlaySheetShareSheet with team + followed player) | export | TeamScreens.swift:1064 | all | | open |
-| TEM-051 | Role editor: standard line | setting | TeamScreens.swift:1170 `role.standard` | all | | open |
-| TEM-052 | Role editor: skill chips (library ActivityTypes) | setting | TeamScreens.swift:1183 | all | | open |
-| TEM-053 | Role editor: drills list (delete swipe) + Add drills → SkillDrillPicker | action | TeamScreens.swift:1209,1210 `role.addDrills` | all | | open |
-| TEM-054 | Role editor: who plays it (team roster toggles) | setting | TeamScreens.swift:1229 `role.player` | all | | open |
-| TEM-055 | Role editor Cancel / Save | action | TeamScreens.swift:1250 `role.save` | all | | open |
-| TEM-056 | SkillDrillPicker: searchable library drills tagged for the skill + personal; multi-select; Done | screen | TeamScreens.swift:1278 `drillPick.row`, `drillPick.done` | all | | open |
-| TEM-057 | Standards page (skills by how many roles need them) | screen | TeamScreens.swift:1367 `TeamStandardsView` | all | | open |
+| TEM-040 | Playbook section page: plays with thumbnails → PlayBreakdownView | screen | TeamScreens.swift:883 `TeamSectionView` `team.play` | all | | done (Mac) |
+| TEM-041 | Swipe to Remove a play from the section | action | TeamScreens.swift:922 | all | | done (Mac): right-click Remove |
+| TEM-042 | Reorder plays (onMove) | gesture | TeamScreens.swift:928 | all | List edit | done (Mac): Move Left / Right |
+| TEM-043 | Add plays → SessionPlayPicker | action | TeamScreens.swift:931,957 | all | | done (Mac) |
+| TEM-044 | Section notes field (saved 0.7 s after typing and on leaving) | setting | TeamScreens.swift:938,964 | all | | done (Mac) |
+| TEM-045 | Play breakdown page: step player of the play + numbered roles | screen | TeamScreens.swift:973 `PlayBreakdownView` | all | With TeamPlayCastBar (faces/follow) | done (Mac) |
+| TEM-046 | Edit play (opens step editor on the step on screen, full-screen) | action | TeamScreens.swift:1003,1070 `team.play.edit` | all | | done (Mac) |
+| TEM-047 | Play page (sheet with Done) | action | TeamScreens.swift:1011,1073 `team.play.open` | all | | done (Mac): Edit Play opens the editor window; the play page is in Plays |
+| TEM-048 | Break it down (creates roles from step-1 offense numbers, else 1–5) | action | TeamScreens.swift:1039,1135 `breakdown.start` | all | | done (Mac) |
+| TEM-049 | Role card → RoleEditorSheet | action | TeamScreens.swift:1029 `breakdown.role.<n>` | all | | done (Mac) |
+| TEM-050 | Share play sheet from breakdown (PlaySheetShareSheet with team + followed player) | export | TeamScreens.swift:1064 | all | | done (Mac) |
+| TEM-051 | Role editor: standard line | setting | TeamScreens.swift:1170 `role.standard` | all | | done (Mac) |
+| TEM-052 | Role editor: skill chips (library ActivityTypes) | setting | TeamScreens.swift:1183 | all | | done (Mac) |
+| TEM-053 | Role editor: drills list (delete swipe) + Add drills → SkillDrillPicker | action | TeamScreens.swift:1209,1210 `role.addDrills` | all | | done (Mac) |
+| TEM-054 | Role editor: who plays it (team roster toggles) | setting | TeamScreens.swift:1229 `role.player` | all | | done (Mac) |
+| TEM-055 | Role editor Cancel / Save | action | TeamScreens.swift:1250 `role.save` | all | | done (Mac) |
+| TEM-056 | SkillDrillPicker: searchable library drills tagged for the skill + personal; multi-select; Done | screen | TeamScreens.swift:1278 `drillPick.row`, `drillPick.done` | all | | done (Mac) |
+| TEM-057 | Standards page (skills by how many roles need them) | screen | TeamScreens.swift:1367 `TeamStandardsView` | all | | done (Mac) |
 
 ## Teams · Player on a team
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| TEM-060 | Team player page: colour header (photo, names, Roles · Plays · Drills · Minutes) | screen | Views/Hub/TeamPlayerPage.swift:16 `TeamWorkoutView` `team.player.header` | all | Shows AthleteMediaCard for athletes | open |
-| TEM-061 | Schedule a workout → PositionWorkoutSheet | action | TeamPlayerPage.swift:154 `team.player.schedule` | all | athletes only | open |
-| TEM-062 | Export plays → PlayerPlaysShareSheet | action | TeamPlayerPage.swift:164 `team.player.export` | all | | open |
-| TEM-063 | SKILLS NEEDED chips (×n) | screen | TeamPlayerPage.swift:198 | all | | open |
-| TEM-064 | ROLES list → PlayBreakdownView | action | TeamPlayerPage.swift:226 `team.player.role` | all | | open |
-| TEM-065 | WORKOUT numbered drills → drill page sheet | action | TeamPlayerPage.swift:274 `team.player.drill` | all | | open |
-| TEM-066 | POSITION WORKOUTS already scheduled → session page | action | TeamPlayerPage.swift:315 `team.player.session` | all | | open |
-| TEM-067 | Position workout sheet: when, length, venue, which drills, include plays toggle; Schedule | screen | TeamPlayerPage.swift:350 `workout.date`, `workout.drill`, `workout.save` | all | Creates a never-billed team practice with only that athlete | open |
-| TEM-068 | Player plays export sheet: preview, Faces on the court toggle, Defenders Show/Hide (must answer), PDF / Print / Image | export | TeamPlayerPage.swift:483 `playerPlays.preview`, `playerPlays.defenders`, `playerPlays.sharePDF` | all | One PDF, a player sheet per play the player has a role in; UIPrintInteractionController | open |
+| TEM-060 | Team player page: colour header (photo, names, Roles · Plays · Drills · Minutes) | screen | Views/Hub/TeamPlayerPage.swift:16 `TeamWorkoutView` `team.player.header` | all | Shows AthleteMediaCard for athletes | done (Mac) |
+| TEM-061 | Schedule a workout → PositionWorkoutSheet | action | TeamPlayerPage.swift:154 `team.player.schedule` | all | athletes only | done (Mac) |
+| TEM-062 | Export plays → PlayerPlaysShareSheet | action | TeamPlayerPage.swift:164 `team.player.export` | all | | done (Mac) |
+| TEM-063 | SKILLS NEEDED chips (×n) | screen | TeamPlayerPage.swift:198 | all | | done (Mac) |
+| TEM-064 | ROLES list → PlayBreakdownView | action | TeamPlayerPage.swift:226 `team.player.role` | all | | done (Mac) |
+| TEM-065 | WORKOUT numbered drills → drill page sheet | action | TeamPlayerPage.swift:274 `team.player.drill` | all | | done (Mac) |
+| TEM-066 | POSITION WORKOUTS already scheduled → session page | action | TeamPlayerPage.swift:315 `team.player.session` | all | | done (Mac) |
+| TEM-067 | Position workout sheet: when, length, venue, which drills, include plays toggle; Schedule | screen | TeamPlayerPage.swift:350 `workout.date`, `workout.drill`, `workout.save` | all | Creates a never-billed team practice with only that athlete | done (Mac) |
+| TEM-068 | Player plays export sheet: preview, Faces on the court toggle, Defenders Show/Hide (must answer), PDF / Print / Image | export | TeamPlayerPage.swift:483 `playerPlays.preview`, `playerPlays.defenders`, `playerPlays.sharePDF` | all | One PDF, a player sheet per play the player has a role in; UIPrintInteractionController | done (Mac) |
 
 ## Teams · Practice record (profile sections)
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| TEM-070 | Team practice record row on athlete profile/contract card → TeamPracticeRecordView | action | TeamScreens.swift:1582 `profile.teamPractices` | all | | open |
-| TEM-071 | Team practices list (date, team, time, present) | screen | TeamScreens.swift:1612 `TeamPracticeRecordView` | all | | open |
-| TEM-072 | Team workout section on athlete profile → TeamWorkoutView | action | TeamScreens.swift:1639 `profile.teamWorkout` | all | | open |
+| TEM-070 | Team practice record row on athlete profile/contract card → TeamPracticeRecordView | action | TeamScreens.swift:1582 `profile.teamPractices` | all | | open (Mac): with the athlete page pass |
+| TEM-071 | Team practices list (date, team, time, present) | screen | TeamScreens.swift:1612 `TeamPracticeRecordView` | all | | open (Mac): with the athlete page pass |
+| TEM-072 | Team workout section on athlete profile → TeamWorkoutView | action | TeamScreens.swift:1639 `profile.teamWorkout` | all | | open (Mac): with the athlete page pass |
 | TEM-073 | SessionTeamPlanCard on a team practice's Plan: badge, "Working on", skills, who does what | screen | TeamScreens.swift:1398 `session.teamPlan`, `session.teamPart` | all | two columns regular width | open |
 | TEM-074 | Build plan / Rebuild (alert) from team focus | action | TeamScreens.swift:1439,1512 `session.buildFromTeam` | all | icon-only on phone | open |
 | TEM-075 | "Team" → team page sheet | action | TeamScreens.swift:1454 `session.openTeam` | all | | open |
@@ -962,19 +962,19 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| GDY-001 | Game Day sheet (Schedule a game / Game plan) | screen | Views/Hub/TeamGameDay.swift:9 `GameDaySheet` | all | Creates/edits a `.game` session | open |
-| GDY-002 | Opponent, Home/Away, Tip-off, Length, Venue | setting | TeamGameDay.swift:98–115 `gameDay.opponent`, `gameDay.date` | all | | open |
-| GDY-003 | Quarters: One game / by time / by points; minutes or points per quarter | setting | TeamGameDay.swift:116–129 `gameDay.quarters` | all | GamePlan.periods | open |
-| GDY-004 | Lineup: tap players to start in tap order | action | TeamGameDay.swift:149 `gameDay.player` | all | includes team coaches | open |
-| GDY-005 | Rotation: planned subs — In, Out (or "whoever needs a rest"), When text + presets menu, Prompt period/minute; delete; Add a sub | setting | TeamGameDay.swift:166–227 `gameDay.sub*`, `gameDay.addSub` | all | | open |
-| GDY-006 | Our defense picker (man, 2-3, 3-2, press, mixed) + how note | setting | TeamGameDay.swift:237,242 `gameDay.defense`, `gameDay.defenseNote` | all | | open |
-| GDY-007 | Plays to run (tick from team playbook) | setting | TeamGameDay.swift:258 `gameDay.play` | all | | open |
-| GDY-008 | Keys to the game (list; add; delete) | setting | TeamGameDay.swift:287–302 `gameDay.key`, `gameDay.addKey` | all | | open |
-| GDY-009 | Opponent notes | setting | TeamGameDay.swift:308 `gameDay.opponentNotes` | all | | open |
-| GDY-010 | Their players: number, note, guarded by; add; delete | setting | TeamGameDay.swift:321–340 `gameDay.threat.*`, `gameDay.addThreat` | all | | open |
-| GDY-011 | Delete this game → confirm | action | TeamGameDay.swift:347,366 `gameDay.delete` | all | deleteSessionEvent | open |
-| GDY-012 | Cancel / Save | action | TeamGameDay.swift:357,361 `gameDay.save` | all | writes onto stored session | open |
-| GDY-013 | Lineup strip (starters' photos) on the team page | screen | TeamGameDay.swift:484 `GameDayLineupStrip` | all | | open |
+| GDY-001 | Game Day sheet (Schedule a game / Game plan) | screen | Views/Hub/TeamGameDay.swift:9 `GameDaySheet` | all | Creates/edits a `.game` session | done (Mac) |
+| GDY-002 | Opponent, Home/Away, Tip-off, Length, Venue | setting | TeamGameDay.swift:98–115 `gameDay.opponent`, `gameDay.date` | all | | done (Mac) |
+| GDY-003 | Quarters: One game / by time / by points; minutes or points per quarter | setting | TeamGameDay.swift:116–129 `gameDay.quarters` | all | GamePlan.periods | done (Mac) |
+| GDY-004 | Lineup: tap players to start in tap order | action | TeamGameDay.swift:149 `gameDay.player` | all | includes team coaches | done (Mac) |
+| GDY-005 | Rotation: planned subs — In, Out (or "whoever needs a rest"), When text + presets menu, Prompt period/minute; delete; Add a sub | setting | TeamGameDay.swift:166–227 `gameDay.sub*`, `gameDay.addSub` | all | | done (Mac) |
+| GDY-006 | Our defense picker (man, 2-3, 3-2, press, mixed) + how note | setting | TeamGameDay.swift:237,242 `gameDay.defense`, `gameDay.defenseNote` | all | | done (Mac) |
+| GDY-007 | Plays to run (tick from team playbook) | setting | TeamGameDay.swift:258 `gameDay.play` | all | | done (Mac) |
+| GDY-008 | Keys to the game (list; add; delete) | setting | TeamGameDay.swift:287–302 `gameDay.key`, `gameDay.addKey` | all | | done (Mac) |
+| GDY-009 | Opponent notes | setting | TeamGameDay.swift:308 `gameDay.opponentNotes` | all | | done (Mac) |
+| GDY-010 | Their players: number, note, guarded by; add; delete | setting | TeamGameDay.swift:321–340 `gameDay.threat.*`, `gameDay.addThreat` | all | | done (Mac) |
+| GDY-011 | Delete this game → confirm | action | TeamGameDay.swift:347,366 `gameDay.delete` | all | deleteSessionEvent | done (Mac) |
+| GDY-012 | Cancel / Save | action | TeamGameDay.swift:357,361 `gameDay.save` | all | writes onto stored session | done (Mac) |
+| GDY-013 | Lineup strip (starters' photos) on the team page | screen | TeamGameDay.swift:484 `GameDayLineupStrip` | all | | done (Mac) |
 | GDY-014 | Session game plan card (game Plan tab): opponent, score, KEYS, Edit, Game sheet | screen | TeamGameDay.swift:513 `gameDay.planCard`, `gameDay.score` | all | | open |
 | GDY-015 | Game plan card Edit → GameDaySheet | action | TeamGameDay.swift:615 `gameDay.editPlan` | all | | open |
 | GDY-016 | LINEUP AND ROTATION card (starters, bench, "Not here", planned subs) | screen | TeamGameDay.swift ~650 `game.lineup`, `game.sub` | all | | open |
@@ -986,12 +986,12 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| TMD-001 | Team MEDIA block: count, strip of photos (Photos library refs) | screen | Views/Hub/TeamMediaViews.swift:12 `team.media` | all | stored in team playbook JSON | open |
-| TMD-002 | + add photos (PhotosPicker; Mac menu From Photos / From Files) | action | TeamMediaViews.swift `VaultAddButton` `team.media.add` | all / Mac-catalyst | Files imported into Photos on Mac | open |
-| TMD-003 | Allow access to Photos button | state | TeamMediaViews.swift:48 | all | | open |
-| TMD-004 | Empty hint text | state | TeamMediaViews.swift ~42 | all | | open |
-| TMD-005 | Photo → TeamPhotoView (full photo, Done) | screen | TeamMediaViews.swift:55,109 `team.media.photo` | all | | open |
-| TMD-006 | Photo ⋯ Share (ShareLink) / Remove from the team (stays in Photos) → confirm | action | TeamMediaViews.swift:139–150 | all | | open |
+| TMD-001 | Team MEDIA block: count, strip of photos (Photos library refs) | screen | Views/Hub/TeamMediaViews.swift:12 `team.media` | all | stored in team playbook JSON | done (Mac) |
+| TMD-002 | + add photos (PhotosPicker; Mac menu From Photos / From Files) | action | TeamMediaViews.swift `VaultAddButton` `team.media.add` | all / Mac-catalyst | Files imported into Photos on Mac | done (Mac) |
+| TMD-003 | Allow access to Photos button | state | TeamMediaViews.swift:48 | all | | done (Mac): Photos asks when first used |
+| TMD-004 | Empty hint text | state | TeamMediaViews.swift ~42 | all | | done (Mac) |
+| TMD-005 | Photo → TeamPhotoView (full photo, Done) | screen | TeamMediaViews.swift:55,109 `team.media.photo` | all | | done (Mac) |
+| TMD-006 | Photo ⋯ Share (ShareLink) / Remove from the team (stays in Photos) → confirm | action | TeamMediaViews.swift:139–150 | all | | done (Mac) |
 | TMD-007 | Make a post with this photo / Make a team post → TeamPostComposer (full screen) | action | TeamMediaViews.swift:66,126 `team.media.makePost`, `team.media.photo.makePost` | all | | open |
 | TMD-008 | Team post composer: kind Final score / Game day / Season; game picker; template bar + swipe + grid; aspect 4:5 / 1:1; Share image | export | TeamMediaViews.swift:195 `teamPost.kind`, `teamPost.game`, `teamPost.preview`, `teamPost.share` | all | Templates: Score bar, Big score, Matchup, Tip-off, Season collage, Record (TeamPostTemplates.swift); Vision lift of players | open |
 | TMD-009 | No-games state in composer | state | TeamMediaViews.swift:262 | all | | open |

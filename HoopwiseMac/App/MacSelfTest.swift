@@ -988,6 +988,81 @@ enum MacSelfTest {
             check("cleaned up", !data.students.contains { $0.id == client.id } && !data.contracts.contains { $0.studentId == client.id })
             check("revenue back to before", Int(data.coachRevenue(in: month)) == Int(before))
 
+        case "teams":
+            // A team from nothing: roster, a playbook section, a play broken
+            // down into roles with a drill and a player, the focus, the cast on
+            // the court, a Game Day scheduled and re-planned (never billed),
+            // a position workout and its undo, the practice record, removed.
+            let athletes = Array(data.students.prefix(3))
+            guard athletes.count == 3 else { check("three athletes", false); break }
+            let context = data.modelContainer.mainContext
+            let plays = (try? context.fetch(FetchDescriptor<JournalPlay>())) ?? []
+            guard let play = plays.first(where: { $0.starterKey == "horns" }) ?? plays.first else { check("a play", false); break }
+            var team = Team(name: "Selftest Team", shortName: "STT", colorHex: "#E94560")
+            team.playerIds = athletes.map(\.id)
+            data.addTeam(team)
+            check("roster of three", TeamRoster(team: data.teams.first { $0.id == team.id } ?? team, dataManager: data).count == 3)
+            let ref = play.planRef
+            TeamStore.update(team.id, in: data) { t in
+                var book = t.playbook
+                book[.baseOffense].plays = [ref]
+                book.breakdowns[ref.key] = PlayBreakdown.starting(play: play, ref: ref)
+                t.playbook = book
+            }
+            let numbers = play.conceptPart?.sortedSteps.first?.diagram.offense.map(\.number).sorted() ?? []
+            var book = data.teams.first { $0.id == team.id }?.playbook ?? TeamPlaybook()
+            check("broken down by the play's numbers (\(book.breakdowns[ref.key]?.roles.map(\.number) ?? []))",
+                  book.breakdowns[ref.key]?.roles.map(\.number) == (numbers.isEmpty ? Array(1...5) : numbers))
+            let drill = data.drills.first { $0.isLibraryDrill && !$0.isHiddenFromLibrary }
+            var role = PlayBreakdown.Role(number: book.breakdowns[ref.key]?.roles.first?.number ?? 1)
+            role.standard = "Selftest standard"
+            role.skills = [ActivityType.shooting.rawValue]
+            role.drillIds = drill.map { [$0.id] } ?? []
+            role.playerIds = [athletes[0].id]
+            TeamStore.update(team.id, in: data) { t in
+                var b = t.playbook
+                b.breakdowns[ref.key] = b.breakdowns[ref.key]?.setting(role)
+                b.focus = [ref.key]
+                t.playbook = b
+            }
+            book = data.teams.first { $0.id == team.id }?.playbook ?? TeamPlaybook()
+            check("their workout: the role's drill", book.workout(for: athletes[0].id).map(\.drillId) == role.drillIds && drill != nil)
+            check("their role named", book.roles(of: athletes[0].id).first?.hasSuffix("· \(role.number)") == true)
+            check("focus play and its skill", book.focusPlays.map(\.key) == [ref.key] && book.skills(in: book.focusPlays) == ["shooting"])
+            check("standards: shooting by one role", book.skillDemands.first?.skill == "shooting")
+            check("on the court as themselves", data.teamPlayCast(teamId: team.id, ref: ref)?.person(for: role.number)?.id == athletes[0].id)
+            guard let stored = data.teams.first(where: { $0.id == team.id }) else { check("team stored", false); break }
+            var draft = GameDayDraft(team: stored, editing: nil)
+            draft.opponent = "Selftest Opponents"
+            draft.starters = [athletes[0].id, athletes[1].id]
+            draft.keys = ["Box out", "  "]
+            draft.subs = [PlannedSub(playerIn: athletes[2].id), PlannedSub(playerIn: athletes[0].id)]
+            draft.plays = [ref]
+            let game = data.saveGameDay(draft, team: stored, editing: nil, people: athletes.map(\.id), coachIds: [], chinese: false)
+            let plan = data.sessionEvents.first { $0.id == game.id }?.curriculum.gamePlan
+            check("game: a .game session of the team", game.sessionType == .game && game.curriculum.teamId == team.id)
+            check("plan kept tidy (keys, a starter's sub dropped)", plan?.keys == ["Box out"] && plan?.subs.count == 1 && plan?.starters.count == 2)
+            check("never billed", !data.sessionIsBilled(game))
+            draft = GameDayDraft(team: stored, editing: data.sessionEvents.first { $0.id == game.id })
+            draft.opponent = "Selftest Rivals"
+            data.saveGameDay(draft, team: stored, editing: data.sessionEvents.first { $0.id == game.id }, people: athletes.map(\.id), coachIds: [], chinese: false)
+            check("re-planned in place", data.sessionEvents.first { $0.id == game.id }?.curriculum.gamePlan?.opponent == "Selftest Rivals"
+                  && data.sessionEvents.filter { $0.curriculum.teamId == team.id && $0.sessionType == .game }.count == 1)
+            let workout = data.schedulePositionWorkout(team: stored, athlete: athletes[0], start: Date().addingTimeInterval(86400 * 3), minutes: 45,
+                                                      venue: "", drillIds: role.drillIds, drillMinutes: 12, plays: [ref], chinese: false)
+            check("position workout: only them, the drill, never billed", workout.session.attendeeIds == [athletes[0].id]
+                  && workout.session.curriculum.skillDrillIds == role.drillIds && !data.sessionIsBilled(workout.session))
+            data.undoSessionCreation(workout)
+            check("undo removes the workout", !data.sessionEvents.contains { $0.id == workout.session.id })
+            var past = SessionCurriculum(); past.teamId = team.id
+            let practice = data.createSession(SessionCreation.Intent(group: .unassigned, sessionType: .teamPractice,
+                start: Date().addingTimeInterval(-86400 * 2), durationMinutes: 60, title: "Selftest Practice",
+                roster: athletes.map(\.id), curriculum: past, actualAttendeeIds: [athletes[1].id]))
+            check("practice record", teamPractices(of: athletes[1].id, in: data).contains { $0.id == practice.session.id })
+            for s in data.sessionEvents where s.curriculum.teamId == team.id { data.deleteSessionEvent(s) }
+            if let t = data.teams.first(where: { $0.id == team.id }) { data.deleteTeam(t) }
+            check("cleaned up", !data.teams.contains { $0.id == team.id } && !data.sessionEvents.contains { $0.curriculum.teamId == team.id })
+
         case "playsheet":
             // The shared A4 play sheet drawn on the Mac: pages, text kept as
             // text, one file a player, the long picture.
@@ -1058,6 +1133,73 @@ enum MacSelfTest {
         let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("mac-selftest.txt")
         try? text.write(to: url, atomically: true, encoding: .utf8)
         FileHandle.standardError.write(Data(text.utf8))
+    }
+}
+
+/// HOOPWISE_MAC_DEMO_TEAM=1 (demo store only): "Demo Hawks" — eight sample
+/// athletes, Horns in Base offense broken down (roles with a standard, a
+/// skill, drills and a player), the focus, a game in five days, two team
+/// practices. Written once; =clear removes it.
+@MainActor
+enum MacTeamDemo {
+    static let teamId = UUID(uuidString: "5A301E00-0000-4000-8000-00000000A770")!
+
+    static func apply(data: DataManager) {
+        guard MacDevStore.isDemo, let mode = ProcessInfo.processInfo.environment["HOOPWISE_MAC_DEMO_TEAM"] else { return }
+        if mode == "clear" {
+            for s in data.sessionEvents where s.curriculum.teamId == teamId { data.deleteSessionEvent(s) }
+            if let t = data.teams.first(where: { $0.id == teamId }) { data.deleteTeam(t) }
+            return
+        }
+        guard !data.teams.contains(where: { $0.id == teamId }) else { return }
+        let athletes = Array(data.students.prefix(8))
+        guard athletes.count >= 5 else { return }
+        let plays = (try? data.modelContainer.mainContext.fetch(FetchDescriptor<JournalPlay>())) ?? []
+        var team = Team(id: teamId, name: "Demo Hawks", shortName: "HWK", colorHex: "#FF7A00",
+                        coachName: data.staffCoaches.first?.name, homeVenue: "Riverside Court")
+        team.playerIds = athletes.map(\.id)
+        var book = TeamPlaybook()
+        let library = data.drills.filter { $0.isLibraryDrill && !$0.isHiddenFromLibrary }
+        let others = plays.filter { $0.starterKey != "horns" }
+        let sections: [(TeamPlaybook.Kind, JournalPlay?)] = [(.baseOffense, plays.first { $0.starterKey == "horns" }),
+                                                             (.transition, others.first), (.slob, others.dropFirst().first)]
+        for (kind, found) in sections {
+            guard let play = found else { continue }
+            book[kind].plays = [play.planRef]
+            guard kind == .baseOffense else { continue }
+            var b = PlayBreakdown.starting(play: play, ref: play.planRef)
+            let skills: [ActivityType] = [.dribbling, .passing, .shooting, .post, .defence]
+            let standards = ["Run the set, read the screen", "Sprint to the wing, catch ready", "Space the corner",
+                             "Set a hard screen, roll", "Seal and finish"]
+            for (i, r) in b.roles.enumerated() {
+                var role = r
+                role.standard = standards[i % 5]
+                role.skills = [skills[i % 5].rawValue]
+                role.drillIds = library.filter { $0.tags.contains("type:\(skills[i % 5].rawValue)") }.prefix(2).map(\.id)
+                role.playerIds = [athletes[i % athletes.count].id]
+                b = b.setting(role)
+            }
+            book.breakdowns[play.planRef.key] = b
+            book.focus = [play.planRef.key]
+            book[kind].notes = "Our first option every half-court possession."
+        }
+        team.playbook = book
+        data.addTeam(team)
+        var draft = GameDayDraft(team: team, editing: nil)
+        draft.opponent = "Lakeside Lions"
+        let day = Calendar.current.date(byAdding: .day, value: 5, to: Calendar.current.startOfDay(for: Date())) ?? Date()
+        draft.start = day.addingTimeInterval(10 * 3600)
+        draft.starters = athletes.prefix(5).map(\.id)
+        draft.keys = ["Box out every shot", "Ball pressure on their point guard"]
+        draft.plays = book[.baseOffense].plays
+        data.saveGameDay(draft, team: team, editing: nil, people: athletes.map(\.id), coachIds: [], chinese: false)
+        for days in [-6, -2] {
+            var c = SessionCurriculum(); c.teamId = teamId
+            let start = Calendar.current.date(byAdding: .day, value: days, to: Date()) ?? Date()
+            _ = data.createSession(SessionCreation.Intent(group: .unassigned, sessionType: .teamPractice,
+                start: start, durationMinutes: 75, title: "Demo Hawks Practice", roster: athletes.map(\.id),
+                curriculum: c, actualAttendeeIds: athletes.prefix(6).map(\.id)))
+        }
     }
 }
 #endif
