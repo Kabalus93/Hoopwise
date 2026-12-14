@@ -73,6 +73,7 @@ struct PlanView: View {
     @State private var addingRule = false
     @State private var quickText: [PlanBlock: String] = [:]
     @State private var station: ShootingDrill?
+    @State private var trackedStation: DrillItem?
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var guide: GuideSessionContext? { GuideSessionContext.make(session, programs: data.programs) }
@@ -125,6 +126,7 @@ struct PlanView: View {
         }
         .sheet(item: $lookingAt) { drill in DrillQuickLook(drill: drill) }
         .sheet(item: $station) { drill in ShootingStation(sessionId: session.id, drill: drill).environmentObject(data) }
+        .sheet(item: $trackedStation) { drill in TrackedStation(sessionId: session.id, drill: drill).environmentObject(data) }
         #if DEBUG
         // HOOPWISE_MAC_STATION=<drill raw value> — open that station (screenshots).
         .onAppear {
@@ -227,7 +229,7 @@ struct PlanView: View {
                     ForEach(Array(ids.enumerated()), id: \.offset) { index, id in
                         let item = PlanItem(block: block, index: index, drillId: id)
                         PlanRow(drill: byId[id], guideStep: guide?.stepLabel(for: id, chinese: zh),
-                                tracker: byId[id]?.trackedShooting.map { trackerLine($0) })
+                                tracker: byId[id].flatMap { d in d.trackedShooting.map { trackerLine($0) } ?? (d.tracking != nil ? customLine(d) : nil) })
                             .tag(item)
                             .contextMenu { rowMenu(item, byId[id], count: ids.count) }
                     }
@@ -281,7 +283,9 @@ struct PlanView: View {
             }
         } primaryAction: { items in
             if items.count == 1, let item = items.first, let drill = byId[item.drillId] {
-                if let tracked = drill.trackedShooting { station = tracked } else { lookingAt = drill }
+                if let tracked = drill.trackedShooting { station = tracked }
+                else if drill.tracking != nil { trackedStation = drill }
+                else { lookingAt = drill }
             }
         }
     }
@@ -305,18 +309,42 @@ struct PlanView: View {
         return parts.joined(separator: " · ")
     }
 
+    /// "5 of 12 logged · Group 14.2 s" for the coach's own tracked drill.
+    private func customLine(_ drill: DrillItem) -> String {
+        guard let run = session.curriculum.tracked.first(where: { $0.drillId == drill.id }) else {
+            return (drill.tracking?.summary(chinese: zh) ?? "") + tr(" · double-click to log", " · 双击记录")
+        }
+        let current = run.round(run.roundCount - 1)
+        let ids = SessionRoster.ids(of: session, programs: data.programs)
+        let values = ids.compactMap { current.result(for: $0) }
+        var parts = [tr("\(values.count) of \(ids.count) logged", "已记录 \(values.count)/\(ids.count)")]
+        if !values.isEmpty { parts.append(tr("Group ", "全组 ") + run.definition.text(values.reduce(0, +) / Double(values.count), chinese: zh)) }
+        return parts.joined(separator: " · ")
+    }
+
     /// Tracked drills with results here that have left the plan.
     @ViewBuilder
     private var orphanResults: some View {
         let inPlan = Set(session.curriculum.warmupDrillIds + session.curriculum.skillDrillIds + session.curriculum.gameDrillIds)
         let orphans = session.curriculum.shooting.filter { $0.hasResults && !inPlan.contains($0.setup.drill.drillId) }
-        if !orphans.isEmpty {
+        let customOrphans = session.curriculum.tracked.filter { $0.hasResults && !inPlan.contains($0.drillId) }
+            .compactMap { run in data.drills.first { $0.id == run.drillId } }
+        if !orphans.isEmpty || !customOrphans.isEmpty {
             Section(tr("Shooting Results", "投篮记录")) {
                 ForEach(orphans) { run in
                     Button { station = run.setup.drill } label: {
                         VStack(alignment: .leading, spacing: 1) {
                             Text(run.setup.drill.title(chinese: zh))
                             Text(trackerLine(run.setup.drill)).font(.mac(.caption)).foregroundStyle(.secondary)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+                ForEach(customOrphans) { drill in
+                    Button { trackedStation = drill } label: {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(drill.localizedName)
+                            Text(customLine(drill)).font(.mac(.caption)).foregroundStyle(.secondary)
                         }
                     }
                     .buttonStyle(.plain)
@@ -384,6 +412,8 @@ struct PlanView: View {
         if let drill {
             if let tracked = drill.trackedShooting {
                 Button(tr("Open Shooting Station…", "打开投篮记录…")) { station = tracked }
+            } else if drill.tracking != nil {
+                Button(tr("Log Results…", "记录成绩…")) { trackedStation = drill }
             }
             Button(tr("Show Drill", "查看训练")) { lookingAt = drill }
         }

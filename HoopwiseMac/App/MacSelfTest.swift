@@ -298,6 +298,26 @@ enum MacSelfTest {
             data.setSessionShooting(sessionId: session.id, runs: before)
             check("back as it was", data.sessionEvents.first { $0.id == session.id }!.curriculum.shooting == before)
 
+        case "tracked":
+            guard let session = data.sessionEvents.filter({ $0.startTime < Date() && !$0.actualAttendeeIds.isEmpty })
+                .max(by: { $0.startTime < $1.startTime }) else { log.append("FAIL no past session"); break }
+            let a = session.actualAttendeeIds[0]
+            let drill = DrillItem.quickNote("Selftest sprint", category: .skills, minutes: 5, ownerId: data.coach.id)
+            data.addDrill(drill)
+            let def = TrackDefinition(measure: .timeToFinish)
+            data.setDrillTracking(drill.id, def)
+            check("drill is tracked", data.drills.first { $0.id == drill.id }?.tracking != nil)
+            let before = session.curriculum.tracked
+            var run = TrackedRun(drillId: drill.id, definition: def)
+            var one = run.round(0); one.set(14.2, for: a, spot: 0); run.setRound(0, entries: one.entries)
+            data.setSessionTracking(sessionId: session.id, runs: before + [run])
+            let stored = data.sessionEvents.first { $0.id == session.id }!.curriculum.tracked.first { $0.drillId == drill.id }
+            check("time saved (\(stored.flatMap { $0.result(for: a) }.map { def.text($0, chinese: false) } ?? "none"))", stored?.result(for: a) == 14.2)
+            data.setSessionTracking(sessionId: session.id, runs: before)
+            check("back as it was", data.sessionEvents.first { $0.id == session.id }!.curriculum.tracked == before)
+            if let d = data.drills.first(where: { $0.id == drill.id }) { data.deleteDrill(d) }
+            check("scratch drill gone", !data.drills.contains { $0.id == drill.id })
+
         default:
             log.append("FAIL unknown selftest")
         }

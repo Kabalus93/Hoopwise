@@ -247,7 +247,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | PLN-032 | Guide ladder box: step n of m, Now/Next, "Group has it · next step" | action | guideLadderBox | all | moveGuideSeries; ids guide.ladder, guide.ladder.next | open |
 | PLN-033 | Media drill row: clips line → coaching player | action | MediaClipsLine (Views/Drills/MediaDrillViews.swift) | all | | open |
 | PLN-034 | Tracked shooting drill row: tracker line (setup, n/N logged, group result ↑↓, Log / Round N) → Shooting station | action | Coaching/ShootingStation.swift ShootingTrackerLine | all | id shooting.tracker.<drill> | done (Mac): tracker line on the row; double-click opens the station |
-| PLN-035 | Coach's tracked drill row: tracker line → custom station | action | Coaching/CustomTrackStation.swift CustomTrackerLine | all | id track.line | open |
+| PLN-035 | Coach's tracked drill row: tracker line → custom station | action | Coaching/CustomTrackStation.swift CustomTrackerLine | all | id track.line | done (Mac): tracker line; double-click / Log Results… opens its station |
 | PLN-036 | "Shooting results" rows for tracked drills with results that left the plan | state | shootingAddOns | all | | done (Mac) |
 | PLN-037 | Plays & Rules card (non-private): plays picker by category, + menu Add Plays / Add a Rule, move/remove; game = Calls by situation + defense line | screen | SessionPlanPlaysSection (Views/Plays/SessionPlanPlays.swift) | all | other ledger lists internals | done (Mac): Plays & Rules section (game calls with Game Day) |
 | PLN-038 | Clips card (private sessions): + from Photos (Files on Mac), numbered thumbnails, missing count, Allow access | screen | Coaching/SessionClipsViews.swift ClipsCard | all | ids session.clips, .clip, .missing; VaultAddButton | open |
@@ -277,7 +277,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | SHT-011 | Court card: colour By % / Vs own average; Vs last time / vs round toggle | setting | ShotChartAddOnCard | all | | open |
 | SHT-012 | Court card breakdown: total, made of shots, range tiles, best/to work on, zone bars | state | ShotChartBreakdown (Views/Components) | all | | open |
 | SHT-013 | Share This Chart → light 600 pt card image → share sheet | export | ShotChartAddOnCard sharing | all | SessionShotChartShareCard; id shotchart.share | open |
-| SHT-014 | Custom tracked-drill station: summary, table cells with number pad, Log, zone map (shooting kind), stopwatch for time-to-finish | screen | Coaching/CustomTrackStation.swift CustomTrackStationSheet | all | ids track.log, track.cell, track.zoneMap, track.stopwatch, track.station.done | open |
+| SHT-014 | Custom tracked-drill station: summary, table cells with number pad, Log, zone map (shooting kind), stopwatch for time-to-finish | screen | Coaching/CustomTrackStation.swift CustomTrackStationSheet | all | ids track.log, track.cell, track.zoneMap, track.stopwatch, track.station.done | part (Mac): grid, rounds, stopwatch; the zone map for shooting kinds with the shot chart |
 
 ## Session page · Attend tab
 

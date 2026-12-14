@@ -98,9 +98,11 @@ commit that builds and passes (D7).
 - Eighth commit: the shooting station (keyboard grid, two numbers a zone for
   made / attempted, rounds, setup, clock), tracker lines on plan rows and
   results that left the plan. Self-test shooting passes; seen in a snapshot.
+- Ninth commit: the coach's own tracked drills' station (decimal cells,
+  rounds, a stopwatch that fills the next athlete). Self-test tracked passes.
 - Still open on this screen (next commits): Games tab (with the live game,
   Q2 order), roll-call photo, Print Player Cards and the Guide Session
   sheet (the exports pass: shared PDF pages), session photos, the plan's
   special cards (team practice, game plan, game prep, assessment, clips +
-  coaching player, the coach's own tracked drills, the shot chart court map,
+  coaching player, the shot chart court map,
   breakdown and share card, the station's sort menu).
