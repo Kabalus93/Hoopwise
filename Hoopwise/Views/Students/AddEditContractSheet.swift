@@ -44,15 +44,24 @@ struct AddEditContractSheet: View {
             .sorted { $0.displayName < $1.displayName }
     }
 
-    private var canSave: Bool {
-        switch kind {
-        case .privatePayPerSession:
-            return pricePerSession > 0
-        case .privateBundle:
-            return pricePerSession > 0 && bundleSize > 0
-        case .group:
-            return !groupHasBalance || groupRemaining >= 0
-        }
+    private var canSave: Bool { terms.canSave }
+
+    /// The form as ContractTerms — the one rule for writing them (Shared).
+    private var terms: ContractTerms {
+        var t = ContractTerms(existing: existing, kind: kind)
+        t.kind = kind
+        t.enrollmentDate = enrollmentDate
+        t.pricePerSession = pricePerSession
+        t.bundleSize = bundleSize
+        t.bundlePurchaseDate = bundlePurchaseDate
+        t.programId = programId
+        t.notes = notes
+        t.payments = payments
+        t.travelFeeAmount = travelFeeAmount
+        t.travelFeeBasis = travelFeeBasis
+        t.groupHasBalance = groupHasBalance
+        t.groupRemaining = groupRemaining
+        return t
     }
 
     init(studentId: UUID, existing: Contract? = nil, kind: ContractKind? = nil) {
@@ -76,10 +85,7 @@ struct AddEditContractSheet: View {
     /// Sessions this contract has already deducted — the floor for its size.
     /// A group contract that had no balance carries only legacy entries
     /// (from a removed launch-time rewrite), which do not count.
-    private var usedSessions: Int {
-        guard let existing, existing.hasSessionBalance else { return 0 }
-        return existing.bundleSessionIds.count
-    }
+    private var usedSessions: Int { ContractTerms.usedSessions(of: existing) }
 
     /// The classes this student is on — derived from the rosters, the same
     /// relation attendance uses.
@@ -383,16 +389,7 @@ struct AddEditContractSheet: View {
     /// sessions; the charges and payments recorded here do not.
     private var deleteMessage: String {
         guard let existing else { return "" }
-        let stored = dataManager.storedContract(existing)
-        let used = stored.hasSessionBalance ? stored.bundleSessionIds.count : 0
-        let paid = stored.payments.count
-        var parts: [String] = []
-        if used > 0 { parts.append(isChinese ? "已扣的 \(used) 节" : "the \(used) \(used == 1 ? "session" : "sessions") used") }
-        if paid > 0 { parts.append(isChinese ? "\(paid) 笔付款" : "\(paid) \(paid == 1 ? "payment" : "payments") (they leave Revenue)") }
-        let lost = parts.isEmpty ? "" : (isChinese ? "随之删除：" + parts.joined(separator: "、") + "。"
-                                                 : "Goes with it: " + parts.joined(separator: " and ") + ". ")
-        return lost + (isChinese ? "课程上的考勤记录保留。无法撤销。"
-                                 : "Attendance marks stay on the sessions. This cannot be undone.")
+        return dataManager.contractDeleteMessage(existing, chinese: isChinese)
     }
 
     // MARK: - Actions
@@ -403,60 +400,7 @@ struct AddEditContractSheet: View {
     /// ledger, validity months, session length — and set a group contract's
     /// session count to zero.
     private func save() {
-        let nextNumber = (dataManager.contracts.filter { $0.studentId == studentId }
-                            .map(\.contractNumber).max() ?? 0) + 1
-        // Over what is stored NOW (audit #1): the copy this sheet opened with
-        // predates any Refund tapped here, or a charge made meanwhile.
-        var contract = existing.map { dataManager.storedContract($0) } ?? Contract(
-            studentId: studentId,
-            contractNumber: nextNumber,
-            createdByCoachId: dataManager.loggedInCoachId)
-
-        contract.kind = kind
-        contract.enrollmentDate = enrollmentDate
-        contract.notes = notes.isEmpty ? nil : notes
-        contract.travelFeeBasis = travelFeeBasis
-        contract.updatedAt = Date()
-
-        switch kind {
-        case .privatePayPerSession:
-            contract.pricePerSession = pricePerSession
-            contract.bundleSize = 0
-            contract.bundlePurchaseDate = nil
-            contract.programId = nil
-            contract.payments = payments
-            contract.travelFeeAmount = travelFeeAmount
-        case .privateBundle:
-            contract.pricePerSession = pricePerSession
-            contract.bundleSize = bundleSize
-            contract.bundlePurchaseDate = bundlePurchaseDate
-            contract.programId = nil
-            contract.payments = payments
-            contract.travelFeeAmount = travelFeeAmount
-        case .group:
-            contract.pricePerSession = 0
-            contract.payments = []
-            contract.travelFeeAmount = 0
-            contract.programId = groupHasBalance ? programId : nil
-            if groupHasBalance {
-                if existing?.hasSessionBalance != true {
-                    // Starting a balance: entries left over from before it
-                    // existed are not deductions from it.
-                    contract.bundleSessionIds = []
-                }
-                contract.bundleSize = contract.bundleSessionIds.count + groupRemaining
-                contract.bundlePurchaseDate = contract.bundlePurchaseDate ?? enrollmentDate
-            } else {
-                contract.bundleSize = 0
-                contract.bundlePurchaseDate = nil
-            }
-        }
-
-        if existing == nil {
-            dataManager.addContract(contract)
-        } else {
-            dataManager.updateContract(contract)
-        }
+        dataManager.saveContractTerms(terms, studentId: studentId, existing: existing)
         dismiss()
     }
 

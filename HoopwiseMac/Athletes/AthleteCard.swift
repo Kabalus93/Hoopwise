@@ -329,21 +329,48 @@ private struct AthleteContractsSection: View {
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
+    @State private var opened: ContractStanding.Line?
+    @State private var adding: ContractKind?
+
     var body: some View {
         let lines = data.contractLines(for: student.id)
         CardSection(title: tr("Contracts", "合同"), id: "athlete.contracts") {
+            Menu {
+                ForEach(ContractKind.allCases, id: \.self) { k in
+                    Button(zh ? k.displayNameChinese : k.displayName) { adding = k }
+                }
+            } label: {
+                Label(tr("Add Contract", "添加合同"), systemImage: "plus")
+            }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
+            .accessibilityIdentifier("contracts.add")
+        } content: {
             if lines.isEmpty {
                 Text(tr("No contract or class enrolment.", "没有合同或训练班报名。")).foregroundStyle(.secondary)
             } else {
                 VStack(spacing: 0) {
                     ForEach(lines) { line in
-                        row(line)
+                        Button { opened = line } label: { row(line).contentShape(Rectangle()) }
+                            .buttonStyle(.plain)
+                            .help(tr("Open the contract", "打开合同"))
                         if line.id != lines.last?.id { Divider() }
                     }
                 }
                 .padding(.horizontal, 12)
                 .background(Color.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
             }
+        }
+        .sheet(item: $opened) { line in
+            VStack(spacing: 0) {
+                ContractPane(line: line)
+                Divider()
+                HStack { Spacer(); Button(tr("Done", "完成")) { opened = nil }.keyboardShortcut(.defaultAction) }.padding(12)
+            }
+            .frame(width: 620, height: 720)
+        }
+        .sheet(item: $adding) { kind in
+            ContractTermsSheet(studentId: student.id, existing: nil, kind: kind)
         }
     }
 

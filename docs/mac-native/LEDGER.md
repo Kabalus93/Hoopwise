@@ -566,7 +566,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | ATH-008 | Medical note banner | state | MedicalNoteBanner | all | | done (Mac) |
 | ATH-009 | Why this graph row → page (skills, evidence sheets, All data) | action | WhyThisGraphCard (Views/Components/WhyThisGraph.swift) | all | | part (Mac): Why This Graph section (rows, evidence words); evidence sheets / All data later |
 | ATH-010 | Skills evaluation card (8 sliders, Evaluate/Edit/Save, focus picker) | action | AthleteSkillsEvaluationCard | all | id athlete.evaluation | done (Mac): Skills + Evaluate… + Focus |
-| ATH-011 | Contracts card: each contract line (ring/dial, kind, headline) → ContractPage; group enrolment row; Add | action | Students/ContractViews.swift AthleteContractsCard | all | ids contract.row, athlete.groupEnrollment, contracts.add | part (Mac): lines on the card; contract page with Revenue & Clients |
+| ATH-011 | Contracts card: each contract line (ring/dial, kind, headline) → ContractPage; group enrolment row; Add | action | Students/ContractViews.swift AthleteContractsCard | all | ids contract.row, athlete.groupEnrollment, contracts.add | done (Mac): lines open the contract page; Add Contract ▸ kind |
 | ATH-012 | Contracts card: Attendance History link | action | AthleteContractsCard | all | id athlete.attendanceHistory | done (Mac): Attendance on the card |
 | ATH-013 | Reminders card (tagged reminders, one-line add) | action | StudentRemindersCard (Views/Components) | all | | done (Mac) |
 | ATH-014 | Skill growth card (sparklines per skill) | state | SkillGrowthCard | all | | done (Mac): start mark + change per skill |
@@ -823,21 +823,21 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| REV-001 | Revenue page (pushed from Hub; sheet elsewhere with Done) | screen | FlightyHubView.swift:772 `MonthlyRevenueHistoryView(pushed:)` | all | Title "Revenue"; large title on Mac | open |
-| REV-002 | Month step ‹ / › | action | FlightyHubView.swift:986,1013 | all | `shiftMonth` | open |
-| REV-003 | Month menu: Jump to month (last 12) · Reclassify contracts… | menu | FlightyHubView.swift:1332 | all | toolbar leading | open |
-| REV-004 | Summary: month total, vs previous month (delta, %), projection for current month | screen | FlightyHubView.swift `summarySection`, `projectionLine`:1093 | all | Organization-scoped (`coachRevenue(in:organization:)`) | open |
-| REV-005 | Breakdown rows by kind (bundles, PAYG, group…) with counts and amounts | screen | FlightyHubView.swift:1155 | all | shown when total>0 | open |
-| REV-006 | Trend (recent months bars + average) | screen | FlightyHubView.swift `trendSection` | all | | open |
-| REV-007 | Top athletes this month → athlete profile sheet | action | FlightyHubView.swift:1285 | all | | open |
-| REV-008 | Private clients section (ContractClientRow) → ContractPage | action | FlightyHubView.swift:1199 | all | running / PAYG / used-up | open |
-| REV-009 | Month's revenue events list; row → contract page (bundle/PAYG) or athlete | action | FlightyHubView.swift:1395 | all | | open |
-| REV-010 | Empty month state (ContentUnavailableView "No revenue") | state | FlightyHubView.swift:1369 | all | | open |
-| REV-011 | Mac two-column layout ≥1100 pt (summary/breakdown/trend/top · clients/events) | screen | FlightyHubView.swift:903 | Mac-catalyst | | open (Mac today) |
-| REV-012 | Reclassify Contracts sheet (pick private clients to keep; others flipped to group billing) | screen | FlightyHubView.swift:1817 `ReclassifyContractsSheet` | all | Cancel / Apply | open |
-| REV-013 | Reclassify keeper picker (searchable multi-select of athletes, Done) | screen | FlightyHubView.swift:2054 `ReclassifyKeeperPicker` | all | | open |
-| REV-014 | Reclassify confirmation alert "Reclassify N contracts?" (Apply destructive) | action | FlightyHubView.swift:1886 | all | moves students to group billing | open |
-| REV-015 | Remove keeper (×) / Edit selection | action | FlightyHubView.swift:1955,1964 | all | | open |
+| REV-001 | Revenue page (pushed from Hub; sheet elsewhere with Done) | screen | FlightyHubView.swift:772 `MonthlyRevenueHistoryView(pushed:)` | all | Title "Revenue"; large title on Mac | done (Mac): Revenue & Clients place |
+| REV-002 | Month step ‹ / › | action | FlightyHubView.swift:986,1013 | all | `shiftMonth` | done (Mac): months list + chart bars |
+| REV-003 | Month menu: Jump to month (last 12) · Reclassify contracts… | menu | FlightyHubView.swift:1332 | all | toolbar leading | done (Mac): months list; Reclassify in toolbar ⋯ |
+| REV-004 | Summary: month total, vs previous month (delta, %), projection for current month | screen | FlightyHubView.swift `summarySection`, `projectionLine`:1093 | all | Organization-scoped (`coachRevenue(in:organization:)`) | done (Mac) |
+| REV-005 | Breakdown rows by kind (bundles, PAYG, group…) with counts and amounts | screen | FlightyHubView.swift:1155 | all | shown when total>0 | done (Mac) |
+| REV-006 | Trend (recent months bars + average) | screen | FlightyHubView.swift `trendSection` | all | | done (Mac): twelve-month chart + average |
+| REV-007 | Top athletes this month → athlete profile sheet | action | FlightyHubView.swift:1285 | all | | done (Mac): Paid Most → athlete window |
+| REV-008 | Private clients section (ContractClientRow) → ContractPage | action | FlightyHubView.swift:1199 | all | running / PAYG / used-up | done (Mac): clients table → inspector contract page |
+| REV-009 | Month's revenue events list; row → contract page (bundle/PAYG) or athlete | action | FlightyHubView.swift:1395 | all | | done (Mac) |
+| REV-010 | Empty month state (ContentUnavailableView "No revenue") | state | FlightyHubView.swift:1369 | all | | done (Mac): one-line empty month |
+| REV-011 | Mac two-column layout ≥1100 pt (summary/breakdown/trend/top · clients/events) | screen | FlightyHubView.swift:903 | Mac-catalyst | | done (Mac): months | month over clients | contract inspector |
+| REV-012 | Reclassify Contracts sheet (pick private clients to keep; others flipped to group billing) | screen | FlightyHubView.swift:1817 `ReclassifyContractsSheet` | all | Cancel / Apply | done (Mac) |
+| REV-013 | Reclassify keeper picker (searchable multi-select of athletes, Done) | screen | FlightyHubView.swift:2054 `ReclassifyKeeperPicker` | all | | done (Mac): checkbox list with search in the sheet |
+| REV-014 | Reclassify confirmation alert "Reclassify N contracts?" (Apply destructive) | action | FlightyHubView.swift:1886 | all | moves students to group billing | done (Mac) |
+| REV-015 | Remove keeper (×) / Edit selection | action | FlightyHubView.swift:1955,1964 | all | | done (Mac) |
 
 ## Hub · Log / schedule private session
 

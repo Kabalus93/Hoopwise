@@ -1526,32 +1526,12 @@ struct SchedulePrivateSessionSheet: View {
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
     /// A start that puts the session's end at about now, on the quarter hour.
-    private static func endingNow(minutes: Int) -> Date {
-        let cal = Calendar.current
-        let begin = cal.date(byAdding: .minute, value: -minutes, to: Date()) ?? Date()
-        let minute = cal.component(.minute, from: begin)
-        let rounded = cal.date(byAdding: .minute, value: -(minute % 15), to: begin) ?? begin
-        // Whole minutes (date(bySetting: .second) jumps to the NEXT minute).
-        return cal.date(from: cal.dateComponents([.year, .month, .day, .hour, .minute], from: rounded)) ?? rounded
-    }
+    private static func endingNow(minutes: Int) -> Date { PrivateSessionBooking.endingNow(minutes: minutes) }
 
     /// This client's most recent private session — where the defaults come from.
-    private var lastSession: SessionEvent? {
-        dataManager.sessionEvents
-            .filter { event in
-                event.startTime < Date()
-                    && !SessionLifecycle.didNotHappen(event)
-                    && dataManager.eventIsPrivate(event)
-                    && (event.actualAttendeeIds.contains(student.id)
-                        || AttendanceMath.expectedIds(of: event, programs: dataManager.programs).contains(student.id))
-            }
-            .max { $0.startTime < $1.startTime }
-    }
+    private var lastSession: SessionEvent? { dataManager.lastPrivateSession(of: student.id) }
 
-    private var lengthChoices: [Int] {
-        if bonus { return Self.bonusLengths }
-        return Self.lengths.contains(duration) ? Self.lengths : (Self.lengths + [duration]).sorted()
-    }
+    private var lengthChoices: [Int] { PrivateSessionBooking.lengthChoices(bonus: bonus, current: duration) }
 
     private var venueNames: [String] {
         var names = dataManager.locations.map(\.name)
@@ -1566,7 +1546,7 @@ struct SchedulePrivateSessionSheet: View {
 
     private var end: Date { Calendar.current.date(byAdding: .minute, value: duration, to: start) ?? start }
     private var isPast: Bool { start < Date() }
-    private var charges: Bool { !bonus && (logging || (isPast && markAttended)) }
+    private var charges: Bool { PrivateSessionBooking.charges(bonus: bonus, logging: logging, isPast: isPast, markAttended: markAttended) }
 
     var body: some View {
         NavigationStack {
@@ -1676,30 +1656,11 @@ struct SchedulePrivateSessionSheet: View {
         if on, !Self.bonusLengths.contains(duration) { duration = duration > 75 ? 90 : 60 }
     }
 
-    private var lowAfter: Bool {
-        guard charges, let left = contract.bundleRedemptionsRemaining else { return false }
-        return left - 1 <= 2
-    }
+    private var lowAfter: Bool { PrivateSessionBooking.lowAfter(contract: contract, charges: charges) }
 
     /// What creating this does, in one line.
     private var effectLine: String {
-        let left = contract.bundleRedemptionsRemaining
-        if bonus {
-            if let left, contract.kind == .privateBundle {
-                return isChinese ? "赠送 · 不扣课 · 剩余 \(left) 节" : "Bonus · not deducted · \(left) left"
-            }
-            return isChinese ? "赠送 · 不计费" : "Bonus · not charged"
-        }
-        if contract.kind == .privatePayPerSession {
-            return charges ? (isChinese ? "记为一节付费课" : "Counts as a paid session")
-                           : (isChinese ? "上课后再记考勤" : "Mark attendance after the session")
-        }
-        guard let left else { return "" }
-        if charges {
-            if left == 0 { return isChinese ? "课包已用完" : "The bundle is used up" }
-            return isChinese ? "扣 1 节 · 剩余 \(left) → \(left - 1)" : "Uses 1 session · \(left) left → \(left - 1)"
-        }
-        return isChinese ? "剩余 \(left) 节 · 上课后才扣" : "\(left) left · charged once attended"
+        PrivateSessionBooking.effectLine(contract: contract, bonus: bonus, charges: charges, chinese: isChinese)
     }
 
     private var whenSection: some View {
@@ -1742,22 +1703,11 @@ struct SchedulePrivateSessionSheet: View {
     }
 
     private func createSession() {
-        // A 1:1 belongs to the client's private micro-group (SessionCreation).
-        let attended = logging || (isPast && markAttended)
-        let result = dataManager.createSession(SessionCreation.Intent(
-            group: .privateClient(student.id),
-            start: start,
-            durationMinutes: duration,
-            location: resolvedLocation,
-            notes: notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : notes,
-            curriculum: bonus ? .bonusShooting(minutes: duration) : SessionCurriculum(),
-            actualAttendeeIds: attended ? [student.id] : [],
-            createdByCoachId: dataManager.loggedInCoachId))
-        // Marked attended: the one redemption authority charges it now (a
-        // bonus session it never charges — sessionIsBilled).
-        if attended {
-            dataManager.redeemPrivateAttendance(sessionId: result.session.id, studentId: student.id)
-        }
+        // A 1:1 belongs to the client's private micro-group (SessionCreation);
+        // marked attended, the one redemption authority charges it now.
+        dataManager.bookPrivateSession(studentId: student.id, start: start, minutes: duration,
+                                       location: resolvedLocation, notes: notes, bonus: bonus,
+                                       attended: logging || (isPast && markAttended))
         HapticFeedback.notification(.success)
         dismiss()
     }
@@ -1835,10 +1785,7 @@ struct ReclassifyContractsSheet: View {
 
     /// Contracts that will be flipped to `.group` once Apply is tapped.
     private var contractsToFlip: [Contract] {
-        dataManager.contracts.filter { contract in
-            (contract.kind == .privateBundle || contract.kind == .privatePayPerSession)
-                && !keeperIds.contains(contract.studentId)
-        }
+        dataManager.contractsToReclassify(keeping: keeperIds)
         .sorted { lhs, rhs in
             let lname = dataManager.students.first(where: { $0.id == lhs.studentId })?.name ?? ""
             let rname = dataManager.students.first(where: { $0.id == rhs.studentId })?.name ?? ""
@@ -2032,16 +1979,7 @@ struct ReclassifyContractsSheet: View {
     // MARK: - Apply
 
     private func applyChanges() {
-        for contract in contractsToFlip {
-            var updated = contract
-            updated.kind = .group
-            updated.bundleSize = 0
-            updated.bundleSessionIds = []
-            updated.pricePerSession = 0
-            updated.bundlePurchaseDate = nil
-            updated.updatedAt = Date()
-            dataManager.updateContract(updated)
-        }
+        dataManager.reclassifyPrivateContracts(keeping: keeperIds)
         HapticFeedback.notification(.success)
         dismiss()
     }

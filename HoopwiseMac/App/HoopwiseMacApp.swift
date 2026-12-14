@@ -42,6 +42,7 @@ struct HoopwiseMacApp: App {
             AthleteMenu()
             PlayMenu()
             DrillMenu()
+            ClientMenu()
         }
 
         // Any item in a window of its own (double-click, ⌥⏎, Open in New Window).

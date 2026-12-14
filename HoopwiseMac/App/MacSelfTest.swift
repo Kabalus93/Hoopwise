@@ -921,6 +921,73 @@ enum MacSelfTest {
             for id in [drill.id, second.id, series.id] { if let d = data.drills.first(where: { $0.id == id }) { data.deleteDrill(d) } }
             check("cleaned up", !data.drills.contains { [drill.id, second.id, series.id].contains($0.id) })
 
+        case "revenue":
+            // A private client from nothing: a bundle through ContractTerms,
+            // revenue in its month, a logged session charged, terms edited in
+            // place, a bonus session never charged, a refund remembered, the
+            // statement and agreement as PDFs, a group balance, reclassify's
+            // list, undo of a logged session, everything removed again.
+            let client = Student(name: "Selftest Client")
+            data.addStudent(client)
+            let month = Calendar.current.date(from: Calendar.current.dateComponents([.year, .month], from: Date())) ?? Date()
+            let before = data.coachRevenue(in: month)
+            var terms = ContractTerms(existing: nil, kind: .privateBundle)
+            terms.pricePerSession = 300
+            terms.bundleSize = 10
+            terms.bundlePurchaseDate = Date()
+            check("terms can be saved", terms.canSave)
+            let created = data.saveContractTerms(terms, studentId: client.id, existing: nil)
+            var stored = data.contracts.first { $0.id == created.id }
+            check("bundle of 10 at 300", stored?.kind == .privateBundle && stored?.bundleSize == 10 && stored?.pricePerSession == 300)
+            check("revenue this month +3000 (\(Int(data.coachRevenue(in: month) - before)))", Int(data.coachRevenue(in: month) - before) == 3000)
+            check("listed with the private clients", ContractStanding.privateClients(contracts: data.contracts, sessions: data.sessionEvents,
+                                                                                   programs: data.programs).contains { $0.id == created.id })
+            let logged = data.bookPrivateSession(studentId: client.id, start: PrivateSessionBooking.endingNow(minutes: 60), minutes: 60,
+                                                 location: "Selftest Court", notes: "", bonus: false, attended: true)
+            stored = data.contracts.first { $0.id == created.id }
+            check("logged session charged: 1 of 10", stored?.bundleSessionIds == [logged.session.id])
+            check("headline 9 sessions left", stored.map { data.contractLine(for: $0).headline(chinese: false) }?.contains("9") == true)
+            check("last private session is it", data.lastPrivateSession(of: client.id)?.id == logged.session.id)
+            check("effect line says 9 → 8", stored.map { PrivateSessionBooking.effectLine(contract: $0, bonus: false, charges: true, chinese: false) } == "Uses 1 session · 9 left → 8")
+            var edit = ContractTerms(existing: stored)
+            edit.bundleSize = 12
+            edit.payments = [ContractPayment(date: Date(), amount: 1500)]
+            data.saveContractTerms(edit, studentId: client.id, existing: stored)
+            stored = data.contracts.first { $0.id == created.id }
+            check("terms edited in place: 12, the charge kept", stored?.bundleSize == 12 && stored?.bundleSessionIds.count == 1 && stored?.payments.count == 1)
+            check("delete message names the session and payment", stored.map { data.contractDeleteMessage($0, chinese: false) }?.contains("1 payment") == true)
+            let bonus = data.bookPrivateSession(studentId: client.id, start: Date().addingTimeInterval(-7200), minutes: 60,
+                                                location: nil, notes: "", bonus: true, attended: true)
+            stored = data.contracts.first { $0.id == created.id }
+            check("bonus session not charged", stored?.bundleSessionIds.count == 1 && bonus.session.curriculum.bonus == true)
+            if let c = stored, let input = AttendanceStatementDocument.makeInput(studentId: client.id, contract: c, dataManager: data),
+               let url = try? AttendanceStatementDocument.render(input) {
+                check("statement PDF (\(PDFDocument(url: url)?.pageCount ?? 0) page)", (PDFDocument(url: url)?.pageCount ?? 0) >= 1)
+            } else { check("statement PDF", false) }
+            if let c = stored, let url = try? TrainingAgreementDocument.render(
+                TrainingAgreementDocument.makeFields(studentId: client.id, contract: c, dataManager: data), contractNumber: c.contractNumber) {
+                check("agreement PDF", (PDFDocument(url: url)?.pageCount ?? 0) >= 1)
+            } else { check("agreement PDF", false) }
+            data.refundAndRemember(sessionId: logged.session.id, studentId: client.id)
+            stored = data.contracts.first { $0.id == created.id }
+            check("refund: 0 used, remembered on the session", stored?.bundleSessionIds.isEmpty == true
+                  && data.sessionEvents.first { $0.id == logged.session.id }?.curriculum.refundedAthletes.contains(client.id) == true)
+            check("reclassify keeps a ticked client", !data.contractsToReclassify(keeping: [client.id]).contains { $0.id == created.id }
+                  && data.contractsToReclassify(keeping: []).contains { $0.id == created.id })
+            var group = ContractTerms(existing: nil, kind: .group)
+            group.groupHasBalance = true
+            group.groupRemaining = 8
+            let balance = data.saveContractTerms(group, studentId: client.id, existing: nil)
+            check("group balance of 8", data.contracts.first { $0.id == balance.id }.map { $0.hasSessionBalance && $0.bundleRedemptionsRemaining == 8 } == true)
+            data.undoSessionCreation(logged)
+            data.undoSessionCreation(bonus)
+            check("undo removes the logged sessions", !data.sessionEvents.contains { [logged.session.id, bonus.session.id].contains($0.id) })
+            for c in data.contracts where c.studentId == client.id { data.deleteContract(c) }
+            if let s = data.students.first(where: { $0.id == client.id }) { data.deleteStudent(s) }
+            for p in data.programs where p.name.contains("Selftest Client") && p.programType == .privateSessions { data.deleteProgram(p) }
+            check("cleaned up", !data.students.contains { $0.id == client.id } && !data.contracts.contains { $0.studentId == client.id })
+            check("revenue back to before", Int(data.coachRevenue(in: month)) == Int(before))
+
         case "playsheet":
             // The shared A4 play sheet drawn on the Mac: pages, text kept as
             // text, one file a player, the long picture.

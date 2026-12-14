@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; next Revenue & Clients |
+| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; Revenue & Clients done; next Teams and Game Day |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -377,3 +377,44 @@ commit that builds and passes (D7).
   for; clips added on its page.
 - Open: spreading a series over a phase (with the class's phase page), rule
   options, the age guidance sheet.
+
+## Step 4 · Revenue & Clients (14 Dec 2026)
+
+- Shared (iOS calls them; its screens unchanged): `ContractTerms` +
+  `saveContractTerms` (THE writer of a contract's terms — the stored contract
+  edited in place) and `contractDeleteMessage`; `PrivateSessionBooking` +
+  `bookPrivateSession` / `lastPrivateSession` (default times and lengths,
+  what it does to the bundle in one line, SessionCreation then the one
+  redemption authority; returns the creation result so it can be undone);
+  `contractsToReclassify` / `reclassifyPrivateContracts`.
+- Mac: the Revenue & Clients place (⌘6): MONTHS as rows (the last twelve and
+  every earlier month with revenue; total, a bar against the best month,
+  ▲/▼ vs the month before) | THE MONTH (total, change, the pace for a month
+  under way, twelve months as a chart with the average — click a bar to go
+  there —, bundles bought · pay-as-you-go sessions, who paid most → athlete
+  window, the month's events → their contract) over THE CLIENTS TABLE
+  (ringed photo, kind, left, last session, next session, renew flag;
+  sortable; double-click opens the athlete; context menu Log Session / Open
+  Athlete). The inspector (⌘L) is the CONTRACT PAGE: where it stands, the
+  attendance totals, Log Session (⇧⌘L) / Schedule, Documents (statement,
+  agreement from the contract or blank — PDF preview, Save PDF, Print,
+  Share), Edit Terms, or Add a Prepaid Balance for an enrolment; Not marked
+  and Attendance rows with the roster's control (undoable), "1 used ·
+  Refund…" (asks first), charges with no session on record, the charging
+  rule. The same page opens from an athlete's contracts (Add Contract ▸
+  kind there too). EDIT TERMS sheet (kind, price, bundle with its used
+  floor, purchase date, group balance and what it counts for, payments,
+  travel, notes, Delete with what goes) — undoable. LOG / SCHEDULE SESSION
+  sheet (Regular | Bonus shooting, start, length, venue, attended, note) —
+  undoable (removes the session and refunds). Reclassify Contracts (toolbar
+  ⋯; asks first). Client menu.
+- Checked: self-test revenue (19 pass: a bundle through ContractTerms,
+  revenue +3000 in its month, listed with the clients, a logged session
+  charged, headline and effect line, terms edited in place keeping the
+  charge, delete message, bonus not charged, statement and agreement PDFs,
+  refund remembered, reclassify's list, a group balance, undo of logged
+  sessions, cleaned up, revenue back as it was); evidence revenue-dark.png,
+  revenue-light.png, revenue-log-session-dark.png,
+  revenue-edit-terms-light.png, selftest-revenue.txt.
+- Not seen: the PDF preview sheet on screen, Print, the Reclassify sheet,
+  Chinese.

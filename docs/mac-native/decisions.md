@@ -63,3 +63,17 @@ change is written to the play's step records as it happens (debounced) and Edit
 ▸ Undo takes it back, one step a change, through the window's undo manager.
 There is no Cancel / Done and no "discard your changes" question. The rules
 for drawing are the iPhone's; only when they are written differs.
+
+**D10 — 14 Dec 2026. Revenue has no "classes" breakdown.**
+SPEC.md §4.8 lists classes among the month's detail. The app prices only
+private contracts: a group balance has no price, so group classes earn nothing
+in `coachRevenue` / `revenueEvents` on any device. The Mac shows bundles and
+pay as you go, as the iPhone does, and no classes row — a row of zeros would be
+a number that means nothing. Pricing group balances is a money decision for
+Luther, not part of the rebuild.
+
+**D11 — 14 Dec 2026. A refund on the Mac asks first.**
+On the iPhone Refund acts at once. A refund is remembered on the session so
+the session never charges that athlete again, which Edit ▸ Undo cannot take
+back cleanly; on the Mac the button reads "Refund…" and a dialog says what it
+does. Marks, terms, logged sessions and new contracts are undoable instead.

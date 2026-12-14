@@ -1,0 +1,19 @@
+PASS terms can be saved
+PASS bundle of 10 at 300
+PASS revenue this month +3000 (3000)
+PASS listed with the private clients
+PASS logged session charged: 1 of 10
+PASS headline 9 sessions left
+PASS last private session is it
+PASS effect line says 9 → 8
+PASS terms edited in place: 12, the charge kept
+PASS delete message names the session and payment
+PASS bonus session not charged
+PASS statement PDF (1 page)
+PASS agreement PDF
+PASS refund: 0 used, remembered on the session
+PASS reclassify keeps a ticked client
+PASS group balance of 8
+PASS undo removes the logged sessions
+PASS cleaned up
+PASS revenue back to before
