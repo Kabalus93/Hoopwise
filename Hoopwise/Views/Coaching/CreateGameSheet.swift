@@ -430,26 +430,6 @@ struct CreateGameSheet: View {
                             Text(isChinese ? "进球和不中（命中率）" : "Makes and misses (shooting %)").tag(true)
                         }
                     }
-                    settingChip(isChinese ? "分节" : "Quarters", value: quartersSummary, id: "setup.quarters") {
-                        Picker("", selection: $periodsMode) {
-                            Text(isChinese ? "一场到底" : "One game").tag("")
-                            Text(isChinese ? "按时间分 4 节" : "4 quarters by time").tag(GamePeriods.Mode.time.rawValue)
-                            Text(isChinese ? "按分数分 4 节" : "4 quarters by points").tag(GamePeriods.Mode.points.rawValue)
-                        }
-                        if periodsMode == GamePeriods.Mode.time.rawValue {
-                            Picker(isChinese ? "每节时长" : "Each quarter", selection: $quarterMinutes) {
-                                ForEach([2, 3, 4, 5, 6, 8, 10, 12], id: \.self) { m in
-                                    Text(isChinese ? "每节 \(m) 分钟" : "\(m) min a quarter").tag(m)
-                                }
-                            }
-                        } else if periodsMode == GamePeriods.Mode.points.rawValue {
-                            Picker(isChinese ? "每节分数" : "Points a quarter", selection: $quarterPoints) {
-                                ForEach([5, 7, 10, 11, 15, 20, 21, 25, 30], id: \.self) { n in
-                                    Text(isChinese ? "每节 \(n) 分 · 先到 \(n * 4)" : "\(n) a quarter · first to \(n * 4)").tag(n)
-                                }
-                            }
-                        }
-                    }
                     settingChip(isChinese ? "替补席" : "Bench",
                                 value: commonBench ? (isChinese ? "公共" : "Common") : (isChinese ? "各队" : "Each team's"),
                                 id: "setup.bench") {
@@ -460,6 +440,8 @@ struct CreateGameSheet: View {
                     }
                 }
             }
+
+            if !isBattleRoyal { quartersRow }
 
             if showOnlyPresent && presentCount == 0 {
                 Button { showOnlyPresent = false } label: {
@@ -502,6 +484,112 @@ struct CreateGameSheet: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(id)
+    }
+
+    /// QUARTERS, on a row of their own (14 Dec 2026, Luther: "the way the
+    /// quarter function is unclear"): one game, by time or by points, the
+    /// one number each needs, and a line saying how the game will run.
+    private var quartersRow: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text((isChinese ? "分节" : "Quarters").uppercased())
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(.secondary)
+            HStack(spacing: 6) {
+                quarterOption(isChinese ? "一场到底" : "One game", tag: "", id: "one")
+                quarterOption(isChinese ? "4 节 · 按时间" : "4 quarters · time", tag: GamePeriods.Mode.time.rawValue, id: "time")
+                quarterOption(isChinese ? "4 节 · 按分数" : "4 quarters · points", tag: GamePeriods.Mode.points.rawValue, id: "points")
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("setup.quarters")
+            if periodsMode == GamePeriods.Mode.time.rawValue {
+                HStack(spacing: 8) {
+                    Text(isChinese ? "每节" : "Each quarter")
+                        .font(.subheadline)
+                    Menu {
+                        Picker("", selection: $quarterMinutes) {
+                            ForEach([2, 3, 4, 5, 6, 8, 10, 12], id: \.self) { m in
+                                Text(isChinese ? "\(m) 分钟" : "\(m) min").tag(m)
+                            }
+                        }
+                    } label: {
+                        quarterValue(isChinese ? "\(quarterMinutes) 分钟" : "\(quarterMinutes) min")
+                    }
+                    .accessibilityIdentifier("setup.quarters.minutes")
+                    Spacer(minLength: 0)
+                }
+            } else if periodsMode == GamePeriods.Mode.points.rawValue {
+                HStack(spacing: 8) {
+                    Text(isChinese ? "每节" : "Each quarter")
+                        .font(.subheadline)
+                    Menu {
+                        Picker("", selection: $quarterPoints) {
+                            ForEach([5, 7, 10, 11, 15, 20, 21, 25, 30, 40], id: \.self) { n in
+                                Text(isChinese ? "\(n) 分" : "\(n) points").tag(n)
+                            }
+                        }
+                    } label: {
+                        quarterValue(isChinese ? "\(quarterPoints) 分" : "\(quarterPoints) points")
+                    }
+                    .accessibilityIdentifier("setup.quarters.points")
+                    Spacer(minLength: 0)
+                }
+            }
+            if let p = chosenPeriods {
+                Text(Self.quartersExplanation(p, chinese: isChinese))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("setup.quarters.explain")
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(.tertiarySystemFill)))
+    }
+
+    private func quarterOption(_ title: String, tag: String, id: String) -> some View {
+        let on = periodsMode == tag
+        return Button {
+            withAnimation(.snappy(duration: 0.2)) { periodsMode = tag }
+        } label: {
+            Text(title)
+                .font(.subheadline.weight(on ? .semibold : .regular))
+                .foregroundStyle(on ? Color.white : Color.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .background(Capsule().fill(on ? Color.accentColor : Color(.secondarySystemFill)))
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("setup.quarters.\(id)")
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    private func quarterValue(_ text: String) -> some View {
+        HStack(spacing: 4) {
+            Text(text).font(.subheadline.weight(.semibold))
+            Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold)).foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .background(Capsule().fill(Color(.secondarySystemFill)))
+    }
+
+    /// How a game in quarters runs, in one or two sentences.
+    static func quartersExplanation(_ p: GamePeriods, chinese: Bool) -> String {
+        switch p.mode {
+        case .time:
+            return chinese
+                ? "共 \(p.count * p.minutes) 分钟。每节结束时钟自动停止，点时钟开始下一节。每个数据都记在它发生的那一节。"
+                : "\(p.count * p.minutes) min in all. The clock stops at the end of each quarter; tap it to start the next. Every stat is kept with its quarter."
+        case .points:
+            let marks = (1..<p.count).map { "\($0 * p.points)" }.joined(separator: chinese ? "、" : ", ")
+            return chinese
+                ? "一队先到 \(marks) 分时该节结束，先到 \(p.target) 分获胜。时钟只计时，不会结束比赛。每个数据都记在它发生的那一节。"
+                : "A quarter ends when a team reaches \(marks); first to \(p.target) wins. The clock only counts up. Every stat is kept with its quarter."
+        }
     }
 
     /// The quarters the setup asks for (nil = one game).

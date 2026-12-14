@@ -55,6 +55,9 @@ struct GameStatAction: Hashable, Codable {
     /// When it was logged, and the game clock then (the history's times).
     var at = Date()
     var clock: Int? = nil
+    /// The quarter it was logged in (14 Dec 2026; games with quarters only)
+    /// — what splits a player's stats by quarter (GameQuarters).
+    var period: Int? = nil
 
     private var stat: StatType {
         switch kind {

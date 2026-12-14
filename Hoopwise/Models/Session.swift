@@ -599,6 +599,12 @@ nonisolated struct GamePeriods: Codable, Hashable, Sendable {
     }
 }
 
+/// Each team's score when a quarter ended (14 Dec 2026).
+struct QuarterEnd: Codable, Hashable {
+    var quarter: Int
+    var scores: [UUID: Int]
+}
+
 /// Shots of one kind: made of taken.
 struct ShotTally: Hashable {
     var made = 0
@@ -760,6 +766,14 @@ struct SessionGame: Codable, Hashable, Identifiable {
     /// time based"). nil = one game, as before. Games JSON, written only when
     /// set; an older build plays it as one game.
     var periods: GamePeriods?
+    /// THE GAME CLOCK (14 Dec 2026): its seconds as they stood when last
+    /// written, so a game paused at a quarter's end reopens in that quarter
+    /// (it restarted at 0:00 — Q1 again). Games JSON, optional.
+    var clockSeconds: Int?
+    /// EACH TEAM'S SCORE AT EACH QUARTER'S END (14 Dec 2026) — what splits a
+    /// team without players (the Game Day score pad) by quarter. Games JSON,
+    /// optional, only in games with quarters.
+    var quarterEnds: [QuarterEnd]?
     
     init(id: UUID = UUID(), sessionId: UUID, gameNumber: Int = 1,
          gameType: SessionGameType = .twoTeam, teams: [GameTeam] = [], 
@@ -825,6 +839,8 @@ struct SessionGame: Codable, Hashable, Identifiable {
         stealLog = try? container.decodeIfPresent([GameSteal].self, forKey: .stealLog)
         events = try? container.decodeIfPresent([GameStatAction].self, forKey: .events)
         periods = try? container.decodeIfPresent(GamePeriods.self, forKey: .periods)
+        clockSeconds = try? container.decodeIfPresent(Int.self, forKey: .clockSeconds)
+        quarterEnds = try? container.decodeIfPresent([QuarterEnd].self, forKey: .quarterEnds)
     }
     
     private enum CodingKeys: String, CodingKey {
@@ -832,7 +848,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
         case playerStats, durationMinutes, basketValue, roundNumber, status, startedAt, endedAt
         case winningTeamId, notes, createdAt, updatedAt, baskets, playersPerSide, subbedIds
         case plannedSubsDone, tracksShots, commonBench, benchTeams, secondsOnCourt, plusMinus, stealLog, events
-        case periods
+        case periods, clockSeconds, quarterEnds
     }
 
     /// Turnovers were recorded in this game (any player). A game with none is

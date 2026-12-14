@@ -343,6 +343,7 @@ private struct GameEventEditor: View {
         new.stealId = event.stealId
         new.at = event.at
         new.clock = event.clock
+        new.period = event.period
         return new
     }
 }

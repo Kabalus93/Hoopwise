@@ -250,7 +250,8 @@ struct SessionGamesTabView: View {
         let played = session.games.filter { $0.status == .completed }.count
         return HStack(alignment: .lastTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
-                GamesInk.title(isTeamGame ? (isChinese ? "比赛 · 各节" : "THE GAME · PERIODS") : (isChinese ? "比赛" : "GAMES"))
+                GamesInk.title(isTeamGame && !gameDayInQuarters ? (isChinese ? "比赛 · 各节" : "THE GAME · PERIODS")
+                               : isTeamGame ? (isChinese ? "比赛" : "THE GAME") : (isChinese ? "比赛" : "GAMES"))
                 Text(isChinese ? "\(session.games.count) 场 · 已结束 \(played)" : "\(session.games.count) game\(session.games.count == 1 ? "" : "s") · \(played) final")
                     .font(GamesInk.cond(14, .semibold))
                     .foregroundStyle(.secondary)
@@ -276,15 +277,22 @@ struct SessionGamesTabView: View {
                 // setup page was skipped on a coaches' scrimmage) — the setup
                 // page. Games set up there never count in the game's score.
                 Menu {
-                    Button {
-                        startTeamGamePeriod()
-                    } label: {
-                        Label(session.games.isEmpty
-                              ? (isChinese ? "对阵\(opponentName)" : "Against \(opponentName)")
-                              : (isChinese ? "下一节 · 对阵\(opponentName)" : "Next period vs \(opponentName)"),
-                              systemImage: "flag.checkered")
+                    if let open = openGameDayGame {
+                        // Played in quarters: one game holds them all — go
+                        // back to it rather than starting another.
+                        Button { selectedGame = open } label: {
+                            Label(isChinese ? "回到比赛 · 对阵\(opponentName)" : "Back to the game vs \(opponentName)",
+                                  systemImage: "play.fill")
+                        }
+                        .accessibilityIdentifier("games.new.resume")
+                    } else {
+                        Button {
+                            startTeamGamePeriod()
+                        } label: {
+                            Label(gameDayStartTitle, systemImage: "flag.checkered")
+                        }
+                        .accessibilityIdentifier("games.new.period")
                     }
-                    .accessibilityIdentifier("games.new.period")
                     Button {
                         showingCreateGame = true
                     } label: {
@@ -394,6 +402,26 @@ struct SessionGamesTabView: View {
     // MARK: A team's game against an opponent (23 Nov 2026 — GamePlan.swift)
 
     private var isTeamGame: Bool { session.sessionType == .game && session.curriculum.teamId != nil }
+
+    /// The Game Day's plan sets quarters: the game is ONE game of four
+    /// quarters (each "period" used to be a game of its own).
+    private var gameDayInQuarters: Bool { session.curriculum.gamePlan?.periods != nil }
+
+    /// A game against the opponent not yet ended, in a Game Day in quarters.
+    private var openGameDayGame: SessionGame? {
+        guard gameDayInQuarters else { return nil }
+        return session.games.last { g in
+            g.status != .completed && g.teams.contains { $0.id == GamePlan.opponentTeamId }
+        }
+    }
+
+    private var gameDayStartTitle: String {
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        let played = session.games.contains { g in g.teams.contains { $0.id == GamePlan.opponentTeamId } }
+        if !played { return zh ? "对阵\(opponentName)" : "Against \(opponentName)" }
+        return gameDayInQuarters ? (zh ? "再打一场 · 对阵\(opponentName)" : "Another game vs \(opponentName)")
+                                 : (zh ? "下一节 · 对阵\(opponentName)" : "Next period vs \(opponentName)")
+    }
 
     private var opponentName: String {
         (session.curriculum.gamePlan ?? GamePlan()).opponentName(chinese: LocalizationManager.shared.currentLanguage == .chinese)

@@ -115,8 +115,8 @@ struct GameDaySheet: View {
                     TextField(isChinese ? "场地" : "Venue", text: $venue)
                     Picker(isChinese ? "分节" : "Quarters", selection: $periodsMode) {
                         Text(isChinese ? "一场到底" : "One game").tag("")
-                        Text(isChinese ? "按时间分 4 节" : "4 quarters by time").tag(GamePeriods.Mode.time.rawValue)
-                        Text(isChinese ? "按分数分 4 节" : "4 quarters by points").tag(GamePeriods.Mode.points.rawValue)
+                        Text(isChinese ? "4 节 · 按时间" : "4 quarters · time").tag(GamePeriods.Mode.time.rawValue)
+                        Text(isChinese ? "4 节 · 按分数" : "4 quarters · points").tag(GamePeriods.Mode.points.rawValue)
                     }
                     .accessibilityIdentifier("gameDay.quarters")
                     if periodsMode == GamePeriods.Mode.time.rawValue {
@@ -126,11 +126,17 @@ struct GameDaySheet: View {
                             }
                         }
                     } else if periodsMode == GamePeriods.Mode.points.rawValue {
-                        Picker(isChinese ? "每节分数" : "Points a quarter", selection: $quarterPoints) {
-                            ForEach([10, 15, 20, 21, 25, 30], id: \.self) { n in
-                                Text(isChinese ? "\(n) 分 · 先到 \(n * 4)" : "\(n) · first to \(n * 4)").tag(n)
+                        Picker(isChinese ? "每节分数" : "Each quarter", selection: $quarterPoints) {
+                            ForEach([10, 15, 20, 21, 25, 30, 40], id: \.self) { n in
+                                Text(isChinese ? "\(n) 分" : "\(n) points").tag(n)
                             }
                         }
+                    }
+                    if let mode = GamePeriods.Mode(rawValue: periodsMode) {
+                        Text(CreateGameSheet.quartersExplanation(GamePeriods(mode: mode, minutes: quarterMinutes, points: quarterPoints),
+                                                                 chinese: isChinese))
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                     }
                 }
 

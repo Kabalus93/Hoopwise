@@ -26,13 +26,14 @@ final class LiveGameLineupUITests: XCTestCase {
         XCTAssertTrue(team(1).waitForExistence(timeout: 20), "no scoreboard")
         XCTAssertTrue(team(1).label.contains("White"), team(1).label)
         team(1).tap()
-        let yellow = app.buttons["Yellow"]
+        // Team names read as their animals since 8 Dec 2026 (Yellow = Golden Lions).
+        let yellow = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Golden Lions' OR label == 'Yellow'")).firstMatch
         XCTAssertTrue(yellow.waitForExistence(timeout: 5), "the menu offers the waiting team")
         let menu = XCUIScreen.main.screenshot()
         let shot = XCTAttachment(screenshot: menu); shot.lifetime = .keepAlways; add(shot)
         yellow.tap()
-        XCTAssertTrue(team(1).label.contains("Yellow"), "Yellow is on court: \(team(1).label)")
-        XCTAssertTrue(app.staticTexts["White"].waitForExistence(timeout: 3), "White now waits")
+        XCTAssertTrue(team(1).label.contains("Golden Lions"), "Yellow is on court: \(team(1).label)")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'White'")).firstMatch.waitForExistence(timeout: 3), "White now waits")
 
         // The court board (iPad): a drag onto a TEAMMATE of the team that just
         // came on is an assist — White's old cards stood in the same places
@@ -63,6 +64,6 @@ final class LiveGameLineupUITests: XCTestCase {
             app.buttons["Pause timer"].tap()
         }
         team(0).tap()
-        XCTAssertFalse(app.buttons["White"].waitForExistence(timeout: 2), "no swap once the clock has run")
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label CONTAINS 'White Tigers' OR label == 'White'")).firstMatch.waitForExistence(timeout: 2), "no swap once the clock has run")
     }
 }

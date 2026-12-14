@@ -37,6 +37,8 @@ struct LiveGameScoringView: View {
     @State private var selectedTeamIndex: Int = 0
     @State private var headerCollapsed = false
     @State private var showingRecap = false
+    /// Stats by quarter (14 Dec 2026).
+    @State private var showingQuarters = false
     /// Value of the next basket scored by tapping a row; back to the game's
     /// standard value (setup page) after each basket.
     @State private var basketValue = 2
@@ -225,6 +227,22 @@ struct LiveGameScoringView: View {
                                 Label(isChinese ? "照片背景用队伍颜色" : "Team colour behind photos",
                                       systemImage: "paintpalette")
                             }
+                            if periods != nil {
+                                Divider()
+                                Button { showingQuarters = true } label: {
+                                    Label(isChinese ? "分节数据" : "Stats by quarter", systemImage: "square.grid.3x2")
+                                }
+                                .accessibilityIdentifier("live.quarters")
+                                if let p = periods, p.mode == .time, timerSeconds < totalSeconds, game.status != .completed {
+                                    // A quarter cut short (the gym's time, a coach's call):
+                                    // the clock jumps to its end and stops, as at the buzzer.
+                                    Button { endQuarterNow() } label: {
+                                        Label(isChinese ? "结束\(GamePeriods.label(quarter, chinese: true))" : "End Q\(quarter) now",
+                                              systemImage: "forward.end")
+                                    }
+                                    .accessibilityIdentifier("live.endQuarter")
+                                }
+                            }
                             Divider()
                             Button { showingHistory = true } label: {
                                 Label(isChinese ? "比赛记录" : "Game history", systemImage: "list.bullet.rectangle")
@@ -293,6 +311,7 @@ struct LiveGameScoringView: View {
                 for p in game.floorPlayers.keys { pendingCourtSeconds[p, default: 0] += seconds }
                 if let ended = quarterEnded {
                     isTimerRunning = false
+                    noteQuarterEnd(ended, scores: game.teamScores)
                     flushCourtSeconds()
                     game.status = .paused
                     onSave()
@@ -334,14 +353,36 @@ struct LiveGameScoringView: View {
             }
             .onAppear {
                 if usesCourt { showsCourtHint = GameScoringSettings.showsHint(gameId: game.id) }
-                if game.status == .inProgress, let startedAt = game.startedAt {
+                if game.status == .paused, game.startedAt != nil {
+                    // Paused (a quarter's buzzer, or by hand): the clock as it
+                    // stood — it used to come back at 0:00, in Q1.
+                    timerSeconds = game.clockSeconds ?? game.timedSeconds
+                    if isExpired { hasFiredAlarm = true }
+                } else if game.status == .inProgress, let startedAt = game.startedAt {
                     // The clock as it stood when the screen last closed (its
                     // running seconds, audit #5), else wall time since the start.
-                    timerSeconds = game.timedSeconds > 0 ? game.timedSeconds : Int(Date().timeIntervalSince(startedAt))
+                    timerSeconds = game.clockSeconds ?? (game.timedSeconds > 0 ? game.timedSeconds : Int(Date().timeIntervalSince(startedAt)))
                     // If the app was backgrounded past expiration, don't
                     // ring the alarm now — only ring on a live transition.
                     if isExpired { hasFiredAlarm = true }
                 }
+            }
+            .sheet(isPresented: $showingQuarters) {
+                NavigationStack {
+                    ScrollView {
+                        QuarterStatsView(game: game, chinese: isChinese, name: name)
+                            .padding(16)
+                    }
+                    .background(GameRecapView.page.ignoresSafeArea())
+                    .navigationTitle(isChinese ? "分节数据" : "Stats by quarter")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button(isChinese ? "完成" : "Done") { showingQuarters = false }
+                        }
+                    }
+                }
+                .environment(\.colorScheme, .dark)
             }
             .sheet(isPresented: $showingRecap) {
                 GameRecapView(game: game, students: students, allGamesInSession: allGamesInSession)
@@ -1125,6 +1166,9 @@ struct LiveGameScoringView: View {
         if action.kind == .miss, game.tracksShots != true { game.tracksShots = true }
         var action = action
         action.clock = timerSeconds
+        // The quarter it happened in (before it counts: the basket that
+        // reaches 30 belongs to Q1), so the stats split by quarter.
+        if periods != nil { action.period = quarter }
         // A miss is a miss of the value selected (+1 = a free throw).
         if action.kind == .miss, action.shotValue == nil { action.shotValue = basketValue }
         action.apply(to: &game)
@@ -1492,6 +1536,8 @@ struct LiveGameScoringView: View {
     }
     /// Write the counted court time into the game.
     private func flushCourtSeconds() {
+        // The clock goes with it: a paused game reopens where it stood.
+        if game.startedAt != nil, game.clockSeconds != timerSeconds { game.clockSeconds = timerSeconds }
         guard !pendingCourtSeconds.isEmpty else { return }
         let seconds = pendingCourtSeconds
         pendingCourtSeconds = [:]
@@ -1544,15 +1590,47 @@ struct LiveGameScoringView: View {
         let leader = activeTeamsForScoring.max { (new[$0.id] ?? 0) < (new[$1.id] ?? 0) }
         let name = leader.map { GameTeam.localizedColorName($0.name) } ?? ""
         if after >= p.target {
+            noteQuarterEnd(p.count, scores: new)
             if isTimerRunning { toggleTimer() }
             fireExpirationAlarm()
             court.say(isChinese ? "\(name) 先到 \(p.target) 分 · 比赛结束" : "\(name) reach \(p.target) first · game over")
         } else {
             let ended = min(p.count, after / p.points)
+            noteQuarterEnd(ended, scores: new)
             CourtHaptics.play(.heavy)
             court.say(isChinese ? "第\(ended)节 · \(name) 先到 \(ended * p.points) 分"
                                 : "Q\(ended) to \(name) · \(ended * p.points)")
         }
+    }
+
+    /// End the quarter being played now (by time): the clock goes to its
+    /// end and stops, as the buzzer does.
+    private func endQuarterNow() {
+        guard let p = periods, p.mode == .time, timerSeconds < totalSeconds else { return }
+        let ended = quarter
+        let boundary = ended * p.quarterSeconds
+        // The time skipped was not played: nobody is credited court time for it.
+        isTimerRunning = false
+        timerSeconds = boundary
+        noteQuarterEnd(ended, scores: game.teamScores)
+        flushCourtSeconds()
+        if game.status == .inProgress { game.status = .paused }
+        onSave()
+        if ended < p.count {
+            court.say(isChinese ? "第\(ended)节结束 · 点时钟开始第\(ended + 1)节"
+                                : "End of Q\(ended) · tap the clock for Q\(ended + 1)")
+        } else if !hasFiredAlarm {
+            fireExpirationAlarm()
+            hasFiredAlarm = true
+        }
+    }
+
+    /// Each team's score when a quarter ends — how a team without players
+    /// (the score pad) splits by quarter. Kept once a quarter.
+    private func noteQuarterEnd(_ quarter: Int, scores: [UUID: Int]) {
+        var ends = (game.quarterEnds ?? []).filter { $0.quarter != quarter }
+        ends.append(QuarterEnd(quarter: quarter, scores: scores))
+        game.quarterEnds = ends.sorted { $0.quarter < $1.quarter }
     }
 
     private func toggleTimer() {
@@ -1577,6 +1655,8 @@ struct LiveGameScoringView: View {
         pendingCourtSeconds = [:]
         game.secondsOnCourt = nil
         game.plusMinus = nil
+        game.clockSeconds = nil
+        game.quarterEnds = nil
         timerSeconds = 0
         isTimerRunning = false
         game.status = .ready
@@ -1610,6 +1690,8 @@ struct LiveGameScoringView: View {
         g.secondsOnCourt = nil
         g.plusMinus = nil
         g.subbedIds = []
+        g.clockSeconds = nil
+        g.quarterEnds = nil
         g.winningTeamId = nil
         g.endedAt = nil
         g.startedAt = nil
@@ -1715,6 +1797,8 @@ struct LiveGameScoringView: View {
                 game.playerStats.removeAll()  // Clear all player stats for fresh round
                 
                 timerSeconds = 0
+                game.clockSeconds = nil
+                game.quarterEnds = nil
                 game.status = .ready
                 game.startedAt = nil
                 hasFiredAlarm = false

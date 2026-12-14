@@ -94,12 +94,14 @@ struct GameRecapView: View {
                         }
                         leaders
                         boxScore
+                        if game.periods != nil { QuarterStatsView(game: game, chinese: zh, name: name) }
                     } else {
                         scoreboard
                         records
                         leaders
                         if isTeamGame { comparison }
                         boxScore
+                        if game.periods != nil { QuarterStatsView(game: game, chinese: zh, name: name) }
                     }
                 }
                 .padding(.horizontal, wide ? 24 : 16)

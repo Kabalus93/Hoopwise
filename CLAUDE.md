@@ -9243,3 +9243,41 @@ just the button next to blocks."
   makes. Dragging the player who lost it onto the taker still records both.
 Tests: GameDayUITests (setup from a Game Day), CourtBoardTests.
 
+
+## Quarters made clear; stats split by quarter (14 Dec 2026, Luther)
+"The way quarter function is unclear, make sure this is set properly and that
+the stats per players can be split per quarter."
+- SETUP: Create Game's Quarters left the crowded chip row for a row of its
+  own: One game · 4 quarters · time · 4 quarters · points (buttons
+  `setup.quarters.one|time|points` — the page's segmented controls ignore
+  UI-test taps), then "Each quarter [10 min]" / "[30 points]"
+  (`setup.quarters.minutes|points`) and one line saying how the game will run
+  (`setup.quarters.explain`, `CreateGameSheet.quartersExplanation` — also
+  under Game Day's quarters picker).
+- FIXED: a game PAUSED (by hand, or by a quarter's buzzer) reopened with its
+  clock at 0:00 — Q1 again. `SessionGame.clockSeconds` (games JSON) is
+  written with the court seconds and restored for paused and running games.
+- ⋯ on the live screen: "End Q2 now" (`live.endQuarter`, time quarters — the
+  clock jumps to the quarter's end and stops, as at the buzzer; no court time
+  credited for the skipped part) and "Stats by quarter" (`live.quarters`).
+- SPLIT: every stat logged on the live screen carries its quarter
+  (`GameStatAction.period`, set in `log` BEFORE the stat counts — the basket
+  that reaches 30 is Q1's); the history editor keeps it.
+  `SessionGame.quarterEnds` = each team's score at each quarter's end (a
+  team without players — the Game Day score pad — splits by those).
+  Services/GameQuarters.swift (pure) reads them; QuarterStatsView
+  (`quarters.card`): the score line Q1 Q2 … T (`quarters.scoreLine`), a
+  quarter picked (`quarters.pick.<n>`, the latest first) and each team's
+  players in it (PTS REB AST STL BLK, TO / PF where counted, FG / FT where
+  shots are counted; names `quarters.player`). In the recap of any game with
+  quarters and from the live ⋯. Stats logged before this build have no
+  quarter and are not split (the card says so).
+- GAME DAY in quarters is ONE game: once one is under way the Games tab's
+  menu offers "Back to the game vs …" (`games.new.resume`) instead of
+  another period; "Another game vs …" after it ended; the header reads THE
+  GAME. Without quarters, periods work as before.
+- Not done: the export stats sheet and the athlete pages are not split by
+  quarter; 2 halves are not offered (always 4 quarters).
+Tests: GameQuartersTests, QuarterStatsUITests (iPad mini);
+LiveGameLineupUITests updated for the team animals' names (it looked for
+"Yellow" since 8 Dec).
