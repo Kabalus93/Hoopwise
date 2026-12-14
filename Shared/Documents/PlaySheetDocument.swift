@@ -1,5 +1,9 @@
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import AppKit
+#endif
 import PDFKit
 
 // PLAY SHEETS (23 Nov 2026, Luther: "share a play to the team … share a play
@@ -47,7 +51,7 @@ struct PlaySheet {
     var idea: String
     var parts: [Part]
     var teamName: String?
-    var teamColor: UIColor
+    var teamColor: PlatformColor
     var academy: String
     /// The organization the sheet is printed for (ORGANIZATIONS.md): its logo.
     var organizationId: UUID? = nil
@@ -115,19 +119,25 @@ enum PlaySheetDocument {
             pages += laid
             sheetOfPage += Array(repeating: i, count: laid.count)
         }
+        func page(_ n: Int, _ cg: CGContext) {
+            for op in pages[n] { op(cg) }
+            // Page numbers count within each sheet.
+            let sheet = sheets[sheetOfPage[n]]
+            let first = sheetOfPage.firstIndex(of: sheetOfPage[n]) ?? 0
+            let total = sheetOfPage.filter { $0 == sheetOfPage[n] }.count
+            footer(sheet, page: n - first + 1, of: total, in: cg)
+        }
+        #if canImport(UIKit)
         let renderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: pageSize))
         return renderer.pdfData { context in
-            for (n, ops) in pages.enumerated() {
+            for n in pages.indices {
                 context.beginPage()
-                let cg = context.cgContext
-                for op in ops { op(cg) }
-                // Page numbers count within each sheet.
-                let sheet = sheets[sheetOfPage[n]]
-                let first = sheetOfPage.firstIndex(of: sheetOfPage[n]) ?? 0
-                let total = sheetOfPage.filter { $0 == sheetOfPage[n] }.count
-                footer(sheet, page: n - first + 1, of: total, in: cg)
+                page(n, context.cgContext)
             }
         }
+        #else
+        return MacPDFPages.data(size: pageSize, count: pages.count, draw: page)
+        #endif
     }
 
     /// The pages stacked as one long JPEG (WeChat), 1242 px wide.
@@ -168,31 +178,35 @@ enum PlaySheetDocument {
         let scale = width / pageSize.width
         let pageHeight = pageSize.height * scale
         let size = CGSize(width: width, height: pageHeight * CGFloat(document.pageCount))
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        format.opaque = true
-        let image = UIGraphicsImageRenderer(size: size, format: format).image { ctx in
-            UIColor.white.setFill()
-            ctx.fill(CGRect(origin: .zero, size: size))
+        func draw(_ cg: CGContext) {
+            cg.setFillColor(PlatformColor.white.cgColor)
+            cg.fill(CGRect(origin: .zero, size: size))
             for i in 0..<document.pageCount {
                 guard let page = document.page(at: i) else { continue }
-                let cg = ctx.cgContext
                 cg.saveGState()
                 cg.translateBy(x: 0, y: pageHeight * CGFloat(i + 1))
                 cg.scaleBy(x: scale, y: -scale)
                 page.draw(with: .mediaBox, to: cg)
                 cg.restoreGState()
                 if i > 0 {
-                    UIColor(white: 0.85, alpha: 1).setFill()
-                    ctx.fill(CGRect(x: 0, y: pageHeight * CGFloat(i), width: width, height: 2))
+                    cg.setFillColor(PlatformColor(white: 0.85, alpha: 1).cgColor)
+                    cg.fill(CGRect(x: 0, y: pageHeight * CGFloat(i), width: width, height: 2))
                 }
             }
         }
+        #if canImport(UIKit)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { ctx in draw(ctx.cgContext) }
+        #else
+        guard let image = MacBitmap.image(size: size, scale: 1, opaque: true, draw) else { return nil }
+        #endif
         return image.jpegData(compressionQuality: 0.88)
     }
 
     /// The first page as an image, for the share sheet's preview.
-    static func preview(pdf data: Data, width: CGFloat) -> UIImage? {
+    static func preview(pdf data: Data, width: CGFloat) -> PlatformImage? {
         guard let page = PDFDocument(data: data)?.page(at: 0) else { return nil }
         let scale = width / pageSize.width
         return page.thumbnail(of: CGSize(width: width, height: pageSize.height * scale), for: .mediaBox)
@@ -375,7 +389,7 @@ enum PlaySheetDocument {
         if let job = jobText(step, sheet: sheet), !job.isEmpty {
             y += 5
             let label = sheet.chinese ? "你的任务：" : "Your job: "
-            let text = NSMutableAttributedString(string: label, attributes: attributes(Font.jobLabel, color: UIColor(PlayFocusStyle.color)))
+            let text = NSMutableAttributedString(string: label, attributes: attributes(Font.jobLabel, color: PlatformColor(PlayFocusStyle.color)))
             text.append(NSAttributedString(string: job, attributes: attributes(Font.job, color: .label)))
             draw(text, at: CGPoint(x: origin.x, y: y), width: width, maxLines: 4)
         }
@@ -409,7 +423,7 @@ enum PlaySheetDocument {
     /// layout. it's simple and clean"): the organization's logo centred at the
     /// top (else the team's badge), then "<team> <play>" centred under it.
     /// A following page repeats the title smaller, without the mark.
-    private static func titleRow(_ sheet: PlaySheet, font: UIFont, y: inout CGFloat) -> [Op] {
+    private static func titleRow(_ sheet: PlaySheet, font: PlatformFont, y: inout CGFloat) -> [Op] {
         var ops: [Op] = []
         let x = margin, w = contentWidth
         let firstPage = font.pointSize >= 18
@@ -421,7 +435,7 @@ enum PlaySheetDocument {
                 let h = ratio > 2.5 ? side * 2.5 / ratio : side
                 let lw = h * ratio
                 let top = y
-                ops.append { _ in logo.draw(in: CGRect(x: x + (w - lw) / 2, y: top, width: lw, height: h)) }
+                ops.append { _ in PrintDrawing.image(logo, in: CGRect(x: x + (w - lw) / 2, y: top, width: lw, height: h)) }
                 y += h + 4
             } else if !team.isEmpty {
                 let initials = String(team.split(separator: " ").prefix(2).compactMap(\.first)).uppercased()
@@ -430,10 +444,9 @@ enum PlaySheetDocument {
                 ops.append { cg in
                     let r = CGRect(x: x + (w - side) / 2, y: top, width: side, height: side)
                     cg.saveGState()
-                    color.setFill()
-                    UIBezierPath(ovalIn: r).fill()
+                    PrintDrawing.fillOval(r, color: color)
                     cg.restoreGState()
-                    let f = UIFont.systemFont(ofSize: side * 0.36, weight: .heavy)
+                    let f = PlatformFont.systemFont(ofSize: side * 0.36, weight: .heavy)
                     draw(initials, f, color: .white, at: CGPoint(x: r.minX, y: r.midY - f.lineHeight / 2), width: side, maxLines: 1, alignment: .center)
                 }
                 y += side + 4
@@ -503,11 +516,11 @@ enum PlaySheetDocument {
             let itemW = d + 5 + nameW + 16
             if x + itemW > margin + contentWidth { x = margin + 52; rowY += d + 6 }
             let ix = x, iy = rowY, number = role.number
-            let tint = lightUI(UIColor(JPalette.play))
+            let tint = lightUI(PlatformColor(JPalette.play))
             ops.append { cg in
                 cg.saveGState()
                 lightUI(tint).setFill()
-                UIBezierPath(ovalIn: CGRect(x: ix, y: iy, width: d, height: d)).fill()
+                PrintBezier(ovalIn: CGRect(x: ix, y: iy, width: d, height: d)).fill()
                 cg.restoreGState()
                 draw("\(number)", Font.badge, color: .white, at: CGPoint(x: ix, y: iy + (d - Font.badge.lineHeight) / 2), width: d, maxLines: 1, alignment: .center)
                 draw(name, Font.body, color: .label, at: CGPoint(x: ix + d + 5, y: iy + (d - Font.body.lineHeight) / 2), width: nameW + 4, maxLines: 1)
@@ -540,11 +553,11 @@ enum PlaySheetDocument {
         let heights = lines.map { measure($0, width: w - 2 * pad - 6, maxLines: 4) }
         let boxH = heights.reduce(0, +) + CGFloat(lines.count - 1) * 3 + 2 * pad
         let top = y
-        let tint = UIColor(PlayFocusStyle.color)
+        let tint = PlatformColor(PlayFocusStyle.color)
         ops.append { cg in
             cg.saveGState()
             tint.withAlphaComponent(0.08).setFill()
-            let box = UIBezierPath(roundedRect: CGRect(x: x, y: top, width: w, height: boxH), cornerRadius: 8)
+            let box = PrintBezier(roundedRect: CGRect(x: x, y: top, width: w, height: boxH), cornerRadius: 8)
             box.fill()
             tint.setFill()
             cg.fill(CGRect(x: x, y: top, width: 3, height: boxH))
@@ -571,7 +584,7 @@ enum PlaySheetDocument {
                 }
             }()
             let ky = y
-            ops.append { _ in draw(kind, Font.eyebrow, color: UIColor(JPalette.play), at: CGPoint(x: x, y: ky), width: w, maxLines: 1, kern: 1.2) }
+            ops.append { _ in draw(kind, Font.eyebrow, color: PlatformColor(JPalette.play), at: CGPoint(x: x, y: ky), width: w, maxLines: 1, kern: 1.2) }
             y += Font.eyebrow.lineHeight + 2
             let name = part.name, ny = y
             ops.append { _ in draw(name, Font.heading, color: .label, at: CGPoint(x: x, y: ny), width: w, maxLines: 2) }
@@ -623,7 +636,7 @@ enum PlaySheetDocument {
             (zh ? "传球" : "Pass", { cg, r in line(cg, r, dash: [3, 2.4]); arrow(cg, r) }),
             (zh ? "手递手" : "Hand-off", { cg, r in handoff(cg, r) }),
             (zh ? "掩护" : "Screen", { cg, r in screen(cg, r) }),
-            (zh ? "投篮" : "Shot", { cg, r in line(cg, r, dash: nil, color: UIColor(JPalette.shot)); arrow(cg, r, color: UIColor(JPalette.shot)) }),
+            (zh ? "投篮" : "Shot", { cg, r in line(cg, r, dash: nil, color: PlatformColor(JPalette.shot)); arrow(cg, r, color: PlatformColor(JPalette.shot)) }),
         ]
         var x = origin.x
         for (label, glyph) in items {
@@ -638,14 +651,14 @@ enum PlaySheetDocument {
         if sheet.focus != nil {
             let r = CGRect(x: x, y: origin.y + 1, width: 20, height: 7)
             cg.saveGState()
-            line(cg, r, dash: nil, color: UIColor(PlayFocusStyle.color), width: 1.8)
+            line(cg, r, dash: nil, color: PlatformColor(PlayFocusStyle.color), width: 1.8)
             cg.restoreGState()
             let label = zh ? "你的路线" : "Your moves"
             draw(label, Font.footer, color: .secondaryLabel, at: CGPoint(x: x + 24, y: origin.y), width: 80, maxLines: 1)
         }
     }
 
-    private static func line(_ cg: CGContext, _ r: CGRect, dash: [CGFloat]?, color: UIColor = .label, width: CGFloat = 0.9) {
+    private static func line(_ cg: CGContext, _ r: CGRect, dash: [CGFloat]?, color: PlatformColor = .label, width: CGFloat = 0.9) {
         cg.setStrokeColor(light(color))
         cg.setLineWidth(width)
         cg.setLineCap(.round)
@@ -656,7 +669,7 @@ enum PlaySheetDocument {
         cg.setLineDash(phase: 0, lengths: [])
     }
 
-    private static func arrow(_ cg: CGContext, _ r: CGRect, color: UIColor = .label) {
+    private static func arrow(_ cg: CGContext, _ r: CGRect, color: PlatformColor = .label) {
         cg.setFillColor(light(color))
         cg.move(to: CGPoint(x: r.maxX, y: r.midY))
         cg.addLine(to: CGPoint(x: r.maxX - 4, y: r.midY - 2.4))
@@ -701,57 +714,57 @@ enum PlaySheetDocument {
     }
 
     /// A colour as it prints: the light appearance's.
-    private static func light(_ color: UIColor) -> CGColor {
-        color.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)).cgColor
+    private static func light(_ color: PlatformColor) -> CGColor {
+        PrintDrawing.light(color).cgColor
     }
 
-    private static func lightUI(_ color: UIColor) -> UIColor {
-        color.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light))
+    private static func lightUI(_ color: PlatformColor) -> PlatformColor {
+        PrintDrawing.light(color)
     }
 
     // MARK: - Text
 
     private enum Font {
-        static let eyebrow = UIFont.systemFont(ofSize: 8, weight: .semibold)
-        static let title = UIFont(name: "Helvetica", size: 23) ?? .systemFont(ofSize: 23)
-        static let continued = UIFont(name: "Helvetica", size: 15) ?? .systemFont(ofSize: 15)
-        static let heading = UIFont.systemFont(ofSize: 16, weight: .bold)
-        static let meta = UIFont.systemFont(ofSize: 10, weight: .medium)
-        static let label = UIFont.systemFont(ofSize: 9.5, weight: .semibold)
-        static let body = UIFont(name: "Helvetica", size: 8.5) ?? .systemFont(ofSize: 8.5)
-        static let cellTitle = UIFont(name: "Helvetica-Bold", size: 8.5) ?? .boldSystemFont(ofSize: 8.5)
-        static let job = UIFont.systemFont(ofSize: 9, weight: .medium)
-        static let jobLabel = UIFont.systemFont(ofSize: 9, weight: .bold)
-        static let badge = UIFont.systemFont(ofSize: 8, weight: .bold)
-        static let stepNumber = UIFont(name: "Helvetica-Bold", size: 11) ?? .boldSystemFont(ofSize: 11)
-        static let footer = UIFont.systemFont(ofSize: 8, weight: .regular)
+        static let eyebrow = PlatformFont.systemFont(ofSize: 8, weight: .semibold)
+        static let title = PlatformFont(name: "Helvetica", size: 23) ?? .systemFont(ofSize: 23)
+        static let continued = PlatformFont(name: "Helvetica", size: 15) ?? .systemFont(ofSize: 15)
+        static let heading = PlatformFont.systemFont(ofSize: 16, weight: .bold)
+        static let meta = PlatformFont.systemFont(ofSize: 10, weight: .medium)
+        static let label = PlatformFont.systemFont(ofSize: 9.5, weight: .semibold)
+        static let body = PlatformFont(name: "Helvetica", size: 8.5) ?? .systemFont(ofSize: 8.5)
+        static let cellTitle = PlatformFont(name: "Helvetica-Bold", size: 8.5) ?? .boldSystemFont(ofSize: 8.5)
+        static let job = PlatformFont.systemFont(ofSize: 9, weight: .medium)
+        static let jobLabel = PlatformFont.systemFont(ofSize: 9, weight: .bold)
+        static let badge = PlatformFont.systemFont(ofSize: 8, weight: .bold)
+        static let stepNumber = PlatformFont(name: "Helvetica-Bold", size: 11) ?? .boldSystemFont(ofSize: 11)
+        static let footer = PlatformFont.systemFont(ofSize: 8, weight: .regular)
     }
 
-    private static func attributes(_ font: UIFont, color: UIColor, alignment: NSTextAlignment = .left, kern: CGFloat = 0) -> [NSAttributedString.Key: Any] {
+    private static func attributes(_ font: PlatformFont, color: PlatformColor, alignment: NSTextAlignment = .left, kern: CGFloat = 0) -> [NSAttributedString.Key: Any] {
         let style = NSMutableParagraphStyle()
         style.lineBreakMode = .byWordWrapping
         style.alignment = alignment
         style.lineHeightMultiple = 1.04
         // Print in light colours whatever the app's appearance.
-        let resolved = color.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light))
+        let resolved = PrintDrawing.light(color)
         var a: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: resolved, .paragraphStyle: style]
         if kern != 0 { a[.kern] = kern }
         return a
     }
 
-    private static func measure(_ text: String, _ font: UIFont, width: CGFloat, maxLines: Int) -> CGFloat {
+    private static func measure(_ text: String, _ font: PlatformFont, width: CGFloat, maxLines: Int) -> CGFloat {
         measure(NSAttributedString(string: text, attributes: attributes(font, color: .label)), width: width, maxLines: maxLines)
     }
 
     private static func measure(_ text: NSAttributedString, width: CGFloat, maxLines: Int) -> CGFloat {
-        let font = (text.attribute(.font, at: 0, effectiveRange: nil) as? UIFont) ?? Font.body
+        let font = (text.attribute(.font, at: 0, effectiveRange: nil) as? PlatformFont) ?? Font.body
         let cap = ceil(font.lineHeight * 1.08 * CGFloat(maxLines)) + 1
         let h = ceil(text.boundingRect(with: CGSize(width: width, height: .greatestFiniteMagnitude),
                                        options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil).height)
         return min(h, cap)
     }
 
-    private static func draw(_ text: String, _ font: UIFont, color: UIColor, at point: CGPoint, width: CGFloat,
+    private static func draw(_ text: String, _ font: PlatformFont, color: PlatformColor, at point: CGPoint, width: CGFloat,
                              maxLines: Int, alignment: NSTextAlignment = .left, kern: CGFloat = 0) {
         let s = NSAttributedString(string: text, attributes: attributes(font, color: color, alignment: alignment, kern: kern))
         _ = draw(s, at: point, width: width, maxLines: maxLines)

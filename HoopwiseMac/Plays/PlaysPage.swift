@@ -407,6 +407,7 @@ struct PlayLibraryCommands {
 struct PlayCommands {
     var playPause: () -> Void
     var editSteps: () -> Void
+    var exportSheet: () -> Void
     var previous: (() -> Void)?
     var next: (() -> Void)?
     var editDetails: () -> Void
@@ -440,6 +441,9 @@ struct PlayMenu: Commands {
             Button(tr("Edit Steps…", "编辑步骤…")) { play?.editSteps() }
                 .keyboardShortcut("e")
                 .disabled(play == nil || editor != nil)
+            Button(tr("Export Play Sheet…", "导出战术单…")) { play?.exportSheet() }
+                .keyboardShortcut("e", modifiers: [.command, .shift])
+                .disabled(play == nil)
             Button(tr("Add Step", "添加一步")) { editor?.addStep() }
                 .keyboardShortcut("=", modifiers: [.command, .shift])
                 .disabled(editor == nil)

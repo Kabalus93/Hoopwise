@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays in progress (library + play page done; editor next) |
+| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done (library, play page, editor, sheet export); next Coach Board |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -311,5 +311,14 @@ commit that builds and passes (D7).
   delete a line, steps added / moved, man defense and a scheme on every
   step, no defense, an offense set, lanes, written to the records in order,
   a deleted step's record removed and back on undo.
-- Open: play sheet export, annotations (with the Coach board), the team cast
-  bar (with Teams).
+- Third commit: EXPORT A PLAY SHEET (⇧⌘E, the play's ⋯): the A4 sheet moved
+  to Shared/Documents (UIKit drawing behind shims — PrintDrawing: the PDF
+  pages y-down on the Mac, fonts, colours as printed, paths), TeamPlayCast
+  and the number assignments too. The export: preview, players on the court
+  (anyone at a number, remembered per play), For (the play / a player /
+  sheets for everyone — a file each into a chosen folder), Numbers | Players,
+  photos, Style, Defenders (asked; nothing saves until answered), Save PDF /
+  Save Picture / Print / Share. Self-test playsheet: A4 pages, title and
+  words as text, two players' files, the 1242 px long picture.
+- Open: annotations (with the Coach board), the team cast bar and team sheets
+  (with Teams), by-coach arrangement in the chooser.

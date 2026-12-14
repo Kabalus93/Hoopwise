@@ -1214,7 +1214,7 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | PLY-037 | ⋯ Advantage map toggle | setting | JournalPlayScreen.swift:192 `plays.advantageMap.menu` | all | `plays.advantageMap` device setting | done (Mac): View Options |
 | PLY-038 | ⋯ Edit steps → step screen (add/move/delete) | action | JournalPlayScreen.swift:197 | all | | open |
 | PLY-039 | ⋯ Show this step on Home / Remove from Home | action | JournalPlayScreen.swift:203,207 `plays.pinStep` | all | `home.play.pinned` | done (Mac): Show This Step on Today |
-| PLY-040 | ⋯ Export play sheet → PlaySheetShareSheet | export | JournalPlayScreen.swift:217 `plays.exportSheet` | all | | open |
+| PLY-040 | ⋯ Export play sheet → PlaySheetShareSheet | export | JournalPlayScreen.swift:217 `plays.exportSheet` | all | | done (Mac): ⇧⌘E, Play ▸ Export Play Sheet… |
 | PLY-041 | ⋯ Add a wrinkle / Add a variation | action | JournalPlayScreen.swift:223,226 | all | | done (Mac) |
 | PLY-042 | ⋯ Delete play → confirm (undo toast) | action | JournalPlayScreen.swift:230,139 | all | | done (Mac) |
 | PLY-043 | "When and the idea" summary card → details sheet | action | JournalPlayScreen.swift:349 | all | | done (Mac): facts beside the court |
@@ -1256,15 +1256,15 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | PLY-081 | Cast bar Share button → play sheet share | action | TeamPlaySharing.swift:44 `teamPlay.share` | all | | open |
 | PLY-082 | Role chip follows a player (their lines orange, rest faint); "Everyone" chip | action | TeamPlaySharing.swift:128 | all | | open |
 | PLY-083 | Role with several players: menu "Who's on" | menu | TeamPlaySharing.swift:98 `teamPlay.follow.<n>` | all | `team.play.lineup.<team>.<play>` | open |
-| PLY-084 | Share Play sheet: live first-page preview | screen | TeamPlaySharing.swift:153 `PlaySheetShareSheet` `playSheet.preview` | all | | open |
-| PLY-085 | PLAYERS ON THE COURT: per number assign anyone (photo shows on courts); ✕ back to number | action | TeamPlaySharing.swift:366,392 `playSheet.assign.<n>`, `playSheet.assign.clear.<n>` | all | device-local `playSheet.assigned.<team-or-hub>.<play>` | open |
-| PLY-086 | Person picker: By name / By class / By coach, search, "on N" marker, Back to the number | screen | Views/Plays/PlayPersonPicker.swift:35 `playPerson.*` | all | @AppStorage `playPerson.arrangement` | open |
-| PLY-087 | For: the team / one role's player / Sheets for everyone (one file per player note) | setting | TeamPlaySharing.swift:227 `playSheet.kind`, `playSheet.everyoneNote` | all | | open |
-| PLY-088 | On the court Numbers / Players; Include photos toggle (consent count footer) | setting | TeamPlaySharing.swift:246,252 `playSheet.photos` | all | | open |
-| PLY-089 | Style HoopWise / Classic (starts on Classic) | setting | TeamPlaySharing.swift:269 `playSheet.style` | all | | open |
-| PLY-090 | Defenders Show / Hide (no default; actions disabled until answered) | setting | TeamPlaySharing.swift:283 `playSheet.defenders` | all | | open |
-| PLY-091 | PDF / Print / Image (long JPEG) | export | TeamPlaySharing.swift:414–428 `playSheet.sharePDF`, `playSheet.print`, `playSheet.shareImage` | all | Several sheets = one file each; Print = one job | open |
-| PLY-092 | Play sheet document: A4 vector; logo, title, courts 2×2 with step numbers, words under; player sheet "Your job", legend; wrinkles flow onto same page | export | Views/Plays/PlaySheetDocument.swift | all | language = Exported PDFs | open |
+| PLY-084 | Share Play sheet: live first-page preview | screen | TeamPlaySharing.swift:153 `PlaySheetShareSheet` `playSheet.preview` | all | | done (Mac): preview of the first page |
+| PLY-085 | PLAYERS ON THE COURT: per number assign anyone (photo shows on courts); ✕ back to number | action | TeamPlaySharing.swift:366,392 `playSheet.assign.<n>`, `playSheet.assign.clear.<n>` | all | device-local `playSheet.assigned.<team-or-hub>.<play>` | done (Mac): Choose… per number, ✕ back to the number |
+| PLY-086 | Person picker: By name / By class / By coach, search, "on N" marker, Back to the number | screen | Views/Plays/PlayPersonPicker.swift:35 `playPerson.*` | all | @AppStorage `playPerson.arrangement` | part (Mac): by name / by class, search, "on N"; by coach with Staff & Venues |
+| PLY-087 | For: the team / one role's player / Sheets for everyone (one file per player note) | setting | TeamPlaySharing.swift:227 `playSheet.kind`, `playSheet.everyoneNote` | all | | done (Mac): sheets for everyone into a folder, one file each |
+| PLY-088 | On the court Numbers / Players; Include photos toggle (consent count footer) | setting | TeamPlaySharing.swift:246,252 `playSheet.photos` | all | | done (Mac) |
+| PLY-089 | Style HoopWise / Classic (starts on Classic) | setting | TeamPlaySharing.swift:269 `playSheet.style` | all | | done (Mac) |
+| PLY-090 | Defenders Show / Hide (no default; actions disabled until answered) | setting | TeamPlaySharing.swift:283 `playSheet.defenders` | all | | done (Mac): nothing saves until answered |
+| PLY-091 | PDF / Print / Image (long JPEG) | export | TeamPlaySharing.swift:414–428 `playSheet.sharePDF`, `playSheet.print`, `playSheet.shareImage` | all | Several sheets = one file each; Print = one job | done (Mac): Save PDF / Save Picture / Print / Share |
+| PLY-092 | Play sheet document: A4 vector; logo, title, courts 2×2 with step numbers, words under; player sheet "Your job", legend; wrinkles flow onto same page | export | Views/Plays/PlaySheetDocument.swift | all | language = Exported PDFs | done (Mac): the shared document (Shared/Documents, D8) |
 
 ## Plays · Session plan plays & rules
 

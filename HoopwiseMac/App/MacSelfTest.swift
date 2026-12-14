@@ -833,6 +833,42 @@ enum MacSelfTest {
             try? context.save()
             check("cleaned up", !((try? context.fetch(FetchDescriptor<JournalPlay>())) ?? []).contains { $0.name == "Selftest editor" })
 
+        case "playsheet":
+            // The shared A4 play sheet drawn on the Mac: pages, text kept as
+            // text, one file a player, the long picture.
+            let context = data.modelContainer.mainContext
+            let plays = (try? context.fetch(FetchDescriptor<JournalPlay>())) ?? []
+            guard let play = plays.first(where: { $0.starterKey == "horns" }) ?? plays.first else { check("a play", false); break }
+            let athletes = Array(data.students.prefix(2))
+            var bubbles: [Int: PlayBubble] = [:]
+            for (i, s) in athletes.enumerated() {
+                if let p = data.playPerson(id: s.id, chinese: false) { bubbles[i + 1] = TeamPlayCast.bubble(number: i + 1, person: p, photo: true) }
+            }
+            var base = PlaySheet(playName: play.name, category: play.category, court: play.court, situation: play.situation,
+                                 idea: play.concept, parts: PlaySheet.parts(of: play), teamName: nil,
+                                 teamColor: PlatformColor(Color(hex: "#2A78D6")), academy: "Selftest Academy",
+                                 roles: [1, 2, 3, 4, 5].map { PlaySheet.Role(number: $0, name: bubbles[$0]?.name) },
+                                 bubbles: bubbles, showsDefense: true, chinese: false)
+            base.theme = .classic
+            let pdf = PlaySheetDocument.pdf([base])
+            let doc = PDFDocument(data: pdf)
+            let box = doc?.page(at: 0)?.bounds(for: .mediaBox) ?? .zero
+            check("A4 pages (\(doc?.pageCount ?? 0))", (doc?.pageCount ?? 0) >= 1 && abs(box.width - 595.28) < 1 && abs(box.height - 841.89) < 1)
+            let text = doc?.string ?? ""
+            check("text is text (title and words)", text.contains(play.name) && text.contains(play.situation.prefix(12)))
+            var one = base; one.focus = 1; one.focusName = bubbles[1]?.name
+            var two = base; two.focus = 2; two.focusName = bubbles[2]?.name
+            let files = PlaySheetDocument.files([one, two], stem: "Horns", image: false)
+            check("one file a player (\(files.map(\.name).joined(separator: ", ")))", files.count == 2 && Set(files.map(\.name)).count == 2)
+            let jpeg = PlaySheetDocument.longImage(pdf: pdf)
+            let picture = jpeg.flatMap { NSImage(data: $0) }
+            check("long picture 1242 px wide", Int(picture?.representations.first?.pixelsWide ?? 0) == 1242)
+            if let home = getpwuid(getuid())?.pointee.pw_dir.map({ String(cString: $0) }) {
+                let url = URL(fileURLWithPath: home).appendingPathComponent("HoopwiseEvidence/playsheet.pdf")
+                try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                check("written → \(url.path)", (try? pdf.write(to: url)) != nil)
+            }
+
         case "shotchart":
             // The ten-zone map from sample numbers, drawn into ~/HoopwiseEvidence
             // (the demo season logs no tracked shooting).

@@ -26,6 +26,7 @@ struct PlayDetail: View {
     @State private var deletingStep: JournalPlayStep?
     @State private var confirmingDelete = false
     @State private var legendShown = false
+    @State private var exportShown = false
     @State private var pinTick = 0
     @FocusState private var courtFocused: Bool
     @State private var narrow = false
@@ -91,6 +92,8 @@ struct PlayDetail: View {
                     } else if part?.kind == .concept {
                         Button(tr("Show This Step on Today", "在今天页显示这一步")) { PlayActivity.pin(play, step: index); pinTick += 1 }
                     }
+                    Button(tr("Export Play Sheet…", "导出战术单…")) { exportShown = true }
+                        .accessibilityIdentifier("play.exportSheet")
                     Divider()
                     Button(tr("Add a Wrinkle…", "添加变招…")) { partSheet = .add(.wrinkle) }
                     Button(tr("Add a Variation…", "添加变化…")) { partSheet = .add(.variation) }
@@ -103,6 +106,7 @@ struct PlayDetail: View {
             }
         }
         .sheet(isPresented: $editingDetails) { PlayDetailsSheet(play: play) }
+        .sheet(isPresented: $exportShown) { PlaySheetExport(play: play).environmentObject(data) }
         .sheet(item: $partSheet) { mode in
             switch mode {
             case .add(let kind):
@@ -131,6 +135,7 @@ struct PlayDetail: View {
         .focusedSceneValue(\.playCommands, PlayCommands(
             playPause: { playing.toggle() },
             editSteps: { editSteps() },
+            exportSheet: { exportShown = true },
             previous: index > 0 ? { go(index - 1) } : nil,
             next: index < steps.count - 1 ? { go(index + 1) } : nil,
             editDetails: { editingDetails = true },
@@ -144,6 +149,7 @@ struct PlayDetail: View {
             #if DEBUG
             // HOOPWISE_MAC_PLAY_EDIT=1 opens the editor window on this play.
             if ProcessInfo.processInfo.environment["HOOPWISE_MAC_PLAY_EDIT"] == "1" { editSteps() }
+            if ProcessInfo.processInfo.environment["HOOPWISE_MAC_PLAY_EXPORT"] == "1" { exportShown = true }
             #endif
         }
     }
