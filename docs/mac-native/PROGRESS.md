@@ -75,10 +75,13 @@ commit that builds and passes (D7).
 - Second commit: Add Athletes (this session only / with the class, RosterImpact's
   words, now shared), Use the Class Roster…, Edit Details on ⌘L (spec §6).
   Self-test roster passes (scratch athlete, deleted after).
+- Third commit: Plays & Rules (library plays by group, rules: own words,
+  common — now shared — or library rule options), Quick Text drills
+  (DrillItem.quickNote, shared), reminders on a chosen date and with a note.
+  The demo store has no plays until the Plays screen seeds the starters.
 - Still open on this screen (next commits): Games tab (with the live game,
   Q2 order), Quick Peep (Space on a roster
   row), coaches on the roster, roll-call photo, versions, Print Player
   Cards, session photos, make-up offer, the plan's special cards (Guide bar
   with sheet/checks/rating, team practice, game plan, game prep, assessment,
-  plays & rules, clips + coaching player, tracked drills and the shooting
-  station), Quick Text drills, a custom reminder date and note.
+  clips + coaching player, tracked drills and the shooting station).

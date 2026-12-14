@@ -298,7 +298,11 @@ struct SessionRemindersColumn: View {
     let session: SessionEvent
 
     @State private var text = ""
-    @State private var due: SessionReminderDue.Choice = .beforeNextClass
+    @State private var due: String = "next"
+    @State private var customDue = Calendar.current.date(bySettingHour: 9, minute: 0, second: 0,
+                                                         of: Date().addingTimeInterval(86_400)) ?? Date()
+    @State private var note = ""
+    @State private var noteShown = false
     @State private var tagged: Set<UUID> = []
     @State private var priority: ReminderPriority = .medium
     @State private var editing: Reminder?
@@ -370,14 +374,28 @@ struct SessionRemindersColumn: View {
                     .background(.background.secondary, in: RoundedRectangle(cornerRadius: 8))
                 }
             }
-            Picker(tr("Due", "到期"), selection: $due) {
-                Text(dueLabel(.beforeNextClass)).tag(SessionReminderDue.Choice.beforeNextClass)
-                Text(tr("Tomorrow", "明天")).tag(SessionReminderDue.Choice.tomorrow)
-                Text(tr("In a week", "一周后")).tag(SessionReminderDue.Choice.nextWeek)
+            HStack(spacing: 8) {
+                Picker(tr("Due", "到期"), selection: $due) {
+                    Text(dueLabel(.beforeNextClass)).tag("next")
+                    Text(tr("Tomorrow", "明天")).tag("tomorrow")
+                    Text(tr("In a week", "一周后")).tag("week")
+                    Divider()
+                    Text(tr("On a date…", "选择日期…")).tag("custom")
+                }
+                .labelsHidden()
+                .fixedSize()
+                if due == "custom" {
+                    DatePicker(tr("Due", "到期"), selection: $customDue, in: Date()...)
+                        .labelsHidden()
+                        .datePickerStyle(.compact)
+                }
             }
-            .labelsHidden()
-            .fixedSize()
             .controlSize(.small)
+            if noteShown {
+                TextField(tr("Note", "备注"), text: $note, prompt: Text(tr("A note (optional)", "备注（可选）")), axis: .vertical)
+                    .textFieldStyle(.roundedBorder)
+                    .lineLimit(1...3)
+            }
             HStack(spacing: 10) {
                 Menu {
                     ForEach(listed) { s in
@@ -398,6 +416,10 @@ struct SessionRemindersColumn: View {
                 }
                 .labelsHidden()
                 .fixedSize()
+                Button { noteShown.toggle() } label: {
+                    Label(tr("Note", "备注"), systemImage: noteShown ? "note.text.badge.plus" : "note.text")
+                }
+                .help(tr("Add a note to this reminder", "给这条提醒加备注"))
             }
             .controlSize(.small)
         }
@@ -414,14 +436,21 @@ struct SessionRemindersColumn: View {
     private func add() {
         let title = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !title.isEmpty else { return }
-        let reminder = Reminder(title: title,
-                                dueDate: SessionReminderDue.date(due, session: session, sessions: data.sessionEvents),
+        let dueDate: Date = switch due {
+        case "custom": customDue
+        case "tomorrow": SessionReminderDue.date(.tomorrow, session: session, sessions: data.sessionEvents)
+        case "week": SessionReminderDue.date(.nextWeek, session: session, sessions: data.sessionEvents)
+        default: SessionReminderDue.date(.beforeNextClass, session: session, sessions: data.sessionEvents)
+        }
+        let trimmedNote = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        let reminder = Reminder(title: title, note: trimmedNote.isEmpty ? nil : trimmedNote,
+                                dueDate: dueDate,
                                 priority: priority, sessionId: session.id, programId: session.programId,
                                 taggedStudentIds: Array(tagged))
         data.addReminder(reminder)
         undoManager?.registerUndo(withTarget: data) { dm in dm.deleteReminder(reminder) }
         undoManager?.setActionName(tr("Add Reminder", "添加提醒"))
-        text = ""; tagged = []; priority = .medium
+        text = ""; tagged = []; priority = .medium; note = ""; noteShown = false
         fieldFocused = true
     }
 

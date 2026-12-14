@@ -234,7 +234,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | PLN-019 | Blocks: WARM-UP (or LIGHT WORK for recovery; "BLOCK 1" on Guide), SKILLS ("BLOCK 2"), GAME · BLOCK 3 (Guide only), PRE-GAME WARM-UP (games) | screen | curriculumSection | all | header minutes = sum of drills | open |
 | PLN-020 | Guide notes "Then a small game…" / "Look for: …" | state | guideNote | all | | open |
 | PLN-021 | Block "+" → library picker (multi-add) | action | curriculumSection | all | ids plan.add.warmup/skills/game | done (Mac): ⇧⌘A |
-| PLN-022 | Block "+" long-press → Quick Text inline field (Return/✓ adds a quick-note drill, ✕ closes) | gesture | curriculumSection contextMenu + addInlineTextDrill | all | creates private quick-note drill | open |
+| PLN-022 | Block "+" long-press → Quick Text inline field (Return/✓ adds a quick-note drill, ✕ closes) | gesture | curriculumSection contextMenu + addInlineTextDrill | all | creates private quick-note drill | done (Mac): a Quick text line in each block, Return adds |
 | PLN-023 | Library picker sheet: DrillsLibraryView(pick:) — add/remove taps, "Done · N added" | screen | FlightySessionPageView.swift SmartDrillPickerSheet | all | Views/Drills; id drillPicker.done | done (Mac): library sheet, multi-select, Space |
 | PLN-024 | Drill row: thumbnail, name, preference mark, Guide step label, done check; tap expands | action | drillRow | all | id guide.step | open |
 | PLN-025 | Drill row grip: drag to reorder within its block | gesture | planReorderGesture | all | high-priority drag; saves on release; id plan.drag | done (Mac): drag within a block; menu moves between |
@@ -249,7 +249,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | PLN-034 | Tracked shooting drill row: tracker line (setup, n/N logged, group result ↑↓, Log / Round N) → Shooting station | action | Coaching/ShootingStation.swift ShootingTrackerLine | all | id shooting.tracker.<drill> | open |
 | PLN-035 | Coach's tracked drill row: tracker line → custom station | action | Coaching/CustomTrackStation.swift CustomTrackerLine | all | id track.line | open |
 | PLN-036 | "Shooting results" rows for tracked drills with results that left the plan | state | shootingAddOns | all | | open |
-| PLN-037 | Plays & Rules card (non-private): plays picker by category, + menu Add Plays / Add a Rule, move/remove; game = Calls by situation + defense line | screen | SessionPlanPlaysSection (Views/Plays/SessionPlanPlays.swift) | all | other ledger lists internals | open |
+| PLN-037 | Plays & Rules card (non-private): plays picker by category, + menu Add Plays / Add a Rule, move/remove; game = Calls by situation + defense line | screen | SessionPlanPlaysSection (Views/Plays/SessionPlanPlays.swift) | all | other ledger lists internals | done (Mac): Plays & Rules section (game calls with Game Day) |
 | PLN-038 | Clips card (private sessions): + from Photos (Files on Mac), numbered thumbnails, missing count, Allow access | screen | Coaching/SessionClipsViews.swift ClipsCard | all | ids session.clips, .clip, .missing; VaultAddButton | open |
 | PLN-039 | Clip viewer: clip large (video loops, muted), "What to look for" note, ‹ › and thumbnail strip, Done | screen | SessionClipsViews.swift ClipViewer | all | note saved on leave/Return/Done | open |
 | PLN-040 | Clip viewer ⋯: Move earlier / Move later / Save as a media drill… / Remove from this session (confirm; stays in Photos) | menu | ClipViewer toolbar | all | id <owner>.more | open |
@@ -313,8 +313,8 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | NTS-005 | HOW DID IT GO: 1–5 stars, tap same star clears, word for rating | action | ratingSection | all | id notes.rating | done (Mac) |
 | NTS-006 | PLAYER OF THE SESSION: choose / Change → picker | action | manOfTheMatchSection | all | hidden with one athlete; id notes.player | done (Mac) |
 | NTS-007 | Reminders: one quiet "Add a reminder" field; Return saves | action | sessionRemindersPane | all | id reminders.quickAdd | done (Mac) |
-| NTS-008 | Reminder options while composing: due menu (Before next session / Tomorrow / In a week / Choose a date… → graphical date popover) | menu | quickReminderOptions | all | id reminders.due | open |
-| NTS-009 | Reminder options: athlete multi-select (photos), priority menu, note field toggle | menu | quickReminderOptions | all | id reminders.quickNote | open |
+| NTS-008 | Reminder options while composing: due menu (Before next session / Tomorrow / In a week / Choose a date… → graphical date popover) | menu | quickReminderOptions | all | id reminders.due | done (Mac): due menu + On a date… |
+| NTS-009 | Reminder options: athlete multi-select (photos), priority menu, note field toggle | menu | quickReminderOptions | all | id reminders.quickNote | done (Mac): athletes, priority, note |
 | NTS-010 | "@" mention suggestions (session's athletes first) tags the athlete | action | mentionSuggestions | all | id reminders.mention; "Type @ to tag" tip until used (`reminders.mentionTipSeen`) | done (Mac) |
 | NTS-011 | Reminder row: circle toggles done; tap edits (AddReminderSheet); context menu Edit/Delete | action | sessionReminderRow | all | Components/SessionReminderView.swift; id reminders.row | done (Mac): double-click edits |
 | NTS-012 | DONE folded list (show/hide) | action | sessionRemindersPane | all | | done (Mac) |

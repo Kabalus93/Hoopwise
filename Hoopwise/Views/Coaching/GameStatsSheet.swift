@@ -103,7 +103,9 @@ struct GameStatsSheetFacts {
            let game = games.first(where: { $0.id == f.sheet.gameIds[0] }) {
             let teams = game.activeTeams.isEmpty ? game.teams : game.activeTeams
             if teams.count == 2 {
+                // A row where neither team has anything says nothing.
                 f.comparison = GameRecapFacts.comparison(game: game, left: teams[0], right: teams[1], chinese: chinese)
+                    .filter { $0.left != 0 || $0.right != 0 }
             }
         }
 
@@ -145,8 +147,9 @@ struct GameStatsSheetFacts {
     var fileStem: String {
         let teams = sheet.groups.compactMap { $0.teamId == nil ? nil : $0.name }.joined(separator: "-")
         let raw = "GameStats_" + (teams.isEmpty ? title : teams)
-        let bad = CharacterSet(charactersIn: "/\\:?%*|\"<>")
-        return raw.components(separatedBy: bad).joined().replacingOccurrences(of: " ", with: "_")
+        let bad = CharacterSet(charactersIn: "/\\:?%*|\"<>").union(.newlines).union(.controlCharacters)
+        let clean = raw.components(separatedBy: bad).joined().replacingOccurrences(of: " ", with: "_")
+        return String(clean.prefix(80)).trimmingCharacters(in: CharacterSet(charactersIn: "_"))
     }
 }
 
@@ -163,22 +166,17 @@ struct GameStatsSheetPage: View {
 
     // MARK: Palette
 
-    private var ink: Color { dark ? .white : .black }
-    private var paper: Color { dark ? Color(red: 0.045, green: 0.05, blue: 0.07) : .white }
-    private var soft: Color { ink.opacity(dark ? 0.62 : 0.56) }
-    private var faint: Color { ink.opacity(dark ? 0.30 : 0.26) }
-    private var hair: Color { ink.opacity(dark ? 0.13 : 0.14) }
-    private var band: Color { ink.opacity(dark ? 0.065 : 0.04) }
-    private var accent: Color { dark ? GameRecapView.orange : Color(red: 0.85, green: 0.32, blue: 0.08) }
-    private var lead: Color { dark ? GameRecapView.gold : accent }
-
-    private func cond(_ size: CGFloat, _ weight: Font.Weight = .heavy) -> Font {
-        .system(size: size, weight: weight).width(.condensed)
-    }
-
-    private func teamColor(_ hex: String) -> Color {
-        GameTeam(name: "", colorHex: hex).displayColor(for: dark ? .dark : .light)
-    }
+    private var c: GameStatsInk { GameStatsInk(dark: dark) }
+    private var ink: Color { c.ink }
+    private var paper: Color { c.paper }
+    private var soft: Color { c.soft }
+    private var faint: Color { c.faint }
+    private var hair: Color { c.hair }
+    private var band: Color { c.band }
+    private var accent: Color { c.accent }
+    private var lead: Color { c.lead }
+    private func cond(_ size: CGFloat, _ weight: Font.Weight = .heavy) -> Font { c.cond(size, weight) }
+    private func teamColor(_ hex: String) -> Color { c.teamColor(hex) }
 
     // MARK: How much fits
 
@@ -272,14 +270,7 @@ struct GameStatsSheetPage: View {
     }
 
     private var topLine: some View {
-        HStack(alignment: .center) {
-            Text(facts.academy).withAcademyLogo(16, spacing: 5).environment(\.academyOrganization, facts.organizationId)
-                .font(cond(11, .semibold)).foregroundStyle(soft).lineLimit(1)
-            Spacer(minLength: 8)
-            Text(zh ? "技术统计" : "GAME STATS")
-                .font(cond(11)).kerning(1.6).foregroundStyle(accent)
-        }
-        .frame(height: 18)
+        GameStatsTopLine(facts: facts, ink: c)
     }
 
     // MARK: Score
@@ -299,6 +290,9 @@ struct GameStatsSheetPage: View {
                 scoreTeam(r, leading: false)
             }
             Text(facts.whenLine).font(.system(size: 9.5, weight: .medium)).foregroundStyle(soft).lineLimit(1)
+            if let split = facts.split {
+                GameStatsQuarterLine(split: split, ink: c, chinese: zh, size: 10).padding(.top, 2)
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10).padding(.horizontal, 12)
@@ -323,15 +317,8 @@ struct GameStatsSheetPage: View {
         .frame(maxWidth: .infinity, alignment: leading ? .leading : .trailing)
     }
 
-    @ViewBuilder
     private func mark(_ rawName: String, _ hex: String, _ size: CGFloat) -> some View {
-        if let mascot = TeamMascot(colorName: rawName) {
-            TeamMascotBadge(mascot: mascot, size: size)
-        } else if !hex.isEmpty {
-            Circle().fill(teamColor(hex)).frame(width: size * 0.5, height: size * 0.5)
-                .overlay(Circle().strokeBorder(hair, lineWidth: 0.5))
-                .frame(width: size * 0.7, height: size)
-        }
+        c.mark(rawName, hex, size)
     }
 
     /// No single score to lead with: the session's name, then each game's result.
@@ -340,6 +327,9 @@ struct GameStatsSheetPage: View {
             Text(facts.title.isEmpty ? (zh ? "比赛数据" : "Game stats") : facts.title)
                 .font(cond(24)).lineLimit(1).minimumScaleFactor(0.6)
             Text(facts.whenLine).font(.system(size: 9.5, weight: .medium)).foregroundStyle(soft).lineLimit(1)
+            if let split = facts.split {
+                GameStatsQuarterLine(split: split, ink: c, chinese: zh, size: 10).padding(.top, 2)
+            }
             if !sheet.results.isEmpty {
                 HStack(spacing: 6) {
                     ForEach(sheet.results.prefix(8)) { result in
@@ -526,6 +516,7 @@ struct GameStatsSheetPage: View {
                 if h >= 15 { face(line.playerId, min(22, h - 7)) }
                 Text(facts.name(line.playerId))
                     .font(cond(nameSize, line.playerId == sheet.mvp ? .heavy : .semibold))
+                    .foregroundStyle(line.hasStats ? ink : soft)
                     .lineLimit(1).minimumScaleFactor(0.65)
                 if line.playerId == sheet.mvp {
                     Image(systemName: "crown.fill").font(.system(size: nameSize * 0.62)).foregroundStyle(lead)
@@ -593,31 +584,314 @@ struct GameStatsSheetPage: View {
     }
 }
 
-@MainActor
-enum GameStatsSheetDocument {
-    /// One vector A4 page.
-    static func pdf(_ facts: GameStatsSheetFacts) -> Data {
-        let bounds = CGRect(origin: .zero, size: GameStatsSheetPage.size)
-        let renderer = ImageRenderer(content: GameStatsSheetPage(facts: facts))
-        renderer.proposedSize = ProposedViewSize(GameStatsSheetPage.size)
-        return UIGraphicsPDFRenderer(bounds: bounds).pdfData { ctx in
-            ctx.beginPage()
-            let cg = ctx.cgContext
-            renderer.render { size, draw in
-                cg.saveGState()
-                // ImageRenderer draws y-up; the UIKit page is y-down.
-                cg.translateBy(x: 0, y: size.height)
-                cg.scaleBy(x: 1, y: -1)
-                draw(cg)
-                cg.restoreGState()
+/// The sheet's colours and type, shared by its pages.
+struct GameStatsInk {
+    let dark: Bool
+
+    var ink: Color { dark ? .white : .black }
+    var paper: Color { dark ? Color(red: 0.045, green: 0.05, blue: 0.07) : .white }
+    var soft: Color { ink.opacity(dark ? 0.62 : 0.56) }
+    var faint: Color { ink.opacity(dark ? 0.30 : 0.26) }
+    var hair: Color { ink.opacity(dark ? 0.13 : 0.14) }
+    var band: Color { ink.opacity(dark ? 0.065 : 0.04) }
+    var accent: Color { dark ? GameRecapView.orange : Color(red: 0.85, green: 0.32, blue: 0.08) }
+    var lead: Color { dark ? GameRecapView.gold : accent }
+
+    func cond(_ size: CGFloat, _ weight: Font.Weight = .heavy) -> Font {
+        .system(size: size, weight: weight).width(.condensed)
+    }
+
+    func teamColor(_ hex: String) -> Color {
+        GameTeam(name: "", colorHex: hex).displayColor(for: dark ? .dark : .light)
+    }
+
+    /// The team's animal, else its colour.
+    @ViewBuilder
+    func mark(_ rawName: String, _ hex: String, _ size: CGFloat) -> some View {
+        if let mascot = TeamMascot(colorName: rawName) {
+            TeamMascotBadge(mascot: mascot, size: size)
+        } else if !hex.isEmpty {
+            Circle().fill(teamColor(hex)).frame(width: size * 0.5, height: size * 0.5)
+                .overlay(Circle().strokeBorder(hair, lineWidth: 0.5))
+                .frame(width: size * 0.7, height: size)
+        }
+    }
+}
+
+/// The academy on the left, what the page is on the right.
+struct GameStatsTopLine: View {
+    let facts: GameStatsSheetFacts
+    let ink: GameStatsInk
+    var label: String?
+
+    var body: some View {
+        HStack(alignment: .center) {
+            Text(facts.academy).withAcademyLogo(16, spacing: 5).environment(\.academyOrganization, facts.organizationId)
+                .font(ink.cond(11, .semibold)).foregroundStyle(ink.soft).lineLimit(1)
+            Spacer(minLength: 8)
+            Text(label ?? (facts.chinese ? "技术统计" : "GAME STATS"))
+                .font(ink.cond(11)).kerning(1.6).foregroundStyle(ink.accent)
+        }
+        .frame(height: 18)
+    }
+}
+
+/// The score quarter by quarter: Q1 Q2 Q3 Q4 · T, the quarter's better
+/// team in full ink.
+struct GameStatsQuarterLine: View {
+    let split: GameStatsSheetFacts.QuarterSplit
+    let ink: GameStatsInk
+    let chinese: Bool
+    var size: CGFloat = 10
+
+    var body: some View {
+        let best = split.quarters.indices.map { i in split.teams.map { $0.byQuarter[i] }.max() ?? 0 }
+        let top = split.teams.map(\.total).max() ?? 0
+        Grid(alignment: .trailing, horizontalSpacing: size * 1.5, verticalSpacing: size * 0.3) {
+            GridRow {
+                Text("").gridColumnAlignment(.leading)
+                ForEach(split.quarters, id: \.number) { q in
+                    Text(GamePeriods.label(q.number, chinese: chinese))
+                }
+                Text(chinese ? "总分" : "T")
+            }
+            .font(ink.cond(size * 0.8, .bold)).foregroundStyle(ink.soft)
+            ForEach(split.teams) { team in
+                GridRow {
+                    HStack(spacing: 5) {
+                        ink.mark(team.name, team.colorHex, size * 1.4)
+                        Text(GameStatsSheetFacts.teamName(team.name, chinese: chinese).uppercased())
+                            .font(ink.cond(size, .bold)).lineLimit(1)
+                    }
+                    .gridColumnAlignment(.leading)
+                    ForEach(Array(team.byQuarter.enumerated()), id: \.offset) { i, points in
+                        Text("\(points)")
+                            .foregroundStyle(points == best[i] && points > 0 ? ink.ink : ink.soft)
+                    }
+                    Text("\(team.total)")
+                        .font(ink.cond(size * 1.1, .heavy))
+                        .foregroundStyle(team.total == top ? ink.ink : ink.soft)
+                }
+                .font(ink.cond(size, .semibold)).monospacedDigit()
+            }
+        }
+        .fixedSize()
+    }
+}
+
+/// THE SECOND PAGE (14 Dec 2026, Luther: "the coach's game sheet … also
+/// show stats per quarter"): the game quarter by quarter — each quarter's
+/// score, then every player's line in it, team beside team. Only for one game
+/// whose stats were logged by quarter (GameQuarters).
+struct GameStatsQuarterPage: View {
+    let facts: GameStatsSheetFacts
+    let split: GameStatsSheetFacts.QuarterSplit
+
+    private static let margin: CGFloat = 30
+    private static let teamGap: CGFloat = 18
+    private var zh: Bool { facts.chinese }
+    private var c: GameStatsInk { GameStatsInk(dark: facts.dark) }
+
+    private struct Column: Identifiable {
+        let id: String
+        let title: String
+        let weight: CGFloat
+        let value: (GameQuarters.Line) -> String
+    }
+
+    private var columns: [Column] {
+        var out = [
+            Column(id: "pts", title: zh ? "得分" : "PTS", weight: 1) { "\($0.points)" },
+            Column(id: "reb", title: zh ? "篮板" : "REB", weight: 1) { "\($0.rebounds)" },
+            Column(id: "ast", title: zh ? "助攻" : "AST", weight: 1) { "\($0.assists)" },
+            Column(id: "stl", title: zh ? "抢断" : "STL", weight: 1) { "\($0.steals)" },
+            Column(id: "blk", title: zh ? "盖帽" : "BLK", weight: 1) { "\($0.blocks)" },
+        ]
+        if split.turnovers { out.append(Column(id: "to", title: zh ? "失误" : "TO", weight: 0.9) { "\($0.turnovers)" }) }
+        if split.fouls { out.append(Column(id: "pf", title: zh ? "犯规" : "PF", weight: 0.9) { "\($0.fouls)" }) }
+        if split.shots {
+            out.append(Column(id: "fg", title: zh ? "投篮" : "FG", weight: 1.35) { $0.fieldGoals.attempts > 0 ? $0.fieldGoals.text : "–" })
+        }
+        if split.freeThrows {
+            out.append(Column(id: "ft", title: zh ? "罚球" : "FT", weight: 1.35) { $0.freeThrows.attempts > 0 ? $0.freeThrows.text : "–" })
+        }
+        return out
+    }
+
+    /// Teams with players get a table; a score pad only its points.
+    private var tableTeams: [GameStatsSheetFacts.QuarterSplit.Team] { split.teams.filter { !$0.players.isEmpty } }
+
+    private var rowHeight: CGFloat {
+        let n = CGFloat(split.quarters.count)
+        let rows = CGFloat(max(1, tableTeams.map(\.players.count).max() ?? 1))
+        let header: CGFloat = 92 + CGFloat(split.teams.count) * 18
+        let room = GameStatsSheetPage.size.height - 48 - 18 - header - 30 - n * 52
+        return min(17, max(8, room / (n * rows)))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            GameStatsTopLine(facts: facts, ink: c, label: zh ? "分节数据" : "BY QUARTER")
+            heading.padding(.top, 12)
+            ForEach(split.quarters, id: \.number) { quarter($0).padding(.top, 14) }
+            Spacer(minLength: 0)
+            footnote
+        }
+        .foregroundStyle(c.ink)
+        .padding(.horizontal, Self.margin).padding(.top, 26).padding(.bottom, 22)
+        .frame(width: GameStatsSheetPage.size.width, height: GameStatsSheetPage.size.height, alignment: .topLeading)
+        .background(c.paper)
+        .environment(\.colorScheme, facts.dark ? .dark : .light)
+    }
+
+    private var heading: some View {
+        HStack(alignment: .center, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(zh ? "分节数据" : "Quarter by quarter").font(c.cond(24)).lineLimit(1)
+                Text(facts.whenLine).font(.system(size: 9.5, weight: .medium)).foregroundStyle(c.soft).lineLimit(1)
+            }
+            Spacer(minLength: 8)
+            GameStatsQuarterLine(split: split, ink: c, chinese: zh, size: 12)
+        }
+        .padding(.vertical, 10).padding(.horizontal, 14)
+        .background(c.band, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private func quarter(_ q: GameQuarters.Quarter) -> some View {
+        let index = split.quarters.firstIndex { $0.number == q.number } ?? 0
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Text(GamePeriods.label(q.number, chinese: zh)).font(c.cond(15)).foregroundStyle(c.accent)
+                ForEach(Array(split.teams.enumerated()), id: \.element.id) { i, team in
+                    if i > 0 { Text("–").font(c.cond(12, .medium)).foregroundStyle(c.faint) }
+                    HStack(spacing: 4) {
+                        c.mark(team.name, team.colorHex, 15)
+                        Text(GameStatsSheetFacts.teamName(team.name, chinese: zh)).font(c.cond(11, .semibold)).foregroundStyle(c.soft)
+                        Text("\(team.byQuarter[index])").font(c.cond(14)).monospacedDigit()
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.bottom, 2)
+            .overlay(alignment: .bottom) { Rectangle().fill(c.ink.opacity(0.4)).frame(height: 0.75) }
+            HStack(alignment: .top, spacing: Self.teamGap) {
+                ForEach(tableTeams) { team in
+                    table(team, q).frame(maxWidth: .infinity, alignment: .topLeading)
+                }
             }
         }
     }
 
-    /// The same page as a picture (for the group chat).
+    private func table(_ team: GameStatsSheetFacts.QuarterSplit.Team, _ q: GameQuarters.Quarter) -> some View {
+        let tables = CGFloat(max(1, tableTeams.count))
+        let width = (GameStatsSheetPage.size.width - 2 * Self.margin - (tables - 1) * Self.teamGap) / tables
+        let total = columns.reduce(0) { $0 + $1.weight }
+        let unit = min(30, (width - 78) / max(1, total))
+        let h = rowHeight
+        let figure = min(10.5, max(6.5, min(h * 0.62, unit * 0.48)))
+        let best = q.lines.filter { team.players.contains($0.key) }.map(\.value.points).max() ?? 0
+        return VStack(spacing: 0) {
+            HStack(spacing: 0) {
+                HStack(spacing: 4) {
+                    RoundedRectangle(cornerRadius: 1).fill(c.teamColor(team.colorHex)).frame(width: 2.5, height: 9)
+                    Text(GameStatsSheetFacts.teamName(team.name, chinese: zh).uppercased())
+                        .font(c.cond(8.5, .bold)).kerning(0.6).foregroundStyle(c.soft).lineLimit(1)
+                }
+                Spacer(minLength: 2)
+                ForEach(columns) { col in
+                    Text(col.title).font(c.cond(min(8, unit * 0.32), .bold)).foregroundStyle(c.soft)
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                        .frame(width: (col.weight * unit).rounded(.down))
+                }
+            }
+            .frame(height: 13)
+            ForEach(team.players, id: \.self) { id in
+                let line = q.lines[id] ?? GameQuarters.Line()
+                HStack(spacing: 0) {
+                    Text(facts.name(id))
+                        .font(c.cond(min(11, max(7, h * 0.62)), .semibold))
+                        .foregroundStyle(line.isEmpty ? c.soft : c.ink)
+                        .lineLimit(1).minimumScaleFactor(0.65)
+                    Spacer(minLength: 2)
+                    ForEach(columns) { col in
+                        let v = col.value(line)
+                        let quiet = v == "0" || v == "–"
+                        let leads = col.id == "pts" && line.points > 0 && line.points == best
+                        Text(v)
+                            .font(c.cond(figure, quiet ? .regular : (col.id == "pts" ? .heavy : .semibold)))
+                            .foregroundStyle(leads ? c.lead : (quiet ? c.faint : c.ink))
+                            .monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                            .frame(width: (col.weight * unit).rounded(.down), height: h)
+                    }
+                }
+                .frame(height: h)
+                .overlay(alignment: .top) { Rectangle().fill(c.hair).frame(height: 0.5) }
+            }
+        }
+    }
+
+    /// Whether the quarters add up to the game: stats logged before quarters
+    /// were recorded are on the first page only.
+    private var footnote: some View {
+        let splitAll = split.teams.allSatisfy { $0.byQuarter.reduce(0, +) == $0.total }
+        return Text(splitAll
+                    ? (zh ? "每节数据按比赛中记录时所在的节次统计。" : "Each stat counts in the quarter it was logged in on the live screen.")
+                    : (zh ? "有些数据在开始记录节次之前录入，只计入第一页的总数。"
+                          : "Some stats were logged before quarters were recorded; they count in the first page's totals only."))
+            .font(.system(size: 7)).foregroundStyle(c.soft)
+            .padding(.top, 8)
+    }
+}
+
+@MainActor
+enum GameStatsSheetDocument {
+    /// The pages: the game, then — for one game logged by quarter — the
+    /// quarters.
+    static func pages(_ facts: GameStatsSheetFacts) -> [AnyView] {
+        var out = [AnyView(GameStatsSheetPage(facts: facts))]
+        if let split = facts.split { out.append(AnyView(GameStatsQuarterPage(facts: facts, split: split))) }
+        return out
+    }
+
+    /// Vector A4 pages.
+    static func pdf(_ facts: GameStatsSheetFacts) -> Data {
+        let bounds = CGRect(origin: .zero, size: GameStatsSheetPage.size)
+        let renderers = pages(facts).map { page in
+            let renderer = ImageRenderer(content: page)
+            renderer.proposedSize = ProposedViewSize(GameStatsSheetPage.size)
+            return renderer
+        }
+        return UIGraphicsPDFRenderer(bounds: bounds).pdfData { ctx in
+            for renderer in renderers {
+                ctx.beginPage()
+                let cg = ctx.cgContext
+                renderer.render { size, draw in
+                    cg.saveGState()
+                    // ImageRenderer draws y-up; the UIKit page is y-down.
+                    cg.translateBy(x: 0, y: size.height)
+                    cg.scaleBy(x: 1, y: -1)
+                    draw(cg)
+                    cg.restoreGState()
+                }
+            }
+        }
+    }
+
+    /// The pages as one picture, one under the other (for the group chat).
     static func image(_ facts: GameStatsSheetFacts, scale: CGFloat = 3) -> UIImage? {
-        let renderer = ImageRenderer(content: GameStatsSheetPage(facts: facts))
-        renderer.proposedSize = ProposedViewSize(GameStatsSheetPage.size)
+        let pages = pages(facts)
+        let ink = GameStatsInk(dark: facts.dark)
+        let height = CGFloat(pages.count) * GameStatsSheetPage.size.height + CGFloat(pages.count - 1)
+        let content = VStack(spacing: 0) {
+            ForEach(Array(pages.enumerated()), id: \.offset) { i, page in
+                if i > 0 { Rectangle().fill(ink.hair).frame(height: 1) }
+                page
+            }
+        }
+        .frame(width: GameStatsSheetPage.size.width, height: height)
+        .background(ink.paper)
+        let renderer = ImageRenderer(content: content)
+        renderer.proposedSize = ProposedViewSize(width: GameStatsSheetPage.size.width, height: height)
         renderer.scale = scale
         return renderer.uiImage
     }
@@ -644,10 +918,24 @@ struct GameStatsShareSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var chosen: Set<UUID>
     @State private var faces: [UUID: UIImage] = [:]
-    @State private var sharing: [Any]?
+    /// The page as last worked out — the preview reads it, never the
+    /// games directly (it was rebuilt on every redraw).
+    @State private var built: GameStatsSheetFacts?
+    /// The export being made: one at a time, the button showing it.
+    @State private var working: ExportKind?
+    @State private var shareItem: ShareItem?
+    @State private var failure: String?
+
+    private enum ExportKind { case image, pdf, print }
+    private struct ShareItem: Identifiable { let id = UUID(); let url: URL }
+    /// What the page depends on: a change works it out again.
+    private struct Inputs: Hashable {
+        var chosen: Set<UUID>; var dark: Bool; var photos: Bool; var advanced: Bool; var byQuarter: Bool; var faces: Int
+    }
     @AppStorage("gameStats.sheet.dark") private var dark = false
     @AppStorage("gameStats.sheet.photos") private var showsPhotos = true
     @AppStorage("gameStats.sheet.advanced") private var advanced = true
+    @AppStorage("gameStats.sheet.quarters") private var byQuarter = true
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var played: [SessionGame] {
@@ -686,55 +974,28 @@ struct GameStatsShareSheet: View {
         let zh = AreaLanguage.isChinese(.gameRecap)
         return GameStatsSheetFacts.make(games: played.filter { chosen.contains($0.id) }, session: session,
                                         name: { name($0, chinese: zh) }, faces: showsPhotos ? faces : [:],
-                                        advanced: advanced, chinese: zh, dark: dark,
+                                        advanced: advanced, byQuarter: byQuarter, chinese: zh, dark: dark,
                                         organization: session.map { SwiftDataManager.shared.organizationScope.of($0) })
     }
 
+    private var inputs: Inputs {
+        Inputs(chosen: chosen, dark: dark, photos: showsPhotos, advanced: advanced, byQuarter: byQuarter, faces: faces.count)
+    }
+
     var body: some View {
-        let facts = facts
         NavigationStack {
             VStack(spacing: 0) {
                 if played.count > 1 { gamePicker }
-                GeometryReader { geo in
-                    let scale = min((geo.size.width - 32) / GameStatsSheetPage.size.width,
-                                    (geo.size.height - 24) / GameStatsSheetPage.size.height)
-                    GameStatsSheetPage(facts: facts)
-                        .compositingGroup()
-                        .scaleEffect(max(0.1, scale))
-                        .frame(width: GameStatsSheetPage.size.width * max(0.1, scale),
-                               height: GameStatsSheetPage.size.height * max(0.1, scale))
-                        .shadow(color: .black.opacity(0.22), radius: 10, y: 4)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(isChinese ? "技术统计单预览" : "Game stats sheet preview")
-                        .accessibilityIdentifier("gameStats.preview")
-                }
+                preview
             }
             .filmRoomPage()
             .safeAreaInset(edge: .bottom) {
                 HStack(spacing: 10) {
-                    action(isChinese ? "图片" : "Image", "photo", id: "gameStats.image") {
-                        guard let data = GameStatsSheetDocument.image(facts)?.jpegData(compressionQuality: 0.92) else { return }
-                        let url = file(facts.fileStem + ".jpg")
-                        try? data.write(to: url)
-                        sharing = [url]
-                    }
-                    action("PDF", "doc.richtext", id: "gameStats.pdf") {
-                        let url = file(facts.fileStem + ".pdf")
-                        try? GameStatsSheetDocument.pdf(facts).write(to: url)
-                        sharing = [url]
-                    }
-                    action(isChinese ? "打印" : "Print", "printer", id: "gameStats.print") {
-                        let controller = UIPrintInteractionController.shared
-                        let info = UIPrintInfo(dictionary: nil)
-                        info.outputType = .general
-                        info.jobName = facts.fileStem
-                        controller.printInfo = info
-                        controller.printingItem = GameStatsSheetDocument.pdf(facts)
-                        controller.present(animated: true)
-                    }
+                    action(isChinese ? "图片" : "Image", "photo", kind: .image, id: "gameStats.image")
+                    action("PDF", "doc.richtext", kind: .pdf, id: "gameStats.pdf")
+                    action(isChinese ? "打印" : "Print", "printer", kind: .print, id: "gameStats.print")
                 }
-                .disabled(facts.sheet.isEmpty)
+                .disabled(built?.sheet.isEmpty ?? true)
                 .padding(.horizontal, 16).padding(.vertical, 10)
                 .background(.filmBar)
             }
@@ -746,10 +1007,97 @@ struct GameStatsShareSheet: View {
                     Button(isChinese ? "完成" : "Done") { dismiss() }
                 }
             }
-            .sheet(isPresented: Binding(get: { sharing != nil }, set: { if !$0 { sharing = nil } })) {
-                ShareSheet(items: sharing ?? [])
+            .sheet(item: $shareItem) { item in
+                ShareSheet(items: [item.url])
+            }
+            .alert(isChinese ? "无法导出" : "Couldn't export the sheet",
+                   isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(failure ?? "")
             }
             .task { loadFaces() }
+            .task(id: inputs) { built = facts }
+        }
+    }
+
+    @ViewBuilder
+    private var preview: some View {
+        if let built {
+            GeometryReader { geo in
+                let scale = max(0.1, min((geo.size.width - 32) / GameStatsSheetPage.size.width,
+                                         (geo.size.height - 24) / GameStatsSheetPage.size.height))
+                ScrollView(.vertical) {
+                    VStack(spacing: 18) {
+                        ForEach(Array(GameStatsSheetDocument.pages(built).enumerated()), id: \.offset) { _, page in
+                            page
+                                .compositingGroup()
+                                .scaleEffect(scale)
+                                .frame(width: GameStatsSheetPage.size.width * scale,
+                                       height: GameStatsSheetPage.size.height * scale)
+                                .shadow(color: .black.opacity(0.22), radius: 10, y: 4)
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(isChinese ? "技术统计单预览" : "Game stats sheet preview")
+                .accessibilityIdentifier("gameStats.preview")
+            }
+        } else {
+            ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+
+    /// Makes the file (on the main actor — ImageRenderer needs it), after
+    /// the button has had a frame to show it is working; one at a time.
+    private func export(_ kind: ExportKind) {
+        guard working == nil, let facts = built, !facts.sheet.isEmpty else { return }
+        working = kind
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(80))
+            defer { working = nil }
+            switch kind {
+            case .image:
+                guard let data = GameStatsSheetDocument.image(facts)?.jpegData(compressionQuality: 0.92), !data.isEmpty else {
+                    failure = isChinese ? "图片没有生成。" : "The picture could not be drawn."
+                    return
+                }
+                share(data, name: facts.fileStem + ".jpg")
+            case .pdf:
+                let data = GameStatsSheetDocument.pdf(facts)
+                guard !data.isEmpty else {
+                    failure = isChinese ? "PDF 没有生成。" : "The PDF could not be drawn."
+                    return
+                }
+                share(data, name: facts.fileStem + ".pdf")
+            case .print:
+                let controller = UIPrintInteractionController.shared
+                let info = UIPrintInfo(dictionary: nil)
+                info.outputType = .general
+                info.jobName = facts.fileStem
+                controller.printInfo = info
+                controller.printingItem = GameStatsSheetDocument.pdf(facts)
+                controller.present(animated: true)
+            }
+        }
+    }
+
+    /// A fresh folder for every export: a file still being read by the
+    /// last share is never written over.
+    private func share(_ data: Data, name: String) {
+        do {
+            let dir = FileManager.default.temporaryDirectory
+                .appendingPathComponent("GameStats", isDirectory: true)
+                .appendingPathComponent(UUID().uuidString, isDirectory: true)
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            let url = dir.appendingPathComponent(name)
+            try data.write(to: url, options: .atomic)
+            shareItem = ShareItem(url: url)
+        } catch {
+            failure = error.localizedDescription
         }
     }
 
@@ -790,6 +1138,9 @@ struct GameStatsShareSheet: View {
     private var options: some View {
         Menu {
             Toggle(isOn: $advanced) { Label(isChinese ? "进阶数据" : "Advanced stats", systemImage: "function") }
+            if chosen.count == 1, played.contains(where: { chosen.contains($0.id) && GameQuarters.isSplit($0) }) {
+                Toggle(isOn: $byQuarter) { Label(isChinese ? "分节数据" : "Stats by quarter", systemImage: "square.split.2x2") }
+            }
             Toggle(isOn: $showsPhotos) { Label(isChinese ? "照片" : "Photos", systemImage: "person.crop.circle") }
             Toggle(isOn: $dark) { Label(isChinese ? "深色" : "Dark page", systemImage: "moon") }
         } label: {
@@ -812,19 +1163,21 @@ struct GameStatsShareSheet: View {
         faces = out
     }
 
-    private func action(_ title: String, _ symbol: String, id: String, run: @escaping () -> Void) -> some View {
-        Button(action: run) {
-            Label(title, systemImage: symbol)
-                .font(.body.weight(.semibold))
-                .frame(maxWidth: .infinity, minHeight: 30)
+    private func action(_ title: String, _ symbol: String, kind: ExportKind, id: String) -> some View {
+        Button { export(kind) } label: {
+            HStack(spacing: 8) {
+                if working == kind {
+                    ProgressView().tint(.white)
+                } else {
+                    Image(systemName: symbol)
+                }
+                Text(working == kind ? (isChinese ? "正在生成…" : "Preparing…") : title)
+            }
+            .font(.body.weight(.semibold))
+            .frame(maxWidth: .infinity, minHeight: 30)
         }
         .buttonStyle(.borderedProminent)
+        .disabled(working != nil && working != kind)
         .accessibilityIdentifier(id)
-    }
-
-    private func file(_ name: String) -> URL {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("GameStats", isDirectory: true)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir.appendingPathComponent(name)
     }
 }

@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 // PLAN (SPEC.md §4.3, from Things + Pixelmator; LEDGER PLN-*): the session's
 // blocks as sections of one list. Rows reorder by dragging within a block, move
@@ -68,6 +69,9 @@ struct PlanView: View {
     @State private var generating = false
     @State private var rationale: DrillPlanGenerator.PlanRationale?
     @State private var lookingAt: DrillItem?
+    @State private var addingPlays = false
+    @State private var addingRule = false
+    @State private var quickText: [PlanBlock: String] = [:]
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var guide: GuideSessionContext? { GuideSessionContext.make(session, programs: data.programs) }
@@ -80,7 +84,12 @@ struct PlanView: View {
         return out
     }
 
-    private var isEmpty: Bool { blocks.allSatisfy { session.curriculum[keyPath: $0.keyPath].isEmpty } }
+    private var showsPlays: Bool { data.sessionFormat(session) != .privateClient }
+
+    private var isEmpty: Bool {
+        blocks.allSatisfy { session.curriculum[keyPath: $0.keyPath].isEmpty }
+            && session.curriculum.plays.isEmpty && session.curriculum.rules.isEmpty
+    }
     private var canEdit: Bool { !SessionLifecycle.didNotHappen(session) }
 
     var body: some View {
@@ -114,6 +123,19 @@ struct PlanView: View {
                 .environmentObject(data)
         }
         .sheet(item: $lookingAt) { drill in DrillQuickLook(drill: drill) }
+        .sheet(isPresented: $addingPlays) {
+            AddPlaysSheet(existing: session.curriculum.plays) { refs in
+                change(tr("Add Plays", "添加战术")) { c in c.plays += refs }
+            }
+            .modelContainer(data.modelContainer)
+        }
+        .sheet(isPresented: $addingRule) {
+            AddRuleSheet(age: session.programId.flatMap { id in data.programs.first { $0.id == id } }
+                            .map { DrillPlanGenerator.libraryAge(for: $0.ageGroup) },
+                         existing: session.curriculum.rules) { rule in
+                change(tr("Add Rule", "添加规则")) { c in c.rules.append(rule) }
+            }
+        }
         .focusedSceneValue(\.planCommands, PlanCommands(
             addDrills: canEdit ? { adding = AddRequest(block: blocks.contains(.skills) ? .skills : .warmup) } : nil,
             generate: canEdit && guide == nil ? { generating = true } : nil,
@@ -136,6 +158,11 @@ struct PlanView: View {
             Spacer()
             if canEdit {
                 Menu {
+                    if showsPlays {
+                        Button(tr("Add Plays…", "添加战术…")) { addingPlays = true }
+                        Button(tr("Add a Rule…", "添加规则…")) { addingRule = true }
+                        Divider()
+                    }
                     ForEach(blocks) { block in
                         Button(tr("Add to \(block.title(for: session, guide: guide != nil))…",
                                   "添加到「\(block.title(for: session, guide: guide != nil))」…")) { adding = AddRequest(block: block) }
@@ -198,7 +225,15 @@ struct PlanView: View {
                     }
                     .onMove { from, to in move(in: block, from: from, to: to) }
                     .onDelete { offsets in remove(offsets.map { PlanItem(block: block, index: $0, drillId: ids[$0]) }) }
-                    if ids.isEmpty {
+                    if canEdit {
+                        TextField(tr("Quick text", "快速文本"), text: Binding(get: { quickText[block] ?? "" }, set: { quickText[block] = $0 }),
+                                  prompt: Text(tr("Type a drill and press Return", "输入训练名称，按回车")))
+                            .textFieldStyle(.plain)
+                            .font(.mac(.callout))
+                            .foregroundStyle(.secondary)
+                            .onSubmit { addQuickText(to: block) }
+                            .help(tr("Adds a private quick-note drill to this block", "在这一部分添加一条私人快速训练"))
+                    } else if ids.isEmpty {
                         Text(tr("Nothing here yet", "暂无"))
                             .font(.mac(.callout)).foregroundStyle(.tertiary)
                     }
@@ -218,6 +253,7 @@ struct PlanView: View {
                     }
                 }
             }
+            if showsPlays { playsSection }
         }
         .listStyle(.inset(alternatesRowBackgrounds: false))
         .onDeleteCommand { if canEdit { remove(Array(selection)) } }
@@ -232,6 +268,60 @@ struct PlanView: View {
             }
         } primaryAction: { items in
             if items.count == 1, let item = items.first, let drill = byId[item.drillId] { lookingAt = drill }
+        }
+    }
+
+    private var playsSection: some View {
+        let plays = session.curriculum.plays
+        let rules = session.curriculum.rules
+        return Section {
+            ForEach(Array(plays.enumerated()), id: \.offset) { index, ref in
+                Label(ref.name, systemImage: "sportscourt")
+                    .contextMenu {
+                        if canEdit {
+                            Button(tr("Move Up", "上移")) { change(tr("Reorder Plays", "调整战术顺序")) { $0.plays.move(fromOffsets: IndexSet(integer: index), toOffset: index - 1) } }
+                                .disabled(index == 0)
+                            Button(tr("Move Down", "下移")) { change(tr("Reorder Plays", "调整战术顺序")) { $0.plays.move(fromOffsets: IndexSet(integer: index), toOffset: index + 2) } }
+                                .disabled(index >= plays.count - 1)
+                            Divider()
+                            Button(tr("Remove from Plan", "从计划移除"), role: .destructive) {
+                                change(tr("Remove Play", "移除战术")) { $0.plays.remove(at: index) }
+                            }
+                        }
+                    }
+            }
+            .onMove { from, to in if canEdit { change(tr("Reorder Plays", "调整战术顺序")) { $0.plays.move(fromOffsets: from, toOffset: to) } } }
+            ForEach(rules) { rule in
+                VStack(alignment: .leading, spacing: 1) {
+                    Label(rule.title, systemImage: "list.bullet.clipboard")
+                    if let detail = rule.detail, !detail.isEmpty {
+                        Text(detail).font(.mac(.caption)).foregroundStyle(.secondary).lineLimit(2).padding(.leading, 24)
+                    }
+                }
+                .contextMenu {
+                    if canEdit {
+                        Button(tr("Remove Rule", "移除规则"), role: .destructive) {
+                            change(tr("Remove Rule", "移除规则")) { c in c.rules.removeAll { $0.id == rule.id } }
+                        }
+                    }
+                }
+            }
+            if plays.isEmpty && rules.isEmpty {
+                Text(tr("No plays or rules yet", "暂无战术或规则")).font(.mac(.callout)).foregroundStyle(.tertiary)
+            }
+        } header: {
+            HStack {
+                Label(tr("Plays & Rules", "战术与规则"), systemImage: "sportscourt")
+                Spacer()
+                if canEdit {
+                    Menu {
+                        Button(tr("Add Plays…", "添加战术…")) { addingPlays = true }
+                        Button(tr("Add a Rule…", "添加规则…")) { addingRule = true }
+                    } label: { Image(systemName: "plus") }
+                        .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+                        .help(tr("Add plays or a rule", "添加战术或规则"))
+                }
+            }
         }
     }
 
@@ -291,6 +381,8 @@ struct PlanView: View {
             now.curriculum.warmupDrillIds = before.warmupDrillIds
             now.curriculum.skillDrillIds = before.skillDrillIds
             now.curriculum.gameDrillIds = before.gameDrillIds
+            now.curriculum.plays = before.plays
+            now.curriculum.rules = before.rules
             dm.updateSessionEvent(now, keepLiveFields: true)
             _ = redo
         }
@@ -328,6 +420,21 @@ struct PlanView: View {
                 c[keyPath: block.keyPath].append(id)
             }
         }
+    }
+
+    private func addQuickText(to block: PlanBlock) {
+        let text = (quickText[block] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        let category: DrillCategory = switch block {
+        case .warmup: .warmup
+        case .skills: .skills
+        case .game: .cooldown
+        }
+        let drill = DrillItem.quickNote(text, category: category, minutes: block == .warmup ? 8 : 12,
+                                        ownerId: data.loggedInCoachId ?? data.coach.id)
+        data.addDrill(drill)
+        change(tr("Add Quick Text", "添加快速文本")) { c in c[keyPath: block.keyPath].append(drill.id) }
+        quickText[block] = ""
     }
 
     private func generate(_ options: DrillPlanGenerator.Options) {

@@ -427,11 +427,7 @@ struct SessionRuleSheet: View {
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
     /// Constraints a coach puts on a game, in the app's language.
-    private var common: [String] {
-        isChinese ? ["进攻3秒内出手", "不许运球", "不许抢断", "每人必须触球才能投篮", "只能用弱侧手运球", "投篮前至少传3次"]
-                  : ["3-second offense", "No dribble", "No steals", "Everyone touches the ball before a shot",
-                     "Weak hand only", "Three passes before a shot"]
-    }
+    private var common: [String] { SessionRule.common(chinese: isChinese) }
 
     private var libraryRules: [(ActivityAge, [LibraryActivity])] {
         let rules = ActivityLibrary.shared.items.filter(\.isRule)

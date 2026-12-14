@@ -246,6 +246,14 @@ struct SessionRule: Codable, Hashable, Identifiable {
     }
     var title: String { activity?.displayName ?? text }
     var detail: String? { activity?.localizedHowItRuns }
+
+    /// Constraints a coach often puts on a game, in the app's language (both
+    /// apps' rule sheets).
+    static func common(chinese: Bool) -> [String] {
+        chinese ? ["进攻3秒内出手", "不许运球", "不许抢断", "每人必须触球才能投篮", "只能用弱侧手运球", "投篮前至少传3次"]
+                : ["3-second offense", "No dribble", "No steals", "Everyone touches the ball before a shot",
+                   "Weak hand only", "Three passes before a shot"]
+    }
 }
 
 enum SessionEventStatus: String, Codable, CaseIterable {

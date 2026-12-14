@@ -1,5 +1,6 @@
 #if DEBUG && HOOPWISE_MACDEV
 import SwiftUI
+import SwiftData
 
 /// HOOPWISE_MAC_OPEN=selftest:<name> with HOOPWISE_MAC_DEMO=1 — runs a
 /// screen's write path through the same objects the screen uses, on the DEMO
@@ -162,6 +163,29 @@ enum MacSelfTest {
             check("classmates kept their marks", listedBefore.allSatisfy { stored().attendanceMark(for: $0) == session.attendanceMark(for: $0) })
             data.deleteStudent(data.students.first { $0.id == newcomer.id }!)
             check("scratch athlete gone", !data.students.contains { $0.id == newcomer.id })
+
+        case "plays":
+            guard var session = data.sessionEvents.filter({ $0.startTime < Date() && $0.programId != nil })
+                .max(by: { $0.startTime < $1.startTime }) else { log.append("FAIL no class session"); break }
+            let plays = (try? data.modelContainer.mainContext.fetch(FetchDescriptor<JournalPlay>())) ?? []
+            log.append("info \(plays.count) plays in the library")
+            if let play = plays.first {
+                session.curriculum.plays.append(play.planRef)
+            }
+            session.curriculum.rules.append(SessionRule(text: SessionRule.common(chinese: false)[1]))
+            data.updateSessionEvent(session, keepLiveFields: true)
+            let stored = data.sessionEvents.first { $0.id == session.id }!.curriculum
+            if let play = plays.first { check("play in the plan", stored.plays.contains { play.isNamed(by: $0) }) }
+            check("rule in the plan", stored.rules.contains { $0.text == "No dribble" })
+            let quick = DrillItem.quickNote("  Selftest quick drill ", category: .warmup, minutes: 8, ownerId: data.coach.id)
+            data.addDrill(quick)
+            var withQuick = data.sessionEvents.first { $0.id == session.id }!
+            withQuick.curriculum.warmupDrillIds.append(quick.id)
+            data.updateSessionEvent(withQuick, keepLiveFields: true)
+            let saved = data.drills.first { $0.id == quick.id }
+            check("quick text drill saved, private, trimmed", saved?.name == "Selftest quick drill" && saved?.tags.contains("quick-note") == true
+                  && saved?.tags.contains("visibility:private") == true)
+            check("quick text in the warm-up", data.sessionEvents.first { $0.id == session.id }!.curriculum.warmupDrillIds.last == quick.id)
 
         default:
             log.append("FAIL unknown selftest")
