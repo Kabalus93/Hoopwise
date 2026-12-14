@@ -389,6 +389,24 @@ enum MacSelfTest {
             }
             return
 
+        case "newsession":
+            guard let program = data.programs.first(where: { $0.programType != .privateSessions }) else { log.append("FAIL no class"); break }
+            let cal = Calendar.current
+            let base = cal.date(byAdding: .day, value: 60, to: cal.startOfDay(for: Date()))!
+            let start = cal.date(bySettingHour: 7, minute: 15, second: 0, of: base)!
+            let days = (0..<3).compactMap { cal.date(byAdding: .weekOfYear, value: $0, to: base) }
+            let made = data.addSessions(programId: program.id, type: .training, days: days, start: start, minutes: 45,
+                                        title: program.name, location: "Selftest Gym", organization: nil)
+            check("three made", made.count == 3)
+            check("one series", Set(made.compactMap { $0.session.seriesId }).count == 1)
+            check("at 07:15 for 45 min", made.allSatisfy { cal.component(.hour, from: $0.session.startTime) == 7 && cal.component(.minute, from: $0.session.startTime) == 15
+                && Int($0.session.endTime.timeIntervalSince($0.session.startTime) / 60) == 45 })
+            let again = data.addSessions(programId: program.id, type: .training, days: days, start: start, minutes: 45,
+                                         title: program.name, location: nil, organization: nil)
+            check("a repeat never doubles a time", again.isEmpty)
+            for r in made.reversed() { data.undoSessionCreation(r) }
+            check("undo removes them", !data.sessionEvents.contains { s in made.contains { $0.session.id == s.id } })
+
         default:
             log.append("FAIL unknown selftest")
         }

@@ -823,7 +823,6 @@ struct AddSessionOnboardingView: View {
             return
         }
         let cal = Calendar.current
-        let timeComps = cal.dateComponents([.hour, .minute], from: sessionStartTime)
         let dates = isRecurring ? generatedDates() : [cal.startOfDay(for: sessionDate)]
         let location = dataManager.locations.first(where: { $0.id == locationId })
 
@@ -838,33 +837,10 @@ struct AddSessionOnboardingView: View {
 
         // A batch is one series (Phase 2.2), so siblings resolve by identity
         // rather than by the structural fingerprint a rename would break.
-        let group: SessionCreation.Group = effectiveProgramId.map { .program($0) } ?? .unassigned
-        let seriesId: UUID? = dates.count > 1 ? UUID() : nil
-
-        // A repeating run never doubles a session the class already has at
-        // that day and time (it made same-day same-time pairs).
-        let taken: Set<Date> = Set(effectiveProgramId.map { id in
-            dataManager.sessionEvents.filter { $0.programId == id && !SessionLifecycle.didNotHappen($0) }.map(\.startTime)
-        } ?? [])
-        for day in dates {
-            let start = cal.date(bySettingHour: timeComps.hour ?? 18,
-                                 minute: timeComps.minute ?? 0,
-                                 second: 0, of: day) ?? day
-            if dates.count > 1, taken.contains(start) { continue }
-            dataManager.createSession(SessionCreation.Intent(
-                group: group,
-                sessionType: type,
-                start: start,
-                durationMinutes: sessionDurationMinutes,
-                title: title,
-                location: location?.name ?? inheritedVenue,
-                seriesId: seriesId,
-                createdByCoachId: dataManager.loggedInCoachId,
-                organization: organization ?? dataManager.organizationForNewRecords))
-        }
-        // A class on the Guide: the new sessions are matched to its phases
-        // and filled (they sat empty with a Generate Plan button).
-        if let id = effectiveProgramId { dataManager.guideFollowsScheduleChange(programId: id) }
+        dataManager.addSessions(programId: effectiveProgramId, type: type, days: dates, start: sessionStartTime,
+                                minutes: sessionDurationMinutes, title: title,
+                                location: location?.name ?? inheritedVenue,
+                                organization: organization ?? dataManager.organizationForNewRecords)
         dismiss()
     }
 

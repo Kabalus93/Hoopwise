@@ -63,6 +63,12 @@ struct MainWindow: View {
         }
         .onAppear {
             model.storedDestination = storedDestination
+            #if DEBUG
+            // HOOPWISE_MAC_PLACE=<place> opens a sidebar place (screenshots).
+            if let raw = ProcessInfo.processInfo.environment["HOOPWISE_MAC_PLACE"], let place = MacPlace(rawValue: raw) {
+                model.go(.place(place))
+            }
+            #endif
             if MainWindowRegistry.lastActive == nil || controlActiveState == .key { MainWindowRegistry.lastActive = model }
         }
         .onChange(of: model.destination) { _, _ in storedDestination = model.storedDestination }
@@ -116,7 +122,10 @@ struct PlaceView: View {
     let model: WindowModel
 
     var body: some View {
-        WelcomeView(model: model)
+        switch place {
+        case .calendar: CalendarPage(model: model)
+        default: WelcomeView(model: model)
+        }
     }
 }
 

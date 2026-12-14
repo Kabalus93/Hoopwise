@@ -112,3 +112,32 @@ extension SwiftDataManager {
         updateSessionEvent(stored, keepLiveFields: true)
     }
 }
+
+extension SwiftDataManager {
+    /// Add Session (both apps; lifted from the iPhone's flow): one session on
+    /// each of `days` at `start`'s clock time, one series when there are
+    /// several, never a second session of the class at a day and time it
+    /// already has; a class on the Guide is matched and filled afterwards.
+    @discardableResult
+    func addSessions(programId: UUID?, type: SessionType, days: [Date], start: Date, minutes: Int,
+                     title: String, location: String?, organization: UUID?,
+                     calendar cal: Calendar = .current) -> [SessionCreationResult] {
+        let clock = cal.dateComponents([.hour, .minute], from: start)
+        let group: SessionCreation.Group = programId.map { .program($0) } ?? .unassigned
+        let seriesId: UUID? = days.count > 1 ? UUID() : nil
+        let taken: Set<Date> = Set(programId.map { id in
+            sessionEvents.filter { $0.programId == id && !SessionLifecycle.didNotHappen($0) }.map(\.startTime)
+        } ?? [])
+        var made: [SessionCreationResult] = []
+        for day in days {
+            let when = cal.date(bySettingHour: clock.hour ?? 18, minute: clock.minute ?? 0, second: 0, of: day) ?? day
+            if days.count > 1, taken.contains(when) { continue }
+            made.append(createSession(SessionCreation.Intent(
+                group: group, sessionType: type, start: when, durationMinutes: minutes,
+                title: title, location: location, seriesId: seriesId,
+                createdByCoachId: loggedInCoachId, organization: organization)))
+        }
+        if let programId { guideFollowsScheduleChange(programId: programId) }
+        return made
+    }
+}

@@ -7,6 +7,7 @@ struct HoopwiseCommands: Commands {
     @ObservedObject var data: DataManager
     @ObservedObject var language: LocalizationManager
     @FocusedValue(\.windowModel) private var window
+    @FocusedValue(\.calendarCommands) private var calendar
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
@@ -16,6 +17,12 @@ struct HoopwiseCommands: Commands {
 
         // FILE
         CommandGroup(replacing: .newItem) {
+            Button(tr("New Session…", "新建课程…")) {
+                if let calendar { calendar.newSession() } else { window?.go(.place(.calendar)); window?.pendingNewSession = true }
+            }
+            .keyboardShortcut("n")
+            .disabled(window == nil && calendar == nil)
+            Divider()
             Button(tr("New Window", "新建窗口")) { openWindow(id: HoopwiseMacApp.mainWindowId) }
                 .keyboardShortcut("n", modifiers: [.command, .option])
             Button(tr("New Tab", "新建标签页")) { MacTabs.newTab(openWindow: openWindow) }
@@ -32,8 +39,27 @@ struct HoopwiseCommands: Commands {
                 .disabled(window == nil)
         }
 
+        // VIEW ▸ the calendar's scale (enabled with the calendar in front).
+        CommandGroup(after: .toolbar) {
+            Divider()
+            ForEach(Array(CalendarScale.allCases.enumerated()), id: \.element) { i, scale in
+                Button(scale.title) { calendar?.setScale(scale) }
+                    .keyboardShortcut(KeyEquivalent(Character("\(i + 1)")), modifiers: [.command, .option])
+                    .disabled(calendar == nil)
+            }
+            Button(tr("Previous", "上一页")) { calendar?.step(-1) }
+                .keyboardShortcut(.leftArrow, modifiers: .command).disabled(calendar == nil)
+            Button(tr("Next", "下一页")) { calendar?.step(1) }
+                .keyboardShortcut(.rightArrow, modifiers: .command).disabled(calendar == nil)
+        }
+
         // GO
         CommandMenu(tr("Go", "前往")) {
+            Button(tr("Today", "今天")) {
+                if let calendar { calendar.today() } else { window?.go(.place(.calendar)) }
+            }
+            .keyboardShortcut("t", modifiers: [.command, .option])
+            .disabled(window == nil && calendar == nil)
             Button(tr("Back", "后退")) { window?.goBack() }
                 .keyboardShortcut("[")
                 .disabled(!(window?.canGoBack ?? false))

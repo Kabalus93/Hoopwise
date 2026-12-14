@@ -29,6 +29,8 @@ final class WindowModel {
     private(set) var forward: [MacDestination] = []
     var paletteShown = false
     var inspectorShown = true
+    /// File ▸ New Session from anywhere: the calendar opens and asks.
+    var pendingNewSession = false
 
     /// Moves to a destination, keeping history (Go ▸ Back / Forward, ⌘[ ⌘]).
     func go(_ next: MacDestination?) {

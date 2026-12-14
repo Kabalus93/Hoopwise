@@ -148,24 +148,24 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| CAL-001 | Calendar: week strip + day's session list | screen | FlightySessionRootView.swift FlightySessionsCalendarView | all | | open |
-| CAL-002 | Mac wide layout (≥ 820 pt): month grid on the left, day list on the right | screen | FlightySessionsCalendarView.calendarMaster | Mac-catalyst | id calendar.macLayout; arrows step by month | open (Mac today) |
-| CAL-003 | Month/year title button toggles week strip ⇄ full month grid | action | calendarHeader | all | | open |
-| CAL-004 | "Today" button (shown when another day selected) | action | calendarHeader goToToday | all | | open |
-| CAL-005 | ‹ › previous/next week (month on Mac wide) | action | calendarHeader navigateWeek | all | | open |
-| CAL-006 | Week strip is a paged horizontal scroll (±520 weeks); swipe moves the selected day by a week | gesture | weekStrip | all | id calendar.weekScroll | open |
-| CAL-007 | Day cell tap selects day; up to 3 format-coloured dots + "+" | action | appleDayCell | all | today filled circle | open |
-| CAL-008 | Day list header: date · Today · "N sessions" | state | sessionsListView | all | | open |
-| CAL-009 | Empty day "No Sessions — Nothing scheduled…" | state | sessionsListView ContentUnavailableView | all | | open |
-| CAL-010 | "Add Session" row → Add Session flow (date preset to selected day) | action | sessionsListView | phone/iPad (hidden on Mac) | AddSessionOnboardingView | open (Mac form) |
-| CAL-011 | ⌘N / Mac New Session button opens Add Session sheet | shortcut | onReceive hoopwiseOpenAddSession | Mac-catalyst | | open (Mac today) |
-| CAL-012 | Session row → Session page | action | sessionListRow | all | CompactSessionRow: colour bar, status (NOW pulse, ended-open, completed, SKIPPED, CANCELLED strike), notes icon (calendar.row.notes), class name only if title lacks it, expected headcount | open |
-| CAL-013 | Swipe (trailing): Delete | gesture | sessionListRow swipeActions | phone/iPad | confirms first | open (Mac form) |
+| CAL-001 | Calendar: week strip + day's session list | screen | FlightySessionRootView.swift FlightySessionsCalendarView | all | | done (Mac): Day · Week · Month, class filter pane, inspector |
+| CAL-002 | Mac wide layout (≥ 820 pt): month grid on the left, day list on the right | screen | FlightySessionsCalendarView.calendarMaster | Mac-catalyst | id calendar.macLayout; arrows step by month | done (Mac): replaced by Day/Week/Month + mini-month |
+| CAL-003 | Month/year title button toggles week strip ⇄ full month grid | action | calendarHeader | all | | done (Mac): scale picker, ⌥⌘1–3 |
+| CAL-004 | "Today" button (shown when another day selected) | action | calendarHeader goToToday | all | | done (Mac): Today ⌥⌘T |
+| CAL-005 | ‹ › previous/next week (month on Mac wide) | action | calendarHeader navigateWeek | all | | done (Mac): ‹ › and ⌘← ⌘→ |
+| CAL-006 | Week strip is a paged horizontal scroll (±520 weeks); swipe moves the selected day by a week | gesture | weekStrip | all | id calendar.weekScroll | done (Mac): ‹ › / ⌘← ⌘→ (no swipe strip) |
+| CAL-007 | Day cell tap selects day; up to 3 format-coloured dots + "+" | action | appleDayCell | all | today filled circle | done (Mac): month cells list the day's sessions |
+| CAL-008 | Day list header: date · Today · "N sessions" | state | sessionsListView | all | | done (Mac): Day view and the inspector |
+| CAL-009 | Empty day "No Sessions — Nothing scheduled…" | state | sessionsListView ContentUnavailableView | all | | done (Mac): empty days stay empty; double-click adds |
+| CAL-010 | "Add Session" row → Add Session flow (date preset to selected day) | action | sessionsListView | phone/iPad (hidden on Mac) | AddSessionOnboardingView | done (Mac): New Session sheet; double-click an empty day or hour |
+| CAL-011 | ⌘N / Mac New Session button opens Add Session sheet | shortcut | onReceive hoopwiseOpenAddSession | Mac-catalyst | | done (Mac): ⌘N (from anywhere: opens the calendar) |
+| CAL-012 | Session row → Session page | action | sessionListRow | all | CompactSessionRow: colour bar, status (NOW pulse, ended-open, completed, SKIPPED, CANCELLED strike), notes icon (calendar.row.notes), class name only if title lacks it, expected headcount | done (Mac): double-click opens; Open in New Window |
+| CAL-013 | Swipe (trailing): Delete | gesture | sessionListRow swipeActions | phone/iPad | confirms first | done (Mac): menu ▸ Delete Session… |
 | CAL-014 | Swipe (trailing): Delete Upcoming (series, >1 ahead) | gesture | sessionListRow swipeActions | phone/iPad | | open (Mac form) |
-| CAL-015 | Context menu: Delete Session / Delete Upcoming in Series (N) | menu | sessionListRow contextMenu | all | | open |
-| CAL-016 | Delete confirmation dialog: says what goes (attendance/games/notes, refund) or "held sessions stay" for series | state | sessionListRow confirmationDialog | all | deleteSessionEvent / deleteRecurringSeries (only unstarted scheduled) | open |
-| CAL-017 | Mac right-click menu on row: Open, Mark Everyone Present (confirmed), Copy Details | menu | `.sessionMacMenu` Views/Components/MacMenus.swift | Mac-catalyst | via setStudentAttendanceStates | open (Mac today) |
-| CAL-018 | Menu "Today" (⌘T) resets selected day | shortcut | FlightySessionsCalendarView onMacMenu(.today) | Mac-catalyst | | open (Mac today) |
+| CAL-015 | Context menu: Delete Session / Delete Upcoming in Series (N) | menu | sessionListRow contextMenu | all | | part (Mac): Delete Session; Delete Upcoming in Series next |
+| CAL-016 | Delete confirmation dialog: says what goes (attendance/games/notes, refund) or "held sessions stay" for series | state | sessionListRow confirmationDialog | all | deleteSessionEvent / deleteRecurringSeries (only unstarted scheduled) | part (Mac): the single-session words |
+| CAL-017 | Mac right-click menu on row: Open, Mark Everyone Present (confirmed), Copy Details | menu | `.sessionMacMenu` Views/Components/MacMenus.swift | Mac-catalyst | via setStudentAttendanceStates | part (Mac): Open, Open in New Window, Copy Details |
+| CAL-018 | Menu "Today" (⌘T) resets selected day | shortcut | FlightySessionsCalendarView onMacMenu(.today) | Mac-catalyst | | done (Mac) |
 
 ## Session page · frame, header, ⋯ menu, lifecycle
 

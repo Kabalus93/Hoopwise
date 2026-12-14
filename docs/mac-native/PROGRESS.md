@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session: Roll Call, Notes, Plan core done (see below); next its remaining parts |
+| 4. Screens in order | Session done for its slot; Calendar done; next Athletes |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -114,3 +114,19 @@ commit that builds and passes (D7).
   special cards (team practice, game plan — with Teams / Game Day — the shot
   chart court map,
   breakdown and share card, the station's sort menu).
+
+## Step 4 · Calendar (14 Dec 2026)
+
+- Mac: the Calendar place (⌘2): Day · Week · Month (⌥⌘1–3), ‹ Today › (⌘← ⌘→,
+  ⌥⌘T), a filter pane (mini-month, classes and kinds as checkboxes), events
+  in the class colour (struck when they did not happen), drag to move and
+  the lower edge to change the length in Day / Week (one undo step each),
+  double-click an empty day or hour for New Session, an inspector (⌥⌘I).
+  New Session (⌘N from anywhere) goes through `addSessions` — the Add Session
+  creation loop, now shared and called by the iPhone flow too.
+- Checked: newsession self-test (a weekly run is one series, a repeat never
+  doubles a time, undo removes them); both apps build; 955 unit tests pass;
+  evidence calendar-*.png. Drag to move / resize not driven by a pointer
+  here (no computer use on the dev copy).
+- Open: Delete Upcoming in Series, Mark Everyone Present from the event menu,
+  drag between classes asking about the class's rule.
