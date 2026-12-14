@@ -1,0 +1,40 @@
+# Decisions log
+
+Reversible choices taken without the coach, with the reason. Newest last.
+
+**D1 — 14 Dec 2026. The branch starts from `claude/player-study`, not `main`.**
+The brief says "new branch off main". `main` is 93 commits behind
+`claude/player-study` (Film Study, two organizations, quarters, Game Day and the
+rest). A branch from `main` would start without most of today's features, and
+the parity ledger would be taken from code the coach no longer runs.
+`claude/mac-native` was created at 6b5f5da, which contains `main`. Reversible:
+the branch can be rebased onto `main` once `main` catches up.
+
+**D2 — 14 Dec 2026. The branch was created without checking it out.**
+Another Claude session was working in this checkout at the time (committing on
+`claude/player-study` and archiving TestFlight build 310). Switching branches
+under it would have sent its next commit to the wrong branch. Step 1 writes only
+documents, so they are written in `docs/mac-native/` and committed onto
+`claude/mac-native` without moving HEAD (a separate index and `git commit-tree`).
+From step 3 the work needs the branch checked out; that waits for a quiet
+checkout and is coordinated, never forced.
+
+**D3 — 14 Dec 2026. Development builds of the native app never touch live data.**
+Debug `HoopwiseMac` uses bundle ID `OKTO.SAMp.macdev`, no iCloud entitlement,
+its own sandbox, and opens a copy of a full store (the 11 Dec iPhone backup)
+with CloudKit off. Same bundle ID would share the live store, the preferences
+and the keychain with the coach's own Mac app (CLAUDE.md records a demo copy
+overwriting his academy name that way). Release uses OKTO.SAMp.
+
+**D4 — 14 Dec 2026. Real athletes stay out of the evidence screenshots.**
+Smoothness and correctness are checked on the full-size copy; the screenshots
+saved to docs/mac-native/evidence/ are taken on the demo store (sample season),
+because the evidence folder is committed and his athletes are children.
+
+**D5 — 14 Dec 2026. Shared code is a shared source folder, not a framework**
+(proposed; confirmed or reversed in the question batch, Q 1). See AUDIT.md §2.
+
+**D6 — 14 Dec 2026. Ink keeps PencilKit's data format.**
+macOS has `PKDrawing` and `PKStroke` but no `PKCanvasView`. Stored play ink,
+annotations and legacy court diagrams are PKDrawing data, so the Mac draws ink
+with its own canvas and reads / writes PKDrawing. Nothing stored changes.
