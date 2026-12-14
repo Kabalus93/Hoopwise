@@ -75,7 +75,7 @@ struct ReelSendSheet: View {
                 }
             }
             .navigationTitle(isChinese ? "发送完成的剪辑" : "Send the finished reel")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "关闭" : "Close") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -174,15 +174,27 @@ struct ReelExportSheet: View {
                 }
                 if working { Section { HStack { ProgressView(); Text(isChinese ? "正在制作视频…" : "Making the video…") } } }
                 if let outcome { Section { Text(outcome).font(.footnote) } }
+                #if !canImport(UIKit)
+                if let shared {
+                    Section {
+                        ShareLink(item: shared) { Label(isChinese ? "分享视频…" : "Share the Video…", systemImage: "square.and.arrow.up") }
+                            .accessibilityIdentifier("reel.export.shareLink")
+                    }
+                }
+                #endif
             }
+            .formStyle(.grouped)
             .navigationTitle(isChinese ? "导出" : "Export")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(isChinese ? "完成" : "Done") { dismiss() } } }
+            #if canImport(UIKit)
             .sheet(item: Binding(get: { shared.map { SharedFile(url: $0) } }, set: { if $0 == nil { shared = nil } })) { file in
                 ShareSheet(items: [file.url])
             }
+            #endif
         }
         .presentationDetents([.medium, .large])
+        .macSheetSize(width: 460, height: 460)
     }
 
     private struct SharedFile: Identifiable { let url: URL; var id: String { url.path } }
@@ -208,44 +220,4 @@ struct ReelExportSheet: View {
     }
 }
 
-/// The reels sent (linked) to a place, on that place's page.
-struct ReelsSentCard: View {
-    let kind: FilmTag.Kind
-    let ref: String
-    var aspect: UUID? = nil
-    @EnvironmentObject var dataManager: DataManager
-
-    var body: some View {
-        let reels = ReelStore.shared.reels(sentTo: kind, ref: ref, aspect: aspect)
-        if !reels.isEmpty {
-            VStack(alignment: .leading, spacing: 10) {
-                Label {
-                    Text(isChinese ? "剪辑" : "REELS").font(.caption2.weight(.bold)).monospaced()
-                } icon: { Image(systemName: "film.stack").font(.caption) }
-                .foregroundStyle(Color.accentColor)
-                ForEach(reels) { reel in
-                    NavigationLink(destination: ReelScreen(reelId: reel.id).environmentObject(dataManager)) {
-                        HStack(spacing: 10) {
-                            Image(systemName: "play.rectangle.fill").font(.title3).foregroundStyle(Color.accentColor)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(reel.title).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
-                                Text(FilmStudy.length(reel.duration) + " · " + (isChinese ? "\(reel.clips.count) 个片段" : "\(reel.clips.count) clips"))
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.tertiary)
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("reels.sent.row")
-                }
-            }
-            .padding(18)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .filmGlass(.regular, in: .rect(cornerRadius: 22))
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("reels.sent")
-        }
-    }
-}
+// ReelsSentCard (iPhone and iPad pages) lives in Hoopwise/Views/Hub/ReelEditor.swift.

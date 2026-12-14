@@ -1063,6 +1063,63 @@ enum MacSelfTest {
             if let t = data.teams.first(where: { $0.id == team.id }) { data.deleteTeam(t) }
             check("cleaned up", !data.teams.contains { $0.id == team.id } && !data.sessionEvents.contains { $0.curriculum.teamId == team.id })
 
+        case "film":
+            // A film from a synthetic Photos entry (nothing touches the real
+            // library): clips cut and filed under a play, a drill and a studied
+            // player's aspect (linked clips follow a re-trim and leave on
+            // delete), recent and counts, a reel from two clips with a moment and
+            // a freeze, the studied player's cues, everything removed.
+            let entry = VaultPhoto(localId: "selftest-film-\(UUID().uuidString)", cloudId: nil, addedAt: Date())
+            let film = StudyFilm(media: entry, title: "Selftest Film", kind: .game, duration: 60)
+            data.addFilm(film)
+            check("film added", data.studyFilm(film.id)?.title == "Selftest Film")
+            let context = data.modelContainer.mainContext
+            let plays = (try? context.fetch(FetchDescriptor<JournalPlay>())) ?? []
+            guard let play = plays.first, let drill = data.drills.first(where: { !$0.isHiddenFromLibrary }) else { check("a play and a drill", false); break }
+            var player = StudyPlayer(name: "Selftest Guard")
+            player = PlayerStudy.adding(aspect: "Jump shot", skill: "shooting", to: player)
+            data.addStudyPlayer(player)
+            guard let aspect = data.studyPlayers.first(where: { $0.id == player.id })?.aspects.first else { check("aspect", false); break }
+            let tags = [FilmTag(kind: .play, ref: play.planRef.key, label: play.name),
+                        FilmTag(kind: .drill, ref: drill.id.uuidString, label: drill.localizedName),
+                        FilmTag(kind: .study, ref: player.id.uuidString, aspect: aspect.id, label: "Selftest Guard · Jump shot")]
+            let cut = FilmCut(name: "Selftest clip", start: 10, end: 14, tags: tags, result: .make)
+            data.saveCut(cut, in: film.id)
+            check("cut kept on the film", data.studyFilm(film.id)?.cut(cut.id)?.end == 14)
+            check("filed: play footage", data.clips(of: .play(play.planRef.key)).contains { $0.id == cut.id })
+            check("filed: drill clips", data.clips(of: .drill(drill.id)).contains { $0.id == cut.id })
+            check("filed: the studied aspect", data.clips(of: .study(player: player.id, aspect: aspect.id)).contains { $0.id == cut.id })
+            var retrim = cut; retrim.start = 12; retrim.end = 18
+            data.saveCut(retrim, in: film.id)
+            check("a re-trim follows into the play", data.clips(of: .play(play.planRef.key)).first { $0.id == cut.id }?.trim?.end == 18)
+            var fewer = retrim; fewer.tags = [tags[0]]
+            data.saveCut(fewer, in: film.id)
+            check("untagged: leaves the drill, stays on the play", !data.clips(of: .drill(drill.id)).contains { $0.id == cut.id }
+                  && data.clips(of: .play(play.planRef.key)).contains { $0.id == cut.id })
+            let second = FilmCut(name: "Selftest two", start: 30, end: 33, tags: [])
+            data.saveCut(second, in: film.id)
+            check("recently filed lists the tagged clip", FilmStudy.recent(data.studyFilms).contains { $0.cut.id == cut.id })
+            check("counts by play", FilmStudy.counts(of: .play, in: data.studyFilms)[play.planRef.key] ?? 0 >= 1)
+            guard let stored = data.studyFilm(film.id), let c1 = stored.cut(cut.id), let c2 = stored.cut(second.id) else { check("cuts", false); break }
+            var reel = StudyReel(title: "Selftest Reel", clips: [ReelClip(cut: c1, of: stored), ReelClip(cut: c2, of: stored)])
+            reel.moments = [ReelMoment(name: "Read", time: 2)]
+            data.addReel(reel)
+            data.setReel(reel.id) { r in r.clips[0].freezes = [ReelFreeze(at: 13, hold: 2)] }
+            let length = data.studyReel(reel.id)?.duration ?? 0
+            check("reel length = clips + freeze (\(length))", abs(length - (6 + 3 + 2)) < 0.01)
+            let timeline = ReelTimeline(data.studyReel(reel.id)!)
+            check("reel second 5 = film second 15 after the freeze; second 9 is clip two",
+                  abs((timeline.filmTime(at: 5, in: data.studyReel(reel.id)!) ?? 0) - 15) < 0.05 && timeline.clipIndex(at: 9) == 1)
+            data.setStudyPlayer(player.id) { p in p.aspects[0].cues = ["Feet set early", "Hold the follow-through"] }
+            check("cues kept", data.studyPlayers.first { $0.id == player.id }?.aspects.first?.cues.count == 2)
+            data.deleteCut(cut.id, in: film.id)
+            check("delete unfiles everywhere", !data.clips(of: .play(play.planRef.key)).contains { $0.id == cut.id }
+                  && !data.clips(of: .study(player: player.id, aspect: aspect.id)).contains { $0.id == cut.id })
+            data.deleteReel(reel.id)
+            data.deleteFilm(film.id)
+            data.deleteStudyPlayer(player.id)
+            check("cleaned up", data.studyFilm(film.id) == nil && data.studyReel(reel.id) == nil && !data.studyPlayers.contains { $0.id == player.id })
+
         case "playsheet":
             // The shared A4 play sheet drawn on the Mac: pages, text kept as
             // text, one file a player, the long picture.
@@ -1200,6 +1257,103 @@ enum MacTeamDemo {
                 start: start, durationMinutes: 75, title: "Demo Hawks Practice", roster: athletes.map(\.id),
                 curriculum: c, actualAttendeeIds: athletes.prefix(6).map(\.id)))
         }
+    }
+}
+
+/// HOOPWISE_MAC_DEMO_FILM=1 (demo store only): a 12-second film generated in
+/// the app's temporary folder (a court colour, a moving ball, a running
+/// clock — never Photos), registered as a DEBUG asset, then a film "Demo game
+/// film" with three clips filed under a play and a studied player, the player
+/// "Demo Guard" (jump shot, footwork; cues) and a reel of two clips with a
+/// freeze, an arrow and a moment. =clear removes them.
+@MainActor
+enum MacFilmDemo {
+    static let filmId = UUID(uuidString: "5A301E00-0000-4000-8000-00000000F11A")!
+    static let reelId = UUID(uuidString: "5A301E00-0000-4000-8000-00000000F11B")!
+    static let playerId = UUID(uuidString: "5A301E00-0000-4000-8000-00000000F11C")!
+    static let media = VaultPhoto(localId: "demo-film", cloudId: nil, addedAt: Date())
+    static var opened = false
+
+    static func apply(data: DataManager) async {
+        guard MacDevStore.isDemo, let mode = ProcessInfo.processInfo.environment["HOOPWISE_MAC_DEMO_FILM"] else { return }
+        if mode == "clear" {
+            data.deleteReel(reelId); data.deleteFilm(filmId); data.deleteStudyPlayer(playerId)
+            return
+        }
+        guard let url = try? await makeFilm() else { return }
+        ReelComposition.debugAssets[media.localId] = AVURLAsset(url: url)
+        guard data.studyFilm(filmId) == nil else { return }
+        var player = StudyPlayer(id: playerId, name: "Demo Guard", detail: "Point guard · film study", signature: "Changes pace off two feet")
+        player = PlayerStudy.adding(aspect: "Jump shot", skill: "shooting", to: player)
+        player = PlayerStudy.adding(aspect: "Footwork", skill: "footwork", to: player)
+        player.aspects[0].cues = ["Feet set before the catch", "Hold the follow-through"]
+        data.addStudyPlayer(player)
+        data.addFilm(StudyFilm(id: filmId, media: media, title: "Demo game film", kind: .game, duration: 12))
+        let plays = (try? data.modelContainer.mainContext.fetch(FetchDescriptor<JournalPlay>())) ?? []
+        let jump = data.studyPlayers.first { $0.id == playerId }?.aspects.first
+        var tags: [FilmTag] = []
+        if let play = plays.first(where: { $0.starterKey == "horns" }) ?? plays.first {
+            tags.append(FilmTag(kind: .play, ref: play.planRef.key, label: play.name))
+        }
+        if let jump { tags.append(FilmTag(kind: .study, ref: playerId.uuidString, aspect: jump.id, label: "Demo Guard · Jump shot")) }
+        let cuts = [FilmCut(name: "Pick and roll, read the drop", start: 1, end: 4.5, tags: tags, result: .make),
+                    FilmCut(name: "Pull-up off the screen", start: 5.5, end: 8, tags: Array(tags.suffix(1)), result: .miss),
+                    FilmCut(name: "Transition kick-ahead", start: 9, end: 11.5, tags: [], result: .turnover)]
+        for c in cuts { data.saveCut(c, in: filmId) }
+        guard let film = data.studyFilm(filmId), let c1 = film.cut(cuts[0].id), let c2 = film.cut(cuts[1].id) else { return }
+        var first = ReelClip(cut: c1, of: film)
+        let arrow = ReelDrawing(kind: .arrow, points: [ReelPoint(0.25, 0.75), ReelPoint(0.45, 0.5), ReelPoint(0.7, 0.35)],
+                                color: ReelColors.yellow, arrow: .cut)
+        first.freezes = [ReelFreeze(at: 2.5, hold: 2, drawings: [arrow])]
+        var reel = StudyReel(id: reelId, title: "Demo Guard · reads", clips: [first, ReelClip(cut: c2, of: film)])
+        reel.moments = [ReelMoment(name: "The read", time: 1.4)]
+        data.addReel(reel)
+    }
+
+    /// 12 s, 1280×720, 30 fps: a court green, a ball crossing, a clock bar.
+    private static func makeFilm() async throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("demo-film.mov")
+        if FileManager.default.fileExists(atPath: url.path) { return url }
+        let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
+        let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
+            AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: 1280, AVVideoHeightKey: 720,
+        ])
+        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
+            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+            kCVPixelBufferWidthKey as String: 1280, kCVPixelBufferHeightKey as String: 720,
+        ])
+        writer.add(input)
+        writer.startWriting()
+        writer.startSession(atSourceTime: .zero)
+        let frames = 360
+        for i in 0..<frames {
+            while !input.isReadyForMoreMediaData { try await Task.sleep(for: .milliseconds(5)) }
+            guard let pool = adaptor.pixelBufferPool else { break }
+            var buffer: CVPixelBuffer?
+            CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer)
+            guard let buffer else { break }
+            CVPixelBufferLockBaseAddress(buffer, [])
+            if let ctx = CGContext(data: CVPixelBufferGetBaseAddress(buffer), width: 1280, height: 720, bitsPerComponent: 8,
+                                   bytesPerRow: CVPixelBufferGetBytesPerRow(buffer), space: CGColorSpaceCreateDeviceRGB(),
+                                   bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue) {
+                let t = Double(i) / Double(frames)
+                ctx.setFillColor(CGColor(red: 0.62, green: 0.42, blue: 0.24, alpha: 1)); ctx.fill(CGRect(x: 0, y: 0, width: 1280, height: 720))
+                ctx.setStrokeColor(CGColor(gray: 1, alpha: 0.85)); ctx.setLineWidth(6)
+                ctx.stroke(CGRect(x: 60, y: 60, width: 1160, height: 600))
+                ctx.strokeEllipse(in: CGRect(x: 540, y: 260, width: 200, height: 200))
+                ctx.move(to: CGPoint(x: 640, y: 60)); ctx.addLine(to: CGPoint(x: 640, y: 660)); ctx.strokePath()
+                let x = 120 + 1040 * t, y = 360 + 180 * sin(t * .pi * 6)
+                ctx.setFillColor(CGColor(red: 0.95, green: 0.5, blue: 0.1, alpha: 1))
+                ctx.fillEllipse(in: CGRect(x: x - 26, y: y - 26, width: 52, height: 52))
+                ctx.setFillColor(CGColor(gray: 0, alpha: 0.6)); ctx.fill(CGRect(x: 0, y: 0, width: 1280, height: 24))
+                ctx.setFillColor(CGColor(red: 0.2, green: 0.6, blue: 1, alpha: 1)); ctx.fill(CGRect(x: 0, y: 0, width: 1280 * t, height: 24))
+            }
+            CVPixelBufferUnlockBaseAddress(buffer, [])
+            adaptor.append(buffer, withPresentationTime: CMTime(value: CMTimeValue(i), timescale: 30))
+        }
+        input.markAsFinished()
+        await writer.finishWriting()
+        return url
     }
 }
 #endif

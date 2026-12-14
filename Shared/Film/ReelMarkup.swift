@@ -539,10 +539,12 @@ final class ReelVoiceRecorder {
 
     /// Starts recording; the reel's place it starts at is kept.
     func start(at reelTime: Double) -> Bool {
-        let session = AVAudioSession.sharedInstance()
         do {
+            #if canImport(UIKit)
+            let session = AVAudioSession.sharedInstance()
             try session.setCategory(.playAndRecord, mode: .spokenAudio, options: [.defaultToSpeaker, .allowBluetoothHFP])
             try session.setActive(true)
+            #endif
             try? FileManager.default.removeItem(at: url)
             let settings: [String: Any] = [
                 AVFormatIDKey: kAudioFormatMPEG4AAC,
@@ -578,7 +580,9 @@ final class ReelVoiceRecorder {
         meter?.invalidate(); meter = nil
         self.recorder = nil
         isRecording = false
+        #if canImport(UIKit)
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
+        #endif
         guard length > 0.3, let data = try? Data(contentsOf: url) else { return nil }
         return (data, min(length, Reels.longestVoice))
     }

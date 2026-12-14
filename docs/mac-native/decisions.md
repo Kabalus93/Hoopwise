@@ -84,3 +84,13 @@ the place (All Teams goes back), as a play does in Plays; its breakdown, a
 player's page and the Game Day form are sheets over it, because each is one
 task finished before going back to the team. The play itself still opens in
 its own editor window.
+
+**D13 — 14 Dec 2026. The reel editor is one implementation for iPad and Mac.**
+The iPad's reel editor (picture, transport, inspector, four-lane timeline,
+mark-up, voice, export, send) is already the layout SPEC.md §4.12 asks of the
+Mac, written in SwiftUI with four iOS-only calls. Rewriting ~2,300 lines for
+the Mac would make two editors that drift. It moved to Shared/Film/ with those
+four calls in platform branches (title display mode, the film-room glass, the
+audio session, the cutting screen — a window on the Mac); the iPhone and iPad
+compile the same views as before. The Mac's own film library, cutting window
+and studied-player page are written for the Mac.

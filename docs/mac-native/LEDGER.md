@@ -1072,108 +1072,108 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| FLM-001 | Film Study home (intro line; main column + "Where your clips live" panel beside it ≥900 pt) | screen | Views/Hub/FilmStudyViews.swift:29 `FilmStudyScreen` | all | From Hub card, Mac sidebar place 10, deep link | open |
-| FLM-002 | Import film (videos from Photos; refs only, never copied) | action | FilmStudyViews.swift:114 `film.import` | all | | open |
-| FLM-003 | Mac: Import menu From Photos… / From Files… (files imported into Photos) | action | FilmStudyViews.swift:101 | Mac-catalyst | | open (Mac today) |
-| FLM-004 | Empty state with Import film | state | FilmStudyViews.swift:133 `film.import.empty` | all | | open |
-| FLM-005 | Films grid (FilmCard: frame, title, kind, length, cut count badges) → cutting screen | action | FilmStudyViews.swift:147,294 `film.card` | all | | open |
-| FLM-006 | Recently filed cuts list → film's cutting screen | action | FilmStudyViews.swift:158 `film.recent` | all | | open |
-| FLM-007 | Continue editing: reel cards → reel editor/watch | action | FilmStudyViews.swift:190,255 `reel.card` | all | | open |
-| FLM-008 | New reel | action | FilmStudyViews.swift:178 `reel.new` | all | | open |
-| FLM-009 | WHERE YOUR CLIPS LIVE panel: segmented Players · Athletes · Plays · Drills | setting | FilmStudyViews.swift:392 `film.places.tab` | all | @AppStorage `film.places.tab` | open |
-| FLM-010 | Players tab: studied players → StudyPlayerPage; Add a player | action | FilmStudyViews.swift:436,443 `film.places.player`, `study.new` | all | | open |
-| FLM-011 | Athletes / Plays / Drills tabs: rows with clip counts → profile / play page / drill page | action | FilmStudyViews.swift:462,477,493 | all | empty text per tab | open |
-| FLM-012 | Film tag chip (kind colour + label) | state | FilmStudyViews.swift:337 `FilmTagChip` | all | | open |
-| FLM-013 | Photos access prompt (thumbnails need access) | state | FilmStudyViews.swift (access) | all | | open |
+| FLM-001 | Film Study home (intro line; main column + "Where your clips live" panel beside it ≥900 pt) | screen | Views/Hub/FilmStudyViews.swift:29 `FilmStudyScreen` | all | From Hub card, Mac sidebar place 10, deep link | done (Mac) |
+| FLM-002 | Import film (videos from Photos; refs only, never copied) | action | FilmStudyViews.swift:114 `film.import` | all | | done (Mac) |
+| FLM-003 | Mac: Import menu From Photos… / From Files… (files imported into Photos) | action | FilmStudyViews.swift:101 | Mac-catalyst | | done (Mac): Import Film ▸ From Photos / From Files |
+| FLM-004 | Empty state with Import film | state | FilmStudyViews.swift:133 `film.import.empty` | all | | done (Mac) |
+| FLM-005 | Films grid (FilmCard: frame, title, kind, length, cut count badges) → cutting screen | action | FilmStudyViews.swift:147,294 `film.card` | all | | done (Mac) |
+| FLM-006 | Recently filed cuts list → film's cutting screen | action | FilmStudyViews.swift:158 `film.recent` | all | | done (Mac) |
+| FLM-007 | Continue editing: reel cards → reel editor/watch | action | FilmStudyViews.swift:190,255 `reel.card` | all | | done (Mac) |
+| FLM-008 | New reel | action | FilmStudyViews.swift:178 `reel.new` | all | | done (Mac) |
+| FLM-009 | WHERE YOUR CLIPS LIVE panel: segmented Players · Athletes · Plays · Drills | setting | FilmStudyViews.swift:392 `film.places.tab` | all | @AppStorage `film.places.tab` | done (Mac) |
+| FLM-010 | Players tab: studied players → StudyPlayerPage; Add a player | action | FilmStudyViews.swift:436,443 `film.places.player`, `study.new` | all | | done (Mac) |
+| FLM-011 | Athletes / Plays / Drills tabs: rows with clip counts → profile / play page / drill page | action | FilmStudyViews.swift:462,477,493 | all | empty text per tab | done (Mac) |
+| FLM-012 | Film tag chip (kind colour + label) | state | FilmStudyViews.swift:337 `FilmTagChip` | all | | done (Mac) |
+| FLM-013 | Photos access prompt (thumbnails need access) | state | FilmStudyViews.swift (access) | all | | done (Mac) |
 
 ## Film Study · Cutting screen
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| FLM-020 | Cutting screen (film picture + panel) | screen | Views/Hub/FilmCutScreen.swift:19 `FilmCutScreen` | all | Also opened from reel ("Cut a clip here", re-trim) with reelId/startAt | open |
-| FLM-021 | "This film was removed" state | state | FilmCutScreen.swift:68 | all | | open |
-| FLM-022 | ⋯ Name and kind… → FilmDetailsSheet (title; kind game/player/practice/reference) | action | FilmCutScreen.swift:78,807 `film.more`, `film.details.*` | all | | open |
-| FLM-023 | ⋯ Remove from Film Study → confirm | action | FilmCutScreen.swift:81,97 | all | footage stays in Photos | open |
-| FLM-024 | Picture: tap / play-pause, mute toggle | action | FilmCutScreen.swift:177,211 `film.picture`, `film.play` | all | | open |
-| FLM-025 | Speed menu (⅛×…2×) | setting | FilmCutScreen.swift:223 `film.speed` | all | | open |
-| FLM-026 | −5 s / +5 s | action | FilmCutScreen.swift:208,222 `film.back5`, `film.forward5` | all | | open |
-| FLM-027 | Frame back / forward, hold to repeat | gesture | FilmCutScreen.swift:209,758 `RepeatStepButton` | all | | open |
-| FLM-028 | [ Mark in / Mark out ] | action | FilmCutScreen.swift:240,241 `film.markIn`, `film.markOut` | all | | open |
-| FLM-029 | Whole-film overview bar (blue = cuts, yellow = this clip); drag to seek | gesture | FilmCutScreen.swift:570 `film.overview` | all | | open |
-| FLM-030 | Zoomed filmstrip (10 frames) with yellow in/out handles to drag | gesture | FilmCutScreen.swift:620 `film.strip` | all | AVAssetImageGenerator | open |
-| FLM-031 | Keys: I mark in, O mark out, K play/pause, J −5 s, L +5 s, , / . frame step | shortcut | FilmCutScreen.swift:474–480 | iPad/Mac keyboard | | open |
-| FLM-032 | Clip form: In / Out time boxes, name, New clip | setting | FilmCutScreen.swift:257–282 `film.newClip`, `film.clip.name` | all | | open |
-| FLM-033 | File under: tag chips (tap ✕ to remove) + "+" → FilmTagPicker | action | FilmCutScreen.swift:287,296 `film.tag`, `film.tag.add` | all | | open |
-| FLM-034 | Result chips Make / Miss / TO / Foul (filter tag) | setting | FilmCutScreen.swift:315 `film.result.<raw>` | all | | open |
-| FLM-035 | Add clip / Save changes / Add to the reel | action | FilmCutScreen.swift:330 `film.clip.save` | all | Plays/drills/studied aspects get a LINKED clip; athletes get a COPY exported into Photos + vault | open |
-| FLM-036 | Delete clip | action | FilmCutScreen.swift:340 `film.clip.delete` | all | | open |
-| FLM-037 | Copy status per athlete: "Couldn't save to X's media · Retry" | action | FilmCutScreen.swift:362,371 | all | | open |
-| FLM-038 | Clips already cut list → load into form | action | FilmCutScreen.swift:386 `film.cut` | all | | open |
-| FLM-039 | File-under picker: kind segmented (Plays · Athletes · Drills · Players), search, toggle rows, starter aspects added on the spot, Done | screen | FilmCutScreen.swift:855 `FilmTagPicker` `film.picker.*` | all | also used by Send reel | open |
+| FLM-020 | Cutting screen (film picture + panel) | screen | Views/Hub/FilmCutScreen.swift:19 `FilmCutScreen` | all | Also opened from reel ("Cut a clip here", re-trim) with reelId/startAt | done (Mac) |
+| FLM-021 | "This film was removed" state | state | FilmCutScreen.swift:68 | all | | done (Mac) |
+| FLM-022 | ⋯ Name and kind… → FilmDetailsSheet (title; kind game/player/practice/reference) | action | FilmCutScreen.swift:78,807 `film.more`, `film.details.*` | all | | done (Mac) |
+| FLM-023 | ⋯ Remove from Film Study → confirm | action | FilmCutScreen.swift:81,97 | all | footage stays in Photos | done (Mac) |
+| FLM-024 | Picture: tap / play-pause, mute toggle | action | FilmCutScreen.swift:177,211 `film.picture`, `film.play` | all | | done (Mac) |
+| FLM-025 | Speed menu (⅛×…2×) | setting | FilmCutScreen.swift:223 `film.speed` | all | | done (Mac) |
+| FLM-026 | −5 s / +5 s | action | FilmCutScreen.swift:208,222 `film.back5`, `film.forward5` | all | | done (Mac) |
+| FLM-027 | Frame back / forward, hold to repeat | gesture | FilmCutScreen.swift:209,758 `RepeatStepButton` | all | | done (Mac) |
+| FLM-028 | [ Mark in / Mark out ] | action | FilmCutScreen.swift:240,241 `film.markIn`, `film.markOut` | all | | done (Mac) |
+| FLM-029 | Whole-film overview bar (blue = cuts, yellow = this clip); drag to seek | gesture | FilmCutScreen.swift:570 `film.overview` | all | | done (Mac) |
+| FLM-030 | Zoomed filmstrip (10 frames) with yellow in/out handles to drag | gesture | FilmCutScreen.swift:620 `film.strip` | all | AVAssetImageGenerator | done (Mac) |
+| FLM-031 | Keys: I mark in, O mark out, K play/pause, J −5 s, L +5 s, , / . frame step | shortcut | FilmCutScreen.swift:474–480 | iPad/Mac keyboard | | done (Mac) |
+| FLM-032 | Clip form: In / Out time boxes, name, New clip | setting | FilmCutScreen.swift:257–282 `film.newClip`, `film.clip.name` | all | | done (Mac) |
+| FLM-033 | File under: tag chips (tap ✕ to remove) + "+" → FilmTagPicker | action | FilmCutScreen.swift:287,296 `film.tag`, `film.tag.add` | all | | done (Mac) |
+| FLM-034 | Result chips Make / Miss / TO / Foul (filter tag) | setting | FilmCutScreen.swift:315 `film.result.<raw>` | all | | done (Mac) |
+| FLM-035 | Add clip / Save changes / Add to the reel | action | FilmCutScreen.swift:330 `film.clip.save` | all | Plays/drills/studied aspects get a LINKED clip; athletes get a COPY exported into Photos + vault | done (Mac) |
+| FLM-036 | Delete clip | action | FilmCutScreen.swift:340 `film.clip.delete` | all | | done (Mac) |
+| FLM-037 | Copy status per athlete: "Couldn't save to X's media · Retry" | action | FilmCutScreen.swift:362,371 | all | | done (Mac) |
+| FLM-038 | Clips already cut list → load into form | action | FilmCutScreen.swift:386 `film.cut` | all | | done (Mac) |
+| FLM-039 | File-under picker: kind segmented (Plays · Athletes · Drills · Players), search, toggle rows, starter aspects added on the spot, Done | screen | FilmCutScreen.swift:855 `FilmTagPicker` `film.picker.*` | all | also used by Send reel | done (Mac) |
 
 ## Film Study · Reel editor (regular width)
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| FLM-050 | Reel screen router: editor in regular width, watch screen in compact | screen | Views/Hub/ReelEditor.swift:27 `ReelScreen` | all | | open |
-| FLM-051 | Reel editor (picture, transport, right panel, timeline) | screen | ReelEditor.swift:42 `ReelEditorScreen` | regular-width | panel goes under the timeline below 1000 pt | open |
-| FLM-052 | "This reel was deleted" state | state | ReelEditor.swift:109 | all | | open |
-| FLM-053 | Undo / Redo (⌘Z / ⇧⌘Z), 50 steps | shortcut | ReelEditor.swift:169,173 | regular-width | | open |
-| FLM-054 | Films → Add clips sheet (cuts of every film; "Cut a new clip from this film…") | action | ReelEditor.swift:177,827 `reel.films`, `reel.add.cut`, `reel.add.cutNew` | regular-width | mixing films | open |
-| FLM-055 | Export → ReelExportSheet | export | ReelEditor.swift:179 `reel.export` | all | | open |
-| FLM-056 | Send reel… → ReelSendSheet | action | ReelEditor.swift:182 `reel.send` | all | | open |
-| FLM-057 | ⋯ Delete reel → confirm | action | ReelEditor.swift:185,134 `reel.more` | regular-width | films and clips stay | open |
-| FLM-058 | Picture with drawings, mute, empty "Add clips" | screen | ReelEditor.swift:197–265 `reel.picture`, `reel.addClips.empty` | regular-width | | open |
-| FLM-059 | Transport: frame steps, play/pause (Space), Split (⌘B), + Moment (K), Loop, Voice | action | ReelEditor.swift:287–328 `reel.play`, `reel.split`, `reel.moment`, `reel.loop`, `reel.voice` | regular-width | | open |
-| FLM-060 | Moment name alert ("At 0:07") | action | ReelEditor.swift:127 | all | | open |
-| FLM-061 | Reel panel: title field, counts, Add clips, moments list | screen | ReelEditor.swift:484,640 `reel.title`, `reel.addClips` | regular-width | | open |
-| FLM-062 | Clip panel: name, speed ⅛×…2×, Film sound toggle, filed-under tags, Split at playhead (⌘B), Freeze here (F), Add a moment (K), Re-trim in cutting screen, Move earlier/later, Delete clip (gap closes) | action | ReelEditor.swift:666 `reel.clip.*` | regular-width | | open |
-| FLM-063 | Moment panel: name, note, Save, Delete | action | ReelEditor.swift:785 | regular-width | | open |
-| FLM-064 | Timeline lanes Moments · Draw · Film · Voice; zoom −/+; ruler drag seeks | gesture | ReelEditor.swift:883 `reel.timeline` | regular-width | | open |
-| FLM-065 | Timeline: moment chip / freeze block / drawing bar (drag to move timing) / clip block select | gesture | ReelEditor.swift:984–1077 `reel.moment.chip`, `reel.freeze.block`, `reel.drawing.block`, `reel.clip.block` | regular-width | | open |
-| FLM-066 | Trim handles on selected clip (drag) | gesture | ReelEditor.swift:1098 `reel.trim.start`, `reel.trim.end` | regular-width | | open |
-| FLM-067 | Voice lane block | screen | ReelEditor.swift:1120 `reel.voice.block` | regular-width | | open |
-| FLM-068 | Microphone needed alert | state | ReelEditor.swift:152 | all | | open |
-| FLM-069 | Text drawing alert ("What it says") | action | ReelEditor.swift:139 | regular-width | | open |
+| FLM-050 | Reel screen router: editor in regular width, watch screen in compact | screen | Views/Hub/ReelEditor.swift:27 `ReelScreen` | all | | done (Mac): the editor in its own window (D13) |
+| FLM-051 | Reel editor (picture, transport, right panel, timeline) | screen | ReelEditor.swift:42 `ReelEditorScreen` | regular-width | panel goes under the timeline below 1000 pt | done (Mac) |
+| FLM-052 | "This reel was deleted" state | state | ReelEditor.swift:109 | all | | done (Mac) |
+| FLM-053 | Undo / Redo (⌘Z / ⇧⌘Z), 50 steps | shortcut | ReelEditor.swift:169,173 | regular-width | | done (Mac) |
+| FLM-054 | Films → Add clips sheet (cuts of every film; "Cut a new clip from this film…") | action | ReelEditor.swift:177,827 `reel.films`, `reel.add.cut`, `reel.add.cutNew` | regular-width | mixing films | done (Mac) |
+| FLM-055 | Export → ReelExportSheet | export | ReelEditor.swift:179 `reel.export` | all | | done (Mac) |
+| FLM-056 | Send reel… → ReelSendSheet | action | ReelEditor.swift:182 `reel.send` | all | | done (Mac) |
+| FLM-057 | ⋯ Delete reel → confirm | action | ReelEditor.swift:185,134 `reel.more` | regular-width | films and clips stay | done (Mac) |
+| FLM-058 | Picture with drawings, mute, empty "Add clips" | screen | ReelEditor.swift:197–265 `reel.picture`, `reel.addClips.empty` | regular-width | | done (Mac) |
+| FLM-059 | Transport: frame steps, play/pause (Space), Split (⌘B), + Moment (K), Loop, Voice | action | ReelEditor.swift:287–328 `reel.play`, `reel.split`, `reel.moment`, `reel.loop`, `reel.voice` | regular-width | | done (Mac) |
+| FLM-060 | Moment name alert ("At 0:07") | action | ReelEditor.swift:127 | all | | done (Mac) |
+| FLM-061 | Reel panel: title field, counts, Add clips, moments list | screen | ReelEditor.swift:484,640 `reel.title`, `reel.addClips` | regular-width | | done (Mac) |
+| FLM-062 | Clip panel: name, speed ⅛×…2×, Film sound toggle, filed-under tags, Split at playhead (⌘B), Freeze here (F), Add a moment (K), Re-trim in cutting screen, Move earlier/later, Delete clip (gap closes) | action | ReelEditor.swift:666 `reel.clip.*` | regular-width | | done (Mac) |
+| FLM-063 | Moment panel: name, note, Save, Delete | action | ReelEditor.swift:785 | regular-width | | done (Mac) |
+| FLM-064 | Timeline lanes Moments · Draw · Film · Voice; zoom −/+; ruler drag seeks | gesture | ReelEditor.swift:883 `reel.timeline` | regular-width | | done (Mac) |
+| FLM-065 | Timeline: moment chip / freeze block / drawing bar (drag to move timing) / clip block select | gesture | ReelEditor.swift:984–1077 `reel.moment.chip`, `reel.freeze.block`, `reel.drawing.block`, `reel.clip.block` | regular-width | | done (Mac) |
+| FLM-066 | Trim handles on selected clip (drag) | gesture | ReelEditor.swift:1098 `reel.trim.start`, `reel.trim.end` | regular-width | | done (Mac) |
+| FLM-067 | Voice lane block | screen | ReelEditor.swift:1120 `reel.voice.block` | regular-width | | done (Mac) |
+| FLM-068 | Microphone needed alert | state | ReelEditor.swift:152 | all | | done (Mac) |
+| FLM-069 | Text drawing alert ("What it says") | action | ReelEditor.swift:139 | regular-width | | done (Mac) |
 
 ## Film Study · Mark-up and voice
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| FLM-080 | Tool strip floating over paused picture: select, pen, arrow, line, circle, spotlight, text, zoom; colour menu; Done | action | Views/Hub/ReelMarkup.swift:160 `reel.tool.<tool>`, `reel.tool.color`, `reel.tool.done` | regular-width | | open |
-| FLM-081 | Draw on the picture (drag); select and drag a mark | gesture | ReelMarkup.swift:220 `ReelDrawingInput` `reel.canvas` | regular-width | over a freeze = joins it; over moving film = timed 2 s | open |
-| FLM-082 | Freeze panel: hold length − / +, marks list reorder up/down, "Arrow draws itself on" toggle, Delete freeze | action | ReelMarkup.swift:299 `reel.freeze.hold`, `reel.freeze.drawing`, `reel.freeze.delete` | regular-width | | open |
-| FLM-083 | Drawing style: arrow meaning Cut/Pass/Dribble/Screen; text; colour swatches | setting | ReelMarkup.swift:394 `reel.drawing.arrow`, `reel.drawing.text` | regular-width | | open |
-| FLM-084 | Timed drawing panel: Start here / End here / Delete | action | ReelMarkup.swift:440 `reel.drawing.delete` | regular-width | | open |
-| FLM-085 | Voice-over recording from playhead (reel plays muted), ≤180 s | action | ReelEditor.swift:318,463 `ReelVoiceRecorder` | all | AAC mono; Mac needs audio-input entitlement | open |
-| FLM-086 | Voice panel: Record again / Delete voice-over | action | ReelMarkup.swift:495 `reel.voice.again`, `reel.voice.delete` | regular-width | | open |
+| FLM-080 | Tool strip floating over paused picture: select, pen, arrow, line, circle, spotlight, text, zoom; colour menu; Done | action | Views/Hub/ReelMarkup.swift:160 `reel.tool.<tool>`, `reel.tool.color`, `reel.tool.done` | regular-width | | done (Mac) |
+| FLM-081 | Draw on the picture (drag); select and drag a mark | gesture | ReelMarkup.swift:220 `ReelDrawingInput` `reel.canvas` | regular-width | over a freeze = joins it; over moving film = timed 2 s | done (Mac) |
+| FLM-082 | Freeze panel: hold length − / +, marks list reorder up/down, "Arrow draws itself on" toggle, Delete freeze | action | ReelMarkup.swift:299 `reel.freeze.hold`, `reel.freeze.drawing`, `reel.freeze.delete` | regular-width | | done (Mac) |
+| FLM-083 | Drawing style: arrow meaning Cut/Pass/Dribble/Screen; text; colour swatches | setting | ReelMarkup.swift:394 `reel.drawing.arrow`, `reel.drawing.text` | regular-width | | done (Mac) |
+| FLM-084 | Timed drawing panel: Start here / End here / Delete | action | ReelMarkup.swift:440 `reel.drawing.delete` | regular-width | | done (Mac) |
+| FLM-085 | Voice-over recording from playhead (reel plays muted), ≤180 s | action | ReelEditor.swift:318,463 `ReelVoiceRecorder` | all | AAC mono; Mac needs audio-input entitlement | done (Mac) |
+| FLM-086 | Voice panel: Record again / Delete voice-over | action | ReelMarkup.swift:495 `reel.voice.again`, `reel.voice.delete` | regular-width | | done (Mac) |
 
 ## Film Study · Watch (phone), send, export
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
 | FLM-090 | Reel watch screen: picture with drawings, scrub bar with moment ticks | screen | ReelEditor.swift:1179 `ReelWatchScreen` | phone | bare minimum by design | dropped |
-| FLM-091 | Speed ¼ ½ 1×, play, frame steps, loop a clip | action | ReelEditor.swift:1222–1243 `reel.watch.play` | phone | | open (Mac form) |
-| FLM-092 | Cut a clip here (opens film's cutting screen at that film second) | action | ReelEditor.swift:1253 `reel.watch.cut` | phone | | open (Mac form) |
-| FLM-093 | + Moment (name alert); moment list rows seek | action | ReelEditor.swift:1261,1275 `reel.watch.moment` | phone | | open (Mac form) |
-| FLM-094 | Send reel… (toolbar) | action | ReelEditor.swift:1311 | phone | | open (Mac form) |
-| FLM-095 | Send sheet: destinations (Choose where… via FilmTagPicker, delete swipe), "Send to N" | action | Views/Hub/ReelSendViews.swift:15 `reel.send.choose`, `reel.send.go` | all | LINKED to studied aspect/play/drill (`sentTo`); COPY (16:9 export) into athlete's Photos + vault | open |
-| FLM-096 | Export sheet: aspect 16:9 / 9:16 / 1:1; Save to Photos (Hoopwise › Film Study); Share… | export | ReelSendViews.swift:137 `reel.export.aspect`, `reel.export.photos`, `reel.export.share` | all | Drawings burned in (CA layers), voice mixed; simulator exports plain | open |
-| FLM-097 | REELS card on a play / drill / studied aspect page → reel | action | ReelSendViews.swift:212 `reels.sent`, `reels.sent.row` | all | | open |
+| FLM-091 | Speed ¼ ½ 1×, play, frame steps, loop a clip | action | ReelEditor.swift:1222–1243 `reel.watch.play` | phone | | done (Mac) |
+| FLM-092 | Cut a clip here (opens film's cutting screen at that film second) | action | ReelEditor.swift:1253 `reel.watch.cut` | phone | | done (Mac) |
+| FLM-093 | + Moment (name alert); moment list rows seek | action | ReelEditor.swift:1261,1275 `reel.watch.moment` | phone | | done (Mac) |
+| FLM-094 | Send reel… (toolbar) | action | ReelEditor.swift:1311 | phone | | done (Mac) |
+| FLM-095 | Send sheet: destinations (Choose where… via FilmTagPicker, delete swipe), "Send to N" | action | Views/Hub/ReelSendViews.swift:15 `reel.send.choose`, `reel.send.go` | all | LINKED to studied aspect/play/drill (`sentTo`); COPY (16:9 export) into athlete's Photos + vault | done (Mac) |
+| FLM-096 | Export sheet: aspect 16:9 / 9:16 / 1:1; Save to Photos (Hoopwise › Film Study); Share… | export | ReelSendViews.swift:137 `reel.export.aspect`, `reel.export.photos`, `reel.export.share` | all | Drawings burned in (CA layers), voice mixed; simulator exports plain | done (Mac) |
+| FLM-097 | REELS card on a play / drill / studied aspect page → reel | action | ReelSendViews.swift:212 `reels.sent`, `reels.sent.row` | all | | done (Mac): reels listed on the studied aspect; plays and drills with the Plays / Drills pass |
 
 ## Film Study · Studied players (Player Study)
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| STU-001 | Studied player page: header (portrait, name, detail, signature line / "Add what makes this player's game theirs") | screen | Views/Hub/PlayerStudyViews.swift:188 `StudyPlayerPage` `study.header`, `study.signature*` | all | | open |
-| STU-002 | "This player is no longer here" state | state | PlayerStudyViews.swift:205 | all | | open |
-| STU-003 | ⋯ Edit player / Delete player (confirm; footage stays in Photos) | action | PlayerStudyViews.swift:235–264 `study.player.more` | all | | open |
-| STU-004 | Aspect section: name, skill chip, ClipsCard (study clips), cues card, REELS card | screen | PlayerStudyViews.swift:384 `study.aspect` | all | | open |
-| STU-005 | Aspect ⋯: Name and skill…, Move up, Move down, Delete this aspect (confirm) | action | PlayerStudyViews.swift:411–433,253 `study.aspect.more` | all | | open |
-| STU-006 | Cues: edit in place (empty = removed), add a cue (Return adds, keeps line open) | action | PlayerStudyViews.swift:448,519 `study.cues`, `study.cue`, `study.cue.add` | all | | open |
-| STU-007 | Add aspect card: starter chips not yet present, "Other…" | action | PlayerStudyViews.swift:328,334 `study.aspect.suggestion`, `study.aspect.new`, `study.aspect.add` | all | starters: Jump shot, Footwork, Finishing, Handle, Passing, Playmaking, Off-ball movement, Defense, Pace & deception | open |
-| STU-008 | Player form (Add a Player / Edit): name, team/position, signature, portrait (PhotosPicker, remove), starter aspects ticks (new player) | screen | PlayerStudyViews.swift:557 `study.form.*` | all | portrait JPEG ≤480 px | open |
-| STU-009 | Aspect form: name + skill (eight skills or none) | screen | PlayerStudyViews.swift:724 `study.aspectForm.*` | all | | open |
+| STU-001 | Studied player page: header (portrait, name, detail, signature line / "Add what makes this player's game theirs") | screen | Views/Hub/PlayerStudyViews.swift:188 `StudyPlayerPage` `study.header`, `study.signature*` | all | | done (Mac) |
+| STU-002 | "This player is no longer here" state | state | PlayerStudyViews.swift:205 | all | | done (Mac) |
+| STU-003 | ⋯ Edit player / Delete player (confirm; footage stays in Photos) | action | PlayerStudyViews.swift:235–264 `study.player.more` | all | | done (Mac) |
+| STU-004 | Aspect section: name, skill chip, ClipsCard (study clips), cues card, REELS card | screen | PlayerStudyViews.swift:384 `study.aspect` | all | | done (Mac) |
+| STU-005 | Aspect ⋯: Name and skill…, Move up, Move down, Delete this aspect (confirm) | action | PlayerStudyViews.swift:411–433,253 `study.aspect.more` | all | | done (Mac) |
+| STU-006 | Cues: edit in place (empty = removed), add a cue (Return adds, keeps line open) | action | PlayerStudyViews.swift:448,519 `study.cues`, `study.cue`, `study.cue.add` | all | | done (Mac) |
+| STU-007 | Add aspect card: starter chips not yet present, "Other…" | action | PlayerStudyViews.swift:328,334 `study.aspect.suggestion`, `study.aspect.new`, `study.aspect.add` | all | starters: Jump shot, Footwork, Finishing, Handle, Passing, Playmaking, Off-ball movement, Defense, Pace & deception | done (Mac) |
+| STU-008 | Player form (Add a Player / Edit): name, team/position, signature, portrait (PhotosPicker, remove), starter aspects ticks (new player) | screen | PlayerStudyViews.swift:557 `study.form.*` | all | portrait JPEG ≤480 px | done (Mac) |
+| STU-009 | Aspect form: name + skill (eight skills or none) | screen | PlayerStudyViews.swift:724 `study.aspectForm.*` | all | | done (Mac) |
 | STU-010 | PlayerStudyScreen (cards list) — DEAD: only the DEBUG gallery constructs it; Film Study's Players tab replaced it | screen | PlayerStudyViews.swift:89 | — | DEAD | open |
 
 ## Plays · Library

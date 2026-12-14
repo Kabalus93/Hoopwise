@@ -82,6 +82,28 @@ struct HoopwiseMacApp: App {
         }
         .defaultSize(width: 1360, height: 860)
 
+        // A film being cut, and a reel being edited, each in its own window (SPEC.md §4.12).
+        WindowGroup(id: FilmCutWindow.id, for: FilmCutTarget.self) { $target in
+            Group {
+                if let target { FilmCutWindow(target: target) } else { EmptyView() }
+            }
+            .environmentObject(data)
+            .environmentObject(language)
+            .modelContainer(data.modelContainer)
+            .id(language.currentLanguage)
+        }
+        .defaultSize(width: 1320, height: 860)
+        WindowGroup(id: ReelEditorWindow.id, for: ReelTarget.self) { $target in
+            Group {
+                if let target { ReelEditorWindow(target: target) } else { EmptyView() }
+            }
+            .environmentObject(data)
+            .environmentObject(language)
+            .modelContainer(data.modelContainer)
+            .id(language.currentLanguage)
+        }
+        .defaultSize(width: 1400, height: 900)
+
         // The Coach board: one window, kept as it is left (SPEC.md §4.15).
         Window(tr("Coach Board", "战术板"), id: CoachBoardWindow.id) {
             CoachBoardWindow()

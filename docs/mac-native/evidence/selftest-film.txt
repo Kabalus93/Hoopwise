@@ -1,0 +1,14 @@
+PASS film added
+PASS cut kept on the film
+PASS filed: play footage
+PASS filed: drill clips
+PASS filed: the studied aspect
+PASS a re-trim follows into the play
+PASS untagged: leaves the drill, stays on the play
+PASS recently filed lists the tagged clip
+PASS counts by play
+PASS reel length = clips + freeze (11.0)
+PASS reel second 5 = film second 15 after the freeze; second 9 is clip two
+PASS cues kept
+PASS delete unfiles everywhere
+PASS cleaned up

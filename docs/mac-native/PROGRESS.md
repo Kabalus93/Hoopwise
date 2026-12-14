@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; Revenue & Clients done; Teams and Game Day done; next Film |
+| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; Revenue & Clients done; Teams and Game Day done; Film done; next Guide, Glossary, Staff & Venues |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -460,3 +460,51 @@ commit that builds and passes (D7).
   on the session page (TEM-073…075 — with the session page's team practice).
 - Not seen: media from Photos (the dev copy must not read the real
   library), the export PDF on screen, Chinese.
+
+## Step 4 · Film (14 Dec 2026)
+
+- Shared (one implementation for the iPad's editor and the Mac's window —
+  decisions.md D13): Shared/Film/ — ReelEditorViews (the reel editor: picture
+  with drawings, transport, the inspector for what is selected, the timeline
+  Moments · Draw · Film · Voice, Add clips), ReelMarkup (tools over the
+  paused picture, freezes, timed drawings, voice-over recorder — the audio
+  session only on iOS), ReelSendViews (send, export; Share on the Mac),
+  FilmTagPicker, FilmTagChip, RepeatStepButton, FilmShared (FilmCutTarget,
+  the pane / page / sheet-size modifiers, the Mac's picture surface and
+  Photos thumbnail); Shared/Design/FilmBars (the whole-film bar and the
+  zoomed strip) and FlowLayout. The iPhone keeps the watch screen, the router
+  and ReelsSentCard; every iPhone / iPad screen is the same code as before.
+- Mac: the Film place: shelves CONTINUE EDITING (reels; New Reel), FILMS
+  (frame, length, kind, clips; opens the cutting window), PLAYERS STUDIED
+  (→ their page in place), RECENTLY FILED (→ that clip in its film), beside
+  WHERE YOUR CLIPS LIVE (athletes → window, plays and drills → their page in
+  a sheet). Import Film from Photos or Files. CUTTING WINDOW: picture,
+  transport (−5 s, frame steps that repeat, play, +5 s, speed ⅛×–2×, sound),
+  Mark In / Out and the keys I O K/Space J L , . ; the whole-film bar and the
+  zoomed strip with handles; the inspector — in, out, length, name, filed
+  under (the shared picker: plays, athletes, drills, players studied with
+  their aspects), result, Add Clip ⌘↩ / Save Changes / New Clip / Delete…,
+  an athlete copy's progress and Retry, the clips filtered by where they are
+  filed, the film's title and kind, Remove from Film. REEL WINDOW: the shared
+  editor sized to the window (cutting a clip opens the film's window).
+  STUDIED PLAYER page: portrait, detail, the signature edited in place, an
+  aspect a section (skill, clips with the coaching player, cues edited in
+  place, reels sent to it; Name and Skill, Move Up / Down, Delete), add an
+  aspect from the starters or by name; player form (portrait from Photos or
+  a file, starters), aspect form. Undo for every change but the two deletes
+  that ask.
+- Checked: self-test film (14 pass: a synthetic film, a clip filed under a
+  play, a drill and a studied aspect, a re-trim followed, a place untagged,
+  recent and counts, a reel of two clips with a freeze and its timing, cues,
+  delete unfiles, cleaned up); evidence film-dark.png, film-cut-light.png,
+  film-reel-light.png, film-player-light.png, selftest-film.txt. DEBUG
+  HOOPWISE_MAC_DEMO_FILM=1|clear (a 12 s film generated in the app's temp
+  folder, never Photos), HOOPWISE_MAC_FILM_OPEN=cut|reel|player.
+- Not seen: import from Photos or Files and an athlete copy (the dev copy
+  must not write to the real Photos library), voice-over recording, an
+  export written to disk, Send, Chinese. The reel editor's own iPad layout
+  rules decide where its panel sits in the window.
+- Tests: 955 iOS tests pass. One run failed once in
+  CustomTrackingTests.testADrillsTrackingSurvivesTheLibraryRefresh and
+  passed alone and on the rerun — order-dependent, not from this step (it
+  touches no drill or tracking code). Noted for the whole-app pass.

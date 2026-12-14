@@ -771,6 +771,17 @@ struct VaultThumb: View {
         .frame(width: side, height: side)
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .task(id: entry) {
+            #if DEBUG
+            if let demo = ReelComposition.debugAssets[entry.localId] {
+                let generator = AVAssetImageGenerator(asset: demo)
+                generator.appliesPreferredTrackTransform = true
+                if let cg = try? await generator.image(at: CMTime(seconds: 2, preferredTimescale: 600)).image {
+                    image = NSImage(cgImage: cg, size: .zero)
+                }
+                isVideo = true
+                return
+            }
+            #endif
             guard let asset = PhotoVault.assets(for: [entry]).first?.asset else { return }
             isVideo = asset.mediaType == .video
             image = await PhotoVault.image(asset, side: side * 2)
