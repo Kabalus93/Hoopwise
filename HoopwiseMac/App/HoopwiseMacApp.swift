@@ -41,6 +41,7 @@ struct HoopwiseMacApp: App {
             SessionMenu()
             AthleteMenu()
             PlayMenu()
+            DrillMenu()
         }
 
         // Any item in a window of its own (double-click, ⌥⏎, Open in New Window).
@@ -60,6 +61,18 @@ struct HoopwiseMacApp: App {
         WindowGroup(id: PlayEditorWindow.id, for: PlayEditorTarget.self) { $target in
             Group {
                 if let target { PlayEditorWindow(target: target) } else { EmptyView() }
+            }
+            .environmentObject(data)
+            .environmentObject(language)
+            .modelContainer(data.modelContainer)
+            .id(language.currentLanguage)
+        }
+        .defaultSize(width: 1360, height: 860)
+
+        // A drill's drawing in a window of its own (SPEC.md §4.11).
+        WindowGroup(id: DrillDrawingWindow.id, for: DrillDrawingTarget.self) { $target in
+            Group {
+                if let target { DrillDrawingWindow(target: target) } else { EmptyView() }
             }
             .environmentObject(data)
             .environmentObject(language)

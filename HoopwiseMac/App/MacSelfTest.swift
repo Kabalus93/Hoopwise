@@ -882,6 +882,45 @@ enum MacSelfTest {
             check("undo removes the stroke", m.diagram.ink == nil)
             UserDefaults.standard.set(keep, forKey: "plays.keepAnnotations")
 
+        case "drills":
+            // The library's filters, a personal drill with skills and tracking,
+            // preference and favourite, a series of two, deletion.
+            var f = DrillFilters()
+            let all = data.drills.filter { !$0.isHiddenFromLibrary }
+            f.source = .library
+            check("library filter: only library drills", all.filter(f.keeps).allSatisfy(\.isLibraryDrill) && all.contains(where: f.keeps))
+            f.skill = .passing
+            check("skill filter: passing ≥ 2", all.filter(f.keeps).allSatisfy { $0.attributes[.passing] >= 2 })
+            f = DrillFilters(); f.age = .u10; f.block = .compete
+            check("age and block", all.filter(f.keeps).allSatisfy { $0.libraryEntry?.age == .u10 && $0.libraryEntry?.block == .compete })
+            var profile = AttributeProfile(); profile[.shooting] = 3; profile[.footwork] = 1
+            var tracking = TrackKind.shooting.preset(chinese: false)
+            tracking.zones = [5, 9]
+            var drill = DrillItem(name: "Selftest corner threes", category: .shooting, durationMinutes: 12,
+                                  description: "Corner threes", instructions: ["Shoot from the corners"], minPlayers: 2)
+            drill.tags = profile.replacing(in: drill.tags, byCoach: true)
+            drill.tags = DrillItem.tags(drill.tags, tracking: tracking)
+            data.addDrill(drill)
+            let stored = data.drills.first { $0.id == drill.id }
+            check("personal drill: the coach's skills", stored?.attributes[.shooting] == 3 && stored?.attributesSource == .coach)
+            check("tracking kept: zones 5 and 9", stored?.tracking?.zones == [5, 9] && stored?.tracking?.kind == .shooting)
+            f = DrillFilters(); f.source = .personal
+            check("personal filter finds it", data.drills.contains { $0.id == drill.id && f.keeps($0) })
+            data.setDrillPreference(drill.id, .less, reason: .tooEasy)
+            check("use less, too easy", data.drills.first { $0.id == drill.id }?.preference == .less
+                  && data.drills.first { $0.id == drill.id }?.preferenceReason == .tooEasy)
+            if let d = data.drills.first(where: { $0.id == drill.id }) { data.toggleDrillFavorite(d) }
+            check("favourite", data.drills.first { $0.id == drill.id }?.isFavorite == true)
+            let second = DrillItem(name: "Selftest corner threes 2", category: .shooting)
+            data.addDrill(second)
+            let series = DrillSeries(name: "Selftest ladder", levels: [drill.id, second.id])
+            data.addDrill(series.applied(to: DrillItem(id: series.id, name: series.name, category: .skills)))
+            let found = DrillSeries.containing(second.id, in: data.drills)
+            check("series: level 2 of 2", found.first?.level == 2 && found.first?.series.levels.count == 2)
+            check("a series is not a drill in the list", data.drills.first { $0.id == series.id }?.isHiddenFromLibrary == true)
+            for id in [drill.id, second.id, series.id] { if let d = data.drills.first(where: { $0.id == id }) { data.deleteDrill(d) } }
+            check("cleaned up", !data.drills.contains { [drill.id, second.id, series.id].contains($0.id) })
+
         case "playsheet":
             // The shared A4 play sheet drawn on the Mac: pages, text kept as
             // text, one file a player, the long picture.

@@ -11,6 +11,7 @@ struct HoopwiseCommands: Commands {
     @FocusedValue(\.athleteCommands) private var athlete
     @FocusedValue(\.playLibraryCommands) private var playLibrary
     @FocusedValue(\.boardCommands) private var board
+    @FocusedValue(\.drillLibraryCommands) private var drillLibrary
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
@@ -38,6 +39,11 @@ struct HoopwiseCommands: Commands {
             }
             .keyboardShortcut("p", modifiers: [.command, .control])
             .disabled(window == nil && playLibrary == nil)
+            Button(tr("New Drill…", "新建训练…")) {
+                if let drillLibrary { drillLibrary.new() } else { window?.go(.place(.drills)); window?.pendingNewDrill = true }
+            }
+            .keyboardShortcut("d", modifiers: [.command, .shift])
+            .disabled(window == nil && drillLibrary == nil)
             Divider()
             Button(tr("Save Board as Play…", "把战术板存为战术…")) { board?.saveAsPlay() }.disabled(board == nil)
             Button(tr("Save Board as Drill…", "把战术板存为训练…")) { board?.saveAsDrill() }.disabled(board == nil)

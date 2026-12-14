@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; next Drills |
+| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; next Revenue & Clients |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -346,3 +346,34 @@ commit that builds and passes (D7).
   iPad keeps); Keep annotations (this Mac) decides whether it is saved with
   the step; Clear this step's annotations. Self-test ink (5 pass): a stroke
   becomes ink, it draws, not kept / kept, undo.
+
+## Step 4 · Drills (14 Dec 2026)
+
+- Shared: the court artwork and the card's court background (the drill hero).
+- Mac: the Drills place: a FILTER COLUMN from 980 pt (the eight skills, Show
+  — all, library, personal, favourites, tracked, media, Guide checks —, age,
+  block, type, order; Clear all; a toolbar menu below 980 pt), the list (age
+  · block · type, the coach's marks, the skill's dots), the DRILL beside it:
+  the hero in the block's colour over its court, clips, its drawings played
+  step by step (or the bundled diagram), Edit Drawing / Add Drawing (the
+  shared editor in drill mode in a window of its own, kept on the drill as it
+  changes), About (double-click to edit), What it develops (octagon, Adjust
+  — the coach's rating, Go back to Claude's), In my plans (Use more … Never,
+  with a reason), Tracked, Series (previous / next level), How it runs and
+  Key points (edited in place), photos and videos, source (unverifiable
+  flag, Chinese not yet reviewed), tags. Search all drills; Return asks
+  Claude (on-device ranking without a key). Space = Quick Look. NEW / EDIT
+  DRILL (⇧⌘D, ⌘L): basics, description (Return: Claude fills blank steps,
+  key points, skills, suggests tracking), the eight skills, steps, key
+  points, tracking (kind sets the rest: measure, amount, unit, better is,
+  course, sides, shot-map zones, main / some skills), series. Drill menu.
+- Checked: self-test drills (11 pass: filters, a personal drill's skills and
+  tracking, preference, favourite, a series of two, cleaned up); evidence
+  drills-dark.png, drill-new-light.png.
+- SERIES (toolbar Series): yours and the library's (read-only), a series'
+  page — name, what it builds, plans into Warm-up | Skills, numbered levels
+  (open, move, remove, add from the library), Delete Series (the drills
+  stay); New Series. NEW MEDIA DRILL (the + menu): a name and what to look
+  for; clips added on its page.
+- Open: spreading a series over a phase (with the class's phase page), rule
+  options, the age guidance sheet.

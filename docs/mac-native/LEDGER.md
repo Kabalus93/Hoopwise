@@ -1340,84 +1340,84 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| DRL-001 | Drills library page ("Drills"; opens on every drill) | screen | Views/Drills/DrillsLibraryView.swift:11 `DrillsLibraryView` | all | From Hub card; Mac uses MacDrillsBrowser | open |
+| DRL-001 | Drills library page ("Drills"; opens on every drill) | screen | Views/Drills/DrillsLibraryView.swift:11 `DrillsLibraryView` | all | From Hub card; Mac uses MacDrillsBrowser | done (Mac): filter column | list | drill |
 | DRL-002 | Same view as plan picker `DrillsLibraryView(pick:)` "Add to Warm-up / Skills": add button per row (green check once in section; second tap removes one added this visit), Done · N added | action | DrillsLibraryView.swift:269–282 `drillPicker.add` | all | starts on class age and section's block; own keys `planPicker.age/.skill/.sort` | open |
-| DRL-003 | Search all drills (every word in name, Chinese name, how it runs, instructions); filters step aside; results grouped Personal, then by age, then rule options | action | DrillsLibraryView.swift:827 | all | ContentUnavailableView.search | open |
-| DRL-004 | Return in search → "Claude suggests" section (≤6 picks with why) or on-device "Closest drills" fallback | action | DrillsLibraryView.swift:830,908 `library.suggestion` | all (Claude needs key — set only on Mac) | | open |
-| DRL-005 | Skill chips: All skills + eight octagon skills (keeps drills scoring ≥2, ●●○ dots) | setting | DrillsLibraryView.swift:596,601 `library.skill.*` | all | @AppStorage skill choice | open |
-| DRL-006 | Removable filter pills (menu + ✕): Age, Block, Type (with counts, Rule options), Source (All/Library/Personal), Sort (Suggested/Name/Age/Duration); Clear all | setting | DrillsLibraryView.swift:614–684 `library.filter.clear` | all | `library.ageFilter` etc. | open |
-| DRL-007 | Mac ≥1000 pt: filters as a 240 pt side panel (skill rows, labelled menus, Clear all filters) | setting | DrillsLibraryView.swift:484–542 `library.panel*` | Mac-catalyst | env `macDrillFilterPanel` | open (Mac today) |
-| DRL-008 | No results for filters: Clear filters | state | DrillsLibraryView.swift:704 | all | | open |
-| DRL-009 | MEDIA DRILLS section (first clip, name, N clips) + New media drill | action | DrillsLibraryView.swift:416,419 `library.media`, `library.media.new` | all | New only on library page | open |
-| DRL-010 | Tracked shooting section (nine built-in tracked drills) | screen | DrillsLibraryView.swift:330 `library.tracked` | all | filtered by skill | open |
-| DRL-011 | Guide checks section | screen | DrillsLibraryView.swift:356 `library.guideCheck` | all | | open |
-| DRL-012 | My tracked drills section | screen | DrillsLibraryView.swift:384 `library.myTracked` | all | | open |
-| DRL-013 | Series · N row → DrillSeriesListView | action | DrillsLibraryView.swift:440 `library.series` | all | not in pick mode | open |
-| DRL-014 | Drill row (thumbnail, name, age · block · type, skill dots, preference mark, badges) → drill page | action | DrillsLibraryView.swift:1070,1313 `library.row` | all | | open |
-| DRL-015 | Leading swipe: Favourite | gesture | DrillsLibraryView.swift:228,775,1015 | all | | open |
+| DRL-003 | Search all drills (every word in name, Chinese name, how it runs, instructions); filters step aside; results grouped Personal, then by age, then rule options | action | DrillsLibraryView.swift:827 | all | ContentUnavailableView.search | done (Mac) |
+| DRL-004 | Return in search → "Claude suggests" section (≤6 picks with why) or on-device "Closest drills" fallback | action | DrillsLibraryView.swift:830,908 `library.suggestion` | all (Claude needs key — set only on Mac) | | done (Mac): Return asks Claude, else on-device |
+| DRL-005 | Skill chips: All skills + eight octagon skills (keeps drills scoring ≥2, ●●○ dots) | setting | DrillsLibraryView.swift:596,601 `library.skill.*` | all | @AppStorage skill choice | done (Mac): skill rows with ●●○ |
+| DRL-006 | Removable filter pills (menu + ✕): Age, Block, Type (with counts, Rule options), Source (All/Library/Personal), Sort (Suggested/Name/Age/Duration); Clear all | setting | DrillsLibraryView.swift:614–684 `library.filter.clear` | all | `library.ageFilter` etc. | done (Mac): pickers; Clear all filters |
+| DRL-007 | Mac ≥1000 pt: filters as a 240 pt side panel (skill rows, labelled menus, Clear all filters) | setting | DrillsLibraryView.swift:484–542 `library.panel*` | Mac-catalyst | env `macDrillFilterPanel` | done (Mac): column from 980 pt, toolbar menu below |
+| DRL-008 | No results for filters: Clear filters | state | DrillsLibraryView.swift:704 | all | | done (Mac) |
+| DRL-009 | MEDIA DRILLS section (first clip, name, N clips) + New media drill | action | DrillsLibraryView.swift:416,419 `library.media`, `library.media.new` | all | New only on library page | done (Mac): Show ▸ Media drills, + ▸ New Media Drill |
+| DRL-010 | Tracked shooting section (nine built-in tracked drills) | screen | DrillsLibraryView.swift:330 `library.tracked` | all | filtered by skill | done (Mac): Show ▸ Tracked |
+| DRL-011 | Guide checks section | screen | DrillsLibraryView.swift:356 `library.guideCheck` | all | | done (Mac): Show ▸ Guide checks |
+| DRL-012 | My tracked drills section | screen | DrillsLibraryView.swift:384 `library.myTracked` | all | | done (Mac): Show ▸ Tracked |
+| DRL-013 | Series · N row → DrillSeriesListView | action | DrillsLibraryView.swift:440 `library.series` | all | not in pick mode | done (Mac): toolbar Series |
+| DRL-014 | Drill row (thumbnail, name, age · block · type, skill dots, preference mark, badges) → drill page | action | DrillsLibraryView.swift:1070,1313 `library.row` | all | | done (Mac) |
+| DRL-015 | Leading swipe: Favourite | gesture | DrillsLibraryView.swift:228,775,1015 | all | | done (Mac): right-click / heart in the toolbar |
 | DRL-016 | Rule option row → LibraryRuleSheet (how it runs; Done) | action | DrillsLibraryView.swift:252,1144 `library.rule` | all | | open |
 | DRL-017 | ⓘ Age guidance sheet + "Include earlier ages" toggle | setting | DrillsLibraryView.swift:865,1233 `library.info`, `library.includeEarlier` | all | @AppStorage `library.includeEarlier`; note row with Turn off `library.earlierNote` | open |
-| DRL-018 | + Add Drill → AddEditDrillSheet (AddDrillView) | action | DrillsLibraryView.swift:871 | all | hidden in pick mode | open |
-| DRL-019 | File ▸ New Drill (⇧⌘D) menu command | shortcut | DrillsLibraryView.swift:823 | Mac-catalyst | | open (Mac today) |
-| DRL-020 | Mac row selects into detail pane instead of pushing | action | DrillsLibraryView.swift:287 | Mac-catalyst | env `macDrillSelect` | open (Mac today) |
+| DRL-018 | + Add Drill → AddEditDrillSheet (AddDrillView) | action | DrillsLibraryView.swift:871 | all | hidden in pick mode | done (Mac) |
+| DRL-019 | File ▸ New Drill (⇧⌘D) menu command | shortcut | DrillsLibraryView.swift:823 | Mac-catalyst | | done (Mac): File ▸ New Drill… ⇧⌘D |
+| DRL-020 | Mac row selects into detail pane instead of pushing | action | DrillsLibraryView.swift:287 | Mac-catalyst | env `macDrillSelect` | done (Mac) |
 
 ## Drills · Drill page
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| DRL-030 | Drill page hero: block colour card over court, "U10 · ROUTINE"/"PERSONAL DRILL", name, Chinese name, pills (type, minutes, players; personal: difficulty, visibility) | screen | DrillsLibraryView.swift:1384 `DrillDetailView` `drill.hero` | all | | open |
-| DRL-031 | Toolbar: Edit | action | DrillsLibraryView.swift:1635 | all | AddDrillView(editing:) | open |
-| DRL-032 | Toolbar: Favourite heart | action | DrillsLibraryView.swift:1643 | all | | open |
+| DRL-030 | Drill page hero: block colour card over court, "U10 · ROUTINE"/"PERSONAL DRILL", name, Chinese name, pills (type, minutes, players; personal: difficulty, visibility) | screen | DrillsLibraryView.swift:1384 `DrillDetailView` `drill.hero` | all | | done (Mac) |
+| DRL-031 | Toolbar: Edit | action | DrillsLibraryView.swift:1635 | all | AddDrillView(editing:) | done (Mac): ⌘L |
+| DRL-032 | Toolbar: Favourite heart | action | DrillsLibraryView.swift:1643 | all | | done (Mac) |
 | DRL-033 | Toolbar: Add to session (from plan picker; check when in, tap again removes) | action | DrillsLibraryView.swift:1654 `drill.addToSession` | all | env `drillSessionPick` | open |
-| DRL-034 | Media drill: "MEDIA DRILL" over name, ClipsCard first | screen | DrillsLibraryView.swift ~1515 | all | | open |
+| DRL-034 | Media drill: "MEDIA DRILL" over name, ClipsCard first | screen | DrillsLibraryView.swift ~1515 | all | | done (Mac) |
 | DRL-035 | REELS card | screen | DrillsLibraryView.swift:1543 | all | | open |
-| DRL-036 | Library diagram card (bundled diagram until coach draws one) | screen | Views/Drills/DrillDrawingMedia.swift:319 `drill.libraryDiagram` | all | | open |
-| DRL-037 | Visuals: + Add (draw) / Reorder (≥2 visuals) glass capsules | action | DrillsLibraryView.swift:1775,1788 `drill.visual.add`, `drill.visual.reorder`, empty `drill.addVisual` | all | | open |
-| DRL-038 | Drawing cards: player per drawing (caption, Step N of M, ‹ ▶ ›), Edit, ⋯ Rename / Delete (confirm) | action | DrillDrawingMedia.swift:114 `drill.drawing.edit`, `drill.drawing.more` | all | | open |
-| DRL-039 | Several drawings: side by side ≥900 pt, else segmented/menu switch | setting | DrillDrawingMedia.swift:193 `drill.drawings.sideBySide`, `drill.drawings.switch` | all | | open |
-| DRL-040 | Photo/video carousel (thumb → viewer; context menu Open / Edit diagram / Delete) | action | Views/Drills/DrillMediaCarousel.swift:125 `drill.visual` | all | legacy media | open |
-| DRL-041 | Media viewer full screen: pages, zoomable image (pinch, drag, double-tap), video, YouTube embed, close | screen | Views/Drills/DrillMediaViewer.swift:13 | all | photos/videos only | open |
+| DRL-036 | Library diagram card (bundled diagram until coach draws one) | screen | Views/Drills/DrillDrawingMedia.swift:319 `drill.libraryDiagram` | all | | done (Mac) |
+| DRL-037 | Visuals: + Add (draw) / Reorder (≥2 visuals) glass capsules | action | DrillsLibraryView.swift:1775,1788 `drill.visual.add`, `drill.visual.reorder`, empty `drill.addVisual` | all | | done (Mac): Add Drawing opens the editor window |
+| DRL-038 | Drawing cards: player per drawing (caption, Step N of M, ‹ ▶ ›), Edit, ⋯ Rename / Delete (confirm) | action | DrillDrawingMedia.swift:114 `drill.drawing.edit`, `drill.drawing.more` | all | | done (Mac): player, Edit Drawing…, Delete Drawing |
+| DRL-039 | Several drawings: side by side ≥900 pt, else segmented/menu switch | setting | DrillDrawingMedia.swift:193 `drill.drawings.sideBySide`, `drill.drawings.switch` | all | | done (Mac): a switch between drawings |
+| DRL-040 | Photo/video carousel (thumb → viewer; context menu Open / Edit diagram / Delete) | action | Views/Drills/DrillMediaCarousel.swift:125 `drill.visual` | all | legacy media | done (Mac): thumbnails, open, delete |
+| DRL-041 | Media viewer full screen: pages, zoomable image (pinch, drag, double-tap), video, YouTube embed, close | screen | Views/Drills/DrillMediaViewer.swift:13 | all | photos/videos only | done (Mac): image / video / link viewer |
 | DRL-042 | Manage Visuals sheet: reorder (onMove), delete, caption edit | screen | Views/Drills/DrillMediaEditorList.swift:13 `DrillMediaEditorSheet` | all | | open |
 | DRL-043 | Legacy PencilKit court diagram editor (Clear / Save / Cancel) | screen | Views/Drills/CourtDiagramEditor.swift:17 | all | only for old .pkdrawing visuals | open |
-| DRL-044 | Drill drawing editor = step editor (board layout) titled "Drill drawing", Court + Clear (confirm), Cancel/Done; Player and Cone tools | screen | Views/Drills/DrillDrawingEditor.swift:11 | all | | open |
+| DRL-044 | Drill drawing editor = step editor (board layout) titled "Drill drawing", Court + Clear (confirm), Cancel/Done; Player and Cone tools | screen | Views/Drills/DrillDrawingEditor.swift:11 | all | | done (Mac): its own window, the shared editor in drill mode |
 | DRL-045 | Drawing popup from a session plan (DrillDrawingSheet: name, player, Done) | screen | DrillDrawingMedia.swift:274 | all | | open |
-| DRL-046 | Source line (linked), unverifiable flag, "Chinese not yet reviewed" | state | DrillsLibraryView.swift:1190 `drill.source.unverifiable`, `drill.zh.unreviewed` | all | | open |
-| DRL-047 | Description: inline edit (tap to add/edit, Save) | action | DrillsLibraryView.swift:2102–2155 | all | | open |
-| DRL-048 | Series card: "Series · Level N of M", Previous / Next level → drill; series → series page | action | Views/Drills/DrillSeriesViews.swift:244 `drill.seriesCard` | all | | open |
-| DRL-049 | WHAT IT DEVELOPS octagon card (main axes, Also, source) + Adjust sheet (8 rows None·Touched·Worked·Main; Save; Go back to Claude's rating) | action | Views/Components/AttributeOctagon.swift:200,260 `drill.attributes`, `drill.attributes.adjust`, `drill.attributes.save` | all | | open |
-| DRL-050 | "In my plans" preference: Use more · Normal · Use less · Never + reason chips (Too easy, Too hard, Boring, No one at that stage) | setting | Views/Drills/DrillPreferenceViews.swift:6 `drill.preference`, `drill.preference.<reason>` | all | stored in tags | open |
-| DRL-051 | Tracked card (kind, measure, zones, main/some skills) | screen | DrillsLibraryView.swift:3315 `drill.tracking` | all | | open |
-| DRL-052 | Steps: inline edit (pencil, per-step fields, remove, add with Return, Done) | action | DrillsLibraryView.swift:2184–2246 | all | | open |
-| DRL-053 | Key points: inline edit (same pattern) | action | DrillsLibraryView.swift:2293–2355 | all | | open |
-| DRL-054 | Tags (skill-rating tags hidden) + inline add suggestions | action | DrillsLibraryView.swift:2548 | all | | open |
-| DRL-055 | Equipment and variations sections | screen | DrillsLibraryView.swift ~1600 | all | when present | open |
-| DRL-056 | Quick-note drill: info chips + completion count; Delete Drill (alert) | action | DrillsLibraryView.swift:2017,1706 | all | coach's own drills deletable only as quick notes on iPhone | open |
+| DRL-046 | Source line (linked), unverifiable flag, "Chinese not yet reviewed" | state | DrillsLibraryView.swift:1190 `drill.source.unverifiable`, `drill.zh.unreviewed` | all | | done (Mac) |
+| DRL-047 | Description: inline edit (tap to add/edit, Save) | action | DrillsLibraryView.swift:2102–2155 | all | | done (Mac): double-click to edit |
+| DRL-048 | Series card: "Series · Level N of M", Previous / Next level → drill; series → series page | action | Views/Drills/DrillSeriesViews.swift:244 `drill.seriesCard` | all | | done (Mac) |
+| DRL-049 | WHAT IT DEVELOPS octagon card (main axes, Also, source) + Adjust sheet (8 rows None·Touched·Worked·Main; Save; Go back to Claude's rating) | action | Views/Components/AttributeOctagon.swift:200,260 `drill.attributes`, `drill.attributes.adjust`, `drill.attributes.save` | all | | done (Mac): OctagonChart + Adjust… |
+| DRL-050 | "In my plans" preference: Use more · Normal · Use less · Never + reason chips (Too easy, Too hard, Boring, No one at that stage) | setting | Views/Drills/DrillPreferenceViews.swift:6 `drill.preference`, `drill.preference.<reason>` | all | stored in tags | done (Mac) |
+| DRL-051 | Tracked card (kind, measure, zones, main/some skills) | screen | DrillsLibraryView.swift:3315 `drill.tracking` | all | | done (Mac) |
+| DRL-052 | Steps: inline edit (pencil, per-step fields, remove, add with Return, Done) | action | DrillsLibraryView.swift:2184–2246 | all | | done (Mac) |
+| DRL-053 | Key points: inline edit (same pattern) | action | DrillsLibraryView.swift:2293–2355 | all | | done (Mac) |
+| DRL-054 | Tags (skill-rating tags hidden) + inline add suggestions | action | DrillsLibraryView.swift:2548 | all | | done (Mac): read; tags added in the form later |
+| DRL-055 | Equipment and variations sections | screen | DrillsLibraryView.swift ~1600 | all | when present | done (Mac) |
+| DRL-056 | Quick-note drill: info chips + completion count; Delete Drill (alert) | action | DrillsLibraryView.swift:2017,1706 | all | coach's own drills deletable only as quick notes on iPhone | done (Mac): Delete for the coach's own drills |
 
 ## Drills · New / Edit drill form
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| DRL-070 | New Drill / Edit Drill form (Cancel / Create or Save onto a copy) | screen | DrillsLibraryView.swift:2647 `AddDrillView`; wrapper `AddEditDrillSheet`:3365 | all | also from Coach board with a drawing | open |
-| DRL-071 | Basic info: name, category, difficulty, duration stepper 1–60, min players 1–20 | setting | DrillsLibraryView.swift:2716–2731 | all | | open |
-| DRL-072 | Description; Return asks Claude to write steps, key points, skills, tracking (spinner beside Description) | action | DrillsLibraryView.swift:2735–2749 `newDrill.description`, `newDrill.writing` | all (needs key; Mac) | fills only blank lists | open |
-| DRL-073 | WHAT IT DEVELOPS: octagon + 8 skill rows None/Touched/Worked/Main | setting | DrillsLibraryView.swift:3202 `newDrill.skills.octagon`, `newDrill.skill.<axis>` | all | | open |
-| DRL-074 | Instructions steps list + Add Step; Key points + Add Point | setting | DrillsLibraryView.swift:2756–2769 | all | | open |
-| DRL-075 | Tracking: Track results toggle, "Claude suggests tracking — Use", kind chips (shooting, finishing, ball handling, passing, conditioning, defense, other) | setting | DrillsLibraryView.swift:2827–2874 `newDrill.track*` | all | | open |
-| DRL-076 | Tracking: measure picker, amount stepper 1–500, what is counted, unit, better is higher/lower, course, zones on shot map (Clear), main/some skill cycle, spots list (add/remove) | setting | DrillsLibraryView.swift:2881–3085 `newDrill.track.*` | all | ShotZonePicker | open |
-| DRL-077 | Series: Add to a series picker / New series name | setting | DrillsLibraryView.swift:3101,3111 `newDrill.series`, `newDrill.seriesName` | all | | open |
+| DRL-070 | New Drill / Edit Drill form (Cancel / Create or Save onto a copy) | screen | DrillsLibraryView.swift:2647 `AddDrillView`; wrapper `AddEditDrillSheet`:3365 | all | also from Coach board with a drawing | done (Mac) |
+| DRL-071 | Basic info: name, category, difficulty, duration stepper 1–60, min players 1–20 | setting | DrillsLibraryView.swift:2716–2731 | all | | done (Mac) |
+| DRL-072 | Description; Return asks Claude to write steps, key points, skills, tracking (spinner beside Description) | action | DrillsLibraryView.swift:2735–2749 `newDrill.description`, `newDrill.writing` | all (needs key; Mac) | fills only blank lists | done (Mac): Return asks Claude (only fills blanks) |
+| DRL-073 | WHAT IT DEVELOPS: octagon + 8 skill rows None/Touched/Worked/Main | setting | DrillsLibraryView.swift:3202 `newDrill.skills.octagon`, `newDrill.skill.<axis>` | all | | done (Mac) |
+| DRL-074 | Instructions steps list + Add Step; Key points + Add Point | setting | DrillsLibraryView.swift:2756–2769 | all | | done (Mac) |
+| DRL-075 | Tracking: Track results toggle, "Claude suggests tracking — Use", kind chips (shooting, finishing, ball handling, passing, conditioning, defense, other) | setting | DrillsLibraryView.swift:2827–2874 `newDrill.track*` | all | | done (Mac) |
+| DRL-076 | Tracking: measure picker, amount stepper 1–500, what is counted, unit, better is higher/lower, course, zones on shot map (Clear), main/some skill cycle, spots list (add/remove) | setting | DrillsLibraryView.swift:2881–3085 `newDrill.track.*` | all | ShotZonePicker | done (Mac) |
+| DRL-077 | Series: Add to a series picker / New series name | setting | DrillsLibraryView.swift:3101,3111 `newDrill.series`, `newDrill.seriesName` | all | | done (Mac) |
 | DRL-078 | Visual: Draw on the court (drill drawing editor), Edit / Remove (new drills only) | action | DrillsLibraryView.swift:3137–3159 `newDrill.draw` | all | saved as first visual | open |
 
 ## Drills · Series and media drills
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| DRL-090 | Series list (rows) + New Series (name alert) | screen | Views/Drills/DrillSeriesViews.swift:9 `series.row`, `series.new` | all | "No series yet" state | open |
-| DRL-091 | Series page: name, summary, Plans into Warm-up/Skills, numbered levels → drill | screen | DrillSeriesViews.swift:79 `series.name`, `series.level` | all | | open |
-| DRL-092 | Reorder (EditButton/onMove) and swipe delete levels | gesture | DrillSeriesViews.swift:131,132,157 | all | | open |
-| DRL-093 | Add a level → library picker | action | DrillSeriesViews.swift:133,163 `series.addLevel` | all | | open |
-| DRL-094 | Delete Series → confirm (drills kept) | action | DrillSeriesViews.swift:146,183 | all | | open |
-| DRL-095 | Library series (read-only) page | screen | DrillSeriesViews.swift ~200 `series.library` | all | | open |
-| DRL-096 | New Media Drill form: name, description, clips from Photos (remove), Allow Photos, diagram (Draw/Edit/Remove), Create | screen | Views/Drills/MediaDrillViews.swift:13 `mediaDrill.*` | all | also "Save as a media drill…" from a clip | open |
+| DRL-090 | Series list (rows) + New Series (name alert) | screen | Views/Drills/DrillSeriesViews.swift:9 `series.row`, `series.new` | all | "No series yet" state | done (Mac) |
+| DRL-091 | Series page: name, summary, Plans into Warm-up/Skills, numbered levels → drill | screen | DrillSeriesViews.swift:79 `series.name`, `series.level` | all | | done (Mac) |
+| DRL-092 | Reorder (EditButton/onMove) and swipe delete levels | gesture | DrillSeriesViews.swift:131,132,157 | all | | done (Mac): move up / down, remove |
+| DRL-093 | Add a level → library picker | action | DrillSeriesViews.swift:133,163 `series.addLevel` | all | | done (Mac) |
+| DRL-094 | Delete Series → confirm (drills kept) | action | DrillSeriesViews.swift:146,183 | all | | done (Mac) |
+| DRL-095 | Library series (read-only) page | screen | DrillSeriesViews.swift ~200 `series.library` | all | | done (Mac) |
+| DRL-096 | New Media Drill form: name, description, clips from Photos (remove), Allow Photos, diagram (Draw/Edit/Remove), Create | screen | Views/Drills/MediaDrillViews.swift:13 `mediaDrill.*` | all | also "Save as a media drill…" from a clip | done (Mac): name and summary; clips on its page |
 | DRL-097 | Plan row "N clips" line with thumbnails → clip viewer (read-only) | action | MediaDrillViews.swift:204 `plan.media`, `plan.media.clip` | all | | open |
 
 ## Guide · Age categories and Guide pages (read-only curriculum)

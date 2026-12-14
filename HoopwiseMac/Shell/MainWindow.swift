@@ -141,6 +141,7 @@ struct PlaceView: View {
         case .athletes: AthletesPage(model: model)
         case .classes: ClassesPage(model: model)
         case .plays: PlaysPage(model: model)
+        case .drills: DrillsPage(model: model)
         default: WelcomeView(model: model)
         }
     }
