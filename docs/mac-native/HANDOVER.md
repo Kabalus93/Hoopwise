@@ -81,9 +81,11 @@ Not checked, by the nature of the setup (PROGRESS.md lists each per step):
 
 ## Left for Luther
 
-1. **Ship it or not**: a first Mac TestFlight of the native app (archive the
-   HoopwiseMac scheme, Release). Until then his Mac keeps the last Catalyst
-   TestFlight build. Asking before any upload (standing rule).
+1. **First native Mac TestFlight: 3.0 (314), uploaded 14 Dec 2026** at
+   Luther's word (clean export of 35fbced, HoopWise.app, bundle OKTO.SAMp).
+   313 was archived and stopped mid-export (it was still named HoopwiseMac);
+   never reuse it. Installing 314 from TestFlight replaces the Catalyst app on
+   his Mac and is the first run of the native app against Production.
 2. **Push** `claude/mac-native` / `claude/player-study` when he says.
 3. **App Store Connect**: the Mac build of the listing switches from Catalyst
    to this app at the next Mac upload; screenshots for the Mac listing were
