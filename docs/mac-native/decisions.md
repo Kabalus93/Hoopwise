@@ -46,3 +46,12 @@ for everything after it: each commit on `claude/mac-native` is merged into
 checkout is left on `claude/player-study` whenever this work pauses. Other
 sessions keep working where they always do and get the Mac target with it.
 Mac work never changes what the iPhone and iPad show.
+
+**D8 — 14 Dec 2026. Printable pages live in Shared/Documents.**
+A page both apps export (a stats sheet, a card sheet, a report) is one SwiftUI
+page drawn into a PDF; drawing it twice would let the iPhone's and the Mac's
+copies differ. Such pages move to `Shared/Documents/` with platform images
+(PlatformImage) and a CoreGraphics PDF writer that works on both; the share
+sheets around them stay per app. Shared already held small views (the academy
+logo, the team mascot badge), so this extends a precedent rather than breaking
+a rule. The iPhone's pages are byte-for-byte the same views.

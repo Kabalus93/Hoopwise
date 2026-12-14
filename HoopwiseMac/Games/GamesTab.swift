@@ -13,6 +13,7 @@ struct GamesTab: View {
     let session: SessionEvent
     @Binding var creating: Bool
     @State private var deleting: SessionGame?
+    @State private var exportStart: Set<UUID>?
     @Environment(\.colorScheme) private var colorScheme
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
@@ -40,6 +41,9 @@ struct GamesTab: View {
             }
             .padding(20)
         }
+        .sheet(isPresented: Binding(get: { exportStart != nil }, set: { if !$0 { exportStart = nil } })) {
+            StatsSheetExport(session: session, start: exportStart ?? [])
+        }
         .confirmationDialog(tr("Delete this game?", "删除这场比赛？"), isPresented: Binding(
             get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible, presenting: deleting) { g in
             Button(tr("Delete Game", "删除比赛"), role: .destructive) {
@@ -59,6 +63,9 @@ struct GamesTab: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
+            Button(tr("Export Stats Sheet…", "导出数据表…")) { exportStart = [] }
+                .disabled(!session.games.contains(where: GameStatsReport.played))
+                .accessibilityIdentifier("games.export")
             Button { creating = true } label: { Label(tr("New Game", "新比赛"), systemImage: "plus") }
                 .keyboardShortcut("g", modifiers: [.command, .control])
                 .accessibilityIdentifier("games.new")
@@ -103,7 +110,8 @@ struct GamesTab: View {
         .contentShape(Rectangle())
         .onTapGesture(count: 2) { open(g) }
         .contextMenu {
-            Button(g.status == .completed ? tr("Open Game", "打开比赛") : tr("Keep Scoring", "继续记分")) { open(g) }
+            Button(g.status == .completed ? tr("Open Recap", "打开回顾") : tr("Keep Scoring", "继续记分")) { open(g) }
+            Button(tr("Export Stats Sheet…", "导出数据表…")) { exportStart = [g.id] }.disabled(!GameStatsReport.played(g))
             Divider()
             Button(tr("Delete Game…", "删除比赛…"), role: .destructive) { deleting = g }
         }

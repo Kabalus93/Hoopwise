@@ -2,6 +2,7 @@
 import SwiftUI
 import SwiftData
 import AVFoundation
+import PDFKit
 
 /// HOOPWISE_MAC_OPEN=selftest:<name> with HOOPWISE_MAC_DEMO=1 — runs a
 /// screen's write path through the same objects the screen uses, on the DEMO
@@ -561,6 +562,30 @@ enum MacSelfTest {
             data.deleteSessionGame(inSessionId: session.id, gameId: next.id)
             data.deleteSessionGame(inSessionId: session.id, gameId: game.id)
             check("cleaned up", stored() == nil)
+
+        case "statssheet":
+            // The shared stats sheet from the demo season's newest games, as a
+            // PDF (A4, text kept as text) and a picture, into ~/HoopwiseEvidence.
+            guard let session = data.sessionEvents.filter({ $0.games.contains(where: GameStatsReport.played) })
+                .max(by: { $0.startTime < $1.startTime }) else { log.append("FAIL no played game"); break }
+            let facts = GameStatsSheetFacts.make(games: session.games.filter(GameStatsReport.played), session: session,
+                                                 name: { data.gamePerson($0)?.primaryName(chinese: false) },
+                                                 chinese: false, organization: data.organizationScope.of(session))
+            let pdf = GameStatsSheetDocument.pdf(facts)
+            let document = PDFDocument(data: pdf)
+            let box = document?.page(at: 0)?.bounds(for: .mediaBox) ?? .zero
+            check("PDF made (\(pdf.count) bytes, \(document?.pageCount ?? 0) pages)", (document?.pageCount ?? 0) >= 1)
+            check("A4 (\(Int(box.width))×\(Int(box.height)))", abs(box.width - 595) < 2 && abs(box.height - 842) < 2)
+            let text = document?.string ?? ""
+            check("text stays text", text.contains("PTS") || text.contains("REB"))
+            check("a player's name printed", session.games.flatMap(\.playerStats).contains { s in
+                data.gamePerson(s.playerId).map { text.contains($0.primaryName(chinese: false)) } ?? false })
+            check("picture made", GameStatsSheetDocument.image(facts) != nil)
+            if let home = getpwuid(getuid())?.pointee.pw_dir.map({ String(cString: $0) }) {
+                let url = URL(fileURLWithPath: home).appendingPathComponent("HoopwiseEvidence/stats-sheet.pdf")
+                try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                check("written \(url.path)", (try? pdf.write(to: url)) != nil)
+            }
 
         case "shotchart":
             // The ten-zone map from sample numbers, drawn into ~/HoopwiseEvidence

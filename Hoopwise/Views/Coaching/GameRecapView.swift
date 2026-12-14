@@ -30,8 +30,8 @@ struct GameRecapView: View {
     static let page = Color(red: 0.035, green: 0.04, blue: 0.055)
     static let pane = Color(red: 0.085, green: 0.095, blue: 0.13)
     static let navy = Color(red: 0.10, green: 0.13, blue: 0.27)
-    static let gold = Color(red: 0.99, green: 0.76, blue: 0.24)
-    static let orange = Color(red: 1.0, green: 0.42, blue: 0.20)
+    static let gold = GameStatsInk.recapGold
+    static let orange = GameStatsInk.recapOrange
 
     static func cond(_ size: CGFloat, _ weight: Font.Weight = .heavy) -> Font {
         .system(size: size, weight: weight).width(.condensed)
@@ -801,12 +801,7 @@ struct GameRecapView: View {
     /// same class (sessions that did not happen left out, staff coaches'
     /// lines stripped) and this session's earlier games.
     private func loadHistory() -> [SessionGame] {
-        let dm = SwiftDataManager.shared
-        let earlierHere = allGamesInSession.filter { $0.id != game.id && $0.gameNumber < game.gameNumber && GameStatsReport.played($0) }
-        guard let me = dm.sessionEvents.first(where: { $0.id == game.sessionId }), let pid = me.programId else { return earlierHere }
-        let coachIds = Set(dm.staffCoaches.map(\.id))
-        let earlier = dm.sessionEvents.filter { $0.programId == pid && $0.id != me.id && $0.startTime < me.startTime && !SessionLifecycle.didNotHappen($0) }
-        return earlier.flatMap { GameStatsReport.withoutPlayers(coachIds, in: $0).games.filter(GameStatsReport.played) } + earlierHere
+        SwiftDataManager.shared.recapHistory(of: game, sessionGames: allGamesInSession)
     }
 }
 

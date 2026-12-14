@@ -223,6 +223,14 @@ commit that builds and passes (D7).
   a miss of 3 opens Rebound? and the value returns to standard, steal and
   its turnover, undo, a points quarter stops the clock, a sub, written to
   the store, End Game, Next Game); 955 unit tests; evidence games-*.png.
-- Open: the recap and the stats sheet export (next commit), stats by
+- Second commit: the RECAP (a finished game opens on it; Recap | Board):
+  score and session records, records & standouts, each team's leaders, team
+  comparison, box score — GameRecapFacts shared; EXPORT STATS SHEET… from the
+  window, the Games tab and a tile's menu: the one-page sheet the iPhone
+  exports (its pages moved to Shared/Documents — D8 — with a CoreGraphics PDF
+  writer both apps use), game toggles, options, preview, Save PDF / Picture,
+  Copy, Print, Share. Self-test statssheet: A4, text kept as text, names
+  printed (evidence games-stats-sheet.pdf).
+- Open: stats by
   quarter, planned subs, who's up, editing a history entry, the leaders card,
   team octagons and the prediction on Create Game.

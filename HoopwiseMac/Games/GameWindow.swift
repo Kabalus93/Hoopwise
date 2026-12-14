@@ -30,6 +30,8 @@ struct GameWindow: View {
     @State private var confirmReset = false
     @State private var confirmDelete = false
     @State private var historyShown = false
+    @State private var showsRecap: Bool?
+    @State private var exporting = false
     @FocusState private var focused: Bool
     @AppStorage(GameScoringSettings.schemeKey) private var schemeRaw = GameScoringScheme.tapMiss.rawValue
 
@@ -64,10 +66,15 @@ struct GameWindow: View {
 
     private func board(_ live: MacLiveGame) -> some View {
         let teams = live.game.teamsForScoring
+        let recap = live.game.status == .completed && (showsRecap ?? true)
         return VStack(spacing: 0) {
-            Scoreboard(live: live)
-            Divider()
-            if live.game.gameType.isIndividual {
+            if !recap {
+                Scoreboard(live: live)
+                Divider()
+            }
+            if live.game.status == .completed && (showsRecap ?? true) {
+                GameRecapPane(game: live.game)
+            } else if live.game.gameType.isIndividual {
                 BattleRoyalList(live: live)
             } else {
                 HStack(alignment: .top, spacing: 0) {
@@ -98,6 +105,11 @@ struct GameWindow: View {
                                                           : tr("Game \(live.game.gameNumber)", "第 \(live.game.gameNumber) 场"))
         .sheet(isPresented: $choosingNext) { NextTeamsSheet(live: live) { picked in next(live, picked) } }
         .sheet(isPresented: $historyShown) { GameHistoryList(live: live) }
+        .sheet(isPresented: $exporting) {
+            if let session = data.sessionEvents.first(where: { $0.id == sessionId }) {
+                StatsSheetExport(session: session, start: [live.game.id])
+            }
+        }
         .confirmationDialog(tr("Reset this game?", "重置这场比赛？"), isPresented: $confirmReset, titleVisibility: .visible) {
             Button(tr("Reset Game", "重置比赛"), role: .destructive) { live.resetGame() }
         } message: {
@@ -265,6 +277,17 @@ struct GameWindow: View {
     @ToolbarContentBuilder
     private func toolbar(_ live: MacLiveGame) -> some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
+            if live.game.status == .completed {
+                Picker("", selection: Binding(get: { showsRecap ?? true }, set: { showsRecap = $0 })) {
+                    Text(tr("Recap", "回顾")).tag(true)
+                    Text(tr("Board", "记分板")).tag(false)
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("live.recapToggle")
+            }
+            Button(tr("Export Stats Sheet…", "导出数据表…")) { exporting = true }
+                .disabled(!GameStatsReport.played(live.game))
+                .accessibilityIdentifier("recap.export")
             Button(tr("Next Game", "下一场")) {
                 if live.game.teams.count <= max(2, live.game.gameType.requiredTeams) {
                     next(live, live.game.teams.map(\.id))

@@ -196,37 +196,3 @@ struct OrgSchoolRow: View {
     }
 }
 
-// MARK: - A coach on the floor
-
-extension StaffCoach {
-    /// The coach as a player for a scrimmage or game prep session: a
-    /// display-only Student value (never saved) with the coach's id, names,
-    /// colour and photo, so rosters, game setup and the live game draw them
-    /// like anyone else. Their stats are kept out of athlete reports
-    /// (GameStatsReport `excluding`).
-    @MainActor
-    func asGuestPlayer(dataManager: DataManager) -> Student {
-        var player = Student(id: id, name: name, chineseName: chineseName, avatarColor: avatarColor)
-        let photo = profileImageData
-            ?? (id == dataManager.loggedInCoachId ? dataManager.coach.profileImageData : nil)
-        player.thumbnailImageData = photo
-        return player
-    }
-}
-
-extension DataManager {
-    /// Anyone who can be on a game's floor: an athlete, else an organization
-    /// coach as a display-only player (`asGuestPlayer`).
-    func gamePerson(_ id: UUID?) -> Student? {
-        guard let id else { return nil }
-        if let s = students.first(where: { $0.id == id }) { return s }
-        return staffCoaches.first { $0.id == id }?.asGuestPlayer(dataManager: self)
-    }
-
-    /// A team's coaches (members of its roster who are organization coaches).
-    func teamCoachIds(_ team: Team) -> [UUID] {
-        team.playerIds.filter { id in
-            !students.contains { $0.id == id } && staffCoaches.contains { $0.id == id }
-        }
-    }
-}

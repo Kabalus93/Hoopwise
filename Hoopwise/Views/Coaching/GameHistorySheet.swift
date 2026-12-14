@@ -10,31 +10,6 @@ import SwiftUI
 // and steal logs and the score follow exactly as if it had been logged that
 // way.
 
-extension SessionGame {
-    /// Takes back event `index` and removes it from the history.
-    mutating func removeEvent(at index: Int) {
-        guard var list = events, list.indices.contains(index) else { return }
-        list[index].undo(on: &self)
-        list.remove(at: index)
-        events = list.isEmpty ? nil : list
-    }
-
-    /// Takes back event `index` and applies `new` in its place.
-    mutating func replaceEvent(at index: Int, with new: GameStatAction) {
-        guard var list = events, list.indices.contains(index) else { return }
-        list[index].undo(on: &self)
-        new.apply(to: &self)
-        list[index] = new
-        events = list
-        if new.kind == .miss, tracksShots != true { tracksShots = true }
-    }
-
-    /// The team a player is playing for in this game (a team's list, else
-    /// the team they left for the common bench).
-    func team(of player: UUID) -> UUID? {
-        teams.first { $0.playerIds.contains(player) }?.id ?? benchTeams?[player]
-    }
-}
 
 struct GameHistorySheet: View {
     @Binding var game: SessionGame

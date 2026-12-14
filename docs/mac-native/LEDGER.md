@@ -326,11 +326,11 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | GMS-001 | Games tab: records → leaderboard → "this session vs usual" window | screen | Coaching/SessionGamesTabView.swift | all | iOS-compiled (incl. Catalyst) | done (Mac): Games tab — tiles, leaderboard table, against their usual |
 | GMS-002 | Mac wide (≥ 1000 pt): records column beside leaderboard | screen | SessionGamesTabView macWide | Mac-catalyst | | done (Mac) |
 | GMS-003 | Header: "GAMES"/"THE GAME", "N games · N final" | state | gamesHeader | all | | done (Mac) |
-| GMS-004 | Export stats sheet (all games) | export | gamesHeader | all | id games.export → GameStatsShareSheet | open |
+| GMS-004 | Export stats sheet (all games) | export | gamesHeader | all | id games.export → GameStatsShareSheet | done (Mac): Export Stats Sheet… (shared page) |
 | GMS-005 | New Game / Start the game → Create Game (full-screen cover) | action | gamesHeader | all | team game first adds team coaches to session; id games.new | done (Mac): New Game ⌃⌘G → Create Game sheet |
 | GMS-006 | Empty state: "Why Play Games?" random coaching tip | state | emptyGamesState | all | | done (Mac) |
-| GMS-007 | Game tile (status FINAL/LIVE/READY, G#, teams with top performer, scores, ▸ winner); tap = recap if final, else live game | action | Coaching/GamesTabDesign.swift GameTile | all | id games.row; two across ≥ 690 pt | part (Mac): tiles, double-click opens the game window; recap with the next commit |
-| GMS-008 | Game tile ⋯: Game Recap / Keep Scoring, Export Stats Sheet, Delete Game | menu | GameTile | all | id games.row.menu | part (Mac): Keep Scoring / Open, Delete; Recap and Export with the next commit |
+| GMS-007 | Game tile (status FINAL/LIVE/READY, G#, teams with top performer, scores, ▸ winner); tap = recap if final, else live game | action | Coaching/GamesTabDesign.swift GameTile | all | id games.row; two across ≥ 690 pt | done (Mac): tiles; double-click opens the game (recap when final) |
+| GMS-008 | Game tile ⋯: Game Recap / Keep Scoring, Export Stats Sheet, Delete Game | menu | GameTile | all | id games.row.menu | done (Mac): Open Recap / Keep Scoring, Export Stats Sheet…, Delete |
 | GMS-009 | Delete Game alert | state | SessionGamesTabView .alert | all | deleteSessionGame | done (Mac) |
 | GMS-010 | Live game writes batched (0.6 s) and flushed on close / background | state | LiveGameWrites | all | updateSessionGame per game | done (Mac): LiveGameWrites shared |
 | GMS-011 | Leaderboard card: scope This session / <month> / Class, Per game | Totals, category chips, top five with photos | screen | Coaching/GameLeaderboardView.swift | all | `games.leaderboard.perGame`, `.sort`; ids games.leaderboard.* | part (Mac): scope + per game / totals as a table; the leaders card not |
@@ -406,11 +406,11 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| RCP-001 | Game recap page (dark): scoreboard with records, game strip, Records & standouts, each team's leaders, team comparison, box score; quarters card when periods | screen | Coaching/GameRecapView.swift | all | id game.recap; from 900 pt two columns | open |
-| RCP-002 | Recap Export → stats sheet for that game | export | GameRecapView recap.export | all | | open |
-| RCP-003 | Recap Done | action | GameRecapView | all | | open |
-| RCP-004 | Stats sheet share page: game chips to add/leave out, preview, Image (JPEG), PDF, Print | export | Coaching/GameStatsSheet.swift GameStatsShareSheet | all | ids gameStats.*; UIPrintInteractionController | open |
-| RCP-005 | Stats sheet Options: Advanced stats / Photos / Dark page | setting | GameStatsShareSheet options | all | `gameStats.sheet.advanced/.photos/.dark` | open |
+| RCP-001 | Game recap page (dark): scoreboard with records, game strip, Records & standouts, each team's leaders, team comparison, box score; quarters card when periods | screen | Coaching/GameRecapView.swift | all | id game.recap; from 900 pt two columns | done (Mac): recap pane in the game window (Recap | Board) |
+| RCP-002 | Recap Export → stats sheet for that game | export | GameRecapView recap.export | all | | done (Mac) |
+| RCP-003 | Recap Done | action | GameRecapView | all | | done (Mac): the window closes |
+| RCP-004 | Stats sheet share page: game chips to add/leave out, preview, Image (JPEG), PDF, Print | export | Coaching/GameStatsSheet.swift GameStatsShareSheet | all | ids gameStats.*; UIPrintInteractionController | done (Mac): game toggles, preview, Save PDF / Picture, Copy, Print, Share |
+| RCP-005 | Stats sheet Options: Advanced stats / Photos / Dark page | setting | GameStatsShareSheet options | all | `gameStats.sheet.advanced/.photos/.dark` | done (Mac): advanced, photos, dark page, by quarter |
 
 ## Classes · class page
 

@@ -233,3 +233,79 @@ extension SessionGame {
         updatedAt = Date()
     }
 }
+
+// Lifted from Hoopwise/Views/Coaching/GameHistorySheet.swift (14 Dec 2026).
+extension SessionGame {
+    /// Takes back event `index` and removes it from the history.
+    mutating func removeEvent(at index: Int) {
+        guard var list = events, list.indices.contains(index) else { return }
+        list[index].undo(on: &self)
+        list.remove(at: index)
+        events = list.isEmpty ? nil : list
+    }
+
+    /// Takes back event `index` and applies `new` in its place.
+    mutating func replaceEvent(at index: Int, with new: GameStatAction) {
+        guard var list = events, list.indices.contains(index) else { return }
+        list[index].undo(on: &self)
+        new.apply(to: &self)
+        list[index] = new
+        events = list
+        if new.kind == .miss, tracksShots != true { tracksShots = true }
+    }
+
+    /// The team a player is playing for in this game (a team's list, else
+    /// the team they left for the common bench).
+    func team(of player: UUID) -> UUID? {
+        teams.first { $0.playerIds.contains(player) }?.id ?? benchTeams?[player]
+    }
+}
+
+// Lifted from Hoopwise/Views/Hub/OrganizationRows.swift (14 Dec 2026).
+// MARK: - A coach on the floor
+
+extension StaffCoach {
+    /// The coach as a player for a scrimmage or game prep session: a
+    /// display-only Student value (never saved) with the coach's id, names,
+    /// colour and photo, so rosters, game setup and the live game draw them
+    /// like anyone else. Their stats are kept out of athlete reports
+    /// (GameStatsReport `excluding`).
+    @MainActor
+    func asGuestPlayer(dataManager: DataManager) -> Student {
+        var player = Student(id: id, name: name, chineseName: chineseName, avatarColor: avatarColor)
+        let photo = profileImageData
+            ?? (id == dataManager.loggedInCoachId ? dataManager.coach.profileImageData : nil)
+        player.thumbnailImageData = photo
+        return player
+    }
+}
+
+extension DataManager {
+    /// Anyone who can be on a game's floor: an athlete, else an organization
+    /// coach as a display-only player (`asGuestPlayer`).
+    func gamePerson(_ id: UUID?) -> Student? {
+        guard let id else { return nil }
+        if let s = students.first(where: { $0.id == id }) { return s }
+        return staffCoaches.first { $0.id == id }?.asGuestPlayer(dataManager: self)
+    }
+
+    /// A team's coaches (members of its roster who are organization coaches).
+    func teamCoachIds(_ team: Team) -> [UUID] {
+        team.playerIds.filter { id in
+            !students.contains { $0.id == id } && staffCoaches.contains { $0.id == id }
+        }
+    }
+}
+
+extension SwiftDataManager {
+    /// The games a recap compares a game with: the class's earlier played
+    /// games (skipped sessions out, staff coaches stripped) and this
+    /// session's earlier games. Lifted from GameRecapView (14 Dec 2026).
+    func recapHistory(of game: SessionGame, sessionGames: [SessionGame]) -> [SessionGame] {
+        let earlierHere = sessionGames.filter { $0.id != game.id && $0.gameNumber < game.gameNumber && GameStatsReport.played($0) }
+        guard let me = sessionEvents.first(where: { $0.id == game.sessionId }), let pid = me.programId else { return earlierHere }
+        let coachIds = Set(staffCoaches.map(\.id))
+        let earlier = sessionEvents.filter { $0.programId == pid && $0.id != me.id && $0.startTime < me.startTime && !SessionLifecycle.didNotHappen($0) }
+        return earlier.flatMap { GameStatsReport.withoutPlayers(coachIds, in: $0).games.filter(GameStatsReport.played) } + earlierHere
+    }
+}
