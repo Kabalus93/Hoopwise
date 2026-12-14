@@ -509,7 +509,7 @@ struct SessionRemindersColumn: View {
 }
 
 /// A reminder in full: what, a note, when, priority, who it is about.
-private struct ReminderEditor: View {
+struct ReminderEditor: View {
     @EnvironmentObject private var data: DataManager
     @Environment(\.dismiss) private var dismiss
     @Environment(\.undoManager) private var undoManager

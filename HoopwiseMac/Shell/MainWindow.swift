@@ -100,7 +100,8 @@ struct DetailRouter: View {
         case .place(let place):
             PlaceView(place: place, model: model)
         case nil:
-            WelcomeView(model: model)
+            // A new window opens on Today.
+            TodayPage(model: model)
         }
     }
 }
@@ -126,6 +127,7 @@ struct PlaceView: View {
 
     var body: some View {
         switch place {
+        case .today: TodayPage(model: model)
         case .calendar: CalendarPage(model: model)
         case .athletes: AthletesPage(model: model)
         default: WelcomeView(model: model)

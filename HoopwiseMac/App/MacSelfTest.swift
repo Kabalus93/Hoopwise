@@ -482,6 +482,37 @@ enum MacSelfTest {
                   data.athletes(in: .privateClients, among: all).allSatisfy { s in data.contracts.contains { $0.studentId == s.id && $0.kind.isPrivate } })
             check("group stored and read back", AthleteGroup(stored: AthleteGroup.lowBalance.stored) == .lowBalance)
 
+        case "today":
+            // A session that ended two hours ago with no roll call is one row
+            // under Needs You; Snooze hides it; a due reminder is another.
+            guard let program = data.programs.first(where: { $0.programType != .privateSessions && !$0.enrolledStudentIds.isEmpty }) else {
+                log.append("FAIL no class"); break
+            }
+            let cal = Calendar.current
+            let start = Date().addingTimeInterval(-3 * 3600)
+            let made = data.addSessions(programId: program.id, type: .training, days: [cal.startOfDay(for: start)], start: start,
+                                        minutes: 60, title: program.name, location: nil, organization: nil)
+            guard let session = made.first?.session else { log.append("FAIL session not made"); break }
+            func rows() -> [AttentionEngine.Item] { AttentionEngine.items(dataManager: data) }
+            let rollCall = rows().first { $0.kind == .rollCallRecovery && $0.sessionId == session.id }
+            check("roll call not taken is a row (\(rows().count) rows)", rollCall != nil)
+            if let rollCall {
+                AttentionEngine.snooze(rollCall.key, until: Date().addingTimeInterval(3600))
+                check("snooze hides it", !rows().contains { $0.key == rollCall.key })
+                var state = AttentionEngine.loadState()
+                state.snoozedUntil[rollCall.key] = nil
+                AttentionEngine.saveState(state)
+                check("back after the snooze is lifted", rows().contains { $0.key == rollCall.key })
+            }
+            let reminder = Reminder(title: "Selftest due", dueDate: Date().addingTimeInterval(-600))
+            data.addReminder(reminder)
+            check("a due reminder is a row", rows().contains { $0.kind == .reminderDue && $0.reminderId == reminder.id })
+            if let r = data.reminders.first(where: { $0.id == reminder.id }) { data.toggleReminderCompletion(r) }
+            check("done leaves the list", !rows().contains { $0.reminderId == reminder.id })
+            if let r = data.reminders.first(where: { $0.id == reminder.id }) { data.deleteReminder(r) }
+            for r in made.reversed() { data.undoSessionCreation(r) }
+            check("cleaned up", !data.sessionEvents.contains { $0.id == session.id })
+
         case "shotchart":
             // The ten-zone map from sample numbers, drawn into ~/HoopwiseEvidence
             // (the demo season logs no tracked shooting).

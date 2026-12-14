@@ -502,55 +502,55 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| HOM-001 | Home page: greeting title (large), cards; two columns (the day | what needs doing) in regular width | screen | Dashboard/FlightyActionableDashboard.swift | all | | open |
-| HOM-002 | Mac header: greeting, date, Search ⌘K field-button, coach button | action | macHeader | Mac-catalyst | id home.search.button; nav bar hidden | open (Mac today) |
+| HOM-001 | Home page: greeting title (large), cards; two columns (the day | what needs doing) in regular width | screen | Dashboard/FlightyActionableDashboard.swift | all | | done (Mac): Today (one column, ≤ 760 pt) |
+| HOM-002 | Mac header: greeting, date, Search ⌘K field-button, coach button | action | macHeader | Mac-catalyst | id home.search.button; nav bar hidden | done (Mac): greeting + date; search is ⌘K in the toolbar |
 | HOM-003 | Coach avatar (toolbar) → Profile/Settings full-screen cover (Mac: Settings window) | action | profileToolbarButton | all | FlightyCoachProfileView | open |
 | HOM-004 | Organization switcher in toolbar (two orgs) | action | toolbar | all | | open |
-| HOM-005 | Live session card (engine running): LIVE/PAUSED, title, current drill n of m, time left → opens session | action | LiveSessionActivityCard | all | posts openLiveSession | open |
-| HOM-006 | Today's briefing card: tap folds/unfolds (open by default on regular, shut on phone) | action | todayBriefingCard | all | | open |
-| HOM-007 | Briefing session rows (now / past styling) → session page | action | briefingSessionRow | all | pushed | open |
-| HOM-008 | Briefing reminder rows: circle toggles done; tagged athletes, source, creator | action | briefingReminderRow | all | toggleReminderCompletion | open |
+| HOM-005 | Live session card (engine running): LIVE/PAUSED, title, current drill n of m, time left → opens session | action | LiveSessionActivityCard | all | posts openLiveSession | done (Mac): Now / Next card with countdown and roll-call progress |
+| HOM-006 | Today's briefing card: tap folds/unfolds (open by default on regular, shut on phone) | action | todayBriefingCard | all | | done (Mac): today's sessions list |
+| HOM-007 | Briefing session rows (now / past styling) → session page | action | briefingSessionRow | all | pushed | done (Mac) |
+| HOM-008 | Briefing reminder rows: circle toggles done; tagged athletes, source, creator | action | briefingReminderRow | all | toggleReminderCompletion | done (Mac): Reminders with quick add and @ tags |
 | HOM-009 | Live League game alert (LIVE, scores) → League LiveScoringView sheet | action | liveGameAlert | all | Views/League/LiveScoringView.swift (retired League, still reachable when a game is live) | dropped |
 | HOM-010 | Play card (pinned step / last edited / last studied): court, name, steps, "in N upcoming plans" → play page | action | Dashboard/HomeTeamPlayCards.swift HomePlayCard | all | id home.play; PlayActivity | open |
-| HOM-011 | ATTENTION REQUIRED card: count, most urgent row → that category's sheet; "See everything" | action | attentionRequiredCard | all | AttentionEngine (5 rules + next cycle) | open |
-| HOM-012 | Attention category sheet: rows by kind (session / student / class / reminder) open the target | screen | Dashboard/AttentionFocusedSheet.swift | all | "All clear" empty | open |
+| HOM-011 | ATTENTION REQUIRED card: count, most urgent row → that category's sheet; "See everything" | action | attentionRequiredCard | all | AttentionEngine (5 rules + next cycle) | done (Mac): Needs You rows with their one action |
+| HOM-012 | Attention category sheet: rows by kind (session / student / class / reminder) open the target | screen | Dashboard/AttentionFocusedSheet.swift | all | "All clear" empty | done (Mac): rows open their target (session, athlete) |
 | HOM-013 | Attention close-out swipe: Mark complete / Cancel (through SessionLifecycle) | gesture | AttentionFocusedSheet sessionRow | all | | open |
-| HOM-014 | Attention reminder row: tap toggles complete | action | AttentionFocusedSheet reminderRow | all | | open |
+| HOM-014 | Attention reminder row: tap toggles complete | action | AttentionFocusedSheet reminderRow | all | | done (Mac) |
 | HOM-015 | All attention items sheet: sessions by relative date (swipe Delete / Skip), Classes without phases, Expiring contracts | screen | FlightyActionableDashboard.swift AllAttentionItemsSheet | all | "You're all set" empty | open |
-| HOM-016 | Today's athletes card: hero (photo, name, reason chip, level, focus) → Quick Peep | action | todaysPlayersCard | all | id home.hero.level | open |
-| HOM-017 | Roster cluster bubbles (8, jitter) → Quick Peep; "+N" → all players | action | Dashboard/TodaysRosterCluster.swift | all | id today.cluster.athlete | open |
+| HOM-016 | Today's athletes card: hero (photo, name, reason chip, level, focus) → Quick Peep | action | todaysPlayersCard | all | id home.hero.level | done (Mac): selection shows the athlete in the inspector |
+| HOM-017 | Roster cluster bubbles (8, jitter) → Quick Peep; "+N" → all players | action | Dashboard/TodaysRosterCluster.swift | all | id today.cluster.athlete | done (Mac): Today's Athletes grid (double-click opens) |
 | HOM-018 | "See all N players" → Today's Athletes sheet (rows → profile) | action | todaysPlayersCard / AllPlayersSheet | all | | open |
-| HOM-019 | Pinned team cards: badge, name, roster cluster, next practice, focus, nudge → team page | action | HomeTeamPlayCards.swift HomeTeamCard | all | id home.team.open; pins device-local `home.pinnedTeams` | open |
+| HOM-019 | Pinned team cards: badge, name, roster cluster, next practice, focus, nudge → team page | action | HomeTeamPlayCards.swift HomeTeamCard | all | id home.team.open; pins device-local `home.pinnedTeams` | part (Mac): pinned teams with next session; opening a team with Teams |
 | HOM-020 | Pull Home down → search slides in with the finger; let go past 28 pt opens it | gesture | homeStack onScrollGeometryChange / HomeSearchOverlay | all | HomePull | open |
-| HOM-021 | ⌘K toggles search (keyboard) | shortcut | body hidden button / onMacMenu(.search) | iPad keyboard / Mac | | open |
-| HOM-022 | Search page: field, clear, Cancel/Esc; groups Athletes, Private clients, Sessions, Classes, Teams, Coaches, Plays, Drills, Lexicon (5 each, "+N more"); Return opens top hit | screen | Dashboard/HomeSearchView.swift | all | ids home.search.field/.cancel/.result; NameIndex matching | open |
+| HOM-021 | ⌘K toggles search (keyboard) | shortcut | body hidden button / onMacMenu(.search) | iPad keyboard / Mac | | done (Mac): ⌘K palette |
+| HOM-022 | Search page: field, clear, Cancel/Esc; groups Athletes, Private clients, Sessions, Classes, Teams, Coaches, Plays, Drills, Lexicon (5 each, "+N more"); Return opens top hit | screen | Dashboard/HomeSearchView.swift | all | ids home.search.field/.cancel/.result; NameIndex matching | done (Mac): ⌘K palette (actions, places, athletes, sessions) |
 | HOM-023 | Search result routing: athlete → profile sheet; client → ContractPage; coach → profile; drill/lexicon/session/class/team/play pushed | action | openSearchResult | all | | open |
-| HOM-024 | Menu Settings ⌘, / Search ⌘K answered here | shortcut | onMacMenu | Mac-catalyst | | open (Mac today) |
+| HOM-024 | Menu Settings ⌘, / Search ⌘K answered here | shortcut | onMacMenu | Mac-catalyst | | done (Mac) |
 | HOM-025 | Birthday reason chip on today's athletes ("Birthday 🎂") | state | heroPick | all | reads birthdate | open |
-| HOM-026 | DEAD: attentionCategoryChip (defined, unused) | state | FlightyActionableDashboard | — | DEAD | open |
+| HOM-026 | DEAD: attentionCategoryChip (defined, unused) | state | FlightyActionableDashboard | — | DEAD | dropped |
 
 ## Athletes · list
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| ATL-001 | Athletes list grouped by school grade (No grade last), "N athletes" per section | screen | Students/StudentIntelligenceListView.swift studentListSection | all | phone title "Student Intelligence", iPad/Mac "Athletes" | open |
+| ATL-001 | Athletes list grouped by school grade (No grade last), "N athletes" per section | screen | Students/StudentIntelligenceListView.swift studentListSection | all | phone title "Student Intelligence", iPad/Mac "Athletes" | done (Mac): groups + A–Z list |
 | ATL-002 | Phone: tap row → athlete profile sheet | action | selectStudent | phone | rows: photo, Chinese-first name, age, sessions left, next session | dropped |
-| ATL-003 | iPad: Contacts-style list beside the profile (NavigationSplitView, balanced, list 340–560) | screen | body shouldUseSplitView | iPad (≥ 900 pt) | id athletes.row; selected row accent | open |
-| ATL-004 | iPad mini upright / Mac: page lays out list ≤ 340 (Mac 280–360) + profile itself | screen | body HStack branch | iPad < 900 / Mac-catalyst | Mac rows: filmItemExpression (others drained) | open |
-| ATL-005 | Empty detail "Choose an athlete · N athletes" | state | athleteDetail | iPad / Mac | | open |
-| ATL-006 | Search athletes (pinyin, tones/spaces ignored, hanzi, initials) | action | .searchable | all | debounced 0.3 s; ⌘F focuses (Mac via MacSearch) | open |
+| ATL-003 | iPad: Contacts-style list beside the profile (NavigationSplitView, balanced, list 340–560) | screen | body shouldUseSplitView | iPad (≥ 900 pt) | id athletes.row; selected row accent | done (Mac): Contacts columns |
+| ATL-004 | iPad mini upright / Mac: page lays out list ≤ 340 (Mac 280–360) + profile itself | screen | body HStack branch | iPad < 900 / Mac-catalyst | Mac rows: filmItemExpression (others drained) | done (Mac): groups fold into a menu below 1020 pt |
+| ATL-005 | Empty detail "Choose an athlete · N athletes" | state | athleteDetail | iPad / Mac | | done (Mac) |
+| ATL-006 | Search athletes (pinyin, tones/spaces ignored, hanzi, initials) | action | .searchable | all | debounced 0.3 s; ⌘F focuses (Mac via MacSearch) | done (Mac): ⌘F search, shared name rule |
 | ATL-007 | Organization switcher (two orgs) | action | toolbar | all | | open |
-| ATL-008 | + menu: Add Student → EditStudentView (create) | action | toolbar Menu | all | id athletes.add; ⇧⌘N on Mac | open |
-| ATL-009 | + menu: Select Multiple → tap rows to tick; Delete (alert "cannot be undone") / Done | action | toolbar isSelecting | all | performBulkDelete | open |
+| ATL-008 | + menu: Add Student → EditStudentView (create) | action | toolbar Menu | all | id athletes.add; ⇧⌘N on Mac | done (Mac): ⇧⌘N New Athlete |
+| ATL-009 | + menu: Select Multiple → tap rows to tick; Delete (alert "cannot be undone") / Done | action | toolbar isSelecting | all | performBulkDelete | done (Mac): multi-select, Delete… |
 | ATL-010 | + menu: Remove Photo Backgrounds… → PhotoBackgroundBatchSheet (cut out all, undo puts originals back) | action | toolbar Menu | all | Services/ProfileBackgroundBatch.swift; id athletes.photoBatch | open |
 | ATL-011 | + menu: Evaluate Levels and Set Backgrounds… → LevelEvaluationSheet | action | toolbar Menu | all | id athletes.levels | open |
 | ATL-012 | + menu: Export… → choose students (search, select all) → ShareLink JSON bundle | export | Students/StudentTransferView.swift TransferExportView | all | "Hoopwise-Students-<stamp>.hoopwise.json" | open |
 | ATL-013 | + menu: Import… → choose JSON file → preview "Will be imported" → Import / Cancel → result | action | StudentTransferView.swift TransferImportView | all | fileImporter (.json/.data) | open |
 | ATL-014 | + menu: Import Class List (Excel)… → choose .xlsx → plan preview (check these, no-class list, schedule-through date) → Import; Undo this import | action | Students/ClassListImportView.swift | all | asks organization first with two | open |
 | ATL-015 | + menu: Export Class List (Excel)… → share sheet (上课名单 xlsx in coach's layout) | export | exportClassList / ClassListExport | all | | open |
-| ATL-016 | Mac right-click on row: Open Profile, Edit, Copy Name | menu | `.athleteMacMenu` (Views/Components/MacMenus.swift) | Mac-catalyst | | open (Mac today) |
-| ATL-017 | Deleted athlete closes its profile / selection | state | onReceive hoopwiseStudentDeleted | all | | open |
-| ATL-018 | DEAD: summary cards, filter pills (StudentFilter), recently added, grade sidebar, scroll list, nba/instagram rows, custom search bar | state | StudentIntelligenceListView | — | DEAD (defined, unused; filters have no UI) | open |
+| ATL-016 | Mac right-click on row: Open Profile, Edit, Copy Name | menu | `.athleteMacMenu` (Views/Components/MacMenus.swift) | Mac-catalyst | | done (Mac): list context menu |
+| ATL-017 | Deleted athlete closes its profile / selection | state | onReceive hoopwiseStudentDeleted | all | | done (Mac) |
+| ATL-018 | DEAD: summary cards, filter pills (StudentFilter), recently added, grade sidebar, scroll list, nba/instagram rows, custom search bar | state | StudentIntelligenceListView | — | DEAD (defined, unused; filters have no UI) | dropped |
 
 ## Athletes · profile
 

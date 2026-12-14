@@ -178,3 +178,20 @@ commit that builds and passes (D7).
   card and progress report (with Exports), Why this graph's evidence sheets
   and All data, the shot chart's full screen and share image, game shooting
   %, media vault, drawn face, Move to another organization.
+
+## Step 4 · Today (14 Dec 2026)
+
+- Mac: the Today place (⌘1, and what a new window opens on): one column ≤ 760
+  pt — greeting and date; NOW / NEXT (the live or next session, a countdown,
+  "n of N marked", Open ⏎, Open in New Window); today's sessions; NEEDS YOU
+  (the shared attention engine's rows with their one action — Take Roll
+  Call, Open Athlete, Done — and Snooze / Dismiss in the menu); REMINDERS
+  (every open one, Things-style, quick add with @ tags, edit, delete, undo);
+  TODAY'S ATHLETES (the next session's roster, given names, health marks,
+  double-click opens the athlete); pinned teams with their next session. The
+  inspector (⌥⌘I) shows the selected session or athlete.
+- Checked: self-test today (a session with no roll call is a row, snooze
+  hides it and it returns, a due reminder is a row, Done clears it); evidence
+  today-*.png.
+- Open: the pinned play card (with Plays), opening a pinned team (with Teams),
+  Next cycle's Open Class (with Classes).
