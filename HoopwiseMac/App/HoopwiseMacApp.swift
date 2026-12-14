@@ -36,7 +36,10 @@ struct HoopwiseMacApp: App {
             .background(SettingsOpenerInstaller())
         }
         .defaultSize(width: 1280, height: 820)
-        .commands { HoopwiseCommands(data: data, language: language) }
+        .commands {
+            HoopwiseCommands(data: data, language: language)
+            SessionMenu()
+        }
 
         // Any item in a window of its own (double-click, ⌥⏎, Open in New Window).
         WindowGroup(for: MacRoute.self) { $route in

@@ -34,7 +34,7 @@ final class MacLaunch {
 
 #if DEBUG
 /// HOOPWISE_MAC_OPEN=settings:<tab> | session (the next session, else the
-/// latest) — opens a screen at launch so it can be captured by window id
+/// latest) | session:past (the latest with roll call taken) — opens a screen at launch so it can be captured by window id
 /// without clicking (the coach's own HoopWise may be open beside it).
 enum MacDebugOpen {
     @MainActor static func run(data: DataManager) {
@@ -56,8 +56,14 @@ enum MacDebugOpen {
                 MacSettingsOpener.open()
             case "session":
                 let sessions = data.scoped.sessionEvents.sorted { $0.startTime < $1.startTime }
-                let pick = sessions.first { $0.startTime > Date() } ?? sessions.last
+                let pick = parts.count > 1 && parts[1] == "past"
+                    ? sessions.last { $0.startTime < Date() && !$0.actualAttendeeIds.isEmpty }
+                    : sessions.first { $0.startTime > Date() } ?? sessions.last
                 if let pick { NotificationCenter.default.post(name: .macOpenRoute, object: MacRoute.session(pick.id)) }
+            case "selftest":
+                #if HOOPWISE_MACDEV
+                if MacDevStore.isDemo { MacSelfTest.run(parts.count > 1 ? parts[1] : "", data: data) }
+                #endif
             default: break
             }
         }

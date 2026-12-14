@@ -171,36 +171,36 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| SPG-001 | Session page (hero card + CTA + tab selector + tab content) | screen | Coaching/FlightySessionPageView.swift FlightySessionPageView | all | opens on Attend by default; scrimmage → Games; team practice/game/game prep/assessment → Plan (`openingTab`) | open |
-| SPG-002 | Hero card: title (strike if cancelled), venue, phase line ("Guide phase n · …" / "Phase n · …"), status pill (pulses live), format badge, Bonus badge, date and time pills over a court of the session type | state | heroCard, heroStatusPill, heroMapBackground | all | CourtArtStyle(sessionType) | open |
+| SPG-001 | Session page (hero card + CTA + tab selector + tab content) | screen | Coaching/FlightySessionPageView.swift FlightySessionPageView | all | opens on Attend by default; scrimmage → Games; team practice/game/game prep/assessment → Plan (`openingTab`) | done (Mac) · Plan · Roll Call · Notes; Games lands with the live game |
+| SPG-002 | Hero card: title (strike if cancelled), venue, phase line ("Guide phase n · …" / "Phase n · …"), status pill (pulses live), format badge, Bonus badge, date and time pills over a court of the session type | state | heroCard, heroStatusPill, heroMapBackground | all | CourtArtStyle(sessionType) | done (Mac) |
 | SPG-003 | Floating Back button | action | page overlay | phone/iPad | hidden when embedded in split | dropped |
-| SPG-004 | Tab selector Plan · Attend · Games · Notes (system segmented) | action | systemTabSelector | phone/iPad | Games only when the type has games or the session holds games | open (Mac form) |
+| SPG-004 | Tab selector Plan · Attend · Games · Notes (system segmented) | action | systemTabSelector | phone/iPad | Games only when the type has games or the session holds games | done (Mac): toolbar segmented, ⌥⌘1–3 |
 | SPG-005 | Mac tab selector: 44 pt capsule with sliding pill | action | macTabSelector | Mac-catalyst (when not workspace) | | open (Mac today) |
-| SPG-006 | Mac WORKSPACE (≥ 860 pt): compact header; Plan / Games / Notes on the left; fixed roster column (CTA + stats + attendance) on the right | screen | macWorkspace | Mac-catalyst | ids session.workspace, session.workspace.tab.N, session.workspace.roster; roster 340/400 pt | open (Mac today) |
+| SPG-006 | Mac WORKSPACE (≥ 860 pt): compact header; Plan / Games / Notes on the left; fixed roster column (CTA + stats + attendance) on the right | screen | macWorkspace | Mac-catalyst | ids session.workspace, session.workspace.tab.N, session.workspace.roster; roster 340/400 pt | done (Mac): replaced by the toolbar tabs + Table |
 | SPG-007 | Book spread (open iPhone Duo): same workspace, roster on the right page, bookHeader | screen | macWorkspace + bookHeader | phone (Duo) | session.spread (suspended work; keep or drop) | dropped |
-| SPG-008 | CTA "Didn't Happen" (scheduled & past) → Skip sheet | action | primarySessionCTA | all | canEdit | open |
-| SPG-009 | CTA "Mark Completed" (scheduled & past) | action | primarySessionCTA completeSession | all | start→complete; roll-call photo prompt after (not Mac) | open |
-| SPG-010 | CTA "Complete Session" (in progress) | action | primarySessionCTA | all | ends live engine + Live Activity; RollCallPhotoSheet .completed unless photo exists (not Mac) | open |
-| SPG-011 | ⋯ menu button | menu | page overlay Menu | all | id session.more | open |
-| SPG-012 | ⋯ Edit Details → Edit Session sheet | action | ⋯ menu | all | see SPG-030 | open |
+| SPG-008 | CTA "Didn't Happen" (scheduled & past) → Skip sheet | action | primarySessionCTA | all | canEdit | done (Mac): ⋯ and Session menu |
+| SPG-009 | CTA "Mark Completed" (scheduled & past) | action | primarySessionCTA completeSession | all | start→complete; roll-call photo prompt after (not Mac) | done (Mac) |
+| SPG-010 | CTA "Complete Session" (in progress) | action | primarySessionCTA | all | ends live engine + Live Activity; RollCallPhotoSheet .completed unless photo exists (not Mac) | done (Mac): no roll-call photo prompt (Q11) |
+| SPG-011 | ⋯ menu button | menu | page overlay Menu | all | id session.more | done (Mac): toolbar ⋯ + menu bar Session menu |
+| SPG-012 | ⋯ Edit Details → Edit Session sheet | action | ⋯ menu | all | see SPG-030 | done (Mac): ⌘E |
 | SPG-013 | ⋯ Manage Students → Manage Students sheet | action | ⋯ menu | all | id session.manageStudents | open |
-| SPG-014 | ⋯ Mark All Present (confirmed; money line differs billed vs never-billed) | action | allPresentMenuItem / allPresentConfirmation | all | id attendance.allPresent; excused stay excused; one batched write | open |
+| SPG-014 | ⋯ Mark All Present (confirmed; money line differs billed vs never-billed) | action | allPresentMenuItem / allPresentConfirmation | all | id attendance.allPresent; excused stay excused; one batched write | done (Mac): ⌥⌘P |
 | SPG-015 | ⋯ Print Player Cards (A4) → card print setup → PDF → share sheet | export | ⋯ menu, CardBackdropSheet, exportPlayerCards | all | AthleteCardRenderer.printSheet; "No players to export"/"Export Failed" alerts; spinner overlay | open |
-| SPG-016 | ⋯ Mark Completed (scheduled & past) / Complete Session (in progress) | action | ⋯ menu | all | | open |
-| SPG-017 | ⋯ Skip Session / "Didn't Happen — Skip" (from completed) | action | ⋯ menu | all | SessionLifecycle.isAllowed(.skip); id session.skip | open |
-| SPG-018 | ⋯ Mark Scheduled / "It Did Happen — Reopen" | action | ⋯ menu resetToScheduled | all | hidden when auto-close would undo it; plans pulled back | open |
+| SPG-016 | ⋯ Mark Completed (scheduled & past) / Complete Session (in progress) | action | ⋯ menu | all | | done (Mac) |
+| SPG-017 | ⋯ Skip Session / "Didn't Happen — Skip" (from completed) | action | ⋯ menu | all | SessionLifecycle.isAllowed(.skip); id session.skip | done (Mac) |
+| SPG-018 | ⋯ Mark Scheduled / "It Did Happen — Reopen" | action | ⋯ menu resetToScheduled | all | hidden when auto-close would undo it; plans pulled back | done (Mac) |
 | SPG-019 | ⋯ Add Session Photos to Athletes → SessionPhotosSheet | action | ⋯ menu | all | Views/Components/AthleteMediaViews.swift; id session.photos | open |
 | SPG-020 | ⋯ Restore Earlier Version → versions sheet | action | ⋯ menu | all | see SPG-034 | open |
-| SPG-021 | ⋯ Delete Session → alert | action | ⋯ menu / deleteSession | all | deleteSessionEvent (refunds) | open |
-| SPG-022 | Skip sheet: reason list (SkipReason), Skip button, Cancel | screen | FlightySessionPageView.swift SkipSessionSheet | all | medium detent; writes "Skipped: reason"; refunds; plan moves on | open |
+| SPG-021 | ⋯ Delete Session → alert | action | ⋯ menu / deleteSession | all | deleteSessionEvent (refunds) | done (Mac): ⌘⌫, asks |
+| SPG-022 | Skip sheet: reason list (SkipReason), Skip button, Cancel | screen | FlightySessionPageView.swift SkipSessionSheet | all | medium detent; writes "Skipped: reason"; refunds; plan moves on | done (Mac) |
 | SPG-023 | Make-up class offer alert after skip | state | `.makeUpOfferAlert()` | all | Components/MakeUpOfferAlert.swift | open |
-| SPG-024 | Live refresh from store (another device) keeping unsaved marks / notes | state | refreshSessionFromStore | all | | open |
-| SPG-025 | Notes autosave 2 s after typing, on blur, tab leave, page close, app background | state | notesEdited / flushNotes | all | setSessionNotes | open |
-| SPG-026 | Attendance marks batched 0.6 s, flushed on leave/background | state | setAttendanceState / flushAttendanceMarks | all | setStudentAttendanceStates → redemption | open |
-| SPG-027 | Whole-session saves keep live fields (games, marks, photo) | state | saveSession | all | updateSessionEvent(keepLiveFields: true) | open |
-| SPG-028 | Remove-from-session alert (shared by swipe, menus) | state | .alert "Remove from this session?" | all | message from RosterImpact; clears mark + refunds; games kept; id attendance.confirmRemove | open |
+| SPG-024 | Live refresh from store (another device) keeping unsaved marks / notes | state | refreshSessionFromStore | all | | done (Mac): page reads the store; pending marks kept |
+| SPG-025 | Notes autosave 2 s after typing, on blur, tab leave, page close, app background | state | notesEdited / flushNotes | all | setSessionNotes | done (Mac) |
+| SPG-026 | Attendance marks batched 0.6 s, flushed on leave/background | state | setAttendanceState / flushAttendanceMarks | all | setStudentAttendanceStates → redemption | done (Mac): SessionMarks, one undo step a change |
+| SPG-027 | Whole-session saves keep live fields (games, marks, photo) | state | saveSession | all | updateSessionEvent(keepLiveFields: true) | done (Mac) |
+| SPG-028 | Remove-from-session alert (shared by swipe, menus) | state | .alert "Remove from this session?" | all | message from RosterImpact; clears mark + refunds; games kept; id attendance.confirmRemove | done (Mac) |
 | SPG-029 | Swipe-back gesture enabled with hidden nav bar | gesture | EnableSwipeBackGesture | phone/iPad | | dropped |
-| SPG-030 | Edit Session sheet: Name (one-offs only), Date, Starts, Ends, Venue, Type (5 own types), Save/Cancel | screen | Coaching/SessionPageView.swift EditSessionDetailsView | all | moving the date moves start/end the same day; Save off when end ≤ start; ids editSession.type/.save | open |
+| SPG-030 | Edit Session sheet: Name (one-offs only), Date, Starts, Ends, Venue, Type (5 own types), Save/Cancel | screen | Coaching/SessionPageView.swift EditSessionDetailsView | all | moving the date moves start/end the same day; Save off when end ≤ start; ids editSession.type/.save | done (Mac) |
 | SPG-031 | Manage Students sheet: search, tick athletes, "Back to the class roster", Done/Cancel | screen | FlightySessionPageView.swift ManageSessionStudentsSheet | all | opens on who is expected; Done off when emptying a class session; ids sessionRoster.* | open |
 | SPG-032 | Manage Students: removal confirmation (mark cleared, refunded, games kept) | state | ManageSessionStudentsSheet alert | all | setSessionRoster; id sessionRoster.confirmRemove | open |
 | SPG-033 | Player of the Session picker sheet (tap to select/deselect, Done) | screen | Coaching/SessionPageView.swift SessionStudentPickerView | all | lists present once roll call started, else expected | open |
@@ -217,33 +217,33 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | PLN-002 | Game plan card (game sessions): opponent, score, keys, lineup, rotation, opponent, Game sheet, Edit | screen | SessionGamePlanCard (Views/Hub/TeamGameDay.swift) | all | other ledger lists internals | open |
 | PLN-003 | Team practice card: Working on, Build/Rebuild plan from team, who does what | screen | SessionTeamPlanCard (Views/Hub/TeamScreens.swift) | all | | open |
 | PLN-004 | Guide session card: Following the Guide bar, Session sheet, checks, coach rating | screen | GuideSessionCard (Views/Guide/GuideViews.swift) | all | | open |
-| PLN-005 | Generate Plan button (empty plan) → Generate sheet | action | generatePlanButtonContent | all | canEdit, non-Guide | open |
-| PLN-006 | Plan rationale line + Regenerate (planned) | action | generatePlanButtonContent | all | id plan.rationale | open |
-| PLN-007 | Generate sheet: Build it around (8 skill chips, preselected = phase gaps) | action | Coaching/PlanGenerateSheet.swift | all | ids generate.skill.<axis> | open |
-| PLN-008 | Generate sheet: athletes' common focus chips "+ skill · N athletes" | action | PlanGenerateSheet | all | ids generate.focus.<axis> | open |
-| PLN-009 | Generate sheet: Warm-up minutes stepper 5–60 / Skills 5–90 | action | PlanGenerateSheet | all | generate.warmup / generate.skills | open |
-| PLN-010 | Generate sheet: Level 1–5 segmented (footer names engine pick) | action | PlanGenerateSheet | all | generate.level | open |
-| PLN-011 | Generate sheet: Mix Auto/All new/Half/Mostly review; Don't repeat last session; Keep what's planned (when planned) | action | PlanGenerateSheet | all | generate.mix / generate.keep | open |
-| PLN-012 | Generate (keeps notes, plays, rules, coaches, team, game plan, prep, bonus, tracked drills + results, Guide ratings, clips) | action | generatePlanFromLibrary | all | id generate.go | open |
+| PLN-005 | Generate Plan button (empty plan) → Generate sheet | action | generatePlanButtonContent | all | canEdit, non-Guide | done (Mac) |
+| PLN-006 | Plan rationale line + Regenerate (planned) | action | generatePlanButtonContent | all | id plan.rationale | done (Mac) |
+| PLN-007 | Generate sheet: Build it around (8 skill chips, preselected = phase gaps) | action | Coaching/PlanGenerateSheet.swift | all | ids generate.skill.<axis> | done (Mac) |
+| PLN-008 | Generate sheet: athletes' common focus chips "+ skill · N athletes" | action | PlanGenerateSheet | all | ids generate.focus.<axis> | done (Mac) |
+| PLN-009 | Generate sheet: Warm-up minutes stepper 5–60 / Skills 5–90 | action | PlanGenerateSheet | all | generate.warmup / generate.skills | done (Mac) |
+| PLN-010 | Generate sheet: Level 1–5 segmented (footer names engine pick) | action | PlanGenerateSheet | all | generate.level | done (Mac) |
+| PLN-011 | Generate sheet: Mix Auto/All new/Half/Mostly review; Don't repeat last session; Keep what's planned (when planned) | action | PlanGenerateSheet | all | generate.mix / generate.keep | done (Mac) |
+| PLN-012 | Generate (keeps notes, plays, rules, coaches, team, game plan, prep, bonus, tracked drills + results, Guide ratings, clips) | action | generatePlanFromLibrary | all | id generate.go | done (Mac): generatePlan (shared) |
 | PLN-013 | Game Prep card: pick a coming game (keys, defense, opponent, plays) or type opponent / keys / notes; Clear | screen | Coaching/SessionTypeCards.swift GamePrepCard | all | ids gamePrep.choose/.opponent/.addPlays | open |
 | PLN-014 | Game Prep: "Add them to this plan" (the game's plays) | action | GamePrepCard | all | | open |
 | PLN-015 | Assessment card: tick tests (Guide checks, tracked shooting, your tracked drills) → into Skills | action | SessionTypeCards.swift AssessmentCard | all | id assessment.test | open |
 | PLN-016 | Assessment: Evaluate everyone → sheet, one athlete at a time with sliders, Previous/Next | screen | EvaluateEveryoneSheet | all | AthleteSkillsEvaluationCard(startsEditing); ids assessment.evaluate, evaluate.next | open |
-| PLN-017 | Plan balance dashboard: octagon plan vs target, Leans on, Neglected with "Find drills" | screen | Coaching/SessionPlanDashboard.swift SessionPlanDashboard | all | not on private sessions / types without skills; ids plan.dashboard, plan.find.<axis>, plan.groupWeakest | open |
-| PLN-018 | Find drills → library picker on that skill | action | onFind → DrillPickerRequest(attribute) | all | | open |
+| PLN-017 | Plan balance dashboard: octagon plan vs target, Leans on, Neglected with "Find drills" | screen | Coaching/SessionPlanDashboard.swift SessionPlanDashboard | all | not on private sessions / types without skills; ids plan.dashboard, plan.find.<axis>, plan.groupWeakest | done (Mac): inspector ⌥⌘B |
+| PLN-018 | Find drills → library picker on that skill | action | onFind → DrillPickerRequest(attribute) | all | | done (Mac) |
 | PLN-019 | Blocks: WARM-UP (or LIGHT WORK for recovery; "BLOCK 1" on Guide), SKILLS ("BLOCK 2"), GAME · BLOCK 3 (Guide only), PRE-GAME WARM-UP (games) | screen | curriculumSection | all | header minutes = sum of drills | open |
 | PLN-020 | Guide notes "Then a small game…" / "Look for: …" | state | guideNote | all | | open |
-| PLN-021 | Block "+" → library picker (multi-add) | action | curriculumSection | all | ids plan.add.warmup/skills/game | open |
+| PLN-021 | Block "+" → library picker (multi-add) | action | curriculumSection | all | ids plan.add.warmup/skills/game | done (Mac): ⇧⌘A |
 | PLN-022 | Block "+" long-press → Quick Text inline field (Return/✓ adds a quick-note drill, ✕ closes) | gesture | curriculumSection contextMenu + addInlineTextDrill | all | creates private quick-note drill | open |
-| PLN-023 | Library picker sheet: DrillsLibraryView(pick:) — add/remove taps, "Done · N added" | screen | FlightySessionPageView.swift SmartDrillPickerSheet | all | Views/Drills; id drillPicker.done | open |
+| PLN-023 | Library picker sheet: DrillsLibraryView(pick:) — add/remove taps, "Done · N added" | screen | FlightySessionPageView.swift SmartDrillPickerSheet | all | Views/Drills; id drillPicker.done | done (Mac): library sheet, multi-select, Space |
 | PLN-024 | Drill row: thumbnail, name, preference mark, Guide step label, done check; tap expands | action | drillRow | all | id guide.step | open |
-| PLN-025 | Drill row grip: drag to reorder within its block | gesture | planReorderGesture | all | high-priority drag; saves on release; id plan.drag | open |
+| PLN-025 | Drill row grip: drag to reorder within its block | gesture | planReorderGesture | all | high-priority drag; saves on release; id plan.drag | done (Mac): drag within a block; menu moves between |
 | PLN-026 | Expanded row: media carousel (photo/video → full-screen viewer; drawing → drawing sheet) | action | drillRow DrillMediaCarousel | all | DrillMediaViewer / DrillDrawingSheet | open |
-| PLN-027 | Expanded row: description, first 3 steps | state | drillRow | all | | open |
-| PLN-028 | Expanded row: Details → drill page sheet | action | drillRow | all | DrillDetailView | open |
-| PLN-029 | Expanded row: move up / move down | action | drillRow moveDrill | all | | open |
-| PLN-030 | Expanded row: Rate menu (Use more/Normal/Use less/Never) + "Never use, and take it out" | menu | drillRow Menu | all | setDrillPreference; id plan.rateDrill | open |
-| PLN-031 | Expanded row: Remove | action | drillRow removeDrill | all | | open |
+| PLN-027 | Expanded row: description, first 3 steps | state | drillRow | all | | done (Mac): Space / double-click |
+| PLN-028 | Expanded row: Details → drill page sheet | action | drillRow | all | DrillDetailView | done (Mac) |
+| PLN-029 | Expanded row: move up / move down | action | drillRow moveDrill | all | | done (Mac) |
+| PLN-030 | Expanded row: Rate menu (Use more/Normal/Use less/Never) + "Never use, and take it out" | menu | drillRow Menu | all | setDrillPreference; id plan.rateDrill | done (Mac) |
+| PLN-031 | Expanded row: Remove | action | drillRow removeDrill | all | | done (Mac): ⌫ |
 | PLN-032 | Guide ladder box: step n of m, Now/Next, "Group has it · next step" | action | guideLadderBox | all | moveGuideSeries; ids guide.ladder, guide.ladder.next | open |
 | PLN-033 | Media drill row: clips line → coaching player | action | MediaClipsLine (Views/Drills/MediaDrillViews.swift) | all | | open |
 | PLN-034 | Tracked shooting drill row: tracker line (setup, n/N logged, group result ↑↓, Log / Round N) → Shooting station | action | Coaching/ShootingStation.swift ShootingTrackerLine | all | id shooting.tracker.<drill> | open |
@@ -283,14 +283,14 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| ATT-001 | Stats strip: Present · Expected · Rate | state | attendanceStats | all | expected = AttendanceMath.expectedIds ∪ anyone marked | open |
-| ATT-002 | Roster as a List (rows: photo, names Chinese-first, medical flag, status caption, focus chips, 3-position control) | screen | attendanceList / attendanceRow | phone (compact) & Mac workspace | List so swipes fire; height-sized, scroll disabled | open |
-| ATT-003 | Roster as two-column cards (56 pt photo, names, status, focus, control; stacks under ~420 pt) | screen | attendanceGrid / attendanceCard | iPad (regular, not workspace) | id attendance.card | open |
-| ATT-004 | Attendance control: system segmented Excused · — · Present (absent = inferred middle, captioned "Absent") | action | AttendanceMarkControl (Components/AttendanceMarkControl.swift) | all | writes present/excused/unmarked only; batched | open |
+| ATT-001 | Stats strip: Present · Expected · Rate | state | attendanceStats | all | expected = AttendanceMath.expectedIds ∪ anyone marked | done (Mac) |
+| ATT-002 | Roster as a List (rows: photo, names Chinese-first, medical flag, status caption, focus chips, 3-position control) | screen | attendanceList / attendanceRow | phone (compact) & Mac workspace | List so swipes fire; height-sized, scroll disabled | done (Mac): sortable Table, P/E/⌫, ⌘A |
+| ATT-003 | Roster as two-column cards (56 pt photo, names, status, focus, control; stacks under ~420 pt) | screen | attendanceGrid / attendanceCard | iPad (regular, not workspace) | id attendance.card | done (Mac): the Table |
+| ATT-004 | Attendance control: system segmented Excused · — · Present (absent = inferred middle, captioned "Absent") | action | AttendanceMarkControl (Components/AttendanceMarkControl.swift) | all | writes present/excused/unmarked only; batched | done (Mac) |
 | ATT-005 | Row/card tap → Quick Peep of the athlete | action | attendanceRow / attendanceCard | all | `.quickPeep` (Components/StudentQuickPeepView.swift); growing stage on iPad/Mac | open |
-| ATT-006 | Long-press / right-click menu: mark Present / Excused / Clear, Remove from This Session | menu | contextMenu AttendanceMarkMenu + removeFromSessionButton | all | | open |
+| ATT-006 | Long-press / right-click menu: mark Present / Excused / Clear, Remove from This Session | menu | contextMenu AttendanceMarkMenu + removeFromSessionButton | all | | done (Mac): selection menu |
 | ATT-007 | Leading swipe "Photo" → masked back camera, replaces profile photo (+ level backdrop) | gesture | swipeActions(.leading) + ProfilePhotoCamera | phone (list) | card menu "Photo" on iPad (not Catalyst) | open |
-| ATT-008 | Trailing swipe "Remove" → remove-from-session alert | gesture | swipeActions(.trailing) | phone (list) | id attendance.remove | open |
+| ATT-008 | Trailing swipe "Remove" → remove-from-session alert | gesture | swipeActions(.trailing) | phone (list) | id attendance.remove | done (Mac): menu ▸ Remove from This Session |
 | ATT-009 | Coaches on roster (scrimmage/game prep): rows with Coach tag, ⋯ Remove from session | action | coachesOnRoster | all | no attendance mark; id session.coachRow(.more) | open |
 | ATT-010 | Add Athlete button ("Add to this session, or to the class" / private: "this session only") → AthletePickerSheet with banner; coaches listed first on scrimmage/game prep | action | addAthleteButton + sheet | all | Views/Components/AthletePickerSheet.swift | open |
 | ATT-011 | After picking (group session): dialog "This session only" / "This session and the class" with what each does | state | confirmationDialog addScopeTitle | all | ids addAthlete.sessionOnly/.class; marked present only once started | open |
@@ -306,18 +306,18 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| NTS-001 | Layout: < 600 pt switch Reminders | Notes (Reminders default); 600–1100 notebook then reminders; ≥ 1100 side by side | screen | notesTab | all | id notes.pane | open |
-| NTS-002 | Session notes: ruled notebook editor (grows with text, class-colour margin) | action | notebookCard + RuledNotebookEditor | all | id notes.notebook; autosaves | open |
-| NTS-003 | Older coach reflection card (only while it has text) | action | notebookColumn | all | id notes.reflection | open |
-| NTS-004 | Previous session's notes (fold/unfold) | action | previousNotesIndentSection | all | | open |
-| NTS-005 | HOW DID IT GO: 1–5 stars, tap same star clears, word for rating | action | ratingSection | all | id notes.rating | open |
-| NTS-006 | PLAYER OF THE SESSION: choose / Change → picker | action | manOfTheMatchSection | all | hidden with one athlete; id notes.player | open |
-| NTS-007 | Reminders: one quiet "Add a reminder" field; Return saves | action | sessionRemindersPane | all | id reminders.quickAdd | open |
+| NTS-001 | Layout: < 600 pt switch Reminders | Notes (Reminders default); 600–1100 notebook then reminders; ≥ 1100 side by side | screen | notesTab | all | id notes.pane | done (Mac): side by side ≥ 880 pt, stacked below |
+| NTS-002 | Session notes: ruled notebook editor (grows with text, class-colour margin) | action | notebookCard + RuledNotebookEditor | all | id notes.notebook; autosaves | done (Mac) |
+| NTS-003 | Older coach reflection card (only while it has text) | action | notebookColumn | all | id notes.reflection | done (Mac) |
+| NTS-004 | Previous session's notes (fold/unfold) | action | previousNotesIndentSection | all | | done (Mac) |
+| NTS-005 | HOW DID IT GO: 1–5 stars, tap same star clears, word for rating | action | ratingSection | all | id notes.rating | done (Mac) |
+| NTS-006 | PLAYER OF THE SESSION: choose / Change → picker | action | manOfTheMatchSection | all | hidden with one athlete; id notes.player | done (Mac) |
+| NTS-007 | Reminders: one quiet "Add a reminder" field; Return saves | action | sessionRemindersPane | all | id reminders.quickAdd | done (Mac) |
 | NTS-008 | Reminder options while composing: due menu (Before next session / Tomorrow / In a week / Choose a date… → graphical date popover) | menu | quickReminderOptions | all | id reminders.due | open |
 | NTS-009 | Reminder options: athlete multi-select (photos), priority menu, note field toggle | menu | quickReminderOptions | all | id reminders.quickNote | open |
-| NTS-010 | "@" mention suggestions (session's athletes first) tags the athlete | action | mentionSuggestions | all | id reminders.mention; "Type @ to tag" tip until used (`reminders.mentionTipSeen`) | open |
-| NTS-011 | Reminder row: circle toggles done; tap edits (AddReminderSheet); context menu Edit/Delete | action | sessionReminderRow | all | Components/SessionReminderView.swift; id reminders.row | open |
-| NTS-012 | DONE folded list (show/hide) | action | sessionRemindersPane | all | | open |
+| NTS-010 | "@" mention suggestions (session's athletes first) tags the athlete | action | mentionSuggestions | all | id reminders.mention; "Type @ to tag" tip until used (`reminders.mentionTipSeen`) | done (Mac) |
+| NTS-011 | Reminder row: circle toggles done; tap edits (AddReminderSheet); context menu Edit/Delete | action | sessionReminderRow | all | Components/SessionReminderView.swift; id reminders.row | done (Mac): double-click edits |
+| NTS-012 | DONE folded list (show/hide) | action | sessionRemindersPane | all | | done (Mac) |
 
 ## Session page · Games tab
 
@@ -622,36 +622,36 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| SET-001 | Settings (Form, Done): profile, stats, notifications, Claude (Mac), preferences, coaching, sync, about, legal | screen | Profile/FlightyCoachProfileView.swift | phone/iPad | full-screen cover from Home avatar | open (Mac form) |
-| SET-002 | Mac Settings window: categories General · Profile · Notifications · Claude · Coaching · Sync and Data · Keyboard Shortcuts · About | screen | macSettings | Mac-catalyst | ids settings.pane.<p>; hand-drawn rows (Views/Mac/MacSettingsForm.swift) | open (Mac today) |
-| SET-003 | Mac Text size: Small · Default · Large · Larger · Largest | setting | macTextSizeSection | Mac-catalyst | `mac.textScale`; id settings.textSize | open (Mac today) |
+| SET-001 | Settings (Form, Done): profile, stats, notifications, Claude (Mac), preferences, coaching, sync, about, legal | screen | Profile/FlightyCoachProfileView.swift | phone/iPad | full-screen cover from Home avatar | done (Mac): Settings window |
+| SET-002 | Mac Settings window: categories General · Profile · Notifications · Claude · Coaching · Sync and Data · Keyboard Shortcuts · About | screen | macSettings | Mac-catalyst | ids settings.pane.<p>; hand-drawn rows (Views/Mac/MacSettingsForm.swift) | done (Mac): Settings window |
+| SET-003 | Mac Text size: Small · Default · Large · Larger · Largest | setting | macTextSizeSection | Mac-catalyst | `mac.textScale`; id settings.textSize | done (Mac): Settings window |
 | SET-004 | Keyboard Shortcuts list (Create, Find, Go, Window) | state | macShortcutsSections | Mac-catalyst | | open (Mac today) |
-| SET-005 | Profile header: photo (PhotosPicker), name, experience, certs; Edit Profile | action | profileHeaderSection | all | | open |
-| SET-006 | Edit Profile sheet: photo, Name, 中文名, Email, Phone, About (text), Years of experience ±, Certifications / Specializations / Achievements lists (add/remove) | screen | FlightyEditCoachProfileView | all | Cancel/Save | open |
-| SET-007 | Stats: Athletes · Classes · Sessions | state | statsSection | all | | open |
-| SET-008 | Push Notifications toggle (denied → alert with Open Settings) | setting | notificationsSection | all | appSettings.notificationsEnabled | open |
-| SET-009 | Session Reminders toggle + minutes before stepper 5–120 | setting | notificationsSection | all | removes only its own requests when off | open |
-| SET-010 | Add Sessions to Calendar toggle (Hoopwise calendar; off removes it) | setting | notificationsSection | all | `calendarSync.enabled`; id profile.calendarSync | open |
-| SET-011 | Claude Desktop: connector switch (consent alert), Save bridge script (fileExporter .py), Copy setup | setting | claudeDesktopSection | Mac-catalyst | ids profile.connectorSwitch, profile.copyClaudeSetup | open (Mac today) |
-| SET-012 | Claude in the app: Anthropic API key (Keychain) — set / Change / Remove | setting | claudeKeySection | Mac-catalyst | id profile.anthropicKey | open (Mac today) |
-| SET-013 | Language: English / 中文 / Español | setting | preferencesSection | all | LocalizationManager | open |
-| SET-014 | Languages by Area → per area Same as app / English / 中文 | setting | Profile/AreaLanguageSettingsView.swift | all | `language.area.<area>`; id profile.areaLanguages | open |
-| SET-015 | Currency picker | setting | preferencesSection | all | appSettings.currency | open |
-| SET-016 | Play Drawing Style: HoopWise / Classic | setting | preferencesSection | all | PlayThemeStore `plays.theme`; id profile.playTheme | open |
+| SET-005 | Profile header: photo (PhotosPicker), name, experience, certs; Edit Profile | action | profileHeaderSection | all | | done (Mac): Settings window |
+| SET-006 | Edit Profile sheet: photo, Name, 中文名, Email, Phone, About (text), Years of experience ±, Certifications / Specializations / Achievements lists (add/remove) | screen | FlightyEditCoachProfileView | all | Cancel/Save | done (Mac): Settings window |
+| SET-007 | Stats: Athletes · Classes · Sessions | state | statsSection | all | | done (Mac): Settings window |
+| SET-008 | Push Notifications toggle (denied → alert with Open Settings) | setting | notificationsSection | all | appSettings.notificationsEnabled | done (Mac): Settings window |
+| SET-009 | Session Reminders toggle + minutes before stepper 5–120 | setting | notificationsSection | all | removes only its own requests when off | done (Mac): Settings window |
+| SET-010 | Add Sessions to Calendar toggle (Hoopwise calendar; off removes it) | setting | notificationsSection | all | `calendarSync.enabled`; id profile.calendarSync | done (Mac): Settings window |
+| SET-011 | Claude Desktop: connector switch (consent alert), Save bridge script (fileExporter .py), Copy setup | setting | claudeDesktopSection | Mac-catalyst | ids profile.connectorSwitch, profile.copyClaudeSetup | done (Mac): Settings window |
+| SET-012 | Claude in the app: Anthropic API key (Keychain) — set / Change / Remove | setting | claudeKeySection | Mac-catalyst | id profile.anthropicKey | done (Mac): Settings window |
+| SET-013 | Language: English / 中文 / Español | setting | preferencesSection | all | LocalizationManager | done (Mac): Settings window |
+| SET-014 | Languages by Area → per area Same as app / English / 中文 | setting | Profile/AreaLanguageSettingsView.swift | all | `language.area.<area>`; id profile.areaLanguages | done (Mac): Settings window |
+| SET-015 | Currency picker | setting | preferencesSection | all | appSettings.currency | done (Mac): Settings window |
+| SET-016 | Play Drawing Style: HoopWise / Classic | setting | preferencesSection | all | PlayThemeStore `plays.theme`; id profile.playTheme | done (Mac): Settings window |
 | SET-017 | Haptic Feedback toggle | setting | preferencesSection | phone/iPad (not Mac) | | dropped |
-| SET-018 | Remove Photo Backgrounds toggle | setting | preferencesSection | all | ProfileBackgroundRemoval.enabledKey | open |
-| SET-019 | Show in Spotlight & Siri toggle (off deletes index) | setting | preferencesSection | all | `spotlight.enabled`; id profile.spotlight | open |
-| SET-020 | Coaching → Organizations (OrganizationsSettingsView) | action | coachingSection | all | Views/Organizations; id profile.organizations | open |
-| SET-021 | Coaching → Rating Preset page: three presets, who changes level, Use <preset>; data sources, what feeds each skill, floors | setting | Profile/RatingPresetView.swift | all | organization record; ids ratingPreset.* | open |
-| SET-022 | Coaching → Game Scoring: gesture scheme (Tap=miss / Classic), hold duration slider, haptics | setting | Coaching/GameScoringSettingsView.swift | all | GameScoringSettings keys; ids gameScoring.* | open |
-| SET-023 | Coaching → Phase Templates: list per age (tap edit, swipe delete, add); template editor (name, phases with weeks, reorder, delete, add) | setting | Profile/PhaseTemplatesEditorView.swift | all | PhaseTemplateStore | open |
-| SET-024 | Sync: iCloud account, last synced, error, Reload Data | action | syncSection | all | CloudSyncMonitor | open |
-| SET-025 | Export a Full Backup (zip, fileExporter) | export | backupRows | all | id profile.backup.export | open |
-| SET-026 | Restore from a Backup… (zip importer → confirm "Restore and Close Hoopwise") + report | action | backupRows | all | id profile.backup.restore/.report | open |
-| SET-027 | Check for Charges Made in Error → sheet listing possible wrong charges | action | ChargeAuditSheet | all | id profile.chargeAudit | open |
+| SET-018 | Remove Photo Backgrounds toggle | setting | preferencesSection | all | ProfileBackgroundRemoval.enabledKey | done (Mac): Settings window |
+| SET-019 | Show in Spotlight & Siri toggle (off deletes index) | setting | preferencesSection | all | `spotlight.enabled`; id profile.spotlight | done (Mac): Settings window |
+| SET-020 | Coaching → Organizations (OrganizationsSettingsView) | action | coachingSection | all | Views/Organizations; id profile.organizations | done (Mac): Settings window |
+| SET-021 | Coaching → Rating Preset page: three presets, who changes level, Use <preset>; data sources, what feeds each skill, floors | setting | Profile/RatingPresetView.swift | all | organization record; ids ratingPreset.* | done (Mac): Settings window |
+| SET-022 | Coaching → Game Scoring: gesture scheme (Tap=miss / Classic), hold duration slider, haptics | setting | Coaching/GameScoringSettingsView.swift | all | GameScoringSettings keys; ids gameScoring.* | done (Mac): Settings window |
+| SET-023 | Coaching → Phase Templates: list per age (tap edit, swipe delete, add); template editor (name, phases with weeks, reorder, delete, add) | setting | Profile/PhaseTemplatesEditorView.swift | all | PhaseTemplateStore | done (Mac): Settings window |
+| SET-024 | Sync: iCloud account, last synced, error, Reload Data | action | syncSection | all | CloudSyncMonitor | done (Mac): Settings window |
+| SET-025 | Export a Full Backup (zip, fileExporter) | export | backupRows | all | id profile.backup.export | done (Mac): Settings window |
+| SET-026 | Restore from a Backup… (zip importer → confirm "Restore and Close Hoopwise") + report | action | backupRows | all | id profile.backup.restore/.report | done (Mac): Settings window |
+| SET-027 | Check for Charges Made in Error → sheet listing possible wrong charges | action | ChargeAuditSheet | all | id profile.chargeAudit | done (Mac): Settings window |
 | SET-028 | Bring over your data (production move) + move report | action | productionMoveRows | all | offer switched off (`isOffered` false); report still shown | dropped |
-| SET-029 | About: name, tagline, version (build) | state | aboutSection | all | | open |
-| SET-030 | Help / Privacy / Terms links | action | legalSection | all | open URL | open |
+| SET-029 | About: name, tagline, version (build) | state | aboutSection | all | | done (Mac): Settings window |
+| SET-030 | Help / Privacy / Terms links | action | legalSection | all | open URL | done (Mac): Settings window |
 
 ## Onboarding
 

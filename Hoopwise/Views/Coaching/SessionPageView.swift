@@ -37,8 +37,7 @@ struct EditSessionDetailsView: View {
 
     /// `time`'s hour and minute on `day`.
     static func moved(_ time: Date, to day: Date, calendar cal: Calendar = .current) -> Date {
-        let t = cal.dateComponents([.hour, .minute], from: time)
-        return cal.date(bySettingHour: t.hour ?? 0, minute: t.minute ?? 0, second: 0, of: day) ?? time
+        SessionTimes.moved(time, to: day, calendar: cal)
     }
 
     private var newStart: Date { Self.moved(start, to: day) }

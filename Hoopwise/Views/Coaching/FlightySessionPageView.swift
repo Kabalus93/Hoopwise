@@ -222,19 +222,14 @@ struct FlightySessionPageView: View {
     private var showsGamesTab: Bool { session.sessionType.hasGames || !session.games.isEmpty }
 
     var enrolledStudents: [Student] {
-        var ids = Set(AttendanceMath.expectedIds(of: session, programs: dataManager.programs))
-        ids.formUnion(session.actualAttendeeIds)
-        ids.formUnion(session.excusedAbsences)
-        ids.formUnion(session.unexcusedAbsences)
+        let ids = SessionRoster.ids(of: session, programs: dataManager.programs)
         return dataManager.students.filter { ids.contains($0.id) }
     }
     
     /// Who can be player of the session: those marked present once roll call
     /// started (it listed absent athletes too), else everyone expected.
     var playerChoices: [Student] {
-        let present = Set(session.actualAttendeeIds)
-        let marked = !present.isEmpty || !session.excusedAbsences.isEmpty || !session.unexcusedAbsences.isEmpty
-        return marked ? enrolledStudents.filter { present.contains($0.id) } : enrolledStudents
+        SessionRoster.playerChoices(enrolledStudents, session: session)
     }
 
     /// The status bar / Dynamic Island inset of a pushed page (0 in a sheet).
@@ -1337,11 +1332,8 @@ struct FlightySessionPageView: View {
     /// "Phase 6: …", or for one of the Guide's own phases its number IN THE
     /// GUIDE — the header read "Phase 6" over a Guide bar reading "Phase 3".
     private func phaseLine(_ phase: MicroCycle, separator: String) -> String {
-        let zh = LocalizationManager.shared.currentLanguage == .chinese
-        if let n = parentProgram?.skillTargets?.guide?.guidePhaseIds.first(where: { $0.value == phase.id })?.key {
-            return (zh ? "指南第 \(n) 阶段" : "Guide phase \(n)") + separator + phase.title
-        }
-        return (zh ? "阶段 \(phase.phaseNumber)" : "Phase \(phase.phaseNumber)") + separator + phase.title
+        SessionPhaseLine.text(phase, program: parentProgram,
+                              chinese: LocalizationManager.shared.currentLanguage == .chinese, separator: separator)
     }
 
     private var guideContext: GuideSessionContext? {
@@ -1705,35 +1697,7 @@ struct FlightySessionPageView: View {
 
     private func generatePlanFromLibrary(options: DrillPlanGenerator.Options = .init()) {
         let result = DrillPlanGenerator.generatePlan(in: planContext, options: options)
-        // Preserve the coach's hand-typed notes and chosen plays.
-        var merged = result.curriculum
-        if let existingNotes = session.curriculum.notes, !existingNotes.isEmpty {
-            merged.notes = existingNotes
-        }
-        merged.plays = session.curriculum.plays
-        merged.rules = session.curriculum.rules
-        // The coaches playing in a scrimmage, the team and the game plan are
-        // not part of a generated plan: they stay (Generate dropped the
-        // coaches from a scrimmage or game-prep session).
-        merged.coachIds = session.curriculum.coachIds
-        merged.teamId = session.curriculum.teamId
-        merged.gamePlan = session.curriculum.gamePlan
-        merged.prep = session.curriculum.prep
-        merged.bonus = session.curriculum.bonus
-        // Tracked shooting drills stay in the plan, and their results stay
-        // (the old Regenerate dropped both).
-        let tracked = Set(ShootingDrill.allCases.map(\.drillId))
-            .union(dataManager.drills.filter { $0.tracking != nil }.map(\.id))
-        for id in session.curriculum.warmupDrillIds where tracked.contains(id) && !merged.warmupDrillIds.contains(id) {
-            merged.warmupDrillIds.append(id)
-        }
-        for id in session.curriculum.skillDrillIds where tracked.contains(id) && !merged.skillDrillIds.contains(id) {
-            merged.skillDrillIds.append(id)
-        }
-        merged.shooting = session.curriculum.shooting
-        merged.tracked = session.curriculum.tracked
-        merged.guideRatings = session.curriculum.guideRatings
-        merged.clips = session.curriculum.clips
+        let merged = dataManager.mergingGenerated(result.curriculum, into: session.curriculum)
         session.curriculum = merged
         planRationale = result.rationale
         saveSession()
@@ -3469,10 +3433,7 @@ struct FlightySessionPageView: View {
     /// Everyone expected who is not marked present or excused (unmarked, or
     /// absent by inference) — what "All present" marks.
     private var studentsToMarkPresent: [Student] {
-        enrolledStudents.filter {
-            let mark = session.effectiveAttendanceMark(for: $0.id)
-            return mark != .present && mark != .excused
-        }
+        SessionRoster.toMarkPresent(enrolledStudents, session: session)
     }
 
     /// "All present": one write for the whole roster. Excused students keep
@@ -3699,26 +3660,16 @@ struct FlightySessionPageView: View {
     /// The program's next class after this one — and after now, so a
     /// reminder written on an old session is not born overdue.
     private var nextClassAfterSession: SessionEvent? {
-        guard let programId = session.programId else { return nil }
-        let after = max(session.endTime, Date().addingTimeInterval(3600))
-        return dataManager.cachedSessionEvents
-            .filter { $0.programId == programId && $0.startTime > after && !SessionLifecycle.didNotHappen($0) }
-            .min { $0.startTime < $1.startTime }
+        SessionReminderDue.nextSession(after: session, in: dataManager.cachedSessionEvents)
     }
 
     private func dueDate(for choice: QuickReminderDue) -> Date {
-        let cal = Calendar.current
-        let tomorrowMorning = cal.date(bySettingHour: 9, minute: 0, second: 0,
-                                       of: cal.date(byAdding: .day, value: 1, to: Date()) ?? Date()) ?? Date()
+        let sessions = dataManager.cachedSessionEvents
         switch choice {
-        case .beforeNextClass:
-            return nextClassAfterSession.map { $0.startTime.addingTimeInterval(-3600) } ?? tomorrowMorning
-        case .tomorrow:
-            return tomorrowMorning
-        case .nextWeek:
-            return cal.date(byAdding: .day, value: 6, to: tomorrowMorning) ?? tomorrowMorning
-        case .custom:
-            return quickReminderCustomDate
+        case .beforeNextClass: return SessionReminderDue.date(.beforeNextClass, session: session, sessions: sessions)
+        case .tomorrow: return SessionReminderDue.date(.tomorrow, session: session, sessions: sessions)
+        case .nextWeek: return SessionReminderDue.date(.nextWeek, session: session, sessions: sessions)
+        case .custom: return quickReminderCustomDate
         }
     }
 
@@ -4503,18 +4454,6 @@ struct SkipSessionSheet: View {
     }
 }
 
-// MARK: - Live Attendance Row
-
-extension AttendanceMark {
-    var triState: AttendanceTriState {
-        switch self {
-        case .unmarked: return .unmarked
-        case .present:  return .present
-        case .excused:  return .excused
-        case .absent:   return .absent
-        }
-    }
-}
 
 // MARK: - Smart Drill Picker Sheet
 /// Intelligent drill picker that suggests drills based on program, phase, student level, and section context

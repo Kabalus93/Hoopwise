@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | next: Session (Plan, Roll Call, Notes) |
+| 4. Screens in order | Session: Roll Call, Notes, Plan core done (see below); next its remaining parts |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -46,3 +46,36 @@ commit that builds and passes (D7).
   1100×720 and 1500×940).
 - DEBUG launch hooks (HoopwiseMac): HOOPWISE_MAC_OPEN=settings:<tab> | session,
   HOOPWISE_MAC_APPEARANCE=light|dark, HOOPWISE_MAC_WINDOW=WxH.
+
+## Step 4 · Session (first commit, 14 Dec 2026)
+
+- Shared (lifted, one rule for both apps): session lifecycle actions
+  (complete / skip / reopen, `reopenWouldBeUndone`), `SessionRoster` (who is
+  listed, Player of the session choices, what All present marks),
+  `SessionPhaseLine`, `SessionTimes.moved`, `AttendanceMark.triState`,
+  contract readers (`headlineLine`, `contractLines`), `SessionReminderDue`,
+  `GuideSessionContext` (+ headline, step label), plan generation
+  (`planContext`, `mergingGenerated`, `generatePlan`) and `planBalance`.
+  The iPhone page calls the same functions.
+- Mac: SessionPage (header, toolbar tabs Plan · Roll Call · Notes ⌥⌘1–3, ⋯
+  menu = menu bar ▸ Session), Roll Call `Table` (P / E / ⌫, ⌘A, context
+  menu, remove with RosterImpact's words; marks batched in SessionMarks, one
+  undo step each), Notes (notebook autosave 2 s / blur / leave, previous
+  session, rating, Player of the session, reminders with @ mentions, due,
+  athletes, priority, edit, done list, undo), Plan (blocks as list sections,
+  reorder, move between blocks, add from the library sheet with
+  multi-select and Space, rate, remove, Generate sheet, rationale, plan
+  balance inspector ⌥⌘B with Find Drills), Skip and Edit Details sheets.
+  Links and Spotlight go to the main window that was key last.
+- Checked: DEBUG self-tests on the demo store (HOOPWISE_MAC_OPEN=selftest:
+  rollcall | lifecycle | notes | plan, run the binary and read stderr) — all
+  pass; evidence session-*.png. Not driven by keyboard or mouse: the coach
+  declined computer-use access to the dev copy, so P/E/⌫, drag to reorder
+  and the menus were not pressed by hand.
+- Still open on this screen (next commits): Games tab (with the live game,
+  Q2 order), Manage Students, Add Athlete, Quick Peep (Space on a roster
+  row), coaches on the roster, roll-call photo, versions, Print Player
+  Cards, session photos, make-up offer, the plan's special cards (Guide bar
+  with sheet/checks/rating, team practice, game plan, game prep, assessment,
+  plays & rules, clips + coaching player, tracked drills and the shooting
+  station), Quick Text drills, a custom reminder date and note.

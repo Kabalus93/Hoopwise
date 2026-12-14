@@ -86,3 +86,15 @@ extension SessionEvent {
         return recorded
     }
 }
+
+extension AttendanceMark {
+    /// The writer's vocabulary (setStudentAttendanceStates).
+    var triState: AttendanceTriState {
+        switch self {
+        case .unmarked: return .unmarked
+        case .present:  return .present
+        case .excused:  return .excused
+        case .absent:   return .absent
+        }
+    }
+}

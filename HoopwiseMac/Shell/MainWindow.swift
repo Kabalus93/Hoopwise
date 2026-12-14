@@ -42,13 +42,19 @@ struct MainWindow: View {
             }
         }
         .focusedSceneValue(\.windowModel, model)
-        // A link, Spotlight result or Siri asked for something: the key main
-        // window shows it.
+        // A link, Spotlight result or Siri asked for something: the main
+        // window that was key last shows it.
         .onReceive(NotificationCenter.default.publisher(for: .macOpenRoute)) { note in
-            guard controlActiveState == .key, let route = note.object as? MacRoute else { return }
+            guard MainWindowRegistry.lastActive === model, let route = note.object as? MacRoute else { return }
             model.go(.route(route))
         }
-        .onAppear { model.storedDestination = storedDestination }
+        .onChange(of: controlActiveState) { _, state in
+            if state == .key { MainWindowRegistry.lastActive = model }
+        }
+        .onAppear {
+            model.storedDestination = storedDestination
+            if MainWindowRegistry.lastActive == nil || controlActiveState == .key { MainWindowRegistry.lastActive = model }
+        }
         .onChange(of: model.destination) { _, _ in storedDestination = model.storedDestination }
         .frame(minWidth: 900, minHeight: 600)
         // The language switch rebuilds the window in the new language.

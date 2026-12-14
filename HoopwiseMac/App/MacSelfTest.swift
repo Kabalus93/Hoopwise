@@ -1,0 +1,151 @@
+#if DEBUG && HOOPWISE_MACDEV
+import SwiftUI
+
+/// HOOPWISE_MAC_OPEN=selftest:<name> with HOOPWISE_MAC_DEMO=1 — runs a
+/// screen's write path through the same objects the screen uses, on the DEMO
+/// store only, and writes what the store holds after each step to
+/// <container>/tmp/mac-selftest.txt. For checks that cannot be clicked from here.
+@MainActor
+enum MacSelfTest {
+    static func run(_ name: String, data: DataManager) {
+        var log: [String] = ["selftest \(name) \(Date())"]
+        func check(_ label: String, _ ok: Bool) { log.append("\(ok ? "PASS" : "FAIL") \(label)") }
+
+        switch name {
+        case "rollcall":
+            guard let session = data.sessionEvents
+                .filter({ $0.startTime < Date() && !SessionLifecycle.didNotHappen($0) && !$0.actualAttendeeIds.isEmpty })
+                .max(by: { $0.startTime < $1.startTime }),
+                  let first = session.actualAttendeeIds.first else {
+                log.append("FAIL no past session with roll call")
+                break
+            }
+            let second = session.actualAttendeeIds.dropFirst().first
+            let undo = UndoManager()
+            undo.groupsByEvent = false
+            let marks = SessionMarks()
+            marks.bind(sessionId: session.id, data: data)
+            func stored() -> SessionEvent { data.sessionEvents.first { $0.id == session.id }! }
+            let balanceBefore = data.headlineLine(for: first)?.left
+
+            undo.beginUndoGrouping()
+            marks.set([first: .excused], on: stored(), undo: undo, actionName: "Mark Excused")
+            undo.endUndoGrouping()
+            check("shown at once before the write", marks.applied(to: stored()).attendanceMark(for: first) == .excused)
+            check("not written before the flush", stored().attendanceMark(for: first) == .present)
+            marks.flush()
+            check("written as excused", stored().attendanceMark(for: first) == .excused)
+            // A mark never un-charges (refunds are the coach's, on the contract) —
+            // as on the iPhone.
+            check("balance unchanged by a later mark (\(balanceBefore.map(String.init) ?? "-") → \(data.headlineLine(for: first)?.left.map(String.init) ?? "-"))",
+                  data.headlineLine(for: first)?.left == balanceBefore)
+
+            undo.undo()
+            marks.flush()
+            check("undo puts present back", stored().attendanceMark(for: first) == .present)
+            check("balance charged again", data.headlineLine(for: first)?.left == balanceBefore)
+            undo.redo()
+            marks.flush()
+            check("redo excuses again", stored().attendanceMark(for: first) == .excused)
+            undo.undo()
+            marks.flush()
+
+            if let second {
+                undo.beginUndoGrouping()
+                marks.set([first: .unmarked, second: .unmarked], on: stored(), undo: undo, actionName: "Clear Mark")
+                undo.endUndoGrouping()
+                marks.flush()
+                check("two cleared in one write", stored().attendanceMark(for: first) == .unmarked && stored().attendanceMark(for: second) == .unmarked)
+                check("cleared reads absent once roll call started",
+                      stored().effectiveAttendanceMark(for: first) == .absent || !AttendanceInference.isInferredAbsent(first, in: stored()))
+                undo.undo()
+                marks.flush()
+                check("one undo restores both", stored().attendanceMark(for: first) == .present && stored().attendanceMark(for: second) == .present)
+            }
+
+        case "lifecycle":
+            guard let session = data.sessionEvents
+                .filter({ $0.startTime > Date() && $0.status == .scheduled })
+                .min(by: { $0.startTime < $1.startTime }) else { log.append("FAIL no upcoming session"); break }
+            func status() -> SessionEventStatus? { data.sessionEvents.first { $0.id == session.id }?.status }
+            check("skip", data.skipSession(id: session.id, reason: .holiday) && status() == .skipped)
+            check("skip leaves the note", data.sessionEvents.first { $0.id == session.id }?.notes?.contains("Skipped:") == true)
+            check("reopen", data.reopenSession(id: session.id) && status() == .scheduled)
+            check("complete before it starts is refused nowhere (start → complete)", data.completeSession(id: session.id) && status() == .completed)
+            check("reopen again", data.reopenSession(id: session.id) && status() == .scheduled)
+            data.setSessionNotes(sessionId: session.id, notes: session.notes, coachNotes: session.coachNotes)
+            check("notes as they were", data.sessionEvents.first { $0.id == session.id }?.notes == session.notes)
+
+        case "notes":
+            guard let session = data.sessionEvents.filter({ $0.startTime < Date() }).max(by: { $0.startTime < $1.startTime }) else {
+                log.append("FAIL no past session"); break
+            }
+            let before = (session.notes, session.coachNotes)
+            data.setSessionNotes(sessionId: session.id, notes: "Self-test note", coachNotes: before.1)
+            check("notes written", data.sessionEvents.first { $0.id == session.id }?.notes == "Self-test note")
+            check("games kept", data.sessionEvents.first { $0.id == session.id }?.games.count == session.games.count)
+            data.setSessionNotes(sessionId: session.id, notes: before.0, coachNotes: before.1)
+            check("notes back", data.sessionEvents.first { $0.id == session.id }?.notes == before.0)
+            let undo = UndoManager()
+            undo.groupsByEvent = false
+            let reminder = Reminder(title: "Self-test reminder",
+                                    dueDate: SessionReminderDue.date(.beforeNextClass, session: session, sessions: data.sessionEvents),
+                                    sessionId: session.id, programId: session.programId)
+            undo.beginUndoGrouping()
+            data.addReminder(reminder)
+            undo.registerUndo(withTarget: data) { dm in dm.deleteReminder(reminder) }
+            undo.endUndoGrouping()
+            check("reminder added", data.reminders.contains { $0.id == reminder.id })
+            if let next = SessionReminderDue.nextSession(after: session, in: data.sessionEvents) {
+                check("due an hour before the next session", reminder.dueDate == next.startTime.addingTimeInterval(-3600))
+            }
+            data.toggleReminderCompletion(reminder)
+            check("reminder done", data.reminders.first { $0.id == reminder.id }?.isCompleted == true)
+            undo.undo()
+            check("undo removes it", !data.reminders.contains { $0.id == reminder.id })
+
+        case "plan":
+            guard let session = data.sessionEvents.filter({ $0.startTime < Date() && !SessionLifecycle.didNotHappen($0) && $0.programId != nil })
+                .max(by: { $0.startTime < $1.startTime }) else { log.append("FAIL no past class session"); break }
+            func plan() -> SessionCurriculum { data.sessionEvents.first { $0.id == session.id }!.curriculum }
+            let gamesBefore = session.games.count
+            let rationale = data.generatePlan(sessionId: session.id)
+            check("generated (\(plan().warmupDrillIds.count) warm-up, \(plan().skillDrillIds.count) skills)",
+                  rationale != nil && !(plan().warmupDrillIds.isEmpty && plan().skillDrillIds.isEmpty))
+            check("games kept", data.sessionEvents.first { $0.id == session.id }?.games.count == gamesBefore)
+            check("rationale reads", !(rationale?.summary.isEmpty ?? true))
+            let balance = data.planBalance(for: data.sessionEvents.first { $0.id == session.id }!)
+            let total = balance.minutes.values.reduce(0, +)
+            let shown = plan().warmupDrillIds.compactMap { id in data.drills.first { $0.id == id } }.map(\.durationMinutes).reduce(0, +)
+                + plan().skillDrillIds.compactMap { id in data.drills.first { $0.id == id } }.map(\.durationMinutes).reduce(0, +)
+            check("balance adds up to the plan's minutes (\(Int(total.rounded())) of \(shown))", abs(total - Double(shown)) <= 10.5 * Double(plan().plays.count) + 0.5)
+            let skills = plan().skillDrillIds
+            if skills.count >= 2 {
+                var copy = data.sessionEvents.first { $0.id == session.id }!
+                copy.curriculum.skillDrillIds.move(fromOffsets: IndexSet(integer: 0), toOffset: 2)
+                data.updateSessionEvent(copy, keepLiveFields: true)
+                check("reordered", plan().skillDrillIds.first == skills[1] && plan().skillDrillIds[1] == skills[0])
+            }
+            let extra = data.drills.first { !$0.isHiddenFromLibrary && $0.isLibraryDrill && !plan().skillDrillIds.contains($0.id) && !plan().warmupDrillIds.contains($0.id) }
+            if let extra {
+                var copy = data.sessionEvents.first { $0.id == session.id }!
+                copy.curriculum.skillDrillIds.append(extra.id)
+                data.updateSessionEvent(copy, keepLiveFields: true)
+                check("added", plan().skillDrillIds.last == extra.id)
+                copy = data.sessionEvents.first { $0.id == session.id }!
+                copy.curriculum.skillDrillIds.removeAll { $0 == extra.id }
+                data.updateSessionEvent(copy, keepLiveFields: true)
+                check("removed", !plan().skillDrillIds.contains(extra.id))
+            }
+
+        default:
+            log.append("FAIL unknown selftest")
+        }
+
+        let text = log.joined(separator: "\n") + "\n"
+        let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("mac-selftest.txt")
+        try? text.write(to: url, atomically: true, encoding: .utf8)
+        FileHandle.standardError.write(Data(text.utf8))
+    }
+}
+#endif
