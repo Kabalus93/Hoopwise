@@ -53,6 +53,7 @@ struct SessionPage: View {
     @State private var confirmingAllPresent = false
     @State private var addingAthletes = false
     @State private var confirmingClassRoster = false
+    @State private var showingVersions = false
     @SceneStorage("session.balanceShown") private var balanceShown = false
 
     private var session: SessionEvent? { data.sessionEvents.first { $0.id == sessionId } }
@@ -97,6 +98,7 @@ struct SessionPage: View {
             .sheet(isPresented: $skipping) { SkipSessionSheet { reason in skip(stored, reason) } }
             .sheet(isPresented: $editing) { EditSessionSheet(sessionId: stored.id).environmentObject(data) }
             .sheet(isPresented: $addingAthletes) { AddAthletesSheet(session: shown).environmentObject(data) }
+            .sheet(isPresented: $showingVersions) { SessionVersionsSheet(sessionId: stored.id).environmentObject(data) }
             .confirmationDialog(tr("Use the class roster?", "恢复为本班名单？"), isPresented: $confirmingClassRoster) {
                 Button(tr("Use the Class Roster", "恢复为本班名单")) { useClassRoster(stored) }
             } message: {
@@ -157,6 +159,8 @@ struct SessionPage: View {
         if let skip = c.skip { Button(c.skipTitle, action: skip) }
         if let reopen = c.reopen { Button(c.reopenTitle, action: reopen) }
         Divider()
+        Button(tr("Restore Earlier Version…", "恢复早前版本…")) { showingVersions = true }
+        Divider()
         Button(tr("Delete Session…", "删除课程…"), role: .destructive) { confirmingDelete = true }
     }
 
@@ -170,6 +174,7 @@ struct SessionPage: View {
                                 select: { tab = $0 },
                                 current: current,
                                 editDetails: { editing = true },
+                                versions: { showingVersions = true },
                                 delete: { confirmingDelete = true })
         if !SessionLifecycle.didNotHappen(session) {
             c.addAthletes = { addingAthletes = true }

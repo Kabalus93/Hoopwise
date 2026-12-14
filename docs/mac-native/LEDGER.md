@@ -190,7 +190,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | SPG-017 | ⋯ Skip Session / "Didn't Happen — Skip" (from completed) | action | ⋯ menu | all | SessionLifecycle.isAllowed(.skip); id session.skip | done (Mac) |
 | SPG-018 | ⋯ Mark Scheduled / "It Did Happen — Reopen" | action | ⋯ menu resetToScheduled | all | hidden when auto-close would undo it; plans pulled back | done (Mac) |
 | SPG-019 | ⋯ Add Session Photos to Athletes → SessionPhotosSheet | action | ⋯ menu | all | Views/Components/AthleteMediaViews.swift; id session.photos | open |
-| SPG-020 | ⋯ Restore Earlier Version → versions sheet | action | ⋯ menu | all | see SPG-034 | open |
+| SPG-020 | ⋯ Restore Earlier Version → versions sheet | action | ⋯ menu | all | see SPG-034 | done (Mac): ⋯ and Session menu |
 | SPG-021 | ⋯ Delete Session → alert | action | ⋯ menu / deleteSession | all | deleteSessionEvent (refunds) | done (Mac): ⌘⌫, asks |
 | SPG-022 | Skip sheet: reason list (SkipReason), Skip button, Cancel | screen | FlightySessionPageView.swift SkipSessionSheet | all | medium detent; writes "Skipped: reason"; refunds; plan moves on | done (Mac) |
 | SPG-023 | Make-up class offer alert after skip | state | `.makeUpOfferAlert()` | all | Components/MakeUpOfferAlert.swift | open |
@@ -204,9 +204,9 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | SPG-031 | Manage Students sheet: search, tick athletes, "Back to the class roster", Done/Cancel | screen | FlightySessionPageView.swift ManageSessionStudentsSheet | all | opens on who is expected; Done off when emptying a class session; ids sessionRoster.* | done (Mac): as SPG-013 |
 | SPG-032 | Manage Students: removal confirmation (mark cleared, refunded, games kept) | state | ManageSessionStudentsSheet alert | all | setSessionRoster; id sessionRoster.confirmRemove | done (Mac) |
 | SPG-033 | Player of the Session picker sheet (tap to select/deselect, Done) | screen | Coaching/SessionPageView.swift SessionStudentPickerView | all | lists present once roll call started, else expected | open |
-| SPG-034 | Restore Earlier Version sheet: Now + last 10 revisions (games, stat lines, points, present/excused/absent, photo, shooting) | screen | Coaching/SessionVersionsSheet.swift | all | | open |
-| SPG-035 | Versions: tap a revision → "Restore this version?" alert | action | SessionVersionsSheet | all | restoreSession (keeps current first) | open |
-| SPG-036 | Versions: "Bring back the shooting results only" | action | SessionVersionsSheet | all | id versions.restoreShooting | open |
+| SPG-034 | Restore Earlier Version sheet: Now + last 10 revisions (games, stat lines, points, present/excused/absent, photo, shooting) | screen | Coaching/SessionVersionsSheet.swift | all | | done (Mac) |
+| SPG-035 | Versions: tap a revision → "Restore this version?" alert | action | SessionVersionsSheet | all | restoreSession (keeps current first) | done (Mac): double-click or Restore…, asks |
+| SPG-036 | Versions: "Bring back the shooting results only" | action | SessionVersionsSheet | all | id versions.restoreShooting | done (Mac) |
 | SPG-037 | Session photo viewer (full screen, pinch zoom to 5×, close) | screen | FlightySessionPageView.swift SessionPhotoViewer | all | "Unable to load photo · Close" fallback | open |
 
 ## Session page · Plan tab

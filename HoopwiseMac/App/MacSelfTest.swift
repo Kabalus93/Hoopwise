@@ -232,6 +232,22 @@ enum MacSelfTest {
                 check(name, (data.programs.first { $0.id == program.id }?.skillTargets?.guide != nil) == (name == "guidefollow"))
             }
 
+        case "versions":
+            guard let session = data.sessionEvents.filter({ $0.startTime < Date() && !$0.actualAttendeeIds.isEmpty })
+                .max(by: { $0.startTime < $1.startTime }), let athlete = session.actualAttendeeIds.first else {
+                log.append("FAIL no past session with roll call"); break
+            }
+            data.setStudentAttendanceStates(sessionId: session.id, states: [athlete: .excused])
+            let versions = data.sessionRevisions(for: session.id)
+            check("a version kept before the mark (\(versions.count) versions)", !versions.isEmpty)
+            if let before = versions.first(where: { $0.event.attendanceMark(for: athlete) == .present }) {
+                check("restore", data.restoreSession(toRevisionId: before.id))
+                check("present again after restoring",
+                      data.sessionEvents.first { $0.id == session.id }?.attendanceMark(for: athlete) == .present)
+            } else {
+                log.append("FAIL no version with the athlete present")
+            }
+
         default:
             log.append("FAIL unknown selftest")
         }

@@ -81,6 +81,7 @@ struct SessionCommands {
     var select: (SessionTab) -> Void
     var current: SessionTab
     var editDetails: () -> Void
+    var versions: () -> Void
     var delete: () -> Void
     var markAllPresent: (() -> Void)? = nil
     var addAthletes: (() -> Void)? = nil
@@ -139,6 +140,9 @@ struct SessionMenu: Commands {
                 .disabled(session?.skip == nil)
             Button(session?.reopen == nil ? tr("Mark Scheduled", "标记为未开始") : session!.reopenTitle) { session?.reopen?() }
                 .disabled(session?.reopen == nil)
+            Divider()
+            Button(tr("Restore Earlier Version…", "恢复早前版本…")) { session?.versions() }
+                .disabled(session == nil)
             Divider()
             Button(tr("Delete Session…", "删除课程…")) { session?.delete() }
                 .keyboardShortcut(.delete, modifiers: .command)

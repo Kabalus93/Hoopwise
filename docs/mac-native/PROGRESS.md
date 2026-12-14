@@ -83,9 +83,11 @@ commit that builds and passes (D7).
   Coach Rating table with undo); Look for under Block 3. Self-test guide
   (follow → toggle checks → rate → clear → stop) passes; seen on screen.
   Evidence launches now use `open -g` so the dev copy never takes the front.
+- Fifth commit: Restore Earlier Version (table of versions, restore asks,
+  shooting results alone). Self-test versions passes.
 - Still open on this screen (next commits): Games tab (with the live game,
   Q2 order), Quick Peep (Space on a roster
-  row), coaches on the roster, roll-call photo, versions, Print Player
+  row), coaches on the roster, roll-call photo, Print Player
   Cards, session photos, make-up offer, the plan's special cards (Guide bar
   with sheet/checks/rating, team practice, game plan, game prep, assessment,
   clips + coaching player, tracked drills and the shooting station).
