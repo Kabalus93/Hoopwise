@@ -268,15 +268,51 @@ struct LiveTeamPanel: View {
     private var orderedPlayers: [Student] {
         let count = onCourtCount
         let order = (slotOrder.count == count && Set(slotOrder) == Set(0..<count))
-            ? slotOrder : CourtOrder.order(Array(team.playerIds.prefix(count)), activity: activity)
+            ? slotOrder : computedOrder()
         return order.compactMap { i in
             team.playerIds.indices.contains(i) ? students.first { $0.id == team.playerIds[i] } : nil
         }
     }
 
-    /// Decide the order from who stands in each slot now.
-    private func fixOrder() {
-        slotOrder = CourtOrder.order(Array(team.playerIds.prefix(onCourtCount)), activity: activity)
+    /// Decide the order from who stands in each slot now — as the game's
+    /// choice says: the lineup, busiest first from past games, or (dynamic)
+    /// past games and this one.
+    private func fixOrder() { slotOrder = computedOrder() }
+
+    private func computedOrder() -> [Int] {
+        let ids = Array(team.playerIds.prefix(onCourtCount))
+        switch FloorOrder(game: game) {
+        case .lineup:  return Array(ids.indices)
+        case .fixed:   return CourtOrder.order(ids, activity: activity)
+        case .dynamic: return CourtOrder.order(ids, activity: CourtOrder.dynamic(history: activity, game: game))
+        }
+    }
+
+    /// A finger is on this team's floor (a hold, a drag, a sub, a chip from
+    /// the island): a dynamic floor never moves then.
+    private var touching: Bool {
+        press != nil || dragFrom != nil || subDrag != nil || court?.line != nil || court?.chip != nil
+    }
+
+    /// What has been recorded for this team's floor so far — a dynamic floor
+    /// re-orders when it changes.
+    private var liveSignature: Double {
+        guard FloorOrder(game: game) == .dynamic else { return 0 }
+        let now = CourtOrder.live(game)
+        return team.playerIds.prefix(onCourtCount).reduce(0) { $0 + (now[$1] ?? 0) }
+    }
+
+    /// DYNAMIC: once the coach has stopped tapping for a moment, and no
+    /// finger is on the floor, the cards glide into the new order.
+    private func reorderWhenStill() async {
+        guard FloorOrder(game: game) == .dynamic, liveSignature > 0 else { return }
+        try? await Task.sleep(nanoseconds: 1_800_000_000)
+        while !Task.isCancelled && touching {
+            try? await Task.sleep(nanoseconds: 300_000_000)
+        }
+        guard !Task.isCancelled else { return }
+        let next = computedOrder()
+        if next != slotOrder { withAnimation(.spring(duration: 0.45, bounce: 0.15)) { slotOrder = next } }
     }
 
     private var onCourtCount: Int {
@@ -484,6 +520,7 @@ struct LiveTeamPanel: View {
         .onChange(of: activity) { _, _ in
             if !(game.events ?? []).contains(where: { $0.teamId == team.id }) { fixOrder() }
         }
+        .task(id: liveSignature) { await reorderWhenStill() }
         // The same panel can be handed another team (who is up, the next
         // game): the old team's frames must not stay behind.
         .onChange(of: team.id) { old, _ in

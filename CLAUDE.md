@@ -9319,3 +9319,41 @@ accidentally added a score so many times".
   it), the phone, real games' order.
 Tests: CourtOrderTests, CourtBoardUITests, QuarterStatsUITests,
 LiveGameLineupUITests.
+
+## Game Day opens the setup; player order as a choice; the value back after a miss (14 Dec 2026, Luther)
+"Tapping on start a new game in a coach game should … open the new game setup
+page where I get to decide against opponent, type of games, starting fives …
+make Players most likely to get stats on top also an option … fixed (doesn't
+change during the game) or dynamic (continues predicting and arranging during
+the game). Also after a 3pt miss, the points type should go back to standard."
+- GAME DAY: the Games tab's Start the game / New Game (`games.new`) is a plain
+  button again and ALWAYS opens Create Game (the team's coaches are put into
+  the session's coachIds first). Its Against / Set up teams / Back to the game
+  menu and `startTeamGamePeriod` are GONE. On a Game Day the setup page starts
+  with OPPONENT: "vs <opponent>" (`setup.opponent.vs`, the default) | "Among
+  ourselves" (`setup.opponent.scrimmage`). Against the opponent: one team —
+  OURS (id = the Team's id, so GameDay.score counts it) with starter slots and
+  bench — and an opponent card (`setup.opponent.card`, no players, their score
+  entered live); no game type, Add Team, Balance, Bench chip or last game's
+  teams. Our lineup = the last game against them (subs and all, the present
+  pool added to the bench), else the plan's starters (and the format from
+  them when 2–5). Quarters start from the plan. Create appends the opponent
+  team and carries planned subs already done. Among ourselves = the page as
+  for any session. Resume a game by tapping its tile.
+- COACHES ARE "PRESENT" on the setup page (they take no roll call — a
+  coaches' game showed nobody present). A Game Day with no roll call taken
+  opens on the whole roster (Players: All), as the old direct start did.
+- PLAYER ORDER (`FloorOrder`, Services/CourtOrder.swift): Lineup · Predicted ·
+  fixed (default) · Predicted · live — a "Player order" chip on the setup page
+  (`setup.floorOrder`, device setting `game.floorOrder`), stored on the game
+  (`SessionGame.floorOrder`, games JSON; nil = fixed). LIVE (dynamic):
+  `CourtOrder.dynamic` = a player's expected stats a game (history, else the
+  group's middle) + what they have done in this game (`CourtOrder.live`);
+  LiveTeamPanel re-orders 1.8 s after the last stat on that floor and only
+  while no finger is on it (`touching`: a hold, a drag, a sub, an island
+  chip), the cards gliding into place. A sub keeps its slot in every mode.
+- THE VALUE STRIP returns to the standard value after a MISS too (it did only
+  after a basket): `log` resets on `.points` and `.miss`. The strip's buttons
+  carry the selected trait.
+Tests: CourtOrderTests (dynamic, stored choice), CourtBoardUITests (a 3 missed
+→ +2 selected), GameDayUITests (both tests go through the setup page).

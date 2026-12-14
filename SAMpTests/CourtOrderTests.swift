@@ -48,4 +48,36 @@ final class CourtOrderTests: XCTestCase {
     func testWithNoHistoryTheLineupKeepsItsOrder() {
         XCTAssertEqual(CourtOrder.order([a, b, c], activity: [:]), [0, 1, 2])
     }
+
+    // MARK: Dynamic (14 Dec 2026)
+
+    func testDynamicAddsWhatTheyDidInThisGame() {
+        var game = SessionGame(sessionId: UUID(), teams: [GameTeam(name: "Red", colorHex: "#f00", playerIds: [a, b, c])],
+                               basketValue: 2)
+        // History: a busiest, then b, then c.
+        let history: [UUID: Double] = [a: 6, b: 4, c: 2]
+        XCTAssertEqual(CourtOrder.order([a, b, c], activity: CourtOrder.dynamic(history: history, game: game)), [0, 1, 2])
+        // c has a big game so far: 3 baskets (6 pts), 2 rebounds = 5 things.
+        var line = SessionPlayerStats(playerId: c, gameId: game.id, teamId: game.teams[0].id)
+        line.points = 6; line.rebounds = 2
+        game.playerStats = [line]
+        let now = CourtOrder.dynamic(history: history, game: game)
+        XCTAssertEqual(now[c]!, 7, accuracy: 0.001, "2 expected + 5 done")
+        XCTAssertEqual(CourtOrder.order([a, b, c], activity: now), [2, 0, 1], "c climbs to the top")
+    }
+
+    func testAPlayerWithoutHistoryStartsInTheMiddleInDynamic() {
+        let game = SessionGame(sessionId: UUID(), teams: [GameTeam(name: "Red", colorHex: "#f00", playerIds: [a, b, newcomer])])
+        let now = CourtOrder.dynamic(history: [a: 6, b: 2], game: game)
+        XCTAssertEqual(now[newcomer]!, 4, accuracy: 0.001)
+    }
+
+    func testAGameMadeBeforeTheChoiceIsFixed() {
+        var game = SessionGame(sessionId: UUID())
+        XCTAssertEqual(FloorOrder(game: game), .fixed)
+        game.floorOrder = "dynamic"
+        XCTAssertEqual(FloorOrder(game: game), .dynamic)
+        let data = try! JSONEncoder().encode(game)
+        XCTAssertEqual(FloorOrder(game: try! JSONDecoder().decode(SessionGame.self, from: data)), .dynamic, "kept in the games JSON")
+    }
 }

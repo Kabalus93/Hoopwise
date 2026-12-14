@@ -140,18 +140,22 @@ final class GameDayUITests: XCTestCase {
         app.buttons["Games"].firstMatch.tap()
         let start = app.buttons.matching(NSPredicate(format: "label == 'Start the game'")).firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 5))
-        // The button asks: the opponent, or our own teams on the setup page.
+        // The button opens the SETUP PAGE: against the opponent first, or
+        // our own teams split there.
         start.tap()
-        let setup = app.buttons["games.new.setup"]
-        XCTAssertTrue(setup.waitForExistence(timeout: 5), "a scrimmage can open the setup page")
-        setup.tap()
-        XCTAssertTrue(app.buttons["setup.balance"].firstMatch.waitForExistence(timeout: 8)
-                      || app.staticTexts["Roster"].firstMatch.waitForExistence(timeout: 2),
-                      "Set up teams opens Create Game")
-        attach(app, "setup page from a game day")
-        app.buttons["Cancel"].firstMatch.tap()
-        start.tap()
-        app.buttons["games.new.period"].tap()
+        let vs = app.buttons["setup.opponent.vs"]
+        XCTAssertTrue(vs.waitForExistence(timeout: 8), "Start the game opens the setup page")
+        XCTAssertTrue(any(app, "setup.opponent.card").exists, "against the opponent by default")
+        attach(app, "setup page vs opponent")
+        app.buttons["setup.opponent.scrimmage"].tap()
+        XCTAssertTrue(app.buttons["setup.balance"].firstMatch.waitForExistence(timeout: 5), "among ourselves: teams to split")
+        attach(app, "setup page among ourselves")
+        vs.tap()
+        XCTAssertTrue(any(app, "setup.opponent.card").waitForExistence(timeout: 3))
+        app.buttons["Create"].firstMatch.tap()
+        let tile = app.descendants(matching: .any).matching(identifier: "games.row").firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout: 8), "the game is listed")
+        tile.tap()
         // The planned sub is prompted above the bench; one tap makes it.
         let planned = app.buttons["live.planned.sub"]
         XCTAssertTrue(planned.waitForExistence(timeout: 8), "the live screen lists the planned sub")
@@ -223,7 +227,11 @@ final class GameDayUITests: XCTestCase {
         let start = app.buttons.matching(NSPredicate(format: "label == 'Start the game'")).firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         start.tap()
-        app.buttons["games.new.period"].tap()
+        let create = app.buttons["Create"].firstMatch
+        XCTAssertTrue(create.waitForExistence(timeout: 8), "the setup page opens")
+        XCTAssertTrue(any(app, "setup.opponent.card").exists, "against the opponent")
+        create.tap()
+        app.descendants(matching: .any).matching(identifier: "games.row").firstMatch.tap()
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Marcus'")).firstMatch
                         .waitForExistence(timeout: 8), "the coach is on the live screen")
         attach(app, "live game with the coach")

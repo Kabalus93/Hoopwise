@@ -15,6 +15,48 @@ import Foundation
 /// The order is decided ONCE, when the game appears: the live screen keeps
 /// it for the whole game (a sub takes the place of the player who went off),
 /// so cards never move under the coach's finger.
+/// How the live screen orders a team's floor (14 Dec 2026, Luther: "make it
+/// an option … fixed (doesn't change during the game) or dynamic (continues
+/// predicting and arranging during the game)"). Chosen on the setup page,
+/// stored on the game (`SessionGame.floorOrder`), remembered on the device.
+enum FloorOrder: String, CaseIterable, Identifiable, Sendable {
+    /// The lineup as set up — no prediction.
+    case lineup
+    /// Busiest first, decided when the game appears and kept for it.
+    case fixed
+    /// Busiest first, worked out again as the game goes — what each player
+    /// has done in this game counts too. Moves only once the coach has
+    /// stopped tapping for a moment, never under a finger.
+    case dynamic
+
+    var id: String { rawValue }
+    static let defaultsKey = "game.floorOrder"
+
+    /// The game's choice; a game made before the choice is fixed.
+    init(game: SessionGame) { self = game.floorOrder.flatMap(FloorOrder.init(rawValue:)) ?? .fixed }
+
+    func title(chinese: Bool) -> String {
+        switch self {
+        case .lineup:  return chinese ? "按阵容" : "Lineup"
+        case .fixed:   return chinese ? "预测 · 固定" : "Predicted · fixed"
+        case .dynamic: return chinese ? "预测 · 实时" : "Predicted · live"
+        }
+    }
+
+    func explanation(chinese: Bool) -> String {
+        switch self {
+        case .lineup:
+            return chinese ? "球员按阵容顺序排列，比赛中不变。" : "Players stay in the lineup's order."
+        case .fixed:
+            return chinese ? "按以往比赛预测，最可能有数据的球员排在最上面；整场比赛顺序不变。"
+                           : "Most likely to get stats on top, from their past games. The order stays for the whole game."
+        case .dynamic:
+            return chinese ? "按以往比赛和本场表现，比赛中持续重新排列；你停下来几秒后才移动，不会在手指下移动。"
+                           : "Most likely to get stats on top, from past games and this one, rearranged as the game goes — only after a pause in your taps."
+        }
+    }
+}
+
 enum CourtOrder {
     /// Games of the group's middle a player's own record is weighed against.
     static let priorGames = 3.0
@@ -40,6 +82,31 @@ enum CourtOrder {
         guard !raw.isEmpty else { return [:] }
         let middle = median(raw.values.map { $0.sum / $0.games })
         return raw.mapValues { ($0.sum + middle * priorGames) / ($0.games + priorGames) }
+    }
+
+    /// Things recorded for each player in the game being played (a basket
+    /// counted once, whatever it was worth).
+    static func live(_ game: SessionGame) -> [UUID: Double] {
+        var out: [UUID: Double] = [:]
+        for st in game.playerStats {
+            let baskets = Double(st.points) / Double(max(1, game.basketValue))
+            let rest: Int = st.misses + st.rebounds + st.assists + st.steals + st.blocks
+            let mistakes: Int = st.turnovers + st.fouls
+            out[st.playerId, default: 0] += baskets + Double(rest) + Double(mistakes)
+        }
+        return out
+    }
+
+    /// DYNAMIC: what a player is expected to do in a game (their history,
+    /// the group's middle without one) plus what they have done in this one.
+    static func dynamic(history: [UUID: Double], game: SessionGame) -> [UUID: Double] {
+        let now = live(game)
+        let middle = median(Array(history.values))
+        let everyone = Set(game.teams.flatMap(\.playerIds) + (game.commonBench ?? []))
+            .union(now.keys).union(history.keys)
+        var out: [UUID: Double] = [:]
+        for id in everyone { out[id] = (history[id] ?? middle) + (now[id] ?? 0) }
+        return out
     }
 
     /// The floor's slots (indices into `ids`) from the most active player to

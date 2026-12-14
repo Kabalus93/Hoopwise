@@ -774,6 +774,12 @@ struct SessionGame: Codable, Hashable, Identifiable {
     /// team without players (the Game Day score pad) by quarter. Games JSON,
     /// optional, only in games with quarters.
     var quarterEnds: [QuarterEnd]?
+    /// HOW THE FLOOR IS ORDERED on the live screen (14 Dec 2026, Luther: a
+    /// choice in the setup — "fixed (doesn't change during the game) or
+    /// dynamic (continues predicting and arranging)"): a `FloorOrder` raw
+    /// value. nil = fixed (what games made before the choice did). Games
+    /// JSON, optional.
+    var floorOrder: String?
     
     init(id: UUID = UUID(), sessionId: UUID, gameNumber: Int = 1,
          gameType: SessionGameType = .twoTeam, teams: [GameTeam] = [], 
@@ -841,6 +847,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
         periods = try? container.decodeIfPresent(GamePeriods.self, forKey: .periods)
         clockSeconds = try? container.decodeIfPresent(Int.self, forKey: .clockSeconds)
         quarterEnds = try? container.decodeIfPresent([QuarterEnd].self, forKey: .quarterEnds)
+        floorOrder = try? container.decodeIfPresent(String.self, forKey: .floorOrder)
     }
     
     private enum CodingKeys: String, CodingKey {
@@ -848,7 +855,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
         case playerStats, durationMinutes, basketValue, roundNumber, status, startedAt, endedAt
         case winningTeamId, notes, createdAt, updatedAt, baskets, playersPerSide, subbedIds
         case plannedSubsDone, tracksShots, commonBench, benchTeams, secondsOnCourt, plusMinus, stealLog, events
-        case periods, clockSeconds, quarterEnds
+        case periods, clockSeconds, quarterEnds, floorOrder
     }
 
     /// Turnovers were recorded in this game (any player). A game with none is

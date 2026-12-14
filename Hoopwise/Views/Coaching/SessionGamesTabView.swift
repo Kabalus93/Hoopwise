@@ -272,36 +272,16 @@ struct SessionGamesTabView: View {
                 .accessibilityIdentifier("games.export")
             }
             if isTeamGame {
-                // A team's game: the next period against the opponent, or —
-                // a scrimmage among the team itself (14 Dec 2026, Luther: the
-                // setup page was skipped on a coaches' scrimmage) — the setup
-                // page. Games set up there never count in the game's score.
-                Menu {
-                    if let open = openGameDayGame {
-                        // Played in quarters: one game holds them all — go
-                        // back to it rather than starting another.
-                        Button { selectedGame = open } label: {
-                            Label(isChinese ? "回到比赛 · 对阵\(opponentName)" : "Back to the game vs \(opponentName)",
-                                  systemImage: "play.fill")
-                        }
-                        .accessibilityIdentifier("games.new.resume")
-                    } else {
-                        Button {
-                            startTeamGamePeriod()
-                        } label: {
-                            Label(gameDayStartTitle, systemImage: "flag.checkered")
-                        }
-                        .accessibilityIdentifier("games.new.period")
-                    }
-                    Button {
-                        showingCreateGame = true
-                    } label: {
-                        Label(isChinese ? "设置比赛（自己分队）…" : "Set up teams…", systemImage: "person.2.badge.gearshape")
-                    }
-                    .accessibilityIdentifier("games.new.setup")
+                // A team's game opens the SETUP PAGE too (14 Dec 2026, Luther:
+                // "should open the new game setup page where I get to decide
+                // against opponent, type of games, starting fives") — the
+                // opponent is the first choice there.
+                Button {
+                    openTeamSetup()
                 } label: {
                     newGameLabel(session.games.isEmpty ? (isChinese ? "开始比赛" : "Start the game") : (isChinese ? "新比赛" : "New Game"))
                 }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("games.new")
                 .sensoryFeedback(.selection, trigger: showingCreateGame)
             } else {
@@ -407,26 +387,6 @@ struct SessionGamesTabView: View {
     /// quarters (each "period" used to be a game of its own).
     private var gameDayInQuarters: Bool { session.curriculum.gamePlan?.periods != nil }
 
-    /// A game against the opponent not yet ended, in a Game Day in quarters.
-    private var openGameDayGame: SessionGame? {
-        guard gameDayInQuarters else { return nil }
-        return session.games.last { g in
-            g.status != .completed && g.teams.contains { $0.id == GamePlan.opponentTeamId }
-        }
-    }
-
-    private var gameDayStartTitle: String {
-        let zh = LocalizationManager.shared.currentLanguage == .chinese
-        let played = session.games.contains { g in g.teams.contains { $0.id == GamePlan.opponentTeamId } }
-        if !played { return zh ? "对阵\(opponentName)" : "Against \(opponentName)" }
-        return gameDayInQuarters ? (zh ? "再打一场 · 对阵\(opponentName)" : "Another game vs \(opponentName)")
-                                 : (zh ? "下一节 · 对阵\(opponentName)" : "Next period vs \(opponentName)")
-    }
-
-    private var opponentName: String {
-        (session.curriculum.gamePlan ?? GamePlan()).opponentName(chinese: LocalizationManager.shared.currentLanguage == .chinese)
-    }
-
     private func newGameLabel(_ title: String) -> some View {
         Label(title, systemImage: "plus")
             .font(GamesInk.cond(16, .bold))
@@ -439,55 +399,25 @@ struct SessionGamesTabView: View {
     /// New Game: a team's game starts its next PERIOD against the opponent;
     /// everything else opens the setup page.
     private func newGameTapped() {
-        if isTeamGame { startTeamGamePeriod() } else { showingCreateGame = true }
+        if isTeamGame { openTeamSetup() } else { showingCreateGame = true }
     }
 
-    /// Our team (the plan's starters first, then the bench) against the
-    /// opponent, who has no players — its score is typed on the live screen.
-    private func startTeamGamePeriod() {
-        guard let team = session.curriculum.teamId.flatMap({ id in dataManager.teams.first { $0.id == id } }) else {
-            showingCreateGame = true
-            return
+    /// The setup page for a team's game, with the team's coaches in the pool
+    /// (13 Dec 2026: a team of coaches played; a game scheduled before
+    /// coaches joined the team had none on it).
+    private func openTeamSetup() {
+        if let team = session.curriculum.teamId.flatMap({ id in dataManager.teams.first { $0.id == id } }) {
+            let missing = dataManager.teamCoachIds(team).filter { !session.curriculum.coachIds.contains($0) }
+            if !missing.isEmpty {
+                session.curriculum.coachIds.append(contentsOf: missing)
+                onSave()
+            }
         }
-        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        // The team's coaches play too (13 Dec 2026, Luther: a team of coaches
-        // played a scrimmage). A game scheduled before this had none on it.
-        let missingCoaches = dataManager.teamCoachIds(team).filter { !session.curriculum.coachIds.contains($0) }
-        if !missingCoaches.isEmpty {
-            session.curriculum.coachIds.append(contentsOf: missingCoaches)
-            onSave()
-        }
-        let present = enrolledStudents.filter { session.actualAttendeeIds.contains($0.id) }
-        // Coaches take no roll call: always in the pool.
-        let coaches = session.curriculum.coachIds
-        let pool = (present.isEmpty ? enrolledStudents : present).map(\.id) + coaches.filter { id in
-            !enrolledStudents.contains { $0.id == id }
-        }
-        let teams = GameDay.teams(team: team, plan: session.curriculum.gamePlan ?? GamePlan(), pool: pool, chinese: isChinese)
-        var newGame = SessionGame(
-            sessionId: session.id,
-            gameNumber: (session.games.map { $0.gameNumber }.max() ?? 0) + 1,
-            gameType: .twoTeam,
-            teams: teams,
-            durationMinutes: 10,
-            basketValue: 2,
-            status: .ready)
-        newGame.playersPerSide = teams.first?.starters
-        // QUARTERS chosen when the game was planned (13 Dec 2026).
-        if let periods = session.curriculum.gamePlan?.periods {
-            newGame.periods = periods
-            if periods.mode == .time { newGame.durationMinutes = periods.count * periods.minutes }
-        }
-        // Planned subs made or skipped in earlier periods are not asked again.
-        let done = session.games.flatMap { $0.plannedSubsDone ?? [] }
-        if !done.isEmpty { newGame.plannedSubsDone = Array(Set(done)) }
-        session.games.append(newGame)
-        dataManager.appendSessionGame(toSessionId: session.id, game: newGame)
-        selectedGame = newGame
+        showingCreateGame = true
     }
 
     private func createStarterGame(type: SessionGameType) {
-        if isTeamGame { startTeamGamePeriod(); return }
+        if isTeamGame { openTeamSetup(); return }
         let availableStudents = enrolledStudents.filter { session.actualAttendeeIds.contains($0.id) }
         // Coaches on a scrimmage are always in the pool (they take no roll call).
         let playerPool = (availableStudents.isEmpty ? enrolledStudents : availableStudents) + guestPlayers

@@ -1134,6 +1134,7 @@ struct LiveGameScoringView: View {
                 // A keyboard (the Mac, an iPad's): 1 · 2 · 3 pick the value.
                 .keyboardShortcut(KeyEquivalent(Character("\(value)")), modifiers: [])
                 .accessibilityIdentifier("live.value.\(value)")
+                .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
         .sensoryFeedback(.selection, trigger: basketValue)
@@ -1223,7 +1224,13 @@ struct LiveGameScoringView: View {
         if action.kind == .miss, action.shotValue == nil { action.shotValue = basketValue }
         action.apply(to: &game)
         game.events = (game.events ?? []) + [action]
-        if case .points = action.kind { basketValue = game.basketValue }
+        // After a shot — made OR missed — the strip goes back to the game's
+        // standard value (14 Dec 2026, Luther: "after a 3pt miss, the points
+        // type should go back to standard").
+        switch action.kind {
+        case .points, .miss: basketValue = game.basketValue
+        default: break
+        }
         onSave()
     }
 

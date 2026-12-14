@@ -52,7 +52,14 @@ final class CourtBoardUITests: XCTestCase {
         XCTAssertTrue(waitFor("Rebound "), last.label)
         XCTAssertTrue(rebounder.label.contains("REB"), rebounder.label)
 
-        // A hold is a basket.
+        // A 3 missed: the strip goes back to the standard value (14 Dec 2026).
+        app.buttons["live.value.3"].tap()
+        XCTAssertTrue(app.buttons["live.value.3"].isSelected)
+        shooter.tap()
+        XCTAssertTrue(waitFor("Missed 3 "), last.label)
+        XCTAssertTrue(app.buttons["live.value.2"].isSelected, "back to the standard value after the miss")
+
+        // A hold is a basket (here a put-back, in the rebound window).
         shooter.press(forDuration: 0.8)
         XCTAssertTrue(waitFor("+2 "), last.label)
         XCTAssertTrue(shooter.label.contains("2"), shooter.label)

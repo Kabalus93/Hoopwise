@@ -72,7 +72,18 @@ struct CreateGameSheet: View {
     @State private var hasPreviousConfig: Bool = false
     /// COMMON BENCH: the non-starters wait on one bench and can come on for
     /// any team. Off = each team keeps its own bench (as before).
-    @AppStorage("game.commonBench") private var commonBench = false
+    @AppStorage("game.commonBench") private var commonBenchSetting = false
+    /// A common bench needs two teams on our side: a game against the
+    /// opponent keeps everyone on our team.
+    private var commonBench: Bool { commonBenchSetting && !againstOpponent }
+    /// How the live screen orders each team's floor (14 Dec 2026) —
+    /// remembered on the device, written on the game.
+    @AppStorage(FloorOrder.defaultsKey) private var floorOrderRaw = FloorOrder.fixed.rawValue
+    /// A GAME DAY (14 Dec 2026, Luther: "Tapping on start a new game in a
+    /// coach game … should open the new game setup page where I get to
+    /// decide against opponent, type of games, starting fives"): our team
+    /// against the opponent, or a scrimmage among ourselves.
+    @State private var againstOpponent = false
     /// The players on the common bench, in order.
     @State private var benchIds: [UUID] = []
     /// Count missed shots too, so the game has a shooting percentage.
@@ -104,9 +115,20 @@ struct CreateGameSheet: View {
 
     // MARK: - Derived state
 
+    /// Present = marked present, and the session's coaches (they take no
+    /// roll call; a coaches' game was left with nobody "present").
     private var presentStudents: [Student] {
-        enrolledStudents.filter { session.actualAttendeeIds.contains($0.id) }
+        enrolledStudents.filter { session.actualAttendeeIds.contains($0.id) || session.curriculum.coachIds.contains($0.id) }
     }
+
+    /// The session is a team's Game Day: its team and plan.
+    private var gameDay: (team: Team, plan: GamePlan)? {
+        guard session.sessionType == .game, let id = session.curriculum.teamId,
+              let team = dataManager.teams.first(where: { $0.id == id }) else { return nil }
+        return (team, session.curriculum.gamePlan ?? GamePlan())
+    }
+
+    private var opponentName: String { (gameDay?.plan ?? GamePlan()).opponentName(chinese: isChinese) }
 
     private var availableStudents: [Student] {
         showOnlyPresent ? presentStudents : enrolledStudents
@@ -117,8 +139,8 @@ struct CreateGameSheet: View {
 
     private var isBattleRoyal: Bool { gameType.isIndividual }
 
-    private var minTeams: Int { gameType.requiredTeams }
-    private var maxTeams: Int { gameType == .twoTeam ? 6 : 4 }
+    private var minTeams: Int { againstOpponent ? 1 : gameType.requiredTeams }
+    private var maxTeams: Int { againstOpponent ? 1 : (gameType == .twoTeam ? 6 : 4) }
 
     /// Reasons we can't create the game yet, in priority order.
     private var blockingReason: String? {
@@ -219,7 +241,21 @@ struct CreateGameSheet: View {
             .onChange(of: teams.count) { _, _ in
                 if !durationManuallyEdited { durationMinutes = defaultDurationForLayout }
             }
-            .onChange(of: showOnlyPresent) { _, _ in refreshUnassigned() }
+            .onChange(of: showOnlyPresent) { _, _ in
+                if againstOpponent { setupOpponentTeams() } else { refreshUnassigned() }
+            }
+            .onChange(of: againstOpponent) { _, vs in
+                withAnimation(.snappy) {
+                    if vs {
+                        setupOpponentTeams()
+                    } else {
+                        gameType = .twoTeam
+                        setupDefaultTeams()
+                        refreshUnassigned()
+                        distributeUnassignedBalanced()
+                    }
+                }
+            }
             .onChange(of: playersPerSide) { _, _ in normalizeStarters(); if commonBench { gatherBench() } }
             .onChange(of: commonBench) { _, common in
                 withAnimation(.snappy) { if common { gatherBench() } else { dealBenchToTeams() } }
@@ -305,9 +341,13 @@ struct CreateGameSheet: View {
                 }
             }
             Divider()
-            balanceVerdict
-            prediction
-            teamsButtons
+            if againstOpponent {
+                opponentCard
+            } else {
+                balanceVerdict
+                prediction
+                teamsButtons
+            }
         } header: {
             teamsHeader
         }
@@ -380,12 +420,15 @@ struct CreateGameSheet: View {
 
     private var settingsCard: some View {
         SetupCard {
-            Picker(isChinese ? "比赛模式" : "Game type", selection: $gameType) {
-                ForEach(SessionGameType.allCases, id: \.self) { type in
-                    Text(type.localizedName).tag(type)
+            if gameDay != nil { opponentRow }
+            if !againstOpponent {
+                Picker(isChinese ? "比赛模式" : "Game type", selection: $gameType) {
+                    ForEach(SessionGameType.allCases, id: \.self) { type in
+                        Text(type.localizedName).tag(type)
+                    }
                 }
+                .pickerStyle(.segmented)
             }
-            .pickerStyle(.segmented)
 
             HStack(spacing: 8) {
                 if !isBattleRoyal {
@@ -430,12 +473,26 @@ struct CreateGameSheet: View {
                             Text(isChinese ? "进球和不中（命中率）" : "Makes and misses (shooting %)").tag(true)
                         }
                     }
+                    if !againstOpponent {
                     settingChip(isChinese ? "替补席" : "Bench",
                                 value: commonBench ? (isChinese ? "公共" : "Common") : (isChinese ? "各队" : "Each team's"),
                                 id: "setup.bench") {
-                        Picker("", selection: $commonBench) {
+                        Picker("", selection: $commonBenchSetting) {
                             Text(isChinese ? "各队自己的替补" : "Each team's own bench").tag(false)
                             Text(isChinese ? "公共替补（可上任何一队）" : "Common bench (subs for any team)").tag(true)
+                        }
+                    }
+                    }
+                    settingChip(isChinese ? "球员顺序" : "Player order",
+                                value: floorOrder.title(chinese: isChinese), id: "setup.floorOrder") {
+                        Picker("", selection: $floorOrderRaw) {
+                            ForEach(FloorOrder.allCases) { o in
+                                Button {} label: {
+                                    Text(o.title(chinese: isChinese))
+                                    Text(o.explanation(chinese: isChinese))
+                                }
+                                .tag(o.rawValue)
+                            }
                         }
                     }
                 }
@@ -484,6 +541,69 @@ struct CreateGameSheet: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(id)
+    }
+
+    private var floorOrder: FloorOrder { FloorOrder(rawValue: floorOrderRaw) ?? .fixed }
+
+    /// A Game Day: against the opponent (our team, their score typed or
+    /// tapped in live) or a scrimmage among ourselves (teams split here).
+    private var opponentRow: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text((isChinese ? "对手" : "Opponent").uppercased())
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(.secondary)
+            HStack(spacing: 6) {
+                pillOption(isChinese ? "对阵\(opponentName)" : "vs \(opponentName)", on: againstOpponent, id: "setup.opponent.vs") {
+                    againstOpponent = true
+                }
+                pillOption(isChinese ? "队内分队" : "Among ourselves", on: !againstOpponent, id: "setup.opponent.scrimmage") {
+                    againstOpponent = false
+                }
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(.tertiarySystemFill)))
+    }
+
+    private func pillOption(_ title: String, on: Bool, id: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.subheadline.weight(on ? .semibold : .regular))
+                .foregroundStyle(on ? Color.white : Color.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .background(Capsule().fill(on ? Color.accentColor : Color(.secondarySystemFill)))
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(id)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    /// The opponent under our team: no players in the app — their score is
+    /// typed (or tapped) in on the live screen.
+    private var opponentCard: some View {
+        HStack(spacing: 12) {
+            Text("VS")
+                .font(.caption.weight(.heavy))
+                .foregroundStyle(.white)
+                .frame(width: 40, height: 40)
+                .background(Circle().fill(Color(hex: "#8E8E93")))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(opponentName)
+                    .font(.body.weight(.semibold))
+                Text(isChinese ? "对手不录入球员，比分在比赛中直接输入。" : "No players to set up — their score is entered on the live screen.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("setup.opponent.card")
     }
 
     /// QUARTERS, on a row of their own (14 Dec 2026, Luther: "the way the
@@ -624,9 +744,13 @@ struct CreateGameSheet: View {
             }
 
             Divider()
-            balanceVerdict
-            prediction
-            teamsButtons
+            if againstOpponent {
+                opponentCard
+            } else {
+                balanceVerdict
+                prediction
+                teamsButtons
+            }
         } header: {
             teamsHeader
         }
@@ -665,7 +789,7 @@ struct CreateGameSheet: View {
         HStack {
             Text(isChinese ? "队伍" : "Teams")
             Spacer()
-            if hasPreviousConfig {
+            if hasPreviousConfig && !againstOpponent {
                 Toggle(isOn: $usePreviousConfig.animation()) {
                     Label(isChinese ? "沿用上次分队" : "Last game's teams", systemImage: "clock.arrow.circlepath")
                 }
@@ -683,9 +807,11 @@ struct CreateGameSheet: View {
             .controlSize(.small)
             .font(.caption.weight(.semibold))
             .accessibilityIdentifier("setup.teamBackdrop")
-            Text("\(teams.count) / \(maxTeams)")
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(.secondary)
+            if !againstOpponent {
+                Text("\(teams.count) / \(maxTeams)")
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
@@ -1552,6 +1678,19 @@ struct CreateGameSheet: View {
     // MARK: - Actions
 
     private func loadInitialState() {
+        if gameDay != nil {
+            againstOpponent = true
+            // Roll call not taken yet on a Game Day: the whole team, as the
+            // old direct start did.
+            if presentCount == 0 { showOnlyPresent = false }
+            setupOpponentTeams()
+            if let p = gameDay?.plan.periods {
+                periodsMode = p.mode.rawValue
+                quarterMinutes = p.minutes
+                quarterPoints = p.points
+            }
+            return
+        }
         if isBattleRoyal {
             battleRoyalIds = Set(availableStudents.map(\.id))
             return
@@ -1587,6 +1726,32 @@ struct CreateGameSheet: View {
             let preset = GameTeam.presetColors[i % GameTeam.presetColors.count]
             return GameTeam(name: preset.name, colorHex: preset.hex)
         }
+    }
+
+    /// Our team against the opponent: the lineup of the last game against
+    /// them (subs and all), else the plan's starters, then everyone else
+    /// on the bench.
+    private func setupOpponentTeams() {
+        guard let day = gameDay else { return }
+        gameType = .twoTeam
+        let pool = availableStudents.map(\.id)
+        let last = session.games.last { g in g.teams.contains { $0.id == GamePlan.opponentTeamId } }?
+            .teams.first { $0.id != GamePlan.opponentTeamId }
+        var ours: GameTeam
+        if let last {
+            ours = GameTeam(id: day.team.id, name: day.team.name, colorHex: last.colorHex,
+                            playerIds: last.playerIds.filter(pool.contains))
+            ours.starters = last.starters
+            ours.playerIds += pool.filter { !ours.playerIds.contains($0) }
+        } else {
+            ours = GameDay.teams(team: day.team, plan: day.plan, pool: pool, chinese: isChinese)[0]
+            let planned = day.plan.starters.filter(pool.contains).count
+            if (2...5).contains(planned) { playersPerSide = planned }
+        }
+        teams = [ours]
+        benchIds = []
+        unassignedIds = []
+        normalizeStarters()
     }
 
     private func addTeam() {
@@ -1730,11 +1895,15 @@ struct CreateGameSheet: View {
             }
         } else {
             normalizeStarters()
+            var gameTeams = teams
+            if againstOpponent {
+                gameTeams.append(GameTeam(id: GamePlan.opponentTeamId, name: opponentName, colorHex: "#8E8E93"))
+            }
             newGame = SessionGame(
                 sessionId: session.id,
-                gameNumber: session.games.count + 1,
-                gameType: gameType,
-                teams: teams,
+                gameNumber: (session.games.map(\.gameNumber).max() ?? 0) + 1,
+                gameType: againstOpponent ? .twoTeam : gameType,
+                teams: gameTeams,
                 durationMinutes: durationMinutes,
                 basketValue: basketValue,
                 status: .ready
@@ -1748,6 +1917,12 @@ struct CreateGameSheet: View {
                 if periods.mode == .time { newGame.durationMinutes = periods.count * periods.minutes }
             }
             if commonBench { newGame.commonBench = benchIds }
+            newGame.floorOrder = floorOrder.rawValue
+            if againstOpponent {
+                // Planned subs made or skipped in earlier periods are not asked again.
+                let done = session.games.flatMap { $0.plannedSubsDone ?? [] }
+                if !done.isEmpty { newGame.plannedSubsDone = Array(Set(done)) }
+            }
         }
         // Optimistic local append for the binding-driven UI, then a
         // field-level write so a stale parent `@State session` can no
