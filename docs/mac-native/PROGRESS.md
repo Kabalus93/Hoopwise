@@ -9,8 +9,8 @@ a restart or a loss of context.
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
 | 4. Screens in order | DONE 14 Dec 2026 (every place in Q2's order, exports checked) |
-| 5. Whole-app pass, Catalyst removal | IN PROGRESS: Catalyst removed (tag catalyst-final = 69a7500); first triage batch done; 102 ledger rows still open |
-| 6. HANDOVER.md | not started |
+| 5. Whole-app pass, Catalyst removal | DONE 14 Dec 2026: Catalyst removed (tag catalyst-final = 69a7500); every ledger row present, N/A or built (0 open) |
+| 6. HANDOVER.md | DONE 14 Dec 2026 (docs/mac-native/HANDOVER.md) |
 
 Branch: `claude/mac-native` (D1). Merged into `claude/player-study` after each
 commit that builds and passes (D7).
@@ -665,3 +665,93 @@ commit that builds and passes (D7).
   play, a held session refuses, the game sheet one A4 page of text and a
   picture). NOT seen: a mouse drag onto Up Next (no computer use on the dev
   copy), a link opened from another app, Siri.
+
+## Step 5 · Whole-app pass, second batch (14 Dec 2026)
+
+Two helpers took the class page (23 rows) and athletes / media; the lead took
+games, roll call, shot charts, plays and drills, Today and organizations.
+
+- CLASS PAGE (helper): Skill Targets, Training level, Share with Parents (the
+  shared Parent Guide pages; Save PDF / long image, Share, Print; wording
+  sheet), Clean Up Duplicates, "Add the N the Guide needs", one skill across
+  the class, Class Insights sheet (also from the Games tab), Plan a Cycle /
+  Plan the Next Cycle (one undo step), Manage Phases, Add a Session from a
+  phase, Edit Phase's drills (remove, recurring drill, spread a series), Team
+  Practice in New Session (shared `addTeamPractices`), No Classes Yet, Delete
+  Upcoming in Series. `ClassSnapshot` (Classes/ClassUndo.swift) gives one undo
+  step for bulk changes. Self-test `classwork` 34/34 PASS
+  (evidence/step5-classes-selftest.txt). Shared: `TrainingLevel.swift`.
+- GAMES: a leaderboard row opens the Quick Peep; New Game shows each team's
+  octagon over the others' average, Strength and "n of m with data", the
+  verdict (even / stronger by / missing roles) and the prediction from past
+  results; the live game's team name is "Who's up instead?" before anything
+  happens; Game Day planned subs prompt above the bench (make it, skip it,
+  orange NOW when due); ⋯ Stats by Quarter…; team animals on New Game, the
+  live scoreboard, the recap and the quarters sheet.
+- ROLL CALL: a Roll-Call Photo strip under the roster — add from Photos or a
+  file, thumbnail → full size (zoom to 5×), Replace, Save with Names… and
+  Share (the iPhone's Chinese band: count, when taken, coach · venue, names),
+  Remove (stays in Photos). The band and its coach / venue rules moved to
+  Shared/Documents/RollCallWatermark.swift (the iPhone calls them).
+- SHOT CHART: the shooting station shows the court beside the table for court
+  drills (Group or one athlete, By % / Vs own average, Vs last time or the
+  round before, the breakdown, Save Chart Image… / Share). The breakdown and
+  share card moved to Shared/Documents/ShotChartBreakdown.swift.
+- PLAYS AND DRILLS: reels sent to a play or a drill listed on its page;
+  "Who's on at N" for a role with several players; rule options and the age's
+  guidance (with Include earlier ages) in the drills library; Manage Visuals
+  (reorder, rename, delete); photos and videos in the plan's drill Quick
+  Look; the clip viewer's Show the Whole Clip for a trimmed clip.
+- TODAY: the play card (pinned step / working on / last studied); close-out
+  rows offer Mark Completed and Didn't Happen — Skip (each one undo step).
+- ORGANIZATIONS (show only with two): tags on athlete, class, calendar and
+  team rows; the organization picker in New Athlete, New Class, New Session
+  (one-off) and New Team; Move to Another Organization… on an athlete, a class
+  and a team (the shared move plans).
+- FIRST RUN: a Welcome sheet (photo, name) only while no coach is named.
+- REAL MAC APP ONLY (compiled out of the development copy): Calendar re-sync
+  after each refresh, "Time to coach" notifications at session start,
+  roll-call photos into Photos (8 s after launch), a new roll-call photo into
+  Photos › Hoopwise › Roll calls. The Settings Calendar toggle is disabled in
+  the development copy. Siri / Shortcuts intents compile into the Mac app and
+  open in the window.
+- DEV TOOLING: `HOOPWISE_MAC_STORE_TAG=<name>` gives each running copy its own
+  demo store (copies launched at once on one store hung with empty logs); the
+  self-test dispatcher no longer lets `check` and `log` alias one array (that
+  was a "Fatal access conflict" crash).
+- SEEN (app snapshots): New Game with octagons, verdict and prediction
+  (evidence/step5-newgame-octagons-light.png), the station's court
+  (step5-station-court-dark.png), the recap with team animals
+  (step5-recap-mascots-light.png), the roll call with its photo strip
+  (step5-rollcall-strip-light.png), the roll-call band picture
+  (step5-rollcall-band.jpg), the shot chart share picture
+  (step5-shotchart-share.png). Self-tests `games5` 8/8, `rollphoto` 7/7,
+  `shotshare` 3/3 PASS. The Release Mac app compiles (unsigned).
+- NOT SEEN: planned-sub chips on screen (no Game Day with subs in the demo),
+  Who's up on screen, Stats by Quarter on screen, a photo in the roll-call
+  strip, Manage Visuals, rule options and
+  guidance sheets, the Today play card, organization pickers (one
+  organization), the Welcome sheet, anything in the Release app at run time.
+- ATHLETES AND MEDIA (helper, 34 rows): Athletes ⋯ — Remove Photo
+  Backgrounds…, Evaluate Levels and Set Backgrounds…, Export / Import Athletes…
+  (undoable); the card — shooting in games, media (grid, photo page with face
+  boxes, video page, Make a Post / Make a Video), team practices; the drawn
+  face builder and its places; the Quick Peep rebuilt (Edit… ⌘L, Open in
+  Window, Done, the card's sections, coach insights); All Data…, skill
+  evidence with Re-rate; the class's Advanced Stats table; Add Session Photos
+  to Athletes…; the birthday chip on Today; the coach's Teams section. Video
+  posts export real .mp4 (1080×1920, 1080×1080). Shared (the iPhone calls
+  them): EvidenceBodies, StudentInsights, StudentTransfer, VideoOverlayTemplates
+  (PlatformColor; CGPath on the Mac), DrawnFaceView. The development copy
+  never writes Photos (`VaultPhotosWrites.allowed`): From Files and filing into
+  albums run only in the real app — not verified.
+- LIGHT MODE (D16): shared views coloured through `AppTheme` drew dark panes in
+  a light Mac; `AppTheme.isDark` now follows the Mac's appearance.
+- ALL SELF-TESTS, one fresh demo store: planwork, games5, rollphoto,
+  shotshare, classwork, athletemore, videopost — 112 PASS, 0 FAIL
+  (evidence/step5-all-selftests.txt). Helper captures:
+  evidence/step5-classes-*.png, step5-athletes-*.png.
+- KNOWN, NOT CHANGED: the iPhone's Evaluate Levels footer still says 65 %
+  evaluation / 35 % games (levels now read the blended skills) — an iPhone
+  wording fix, left for Luther (the iPhone is frozen); "Add Session Photos to
+  Athletes…" is in the session's ⋯ menu, not the menu bar's Session menu.

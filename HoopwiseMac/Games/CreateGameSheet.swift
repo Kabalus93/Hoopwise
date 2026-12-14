@@ -30,6 +30,12 @@ struct CreateGameSheet: View {
     @State private var teams: [GameTeam] = []
     @State private var before: [GameTeam]?
     @State private var loaded = false
+    // What the app knows about the players, read once when the sheet opens:
+    // the blended skills (octagons, Balance Teams), chemistry, past results.
+    @State private var profiles: [UUID: TeamBalance.Profile] = [:]
+    @State private var links: [TeamBalance.Pair: Int] = [:]
+    @State private var pastGames: [GameImpact.TeamGame] = []
+    @State private var resultRatings: [UUID: Double] = [:]
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var opponentName: String? {
@@ -59,8 +65,11 @@ struct CreateGameSheet: View {
             }
             Divider()
             HStack {
-                if gameType != .battleRoyal, teams.contains(where: { !$0.playerIds.isEmpty }) {
-                    Text(verdict).font(.callout).foregroundStyle(.secondary)
+                if gameType != .battleRoyal, !againstOpponent, teams.contains(where: { !$0.playerIds.isEmpty }) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        balanceVerdict
+                        prediction
+                    }
                 }
                 Spacer()
                 Button(tr("Cancel", "取消"), role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
@@ -216,7 +225,7 @@ struct CreateGameSheet: View {
                     }
                 } label: {
                     HStack(spacing: 6) {
-                        Circle().fill(Color(hex: team.colorHex)).frame(width: 12, height: 12)
+                        TeamMark(team: team, size: 22)
                         Text(GameTeam.localizedColorName(team.name)).font(.subheadline.weight(.semibold))
                     }
                 }
@@ -236,6 +245,10 @@ struct CreateGameSheet: View {
                 .frame(minHeight: 50, alignment: .topLeading)
                 .dropDestination(for: String.self) { items, _ in move(items, to: team.id, starter: false) }
             Spacer(minLength: 0)
+            if !againstOpponent, !team.playerIds.isEmpty {
+                teamOctagon(index: i, color: Color(hex: team.colorHex))
+                    .frame(maxWidth: .infinity)
+            }
         }
         .padding(10)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -296,7 +309,12 @@ struct CreateGameSheet: View {
         guard !loaded else { return }
         loaded = true
         againstOpponent = opponentName != nil
+        loadBalanceData()
         resetTeams()
+        #if DEBUG
+        // HOOPWISE_MAC_NEWGAME_BALANCE=1 — teams balanced on open (screenshots).
+        if ProcessInfo.processInfo.environment["HOOPWISE_MAC_NEWGAME_BALANCE"] == "1", teams.count >= 2 { balance() }
+        #endif
     }
 
     private func resetTeams() {
@@ -344,25 +362,140 @@ struct CreateGameSheet: View {
         return true
     }
 
-    private func balance() {
-        let ids = pool
+    /// Reads what the app knows about everyone who could play, once.
+    private func loadBalanceData() {
+        let ids = AttendanceMath.expectedIds(of: session, programs: data.programs) + pool
         let enrolled = data.programs.first { $0.id == session.programId }?.enrolledStudentIds ?? []
         let members = enrolled + ids.filter { !enrolled.contains($0) }
+        let memberSet = Set(members)
         var evaluations: [UUID: SkillsEvaluation] = [:]
-        for player in data.players where members.contains(player.studentId) { evaluations[player.studentId] = player.skills }
+        for player in data.players where memberSet.contains(player.studentId) { evaluations[player.studentId] = player.skills }
         var tiers: [UUID: SkillTier] = [:]
         for id in ids { if let tier = data.skillTier(for: id, program: session.programId) { tiers[id] = tier } }
-        let profiles = TeamBalance.profiles(players: ids, evaluations: evaluations, tiers: tiers,
-                                            blend: SkillBlend.make(members: members, evaluations: evaluations, sessions: data.sessionEvents))
-        let links = TeamBalance.links(players: Set(ids), sessions: data.sessionEvents)
+        let sessions = data.sessionEvents
+        profiles = TeamBalance.profiles(players: Array(Set(ids)), evaluations: evaluations, tiers: tiers,
+                                        blend: SkillBlend.make(members: members, evaluations: evaluations, sessions: sessions))
+        links = TeamBalance.links(players: Set(ids), sessions: sessions)
+        let scope = session.programId.map { id in sessions.filter { $0.programId == id } } ?? sessions
+        pastGames = GameImpact.teamGames(in: scope, excluding: Set(data.staffCoaches.map(\.id)))
+        resultRatings = GameImpact.ratings(pastGames)
+    }
+
+    private func balance() {
+        let ids = pool
         before = teams
         let split = TeamBalance.balanced(players: ids, teamCount: teams.count, profiles: profiles, links: links, badges: data.badges)
         for i in teams.indices where split.indices.contains(i) { teams[i].playerIds = split[i] }
     }
 
-    private var verdict: String {
-        let filled = teams.filter { !$0.playerIds.isEmpty }
-        return filled.map { "\(GameTeam.localizedColorName($0.name)) \($0.playerIds.count)" }.joined(separator: " · ")
+    // MARK: Balance (the iPhone's octagons, verdict and prediction)
+
+    private func teamShape(_ index: Int) -> TeamBalance.TeamShape {
+        TeamBalance.shape(of: teams[index].playerIds, profiles: profiles)
+    }
+
+    /// The team's eight skills (its colour) over the other teams' average (dashed).
+    private func teamOctagon(index: Int, color: Color) -> some View {
+        let shape = teamShape(index)
+        let others = teams.indices.filter { $0 != index && !teams[$0].playerIds.isEmpty }.map(teamShape)
+        var rest: [DrillAttribute: Double] = [:]
+        for axis in DrillAttribute.allCases {
+            let values = others.compactMap { $0.axes[axis] }.filter { $0 > 0 }
+            if !values.isEmpty { rest[axis] = values.reduce(0, +) / Double(values.count) }
+        }
+        return VStack(spacing: 2) {
+            AttributeOctagon(values: shape.axes, tint: color,
+                             standing: rest.count == DrillAttribute.allCases.count ? rest : nil,
+                             standingColor: Color.primary.opacity(0.45))
+                .frame(width: 200, height: 150)
+                .animation(.easeOut(duration: 0.25), value: shape)
+            if shape.known > 0 {
+                Text(zh ? "实力 \(String(format: "%.1f", shape.strength))" : "Strength \(String(format: "%.1f", shape.strength))")
+                    .font(.caption.weight(.semibold)).monospacedDigit()
+                if shape.known < shape.players {
+                    Text(zh ? "\(shape.known)/\(shape.players) 人有数据" : "\(shape.known) of \(shape.players) with data")
+                        .font(.caption2).foregroundStyle(.secondary)
+                }
+            } else {
+                Text(zh ? "暂无数据" : "No data yet").font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("setup.team.\(index).octagon")
+    }
+
+    /// One line saying how even the teams are, and where they differ.
+    @ViewBuilder
+    private var balanceVerdict: some View {
+        let filled = teams.indices.filter { !teams[$0].playerIds.isEmpty }
+        let shapes = filled.map(teamShape)
+        if shapes.count >= 2, shapes.contains(where: { $0.known > 0 }) {
+            let strengths = shapes.map(\.strength)
+            let spread = (strengths.max() ?? 0) - (strengths.min() ?? 0)
+            let gaps = TeamBalance.gaps(shapes).prefix(2)
+            let even = spread < 0.4 && gaps.isEmpty
+            let missing = PlayerBadges.gaps(filled.map { index in teams[index].playerIds.compactMap { data.badge(for: $0) } })
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Image(systemName: even ? "checkmark.circle.fill" : "scale.3d").foregroundStyle(even ? Color.green : Color.orange)
+                Text(verdictTitle(even: even, strengths: strengths, filled: filled)).font(.callout.weight(.semibold))
+                if !gaps.isEmpty {
+                    Text(gaps.map { gap in
+                        let name = GameTeam.localizedColorName(teams[filled[gap.leader]].name)
+                        let by = String(format: "%.1f", gap.by * 10)
+                        return zh ? "\(name)\(gap.axis.title(chinese: true))高 \(by)" : "\(name) +\(by) \(gap.axis.title(chinese: false))"
+                    }.joined(separator: " · "))
+                    .font(.caption).foregroundStyle(.secondary)
+                }
+                if !missing.isEmpty {
+                    Text(missing.map { gap in
+                        let without = GameTeam.localizedColorName(teams[filled[gap.without]].name)
+                        let holder = GameTeam.localizedColorName(teams[filled[gap.holder]].name)
+                        let role = gap.archetype.title(chinese: zh)
+                        return zh ? "\(without)没有\(role)，\(holder)有 \(gap.count) 个" : "\(without) has no \(role.lowercased()) · \(holder) has \(gap.count)"
+                    }.joined(separator: zh ? "；" : " · "))
+                    .font(.caption).foregroundStyle(.orange)
+                    .accessibilityIdentifier("setup.balance.badges")
+                }
+            }
+            .lineLimit(1)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("setup.balance.verdict")
+        }
+    }
+
+    private func verdictTitle(even: Bool, strengths: [Double], filled: [Int]) -> String {
+        if even { return zh ? "两边势均力敌" : "Evenly matched" }
+        guard let top = strengths.max(), let low = strengths.min(), top - low >= 0.4,
+              let leader = strengths.firstIndex(of: top) else {
+            return zh ? "实力接近，技术特点不同" : "Close in strength, different in shape"
+        }
+        let name = GameTeam.localizedColorName(teams[filled[leader]].name)
+        let by = String(format: "%.1f", top - low)
+        return zh ? "\(name)整体强 \(by)" : "\(name) is stronger by \(by)"
+    }
+
+    /// With two teams filled: who the results so far favour, and by how much.
+    @ViewBuilder
+    private var prediction: some View {
+        let filled = teams.indices.filter { !teams[$0].playerIds.isEmpty }
+        if filled.count == 2,
+           let p = GameImpact.predict(a: teams[filled[0]].playerIds, b: teams[filled[1]].playerIds,
+                                      games: pastGames, ratings: resultRatings) {
+            let leader = p.margin >= 0 ? filled[0] : filled[1]
+            let size = abs(p.margin)
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Image(systemName: "chart.line.uptrend.xyaxis").foregroundStyle(.secondary)
+                Text(size < 0.5
+                     ? (zh ? "按以往结果：势均力敌" : "On past results: too close to call")
+                     : (zh ? "按以往结果：\(GameTeam.localizedColorName(teams[leader].name))占优，约 \(String(format: "%.1f", size)) 球"
+                           : "On past results: \(GameTeam.localizedColorName(teams[leader].name)) favoured by about \(String(format: "%.1f", size)) basket\(size >= 1.25 ? "s" : "")"))
+                    .font(.callout.weight(.semibold))
+                Text(zh ? "根据本组 \(p.games) 场比赛" : "From \(p.games) games of this group").font(.caption).foregroundStyle(.secondary)
+            }
+            .lineLimit(1)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("setup.prediction")
+        }
     }
 
     private var canCreate: Bool {

@@ -82,12 +82,7 @@ struct VaultVideoView: View {
     }
 }
 
-enum VideoTime {
-    static func text(_ seconds: Double) -> String {
-        let s = Int(seconds.rounded())
-        return String(format: "%d:%02d", s / 60, s % 60)
-    }
-}
+// VideoTime lives with the overlays in Shared/Documents/VideoOverlayTemplates.swift.
 
 // MARK: - The composer
 

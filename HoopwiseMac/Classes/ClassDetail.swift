@@ -18,6 +18,11 @@ struct ClassDetail: View {
     @State private var removing: (ids: [UUID], change: RosterImpact.ClassChange)?
     @State private var confirmDelete = false
     @State private var note: String?
+    @State private var editingTargets = false
+    @State private var parentGuide = false
+    @State private var movingOrganization = false
+    @State private var confirmDedupe = false
+    @State private var dedupeResult: String?
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var program: Program? { data.programs.first { $0.id == programId } }
@@ -44,6 +49,30 @@ struct ClassDetail: View {
             .toolbar { toolbar(p) }
             .sheet(item: $phaseShown) { phase in PhaseSheet(program: p, phase: phase, open: openSession) }
             .sheet(isPresented: $printingCards) { ClassCardsSheet(programId: p.id, sessionId: nil) }
+            .sheet(isPresented: $editingTargets) { SkillTargetsSheet(programId: p.id) }
+            .sheet(isPresented: $parentGuide) { ParentGuideSheet(program: p) }
+            .sheet(isPresented: $movingOrganization) {
+                MacOrganizationMoveSheet(title: p.name, current: data.organizationScope.of(p),
+                                         plan: { data.organizationMovePlan(forProgram: p, to: $0) })
+                    .environmentObject(data)
+            }
+            .alert(tr("Clean up duplicate sessions?", "清理重复课程？"), isPresented: $confirmDedupe) {
+                Button(tr("Cancel", "取消"), role: .cancel) {}
+                Button(tr("Clean Up", "清理"), role: .destructive) {
+                    let removed = data.dedupeProgramSessions(forProgramId: p.id)
+                    dedupeResult = removed == 0 ? tr("No duplicates found.", "未发现重复课程。")
+                        : tr("Removed \(removed) duplicate session\(removed == 1 ? "" : "s").", "已删除 \(removed) 条重复课程。")
+                }
+            } message: {
+                let n = duplicateCount(p)
+                Text(tr("Will remove \(n) duplicate session\(n == 1 ? "" : "s"), keeping the most populated one per day and time (by drills, notes, attendance); what the others recorded is merged into it. This can't be undone.",
+                        "将删除 \(n) 条重复课程，保留同一天同一时间内容最丰富的那条（按已排课、笔记、出勤判断），其余记录合并进去。此操作无法撤销。"))
+            }
+            .alert(tr("Cleanup complete", "清理完成"), isPresented: Binding(get: { dedupeResult != nil }, set: { if !$0 { dedupeResult = nil } })) {
+                Button(tr("OK", "好")) { dedupeResult = nil }
+            } message: {
+                Text(dedupeResult ?? "")
+            }
             .sheet(isPresented: $addingSession) {
                 NewSessionSheet(start: nextFreeStart(p), presetClass: p.id) { openSession($0) }
             }
@@ -74,8 +103,15 @@ struct ClassDetail: View {
             .onAppear {
                 if p.skillTargets?.guide != nil { _ = data.normalizePhaseNumbers(programId: p.id) }
                 #if DEBUG
-                if ProcessInfo.processInfo.environment["HOOPWISE_MAC_CLASS_SHEET"] == "cards" {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) { printingCards = true }
+                switch ProcessInfo.processInfo.environment["HOOPWISE_MAC_CLASS_SHEET"] {
+                case "cards": DispatchQueue.main.asyncAfter(deadline: .now() + 1) { printingCards = true }
+                case "targets": DispatchQueue.main.asyncAfter(deadline: .now() + 1) { editingTargets = true }
+                case "parents", "wording": DispatchQueue.main.asyncAfter(deadline: .now() + 1) { parentGuide = true }
+                case "phase", "editphase":
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                        phaseShown = data.microCycles.filter { $0.programId == p.id }.sorted { $0.phaseNumber < $1.phaseNumber }.first
+                    }
+                default: break
                 }
                 #endif
             }
@@ -88,7 +124,8 @@ struct ClassDetail: View {
     private func plan(_ p: Program) -> some View {
         ScheduleBlock(program: p, open: openSession, addSession: { addingSession = true }, show: show)
         if !SessionPrivacy.isPrivate(p) { ClassGuideBlock(program: p) }
-        PhasesBlock(program: p, open: { phaseShown = $0 })
+        if p.skillTargets?.guide == nil && !SessionPrivacy.isPrivate(p) { TrainingLevelBlock(program: p) }
+        PhasesBlock(program: p, open: { phaseShown = $0 }, show: show)
         if !SessionPrivacy.isPrivate(p) { PhaseBalanceBlock(program: p) }
         if !SessionPrivacy.isPrivate(p) && p.enrolledStudentIds.count >= 3 { InsightsBlock(program: p, showAthlete: model.showAthlete) }
         if !p.objectives.isEmpty {
@@ -140,8 +177,22 @@ struct ClassDetail: View {
             Menu {
                 Button(tr("Add a Session…", "添加一节课…")) { addingSession = true }
                 Button(tr("Add Athletes…", "添加学员…")) { addingAthletes = true }
+                Divider()
+                Button(tr("Skill Targets…", "技能目标…")) { editingTargets = true }
+                    .accessibilityIdentifier("program.targets")
+                Button(tr("Share with Parents…", "分享给家长…")) { parentGuide = true }
+                    .accessibilityIdentifier("program.parentGuide")
                 if !p.enrolledStudentIds.isEmpty {
                     Button(tr("Print Player Cards…", "打印球员卡…")) { printingCards = true }
+                }
+                let duplicates = duplicateCount(p)
+                if duplicates > 0 {
+                    Button(tr("Clean Up Duplicates (\(duplicates))…", "清理重复课程（\(duplicates)）…")) { confirmDedupe = true }
+                        .accessibilityIdentifier("program.dedupe")
+                }
+                if OrganizationStore.hasSeveral {
+                    Button(tr("Move to Another Organization…", "移到另一个机构…")) { movingOrganization = true }
+                        .accessibilityIdentifier("program.moveOrganization")
                 }
                 Divider()
                 Button(tr("Delete Class…", "删除训练班…"), role: .destructive) { confirmDelete = true }
@@ -153,6 +204,11 @@ struct ClassDetail: View {
     }
 
     private func openSession(_ id: UUID) { model.go(.route(.session(id))) }
+
+    /// Sessions the cleanup would remove: program + day + START TIME.
+    private func duplicateCount(_ p: Program) -> Int {
+        data.duplicateSessionGroups(forProgramId: p.id).reduce(0) { $0 + max(0, $1.count - 1) }
+    }
 
     private func show(_ text: String) {
         note = text
@@ -311,6 +367,22 @@ private struct ScheduleBlock: View {
                 Text(SessionPrivacy.isPrivate(program) ? tr("Lessons are booked one at a time.", "私教课逐次预约。")
                                                         : tr("Nothing on the calendar.", "日历上没有课。")).foregroundStyle(.secondary)
             }
+            let needed = program.skillTargets?.guide != nil && canAddWeeks ? data.guideSessionsNeeded(programId: program.id) : 0
+            if needed > 0 {
+                let weeks = Int((Double(needed) / Double(max(1, program.recurringDays.count))).rounded(.up))
+                HStack(alignment: .firstTextBaseline) {
+                    Text(tr("The Guide's remaining phases need \(needed) more sessions (about \(weeks) weeks).",
+                            "训练指南剩下的阶段还需要 \(needed) 节课（约 \(weeks) 周）。"))
+                        .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Spacer()
+                    Button(tr("Add the \(needed)", "添加这 \(needed) 节")) {
+                        let n = data.extendSchedule(programId: program.id, sessions: needed)
+                        show(n == 0 ? tr("Nothing to add", "没有可添加的日期") : tr("\(n) sessions added", "添加了 \(n) 节课"))
+                    }
+                    .controlSize(.small)
+                    .accessibilityIdentifier("program.schedule.addGuide")
+                }
+            }
             if let last = summary.last {
                 let soon = (Calendar.current.dateComponents([.day], from: Date(), to: last).day ?? 99) <= 21
                 Text(tr("\(summary.upcoming) ahead · scheduled through \(last.formatted(date: .abbreviated, time: .omitted))",
@@ -328,7 +400,14 @@ private struct PhasesBlock: View {
     @EnvironmentObject private var data: DataManager
     let program: Program
     let open: (MicroCycle) -> Void
+    let show: (String) -> Void
     @State private var adding = false
+    @State private var managing = false
+    @State private var planning = false
+    @State private var cycleNote: String?
+
+    private var followsGuide: Bool { program.skillTargets?.guide != nil }
+    private var isPrivate: Bool { SessionPrivacy.isPrivate(program) }
 
     var body: some View {
         let phases = ClassSchedule.chronological(data.microCycles.filter { $0.programId == program.id },
@@ -336,16 +415,28 @@ private struct PhasesBlock: View {
         let guideIds = Set(program.skillTargets?.guide?.guidePhaseIds.values.map { $0 } ?? [])
         if !phases.isEmpty || !SessionPrivacy.isPrivate(program) {
             CardSection(title: tr("Phases", "阶段"), id: "program.phases") {
-                if program.skillTargets?.guide == nil {
-                    Button(tr("Add Phase…", "添加阶段…")) { adding = true }
-                        .controlSize(.small)
-                        .accessibilityIdentifier("program.phases.add")
+                // With no phases the empty state below offers both ways.
+                if !followsGuide && !phases.isEmpty {
+                    HStack(spacing: 6) {
+                        Button(tr("Manage…", "管理…")) { managing = true }
+                            .accessibilityIdentifier("program.managePhases")
+                        Button(tr("Add Phase…", "添加阶段…")) { adding = true }
+                            .accessibilityIdentifier("program.phases.add")
+                    }
+                    .controlSize(.small)
                 }
             } content: {
+                if let cycleNote {
+                    Label(cycleNote, systemImage: "checkmark.circle.fill").font(.callout).foregroundStyle(.green)
+                        .accessibilityIdentifier("cycle.result")
+                }
                 if phases.isEmpty {
-                    Text(program.skillTargets?.guide != nil ? tr("The Guide's phases appear once sessions are on the calendar.", "日历上有课后会出现训练指南的阶段。")
-                                                            : tr("No phases — sessions are planned one by one.", "没有阶段——课程逐节计划。"))
-                        .foregroundStyle(.secondary)
+                    if followsGuide {
+                        Text(tr("The Guide's phases appear once sessions are on the calendar.", "日历上有课后会出现训练指南的阶段。"))
+                            .foregroundStyle(.secondary)
+                    } else {
+                        emptyState
+                    }
                 }
                 ForEach(phases) { phase in
                     let now = Date()
@@ -370,9 +461,56 @@ private struct PhasesBlock: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier(current ? "program.phase.now" : "program.phase")
                 }
+                // The next cycle starts the day after the last phase. Not on a
+                // Guide class (its phases are the Guide's) nor a private one.
+                if !phases.isEmpty && !followsGuide && !isPrivate {
+                    Button(tr("Plan the Next Cycle…", "规划下一周期…")) { planning = true }
+                        .accessibilityIdentifier("cycle.planNext")
+                }
             }
             .sheet(isPresented: $adding) { PhaseEditor(programId: program.id, phase: nil) }
+            .sheet(isPresented: $managing) { ManagePhasesSheet(program: program, open: open) }
+            .sheet(isPresented: $planning) {
+                CyclePlannerSheet(program: program) { r in
+                    cycleNote = tr("\(r.phases) phases · \(r.sessionsCreated) new sessions · \(r.sessionsPlanned) plans",
+                                   "已创建 \(r.phases) 个阶段 · 新增 \(r.sessionsCreated) 节课 · 生成 \(r.sessionsPlanned) 份计划")
+                    show(cycleNote ?? "")
+                }
+            }
+            #if DEBUG
+            .onAppear {
+                switch ProcessInfo.processInfo.environment["HOOPWISE_MAC_CLASS_SHEET"] {
+                case "cycle": DispatchQueue.main.asyncAfter(deadline: .now() + 1) { planning = true }
+                case "phases": DispatchQueue.main.asyncAfter(deadline: .now() + 1) { managing = true }
+                default: break
+                }
+            }
+            #endif
         }
+    }
+
+    /// No phases yet: plan a whole cycle (when the age has template phases) or add one.
+    private var emptyState: some View {
+        let templates = PhaseTemplateStore.shared.defaultPhases(for: program.ageGroup).count
+        return HStack(spacing: 12) {
+            Image(systemName: "square.stack.3d.up").font(.title2).foregroundStyle(Color(hex: program.colorHex))
+                .frame(width: 40, height: 40)
+                .background(Color(hex: program.colorHex).opacity(0.14), in: Circle())
+            VStack(alignment: .leading, spacing: 2) {
+                Text(tr("No phases yet", "暂无阶段")).font(.headline)
+                Text(tr("Phases, sessions and plans for \(program.ageGroup.rawValue) from a target date, level and the library — or add one by hand.",
+                        "按目标日期、水平和训练库为 \(program.ageGroup.rawValue) 规划阶段、课程与计划，或手动添加。"))
+                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 8)
+            if templates > 0 && !isPrivate {
+                Button(tr("Plan a Cycle…", "规划周期…")) { planning = true }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("cycle.plan")
+            }
+            Button(tr("Add Phase…", "添加阶段…")) { adding = true }
+        }
+        .accessibilityIdentifier("program.phases.empty")
     }
 
     private func dates(_ p: MicroCycle) -> String {
@@ -390,6 +528,7 @@ private struct PhaseSheet: View {
     let open: (UUID) -> Void
     @State private var editing = false
     @State private var confirmDelete = false
+    @State private var addingSession = false
 
     private var fromGuide: Bool { program.skillTargets?.guide?.guidePhaseIds.values.contains(phase.id) ?? false }
 
@@ -432,6 +571,8 @@ private struct PhaseSheet: View {
                     Button(tr("Edit Phase…", "编辑阶段…")) { editing = true }.accessibilityIdentifier("phase.edit")
                     Button(tr("Delete Phase…", "删除阶段…"), role: .destructive) { confirmDelete = true }
                 }
+                Button(tr("Add a Session…", "添加一节课…")) { addingSession = true }
+                    .accessibilityIdentifier("phase.addSession")
                 Spacer()
                 Button(tr("Done", "完成")) { dismiss() }.keyboardShortcut(.defaultAction)
             }
@@ -440,6 +581,16 @@ private struct PhaseSheet: View {
         .frame(width: 560, height: 620)
         .accessibilityIdentifier("phase.page")
         .sheet(isPresented: $editing) { PhaseEditor(programId: program.id, phase: phase) }
+        .sheet(isPresented: $addingSession) {
+            NewSessionSheet(start: ClassSessionDay.next(for: program, inside: phase, data: data), presetClass: program.id)
+        }
+        #if DEBUG
+        .onAppear {
+            if ProcessInfo.processInfo.environment["HOOPWISE_MAC_CLASS_SHEET"] == "editphase" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { editing = true }
+            }
+        }
+        #endif
         .confirmationDialog(tr("Delete this phase?", "删除这个阶段？"), isPresented: $confirmDelete, titleVisibility: .visible) {
             Button(tr("Delete Phase", "删除阶段"), role: .destructive) {
                 data.deleteMicroCycle(phase)
@@ -595,17 +746,36 @@ private struct InsightsBlock: View {
     let showAthlete: (UUID) -> Void
     @State private var report = ClassInsights.Report()
     @State private var rerating: Student?
+    @State private var advanced = false
+    @State private var skillShown: DrillAttribute?
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var key: String { "\(program.id)|\(data.sessionEvents.count)|\(data.players.map(\.skills.axes.count).reduce(0, +))" }
 
     var body: some View {
         CardSection(title: tr("Insights", "洞察"), id: "program.insights") {
-            Text(tr("\(report.rated) of \(report.members) rated · \(SkillBlend.Preset.current.title(chinese: zh))",
-                    "\(report.members) 人中 \(report.rated) 人有评分 · \(SkillBlend.Preset.current.title(chinese: zh))"))
-                .font(.caption).foregroundStyle(.secondary)
+            HStack(spacing: 10) {
+                Text(tr("\(report.rated) of \(report.members) rated · \(SkillBlend.Preset.current.title(chinese: zh))",
+                        "\(report.members) 人中 \(report.rated) 人有评分 · \(SkillBlend.Preset.current.title(chinese: zh))"))
+                    .font(.caption).foregroundStyle(.secondary)
+                // LEDGER CLS-020: the class's advanced stats (HoopwiseMac/Athletes/AthleteEvidence.swift).
+                Button { advanced = true } label: { Label(tr("Advanced Stats…", "进阶数据…"), systemImage: "tablecells") }
+                    .controlSize(.small)
+                    .accessibilityIdentifier("insights.advanced")
+            }
         } content: {
-            Text(tr("GROUP FOCUS", "全组重点")).font(.caption.weight(.bold)).foregroundStyle(.secondary)
+            HStack {
+                Text(tr("GROUP FOCUS", "全组重点")).font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                Spacer()
+                // LEDGER CLS-021: one skill across the class.
+                Menu(tr("One Skill Across the Class", "看一项技能")) {
+                    ForEach(DrillAttribute.allCases, id: \.self) { a in
+                        Button(a.title(chinese: zh)) { skillShown = a }
+                    }
+                }
+                .menuStyle(.borderlessButton).fixedSize().controlSize(.small)
+                .accessibilityIdentifier("insights.skill.menu")
+            }
             if report.focus.contains(where: \.isFocus) {
                 Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 4) {
                     GridRow {
@@ -616,7 +786,10 @@ private struct InsightsBlock: View {
                     .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                     ForEach(report.focus.filter(\.isFocus)) { row in
                         GridRow {
-                            Text(row.axis.title(chinese: zh)).foregroundStyle(Color.accentColor)
+                            Button(row.axis.title(chinese: zh)) { skillShown = row.axis }
+                                .buttonStyle(.link)
+                                .help(tr("The class on this skill", "全班在这项技能上的情况"))
+                                .accessibilityIdentifier("insights.focus.skill")
                             Text(InsightText.one(row.rated)); Text(InsightText.one(row.data))
                             Text(InsightText.percent(row.trained))
                             Text(row.sample.text(chinese: zh)).font(.caption).foregroundStyle(.secondary)
@@ -662,7 +835,58 @@ private struct InsightsBlock: View {
             report = ClassInsights.make(program: program, evaluations: evaluations, sessions: data.sessionEvents, drills: data.drills)
         }
         .sheet(item: $rerating) { s in EvaluateEveryoneSheet(students: [s]) }
+        .sheet(isPresented: $advanced) { ClassAdvancedStatsSheet(program: program) }
+        .sheet(item: $skillShown) { axis in ClassSkillSheet(program: program, axis: axis, report: report) }
     }
 
     private func name(_ id: UUID) -> String { data.students.first { $0.id == id }?.primaryDisplayName ?? "—" }
+}
+
+// MARK: - Insights in a sheet (LEDGER CLS-022, GMS-016)
+
+/// The class's insights on their own — a session's Games tab opens them.
+struct ClassInsightsSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let program: Program
+    var showAthlete: (UUID) -> Void = { _ in }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Text(program.name).font(.headline)
+                Spacer()
+                Button(tr("Done", "完成")) { dismiss() }.keyboardShortcut(.defaultAction)
+            }
+            .padding(.horizontal, 20).padding(.vertical, 12)
+            Divider()
+            ScrollView {
+                if program.enrolledStudentIds.count >= SkillLevel.minimumGroup && !SessionPrivacy.isPrivate(program) {
+                    InsightsBlock(program: program, showAthlete: { id in dismiss(); showAthlete(id) })
+                        .padding(22)
+                } else {
+                    ContentUnavailableView(tr("No insights yet", "还没有洞察"), systemImage: "chart.bar.doc.horizontal",
+                                           description: Text(tr("A group class of three athletes or more has insights.", "三名学员以上的集体班才有洞察。")))
+                        .padding(40)
+                }
+            }
+        }
+        .frame(width: 760, height: 680)
+        .accessibilityIdentifier("insights.sheet")
+    }
+}
+
+/// A class's next free session day from `phase`'s start (else today), at the
+/// class's time — where Add a Session opens.
+@MainActor
+enum ClassSessionDay {
+    static func next(for program: Program, inside phase: MicroCycle?, data: DataManager, now: Date = Date()) -> Date {
+        let cal = Calendar.current
+        let t = program.defaultSessionTime.map { cal.dateComponents([.hour, .minute], from: $0) }
+        let hour = t?.hour ?? 18, minute = t?.minute ?? 30
+        let from = max(cal.startOfDay(for: phase?.startDate ?? now), cal.startOfDay(for: now))
+        let mine = data.sessionEvents.filter { $0.programId == program.id }
+        let next = ClassSchedule.newStarts(weekdays: program.recurringDays, hour: hour, minute: minute, count: 1, from: from,
+                                           taken: Set(mine.map { cal.startOfDay(for: $0.startTime) }), now: now, calendar: cal).first
+        return next ?? cal.date(bySettingHour: hour, minute: minute, second: 0, of: from) ?? from
+    }
 }

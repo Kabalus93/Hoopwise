@@ -1,8 +1,9 @@
 import SwiftUI
 
 // EDIT PHASE / ADD PHASE (LEDGER PHS-002, PHS-006, PHS-010): name, what it is
-// about, focus areas (Generate Plan and the phase balance read them),
-// objectives; a new phase also asks how many weeks. Edit writes onto the
+// about, the drills in its upcoming sessions (PhaseDrills.swift — PHS-007/8/9,
+// applied at once), focus areas (Generate Plan and the phase balance read
+// them), objectives; a new phase also asks how many weeks. Edit writes onto the
 // STORED phase (updateMicroCycle and its words guard); Add goes through the
 // shared addPhase (after the latest phase, never before today, its sessions
 // on the class's weekdays). A Guide phase is not edited here — the Guide
@@ -38,6 +39,7 @@ struct PhaseEditor: View {
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
+                if let phase { PhaseDrillsSection(phase: phase, programId: programId) }
                 Section(tr("Focus", "重点")) {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 6)], alignment: .leading, spacing: 6) {
                         ForEach(TrainingFocus.allCases, id: \.self) { f in
@@ -77,7 +79,7 @@ struct PhaseEditor: View {
             }
             .padding(14)
         }
-        .frame(width: 480, height: 600)
+        .frame(width: phase == nil ? 480 : 580, height: phase == nil ? 600 : 760)
         .onAppear {
             guard !loaded else { return }
             loaded = true

@@ -41,6 +41,15 @@ final class MacLaunch {
             try? await Task.sleep(for: .seconds(6))
             await CoachPhotoCutout.run(data)
         }
+        // Roll-call photos still kept only as a file on this Mac go into Photos
+        // (never asks permission; never from the development copy, which
+        // shares the coach's real Photos library).
+        #if !HOOPWISE_MACDEV
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(8))
+            await RollCallPhotos.upgradeStoredPhotos(data)
+        }
+        #endif
         // Coming back to the app reloads what other devices changed.
         NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
             Task { @MainActor in await MacLaunch.refreshIfStale(data) }

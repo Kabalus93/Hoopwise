@@ -26,6 +26,7 @@ struct DrillPage: View {
     @State private var pointsDraft: [String] = []
     @State private var descriptionDraft = ""
     @State private var drawingShown = 0
+    @State private var managingVisuals = false
     @State private var drawingStep = 0
     @State private var drawingPlaying = false
     @State private var viewing: DrillMedia?
@@ -41,6 +42,10 @@ struct DrillPage: View {
                         hero(drill)
                         if drill.isMediaDrill || !data.clips(of: .drill(drill.id)).isEmpty {
                             card(tr("Clips", "视频片段")) { ClipsList(owner: .drill(drill.id), canEdit: true) }
+                        }
+                        if !ReelStore.shared.reels(sentTo: .drill, ref: drill.id.uuidString).isEmpty {
+                            card(tr("Reels", "剪辑")) { ReelsSentList(kind: .drill, ref: drill.id.uuidString) }
+                                .accessibilityIdentifier("reels.sent")
                         }
                         drawings(drill)
                         if !drill.localizedDescription.isEmpty || editingDescription { descriptionCard(drill) }
@@ -68,6 +73,7 @@ struct DrillPage: View {
                 .sheet(isPresented: $editing) { DrillForm(editing: drill) { _ in }.environmentObject(data) }
                 .sheet(isPresented: $adjusting) { AdjustSkillsSheet(drill: drill).environmentObject(data) }
                 .sheet(item: $viewing) { DrillMediaViewer(media: $0) }
+                .sheet(isPresented: $managingVisuals) { DrillVisualsSheet(drillId: drill.id).environmentObject(data) }
                 .confirmationDialog(tr("Delete this drill?", "删除这个训练？"), isPresented: $confirmingDelete, titleVisibility: .visible) {
                     Button(tr("Delete Drill", "删除训练"), role: .destructive) { data.deleteDrill(drill); onDeleted() }
                 } message: {
@@ -214,6 +220,10 @@ struct DrillPage: View {
                         .accessibilityIdentifier("drill.drawing.edit")
                         Button(tr("Delete Drawing", "删除图"), role: .destructive) { data.deleteDrillMedia(media); drawingShown = 0 }
                         Spacer()
+                        if drill.media.count > 1 {
+                            Button(tr("Manage Visuals…", "管理图片与视频…")) { managingVisuals = true }
+                                .accessibilityIdentifier("drill.visuals.manage")
+                        }
                     }
                 }
             }
@@ -232,6 +242,9 @@ struct DrillPage: View {
         let items = DrillDrawingMedia.viewerMedia(drill.media)
         if !items.isEmpty {
             card(tr("Photos and videos", "照片和视频")) {
+                if drill.media.count > 1 {
+                    Button(tr("Manage Visuals…", "管理图片与视频…")) { managingVisuals = true }
+                }
                 ScrollView(.horizontal) {
                     HStack(spacing: 10) {
                         ForEach(items) { m in

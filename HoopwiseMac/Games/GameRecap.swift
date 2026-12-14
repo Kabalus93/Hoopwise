@@ -52,6 +52,7 @@ struct GameRecapPane: View {
             ForEach(Array(teams.enumerated()), id: \.element.id) { i, team in
                 if i > 0 { Text("–").font(.largeTitle).foregroundStyle(.secondary) }
                 VStack(spacing: 4) {
+                    TeamMark(team: team, size: 44)
                     Text(GameTeam.localizedColorName(team.name)).font(.title3.weight(.semibold))
                     Text("\(game.score(for: team.id))").font(.system(size: 60, weight: .heavy, design: .rounded)).monospacedDigit()
                         .foregroundStyle(game.winningTeamId == team.id ? Color.primary : Color.secondary)

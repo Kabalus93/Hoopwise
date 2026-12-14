@@ -1,0 +1,39 @@
+selftest classwork 2026-12-14 11:25:52 +0000
+PASS targets saved
+PASS targets keep the level
+PASS targets undone
+PASS level set to 5
+PASS level undone
+PASS cycle preview has phases (4)
+PASS cycle made its phases
+PASS cycle sessions are in the new phases
+PASS reorder swaps the two phases
+PASS reorder undone
+PASS reorder redone
+PASS recurring drill in 9 of 9 sessions
+PASS drills in this phase shows it n/n
+PASS recurring drill undone
+PASS removed from 2 chosen sessions, kept in the rest
+PASS series 20 Passes spread over 9 sessions, level 1 first
+PASS spreading again changes nothing (never doubles)
+PASS series undone
+PASS add-a-session opens inside or after the phase
+PASS the added session is on a free day and filed by its date (no phase)
+PASS cycle undone: phases back to 0
+PASS cycle undone: sessions back to 23
+PASS a twin is counted as a duplicate (1)
+PASS cleanup removed 1
+PASS one session left at that time
+PASS series offers 9 upcoming
+PASS deleted 9 upcoming, held kept
+PASS Add the 71: 71 added, none needed after
+PASS Guide test undone
+PASS team practice: two, one series
+PASS team practice: no class, team's roster and team id
+PASS team practice undone
+PASS parent guide: 1 A4 page(s) with text
+PASS parent guide long image 1076×1424
+info class U10 Development: 23 sessions, 0 phases
+info cycle: 4 phases · 15 new sessions · 24 plans
+info Guide needs 71 more sessions
+info gaps: The class has no phases yet

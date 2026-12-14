@@ -9,8 +9,10 @@ import SwiftUI
 struct DrillPickerSheet: View {
     @EnvironmentObject private var data: DataManager
     @Environment(\.dismiss) private var dismiss
-    let session: SessionEvent
-    let block: PlanBlock
+    /// The plan being added to; nil when picking for something else (a
+    /// recurring drill over a phase's sessions).
+    var session: SessionEvent? = nil
+    var block: PlanBlock = .warmup
     let blockTitle: String
     var startSkill: DrillAttribute? = nil
     let onAdd: ([UUID]) -> Void
@@ -40,7 +42,8 @@ struct DrillPickerSheet: View {
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var inPlan: Set<UUID> {
-        Set(session.curriculum.warmupDrillIds + session.curriculum.skillDrillIds + session.curriculum.gameDrillIds)
+        guard let c = session?.curriculum else { return [] }
+        return Set(c.warmupDrillIds + c.skillDrillIds + c.gameDrillIds)
     }
 
     private var rows: [DrillItem] {
@@ -184,7 +187,9 @@ struct DrillQuickLook: View {
     var add: (() -> Void)? = nil
     @State private var step = 0
     @State private var playing = false
+    @State private var viewing: DrillMedia?
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+    private var photos: [DrillMedia] { DrillDrawingMedia.viewerMedia(drill.media) }
 
     /// The coach's own drawing first, else the library's diagram.
     private var drawing: (steps: [PlayPlayer.Step], court: JournalCourtKind)? {
@@ -212,6 +217,16 @@ struct DrillQuickLook: View {
                     }
                     if drill.isMediaDrill, !drill.clips.isEmpty {
                         ClipsList(owner: .drill(drill.id), canEdit: false)
+                    }
+                    if !photos.isEmpty {
+                        ScrollView(.horizontal) {
+                            HStack(spacing: 10) {
+                                ForEach(photos) { m in
+                                    Button { viewing = m } label: { DrillMediaThumb(media: m) }.buttonStyle(.plain)
+                                }
+                            }
+                        }
+                        .accessibilityIdentifier("drill.quickLook.media")
                     }
                     if !drill.localizedDescription.isEmpty {
                         Text(drill.localizedDescription).textSelection(.enabled)
@@ -247,7 +262,8 @@ struct DrillQuickLook: View {
             }
             .padding(12)
         }
-        .frame(width: 560, height: drawing == nil && !drill.isMediaDrill ? 560 : 760)
+        .frame(width: 560, height: drawing == nil && !drill.isMediaDrill && photos.isEmpty ? 560 : 760)
+        .sheet(item: $viewing) { DrillMediaViewer(media: $0) }
         .onKeyPress(.space) { dismiss(); return .handled }
     }
 

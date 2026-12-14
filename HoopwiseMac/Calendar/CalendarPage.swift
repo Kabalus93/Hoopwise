@@ -32,6 +32,7 @@ struct CalendarPage: View {
     @State private var selected: UUID?
     @State private var newSessionAt: NewSessionRequest?
     @State private var deleting: SessionEvent?
+    @State private var deletingSeries: SessionEvent?
 
     private var scale: CalendarScale { CalendarScale(rawValue: scaleRaw) ?? .week }
     private var hidden: Set<String> { Set(hiddenRaw.split(separator: ",").map(String.init)) }
@@ -115,6 +116,17 @@ struct CalendarPage: View {
         } message: { _ in
             Text(tr("Its attendance, games and notes go with it. Sessions it used are returned to their balances. This can't be undone.",
                     "它的考勤、比赛和笔记会一并删除，用掉的课时会退回。此操作无法撤销。"))
+        }
+        .confirmationDialog(deletingSeries.map { s in
+                                let n = data.upcomingInSeries(of: s).count
+                                return tr("Delete the \(n) upcoming sessions of this series?", "删除这组里还没上的 \(n) 节课？")
+                            } ?? "",
+                            isPresented: Binding(get: { deletingSeries != nil }, set: { if !$0 { deletingSeries = nil } }),
+                            titleVisibility: .visible, presenting: deletingSeries) { s in
+            Button(tr("Delete", "删除"), role: .destructive) { data.deleteRecurringSeries(of: s) }
+        } message: { _ in
+            Text(tr("Sessions already held stay as they are. The upcoming ones go with their plans. This cannot be undone.",
+                    "已经上过的课保留不动。还没上的课连同它们的计划一起删除，无法撤销。"))
         }
     }
 
@@ -207,6 +219,12 @@ struct CalendarPage: View {
         }
         Divider()
         Button(tr("Delete Session…", "删除课程…"), role: .destructive) { deleting = s }
+        // LEDGER CAL-014: what is still ahead of its series, never one already held.
+        let ahead = data.upcomingInSeries(of: s).count
+        if ahead > 1 {
+            Button(tr("Delete Upcoming in Series (\(ahead))…", "删除这组里还没上的（\(ahead)）…"), role: .destructive) { deletingSeries = s }
+                .accessibilityIdentifier("calendar.deleteSeries")
+        }
     }
 }
 
@@ -486,8 +504,11 @@ private struct EventChip: View {
                     .font(.caption.weight(.medium)).lineLimit(compact ? 1 : 2)
                     .strikethrough(gone)
                 if !compact {
-                    Text(session.startTime.formatted(date: .omitted, time: .shortened)).font(.caption2).foregroundStyle(.secondary)
-                        .lineLimit(1).minimumScaleFactor(0.8)
+                    HStack(spacing: 4) {
+                        Text(session.startTime.formatted(date: .omitted, time: .shortened)).font(.caption2).foregroundStyle(.secondary)
+                            .lineLimit(1).minimumScaleFactor(0.8)
+                        MacOrganizationTag(organization: data.organizationScope.of(session))
+                    }
                 }
             }
             Spacer(minLength: 0)

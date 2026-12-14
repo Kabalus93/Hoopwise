@@ -232,11 +232,38 @@ final class MacLiveGame {
         save()
     }
 
-    func substitute(in incoming: UUID, out outgoing: UUID, team: UUID) {
+    func substitute(in incoming: UUID, out outgoing: UUID, team: UUID, answering: [UUID] = []) {
         guard let t = game.teams.first(where: { $0.id == team }),
               game.canSubstitute(in: incoming, out: outgoing, team: team) else { return }
-        game.substitute(in: incoming, out: outgoing, team: team, onCourt: game.onCourtCount(of: t))
+        game.substitute(in: incoming, out: outgoing, team: team, onCourt: game.onCourtCount(of: t), answering: answering)
         say(zh ? "\(name(incoming)) 换下 \(name(outgoing))" : "\(name(incoming)) in for \(name(outgoing))")
+        save()
+    }
+
+    /// A planned sub the coach skips (Game Day): not prompted again.
+    func skipPlannedSub(_ sub: PlannedSub) {
+        game.plannedSubsDone = (game.plannedSubsDone ?? []) + [sub.id]
+        save()
+    }
+
+    /// Before anything happened (clock never run, no stat, no score), a team
+    /// waiting can go on in another's place; that team takes its place in the
+    /// queue (the iPhone's "Who's up instead?").
+    var lineupEditable: Bool {
+        guard game.status != .completed, !game.waitingTeams.isEmpty, timerSeconds == 0, !running else { return false }
+        let noStats = game.playerStats.allSatisfy {
+            $0.points == 0 && $0.rebounds == 0 && $0.assists == 0 && $0.steals == 0 && $0.blocks == 0
+        }
+        return noStats && game.baskets.isEmpty && game.teamScores.values.allSatisfy { $0 == 0 }
+    }
+
+    func putOnCourt(_ waiting: GameTeam, replacing current: GameTeam) {
+        guard lineupEditable, let slot = game.activeTeamIds.firstIndex(of: current.id),
+              let a = game.teams.firstIndex(where: { $0.id == current.id }),
+              let b = game.teams.firstIndex(where: { $0.id == waiting.id }) else { return }
+        game.activeTeamIds[slot] = waiting.id
+        game.teams.swapAt(a, b)
+        say(zh ? "\(GameTeam.localizedColorName(waiting.name))上场" : "\(GameTeam.localizedColorName(waiting.name)) are up")
         save()
     }
 

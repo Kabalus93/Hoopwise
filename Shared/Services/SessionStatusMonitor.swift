@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 import Combine
-#if os(iOS)
+#if os(iOS) || os(macOS)
 import UserNotifications
 #endif
 
@@ -89,6 +89,10 @@ class SessionStatusMonitor: ObservableObject {
         // Reconcile scheduled local notifications with the current set of
         // upcoming sessions. Cheap: this just diffs already-pending requests
         // against future starts.
+        reconcileSessionStartNotifications(sessions: sessions)
+        #elseif os(macOS) && !HOOPWISE_MACDEV
+        // The Mac: "Time to coach" at each session's start, as on the iPhone
+        // (no Live Activities there). Never from the development copy.
         reconcileSessionStartNotifications(sessions: sessions)
         #endif
     }
@@ -203,6 +207,9 @@ class SessionStatusMonitor: ObservableObject {
             + phaseDrills(curriculum.gameDrillIds,   totalSeconds: curriculum.gameMinutes * 60,   section: .cooldown)
     }
 
+    #endif
+
+    #if os(iOS) || (os(macOS) && !HOOPWISE_MACDEV)
     // MARK: - Local notification scheduling
 
     /// Reconcile pending start-time local notifications with the current

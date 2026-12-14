@@ -22,6 +22,7 @@ struct TeamDetail: View {
     var onDeleted: () -> Void = {}
 
     @State private var editing = false
+    @State private var movingOrganization = false
     @State private var choosingFocus = false
     @State private var addingPlayers = false
     @State private var addingTo: TeamPlaybook.Kind?
@@ -74,6 +75,10 @@ struct TeamDetail: View {
                     .accessibilityIdentifier("team.pin")
                     Button(tr("Edit Team…", "编辑球队…")) { editing = true }
                     Button(tr("Add Players…", "添加队员…")) { addingPlayers = true }
+                    if OrganizationStore.hasSeveral {
+                        Button(tr("Move to Another Organization…", "移到另一个机构…")) { movingOrganization = true }
+                            .accessibilityIdentifier("team.moveOrganization")
+                    }
                     Divider()
                     Button(tr("Delete Team…", "删除球队…"), role: .destructive) { confirmingDelete = true }
                 } label: { Label(tr("Team", "球队"), systemImage: "ellipsis.circle") }
@@ -94,6 +99,14 @@ struct TeamDetail: View {
             #endif
         }
         .sheet(isPresented: $editing) { TeamEditor(team: team) }
+        .sheet(isPresented: $movingOrganization) {
+            MacOrganizationMoveSheet(title: team.name, current: data.organizationScope.of(team)) { _ in
+                OrganizationMovePlan(members: [.team(team.id)],
+                                     lines: [tr("\(team.name), its practices and games — its players stay where they are",
+                                                "球队「\(team.name)」及其训练和比赛（队员不移动）")])
+            }
+            .environmentObject(data)
+        }
         .sheet(isPresented: $choosingFocus) { TeamFocusSheet(team: team) }
         .sheet(isPresented: $addingPlayers) { TeamAddPlayersSheet(team: team) }
         .sheet(item: $addingTo) { kind in

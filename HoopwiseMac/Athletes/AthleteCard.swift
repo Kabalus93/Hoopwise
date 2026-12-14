@@ -42,10 +42,13 @@ struct AthleteCard: View {
                         AthleteSkillsSection(student: student, sheet: $sheet)
                         AthleteWhySection(student: student)
                         AthleteShootingSection(student: student)
+                        AthleteGameShootingSection(student: student)
                         AthleteTrackedSection(student: student)
                         AthleteGamesSection(student: student)
                         AthleteAttendanceSection(student: student)
+                        TeamPracticesRecordRow(memberId: student.id)
                         AthleteGuideRatingsSection(student: student)
+                        AthleteMediaSection(student: student)
                         AthleteTeamWorkoutSection(student: student)
                         AthleteRemindersSection(student: student)
                         AthleteFamilySection(student: student, sheet: $sheet)
@@ -77,6 +80,10 @@ struct AthleteCard: View {
             HStack {
                 Text(tr("Editing \(student.primaryDisplayName)", "正在编辑 \(student.primaryDisplayName)")).font(.headline)
                 Spacer()
+                if OrganizationStore.hasSeveral {
+                    Button(tr("Move to Another Organization…", "移到另一个机构…")) { sheet = .moveOrganization(student.id) }
+                        .accessibilityIdentifier("athlete.moveOrganization")
+                }
                 Button(tr("Delete Athlete…", "删除学员…"), role: .destructive) { sheet = .delete(student.id) }
                     .accessibilityIdentifier("athlete.delete")
                 Button(tr("Cancel", "取消")) { editing = false }
@@ -104,9 +111,10 @@ struct AthleteCard: View {
 /// What the card or list asks to show over the window.
 enum AthleteSheet: Identifiable, Equatable {
     case evaluate(UUID), logContact(UUID), versions(UUID), level(UUID), delete(UUID), deleteMany([UUID])
-    case playerCard(UUID), report(UUID), post(UUID)
+    case playerCard(UUID), report(UUID), post(UUID), moveOrganization(UUID)
     var id: String {
         switch self {
+        case .moveOrganization(let id): "move.\(id)"
         case .playerCard(let id): "card.\(id)"
         case .report(let id): "report.\(id)"
         case .post(let id): "post.\(id)"
@@ -122,7 +130,7 @@ enum AthleteSheet: Identifiable, Equatable {
 
 // MARK: - Header
 
-private struct AthleteHeader: View {
+struct AthleteHeader: View {
     @EnvironmentObject private var data: DataManager
     let student: Student
     @Binding var sheet: AthleteSheet?
@@ -227,7 +235,7 @@ private struct AthleteHeader: View {
 
 // MARK: - Figures (Stocks)
 
-private struct AthleteFigures: View {
+struct AthleteFigures: View {
     @EnvironmentObject private var data: DataManager
     let student: Student
 
@@ -338,7 +346,7 @@ extension CardSection where Trailing == EmptyView {
 
 // MARK: - Contracts
 
-private struct AthleteContractsSection: View {
+struct AthleteContractsSection: View {
     @EnvironmentObject private var data: DataManager
     let student: Student
 
@@ -425,7 +433,7 @@ private struct AthleteContractsSection: View {
 
 // MARK: - Skills
 
-private struct AthleteSkillsSection: View {
+struct AthleteSkillsSection: View {
     @EnvironmentObject private var data: DataManager
     let student: Student
     @Binding var sheet: AthleteSheet?
@@ -673,7 +681,7 @@ private struct AthleteAttendanceSection: View {
 
 // MARK: - Reminders
 
-private struct AthleteRemindersSection: View {
+struct AthleteRemindersSection: View {
     @EnvironmentObject private var data: DataManager
     let student: Student
     @State private var text = ""
@@ -724,7 +732,7 @@ private struct AthleteRemindersSection: View {
 
 // MARK: - Family
 
-private struct AthleteFamilySection: View {
+struct AthleteFamilySection: View {
     @EnvironmentObject private var data: DataManager
     let student: Student
     @Binding var sheet: AthleteSheet?
@@ -794,7 +802,7 @@ private struct AthleteFamilySection: View {
 
 // MARK: - About
 
-private struct AthleteAboutSection: View {
+struct AthleteAboutSection: View {
     @EnvironmentObject private var data: DataManager
     let student: Student
     @Binding var sheet: AthleteSheet?

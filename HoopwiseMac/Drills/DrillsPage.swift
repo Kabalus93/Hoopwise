@@ -56,7 +56,11 @@ struct DrillFilters: Equatable {
         case .media: guard d.isMediaDrill else { return false }
         case .guideChecks: guard d.guideCheck != nil else { return false }
         }
-        if let age { guard d.libraryEntry?.age == age else { return false } }
+        if let age {
+            // "Include earlier ages" (the age's guidance sheet): each age adds to the ones before.
+            let ages = UserDefaults.standard.bool(forKey: "library.includeEarlier") ? age.upToHere : [age]
+            guard let a = d.libraryEntry?.age, ages.contains(a) else { return false }
+        }
         if let block { guard d.libraryEntry?.block == block else { return false } }
         if let type { guard d.libraryEntry?.type == type else { return false } }
         if let skill { guard d.attributes[skill] >= 2 else { return false } }
@@ -77,6 +81,9 @@ struct DrillsPage: View {
     @State private var claude: DrillFinderResult?
     @State private var asking = false
     @State private var askedFor = ""
+    @State private var openRule: LibraryActivity?
+    @State private var guidanceShown = false
+    @AppStorage("library.includeEarlier") private var includeEarlier = false
 
     private var selected: UUID? { UUID(uuidString: selectedRaw) }
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
@@ -134,6 +141,13 @@ struct DrillsPage: View {
                         }
                     }
                 }
+                if let age = filters.age {
+                    ToolbarItem {
+                        Button { guidanceShown = true } label: { Label(tr("\(age.title) Guidance", "\(age.title) 指引"), systemImage: "info.circle") }
+                            .help(tr("What this age works on, and earlier ages in the list", "这个年龄段的训练重点，以及是否包含更低年龄段"))
+                            .accessibilityIdentifier("library.info")
+                    }
+                }
                 ToolbarItem {
                     Button { seriesShown = true } label: { Label(tr("Series", "系列"), systemImage: "stairs") }
                         .help(tr("Ladders of drills, easiest first", "由易到难的训练系列"))
@@ -164,6 +178,10 @@ struct DrillsPage: View {
         .onSubmit(of: .search) { ask() }
         .onChange(of: query) { _, new in if new != askedFor { claude = nil } }
         .sheet(item: $lookingAt) { DrillQuickLook(drill: $0) }
+        .sheet(item: $openRule) { LibraryRuleSheetMac(rule: $0) }
+        .sheet(isPresented: $guidanceShown) {
+            if let age = filters.age { LibraryGuidanceSheetMac(age: age, includeEarlier: $includeEarlier) }
+        }
         .sheet(isPresented: $creating) {
             DrillForm(editing: nil) { id in selectedRaw = id.uuidString }.environmentObject(data)
         }
@@ -213,6 +231,26 @@ struct DrillsPage: View {
                         .contextMenu { rowMenu(d) }
                 }
             }
+            let rules = rules
+            if !rules.isEmpty {
+                Section(tr("Rule options · \(rules.count)", "规则选项 · \(rules.count)")) {
+                    ForEach(rules) { rule in
+                        Button { openRule = rule } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(rule.displayName).lineLimit(1)
+                                Text(rule.localizedHowItRuns).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                                if filters.age == nil || includeEarlier {
+                                    Text(rule.age.rawValue).font(.caption2.weight(.semibold)).foregroundStyle(.tertiary)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("library.rule")
+                    }
+                }
+            }
         }
         .listStyle(.inset)
         .overlay {
@@ -232,6 +270,19 @@ struct DrillsPage: View {
             return .handled
         }
         .accessibilityIdentifier("drills.list")
+    }
+
+    /// Rule options (not drills, never planned): under Game, or when chosen
+    /// as the type; searched with everything else.
+    private var rules: [LibraryActivity] {
+        let all = ActivityLibrary.shared.items.filter(\.isRule)
+        if searching {
+            return all.filter { DrillFinder.typedMatch(query, in: [$0.name, $0.howItRuns, $0.nameZh ?? "", $0.howItRunsZh ?? ""]) }
+        }
+        guard filters.skill == nil, filters.source == .all || filters.source == .library,
+              filters.type == .rules || (filters.type == nil && filters.block == .game) else { return [] }
+        let ages = filters.age.map { includeEarlier ? $0.upToHere : [$0] } ?? ActivityAge.allCases
+        return all.filter { ages.contains($0.age) }
     }
 
     @ViewBuilder
@@ -412,4 +463,71 @@ extension FocusedValues {
 enum LibraryOrder {
     static let index: [String: Int] = Dictionary(
         ActivityLibrary.shared.items.enumerated().map { ($1.key, $0) }, uniquingKeysWith: { a, _ in a })
+}
+
+/// A rule option: what it does and where it comes from. Read-only (the
+/// library is bundled).
+struct LibraryRuleSheetMac: View {
+    @Environment(\.dismiss) private var dismiss
+    let rule: LibraryActivity
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(rule.displayName).font(.mac(.title2))
+            HStack(spacing: 6) {
+                ForEach([rule.age.title, rule.block.title, rule.type.title], id: \.self) { t in
+                    Text(t).font(.caption.weight(.semibold)).padding(.horizontal, 8).padding(.vertical, 3)
+                        .background(Color.secondary.opacity(0.12), in: Capsule())
+                }
+            }
+            ScrollView { Text(rule.localizedHowItRuns).frame(maxWidth: .infinity, alignment: .leading).textSelection(.enabled) }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(tr("SOURCE", "来源")).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                if let s = rule.sourceUrl, let url = URL(string: s) { Link(rule.sourceLine, destination: url) } else { Text(rule.sourceLine) }
+                if rule.isUnverifiable {
+                    Label(tr("Source could not be traced — flagged for review", "来源无法核实，待教练审阅"), systemImage: "exclamationmark.triangle")
+                        .font(.caption).foregroundStyle(.orange)
+                }
+            }
+            HStack { Spacer(); Button(tr("Done", "完成")) { dismiss() }.keyboardShortcut(.defaultAction) }
+        }
+        .padding(20)
+        .frame(width: 520, height: 440)
+        .accessibilityIdentifier("library.rule.sheet")
+    }
+}
+
+/// The age's guidance, and the switch that adds younger ages to the list.
+struct LibraryGuidanceSheetMac: View {
+    @Environment(\.dismiss) private var dismiss
+    let age: ActivityAge
+    @Binding var includeEarlier: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(tr("\(age.title) Guidance", "\(age.title) 指引")).font(.mac(.title2))
+            if age != .u6 {
+                Toggle(isOn: $includeEarlier) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(tr("Include earlier ages", "包含更低年龄段"))
+                        Text(tr("Each age adds to the ones before it", "每个年龄段在前一个的基础上增加")).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .accessibilityIdentifier("library.includeEarlier")
+                Divider()
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(Array((ActivityLibrary.shared.tab(age)?.localizedGuidance ?? []).enumerated()), id: \.offset) { _, line in
+                        Text(LocalizedStringKey(line)).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            HStack { Spacer(); Button(tr("Done", "完成")) { dismiss() }.keyboardShortcut(.defaultAction) }
+        }
+        .padding(20)
+        .frame(width: 560, height: 520)
+        .accessibilityIdentifier("library.guidance")
+    }
 }

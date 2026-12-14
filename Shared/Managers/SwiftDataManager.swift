@@ -841,7 +841,8 @@ class SwiftDataManager: ObservableObject {
                 AttentionEngine.scheduleAutomation(dataManager: self)
                 SessionReconciler.scheduleReconcile(dataManager: self)
                 ContractConsolidation.schedule(dataManager: self)
-                #if os(iOS)
+                // The Mac too — never the development copy (it shares the coach's real Calendar).
+                #if os(iOS) || (os(macOS) && !HOOPWISE_MACDEV)
                 CalendarSync.scheduleSync(dataManager: self)
                 #endif
             }
@@ -5263,7 +5264,8 @@ class SwiftDataManager: ObservableObject {
                 SpotlightIndex.scheduleRefresh(dataManager: self)
                 AttentionEngine.scheduleAutomation(dataManager: self)
                 ContractConsolidation.schedule(dataManager: self)
-                #if os(iOS)
+                // The Mac too — never the development copy (it shares the coach's real Calendar).
+                #if os(iOS) || (os(macOS) && !HOOPWISE_MACDEV)
                 CalendarSync.scheduleSync(dataManager: self)
                 #endif
             }

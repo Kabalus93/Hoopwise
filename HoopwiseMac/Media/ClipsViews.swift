@@ -167,6 +167,8 @@ struct ClipViewer: View {
     @State private var isVideo = true
     @State private var naming = false
     @State private var momentName = ""
+    /// A trimmed clip shown whole for now (view state; nothing stored).
+    @State private var showsWhole = false
 
     private var clips: [SessionClip] { data.clips(of: owner) }
     private var clip: SessionClip? { clips.first { $0.id == (current ?? startClip) } }
@@ -226,6 +228,20 @@ struct ClipViewer: View {
                                 .fixedSize()
                             }
                         }
+                        if let trim = clip?.trim {
+                            HStack(spacing: 6) {
+                                Image(systemName: "scissors").foregroundStyle(.orange)
+                                Text(showsWhole ? tr("Showing the whole clip", "正在显示整段")
+                                                : tr("Trimmed to \(ClipTime.label(trim.start))–\(ClipTime.label(trim.end))", "已修剪为 \(ClipTime.label(trim.start))–\(ClipTime.label(trim.end))"))
+                                    .font(.callout).foregroundStyle(.secondary)
+                                Spacer()
+                                Button(showsWhole ? tr("Back to the Trimmed Part", "回到修剪的部分") : tr("Show the Whole Clip", "显示整段")) {
+                                    showsWhole.toggle()
+                                    playback.setTrim(showsWhole ? nil : trim)
+                                }
+                                .accessibilityIdentifier("\(owner.idPrefix).player.trim.whole")
+                            }
+                        }
                         ForEach(clip?.moments ?? []) { m in
                             HStack {
                                 Button { m.end.map { playback.repeatStretch(m.time...$0) } ?? playback.jump(to: m.time) } label: {
@@ -263,6 +279,7 @@ struct ClipViewer: View {
     private func show(_ id: UUID) {
         saveNote()
         current = id
+        showsWhole = false
         guard let clip = clips.first(where: { $0.id == id }) else { return }
         note = clip.note ?? ""
         playback.stop()

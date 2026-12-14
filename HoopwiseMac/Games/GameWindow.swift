@@ -32,6 +32,7 @@ struct GameWindow: View {
     @State private var historyShown = false
     @State private var showsRecap: Bool?
     @State private var exporting = false
+    @State private var quartersShown = false
     @FocusState private var focused: Bool
     @AppStorage(GameScoringSettings.schemeKey) private var schemeRaw = GameScoringScheme.tapMiss.rawValue
 
@@ -64,8 +65,20 @@ struct GameWindow: View {
 
     // MARK: Board
 
+    /// The Game Day's planned subs (GamePlan.subs, players still on the roster)
+    /// and this game's place among the session's games (its period).
+    private var plannedSubs: [PlannedSub] {
+        guard let session = data.sessionEvents.first(where: { $0.id == sessionId }), session.sessionType == .game else { return [] }
+        return (session.curriculum.gamePlan ?? GamePlan())
+            .validSubs(roster: AttendanceMath.expectedIds(of: session, programs: data.programs))
+    }
+    private var period: Int {
+        (data.sessionEvents.first { $0.id == sessionId }?.games.firstIndex { $0.id == gameId } ?? 0) + 1
+    }
+
     private func board(_ live: MacLiveGame) -> some View {
         let teams = live.game.teamsForScoring
+        let subs = plannedSubs
         let recap = live.game.status == .completed && (showsRecap ?? true)
         return VStack(spacing: 0) {
             if !recap {
@@ -80,12 +93,14 @@ struct GameWindow: View {
                 HStack(alignment: .top, spacing: 0) {
                     if let left = teams.first {
                         TeamPanel(live: live, team: left, keyBase: 1, selected: $selected, frames: $frames,
+                                  plannedSubs: subs, period: period,
                                   act: { act($0, on: $1, team: left.id) })
                     }
                     StatIsland(scheme: GameScoringScheme(rawValue: schemeRaw) ?? .tapMiss)
                     if teams.count > 1 {
                         let right = teams[1]
                         TeamPanel(live: live, team: right, keyBase: 6, selected: $selected, frames: $frames,
+                                  plannedSubs: subs, period: period,
                                   act: { act($0, on: $1, team: right.id) })
                     }
                 }
@@ -105,6 +120,7 @@ struct GameWindow: View {
                                                           : tr("Game \(live.game.gameNumber)", "第 \(live.game.gameNumber) 场"))
         .sheet(isPresented: $choosingNext) { NextTeamsSheet(live: live) { picked in next(live, picked) } }
         .sheet(isPresented: $historyShown) { GameHistoryList(live: live) }
+        .sheet(isPresented: $quartersShown) { QuarterStatsSheet(game: live.game, name: live.name) }
         .sheet(isPresented: $exporting) {
             if let session = data.sessionEvents.first(where: { $0.id == sessionId }) {
                 StatsSheetExport(session: session, start: [live.game.id])
@@ -309,6 +325,10 @@ struct GameWindow: View {
                     Button(tr("End Q\(live.quarter) Now", "现在结束第\(live.quarter)节")) { live.endQuarterNow() }
                 }
                 Button(tr("Game History…", "比赛记录…")) { historyShown = true }
+                if live.game.periods != nil {
+                    Button(tr("Stats by Quarter…", "分节数据…")) { quartersShown = true }
+                        .accessibilityIdentifier("live.quarters")
+                }
                 Divider()
                 Button(tr("Reset Game…", "重置比赛…")) { confirmReset = true }
                 Button(tr("Delete Game…", "删除比赛…"), role: .destructive) { confirmDelete = true }
@@ -376,10 +396,7 @@ private struct Scoreboard: View {
         return HStack(spacing: 14) {
             if trailing { score(team, colour) }
             VStack(alignment: trailing ? .leading : .trailing, spacing: 4) {
-                HStack(spacing: 6) {
-                    Circle().fill(colour).frame(width: 12, height: 12)
-                    Text(GameTeam.localizedColorName(team.name)).font(.title2.weight(.semibold))
-                }
+                teamName(team)
                 if live.game.countsFouls {
                     Text(tr("Team fouls \(fouls)", "全队犯规 \(fouls)"))
                         .font(.caption).foregroundStyle(fouls >= GameScoringSettings.teamFoulPenalty ? Color.red : fouls >= 4 ? Color.orange : Color.secondary)
@@ -391,6 +408,30 @@ private struct Scoreboard: View {
             if !trailing { score(team, colour) }
         }
         .frame(maxWidth: .infinity, alignment: trailing ? .leading : .trailing)
+    }
+
+    /// The team's mark and name; before anything happened, with teams
+    /// waiting, a menu that puts a waiting team on in its place.
+    @ViewBuilder
+    private func teamName(_ team: GameTeam) -> some View {
+        let label = HStack(spacing: 8) {
+            TeamMark(team: team, size: 30)
+            Text(GameTeam.localizedColorName(team.name)).font(.title2.weight(.semibold))
+            if live.lineupEditable { Image(systemName: "chevron.up.chevron.down").font(.caption.weight(.bold)).foregroundStyle(.secondary) }
+        }
+        if live.lineupEditable {
+            Menu {
+                Section(tr("Who's up instead?", "换上哪队？")) {
+                    ForEach(live.game.waitingTeams) { waiting in
+                        Button(GameTeam.localizedColorName(waiting.name)) { live.putOnCourt(waiting, replacing: team) }
+                    }
+                }
+            } label: { label }
+            .menuStyle(.button).buttonStyle(.plain).fixedSize()
+            .accessibilityIdentifier("live.team.\(live.game.teamsForScoring.firstIndex { $0.id == team.id } ?? 0)")
+        } else {
+            label
+        }
     }
 
     @ViewBuilder
@@ -463,13 +504,19 @@ private struct TeamPanel: View {
     let keyBase: Int
     @Binding var selected: UUID?
     @Binding var frames: [UUID: CGRect]
+    var plannedSubs: [PlannedSub] = []
+    var period = 1
     let act: (GameWindow.CardEvent, UUID) -> Void
     @Environment(\.colorScheme) private var scheme
+    @State private var choosingOut: UUID?
 
     var body: some View {
         let onCourt = live.game.onCourtCount(of: team)
         let floor = Array(team.playerIds.prefix(onCourt))
         let bench = live.game.commonBench ?? Array(team.playerIds.dropFirst(onCourt))
+        let prompts = plannedSubs.isEmpty || live.game.status == .completed ? [] :
+            PlannedSubPrompts.pending(plannedSubs, done: live.game.plannedSubsDone ?? [], floor: floor, bench: bench,
+                                      period: period, elapsedSeconds: live.timerSeconds)
         VStack(alignment: .leading, spacing: 8) {
             if team.playerIds.isEmpty {
                 Text(tr("Their score is kept on the pad above.", "对方得分记在上面的计分板。"))
@@ -478,6 +525,10 @@ private struct TeamPanel: View {
             ForEach(Array(floor.enumerated()), id: \.element) { i, id in
                 PlayerCard(live: live, player: id, team: team, number: (keyBase + i) % 10,
                            selected: selected == id, frames: $frames, act: { act($0, id) })
+            }
+            if !prompts.isEmpty {
+                Text(tr("PLANNED SUBS", "计划换人")).font(.caption2.weight(.semibold)).foregroundStyle(.secondary).padding(.top, 4)
+                ForEach(prompts) { sub in plannedChip(sub, floor: floor) }
             }
             if !bench.isEmpty {
                 Text(tr("BENCH", "替补")).font(.caption2.weight(.semibold)).foregroundStyle(.secondary).padding(.top, 4)
@@ -490,6 +541,60 @@ private struct TeamPanel: View {
             }
         }
         .frame(maxWidth: .infinity)
+    }
+
+    /// A planned sub: click makes it (asks who goes off when nobody is named
+    /// or that player is not on the floor); ✕ skips it. Orange once due.
+    private func plannedChip(_ sub: PlannedSub, floor: [UUID]) -> some View {
+        let due = sub.isDue(period: period, elapsedSeconds: live.timerSeconds)
+        let out = sub.playerOut.flatMap { floor.contains($0) ? $0 : nil }
+        let answered = plannedSubs.filter { $0.playerIn == sub.playerIn && $0.shows(inPeriod: period) }.map(\.id)
+        let title = out.map { tr("\(live.name(sub.playerIn)) for \(live.name($0))", "\(live.name(sub.playerIn)) 换 \(live.name($0))") }
+            ?? tr("\(live.name(sub.playerIn)) in", "\(live.name(sub.playerIn)) 上场")
+        let detail = sub.when.isEmpty ? (sub.promptLabel ?? tr("Planned", "计划换人")) : sub.when
+        return HStack(spacing: 8) {
+            Button {
+                if let out { live.substitute(in: sub.playerIn, out: out, team: team.id, answering: answered) }
+                else { choosingOut = sub.id }
+            } label: {
+                HStack(spacing: 8) {
+                    GamePersonAvatar(id: sub.playerIn, size: 26)
+                    Image(systemName: "arrow.right").font(.caption2.weight(.heavy))
+                    if let out { GamePersonAvatar(id: out, size: 26) }
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(title).font(.callout.weight(.semibold)).lineLimit(1)
+                        Text(due ? tr("NOW · ", "现在 · ") + detail : detail).font(.caption2.weight(due ? .heavy : .regular))
+                            .foregroundStyle(due ? Color.white.opacity(0.9) : Color.secondary).lineLimit(1)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .foregroundStyle(due ? Color.white : Color.primary)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .popover(isPresented: Binding(get: { choosingOut == sub.id }, set: { if !$0 { choosingOut = nil } })) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(tr("\(live.name(sub.playerIn)) in for…", "\(live.name(sub.playerIn)) 换下…")).font(.headline)
+                    ForEach(floor, id: \.self) { id in
+                        Button(live.name(id)) {
+                            live.substitute(in: sub.playerIn, out: id, team: team.id, answering: answered)
+                            choosingOut = nil
+                        }
+                    }
+                }
+                .padding(12)
+            }
+            .help(tr("Make this sub", "执行这次换人"))
+            .accessibilityIdentifier("live.planned.sub")
+            Button { live.skipPlannedSub(sub) } label: { Image(systemName: "xmark") }
+                .buttonStyle(.plain)
+                .foregroundStyle(due ? Color.white.opacity(0.85) : Color.secondary)
+                .help(tr("Skip this sub", "跳过这次换人"))
+                .accessibilityIdentifier("live.planned.skip")
+        }
+        .padding(.horizontal, 10).padding(.vertical, 6)
+        .background(due ? Color.orange : Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 9))
+        .accessibilityIdentifier("live.planned")
     }
 
     private func benchPlayer(_ id: UUID, floor: [UUID]) -> some View {
@@ -692,7 +797,7 @@ private struct NextTeamsSheet: View {
                 Toggle(isOn: Binding(get: { picked.contains(team.id) },
                                      set: { on in if on { picked.insert(team.id) } else { picked.remove(team.id) } })) {
                     HStack {
-                        Circle().fill(Color(hex: team.colorHex)).frame(width: 10, height: 10)
+                        TeamMark(team: team, size: 18)
                         Text(GameTeam.localizedColorName(team.name))
                         Text("\(team.wins)–\(team.losses)").foregroundStyle(.secondary).monospacedDigit()
                     }

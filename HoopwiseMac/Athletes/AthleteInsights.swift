@@ -14,7 +14,11 @@ struct AthleteWhySection: View {
     @EnvironmentObject private var data: DataManager
     let student: Student
     @State private var why = ClassInsights.Why()
+    @State private var blend = SkillBlend.ClassBlend()
     @State private var className = ""
+    @State private var opened: DrillAttribute?
+    @State private var allData = false
+    @State private var debugClassTable = false
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var program: Program? { AthleteCardFacts.comparisonClass(of: student, in: data.programs) }
@@ -27,9 +31,15 @@ struct AthleteWhySection: View {
     var body: some View {
         if program != nil {
             CardSection(title: tr("Why This Graph", "图表说明"), id: "athlete.why") {
-                Text(tr("Against \(className) · \(SkillBlend.Preset.current.title(chinese: zh))",
-                        "对比\(className) · \(SkillBlend.Preset.current.title(chinese: zh))"))
-                    .font(.callout).foregroundStyle(.secondary)
+                HStack(spacing: 10) {
+                    Text(tr("Against \(className) · \(SkillBlend.Preset.current.title(chinese: zh))",
+                            "对比\(className) · \(SkillBlend.Preset.current.title(chinese: zh))"))
+                        .font(.callout).foregroundStyle(.secondary)
+                    Button { allData = true } label: { Label(tr("All Data…", "全部数据…"), systemImage: "tablecells") }
+                        .controlSize(.small)
+                        .help(tr("Every number behind this athlete on one page", "这名学员的全部数据"))
+                        .accessibilityIdentifier("athlete.allData")
+                }
             } content: {
                 if !why.isRated {
                     Text(tr("Rate the skills first — the graph starts from your ratings.", "先为技能评分——图表从你的评分开始。"))
@@ -50,6 +60,7 @@ struct AthleteWhySection: View {
                             Text(tr("Vs class", "对比全班")).gridColumnAlignment(.trailing)
                             Text(tr("Trend", "趋势"))
                             Text(tr("What speaks for it", "依据"))
+                            Text("")
                         }
                         .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                         Divider().gridCellUnsizedAxes(.horizontal)
@@ -65,6 +76,10 @@ struct AthleteWhySection: View {
                                 Text(row.lead.map { SkillBlend.text($0, chinese: zh, drillName: drillName) }
                                      ?? (row.rating == nil ? tr("not rated", "未评分") : tr("no data — your rating alone", "没有数据 · 只有你的评分")))
                                     .font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                                Button { opened = row.axis } label: { Image(systemName: "info.circle") }
+                                    .buttonStyle(.borderless)
+                                    .help(tr("The evidence behind \(row.axis.title(chinese: zh))", "\(row.axis.title(chinese: zh))的依据"))
+                                    .accessibilityIdentifier("why.row.\(row.axis.rawValue)")
                             }
                             .monospacedDigit()
                         }
@@ -72,6 +87,24 @@ struct AthleteWhySection: View {
                 }
             }
             .task(id: key) { compute() }
+            #if DEBUG
+            // HOOPWISE_MAC_ATHLETE_SHEET=alldata|evidence|classdata (screenshots).
+            .task {
+                try? await Task.sleep(for: .seconds(1.5))
+                switch ProcessInfo.processInfo.environment["HOOPWISE_MAC_ATHLETE_SHEET"] {
+                case "alldata": allData = true
+                case "evidence": opened = .shooting
+                case "classdata": debugClassTable = true
+                default: break
+                }
+            }
+            .sheet(isPresented: $debugClassTable) { if let program { ClassAdvancedStatsSheet(program: program) } }
+            #endif
+            .sheet(isPresented: $allData) { AthleteDataMacSheet(student: student) }
+            .sheet(item: $opened) { axis in
+                SkillEvidenceMacSheet(student: student, axis: axis, className: className,
+                                      skill: blend.athletes[student.id]?[axis], classAverage: blend.average[axis])
+            }
         }
     }
 
@@ -82,6 +115,7 @@ struct AthleteWhySection: View {
         let both = ClassInsights.blends(members: AthleteCardFacts.blendMembers(of: program, including: student.id),
                                         evaluations: evaluations, sessions: data.sessionEvents)
         let pick = (evaluations[student.id]?.focus ?? []).compactMap(DrillAttribute.init(rawValue:))
+        blend = both.now
         why = ClassInsights.why(student.id, pick: pick, blend: both.now, earlier: both.earlier)
     }
 

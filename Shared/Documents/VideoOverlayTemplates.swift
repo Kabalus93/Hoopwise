@@ -1,8 +1,13 @@
 import SwiftUI
-import UIKit
 import QuartzCore
+#if canImport(UIKit)
+import UIKit
+#else
+import AppKit
+#endif
 
-// THE VIDEO OVERLAYS (26 Nov 2026). Six animated designs over a clip, built as
+// THE VIDEO OVERLAYS (26 Nov 2026; in Shared since 14 Dec 2026 so the Mac
+// burns the same overlays). Six animated designs over a clip, built as
 // a CALayer tree in the frame's pixels (1080 wide), origin top-left. Each part
 // is drawn once by SwiftUI (ImageRenderer, transparent) and moved by Core
 // Animation on the clip's timeline (VideoTrack) — the same tree plays over the
@@ -78,7 +83,7 @@ private struct Builder {
     var safeTop: CGFloat { story ? 230 : 64 }
     var safeBottom: CGFloat { story ? 400 : 72 }
     var color: Color { facts.color }
-    var uiColor: UIColor { UIColor(facts.color) }
+    var uiColor: PlatformColor { PlatformColor(facts.color) }
     var name: String { facts.fullName.uppercased() }
     var stats: [AthletePostFacts.Stat] { Array(facts.shown.prefix(3)) }
     /// Long enough to leave on screen before it ends.
@@ -106,11 +111,11 @@ private struct Builder {
                       [(0.35, -w), (0.85, 0)] + (exits ? [(d - 0.75, 0), (d - 0.2, -w)] : []))
         // A colour rule drawn across under the bar.
         let rule = CAShapeLayer()
-        let path = UIBezierPath()
+        let path = CGMutablePath()
         path.move(to: CGPoint(x: x, y: y + barH + 4))
         path.addLine(to: CGPoint(x: x + barW, y: y + barH + 4))
-        rule.path = path.cgPath
-        rule.strokeColor = UIColor.white.cgColor
+        rule.path = path
+        rule.strokeColor = PlatformColor.white.cgColor
         rule.lineWidth = 6
         root.addSublayer(rule)
         track.animate(rule, "strokeEnd", [(0.7, 0.0), (1.2, 1.0)] + (exits ? [(d - 0.75, 1.0), (d - 0.3, 0.0)] : []))
@@ -233,10 +238,10 @@ private struct Builder {
     func cinema() {
         let barH = h * (story ? 0.13 : 0.11)
         let top = CALayer()
-        top.backgroundColor = UIColor.black.cgColor
+        top.backgroundColor = PlatformColor.black.cgColor
         top.frame = CGRect(x: 0, y: 0, width: w, height: barH)
         let bottom = CALayer()
-        bottom.backgroundColor = UIColor.black.cgColor
+        bottom.backgroundColor = PlatformColor.black.cgColor
         bottom.frame = CGRect(x: 0, y: h - barH, width: w, height: barH)
         root.addSublayer(top)
         root.addSublayer(bottom)
@@ -272,13 +277,17 @@ private struct Builder {
     // MARK: 6. Neon — a tube of light drawn round the frame
 
     func neonFrame() {
-        let tube = UIColor(facts.color.mix(with: .white, by: 0.3))
+        let tube = PlatformColor(facts.color.mix(with: .white, by: 0.3))
         let inset: CGFloat = 36
         let rect = root.bounds.insetBy(dx: inset, dy: inset)
-        func tubeLayer(_ r: CGRect, _ c: UIColor, _ width: CGFloat) -> CAShapeLayer {
+        func tubeLayer(_ r: CGRect, _ c: PlatformColor, _ width: CGFloat) -> CAShapeLayer {
             let s = CAShapeLayer()
+            #if canImport(UIKit)
             s.path = UIBezierPath(roundedRect: r, cornerRadius: 46).cgPath
-            s.fillColor = UIColor.clear.cgColor
+            #else
+            s.path = CGPath(roundedRect: r, cornerWidth: 46, cornerHeight: 46, transform: nil)
+            #endif
+            s.fillColor = PlatformColor.clear.cgColor
             s.strokeColor = c.cgColor
             s.lineWidth = width
             s.lineCap = .round
@@ -291,7 +300,7 @@ private struct Builder {
         }
         let outer = tubeLayer(rect, tube, 9)
         track.animate(outer, "strokeEnd", [(0.2, 0.0), (1.6, 1.0)], timing: .easeInEaseOut)
-        let inner = tubeLayer(rect.insetBy(dx: 18, dy: 18), UIColor(red: 1, green: 0.25, blue: 0.75, alpha: 1), 3)
+        let inner = tubeLayer(rect.insetBy(dx: 18, dy: 18), PlatformColor(red: 1, green: 0.25, blue: 0.75, alpha: 1), 3)
         track.animate(inner, "strokeEnd", [(0.5, 0.0), (1.9, 1.0)], timing: .easeInEaseOut)
         // The sign: the name flickers on, then the numbers.
         let signY = h - safeBottom - 330
@@ -539,5 +548,13 @@ private struct NeonStats: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+/// A clip's length as "m:ss".
+enum VideoTime {
+    static func text(_ seconds: Double) -> String {
+        let s = Int(seconds.rounded())
+        return String(format: "%d:%02d", s / 60, s % 60)
     }
 }

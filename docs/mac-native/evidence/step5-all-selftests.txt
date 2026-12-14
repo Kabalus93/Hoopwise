@@ -1,0 +1,129 @@
+== planwork
+PASS payload round trip
+PASS drill dropped: Added to Skills
+PASS drill is in the stored plan
+PASS a second drop says already there
+info no play to drop
+PASS a held session's plan is closed
+PASS game sheet: 1 page 595×842
+PASS game sheet words are text
+PASS game sheet picture
+== games5
+PASS a waiting team: 1
+PASS lineup editable before anything happened
+PASS the waiting team is on
+PASS the replaced team waits
+PASS not editable after a basket
+PASS a skipped planned sub is done
+PASS this game is split by quarter (stat logged in Q1)
+PASS a team shape for 6 players
+== rollphoto
+PASS saved on this Mac: AttendancePhotos/attendance_3AA8FB2E-3BFB-42A9-ADE8-67A16CA13B83.jpg
+PASS the session holds it
+PASS it reads back
+PASS coach on the band: 李明
+PASS band composed 2048×1536 (photo 2048×1536)
+PASS band picture → /Users/luthermutombo/HoopwiseEvidence/rollcall-band.jpg
+PASS removed
+== shotshare
+PASS totals 15 of 28, best zone 0
+PASS share picture 600×853 pt
+PASS written → /Users/luthermutombo/HoopwiseEvidence/shotchart-share.png
+== classwork
+PASS targets saved
+PASS targets keep the level
+PASS targets undone
+PASS level set to 5
+PASS level undone
+PASS cycle preview has phases (4)
+PASS cycle made its phases
+PASS cycle sessions are in the new phases
+PASS reorder swaps the two phases
+PASS reorder undone
+PASS reorder redone
+PASS recurring drill in 9 of 9 sessions
+PASS drills in this phase shows it n/n
+PASS recurring drill undone
+PASS removed from 2 chosen sessions, kept in the rest
+PASS series 20 Passes spread over 9 sessions, level 1 first
+PASS spreading again changes nothing (never doubles)
+PASS series undone
+PASS add-a-session opens inside or after the phase
+PASS the added session is on a free day and filed by its date (no phase)
+PASS cycle undone: phases back to 0
+PASS cycle undone: sessions back to 23
+PASS a twin is counted as a duplicate (1)
+PASS cleanup removed 1
+PASS one session left at that time
+PASS series offers 9 upcoming
+PASS deleted 9 upcoming, held kept
+PASS Add the 71: 71 added, none needed after
+PASS Guide test undone
+PASS team practice: two, one series
+PASS team practice: no class, team's roster and team id
+PASS team practice undone
+PASS parent guide: 1 A4 page(s) with text
+PASS parent guide long image 1076×1757
+info class U10 Development: 23 sessions, 0 phases
+info cycle: 4 phases · 15 new sessions · 23 plans
+info Guide needs 71 more sessions
+info gaps: The class has no phases yet
+== athletemore
+PASS all data worked out (games recent 26, all 26)
+PASS All data page draws (700×2434)
+PASS All data page draws in Chinese (2434 pt high)
+PASS evidence page draws with 10 recent games (524 pt)
+PASS class table recent: 12 athletes with games + the average
+PASS sorted by name, average still last
+PASS sorted by EFF, high first (5.6 4.6 4.5 4.3 4.3 4.1 4.1 3.9 3.8 3.1 2.5 1.5)
+PASS class table all: 12 athletes with games + the average
+PASS sorted by name, average still last
+PASS sorted by EFF, high first (5.6 4.6 4.5 4.3 4.3 4.1 4.1 3.9 3.8 3.1 2.5 1.5)
+PASS shooting in games: 63/119 over 26 games = the Games tab's line (63/119)
+PASS team practices record: 2 rows = the practices list
+PASS rows newest first
+PASS marks read: newest excused, older present
+PASS the coach's record has them too (COA-006)
+PASS scratch practices removed
+PASS a birthday today is seen
+PASS another day is not
+PASS a grade's 1 September estimate is not a birthday
+PASS draft starts on the stored face (automatic)
+PASS chosen face stored
+PASS places stored (appPhotos, cardShared)
+PASS the app's photo is now the drawn face (a clear PNG)
+PASS the report still has the photo
+PASS the face draws on the Mac (240 px)
+PASS Undo puts the face and places back
+PASS a part never shown on a child is dropped
+PASS this build never writes to Photos
+PASS two added (2)
+PASS the same photo by its iCloud id is not added twice
+PASS one removed
+PASS Undo puts it back
+PASS Undo the add: back as it was
+PASS session photos offer who was present (12 of 12)
+PASS overlay lowerThird builds 3 parts
+PASS overlay statBug builds 1 parts
+PASS overlay titleCard builds 2 parts
+PASS overlay countUp builds 5 parts
+PASS overlay cinema builds 5 parts
+PASS overlay neonFrame builds 4 parts
+PASS bundle written and read back (7 KB, 2 athletes, 2 contracts)
+PASS file name Hoopwise-Students-2026-12-14.hoopwise.json
+PASS importing athletes already here skips them (added 0, skipped 2)
+PASS coach insights worked out (3)
+PASS highest priority first
+PASS Player of the Session ×2
+PASS candidates are photos that are not cut out
+PASS levels worked out again (12 of 12 ranked)
+info evidence on Lǐ Hào Rán in U10 Development
+info insights for Lǐ Hào Rán: Player of the Session ×2 · Solid Foundation · Strength: Shooting
+info photos: 0, still with a background: 0, restorable: 0
+== videopost
+PASS lowerThird story: 3.00 s, 1080×1920, in 0.6 s
+PASS lowerThird: the overlay shows on the frame
+info frame → /Users/luthermutombo/HoopwiseEvidence/videopost-lowerThird.png
+PASS countUp square: 3.00 s, 1080×1080, in 0.4 s
+PASS countUp: the overlay shows on the frame
+info frame → /Users/luthermutombo/HoopwiseEvidence/videopost-countUp.png

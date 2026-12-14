@@ -348,6 +348,7 @@ struct CoachCard: View {
                     Text(tr("Add a position and tendencies to put them in a scrimmage.", "添加位置和特点，以便安排进对抗赛。")).foregroundStyle(.secondary)
                 }
             }
+            CoachTeamsSection(coachId: coach.id)
             section(tr("Coaching", "执教")) {
                 if classes.isEmpty {
                     Text(tr("No classes assigned", "没有分配训练班")).foregroundStyle(.secondary)

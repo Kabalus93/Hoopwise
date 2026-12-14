@@ -850,30 +850,10 @@ struct AddSessionOnboardingView: View {
     private func createTeamPractices() {
         guard let team else { return }
         let cal = Calendar.current
-        let timeComps = cal.dateComponents([.hour, .minute], from: sessionStartTime)
         let dates = isRecurring ? generatedDates() : [cal.startOfDay(for: sessionDate)]
         let location = dataManager.locations.first(where: { $0.id == locationId })?.name ?? team.homeVenue
-        let athletes = team.playerIds.filter { id in dataManager.students.contains { $0.id == id } }
-        let coaches = team.playerIds.filter { id in dataManager.staffCoaches.contains { $0.id == id } }
-        let seriesId: UUID? = dates.count > 1 ? UUID() : nil
-        for day in dates {
-            let start = cal.date(bySettingHour: timeComps.hour ?? 18, minute: timeComps.minute ?? 0,
-                                 second: 0, of: day) ?? day
-            var curriculum = SessionCurriculum()
-            curriculum.teamId = team.id
-            curriculum.coachIds = coaches
-            dataManager.createSession(SessionCreation.Intent(
-                group: .unassigned,
-                sessionType: .teamPractice,
-                start: start,
-                durationMinutes: sessionDurationMinutes,
-                title: isChinese ? "\(team.name) 训练" : "\(team.name) Practice",
-                location: location,
-                roster: athletes,
-                curriculum: curriculum,
-                seriesId: seriesId,
-                createdByCoachId: dataManager.loggedInCoachId))
-        }
+        dataManager.addTeamPractices(team: team, days: dates, start: sessionStartTime,
+                                     minutes: sessionDurationMinutes, location: location, chinese: isChinese)
         dismiss()
     }
 }

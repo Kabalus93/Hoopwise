@@ -9,6 +9,9 @@ import PDFKit
 /// screen's write path through the same objects the screen uses, on the DEMO
 /// store only, and writes what the store holds after each step to
 /// <container>/tmp/mac-selftest.txt. For checks that cannot be clicked from here.
+/// Lines written by a self-test's `check` (a reference, see the default case).
+final class SelfTestLines { var lines: [String] = [] }
+
 @MainActor
 enum MacSelfTest {
     static func run(_ name: String, data: DataManager) {
@@ -1426,7 +1429,19 @@ enum MacSelfTest {
             }
 
         default:
-            log.append("FAIL unknown selftest")
+            // Tests kept in their own files (step 5): each returns false for a
+            // name it does not know.
+            // `check` writes into a box and `log` is a separate array, so the
+            // two never touch one variable at once (an inout `log` that the
+            // `check` closure also appended to was an exclusive-access trap).
+            let box = SelfTestLines()
+            let boxed: (String, Bool) -> Void = { label, ok in box.lines.append("\(ok ? "PASS" : "FAIL") \(label)") }
+            var notes: [String] = []
+            let known = MacSelfTestAthletes.run(name, data: data, check: boxed, log: &notes)
+                || MacSelfTestClasses.run(name, data: data, check: boxed, log: &notes)
+                || MacSelfTestMore.run(name, data: data, check: boxed, log: &notes)
+            log += box.lines + notes
+            if !known { log.append("FAIL unknown selftest") }
         }
 
         let text = log.joined(separator: "\n") + "\n"

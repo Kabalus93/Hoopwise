@@ -52,6 +52,7 @@ struct TodayPage: View {
                                 refresh: reloadAttention)
                 TodayRemindersSection(selection: $selection)
                 if let focus { TodaysAthletesSection(session: focus, selection: $selection, showAthlete: { model.showAthlete($0) }) }
+                TodayPlaySection(open: { model.show(.play($0)) })
                 PinnedTeamsSection()
             }
             .padding(.horizontal, 24).padding(.vertical, 20)
@@ -254,6 +255,28 @@ private struct NeedsYouSection: View {
             if let id = item.sessionId { selection = .session(id) } else if let id = item.studentId { selection = .athlete(id) }
         }
         .contextMenu {
+            // Close-out (attendance not taken on a session that ended): through
+            // the state machine, as the iPhone's swipe — each one undo step.
+            if item.kind == .rollCallRecovery, let id = item.sessionId,
+               let session = data.sessionEvents.first(where: { $0.id == id }) {
+                if session.status == .scheduled || session.status == .inProgress {
+                    Button(tr("Mark Completed", "标记为已完成")) {
+                        guard data.completeSession(id: id) else { return }
+                        undoManager?.registerUndo(withTarget: data) { dm in dm.reopenSession(id: id) }
+                        undoManager?.setActionName(tr("Mark Completed", "标记为已完成"))
+                        refresh()
+                    }
+                }
+                if SessionLifecycle.isAllowed(.skip(.other), from: session.status) {
+                    Button(tr("Didn't Happen — Skip", "没有上 — 跳过")) {
+                        guard data.skipSession(id: id, reason: .other) else { return }
+                        undoManager?.registerUndo(withTarget: data) { dm in dm.reopenSession(id: id) }
+                        undoManager?.setActionName(tr("Skip Session", "跳过课程"))
+                        refresh()
+                    }
+                }
+                Divider()
+            }
             Button(tr("Snooze Until Tomorrow", "推迟到明天")) {
                 AttentionEngine.snooze(item.key, until: Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date())
                 refresh()
@@ -435,6 +458,14 @@ private struct TodaysAthletesSection: View {
                                     }
                                 }
                             Text(givenName(s)).font(.caption).lineLimit(1)
+                            // LEDGER HOM-025: the iPhone's "Birthday 🎂" reason chip.
+                            if hasBirthdayToday(s) {
+                                Text(tr("Birthday 🎂", "今天生日 🎂")).font(.caption2.weight(.semibold))
+                                    .padding(.horizontal, 5).padding(.vertical, 1)
+                                    .background(Color.pink.opacity(0.15), in: Capsule())
+                                    .foregroundStyle(.pink)
+                                    .accessibilityIdentifier("today.cluster.birthday")
+                            }
                         }
                         .padding(4)
                         .background(selection == .athlete(s.id) ? Color.accentColor.opacity(0.18) : .clear,
@@ -450,6 +481,16 @@ private struct TodaysAthletesSection: View {
             }
         }
     }
+}
+
+/// A birthday today (the iPhone's hero rule, LEDGER HOM-025). A birthdate of
+/// 1 September on an athlete with a school grade is the grade's estimate
+/// (Student.setSchoolGrade writes it), not a birthday, and is left out.
+func hasBirthdayToday(_ s: Student, now: Date = Date(), calendar: Calendar = .current) -> Bool {
+    guard let dob = s.birthdate else { return false }
+    let month = calendar.component(.month, from: dob), day = calendar.component(.day, from: dob)
+    if s.schoolGrade != nil, month == 9, day == 1 { return false }
+    return month == calendar.component(.month, from: now) && day == calendar.component(.day, from: now)
 }
 
 /// The name a coach calls them by: the Chinese name in Chinese; the given

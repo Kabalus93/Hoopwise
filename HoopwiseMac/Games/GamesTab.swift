@@ -93,7 +93,7 @@ struct GamesTab: View {
             } else {
                 ForEach(g.teams) { team in
                     HStack(spacing: 8) {
-                        Circle().fill(team.displayColor(for: colorScheme)).frame(width: 10, height: 10)
+                        TeamMark(team: team, size: 18)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(GameTeam.localizedColorName(team.name)).fontWeight(g.winningTeamId == team.id ? .semibold : .regular)
                             if let top = topPerformer(team, in: g) { Text(top).font(.caption).foregroundStyle(.secondary) }
@@ -140,6 +140,7 @@ private struct LeaderboardTable: View {
     @AppStorage("games.leaderboard.perGame") private var perGame = true
     @State private var scope = 0   // 0 session · 1 month · 2 class
     @State private var sortColumn: GameLeaderboard.Column = .points
+    @State private var peeking: Student?
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
@@ -208,7 +209,12 @@ private struct LeaderboardTable: View {
                             }
                         }
                         .monospacedDigit()
+                        .contentShape(Rectangle())
+                        .onTapGesture { peeking = data.students.first { $0.id == line.row.playerId } }
+                        .help(tr("Click for a Quick Peep", "点按快速查看"))
                         .accessibilityElement(children: .combine)
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityAction { peeking = data.students.first { $0.id == line.row.playerId } }
                         .accessibilityIdentifier("games.leaderboard.tableRow")
                     }
                 }
@@ -218,6 +224,7 @@ private struct LeaderboardTable: View {
             }
         }
         .accessibilityIdentifier("games.leaderboard")
+        .sheet(item: $peeking) { QuickPeepPanel(student: $0, program: session.programId).environmentObject(data) }
     }
 
     private func format(_ v: Double?, _ c: GameLeaderboard.Column) -> String {
@@ -235,6 +242,7 @@ private struct LeaderboardTable: View {
 private struct UsualTable: View {
     @EnvironmentObject private var data: DataManager
     let session: SessionEvent
+    @State private var insightsFor: Program?
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
@@ -276,11 +284,19 @@ private struct UsualTable: View {
                         .font(.callout).foregroundStyle(.secondary)
                         .accessibilityIdentifier("games.thisSession.notPlayed")
                 }
+                // LEDGER GMS-016: the class's insights (Classes/ClassDetail.swift).
+                if let program = session.programId.flatMap({ id in data.programs.first { $0.id == id } }),
+                   !SessionPrivacy.isPrivate(program) {
+                    Button(tr("Class Insights →", "训练班洞察 →")) { insightsFor = program }
+                        .buttonStyle(.link)
+                        .accessibilityIdentifier("games.thisSession.insights")
+                }
                 Text(tr("Grey under each number: their usual over their latest \(SessionGameSummary.usualGames) earlier games (from \(SessionGameSummary.minimumUsualGames)).",
                         "每个数字下的灰色：之前最近 \(SessionGameSummary.usualGames) 场的平均（至少 \(SessionGameSummary.minimumUsualGames) 场）。"))
                     .font(.caption).foregroundStyle(.secondary)
             }
             .accessibilityIdentifier("games.thisSession")
+            .sheet(item: $insightsFor) { p in ClassInsightsSheet(program: p).environmentObject(data) }
         }
     }
 }

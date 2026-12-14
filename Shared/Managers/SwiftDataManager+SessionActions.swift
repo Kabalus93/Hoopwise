@@ -141,3 +141,38 @@ extension SwiftDataManager {
         return made
     }
 }
+
+extension SwiftDataManager {
+    /// A team practice on each of `days` (both apps; lifted from the iPhone's
+    /// Add Session): it belongs to no class (never billed, no enrolment), its
+    /// roster is the team's athletes, its coaches the team's coaches, and the
+    /// curriculum names the team so the plan shows the team's focus. One
+    /// series when there are several.
+    @discardableResult
+    func addTeamPractices(team: Team, days: [Date], start: Date, minutes: Int, location: String?,
+                          chinese: Bool, calendar cal: Calendar = .current) -> [SessionCreationResult] {
+        let clock = cal.dateComponents([.hour, .minute], from: start)
+        let athletes = team.playerIds.filter { id in students.contains { $0.id == id } }
+        let coaches = team.playerIds.filter { id in staffCoaches.contains { $0.id == id } }
+        let seriesId: UUID? = days.count > 1 ? UUID() : nil
+        var made: [SessionCreationResult] = []
+        for day in days {
+            let when = cal.date(bySettingHour: clock.hour ?? 18, minute: clock.minute ?? 0, second: 0, of: day) ?? day
+            var curriculum = SessionCurriculum()
+            curriculum.teamId = team.id
+            curriculum.coachIds = coaches
+            made.append(createSession(SessionCreation.Intent(
+                group: .unassigned,
+                sessionType: .teamPractice,
+                start: when,
+                durationMinutes: minutes,
+                title: chinese ? "\(team.name) 训练" : "\(team.name) Practice",
+                location: location,
+                roster: athletes,
+                curriculum: curriculum,
+                seriesId: seriesId,
+                createdByCoachId: loggedInCoachId)))
+        }
+        return made
+    }
+}

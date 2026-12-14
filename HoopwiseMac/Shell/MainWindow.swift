@@ -14,6 +14,7 @@ struct MainWindow: View {
 
     @State private var bundleToOpen: BundleURL?
     @State private var startupProblemShown = false
+    @State private var welcoming = false
     static var startupProblemSeen = false
 
     var body: some View {
@@ -88,6 +89,12 @@ struct MainWindow: View {
         }
         // Siri launched the app: the route waited for this window.
         .onAppear { if let route = AppRouter.takePending() { model.show(route) } }
+        .task {
+            // After the store has loaded (a coach already named there is never asked).
+            try? await Task.sleep(for: .seconds(1.5))
+            if MacWelcome.needed(data) { welcoming = true }
+        }
+        .sheet(isPresented: $welcoming) { WelcomeSheet().environmentObject(data) }
         .onReceive(NotificationCenter.default.publisher(for: .macOpenCoachBoard)) { _ in openWindow(id: CoachBoardWindow.id) }
         .onReceive(NotificationCenter.default.publisher(for: .macOpenGameWindow)) { note in
             guard MainWindowRegistry.lastActive === model, let route = note.object as? MacRoute else { return }

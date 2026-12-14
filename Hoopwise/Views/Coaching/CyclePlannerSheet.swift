@@ -141,12 +141,7 @@ struct CyclePlannerSheet: View {
     }
 
     private func levelFootnote(_ l: Int) -> String {
-        let age = program.ageGroup.rawValue
-        switch l {
-        case 4...5: return isChinese ? "高于 \(age) 的水平：采用更高年龄段的阶段安排和训练。" : "Above \(age): phases and activities from the next age group up."
-        case ...1: return isChinese ? "打基础：采用更低年龄段的阶段安排。" : "Foundations: phases from the age group below."
-        default: return isChinese ? "按 \(age) 年龄段安排。" : "Phases for \(age)."
-        }
+        TrainingLevel.cycleFootnote(l, ageGroup: program.ageGroup, chinese: isChinese)
     }
 
     private var emphasisSection: some View {

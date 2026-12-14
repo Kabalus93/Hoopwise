@@ -73,7 +73,13 @@ class ThemeManager: ObservableObject {
 struct AppTheme {
     // Access the current theme state
     static var isDark: Bool {
-        ThemeManager.shared.isDarkMode
+        #if os(macOS)
+        // The Mac follows the system appearance (the in-app theme switch is an
+        // iPhone / iPad setting): shared views drew dark panes in light mode.
+        return (NSApp?.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) ?? .aqua) == .darkAqua
+        #else
+        return ThemeManager.shared.isDarkMode
+        #endif
     }
     
     // Accent color - different for light/dark mode for readability

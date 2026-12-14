@@ -24,6 +24,9 @@ struct AthletesPage: View {
     @State private var classListFile: Data?
     @State private var creating = false
     @State private var note: String?
+    @State private var tool: AthletesTool?
+
+    enum AthletesTool: String, Identifiable { case photoBatch, levels, export, importing; var id: String { rawValue } }
 
     private var group: AthleteGroup { AthleteGroup(stored: groupRaw) ?? .all }
 
@@ -85,8 +88,34 @@ struct AthletesPage: View {
                 .help(tr("The class list spreadsheet (上课名单.xlsx)", "上课名单表格（.xlsx）"))
                 .accessibilityIdentifier("athletes.classList")
             }
+            // LEDGER ATL-010 … 013 (AthleteTools.swift).
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Button(tr("Remove Photo Backgrounds…", "去除照片背景…")) { tool = .photoBatch }
+                        .accessibilityIdentifier("athletes.photoBatch")
+                    Button(tr("Evaluate Levels and Set Backgrounds…", "评估水平并设置背景…")) { tool = .levels }
+                        .accessibilityIdentifier("athletes.levels")
+                    Divider()
+                    Button(tr("Export Athletes…", "导出学员…")) { tool = .export }
+                        .accessibilityIdentifier("athletes.export")
+                    Button(tr("Import Athletes…", "导入学员…")) { tool = .importing }
+                        .accessibilityIdentifier("athletes.import")
+                } label: {
+                    Label(tr("More", "更多"), systemImage: "ellipsis.circle")
+                }
+                .help(tr("Photo backgrounds, levels, export and import", "照片背景、水平、导出和导入"))
+                .accessibilityIdentifier("athletes.more")
+            }
         }
         .sheet(isPresented: $importingClassList) { ClassListImportSheet() }
+        .sheet(item: $tool) { t in
+            switch t {
+            case .photoBatch: PhotoBackgroundBatchSheetMac()
+            case .levels: LevelEvaluationSheetMac()
+            case .export: StudentExportSheetMac()
+            case .importing: StudentImportSheetMac()
+            }
+        }
         .fileExporter(isPresented: Binding(get: { classListFile != nil }, set: { if !$0 { classListFile = nil } }),
                       document: DataDocument(data: classListFile ?? Data()), contentType: .spreadsheet,
                       defaultFilename: ClassList.exportFilename()) { _ in }
@@ -117,6 +146,12 @@ struct AthletesPage: View {
         .focusedSceneValue(\.athleteCommands, commands)
         .onChange(of: selection) { _, _ in editing = false }
         .onAppear {
+            #if DEBUG
+            // HOOPWISE_MAC_ATHLETES_TOOL=photoBatch|levels|export|importing (screenshots).
+            if let raw = ProcessInfo.processInfo.environment["HOOPWISE_MAC_ATHLETES_TOOL"], let t = AthletesTool(rawValue: raw) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { tool = t }
+            }
+            #endif
             takePending()
             if model.pendingFind { model.pendingFind = false; DispatchQueue.main.async { searchFocused = true } }
         }
@@ -172,6 +207,11 @@ struct AthletesPage: View {
         case .playerCard(let id): PlayerCardSheet(studentId: id)
         case .report(let id): ProgressReportExportSheet(studentId: id)
         case .post(let id): AthletePostSheet(studentId: id)
+        case .moveOrganization(let id):
+            if let st = data.students.first(where: { $0.id == id }) {
+                MacOrganizationMoveSheet(title: st.primaryDisplayName, current: data.organizationScope.of(st),
+                                         plan: { _ in data.organizationMovePlan(forStudent: st) })
+            }
         case .delete, .deleteMany: EmptyView()
         }
     }
@@ -430,7 +470,10 @@ private struct AthleteRow: View {
         HStack(spacing: 10) {
             AthleteAvatar(student: student, size: 30)
             VStack(alignment: .leading, spacing: 1) {
-                Text(student.primaryDisplayName).lineLimit(1)
+                HStack(spacing: 5) {
+                    Text(student.primaryDisplayName).lineLimit(1)
+                    MacOrganizationTag(organization: data.organizationScope.of(student))
+                }
                 if let second = student.secondaryNameLine {
                     Text(second).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
@@ -526,6 +569,11 @@ struct AthleteWindow: View {
                 case .playerCard(let id): PlayerCardSheet(studentId: id)
                 case .report(let id): ProgressReportExportSheet(studentId: id)
                 case .post(let id): AthletePostSheet(studentId: id)
+                case .moveOrganization(let id):
+                    if let st = data.students.first(where: { $0.id == id }) {
+                        MacOrganizationMoveSheet(title: st.primaryDisplayName, current: data.organizationScope.of(st),
+                                                 plan: { _ in data.organizationMovePlan(forStudent: st) })
+                    }
                 default: EmptyView()
                 }
             }

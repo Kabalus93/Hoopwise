@@ -87,6 +87,24 @@ struct PlayBreakdownPage: View {
                         ForEach(cast?.seats ?? []) { seat in
                             Button("\(seat.number)" + (cast?.person(for: seat.number).map { " · " + $0.name } ?? "")) { focus = seat.number }
                         }
+                        // Several on one role: who is on the court for it.
+                        let shared = (cast?.seats ?? []).filter { $0.people.count > 1 }
+                        if !shared.isEmpty {
+                            Divider()
+                            ForEach(shared) { seat in
+                                Picker(tr("Who's on at \(seat.number)", "\(seat.number) 号位谁上场"), selection: Binding(
+                                    get: { cast?.person(for: seat.number)?.id },
+                                    set: { id in
+                                        guard var c = cast, let id else { return }
+                                        c.lineup[seat.number] = id
+                                        TeamPlayCast.storeLineup(c.lineup, team: c.teamId, play: c.playKey)
+                                        cast = c
+                                    })) {
+                                    ForEach(seat.people) { Text($0.name).tag(Optional($0.id)) }
+                                }
+                                .accessibilityIdentifier("teamPlay.follow.\(seat.number)")
+                            }
+                        }
                     } label: {
                         Label(focus.map { tr("Following \($0)", "跟随 \($0)") } ?? tr("Follow a Role", "跟随号位"), systemImage: "scope")
                     }

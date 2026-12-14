@@ -124,6 +124,8 @@ struct AthletePostSheet: View {
     @EnvironmentObject private var data: DataManager
     @Environment(\.dismiss) private var dismiss
     let studentId: UUID
+    /// A photo to start from (one of their media, from the vault).
+    var initialPhoto: NSImage? = nil
 
     @State private var photo: NSImage?
     @State private var template: AthletePostTemplate = .gameLine
@@ -230,6 +232,7 @@ struct AthletePostSheet: View {
             #if DEBUG
             if ProcessInfo.processInfo.environment["HOOPWISE_MAC_POST_IMAGE"] == "demo" { use(PostDemoPicture.make()); return }
             #endif
+            if photo == nil, let initialPhoto { use(initialPhoto); return }
             if photo == nil, let d = student?.profileImageData, let image = NSImage(data: d) { use(image) }
         }
         .onChange(of: kind) { _, _ in if !templates.contains(template), let first = templates.first { template = first } }

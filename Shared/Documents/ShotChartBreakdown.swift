@@ -55,7 +55,13 @@ struct ShotChartBreakdown: View {
 
     private var ink: Color { forImage ? .black : .primary }
     private var soft: Color { forImage ? Color.black.opacity(0.55) : .secondary }
-    private var panel: Color { forImage ? Color(white: 0.955) : Color(.tertiarySystemFill) }
+    private var panel: Color {
+        #if canImport(UIKit)
+        forImage ? Color(white: 0.955) : Color(.tertiarySystemFill)
+        #else
+        forImage ? Color(white: 0.955) : Color(nsColor: .quaternaryLabelColor).opacity(0.5)
+        #endif
+    }
     private var totals: ShotChartTotals { ShotChartTotals(zones: zones, zoneCount: layout.count) }
 
     var body: some View {
@@ -218,9 +224,13 @@ struct SessionShotChartShareCard: View {
     }
 
     @MainActor
-    func image() -> UIImage? {
+    func image() -> PlatformImage? {
         let renderer = ImageRenderer(content: self)
         renderer.scale = 3
+        #if canImport(UIKit)
         return renderer.uiImage
+        #else
+        return renderer.nsImage
+        #endif
     }
 }

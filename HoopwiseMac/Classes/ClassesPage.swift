@@ -62,6 +62,19 @@ struct ClassesPage: View {
             Group {
                 if let id = selected, data.programs.contains(where: { $0.id == id }) {
                     ClassDetail(programId: id, model: model).id(id)
+                } else if data.scoped.programs.isEmpty {
+                    // LEDGER SES-013: nothing made yet.
+                    ContentUnavailableView {
+                        Label(tr("No Classes Yet", "还没有训练班"), systemImage: "rectangle.stack.person.crop")
+                    } description: {
+                        Text(tr("A class is the group that meets each week — its sessions, phases and athletes live here.",
+                                "训练班是每周上课的那一组——它的课程、阶段和学员都在这里。"))
+                    } actions: {
+                        Button(tr("New Class…", "新建训练班…")) { creating = true }
+                            .buttonStyle(.borderedProminent)
+                            .accessibilityIdentifier("classes.empty.new")
+                    }
+                    .accessibilityIdentifier("classes.empty")
                 } else {
                     ContentUnavailableView(tr("Choose a Class", "选择一个训练班"), systemImage: "rectangle.stack.person.crop",
                                            description: Text(tr("\(classes.count) classes", "共 \(classes.count) 个训练班")))
@@ -121,7 +134,10 @@ struct ClassesPage: View {
         HStack(spacing: 10) {
             RoundedRectangle(cornerRadius: 3).fill(Color(hex: p.colorHex)).frame(width: 5, height: 30)
             VStack(alignment: .leading, spacing: 2) {
-                Text(p.name).lineLimit(1)
+                HStack(spacing: 5) {
+                    Text(p.name).lineLimit(1)
+                    MacOrganizationTag(organization: data.organizationScope.of(p))
+                }
                 Text(ClassText.scheduleLine(p)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer()

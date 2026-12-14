@@ -38,6 +38,8 @@ struct NewClassSheet: View {
                     }
                     TextField(tr("Name", "名称"), text: $draft.customName, prompt: Text(draft.autoName))
                         .accessibilityIdentifier("newClass.name")
+                    MacOrganizationPicker(organization: $draft.organization)
+                        .accessibilityIdentifier("newClass.organization")
                 }
                 if !draft.isPrivate {
                     Section(tr("Dates", "日期")) {
@@ -178,6 +180,7 @@ struct NewClassSheet: View {
     }
 
     private var blocked: String? {
+        if !MacOrganizationPicker.isChosen(draft.organization) { return tr("Choose the organization.", "请选择机构。") }
         if draft.type != .school, draft.locationId == nil { return tr("Choose a venue.", "请选择场地。") }
         if !draft.isPrivate, !draft.isCamp, draft.recurringDays.isEmpty { return tr("Pick the days it meets.", "请选上课的日子。") }
         return nil

@@ -1,23 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-// MARK: - Bundle Format
-/// Versioned wire format for sharing student data between Hoopwise installs.
-/// Every per-student entity travels with the student so the recipient gets
-/// a complete record, including profile photo bytes (Data is base64 in JSON).
-struct StudentTransferBundle: Codable {
-    static let currentSchemaVersion = 1
-    static let fileExtension = "hoopwise"
-
-    let schemaVersion: Int
-    let exportedAt: Date
-    let exportedBy: String?
-    let students: [Student]
-    let players: [Player]
-    let contracts: [Contract]
-    let measurements: [PlayerMeasurement]
-    let auditEntries: [ProfileAuditEntry]
-}
+// StudentTransferBundle, its builder and the import writer live in
+// Shared/Services/StudentTransfer.swift (the Mac exports and imports the same file).
 
 // MARK: - Transferable file wrapper
 private struct TransferDocument: Transferable {
@@ -205,24 +190,8 @@ private struct TransferExportView: View {
     private func buildDocument() -> TransferDocument? {
         guard !selectedIds.isEmpty else { return nil }
         let chosen = sortedStudents.filter { selectedIds.contains($0.id) }
-        let chosenIds = Set(chosen.map(\.id))
-        let bundle = StudentTransferBundle(
-            schemaVersion: StudentTransferBundle.currentSchemaVersion,
-            exportedAt: Date(),
-            exportedBy: dataManager.coach.name,
-            students: chosen,
-            players: dataManager.players.filter { chosenIds.contains($0.studentId) },
-            contracts: dataManager.contracts.filter { chosenIds.contains($0.studentId) },
-            measurements: dataManager.measurements.filter { chosenIds.contains($0.studentId) },
-            auditEntries: chosen.flatMap { AuditLogger.shared.entries(for: $0.id) }
-        )
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        guard let data = try? encoder.encode(bundle) else { return nil }
-        let stamp = ISO8601DateFormatter().string(from: Date()).prefix(10)
-        let name = "Hoopwise-Students-\(stamp).\(StudentTransferBundle.fileExtension).json"
-        return TransferDocument(data: data, suggestedName: name)
+        guard let data = StudentTransferBundle.encode(StudentTransferBundle.make(students: chosen, dataManager: dataManager)) else { return nil }
+        return TransferDocument(data: data, suggestedName: StudentTransferBundle.fileName())
     }
 }
 
@@ -414,9 +383,7 @@ private struct TransferImportView: View {
 
         do {
             let data = try Data(contentsOf: url)
-            let decoder = JSONDecoder()
-            decoder.dateDecodingStrategy = .iso8601
-            let parsed = try decoder.decode(StudentTransferBundle.self, from: data)
+            let parsed = try StudentTransferBundle.decode(data)
             guard parsed.schemaVersion <= StudentTransferBundle.currentSchemaVersion else {
                 errorMessage = "This file was exported by a newer version of Hoopwise."
                 return
@@ -436,44 +403,8 @@ private struct TransferImportView: View {
                 ? "先用切换选择一个机构，再导入。" : "Choose one organization with the switch first, then import."
             return
         }
-        let existingStudentIds = Set(dataManager.students.map(\.id))
-        let existingPlayerIds = Set(dataManager.players.map(\.id))
-        let existingContractIds = Set(dataManager.contracts.map(\.id))
-        let existingMeasurementIds = Set(dataManager.measurements.map(\.id))
-
-        var added = 0
-        var skipped = 0
-
-        for student in bundle.students {
-            if existingStudentIds.contains(student.id) {
-                skipped += 1
-                continue
-            }
-            let pairedPlayer = bundle.players.first(where: { $0.studentId == student.id })
-            // Into the organization shown here — an id from the sender's app
-            // means nothing on this one (ORGANIZATIONS.md).
-            var arriving = student
-            arriving.organizationId = SwiftDataManager.storedOrganization(dataManager.organizationForNewRecords)
-            dataManager.addStudent(arriving, player: pairedPlayer)
-            added += 1
-        }
-
-        // Players that weren't paired with a student already-added (e.g., the
-        // student was skipped). Add any additional players that aren't yet on device.
-        for player in bundle.players where !existingPlayerIds.contains(player.id) {
-            // If we already added the student with this player above, addStudent
-            // already inserted the player; skip duplicates by id.
-            if dataManager.players.contains(where: { $0.id == player.id }) { continue }
-            dataManager.addPlayer(player)
-        }
-
-        for contract in bundle.contracts where !existingContractIds.contains(contract.id) {
-            dataManager.addContract(contract)
-        }
-
-        for m in bundle.measurements where !existingMeasurementIds.contains(m.id) {
-            dataManager.addMeasurement(m)
-        }
+        let counts = dataManager.importStudentBundle(bundle)
+        let added = counts.added, skipped = counts.skipped
 
         importResult = ImportResult(added: added, skipped: skipped)
     }

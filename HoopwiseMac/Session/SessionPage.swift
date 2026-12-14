@@ -59,6 +59,7 @@ struct SessionPage: View {
     @State private var addingAthletes = false
     @State private var confirmingClassRoster = false
     @State private var printingCards = false
+    @State private var addingPhotos = false
     @State private var showingVersions = false
     @SceneStorage("session.balanceShown") private var balanceShown = false
 
@@ -105,6 +106,8 @@ struct SessionPage: View {
                     tab = wanted
                 }
                 if ProcessInfo.processInfo.environment["HOOPWISE_MAC_BALANCE"] == "1" { balanceShown = true }
+                if ProcessInfo.processInfo.environment["HOOPWISE_MAC_SESSION_SHEET"] == "photos" { addingPhotos = true }
+                if ProcessInfo.processInfo.environment["HOOPWISE_MAC_SESSION_SHEET"] == "newGame" { creatingGame = true }
                 #endif
             }
             .onDisappear { marks.flush() }
@@ -114,6 +117,7 @@ struct SessionPage: View {
             .sheet(isPresented: $addingAthletes) { AddAthletesSheet(session: shown).environmentObject(data) }
             .sheet(isPresented: $showingVersions) { SessionVersionsSheet(sessionId: stored.id).environmentObject(data) }
             .sheet(isPresented: $printingCards) { ClassCardsSheet(programId: nil, sessionId: stored.id).environmentObject(data) }
+            .sheet(isPresented: $addingPhotos) { SessionPhotosSheetMac(sessionId: stored.id).environmentObject(data) }
             .confirmationDialog(tr("Use the class roster?", "恢复为本班名单？"), isPresented: $confirmingClassRoster) {
                 Button(tr("Use the Class Roster", "恢复为本班名单")) { useClassRoster(stored) }
             } message: {
@@ -177,6 +181,9 @@ struct SessionPage: View {
         if !rosterStudents(session).isEmpty {
             Button(tr("Print Player Cards…", "打印球员卡…")) { printingCards = true }
         }
+        // LEDGER SPG-019: file the session's photos under the athletes in them.
+        Button(tr("Add Session Photos to Athletes…", "把课堂照片加给学员…")) { addingPhotos = true }
+            .accessibilityIdentifier("session.photos")
         Button(tr("Restore Earlier Version…", "恢复早前版本…")) { showingVersions = true }
         Divider()
         Button(tr("Delete Session…", "删除课程…"), role: .destructive) { confirmingDelete = true }

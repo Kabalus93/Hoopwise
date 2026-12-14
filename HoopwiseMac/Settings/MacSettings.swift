@@ -157,8 +157,10 @@ struct NotificationSettings: View {
             Section {
                 Toggle(tr("Add sessions to Calendar", "同步到日历"), isOn: Binding(
                     get: { calendarOn }, set: { setCalendar($0) }))
+                    .disabled(Self.isDevCopy)
             } footer: {
-                Text(calendarMessage ?? tr("Adds a Hoopwise calendar to the Calendar app with your sessions from the last 7 days to the next 60. It updates when a session moves or is cancelled.",
+                Text(Self.isDevCopy ? tr("Not in the development copy — it would write into your real Calendar.", "开发版不可用 — 会写入你真实的日历。")
+                     : calendarMessage ?? tr("Adds a Hoopwise calendar to the Calendar app with your sessions from the last 7 days to the next 60. It updates when a session moves or is cancelled.",
                                            "在「日历」App 中新建 Hoopwise 日历，显示前 7 天到之后 60 天的课程；课程改动或取消时自动更新。"))
             }
         }
@@ -189,6 +191,15 @@ struct NotificationSettings: View {
                 if !granted { permissionDenied = true }
             }
         }
+    }
+
+    /// The development copy shares the coach's real Calendar: it never writes there.
+    static var isDevCopy: Bool {
+        #if HOOPWISE_MACDEV
+        true
+        #else
+        false
+        #endif
     }
 
     private func setCalendar(_ on: Bool) {

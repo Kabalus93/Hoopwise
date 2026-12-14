@@ -268,6 +268,10 @@ struct PlayDetail: View {
             Section(tr("Game footage", "比赛录像")) {
                 ClipsList(owner: .play(play.planRef.key), canEdit: true)
             }
+            if !ReelStore.shared.reels(sentTo: .play, ref: play.planRef.key).isEmpty {
+                Section(tr("Reels", "剪辑")) { ReelsSentList(kind: .play, ref: play.planRef.key) }
+                    .accessibilityIdentifier("reels.sent")
+            }
             if !play.source.isEmpty {
                 Section(tr("Source", "来源")) {
                     if let link = play.sourceURL.flatMap(URL.init(string:)), link.scheme?.hasPrefix("http") == true {

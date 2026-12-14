@@ -24,20 +24,11 @@ struct ProgramLevelCard: View {
     }
 
     static func name(_ level: Int, chinese: Bool) -> String {
-        switch level {
-        case 1: return chinese ? "打基础" : "Foundations"
-        case 2: return chinese ? "发展中" : "Developing"
-        case 4: return chinese ? "进阶" : "Advanced"
-        case 5: return chinese ? "精英" : "Elite"
-        default: return chinese ? "符合年龄" : "On age"
-        }
+        TrainingLevel.name(level, chinese: chinese)
     }
 
     private func window(_ level: Int) -> String {
-        let age = DrillPlanGenerator.libraryAge(for: program.ageGroup)
-        let ages = DrillPlanGenerator.ageWeights(age: age, level: level)
-            .sorted { $0.value > $1.value }.map(\.key.rawValue)
-        return (isChinese ? "取材 " : "Draws on ") + ages.joined(separator: ", ")
+        TrainingLevel.window(level, ageGroup: program.ageGroup, chinese: isChinese)
     }
 
     var body: some View {

@@ -60,15 +60,26 @@ struct ShootingStation: View {
                 ContentUnavailableView(tr("No Athletes", "没有学员"), systemImage: "person.2.slash")
                     .frame(maxHeight: .infinity)
             } else {
-                ScrollView([.vertical, .horizontal]) {
-                    grid(roster, current: current, run: run)
-                        .padding(16)
+                HStack(spacing: 0) {
+                    ScrollView([.vertical, .horizontal]) {
+                        grid(roster, current: current, run: run)
+                            .padding(16)
+                    }
+                    if drill.courtLayout != nil {
+                        Divider()
+                        ShotChartPanel(drill: drill, run: current,
+                                       previousRound: round > 0 ? run.round(round - 1) : nil, previousRoundNumber: round,
+                                       students: roster, sessionDate: session?.startTime ?? Date(),
+                                       focusZone: { student, zone in focus = Cell(student: student, spot: zone, attempts: false) })
+                    }
                 }
             }
             Divider()
             footer(current, roster: roster)
         }
-        .frame(minWidth: 760, idealWidth: 220 + CGFloat(drill.spotCount) * (twoNumbers ? 120 : 76) + 200, minHeight: 520)
+        .frame(minWidth: drill.courtLayout != nil ? 1100 : 760,
+               idealWidth: 220 + CGFloat(drill.spotCount) * (twoNumbers ? 120 : 76) + 200 + (drill.courtLayout != nil ? 400 : 0),
+               minHeight: 520)
         .sheet(isPresented: $settingUp) {
             ShootingSetupSheet(setup: run.setup, locked: run.hasResults) { setup in
                 write(tr("Change Setup", "修改设置")) { r in r.setup = setup }

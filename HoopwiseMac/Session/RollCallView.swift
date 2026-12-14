@@ -48,6 +48,10 @@ struct RollCallView: View {
             } else {
                 table(rows)
             }
+            if canMark || session.attendancePhotoPath != nil {
+                Divider()
+                RollCallPhotoStrip(session: session)
+            }
             coachesLine
         }
         .confirmationDialog(tr("Remove from this session?", "从这节课移除？"),

@@ -34,7 +34,10 @@ enum MacDevStore {
     static func prepare() -> URL? {
         let fm = FileManager.default
         if isDemo {
-            let folder = root.appendingPathComponent("demo", isDirectory: true)
+            // HOOPWISE_MAC_STORE_TAG=<name>: a demo store of its own, so two
+            // copies of the dev app launched at once never share one SQLite file.
+            let tag = ProcessInfo.processInfo.environment["HOOPWISE_MAC_STORE_TAG"].map { "demo-" + $0 } ?? "demo"
+            let folder = root.appendingPathComponent(tag, isDirectory: true)
             try? fm.createDirectory(at: folder, withIntermediateDirectories: true)
             return folder.appendingPathComponent("demo.store")
         }

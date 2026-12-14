@@ -122,3 +122,10 @@ Next uses it, and its test stays. FilmRoomUITests (the Catalyst shell's UI
 test) went with the shell. The App Store listing's Mac build becomes the
 native HoopwiseMac app (Release bundle OKTO.SAMp, Universal Purchase as
 before); the first Mac TestFlight of it is Luther's call.
+
+**D16 — 14 Dec 2026. On the Mac, AppTheme follows the system appearance.**
+`AppTheme` (Shared/Design/Theme.swift) chooses its colours from the in-app
+theme switch, which defaults to dark and exists only on the iPhone and iPad.
+On the Mac the shared views coloured by it drew dark panes in a light window.
+`AppTheme.isDark` now reads the Mac's effective appearance; on iOS nothing
+changes. Reversible: one `#if os(macOS)` branch.

@@ -101,7 +101,10 @@ struct TeamTile: View {
             HStack(spacing: 12) {
                 TeamBadge(team: team, size: 48)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(team.name).font(.mac(.title2)).lineLimit(1)
+                    HStack(spacing: 6) {
+                        Text(team.name).font(.mac(.title2)).lineLimit(1)
+                        MacOrganizationTag(organization: data.organizationScope.of(team))
+                    }
                     Text(tr(plural(roster.count, "player"), "\(roster.count) 名队员") + (team.coachName.map { " · " + $0 } ?? ""))
                         .foregroundStyle(.secondary)
                 }
@@ -188,6 +191,7 @@ struct TeamEditor: View {
     @State private var colorHex: String
     @State private var venue: String
     @State private var coachId: UUID?
+    @State private var organization: UUID?
 
     static let colors = ["#E94560", "#FF7A00", "#F2C200", "#2DB55D", "#0FA3B1", "#007AFF",
                          "#5856D6", "#AF52DE", "#1C1C1E", "#8E8E93"]
@@ -200,6 +204,7 @@ struct TeamEditor: View {
         _colorHex = State(initialValue: team?.colorHex ?? "#007AFF")
         _venue = State(initialValue: team?.homeVenue ?? "")
         _coachId = State(initialValue: team?.coachId)
+        _organization = State(initialValue: SwiftDataManager.shared.organizationForNewRecords)
     }
 
     private var preview: Team {
@@ -239,6 +244,7 @@ struct TeamEditor: View {
                         Text(tr("None", "无")).tag(UUID?.none)
                         ForEach(data.staffCoaches) { c in Text(c.name).tag(UUID?.some(c.id)) }
                     }
+                    if team == nil { MacOrganizationPicker(organization: $organization) }
                 }
             }
             .formStyle(.grouped)
@@ -248,7 +254,7 @@ struct TeamEditor: View {
                 Button(tr("Cancel", "取消"), role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Button(team == nil ? tr("Create", "创建") : tr("Save", "保存")) { save() }
                     .keyboardShortcut(.defaultAction)
-                    .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty || (team == nil && !MacOrganizationPicker.isChosen(organization)))
                     .accessibilityIdentifier("team.form.save")
             }
             .padding(14)
@@ -275,7 +281,7 @@ struct TeamEditor: View {
         } else {
             var made = Team(name: clean, shortName: short, colorHex: colorHex, coachId: coachId, coachName: coachName,
                             homeVenue: venue.isEmpty ? nil : venue, createdByCoachId: data.loggedInCoachId)
-            made.organizationId = SwiftDataManager.storedOrganization(data.organizationForNewRecords)
+            made.organizationId = SwiftDataManager.storedOrganization(organization ?? data.organizationForNewRecords)
             data.addTeam(made)
             let id = made.id
             undoManager?.registerUndo(withTarget: data) { dm in

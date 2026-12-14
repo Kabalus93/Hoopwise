@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 /// A drawn face (Models/Faces/DrawnFace.swift) on an optional background —
 /// vector all the way, so it stays sharp at any size and on paper.
