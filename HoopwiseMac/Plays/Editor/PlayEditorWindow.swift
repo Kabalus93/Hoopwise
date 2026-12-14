@@ -109,6 +109,10 @@ struct PlayEditorWindow: View {
             m.setDefense(.man)
             if !m.diagram.actions.isEmpty { m.selection = .action(0) }
         }
+        if ProcessInfo.processInfo.environment["HOOPWISE_MAC_EDITOR_INK"] == "1" {
+            m.annotating = true
+            m.addInk((0...24).map { i in CGPoint(x: 260 + Double(i) * 14, y: 420 - sin(Double(i) / 4) * 60) }, width: 840)
+        }
         #endif
         m.onChange = { _ in scheduleWrite() }
         if values.isEmpty { scheduleWrite() }   // a part with no step gets its first one written
@@ -129,7 +133,7 @@ struct PlayEditorWindow: View {
         pendingWrite?.cancel()
         pendingWrite = nil
         guard let model, let part, let play else { return }
-        PlayEditorWriter.write(model.steps, records: &records, part: part, context: context)
+        PlayEditorWriter.write(model.keptSteps, records: &records, part: part, context: context)
         PlayActivity.edited(play)
     }
 

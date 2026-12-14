@@ -17,6 +17,7 @@ struct StepEditorView<Extras: View>: View {
     @State private var dragStart: CGPoint?
     @State private var hoveredTool: EditorTool?
     @State private var presetsOpen = false
+    @State private var inkPoints: [CGPoint] = []
 
     var body: some View {
         HStack(spacing: 0) {
@@ -59,7 +60,9 @@ struct StepEditorView<Extras: View>: View {
                     ForEach(group) { item in toolRow(item) }
                 }
                 Divider().padding(.vertical, 10)
-                Text(jp(model.tool.hint(drill: model.isDrill)))
+                annotateControls
+                Divider().padding(.vertical, 10)
+                Text(model.annotating ? tr("Draw over the court. Keep annotations to save them with the step.", "在场地上画。打开“保留标注”才会随这一步保存。") : jp(model.tool.hint(drill: model.isDrill)))
                     .font(.caption).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 8)
@@ -81,6 +84,50 @@ struct StepEditorView<Extras: View>: View {
         .accessibilityIdentifier("editor.palette")
     }
 
+    @ViewBuilder
+    private var annotateControls: some View {
+        Toggle(isOn: $model.annotating) {
+            Label(tr("Annotate", "标注"), systemImage: model.annotating ? "pencil.tip.crop.circle.fill" : "pencil.tip.crop.circle")
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .toggleStyle(.button)
+        .tint(model.annotating ? Color.accentColor : nil)
+        .padding(.horizontal, 4)
+        .help(tr("Draw over the court with a pen or a highlighter", "用笔或荧光笔在场地上画"))
+        .accessibilityIdentifier("editor.annotate")
+        if model.annotating {
+            Picker("", selection: $model.highlighter) {
+                Text(tr("Pen", "笔")).tag(false)
+                Text(tr("Highlighter", "荧光笔")).tag(true)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .padding(.horizontal, 4)
+            HStack(spacing: 6) {
+                ForEach(model.highlighter ? StepEditorModel.highlighterColors : StepEditorModel.penColors, id: \.self) { name in
+                    Button { model.inkColor = name } label: {
+                        Circle().fill(Color(nsColor: StepEditorModel.nsColor(name)))
+                            .frame(width: 18, height: 18)
+                            .overlay(Circle().strokeBorder(Color.secondary.opacity(0.4), lineWidth: 0.5))
+                            .overlay(Circle().strokeBorder(model.inkColor == name ? Color.accentColor : .clear, lineWidth: 2).padding(-3))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(name)
+                }
+            }
+            .padding(.horizontal, 6)
+        }
+        Toggle(tr("Keep annotations", "保留标注"), isOn: $model.keepsInk)
+            .controlSize(.small)
+            .padding(.horizontal, 6)
+            .help(tr("Off: the ink is for now and is not saved with the step", "关闭时，标注只是临时的，不随这一步保存"))
+            .accessibilityIdentifier("editor.keepAnnotations")
+        Button(tr("Clear This Step's Annotations", "清除这一步的标注")) { model.clearInk() }
+            .controlSize(.small)
+            .disabled(model.diagram.ink == nil)
+            .padding(.horizontal, 4)
+    }
+
     private func groupTitle(_ i: Int) -> String? {
         switch i {
         case 1: tr("Lines", "线路")
@@ -90,8 +137,8 @@ struct StepEditorView<Extras: View>: View {
     }
 
     private func toolRow(_ item: EditorTool) -> some View {
-        let on = model.tool == item
-        return Button { model.tool = item; courtFocused = true } label: {
+        let on = model.tool == item && !model.annotating
+        return Button { model.annotating = false; model.tool = item; courtFocused = true } label: {
             HStack(spacing: 10) {
                 EditorToolGlyph(tool: EditorGlyphKind(rawValue: item.rawValue) ?? .move, size: 18, colored: !on)
                     .frame(width: 22, height: 22)
@@ -153,9 +200,11 @@ struct StepEditorView<Extras: View>: View {
             JournalPlayDiagramView(diagram: model.shown, court: model.court, frame: model.scrubFrame,
                                    showsBends: model.tool == .move && model.scrubSeconds == nil,
                                    highlight: model.scrubSeconds == nil ? model.selection?.hit : nil)
-                .overlay(alignment: .topLeading) { hoverRing(size: size) }
+                .overlay(alignment: .topLeading) { if !model.annotating { hoverRing(size: size) } }
+                .overlay { if model.annotating { liveInk } }
                 .contentShape(Rectangle())
-                .gesture(input(size: size))
+                .gesture(model.annotating ? inkInput(size: size) : nil)
+                .gesture(model.annotating ? nil : input(size: size))
                 .onContinuousHover(coordinateSpace: .local) { phase in
                     switch phase {
                     case .active(let p): model.hover = metres(p, size)
@@ -171,6 +220,31 @@ struct StepEditorView<Extras: View>: View {
                 .accessibilityHint(Text(jp(model.tool.hint(drill: model.isDrill))))
                 .accessibilityIdentifier("editor.court")
         }
+    }
+
+    /// The stroke being drawn, in the pen's colour.
+    private var liveInk: some View {
+        Canvas { context, _ in
+            guard inkPoints.count >= 2 else { return }
+            var path = Path()
+            path.addLines(inkPoints)
+            let color = Color(nsColor: StepEditorModel.nsColor(model.inkColor))
+            context.stroke(path, with: .color(model.highlighter ? color.opacity(0.55) : color),
+                           style: StrokeStyle(lineWidth: model.highlighter ? 26 : 5, lineCap: .round, lineJoin: .round))
+        }
+        .allowsHitTesting(false)
+    }
+
+    private func inkInput(size: CGSize) -> some Gesture {
+        DragGesture(minimumDistance: 0, coordinateSpace: .local)
+            .onChanged { value in
+                if let last = inkPoints.last, hypot(last.x - value.location.x, last.y - value.location.y) < 1.5 { return }
+                inkPoints.append(value.location)
+            }
+            .onEnded { _ in
+                model.addInk(inkPoints, width: size.width)
+                inkPoints = []
+            }
     }
 
     private func metres(_ p: CGPoint, _ size: CGSize) -> JournalCourtPoint {
@@ -244,6 +318,7 @@ struct StepEditorView<Extras: View>: View {
         guard press.modifiers.isDisjoint(with: [.command, .control, .option]),
               let c = press.characters.lowercased().first,
               let tool = model.tools.flatMap({ $0 }).first(where: { $0.key == c }) else { return .ignored }
+        model.annotating = false
         model.tool = tool
         return .handled
     }

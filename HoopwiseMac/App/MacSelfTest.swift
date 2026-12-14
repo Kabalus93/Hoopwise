@@ -1,3 +1,4 @@
+import PencilKit
 #if DEBUG && HOOPWISE_MACDEV
 import SwiftUI
 import SwiftData
@@ -857,6 +858,29 @@ enum MacSelfTest {
             check("its drawing reads back (\(back?.steps.count ?? -1) steps)", back?.steps.map(\.diagram) == drawing.steps.map(\.diagram))
             if let drill { data.deleteDrill(drill) }
             check("cleaned up", !data.drills.contains { $0.id == id })
+
+        case "ink":
+            // Annotations: a stroke becomes the step's PencilKit ink, it draws,
+            // it is kept only when the coach keeps annotations, undo removes it.
+            let keep = UserDefaults.standard.bool(forKey: "plays.keepAnnotations")
+            let m = StepEditorModel(court: .half, steps: [], isDrill: true)
+            let undo = UndoManager()
+            undo.groupsByEvent = false
+            m.undoManager = undo
+            m.annotating = true
+            undo.beginUndoGrouping()
+            m.addInk([CGPoint(x: 100, y: 100), CGPoint(x: 160, y: 140), CGPoint(x: 220, y: 120)], width: 600)
+            undo.endUndoGrouping()
+            let ink = m.diagram.ink
+            check("a stroke becomes the step's ink", ink != nil && PlayInkImages.drawing(ink, scale: JournalPlayCourt.scale(.half, width: 600)).strokes.count == 1)
+            check("the ink draws", ink.flatMap { PlayInkImages.image($0, scale: JournalPlayCourt.scale(.half, width: 600), size: CGSize(width: 600, height: 560)) } != nil)
+            m.keepsInk = false
+            check("not kept: the saved drawing has no ink", m.drawing.steps.allSatisfy { $0.diagram.ink == nil } && m.diagram.ink != nil)
+            m.keepsInk = true
+            check("kept: the saved drawing has it", m.drawing.steps.first?.diagram.ink != nil)
+            undo.undo()
+            check("undo removes the stroke", m.diagram.ink == nil)
+            UserDefaults.standard.set(keep, forKey: "plays.keepAnnotations")
 
         case "playsheet":
             // The shared A4 play sheet drawn on the Mac: pages, text kept as

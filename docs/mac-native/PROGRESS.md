@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done (annotations next); next Drills |
+| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; next Drills |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -339,4 +339,10 @@ commit that builds and passes (D7).
 - Checked: self-test board (blank board, kept and read back, court change,
   clear, Save as Drill with its drawing read back, cleaned up); evidence
   coach-board-dark.png.
-- Open: annotations (pen / highlighter ink, keep annotations).
+- Second commit: ANNOTATIONS in every editor (play, board, drill): the
+  palette's Annotate — Pen or Highlighter, five colours each (the iPhone's
+  device keys), the court takes ink instead of the tools; each stroke is one
+  undo step and becomes the step's PencilKit ink (D6, the same data the
+  iPad keeps); Keep annotations (this Mac) decides whether it is saved with
+  the step; Clear this step's annotations. Self-test ink (5 pass): a stroke
+  becomes ink, it draws, not kept / kept, undo.

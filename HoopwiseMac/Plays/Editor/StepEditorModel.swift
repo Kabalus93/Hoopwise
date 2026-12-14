@@ -1,5 +1,6 @@
 import SwiftUI
 import Observation
+import PencilKit
 
 // THE STEP EDITOR'S RULES on the Mac (LEDGER PLY-110…; SPEC.md §4.10 — the
 // play editor, the Coach board and drill drawings all use it). The drawing is
@@ -177,8 +178,15 @@ final class StepEditorModel {
     var caption: String { steps[current].caption }
     var text: String { steps[current].text }
 
+    /// The steps as they are kept: their annotations only when the coach
+    /// keeps them (Annotate ▸ Keep annotations, this Mac's setting).
+    var keptSteps: [Step] {
+        guard !keepsInk else { return steps }
+        return steps.map { var s = $0; s.diagram.ink = nil; return s }
+    }
+
     var drawing: DrillDrawing {
-        DrillDrawing(court: court, steps: steps.map {
+        DrillDrawing(court: court, steps: keptSteps.map {
             DrillDrawing.Step(diagram: $0.diagram, caption: $0.caption.trimmingCharacters(in: .whitespacesAndNewlines),
                               text: $0.text.trimmingCharacters(in: .whitespacesAndNewlines))
         })
@@ -613,6 +621,69 @@ final class StepEditorModel {
 
     func apply(_ preset: OffensePreset) {
         edit(tr("Offense Set", "进攻站位")) { d in d = JournalPlayMath.applying(preset, to: d, court: court) }
+    }
+
+    // MARK: - Annotations (D6: the ink is PencilKit data, as on the iPhone)
+
+    /// The court takes ink instead of the tools.
+    var annotating = false {
+        didSet { if annotating { stopPlaying(); selection = nil; scrubSeconds = nil } }
+    }
+    private var inkTick = 0
+    var keepsInk: Bool {
+        get { _ = inkTick; return UserDefaults.standard.bool(forKey: "plays.keepAnnotations") }
+        set { UserDefaults.standard.set(newValue, forKey: "plays.keepAnnotations"); inkTick += 1; onChange(drawing) }
+    }
+    var highlighter: Bool {
+        get { _ = inkTick; return UserDefaults.standard.string(forKey: "plays.annotate.pen") == "highlighter" }
+        set { UserDefaults.standard.set(newValue ? "highlighter" : "pen", forKey: "plays.annotate.pen"); inkTick += 1 }
+    }
+    static let penColors = ["red", "white", "yellow", "blue", "green"]
+    static let highlighterColors = ["yellow", "green", "pink", "blue", "orange"]
+    var inkColor: String {
+        get {
+            _ = inkTick
+            let key = highlighter ? "plays.annotate.highlighterColor" : "plays.annotate.penColor"
+            return UserDefaults.standard.string(forKey: key) ?? (highlighter ? "yellow" : "red")
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: highlighter ? "plays.annotate.highlighterColor" : "plays.annotate.penColor")
+            inkTick += 1
+        }
+    }
+
+    static func nsColor(_ name: String) -> NSColor {
+        switch name {
+        case "white": .white
+        case "yellow": .systemYellow
+        case "blue": .systemBlue
+        case "green": .systemGreen
+        case "pink": .systemPink
+        case "orange": .systemOrange
+        default: .systemRed
+        }
+    }
+
+    /// One stroke drawn over the court (points in the court view, `width` its
+    /// width) joins this step's ink — one undo step.
+    func addInk(_ points: [CGPoint], width: CGFloat) {
+        guard points.count >= 2, width > 0 else { return }
+        let s = JournalPlayCourt.scale(court, width: width)
+        var ink = PlayInkImages.drawing(diagram.ink, scale: s)
+        let color = Self.nsColor(inkColor)
+        let tool = highlighter ? PKInk(.marker, color: color.withAlphaComponent(0.55)) : PKInk(.pen, color: color)
+        let size = CGSize(width: highlighter ? 26 : 5, height: highlighter ? 26 : 5)
+        let stroke = PKStroke(ink: tool, path: PKStrokePath(controlPoints: points.enumerated().map { i, p in
+            PKStrokePoint(location: p, timeOffset: Double(i) * 0.016, size: size, opacity: 1, force: 1, azimuth: 0, altitude: .pi / 2)
+        }, creationDate: .now))
+        ink.strokes.append(stroke)
+        let data = PlayInkImages.data(ink, scale: s)
+        edit(tr("Annotation", "标注")) { $0.ink = data }
+    }
+
+    func clearInk() {
+        guard diagram.ink != nil else { return }
+        edit(tr("Clear Annotations", "清除标注")) { $0.ink = nil }
     }
 
     // MARK: - Playback in place

@@ -1322,8 +1322,8 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | EDT-037 | Board top controls: Court Half/Full menu | action | JournalStepEditor.swift:1240 `board.court` | all | board + drill drawings | done (Mac): Board ▸ Court |
 | EDT-038 | Play drawing style menu | setting | JournalStepEditor.swift:1257 | all | | done (Mac): inspector, Play ▸ Drawing Style |
 | EDT-039 | Lanes toggle (four dashed lines, all steps) | setting | JournalStepEditor.swift:1258 `board.lanes` | all | | done (Mac): inspector, Play ▸ Lanes |
-| EDT-040 | Annotate menu: Annotate toggle, Keep annotations, Clear this step's annotations | menu | JournalStepEditor.swift:1275–1299 `board.annotate`, `board.keepAnnotations`, `board.annotations` | all | @AppStorage `plays.keepAnnotations` | open |
-| EDT-041 | Annotation palette: Pen / Highlighter, 5 colours each, Done; ink canvas | action | JournalStepEditor.swift:1353–1392 `board.annotate.*`, `board.inkCanvas` | all | `plays.annotate.pen/penColor/highlighterColor` | open |
+| EDT-040 | Annotate menu: Annotate toggle, Keep annotations, Clear this step's annotations | menu | JournalStepEditor.swift:1275–1299 `board.annotate`, `board.keepAnnotations`, `board.annotations` | all | @AppStorage `plays.keepAnnotations` | done (Mac): palette ▸ Annotate, Keep annotations, Clear this step's annotations |
+| EDT-041 | Annotation palette: Pen / Highlighter, 5 colours each, Done; ink canvas | action | JournalStepEditor.swift:1353–1392 `board.annotate.*`, `board.inkCanvas` | all | `plays.annotate.pen/penColor/highlighterColor` | done (Mac): Pen / Highlighter, five colours each; ink is PKDrawing data (D6) |
 | EDT-042 | Clear (board) | action | JournalStepEditor.swift:1301 `board.clear` | all | | done (Mac) |
 | EDT-043 | Save ▾ Save as Play / Save as Drill (board only) | menu | JournalStepEditor.swift:1308 `board.save*` | all | | done (Mac): Board section and File menu |
 | EDT-044 | Phone: board controls folded into "More" menu at top left | menu | JournalStepEditor.swift:769 `board.more` | phone | | dropped |
