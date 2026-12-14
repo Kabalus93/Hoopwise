@@ -4,11 +4,13 @@ import SwiftUI
 /// window's detail can show. Codable so windows restore on relaunch.
 enum MacRoute: Hashable, Codable {
     case session(UUID)
+    case athlete(UUID)
 
     /// The shared deep-link route, when there is one built on the Mac.
     init?(_ route: AppRoute) {
         switch route {
         case .session(let id): self = .session(id)
+        case .athlete(let id): self = .athlete(id)
         default: return nil
         }
     }
@@ -31,6 +33,17 @@ final class WindowModel {
     var inspectorShown = true
     /// File ▸ New Session from anywhere: the calendar opens and asks.
     var pendingNewSession = false
+    /// File ▸ New Athlete from anywhere: Athletes opens and asks.
+    var pendingNewAthlete = false
+    /// An athlete asked for by a link, the palette or another page: Athletes
+    /// opens with them selected.
+    var pendingAthlete: UUID?
+
+    /// Shows an athlete on the Athletes page.
+    func showAthlete(_ id: UUID) {
+        pendingAthlete = id
+        go(.place(.athletes))
+    }
 
     /// Moves to a destination, keeping history (Go ▸ Back / Forward, ⌘[ ⌘]).
     func go(_ next: MacDestination?) {

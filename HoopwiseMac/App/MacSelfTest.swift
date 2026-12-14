@@ -407,6 +407,81 @@ enum MacSelfTest {
             for r in made.reversed() { data.undoSessionCreation(r) }
             check("undo removes them", !data.sessionEvents.contains { s in made.contains { $0.session.id == s.id } })
 
+        case "athletes":
+            let undo = UndoManager()
+            undo.groupsByEvent = false
+            // New Athlete: a Chinese name alone becomes pinyin; ⌘Z deletes it.
+            var draft = AthleteDraft()
+            draft.chineseName = "王小明"
+            draft.grade = .primary3
+            draft.parentName = "Selftest Parent"
+            draft.parentPhone = "123"
+            draft.parent2Name = "Second"
+            draft.medical = "Asthma — inhaler in the bag"
+            undo.beginUndoGrouping()
+            let id = data.createAthlete(draft, undoManager: undo)
+            undo.endUndoGrouping()
+            func stored() -> Student? { data.students.first { $0.id == id } }
+            check("created", stored() != nil)
+            check("name is the pinyin (\(stored()?.name ?? "-"))",
+                  stored()?.name.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil).contains("wang") == true)
+            check("grade P3", stored()?.schoolGrade == .primary3)
+            check("guardian stored", data.player(for: id)?.parentInfo.name == "Selftest Parent")
+            check("second guardian stored", data.player(for: id)?.secondaryParentInfo?.name == "Second")
+            check("medical note read", data.medicalNote(for: id) == "Asthma — inhaler in the bag")
+            check("in All", data.athletes(in: .all, among: data.students).contains { $0.id == id })
+            check("not evaluated group", data.athletes(in: .notEvaluated, among: data.students).contains { $0.id == id })
+            check("no contract group", data.athletes(in: .noContract, among: data.students).contains { $0.id == id })
+            check("found by pinyin without tones", stored()?.matchesSearch("wangxiao") == true)
+
+            // Edit in place: one undo step puts everything back.
+            if let s = stored() {
+                var edit = AthleteDraft(student: s, player: data.player(for: id), excluded: false)
+                edit.name = "Selftest Renamed"
+                edit.medical = ""
+                edit.parent2Name = ""; edit.parent2Phone = ""
+                edit.coachNotes = "Works hard"
+                edit.excludeFromExport = true
+                undo.beginUndoGrouping()
+                data.saveAthlete(edit, studentId: id, undoManager: undo)
+                undo.endUndoGrouping()
+                check("renamed", stored()?.name == "Selftest Renamed")
+                check("medical cleared", data.medicalNote(for: id) == nil)
+                check("second guardian cleared", data.player(for: id)?.secondaryParentInfo == nil)
+                check("coach notes", data.player(for: id)?.coachNotes == "Works hard")
+                check("left out of exports", data.isExcludedFromExport(studentId: id))
+                check("a version kept", !data.studentRevisionSummaries(for: id).isEmpty)
+                undo.undo()
+                check("undo: name back", stored()?.name == s.name)
+                check("undo: medical back", data.medicalNote(for: id) == "Asthma — inhaler in the bag")
+                check("undo: export switch back", !data.isExcludedFromExport(studentId: id))
+            }
+
+            // Contact log, enrolment, a reminder, delete.
+            data.logParentContact(studentId: id, type: .call, note: "Called about Saturday")
+            check("contact logged", stored()?.parentalTouchpoints.last?.notes == "Called about Saturday" && stored()?.lastParentContact != nil)
+            if let program = data.programs.first(where: { $0.programType != .privateSessions && $0.status != .archived }) {
+                data.addStudentEnrollment(studentId: id, programId: program.id)
+                check("enrolled in \(program.name)", data.athletes(in: .classGroup(program.id), among: data.students).contains { $0.id == id })
+                data.removeStudentEnrollment(studentId: id, programId: program.id)
+                check("left the class", !data.athletes(in: .classGroup(program.id), among: data.students).contains { $0.id == id })
+            }
+            data.addReminder(Reminder(title: "Selftest reminder", dueDate: Date().addingTimeInterval(86_400), taggedStudentIds: [id]))
+            check("reminder tagged", data.openReminders(taggedWith: id).contains { $0.title == "Selftest reminder" })
+            check("deletion message names the attendance", data.athleteDeletionMessage(for: id, chinese: false).contains("past sessions keep their attendance"))
+            undo.undo()   // the New Athlete step: deletes it
+            check("undo of New Athlete deletes it", stored() == nil)
+            check("its reminder is untagged", !data.openReminders(taggedWith: id).contains { $0.title == "Selftest reminder" })
+            for r in data.reminders where r.title == "Selftest reminder" { data.deleteReminder(r) }
+
+            // Groups over the sample season.
+            let all = data.students
+            check("levels split the rated (\(SkillTier.allCases.map { data.athletes(in: .level($0.rawValue), among: all).count }))",
+                  SkillTier.allCases.reduce(0) { $0 + data.athletes(in: .level($1.rawValue), among: all).count } <= all.count)
+            check("private clients have a private contract",
+                  data.athletes(in: .privateClients, among: all).allSatisfy { s in data.contracts.contains { $0.studentId == s.id && $0.kind.isPrivate } })
+            check("group stored and read back", AthleteGroup(stored: AthleteGroup.lowBalance.stored) == .lowBalance)
+
         default:
             log.append("FAIL unknown selftest")
         }

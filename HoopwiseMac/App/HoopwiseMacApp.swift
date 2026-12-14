@@ -39,6 +39,7 @@ struct HoopwiseMacApp: App {
         .commands {
             HoopwiseCommands(data: data, language: language)
             SessionMenu()
+            AthleteMenu()
         }
 
         // Any item in a window of its own (double-click, ⌥⏎, Open in New Window).

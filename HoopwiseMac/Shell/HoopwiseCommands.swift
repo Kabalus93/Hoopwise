@@ -8,6 +8,7 @@ struct HoopwiseCommands: Commands {
     @ObservedObject var language: LocalizationManager
     @FocusedValue(\.windowModel) private var window
     @FocusedValue(\.calendarCommands) private var calendar
+    @FocusedValue(\.athleteCommands) private var athlete
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
@@ -22,6 +23,11 @@ struct HoopwiseCommands: Commands {
             }
             .keyboardShortcut("n")
             .disabled(window == nil && calendar == nil)
+            Button(tr("New Athlete…", "新建学员…")) {
+                if let athlete { athlete.new() } else { window?.go(.place(.athletes)); window?.pendingNewAthlete = true }
+            }
+            .keyboardShortcut("n", modifiers: [.command, .shift])
+            .disabled(window == nil && athlete == nil)
             Divider()
             Button(tr("New Window", "新建窗口")) { openWindow(id: HoopwiseMacApp.mainWindowId) }
                 .keyboardShortcut("n", modifiers: [.command, .option])

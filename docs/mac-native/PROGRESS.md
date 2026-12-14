@@ -130,3 +130,42 @@ commit that builds and passes (D7).
   here (no computer use on the dev copy).
 - Open: Delete Upcoming in Series, Mark Everyone Present from the event menu,
   drag between classes asking about the class's rule.
+
+## Step 4 · Athletes (14 Dec 2026)
+
+- Mac: the Athletes place (⌘3), Contacts' model. GROUPS: All, Private
+  Clients, each class, each team, the levels, smart groups (Not Evaluated,
+  Low Balance, No Contract, No Photo), with counts; athletes dragged onto a
+  class are enrolled (the class's upcoming sessions follow — the shared
+  enrolment writer), onto a team join its roster; one undo step each. LIST:
+  A–Z by pinyin with an index rail, searched with ⌘F through the app's one
+  name rule (tones and spaces never matter), multi-select, a menu (Open in
+  New Window, Evaluate…, Log Contact…, Copy Name, Add to Class ▸, Delete…),
+  double-click / ⌥⏎ opens the athlete in a window of its own. CARD: header
+  (photo, names Chinese-first in Chinese, classes, grade, level pill, badge
+  menu, focus), the medical note in red, a figures row (attendance %,
+  sessions left, PPG / RPG / APG with sparklines, games, rating average),
+  Contracts (each line with its ring), Skills (the eight ratings, where each
+  started, the change; Evaluate…, Focus ▸), Games (latest ten), Attendance
+  (every session with its mark, editable, undoable; Show All), Reminders
+  (check, add, delete), Contact with the Family (guardians, Log Contact…, the
+  log, coach's notes), About (provenance, Version History with Restore).
+  EDIT (⌘L) turns the card's fields editable in place — photo (file, Photos,
+  drop; background taken out on the Mac when the setting is on), names,
+  grade, guardians, second guardian, health, notes, export switch — Done is
+  ONE undo step, Esc cancels; Delete Athlete… asks with the iPhone's words.
+  New Athlete (⇧⌘N from anywhere) is the same fields in a sheet; ⌘Z removes
+  it. Athlete menu: Edit ⌘L, Evaluate…, Log Contact…, Open in New Window ⌥⏎,
+  Delete Athlete…; ⌘K finds athletes.
+- Lifted to Shared (iPhone calls them; nothing on screen changed):
+  AthleteNaming.finalName, Player.setSecondGuardianAndHealth,
+  athleteDeletionMessage, logParentContact + medicalNote, the contact kinds'
+  words, SkillGrowthRow.
+- Checked: self-test athletes (create from a Chinese name alone, guardians,
+  health, groups, search without tones, edit + one undo, contact log,
+  enrol / leave, reminder tag, delete via undo); both apps build; evidence
+  athletes-*.png (demo store).
+- Open on this screen: the contract page (with Revenue & Clients), player
+  card and progress report (with Exports), Why this graph, shooting map and
+  trend, tracked drills, Guide ratings, media vault, team workout, drawn face,
+  Move to another organization, Attendance History's period / filter.

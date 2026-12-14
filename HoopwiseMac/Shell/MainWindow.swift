@@ -46,7 +46,7 @@ struct MainWindow: View {
         // window that was key last shows it.
         .onReceive(NotificationCenter.default.publisher(for: .macOpenRoute)) { note in
             guard MainWindowRegistry.lastActive === model, let route = note.object as? MacRoute else { return }
-            model.go(.route(route))
+            if case .athlete(let id) = route { model.showAthlete(id) } else { model.go(.route(route)) }
         }
         .onChange(of: controlActiveState) { _, state in
             if state == .key { MainWindowRegistry.lastActive = model }
@@ -81,6 +81,7 @@ struct MainWindow: View {
         switch model.destination {
         case .place(let place): place.title
         case .route(.session(let id)): data.sessionEvents.first { $0.id == id }?.title ?? tr("Session", "课程")
+        case .route(.athlete(let id)): data.students.first { $0.id == id }?.primaryDisplayName ?? tr("Athlete", "学员")
         case nil: "HoopWise"
         }
     }
@@ -112,6 +113,8 @@ struct RouteView: View {
         switch route {
         case .session(let id):
             SessionPage(sessionId: id)
+        case .athlete(let id):
+            AthleteWindow(studentId: id)
         }
     }
 }
@@ -124,6 +127,7 @@ struct PlaceView: View {
     var body: some View {
         switch place {
         case .calendar: CalendarPage(model: model)
+        case .athletes: AthletesPage(model: model)
         default: WelcomeView(model: model)
         }
     }

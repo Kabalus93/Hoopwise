@@ -12,7 +12,7 @@ struct CommandPalette: View {
     @FocusState private var fieldFocused: Bool
 
     struct Item: Identifiable {
-        enum Kind { case action, place, session }
+        enum Kind { case action, place, session, athlete }
         let id: String
         let kind: Kind
         let title: String
@@ -39,6 +39,14 @@ struct CommandPalette: View {
                 }
             }
         guard !text.isEmpty else { return out }
+        let athletes = data.scoped.students.filter { $0.matchesSearch(text) }.prefix(8)
+        out += athletes.map { s in
+            Item(id: "athlete.\(s.id)", kind: .athlete, title: s.primaryDisplayName,
+                 detail: s.secondaryNameLine ?? tr("Athlete", "学员"),
+                 symbol: "person.crop.circle", shortcut: nil, route: .athlete(s.id)) {
+                model.showAthlete(s.id)
+            }
+        }
         let sessions = data.scoped.sessionEvents
             .filter { SearchText.matches($0.title, text) || SearchText.matches($0.location ?? "", text) }
             .sorted { abs($0.startTime.timeIntervalSinceNow) < abs($1.startTime.timeIntervalSinceNow) }

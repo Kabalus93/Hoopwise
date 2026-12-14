@@ -556,20 +556,20 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| ATH-001 | Profile page (scroll) | screen | Students/StudentDetailView.swift | all | | open |
-| ATH-002 | Player card (tap to flip, front/back as shared) + level pill (→ level path sheet) + badge pill (→ badge sheet) | action | AthleteCardFlip / SkillLevelMark / PlayerBadgeMark | phone/iPad | Views/Components; ids athlete.levelMark, athlete.badge | open (Mac form) |
-| ATH-003 | Mac: glass header instead of the card | screen | MacAthleteHeader (Views/Mac) | Mac-catalyst | no card share / report on Mac | open (Mac today) |
-| ATH-004 | Quick stats: Age · Left · Done · Games | state | quickStatsRow | all | Left = headline contract (∞ PAYG) | open |
+| ATH-001 | Profile page (scroll) | screen | Students/StudentDetailView.swift | all | | done (Mac): Athletes card |
+| ATH-002 | Player card (tap to flip, front/back as shared) + level pill (→ level path sheet) + badge pill (→ badge sheet) | action | AthleteCardFlip / SkillLevelMark / PlayerBadgeMark | phone/iPad | Views/Components; ids athlete.levelMark, athlete.badge | part (Mac): level pill + badge menu on the card; player card with Exports |
+| ATH-003 | Mac: glass header instead of the card | screen | MacAthleteHeader (Views/Mac) | Mac-catalyst | no card share / report on Mac | done (Mac): the card header |
+| ATH-004 | Quick stats: Age · Left · Done · Games | state | quickStatsRow | all | Left = headline contract (∞ PAYG) | done (Mac): figures row |
 | ATH-005 | Toolbar: Player card → AthleteCardShareSheet (image PNG / A4 print sheet, coach's word, photo background, month) | export | toolbar | phone/iPad | id athlete.shareCard | open (Mac form) |
 | ATH-006 | Toolbar: Progress report → ProgressReportSheet (period, focus chips, words, PDF/Image/Print) | export | toolbar | phone/iPad | id athlete.report | open (Mac form) |
-| ATH-007 | Toolbar: Edit → EditStudentView | action | toolbar | all | | open |
-| ATH-008 | Medical note banner | state | MedicalNoteBanner | all | | open |
+| ATH-007 | Toolbar: Edit → EditStudentView | action | toolbar | all | | done (Mac): ⌘L edit in place |
+| ATH-008 | Medical note banner | state | MedicalNoteBanner | all | | done (Mac) |
 | ATH-009 | Why this graph row → page (skills, evidence sheets, All data) | action | WhyThisGraphCard (Views/Components/WhyThisGraph.swift) | all | | open |
-| ATH-010 | Skills evaluation card (8 sliders, Evaluate/Edit/Save, focus picker) | action | AthleteSkillsEvaluationCard | all | id athlete.evaluation | open |
-| ATH-011 | Contracts card: each contract line (ring/dial, kind, headline) → ContractPage; group enrolment row; Add | action | Students/ContractViews.swift AthleteContractsCard | all | ids contract.row, athlete.groupEnrollment, contracts.add | open |
-| ATH-012 | Contracts card: Attendance History link | action | AthleteContractsCard | all | id athlete.attendanceHistory | open |
-| ATH-013 | Reminders card (tagged reminders, one-line add) | action | StudentRemindersCard (Views/Components) | all | | open |
-| ATH-014 | Skill growth card (sparklines per skill) | state | SkillGrowthCard | all | | open |
+| ATH-010 | Skills evaluation card (8 sliders, Evaluate/Edit/Save, focus picker) | action | AthleteSkillsEvaluationCard | all | id athlete.evaluation | done (Mac): Skills + Evaluate… + Focus |
+| ATH-011 | Contracts card: each contract line (ring/dial, kind, headline) → ContractPage; group enrolment row; Add | action | Students/ContractViews.swift AthleteContractsCard | all | ids contract.row, athlete.groupEnrollment, contracts.add | part (Mac): lines on the card; contract page with Revenue & Clients |
+| ATH-012 | Contracts card: Attendance History link | action | AthleteContractsCard | all | id athlete.attendanceHistory | done (Mac): Attendance on the card |
+| ATH-013 | Reminders card (tagged reminders, one-line add) | action | StudentRemindersCard (Views/Components) | all | | done (Mac) |
+| ATH-014 | Skill growth card (sparklines per skill) | state | SkillGrowthCard | all | | done (Mac): start mark + change per skill |
 | ATH-015 | Shooting in games card (%, made/taken, last five) | state | Students/ShootingProfileSection.swift AthleteGameShootingCard | all | id athlete.gameShooting | open |
 | ATH-016 | Shooting section: shot chart card (All sessions / Last session) + trend graph 3PT·2PT·FT | state | ShootingProfileSection + ShootingTrendView | all | ids athlete.shooting, athlete.shootingTrend | open |
 | ATH-017 | Shot chart card → full screen (scope, colour By % / own average) → Share image | export | Students/AthleteShotChart.swift | all | `shotChart.scope`, `shotChart.colour`; id shotChart.share | open |
@@ -577,11 +577,11 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | ATH-019 | Guide ratings section | state | GuideRatingsProfileSection (Views/Guide) | all | | open |
 | ATH-020 | Media vault card (Photos-indexed photos/videos, + add, Post) | action | AthleteMediaCard (Views/Components/AthleteMediaViews.swift) | all | other ledger lists internals | open |
 | ATH-021 | Team workout section | state | TeamWorkoutProfileSection (Views/Hub) | all | | open |
-| ATH-022 | Coach notes, parent/guardian (tel link, WeChat), second guardian (tel) | action | notesSection / parentSection | all | id athlete.secondGuardian | open |
-| ATH-023 | Contact with the family card (last contacts, Log) | action | ParentContactCard (Views/Components/AthleteSafetyViews.swift) | all | | open |
-| ATH-024 | About this athlete: private/excluded from export, origin bundle, Version History (count) | action | StudentDetailView.swift AboutAthleteCard | all | | open |
-| ATH-025 | Version history sheet: revisions, Restore (confirm) | screen | StudentDetailView.swift StudentVersionHistorySheet | all | restoreStudent | open |
-| ATH-026 | DEAD: InfoRow, SectionHeader only used internally; ContentUnavailableViewCompat | state | StudentDetailView.swift | — | InfoRow DEAD | open |
+| ATH-022 | Coach notes, parent/guardian (tel link, WeChat), second guardian (tel) | action | notesSection / parentSection | all | id athlete.secondGuardian | done (Mac) |
+| ATH-023 | Contact with the family card (last contacts, Log) | action | ParentContactCard (Views/Components/AthleteSafetyViews.swift) | all | | done (Mac): Log Contact… |
+| ATH-024 | About this athlete: private/excluded from export, origin bundle, Version History (count) | action | StudentDetailView.swift AboutAthleteCard | all | | done (Mac) |
+| ATH-025 | Version history sheet: revisions, Restore (confirm) | screen | StudentDetailView.swift StudentVersionHistorySheet | all | restoreStudent | done (Mac) |
+| ATH-026 | DEAD: InfoRow, SectionHeader only used internally; ContentUnavailableViewCompat | state | StudentDetailView.swift | — | InfoRow DEAD | dropped |
 
 ## Athletes · contracts and attendance
 
@@ -598,25 +598,25 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | CON-009 | Used with no session on record → Refund | action | ContractPage | all | id contract.unresolved(.refund) | open |
 | CON-010 | Attendance row long-press: mark menu + "Return the session to the balance" | menu | Students/AthleteAttendanceViews.swift | all | id attendance.row | open |
 | CON-011 | Edit terms sheet: kind picker, start/purchase/joined dates, bundle size 1–50, prepaid sessions toggle + left 0–500, counts for (class/shared), price per session (number pad), payments add (amount, date), travel fee + basis, notes, Delete (confirm says what goes), Save/Cancel | screen | Students/AddEditContractSheet.swift | all | saves in place; ids contract.price/.payment/.travel/.delete | open |
-| CON-012 | Attendance History page: period menu, summary (Attended/Excused/Absent/Not marked, rate), Show filter, month sections with editable rows | screen | Students/AttendedSessionsListView.swift | all | ids attendance.range, attendance.show, attendance.summary | open |
+| CON-012 | Attendance History page: period menu, summary (Attended/Excused/Absent/Not marked, rate), Show filter, month sections with editable rows | screen | Students/AttendedSessionsListView.swift | all | ids attendance.range, attendance.show, attendance.summary | part (Mac): the card lists every session with its mark; no period / filter yet |
 | CON-013 | Document share sheet (UIActivityViewController for a file URL) | export | Students/DocumentShareSheet.swift | all | | open |
 
 ## Athletes · Add / Edit athlete
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| EDA-001 | Add/Edit Athlete page (Cancel/Save) | screen | Students/AddStudentView.swift EditStudentView | all | create mode = fresh record; Chinese name alone ok | open |
-| EDA-002 | Profile photo: Take Photo (masked back camera) / Choose from Library dialog | action | profilePhotoSection + confirmationDialog | all | ProfilePhotoCamera / ImagePicker | open |
-| EDA-003 | After capture: background picker (Cut out / Original over level colour) | screen | ProfileBackgroundPicker (Views/Components) | all | Vision device-only | open |
-| EDA-004 | Remove Background (existing photo), Remove photo | action | profilePhotoSection | all | id editStudent.removeBackground | open |
+| EDA-001 | Add/Edit Athlete page (Cancel/Save) | screen | Students/AddStudentView.swift EditStudentView | all | create mode = fresh record; Chinese name alone ok | done (Mac): edit in place + New Athlete sheet |
+| EDA-002 | Profile photo: Take Photo (masked back camera) / Choose from Library dialog | action | profilePhotoSection + confirmationDialog | all | ProfilePhotoCamera / ImagePicker | done (Mac): file / Photos / drop (no camera) |
+| EDA-003 | After capture: background picker (Cut out / Original over level colour) | screen | ProfileBackgroundPicker (Views/Components) | all | Vision device-only | done (Mac): cut out on import when Remove Photo Backgrounds is on |
+| EDA-004 | Remove Background (existing photo), Remove photo | action | profilePhotoSection | all | id editStudent.removeBackground | done (Mac) |
 | EDA-005 | Drawn face row → face builder; "Use instead of the photo · <places>" popover (places toggles, All/None) | action | drawnFaceSection | all | ids editStudent.drawnFace, editStudent.facePlaces | open |
-| EDA-006 | Name, Chinese name, School Grade menu (K/Primary/Secondary, Clear) | action | basicInfoSection | all | Student.setSchoolGrade | open |
-| EDA-007 | Organization card: picker (new) / Move… sheet (existing) | action | organizationCard | all (two orgs) | ids editStudent.organization/.moveOrganization | open |
-| EDA-008 | Parent/Guardian (expandable): name, relationship chips, phone, email, WeChat; second guardian name + phone | action | parentInfoSection | all | id editStudent.parent2.name | open |
-| EDA-009 | Health and safety: medical note | action | health section | all | id editStudent.medical | open |
-| EDA-010 | Sharing: Exclude from organization exports toggle | setting | sharingSection | all | | open |
-| EDA-011 | Delete Athlete (confirm lists what goes) | action | deleteAthleteSection | all | id athlete.delete | open |
-| EDA-012 | DEAD: assignmentSection (category/coach/class menus); CameraPicker used only by RollCallPhotoSheet | state | AddStudentView.swift | — | DEAD | open |
+| EDA-006 | Name, Chinese name, School Grade menu (K/Primary/Secondary, Clear) | action | basicInfoSection | all | Student.setSchoolGrade | done (Mac) |
+| EDA-007 | Organization card: picker (new) / Move… sheet (existing) | action | organizationCard | all (two orgs) | ids editStudent.organization/.moveOrganization | part (Mac): new athletes take the organization shown; Move later |
+| EDA-008 | Parent/Guardian (expandable): name, relationship chips, phone, email, WeChat; second guardian name + phone | action | parentInfoSection | all | id editStudent.parent2.name | done (Mac) |
+| EDA-009 | Health and safety: medical note | action | health section | all | id editStudent.medical | done (Mac) |
+| EDA-010 | Sharing: Exclude from organization exports toggle | setting | sharingSection | all | | done (Mac) |
+| EDA-011 | Delete Athlete (confirm lists what goes) | action | deleteAthleteSection | all | id athlete.delete | done (Mac) |
+| EDA-012 | DEAD: assignmentSection (category/coach/class menus); CameraPicker used only by RollCallPhotoSheet | state | AddStudentView.swift | — | DEAD | dropped |
 
 ## Settings · profile (iPhone/iPad sheet; Mac Settings window)
 

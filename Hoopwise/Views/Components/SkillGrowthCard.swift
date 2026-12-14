@@ -6,27 +6,6 @@ import SwiftUI
 // (SkillsEvaluation.history): where each skill started, where it stands, and
 // the line between. On the athlete profile.
 
-/// One skill's path, pure — also what the progress report prints.
-nonisolated struct SkillGrowthRow: Identifiable, Hashable, Sendable {
-    let axis: DrillAttribute
-    let first: Int
-    let now: Int
-    let ratings: [Int]
-    var id: String { axis.rawValue }
-    var change: Int { now - first }
-
-    /// Every skill rated at both ends, biggest gain first (ties in the
-    /// octagon's order).
-    static func rows(_ skills: SkillsEvaluation) -> [SkillGrowthRow] {
-        guard skills.baseline != nil else { return [] }
-        return DrillAttribute.allCases.compactMap { axis -> SkillGrowthRow? in
-            let series = skills.series(axis).map(\.rating)
-            guard let first = series.first, let now = skills.rating(axis), series.count >= 2 else { return nil }
-            return SkillGrowthRow(axis: axis, first: first, now: now, ratings: series)
-        }
-    }
-}
-
 struct SkillGrowthCard: View {
     @EnvironmentObject private var dataManager: DataManager
     let studentId: UUID
