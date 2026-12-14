@@ -9,6 +9,7 @@ struct HoopwiseCommands: Commands {
     @FocusedValue(\.windowModel) private var window
     @FocusedValue(\.calendarCommands) private var calendar
     @FocusedValue(\.athleteCommands) private var athlete
+    @FocusedValue(\.playLibraryCommands) private var playLibrary
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
@@ -31,6 +32,11 @@ struct HoopwiseCommands: Commands {
             Button(tr("New Class…", "新建训练班…")) { window?.go(.place(.classes)); window?.pendingNewClass = true }
                 .keyboardShortcut("c", modifiers: [.command, .control])
                 .disabled(window == nil)
+            Button(tr("New Play…", "新建战术…")) {
+                if let playLibrary { playLibrary.new() } else { window?.go(.place(.plays)); window?.pendingNewPlay = true }
+            }
+            .keyboardShortcut("p", modifiers: [.command, .control])
+            .disabled(window == nil && playLibrary == nil)
             Divider()
             Button(tr("New Window", "新建窗口")) { openWindow(id: HoopwiseMacApp.mainWindowId) }
                 .keyboardShortcut("n", modifiers: [.command, .option])

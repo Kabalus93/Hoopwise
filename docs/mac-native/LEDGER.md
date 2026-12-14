@@ -1180,73 +1180,73 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| PLY-001 | Plays library (title "Plays") | screen | Views/Plays/JournalPlaysScreen.swift:47 `JournalPlaysScreen` | all | 1 / 2 (≥680) / 3 (≥1080) / 4 (Mac ≥1500) columns | open |
-| PLY-002 | Filter dropdown "All plays 25 ⌄": All plays · OFFENSE (All offense + groups) · DEFENSE (All defense + groups) · Other, with counts | menu | JournalPlaysScreen.swift:192 `plays.filter`, `plays.filter.<key>` | all | pinned bar on iPhone/iPad, scrolls with page on Mac | open |
-| PLY-003 | All view: Offense / Defense big titles (tap = that half) and group headers with descriptions (tap = that group) | action | JournalPlaysScreen.swift:263,303 `plays.side.header.*`, `plays.group.header.*` | all | groups: Transition, Set series, Triggers, Actions, Concepts, Motion, Against a zone, Dead ball · Man, Zone, Press · Other | open |
-| PLY-004 | Phone: group split under kind headers; columns: cards name their kind | state | JournalPlaysScreen.swift ~330 | all | | open |
-| PLY-005 | Search plays (name, situation, concept) across library | action | JournalPlaysScreen.swift:126 | all | ContentUnavailableView.search | open |
-| PLY-006 | Play row/card (thumbnail of first step, name, contents: steps · wrinkles · variations, film mark + count when footage) → play page | action | JournalPlaysScreen.swift:409,628,672 `plays.row.<key>` | all | JournalPlayThumbnail | open |
-| PLY-007 | Row context menu: Move to (grouped kinds) | menu | JournalPlaysScreen.swift:419,430 | all | sets category, Undo | open |
-| PLY-008 | Row context menu: Delete play → confirm (undo toast a few seconds) | action | JournalPlaysScreen.swift:421,159 | all | JUndoToastView | open |
-| PLY-009 | ⋯ menu: Play drawing style (HoopWise / Classic) | setting | JournalPlaysScreen.swift:133 `PlayThemeMenu` | all | `plays.theme` | open |
-| PLY-010 | ⋯ menu: Add the starter plays again → result alert | action | JournalPlaysScreen.swift:136,166 | all | seven starters in app language | open |
-| PLY-011 | New play (toolbar) | action | JournalPlaysScreen.swift:144 `plays.new` | all | | open |
-| PLY-012 | File ▸ New Play menu command | shortcut | JournalPlaysScreen.swift:150 `.onMacMenu(.newPlay)` | Mac-catalyst | | open (Mac today) |
-| PLY-013 | Empty group: New play (starts in that group) | action | JournalPlaysScreen.swift:479 `plays.group.empty.new` | all | | open |
-| PLY-014 | Empty library: Add the starter plays | state | JournalPlaysScreen.swift:520 | all | | open |
-| PLY-015 | Footnote "N plays placed by their name" | state | JournalPlaysScreen.swift:499 `plays.placedByName` | all | | open |
-| PLY-016 | Undo toast "Play deleted · Undo" | action | Views/Plays/JournalPlaysDesign.swift:244 `JUndoToastView` | all | | open |
-| PLY-020 | New play sheet: name, "What it does" kind picker (grouped, fills from name), court Half/Full, Cancel/Create | screen | Views/Plays/JournalPlayEditors.swift:6 `JournalNewPlaySheet`, `plays.kindPicker` | all | also from Coach board with a drawing | open |
-| PLY-021 | Play details sheet: name, kind, court (converts), when you run it, the idea, source, source URL | screen | JournalPlayEditors.swift:86 `JournalPlayDetailsSheet` | all | | open |
-| PLY-022 | Part sheet (new / rename wrinkle or variation): name, one-line notes | screen | JournalPlayEditors.swift:138 `JournalPlayPartSheet` | all | | open |
+| PLY-001 | Plays library (title "Plays") | screen | Views/Plays/JournalPlaysScreen.swift:47 `JournalPlaysScreen` | all | 1 / 2 (≥680) / 3 (≥1080) / 4 (Mac ≥1500) columns | done (Mac): grid / list |
+| PLY-002 | Filter dropdown "All plays 25 ⌄": All plays · OFFENSE (All offense + groups) · DEFENSE (All defense + groups) · Other, with counts | menu | JournalPlaysScreen.swift:192 `plays.filter`, `plays.filter.<key>` | all | pinned bar on iPhone/iPad, scrolls with page on Mac | done (Mac): toolbar menu with counts |
+| PLY-003 | All view: Offense / Defense big titles (tap = that half) and group headers with descriptions (tap = that group) | action | JournalPlaysScreen.swift:263,303 `plays.side.header.*`, `plays.group.header.*` | all | groups: Transition, Set series, Triggers, Actions, Concepts, Motion, Against a zone, Dead ball · Man, Zone, Press · Other | done (Mac): side titles, group headers with blurbs |
+| PLY-004 | Phone: group split under kind headers; columns: cards name their kind | state | JournalPlaysScreen.swift ~330 | all | | done (Mac): tiles name their kind where a shelf holds several |
+| PLY-005 | Search plays (name, situation, concept) across library | action | JournalPlaysScreen.swift:126 | all | ContentUnavailableView.search | done (Mac) |
+| PLY-006 | Play row/card (thumbnail of first step, name, contents: steps · wrinkles · variations, film mark + count when footage) → play page | action | JournalPlaysScreen.swift:409,628,672 `plays.row.<key>` | all | JournalPlayThumbnail | done (Mac): tile and row; hover plays the first step |
+| PLY-007 | Row context menu: Move to (grouped kinds) | menu | JournalPlaysScreen.swift:419,430 | all | sets category, Undo | done (Mac): right-click Move to ▸, undo |
+| PLY-008 | Row context menu: Delete play → confirm (undo toast a few seconds) | action | JournalPlaysScreen.swift:421,159 | all | JUndoToastView | done (Mac): confirm; ⌘Z restores |
+| PLY-009 | ⋯ menu: Play drawing style (HoopWise / Classic) | setting | JournalPlaysScreen.swift:133 `PlayThemeMenu` | all | `plays.theme` | done (Mac): View Options and Play ▸ Drawing Style |
+| PLY-010 | ⋯ menu: Add the starter plays again → result alert | action | JournalPlaysScreen.swift:136,166 | all | seven starters in app language | done (Mac) |
+| PLY-011 | New play (toolbar) | action | JournalPlaysScreen.swift:144 `plays.new` | all | | done (Mac) |
+| PLY-012 | File ▸ New Play menu command | shortcut | JournalPlaysScreen.swift:150 `.onMacMenu(.newPlay)` | Mac-catalyst | | done (Mac): File ▸ New Play… ⌃⌘P |
+| PLY-013 | Empty group: New play (starts in that group) | action | JournalPlaysScreen.swift:479 `plays.group.empty.new` | all | | done (Mac): New Play starts in the group shown |
+| PLY-014 | Empty library: Add the starter plays | state | JournalPlaysScreen.swift:520 | all | | done (Mac) |
+| PLY-015 | Footnote "N plays placed by their name" | state | JournalPlaysScreen.swift:499 `plays.placedByName` | all | | done (Mac) |
+| PLY-016 | Undo toast "Play deleted · Undo" | action | Views/Plays/JournalPlaysDesign.swift:244 `JUndoToastView` | all | | done (Mac): Edit ▸ Undo instead of a toast |
+| PLY-020 | New play sheet: name, "What it does" kind picker (grouped, fills from name), court Half/Full, Cancel/Create | screen | Views/Plays/JournalPlayEditors.swift:6 `JournalNewPlaySheet`, `plays.kindPicker` | all | also from Coach board with a drawing | done (Mac) |
+| PLY-021 | Play details sheet: name, kind, court (converts), when you run it, the idea, source, source URL | screen | JournalPlayEditors.swift:86 `JournalPlayDetailsSheet` | all | | done (Mac) |
+| PLY-022 | Part sheet (new / rename wrinkle or variation): name, one-line notes | screen | JournalPlayEditors.swift:138 `JournalPlayPartSheet` | all | | done (Mac) |
 
 ## Plays · Play page
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| PLY-030 | Play page: hero step player, game footage, reels sent, about, wrinkles, variations, source | screen | Views/Plays/JournalPlayScreen.swift:14 | all | also opened with teamId (faces/follow) | open |
-| PLY-031 | Hero = step player (caption, Step N of M, court fitted to window, ‹ ▶ ›, step text); undrawn play = Draw hero → study screen editing first step | screen | JournalPlayScreen.swift:296–327 `plays.hero` | all | | open |
-| PLY-032 | Hero context menu Rename | action | JournalPlayScreen.swift:287,328 | all | | open |
-| PLY-033 | Toolbar: Legend (sheet) | action | JournalPlayScreen.swift:90 | all | JournalPlayLegendSheet | open |
+| PLY-030 | Play page: hero step player, game footage, reels sent, about, wrinkles, variations, source | screen | Views/Plays/JournalPlayScreen.swift:14 | all | also opened with teamId (faces/follow) | done (Mac): reels with Film |
+| PLY-031 | Hero = step player (caption, Step N of M, court fitted to window, ‹ ▶ ›, step text); undrawn play = Draw hero → study screen editing first step | screen | JournalPlayScreen.swift:296–327 `plays.hero` | all | | done (Mac): undrawn play opens on its step (drawing with the editor) |
+| PLY-032 | Hero context menu Rename | action | JournalPlayScreen.swift:287,328 | all | | done (Mac): part right-click Rename |
+| PLY-033 | Toolbar: Legend (sheet) | action | JournalPlayScreen.swift:90 | all | JournalPlayLegendSheet | done (Mac): popover |
 | PLY-034 | Toolbar: Draw this step (pencil) → step editor full-screen on that step | action | JournalPlayScreen.swift:93,123 | all | | open |
-| PLY-035 | ⋯ Edit details | action | JournalPlayScreen.swift:187 | all | | open |
-| PLY-036 | ⋯ Play drawing style | setting | JournalPlayScreen.swift:190 | all | | open |
-| PLY-037 | ⋯ Advantage map toggle | setting | JournalPlayScreen.swift:192 `plays.advantageMap.menu` | all | `plays.advantageMap` device setting | open |
+| PLY-035 | ⋯ Edit details | action | JournalPlayScreen.swift:187 | all | | done (Mac): ⌘L |
+| PLY-036 | ⋯ Play drawing style | setting | JournalPlayScreen.swift:190 | all | | done (Mac) |
+| PLY-037 | ⋯ Advantage map toggle | setting | JournalPlayScreen.swift:192 `plays.advantageMap.menu` | all | `plays.advantageMap` device setting | done (Mac): View Options |
 | PLY-038 | ⋯ Edit steps → step screen (add/move/delete) | action | JournalPlayScreen.swift:197 | all | | open |
-| PLY-039 | ⋯ Show this step on Home / Remove from Home | action | JournalPlayScreen.swift:203,207 `plays.pinStep` | all | `home.play.pinned` | open |
+| PLY-039 | ⋯ Show this step on Home / Remove from Home | action | JournalPlayScreen.swift:203,207 `plays.pinStep` | all | `home.play.pinned` | done (Mac): Show This Step on Today |
 | PLY-040 | ⋯ Export play sheet → PlaySheetShareSheet | export | JournalPlayScreen.swift:217 `plays.exportSheet` | all | | open |
-| PLY-041 | ⋯ Add a wrinkle / Add a variation | action | JournalPlayScreen.swift:223,226 | all | | open |
-| PLY-042 | ⋯ Delete play → confirm (undo toast) | action | JournalPlayScreen.swift:230,139 | all | | open |
-| PLY-043 | "When and the idea" summary card → details sheet | action | JournalPlayScreen.swift:349 | all | | open |
-| PLY-044 | Wrinkle / variation rows → study screen autoplaying | action | JournalPlayScreen.swift:379 `plays.part.<kind>.<i>` | all | | open |
-| PLY-045 | Part context menu: Rename, Move up, Move down, Delete (confirm) | menu | JournalPlayScreen.swift:396–409,144 | all | | open |
-| PLY-046 | GAME FOOTAGE card (ClipsCard owner .play) | screen | JournalPlayScreen.swift:68 | all | see CMP clips | open |
+| PLY-041 | ⋯ Add a wrinkle / Add a variation | action | JournalPlayScreen.swift:223,226 | all | | done (Mac) |
+| PLY-042 | ⋯ Delete play → confirm (undo toast) | action | JournalPlayScreen.swift:230,139 | all | | done (Mac) |
+| PLY-043 | "When and the idea" summary card → details sheet | action | JournalPlayScreen.swift:349 | all | | done (Mac): facts beside the court |
+| PLY-044 | Wrinkle / variation rows → study screen autoplaying | action | JournalPlayScreen.swift:379 `plays.part.<kind>.<i>` | all | | done (Mac): a part plays in place |
+| PLY-045 | Part context menu: Rename, Move up, Move down, Delete (confirm) | menu | JournalPlayScreen.swift:396–409,144 | all | | done (Mac) |
+| PLY-046 | GAME FOOTAGE card (ClipsCard owner .play) | screen | JournalPlayScreen.swift:68 | all | see CMP clips | done (Mac): ClipsList |
 | PLY-047 | REELS card | screen | JournalPlayScreen.swift:72 | all | FLM-097 | open |
 | PLY-048 | Team cast bar when opened from a team (see PLY-080) | screen | JournalPlayScreen.swift | all | | open |
-| PLY-049 | Records play opened (Home "Last studied") | state | JournalPlayScreen.swift | all | PlayActivity device-local | open |
+| PLY-049 | Records play opened (Home "Last studied") | state | JournalPlayScreen.swift | all | PlayActivity device-local | done (Mac) |
 
 ## Plays · Step screen (study)
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| PLY-050 | Step screen for a part (step player full page) | screen | Views/Plays/JournalPlayStudyScreen.swift:7 | all | | open |
-| PLY-051 | Empty part: Add a step | state | JournalPlayStudyScreen.swift:50 | all | | open |
-| PLY-052 | Legend button; Edit (pencil) step → step editor | action | JournalPlayStudyScreen.swift:73,80 | all | | open |
-| PLY-053 | ⋯ Add a step after this one, Move step earlier/later, Rename part, Delete step (confirm, undo) | menu | JournalPlayStudyScreen.swift:114–133 | all | | open |
-| PLY-054 | Legend sheet (line kinds, end spot, key action; Classic drops End spot) | screen | JournalPlayStudyScreen.swift:188, JournalPlayCourt.swift:1083 `JournalPlayLegend` | all | | open |
+| PLY-050 | Step screen for a part (step player full page) | screen | Views/Plays/JournalPlayStudyScreen.swift:7 | all | | done (Mac): the steps strip on the play page |
+| PLY-051 | Empty part: Add a step | state | JournalPlayStudyScreen.swift:50 | all | | done (Mac) |
+| PLY-052 | Legend button; Edit (pencil) step → step editor | action | JournalPlayStudyScreen.swift:73,80 | all | | part (Mac): legend; drawing with the editor |
+| PLY-053 | ⋯ Add a step after this one, Move step earlier/later, Rename part, Delete step (confirm, undo) | menu | JournalPlayStudyScreen.swift:114–133 | all | | done (Mac): strip right-click; caption / words in place |
+| PLY-054 | Legend sheet (line kinds, end spot, key action; Classic drops End spot) | screen | JournalPlayStudyScreen.swift:188, JournalPlayCourt.swift:1083 `JournalPlayLegend` | all | | done (Mac) |
 
 ## Plays · Step player (viewer)
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| PLY-060 | Step player: caption, Step N of M, court, ‹ ▶ ›, step's text; swipe steps; VoiceOver adjustable | screen | Views/Plays/JournalPlayStepPlayer.swift:16 | all | Used by play page, step screen, drill drawings, team breakdown, home card; `init(drawing:)` for values | open |
-| PLY-061 | Play / Pause playback (timeline in drawing order, defense simulated) | action | JournalPlayStepPlayer.swift:305 `plays.player.play` | all | | open |
-| PLY-062 | Previous / Next step | action | JournalPlayStepPlayer.swift ~303 | all | | open |
-| PLY-063 | Scrub bar for the whole play (ticks per step; drag holds frame; ▶ resumes from hold) | gesture | Views/Plays/PlayScrubBar.swift:37 `plays.scrub` | all | VoiceOver adjustable ±5 % | open |
+| PLY-060 | Step player: caption, Step N of M, court, ‹ ▶ ›, step's text; swipe steps; VoiceOver adjustable | screen | Views/Plays/JournalPlayStepPlayer.swift:16 | all | Used by play page, step screen, drill drawings, team breakdown, home card; `init(drawing:)` for values | done (Mac): PlayPlayer |
+| PLY-061 | Play / Pause playback (timeline in drawing order, defense simulated) | action | JournalPlayStepPlayer.swift:305 `plays.player.play` | all | | done (Mac): Space, ⌘↩ |
+| PLY-062 | Previous / Next step | action | JournalPlayStepPlayer.swift ~303 | all | | done (Mac): ← →, ⌥⌘← → |
+| PLY-063 | Scrub bar for the whole play (ticks per step; drag holds frame; ▶ resumes from hold) | gesture | Views/Plays/PlayScrubBar.swift:37 `plays.scrub` | all | VoiceOver adjustable ±5 % | done (Mac): shared PlayScrubBar |
 | PLY-064 | Apple Pencil mark-up ink over each step (red pen, never saved); double-tap/squeeze = eraser | gesture | Views/Plays/PlayInkLayer.swift | iPad | PencilKit `.pencilOnly`; fingers still page | dropped |
 | PLY-065 | Clear ink / Reset ink button | action | JournalPlayStepPlayer.swift:187 `plays.player.clearInk` | iPad | | open (Mac form) |
 | PLY-066 | Scribble toggle: court shows formation; strokes read 2 s after rest → cut / pass / dribble / screen; replays batches; hint line | action | JournalPlayStepPlayer.swift:213 `plays.player.scribble` | iPad (not Mac) | JournalPlayScribble | dropped |
-| PLY-067 | Advantage map heat overlay during playback | state | PlayBubbles env `playShowsAdvantage` | all | when `plays.advantageMap` on | open |
+| PLY-067 | Advantage map heat overlay during playback | state | PlayBubbles env `playShowsAdvantage` | all | when `plays.advantageMap` on | done (Mac) |
 
 ## Plays · Team cast, play sheets, assigning people
 

@@ -286,7 +286,7 @@ struct JournalPlayDiagramView: View {
             draw(in: &context, scale: s)
             if showsInk, let ink = diagram.ink,
                let image = PlayInkImages.image(ink, scale: s, size: size) {
-                context.draw(Image(uiImage: image), in: CGRect(origin: .zero, size: size))
+                context.draw(Image(platformImage: image), in: CGRect(origin: .zero, size: size))
             }
         }
         // Classic is printed matter: its colours never follow dark mode.
@@ -659,7 +659,7 @@ struct JournalPlayDiagramView: View {
             let w = image.size.width, h = image.size.height
             let side = max(w, h) > 0 ? 2 * rb / min(w, h) : 1
             let drawn = CGSize(width: w * side, height: h * side)
-            clipped.draw(Image(uiImage: image).resizable(),
+            clipped.draw(Image(platformImage: image).resizable(),
                          in: CGRect(x: c.x - drawn.width / 2, y: c.y - drawn.height / 2, width: drawn.width, height: drawn.height))
         } else {
             context.draw(Text(verbatim: bubble.initials)

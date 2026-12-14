@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session done for its slot; Calendar done; next Athletes |
+| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays in progress (library + play page done; editor next) |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -267,3 +267,32 @@ commit that builds and passes (D7).
 - Open: Manage phases (reorder), Plan a
   cycle, the Guide card, Skill Targets, Parent Guide, Print Player Cards,
   Training level, clean up duplicates, move organization.
+
+## Step 4 · Plays (14 Dec 2026)
+
+- Lifted to Shared/Plays (iPhone draws the same views, values unchanged): the
+  court renderer (JournalPlayCourt — JournalPlayDiagramView, legend, marks),
+  the play tokens (JSpacing … JPalette, JCategory — PlatformColor on the Mac),
+  PlayBubble and the courts' environment, PlayInkImages (PKDrawing on both),
+  PlayScrub + PlayScrubBar, the contents line, thumbnail and the kind / court
+  pickers.
+- Mac: the Plays place (⌘7). LIBRARY: Grid (shelves Offense / Defense / Other
+  by group with their blurbs, large drawings, hovering a tile plays its
+  first step) or List (a column beside the play); the toolbar's menu shows
+  one half or one group with counts; search; right-click Open · Move to ▸ ·
+  Delete (⌘Z restores parts and steps); View Options (drawing style,
+  advantage map, add the starter plays again); New Play (⌃⌘P, File ▸ New
+  Play…: name fills "What it does", court). PLAY PAGE: the step player fills
+  the page (caption, Step n of m, scrub bar through the whole play, ‹ ▶ ›;
+  Space, ← → on the court; Play ▸ menu ⌘↩, ⌥⌘← →), the steps as a strip
+  (add, move, delete — undoable), beside it the facts: kind, court, when, the
+  idea, this step's caption and words (edited in place), parts (play a
+  wrinkle / variation, rename, move, delete — undoable), game footage
+  (ClipsList), source; Legend popover; ⋯ Edit Details (⌘L), Show This Step
+  on Today, Add a Wrinkle / Variation, Delete Play. Below 720 pt the facts
+  fold behind Details.
+- Checked: self-test library (new play five out, steps added / moved /
+  deleted and back, wrinkle from the set, Move to, court converted, play
+  deleted and restored, cleaned up — 14 pass); evidence plays-*.png.
+- Open: the play editor window (drawing), play sheet export, the team cast
+  bar (with Teams), session plan plays (done on the Session page).

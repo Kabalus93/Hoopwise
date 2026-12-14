@@ -668,37 +668,3 @@ struct JournalPlayRow: View {
     }
 }
 
-/// "3 steps · 2 wrinkles · 2 variations".
-struct JournalPlayContents: View {
-    let play: JournalPlay
-
-    var body: some View {
-        let steps = play.conceptPart?.sortedSteps.count ?? 0
-        let wrinkles = play.parts(.wrinkle).count
-        let variations = play.parts(.variation).count
-        // Game footage filed on the play (PlayFootage.swift).
-        let clips = PlayFootageStore.shared.clips(for: play.planRef.key).count
-        let parts: [Text] = [
-            JText("\(steps) steps"),
-            wrinkles > 0 ? JText("\(wrinkles) wrinkles") : nil,
-            variations > 0 ? JText("\(variations) variations") : nil,
-            clips > 0 ? Text(Image(systemName: "film")) + Text(verbatim: " \(clips)") : nil,
-        ].compactMap { $0 }
-        return parts.dropFirst().reduce(parts[0]) { line, part in line + Text(verbatim: " · ") + part }
-    }
-}
-
-/// A diagram on its own white panel, like a figure in the game plan.
-struct JournalPlayThumbnail: View {
-    let diagram: JournalPlayDiagram?
-    let court: JournalCourtKind
-    var width: CGFloat = 84
-    var height: CGFloat = 72
-
-    var body: some View {
-        JournalPlayDiagramView(diagram: diagram ?? JournalPlayDiagram(), court: court, compact: true)
-            .padding(2)
-            .frame(width: width, height: height)
-            .background(JPalette.courtTile, in: .rect(cornerRadius: JRadius.tile - 4))
-    }
-}

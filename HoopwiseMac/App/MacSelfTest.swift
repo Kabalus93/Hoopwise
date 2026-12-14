@@ -675,6 +675,51 @@ enum MacSelfTest {
             check("cleaned up", !data.programs.contains { p in made.contains { $0.id == p.id } }
                   && !data.sessionEvents.contains { s in made.contains { $0.id == s.programId } })
 
+        case "library":
+            // The plays library's writes on the demo copy: a new play, steps
+            // added / moved / deleted and back, a wrinkle, Move to, delete and
+            // restore from the snapshot (what ⌘Z replays), the court converted.
+            let context = data.modelContainer.mainContext
+            func fetch() -> [JournalPlay] { (try? context.fetch(FetchDescriptor<JournalPlay>())) ?? [] }
+            let before = fetch().count
+            let play = JournalPlay.create(name: "Selftest Spain pick-and-roll", category: .action, court: .half, in: context)
+            try? context.save()
+            check("new play: concept + one step", play.conceptPart?.sortedSteps.count == 1 && fetch().count == before + 1)
+            check("starts five out", play.conceptPart?.sortedSteps.first?.diagram.offense.count == 5)
+            check("library order last", play.order == (fetch().map(\.order).max() ?? -1))
+            guard let concept = play.conceptPart, let first = concept.sortedSteps.first else { check("concept", false); break }
+            first.caption = "Entry"
+            let second = concept.addStep(after: first, in: context)
+            second.caption = "Screen"
+            let third = concept.addStep(after: second, in: context)
+            third.caption = "Roll"
+            check("three steps in order", concept.sortedSteps.map(\.caption) == ["Entry", "Screen", "Roll"])
+            check("a step starts where the last ended", second.diagram.actions.isEmpty)
+            concept.moveStep(third, by: -1)
+            check("move earlier", concept.sortedSteps.map(\.caption) == ["Entry", "Roll", "Screen"])
+            let snap = JournalPlayStepSnapshot(second)
+            context.delete(second); concept.renumberSteps(); try? context.save()
+            check("delete step", concept.sortedSteps.map(\.caption) == ["Entry", "Roll"])
+            _ = snap.restore(in: context, into: concept); try? context.save()
+            check("undo delete step", concept.sortedSteps.count == 3)
+            let wrinkle = play.addPart(.wrinkle, name: "Selftest twist", in: context)
+            try? context.save()
+            check("wrinkle starts from the concept's set, no lines",
+                  wrinkle.sortedSteps.count == 1 && wrinkle.sortedSteps[0].diagram.actions.isEmpty && play.parts(.wrinkle).count == 1)
+            play.category = .setSeries
+            check("move to set series", play.category == .setSeries && play.category.group == .sets)
+            play.changeCourt(to: .full)
+            check("court converted", play.court == .full && play.sortedParts.allSatisfy { $0.sortedSteps.allSatisfy { !$0.diagram.offense.isEmpty } })
+            let key = play.planRef.key
+            let whole = JournalPlaySnapshot(play)
+            context.delete(play); try? context.save()
+            check("delete play", !fetch().contains { $0.planRef.key == key })
+            whole.restore(in: context); try? context.save()
+            let back = fetch().first { $0.planRef.key == key }
+            check("undo delete play: parts and steps back", back?.sortedParts.count == 2 && back?.conceptPart?.sortedSteps.count == 3)
+            if let back { context.delete(back); try? context.save() }
+            check("cleaned up", fetch().count == before)
+
         case "shotchart":
             // The ten-zone map from sample numbers, drawn into ~/HoopwiseEvidence
             // (the demo season logs no tracked shooting).
