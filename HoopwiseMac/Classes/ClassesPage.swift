@@ -84,6 +84,11 @@ struct ClassesPage: View {
             NewClassSheet { program in selectedRaw = program.id.uuidString }
         }
         .onChange(of: model.pendingNewClass) { _, wanted in if wanted { model.pendingNewClass = false; creating = true } }
+        .takingOpen(model) { route in
+            guard case .program(let id) = route else { return false }
+            selectedRaw = id.uuidString
+            return true
+        }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button { creating = true } label: { Label(tr("New Class", "新建训练班"), systemImage: "plus") }

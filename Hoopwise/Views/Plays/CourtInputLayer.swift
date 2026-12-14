@@ -81,10 +81,8 @@ final class CourtInputView: UIView {
 
         addGestureRecognizer(UIHoverGestureRecognizer(target: self, action: #selector(hovered(_:))))
 
-        #if !targetEnvironment(macCatalyst)
         let pencil = UIPencilInteraction(delegate: self)
         addInteraction(pencil)
-        #endif
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
@@ -160,7 +158,6 @@ final class CourtInputView: UIView {
     }
 }
 
-#if !targetEnvironment(macCatalyst)
 extension CourtInputView: UIPencilInteractionDelegate {
     func pencilInteraction(_ interaction: UIPencilInteraction, didReceiveTap tap: UIPencilInteraction.Tap) {
         guard let shortcut = Self.shortcut(for: UIPencilInteraction.preferredTapAction) else { return }
@@ -182,4 +179,3 @@ extension CourtInputView: UIPencilInteractionDelegate {
         }
     }
 }
-#endif

@@ -23,8 +23,6 @@ struct CreateGameSheet: View {
     /// Players a side (2v2 … 5v5) — remembered between games.
     @AppStorage("game.playersPerSide") private var playersPerSide: Int = 5
     @Environment(\.horizontalSizeClass) private var sizeClass
-    /// A wide Mac window: settings and roster beside the teams (macLayout).
-    @State private var macWide = false
     @Environment(\.colorScheme) private var colorScheme
     /// The slot (or "roster") a drag is over, for its highlight.
     @State private var dropTargetKey: String?
@@ -174,11 +172,11 @@ struct CreateGameSheet: View {
         NavigationStack {
             ScrollView {
               Group {
-                if macWide { macLayout } else { stackedLayout }
+                stackedLayout
               }
-              .padding(.horizontal, macWide ? 28 : 20)
+              .padding(.horizontal, 20)
               .padding(.vertical, 16)
-              .frame(maxWidth: macWide ? 1700 : 860)
+              .frame(maxWidth: 860)
               .frame(maxWidth: .infinity)
               .coordinateSpace(name: Self.space)
               .simultaneousGesture(pageCarryGesture)
@@ -193,7 +191,6 @@ struct CreateGameSheet: View {
                 .allowsHitTesting(false)
             }
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { [geometry] in geometry.scrollFrame = $0 }
-            .onGeometryChange(for: Bool.self) { FilmRoom.isOn && $0.size.width >= 1000 } action: { macWide = $0 }
             .onScrollGeometryChange(for: CGRect.self) { $0.visibleRect } action: { old, rect in
                 geometry.visibleRect = rect
                 // The page moved under a carried player: keep it under the
@@ -303,95 +300,6 @@ struct CreateGameSheet: View {
                     .font(.subheadline)
             }
         }
-    }
-
-    private var macLayout: some View {
-        HStack(alignment: .top, spacing: 24) {
-            VStack(alignment: .leading, spacing: 22) {
-                settingsCard
-                if !isBattleRoyal {
-                    if commonBench { benchSection }
-                    unassignedSection
-                }
-                blockingCard
-            }
-            .frame(width: 430)
-            Group {
-                if isBattleRoyal { battleRoyalSection } else { macTeamsSection }
-            }
-            .frame(maxWidth: .infinity, alignment: .topLeading)
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("setup.macLayout")
-    }
-
-    private var macTeamsSection: some View {
-        let columns = teams.count <= 2 ? max(1, teams.count) : (teams.count == 3 ? 3 : 2)
-        let rows = stride(from: 0, to: teams.count, by: columns).map { Array($0..<min($0 + columns, teams.count)) }
-        return SetupCard {
-            VStack(spacing: 14) {
-                ForEach(rows, id: \.first) { row in
-                    HStack(alignment: .top, spacing: 14) {
-                        ForEach(row, id: \.self) { index in
-                            teamColumn(index: index, team: teams[index])
-                        }
-                        // A short last row keeps its columns the same width.
-                        ForEach(0..<(columns - row.count), id: \.self) { _ in Color.clear.frame(maxWidth: .infinity) }
-                    }
-                }
-            }
-            Divider()
-            if againstOpponent {
-                opponentCard
-            } else {
-                balanceVerdict
-                prediction
-                teamsButtons
-            }
-        } header: {
-            teamsHeader
-        }
-    }
-
-    /// One team as a column: its name, its starters, its bench, its octagon.
-    private func teamColumn(index: Int, team: GameTeam) -> some View {
-        let color = team.displayColor(for: colorScheme)
-        let sc = starterCount(index)
-        let starters = Array(team.playerIds.prefix(sc))
-        let bench = Array(team.playerIds.dropFirst(sc))
-        let benchSlots = max(2, bench.count + 1)
-        return VStack(alignment: .leading, spacing: 12) {
-            teamHeader(index: index, team: team, starters: starters, bench: bench)
-            Text(isChinese ? "首发" : "STARTERS")
-                .font(.caption2.weight(.bold)).kerning(0.8).foregroundStyle(.secondary)
-            FlowLayout(spacing: 8) {
-                ForEach(0..<playersPerSide, id: \.self) { i in
-                    slot(teamIndex: index, position: i, playerId: i < starters.count ? starters[i] : nil,
-                         color: color, starter: true)
-                }
-            }
-            if !commonBench {
-                Text(isChinese ? "替补" : "BENCH")
-                    .font(.caption2.weight(.bold)).kerning(0.8).foregroundStyle(.secondary)
-                FlowLayout(spacing: 8) {
-                    ForEach(0..<benchSlots, id: \.self) { j in
-                        slot(teamIndex: index, position: playersPerSide + j,
-                             playerId: j < bench.count ? bench[j] : nil, color: color, starter: false)
-                    }
-                }
-            }
-            teamOctagon(index: index, color: color, width: 230, height: 140)
-                .frame(maxWidth: .infinity)
-        }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .topLeading)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(color.opacity(0.07)))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(color.opacity(0.28), lineWidth: 1))
-        .contentShape(Rectangle())
-        .environment(\.photoBackdropOverride, GameTeamBackdrop.hex(for: team, on: teamBackdrop))
-        .dropTarget("team.\(index)")
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("setup.team.\(index)")
     }
 
     // MARK: - Sections

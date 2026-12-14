@@ -28,7 +28,7 @@ extension Image {
 // the native Mac. iOS keeps UIKit's own (PlatformImage is UIImage there), so
 // nothing the iPhone or iPad draws changes.
 
-#if os(macOS) && !targetEnvironment(macCatalyst)
+#if os(macOS)
 extension NSImage {
     convenience init(cgImage: CGImage) {
         self.init(cgImage: cgImage, size: NSSize(width: cgImage.width, height: cgImage.height))

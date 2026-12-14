@@ -86,7 +86,9 @@ struct BundleShareSheet: View {
 struct BundleImportSheet: View {
     @EnvironmentObject private var data: DataManager
     @Environment(\.dismiss) private var dismiss
-    @State private var picking = true
+    /// A file opened from Finder: read at once, no chooser.
+    var url: URL? = nil
+    @State private var picking = false
     @State private var plan: HoopwiseBundleImporter.ImportPlan?
     @State private var problem: String?
     @State private var done: String?
@@ -126,13 +128,17 @@ struct BundleImportSheet: View {
         .fileImporter(isPresented: $picking, allowedContentTypes: [.hoopwiseBundle, .json]) { result in
             switch result {
             case .failure(let error): problem = error.localizedDescription
-            case .success(let url):
-                let scoped = url.startAccessingSecurityScopedResource()
-                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-                do { plan = try HoopwiseBundleImporter(dataManager: data, organization: organization).analyze(url: url); problem = nil }
-                catch { problem = (error as? LocalizedError)?.errorDescription ?? "\(error)"; plan = nil }
+            case .success(let url): read(url)
             }
         }
+        .onAppear { if let url { read(url) } else { picking = true } }
+    }
+
+    private func read(_ url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        do { plan = try HoopwiseBundleImporter(dataManager: data, organization: organization).analyze(url: url); problem = nil }
+        catch { problem = (error as? LocalizedError)?.errorDescription ?? "\(error)"; plan = nil }
     }
 
     private func preview(_ plan: HoopwiseBundleImporter.ImportPlan) -> some View {

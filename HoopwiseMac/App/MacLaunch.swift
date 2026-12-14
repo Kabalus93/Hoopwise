@@ -8,6 +8,14 @@ final class MacLaunch {
     private(set) var ready = false
     private(set) var failure: String?
     private var started = false
+    private static var lastRefresh = Date()
+
+    /// At most once a minute when the app comes forward (APP-008).
+    static func refreshIfStale(_ data: DataManager) async {
+        guard Date().timeIntervalSince(lastRefresh) > 60 else { return }
+        lastRefresh = Date()
+        await data.refreshAllCaches()
+    }
 
     func start(data: DataManager) async {
         guard !started else { return }
@@ -27,6 +35,16 @@ final class MacLaunch {
         #endif
         ConnectorLauncher.startIfWanted(data: data)
         ready = true
+        // As on the iPhone and iPad (MainTabView), a little after launch: a
+        // coach's photo still showing its background is cut out once.
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(6))
+            await CoachPhotoCutout.run(data)
+        }
+        // Coming back to the app reloads what other devices changed.
+        NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
+            Task { @MainActor in await MacLaunch.refreshIfStale(data) }
+        }
         #if DEBUG
         MacDebugOpen.run(data: data)
         #endif
@@ -70,9 +88,13 @@ enum MacDebugOpen {
                 MacSettingsOpener.open()
             case "session":
                 let sessions = data.scoped.sessionEvents.sorted { $0.startTime < $1.startTime }
-                let pick = parts.count > 1 && parts[1] == "past"
-                    ? sessions.last { $0.startTime < Date() && !$0.actualAttendeeIds.isEmpty }
-                    : sessions.first { $0.startTime > Date() } ?? sessions.last
+                let which = parts.count > 1 ? parts[1] : ""
+                let pick: SessionEvent? = switch which {
+                case "past": sessions.last { $0.startTime < Date() && !$0.actualAttendeeIds.isEmpty }
+                case "gameday": sessions.first { $0.sessionType == .game && $0.startTime > Date() }
+                case "team": sessions.first { $0.sessionType == .teamPractice && $0.startTime > Date() } ?? sessions.last { $0.sessionType == .teamPractice }
+                default: sessions.first { $0.startTime > Date() } ?? sessions.last
+                }
                 if let pick { NotificationCenter.default.post(name: .macOpenRoute, object: MacRoute.session(pick.id)) }
             case "game":
                 // The newest session with a played game: its last game in a window.
@@ -106,14 +128,19 @@ enum MacOpenURL {
 
     /// Shows a route in the key main window, else in a window of its own.
     static func open(_ route: AppRoute) {
-        guard let mac = MacRoute(route) else { return }
-        NotificationCenter.default.post(name: .macOpenRoute, object: mac)
+        if let mac = MacRoute(route) {
+            NotificationCenter.default.post(name: .macOpenRoute, object: mac)
+        } else {
+            NotificationCenter.default.post(name: .macOpenAppRoute, object: route)
+        }
     }
 }
 
 extension Notification.Name {
     /// Object: a MacRoute. The key main window shows it.
     static let macOpenRoute = Notification.Name("macOpenRoute")
+    /// Object: an AppRoute a place shows (a class, a play, a coach…).
+    static let macOpenAppRoute = Notification.Name("macOpenAppRoute")
     /// Object: a MacRoute opened in a window of its own (DEBUG hooks).
     static let macOpenGameWindow = Notification.Name("macOpenGameWindow")
     static let macOpenCoachBoard = Notification.Name("macOpenCoachBoard")

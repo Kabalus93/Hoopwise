@@ -173,7 +173,6 @@ private struct StudyPlayerCard: View {
         .padding(16)
         .frame(maxWidth: .infinity, minHeight: 96, alignment: .leading)
         .contentShape(.rect(cornerRadius: 22))
-        .filmRoomHover(cornerRadius: 22)
     }
 }
 

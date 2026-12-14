@@ -78,6 +78,11 @@ struct PlaysPage: View {
                 grid
             }
         }
+        .takingOpen(model) { route in
+            guard case .play(let key) = route else { return false }
+            selectedKey = key
+            return true
+        }
         .navigationTitle(selected.map { $0.name } ?? tr("Plays", "战术"))
         .navigationSubtitle(tr("\(plays.count) plays", "\(plays.count) 个战术"))
         .searchable(text: $query, placement: .toolbar, prompt: Text(tr("Search plays", "搜索战术")))
@@ -203,6 +208,7 @@ struct PlaysPage: View {
                                 ForEach(shelf.items) { play in
                                     PlayTile(play: play, kind: shelf.kinds.count > 1 ? jp(play.category.label) : nil)
                                         .onTapGesture { selectedKey = play.planRef.key }
+                                        .draggable(PlanDrop.payload(.play(play.planRef)))
                                         .contextMenu { playMenu(play) }
                                 }
                             }

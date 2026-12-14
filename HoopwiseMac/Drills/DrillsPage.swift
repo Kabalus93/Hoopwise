@@ -153,6 +153,11 @@ struct DrillsPage: View {
                 }
             }
         }
+        .takingOpen(model) { route in
+            guard case .drill(let id) = route else { return false }
+            selectedRaw = id.uuidString
+            return true
+        }
         .navigationTitle(tr("Drills", "训练"))
         .navigationSubtitle(tr("\(drills.count) drills", "\(drills.count) 个训练"))
         .searchable(text: $query, placement: .toolbar, prompt: Text(tr("Search all drills — Return asks Claude", "搜索全部训练 — 回车请 Claude 找")))
@@ -196,6 +201,7 @@ struct DrillsPage: View {
                     ForEach(claude.matches, id: \.drillId) { pick in
                         if let d = data.drills.first(where: { $0.id == pick.drillId }) {
                             DrillRow(drill: d, why: pick.why).tag(d.id)
+                                .draggable(PlanDrop.payload(.drill(d.id)))
                         }
                     }
                 }
@@ -203,6 +209,7 @@ struct DrillsPage: View {
             Section(searching ? tr("Matches", "匹配") : filters.source.title) {
                 ForEach(drills) { d in
                     DrillRow(drill: d, skill: filters.skill).tag(d.id)
+                        .draggable(PlanDrop.payload(.drill(d.id)))
                         .contextMenu { rowMenu(d) }
                 }
             }

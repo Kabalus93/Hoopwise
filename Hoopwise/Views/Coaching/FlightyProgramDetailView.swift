@@ -135,7 +135,6 @@ struct FlightyProgramDetailView: View {
         return dayNames
     }
     
-    @State private var pageWidth: CGFloat = 0
     /// The roster shows its first rows and folds the rest (remembered on the
     /// device): eighteen cards pushed everything under them a screen down.
     @AppStorage("program.roster.showAll") private var showAllAthletes = false
@@ -187,31 +186,6 @@ struct FlightyProgramDetailView: View {
                 heroHeader
                 
                 // Content sections
-                if FilmRoom.isOn, pageWidth >= 860 {
-                    // The Mac: the plan (level, phases, their balance) beside
-                    // the people (athletes, who has outgrown the group).
-                    HStack(alignment: .top, spacing: 20) {
-                        VStack(spacing: 20) {
-                            ClassScheduleCard(program: program) { showingSessionsList = true }
-                            ClassInsightsCard(program: program)
-                            if showsGuide { GuideProgramCard(program: $program) }
-                            if showsPhases { phasesSection }
-                            PhaseCoverageCard(program: program)
-                            if showsLevel { ProgramLevelCard(program: $program, enrolledStudents: enrolledStudents) }
-                            if !program.objectives.isEmpty { objectivesSection }
-                        }
-                        .frame(maxWidth: .infinity)
-                        VStack(spacing: 20) {
-                            athletesSection
-                            GroupFitCard(program: program)
-                        }
-                        .frame(width: min(420, pageWidth * 0.38))
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.top, 20)
-                    .padding(.bottom, 60)
-                    .accessibilityIdentifier("program.macLayout")
-                } else {
                 VStack(spacing: 20) {
                     // The next session, how far the class is scheduled, more
                     // weeks (4 Dec 2026).
@@ -251,10 +225,8 @@ struct FlightyProgramDetailView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 20)
                 .padding(.bottom, 20)
-                }
             }
         }
-        .onGeometryChange(for: CGFloat.self) { ($0.size.width / 20).rounded() * 20 } action: { pageWidth = $0 }
         .filmRoomPage()
         .sheet(isPresented: $showingCyclePlanner) {
             CyclePlannerSheet(
@@ -344,12 +316,10 @@ struct FlightyProgramDetailView: View {
         .navigationDestination(isPresented: $showingManagePhases) {
             PhasesListView(program: program)
                 .environmentObject(dataManager)
-                .modifier(FilmRoomDestination())
         }
         .navigationDestination(isPresented: $showingSessionsList) {
             ProgramSessionsListView(program: program)
                 .environmentObject(dataManager)
-                .modifier(FilmRoomDestination())
         }
         .onAppear {
             selectedStudentIds = Set(program.enrolledStudentIds)
@@ -880,7 +850,7 @@ struct FlightyProgramDetailView: View {
                 // list always" — it stopped at six behind "View all").
                 let folds = enrolledStudents.count > Self.rosterPreview + 2
                 let shown = folds && !showAllAthletes ? Array(enrolledStudents.prefix(Self.rosterPreview)) : enrolledStudents
-                LazyVGrid(columns: FilmRoom.isOn && pageWidth >= 860 ? [GridItem(.flexible())] : [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                     ForEach(shown) { student in
                         NavigationLink(destination: StudentDetailView(student: student)) {
                             AthleteCard(student: student, accentColor: programColor)

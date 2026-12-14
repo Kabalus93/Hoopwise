@@ -70,6 +70,12 @@ struct RevenuePage: View {
                 LogSessionSheet(student: student, contract: contract, logging: true)
             }
         }
+        .takingOpen(model) { route in
+            guard case .privateClient(let id) = route else { return false }
+            selectedClient = id
+            inspectorShown = true
+            return true
+        }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button { if let selectedLine { logging = selectedLine } } label: {

@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 
-#if targetEnvironment(macCatalyst) || os(macOS)
+#if os(macOS)
 // MARK: - Claude Desktop connector: the tools (Mac only, November 2026)
 //
 // Luther: "a connector for me to tell Claude Desktop to do stuff in the app

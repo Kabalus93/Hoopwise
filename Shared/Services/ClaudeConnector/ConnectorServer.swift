@@ -1,7 +1,7 @@
 import Foundation
 import Network
 
-#if targetEnvironment(macCatalyst) || os(macOS)
+#if os(macOS)
 // MARK: - Claude Desktop connector: the server (Mac only, November 2026)
 //
 // The Mac app listens on 127.0.0.1 ONLY (never the network) and speaks MCP

@@ -29,17 +29,12 @@ enum BookSpread {
 
     /// Whether a window of this size is an open Duo's spread.
     static func isSpread(_ window: CGSize) -> Bool {
-        #if targetEnvironment(macCatalyst)
-        return false
-        #else
-        if FilmRoom.isOn { return false }
         #if DEBUG
         // HOOPWISE_BOOK_SPREAD=1 draws the spread on any simulator (to look
         // at it on the iPad mini); =0 turns it off on the Duo.
         if let forced = ProcessInfo.processInfo.environment["HOOPWISE_BOOK_SPREAD"] { return forced == "1" }
         #endif
         return window.width >= minimumWidth && heights.contains(window.height)
-        #endif
     }
 
     /// The window a page sits in, read by `BookSpreadReader` from the page's

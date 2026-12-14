@@ -13,7 +13,6 @@ struct TeamMediaBlock: View {
     let team: Team
     @EnvironmentObject var dataManager: DataManager
     @State private var picked: [PhotosPickerItem] = []
-    @State private var importingFiles = false
     @State private var opened: VaultPhoto?
     @State private var access = PhotoVault.hasAccess
     @State private var composing = false
@@ -37,7 +36,7 @@ struct TeamMediaBlock: View {
                     Text("· \(entries.count)").font(.caption2.weight(.bold)).monospaced().foregroundStyle(.pink)
                 }
                 Spacer()
-                VaultAddButton(picked: $picked, importingFiles: $importingFiles,
+                VaultAddButton(picked: $picked,
                                matching: .images, identifier: "team.media.add")
             }
             if entries.isEmpty {
@@ -75,7 +74,6 @@ struct TeamMediaBlock: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("team.media")
         .onChange(of: picked) { _, items in add(items) }
-        .vaultFileImport(isPresented: $importingFiles) { ids in file(ids) }
         .sheet(item: $opened) { entry in
             NavigationStack { TeamPhotoView(team: team, entry: entry) }
                 .environmentObject(dataManager)

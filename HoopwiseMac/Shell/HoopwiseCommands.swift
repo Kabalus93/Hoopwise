@@ -64,6 +64,12 @@ struct HoopwiseCommands: Commands {
             Button(tr("Search Everything…", "搜索全部…")) { window?.paletteShown = true }
                 .keyboardShortcut("k")
                 .disabled(window == nil)
+            Button(tr("Find Athlete…", "查找学员…")) {
+                window?.pendingFind = true
+                window?.go(.place(.athletes))
+            }
+            .keyboardShortcut("f", modifiers: [.command, .option])
+            .disabled(window == nil)
         }
 
         // VIEW ▸ the calendar's scale (enabled with the calendar in front).
@@ -115,6 +121,8 @@ struct HoopwiseCommands: Commands {
 
         // HELP
         CommandGroup(replacing: .help) {
+            Button(tr("Keyboard Shortcuts", "键盘快捷键")) { openWindow(id: ShortcutsWindow.id) }
+                .keyboardShortcut("/")
             Button(tr("Set Up Claude Desktop…", "设置 Claude Desktop…")) {
                 MacSettingsTab.requested = .claude
                 MacSettingsOpener.open()

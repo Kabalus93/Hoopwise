@@ -1,0 +1,2 @@
+	 Executed 955 tests, with 6 tests skipped and 0 failures (0 unexpected) in 84.044 (84.266) seconds
+** TEST SUCCEEDED **

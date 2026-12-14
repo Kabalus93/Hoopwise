@@ -362,8 +362,7 @@ struct LiveTeamPanel: View {
             let asking = stealAsk != nil && !opposingFloor.isEmpty
             let benchHeight: CGFloat = (bench.isEmpty ? 0 : 84) + (prompts.isEmpty ? 0 : 60) + (asking ? 62 : 0)
             // Tall enough for a thumb, never a slab (an iPad's height / 5).
-            // The Mac's window is taller: rows grow to fill it (type grows too).
-            let cap: CGFloat = court != nil ? (FilmRoom.isOn ? 260 : 190) : (FilmRoom.isOn ? 300 : 150)
+            let cap: CGFloat = court != nil ? 190 : 150
             let rowHeight = min(cap, max(56, (proxy.size.height - benchHeight - spacing * CGFloat(count - 1)) / CGFloat(count)))
             VStack(spacing: spacing) {
                 ForEach(orderedPlayers) { student in
@@ -926,9 +925,7 @@ struct LiveTeamPanel: View {
         } ?? false) || (subDrag.map { subTarget(at: $0.at) == student.id } ?? false)
         // A steal being dragged in from the other team's panel is over this row.
         let isStealTarget = stealBoard?.target == student.id
-        // On the Mac the row's photo and type follow its height (a tall
-        // window made 16 pt names on 190 pt rows).
-        let big = FilmRoom.isOn ? max(1, min(1.9, height / 110)) : 1
+        let big: CGFloat = 1
         let avatar = min(56 * big, height - 16)
         return HStack(spacing: 8) {
             // POINTS target — the whole left part of the row.
@@ -997,7 +994,7 @@ struct LiveTeamPanel: View {
                     statButton(.turnover, student)
                 }
             }
-            .frame(width: FilmRoom.isOn ? max(128, min(220, height * 0.95)) : 128, height: height)
+            .frame(width: 128, height: height)
         }
     }
 

@@ -35,6 +35,14 @@ struct FilmPage: View {
                 library
             }
         }
+        .takingOpen(model) { route in
+            switch route {
+            case .studyPlayer(let id): playerRaw = id.uuidString; return true
+            case .film(let id): openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: id, cut: nil)); return true
+            case .reel(let id): openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: id)); return true
+            default: return false
+            }
+        }
         .navigationTitle(openPlayer.flatMap { id in data.studyPlayers.first { $0.id == id }?.name } ?? tr("Film", "录像"))
         .toolbar {
             ToolbarItem(placement: .navigation) {

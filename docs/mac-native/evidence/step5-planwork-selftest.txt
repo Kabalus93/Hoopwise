@@ -1,0 +1,9 @@
+PASS payload round trip
+PASS drill dropped: Added to Warm-up
+PASS drill is in the stored plan
+PASS a second drop says already there
+PASS play dropped
+PASS a held session's plan is closed
+PASS game sheet: 1 page 595×842
+PASS game sheet words are text
+PASS game sheet picture

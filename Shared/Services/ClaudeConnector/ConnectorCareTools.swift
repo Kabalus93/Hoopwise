@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-#if targetEnvironment(macCatalyst) || os(macOS)
+#if os(macOS)
 // MARK: - Claude Desktop connector: putting things right (November 2026)
 //
 // Luther, after Claude Desktop recorded one shared private lesson as two

@@ -38,6 +38,11 @@ struct GlossaryPage: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .takingOpen(model) { route in
+            guard case .lexicon(let stable) = route else { return false }
+            if let item = lexicon.located(stableId: stable) { query = ""; open(item) }
+            return true
+        }
         .navigationTitle(tr("Glossary", "术语词典"))
         .searchable(text: $query, placement: .toolbar, prompt: Text(tr("Search all terms", "搜索全部术语")))
         .toolbar {

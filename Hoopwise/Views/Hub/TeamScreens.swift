@@ -63,8 +63,7 @@ struct TeamsScreen: View {
                 }
                 .padding(.top, 60)
             } else {
-                // The Mac: larger cards that say what is next for each team.
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: FilmRoom.isOn ? 400 : 300), spacing: 16)], spacing: 16) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 16)], spacing: 16) {
                     ForEach(teams) { team in
                         NavigationLink(destination: TeamDetailView(teamId: team.id)) {
                             TeamCard(team: team)
@@ -86,7 +85,6 @@ struct TeamsScreen: View {
                     .accessibilityIdentifier("teams.new")
             }
         }
-        .onMacMenu(.newTeam) { creating = true }
         .sheet(isPresented: $creating) { TeamEditorSheet(team: nil) }
     }
 }
@@ -124,55 +122,10 @@ private struct TeamCard: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Color.heroInk.opacity(0.85))
             }
-            if FilmRoom.isOn { macFacts }
         }
         .padding(18)
-        // The Mac: a pane, with the team's colour only in its badge.
-        .background(FilmRoom.isOn ? AnyShapeStyle(FilmGlass.fill)
-                    : AnyShapeStyle(LinearGradient(colors: [colour, colour.opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing)),
+        .background(AnyShapeStyle(LinearGradient(colors: [colour, colour.opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing)),
                     in: .rect(cornerRadius: 22, style: .continuous))
-        // The Mac: the team's colour as a quiet wash from the badge's corner.
-        .background(alignment: .topLeading) {
-            if FilmRoom.isOn {
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .fill(LinearGradient(colors: [colour.opacity(0.18), .clear], startPoint: .topLeading, endPoint: .center))
-            }
-        }
-        .filmRoomHover(cornerRadius: 22)
-    }
-
-    /// The Mac card's second half: the next practice or game, the focus, the playbook.
-    private var macFacts: some View {
-        let now = Date()
-        let next = dataManager.sessionEvents
-            .filter { $0.curriculum.teamId == team.id && !SessionLifecycle.didNotHappen($0) && $0.endTime > now }
-            .min { $0.startTime < $1.startTime }
-        let nextText = next.map { s in
-            s.startTime.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute()
-                .locale(Locale(identifier: isChinese ? "zh_CN" : "en_US")))
-        } ?? (isChinese ? "未安排" : "Not scheduled")
-        let nextLabel = next.map { $0.sessionType == .game ? (isChinese ? "下一场比赛" : "next game") : (isChinese ? "下次训练" : "next practice") }
-            ?? (isChinese ? "下次训练" : "next practice")
-        let focus = team.playbook.focus.count
-        let sections = TeamPlaybook.Kind.allCases.filter { !team.playbook[$0].plays.isEmpty }.count
-        func fact(_ value: String, _ caption: String, accent: Bool = false) -> some View {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(value).font(.subheadline.weight(.semibold)).lineLimit(1)
-                    .foregroundStyle(accent ? Color.accentColor : Color.primary)
-                Text(caption).font(.caption).foregroundStyle(.secondary)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        return VStack(spacing: 10) {
-            Rectangle().fill(Color.filmInk.opacity(0.08)).frame(height: 1)
-            HStack(alignment: .top, spacing: 12) {
-                fact(nextText, nextLabel, accent: next != nil)
-                fact(focus == 0 ? (isChinese ? "未设定" : "None set") : (isChinese ? "\(focus) 个战术" : "\(focus) \(focus == 1 ? "play" : "plays")"),
-                     isChinese ? "当前重点" : "focus now")
-                fact(isChinese ? "\(sections) 个部分" : "\(sections) \(sections == 1 ? "section" : "sections")",
-                     isChinese ? "战术手册" : "playbook")
-            }
-        }
     }
 }
 
@@ -308,37 +261,6 @@ struct TeamDetailView: View {
         let coach = team.coachId.flatMap { id in dataManager.staffCoaches.first { $0.id == id } }
         let subtitle = [coach.map { isChinese ? "教练 \($0.name)" : "Coach \($0.name)" }, team.homeVenue]
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
-        // The Mac: a glass pane with the team's colour as a quiet wash
-        // from its badge — the colour names the team, it does not fill
-        // the window.
-        if FilmRoom.isOn {
-            return AnyView(HStack(alignment: .center, spacing: 16) {
-                TeamBadge(team: team, size: 56)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(team.name).font(.system(size: 28, weight: .light)).foregroundStyle(.primary)
-                        .lineLimit(1).minimumScaleFactor(0.7)
-                    Text(([isChinese ? "\(roster.count) 名队员" : "\(roster.count) \(roster.count == 1 ? "player" : "players")"]
-                          + (subtitle.isEmpty ? [] : [subtitle])).joined(separator: " · "))
-                        .font(.system(size: 13)).foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 8)
-                if !roster.athletes.isEmpty || !roster.coaches.isEmpty {
-                    TodaysRosterCluster(
-                        members: TodaysRosterCluster.members(hero: nil, students: roster.everyone(dataManager),
-                                                             sessions: dataManager.sessionEvents),
-                        total: roster.count,
-                        scale: 1.1,
-                        onSelect: open,
-                        onMore: { })
-                }
-            }
-            .padding(.horizontal, 20).padding(.vertical, 16)
-            .background(LinearGradient(colors: [colour.opacity(0.26), colour.opacity(0.04), .clear],
-                                       startPoint: .leading, endPoint: .trailing),
-                        in: .rect(cornerRadius: 18, style: .continuous))
-            .filmGlass(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .accessibilityIdentifier("team.macHeader"))
-        }
         return AnyView(HStack(alignment: .center, spacing: 16) {
             VStack(alignment: .leading, spacing: 10) {
                 TeamBadge(team: team, size: 64)

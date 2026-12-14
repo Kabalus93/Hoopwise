@@ -28,9 +28,6 @@ struct DrillsLibraryView: View {
     var pick: Pick? = nil
 
     @EnvironmentObject var dataManager: DataManager
-    @Environment(\.macDrillSelect) private var macDrillSelect
-    @Environment(\.macDrillSelectedId) private var macDrillSelectedId
-    @Environment(\.macDrillFilterPanel) private var macDrillFilterPanel
     @State private var searchText = ""
     @State private var showingAddDrill = false
     @State private var showingNewMediaDrill = false
@@ -61,12 +58,6 @@ struct DrillsLibraryView: View {
     @State private var source: DrillOrigin = .all
     @State private var showGuidance = false
     @State private var openRule: LibraryActivity?
-    /// Mac: Return in the search bar asks Claude for the closest drills in
-    /// the whole library (DrillFinder); they show above the list.
-    @State private var claudeQuery: String?
-    @State private var claudeResult: DrillFinderResult?
-    @State private var claudeAsking = false
-    @State private var claudeProblem: String?
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var currentCoachId: UUID { dataManager.loggedInCoachId ?? dataManager.coach.id }
@@ -211,15 +202,8 @@ struct DrillsLibraryView: View {
         let personal = personalHits
         let ruleMatches = ruleHits
         if hits.isEmpty && personal.isEmpty && ruleMatches.isEmpty {
-            #if targetEnvironment(macCatalyst)
-            if !claudeAsking && claudeResult == nil {
-                ContentUnavailableView.search(text: query)
-                    .listRowBackground(Color.clear)
-            }
-            #else
             ContentUnavailableView.search(text: query)
                 .listRowBackground(Color.clear)
-            #endif
         }
         if !personal.isEmpty {
             Section {
@@ -281,21 +265,6 @@ struct DrillsLibraryView: View {
                 .accessibilityLabel(added ? (isChinese ? "已添加" : "Added") : (isChinese ? "添加" : "Add"))
                 .accessibilityIdentifier("drillPicker.add")
             }
-        } else if let macDrillSelect {
-            // The Mac: the drill opens beside the list.
-            let on = macDrillSelectedId == drill.id
-            Button { macDrillSelect(drill) } label: {
-                label()
-                    // The open drill in full expression, the others a step back.
-                    .filmItemExpression(selected: on, anySelected: macDrillSelectedId != nil)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(on ? FilmGlass.fillSelected : Color.clear)
-                        .padding(.horizontal, -10).padding(.vertical, -6))
-            }
-            .buttonStyle(.plain)
-            .accessibilityAddTraits(on ? .isSelected : [])
         } else {
             NavigationLink(destination: DrillDetailView(drill: drill)) { label() }
         }
@@ -467,125 +436,6 @@ struct DrillsLibraryView: View {
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
         }
-    }
-
-    // MARK: The Mac's filter panel
-
-    /// THE MAC'S FILTER PANEL (25 Nov 2026, Luther: the Drills page "still
-    /// feels like it's trying to work with a tiny tablet screen" — two rows of
-    /// chips scrolling sideways, half of them cut off, in a 430 pt column of a
-    /// wide window). Every skill is a row, every filter a labelled menu, all
-    /// in sight at once; the list and the drill sit beside it.
-    private var macFilterPanel: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 2) {
-                panelHeader(isChinese ? "技能" : "SKILL")
-                panelRow(isChinese ? "全部技能" : "All skills", icon: "square.grid.2x2", selected: skill == nil) { skillChoice = "" }
-                    .accessibilityIdentifier("library.panel.skill.all")
-                ForEach(DrillAttribute.allCases) { axis in
-                    panelRow(axis.title, icon: axis.icon, selected: skill == axis) {
-                        skillChoice = skill == axis ? "" : axis.rawValue
-                    }
-                    .accessibilityIdentifier("library.panel.skill.\(axis.rawValue)")
-                }
-
-                panelHeader(isChinese ? "筛选" : "FILTER").padding(.top, 14)
-                panelMenu(isChinese ? "年龄" : "Age", value: age?.title ?? (isChinese ? "全部" : "Any"), active: age != nil) {
-                    Picker(isChinese ? "年龄" : "Age", selection: $ageChoice) {
-                        Text(isChinese ? "所有年龄" : "Any age").tag("")
-                        ForEach(ActivityAge.allCases) { Text($0.title).tag($0.rawValue) }
-                    }
-                }
-                panelMenu(isChinese ? "环节" : "Block", value: block?.title ?? (isChinese ? "全部" : "Any"), active: block != nil) {
-                    Picker(isChinese ? "环节" : "Block", selection: $block) {
-                        Text(isChinese ? "所有环节" : "Any block").tag(ActivityBlock?.none)
-                        ForEach(ActivityBlock.allCases) { Text($0.title).tag(ActivityBlock?.some($0)) }
-                    }
-                }
-                panelMenu(isChinese ? "类型" : "Type", value: type?.title ?? (isChinese ? "全部" : "Any"), active: type != nil) {
-                    Picker(isChinese ? "类型" : "Type", selection: $type) {
-                        Text(isChinese ? "所有类型" : "Any type").tag(ActivityType?.none)
-                        ForEach(typeCounts, id: \.0) { t, count in
-                            Text("\(t.title) · \(count)").tag(ActivityType?.some(t))
-                        }
-                    }
-                }
-                panelMenu(isChinese ? "来源" : "Source", value: source.title(isChinese), active: source != .all) {
-                    Picker(isChinese ? "来源" : "Source", selection: $source) {
-                        ForEach(DrillOrigin.allCases, id: \.self) { Text($0.title(isChinese)).tag($0) }
-                    }
-                }
-
-                panelHeader(isChinese ? "排序" : "SORT").padding(.top, 14)
-                panelMenu(isChinese ? "顺序" : "Order", value: sort.title(isChinese, skill: skill), active: false) {
-                    Picker(isChinese ? "排序" : "Sort", selection: $sortChoice) {
-                        ForEach(DrillSort.allCases, id: \.self) { Text($0.title(isChinese, skill: skill)).tag($0.rawValue) }
-                    }
-                }
-
-                if hasFilters {
-                    Button(isChinese ? "全部清除" : "Clear all filters") { clearFilters() }
-                        .buttonStyle(.plain)
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(Color.accentColor)
-                        .padding(.horizontal, 10).padding(.top, 14)
-                        .accessibilityIdentifier("library.panel.clear")
-                }
-                if includeEarlier, let age, age != .u6 {
-                    earlierAgesNote(age).padding(.horizontal, 10).padding(.top, 10)
-                }
-            }
-            .padding(.horizontal, 10)
-            .padding(.top, 18)
-            .padding(.bottom, 24)
-        }
-        .accessibilityIdentifier("library.panel")
-    }
-
-    private func panelHeader(_ title: String) -> some View {
-        Text(title)
-            .font(.system(size: 10.5, weight: .bold)).kerning(1.4)
-            .foregroundStyle(Color.filmInk.opacity(0.4))
-            .padding(.horizontal, 10).padding(.bottom, 4)
-    }
-
-    private func panelRow(_ title: String, icon: String, selected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 9) {
-                Image(systemName: icon).font(.system(size: 13, weight: .medium)).frame(width: 20)
-                Text(title).font(.system(size: 14, weight: selected ? .semibold : .regular)).lineLimit(1)
-                    .minimumScaleFactor(0.85)
-                Spacer(minLength: 0)
-            }
-            .foregroundStyle(Color.filmInk.opacity(selected ? 0.95 : 0.75))
-            .padding(.horizontal, 10).frame(height: 32)
-            .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .fill(selected ? FilmGlass.fillActive : Color.clear))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .filmRoomHover(cornerRadius: 9)
-        .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-
-    private func panelMenu<Choices: View>(_ label: String, value: String, active: Bool,
-                                          @ViewBuilder choices: () -> Choices) -> some View {
-        Menu {
-            choices()
-        } label: {
-            HStack(spacing: 6) {
-                Text(label).font(.system(size: 14)).foregroundStyle(Color.filmInk.opacity(0.6))
-                Spacer(minLength: 6)
-                Text(value).font(.system(size: 14, weight: active ? .semibold : .regular))
-                    .foregroundStyle(active ? Color.accentColor : Color.filmInk.opacity(0.85))
-                    .lineLimit(1)
-                Image(systemName: "chevron.up.chevron.down").font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(Color.filmInk.opacity(0.4))
-            }
-            .padding(.horizontal, 10).frame(height: 32)
-            .contentShape(Rectangle())
-        }
-        .filmRoomHover(cornerRadius: 9)
     }
 
     /// All skills, then the octagon's eight.
@@ -780,14 +630,10 @@ struct DrillsLibraryView: View {
             // One Group so every row takes the Mac's pane (nil = the
             // system's own row background everywhere else).
             Group {
-            #if targetEnvironment(macCatalyst)
-            claudeSection
-            #endif
             if isSearching {
                 searchResults
             } else {
-                // On a wide Mac window the filters are a panel beside the list.
-                if !showsMacPanel { filterSection }
+                filterSection
                 // The coach's own footage first: it is his, and the built-in
                 // tracked drills and Guide checks under it run to 13 rows.
                 mediaSection
@@ -805,33 +651,12 @@ struct DrillsLibraryView: View {
         .listSectionSpacing(.compact)
     }
 
-    /// The Mac's wide Drills page: the filters as a panel of their own.
-    private var showsMacPanel: Bool { macDrillFilterPanel && pick == nil }
-
     var body: some View {
         Group {
-            if showsMacPanel {
-                HStack(spacing: 0) {
-                    macFilterPanel.frame(width: 240)
-                    Rectangle().fill(Color.filmInk.opacity(0.08)).frame(width: 1)
-                    libraryList
-                }
-            } else {
                 libraryList
-            }
         }
-        .onMacMenu(.newDrill) { if pick == nil { showingAddDrill = true } }
-        // On the Mac the sidebar calls this place Drills; the page says the same.
-        .navigationTitle(pick?.title ?? (FilmRoom.isOn ? (isChinese ? "训练" : "Drills")
-                                         : (isChinese ? "训练库" : "Activity library")))
+        .navigationTitle(pick?.title ?? (isChinese ? "训练库" : "Activity library"))
         .searchable(text: $searchText, prompt: isChinese ? "搜索全部训练" : "Search all drills")
-        #if targetEnvironment(macCatalyst)
-        // Typing filters as before; Return asks Claude about the whole library.
-        .onSubmit(of: .search) { askClaude() }
-        .onChange(of: searchText) { _, text in
-            if text.trimmingCharacters(in: .whitespacesAndNewlines) != claudeQuery { clearClaude() }
-        }
-        #endif
         .onAppear {
             guard let pick else { return }
             if let age = pick.initialAge { ageChoice = age.rawValue }
@@ -894,92 +719,6 @@ struct DrillsLibraryView: View {
 
     // MARK: Claude suggestions (Mac)
 
-    #if targetEnvironment(macCatalyst)
-    /// Every drill the finder may return: library activities the store has and
-    /// personal drills.
-    private var finderEntries: [DrillFinderEntry] { DrillFinder.entries(for: visibleDrills) }
-
-    private func clearClaude() {
-        claudeQuery = nil
-        claudeResult = nil
-        claudeProblem = nil
-    }
-
-    private func askClaude() {
-        let text = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard text.count >= 3, !claudeAsking else { return }
-        let entries = finderEntries
-        let chinese = isChinese
-        claudeQuery = text
-        claudeResult = nil
-        claudeProblem = nil
-        claudeAsking = true
-        Task {
-            defer { claudeAsking = false }
-            var result: DrillFinderResult?
-            if let key = AnthropicKeyStore.key {
-                do {
-                    result = try await DrillFinder.askClaude(description: text, entries: entries, chinese: chinese, key: key)
-                } catch {
-                    claudeProblem = (chinese ? "Claude 暂时无法回答，以下为本机查找结果。" : "Claude couldn't answer, so this Mac searched instead. ")
-                        + error.localizedDescription
-                }
-            }
-            // A newer search (or a cleared field) wins over a slow answer.
-            guard claudeQuery == text else { return }
-            claudeResult = result ?? DrillFinder.rankOnDevice(text, entries: entries)
-        }
-    }
-
-    @ViewBuilder
-    private var claudeSection: some View {
-        if claudeAsking || claudeResult != nil {
-            Section {
-                if claudeAsking {
-                    HStack(spacing: 8) {
-                        ProgressView().controlSize(.small)
-                        Text(isChinese ? "Claude 正在查找整个训练库…" : "Claude is looking through the whole library…")
-                            .foregroundStyle(.secondary)
-                    }
-                } else if let result = claudeResult {
-                    if result.matches.isEmpty {
-                        Text(isChinese ? "没有找到相近的训练。" : "No drill comes close.").foregroundStyle(.secondary)
-                    }
-                    ForEach(result.matches, id: \.drillId) { match in
-                        if let drill = visibleDrills.first(where: { $0.id == match.drillId }) {
-                            drillLink(drill) { suggestionRow(drill, why: match.why) }
-                                .accessibilityIdentifier("library.suggestion")
-                        }
-                    }
-                }
-            } header: {
-                Text(claudeResult?.source == .onDevice
-                     ? (isChinese ? "最接近的训练 · 本机" : "Closest drills · on this Mac")
-                     : (isChinese ? "Claude 推荐" : "Claude suggests"))
-            } footer: {
-                VStack(alignment: .leading, spacing: 4) {
-                    if let note = claudeResult?.note, !note.isEmpty { Text(note) }
-                    if let claudeProblem { Text(claudeProblem).foregroundStyle(.orange) }
-                    if claudeResult?.source == .onDevice && AnthropicKeyStore.key == nil {
-                        Text(isChinese ? "在「个人资料 → App 中的 Claude」加入 API 密钥，按玩法描述也能找到训练。"
-                                       : "Add an API key in Profile → Claude in the app to find drills by how they work.")
-                    }
-                }
-            }
-        }
-    }
-
-    private func suggestionRow(_ drill: DrillItem, why: String) -> some View {
-        let activity = ActivityLibrary.shared.items.first { $0.id == drill.id }
-        let place = activity.map { "\($0.age.title) · \($0.block.title) · \($0.type.title)" } ?? (isChinese ? "个人" : "Personal")
-        return VStack(alignment: .leading, spacing: 3) {
-            Text(activity?.displayName ?? drill.localizedName).font(.body.weight(.semibold))
-            Text(place).font(.caption).foregroundStyle(.secondary)
-            if !why.isEmpty { Text(why).font(.subheadline).foregroundStyle(.primary.opacity(0.85)) }
-        }
-        .padding(.vertical, 2)
-    }
-    #endif
 
     private func chip(_ title: String, selected: Bool, icon: String? = nil,
                       action: @escaping () -> Void) -> some View {
@@ -1108,7 +847,6 @@ private struct LibraryRow: View {
         }
         .padding(.vertical, 2)
         .accessibilityIdentifier("library.row")
-        .filmRoomDraggable(.drill(drill.id), title: drill.localizedName, symbol: "cone")
     }
 }
 
@@ -1627,7 +1365,6 @@ struct DrillDetailView: View {
             }
         }
         .background(AppTheme.background.ignoresSafeArea())
-        .modifier(FilmRoomDestination())
         .navigationBarTitleDisplayModeCompat(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailingCompat) {

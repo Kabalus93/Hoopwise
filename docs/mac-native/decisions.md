@@ -106,3 +106,19 @@ following goes through its sheet and match / stop ask first, with the same
 words as the iPhone. The printed phase and session sheets are the iPhone's
 pages, moved to Shared/Documents (D8); on the Mac they draw into a y-up PDF
 context, on iOS through UIGraphicsPDFRenderer as before.
+
+**D15 — 14 Dec 2026. Catalyst comes out of the iPhone target; its look-names stay.**
+Step 5 removes the Mac Catalyst build (tag `catalyst-final` = 69a7500 marks the
+last state that had it): SUPPORTS_MACCATALYST = NO, the macOS SDK keys gone
+from the app target, Views/Mac/, MacGlass, MacPresentation and MacMenus
+deleted. The film-room helpers that iPhone and iPad screens call
+(`filmCard`, `filmInk`, `heroInk`, `filmGlass`, the materials,
+`filmRoomPage`) are kept under their names in
+Hoopwise/Views/Components/Surfaces.swift with their iPhone values, so no
+iPhone or iPad screen changes; renaming forty call sites buys nothing.
+The drag-onto-a-session writer (FilmRoomDrag) was the only data logic in
+Views/Mac/; it moved to Shared/Services/PlanDrop.swift, the native Mac's Up
+Next uses it, and its test stays. FilmRoomUITests (the Catalyst shell's UI
+test) went with the shell. The App Store listing's Mac build becomes the
+native HoopwiseMac app (Release bundle OKTO.SAMp, Universal Purchase as
+before); the first Mac TestFlight of it is Luther's call.

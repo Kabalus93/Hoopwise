@@ -69,6 +69,7 @@ struct UpNextSection: View {
             ForEach(upcoming) { session in
                 UpNextRow(session: session)
                     .tag(MacDestination.route(.session(session.id)))
+                    .planDropTarget(session: session)
                     .contextMenu {
                         Button(tr("Open", "打开")) { model.go(.route(.session(session.id))) }
                         Button(tr("Open in New Window", "在新窗口中打开")) { openWindow(value: MacRoute.session(session.id)) }
@@ -76,6 +77,43 @@ struct UpNextSection: View {
             }
         }
     }
+}
+
+/// A drill or a play dragged from Drills or Plays onto a session joins its
+/// plan (PlanDrop — Warm-up for a routine drill, else Skills; a play in the
+/// plays). The row lights up under the drag and says what happened.
+private struct PlanDropTarget: ViewModifier {
+    @EnvironmentObject private var data: DataManager
+    let session: SessionEvent
+    @State private var over = false
+    @State private var note: PlanDrop.Outcome?
+
+    func body(content: Content) -> some View {
+        content
+            .overlay(alignment: .trailing) {
+                if let note {
+                    Text(note.text(chinese: LocalizationManager.shared.currentLanguage == .chinese))
+                        .font(.caption2.weight(.semibold))
+                        .padding(.horizontal, 6).padding(.vertical, 2)
+                        .background(note.added ? Color.green.opacity(0.85) : Color.orange.opacity(0.85), in: Capsule())
+                        .foregroundStyle(.white)
+                        .transition(.opacity)
+                        .accessibilityIdentifier("sidebar.dropNote")
+                }
+            }
+            .background(RoundedRectangle(cornerRadius: 6).fill(Color.accentColor.opacity(over ? 0.25 : 0)))
+            .dropDestination(for: String.self) { items, _ in
+                guard let item = items.lazy.compactMap(PlanDrop.parse).first else { return false }
+                let outcome = data.drop(item, onSession: session.id)
+                withAnimation { note = outcome }
+                Task { try? await Task.sleep(for: .seconds(2.5)); withAnimation { note = nil } }
+                return outcome.added
+            } isTargeted: { over = $0 }
+    }
+}
+
+extension View {
+    func planDropTarget(session: SessionEvent) -> some View { modifier(PlanDropTarget(session: session)) }
 }
 
 struct UpNextRow: View {

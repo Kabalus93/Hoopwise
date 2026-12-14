@@ -46,7 +46,6 @@ struct AthleteMediaCard: View {
     let studentId: UUID
     @EnvironmentObject var dataManager: DataManager
     @State private var picked: [PhotosPickerItem] = []
-    @State private var importingFiles = false
     @State private var showingVault = false
     @State private var opened: VaultPhoto?
     @State private var access = PhotoVault.hasAccess
@@ -82,7 +81,7 @@ struct AthleteMediaCard: View {
                         .font(.subheadline.weight(.semibold))
                         .accessibilityIdentifier("media.all")
                 }
-                VaultAddButton(picked: $picked, importingFiles: $importingFiles,
+                VaultAddButton(picked: $picked,
                                matching: .any(of: [.images, .videos]), identifier: "media.add")
             }
             if !access && !entries.isEmpty {
@@ -93,11 +92,8 @@ struct AthleteMediaCard: View {
                         .font(.subheadline)
                 }
             } else if entries.isEmpty {
-                Text(FilmRoom.isOn
-                     ? (isChinese ? "你给这位学员拍的照片和视频：用 + 从照片或文件添加，或把文件拖到这里。文件会存进“照片”，在各设备上同步。"
-                                  : "Photos and videos you shot of this athlete. Add them with + from Photos or Files, or drop files here — files go into Photos, so they sync to your devices.")
-                     : (isChinese ? "你给这位学员拍的照片和视频：用 + 添加，或在课程的 ⋯ → 把课堂照片加给学员 里选。"
-                                  : "Photos and videos you shot of this athlete. Add them with +, or from a session's ⋯ → Add Session Photos to Athletes."))
+                Text(isChinese ? "你给这位学员拍的照片和视频：用 + 添加，或在课程的 ⋯ → 把课堂照片加给学员 里选。"
+                               : "Photos and videos you shot of this athlete. Add them with +, or from a session's ⋯ → Add Session Photos to Athletes.")
                     .font(.subheadline).foregroundStyle(.secondary)
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -125,7 +121,6 @@ struct AthleteMediaCard: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("athlete.media")
         .onChange(of: picked) { _, items in add(items) }
-        .vaultFileImport(isPresented: $importingFiles) { ids in file(ids) }
         .sheet(isPresented: $showingVault) {
             NavigationStack { AthleteMediaVaultView(studentId: studentId) }
                 .environmentObject(dataManager)

@@ -45,6 +45,44 @@ final class WindowModel {
     /// An athlete asked for by a link, the palette or another page: Athletes
     /// opens with them selected.
     var pendingAthlete: UUID?
+    /// A team asked for by another page: Teams opens on it.
+    var pendingTeam: UUID?
+    /// Something asked for by a link, Spotlight or Siri that a place shows
+    /// (a class, a coach, a play, a drill…): the place takes it on appearing.
+    var pendingOpen: AppRoute?
+    /// Edit ▸ Find Athlete…: Athletes opens with its search field focused.
+    var pendingFind = false
+
+    /// Shows a team's page.
+    func showTeam(_ id: UUID) {
+        pendingTeam = id
+        go(.place(.teams))
+    }
+
+    /// Shows any route: sessions and athletes as before, everything else on
+    /// its place's page. Films and reels open their own windows (the caller
+    /// passes `openWindow`).
+    func show(_ route: AppRoute) {
+        switch route {
+        case .session(let id): go(.route(.session(id)))
+        case .athlete(let id): showAthlete(id)
+        case .team(let id): showTeam(id)
+        case .program: pendingOpen = route; go(.place(.classes))
+        case .privateClient: pendingOpen = route; go(.place(.revenue))
+        case .coach: pendingOpen = route; go(.place(.staff))
+        case .play: pendingOpen = route; go(.place(.plays))
+        case .drill: pendingOpen = route; go(.place(.drills))
+        case .lexicon: pendingOpen = route; go(.place(.glossary))
+        case .studyPlayer, .film, .reel: pendingOpen = route; go(.place(.film))
+        }
+    }
+
+    /// The waiting route, when it is one `accept` takes; cleared then.
+    func takeOpen<T>(_ accept: (AppRoute) -> T?) -> T? {
+        guard let route = pendingOpen, let value = accept(route) else { return nil }
+        pendingOpen = nil
+        return value
+    }
 
     /// Shows an athlete on the Athletes page.
     func showAthlete(_ id: UUID) {
@@ -100,4 +138,26 @@ extension FocusedValues {
 @MainActor
 enum MainWindowRegistry {
     static weak var lastActive: WindowModel?
+}
+
+/// A place shows what it was asked for (a link, Spotlight, Siri): on
+/// appearing and whenever it is asked again. `take` answers whether the route
+/// was one of its own.
+private struct TakeOpen: ViewModifier {
+    let model: WindowModel
+    let take: (AppRoute) -> Bool
+    func body(content: Content) -> some View {
+        content
+            .onAppear(perform: run)
+            .onChange(of: model.pendingOpen) { _, _ in run() }
+    }
+    private func run() {
+        if let route = model.pendingOpen, take(route) { model.pendingOpen = nil }
+    }
+}
+
+extension View {
+    func takingOpen(_ model: WindowModel, _ take: @escaping (AppRoute) -> Bool) -> some View {
+        modifier(TakeOpen(model: model, take: take))
+    }
 }

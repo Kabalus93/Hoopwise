@@ -427,7 +427,6 @@ struct StudentQuickPeepView: View {
             .onGeometryChange(for: Int.self) { Self.columns(for: $0.size.width) } action: { measuredColumns = $0 }
             .modifier(PeepPullDown())
             .background(AppTheme.background.ignoresSafeArea())
-        .modifier(FilmRoomDestination())
             .navigationTitle(isChinese ? "学员速览" : "Quick Peep")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -442,9 +441,6 @@ struct StudentQuickPeepView: View {
                     .fontWeight(.semibold)
                 }
 
-                // Nothing is shared from the Mac (cards and reports go out
-                // from the iPad and iPhone).
-                if !FilmRoom.isOn {
                 ToolbarItem(placement: .primaryAction) {
                     Button { showingCard = true } label: {
                         Label(isChinese ? "球员卡" : "Player card", systemImage: "square.and.arrow.up")
@@ -457,11 +453,7 @@ struct StudentQuickPeepView: View {
                     }
                     .accessibilityIdentifier("peep.report")
                 }
-                }
             }
-            #if targetEnvironment(macCatalyst)
-            .onAppear { macPopupTrace("quick peep on screen") }
-            #endif
             .onChange(of: dataManager.sessionEvents) { _, _ in
                 statsCache.trainingStats = nil
                 statsCache.programContext = nil
@@ -485,12 +477,8 @@ struct StudentQuickPeepView: View {
     // (24 Nov 2026, Luther: "the empty side left and right could be used to
     // show more"). The card | the evaluation and results | notes, insights,
     // reminders, contract.
-    /// The collectible card on the iPhone and iPad; on the Mac the glass
-    /// header the profile opens on.
+    /// The collectible card.
     @ViewBuilder private var peepCard: some View {
-        if FilmRoom.isOn {
-            MacAthleteHeader(student: student)
-        } else {
             VStack(spacing: 10) {
                 AthleteCardFlip(student: student)
                 // Their level in the group, for the coach — beside the card, not on it.
@@ -499,7 +487,6 @@ struct StudentQuickPeepView: View {
                     PlayerBadgeMark(studentId: student.id)
                 }
             }
-        }
     }
 
     private var wideContent: some View {
@@ -1329,7 +1316,6 @@ private struct QuickPeepHost<Item: Identifiable, Peep: View>: ViewModifier {
             }
             .onChange(of: item?.id) { _, id in
                 guard sizeClass == .regular else { return }
-                MacGlass.clearCover = id != nil      // the Mac paints other covers solid
                 var t = Transaction(); t.disablesAnimations = true
                 withTransaction(t) { staged = id == nil ? nil : item }
             }
@@ -1384,10 +1370,7 @@ struct QuickPeepStage<Peep: View>: View {
                     .onTapGesture { close() }
                     .accessibilityHidden(true)
                 ZStack(alignment: .top) {
-                    // On the Mac the theme's background is clear (the window
-                    // is glass): the panel floats over its page and needs a
-                    // backing of its own.
-                    if FilmRoom.isOn { Color(MacGlass.coverColor) } else { AppTheme.background }
+                    AppTheme.background
                     peep
                         .environment(\.peepClose, close)
                         .environment(\.peepLayoutWidth, pageW)

@@ -157,7 +157,9 @@ struct DrillPickerSheet: View {
             .padding(14)
         }
         .frame(minWidth: 760, minHeight: 540)
-        .sheet(item: $lookingAt) { DrillQuickLook(drill: $0) }
+        .sheet(item: $lookingAt) { drill in
+            DrillQuickLook(drill: drill, add: inPlan.contains(drill.id) ? nil : { onAdd([drill.id]); dismiss() })
+        }
         .onAppear {
             guard !started else { return }
             started = true
@@ -178,7 +180,22 @@ struct DrillPickerSheet: View {
 struct DrillQuickLook: View {
     @Environment(\.dismiss) private var dismiss
     let drill: DrillItem
+    /// From the drill picker: adds it to the plan and closes.
+    var add: (() -> Void)? = nil
+    @State private var step = 0
+    @State private var playing = false
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    /// The coach's own drawing first, else the library's diagram.
+    private var drawing: (steps: [PlayPlayer.Step], court: JournalCourtKind)? {
+        if let own = drill.media.sorted(by: { $0.sortOrder < $1.sortOrder }).lazy.compactMap({ DrillDrawingMedia.drawing(for: $0) }).first {
+            return (own.steps.map { PlayPlayer.Step(diagram: $0.diagram, caption: $0.caption, text: $0.text) }, own.court)
+        }
+        if let diagram = drill.libraryEntry?.diagram, !diagram.steps.isEmpty {
+            return (diagram.steps.map { PlayPlayer.Step(diagram: $0.diagram, caption: $0.caption, text: $0.text) }, diagram.court)
+        }
+        return nil
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -187,6 +204,14 @@ struct DrillQuickLook: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(drill.localizedName).font(.title2.weight(.semibold)).textSelection(.enabled)
                         Text(meta).foregroundStyle(.secondary)
+                    }
+                    if let drawing {
+                        PlayPlayer(steps: drawing.steps, court: drawing.court, index: $step, playing: $playing)
+                            .frame(height: 320)
+                            .accessibilityIdentifier("drill.quickLook.drawing")
+                    }
+                    if drill.isMediaDrill, !drill.clips.isEmpty {
+                        ClipsList(owner: .drill(drill.id), canEdit: false)
                     }
                     if !drill.localizedDescription.isEmpty {
                         Text(drill.localizedDescription).textSelection(.enabled)
@@ -212,11 +237,17 @@ struct DrillQuickLook: View {
             Divider()
             HStack {
                 Spacer()
-                Button(tr("Done", "完成")) { dismiss() }.keyboardShortcut(.defaultAction)
+                if let add {
+                    Button(tr("Done", "完成")) { dismiss() }.keyboardShortcut(.cancelAction)
+                    Button(tr("Add to Plan", "加入计划")) { add(); dismiss() }.keyboardShortcut(.defaultAction)
+                        .accessibilityIdentifier("drill.addToSession")
+                } else {
+                    Button(tr("Done", "完成")) { dismiss() }.keyboardShortcut(.defaultAction)
+                }
             }
             .padding(12)
         }
-        .frame(width: 520, height: 560)
+        .frame(width: 560, height: drawing == nil && !drill.isMediaDrill ? 560 : 760)
         .onKeyPress(.space) { dismiss(); return .handled }
     }
 

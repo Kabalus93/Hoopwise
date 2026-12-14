@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 /// ⌘K (SPEC.md §4.17, from Linear): one field over the window. Actions, then
 /// places, then everything that matches — sessions first. ↑ ↓ move, ⏎ opens,
@@ -6,13 +7,14 @@ import SwiftUI
 struct CommandPalette: View {
     @EnvironmentObject private var data: DataManager
     @Environment(\.openWindow) private var openWindow
+    @Query private var plays: [JournalPlay]
     let model: WindowModel
     @State private var query = ""
     @State private var highlighted = 0
     @FocusState private var fieldFocused: Bool
 
     struct Item: Identifiable {
-        enum Kind { case action, place, session, athlete }
+        enum Kind { case action, place, session, athlete, other }
         let id: String
         let kind: Kind
         let title: String
@@ -58,6 +60,29 @@ struct CommandPalette: View {
                 model.go(.route(.session(session.id)))
             }
         }
+        // Everything else a place shows (HOM-023): classes, teams, private
+        // clients, coaches, plays, drills, glossary terms — five of each.
+        func other(_ id: String, _ title: String, _ detail: String, _ symbol: String, _ route: AppRoute) -> Item {
+            Item(id: id, kind: .other, title: title, detail: detail, symbol: symbol, shortcut: nil, route: nil) { model.show(route) }
+        }
+        out += data.scoped.programs.filter { $0.status != .archived && SearchText.matches($0.displayName, text) }.prefix(5)
+            .map { other("class.\($0.id)", $0.displayName, tr("Class", "训练班"), "rectangle.stack.person.crop", .program($0.id)) }
+        out += data.scoped.teams.filter { SearchText.matches($0.name, text) }.prefix(5)
+            .map { other("team.\($0.id)", $0.name, tr("Team", "球队"), "tshirt", .team($0.id)) }
+        let clients = data.contracts.filter { $0.kind == .privateBundle || $0.kind == .privatePayPerSession }
+            .compactMap { c in data.students.first { $0.id == c.studentId && $0.matchesSearch(text) }.map { (c, $0) } }
+            .prefix(5)
+        out += clients.map { pair in
+            other("client.\(pair.0.id)", pair.1.primaryDisplayName, tr("Private client · contract", "私教学员 · 合约"), "person.text.rectangle", .privateClient(pair.0.id))
+        }
+        out += data.scoped.staffCoaches.filter { $0.matchesSearch(text) }.prefix(5)
+            .map { other("coach.\($0.id)", $0.name, tr("Coach", "教练"), "person.badge.shield.checkmark", .coach($0.id)) }
+        out += plays.filter { SearchText.matches($0.name, text) }.prefix(5)
+            .map { other("play.\($0.planRef.key)", $0.name, tr("Play", "战术"), "sportscourt", .play($0.planRef.key)) }
+        out += data.drills.filter { !$0.isSeries && !$0.isHiddenFromLibrary && SearchText.matches($0.localizedName, text) }.prefix(5)
+            .map { other("drill.\($0.id)", $0.localizedName, tr("Drill", "训练"), "figure.run", .drill($0.id)) }
+        out += Lexicon.shared.search(text).prefix(5)
+            .map { other("lexicon.\(Lexicon.stableId($0))", $0.entry.term, tr("Glossary", "术语") + " · " + $0.section.title, "book", .lexicon(Lexicon.stableId($0))) }
         return out
     }
 

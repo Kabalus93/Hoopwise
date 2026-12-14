@@ -121,18 +121,13 @@ struct FlightySessionPageView: View {
     /// The Notes tab's width: from 1100 pt (a Mac window, a 13" iPad in
     /// landscape) Reminders and Notes sit side by side, no switch.
     @State private var notesTabWidth: CGFloat = 0
-    /// THE MAC WORKSPACE (25 Nov 2026, Luther: the page "still screams iPad"):
-    /// in a wide Mac window the session is not a stack of tabs under a
-    /// billboard — a compact header, the work (plan · games · notes) on the
-    /// left and the roster always in sight on the right.
-    @State private var workspaceWidth: CGFloat = 0
     /// AN OPEN iPHONE DUO (12 Dec 2026, Luther: "session first"): the same
     /// workspace as a two-page spread — the plan on the left page, the roster
     /// on the right one from the fold, under a low header in the class's
     /// colour (BookSpread). Folded, the page is the phone page again, in place.
     @State private var spreadWindow = BookSpread.Window()
     private var isBookSpread: Bool { spreadWindow.isSpread }
-    private var isWorkspace: Bool { (FilmRoom.isOn && workspaceWidth >= 860) || isBookSpread }
+    private var isWorkspace: Bool { isBookSpread }
     /// DEBUG HOOPWISE_NOTES_WIDE_AT=<pt> moves the threshold (checking the
     /// wide layout on an iPad simulator in portrait).
     private var notesWideAt: CGFloat {
@@ -248,49 +243,14 @@ struct FlightySessionPageView: View {
     
     var body: some View {
         page.environment(\.skillLevelProgram, session.programId)
-            .onGeometryChange(for: CGFloat.self) { ($0.size.width / 20).rounded() * 20 } action: { workspaceWidth = $0 }
     }
 
-    // MARK: - The Mac workspace
+    // MARK: - The workspace (an open iPhone Duo's spread)
 
     private var macWorkspace: some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         return VStack(spacing: 0) {
-            if isBookSpread {
-                bookHeader
-            } else {
-            // Compact header: the title and its facts on one band, room left
-            // for the floating back and ⋯ buttons.
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    Text(session.title)
-                        .font(.title2.weight(.bold))
-                        .strikethrough(session.status == .cancelled)
-                        .lineLimit(1)
-                    if let location = session.location, !location.isEmpty {
-                        Label(location, systemImage: "mappin").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
-                    }
-                    if let phase = parentPhase {
-                        Text(phaseLine(phase, separator: " · "))
-                            .font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
-                    }
-                    Spacer(minLength: 0)
-                }
-                FlowLayout(spacing: 8) {
-                    heroStatusPill
-                    FormatBadge(format: dataManager.sessionFormat(session), size: .compact)
-                    if session.curriculum.bonus { BonusBadge() }
-                    heroMetaPill(icon: "calendar",
-                                 value: session.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
-                    heroMetaPill(icon: "clock",
-                                 value: "\(session.startTime.formatted(date: .omitted, time: .shortened)) – \(session.endTime.formatted(date: .omitted, time: .shortened))")
-                }
-            }
-            .padding(.leading, embeddedInSplit ? 20 : 72).padding(.trailing, 72)
-            .padding(.top, floatingButtonsTop).padding(.bottom, 12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Rectangle().fill(Color.filmInk.opacity(0.08)).frame(height: 1)
-            }
+            bookHeader
 
             HStack(alignment: .top, spacing: 0) {
                 // The work.
@@ -348,10 +308,9 @@ struct FlightySessionPageView: View {
     }
 
     /// The roster column: on a Duo the right page, from the fold (the 1 pt
-    /// rule before it sits on the fold); on the Mac a fixed column.
+    /// rule before it sits on the fold).
     private var rosterColumnWidth: CGFloat {
-        if isBookSpread { return spreadWindow.rightPage }
-        return workspaceWidth >= 1100 ? 400 : 340
+        spreadWindow.rightPage
     }
 
     /// The Duo spread's header (12 Dec 2026): the hero's class colour and
@@ -607,10 +566,10 @@ struct FlightySessionPageView: View {
                     } label: {
                         Image(systemName: "ellipsis")
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(FilmRoom.isOn ? Color.primary : Color.white)
+                            .foregroundStyle(Color.white)
                             .frame(width: 40, height: 40)
                             .background {
-                                Circle().fill(.black.opacity(FilmRoom.isOn ? 0 : 0.35))
+                                Circle().fill(.black.opacity(0.35))
                             }
                             .filmGlass(.regular.interactive(), in: Circle())
                     }
@@ -986,12 +945,11 @@ struct FlightySessionPageView: View {
                 .font(.caption2.weight(.semibold))
                 .lineLimit(1)
         }
-        // On the Mac the pill sits on the window's glass, not a coloured hero.
-        .foregroundStyle(FilmRoom.isOn ? Color.primary : Color.white)
+        .foregroundStyle(Color.white)
         .padding(.horizontal, 9)
         .padding(.vertical, 5)
         .background {
-            Capsule().fill(statusColor.opacity(FilmRoom.isOn ? 0.16 : 0.28))
+            Capsule().fill(statusColor.opacity(0.28))
         }
         .filmGlass(.regular, in: Capsule())
     }
@@ -1013,7 +971,7 @@ struct FlightySessionPageView: View {
             Image(systemName: icon)
                 .font(.caption2.weight(.semibold))
         }
-        .foregroundStyle(FilmRoom.isOn ? Color.primary : Color.white)
+        .foregroundStyle(Color.white)
         .padding(.horizontal, 9)
         .padding(.vertical, 5)
         // Dark scrim under the glass so white text stays readable on
@@ -1022,7 +980,7 @@ struct FlightySessionPageView: View {
         // without it, `.filmGlass(.regular)` picks up the underlying
         // photo and the pill can render near-white-on-white.
         .background {
-            Capsule().fill(.black.opacity(FilmRoom.isOn ? 0 : 0.35))
+            Capsule().fill(.black.opacity(0.35))
         }
         .filmGlass(.regular, in: Capsule())
     }
@@ -1125,55 +1083,8 @@ struct FlightySessionPageView: View {
     // MARK: - Tab Selector (native segmented)
     @ViewBuilder
     private var tabSelector: some View {
-        #if targetEnvironment(macCatalyst)
-        macTabSelector
-        #else
         systemTabSelector
-        #endif
     }
-
-    #if targetEnvironment(macCatalyst)
-    @Namespace private var macTabPill
-
-    /// The Mac's tab bar (14 Nov 2026, Luther: "increase the height … mac
-    /// only"): a segmented control cannot be made taller on Catalyst, so the
-    /// same look is drawn — a capsule track, the selected tab a sliding pill —
-    /// at 44 pt with larger labels.
-    private var macTabSelector: some View {
-        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        let tabs = [isChinese ? "计划" : "Plan", isChinese ? "出勤" : "Attend",
-                    isChinese ? "比赛" : "Games", isChinese ? "笔记" : "Notes"]
-        return HStack(spacing: 4) {
-            ForEach(Array(tabs.enumerated()).filter { $0.offset != 2 || showsGamesTab }, id: \.offset) { i, title in
-                Button {
-                    withAnimation(.snappy(duration: 0.25)) { selectedTab = i }
-                } label: {
-                    Text(title)
-                        .font(.body.weight(selectedTab == i ? .semibold : .medium))
-                        .foregroundStyle(selectedTab == i ? Color.primary : Color.secondary)
-                        .frame(maxWidth: .infinity, minHeight: 36)
-                        .background {
-                            if selectedTab == i {
-                                Capsule()
-                                    .fill(Color(.tertiarySystemFill))
-                                    .overlay(Capsule().fill(.white.opacity(0.06)))
-                                    .matchedGeometryEffect(id: "pill", in: macTabPill)
-                            }
-                        }
-                        .contentShape(Capsule())
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(selectedTab == i ? .isSelected : [])
-            }
-        }
-        .padding(4)
-        .frame(height: 44)
-        .background(Capsule().fill(Color(.secondarySystemFill)))
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .sensoryFeedback(.selection, trigger: selectedTab)
-    }
-    #endif
 
     private var systemTabSelector: some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
@@ -1814,7 +1725,7 @@ struct FlightySessionPageView: View {
             // Drills
             if drillIds.isEmpty {
                 HStack {
-                    Text(isChinese ? "点击 + 添加训练" : (FilmRoom.isOn ? "Click + to add drills" : "Tap + to add drills"))
+                    Text(isChinese ? "点击 + 添加训练" : "Tap + to add drills")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                     Spacer()
@@ -2295,8 +2206,7 @@ struct FlightySessionPageView: View {
             attendanceGrid
         } else {
             attendanceList
-                // The Mac workspace's rows are panes already.
-                .background(isWorkspace && FilmRoom.isOn ? Color.clear : Color.filmCard)
+                .background(Color.filmCard)
         }
     }
 
@@ -2408,7 +2318,7 @@ struct FlightySessionPageView: View {
                     setAttendanceState(for: student.id, state: newMark)
                 }
             }
-            #if os(iOS) && !targetEnvironment(macCatalyst)
+            #if os(iOS)
             Button {
                 studentForPhoto = student
             } label: {
@@ -2660,8 +2570,7 @@ struct FlightySessionPageView: View {
                          ? (isChinese ? "加入本节课（不加入训练班）" : "Add someone to this session only")
                          : (isChinese ? "加入这节课，或整个训练班" : "Add to this session, or to the class"))
                         .font(.system(size: 12))
-                        // On the Mac the button's tint made this a dim blue on blue.
-                        .foregroundStyle(FilmRoom.isOn ? AnyShapeStyle(Color.filmInk.opacity(0.55)) : AnyShapeStyle(.tertiary))
+                        .foregroundStyle(AnyShapeStyle(.tertiary))
                         .multilineTextAlignment(.leading)
                 }
                 
@@ -2867,7 +2776,7 @@ struct FlightySessionPageView: View {
             )
         }
         .padding(.vertical, 14)
-        .background(FilmRoom.isOn || isBookSpread ? AnyShapeStyle(Color.clear) : AnyShapeStyle(.filmMaterial))
+        .background(isBookSpread ? AnyShapeStyle(Color.clear) : AnyShapeStyle(.filmMaterial))
     }
 
     private func attendanceStat(value: String, label: String, tint: AnyShapeStyle) -> some View {
@@ -3239,9 +3148,6 @@ struct FlightySessionPageView: View {
         return HStack(spacing: 10) {
             // Main tappable area - opens Quick Peep
             Button(action: {
-                #if targetEnvironment(macCatalyst)
-                macPopupTrace("tap quick peep")
-                #endif
                 selectedStudentForPeep = student
             }) {
                 HStack(spacing: 10) {
@@ -4278,8 +4184,7 @@ struct FlightySessionPageView: View {
         }
         // The roll-call photo: who was there, as a picture. Skipped if one
         // was already taken (e.g. from the 5-minute reminder).
-        // Not on the Mac (2 Dec 2026, Luther: "no roll-call on mac").
-        if session.attendancePhotoPath == nil && !FilmRoom.isOn {
+        if session.attendancePhotoPath == nil {
             rollCallReason = .completed
             showingSessionPhotoCapture = true
         }

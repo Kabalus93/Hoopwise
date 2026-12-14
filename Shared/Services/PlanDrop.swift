@@ -1,13 +1,12 @@
-import SwiftUI
+import Foundation
 
-// DRAG THINGS WHERE THEY BELONG (25 Nov 2026, Luther's film-room brief). On
-// the Mac a drill (Drills) or a play (Plays) can be dragged onto a class in
-// the sidebar's clipboard: it joins that class's plan — the drill in Warm-up
-// when the library files it as a routine, else in Skills; the play in the
-// plan's plays. Plan items only: dropping an ATHLETE on a class would mark
+// A DRILL OR A PLAY DROPPED ONTO A SESSION (the Mac: from Drills or Plays onto a
+// session in the sidebar's Up Next). It joins that session's plan — the drill in
+// Warm-up when the library files it as a routine, else Skills; the play in the
+// plan's plays. Plan items only: an athlete dropped on a session would mark
 // them present and charge a session, so athletes are not draggable.
 
-enum FilmRoomDrag {
+enum PlanDrop {
     private static let prefix = "hoopwise-drag:"
 
     enum Item: Equatable {
@@ -55,7 +54,7 @@ extension SwiftDataManager {
     /// Put a dragged drill or play in a class's plan. Onto the STORED
     /// session; games, marks and results keep the store's values.
     @discardableResult
-    func drop(_ item: FilmRoomDrag.Item, onSession sessionId: UUID) -> FilmRoomDrag.Outcome {
+    func drop(_ item: PlanDrop.Item, onSession sessionId: UUID) -> PlanDrop.Outcome {
         guard var session = sessionEvents.first(where: { $0.id == sessionId }),
               !SessionLifecycle.didNotHappen(session), session.status != .completed else { return .notPossible }
         switch item {
@@ -75,31 +74,3 @@ extension SwiftDataManager {
     }
 }
 
-private struct FilmRoomDraggable: ViewModifier {
-    let item: FilmRoomDrag.Item
-    let title: String
-    let symbol: String
-
-    func body(content: Content) -> some View {
-        if FilmRoom.isOn {
-            content.draggable(FilmRoomDrag.payload(item)) {
-                // A small pane that follows the pointer (no data-bound views:
-                // a drag preview is drawn outside the app's environment).
-                Label(title, systemImage: symbol)
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 12).padding(.vertical, 8)
-                    .background(Capsule().fill(Color(white: 0.18).opacity(0.95)))
-            }
-        } else {
-            content
-        }
-    }
-}
-
-extension View {
-    /// On the Mac this row can be dragged onto a class in the sidebar.
-    func filmRoomDraggable(_ item: FilmRoomDrag.Item, title: String, symbol: String) -> some View {
-        modifier(FilmRoomDraggable(item: item, title: title, symbol: symbol))
-    }
-}

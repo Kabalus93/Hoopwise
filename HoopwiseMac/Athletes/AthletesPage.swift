@@ -19,6 +19,7 @@ struct AthletesPage: View {
     @State private var query = ""
     @State private var editing = false
     @State private var sheet: AthleteSheet?
+    @FocusState private var searchFocused: Bool
     @State private var importingClassList = false
     @State private var classListFile: Data?
     @State private var creating = false
@@ -66,6 +67,8 @@ struct AthletesPage: View {
             }
         }
         .searchable(text: $query, placement: .toolbar, prompt: Text(tr("Search athletes", "搜索学员")))
+        .searchFocused($searchFocused)
+        .onChange(of: model.pendingFind) { _, now in if now { model.pendingFind = false; searchFocused = true } }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button { creating = true } label: { Label(tr("New Athlete", "新建学员"), systemImage: "person.badge.plus") }
@@ -113,7 +116,10 @@ struct AthletesPage: View {
         }
         .focusedSceneValue(\.athleteCommands, commands)
         .onChange(of: selection) { _, _ in editing = false }
-        .onAppear(perform: takePending)
+        .onAppear {
+            takePending()
+            if model.pendingFind { model.pendingFind = false; DispatchQueue.main.async { searchFocused = true } }
+        }
         .onChange(of: model.pendingAthlete) { _, _ in takePending() }
         .onChange(of: model.pendingNewAthlete) { _, wanted in
             if wanted { model.pendingNewAthlete = false; creating = true }

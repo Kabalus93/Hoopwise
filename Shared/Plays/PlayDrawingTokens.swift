@@ -32,7 +32,7 @@ enum JTouchTarget {
 
 enum JPalette {
     #if canImport(UIKit)
-    static var background: Color { FilmRoom.isOn ? .clear : Color(.systemBackground) }
+    static var background: Color { Color(.systemBackground) }
     static let ink = Color(.label)
     static let card = Color(.secondarySystemBackground)
     static let fill = Color(.tertiarySystemFill)

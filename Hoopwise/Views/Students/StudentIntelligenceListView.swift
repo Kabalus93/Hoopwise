@@ -32,7 +32,6 @@ struct StudentIntelligenceListView: View {
     @State private var splitWidth: CGFloat = 1200
     @State private var sheetStudent: Student?
     @State private var showingAddStudent = false
-    @FocusState private var searchFocused: Bool
     @State private var transferMode: StudentTransferView.Mode? = nil
     @State private var showingClassListImport = false
     @State private var showingPhotoBatch = false
@@ -259,10 +258,7 @@ struct StudentIntelligenceListView: View {
     
     var body: some View {
         Group {
-            // The Mac lays the two panes out itself at every width: the system
-            // split view paints its list column as an opaque slab over the
-            // glass and adds a sidebar toggle the Mac's own sidebar replaces.
-            if shouldUseSplitView, splitWidth < Self.tiledSplitMinWidth || FilmRoom.isOn {
+            if shouldUseSplitView, splitWidth < Self.tiledSplitMinWidth {
                 // Narrow iPads upright (the mini, 744 pt): iPadOS slides the
                 // split view's list over the profile however its visibility
                 // is set, so the two panes are laid out here (16 Nov 2026,
@@ -271,7 +267,7 @@ struct StudentIntelligenceListView: View {
                     NavigationStack {
                         mainContent
                     }
-                    .frame(width: FilmRoom.isOn ? min(360, max(280, splitWidth * 0.3)) : min(340, splitWidth * 0.44))
+                    .frame(width: min(340, splitWidth * 0.44))
                     Divider().ignoresSafeArea()
                     athleteDetail
                         .frame(maxWidth: .infinity)
@@ -317,7 +313,7 @@ struct StudentIntelligenceListView: View {
             .id(student.id)
         } else {
             ZStack {
-                FilmRoomPageBackground().ignoresSafeArea()
+                Color(.systemGroupedBackground).ignoresSafeArea()
                 VStack(spacing: 10) {
                     Image(systemName: "person.crop.circle")
                         .font(.system(size: 44, weight: .light))
@@ -367,19 +363,6 @@ struct StudentIntelligenceListView: View {
                 placement: .navigationBarDrawer(displayMode: .always),
                 prompt: LocalizationManager.shared.currentLanguage == .chinese ? "搜索运动员" : "Search athletes"
             )
-            .searchFocused($searchFocused)
-            // ⌘F / ⇧⌘N on the Mac (MainTabView switches here first).
-            .onReceive(NotificationCenter.default.publisher(for: .hoopwiseFocusAthleteSearch)) { _ in
-                searchFocused = true
-                #if targetEnvironment(macCatalyst)
-                // The Mac's search field can ignore .searchFocused; make it
-                // first responder directly.
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { MacSearch.focusFirstSearchField() }
-                #endif
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .hoopwiseOpenAddAthlete)) { _ in
-                showingAddStudent = true
-            }
             .onChange(of: searchText) { _, newValue in
                 NSObject.cancelPreviousPerformRequests(withTarget: self)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
@@ -790,18 +773,13 @@ struct StudentIntelligenceListView: View {
                             let selected = selectedStudent?.id == student.id && !isSelecting
                             Button(action: { selectStudent(student) }) {
                                 contactsRow(student: student, selected: selected)
-                                    // The Mac: the open athlete in full expression, the others a step back.
-                                    .filmItemExpression(selected: selected, anySelected: selectedStudent != nil && !isSelecting)
-                                    .filmRoomHover(cornerRadius: 10)
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("athletes.row")
-                            .athleteMacMenu(student)
                             .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
                             .listRowBackground(
                                 RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                    // The Mac: a quiet pane, not a block of colour.
-                                    .fill(selected ? (FilmRoom.isOn ? FilmGlass.fillSelected : Color.accentColor) : Color.clear)
+                                    .fill(selected ? Color.accentColor : Color.clear)
                                     .padding(.horizontal, 8))
                             .listRowSeparator(selected ? .hidden : .visible)
                         } else {
@@ -809,7 +787,6 @@ struct StudentIntelligenceListView: View {
                                 studentRowCompact(student: student, isChinese: isChinese)
                             }
                             .buttonStyle(.plain)
-                            .athleteMacMenu(student)
                         }
                     }
                 } header: {
@@ -842,12 +819,12 @@ struct StudentIntelligenceListView: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(student.primaryDisplayName)
                     .font(.body)
-                    .foregroundStyle(selected && !FilmRoom.isOn ? Color.white : Color.primary)
+                    .foregroundStyle(selected ? Color.white : Color.primary)
                     .lineLimit(1)
                 if let second = student.secondaryNameLine {
                     Text(second)
                         .font(.subheadline)
-                        .foregroundStyle(selected && !FilmRoom.isOn ? Color.white.opacity(0.8) : Color.secondary)
+                        .foregroundStyle(selected ? Color.white.opacity(0.8) : Color.secondary)
                         .lineLimit(1)
                 }
             }
@@ -925,7 +902,6 @@ struct StudentIntelligenceListView: View {
                                 studentRowCompact(student: student, isChinese: isChinese)
                             }
                             .buttonStyle(.plain)
-                            .athleteMacMenu(student)
                             
                             Divider()
                                 .background(AppTheme.isDark ? Color.white.opacity(0.06) : Color.black.opacity(0.06))
@@ -1534,17 +1510,6 @@ private struct AthleteListStyle: ViewModifier {
     func body(content: Content) -> some View {
         if contacts {
             content.listStyle(.plain).scrollContentBackground(.hidden)
-                #if targetEnvironment(macCatalyst)
-                // The soft scroll-edge blur stuck over the list on the Mac
-                // (Luther, November 2026: it stayed, or changed size, after
-                // scrolling). No edge effect there; instead the header — the
-                // title row and the search field under it — gets a fixed
-                // frosted bar, so rows blur only where they pass beneath it.
-                .scrollEdgeEffectHidden(true, for: .all)
-                // Since the film room the bar is clear like every other (a
-                // material there is an opaque slab over the window's glass).
-                .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
-                #endif
         } else {
             content.listStyle(.insetGrouped)
         .filmRoomList().scrollContentBackground(.hidden)

@@ -38,13 +38,6 @@ struct StudentDetailView: View {
                 // The player card — the same two sides that are shared and
                 // printed, tap to flip (17 Nov 2026, Luther: "change this to
                 // the player card").
-                if FilmRoom.isOn {
-                    // The Mac: a pane of glass, not the collectible card —
-                    // cards are shared and printed from the iPad and iPhone.
-                    MacAthleteHeader(student: student)
-                        .padding(.horizontal, 16)
-                        .padding(.top, 12)
-                } else {
                 AthleteCardFlip(student: student)
                     .frame(maxWidth: 420)
                     .padding(.horizontal, 16)
@@ -55,7 +48,6 @@ struct StudentDetailView: View {
                     PlayerBadgeMark(studentId: student.id)
                 }
                 .padding(.top, 10)
-                }
                 // Quick stats row
                 quickStatsRow
                     .padding(.top, 16)
@@ -130,7 +122,6 @@ struct StudentDetailView: View {
         .navigationBarTitleDisplayModeCompat(.inline)
         #endif
         .toolbar {
-            if !FilmRoom.isOn {
             ToolbarItem(placement: .primaryAction) {
                 Button { showingCard = true } label: {
                     Label(isChinese ? "球员卡" : "Player card", systemImage: "square.and.arrow.up")
@@ -142,7 +133,6 @@ struct StudentDetailView: View {
                     Label(isChinese ? "成长报告" : "Progress report", systemImage: "doc.text.below.ecg")
                 }
                 .accessibilityIdentifier("athlete.report")
-            }
             }
             ToolbarItem(placement: .primaryAction) {
                 Button(isChinese ? "编辑" : "Edit") {

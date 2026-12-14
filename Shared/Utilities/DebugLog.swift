@@ -10,7 +10,7 @@ func debugLog(_ items: Any..., separator: String = " ", terminator: String = "\n
     #endif
 }
 
-#if os(macOS) && !targetEnvironment(macCatalyst)
+#if os(macOS)
 import OSLog
 private let nativeMacLog = Logger(subsystem: "hoopwise.mac", category: "native")
 /// The Catalyst build's log line (Hoopwise/Utilities/MacPresentation.swift),

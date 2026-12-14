@@ -31,86 +31,12 @@ struct FlightySessionRootView: View {
             #if os(iOS)
             .navigationBarHidden(true)
             #endif
-            .onMacMenu(.newProgram) { showingAddProgram = true }
-            .onMacMenu(.today) { selectedSegment = 1 }
-            // ⌘N on the Mac: the calendar, then its Add Session sheet.
-            .onReceive(NotificationCenter.default.publisher(for: .hoopwiseNewSession)) { _ in
-                selectedSegment = 1
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                    NotificationCenter.default.post(name: .hoopwiseOpenAddSession, object: nil)
-                }
-            }
         }
     }
     
     // MARK: - Enhanced Header with Prominent Picker (Liquid Glass Style)
     @ViewBuilder private var compactHeader: some View {
-        if FilmRoom.isOn { macHeader } else { phoneHeader }
-    }
-
-    /// The Mac's header: the page's name, a quiet two-part switch, and the
-    /// one action of the part on screen as a labelled button at the right.
-    private var macHeader: some View {
-        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        let parts: [(Int, String, Int)] = [
-            (1, isChinese ? "日历" : "Calendar", todaySessionsCount),
-            (0, isChinese ? "训练班" : "Classes", dataManager.scoped.programs.filter { $0.status != .archived }.count)
-        ]
-        return HStack(spacing: 16) {
-            Text(isChinese ? "课程" : "Sessions")
-                .font(.system(size: 22, weight: .light))
-            HStack(spacing: 2) {
-                ForEach(parts, id: \.0) { part in
-                    let on = selectedSegment == part.0
-                    Button { selectedSegment = part.0 } label: {
-                        HStack(spacing: 6) {
-                            Text(part.1)
-                            if part.2 > 0 {
-                                Text("\(part.2)")
-                                    .font(.system(size: 11, weight: .medium, design: .rounded))
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                        .font(.system(size: 13, weight: on ? .medium : .regular))
-                        .foregroundStyle(on ? .primary : .secondary)
-                        .padding(.horizontal, 12)
-                        .frame(height: 26)
-                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .fill(on ? FilmGlass.fillActive : Color.clear))
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier(part.0 == 0 ? "sessions.part.programs" : "sessions.part.calendar")
-                }
-            }
-            .padding(2)
-            .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(FilmGlass.fill))
-            OrganizationSwitcher()
-            Spacer(minLength: 12)
-            Button {
-                if selectedSegment == 0 { showingAddProgram = true }
-                else { NotificationCenter.default.post(name: .hoopwiseOpenAddSession, object: nil) }
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "plus")
-                    Text(selectedSegment == 0 ? (isChinese ? "新建训练班" : "New Class") : (isChinese ? "新建课程" : "New Session"))
-                }
-                .font(.system(size: 13, weight: .medium))
-                .padding(.horizontal, 12)
-                .frame(height: 28)
-                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(FilmGlass.fill))
-                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(FilmGlass.edge, lineWidth: 1))
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("sessions.new")
-        }
-        .padding(.horizontal, 16)
-        .padding(.top, 34)
-        .padding(.bottom, 14)
-        .sheet(isPresented: $showingAddProgram) {
-            AddProgramOnboardingView { _ in selectedSegment = 0 }
-        }
+        phoneHeader
     }
 
     private var phoneHeader: some View {
@@ -231,8 +157,7 @@ struct FlightySessionRootView: View {
             }
             }
             .padding(.vertical, 8)
-            // On the Mac the header sits straight on the court, not on a grey band.
-            .background(FilmRoom.isOn ? AnyShapeStyle(Color.clear) : AnyShapeStyle(.filmMaterial))
+            .background(AnyShapeStyle(.filmMaterial))
             .sensoryFeedback(.selection, trigger: selectedSegment)
 
             Divider()
@@ -345,7 +270,6 @@ struct FlightyProgramsListView: View {
                     ForEach(dayGroup.programs) { program in
                         NavigationLink(destination: FlightyProgramDetailView(program: program)) {
                             minimalProgramRow(program: program, sectionDay: dayGroup.group)
-                                .filmRoomHover()
                         }
                         .filmRoomListRow()
                     }
@@ -609,7 +533,6 @@ struct FlightySessionsCalendarView: View {
     @State private var currentWeekStart = Date()
     @State private var showingCreateSession = false
     @State private var isCalendarExpanded = false
-    @State private var calendarWidth: CGFloat = 0
 
     private let calendar = Calendar.current
     
@@ -647,34 +570,10 @@ struct FlightySessionsCalendarView: View {
             .onAppear {
                 currentWeekStart = selectedDate
             }
-            .onMacMenu(.today) {
-                selectedDate = Date()
-                currentWeekStart = Date()
-            }
     }
 
     private var calendarMaster: some View {
         Group {
-            if FilmRoom.isOn, calendarWidth >= 820 {
-                // The Mac: the month always open on the left, the day's
-                // classes beside it — a calendar, not a phone's week strip
-                // over a list (25 Nov 2026, Luther: the pages "still scream
-                // iPad").
-                HStack(alignment: .top, spacing: 0) {
-                    VStack(spacing: 0) {
-                        calendarHeader
-                        weekdayHeaderRow
-                        monthlyCalendarGrid
-                            .padding(.horizontal, 8)
-                        Spacer(minLength: 0)
-                    }
-                    .frame(width: 340)
-                    Rectangle().fill(Color.filmInk.opacity(0.08)).frame(width: 1)
-                    sessionsListView
-                }
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("calendar.macLayout")
-            } else {
         VStack(spacing: 0) {
             calendarHeader
             weekStrip
@@ -682,13 +581,8 @@ struct FlightySessionsCalendarView: View {
                 .padding(.top, 4)
             sessionsListView
         }
-            }
         }
-        .onGeometryChange(for: CGFloat.self) { ($0.size.width / 20).rounded() * 20 } action: { calendarWidth = $0 }
         .filmRoomPage()
-        .onReceive(NotificationCenter.default.publisher(for: .hoopwiseOpenAddSession)) { _ in
-            showingCreateSession = true      // ⌘N on the Mac
-        }
         .sheet(isPresented: $showingCreateSession) {
             AddSessionOnboardingView(initialDate: selectedDate)
         }
@@ -813,8 +707,6 @@ struct FlightySessionsCalendarView: View {
             // with existing sessions. Keeps the affordance discoverable while
             // dodging the iOS 26 stretched-button bug seen with
             // `.borderedProminent` inside an `actions:` slot.
-            // The Mac has New Session in the page header.
-            if !FilmRoom.isOn {
             Section {
                 Button {
                     showingCreateSession = true
@@ -824,9 +716,7 @@ struct FlightySessionsCalendarView: View {
                         .font(.body.weight(.semibold))
                 }
                 .sensoryFeedback(.selection, trigger: showingCreateSession)
-                .filmRoomHover()
                 .filmRoomListRow()
-            }
             }
         }
         .listStyle(.insetGrouped)
@@ -844,9 +734,7 @@ struct FlightySessionsCalendarView: View {
 
         return NavigationLink(destination: FlightySessionPageView(session: session, accessMode: .execution)) {
             CompactSessionRow(session: session, program: dataManager.programs.first { $0.id == session.programId })
-                .filmRoomHover()
         }
-        .sessionMacMenu(session)
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button(role: .destructive) {
                 pendingDelete = PendingSessionDelete(session: session, series: false)
@@ -1094,13 +982,6 @@ struct FlightySessionsCalendarView: View {
     
     // MARK: - Navigation
     private func navigateWeek(by value: Int) {
-        // The Mac's month layout steps by month.
-        if FilmRoom.isOn, calendarWidth >= 820,
-           let next = calendar.date(byAdding: .month, value: value, to: selectedDate) {
-            selectedDate = next
-            currentWeekStart = next
-            return
-        }
         withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
             if let newDate = calendar.date(byAdding: .weekOfYear, value: value, to: currentWeekStart) {
                 currentWeekStart = newDate
@@ -1329,7 +1210,6 @@ struct ArchivedProgramsView: View {
                 }
             }
             .background(AppTheme.background.ignoresSafeArea())
-        .modifier(FilmRoomDestination())
             .navigationTitle(LocalizationManager.shared.currentLanguage == .chinese ? "已归档的训练班" : "Archived Classes")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {

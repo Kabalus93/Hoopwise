@@ -17,7 +17,6 @@ struct ClipsCard: View {
     var canEdit = true
     @EnvironmentObject var dataManager: DataManager
     @State private var picked: [PhotosPickerItem] = []
-    @State private var importingFiles = false
     @State private var opened: SessionClip?
     @State private var access = PhotoVault.hasAccess
 
@@ -64,7 +63,7 @@ struct ClipsCard: View {
                 }
                 Spacer()
                 if canEdit {
-                    VaultAddButton(picked: $picked, importingFiles: $importingFiles,
+                    VaultAddButton(picked: $picked,
                                    matching: .any(of: [.videos, .images]), identifier: "\(id).add")
                 }
             }
@@ -105,7 +104,6 @@ struct ClipsCard: View {
             picked = []
             file(ids)
         }
-        .vaultFileImport(isPresented: $importingFiles) { ids in file(ids) }
         .sheet(item: $opened) { clip in
             NavigationStack { ClipViewer(owner: owner, start: clip.id, canEdit: canEdit) }
                 .environmentObject(dataManager)

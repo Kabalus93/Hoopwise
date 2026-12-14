@@ -37,7 +37,7 @@ final class AthleteSafetyTests: XCTestCase {
         XCTAssertEqual(after.medicalNotes, "  Peanut allergy  ", "untouched by other writes")
     }
 
-    // MARK: The Mac's drag onto a class (25 Nov 2026)
+    // MARK: A drill or play dropped onto a session (the Mac)
 
     func testADroppedDrillOrPlayJoinsTheClasssPlanOnce() throws {
         let dm = SwiftDataManager.inMemoryForTesting()
@@ -48,9 +48,9 @@ final class AthleteSafetyTests: XCTestCase {
         dm.addDrill(drill)
         let play = SessionPlayRef(key: "created:42", name: "Horns")
 
-        XCTAssertEqual(FilmRoomDrag.parse(FilmRoomDrag.payload(.drill(drill.id))), .drill(drill.id))
-        XCTAssertEqual(FilmRoomDrag.parse(FilmRoomDrag.payload(.play(play))), .play(play))
-        XCTAssertNil(FilmRoomDrag.parse("some other text"))
+        XCTAssertEqual(PlanDrop.parse(PlanDrop.payload(.drill(drill.id))), .drill(drill.id))
+        XCTAssertEqual(PlanDrop.parse(PlanDrop.payload(.play(play))), .play(play))
+        XCTAssertNil(PlanDrop.parse("some other text"))
 
         XCTAssertEqual(dm.drop(.drill(drill.id), onSession: session.id), .addedToSkills, "a coach's own drill goes to Skills")
         XCTAssertEqual(dm.drop(.drill(drill.id), onSession: session.id), .alreadyThere)

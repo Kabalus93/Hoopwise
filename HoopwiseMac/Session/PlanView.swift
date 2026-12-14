@@ -74,6 +74,7 @@ struct PlanView: View {
     @State private var quickText: [PlanBlock: String] = [:]
     @State private var station: ShootingDrill?
     @State private var trackedStation: DrillItem?
+    @State private var playShown: SessionPlayRef?
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var guide: GuideSessionContext? { GuideSessionContext.make(session, programs: data.programs) }
@@ -86,10 +87,37 @@ struct PlanView: View {
         return out
     }
 
+    private var isGame: Bool { session.sessionType == .game }
+
+    /// A play in the plan: double-click opens its page.
+    private func playRow(_ ref: SessionPlayRef, index: Int, count: Int) -> some View {
+        Label(ref.name, systemImage: "sportscourt")
+            .contentShape(Rectangle())
+            .onTapGesture(count: 2) { playShown = ref }
+            .accessibilityIdentifier("plan.play")
+            .contextMenu {
+                Button(tr("Open Play", "打开战术")) { playShown = ref }
+                if canEdit {
+                    Divider()
+                    if !isGame {
+                        Button(tr("Move Up", "上移")) { change(tr("Reorder Plays", "调整战术顺序")) { $0.plays.move(fromOffsets: IndexSet(integer: index), toOffset: index - 1) } }
+                            .disabled(index == 0)
+                        Button(tr("Move Down", "下移")) { change(tr("Reorder Plays", "调整战术顺序")) { $0.plays.move(fromOffsets: IndexSet(integer: index), toOffset: index + 2) } }
+                            .disabled(index >= count - 1)
+                        Divider()
+                    }
+                    Button(tr("Remove from Plan", "从计划移除"), role: .destructive) {
+                        change(tr("Remove Play", "移除战术")) { $0.plays.remove(at: index) }
+                    }
+                }
+            }
+    }
+
     private var showsPlays: Bool { data.sessionFormat(session) != .privateClient }
 
     private var isEmpty: Bool {
         session.sessionType != .gamePrep && session.sessionType != .assessment && showsPlays
+            && !(session.curriculum.teamId != nil && (session.sessionType == .game || session.sessionType == .teamPractice))
             && blocks.allSatisfy { session.curriculum[keyPath: $0.keyPath].isEmpty }
             && session.curriculum.plays.isEmpty && session.curriculum.rules.isEmpty
     }
@@ -126,6 +154,9 @@ struct PlanView: View {
                 .environmentObject(data)
         }
         .sheet(item: $lookingAt) { drill in DrillQuickLook(drill: drill) }
+        .sheet(item: Binding(get: { playShown.map(PlanPlayBox.init) }, set: { playShown = $0?.ref })) { box in
+            PlaySheetHost(ref: box.ref) { playShown = nil }
+        }
         .sheet(item: $station) { drill in ShootingStation(sessionId: session.id, drill: drill).environmentObject(data) }
         .sheet(item: $trackedStation) { drill in TrackedStation(sessionId: session.id, drill: drill).environmentObject(data) }
         #if DEBUG
@@ -224,6 +255,12 @@ struct PlanView: View {
 
     private func list(_ byId: [UUID: DrillItem]) -> some View {
         List(selection: $selection) {
+            if session.sessionType == .game, session.curriculum.teamId != nil {
+                GameDaySection(session: session, canEdit: canEdit)
+            }
+            if session.sessionType == .teamPractice, session.curriculum.teamId != nil {
+                TeamPracticeSection(session: session, canEdit: canEdit, change: change)
+            }
             if session.sessionType == .gamePrep {
                 GamePrepSection(session: session, canEdit: canEdit, change: change)
             }
@@ -370,22 +407,24 @@ struct PlanView: View {
         let plays = session.curriculum.plays
         let rules = session.curriculum.rules
         return Section {
-            ForEach(Array(plays.enumerated()), id: \.offset) { index, ref in
-                Label(ref.name, systemImage: "sportscourt")
-                    .contextMenu {
-                        if canEdit {
-                            Button(tr("Move Up", "上移")) { change(tr("Reorder Plays", "调整战术顺序")) { $0.plays.move(fromOffsets: IndexSet(integer: index), toOffset: index - 1) } }
-                                .disabled(index == 0)
-                            Button(tr("Move Down", "下移")) { change(tr("Reorder Plays", "调整战术顺序")) { $0.plays.move(fromOffsets: IndexSet(integer: index), toOffset: index + 2) } }
-                                .disabled(index >= plays.count - 1)
-                            Divider()
-                            Button(tr("Remove from Plan", "从计划移除"), role: .destructive) {
-                                change(tr("Remove Play", "移除战术")) { $0.plays.remove(at: index) }
-                            }
-                        }
+            if isGame {
+                // CALLS (LEDGER PLY-105): the defense, then the plays by the
+                // team playbook's situations, the rest under Other plays.
+                if let defense = session.curriculum.gamePlan?.defense {
+                    Label(tr("Defense: ", "防守：") + defense.title(chinese: zh), systemImage: "shield")
+                        .accessibilityIdentifier("game.calls.defense")
+                }
+                let team = session.curriculum.teamId.flatMap { id in data.teams.first { $0.id == id } }
+                ForEach(GameCalls.groups(plays: plays, playbook: team?.playbook)) { group in
+                    Text(group.title(chinese: zh).uppercased()).font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                    ForEach(group.plays, id: \.key) { ref in
+                        if let index = plays.firstIndex(where: { $0.key == ref.key }) { playRow(ref, index: index, count: plays.count) }
                     }
+                }
+            } else {
+                ForEach(Array(plays.enumerated()), id: \.offset) { index, ref in playRow(ref, index: index, count: plays.count) }
+                    .onMove { from, to in if canEdit { change(tr("Reorder Plays", "调整战术顺序")) { $0.plays.move(fromOffsets: from, toOffset: to) } } }
             }
-            .onMove { from, to in if canEdit { change(tr("Reorder Plays", "调整战术顺序")) { $0.plays.move(fromOffsets: from, toOffset: to) } } }
             ForEach(rules) { rule in
                 VStack(alignment: .leading, spacing: 1) {
                     Label(rule.title, systemImage: "list.bullet.clipboard")
@@ -406,7 +445,7 @@ struct PlanView: View {
             }
         } header: {
             HStack {
-                Label(tr("Plays & Rules", "战术与规则"), systemImage: "sportscourt")
+                Label(isGame ? tr("Calls", "战术") : tr("Plays & Rules", "战术与规则"), systemImage: "sportscourt")
                 Spacer()
                 if canEdit {
                     Menu {
@@ -575,6 +614,11 @@ private struct PlanRow: View {
                     .foregroundStyle(drill == nil ? .secondary : .primary)
                 if let detail { Text(detail).font(.mac(.caption)).foregroundStyle(.secondary) }
                 if let tracker { Text(tracker).font(.mac(.caption)).foregroundStyle(Color.accentColor) }
+                if let drill, drill.isMediaDrill, !drill.clips.isEmpty {
+                    Text(tr(plural(drill.clips.count, "clip") + " · Space to watch", "\(drill.clips.count) 个片段 · 按空格观看"))
+                        .font(.mac(.caption)).foregroundStyle(Color.accentColor)
+                        .accessibilityIdentifier("plan.media")
+                }
             }
             Spacer()
             if let drill, drill.preference != .normal {
@@ -607,3 +651,5 @@ struct PlanCommands {
 extension FocusedValues {
     @Entry var planCommands: PlanCommands?
 }
+
+private struct PlanPlayBox: Identifiable { let ref: SessionPlayRef; var id: String { ref.key } }

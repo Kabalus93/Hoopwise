@@ -112,7 +112,6 @@ struct FlightyHubView: View {
         // Revenue is a full page (15 Nov 2026, Luther: it opened in a popup).
         .navigationDestination(isPresented: $showingRevenueHistory) {
             MonthlyRevenueHistoryView(pushed: true)
-                .modifier(FilmRoomDestination())
         }
         // A client's Contract opens the contract page every contract opens.
         .sheet(item: $presentedClient) { contract in
@@ -145,29 +144,23 @@ struct FlightyHubView: View {
         .animation(.snappy(duration: 0.25), value: showingSearch)
         .navigationDestination(item: $searchSession) { session in
             FlightySessionPageView(session: session, accessMode: .architect)
-                .modifier(FilmRoomDestination())
         }
         .navigationDestination(item: $searchProgram) { program in
             FlightyProgramDetailView(program: program)
-                .modifier(FilmRoomDestination())
         }
         .navigationDestination(item: $searchTeamId) { id in
             TeamDetailView(teamId: id)
-                .modifier(FilmRoomDestination())
         }
         .navigationDestination(item: $searchPlay) { play in
             JournalPlayScreen(play: play)
-                .modifier(FilmRoomDestination())
         }
         .navigationDestination(item: $searchDrillId) { id in
             if let drill = dataManager.drills.first(where: { $0.id == id }) {
                 DrillDetailView(drill: drill)
-                    .modifier(FilmRoomDestination())
             }
         }
         .navigationDestination(item: $searchLexicon) { item in
             LexiconEntryView(item: item)
-                .modifier(FilmRoomDestination())
         }
         .sheet(item: $searchStudent) { picked in
             NavigationStack {
@@ -248,10 +241,6 @@ struct FlightyHubView: View {
         .buttonStyle(.plain)
         .sensoryFeedback(.impact(weight: .light), trigger: themeManager.isDarkMode)
         .accessibilityLabel(isChinese ? "切换外观" : "Switch appearance")
-        // The Mac's room follows the app's focus: no switch there.
-        .opacity(FilmRoom.isOn ? 0 : 1)
-        .allowsHitTesting(!FilmRoom.isOn)
-        .accessibilityHidden(FilmRoom.isOn)
     }
 
     // MARK: - Coach board
@@ -392,7 +381,6 @@ struct FlightyHubView: View {
         .padding(wide ? 12 : 8)
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(.rect(cornerRadius: 22))
-        .filmRoomHover(cornerRadius: 22)
     }
 
     // MARK: - Clients (private lessons)
@@ -629,7 +617,6 @@ struct FlightyHubView: View {
         .padding(.horizontal, wide ? 26 : 20)
         .frame(maxWidth: .infinity, minHeight: wide ? 72 : 56)
         .contentShape(Rectangle())
-        .filmRoomHover(cornerRadius: 0)
     }
 
     // MARK: - Building blocks
@@ -888,7 +875,6 @@ struct MonthlyRevenueHistoryView: View {
     /// Pushed from the Hub as a full page (15 Nov 2026): no stack of its own
     /// and no Done — the page's Back returns.
     var pushed = false
-    @State private var revenueWidth: CGFloat = 0
 
     var body: some View {
         if pushed {
@@ -900,31 +886,6 @@ struct MonthlyRevenueHistoryView: View {
 
     private var content: some View {
         Group {
-            if FilmRoom.isOn && revenueWidth >= 1100 {
-                // THE MAC (2 Dec 2026, audit round two): the month's money on
-                // the left (total, breakdown, trend, top athletes), the
-                // people and the classes behind it on the right.
-                HStack(alignment: .top, spacing: 0) {
-                    List {
-                        summarySection
-                        if breakdown.total > 0 { breakdownSection }
-                        trendSection
-                        if !studentSlices.isEmpty { topStudentsSection }
-                    }
-                    .listStyle(.insetGrouped)
-                    .filmRoomList()
-                    List {
-                        if !clientLines.isEmpty {
-                            privateClientsSection
-                        }
-                        if focusedEvents.isEmpty { emptyMonthSection } else { eventsSection }
-                    }
-                    .listStyle(.insetGrouped)
-                    .filmRoomList()
-                }
-                .frame(maxWidth: 1500, alignment: .leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            } else {
                 List {
                     summarySection
                     if breakdown.total > 0 {
@@ -945,12 +906,9 @@ struct MonthlyRevenueHistoryView: View {
                 }
                 .listStyle(.insetGrouped)
                 .filmRoomList()
-            }
         }
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { revenueWidth = $0 }
             .navigationTitle("Revenue")
-            // A large title on the Mac, like Plays and Drills beside it in the sidebar.
-            .navigationBarTitleDisplayModeCompat(FilmRoom.isOn ? .large : .inline)
+            .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     monthMenu

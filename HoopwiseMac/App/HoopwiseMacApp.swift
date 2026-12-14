@@ -105,6 +105,10 @@ struct HoopwiseMacApp: App {
         .defaultSize(width: 1400, height: 900)
 
         // The Coach board: one window, kept as it is left (SPEC.md §4.15).
+        Window(tr("Keyboard Shortcuts", "键盘快捷键"), id: ShortcutsWindow.id) {
+            ShortcutsWindow()
+        }
+        .defaultSize(width: 520, height: 680)
         Window(tr("Coach Board", "战术板"), id: CoachBoardWindow.id) {
             CoachBoardWindow()
                 .environmentObject(data)

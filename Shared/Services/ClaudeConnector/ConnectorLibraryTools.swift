@@ -1,6 +1,6 @@
 import Foundation
 
-#if targetEnvironment(macCatalyst) || os(macOS)
+#if os(macOS)
 // MARK: - Claude Desktop connector: THE ACTIVITY LIBRARY (30 Nov 2026)
 //
 // Luther: "Expose source, Chinese text, diagrams and editing of library drills

@@ -46,23 +46,6 @@ struct SAMApp: App {
             renderer.isOpaque = true
             return renderer.uiImage
         }
-        // The Mac's window is frosted glass and every layer above it is
-        // clear (MacGlass; nothing off the Mac).
-        MacGlass.install()
-        #if targetEnvironment(macCatalyst)
-        // Every popup on the Mac: no slide-up, window-sized (MacPresentation).
-        MacPopups.install()
-        // Claude Desktop connector (ClaudeConnector/): local MCP on 127.0.0.1,
-        // only once the coach has turned it on in Profile → Claude Desktop.
-        var connectorWanted = ConnectorSetup.isEnabled
-        #if DEBUG
-        // Demo copies verified over HTTP pass a token and expect the server.
-        if ProcessInfo.processInfo.environment["HOOPWISE_CONNECTOR_TOKEN"] != nil { connectorWanted = true }
-        #endif
-        if connectorWanted {
-            ConnectorServer.shared.start(dataManager: SwiftDataManager.shared)
-        }
-        #endif
     }
 
     /// Non-nil only in a DEBUG build launched with HOOPWISE_SHOT — the
@@ -128,11 +111,6 @@ struct SAMApp: App {
                 )
             }
         }
-        #if targetEnvironment(macCatalyst)
-        // Never a second MAIN window: ⌘N is New Session, and the one extra
-        // window is the Coach board (below).
-        .handlesExternalEvents(matching: ["*"])
-        #endif
         #if os(iOS)
         // Requested by SessionLiveActivityManager for a class's end time: a
         // finished class's Live Activity is removed without opening the app.
@@ -149,127 +127,6 @@ struct SAMApp: App {
                 break
             }
         }
-        #if targetEnvironment(macCatalyst)
-        // The Mac's menu bar: View → the four tabs, ⌘1–⌘4.
-        .commands {
-            // HOOPWISE ▸ Settings…
-            CommandGroup(replacing: .appSettings) {
-                Button(zh ? "设置…" : "Settings…") { openSettingsWindow() }.keyboardShortcut(",")
-            }
-            // FILE ▸ what a coach makes, then Reload.
-            CommandGroup(replacing: .newItem) {
-                Button(zh ? "新建课程…" : "New Session…") {
-                    NotificationCenter.default.post(name: .hoopwiseNewSessionCommand, object: nil)
-                }.keyboardShortcut("n")
-                Button(zh ? "新建学员…" : "New Athlete…") {
-                    NotificationCenter.default.post(name: .hoopwiseNewAthlete, object: nil)
-                }.keyboardShortcut("n", modifiers: [.command, .shift])
-                Divider()
-                Button(zh ? "新建训练班…" : "New Class…") { menu(.newProgram) }
-                    .keyboardShortcut("n", modifiers: [.command, .option])
-                Button(zh ? "新建训练…" : "New Drill…") { menu(.newDrill) }
-                    .keyboardShortcut("d", modifiers: [.command, .shift])
-                Button(zh ? "新建战术…" : "New Play…") { menu(.newPlay) }
-                    .keyboardShortcut("p", modifiers: [.command, .shift])
-                Button(zh ? "新建球队…" : "New Team…") { menu(.newTeam) }
-                Divider()
-                Button(zh ? "重新载入数据" : "Reload Data") {
-                    Task { await dataManager.refreshAllCaches() }
-                }.keyboardShortcut("r")
-            }
-            // EDIT ▸ finding things. REPLACES the system Find group, whose ⌘F
-            // reached the text system instead of this command.
-            CommandGroup(replacing: .textEditing) {
-                Button(zh ? "搜索全部…" : "Search Everything…") { menu(.search) }.keyboardShortcut("k")
-                Button(zh ? "查找学员" : "Find Athlete") {
-                    macCommandTrace("find")
-                    NotificationCenter.default.post(name: .hoopwiseFindAthlete, object: nil)
-                }.keyboardShortcut("f")
-            }
-            // VIEW ▸ the second window (Enter Full Screen is the system's).
-            CommandGroup(before: .toolbar) {
-                Button(zh ? "战术板窗口" : "Coach Board Window") {
-                    NotificationCenter.default.post(name: .hoopwiseOpenBoardWindow, object: nil)
-                }.keyboardShortcut("b", modifiers: [.command, .shift])
-                Divider()
-            }
-            // GO ▸ every place in the sidebar, today, and the next class.
-            CommandMenu(zh ? "前往" : "Go") {
-                Button(zh ? "今天" : "Today") { menu(.today) }.keyboardShortcut("t")
-                Button(zh ? "下一节课" : "Next Session") { openNextClass() }
-                    .keyboardShortcut("t", modifiers: [.command, .shift])
-                Divider()
-                Button(zh ? "首页" : "Home") { selectTab(0) }.keyboardShortcut("1")
-                Button(zh ? "课程" : "Sessions") { selectTab(1) }.keyboardShortcut("2")
-                Button(zh ? "学员" : "Athletes") { selectTab(2) }.keyboardShortcut("3")
-                Button(zh ? "收入" : "Revenue") { selectTab(3) }.keyboardShortcut("4")
-                Divider()
-                Button(zh ? "战术" : "Plays") { selectTab(4) }.keyboardShortcut("5")
-                Button(zh ? "训练" : "Drills") { selectTab(5) }.keyboardShortcut("6")
-                Button(zh ? "术语词典" : "Glossary") { selectTab(6) }.keyboardShortcut("7")
-                Button(zh ? "训练指南" : "Guide") { selectTab(9) }.keyboardShortcut("0")
-                Button(zh ? "录像研究" : "Film Study") { selectTab(10) }
-                Divider()
-                Button(zh ? "球队" : "Teams") { selectTab(7) }.keyboardShortcut("8")
-                Button(zh ? "教练与场馆" : "Staff & venues") { selectTab(8) }.keyboardShortcut("9")
-            }
-            // HELP ▸ where Claude is set up (the system Help had no book to open).
-            CommandGroup(replacing: .help) {
-                Button(zh ? "设置 Claude Desktop 与应用内 Claude…" : "Set Up Claude Desktop and Claude in the App…") {
-                    openSettingsWindow()
-                }
-            }
-        }
-        #endif
-
-        // The Coach board beside the plan (the Mac; also what the DEBUG
-        // film-room flag opens on an iPad simulator).
-        WindowGroup(id: FilmRoom.boardWindowId) {
-            CoachBoardWindow()
-                .environmentObject(dataManager)
-                .modelContainer(dataManager.modelContainer)
-        }
-        // Wide enough that the board names its tools and keeps its
-        // inspector open (10 Dec 2026).
-        .defaultSize(width: 1500, height: 1000)
-
-        // Settings: a window of its own on the Mac.
-        WindowGroup(id: FilmRoom.settingsWindowId, for: String.self) { _ in
-            MacSettingsWindow()
-                .environmentObject(dataManager)
-                .modelContainer(dataManager.modelContainer)
-        }
-        .defaultSize(width: MacSettingsWindow.size.width, height: MacSettingsWindow.size.height)
-    }
-
-    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
-
-    /// A menu command: show the place that carries it out, then ask it.
-    private func menu(_ action: MacMenuAction) {
-        macCommandTrace(action.rawValue)
-        selectTab(action.place)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-            NotificationCenter.default.post(name: .hoopwiseMenuAction, object: action.rawValue)
-        }
-    }
-
-    private func openSettingsWindow() {
-        macCommandTrace("settings")
-        NotificationCenter.default.post(name: .hoopwiseOpenSettingsWindow, object: nil)
-    }
-
-    /// Go ▸ Next Class: the class on now, else the next one to start.
-    private func openNextClass() {
-        macCommandTrace("nextClass")
-        let now = Date()
-        guard let next = dataManager.sessionEvents
-            .filter({ $0.endTime > now && !SessionLifecycle.didNotHappen($0) })
-            .min(by: { $0.startTime < $1.startTime }) else { return }
-        NotificationCenter.default.post(name: .hoopwiseOpenSessionRequest, object: next.id)
-    }
-
-    private func selectTab(_ tab: Int) {
-        NotificationCenter.default.post(name: .hoopwiseSelectTab, object: tab)
     }
 
     private var splashView: some View {

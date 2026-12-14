@@ -30,7 +30,6 @@ struct FilmStudyScreen: View {
     @EnvironmentObject var dataManager: DataManager
     @State private var picked: [PhotosPickerItem] = []
     @State private var showingPhotos = false
-    @State private var importingFiles = false
     @State private var opened: StudyFilm?
     @State private var openedReel: StudyReel?
     @State private var access = PhotoVault.hasAccess
@@ -71,7 +70,6 @@ struct FilmStudyScreen: View {
             picked = []
             add(ids)
         }
-        .vaultFileImport(isPresented: $importingFiles) { ids in add(ids) }
         .navigationDestination(item: $opened) { film in FilmCutScreen(filmId: film.id) }
         .navigationDestination(item: $openedReel) { reel in ReelScreen(reelId: reel.id) }
         .task { if !access && !films.isEmpty { access = await PhotoVault.requestAccess() } }
@@ -98,24 +96,10 @@ struct FilmStudyScreen: View {
 
     @ViewBuilder
     private var importButton: some View {
-        if FilmRoom.isOn {
-            Menu {
-                Button { showingPhotos = true } label: {
-                    Label(isChinese ? "从照片添加…" : "From Photos…", systemImage: "photo.on.rectangle")
-                }
-                Button { importingFiles = true } label: {
-                    Label(isChinese ? "从文件添加…" : "From Files…", systemImage: "folder")
-                }
-            } label: {
-                Label(isChinese ? "导入录像" : "Import film", systemImage: "plus")
-            }
-            .accessibilityIdentifier("film.import")
-        } else {
             Button { showingPhotos = true } label: {
                 Label(isChinese ? "导入录像" : "Import film", systemImage: "plus")
             }
             .accessibilityIdentifier("film.import")
-        }
     }
 
     @ViewBuilder
@@ -130,7 +114,7 @@ struct FilmStudyScreen: View {
                          : "Import a film from Photos — a game, a practice, a screen recording of a player, a reference clip. It stays in Photos and reaches your other devices through iCloud Photos. Open it to cut clips and file each one under a play, an athlete, a drill or a player you study.")
                         .font(.subheadline).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    Button { if FilmRoom.isOn { importingFiles = false }; showingPhotos = true } label: {
+                    Button { showingPhotos = true } label: {
                         Label(isChinese ? "导入录像" : "Import film", systemImage: "plus")
                     }
                     .buttonStyle(.borderedProminent)
@@ -280,7 +264,6 @@ private struct ReelCard: View {
         }
         .frame(width: 220, alignment: .leading)
         .contentShape(Rectangle())
-        .filmRoomHover(cornerRadius: 12)
     }
 
     private var line: String {
@@ -315,7 +298,6 @@ private struct FilmCard: View {
             Text(cutLine).font(.caption).foregroundStyle(.secondary).lineLimit(1)
         }
         .contentShape(Rectangle())
-        .filmRoomHover(cornerRadius: 12)
     }
 
     private var cutLine: String {
@@ -459,7 +441,6 @@ private struct FilmPlacesPanel: View {
         }
         .padding(.vertical, 6)
         .contentShape(Rectangle())
-        .filmRoomHover(cornerRadius: 10)
     }
 
     private func glyph(_ symbol: String, _ color: Color) -> some View {

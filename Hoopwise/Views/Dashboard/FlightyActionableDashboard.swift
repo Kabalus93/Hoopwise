@@ -293,19 +293,16 @@ struct FlightyActionableDashboard: View {
                 // ⌘K opens it from a keyboard (iPad keyboards, the Mac — a
                 // mouse does not pull a page down).
                 // (On the Mac ⌘K is Edit → Search Everything in the menu bar.)
-                #if !targetEnvironment(macCatalyst)
                 Button("") { showingSearch.toggle() }
                     .keyboardShortcut("k", modifiers: .command)
                     .opacity(0)
                     .accessibilityHidden(true)
-                #endif
             }
     }
 
     private var homeStack: some View {
         NavigationStack {
             ScrollView {
-                if FilmRoom.isOn { macHeader }
                 GlassEffectContainer(spacing: 16) {
                     if horizontalSizeClass == .regular {
                         // iPad (November 2026): two columns — the day on the
@@ -344,7 +341,7 @@ struct FlightyActionableDashboard: View {
             .scrollContentBackground(.hidden)
             .filmRoomPage()
             .navigationTitle(navTitle)
-            .toolbar(FilmRoom.isOn ? .hidden : .automatic, for: .navigationBar)
+            .toolbar(.automatic, for: .navigationBar)
             .toolbar {
                 #if os(iOS)
                 ToolbarItem(placement: .topBarLeading) {
@@ -368,36 +365,28 @@ struct FlightyActionableDashboard: View {
             #if os(iOS)
             .navigationBarTitleDisplayMode(.large)
             #endif
-            .onMacMenu(.settings) { NotificationCenter.default.post(name: .hoopwiseOpenSettingsWindow, object: nil) }
-            .onMacMenu(.search) { showingSearch.toggle() }
             .fullScreenCoverCompat(isPresented: $showingProfile) {
                 FlightyCoachProfileView()
             }
             .navigationDestination(item: $selectedSession) { session in
                 FlightySessionPageView(session: session, accessMode: .architect)
-                    .modifier(FilmRoomDestination())
             }
             .navigationDestination(item: $selectedProgram) { program in
                 FlightyProgramDetailView(program: program)
-                    .modifier(FilmRoomDestination())
             }
             .navigationDestination(item: $openTeamId) { id in
                 TeamDetailView(teamId: id)
-                    .modifier(FilmRoomDestination())
             }
             .navigationDestination(item: $openPlay) { play in
                 JournalPlayScreen(play: play)
-                    .modifier(FilmRoomDestination())
             }
             .navigationDestination(item: $searchDrillId) { id in
                 if let drill = dataManager.drills.first(where: { $0.id == id }) {
                     DrillDetailView(drill: drill)
-                        .modifier(FilmRoomDestination())
                 }
             }
             .navigationDestination(item: $searchLexicon) { item in
                 LexiconEntryView(item: item)
-                    .modifier(FilmRoomDestination())
             }
             .sheet(item: $searchStudent) { picked in
                 NavigationStack {
@@ -479,48 +468,6 @@ struct FlightyActionableDashboard: View {
         }
     }
 
-    /// The Mac's Home header: the greeting and the date on the left, the
-    /// search as a field-shaped button with its key and the coach on the
-    /// right. The Mac has no pull-down and no large-title bar.
-    private var macHeader: some View {
-        let chinese = LocalizationManager.shared.currentLanguage == .chinese
-        return HStack(alignment: .center, spacing: 14) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(navTitle)
-                    .font(.system(size: 30, weight: .light))
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-                Text(currentTime.formatted(.dateTime.weekday(.wide).month(.wide).day()
-                    .locale(Locale(identifier: chinese ? "zh-Hans" : "en"))))
-                    .font(.system(size: 13))
-                    .foregroundStyle(.secondary)
-            }
-            Spacer(minLength: 12)
-            OrganizationSwitcher()
-            Button { showingSearch = true } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "magnifyingglass")
-                    Text(chinese ? "搜索" : "Search")
-                    Spacer(minLength: 24)
-                    Text("⌘K").foregroundStyle(.tertiary)
-                }
-                .font(.system(size: 13))
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 12)
-                .frame(width: 220, height: 30)
-                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(FilmGlass.fill))
-                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(FilmGlass.edge, lineWidth: 1))
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("home.search.button")
-            profileToolbarButton
-                .buttonStyle(.plain)
-        }
-        .padding(.top, 34)
-        .padding(.bottom, 18)
-    }
-
     private var navTitle: String {
         let first = dataManager.coach.name.components(separatedBy: " ").first ?? "Coach"
         return "\(greeting) \(first)"
@@ -528,12 +475,7 @@ struct FlightyActionableDashboard: View {
 
     private var profileToolbarButton: some View {
         Button {
-            // The Mac: Settings is its own window. Elsewhere: the page.
-            if FilmRoom.isOn {
-                NotificationCenter.default.post(name: .hoopwiseOpenSettingsWindow, object: nil)
-            } else {
-                showingProfile = true
-            }
+            showingProfile = true
         } label: {
             profileAvatar
                 .frame(width: 32, height: 32)
@@ -1044,10 +986,7 @@ struct FlightyActionableDashboard: View {
                 .sensoryFeedback(.selection, trigger: showingAllAttentionItems)
             }
         }
-        // The Mac: nothing shouts — a pane with a red edge says the same.
-        .background(FilmRoom.isOn ? AnyShapeStyle(Color.red.opacity(0.16)) : AnyShapeStyle(Color.red.gradient), in: .rect(cornerRadius: 24))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
-            .strokeBorder(Color.red.opacity(FilmRoom.isOn ? 0.55 : 0), lineWidth: 1).allowsHitTesting(false))
+        .background(AnyShapeStyle(Color.red.gradient), in: .rect(cornerRadius: 24))
     }
 
     private func attentionCategoryChip(category: AttentionCategory, count: Int) -> some View {
@@ -1905,22 +1844,9 @@ struct LiveSessionActivityCard: View {
 }
 
 
-/// The "See all N players" bar: the system glass button on iPhone and iPad;
-/// on the Mac a quiet pane like the rest of the room (the glass button came
-/// out as a navy slab on the transparent window).
+/// The "See all N players" bar: the system glass button.
 private struct SeeAllPlayersBarStyle: ViewModifier {
     func body(content: Content) -> some View {
-        if FilmRoom.isOn {
-            content
-                .buttonStyle(.plain)
-                .foregroundStyle(Color.heroInk.opacity(0.85))
-                .padding(.horizontal, 14).padding(.vertical, 10)
-                .background(Capsule().fill(FilmGlass.fill))
-                .overlay(Capsule().strokeBorder(FilmGlass.edge, lineWidth: 0.5))
-                .contentShape(Capsule())
-                .filmRoomHover()
-        } else {
-            content.buttonStyle(.glass).controlSize(.large)
-        }
+        content.buttonStyle(.glass).controlSize(.large)
     }
 }

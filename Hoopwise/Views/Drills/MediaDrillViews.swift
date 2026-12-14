@@ -19,7 +19,6 @@ struct MediaDrillForm: View {
     @State private var drawing: DrillDrawing?
     @State private var drawingOpen = false
     @State private var picked: [PhotosPickerItem] = []
-    @State private var importingFiles = false
     @State private var access = PhotoVault.hasAccess
     @FocusState private var nameFocused: Bool
 
@@ -87,7 +86,7 @@ struct MediaDrillForm: View {
                         Text(isChinese ? "视频片段" : "Clips")
                         if !clips.isEmpty { Text("· \(clips.count)") }
                         Spacer()
-                        VaultAddButton(picked: $picked, importingFiles: $importingFiles,
+                        VaultAddButton(picked: $picked,
                                        matching: .any(of: [.videos, .images]), identifier: "mediaDrill.clips.add")
                             .textCase(nil)
                     }
@@ -135,7 +134,6 @@ struct MediaDrillForm: View {
                 picked = []
                 file(ids)
             }
-            .vaultFileImport(isPresented: $importingFiles) { ids in file(ids) }
             .onAppear { if name.isEmpty { nameFocused = true } }
         }
     }

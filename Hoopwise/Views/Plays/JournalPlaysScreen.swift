@@ -70,11 +70,7 @@ struct JournalPlaysScreen: View {
     private var query: String { search.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var searching: Bool { !query.isEmpty }
     /// One column on a phone, two from 680 pt, three from 1080 pt.
-    private var columns: Int { (FilmRoom.isOn && width >= 1500) ? 4 : width >= 1080 ? 3 : width >= 680 ? 2 : 1 }
-    /// The Mac's window is glass with no scroll-edge blur, so a button held
-    /// over the list would have the plays running through it: there it leads
-    /// the page and scrolls with it.
-    private var pinsBar: Bool { !FilmRoom.isOn }
+    private var columns: Int { width >= 1080 ? 3 : width >= 680 ? 2 : 1 }
     private var showsBar: Bool { !plays.isEmpty && !searching }
 
     private var found: [JournalPlay] {
@@ -93,7 +89,6 @@ struct JournalPlaysScreen: View {
                     } else if searching {
                         results
                     } else {
-                        if !pinsBar { filterButton(shelves) }
                         switch filter {
                         case .all:
                             ForEach(JournalPlaySide.allCases) { sideSection($0, shelves: shelves) }
@@ -113,7 +108,7 @@ struct JournalPlaysScreen: View {
             .scrollPosition($position)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
             .safeAreaBar(edge: .top, spacing: 0) {
-                if pinsBar && showsBar {
+                if showsBar {
                     filterButton(shelves)
                         .padding(.horizontal, JSpacing.screen)
                         .padding(.vertical, JSpacing.xs)
@@ -126,7 +121,6 @@ struct JournalPlaysScreen: View {
             .searchable(text: $search, prompt: JText("Search plays"))
             .navigationDestination(item: $created) { opened in
                 JournalPlayScreen(play: opened.play, opening: opened.route)
-                    .modifier(FilmRoomDestination())
             }
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
@@ -147,7 +141,6 @@ struct JournalPlaysScreen: View {
                     .accessibilityIdentifier("plays.new")
                 }
             }
-            .onMacMenu(.newPlay) { creating = true }
             .sheet(isPresented: $creating) {
                 // A new play starts in the group on screen.
                 JournalNewPlaySheet(suggested: filter.suggestedKind) { play in
@@ -387,7 +380,6 @@ struct JournalPlaysScreen: View {
                     link(play, inset: true, namesKind: namesKind)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                         .filmGlass(.regular, in: .rect(cornerRadius: JRadius.card))
-                        .filmRoomHover(cornerRadius: JRadius.card)
                 }
             }
         } else {
@@ -412,7 +404,6 @@ struct JournalPlaysScreen: View {
             JournalPlayRow(play: play, kind: namesKind ? play.category.label : nil)
                 .padding(.horizontal, inset ? JSpacing.m : 0)
                 .padding(.vertical, inset ? JSpacing.xxs : 0)
-                .filmRoomDraggable(.play(play.planRef), title: play.name, symbol: "sportscourt")
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("plays.row.\(play.starterKey ?? play.name)")

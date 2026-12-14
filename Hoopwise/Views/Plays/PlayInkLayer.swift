@@ -34,9 +34,7 @@ struct PlayInkLayer: UIViewRepresentable {
         canvas.tool = ink ?? Coordinator.pen
         canvas.drawing = drawing
         canvas.delegate = context.coordinator
-        #if !targetEnvironment(macCatalyst)
         canvas.addInteraction(UIPencilInteraction(delegate: context.coordinator))
-        #endif
         context.coordinator.canvas = canvas
         return canvas
     }
@@ -77,7 +75,6 @@ struct PlayInkLayer: UIViewRepresentable {
     }
 }
 
-#if !targetEnvironment(macCatalyst)
 extension PlayInkLayer.Coordinator: UIPencilInteractionDelegate {
     func pencilInteraction(_ interaction: UIPencilInteraction, didReceiveTap tap: UIPencilInteraction.Tap) {
         toggleEraser()
@@ -87,7 +84,6 @@ extension PlayInkLayer.Coordinator: UIPencilInteractionDelegate {
         if squeeze.phase == .ended { toggleEraser() }
     }
 }
-#endif
 
 /// The canvas, which tells every scroll view around it to scroll with
 /// fingers only once it is on screen.

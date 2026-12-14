@@ -191,9 +191,9 @@ struct LiveGameScoringView: View {
     }
 
     private var scheme: GameScoringScheme { GameScoringScheme(rawValue: schemeRaw) ?? .tapMiss }
-    /// The court board: an iPad (regular width) or the Mac, two teams on court.
+    /// The court board: an iPad (regular width), two teams on court.
     private var usesCourt: Bool {
-        !isBattleRoyal && (FilmRoom.isOn || isIPad) && activeTeamsForScoring.count == 2
+        !isBattleRoyal && isIPad && activeTeamsForScoring.count == 2
     }
     
     var body: some View {

@@ -27,6 +27,7 @@ struct ShootingStation: View {
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var session: SessionEvent? { data.sessionEvents.first { $0.id == sessionId } }
+    @AppStorage("shooting.sort") private var sortRaw = "roster"
     private var run: ShootingRun {
         session?.curriculum.shooting.first { $0.setup.drill == drill } ?? ShootingRun(setup: .remembered(drill))
     }
@@ -87,6 +88,14 @@ struct ShootingStation: View {
                 Text(run.setup.summary(chinese: zh)).font(.callout).foregroundStyle(.secondary)
             }
             Spacer()
+            Picker(tr("Order", "顺序"), selection: $sortRaw) {
+                Text(tr("Roster", "名单")).tag("roster")
+                Text(tr("Best First", "成绩高的在前")).tag("best")
+                Text(tr("Still to Log First", "未记录的在前")).tag("toLog")
+            }
+            .fixedSize()
+            .help(tr("The order of the athletes", "学员的排列顺序"))
+            .accessibilityIdentifier("shooting.sort")
             if run.roundCount > 1 {
                 Picker(tr("Round", "轮次"), selection: Binding(get: { round }, set: { roundIndex = $0 })) {
                     ForEach(0..<run.roundCount, id: \.self) { i in Text(tr("Round \(i + 1)", "第 \(i + 1) 轮")).tag(i) }
@@ -142,7 +151,24 @@ struct ShootingStation: View {
 
     // MARK: Grid
 
-    private func grid(_ roster: [Student], current: ShootingRun, run: ShootingRun) -> some View {
+    /// The roster in the order chosen (SHT-004): best result first, or those
+    /// still to log first; ties stay in name order.
+    private func ordered(_ roster: [Student], _ current: ShootingRun) -> [Student] {
+        switch sortRaw {
+        case "best":
+            return roster.enumerated().sorted { a, b in
+                let va = current.result(for: a.element.id)?.value ?? -1, vb = current.result(for: b.element.id)?.value ?? -1
+                return va != vb ? va > vb : a.offset < b.offset
+            }.map(\.element)
+        case "toLog":
+            return roster.filter { current.result(for: $0.id) == nil } + roster.filter { current.result(for: $0.id) != nil }
+        default:
+            return roster
+        }
+    }
+
+    private func grid(_ unordered: [Student], current: ShootingRun, run: ShootingRun) -> some View {
+        let roster = ordered(unordered, current)
         let previous = round > 0 ? run.round(round - 1) : nil
         return Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 6) {
             GridRow {

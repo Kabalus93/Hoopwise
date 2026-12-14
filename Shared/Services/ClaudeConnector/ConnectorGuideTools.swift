@@ -1,6 +1,6 @@
 import Foundation
 
-#if targetEnvironment(macCatalyst) || os(macOS)
+#if os(macOS)
 // MARK: - Claude Desktop connector: THE HOOPWISE GUIDE (1 Dec 2026, phase 5)
 //
 // The handoff's step 8: "Expose all of it through the MCP tools, so Claude in

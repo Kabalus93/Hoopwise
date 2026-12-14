@@ -51,6 +51,12 @@ struct StaffPage: View {
             Divider()
             card.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .takingOpen(model) { route in
+            guard case .coach(let id) = route else { return false }
+            groupRaw = StaffGroup.coaches.rawValue
+            selectedRaw = id.uuidString
+            return true
+        }
         .navigationTitle(tr("Staff & Venues", "教练与场馆"))
         .searchable(text: $query, placement: .toolbar, prompt: Text(tr("Search", "搜索")))
         .toolbar {

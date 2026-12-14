@@ -60,33 +60,12 @@ struct MainTabView: View {
 
     private var isChinese: Bool { localizationManager.currentLanguage == .chinese }
 
-    /// A Mac command that belongs to one tab: show the tab, then tell it
-    /// (after it has appeared) what to do.
-    private func switchThenPost(tab: Int, _ name: Notification.Name) {
-        selectedTab = tab
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-            NotificationCenter.default.post(name: name, object: nil)
-        }
-    }
-
     /// The window's real width class, handed back to each tab's content
     /// (the TabView itself is forced compact for a bottom tab bar).
     @Environment(\.horizontalSizeClass) private var contentSizeClass
 
     var body: some View {
         ZStack(alignment: .top) {
-            // THE MAC: a sidebar over the court instead of the tab bar
-            // (25 Nov 2026 — Views/Mac/FilmRoom.swift). Mac Catalyst only.
-            if FilmRoom.isOn {
-                FilmRoomShell(selection: $selectedTab) { place in
-                    switch place {
-                    case .sessions: FlightySessionRootView()
-                    case .athletes: StudentIntelligenceListView()
-                    case .hub: FlightyHubView()
-                    default: FlightyActionableDashboard()
-                    }
-                }
-            } else {
             TabView(selection: $selectedTab) {
                 Tab(isChinese ? "首页" : "Home", systemImage: "house.fill", value: 0) {
                     FlightyActionableDashboard()
@@ -116,7 +95,6 @@ struct MainTabView: View {
             // tab's content gets the real size class back — the iPad split
             // views still see .regular.
             .environment(\.horizontalSizeClass, .compact)
-            }
 
             // No in-app live pill (October 2026, Luther): it floated over
             // the app's own screens. The live session lives where iOS puts
@@ -127,15 +105,12 @@ struct MainTabView: View {
         .animation(.spring(response: 0.4, dampingFraction: 0.85), value: engineActive)
         .onReceive(LiveSessionEngine.shared.$session.map { $0 != nil }.removeDuplicates()) { engineActive = $0 }
         .tint(Color.accentColor)
-        // The Mac does not follow the theme switch: its room is light while
-        // the app is in front and dark glass behind (MacFocus).
         .preferredColorScheme(themeManager.isDarkMode ? .dark : .light)
         .sensoryFeedback(.selection, trigger: selectedTab)
         .onReceive(LiveSessionEngine.shared.$rollCallPromptPending.removeDuplicates().dropFirst()) { pending in
             // The engine's 5-minute reminder: a global sheet so it is seen
             // whichever tab is open.
-            // Not on the Mac (2 Dec 2026, Luther: "no roll-call on mac").
-            if pending && !FilmRoom.isOn { showingRollCallFromBanner = true }
+            if pending { showingRollCallFromBanner = true }
         }
         .onReceive(NotificationCenter.default.publisher(for: .openLiveSession)) { _ in
             if let live = liveEngine.session { openWidgetSession(live.id) }
@@ -153,19 +128,6 @@ struct MainTabView: View {
         // handles warm taps; onAppear drains a route queued during cold start,
         // when the URL arrived before this view existed.
         .onAppear { handleAppear() }
-        // ⌘1–⌘4 (the Mac's View menu).
-        .onReceive(NotificationCenter.default.publisher(for: .hoopwiseSelectTab)) { note in
-            if let tab = note.object as? Int { selectedTab = tab }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: .hoopwiseFindAthlete)) { _ in
-            switchThenPost(tab: 2, .hoopwiseFocusAthleteSearch)
-        }
-        .onReceive(NotificationCenter.default.publisher(for: .hoopwiseNewAthlete)) { _ in
-            switchThenPost(tab: 2, .hoopwiseOpenAddAthlete)
-        }
-        .onReceive(NotificationCenter.default.publisher(for: .hoopwiseNewSessionCommand)) { _ in
-            switchThenPost(tab: 1, .hoopwiseNewSession)
-        }
         .onReceive(NotificationCenter.default.publisher(for: .hoopwiseOpenSessionRequest)) { note in
             if let id = note.object as? UUID { openWidgetSession(id) }
         }
@@ -211,7 +173,6 @@ struct MainTabView: View {
     /// type-checking time on the inline closure).
     private func handleAppear() {
         if let route = AppRouter.takePending() { open(route) }
-        if FilmRoom.isOn { MacFocus.set(active: MacFocus.isActive) }
         // Roll-call photos still kept only on this device go into Photos
         // (never asks for permission; never from a demo store, which
         // shares the real Photos library).
@@ -234,34 +195,6 @@ struct MainTabView: View {
         #if DEBUG
         ProfileBackgroundDebugShot.importDemoCutouts(dataManager: dataManager)
         ProfileBackgroundBatch.debugRunIfAsked(dataManager: dataManager)
-        #endif
-        #if targetEnvironment(macCatalyst)
-        MacWindow.configure()
-        #if DEBUG
-        // Agent check of the Mac commands without a keyboard:
-        // HOOPWISE_MAC_COMMAND=newSession|newAthlete|find.
-        // Also any MacMenuAction (settings, search, newProgram, newDrill,
-        // newPlay, newTeam, today): its place, then the action.
-        if let command = ProcessInfo.processInfo.environment["HOOPWISE_MAC_COMMAND"] {
-            if let action = MacMenuAction(rawValue: command) {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                    NotificationCenter.default.post(name: .hoopwiseSelectTab, object: action.place)
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                        NotificationCenter.default.post(name: .hoopwiseMenuAction, object: action.rawValue)
-                    }
-                }
-            } else {
-                // Statements, not a nested ternary: the Mac compiler ran
-                // out of type-checking time on this body.
-                var name = Notification.Name.hoopwiseFindAthlete
-                if command == "newSession" { name = .hoopwiseNewSessionCommand }
-                if command == "newAthlete" { name = .hoopwiseNewAthlete }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                    NotificationCenter.default.post(name: name, object: nil)
-                }
-            }
-        }
-        #endif
         #endif
     }
 
@@ -345,11 +278,6 @@ struct MainTabView: View {
         let session = dataManager.sessionEvents.first(where: { $0.id == id })
         WidgetSnapshotWriter.traceDeepLink("session \(id) found=\(session != nil)")
         guard let session else { return }
-        // The Mac: a class opens in the work area, not in a popup.
-        if FilmRoom.isOn {
-            NotificationCenter.default.post(name: .hoopwiseFilmRoomOpenSession, object: session.id)
-            return
-        }
         widgetDeepLink = .session(session)
     }
 

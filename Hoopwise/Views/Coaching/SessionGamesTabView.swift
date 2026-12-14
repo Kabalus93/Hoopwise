@@ -61,8 +61,6 @@ struct SessionGamesTabView: View {
     }
     
     @State private var gameToDelete: SessionGame?
-    /// The tab's own width; 1000 until measured so an iPad's first draw is the wide one.
-    @State private var tabWidth: CGFloat = 1000
     
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -77,34 +75,17 @@ struct SessionGamesTabView: View {
             // that is giving smart context"): the game records, the
             // leaderboard, then ONE analytics window. The same order on
             // every width; a wide page only gives each more room.
-            // THE MAC (2 Dec 2026, Luther: "the game engine … still a spitting
-            // image of the ipad app"): with room, the records sit in a column
-            // BESIDE the leaderboard — the same reading order, left to right —
-            // and the analytics window runs under both.
             VStack(alignment: .leading, spacing: 24) {
-                if macWide {
-                    HStack(alignment: .top, spacing: 0) {
-                        gamesColumn
-                            .frame(width: min(420, tabWidth * 0.4))
-                        VStack(alignment: .leading, spacing: 0) {
-                            Color.clear.frame(height: 12)
-                            leaderboard
-                        }
-                        .frame(maxWidth: .infinity, alignment: .topLeading)
-                    }
-                } else {
                     gamesColumn
                     leaderboard
-                }
                 analyticsWindow
                     .padding(.horizontal, 16)
                 Spacer(minLength: 76)
             }
-            .frame(maxWidth: macWide ? 1600 : (horizontalSizeClass == .regular ? 1100 : .infinity))
+            .frame(maxWidth: horizontalSizeClass == .regular ? 1100 : .infinity)
             .frame(maxWidth: .infinity)
             .padding(.top, 8)
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { tabWidth = $0 }
         .alert(LocalizationManager.shared.currentLanguage == .chinese ? "删除比赛" : "Delete Game", isPresented: Binding(
             get: { gameToDelete != nil },
             set: { if !$0 { gameToDelete = nil } }
@@ -189,8 +170,6 @@ struct SessionGamesTabView: View {
 
     }
     
-    private var macWide: Bool { FilmRoom.isOn && tabWidth >= 1000 }
-
     @ViewBuilder private var leaderboard: some View {
         // Not while a game is open over this tab (audit, per-draw recomputes):
         // every stat tap changes session.games, and the table re-read the

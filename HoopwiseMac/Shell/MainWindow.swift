@@ -12,11 +12,16 @@ struct MainWindow: View {
     @Environment(\.controlActiveState) private var controlActiveState
     @Environment(\.openWindow) private var openWindow
 
+    @State private var bundleToOpen: BundleURL?
+    @State private var startupProblemShown = false
+    static var startupProblemSeen = false
+
     var body: some View {
         NavigationSplitView(columnVisibility: $columns) {
             Sidebar(model: model)
         } detail: {
             DetailRouter(destination: model.destination, model: model)
+                .environment(\.openTeam) { model.showTeam($0) }
         }
         .toolbar {
             ToolbarItemGroup(placement: .navigation) {
@@ -49,6 +54,40 @@ struct MainWindow: View {
             guard MainWindowRegistry.lastActive === model, let route = note.object as? MacRoute else { return }
             if case .athlete(let id) = route { model.showAthlete(id) } else { model.go(.route(route)) }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .macOpenAppRoute)) { note in
+            guard MainWindowRegistry.lastActive === model, let route = note.object as? AppRoute else { return }
+            model.show(route)
+        }
+        // Siri and Shortcuts (Shared/Services/HoopwiseAppIntents.swift) ask through AppRouter.
+        .onReceive(NotificationCenter.default.publisher(for: .hoopwiseOpenRoute)) { note in
+            guard MainWindowRegistry.lastActive === model, let route = note.object as? AppRoute else { return }
+            _ = AppRouter.takePending()
+            model.show(route)
+        }
+        // A .hoopwise file opened from Finder, Mail or AirDrop: what it would
+        // change, before anything is merged.
+        .onReceive(NotificationCenter.default.publisher(for: .hoopwiseBundleOpenRequest)) { note in
+            guard MainWindowRegistry.lastActive === model, let url = note.userInfo?["url"] as? URL else { return }
+            bundleToOpen = BundleURL(url: url)
+        }
+        .sheet(item: $bundleToOpen) { BundleImportSheet(url: $0.url) }
+        // A save or load that failed says so until it is read (APP-033), and
+        // a store that opened on this Mac only says so once (SVC-003).
+        .alert(tr("Data Problem", "数据问题"), isPresented: Binding(get: { data.errorMessage != nil && MainWindowRegistry.lastActive === model },
+                                                                set: { if !$0 { data.errorMessage = nil } })) {
+            Button(tr("OK", "好")) { data.errorMessage = nil }
+        } message: { Text(data.errorMessage ?? "") }
+        .alert(tr("Your data opened on this Mac only", "数据只在这台 Mac 上打开"), isPresented: $startupProblemShown) {
+            Button(tr("OK", "好")) {}
+        } message: { Text(SwiftDataManager.startupFailure ?? "") }
+        .task {
+            if SwiftDataManager.startupFailure != nil, !MainWindow.startupProblemSeen {
+                MainWindow.startupProblemSeen = true
+                startupProblemShown = true
+            }
+        }
+        // Siri launched the app: the route waited for this window.
+        .onAppear { if let route = AppRouter.takePending() { model.show(route) } }
         .onReceive(NotificationCenter.default.publisher(for: .macOpenCoachBoard)) { _ in openWindow(id: CoachBoardWindow.id) }
         .onReceive(NotificationCenter.default.publisher(for: .macOpenGameWindow)) { note in
             guard MainWindowRegistry.lastActive === model, let route = note.object as? MacRoute else { return }
@@ -168,3 +207,5 @@ struct WelcomeView: View {
         }
     }
 }
+
+private struct BundleURL: Identifiable { let url: URL; var id: URL { url } }

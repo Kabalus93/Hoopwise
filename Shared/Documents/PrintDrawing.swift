@@ -65,7 +65,7 @@ enum PrintDrawing {
     }
 }
 
-#if os(macOS) && !targetEnvironment(macCatalyst)
+#if os(macOS)
 /// A multi-page PDF drawn like UIGraphicsPDFRenderer: each page y-down, with
 /// AppKit's drawing aimed at it (NSString / NSColor / NSBezierPath).
 enum MacPDFPages {

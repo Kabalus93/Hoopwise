@@ -200,11 +200,7 @@ struct JournalPlayStepPlayer<Leading: View>: View {
 
     /// Scribble needs a Pencil: an iPad, not the Mac.
     private var offersScribble: Bool {
-        #if targetEnvironment(macCatalyst)
-        return false
-        #else
         return UIDevice.current.userInterfaceIdiom == .pad
-        #endif
     }
 
     @ViewBuilder

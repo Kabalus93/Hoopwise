@@ -104,18 +104,10 @@ struct AppTheme {
     
     // Backgrounds
     static var background: Color {
-        // The Mac's film room: pages sit straight on the window's glass.
-        #if canImport(UIKit)
-        if FilmRoom.isOn { return .clear }
-        #endif
         return isDark ? Color(hex: "#0D0D0D") : Color(hex: "#FFFFFF")
     }
     
     static var cardBackground: Color {
-        // The Mac's film room: cards are thin panes over the court.
-        #if canImport(UIKit)
-        if FilmRoom.isOn { return FilmRoom.pane }
-        #endif
         return isDark ? Color(hex: "#1A1A1A") : Color(hex: "#F5F5F7")
     }
     

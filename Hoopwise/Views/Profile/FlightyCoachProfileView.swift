@@ -39,18 +39,6 @@ struct FlightyCoachProfileView: View {
     @State private var showingImagePicker = false
     @State private var selectedPhotoItem: PhotosPickerItem?
     @State private var profileImage: Image?
-    /// Shown in the Mac's Settings window: no Done (the window closes), the
-    /// title is the category.
-    var asWindow = false
-    @State private var macPane: MacSettingsPane = {
-        #if DEBUG
-        // HOOPWISE_SETTINGS_PANE=<pane> opens the Mac's Settings on it.
-        if let raw = ProcessInfo.processInfo.environment["HOOPWISE_SETTINGS_PANE"],
-           let pane = MacSettingsPane(rawValue: raw) { return pane }
-        #endif
-        return .general
-    }()
-    @State private var macTextSize = MacTextSize.current
 
     private var coach: Coach {
         dataManager.coach
@@ -76,17 +64,10 @@ struct FlightyCoachProfileView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if FilmRoom.isOn {
-                    macSettings
-                } else {
                     Form {
                         profileHeaderSection
                         statsSection
                         notificationsSection
-                        #if targetEnvironment(macCatalyst)
-                        claudeDesktopSection
-                        claudeKeySection
-                        #endif
                         preferencesSection
                         coachingSection
                         syncSection
@@ -94,17 +75,14 @@ struct FlightyCoachProfileView: View {
                         legalSection
                     }
                     .scrollContentBackground(.visible)
-                }
             }
-            .navigationTitle(asWindow ? macPane.title(isChinese) : (isChinese ? "设置" : "Settings"))
+            .navigationTitle(isChinese ? "设置" : "Settings")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
-                if !asWindow {
                     ToolbarItem(placement: .confirmationAction) {
                         Button(isChinese ? "完成" : "Done") { dismiss() }
                             .fontWeight(.semibold)
                     }
-                }
             }
             .sheet(isPresented: $showingEditProfile) {
                 FlightyEditCoachProfileView()
@@ -129,156 +107,6 @@ struct FlightyCoachProfileView: View {
         }
     }
     
-    // MARK: - Settings on the Mac
-
-    /// The Mac's Settings (25 Nov 2026, Luther: "tailored and relevant to
-    /// quality of life and ease of use on a Mac"): categories on the left,
-    /// one category's settings on the right in a readable column — instead
-    /// of the phone's single long list stretched across the window.
-    private enum MacSettingsPane: String, CaseIterable, Identifiable {
-        case general, profile, notifications, claude, coaching, sync, keyboard, about
-        var id: String { rawValue }
-
-        var icon: String {
-            switch self {
-            case .general: return "gearshape"
-            case .profile: return "person.crop.circle"
-            case .notifications: return "bell"
-            case .claude: return "sparkles"
-            case .coaching: return "figure.basketball"
-            case .sync: return "icloud"
-            case .keyboard: return "keyboard"
-            case .about: return "info.circle"
-            }
-        }
-
-        func title(_ zh: Bool) -> String {
-            switch self {
-            case .general: return zh ? "通用" : "General"
-            case .profile: return zh ? "个人资料" : "Profile"
-            case .notifications: return zh ? "通知" : "Notifications"
-            case .claude: return "Claude"
-            case .coaching: return zh ? "教学" : "Coaching"
-            case .sync: return zh ? "同步与数据" : "Sync and Data"
-            case .keyboard: return zh ? "键盘快捷键" : "Keyboard Shortcuts"
-            case .about: return zh ? "关于" : "About"
-            }
-        }
-    }
-
-    private var macSettings: some View {
-        HStack(alignment: .top, spacing: 0) {
-            VStack(alignment: .leading, spacing: 2) {
-                ForEach(MacSettingsPane.allCases) { pane in
-                    Button { macPane = pane } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: pane.icon).frame(width: 22)
-                            Text(pane.title(isChinese))
-                            Spacer(minLength: 0)
-                        }
-                        .font(.system(size: 14, weight: macPane == pane ? .semibold : .regular))
-                        .foregroundStyle(Color.filmInk.opacity(macPane == pane ? 0.95 : 0.75))
-                        .padding(.horizontal, 10).frame(height: 32)
-                        .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
-                            .fill(macPane == pane ? FilmGlass.fillActive : Color.clear))
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .filmRoomHover(cornerRadius: 9)
-                    .accessibilityIdentifier("settings.pane.\(pane.rawValue)")
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(10)
-            .frame(width: 210)
-            .frame(maxHeight: .infinity, alignment: .top)
-
-            Divider().opacity(0.4)
-
-            MacSettingsForm {
-                switch macPane {
-                case .general:
-                    macTextSizeSection
-                    preferencesSection
-                case .profile:
-                    profileHeaderSection
-                    statsSection
-                case .notifications:
-                    notificationsSection
-                case .claude:
-                    #if targetEnvironment(macCatalyst)
-                    claudeDesktopSection
-                    claudeKeySection
-                    #else
-                    EmptyView()
-                    #endif
-                case .coaching:
-                    coachingSection
-                case .sync:
-                    syncSection
-                case .keyboard:
-                    macShortcutsSections
-                case .about:
-                    aboutSection
-                    legalSection
-                }
-            }
-        }
-        .accessibilityIdentifier("settings.mac")
-    }
-
-    private var macTextSizeSection: some View {
-        Section {
-            Picker(isChinese ? "文字大小" : "Text size", selection: $macTextSize) {
-                ForEach(MacTextSize.allCases) { size in
-                    Text(size.title(chinese: isChinese)).tag(size)
-                }
-            }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("settings.textSize")
-            .onChange(of: macTextSize) { _, size in
-                #if targetEnvironment(macCatalyst)
-                MacTextSize.set(size)
-                #endif
-            }
-        } header: {
-            Text(isChinese ? "文字大小" : "Text size")
-        } footer: {
-            Text(isChinese ? "窗口里的一切一起放大或缩小——文字、照片、球场和按钮——所以每页显示的内容会略少或略多。仅此 Mac。"
-                           : "Everything in the window grows or shrinks together — type, photos, courts and buttons — so a page shows a little less or a little more. This Mac only.")
-        }
-    }
-
-    @ViewBuilder
-    private var macShortcutsSections: some View {
-        let zh = isChinese
-        shortcutSection(zh ? "新建" : "Create", [
-            ("⌘N", zh ? "新建课程" : "New Session"), ("⇧⌘N", zh ? "新建学员" : "New Athlete"),
-            ("⌥⌘N", zh ? "新建训练班" : "New Class"), ("⇧⌘D", zh ? "新建训练" : "New Drill"),
-            ("⇧⌘P", zh ? "新建战术" : "New Play")])
-        shortcutSection(zh ? "查找" : "Find", [
-            ("⌘K", zh ? "搜索全部" : "Search Everything"), ("⌘F", zh ? "查找学员" : "Find Athlete")])
-        shortcutSection(zh ? "前往" : "Go", [
-            ("⌘T", zh ? "今天" : "Today"), ("⇧⌘T", zh ? "下一节课" : "Next Session"),
-            ("⌘1 – ⌘9", zh ? "侧边栏的各个页面" : "The places in the sidebar"),
-            ("⇧⌘B", zh ? "战术板窗口" : "Coach Board Window")])
-        shortcutSection(zh ? "窗口" : "Window", [
-            ("⌘,", zh ? "设置" : "Settings"), ("⌘R", zh ? "重新载入数据" : "Reload Data"),
-            ("Esc · ⌘W", zh ? "关闭弹窗" : "Close a popup")])
-    }
-
-    private func shortcutSection(_ title: String, _ rows: [(String, String)]) -> some View {
-        Section(title) {
-            ForEach(rows, id: \.0) { row in
-                HStack {
-                    Text(row.1)
-                    Spacer()
-                    Text(row.0).font(.system(.body, design: .rounded).weight(.medium)).foregroundStyle(.secondary)
-                }
-            }
-        }
-    }
-
     // MARK: - Profile Header Section (Form-styled, Apple Settings)
     @ViewBuilder
     private var profileHeaderSection: some View {
@@ -304,7 +132,7 @@ struct FlightyCoachProfileView: View {
                         .font(.headline)
                         .foregroundStyle(.primary)
                     Text(coach.email.isEmpty
-                         ? (isChinese ? "点按头像或编辑开始" : (FilmRoom.isOn ? "Click the photo or Edit to get started" : "Tap photo or Edit to get started"))
+                         ? (isChinese ? "点按头像或编辑开始" : "Tap photo or Edit to get started")
                          : coach.email)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -572,128 +400,6 @@ struct FlightyCoachProfileView: View {
         #endif
     }
     
-    #if targetEnvironment(macCatalyst)
-    // MARK: - Claude Desktop (Mac only, November 2026)
-    @State private var claudeSetupCopied = false
-    @State private var connectorOn = ConnectorSetup.isEnabled
-    @State private var askingConnectorConsent = false
-    @State private var savingBridge = false
-    @State private var bridgeSaved = false
-
-    /// Lets Claude Desktop work in the app (ClaudeConnector/). OFF until the
-    /// coach turns it on and agrees to what it shares (17 Nov 2026); then the
-    /// app serves on this Mac only, the coach saves the bridge and copies
-    /// Claude Desktop's config entry here.
-    private var claudeDesktopSection: some View {
-        Section {
-            Toggle(isOn: Binding(get: { connectorOn }, set: { on in
-                if on { askingConnectorConsent = true } else { setConnector(false) }
-            })) {
-                Text(isChinese ? "允许 Claude Desktop 使用 Hoopwise" : "Let Claude Desktop use Hoopwise")
-            }
-            .accessibilityIdentifier("profile.connectorSwitch")
-            if connectorOn {
-                Button {
-                    savingBridge = true
-                } label: {
-                    Label(bridgeSaved
-                          ? (isChinese ? "已保存连接脚本" : "Bridge saved")
-                          : (isChinese ? "保存连接脚本…" : "Save the bridge…"),
-                          systemImage: bridgeSaved ? "checkmark" : "square.and.arrow.down")
-                }
-                Button {
-                    UIPasteboard.general.string = ConnectorSetup.claudeDesktopConfig()
-                    claudeSetupCopied = true
-                } label: {
-                    Label(claudeSetupCopied
-                          ? (isChinese ? "已复制" : "Copied")
-                          : (isChinese ? "复制 Claude Desktop 设置" : "Copy setup for Claude Desktop"),
-                          systemImage: claudeSetupCopied ? "checkmark" : "doc.on.doc")
-                }
-                .accessibilityIdentifier("profile.copyClaudeSetup")
-            }
-        } header: {
-            Text(isChinese ? "Claude Desktop · 高级" : "Claude Desktop · Advanced")
-        } footer: {
-            Text(isChinese
-                 ? "开启后，本机上的 Claude Desktop 可以查看学员姓名、课程、考勤和训练计划，并在你同意后进行修改，包括删除课程和战术；学员档案、合同和付款永远不会被删除。数据会按 Anthropic 的条款发送给 Claude。设置里含有访问密钥，请勿分享。"
-                 : "When on, Claude Desktop on this Mac can read athletes' names, sessions, attendance and plans, and make changes you approve — including deleting sessions and plays. Athlete records, contracts and payments are never deleted. What Claude reads is sent to Anthropic under their terms. The setup contains this Mac's access key — don't share it.")
-        }
-        .alert(isChinese ? "允许 Claude Desktop 访问？" : "Let Claude Desktop in?", isPresented: $askingConnectorConsent) {
-            Button(isChinese ? "允许" : "Allow") { setConnector(true) }
-            Button(isChinese ? "取消" : "Cancel", role: .cancel) {}
-        } message: {
-            Text(isChinese
-                 ? "Claude Desktop 将能读取学员姓名、课程、考勤和训练计划，这些内容会发送给 Anthropic。每次修改前 Claude 都会征求你的同意。你可以随时关闭。"
-                 : "Claude Desktop will be able to read athletes' names, sessions, attendance and plans, and what it reads is sent to Anthropic. Claude asks before every change. You can switch this off at any time.")
-        }
-        .fileExporter(isPresented: $savingBridge, document: ConnectorBridgeDocument(),
-                      contentType: .pythonScript, defaultFilename: ConnectorBridgeScript.fileName) { result in
-            if case .success(let url) = result {
-                UserDefaults.standard.set(url.path, forKey: ConnectorSetup.savedBridgeKey)
-                bridgeSaved = true
-                claudeSetupCopied = false
-            }
-        }
-    }
-
-    private func setConnector(_ on: Bool) {
-        ConnectorSetup.isEnabled = on
-        connectorOn = on
-        if on {
-            ConnectorServer.shared.start(dataManager: dataManager)
-        } else {
-            ConnectorServer.shared.stop()
-        }
-    }
-
-    // MARK: - Claude in the app (Mac only, November 2026)
-    @State private var claudeKeySet = AnthropicKeyStore.key != nil
-    @State private var claudeKeyDraft = ""
-    @State private var claudeKeyEditing = false
-
-    /// The Anthropic API key the app itself uses (the drills search asks
-    /// Claude when Enter is pressed — DrillFinder). Kept in this Mac's
-    /// Keychain only, never in the store or iCloud.
-    private var claudeKeySection: some View {
-        Section {
-            if claudeKeySet && !claudeKeyEditing {
-                HStack {
-                    Label(isChinese ? "已设置 API 密钥" : "API key set", systemImage: "checkmark.seal")
-                    Spacer()
-                    Button(isChinese ? "更换" : "Change") { claudeKeyEditing = true }
-                    Button(isChinese ? "移除" : "Remove", role: .destructive) {
-                        AnthropicKeyStore.remove()
-                        claudeKeySet = false
-                    }
-                }
-            } else {
-                SecureField(isChinese ? "粘贴 Anthropic API 密钥（sk-ant-…）" : "Paste an Anthropic API key (sk-ant-…)",
-                            text: $claudeKeyDraft)
-                    .accessibilityIdentifier("profile.anthropicKey")
-                HStack {
-                    Button(isChinese ? "保存到钥匙串" : "Save to Keychain") {
-                        if AnthropicKeyStore.save(claudeKeyDraft) {
-                            claudeKeySet = true
-                            claudeKeyEditing = false
-                            claudeKeyDraft = ""
-                        }
-                    }
-                    .disabled(!claudeKeyDraft.trimmingCharacters(in: .whitespaces).hasPrefix("sk-ant-"))
-                    if claudeKeyEditing {
-                        Button(isChinese ? "取消" : "Cancel") { claudeKeyEditing = false; claudeKeyDraft = "" }
-                    }
-                }
-            }
-        } header: {
-            Text(isChinese ? "App 中的 Claude" : "Claude in the app")
-        } footer: {
-            Text(isChinese
-                 ? "在训练库的搜索栏输入描述并按回车，Claude 会从整个训练库中找出最接近的训练。只发送训练内容，不含学员信息。密钥只保存在这台 Mac 的钥匙串里，可在 console.anthropic.com 创建；每次查找花费不到一美分。"
-                 : "In the drills library, type a description in the search bar and press Return: Claude finds the closest drills in the whole library. Only drill text is sent, never athletes. The key stays in this Mac's Keychain; create one at console.anthropic.com. A search costs under a cent.")
-        }
-    }
-    #endif
 
     // MARK: - Notifications Section
     private var notificationsSection: some View {
@@ -774,8 +480,7 @@ struct FlightyCoachProfileView: View {
     // MARK: - Preferences Section
     private var preferencesSection: some View {
         Section {
-            SettingsPickerRow(title: isChinese ? "语言" : "Language", systemImage: "globe",
-                              selection: Binding(
+            Picker(selection: Binding(
                     get: { LocalizationManager.shared.currentLanguage },
                     set: { newLang in
                         LocalizationManager.shared.setLanguage(newLang)
@@ -784,36 +489,38 @@ struct FlightyCoachProfileView: View {
                 Text("English").tag(AppLanguage.english)
                 Text("中文").tag(AppLanguage.chinese)
                 Text("Español").tag(AppLanguage.spanish)
+            } label: {
+                Label(isChinese ? "语言" : "Language", systemImage: "globe")
             }
 
             NavigationLink {
                 AreaLanguageSettingsView()
             } label: {
                 Label(isChinese ? "分区语言" : "Languages by Area", systemImage: "character.bubble")
-                    .macSettingsLinkLabel()
+                    .contentShape(Rectangle())
             }
             .accessibilityIdentifier("profile.areaLanguages")
 
-            SettingsPickerRow(title: isChinese ? "货币" : "Currency", systemImage: "dollarsign.circle",
-                              selection: $localSettings.currency) {
+            Picker(selection: $localSettings.currency) {
                 ForEach(CurrencyType.allCases, id: \.self) { currency in
                     Text(currency.displayName).tag(currency)
                 }
+            } label: {
+                Label(isChinese ? "货币" : "Currency", systemImage: "dollarsign.circle")
             }
 
             // PLAY DRAWING STYLE (PlayTheme.swift): HoopWise or Classic, for
             // every court a play or drill is drawn on, on this device.
-            SettingsPickerRow(title: isChinese ? "战术画法" : "Play Drawing Style", systemImage: "paintpalette",
-                              selection: Binding(get: { PlayThemeStore.shared.theme },
+            Picker(selection: Binding(get: { PlayThemeStore.shared.theme },
                                                  set: { PlayThemeStore.shared.theme = $0 })) {
                 ForEach(PlayTheme.allCases) { theme in
                     Text(verbatim: jp(theme.label)).tag(theme)
                 }
+            } label: {
+                Label(isChinese ? "战术画法" : "Play Drawing Style", systemImage: "paintpalette")
             }
             .accessibilityIdentifier("profile.playTheme")
 
-            // A Mac has no haptics to switch.
-            if !FilmRoom.isOn {
             Toggle(isOn: Binding(
                 get: { localSettings.hapticFeedbackEnabled },
                 set: { newValue in
@@ -822,7 +529,6 @@ struct FlightyCoachProfileView: View {
                 })) {
                     Label(isChinese ? "触感反馈" : "Haptic Feedback", systemImage: "hand.tap")
                 }
-            }
 
             // ProfileBackgroundRemoval: after a profile photo, the subject is
             // cut out on this device and a background colour picked.
@@ -873,7 +579,7 @@ struct FlightyCoachProfileView: View {
                     Spacer()
                     Text(organizationsSummary).foregroundStyle(.secondary).lineLimit(1)
                 }
-                .macSettingsLinkLabel()
+                .contentShape(Rectangle())
             }
             .accessibilityIdentifier("profile.organizations")
 
@@ -888,7 +594,7 @@ struct FlightyCoachProfileView: View {
                     Spacer()
                     Text(SkillBlend.Preset.current.title(chinese: isChinese)).foregroundStyle(.secondary)
                 }
-                .macSettingsLinkLabel()
+                .contentShape(Rectangle())
             }
             .accessibilityIdentifier("profile.ratingPreset")
 
@@ -902,7 +608,7 @@ struct FlightyCoachProfileView: View {
                     Spacer()
                     Text(GameScoringSettings.scheme.title(chinese: isChinese)).foregroundStyle(.secondary)
                 }
-                .macSettingsLinkLabel()
+                .contentShape(Rectangle())
             }
             .accessibilityIdentifier("profile.gameScoring")
 
@@ -911,7 +617,7 @@ struct FlightyCoachProfileView: View {
                     .environmentObject(dataManager)
             } label: {
                 Label(isChinese ? "训练阶段模板" : "Phase Templates", systemImage: "rectangle.stack.fill")
-                    .macSettingsLinkLabel()
+                    .contentShape(Rectangle())
             }
         } header: {
             Text(isChinese ? "教练" : "Coaching")
@@ -1377,7 +1083,6 @@ struct FlightyEditCoachProfileView: View {
                 .padding(.bottom, 40)
             }
             .background(AppTheme.background.ignoresSafeArea())
-        .modifier(FilmRoomDestination())
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeadingCompat) {

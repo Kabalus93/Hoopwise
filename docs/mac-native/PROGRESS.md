@@ -8,8 +8,8 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; Revenue & Clients done; Teams and Game Day done; Film done; Glossary and Staff & Venues done; Guide done; exports checked; next the whole-app pass (step 5) |
-| 5. Whole-app pass, Catalyst removal | not started |
+| 4. Screens in order | DONE 14 Dec 2026 (every place in Q2's order, exports checked) |
+| 5. Whole-app pass, Catalyst removal | IN PROGRESS: Catalyst removed (tag catalyst-final = 69a7500); first triage batch done; 102 ledger rows still open |
 | 6. HANDOVER.md | not started |
 
 Branch: `claude/mac-native` (D1). Merged into `claude/player-study` after each
@@ -629,3 +629,39 @@ commit that builds and passes (D7).
 - Not run: printing on paper, a real class list file from the coach, a
   bundle from another coach's device, Vision on a real photo (the demo
   picture is drawn).
+
+## Step 5 · Whole-app pass, first batch (14 Dec 2026)
+
+- CATALYST REMOVED from the iPhone target (D15): SUPPORTS_MACCATALYST = NO, the
+  macOS SDK keys gone, Views/Mac/, MacGlass, MacPresentation, MacMenus deleted;
+  the film-room look-names kept with iPhone values in
+  Views/Components/Surfaces.swift; the drag-onto-a-session writer moved to
+  Shared/Services/PlanDrop.swift (its test kept); FilmRoomUITests removed.
+  Tag `catalyst-final` (local) = 69a7500, the last commit with Catalyst.
+- iOS unit tests after the removal: 955 executed, 6 skipped, 0 failures
+  (evidence/step5-ios-tests-after-catalyst-removal.txt).
+- TRIAGE of every ledger row against the native app: present rows marked,
+  N/A rows marked; what was missing is being built in batches.
+- BATCH 1 · the session's plan by type: a Game Day session's Plan shows the
+  game (keys, lineup and rotation, the opponent, Edit Game…, Game Sheet…,
+  Team), a team practice's shows what the team works on, the skills, who does
+  what, Build Plan from the Team (Rebuild asks); calls grouped by the team
+  playbook's situations; a play double-clicked opens its sheet; a media
+  drill's row says its clips; the shooting table sorts. The game sheet's facts,
+  page and renderer moved to Shared/Documents/GameSheetDocument.swift (iOS
+  keeps its share screen in Hoopwise/Views/Hub/GameSheetShareSheet.swift).
+- BATCH 2 · routes and app-level states: hoopwise:// links, Spotlight, Siri
+  routes and .hoopwise files open in the window (WindowModel.show(route));
+  Data Problem and startup-failure alerts; Find Athlete ⌥⌘F; the ⌘K palette
+  also finds classes, teams, clients, coaches, plays, drills and glossary
+  entries; data refreshes when the app comes back after a minute; coach photos
+  are cut out 6 s after launch; Help ▸ Keyboard Shortcuts (⌘/).
+- DRAG ONTO A SESSION: drill rows (Drills) and play tiles (Plays) drag onto a
+  session in the sidebar's Up Next; it joins the plan (PlanDrop), the row
+  lights under the drag and says what happened.
+- SEEN: Game Day plan (light), team practice plan (dark)
+  (evidence/step5-gameday-plan-light.png, step5-team-practice-plan-dark.png);
+  self-test `planwork` 9/9 PASS (drop a drill, again = already there, drop a
+  play, a held session refuses, the game sheet one A4 page of text and a
+  picture). NOT seen: a mouse drag onto Up Next (no computer use on the dev
+  copy), a link opened from another app, Siri.

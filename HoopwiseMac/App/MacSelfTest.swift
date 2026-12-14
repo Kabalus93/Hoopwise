@@ -305,6 +305,36 @@ enum MacSelfTest {
             data.stopGuide(programId: program.id)
             check("stopped following", data.programs.first { $0.id == program.id }?.skillTargets?.guide == nil)
 
+        case "planwork":
+            // Step 5's session work: a drill and a play dropped on an upcoming
+            // session join its plan (and not twice); the Game Day sheet prints on
+            // the Mac as one A4 page of text. On the copy of the store only.
+            guard let session = data.sessionEvents.filter({ $0.startTime > Date() && !SessionLifecycle.didNotHappen($0) && $0.status == .scheduled })
+                .min(by: { $0.startTime < $1.startTime }) else { log.append("FAIL no upcoming session"); break }
+            let inPlan = Set(session.curriculum.warmupDrillIds + session.curriculum.skillDrillIds)
+            if let drill = data.drills.first(where: { !inPlan.contains($0.id) && !$0.isSeries }) {
+                let payload = PlanDrop.payload(.drill(drill.id))
+                check("payload round trip", PlanDrop.parse(payload) == .drill(drill.id))
+                let first = data.drop(.drill(drill.id), onSession: session.id)
+                check("drill dropped: \(first.text(chinese: false))", first.added)
+                let after = data.sessionEvents.first { $0.id == session.id }
+                check("drill is in the stored plan", (after?.curriculum.warmupDrillIds ?? []).contains(drill.id) || (after?.curriculum.skillDrillIds ?? []).contains(drill.id))
+                check("a second drop says already there", data.drop(.drill(drill.id), onSession: session.id) == .alreadyThere)
+            } else { log.append("FAIL no drill to drop") }
+            let plays = (try? data.modelContainer.mainContext.fetch(FetchDescriptor<JournalPlay>())) ?? []
+            if let play = plays.first(where: { p in !(session.curriculum.plays ?? []).contains { $0.key == p.planRef.key } }) {
+                check("play dropped", data.drop(.play(play.planRef), onSession: session.id) == .addedPlay)
+            } else { log.append("info no play to drop") }
+            if let done = data.sessionEvents.first(where: { $0.status == .completed }) {
+                check("a held session's plan is closed", data.drop(.drill(UUID()), onSession: done.id) == .notPossible)
+            }
+            let facts = GameSheetFacts.make(session: session, dataManager: data, chinese: false)
+            let sheet = PDFDocument(data: GameSheetDocument.pdf(facts))
+            let box = sheet?.page(at: 0)?.bounds(for: .mediaBox) ?? .zero
+            check("game sheet: \(sheet?.pageCount ?? 0) page \(Int(box.width))×\(Int(box.height))", sheet?.pageCount == 1 && Int(box.width) == 595)
+            check("game sheet words are text", (sheet?.string ?? "").contains(facts.title.isEmpty ? "NOTES" : String(facts.title.prefix(4))) || (sheet?.string ?? "").uppercased().contains("NOTES"))
+            check("game sheet picture", (GameSheetDocument.image(facts)?.size.width ?? 0) > 500)
+
         case "exports":
             // The iPhone's export pages drawn on the Mac: one athlete's card as
             // the WeChat image and on A4 (lighter too); a class's cards chosen

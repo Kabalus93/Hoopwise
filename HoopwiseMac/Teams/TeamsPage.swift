@@ -68,7 +68,9 @@ struct TeamsPage: View {
             TeamEditor(team: nil) { made in selectedRaw = made.uuidString }
         }
         .onChange(of: model.pendingNewTeam) { _, wanted in if wanted { model.pendingNewTeam = false; creating = true } }
+        .onChange(of: model.pendingTeam) { _, _ in takePendingTeam() }
         .onAppear {
+            takePendingTeam()
             if model.pendingNewTeam { model.pendingNewTeam = false; creating = true }
             #if DEBUG && HOOPWISE_MACDEV
             MacTeamDemo.apply(data: data)
@@ -283,5 +285,14 @@ struct TeamEditor: View {
             created(made.id)
         }
         dismiss()
+    }
+}
+
+extension TeamsPage {
+    /// A team another page asked for (a session's Team button).
+    fileprivate func takePendingTeam() {
+        guard let id = model.pendingTeam else { return }
+        model.pendingTeam = nil
+        selectedRaw = id.uuidString
     }
 }

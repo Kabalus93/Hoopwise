@@ -1,6 +1,6 @@
 import Foundation
 
-#if targetEnvironment(macCatalyst) || os(macOS)
+#if os(macOS)
 // MARK: - Claude Desktop connector: DRILLS (November 2026)
 //
 // Luther: "create a new category in the drills library called Personal. This is

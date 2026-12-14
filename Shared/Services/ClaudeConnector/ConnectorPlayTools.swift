@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-#if targetEnvironment(macCatalyst) || os(macOS)
+#if os(macOS)
 // MARK: - Claude Desktop connector: the PLAYS tools (November 2026)
 //
 // Luther: Claude should create plays and save them in his library — from a
