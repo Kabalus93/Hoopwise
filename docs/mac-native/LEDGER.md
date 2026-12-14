@@ -246,9 +246,9 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | PLN-031 | Expanded row: Remove | action | drillRow removeDrill | all | | done (Mac): ⌫ |
 | PLN-032 | Guide ladder box: step n of m, Now/Next, "Group has it · next step" | action | guideLadderBox | all | moveGuideSeries; ids guide.ladder, guide.ladder.next | open |
 | PLN-033 | Media drill row: clips line → coaching player | action | MediaClipsLine (Views/Drills/MediaDrillViews.swift) | all | | open |
-| PLN-034 | Tracked shooting drill row: tracker line (setup, n/N logged, group result ↑↓, Log / Round N) → Shooting station | action | Coaching/ShootingStation.swift ShootingTrackerLine | all | id shooting.tracker.<drill> | open |
+| PLN-034 | Tracked shooting drill row: tracker line (setup, n/N logged, group result ↑↓, Log / Round N) → Shooting station | action | Coaching/ShootingStation.swift ShootingTrackerLine | all | id shooting.tracker.<drill> | done (Mac): tracker line on the row; double-click opens the station |
 | PLN-035 | Coach's tracked drill row: tracker line → custom station | action | Coaching/CustomTrackStation.swift CustomTrackerLine | all | id track.line | open |
-| PLN-036 | "Shooting results" rows for tracked drills with results that left the plan | state | shootingAddOns | all | | open |
+| PLN-036 | "Shooting results" rows for tracked drills with results that left the plan | state | shootingAddOns | all | | done (Mac) |
 | PLN-037 | Plays & Rules card (non-private): plays picker by category, + menu Add Plays / Add a Rule, move/remove; game = Calls by situation + defense line | screen | SessionPlanPlaysSection (Views/Plays/SessionPlanPlays.swift) | all | other ledger lists internals | done (Mac): Plays & Rules section (game calls with Game Day) |
 | PLN-038 | Clips card (private sessions): + from Photos (Files on Mac), numbered thumbnails, missing count, Allow access | screen | Coaching/SessionClipsViews.swift ClipsCard | all | ids session.clips, .clip, .missing; VaultAddButton | open |
 | PLN-039 | Clip viewer: clip large (video loops, muted), "What to look for" note, ‹ › and thumbnail strip, Done | screen | SessionClipsViews.swift ClipViewer | all | note saved on leave/Return/Done | open |
@@ -264,16 +264,16 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| SHT-001 | Shooting station page (Done) | screen | Coaching/ShootingStation.swift ShootingStationSheet | all | page-sized; id shooting.station.done | open |
-| SHT-002 | Round bar: Round 1 | Round 2…, + New round, ⋯ Delete round | action | ShootingStation.swift RoundBar | all | ids round.N, round.add, round.more; later round compares with the one before | open |
-| SHT-003 | Table card (non-court drills): header Setup + Log makes, summary (logged n/N, group vs last time, best) | screen | Coaching/ShootingAddOnCard.swift | all | | open |
+| SHT-001 | Shooting station page (Done) | screen | Coaching/ShootingStation.swift ShootingStationSheet | all | page-sized; id shooting.station.done | done (Mac): station sheet, Done ⏎ |
+| SHT-002 | Round bar: Round 1 | Round 2…, + New round, ⋯ Delete round | action | ShootingStation.swift RoundBar | all | ids round.N, round.add, round.more; later round compares with the one before | done (Mac): Rounds menu (New / Delete) + round picker; later round compares with the one before |
+| SHT-003 | Table card (non-court drills): header Setup + Log makes, summary (logged n/N, group vs last time, best) | screen | Coaching/ShootingAddOnCard.swift | all | | done (Mac): grid + logged / group footer |
 | SHT-004 | Table: sort menu (roster / best first / still to log) | menu | ShootingAddOnCard table | all | id shooting.sort; UserDefaults `shooting.sort` | open |
-| SHT-005 | Table cell tap → floating number pad popping from the cell; ✓ logs and moves on; ⌫ clears | gesture | ShootingAddOnCard cell .cellNumberPad | all | FloatingNumberPad (Views/Components); id shooting.cell / shooting.keys | open |
-| SHT-006 | Log makes = opens pad on next empty cell | action | ShootingHeaderButtons onLog | all | id shooting.log | open |
-| SHT-007 | Setup button → Setup sheet (locked once results exist) | action | Coaching/SpotClock.swift ShootingHeaderButtons | all | id shooting.setup | open |
-| SHT-008 | Setup sheet: scoring mode (makes out of reps / makes in time / target makes; Shot Chart: made-attempted / same shots), shots stepper 1–500 + chips, time minute/second wheels 5 s–20 min + chips, range (twos), dribble-to (half/full) | screen | Coaching/ShootingSetupSheet.swift | all | remembered per drill (`shooting.setup.<drill>`) | open |
-| SHT-009 | Per-spot clock: ‹ spot ›, start/stop, reset, buzzer | action | Coaching/SpotClock.swift SpotClock | all | id shooting.clock | open |
-| SHT-010 | Court card (Shot Chart, 5-Spot Twos/Threes): athlete strip + Group, court zones, zone tap → pad with made/attempted boxes | gesture | Coaching/ShotChartAddOnCard.swift | all | ids shotchart.group/.athlete, shotchart.zone.<i>; numbers up to 999 | open |
+| SHT-005 | Table cell tap → floating number pad popping from the cell; ✓ logs and moves on; ⌫ clears | gesture | ShootingAddOnCard cell .cellNumberPad | all | FloatingNumberPad (Views/Components); id shooting.cell / shooting.keys | done (Mac): type in the cell, Return/Tab moves on (Q20) |
+| SHT-006 | Log makes = opens pad on next empty cell | action | ShootingHeaderButtons onLog | all | id shooting.log | done (Mac): focus starts on the first cell |
+| SHT-007 | Setup button → Setup sheet (locked once results exist) | action | Coaching/SpotClock.swift ShootingHeaderButtons | all | id shooting.setup | done (Mac) |
+| SHT-008 | Setup sheet: scoring mode (makes out of reps / makes in time / target makes; Shot Chart: made-attempted / same shots), shots stepper 1–500 + chips, time minute/second wheels 5 s–20 min + chips, range (twos), dribble-to (half/full) | screen | Coaching/ShootingSetupSheet.swift | all | remembered per drill (`shooting.setup.<drill>`) | done (Mac) |
+| SHT-009 | Per-spot clock: ‹ spot ›, start/stop, reset, buzzer | action | Coaching/SpotClock.swift SpotClock | all | id shooting.clock | done (Mac): SpotClock, sound at zero |
+| SHT-010 | Court card (Shot Chart, 5-Spot Twos/Threes): athlete strip + Group, court zones, zone tap → pad with made/attempted boxes | gesture | Coaching/ShotChartAddOnCard.swift | all | ids shotchart.group/.athlete, shotchart.zone.<i>; numbers up to 999 | part (Mac): zones as made / attempted columns; the court map comes with the athlete shot chart |
 | SHT-011 | Court card: colour By % / Vs own average; Vs last time / vs round toggle | setting | ShotChartAddOnCard | all | | open |
 | SHT-012 | Court card breakdown: total, made of shots, range tiles, best/to work on, zone bars | state | ShotChartBreakdown (Views/Components) | all | | open |
 | SHT-013 | Share This Chart → light 600 pt card image → share sheet | export | ShotChartAddOnCard sharing | all | SessionShotChartShareCard; id shotchart.share | open |

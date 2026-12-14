@@ -273,6 +273,31 @@ enum MacSelfTest {
             data.setSessionCoaches(sessionId: session.id) { $0 = before }
             check("back as it was", data.sessionEvents.first { $0.id == session.id }!.curriculum.coachIds == before)
 
+        case "shooting":
+            guard let session = data.sessionEvents.filter({ $0.startTime < Date() && !$0.actualAttendeeIds.isEmpty })
+                .max(by: { $0.startTime < $1.startTime }) else { log.append("FAIL no past session"); break }
+            let a = session.actualAttendeeIds[0], b = session.actualAttendeeIds[1]
+            let before = session.curriculum.shooting
+            var runs = before.filter { $0.setup.drill != .freeThrows }
+            var run = ShootingRun(setup: ShootingSetup(drill: .freeThrows, mode: .attempts, shots: 10))
+            var one = run.round(0); one.setLogged(7, for: a, spot: 0); one.setLogged(4, for: b, spot: 0); run.setRound(0, entries: one.entries)
+            runs.append(run)
+            data.setSessionShooting(sessionId: session.id, runs: runs)
+            func stored() -> ShootingRun { data.sessionEvents.first { $0.id == session.id }!.curriculum.shooting.first { $0.setup.drill == .freeThrows }! }
+            check("round 1 logged (7, 4)", stored().round(0).logged(a, spot: 0) == 7 && stored().round(0).logged(b, spot: 0) == 4)
+            run = stored(); let r2 = run.addRound()
+            var two = run.round(r2); two.setLogged(9, for: a, spot: 0); run.setRound(r2, entries: two.entries)
+            runs = data.sessionEvents.first { $0.id == session.id }!.curriculum.shooting.map { $0.setup.drill == .freeThrows ? run : $0 }
+            data.setSessionShooting(sessionId: session.id, runs: runs)
+            check("two rounds", stored().roundCount == 2)
+            check("pooled 16 of 20 for the session", stored().entry(for: a)?.makes.first == 16)
+            check("games kept", data.sessionEvents.first { $0.id == session.id }?.games.count == session.games.count)
+            var target = ShootingRun(setup: ShootingSetup(drill: .freeThrows, mode: .target, shots: 5))
+            target.setLogged(8, for: a, spot: 0)
+            check("target makes: shots taken 8, makes 5", target.attempts(a, spot: 0) == 8 && target.makes(a, spot: 0) == 5)
+            data.setSessionShooting(sessionId: session.id, runs: before)
+            check("back as it was", data.sessionEvents.first { $0.id == session.id }!.curriculum.shooting == before)
+
         default:
             log.append("FAIL unknown selftest")
         }

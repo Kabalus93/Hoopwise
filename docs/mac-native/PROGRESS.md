@@ -95,8 +95,12 @@ commit that builds and passes (D7).
   dev build draw its own windows into ~/HoopwiseEvidence/ (dev-only sandbox
   exception). Faithful for sheets; a main window loses its materials there,
   so main windows still use screencapture when the window is on screen.
+- Eighth commit: the shooting station (keyboard grid, two numbers a zone for
+  made / attempted, rounds, setup, clock), tracker lines on plan rows and
+  results that left the plan. Self-test shooting passes; seen in a snapshot.
 - Still open on this screen (next commits): Games tab (with the live game,
   Q2 order), roll-call photo, Print Player Cards and the Guide Session
   sheet (the exports pass: shared PDF pages), session photos, the plan's
   special cards (team practice, game plan, game prep, assessment, clips +
-  coaching player, tracked drills and the shooting station).
+  coaching player, the coach's own tracked drills, the shot chart court map,
+  breakdown and share card, the station's sort menu).
