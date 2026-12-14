@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; Revenue & Clients done; Teams and Game Day done; Film done; Glossary and Staff & Venues done; next Guide |
+| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; Revenue & Clients done; Teams and Game Day done; Film done; Glossary and Staff & Venues done; Guide done; next exports checked |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -546,3 +546,38 @@ commit that builds and passes (D7).
 - Not here: Share & Import of a .hoopwise bundle (with the exports step);
   Move to another organization (with the Organizations work). The venue map
   asks Apple Maps for the address, as the iPhone does.
+
+## Step 4 · Guide (14 Dec 2026)
+
+- Shared (iOS calls them; its screens unchanged): the phase and session
+  sheets' facts, pages and renderer (Shared/Documents/GuideSheetDocument.swift
+  — the iPhone keeps its share screens), the draft badge, the group's standing
+  bar, the 8-stage bar and the age-category lookups (Shared/Design/
+  GuideShared.swift).
+- Mac: the Guide place, Finder columns — Ages | Levels (C · B · A, Skill Map)
+  | Phases (or the map's skills by area) | the phase's skills by block — each
+  column appearing once the one before has a choice, the ages folding to their
+  badges deeper in; the page on the right: an age (which level fits, how a
+  season runs, what a session looks like, the rules, the skill map, classes
+  following it), a level (the season as a timeline), a phase (one session's
+  three blocks in plain words, the end checks), a skill (what the player
+  learns, the drill ladder — each drill opens —, the game, sources), the skill
+  map (tiles by stage). Toolbar: Phase Sheet…, Edit Age Category…, Add Age
+  Category. The age category form (name, short name, ages, ball, rim, colour
+  with taken colours named, icon image, mascot, notes, active, Delete),
+  undoable.
+- Class page: the Guide card (group classes) — Follow the Guide… (age, level,
+  start phase, replace plans), the pathway, phase, sessions held, THE DRILL
+  LADDERS (Back / Group Has It · Next, each undoable), TEAM SKILLS (standing
+  bars), Phase Sheet…, Guide Actions (Change Pathway or Phase…, Fill Upcoming
+  Sessions Again, Match the Phases… — asks, Stop Following… — asks), a line
+  saying what a fill did; How This Works folds the explanations.
+- Session page: the Guide bar gained Session Sheet….
+- Sheets open in the document sheet (pages, Share…, Print…, Save PDF…).
+- Checked: self-test guidepages (17 pass: age category add / edit / delete and
+  both undone, U10 found, its skill map 32 of 32, phase sheet one A4 page with
+  its words as text, a class following U10 C, a ladder up and undone, the
+  class's phase sheet, a session sheet of 4 pages, stop following); evidence
+  guide-age-light.png, guide-skill-dark.png, guide-skillmap-light.png,
+  guide-class-card.png, guide-phase-sheet.png, guide-session-sheet.png,
+  selftest-guidepages.txt.

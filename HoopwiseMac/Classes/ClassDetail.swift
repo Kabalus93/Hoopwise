@@ -78,6 +78,7 @@ struct ClassDetail: View {
     @ViewBuilder
     private func plan(_ p: Program) -> some View {
         ScheduleBlock(program: p, open: openSession, addSession: { addingSession = true }, show: show)
+        if !SessionPrivacy.isPrivate(p) { ClassGuideBlock(program: p) }
         PhasesBlock(program: p, open: { phaseShown = $0 })
         if !SessionPrivacy.isPrivate(p) { PhaseBalanceBlock(program: p) }
         if !SessionPrivacy.isPrivate(p) && p.enrolledStudentIds.count >= 3 { InsightsBlock(program: p, showAthlete: model.showAthlete) }

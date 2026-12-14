@@ -86,5 +86,5 @@ enum MacPlace: String, CaseIterable, Identifiable, Codable {
     }
 
     /// Places whose screen is built and checked (PROGRESS.md).
-    static let built: [MacPlace] = [.today, .calendar, .athletes, .classes, .teams, .revenue, .staff, .plays, .drills, .film, .glossary]
+    static let built: [MacPlace] = [.today, .calendar, .athletes, .classes, .teams, .revenue, .staff, .plays, .drills, .film, .guide, .glossary]
 }

@@ -1,0 +1,17 @@
+PASS age category added
+PASS age category edited
+PASS edit undone
+PASS age category deleted
+PASS delete undone
+PASS back to the coach's categories
+PASS U10 category reads as the Guide's U10
+PASS U10 skill map: 32 of 32 named
+PASS phase sheet: 1 A4 page
+PASS phase sheet words are text
+PASS class follows U10 C (9 sessions filled · the phase needs 11 more sessions on the calendar)
+PASS ladder: step 1 → 2
+PASS ladder move undone
+PASS class phase sheet names the class
+PASS session sheet: 4 pages (overview + 3 activities)
+PASS session sheet words are text
+PASS stopped following

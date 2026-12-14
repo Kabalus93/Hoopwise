@@ -94,3 +94,15 @@ four calls in platform branches (title display mode, the film-room glass, the
 audio session, the cutting screen — a window on the Mac); the iPhone and iPad
 compile the same views as before. The Mac's own film library, cutting window
 and studied-player page are written for the Mac.
+
+**D14 — 14 Dec 2026. Guide: the curriculum is read-only; following it asks, ladders undo.**
+The Guide is bundled content, so the Mac's Guide place reads it and never
+edits it (as on the iPhone). Age categories are edited there and stay
+device-local (UserDefaults, the dev build's own domain), each save and delete
+one undo step. On a class, the drill ladders' Back / Next are one undo step
+each (a move the other way). Following the Guide, filling again, matching the
+phases and stopping are not undoable — they rewrite many sessions' plans — so
+following goes through its sheet and match / stop ask first, with the same
+words as the iPhone. The printed phase and session sheets are the iPhone's
+pages, moved to Shared/Documents (D8); on the Mac they draw into a y-up PDF
+context, on iOS through UIGraphicsPDFRenderer as before.

@@ -1424,39 +1424,39 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| GDE-001 | Guide home = age category list (cards with each level's span drawn; grid ≥380 pt on Mac) | screen | Views/Guide/AgeCategoryGuideViews.swift:215 `AgeCategoriesScreen` `ages.screen`, `ages.row` | all | From Hub "Guide", Mac sidebar | open |
-| GDE-002 | Add Age Category → AddEditCategoryView | action | AgeCategoryGuideViews.swift:244 `ages.add` | all | | open |
-| GDE-003 | Age category editor: name, short name, min/max age steppers, ball size, rim height, mascot name, custom icon image (pick/remove), colour swatches (eight age colours + spares, taken ones labelled), active, Delete Category | screen | Views/Hub/OrganizationView.swift:1183 `AddEditCategoryView` | all | device-local (UserDefaults `age_categories_data`); English labels | open |
-| GDE-004 | Age category page: header, Edit; "Which level fits your group?" C·B·A cards on 8-stage bar; how a season runs; what a session looks like; age rules; skill map; your classes | screen | AgeCategoryGuideViews.swift:320 `AgeCategoryScreen` `ageCategory.edit`, `ageCategory.screen` | all | two columns on Mac ≥1000 pt | open |
-| GDE-005 | Level card → pathway page; "Not written yet" when none; Draft badge | action | AgeCategoryGuideViews.swift:447 `ageCategory.track.<t>` | all | GuideDraftBadge `guide.draft` | open |
-| GDE-006 | Skill map link → rung map | action | AgeCategoryGuideViews.swift:513 `ageCategory.rungMap` | all | | open |
-| GDE-007 | Pathway page: summary + phases as numbered timeline → phase page | screen | AgeCategoryGuideViews.swift:555 `guidePathway.phase.<n>` | all | | open |
-| GDE-008 | Phase page: one session's three blocks in plain words (targets, routine, game), end checks | screen | AgeCategoryGuideViews.swift:658 `guidePhase.screen` | all | | open |
-| GDE-009 | Phase sheet (printable) from phase page | export | AgeCategoryGuideViews.swift:678 `guidePhase.sheet` | all | no class | open |
-| GDE-010 | Skill map (tiles per stage) → skill page | screen | AgeCategoryGuideViews.swift:810 `guideRungMap.screen` | all | | open |
-| GDE-011 | Skill (rung) page: what the player learns, closed tactics, drill ladder numbered (→ drill), the game, other tagged items, empty places, sources last | screen | AgeCategoryGuideViews.swift:899 `guideRung.screen`, `guideRung.item` | all | | open |
+| GDE-001 | Guide home = age category list (cards with each level's span drawn; grid ≥380 pt on Mac) | screen | Views/Guide/AgeCategoryGuideViews.swift:215 `AgeCategoriesScreen` `ages.screen`, `ages.row` | all | From Hub "Guide", Mac sidebar | done (Mac) |
+| GDE-002 | Add Age Category → AddEditCategoryView | action | AgeCategoryGuideViews.swift:244 `ages.add` | all | | done (Mac) |
+| GDE-003 | Age category editor: name, short name, min/max age steppers, ball size, rim height, mascot name, custom icon image (pick/remove), colour swatches (eight age colours + spares, taken ones labelled), active, Delete Category | screen | Views/Hub/OrganizationView.swift:1183 `AddEditCategoryView` | all | device-local (UserDefaults `age_categories_data`); English labels | done (Mac) |
+| GDE-004 | Age category page: header, Edit; "Which level fits your group?" C·B·A cards on 8-stage bar; how a season runs; what a session looks like; age rules; skill map; your classes | screen | AgeCategoryGuideViews.swift:320 `AgeCategoryScreen` `ageCategory.edit`, `ageCategory.screen` | all | two columns on Mac ≥1000 pt | done (Mac) |
+| GDE-005 | Level card → pathway page; "Not written yet" when none; Draft badge | action | AgeCategoryGuideViews.swift:447 `ageCategory.track.<t>` | all | GuideDraftBadge `guide.draft` | done (Mac) |
+| GDE-006 | Skill map link → rung map | action | AgeCategoryGuideViews.swift:513 `ageCategory.rungMap` | all | | done (Mac) |
+| GDE-007 | Pathway page: summary + phases as numbered timeline → phase page | screen | AgeCategoryGuideViews.swift:555 `guidePathway.phase.<n>` | all | | done (Mac) |
+| GDE-008 | Phase page: one session's three blocks in plain words (targets, routine, game), end checks | screen | AgeCategoryGuideViews.swift:658 `guidePhase.screen` | all | | done (Mac) |
+| GDE-009 | Phase sheet (printable) from phase page | export | AgeCategoryGuideViews.swift:678 `guidePhase.sheet` | all | no class | done (Mac) |
+| GDE-010 | Skill map (tiles per stage) → skill page | screen | AgeCategoryGuideViews.swift:810 `guideRungMap.screen` | all | | done (Mac) |
+| GDE-011 | Skill (rung) page: what the player learns, closed tactics, drill ladder numbered (→ drill), the game, other tagged items, empty places, sources last | screen | AgeCategoryGuideViews.swift:899 `guideRung.screen`, `guideRung.item` | all | | done (Mac) |
 
 ## Guide · Class and session cards
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| GDE-020 | Class page Guide card: not following → "Follow the Guide" | action | Views/Guide/GuideViews.swift:31,76 `program.guide`, `guide.follow` | all | group classes only | open |
-| GDE-021 | "How this works" fold toggle | setting | GuideViews.swift:57 `guide.how` | all | @AppStorage `guide.card.explains` | open |
-| GDE-022 | Following: pathway, phase, n of 20 held, team skills (your ratings, GuideStandingBar) | screen | GuideViews.swift:173,221 `guide.pathway`, `guide.teamSkills` | all | | open |
-| GDE-023 | Drill ladders: step N of M, tick track, Now/Next; Back / "Group has it · Next" | action | GuideViews.swift:243–262 `guide.series.*` | all | moveGuideSeries | open |
-| GDE-024 | Phase sheet button | export | GuideViews.swift:223 `guide.phaseSheet` | all | | open |
-| GDE-025 | ⋯ Change pathway or phase; Fill upcoming sessions again; Match the phases to the Guide (confirm); Stop following (confirm) | menu | GuideViews.swift:140–161,106,114 `guide.menu`, `guide.alignPhases*` | all | | open |
-| GDE-026 | Result message line | state | GuideViews.swift:85 `guide.message` | all | | open |
-| GDE-027 | Follow sheet: age group, track C/B/A (suggested), phase, "Replace the N plans already there" toggle, Follow | screen | GuideViews.swift:292 `guide.track`, `guide.replace`, `guide.follow.confirm` | all | | open |
-| GDE-028 | Session Guide bar: "Following the Guide · U8 B · Phase 3 · Session 1 of 20", Session sheet, blocks explained, changed note, empty places | screen | GuideViews.swift:444 `session.guide`, `guide.session.title`, `guide.sessionSheet`, `guide.empty` | all | | open |
-| GDE-029 | Phase checks: Add the phase checks / Remove; test-week calendar note; check rows | action | GuideViews.swift:538–578 `guide.checks*` | all | | open |
-| GDE-030 | Coach rating row ("n of N rated") → Rate | action | GuideViews.swift:603,607 `guide.rating.open` | all | | open |
-| GDE-031 | Coach rating sheet: one row per child, skills side by side, Not yet / Sometimes / Most of the time (tap again clears), what it's for, standing per skill | screen | GuideViews.swift:630 `guide.rating.row`, `guide.rating.<value>`, `guide.rating.done` | all | | open |
-| GDE-032 | Group standing bar (READY marker) | state | GuideViews.swift:790 `guide.standing` | all | | open |
-| GDE-033 | Athlete profile Guide ratings section (latest word, date, last six dots) | screen | GuideViews.swift:840 `athlete.guideRatings` | all | | open |
-| GDE-040 | Guide sheet share: preview, PDF, Print | export | Views/Guide/GuideSheets.swift:555 `guideSheet.pdf`, `guideSheet.print` | all | A4 vector, English with Chinese under | open |
-| GDE-041 | Phase sheet document (purpose, format, Goal/Items/Details rows, checks) | export | GuideSheets.swift:355,627 | all | | open |
-| GDE-042 | Session sheet document (overview + one page per activity: how it runs, steps/points EN/中文, harder versions, diagram) | export | GuideSheets.swift:426,471,649 | all | | open |
+| GDE-020 | Class page Guide card: not following → "Follow the Guide" | action | Views/Guide/GuideViews.swift:31,76 `program.guide`, `guide.follow` | all | group classes only | done (Mac) |
+| GDE-021 | "How this works" fold toggle | setting | GuideViews.swift:57 `guide.how` | all | @AppStorage `guide.card.explains` | done (Mac) |
+| GDE-022 | Following: pathway, phase, n of 20 held, team skills (your ratings, GuideStandingBar) | screen | GuideViews.swift:173,221 `guide.pathway`, `guide.teamSkills` | all | | done (Mac) |
+| GDE-023 | Drill ladders: step N of M, tick track, Now/Next; Back / "Group has it · Next" | action | GuideViews.swift:243–262 `guide.series.*` | all | moveGuideSeries | done (Mac) |
+| GDE-024 | Phase sheet button | export | GuideViews.swift:223 `guide.phaseSheet` | all | | done (Mac) |
+| GDE-025 | ⋯ Change pathway or phase; Fill upcoming sessions again; Match the phases to the Guide (confirm); Stop following (confirm) | menu | GuideViews.swift:140–161,106,114 `guide.menu`, `guide.alignPhases*` | all | | done (Mac) |
+| GDE-026 | Result message line | state | GuideViews.swift:85 `guide.message` | all | | done (Mac) |
+| GDE-027 | Follow sheet: age group, track C/B/A (suggested), phase, "Replace the N plans already there" toggle, Follow | screen | GuideViews.swift:292 `guide.track`, `guide.replace`, `guide.follow.confirm` | all | | done (Mac) |
+| GDE-028 | Session Guide bar: "Following the Guide · U8 B · Phase 3 · Session 1 of 20", Session sheet, blocks explained, changed note, empty places | screen | GuideViews.swift:444 `session.guide`, `guide.session.title`, `guide.sessionSheet`, `guide.empty` | all | | done (Mac) |
+| GDE-029 | Phase checks: Add the phase checks / Remove; test-week calendar note; check rows | action | GuideViews.swift:538–578 `guide.checks*` | all | | done (Mac) |
+| GDE-030 | Coach rating row ("n of N rated") → Rate | action | GuideViews.swift:603,607 `guide.rating.open` | all | | done (Mac) |
+| GDE-031 | Coach rating sheet: one row per child, skills side by side, Not yet / Sometimes / Most of the time (tap again clears), what it's for, standing per skill | screen | GuideViews.swift:630 `guide.rating.row`, `guide.rating.<value>`, `guide.rating.done` | all | | done (Mac) |
+| GDE-032 | Group standing bar (READY marker) | state | GuideViews.swift:790 `guide.standing` | all | | done (Mac) |
+| GDE-033 | Athlete profile Guide ratings section (latest word, date, last six dots) | screen | GuideViews.swift:840 `athlete.guideRatings` | all | | done (Mac): athlete card Guide ratings section |
+| GDE-040 | Guide sheet share: preview, PDF, Print | export | Views/Guide/GuideSheets.swift:555 `guideSheet.pdf`, `guideSheet.print` | all | A4 vector, English with Chinese under | done (Mac) |
+| GDE-041 | Phase sheet document (purpose, format, Goal/Items/Details rows, checks) | export | GuideSheets.swift:355,627 | all | | done (Mac) |
+| GDE-042 | Session sheet document (overview + one page per activity: how it runs, steps/points EN/中文, harder versions, diagram) | export | GuideSheets.swift:426,471,649 | all | | done (Mac) |
 
 ## Components · Player card
 

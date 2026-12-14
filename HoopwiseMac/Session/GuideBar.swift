@@ -11,6 +11,7 @@ struct GuideBar: View {
     let context: GuideSessionContext
     let canEdit: Bool
     @State private var rating = false
+    @State private var sheet: ContractDocument?
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var phase: Guide.Phase? { context.pathway.phases.first { $0.phase == context.ref.phase } }
@@ -38,14 +39,32 @@ struct GuideBar: View {
                     .help(hasChecks ? tr("Take the phase checks out of this session", "把阶段测试移出这节课")
                                     : tr("Put the phase checks in this session (a test day)", "把阶段测试加入这节课（测试日）"))
             }
+            Button(tr("Session Sheet…", "课程单…")) { openSessionSheet() }
+                .help(tr("This session as printable A4 pages: the blocks at a glance, then a page for each activity", "这节课的 A4 课程单：先看三部分，再每个活动一页"))
+                .accessibilityIdentifier("guide.sessionSheet")
             if !ratingRungs.isEmpty {
                 Button(tr("Coach Rating…", "教练评分…")) { rating = true }
                     .help(tr("Rate each athlete on this phase's team skills", "按本阶段的团队技能给每位学员评分"))
             }
         }
+        .sheet(item: $sheet) { ContractDocumentSheet(document: $0) }
+        #if DEBUG
+        .onAppear {
+            if ProcessInfo.processInfo.environment["HOOPWISE_MAC_GUIDE_SHEET"] == "session" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { openSessionSheet() }
+            }
+        }
+        #endif
         .sheet(isPresented: $rating) {
             GuideRatingTable(sessionId: session.id, rungs: ratingRungs, age: context.age, canEdit: canEdit)
                 .environmentObject(data)
+        }
+    }
+
+    private func openSessionSheet() {
+        let facts = GuideSessionSheetFacts.make(session: session, plan: context.plan, pathway: context.pathway)
+        if let url = GuideSheetFile.write(GuideSheetRenderer.sessionPages(facts), stem: facts.fileStem) {
+            sheet = ContractDocument(url: url, title: tr("Session Sheet", "课程单"))
         }
     }
 

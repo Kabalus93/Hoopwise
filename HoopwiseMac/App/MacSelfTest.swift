@@ -225,6 +225,86 @@ enum MacSelfTest {
             data.stopGuide(programId: program.id)
             check("stopped following", data.programs.first { $0.id == program.id }?.skillTargets?.guide == nil)
 
+        case "guidepages":
+            // The Guide place: an age category added, edited and deleted (each
+            // undone); a coach's category found in the Guide; a class following
+            // the Guide with a drill ladder moved up and undone; the phase sheet
+            // and a session sheet rendered as A4 PDFs with their words as text.
+            let undo = UndoManager()
+            undo.groupsByEvent = false
+            func step(_ body: () -> Void) { undo.beginUndoGrouping(); body(); undo.endUndoGrouping() }
+            let before = data.ageCategories.count
+            let added = CustomAgeCategory(name: "Selftest Under 9", shortName: "ST9", minAge: 7, maxAge: 8)
+            step { AgeCategoryEdits.save(added, replacing: nil, data: data, undo: undo) }
+            check("age category added", data.ageCategories.count == before + 1)
+            var edited = added; edited.name = "Selftest Renamed"; edited.rimHeight = .feet8
+            step { AgeCategoryEdits.save(edited, replacing: added, data: data, undo: undo) }
+            check("age category edited", data.ageCategories.first { $0.id == added.id }?.name == "Selftest Renamed")
+            undo.undo()
+            check("edit undone", data.ageCategories.first { $0.id == added.id }?.name == "Selftest Under 9")
+            step { AgeCategoryEdits.delete(added, data: data, undo: undo) }
+            check("age category deleted", !data.ageCategories.contains { $0.id == added.id })
+            undo.undo()
+            check("delete undone", data.ageCategories.contains { $0.id == added.id })
+            step { AgeCategoryEdits.delete(added, data: data, undo: undo) }
+            check("back to the coach's categories", data.ageCategories.count == before)
+            let u10 = data.ageCategories.first { Guide.shared.ageId(for: $0) == "U10" }
+            check("U10 category reads as the Guide's U10", u10 != nil)
+            let counts = Guide.shared.slotCounts(age: "U10")
+            check("U10 skill map: \(counts.named) of \(counts.total) named", counts.total > 0 && counts.named == counts.total)
+
+            if let pathway = Guide.shared.pathway(age: "U10", track: "C"),
+               let facts = GuidePhaseSheetFacts.make(age: "U10", track: "C", phaseNumber: 1, className: "U10 C") {
+                let pdf = GuideSheetRenderer.pdf(GuideSheetRenderer.phasePages(facts))
+                let doc = PDFDocument(data: pdf)
+                let box = doc?.page(at: 0)?.bounds(for: .mediaBox) ?? .zero
+                check("phase sheet: \(doc?.pageCount ?? 0) A4 page", doc?.pageCount == 1 && Int(box.width) == 595 && Int(box.height) == 842)
+                check("phase sheet words are text", doc?.string?.contains(pathway.phases[0].purpose) == true)
+                if let url = GuideSheetFile.write(GuideSheetRenderer.phasePages(facts), stem: facts.fileStem) {
+                    log.append("info phase sheet \(url.path)")
+                }
+            } else {
+                log.append("FAIL no U10 C pathway")
+            }
+
+            guard let program = data.programs.first(where: { $0.programType != .privateSessions && $0.status != .archived }) else {
+                log.append("FAIL no group class"); break
+            }
+            let followed = data.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false, alignPhases: false)
+            check("class follows U10 C (\(GuideSummaries.fill(followed, chinese: false)))", data.programs.first { $0.id == program.id }?.skillTargets?.guide?.track == "C")
+            if let guide = data.programs.first(where: { $0.id == program.id })?.skillTargets?.guide,
+               let pathway = Guide.shared.pathway(age: "U10", track: "C"),
+               let row = GuideFill.seriesRows(pathway: pathway, phase: 1, state: guide.state, library: ActivityLibrary.shared.items)
+                .first(where: { $0.level < $0.levels }) {
+                step { GuideEdits.moveSeries(programId: program.id, rung: row.rung, by: 1, levels: row.levels, data: data, undo: undo) }
+                let after = data.programs.first { $0.id == program.id }!.skillTargets!.guide!
+                let moved = GuideFill.seriesRows(pathway: pathway, phase: 1, state: after.state, library: ActivityLibrary.shared.items)
+                    .first { $0.rung == row.rung }?.level
+                check("ladder: step \(row.level) → \(moved ?? 0)", moved == row.level + 1)
+                undo.undo()
+                let back = data.programs.first { $0.id == program.id }!.skillTargets!.guide!
+                check("ladder move undone", GuideFill.seriesRows(pathway: pathway, phase: 1, state: back.state, library: ActivityLibrary.shared.items)
+                    .first { $0.rung == row.rung }?.level == row.level)
+                if let facts = GuidePhaseSheetFacts.make(program: program, guide: back) {
+                    check("class phase sheet names the class", facts.className == program.displayName)
+                }
+            } else {
+                log.append("FAIL no ladder to move")
+            }
+            if let session = data.sessionEvents.filter({ $0.programId == program.id && $0.startTime > Date() && $0.curriculum.guide != nil })
+                .min(by: { $0.startTime < $1.startTime }),
+               let ctx = GuideSessionContext.make(session, programs: data.programs) {
+                let facts = GuideSessionSheetFacts.make(session: session, plan: ctx.plan, pathway: ctx.pathway)
+                let doc = PDFDocument(data: GuideSheetRenderer.pdf(GuideSheetRenderer.sessionPages(facts)))
+                check("session sheet: \(doc?.pageCount ?? 0) pages (overview + \(facts.pages.count) activities)",
+                      (doc?.pageCount ?? 0) == 1 + facts.pages.compactMap { k in ActivityLibrary.shared.items.first { $0.key == k } }.count)
+                check("session sheet words are text", doc?.string?.contains("Session") == true)
+            } else {
+                log.append("FAIL no Guide session")
+            }
+            data.stopGuide(programId: program.id)
+            check("stopped following", data.programs.first { $0.id == program.id }?.skillTargets?.guide == nil)
+
         case "guidefollow", "guidestop":
             if let program = data.programs.first(where: { $0.programType != .privateSessions && $0.status != .archived }) {
                 if name == "guidefollow" {

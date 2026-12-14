@@ -145,6 +145,7 @@ struct PlaceView: View {
         case .revenue: RevenuePage(model: model)
         case .teams: TeamsPage(model: model)
         case .film: FilmPage(model: model)
+        case .guide: GuidePage(model: model)
         case .glossary: GlossaryPage(model: model)
         case .staff: StaffPage(model: model)
         default: WelcomeView(model: model)

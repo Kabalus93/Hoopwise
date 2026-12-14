@@ -21,34 +21,6 @@ import SwiftUI
 
 private var zhGuide: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
-extension Guide {
-    /// The Guide age group a coach's age category stands for: its short name
-    /// ("U10"), else "Under 10" in its name, else the same ages. Nil when the
-    /// Guide has no rules for that age (U18, Adult).
-    func ageId(for category: CustomAgeCategory) -> String? {
-        let short = category.shortName.trimmingCharacters(in: .whitespaces).uppercased()
-        if ageGroup(short) != nil { return short }
-        let digits = category.name.filter(\.isNumber)
-        if !digits.isEmpty, ageGroup("U\(digits)") != nil,
-           category.name.localizedCaseInsensitiveContains("under") || category.name.uppercased().hasPrefix("U") {
-            return "U\(digits)"
-        }
-        return ages.groups.first { $0.ages.first == category.minAge && $0.ages.last == category.maxAge }?.id
-    }
-
-    /// Slots of `age` whose technical work names a library item, and all slots.
-    func slotCounts(age: String) -> (named: Int, total: Int) {
-        let map = slots.first { $0.age == age }?.slots ?? []
-        return (map.filter { !$0.technical.libraryKeys.isEmpty }.count, map.count)
-    }
-
-    /// "Level C · Beginner" (the words a coach reads for a track).
-    func levelTitle(_ track: String, chinese: Bool) -> String {
-        let meaning = ages.trackTitles.first { $0.id == track }?.meaning(chinese: chinese) ?? ""
-        return chinese ? "\(track)级 · \(meaning)" : "Level \(track) · \(meaning)"
-    }
-}
-
 // MARK: - Shared pieces
 
 /// A centred column on a wide window.
@@ -89,34 +61,6 @@ private struct GuideHeading: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, 10)
-    }
-}
-
-/// The 8-stage ladder with a span lit: where a level starts and ends.
-struct GuideStageBar: View {
-    let low: Int
-    let high: Int
-    var tint: Color = .accentColor
-    var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            HStack(spacing: 3) {
-                ForEach(1...8, id: \.self) { s in
-                    RoundedRectangle(cornerRadius: 3, style: .continuous)
-                        .fill(s >= low && s <= high ? tint : Color.primary.opacity(0.08))
-                        .frame(height: 8)
-                }
-            }
-            HStack {
-                Text(zhGuide ? "阶段 1" : "Stage 1").font(.caption2).foregroundStyle(.tertiary)
-                Spacer()
-                Text(zhGuide ? "第 \(low)–\(high) 阶段" : (low == high ? "Stage \(low)" : "Stages \(low)–\(high)"))
-                    .font(.caption2.weight(.semibold)).foregroundStyle(tint)
-                Spacer()
-                Text("8").font(.caption2).foregroundStyle(.tertiary)
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(zhGuide ? "第 \(low) 到 \(high) 阶段，共 8 阶段" : "Stages \(low) to \(high) of 8")
     }
 }
 

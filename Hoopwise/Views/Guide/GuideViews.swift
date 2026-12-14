@@ -10,18 +10,6 @@ import SwiftUI
 
 private var guideChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
-/// A drafted pathway or rung map (2 Dec 2026): not yet reviewed by Luther.
-struct GuideDraftBadge: View {
-    var body: some View {
-        Label(guideChinese ? "草稿 · 尚未审核" : "Draft · not yet reviewed", systemImage: "pencil.and.outline")
-            .font(.caption.weight(.semibold))
-            .padding(.horizontal, 8).padding(.vertical, 3)
-            .background(Color.orange.opacity(0.14), in: Capsule())
-            .foregroundStyle(.orange)
-            .accessibilityIdentifier("guide.draft")
-    }
-}
-
 /// The age groups that have a written pathway.
 private var guideAges: [String] {
     var seen = Set<String>()
@@ -734,54 +722,6 @@ extension GuideRatingValue {
         case .notYet: return .orange
         case .sometimes: return .blue
         case .mostOfTheTime: return .green
-        }
-    }
-}
-
-/// One skill's standing in the group: a stacked bar (most · sometimes · not
-/// yet · not rated), the counts, and "ready to move on" when it is.
-struct GuideStandingBar: View {
-    let title: String
-    var learns: String? = nil
-    let standing: GuideGroupStanding
-    private var zh: Bool { guideChinese }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(title).font(.subheadline.weight(.semibold))
-                Spacer()
-                if standing.ready {
-                    Label(zh ? "全组可以往前走" : "Group ready to move on", systemImage: "checkmark.seal.fill")
-                        .font(.caption.weight(.semibold)).foregroundStyle(.green)
-                        .accessibilityIdentifier("guide.standing.ready")
-                }
-            }
-            if let learns {
-                Text(learns).font(.caption).foregroundStyle(.secondary).lineLimit(2)
-            }
-            GeometryReader { geo in
-                let total = max(standing.total, 1)
-                HStack(spacing: 2) {
-                    segment(standing.mostOfTheTime, total, geo.size.width, .green)
-                    segment(standing.sometimes, total, geo.size.width, .blue)
-                    segment(standing.notYet, total, geo.size.width, .orange)
-                    segment(standing.unrated, total, geo.size.width, Color.primary.opacity(0.12))
-                }
-            }
-            .frame(height: 8)
-            Text(zh ? "大多数时候 \(standing.mostOfTheTime) · 有时 \(standing.sometimes) · 还不会 \(standing.notYet) · 未评 \(standing.unrated)"
-                    : "Most of the time \(standing.mostOfTheTime) · Sometimes \(standing.sometimes) · Not yet \(standing.notYet) · Not rated \(standing.unrated)")
-                .font(.caption2).foregroundStyle(.secondary)
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("guide.standing")
-    }
-
-    @ViewBuilder
-    private func segment(_ n: Int, _ total: Int, _ width: CGFloat, _ color: Color) -> some View {
-        if n > 0 {
-            Capsule().fill(color).frame(width: max(4, width * CGFloat(n) / CGFloat(total) - 2))
         }
     }
 }
