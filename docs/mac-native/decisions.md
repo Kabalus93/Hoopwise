@@ -32,9 +32,17 @@ saved to docs/mac-native/evidence/ are taken on the demo store (sample season),
 because the evidence folder is committed and his athletes are children.
 
 **D5 — 14 Dec 2026. Shared code is a shared source folder, not a framework**
-(proposed; confirmed or reversed in the question batch, Q 1). See AUDIT.md §2.
+(confirmed, Q 1, 14 Dec 2026). See AUDIT.md §2.
 
 **D6 — 14 Dec 2026. Ink keeps PencilKit's data format.**
 macOS has `PKDrawing` and `PKStroke` but no `PKCanvasView`. Stored play ink,
 annotations and legacy court diagrams are PKDrawing data, so the Mac draws ink
 with its own canvas and reads / writes PKDrawing. Nothing stored changes.
+
+**D7 — 14 Dec 2026. One line of work for every session.**
+Q 6 says the file move goes straight into `claude/player-study`. The same holds
+for everything after it: each commit on `claude/mac-native` is merged into
+`claude/player-study` as soon as both apps build and the tests pass, and the
+checkout is left on `claude/player-study` whenever this work pauses. Other
+sessions keep working where they always do and get the Mac target with it.
+Mac work never changes what the iPhone and iPad show.

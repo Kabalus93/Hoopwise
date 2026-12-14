@@ -23,7 +23,7 @@ they do.
 | not on Mac? | phone-only, iPad-Pencil, or iOS-system feature; proposed not to be a Mac line (QUESTIONS.md, drops) |
 | dead | defined but never shown; not rebuilt |
 | built | done on the Mac, with evidence in evidence/ (filled in during step 4) |
-| dropped | dropped by the coach |
+| dropped | dropped by the coach (Q18, 14 Dec 2026) |
 
 Platforms column: all = every device today; phone = compact width only;
 iPad / regular-width = wide layouts; Mac-catalyst = only in today's Mac layer.
@@ -40,7 +40,7 @@ These have no screen of their own (or only a settings row). They live in the sha
 | SVC-002 | iCloud sync status (account, activity, last sync, readable error) | service | Services/CloudSyncMonitor.swift | all | shown in Settings ▸ Sync & Data | open |
 | SVC-003 | Local-only fallback when CloudKit fails, with the startup failure shown | state | SwiftDataManager init | all | must surface on the Mac too | open |
 | SVC-004 | Backup and restore of the store (restore copied in before the store opens) | action | Services/DataBackup.swift | all | | open |
-| SVC-005 | Production move ("Bring over your data") | action | Services/ProductionMove.swift | all | switched off (`isOffered` false); no Mac UI needed | not on Mac? |
+| SVC-005 | Production move ("Bring over your data") | action | Services/ProductionMove.swift | all | switched off (`isOffered` false); no Mac UI needed | dropped |
 | SVC-006 | Claude Desktop connector: MCP server on 127.0.0.1:47720, access key, 64 tools | service | Services/ClaudeConnector/* | Mac-catalyst | guard becomes os(macOS); started at launch | open (Mac today) |
 | SVC-007 | Connector setup: copy config, install bridge script | action | ConnectorBridgeScript.swift + Settings | Mac-catalyst | | open (Mac today) |
 | SVC-008 | Claude in the app (Anthropic key in Keychain): describe-a-drill search, New Drill writes steps, drill rating | service | DrillFinder, DrillWriter, DrillRater, AnthropicKeyStore | Mac-catalyst | | open (Mac today) |
@@ -62,11 +62,11 @@ These have no screen of their own (or only a settings row). They live in the sha
 | SVC-024 | Organization scope (two organizations, the switch only hides) | service | Services/OrganizationScope.swift | all | switcher in the Mac sidebar | open |
 | SVC-025 | Roll-call photos kept in Photos; older ones upgraded | service | Services/RollCallPhotos.swift | all | | open |
 | SVC-026 | Coach photo cut-outs once per photo | service | Services/CoachPhotoCutout.swift | all | Vision runs on the Mac | open |
-| SVC-027 | Widget snapshot writer | service | Services/WidgetSnapshotWriter.swift | phone / iPad | not on the Mac (no widget extension there) | not on Mac? |
-| SVC-028 | Live Activities | service | Services/SessionLiveActivityManager.swift | phone / iPad | none on the Mac | not on Mac? |
-| SVC-029 | Background refresh that ends a finished Live Activity | service | SAMApp BGTask | phone / iPad | none on the Mac | not on Mac? |
+| SVC-027 | Widget snapshot writer | service | Services/WidgetSnapshotWriter.swift | phone / iPad | not on the Mac (no widget extension there) | dropped |
+| SVC-028 | Live Activities | service | Services/SessionLiveActivityManager.swift | phone / iPad | none on the Mac | dropped |
+| SVC-029 | Background refresh that ends a finished Live Activity | service | SAMApp BGTask | phone / iPad | none on the Mac | dropped |
 | SVC-030 | Language: English / Chinese in-app switch, plus Languages by Area | setting | LocalizationManager, AreaLanguage | all | | open |
-| SVC-031 | Haptics | service | Utilities/HapticFeedback.swift | phone | none on the Mac | not on Mac? |
+| SVC-031 | Haptics | service | Utilities/HapticFeedback.swift | phone | none on the Mac | dropped |
 | SVC-032 | Startup failure / iCloud unavailable message | state | SwiftDataManager.startupFailure | all | | open |
 
 # Part A — app shell, sessions, games, classes, Home, athletes, settings
@@ -84,7 +84,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | APP-004 | Open `hoopwise://…` links (widgets, Spotlight, Shortcuts, Siri) → AppRouter | action | SAMApp.swift onOpenURL | all | AppRoute: session, athlete, client, class, team, coach, play, drill, lexicon, study, film, reel | open |
 | APP-005 | Open a `.hoopwise` bundle file (AirDrop/Mail/Files) → posts bundle-open request (OrganizationView shows import preview) | action | SAMApp.swift onOpenURL | all | import UI lives in Hub (other ledger) | open |
 | APP-006 | Spotlight result tapped → opens its route | action | SAMApp.swift onContinueUserActivity | all | | open |
-| APP-007 | Background task: end a finished class's Live Activity | state | SAMApp.swift .backgroundTask(appRefresh) | phone/iPad (not Catalyst) | `SessionLiveActivityManager.cleanupTaskId` | not on Mac? |
+| APP-007 | Background task: end a finished class's Live Activity | state | SAMApp.swift .backgroundTask(appRefresh) | phone/iPad (not Catalyst) | `SessionLiveActivityManager.cleanupTaskId` | dropped |
 | APP-008 | Refresh all caches when app becomes active | state | SAMApp.swift onChange(scenePhase) | all | | open |
 | APP-009 | Claude Desktop connector server started at launch when enabled | state | SAMApp.swift init | Mac-catalyst | `ConnectorSetup.isEnabled`; 127.0.0.1 MCP | open (Mac today) |
 | APP-010 | Mac popups/glass installed at launch (MacGlass, MacPopups) | state | SAMApp.swift init | Mac-catalyst | window-sized popups, frosted glass | open (Mac today) |
@@ -111,7 +111,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | APP-031 | Mac shell: sidebar (FilmRoomShell) instead of tab bar; places Sessions/Athletes/Hub(Revenue)/Home… | screen | Views/MainTabView.swift body | Mac-catalyst | sidebar itself is Views/Mac (other ledger) | open (Mac today) |
 | APP-032 | Theme: preferredColorScheme from ThemeManager.isDarkMode | setting | Views/MainTabView.swift | all | Mac follows MacFocus (light in front, dark behind) | open |
 | APP-033 | "Data problem" alert when the store failed to open / a save failed | state | Views/MainTabView.swift .alert | all | dataManager.errorMessage | open |
-| APP-034 | Roll-call photo prompt at 5 min before class end (global sheet) | screen | Views/MainTabView.swift sheet(showingRollCallFromBanner) | phone/iPad (not Mac) | RollCallPhotoSheet reason .endingSoon; saves photo ALONE (setSessionAttendancePhoto) then into Photos | not on Mac? |
+| APP-034 | Roll-call photo prompt at 5 min before class end (global sheet) | screen | Views/MainTabView.swift sheet(showingRollCallFromBanner) | phone/iPad (not Mac) | RollCallPhotoSheet reason .endingSoon; saves photo ALONE (setSessionAttendancePhoto) then into Photos | dropped |
 | APP-035 | Route sheet: session page | screen | MainTabView.deepLinkPage | phone/iPad | on Mac a session opens in the work area instead | open (Mac form) |
 | APP-036 | Route sheet: athlete profile (StudentDetailView) | screen | MainTabView.deepLinkPage | all | | open |
 | APP-037 | Route sheet: private client → ContractPage | screen | MainTabView.deepLinkPage | all | | open |
@@ -127,7 +127,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
 | SES-001 | Sessions tab page: Classes ⇄ Calendar (opens on Calendar) | screen | Coaching/FlightySessionRootView.swift FlightySessionRootView | all | | open |
-| SES-002 | Phone header: Classes / Calendar glass switch with counts (active classes; today's sessions) | action | FlightySessionRootView.phoneHeader | phone/iPad | | not on Mac? |
+| SES-002 | Phone header: Classes / Calendar glass switch with counts (active classes; today's sessions) | action | FlightySessionRootView.phoneHeader | phone/iPad | | dropped |
 | SES-003 | Phone header "+" New Class (only on Classes) → New Class flow | action | FlightySessionRootView.phoneHeader | phone/iPad | AddProgramOnboardingView; lands on Classes | open (Mac form) |
 | SES-004 | Organization switcher in header (only with two organizations) | action | FlightySessionRootView headers | all | OrganizationSwitcher (Views/Organizations) | open |
 | SES-005 | Mac header: "Sessions", quiet Calendar/Classes switch with counts | action | FlightySessionRootView.macHeader | Mac-catalyst | ids sessions.part.programs / sessions.part.calendar | open (Mac today) |
@@ -173,11 +173,11 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 |---|---|---|---|---|---|---|
 | SPG-001 | Session page (hero card + CTA + tab selector + tab content) | screen | Coaching/FlightySessionPageView.swift FlightySessionPageView | all | opens on Attend by default; scrimmage → Games; team practice/game/game prep/assessment → Plan (`openingTab`) | open |
 | SPG-002 | Hero card: title (strike if cancelled), venue, phase line ("Guide phase n · …" / "Phase n · …"), status pill (pulses live), format badge, Bonus badge, date and time pills over a court of the session type | state | heroCard, heroStatusPill, heroMapBackground | all | CourtArtStyle(sessionType) | open |
-| SPG-003 | Floating Back button | action | page overlay | phone/iPad | hidden when embedded in split | not on Mac? |
+| SPG-003 | Floating Back button | action | page overlay | phone/iPad | hidden when embedded in split | dropped |
 | SPG-004 | Tab selector Plan · Attend · Games · Notes (system segmented) | action | systemTabSelector | phone/iPad | Games only when the type has games or the session holds games | open (Mac form) |
 | SPG-005 | Mac tab selector: 44 pt capsule with sliding pill | action | macTabSelector | Mac-catalyst (when not workspace) | | open (Mac today) |
 | SPG-006 | Mac WORKSPACE (≥ 860 pt): compact header; Plan / Games / Notes on the left; fixed roster column (CTA + stats + attendance) on the right | screen | macWorkspace | Mac-catalyst | ids session.workspace, session.workspace.tab.N, session.workspace.roster; roster 340/400 pt | open (Mac today) |
-| SPG-007 | Book spread (open iPhone Duo): same workspace, roster on the right page, bookHeader | screen | macWorkspace + bookHeader | phone (Duo) | session.spread (suspended work; keep or drop) | not on Mac? |
+| SPG-007 | Book spread (open iPhone Duo): same workspace, roster on the right page, bookHeader | screen | macWorkspace + bookHeader | phone (Duo) | session.spread (suspended work; keep or drop) | dropped |
 | SPG-008 | CTA "Didn't Happen" (scheduled & past) → Skip sheet | action | primarySessionCTA | all | canEdit | open |
 | SPG-009 | CTA "Mark Completed" (scheduled & past) | action | primarySessionCTA completeSession | all | start→complete; roll-call photo prompt after (not Mac) | open |
 | SPG-010 | CTA "Complete Session" (in progress) | action | primarySessionCTA | all | ends live engine + Live Activity; RollCallPhotoSheet .completed unless photo exists (not Mac) | open |
@@ -199,7 +199,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | SPG-026 | Attendance marks batched 0.6 s, flushed on leave/background | state | setAttendanceState / flushAttendanceMarks | all | setStudentAttendanceStates → redemption | open |
 | SPG-027 | Whole-session saves keep live fields (games, marks, photo) | state | saveSession | all | updateSessionEvent(keepLiveFields: true) | open |
 | SPG-028 | Remove-from-session alert (shared by swipe, menus) | state | .alert "Remove from this session?" | all | message from RosterImpact; clears mark + refunds; games kept; id attendance.confirmRemove | open |
-| SPG-029 | Swipe-back gesture enabled with hidden nav bar | gesture | EnableSwipeBackGesture | phone/iPad | | not on Mac? |
+| SPG-029 | Swipe-back gesture enabled with hidden nav bar | gesture | EnableSwipeBackGesture | phone/iPad | | dropped |
 | SPG-030 | Edit Session sheet: Name (one-offs only), Date, Starts, Ends, Venue, Type (5 own types), Save/Cancel | screen | Coaching/SessionPageView.swift EditSessionDetailsView | all | moving the date moves start/end the same day; Save off when end ≤ start; ids editSession.type/.save | open |
 | SPG-031 | Manage Students sheet: search, tick athletes, "Back to the class roster", Done/Cancel | screen | FlightySessionPageView.swift ManageSessionStudentsSheet | all | opens on who is expected; Done off when emptying a class session; ids sessionRoster.* | open |
 | SPG-032 | Manage Students: removal confirmation (mark cleared, refunded, games kept) | state | ManageSessionStudentsSheet alert | all | setSessionRoster; id sessionRoster.confirmRemove | open |
@@ -388,8 +388,8 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | LIV-011 | Drag card onto teammate = basket + assist; onto opponent = lost ball (steal + turnover); onto opponent's score pad = turnover to that team | gesture | CourtBoard / CourtDragOverlay | iPad / Mac | | open |
 | LIV-012 | Stat island chips REB · BLK · STL · TO · FOUL (MISS in Classic) — drag onto a player | gesture | CourtStatIsland | iPad / Mac | ids live.island, live.chip.<raw> | open |
 | LIV-013 | Footer line: rebound stripe, last message, gesture hint (first 3 games) | state | CourtFooterLine | iPad / Mac | id live.hint | open |
-| LIV-014 | Phone layout: scoreboard (team switcher), one team's rows; row tap = basket, drag to teammate = assist | gesture | liveScoreboard / liveEntry / LiveTeamPanel rows | phone | id live.row; StatPressButton REB/MISS/STL/BLK/TO (hold removes one) | not on Mac? |
-| LIV-015 | Phone: "Taken from?" after a steal (other team's floor players / skip) | action | LiveTeamPanel steal ask | phone | ids live.steal.ask/.from/.skip | not on Mac? |
+| LIV-014 | Phone layout: scoreboard (team switcher), one team's rows; row tap = basket, drag to teammate = assist | gesture | liveScoreboard / liveEntry / LiveTeamPanel rows | phone | id live.row; StatPressButton REB/MISS/STL/BLK/TO (hold removes one) | dropped |
+| LIV-015 | Phone: "Taken from?" after a steal (other team's floor players / skip) | action | LiveTeamPanel steal ask | phone | ids live.steal.ask/.from/.skip | dropped |
 | LIV-016 | Bench strip: drag bench player onto floor player = sub; tap → "<name> in for…" popover | gesture | LiveTeamPanel bench | all | ids live.bench, live.bench.player, live.sub.out | open |
 | LIV-017 | Planned subs prompts (Game Day): chip makes the sub, ✕ skips; orange NOW when due | action | LiveTeamPanel planned | all | ids live.planned(.sub/.skip) | open |
 | LIV-018 | Opponent score pad: +1/+2/+3, Take 1 back, tap number → type score on number pad | action | LiveTeamPanel opponent | all | ids live.opponent.add.N / .minus / .score / .typed | open |
@@ -510,7 +510,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | HOM-006 | Today's briefing card: tap folds/unfolds (open by default on regular, shut on phone) | action | todayBriefingCard | all | | open |
 | HOM-007 | Briefing session rows (now / past styling) → session page | action | briefingSessionRow | all | pushed | open |
 | HOM-008 | Briefing reminder rows: circle toggles done; tagged athletes, source, creator | action | briefingReminderRow | all | toggleReminderCompletion | open |
-| HOM-009 | Live League game alert (LIVE, scores) → League LiveScoringView sheet | action | liveGameAlert | all | Views/League/LiveScoringView.swift (retired League, still reachable when a game is live) | not on Mac? |
+| HOM-009 | Live League game alert (LIVE, scores) → League LiveScoringView sheet | action | liveGameAlert | all | Views/League/LiveScoringView.swift (retired League, still reachable when a game is live) | dropped |
 | HOM-010 | Play card (pinned step / last edited / last studied): court, name, steps, "in N upcoming plans" → play page | action | Dashboard/HomeTeamPlayCards.swift HomePlayCard | all | id home.play; PlayActivity | open |
 | HOM-011 | ATTENTION REQUIRED card: count, most urgent row → that category's sheet; "See everything" | action | attentionRequiredCard | all | AttentionEngine (5 rules + next cycle) | open |
 | HOM-012 | Attention category sheet: rows by kind (session / student / class / reminder) open the target | screen | Dashboard/AttentionFocusedSheet.swift | all | "All clear" empty | open |
@@ -534,7 +534,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
 | ATL-001 | Athletes list grouped by school grade (No grade last), "N athletes" per section | screen | Students/StudentIntelligenceListView.swift studentListSection | all | phone title "Student Intelligence", iPad/Mac "Athletes" | open |
-| ATL-002 | Phone: tap row → athlete profile sheet | action | selectStudent | phone | rows: photo, Chinese-first name, age, sessions left, next session | not on Mac? |
+| ATL-002 | Phone: tap row → athlete profile sheet | action | selectStudent | phone | rows: photo, Chinese-first name, age, sessions left, next session | dropped |
 | ATL-003 | iPad: Contacts-style list beside the profile (NavigationSplitView, balanced, list 340–560) | screen | body shouldUseSplitView | iPad (≥ 900 pt) | id athletes.row; selected row accent | open |
 | ATL-004 | iPad mini upright / Mac: page lays out list ≤ 340 (Mac 280–360) + profile itself | screen | body HStack branch | iPad < 900 / Mac-catalyst | Mac rows: filmItemExpression (others drained) | open |
 | ATL-005 | Empty detail "Choose an athlete · N athletes" | state | athleteDetail | iPad / Mac | | open |
@@ -638,7 +638,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | SET-014 | Languages by Area → per area Same as app / English / 中文 | setting | Profile/AreaLanguageSettingsView.swift | all | `language.area.<area>`; id profile.areaLanguages | open |
 | SET-015 | Currency picker | setting | preferencesSection | all | appSettings.currency | open |
 | SET-016 | Play Drawing Style: HoopWise / Classic | setting | preferencesSection | all | PlayThemeStore `plays.theme`; id profile.playTheme | open |
-| SET-017 | Haptic Feedback toggle | setting | preferencesSection | phone/iPad (not Mac) | | not on Mac? |
+| SET-017 | Haptic Feedback toggle | setting | preferencesSection | phone/iPad (not Mac) | | dropped |
 | SET-018 | Remove Photo Backgrounds toggle | setting | preferencesSection | all | ProfileBackgroundRemoval.enabledKey | open |
 | SET-019 | Show in Spotlight & Siri toggle (off deletes index) | setting | preferencesSection | all | `spotlight.enabled`; id profile.spotlight | open |
 | SET-020 | Coaching → Organizations (OrganizationsSettingsView) | action | coachingSection | all | Views/Organizations; id profile.organizations | open |
@@ -649,7 +649,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | SET-025 | Export a Full Backup (zip, fileExporter) | export | backupRows | all | id profile.backup.export | open |
 | SET-026 | Restore from a Backup… (zip importer → confirm "Restore and Close Hoopwise") + report | action | backupRows | all | id profile.backup.restore/.report | open |
 | SET-027 | Check for Charges Made in Error → sheet listing possible wrong charges | action | ChargeAuditSheet | all | id profile.chargeAudit | open |
-| SET-028 | Bring over your data (production move) + move report | action | productionMoveRows | all | offer switched off (`isOffered` false); report still shown | not on Mac? |
+| SET-028 | Bring over your data (production move) + move report | action | productionMoveRows | all | offer switched off (`isOffered` false); report still shown | dropped |
 | SET-029 | About: name, tagline, version (build) | state | aboutSection | all | | open |
 | SET-030 | Help / Privacy / Terms links | action | legalSection | all | open URL | open |
 
@@ -669,10 +669,10 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | EXT-004 | Session photos → athletes sheet (class window photos, Choose from Library, tag who is in them) | screen | Views/Components/AthleteMediaViews.swift SessionPhotosSheet | all | | open |
 | EXT-005 | Card print setup (who gets a card, month, photo background, copies, flip, lighten, back shift, Print N) | screen | Views/Components/AthleteCardShareSheet.swift CardBackdropSheet | all | | open |
 | EXT-006 | Add/Edit Reminder sheet | screen | Components/SessionReminderView.swift AddReminderSheet | all | | open |
-| EXT-007 | Profile photo camera (masked circle, back camera) | screen | Views/Components/ProfilePhotoCamera.swift | phone/iPad | | not on Mac? |
+| EXT-007 | Profile photo camera (masked circle, back camera) | screen | Views/Components/ProfilePhotoCamera.swift | phone/iPad | | dropped |
 | EXT-008 | Drill page (Details) / drill drawing sheet / media viewer | screen | Views/Drills/* | all | | open |
 | EXT-009 | Coach board window (Mac) / FilmRoomShell sidebar / Mac Settings window chrome | screen | Views/Mac/FilmRoom.swift | Mac-catalyst | | open (Mac today) |
-| EXT-010 | League live scoring (Home live game alert) | screen | Views/League/LiveScoringView.swift | all | only while a League game is live | not on Mac? |
+| EXT-010 | League live scoring (Home live game alert) | screen | Views/League/LiveScoringView.swift | all | only while a League game is live | dropped |
 | EXT-011 | Private clients list (Classes tab row) | screen | Views/Hub/FlightyHubView.swift PrivateClientsListView | all | | open |
 | EXT-012 | Schedule / Log private session sheet (contract page) | screen | Views/Hub/FlightyHubView.swift SchedulePrivateSessionSheet | all | | open |
 
@@ -799,7 +799,7 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | HUB-001 | Hub page (large "Hub" title, nav bar hidden, ≤1100 pt column) | screen | Views/Hub/FlightyHubView.swift `FlightyHubView` | all | Header · Coach board hero · Study · Clients · Reference. On Mac the Hub page is NOT a sidebar place (sidebar ⌘4 = Revenue) — see MAC | open |
 | HUB-002 | Search button (magnifier) opens Home's search over the page | action | FlightyHubView.swift:224 `hub.search` | all | Overlay `HomeSearchView`; results route to athlete sheet, contract page, session, class, team, coach sheet, play, drill, glossary entry | open |
 | HUB-003 | ⌘K toggles Hub search | shortcut | FlightyHubView.swift:232 | iPad/Mac keyboard | | open |
-| HUB-004 | Theme switch (light/dark) | setting | FlightyHubView.swift:239 | phone/iPad | Hidden on Mac (`FilmRoom.isOn`) — Mac theme follows app focus | not on Mac? |
+| HUB-004 | Theme switch (light/dark) | setting | FlightyHubView.swift:239 | phone/iPad | Hidden on Mac (`FilmRoom.isOn`) — Mac theme follows app focus | dropped |
 | HUB-005 | Coach board hero: last step of the board drawn as thumbnail; "CONTINUE · COACH BOARD / Drawing in progress" or "A blank court" | screen | FlightyHubView.swift ~260–325 | all | Reads CoachBoardStore on appear | open |
 | HUB-006 | Resume / Open board → full-screen Coach board | action | FlightyHubView.swift:294 `hub.board` | all | fullScreenCover CoachBoardScreen | open |
 | HUB-007 | New board → confirm "Start a new board?" (Clear and start, destructive) | action | FlightyHubView.swift:301,128 `hub.board.new` | all | Clears CoachBoardStore then opens | open |
@@ -1152,7 +1152,7 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| FLM-090 | Reel watch screen: picture with drawings, scrub bar with moment ticks | screen | ReelEditor.swift:1179 `ReelWatchScreen` | phone | bare minimum by design | not on Mac? |
+| FLM-090 | Reel watch screen: picture with drawings, scrub bar with moment ticks | screen | ReelEditor.swift:1179 `ReelWatchScreen` | phone | bare minimum by design | dropped |
 | FLM-091 | Speed ¼ ½ 1×, play, frame steps, loop a clip | action | ReelEditor.swift:1222–1243 `reel.watch.play` | phone | | open (Mac form) |
 | FLM-092 | Cut a clip here (opens film's cutting screen at that film second) | action | ReelEditor.swift:1253 `reel.watch.cut` | phone | | open (Mac form) |
 | FLM-093 | + Moment (name alert); moment list rows seek | action | ReelEditor.swift:1261,1275 `reel.watch.moment` | phone | | open (Mac form) |
@@ -1243,9 +1243,9 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | PLY-061 | Play / Pause playback (timeline in drawing order, defense simulated) | action | JournalPlayStepPlayer.swift:305 `plays.player.play` | all | | open |
 | PLY-062 | Previous / Next step | action | JournalPlayStepPlayer.swift ~303 | all | | open |
 | PLY-063 | Scrub bar for the whole play (ticks per step; drag holds frame; ▶ resumes from hold) | gesture | Views/Plays/PlayScrubBar.swift:37 `plays.scrub` | all | VoiceOver adjustable ±5 % | open |
-| PLY-064 | Apple Pencil mark-up ink over each step (red pen, never saved); double-tap/squeeze = eraser | gesture | Views/Plays/PlayInkLayer.swift | iPad | PencilKit `.pencilOnly`; fingers still page | not on Mac? |
+| PLY-064 | Apple Pencil mark-up ink over each step (red pen, never saved); double-tap/squeeze = eraser | gesture | Views/Plays/PlayInkLayer.swift | iPad | PencilKit `.pencilOnly`; fingers still page | dropped |
 | PLY-065 | Clear ink / Reset ink button | action | JournalPlayStepPlayer.swift:187 `plays.player.clearInk` | iPad | | open (Mac form) |
-| PLY-066 | Scribble toggle: court shows formation; strokes read 2 s after rest → cut / pass / dribble / screen; replays batches; hint line | action | JournalPlayStepPlayer.swift:213 `plays.player.scribble` | iPad (not Mac) | JournalPlayScribble | not on Mac? |
+| PLY-066 | Scribble toggle: court shows formation; strokes read 2 s after rest → cut / pass / dribble / screen; replays batches; hint line | action | JournalPlayStepPlayer.swift:213 `plays.player.scribble` | iPad (not Mac) | JournalPlayScribble | dropped |
 | PLY-067 | Advantage map heat overlay during playback | state | PlayBubbles env `playShowsAdvantage` | all | when `plays.advantageMap` on | open |
 
 ## Plays · Team cast, play sheets, assigning people
@@ -1304,11 +1304,11 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | EDT-019 | Area tool: draw a loop or tap a player for a ring; Move/nudge; Erase removes | gesture | JournalStepEditor.swift | all | stored per step | open |
 | EDT-020 | Defender cut (Cut tool from a hand-drawn defender, By hand only) | gesture | JournalStepEditor.swift | all | | open |
 | EDT-021 | This step: caption and words fields | setting | JournalStepEditor.swift:831,862 | all | | open |
-| EDT-022 | Steps: phone steps bar ‹ "Step N of M ▾" › + Add a step; menu lists steps, Add after, Move earlier/later, Delete | menu | JournalStepEditor.swift:585–617 `plays.editor.steps`, `plays.editor.addStep` | phone | | not on Mac? |
+| EDT-022 | Steps: phone steps bar ‹ "Step N of M ▾" › + Add a step; menu lists steps, Add after, Move earlier/later, Delete | menu | JournalStepEditor.swift:585–617 `plays.editor.steps`, `plays.editor.addStep` | phone | | dropped |
 | EDT-023 | Steps filmstrip (104×74 thumbnails, number, caption; current ringed; dashed Add a step) + move menu + delete | action | JournalStepEditor.swift:997–1076 `plays.editor.step.<n>`, `plays.editor.deleteStep` | regular-width | | open |
 | EDT-024 | ⌘[ / ⌘] previous/next step | shortcut | JournalStepEditor.swift:1082 | iPad keyboard / Mac | | open |
 | EDT-025 | Delete step → confirm (Cancel brings it back) | action | JournalStepEditor.swift:805 | all | never the last step | open |
-| EDT-026 | Board steps tile at rail's foot → popover (filmstrip, words, tool options, selection) | action | JournalStepEditor.swift:1098 `plays.editor.steps` | regular-width (not Mac) | | not on Mac? |
+| EDT-026 | Board steps tile at rail's foot → popover (filmstrip, words, tool options, selection) | action | JournalStepEditor.swift:1098 `plays.editor.steps` | regular-width (not Mac) | | dropped |
 | EDT-027 | Wrinkle / variation from here (branch menu) → name alert → editor switches to new part | action | JournalStepEditor.swift:441–466,814 `plays.editor.branch*` | all | plays only | open |
 | EDT-028 | OFFENSE dock → popover of presets (5-Out, 4-Out 1-In, Horns, 1-4 High/Low, Box, 1-3-1, 4-Out, 3-Out 1-In, 3-Out, 2-Out 1-In, Top and wing, Wing and post, 1v1) | action | JournalStepEditor.swift:1732,1795 `plays.editor.offenseDock`, `plays.editor.preset.<id>` | regular-width | one undo step; Mac = inspector section | open |
 | EDT-029 | DEFENSE dock → popover: mode None / By hand / Man / 2-3 / 3-2 (zones need five) + explanation | setting | JournalStepEditor.swift:1823,1912 `plays.editor.defenseDock`, `plays.editor.defense` | regular-width | phone: under Defender tool; Mac: inspector | open |
@@ -1326,11 +1326,11 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | EDT-041 | Annotation palette: Pen / Highlighter, 5 colours each, Done; ink canvas | action | JournalStepEditor.swift:1353–1392 `board.annotate.*`, `board.inkCanvas` | all | `plays.annotate.pen/penColor/highlighterColor` | open |
 | EDT-042 | Clear (board) | action | JournalStepEditor.swift:1301 `board.clear` | all | | open |
 | EDT-043 | Save ▾ Save as Play / Save as Drill (board only) | menu | JournalStepEditor.swift:1308 `board.save*` | all | | open |
-| EDT-044 | Phone: board controls folded into "More" menu at top left | menu | JournalStepEditor.swift:769 `board.more` | phone | | not on Mac? |
-| EDT-045 | Apple Pencil: Pencil draws, finger moves toggle (section appears once a Pencil is seen) | setting | JournalStepEditor.swift:1545 `plays.editor.pencilDraws` | iPad | @AppStorage `plays.pencilDraws` | not on Mac? |
+| EDT-044 | Phone: board controls folded into "More" menu at top left | menu | JournalStepEditor.swift:769 `board.more` | phone | | dropped |
+| EDT-045 | Apple Pencil: Pencil draws, finger moves toggle (section appears once a Pencil is seen) | setting | JournalStepEditor.swift:1545 `plays.editor.pencilDraws` | iPad | @AppStorage `plays.pencilDraws` | dropped |
 | EDT-046 | Pencil hover ring on what a stroke would use | state | JournalStepEditor.swift:2407 | iPad (Pencil hover) / Mac pointer | | open |
-| EDT-047 | Pencil double-tap / squeeze: eraser toggle, previous tool, or tool palette at tip | gesture | Views/Plays/CourtInputLayer.swift:85, JournalStepEditor.swift:2436 | iPad | not Catalyst | not on Mac? |
-| EDT-048 | Two-finger tap = undo, three-finger tap = redo | gesture | CourtInputLayer.swift:67,74 | iPad/phone | | not on Mac? |
+| EDT-047 | Pencil double-tap / squeeze: eraser toggle, previous tool, or tool palette at tip | gesture | Views/Plays/CourtInputLayer.swift:85, JournalStepEditor.swift:2436 | iPad | not Catalyst | dropped |
+| EDT-048 | Two-finger tap = undo, three-finger tap = redo | gesture | CourtInputLayer.swift:67,74 | iPad/phone | | dropped |
 | EDT-049 | Mac desktop editor: named tool palette (LINES / ON THE COURT, tooltips), named control strip (Court, Style, Lanes, Annotate, Clear, Save), play bar, 320 pt inspector (Steps, This step, selection, tool, Offense sets, Defense) | screen | JournalStepEditor.swift:2822+ (`isMacLayout`), 2929, 3040 | Mac-catalyst | icon rail below 1100 pt | open (Mac today) |
 | EDT-050 | JournalPlayPartEditor (host that swaps to a new part after branching) | screen | JournalStepEditor.swift:2822 | all | | open |
 | EDT-051 | Tool icons drawn (EditorToolGlyph) | state | Views/Plays/EditorToolGlyph.swift | all | | open |
@@ -1581,11 +1581,11 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | CMP-111 | Athlete reminders card (profile; peep when there are some / always with add line): rows toggle done, context Edit / Delete; one-line add tagging the athlete (due tomorrow 09:00) | action | Views/Components/StudentRemindersCard.swift:8 `athlete.reminders`, `athlete.reminders.add` | all | | open |
 | CMP-112 | Add / Edit Reminder sheet: text, quick presets, due DatePicker, tag students (picker), priority buttons, note; Cancel / Save | screen | Components/SessionReminderView.swift:127 `AddReminderSheet` | all | | open |
 | CMP-113 | Tag students picker (searchable multi-select) | screen | SessionReminderView.swift:469 `ReminderStudentPicker` | all | | open |
-| CMP-114 | Profile photo camera: back camera, avatar circle mask, flip, shutter, cancel | screen | Views/Components/ProfilePhotoCamera.swift:36 | phone/iPad | multi-lens virtual device; from Add/Edit Student, roster Photo swipe, roll call | not on Mac? |
+| CMP-114 | Profile photo camera: back camera, avatar circle mask, flip, shutter, cancel | screen | Views/Components/ProfilePhotoCamera.swift:36 | phone/iPad | multi-lens virtual device; from Add/Edit Student, roster Photo swipe, roll call | dropped |
 | CMP-115 | Background picker after capture: Cut out / Original (level colour behind), Retake/Cancel, Use Photo | action | Views/Components/ProfileBackgroundPicker.swift:17 `backgroundPicker.*` | all (Vision device/Mac only) | setting `profilePhoto.removeBackground` | open |
 | CMP-116 | Roll call photo sheet: Take photo / Choose from library / Use; Skip | screen | Views/Components/RollCallPhotoSheet.swift:9 | phone/iPad | never on Mac (FilmRoom) | open (Mac form) |
 | CMP-117 | Make-up session offer alert ("Add make-up session" / "No, drop the last plan") | action | Components/MakeUpOfferAlert.swift:21 `.makeUpOfferAlert()` | all | hosted on main tab, session page, attention sheet | open |
-| CMP-118 | League live scoring (legacy league game marked live; opened from Home): teams, quarter, next quarter/overtime, per-player score buttons, stats, plays log, Undo, End Game | screen | Views/League/LiveScoringView.swift:5 | all | only reachable for old League data | not on Mac? |
+| CMP-118 | League live scoring (legacy league game marked live; opened from Home): teams, quarter, next quarter/overtime, per-player score buttons, stats, plays log, Undo, End Game | screen | Views/League/LiveScoringView.swift:5 | all | only reachable for old League data | dropped |
 
 ## Components · Badges, avatars, faces, artwork
 

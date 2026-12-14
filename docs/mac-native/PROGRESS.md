@@ -6,8 +6,8 @@ a restart or a loss of context.
 | Step | State |
 |---|---|
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
-| 2. One batch of questions | QUESTIONS.md, asked 14 Dec 2026 — waiting for answers |
-| 3. Shared module + native shell | not started |
+| 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
+| 3. Shared module + native shell | in progress |
 | 4. Screens in order | not started |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |

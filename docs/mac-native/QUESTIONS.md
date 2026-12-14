@@ -1,5 +1,7 @@
 # The one batch of questions
 
+**ANSWERED 14 Dec 2026: "ok to all".** Every recommendation below is the decision.
+
 Each has my recommended answer. Reply "ok" to take every recommendation, or
 "ok except 3, 7" with your answer for those.
 
