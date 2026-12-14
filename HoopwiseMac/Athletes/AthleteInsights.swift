@@ -132,7 +132,7 @@ struct AthleteShootingSection: View {
                     VStack(spacing: 6) {
                         ShotChart(zones: zones, freeThrows: ft, colour: ShotChartColour(rawValue: colourRaw) ?? .bands)
                             .frame(maxWidth: 380)
-                        if colourRaw == ShotChartColour.bands.rawValue { ShotChartLegend() }
+                        if colourRaw == ShotChartColour.bands.rawValue { MacShotChartLegend() }
                     }
                     if trend.count >= 2 { trendChart(trend) }
                 }

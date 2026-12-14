@@ -1,5 +1,7 @@
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#endif
 
 // TEN MORE POST TEMPLATES (26 Nov 2026, Luther: "be creative and work on a
 // total of 10 more remarkable templates"). Each has one idea of its own:
@@ -36,11 +38,11 @@ extension AthletePostFacts {
 
 /// The athlete on their own (Vision) or, without a cut-out, the photo fading out.
 private struct PostSubject: View {
-    let photo: UIImage
-    let cutout: UIImage?
+    let photo: PlatformImage
+    let cutout: PlatformImage?
     var body: some View {
         if let cutout {
-            Image(uiImage: cutout).resizable().scaledToFit()
+            Image(platformImage: cutout).resizable().scaledToFit()
         } else {
             PostPhotoFill(photo: photo)
                 .mask(EllipticalGradient(stops: [.init(color: .black, location: 0),
@@ -65,7 +67,7 @@ struct GlowModifier: ViewModifier {
 
 struct DuotonePost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     let size: CGSize
 
     var body: some View {
@@ -109,7 +111,7 @@ struct DuotonePost: View {
 
 struct ScoreboardPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     let size: CGSize
 
     private let amber = Color(red: 1, green: 0.69, blue: 0.1)
@@ -186,8 +188,8 @@ struct ScoreboardPost: View {
 
 struct MagazinePost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
-    let cutout: UIImage?
+    let photo: PlatformImage
+    let cutout: PlatformImage?
     let size: CGSize
 
     var body: some View {
@@ -206,7 +208,7 @@ struct MagazinePost: View {
                 .frame(width: size.width - 80)
                 .offset(x: 40, y: 36)
             if let cutout {
-                Image(uiImage: cutout).resizable().scaledToFill()
+                Image(platformImage: cutout).resizable().scaledToFill()
                     .frame(width: size.width, height: h, alignment: .top).clipped()
             }
             LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .init(x: 0.5, y: 0.55), endPoint: .bottom)
@@ -268,7 +270,7 @@ private struct Barcode: View {
 
 struct HoloCardPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     let size: CGSize
 
     var body: some View {
@@ -336,7 +338,7 @@ struct HoloCardPost: View {
 
 struct DiagonalPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     let size: CGSize
 
     private struct Slant: Shape {
@@ -392,8 +394,8 @@ struct DiagonalPost: View {
 
 struct GiantNumberPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
-    let cutout: UIImage?
+    let photo: PlatformImage
+    let cutout: PlatformImage?
     let size: CGSize
 
     var body: some View {
@@ -435,7 +437,7 @@ struct GiantNumberPost: View {
 
 struct ScrapbookPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     let size: CGSize
 
     private let paper = Color(red: 0.95, green: 0.93, blue: 0.88)
@@ -530,7 +532,7 @@ struct ScrapbookPost: View {
 
 struct FilmStripPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     let size: CGSize
 
     private let filmOrange = Color(red: 1, green: 0.55, blue: 0.1)
@@ -601,7 +603,7 @@ struct FilmStripPost: View {
 
 struct SwissPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     let size: CGSize
 
     private let swissRed = Color(red: 0.89, green: 0.12, blue: 0.13)
@@ -657,7 +659,7 @@ struct SwissPost: View {
 
 struct NeonPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     let size: CGSize
 
     private let magenta = Color(red: 1, green: 0.2, blue: 0.75)
@@ -717,9 +719,9 @@ struct NeonPost: View {
 
 struct TornPaperPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     /// The athlete alone, cropped to them (or the full-size cut-out).
-    let cutout: UIImage?
+    let cutout: PlatformImage?
     /// Whole down to the feet (stood on a shadow) — else set on the bottom edge.
     var stands = true
     /// The best close-up of their face in the vault (the face index).
@@ -763,7 +765,7 @@ struct TornPaperPost: View {
             if let cutout {
                 let tall = h * (square ? 0.66 : 0.68)
                 let foot = stands ? h * 0.965 : h
-                Image(uiImage: cutout).resizable().scaledToFit()
+                Image(platformImage: cutout).resizable().scaledToFit()
                     .frame(width: w * 0.4, height: tall, alignment: .bottom)
                     .background(alignment: .bottom) {
                         if stands {
@@ -848,7 +850,7 @@ struct TornPaperPost: View {
         return ZStack(alignment: .topLeading) {
             facts.color.mix(with: .black, by: 0.15)
             if let portrait, let placed = place(portrait, stripW: stripW, edge: edge, h: h, square: square) {
-                Image(uiImage: portrait.image).resizable()
+                Image(platformImage: portrait.image).resizable()
                     .grayscale(1).contrast(1.35)
                     .frame(width: placed.size.width, height: placed.size.height)
                     .offset(x: placed.origin.x, y: placed.origin.y)

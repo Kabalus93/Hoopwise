@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; Revenue & Clients done; Teams and Game Day done; Film done; Glossary and Staff & Venues done; Guide done; next exports checked |
+| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; Revenue & Clients done; Teams and Game Day done; Film done; Glossary and Staff & Venues done; Guide done; exports checked; next the whole-app pass (step 5) |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -581,3 +581,51 @@ commit that builds and passes (D7).
   guide-age-light.png, guide-skill-dark.png, guide-skillmap-light.png,
   guide-class-card.png, guide-phase-sheet.png, guide-session-sheet.png,
   selftest-guidepages.txt.
+
+## Step 4 · Exports checked (14 Dec 2026)
+
+- Shared (iOS calls them; its screens unchanged): the player card's two sides,
+  spread, A4 renderer and print settings (Shared/Documents/
+  AthleteCardViews.swift — the renderer now draws on both platforms, iOS
+  through UIGraphicsPDFRenderer as before), building one athlete's / a
+  session's / a class's cards (Shared/Services/AthleteCards.swift), the
+  progress report page, renderer and builder (Shared/Documents/
+  ProgressReportDocument.swift — `progressReport(for:…)`, which the iPhone's
+  sheet now calls), the athlete and team post templates (Shared/Documents/
+  *PostTemplates.swift, PlatformImage), the shot chart map and octagon
+  (Shared/Documents), the shooting trend graph (Shared/Design). The Mac's own
+  shot chart legend is MacShotChartLegend.
+- Mac (HoopwiseMac/Exports/): the athlete page's Share menu and the Athlete
+  menu (Player Card… ⇧⌘K, Progress Report…, Make a Post…). PLAYER CARD: the
+  two sides as they go, month, photo background (level colour or one of the
+  eight), a word from the coach, Save Image…, Share…, Save A4 PDF…, Print A4…
+  with copies; the print shop's settings (turned over on, cut lines, lighter,
+  backs moved across / up-down, the instructions to copy). PRINT PLAYER CARDS
+  (class ⋯ and session actions): month, background, only athletes who…
+  (with counts), each athlete ticked or left out with the reason, copies,
+  "n of N athletes · cards · sheets of A4", Save PDF… / Print n…. PROGRESS
+  REPORT: the page beside its settings (period, up to two focus skills, the
+  coach's words), Save PDF…, Save Image…, Share…, Print…; the first that
+  leaves is logged in the family contacts. POSTS: athlete (game stats or
+  birthday, stats range or age, shape, every template as a strip of small
+  posts, the consent line) and team (final score, game day, season; the game;
+  shape); the photo from their media (read from Photos), a file, or the
+  profile photo; the athlete lifted out on this Mac for the standing
+  templates; Save Image… / Share…. SHARE & IMPORT (Staff & Venues): Share
+  Organization Data… (counts, private athletes left out, Save… / Share…) and
+  Import from a File… (what changes, then Import). CLASS LIST (Athletes
+  toolbar): Import Class List… (preview: counts, schedule through, issues,
+  each class with its athletes and balances; Import; undoable — Edit ▸ Undo
+  or Undo This Import) and Export Class List… (.xlsx).
+- Checked: self-test exports (14 pass: the card image, one-card and
+  nine-card lighter A4 sheets with their words as text, a class's cards and
+  who-gets-one, the progress report as an A4 page and a picture, all 102
+  athlete posts (17 templates × 3 ranges × 2 shapes) at size, team posts,
+  the bundle written and read back (0 new), the class list written, read and
+  planned again (0 new)); evidence export-card-dark.png,
+  export-class-cards-light.png, export-report-light.png,
+  export-post-dark.png, export-team-post-light.png,
+  export-share-import-light.png, selftest-exports.txt.
+- Not run: printing on paper, a real class list file from the coach, a
+  bundle from another coach's device, Vision on a real photo (the demo
+  picture is drawn).

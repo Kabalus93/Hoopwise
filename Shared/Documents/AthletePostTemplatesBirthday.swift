@@ -173,7 +173,7 @@ private struct PartyFooter: View {
 
 struct BirthdayConfettiPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     let size: CGSize
 
     var body: some View {
@@ -230,8 +230,8 @@ struct BirthdayConfettiPost: View {
 
 struct BirthdayBalloonPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
-    let cutout: UIImage?
+    let photo: PlatformImage
+    let cutout: PlatformImage?
     let size: CGSize
 
     var body: some View {
@@ -270,7 +270,7 @@ struct BirthdayBalloonPost: View {
             // The athlete.
             SwiftUI.Group {
                 if let cutout {
-                    Image(uiImage: cutout).resizable().scaledToFit()
+                    Image(platformImage: cutout).resizable().scaledToFit()
                         .frame(width: w * (square ? 0.56 : 0.86), height: h * (square ? 0.78 : 0.62), alignment: .bottom)
                         .shadow(color: .black.opacity(0.25), radius: 16, y: 8)
                 } else {
@@ -315,7 +315,7 @@ struct BirthdayBalloonPost: View {
 
 struct BirthdayCardPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     let size: CGSize
 
     var body: some View {

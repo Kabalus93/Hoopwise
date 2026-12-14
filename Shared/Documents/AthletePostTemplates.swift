@@ -1,5 +1,7 @@
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#endif
 
 // THE POST TEMPLATES (26 Nov 2026, Luther: "NBA-like overlays on the photos, an
 // automatic adjustment" — three references: a stat card beside the photo, a
@@ -79,11 +81,11 @@ enum AthletePostAspect: String, CaseIterable, Identifiable {
 struct AthletePostCanvas: View {
     let template: AthletePostTemplate
     let facts: AthletePostFacts
-    let photo: UIImage
-    var cutout: UIImage?
+    let photo: PlatformImage
+    var cutout: PlatformImage?
     let aspect: AthletePostAspect
     /// The athlete alone, cropped to them.
-    var figure: UIImage? = nil
+    var figure: PlatformImage? = nil
     /// The figure is whole down to the feet (else it sits on the bottom edge).
     var figureStands = true
     /// The best close-up of their face (the face index).
@@ -130,10 +132,10 @@ func postHeavy(_ size: CGFloat) -> Font { .system(size: size, weight: .black, de
 func postLight(_ size: CGFloat) -> Font { .system(size: size, weight: .light, design: .default).width(.compressed) }
 
 struct PostPhotoFill: View {
-    let photo: UIImage
+    let photo: PlatformImage
     var body: some View {
         GeometryReader { geo in
-            Image(uiImage: photo)
+            Image(platformImage: photo)
                 .resizable()
                 .scaledToFill()
                 // Heads are near the top of a sports photo: keep them in.
@@ -171,7 +173,7 @@ struct PostHalftone: View {
 
 private struct GameLinePost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     let size: CGSize
 
     var body: some View {
@@ -228,7 +230,7 @@ private struct GameLinePost: View {
 
 private struct StatCardPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
+    let photo: PlatformImage
     let size: CGSize
 
     var body: some View {
@@ -304,8 +306,8 @@ private struct StatCardPost: View {
 
 private struct PosterPost: View {
     let facts: AthletePostFacts
-    let photo: UIImage
-    let cutout: UIImage?
+    let photo: PlatformImage
+    let cutout: PlatformImage?
     let size: CGSize
 
     var body: some View {
@@ -335,7 +337,7 @@ private struct PosterPost: View {
             // The athlete.
             Group {
                 if let cutout {
-                    Image(uiImage: cutout).resizable().scaledToFit()
+                    Image(platformImage: cutout).resizable().scaledToFit()
                 } else {
                     // No cut-out (Vision found no one): the photo fades
                     // into the poster on every side.

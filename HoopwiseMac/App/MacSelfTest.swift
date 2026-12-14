@@ -305,6 +305,100 @@ enum MacSelfTest {
             data.stopGuide(programId: program.id)
             check("stopped following", data.programs.first { $0.id == program.id }?.skillTargets?.guide == nil)
 
+        case "exports":
+            // The iPhone's export pages drawn on the Mac: one athlete's card as
+            // the WeChat image and on A4 (lighter too); a class's cards chosen
+            // by who meets the conditions; the progress report; every athlete
+            // and team post template at its real size. Nothing is written to
+            // Photos — the post photo is drawn here.
+            guard let program = data.programs.first(where: { $0.programType != .privateSessions && !$0.enrolledStudentIds.isEmpty }),
+                  let student = data.students.first(where: { program.enrolledStudentIds.contains($0.id) }) else {
+                log.append("FAIL no class with athletes"); break
+            }
+            let card = data.athleteCard(for: student, coachLine: "Selftest line", shared: true)
+            let spread = AthleteCardRenderer.shareImage(card)
+            check("card image \(Int(spread?.size.width ?? 0))×\(Int(spread?.size.height ?? 0)) pt", (spread?.size.width ?? 0) > 700)
+            let one = AthleteCardRenderer.printSheet([card]).flatMap { PDFDocument(data: $0) }
+            let page = one?.page(at: 0)?.bounds(for: .mediaBox) ?? .zero
+            check("A4 sheet for one card: \(one?.pageCount ?? 0) pages, \(Int(page.width))×\(Int(page.height))",
+                  one?.pageCount == 2 && abs(page.width - 841.9) < 1 && abs(page.height - 595.3) < 1)
+            check("the sheet's words are text", one?.string?.contains("50 mm") == true)
+            let nine = AthleteCardRenderer.printSheet(Array(repeating: card, count: 9), lighten: .more).flatMap { PDFDocument(data: $0) }
+            check("nine cards, lighter: \(nine?.pageCount ?? 0) pages", nine?.pageCount == 4)
+            let cards = data.athleteCards(forProgram: program, month: AthleteCardFacts.monthChoices().last)
+            check("class cards: \(cards.count) for \(program.enrolledStudentIds.count) athletes", cards.count == program.enrolledStudentIds.count)
+            let withPhoto = CardPrint.Selection.make(cards: cards, only: [.hasPhoto], unticked: [], copies: 2)
+            check("only with a photo, two copies: \(withPhoto.cardCount) cards", withPhoto.cardCount == cards.filter { $0.photo != nil }.count * 2)
+            let untick = CardPrint.Selection.make(cards: cards, only: [], unticked: [student.id], copies: 1)
+            check("an athlete unticked is left out", !untick.ids.contains(student.id) && untick.ids.count == cards.count - 1)
+
+            let report = data.progressReport(for: student, period: .all, coachWords: "Selftest words", focus: [.passing])
+            let reportPDF = PDFDocument(data: ProgressReportDocument.pdf(report))
+            let rbox = reportPDF?.page(at: 0)?.bounds(for: .mediaBox) ?? .zero
+            check("progress report: \(reportPDF?.pageCount ?? 0) page \(Int(rbox.width))×\(Int(rbox.height))", reportPDF?.pageCount == 1 && Int(rbox.width) == 595)
+            check("report names the athlete as text", reportPDF?.string?.contains(report.name) == true)
+            check("report picture", (ProgressReportDocument.image(report)?.size.width ?? 0) > 500)
+
+            let picture = PostDemoPicture.make()
+            var posted = 0
+            for aspect in AthletePostAspect.allCases {
+                for source in AthletePostFacts.Source.allCases {
+                    var facts = AthletePostFacts.make(student: student, jersey: 7, colorHex: program.colorHex, academy: "Selftest Academy",
+                                                      sessions: data.sessionEvents, source: source, chinese: false)
+                    facts.age = 9
+                    for t in AthletePostTemplate.allCases {
+                        let r = ImageRenderer(content: AthletePostCanvas(template: t, facts: facts, photo: picture, aspect: aspect))
+                        r.scale = 1
+                        if let image = r.nsImage, Int(image.size.width) == 1080, Int(image.size.height) == Int(aspect.size.height) { posted += 1 }
+                    }
+                }
+            }
+            let expected = AthletePostAspect.allCases.count * AthletePostFacts.Source.allCases.count * AthletePostTemplate.allCases.count
+            check("athlete posts: \(posted) of \(expected) drawn at size", posted == expected)
+            // The organization bundle: written, then read back (not merged).
+            do {
+                let url = try HoopwiseBundleExporter(dataManager: data, organization: nil).exportToTempFile()
+                let plan = try HoopwiseBundleImporter(dataManager: data, organization: nil).analyze(url: url, force: true)
+                check("bundle: \(plan.summary.skippedStudents + plan.summary.updatedStudents) athletes read back, \(plan.summary.newStudents) new",
+                      plan.summary.newStudents == 0 && plan.summary.skippedStudents + plan.summary.updatedStudents > 0)
+            } catch {
+                log.append("FAIL bundle \(error)")
+            }
+            // The class list: written, read and planned again (not applied).
+            do {
+                let xlsx = try ClassListFile.data(data)
+                if let sheet = ClassList.parse(try XLSX.read(xlsx)) {
+                    let plan = ClassList.plan(sheet, students: data.students, contracts: data.contracts, programs: data.programs,
+                                              sessions: data.sessionEvents, coaches: data.staffCoaches,
+                                              accountCoach: (data.coach.id, data.coach.name),
+                                              options: ClassList.Options(from: Calendar.current.startOfDay(for: Date()), through: Date()))
+                    check("class list round trip: \(sheet.blocks.count) blocks, \(plan.newStudentCount) new athletes, \(plan.newClassCount) new classes",
+                          !sheet.blocks.isEmpty && plan.newStudentCount == 0 && plan.newClassCount == 0)
+                } else {
+                    log.append("FAIL class list did not parse")
+                }
+            } catch {
+                log.append("FAIL class list \(error)")
+            }
+            if let team = data.teams.first {
+                var drawn = 0, shown = 0
+                for kind in TeamPostFacts.Kind.allCases {
+                    let game = kind == .final ? TeamPostFacts.scored(of: team, in: data.sessionEvents).first
+                                              : (kind == .gameDay ? TeamPostFacts.upcoming(of: team, in: data.sessionEvents).first : nil)
+                    let facts = TeamPostFacts.make(kind: kind, team: team, game: game, sessions: data.sessionEvents, academy: "Selftest Academy", chinese: false)
+                    guard facts.hasData else { log.append("info team post \(kind.rawValue): no data"); continue }
+                    for t in TeamPostTemplate.of(kind) {
+                        shown += 1
+                        let r = ImageRenderer(content: TeamPostCanvas(template: t, facts: facts, photo: picture, aspect: .portrait))
+                        r.scale = 1
+                        if Int(r.nsImage?.size.width ?? 0) == 1080 { drawn += 1 }
+                    }
+                }
+                check("team posts: \(drawn) of \(shown) drawn", shown > 0 && drawn == shown)
+            } else {
+                log.append("info no team for team posts")
+            }
+
         case "guidefollow", "guidestop":
             if let program = data.programs.first(where: { $0.programType != .privateSessions && $0.status != .archived }) {
                 if name == "guidefollow" {
@@ -1286,7 +1380,7 @@ enum MacSelfTest {
             for colour in ShotChartColour.allCases {
                 let view = VStack(spacing: 8) {
                     ShotChart(zones: zones, freeThrows: ShotZoneValue(made: 12, attempted: 20), colour: colour)
-                    ShotChartLegend()
+                    MacShotChartLegend()
                 }
                 .padding(20).frame(width: 520).background(Color.white).environment(\.colorScheme, .light)
                 let renderer = ImageRenderer(content: view)

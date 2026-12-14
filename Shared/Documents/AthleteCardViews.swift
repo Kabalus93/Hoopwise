@@ -1,5 +1,6 @@
 import SwiftUI
 import Charts
+import CoreImage
 #if canImport(UIKit)
 import UIKit
 #endif
@@ -224,16 +225,12 @@ struct AthleteCardFront: View {
     private var photo: some View {
         let size: CGFloat = 116
         Group {
-            #if canImport(UIKit)
-            if let data = card.photo, let image = UIImage(data: data) {
-                Image(uiImage: image).resizable().scaledToFill()
+            if let data = card.photo, let image = PlatformImage(data: data) {
+                Image(platformImage: image).resizable().scaledToFill()
                     .background(card.backdropHex.map { Color(hex: $0) } ?? .clear)
             } else {
                 monogram
             }
-            #else
-            monogram
-            #endif
         }
         .frame(width: size, height: size)
         .clipShape(Circle())
@@ -767,19 +764,22 @@ struct AthleteCardFlip: View {
     }
 }
 
-#if canImport(UIKit)
 /// Renders the card for sharing and printing, through SwiftUI's ImageRenderer
 /// (the old exporter hosted the interactive card in an off-screen controller).
 @MainActor
 enum AthleteCardRenderer {
-    static func image<V: View>(_ view: V, scale: CGFloat) -> UIImage? {
+    static func image<V: View>(_ view: V, scale: CGFloat) -> PlatformImage? {
         let renderer = ImageRenderer(content: view)
         renderer.scale = scale
+        #if canImport(UIKit)
         return renderer.uiImage
+        #else
+        return renderer.nsImage
+        #endif
     }
 
     /// The WeChat image: front and back side by side.
-    static func shareImage(_ card: AthleteCardFacts, scale: CGFloat = 3) -> UIImage? {
+    static func shareImage(_ card: AthleteCardFacts, scale: CGFloat = 3) -> PlatformImage? {
         image(AthleteCardSpread(card: card), scale: scale)
     }
 
@@ -883,7 +883,7 @@ enum AthleteCardRenderer {
     }
 
     /// One side as it is printed: square, unframed, with the bleed round it.
-    static func printPicture(_ card: AthleteCardFacts, back: Bool, lighten: CardPrint.Lighten = .off) -> UIImage? {
+    static func printPicture(_ card: AthleteCardFacts, back: Bool, lighten: CardPrint.Lighten = .off) -> PlatformImage? {
         let printScale = printSize.width / AthleteCardLayout.size.width
         let edge = AthleteCardEdge.print(bleed: bleed / printScale)
         let side: AnyView = back ? AnyView(AthleteCardBack(card: card, edge: edge)) : AnyView(AthleteCardFront(card: card, edge: edge))
@@ -901,39 +901,46 @@ enum AthleteCardRenderer {
                            backShift: CGSize = CardPrint.backShift,
                            chinese: Bool = AreaLanguage.isChinese(.playerCard)) -> Data? {
         guard !cards.isEmpty else { return nil }
-        let renderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: pageSize))
         let sheets = (cards.count + perPage - 1) / perPage
-        return renderer.pdfData { context in
-            for start in stride(from: 0, to: cards.count, by: perPage) {
-                let batch = Array(cards[start..<min(start + perPage, cards.count)])
-                for back in [false, true] {
-                    context.beginPage()
-                    let cg = context.cgContext
-                    cg.saveGState()
-                    if back { cg.translateBy(x: backShift.width * 72 / 25.4, y: backShift.height * 72 / 25.4) }
-                    for (i, card) in batch.enumerated() {
-                        guard let picture = printPicture(card, back: back, lighten: lighten) else { continue }
-                        let whole = bleedFrame(index: i, back: back, flip: flip)
-                        cg.saveGState()
-                        cg.clip(to: printedFrame(index: i, count: batch.count, back: back, flip: flip))
-                        if isHeadDown(index: i, back: back, flip: flip) {
-                            cg.translateBy(x: whole.midX, y: whole.midY)
-                            cg.rotate(by: .pi)
-                            picture.draw(in: CGRect(x: -whole.width / 2, y: -whole.height / 2,
-                                                    width: whole.width, height: whole.height))
-                        } else {
-                            picture.draw(in: whole)
-                        }
-                        cg.restoreGState()
-                    }
-                    cutGuides(in: cg, count: batch.count, back: back, flip: flip, guide: guide)
-                    pageFurniture(in: cg, back: back, sheet: start / perPage + 1, of: sheets, flip: flip,
-                                  guide: guide, backShift: back ? backShift : .zero,
-                                  preset: batch.compactMap(\.ratingPreset).first, chinese: chinese)
-                    cg.restoreGState()
+        // Each sheet is two pages: its fronts, then its backs.
+        func page(_ n: Int, _ cg: CGContext) {
+            let start = (n / 2) * perPage
+            let back = n % 2 == 1
+            let batch = Array(cards[start..<min(start + perPage, cards.count)])
+            cg.saveGState()
+            if back { cg.translateBy(x: backShift.width * 72 / 25.4, y: backShift.height * 72 / 25.4) }
+            for (i, card) in batch.enumerated() {
+                guard let picture = printPicture(card, back: back, lighten: lighten) else { continue }
+                let whole = bleedFrame(index: i, back: back, flip: flip)
+                cg.saveGState()
+                cg.clip(to: printedFrame(index: i, count: batch.count, back: back, flip: flip))
+                if isHeadDown(index: i, back: back, flip: flip) {
+                    cg.translateBy(x: whole.midX, y: whole.midY)
+                    cg.rotate(by: .pi)
+                    PrintDrawing.image(picture, in: CGRect(x: -whole.width / 2, y: -whole.height / 2,
+                                                           width: whole.width, height: whole.height))
+                } else {
+                    PrintDrawing.image(picture, in: whole)
                 }
+                cg.restoreGState()
+            }
+            cutGuides(in: cg, count: batch.count, back: back, flip: flip, guide: guide)
+            pageFurniture(in: cg, back: back, sheet: start / perPage + 1, of: sheets, flip: flip,
+                          guide: guide, backShift: back ? backShift : .zero,
+                          preset: batch.compactMap(\.ratingPreset).first, chinese: chinese)
+            cg.restoreGState()
+        }
+        #if canImport(UIKit)
+        let renderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: pageSize))
+        return renderer.pdfData { context in
+            for n in 0..<(sheets * 2) {
+                context.beginPage()
+                page(n, context.cgContext)
             }
         }
+        #else
+        return MacPDFPages.data(size: pageSize, count: sheets * 2, draw: page)
+        #endif
     }
 
     /// Every cut of a page of `count` cards: the edges of the places that
@@ -989,7 +996,7 @@ enum AthleteCardRenderer {
             // line is seen on the dark header as well as on the pale stock.
             context.saveGState()
             context.clip(to: printed)
-            context.setStrokeColor(UIColor.white.cgColor)
+            context.setStrokeColor(PlatformColor.white.cgColor)
             context.setLineDash(phase: 4, lengths: [4, 4])
             context.addPath(path())
             context.strokePath()
@@ -1004,7 +1011,7 @@ enum AthleteCardRenderer {
                 context.clip(using: .evenOdd)
             }
         }
-        context.setStrokeColor(UIColor.black.cgColor)
+        context.setStrokeColor(PlatformColor.black.cgColor)
         context.setLineDash(phase: 0, lengths: [4, 4])
         context.addPath(path())
         context.strokePath()
@@ -1020,17 +1027,17 @@ enum AthleteCardRenderer {
     private static func pageFurniture(in cg: CGContext, back: Bool, sheet: Int, of sheets: Int,
                                       flip: CardPrint.Flip, guide: CardPrint.CutGuide, backShift: CGSize,
                                       preset: SkillBlend.Preset? = nil, chinese zh: Bool) {
-        let grey = UIColor(white: 0.3, alpha: 1)
+        let grey = PlatformColor(white: 0.3, alpha: 1)
         let ink = inkBounds
         let top = ink.minY - 16, bottom = ink.maxY + 6
         func column(_ col: Int) -> CGFloat { gridOrigin.x + CGFloat(col) * printSize.width + 5 }
         /// One line that stays between its column's two cut lines.
         func write(_ text: String, column col: Int, y: CGFloat) {
             var size: CGFloat = 6.5
-            var attributes: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: size, weight: .semibold), .foregroundColor: grey]
+            var attributes: [NSAttributedString.Key: Any] = [.font: PlatformFont.systemFont(ofSize: size, weight: .semibold), .foregroundColor: grey]
             while size > 4.5, (text as NSString).size(withAttributes: attributes).width > printSize.width - 10 {
                 size -= 0.25
-                attributes[.font] = UIFont.systemFont(ofSize: size, weight: .semibold)
+                attributes[.font] = PlatformFont.systemFont(ofSize: size, weight: .semibold)
             }
             (text as NSString).draw(at: CGPoint(x: column(col), y: y), withAttributes: attributes)
         }
@@ -1072,7 +1079,7 @@ enum AthleteCardRenderer {
         cg.restoreGState()
         let label = zh ? "这条线应为 50 毫米" : "This line is 50 mm"
         (label as NSString).draw(at: CGPoint(x: rule.start.x + 4, y: rule.start.y - 10),
-                                 withAttributes: [.font: UIFont.systemFont(ofSize: 6, weight: .semibold), .foregroundColor: grey])
+                                 withAttributes: [.font: PlatformFont.systemFont(ofSize: 6, weight: .semibold), .foregroundColor: grey])
 
         // The print shop's check, on the front only: eleven greys from white
         // to black (each step must be told from the next) and six colours.
@@ -1081,15 +1088,15 @@ enum AthleteCardRenderer {
         let start = column(columns - 1)
         var x = start
         for step in 0...10 {
-            cg.setFillColor(UIColor(white: 1 - CGFloat(step) / 10, alpha: 1).cgColor)
+            cg.setFillColor(PlatformColor(white: 1 - CGFloat(step) / 10, alpha: 1).cgColor)
             cg.fill(CGRect(x: x, y: y, width: patch, height: patch))
             x += patch
         }
-        cg.setStrokeColor(UIColor(white: 0.6, alpha: 1).cgColor)
+        cg.setStrokeColor(PlatformColor(white: 0.6, alpha: 1).cgColor)
         cg.setLineWidth(0.3)
         cg.stroke(CGRect(x: start, y: y, width: patch * 11, height: patch))
         x += 6
-        for colour in [UIColor.red, .green, .blue, .cyan, .magenta, .yellow] {
+        for colour in [PlatformColor.red, .green, .blue, .cyan, .magenta, .yellow] {
             cg.setFillColor(colour.cgColor)
             cg.fill(CGRect(x: x, y: y, width: patch, height: patch))
             x += patch
@@ -1103,7 +1110,6 @@ enum AthleteCardRenderer {
         return (CGPoint(x: x, y: y), CGPoint(x: x + 50 * 72 / 25.4, y: y))
     }
 }
-#endif
 
 /// HOW THE CARD SHEETS ARE PRINTED (A4 since 1 Dec 2026; they were A3) (27 Nov 2026, Luther: the backs came
 /// out off their fronts and the colours "absolutely dark" — "add
@@ -1143,17 +1149,25 @@ enum CardPrint {
             case .more: zh ? "更亮" : "Lighter"
             }
         }
-        #if canImport(UIKit)
-        func applied(to image: UIImage) -> UIImage {
+        func applied(to image: PlatformImage) -> PlatformImage {
+            #if canImport(UIKit)
             guard self != .off, let input = CIImage(image: image),
                   let filter = CIFilter(name: "CIGammaAdjust") else { return image }
+            #else
+            guard self != .off, let bitmap = image.bitmap,
+                  let filter = CIFilter(name: "CIGammaAdjust") else { return image }
+            let input = CIImage(cgImage: bitmap)
+            #endif
             filter.setValue(input, forKey: kCIInputImageKey)
             filter.setValue(gamma, forKey: "inputPower")
             guard let output = filter.outputImage,
                   let cg = CIContext().createCGImage(output, from: input.extent) else { return image }
+            #if canImport(UIKit)
             return UIImage(cgImage: cg, scale: image.scale, orientation: image.imageOrientation)
+            #else
+            return NSImage(cgImage: cg, size: image.size)
+            #endif
         }
-        #endif
     }
 
     static var flip: Flip {

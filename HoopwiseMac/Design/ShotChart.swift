@@ -85,7 +85,7 @@ struct ShotChart: View {
 }
 
 /// The legend under a chart in bands.
-struct ShotChartLegend: View {
+struct MacShotChartLegend: View {
     var body: some View {
         HStack(spacing: 10) {
             ForEach([(0.1, "<25%"), (0.3, "25%"), (0.4, "35%"), (0.5, "45%"), (0.6, "55%+")], id: \.1) { v, label in

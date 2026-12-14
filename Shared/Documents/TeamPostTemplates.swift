@@ -50,10 +50,10 @@ struct TeamPostCanvas: View {
     let template: TeamPostTemplate
     let facts: TeamPostFacts
     /// The photo, or nil (the team's colour stands in).
-    let photo: UIImage?
+    let photo: PlatformImage?
     /// More photos from the team's media (the collage).
-    var more: [UIImage] = []
-    var cutout: UIImage?
+    var more: [PlatformImage] = []
+    var cutout: PlatformImage?
     let aspect: AthletePostAspect
 
     var body: some View {
@@ -89,7 +89,7 @@ private extension TeamPostFacts {
 
 /// The photo, or the team colour with a soft court of light when there is none.
 private struct TeamPhoto: View {
-    let photo: UIImage?
+    let photo: PlatformImage?
     let color: Color
     var body: some View {
         if let photo {
@@ -123,7 +123,7 @@ private struct PostTeamBadge: View {
 /// FINAL · theirs · badge.
 private struct ScoreBarPost: View {
     let f: TeamPostFacts
-    let photo: UIImage?
+    let photo: PlatformImage?
     let size: CGSize
     var body: some View {
         let w = size.width, h = size.height
@@ -175,7 +175,7 @@ private struct ScoreBarPost: View {
 /// The photo in black and white, the result huge over it in the team colour.
 private struct BigScorePost: View {
     let f: TeamPostFacts
-    let photo: UIImage?
+    let photo: PlatformImage?
     let size: CGSize
     var body: some View {
         let w = size.width, h = size.height
@@ -209,8 +209,8 @@ private struct BigScorePost: View {
 /// on a burst, "AT" / "VS" and the time, the opponent huge across the foot.
 private struct MatchupPost: View {
     let f: TeamPostFacts
-    let photo: UIImage?
-    let cutout: UIImage?
+    let photo: PlatformImage?
+    let cutout: PlatformImage?
     let size: CGSize
     let tipOff: Bool
     var body: some View {
@@ -226,7 +226,7 @@ private struct MatchupPost: View {
                     .stroke(.white.opacity(0.55), lineWidth: 5)
                     .frame(width: w * 0.62, height: w * 0.62)
                     .offset(y: h * 0.27)
-                Image(uiImage: cutout).resizable().scaledToFit()
+                Image(platformImage: cutout).resizable().scaledToFit()
                     .frame(width: w * 0.86, height: h * (square ? 0.56 : 0.58), alignment: .bottom)
                     .shadow(color: .black.opacity(0.35), radius: 16, y: 8)
                     .offset(y: h * 0.17)
@@ -298,7 +298,7 @@ private struct Star: Shape {
 /// black and white bands staggered down the page, the record in the middle.
 private struct SeasonCollagePost: View {
     let f: TeamPostFacts
-    let photos: [UIImage]
+    let photos: [PlatformImage]
     let size: CGSize
     var body: some View {
         let w = size.width, h = size.height
@@ -378,7 +378,7 @@ private struct SeasonCollagePost: View {
 /// The record huge, the last results as W/L tiles, points for and against.
 private struct RecordPost: View {
     let f: TeamPostFacts
-    let photo: UIImage?
+    let photo: PlatformImage?
     let size: CGSize
     var body: some View {
         let w = size.width, h = size.height

@@ -240,7 +240,7 @@ struct DrillAttributesCard: View {
             }
         }
         .padding(16)
-        .background(Color.filmCard, in: .rect(cornerRadius: 16))
+        .background(octagonCardFill, in: .rect(cornerRadius: 16))
         .sheet(isPresented: $editing) {
             AttributeEditorSheet(profile: profile, onSave: onSave,
                                  onReset: drill.attributesSource == .coach ? onReset : nil)
@@ -302,7 +302,7 @@ struct AttributeEditorSheet: View {
                 }
             }
             .navigationTitle(isChinese ? "训练能力" : "What it develops")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "取消" : "Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -347,4 +347,13 @@ struct OctagonCardLayout<Chart: View, Details: View>: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }
+}
+
+/// The quiet card behind an octagon: the film-room card on iPhone and iPad.
+private var octagonCardFill: Color {
+    #if canImport(UIKit)
+    Color.filmCard
+    #else
+    Color.secondary.opacity(0.07)
+    #endif
 }

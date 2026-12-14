@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 // ATHLETES (SPEC.md §4.5, Contacts' model): groups | the indexed list | the
 // card. The list is A–Z by pinyin with an index rail (Chinese first in
@@ -18,6 +19,8 @@ struct AthletesPage: View {
     @State private var query = ""
     @State private var editing = false
     @State private var sheet: AthleteSheet?
+    @State private var importingClassList = false
+    @State private var classListFile: Data?
     @State private var creating = false
     @State private var note: String?
 
@@ -69,7 +72,21 @@ struct AthletesPage: View {
                     .help(tr("New Athlete", "新建学员") + "  ⇧⌘N")
                     .accessibilityIdentifier("athletes.new")
             }
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Button(tr("Import Class List…", "导入上课名单…")) { importingClassList = true }
+                    Button(tr("Export Class List…", "导出上课名单…")) { exportClassList() }
+                } label: {
+                    Label(tr("Class List", "上课名单"), systemImage: "tablecells")
+                }
+                .help(tr("The class list spreadsheet (上课名单.xlsx)", "上课名单表格（.xlsx）"))
+                .accessibilityIdentifier("athletes.classList")
+            }
         }
+        .sheet(isPresented: $importingClassList) { ClassListImportSheet() }
+        .fileExporter(isPresented: Binding(get: { classListFile != nil }, set: { if !$0 { classListFile = nil } }),
+                      document: DataDocument(data: classListFile ?? Data()), contentType: .spreadsheet,
+                      defaultFilename: ClassList.exportFilename()) { _ in }
         .overlay(alignment: .bottom) {
             if let note {
                 Text(note).padding(.horizontal, 14).padding(.vertical, 8)
@@ -146,6 +163,9 @@ struct AthletesPage: View {
         case .logContact(let id): LogContactSheet(studentId: id)
         case .versions(let id): StudentVersionsSheet(studentId: id)
         case .level(let id): LevelPathSheet(studentId: id)
+        case .playerCard(let id): PlayerCardSheet(studentId: id)
+        case .report(let id): ProgressReportExportSheet(studentId: id)
+        case .post(let id): AthletePostSheet(studentId: id)
         case .delete, .deleteMany: EmptyView()
         }
     }
@@ -166,10 +186,18 @@ struct AthletesPage: View {
             openInWindow: selected.map { s in { openInWindow(s.id) } },
             delete: selection.isEmpty ? nil : {
                 sheet = selection.count == 1 ? .delete(selection.first!) : .deleteMany(Array(selection))
-            })
+            },
+            card: selected.map { s in { sheet = .playerCard(s.id) } },
+            report: selected.map { s in { sheet = .report(s.id) } },
+            post: selected.map { s in { sheet = .post(s.id) } })
     }
 
     private func openInWindow(_ id: UUID) { openWindow(value: MacRoute.athlete(id)) }
+
+    private func exportClassList() {
+        classListFile = try? ClassListFile.data(data)
+        if classListFile == nil { note = tr("The class list could not be written", "无法生成上课名单") }
+    }
 
     private func takePending() {
         #if DEBUG
@@ -181,6 +209,14 @@ struct AthletesPage: View {
             if let pick {
                 selection = [pick.id]
                 if env["HOOPWISE_MAC_ATHLETE_EDIT"] == "1" { DispatchQueue.main.async { editing = true } }
+                // HOOPWISE_MAC_ATHLETE_SHEET=card|report|post opens an export.
+                let id = pick.id
+                switch env["HOOPWISE_MAC_ATHLETE_SHEET"] {
+                case "card": DispatchQueue.main.asyncAfter(deadline: .now() + 1) { sheet = .playerCard(id) }
+                case "report": DispatchQueue.main.asyncAfter(deadline: .now() + 1) { sheet = .report(id) }
+                case "post": DispatchQueue.main.asyncAfter(deadline: .now() + 1) { sheet = .post(id) }
+                default: break
+                }
             }
             return
         }
@@ -422,6 +458,9 @@ struct AthleteCommands {
     var logContact: (() -> Void)?
     var openInWindow: (() -> Void)?
     var delete: (() -> Void)?
+    var card: (() -> Void)? = nil
+    var report: (() -> Void)? = nil
+    var post: (() -> Void)? = nil
 }
 
 extension FocusedValues {
@@ -441,6 +480,14 @@ struct AthleteMenu: Commands {
                 .disabled(athlete?.evaluate == nil)
             Button(tr("Log Contact…", "记录联系…")) { athlete?.logContact?() }
                 .disabled(athlete?.logContact == nil)
+            Divider()
+            Button(tr("Player Card…", "球员卡…")) { athlete?.card?() }
+                .keyboardShortcut("k", modifiers: [.command, .shift])
+                .disabled(athlete?.card == nil)
+            Button(tr("Progress Report…", "成长报告…")) { athlete?.report?() }
+                .disabled(athlete?.report == nil)
+            Button(tr("Make a Post…", "制作图片…")) { athlete?.post?() }
+                .disabled(athlete?.post == nil)
             Divider()
             Button(tr("Open in New Window", "在新窗口中打开")) { athlete?.openInWindow?() }
                 .keyboardShortcut(.return, modifiers: .option)
@@ -470,6 +517,9 @@ struct AthleteWindow: View {
                 case .logContact(let id): LogContactSheet(studentId: id)
                 case .versions(let id): StudentVersionsSheet(studentId: id)
                 case .level(let id): LevelPathSheet(studentId: id)
+                case .playerCard(let id): PlayerCardSheet(studentId: id)
+                case .report(let id): ProgressReportExportSheet(studentId: id)
+                case .post(let id): AthletePostSheet(studentId: id)
                 default: EmptyView()
                 }
             }
@@ -489,6 +539,8 @@ struct AthleteWindow: View {
             .focusedSceneValue(\.athleteCommands, AthleteCommands(
                 new: {}, edit: { editing = true }, evaluate: { sheet = .evaluate(studentId) },
                 logContact: { sheet = .logContact(studentId) }, openInWindow: nil,
-                delete: { sheet = .delete(studentId) }))
+                delete: { sheet = .delete(studentId) },
+                card: { sheet = .playerCard(studentId) }, report: { sheet = .report(studentId) },
+                post: { sheet = .post(studentId) }))
     }
 }

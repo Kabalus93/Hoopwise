@@ -1,0 +1,16 @@
+PASS card image 792×552 pt
+PASS A4 sheet for one card: 2 pages, 841×595
+PASS the sheet's words are text
+PASS nine cards, lighter: 4 pages
+PASS class cards: 12 for 12 athletes
+PASS only with a photo, two copies: 0 cards
+PASS an athlete unticked is left out
+PASS progress report: 1 page 595×842
+PASS report names the athlete as text
+PASS report picture
+PASS athlete posts: 102 of 102 drawn at size
+PASS bundle: 12 athletes read back, 0 new
+PASS class list round trip: 2 blocks, 0 new athletes, 0 new classes
+info team post final: no data
+info team post season: no data
+PASS team posts: 2 of 2 drawn

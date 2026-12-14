@@ -49,7 +49,7 @@ These have no screen of their own (or only a settings row). They live in the sha
 | SVC-011 | Deep links hoopwise://athlete|client|session|class|team|coach|play|drill|lexicon|study|film|reel | service | Services/AppRoute.swift, SAMApp.onOpenURL | all | open in the right place / window on the Mac | open |
 | SVC-012 | Spotlight taps (CSSearchableItemActionType) route to the item | service | SAMApp.onContinueUserActivity | all | | open |
 | SVC-013 | .hoopwise bundle import (open file) and export | action | Services/HoopwiseBundle*.swift | all | document type; per organization | open |
-| SVC-014 | Class list (上课名单.xlsx) import preview / apply / undo, export | action | Services/ClassListImport.swift, Utilities/XLSX.swift | all | | open |
+| SVC-014 | Class list (上课名单.xlsx) import preview / apply / undo, export | action | Services/ClassListImport.swift, Utilities/XLSX.swift | all | | done (Mac) |
 | SVC-015 | Apple Calendar sync ("Hoopwise" calendar, one-way) | service | Services/CalendarSync.swift | all | EventKit on macOS | open |
 | SVC-016 | Session reminders and stamped notifications (upcoming, started, completed, reminder, next cycle) | service | Models/NotificationCard.swift, SessionStatusMonitor | all | content extension is iOS-only; Mac shows standard banners | open |
 | SVC-017 | Sessions start by themselves (30 s tick) | service | Services/SessionStatusMonitor.swift | all | | open |
@@ -546,7 +546,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | ATL-011 | + menu: Evaluate Levels and Set Backgrounds… → LevelEvaluationSheet | action | toolbar Menu | all | id athletes.levels | open |
 | ATL-012 | + menu: Export… → choose students (search, select all) → ShareLink JSON bundle | export | Students/StudentTransferView.swift TransferExportView | all | "Hoopwise-Students-<stamp>.hoopwise.json" | open |
 | ATL-013 | + menu: Import… → choose JSON file → preview "Will be imported" → Import / Cancel → result | action | StudentTransferView.swift TransferImportView | all | fileImporter (.json/.data) | open |
-| ATL-014 | + menu: Import Class List (Excel)… → choose .xlsx → plan preview (check these, no-class list, schedule-through date) → Import; Undo this import | action | Students/ClassListImportView.swift | all | asks organization first with two | open |
+| ATL-014 | + menu: Import Class List (Excel)… → choose .xlsx → plan preview (check these, no-class list, schedule-through date) → Import; Undo this import | action | Students/ClassListImportView.swift | all | asks organization first with two | done (Mac): Athletes toolbar ▸ Class List |
 | ATL-015 | + menu: Export Class List (Excel)… → share sheet (上课名单 xlsx in coach's layout) | export | exportClassList / ClassListExport | all | | open |
 | ATL-016 | Mac right-click on row: Open Profile, Edit, Copy Name | menu | `.athleteMacMenu` (Views/Components/MacMenus.swift) | Mac-catalyst | | done (Mac): list context menu |
 | ATL-017 | Deleted athlete closes its profile / selection | state | onReceive hoopwiseStudentDeleted | all | | done (Mac) |
@@ -561,7 +561,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | ATH-003 | Mac: glass header instead of the card | screen | MacAthleteHeader (Views/Mac) | Mac-catalyst | no card share / report on Mac | done (Mac): the card header |
 | ATH-004 | Quick stats: Age · Left · Done · Games | state | quickStatsRow | all | Left = headline contract (∞ PAYG) | done (Mac): figures row |
 | ATH-005 | Toolbar: Player card → AthleteCardShareSheet (image PNG / A4 print sheet, coach's word, photo background, month) | export | toolbar | phone/iPad | id athlete.shareCard | open (Mac form) |
-| ATH-006 | Toolbar: Progress report → ProgressReportSheet (period, focus chips, words, PDF/Image/Print) | export | toolbar | phone/iPad | id athlete.report | open (Mac form) |
+| ATH-006 | Toolbar: Progress report → ProgressReportSheet (period, focus chips, words, PDF/Image/Print) | export | toolbar | phone/iPad | id athlete.report | done (Mac): athlete Share menu ▸ Progress Report… |
 | ATH-007 | Toolbar: Edit → EditStudentView | action | toolbar | all | | done (Mac): ⌘L edit in place |
 | ATH-008 | Medical note banner | state | MedicalNoteBanner | all | | done (Mac) |
 | ATH-009 | Why this graph row → page (skills, evidence sheets, All data) | action | WhyThisGraphCard (Views/Components/WhyThisGraph.swift) | all | | part (Mac): Why This Graph section (rows, evidence words); evidence sheets / All data later |
@@ -992,8 +992,8 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | TMD-004 | Empty hint text | state | TeamMediaViews.swift ~42 | all | | done (Mac) |
 | TMD-005 | Photo → TeamPhotoView (full photo, Done) | screen | TeamMediaViews.swift:55,109 `team.media.photo` | all | | done (Mac) |
 | TMD-006 | Photo ⋯ Share (ShareLink) / Remove from the team (stays in Photos) → confirm | action | TeamMediaViews.swift:139–150 | all | | done (Mac) |
-| TMD-007 | Make a post with this photo / Make a team post → TeamPostComposer (full screen) | action | TeamMediaViews.swift:66,126 `team.media.makePost`, `team.media.photo.makePost` | all | | open |
-| TMD-008 | Team post composer: kind Final score / Game day / Season; game picker; template bar + swipe + grid; aspect 4:5 / 1:1; Share image | export | TeamMediaViews.swift:195 `teamPost.kind`, `teamPost.game`, `teamPost.preview`, `teamPost.share` | all | Templates: Score bar, Big score, Matchup, Tip-off, Season collage, Record (TeamPostTemplates.swift); Vision lift of players | open |
+| TMD-007 | Make a post with this photo / Make a team post → TeamPostComposer (full screen) | action | TeamMediaViews.swift:66,126 `team.media.makePost`, `team.media.photo.makePost` | all | | done (Mac): team media ▸ Make a Team Post… |
+| TMD-008 | Team post composer: kind Final score / Game day / Season; game picker; template bar + swipe + grid; aspect 4:5 / 1:1; Share image | export | TeamMediaViews.swift:195 `teamPost.kind`, `teamPost.game`, `teamPost.preview`, `teamPost.share` | all | Templates: Score bar, Big score, Matchup, Tip-off, Season collage, Record (TeamPostTemplates.swift); Vision lift of players | done (Mac) |
 | TMD-009 | No-games state in composer | state | TeamMediaViews.swift:262 | all | | open |
 
 ## Staff & venues (Organization page)
@@ -1011,8 +1011,8 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | ORG-009 | VENUES section row → LocationDetailView sheet | action | OrganizationView.swift:338, `OrgVenueRow` | all | | done (Mac) |
 | ORG-010 | Add venue → AddEditLocationView | action | OrganizationView.swift:194 | all | | done (Mac) |
 | ORG-011 | SCHOOLS section row → AddEditSchoolView (edit) ; Add school | action | OrganizationView.swift:353,196 `OrgSchoolRow` | all | | done (Mac) |
-| ORG-012 | SHARE & IMPORT: Export (.hoopwise bundle) → share sheet | export | OrganizationView.swift:377,488 | all | ActivityShareSheet; with Both orgs shown it asks to choose first; "Export Failed" alert | open (Mac): with the exports step |
-| ORG-013 | Import a .hoopwise bundle (fileImporter) → Review Import sheet | action | OrganizationView.swift:401,218,517 `BundleImportPreviewSheet` | all | diff counts; Import / Done / Cancel; "Import Failed" / "Import Complete" alerts | open (Mac): with the exports step |
+| ORG-012 | SHARE & IMPORT: Export (.hoopwise bundle) → share sheet | export | OrganizationView.swift:377,488 | all | ActivityShareSheet; with Both orgs shown it asks to choose first; "Export Failed" alert | done (Mac) |
+| ORG-013 | Import a .hoopwise bundle (fileImporter) → Review Import sheet | action | OrganizationView.swift:401,218,517 `BundleImportPreviewSheet` | all | diff counts; Import / Done / Cancel; "Import Failed" / "Import Complete" alerts | done (Mac) |
 | ORG-014 | Inactive tag on rows | state | OrganizationRows.swift:29 `OrgInactiveTag` | all | | done (Mac) |
 | ORG-020 | Organization identity sheet: logo (Photos / From Files… / Remove logo), name, Chinese name, short name, tagline, brand colour toggle + picker, address, city, phone, email, website, WeChat, notes | screen | OrganizationIdentityViews.swift:86 `organization.logo.photos`, `organization.logo.files`, `organization.save` | all | logo kept as PNG ≤1024 px ≤300 KB; synced via drill-less media row | done (Mac) |
 | ORG-030 | Add / Edit Location: name, address (MapKit autocomplete), city, courts stepper 1–10, court type, max capacity, active, contact phone, amenities (add/remove), organization picker | screen | OrganizationView.swift:876 `AddEditLocationView`, `AddressAutocompleteField`:1666 | all | English-only labels | done (Mac): address typed (Apple Maps finds it on the card); no autocomplete list |
@@ -1462,17 +1462,17 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| CMP-001 | Player card FRONT (cream stock, CAPS name over court header w/ radial gradient from photo bg, photo, age diamond, school grade, month pill, corner month number, six stats PPG APG RPG / STL BLK GAMES; private client: 3PT 2PT FT / FG% SHOTS SESSIONS) | screen | Views/Components/AthleteCardViews.swift:77 `AthleteCardFront` | all | square, no frame; language = Player card area | open |
-| CMP-002 | Player card BACK (month, name, skill octagon athlete vs class average ring, legend, THIS MONTH line, STRENGTHS ruled table, coach's line, academy + logo) | screen | AthleteCardViews.swift:343 `AthleteCardBack` | all | private client: shot chart hero + 3PT/2PT/FT trend `AthleteCardShooting`:606 | open |
-| CMP-003 | Card flip (tap to flip) in profile and Quick Peep | gesture | AthleteCardViews.swift:729 `athleteCard.flip` | all | | open |
-| CMP-004 | Card share sheet: spread preview, month picker (last month / this month), photo background (Keep level colour · 8 petals), "A word from the coach" (not stored) | screen | Views/Components/AthleteCardShareSheet.swift:97 `athleteCard.preview`, `cardPrint.month`, `cardBackdrop.*`, `athleteCard.coachLine` | all | from profile `athlete.shareCard` (not Mac) and peep `peep.shareCard` | open |
-| CMP-005 | Share image (PNG spread for WeChat) | export | AthleteCardShareSheet.swift:144 `athleteCard.shareImage` | all | | open |
-| CMP-006 | A4 print sheet (PDF) for one athlete | export | AthleteCardShareSheet.swift:151 `athleteCard.print` | all | | open |
-| CMP-007 | Printing settings & print-shop notes sheet | action | AthleteCardShareSheet.swift:161,502 `athleteCard.printOptions` | all | | open |
-| CMP-008 | Print options: Flip short/long edge, Cut guide dashed/marks, Lighten off/a little/lighter, Copy instructions | setting | AthleteCardShareSheet.swift:354 `cardPrint.flip`, `cardPrint.cutGuide`, `cardPrint.lighten`, `cardPrint.copy`, `cardPrint.instructions` | all | UserDefaults `cards.print.flip/.lighten/.cutGuide` | open |
-| CMP-009 | Move the backs: X/Y ± 0.5 mm to ±5, Reset | setting | AthleteCardShareSheet.swift:437 `cardPrint.shift.*` | all | `cards.print.backShiftX/Y` | open |
-| CMP-010 | Class print setup sheet (session ⋯ / class ⋯ Print Player Cards (A4)): month, who, photo background, print options; Print N | screen | AthleteCardShareSheet.swift:524 `CardBackdropSheet` `cardBackdrop.print` | all | | open |
-| CMP-011 | Who gets a card: only athletes who (played a game / came in the card's month / have a photo / evaluated) with counts | setting | AthleteCardShareSheet.swift:590 `cardPrint.only.<c>` | all | `cards.print.only` | open |
+| CMP-001 | Player card FRONT (cream stock, CAPS name over court header w/ radial gradient from photo bg, photo, age diamond, school grade, month pill, corner month number, six stats PPG APG RPG / STL BLK GAMES; private client: 3PT 2PT FT / FG% SHOTS SESSIONS) | screen | Views/Components/AthleteCardViews.swift:77 `AthleteCardFront` | all | square, no frame; language = Player card area | done (Mac) |
+| CMP-002 | Player card BACK (month, name, skill octagon athlete vs class average ring, legend, THIS MONTH line, STRENGTHS ruled table, coach's line, academy + logo) | screen | AthleteCardViews.swift:343 `AthleteCardBack` | all | private client: shot chart hero + 3PT/2PT/FT trend `AthleteCardShooting`:606 | done (Mac) |
+| CMP-003 | Card flip (tap to flip) in profile and Quick Peep | gesture | AthleteCardViews.swift:729 `athleteCard.flip` | all | | done (Mac): the Mac shows both sides side by side (no flip) |
+| CMP-004 | Card share sheet: spread preview, month picker (last month / this month), photo background (Keep level colour · 8 petals), "A word from the coach" (not stored) | screen | Views/Components/AthleteCardShareSheet.swift:97 `athleteCard.preview`, `cardPrint.month`, `cardBackdrop.*`, `athleteCard.coachLine` | all | from profile `athlete.shareCard` (not Mac) and peep `peep.shareCard` | done (Mac) |
+| CMP-005 | Share image (PNG spread for WeChat) | export | AthleteCardShareSheet.swift:144 `athleteCard.shareImage` | all | | done (Mac) |
+| CMP-006 | A4 print sheet (PDF) for one athlete | export | AthleteCardShareSheet.swift:151 `athleteCard.print` | all | | done (Mac) |
+| CMP-007 | Printing settings & print-shop notes sheet | action | AthleteCardShareSheet.swift:161,502 `athleteCard.printOptions` | all | | done (Mac) |
+| CMP-008 | Print options: Flip short/long edge, Cut guide dashed/marks, Lighten off/a little/lighter, Copy instructions | setting | AthleteCardShareSheet.swift:354 `cardPrint.flip`, `cardPrint.cutGuide`, `cardPrint.lighten`, `cardPrint.copy`, `cardPrint.instructions` | all | UserDefaults `cards.print.flip/.lighten/.cutGuide` | done (Mac) |
+| CMP-009 | Move the backs: X/Y ± 0.5 mm to ±5, Reset | setting | AthleteCardShareSheet.swift:437 `cardPrint.shift.*` | all | `cards.print.backShiftX/Y` | done (Mac) |
+| CMP-010 | Class print setup sheet (session ⋯ / class ⋯ Print Player Cards (A4)): month, who, photo background, print options; Print N | screen | AthleteCardShareSheet.swift:524 `CardBackdropSheet` `cardBackdrop.print` | all | | done (Mac) |
+| CMP-011 | Who gets a card: only athletes who (played a game / came in the card's month / have a photo / evaluated) with counts | setting | AthleteCardShareSheet.swift:590 `cardPrint.only.<c>` | all | `cards.print.only` | done (Mac) |
 | CMP-012 | Choose by name (folded): ticks with photo faces, dimmed reason, Tick all / Untick all | action | AthleteCardShareSheet.swift:656–691 `cardPrint.names*`, `cardPrint.athlete` | all | | open |
 | CMP-013 | Copies of each card 1–4 | setting | AthleteCardShareSheet.swift:701–707 `cardPrint.copies*` | all | | open |
 | CMP-014 | Summary "9 of 11 athletes · 18 cards · 3 sheets of A4" | state | AthleteCardShareSheet.swift:636 `cardPrint.summary` | all | | open |
@@ -1483,10 +1483,10 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| CMP-020 | Progress report sheet: period (1 month · 3 months · This term · All time), live preview | screen | Views/Components/ProgressReportViews.swift:258 `report.period`, `report.preview` | all | from profile `athlete.report` and peep `peep.report` (not Mac) | open |
-| CMP-021 | Focus skill chips override for this report | setting | ProgressReportViews.swift:324 `report.focus.<axis>` | all | | open |
-| CMP-022 | Words for parents (not saved) | setting | ProgressReportViews.swift:338 `report.words` | all | | open |
-| CMP-023 | PDF / Image / Print (logs "Report sent" contact once) | export | ProgressReportViews.swift ~354 `report.pdf`, `report.image`, `report.print` | all | A4 page: photo, attendance, games, player of session, skills then→now, worked on, tracked results, next, coach words | open |
+| CMP-020 | Progress report sheet: period (1 month · 3 months · This term · All time), live preview | screen | Views/Components/ProgressReportViews.swift:258 `report.period`, `report.preview` | all | from profile `athlete.report` and peep `peep.report` (not Mac) | done (Mac) |
+| CMP-021 | Focus skill chips override for this report | setting | ProgressReportViews.swift:324 `report.focus.<axis>` | all | | done (Mac) |
+| CMP-022 | Words for parents (not saved) | setting | ProgressReportViews.swift:338 `report.words` | all | | done (Mac) |
+| CMP-023 | PDF / Image / Print (logs "Report sent" contact once) | export | ProgressReportViews.swift ~354 `report.pdf`, `report.image`, `report.print` | all | A4 page: photo, attendance, games, player of session, skills then→now, worked on, tracked results, next, coach words | done (Mac) |
 
 ## Components · Quick Peep
 
@@ -1496,7 +1496,7 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | CMP-031 | Quick Peep stage — iPad/Mac: centred peep that drags to full screen; tap outside / Done / drag down closes; tap handle toggles | gesture | StudentQuickPeepView.swift:1347 `peep.handle`, `peep.stage`, `peep.stage.full` | regular-width | header bar also drags; pull down when full settles back | open |
 | CMP-032 | Layout 1 / 2 / 3 columns by its own width | state | StudentQuickPeepView.swift:17 | all | | open |
 | CMP-033 | Toolbar: Edit Student → EditStudentView | action | StudentQuickPeepView.swift:435 | all | | open |
-| CMP-034 | Toolbar: Player card / Progress report | action | StudentQuickPeepView.swift:448,454 `peep.shareCard`, `peep.report` | phone/iPad (not Mac) | | open (Mac form) |
+| CMP-034 | Toolbar: Player card / Progress report | action | StudentQuickPeepView.swift:448,454 `peep.shareCard`, `peep.report` | phone/iPad (not Mac) | | done (Mac): athlete Share menu |
 | CMP-035 | Done | action | StudentQuickPeepView.swift:439 | all | | open |
 | CMP-036 | Contents: medical banner, card flip (Mac: MacAthleteHeader), level mark, badge mark, skills evaluation card + focus picker, Why this graph row, shooting section, tracked drills, coach insights, notes, reminders card, contract card, media card, parent contact card, about | screen | StudentQuickPeepView.swift 480–1100 | all | components listed separately | open |
 | CMP-037 | Coach insights (chemistry readings, Player of the Session ×N, scoring rank) | screen | StudentQuickPeepView.swift `insightsSection` | all | | open |
@@ -1538,8 +1538,8 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | CMP-063 | Media vault grid (all) | screen | AthleteMediaViews.swift:182 `media.vault.photo` | all | | open |
 | CMP-064 | Vault photo page: photo, face boxes (pick the athlete's face) | action | AthleteMediaViews.swift:219,326 `media.face`, `media.face.chosen`, `media.face.hint` | all | face index (Vision, device only) | open |
 | CMP-065 | Vault photo ⋯: Share (ShareLink) / Remove from vault (stays in Photos) confirm | action | AthleteMediaViews.swift:279–291 `media.photo.more` | all | | open |
-| CMP-066 | Make a post with their stats → AthletePostComposer | action | AthleteMediaViews.swift:264 `media.makePost` | all | | open |
-| CMP-067 | Post composer: Game stats / Birthday; template bar (‹ name ›, swipe, grid of all drawn small); Stats range (Last game / This month / All games) or Turning age menu (No age · 4–18); aspect 4:5 / 1:1; consent line; Share image | export | AthleteMediaViews.swift:370 `post.kind`, `post.preview`, `post.source`, `post.age`, `post.consent`, `post.share`; Views/Components/PostTemplatePicker.swift `post.template.*` | all | 14 stat templates (Game line, Stat card, Poster, Duotone, Scoreboard, Cover, Holo card, Diagonal, Big number, Scrapbook, Film, Swiss, Neon, Torn paper) + 3 birthday (Confetti, Balloons, Party card); language = Player card | open |
+| CMP-066 | Make a post with their stats → AthletePostComposer | action | AthleteMediaViews.swift:264 `media.makePost` | all | | done (Mac): athlete Share menu ▸ Make a Post… |
+| CMP-067 | Post composer: Game stats / Birthday; template bar (‹ name ›, swipe, grid of all drawn small); Stats range (Last game / This month / All games) or Turning age menu (No age · 4–18); aspect 4:5 / 1:1; consent line; Share image | export | AthleteMediaViews.swift:370 `post.kind`, `post.preview`, `post.source`, `post.age`, `post.consent`, `post.share`; Views/Components/PostTemplatePicker.swift `post.template.*` | all | 14 stat templates (Game line, Stat card, Poster, Duotone, Scoreboard, Cover, Holo card, Diagonal, Big number, Scrapbook, Film, Swiss, Neon, Torn paper) + 3 birthday (Confetti, Balloons, Party card); language = Player card | done (Mac): strip of small posts in place of swipe |
 | CMP-068 | Post templates (render code) | state | Views/Components/AthletePostTemplates.swift, AthletePostTemplatesMore.swift, AthletePostTemplatesBirthday.swift | all | Vision lift on device | open |
 | CMP-069 | Vault video page: plays; Make a video with their stats; ⋯ Remove from vault | action | Views/Components/VideoPostViews.swift:16 `media.makeVideo` | all | | open |
 | CMP-070 | Video post composer: six animated overlays (Lower third, Score bug, Title card, Count-up, Cinema, Neon), stats range, 9:16 · 4:5 · 1:1, start slider + length menu (≤60 s), export & share .mp4 | export | VideoPostViews.swift:94 `videoPost.template.<t>`, `videoPost.source`, `videoPost.aspect`, `videoPost.start`, `videoPost.length`, `videoPost.share`, `videoPost.preview` | all | refuses export in Simulator; overlay layers in VideoOverlayTemplates.swift | open |

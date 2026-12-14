@@ -35,6 +35,8 @@ struct StaffPage: View {
     @SceneStorage("staff.selected") private var selectedRaw = ""
     @State private var query = ""
     @State private var adding: StaffGroup?
+    @State private var sharingBundle = false
+    @State private var importingBundle = false
     @State private var editingIdentity = false
 
     private var group: StaffGroup { StaffGroup(rawValue: groupRaw) ?? .coaches }
@@ -66,6 +68,8 @@ struct StaffPage: View {
             }
         }
         .sheet(isPresented: $editingIdentity) { OrganizationIdentityEditor(organizationId: OrganizationStore.recordId) }
+        .sheet(isPresented: $sharingBundle) { BundleShareSheet() }
+        .sheet(isPresented: $importingBundle) { BundleImportSheet() }
         .onAppear {
             #if DEBUG
             let env = ProcessInfo.processInfo.environment
@@ -110,6 +114,14 @@ struct StaffPage: View {
                         .tag(g.rawValue)
                         .accessibilityIdentifier("staff.group.\(g.rawValue)")
                 }
+            }
+            Section(tr("Share & Import", "共享与导入")) {
+                Button { sharingBundle = true } label: { Label(tr("Share Organization Data…", "共享组织数据…"), systemImage: "square.and.arrow.up") }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("bundle.share")
+                Button { importingBundle = true } label: { Label(tr("Import from a File…", "从文件导入…"), systemImage: "square.and.arrow.down") }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("bundle.importStart")
             }
         }
         .listStyle(.sidebar)

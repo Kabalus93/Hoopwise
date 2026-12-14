@@ -110,7 +110,7 @@ struct ShotChartMap: View {
             let rect = CGRect(origin: .zero, size: geo.size)
             let t = ShotChartGeometry.transform(in: rect)
             let unit = min(geo.size.width / ShotChartGeometry.width, geo.size.height / ShotChartGeometry.depth)
-            let seam: Color = forImage ? .white : Color(.systemBackground)
+            let seam: Color = forImage ? .white : Color.chartGround
             ZStack {
                 (forImage ? Color(white: 0.97) : Color.primary.opacity(0.03))
                 BackdropShape(layout: layout)
@@ -221,7 +221,7 @@ struct ShotChartMap: View {
         .padding(.horizontal, max(6, unit * 0.3))
         .padding(.vertical, max(3, unit * 0.12))
         .background(Capsule().fill(colour == .bands ? Self.bandColour(ft.share) : Color.orange.opacity(0.85)))
-        .overlay(Capsule().strokeBorder(forImage ? Color.white : Color(.systemBackground), lineWidth: 1.5))
+        .overlay(Capsule().strokeBorder(forImage ? Color.white : Color.chartGround, lineWidth: 1.5))
         .shadow(color: .black.opacity(forImage ? 0.1 : 0.3), radius: 4, y: 1)
         .fixedSize()
         .accessibilityElement(children: .combine)
@@ -267,8 +267,8 @@ struct ShotZonePicker: View {
                 ForEach(0..<10, id: \.self) { i in
                     let order = zones.firstIndex(of: i)
                     ZoneShape(layout: .full, index: i)
-                        .fill(order == nil ? Color(.tertiarySystemFill) : Color.orange.opacity(0.8))
-                        .overlay(ZoneShape(layout: .full, index: i).stroke(Color(.systemBackground), lineWidth: 1.5))
+                        .fill(order == nil ? Color.chartEmptyFill : Color.orange.opacity(0.8))
+                        .overlay(ZoneShape(layout: .full, index: i).stroke(Color.chartGround, lineWidth: 1.5))
                         .contentShape(ZoneShape(layout: .full, index: i))
                         .onTapGesture {
                             if let order { zones.remove(at: order) } else { zones.append(i) }
@@ -295,5 +295,23 @@ struct ShotZonePicker: View {
             }
         }
         .aspectRatio(ShotChartGeometry.aspect, contentMode: .fit)
+    }
+}
+
+private extension Color {
+    /// The page behind the chart: the seams between zones are cut in it.
+    static var chartGround: Color {
+        #if canImport(UIKit)
+        Color(.systemBackground)
+        #else
+        Color(nsColor: .windowBackgroundColor)
+        #endif
+    }
+    static var chartEmptyFill: Color {
+        #if canImport(UIKit)
+        Color(.tertiarySystemFill)
+        #else
+        Color(nsColor: .tertiarySystemFill)
+        #endif
     }
 }

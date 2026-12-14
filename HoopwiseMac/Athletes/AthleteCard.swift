@@ -104,8 +104,12 @@ struct AthleteCard: View {
 /// What the card or list asks to show over the window.
 enum AthleteSheet: Identifiable, Equatable {
     case evaluate(UUID), logContact(UUID), versions(UUID), level(UUID), delete(UUID), deleteMany([UUID])
+    case playerCard(UUID), report(UUID), post(UUID)
     var id: String {
         switch self {
+        case .playerCard(let id): "card.\(id)"
+        case .report(let id): "report.\(id)"
+        case .post(let id): "post.\(id)"
         case .evaluate(let id): "evaluate.\(id)"
         case .logContact(let id): "contact.\(id)"
         case .versions(let id): "versions.\(id)"
@@ -157,6 +161,17 @@ private struct AthleteHeader: View {
                 .padding(.top, 2)
             }
             Spacer(minLength: 0)
+            Menu {
+                Button(tr("Player Card…", "球员卡…")) { sheet = .playerCard(student.id) }
+                Button(tr("Progress Report…", "成长报告…")) { sheet = .report(student.id) }
+                Button(tr("Make a Post…", "制作图片…")) { sheet = .post(student.id) }
+            } label: {
+                Label(tr("Share", "分享"), systemImage: "square.and.arrow.up")
+            }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
+            .help(tr("Their player card, a progress report for the family, or a post", "球员卡、给家长的成长报告，或一张图片"))
+            .accessibilityIdentifier("athlete.share")
         }
     }
 

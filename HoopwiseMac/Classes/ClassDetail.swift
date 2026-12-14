@@ -13,6 +13,7 @@ struct ClassDetail: View {
     let model: WindowModel
     @State private var phaseShown: MicroCycle?
     @State private var addingSession = false
+    @State private var printingCards = false
     @State private var addingAthletes = false
     @State private var removing: (ids: [UUID], change: RosterImpact.ClassChange)?
     @State private var confirmDelete = false
@@ -42,6 +43,7 @@ struct ClassDetail: View {
             }
             .toolbar { toolbar(p) }
             .sheet(item: $phaseShown) { phase in PhaseSheet(program: p, phase: phase, open: openSession) }
+            .sheet(isPresented: $printingCards) { ClassCardsSheet(programId: p.id, sessionId: nil) }
             .sheet(isPresented: $addingSession) {
                 NewSessionSheet(start: nextFreeStart(p), presetClass: p.id) { openSession($0) }
             }
@@ -69,7 +71,14 @@ struct ClassDetail: View {
                         .background(.regularMaterial, in: Capsule()).padding(.bottom, 16)
                 }
             }
-            .onAppear { if p.skillTargets?.guide != nil { _ = data.normalizePhaseNumbers(programId: p.id) } }
+            .onAppear {
+                if p.skillTargets?.guide != nil { _ = data.normalizePhaseNumbers(programId: p.id) }
+                #if DEBUG
+                if ProcessInfo.processInfo.environment["HOOPWISE_MAC_CLASS_SHEET"] == "cards" {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) { printingCards = true }
+                }
+                #endif
+            }
         }
     }
 
@@ -131,6 +140,9 @@ struct ClassDetail: View {
             Menu {
                 Button(tr("Add a Session…", "添加一节课…")) { addingSession = true }
                 Button(tr("Add Athletes…", "添加学员…")) { addingAthletes = true }
+                if !p.enrolledStudentIds.isEmpty {
+                    Button(tr("Print Player Cards…", "打印球员卡…")) { printingCards = true }
+                }
                 Divider()
                 Button(tr("Delete Class…", "删除训练班…"), role: .destructive) { confirmDelete = true }
             } label: {

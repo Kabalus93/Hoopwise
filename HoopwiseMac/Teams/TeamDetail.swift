@@ -673,6 +673,7 @@ struct TeamMediaStrip: View {
     @State private var pickerShown = false
     @State private var importing = false
     @State private var viewing: VaultPhoto?
+    @State private var posting = false
 
     var body: some View {
         let media = team.playbook.media
@@ -680,6 +681,8 @@ struct TeamMediaStrip: View {
             HStack {
                 Label(tr("Media · \(media.count)", "媒体 · \(media.count)"), systemImage: "photo.on.rectangle").font(.mac(.title3))
                 Spacer()
+                Button(tr("Make a Team Post…", "制作球队海报…")) { posting = true }
+                    .accessibilityIdentifier("team.media.makePost")
                 Menu(tr("Add", "添加")) {
                     Button(tr("From Photos…", "从照片…")) { pickerShown = true }
                     Button(tr("From Files…", "从文件…")) { importing = true }
@@ -706,6 +709,14 @@ struct TeamMediaStrip: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("team.media")
+        .sheet(isPresented: $posting) { TeamPostSheet(teamId: team.id) }
+        #if DEBUG
+        .onAppear {
+            if ProcessInfo.processInfo.environment["HOOPWISE_MAC_TEAM_SHEET"] == "post" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { posting = true }
+            }
+        }
+        #endif
         .photosPicker(isPresented: $pickerShown, selection: $picked, matching: .any(of: [.videos, .images]), photoLibrary: .shared())
         .onChange(of: picked) { _, items in
             let ids = items.compactMap(\.itemIdentifier)
