@@ -1213,17 +1213,7 @@ struct LiveGameScoringView: View {
     }
 
     private func log(_ action: GameStatAction) {
-        // A miss recorded means this game counts its shots (FG%).
-        if action.kind == .miss, game.tracksShots != true { game.tracksShots = true }
-        var action = action
-        action.clock = timerSeconds
-        // The quarter it happened in (before it counts: the basket that
-        // reaches 30 belongs to Q1), so the stats split by quarter.
-        if periods != nil { action.period = quarter }
-        // A miss is a miss of the value selected (+1 = a free throw).
-        if action.kind == .miss, action.shotValue == nil { action.shotValue = basketValue }
-        action.apply(to: &game)
-        game.events = (game.events ?? []) + [action]
+        game.log(action, clock: timerSeconds, basketValue: basketValue)
         // After a shot — made OR missed — the strip goes back to the game's
         // standard value (14 Dec 2026, Luther: "after a 3pt miss, the points
         // type should go back to standard").
@@ -1235,12 +1225,10 @@ struct LiveGameScoringView: View {
     }
 
     private func undoLast() {
-        guard let last = game.events?.last else { return }
+        guard game.events?.last != nil else { return }
         court.closeRebound()
         var g = game
-        last.undo(on: &g)
-        g.events?.removeLast()
-        if g.events?.isEmpty == true { g.events = nil }
+        g.undoLastAction()
         game = g
         undoTick += 1
         onSave()
@@ -1607,31 +1595,7 @@ struct LiveGameScoringView: View {
     private func typeScore(_ team: UUID, _ value: Int) {
         guard game.score(for: team) != value else { return }
         scoresResetting = true
-        game.teamScores[team] = value
-        game.updatedAt = Date()
-        if game.status == .completed {
-            let ids = game.activeTeamIds
-            let scores = ids.map { game.score(for: $0) }
-            var winner: UUID?
-            if let top = scores.max(), scores.filter({ $0 == top }).count == 1 {
-                winner = ids.first { game.score(for: $0) == top }
-            }
-            if winner != game.winningTeamId {
-                // The record follows the new result: the old one taken back,
-                // the new one counted (as End Game counts it).
-                func record(_ w: UUID?, _ step: Int) {
-                    guard let w else { return }
-                    for id in ids {
-                        guard let i = game.teams.firstIndex(where: { $0.id == id }) else { continue }
-                        if id == w { game.teams[i].wins = max(0, game.teams[i].wins + step) }
-                        else { game.teams[i].losses = max(0, game.teams[i].losses + step) }
-                    }
-                }
-                record(game.winningTeamId, -1)
-                record(winner, 1)
-                game.winningTeamId = winner
-            }
-        }
+        game.typeScore(team, value)
         onSave()
     }
 
@@ -1689,9 +1653,7 @@ struct LiveGameScoringView: View {
     /// Each team's score when a quarter ends — how a team without players
     /// (the score pad) splits by quarter. Kept once a quarter.
     private func noteQuarterEnd(_ quarter: Int, scores: [UUID: Int]) {
-        var ends = (game.quarterEnds ?? []).filter { $0.quarter != quarter }
-        ends.append(QuarterEnd(quarter: quarter, scores: scores))
-        game.quarterEnds = ends.sorted { $0.quarter < $1.quarter }
+        game.noteQuarterEnd(quarter, scores: scores)
     }
 
     private func toggleTimer() {
@@ -1735,28 +1697,8 @@ struct LiveGameScoringView: View {
         court.closeRebound()
         pendingCourtSeconds = [:]
         var g = game
-        if g.status == .completed, let winner = g.winningTeamId {
-            for id in g.activeTeamIds {
-                guard let i = g.teams.firstIndex(where: { $0.id == id }) else { continue }
-                if id == winner { g.teams[i].wins = max(0, g.teams[i].wins - 1) }
-                else { g.teams[i].losses = max(0, g.teams[i].losses - 1) }
-            }
-        }
         scoresResetting = g.teamScores.values.contains { $0 != 0 }
-        for id in g.teamScores.keys { g.teamScores[id] = 0 }
-        g.playerStats = []
-        g.baskets = []
-        g.stealLog = nil
-        g.events = nil
-        g.secondsOnCourt = nil
-        g.plusMinus = nil
-        g.subbedIds = []
-        g.clockSeconds = nil
-        g.quarterEnds = nil
-        g.winningTeamId = nil
-        g.endedAt = nil
-        g.startedAt = nil
-        g.status = .ready
+        g.resetToStart()
         game = g
         timerSeconds = 0
         hasFiredAlarm = false
@@ -1881,18 +1823,7 @@ struct LiveGameScoringView: View {
         }
         // Winner stays on, the next waiting team comes in — preselected,
         // the coach changes it if he wants.
-        let active = activeTeamsForScoring
-        var pick: [UUID] = []
-        if game.gameType == .twoTeam {
-            if let winner = active.max(by: { game.score(for: $0.id) < game.score(for: $1.id) }),
-               game.score(for: winner.id) > 0 { pick.append(winner.id) }
-            pick += game.waitingTeams.map(\.id)
-            pick += active.map(\.id)
-        } else {
-            pick = active.map(\.id)
-        }
-        var seen = Set<UUID>()
-        nextPick = NextPick(teams: Set(pick.filter { seen.insert($0).inserted }.prefix(teamsOnCourtCount)))
+        nextPick = NextPick(teams: Set(game.suggestedNextTeams()))
     }
 
     /// Finish this game (winner, record) and open a fresh one with the same
@@ -1901,57 +1832,18 @@ struct LiveGameScoringView: View {
         isTimerRunning = false
         flushCourtSeconds()
         if game.status != .completed {
-            game.status = .completed
-            game.endedAt = Date()
-            let scores = game.activeTeamIds.map { ($0, game.score(for: $0)) }
-            if let best = scores.max(by: { $0.1 < $1.1 }), best.1 > 0,
-               scores.filter({ $0.1 == best.1 }).count == 1 {
-                game.winningTeamId = best.0
-                for (id, _) in scores {
-                    guard let i = game.teams.firstIndex(where: { $0.id == id }) else { continue }
-                    if id == best.0 { game.teams[i].wins += 1 } else { game.teams[i].losses += 1 }
-                }
-            }
+            game.finishForNextGame()
             onSave()
         }
-        var next = SessionGame(
-            sessionId: game.sessionId,
-            gameNumber: allGamesInSession.count + 1,
-            gameType: game.gameType,
-            teams: game.teams,
-            activeTeamIds: onCourt,
-            durationMinutes: game.durationMinutes,
-            basketValue: game.basketValue,
-            status: .ready)
-        next.playersPerSide = game.playersPerSide
-        next.plannedSubsDone = game.plannedSubsDone
-        next.tracksShots = game.tracksShots
-        next.periods = game.periods
-        next.commonBench = game.commonBench
+        let next = game.nextGame(number: allGamesInSession.count + 1, onCourt: onCourt)
         HapticFeedback.impact(.medium)
         onNextGame?(next)
     }
 
     private func endGame() {
         flushCourtSeconds()
-        isTimerRunning = false; game.status = .completed; game.endedAt = Date()
-        
-        // Determine overall winner based on total scores
-        if let maxScore = game.teamScores.values.max(), let winningTeamId = game.teamScores.first(where: { $0.value == maxScore })?.key { 
-            game.winningTeamId = winningTeamId 
-        }
-        
-        // Update win/loss for final round
-        if let winnerId = game.winningTeamId {
-            if let winnerIndex = game.teams.firstIndex(where: { $0.id == winnerId }) {
-                game.teams[winnerIndex].wins += 1
-            }
-            for teamId in game.activeTeamIds where teamId != winnerId {
-                if let loserIndex = game.teams.firstIndex(where: { $0.id == teamId }) {
-                    game.teams[loserIndex].losses += 1
-                }
-            }
-        }
+        isTimerRunning = false
+        game.endGame()
         
         onSave()
         

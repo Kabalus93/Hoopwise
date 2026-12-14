@@ -323,84 +323,84 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| GMS-001 | Games tab: records → leaderboard → "this session vs usual" window | screen | Coaching/SessionGamesTabView.swift | all | iOS-compiled (incl. Catalyst) | open |
-| GMS-002 | Mac wide (≥ 1000 pt): records column beside leaderboard | screen | SessionGamesTabView macWide | Mac-catalyst | | open (Mac today) |
-| GMS-003 | Header: "GAMES"/"THE GAME", "N games · N final" | state | gamesHeader | all | | open |
+| GMS-001 | Games tab: records → leaderboard → "this session vs usual" window | screen | Coaching/SessionGamesTabView.swift | all | iOS-compiled (incl. Catalyst) | done (Mac): Games tab — tiles, leaderboard table, against their usual |
+| GMS-002 | Mac wide (≥ 1000 pt): records column beside leaderboard | screen | SessionGamesTabView macWide | Mac-catalyst | | done (Mac) |
+| GMS-003 | Header: "GAMES"/"THE GAME", "N games · N final" | state | gamesHeader | all | | done (Mac) |
 | GMS-004 | Export stats sheet (all games) | export | gamesHeader | all | id games.export → GameStatsShareSheet | open |
-| GMS-005 | New Game / Start the game → Create Game (full-screen cover) | action | gamesHeader | all | team game first adds team coaches to session; id games.new | open |
-| GMS-006 | Empty state: "Why Play Games?" random coaching tip | state | emptyGamesState | all | | open |
-| GMS-007 | Game tile (status FINAL/LIVE/READY, G#, teams with top performer, scores, ▸ winner); tap = recap if final, else live game | action | Coaching/GamesTabDesign.swift GameTile | all | id games.row; two across ≥ 690 pt | open |
-| GMS-008 | Game tile ⋯: Game Recap / Keep Scoring, Export Stats Sheet, Delete Game | menu | GameTile | all | id games.row.menu | open |
-| GMS-009 | Delete Game alert | state | SessionGamesTabView .alert | all | deleteSessionGame | open |
-| GMS-010 | Live game writes batched (0.6 s) and flushed on close / background | state | LiveGameWrites | all | updateSessionGame per game | open |
-| GMS-011 | Leaderboard card: scope This session / <month> / Class, Per game | Totals, category chips, top five with photos | screen | Coaching/GameLeaderboardView.swift | all | `games.leaderboard.perGame`, `.sort`; ids games.leaderboard.* | open |
-| GMS-012 | Leaderboard: "Full table · N players" fold (GP MIN PTS REB AST STL BLK TO PF FG%), sortable columns, Show all | action | GameLeaderboardView tableToggle | all | `games.leaderboard.table`; MIN = average a timed game | open |
+| GMS-005 | New Game / Start the game → Create Game (full-screen cover) | action | gamesHeader | all | team game first adds team coaches to session; id games.new | done (Mac): New Game ⌃⌘G → Create Game sheet |
+| GMS-006 | Empty state: "Why Play Games?" random coaching tip | state | emptyGamesState | all | | done (Mac) |
+| GMS-007 | Game tile (status FINAL/LIVE/READY, G#, teams with top performer, scores, ▸ winner); tap = recap if final, else live game | action | Coaching/GamesTabDesign.swift GameTile | all | id games.row; two across ≥ 690 pt | part (Mac): tiles, double-click opens the game window; recap with the next commit |
+| GMS-008 | Game tile ⋯: Game Recap / Keep Scoring, Export Stats Sheet, Delete Game | menu | GameTile | all | id games.row.menu | part (Mac): Keep Scoring / Open, Delete; Recap and Export with the next commit |
+| GMS-009 | Delete Game alert | state | SessionGamesTabView .alert | all | deleteSessionGame | done (Mac) |
+| GMS-010 | Live game writes batched (0.6 s) and flushed on close / background | state | LiveGameWrites | all | updateSessionGame per game | done (Mac): LiveGameWrites shared |
+| GMS-011 | Leaderboard card: scope This session / <month> / Class, Per game | Totals, category chips, top five with photos | screen | Coaching/GameLeaderboardView.swift | all | `games.leaderboard.perGame`, `.sort`; ids games.leaderboard.* | part (Mac): scope + per game / totals as a table; the leaders card not |
+| GMS-012 | Leaderboard: "Full table · N players" fold (GP MIN PTS REB AST STL BLK TO PF FG%), sortable columns, Show all | action | GameLeaderboardView tableToggle | all | `games.leaderboard.table`; MIN = average a timed game | done (Mac): sortable full table |
 | GMS-013 | Leaderboard row tap → Quick Peep | action | GameLeaderboardView open | all | | open |
-| GMS-014 | This session vs usual: cards ABOVE / BELOW usual, in-line line, not-enough-games line | screen | Coaching/SessionGamesSummaryView.swift | all | id games.thisSession(.row) | open |
-| GMS-015 | "Present, not played: N" chip (names on tap) | action | SessionGamesSummaryView | all | id games.thisSession.notPlayed | open |
+| GMS-014 | This session vs usual: cards ABOVE / BELOW usual, in-line line, not-enough-games line | screen | Coaching/SessionGamesSummaryView.swift | all | id games.thisSession(.row) | done (Mac): table with the usual under each number |
+| GMS-015 | "Present, not played: N" chip (names on tap) | action | SessionGamesSummaryView | all | id games.thisSession.notPlayed | done (Mac) |
 | GMS-016 | "Class insights →" chip → class insights sheet | action | SessionGamesSummaryView | all | ClassInsightsSheet; id games.thisSession.insights | open |
-| GMS-017 | DEAD: quickStartGameButton / createStarterGame (defined, never called) | state | SessionGamesTabView | — | DEAD | open |
+| GMS-017 | DEAD: quickStartGameButton / createStarterGame (defined, never called) | state | SessionGamesTabView | — | DEAD | dropped |
 
 ## Games · Create Game (setup)
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| CGM-001 | Create Game page (Cancel / Create) | screen | Coaching/CreateGameSheet.swift | all | full-screen cover | open |
-| CGM-002 | Mac wide (≥ 1000 pt): settings + roster column left, teams side by side as columns right | screen | CreateGameSheet.macLayout | Mac-catalyst | id setup.macLayout | open (Mac today) |
-| CGM-003 | Game Day: Opponent vs <opponent> | Among ourselves | action | CreateGameSheet | all | ids setup.opponent.vs / .scrimmage; opponent card (no players) | open |
-| CGM-004 | Game type picker | setting | CreateGameSheet | all | Battle Royal etc. | open |
-| CGM-005 | Chip FORMAT 2v2–5v5 | setting | settingChip setup.format | all | `game.playersPerSide` | open |
-| CGM-006 | Chip TIME (minutes) | setting | settingChip setup.duration | all | hidden with quarters | open |
-| CGM-007 | Chip BASKET 1/2/3 pts (standard value) | setting | settingChip setup.basket | all | `SessionGame.basketValueDefaultsKey` | open |
-| CGM-008 | Chip PLAYERS Present (n) / All (n) | setting | settingChip | all | "No one is marked present — use the full roster" button | open |
-| CGM-009 | Chip SHOTS Makes only / Makes and misses | setting | settingChip setup.shots | all | `game.tracksShots` | open |
-| CGM-010 | Chip BENCH Each team's own / Common | setting | settingChip setup.bench | all | `game.commonBench` | open |
-| CGM-011 | Chip PLAYER ORDER Lineup / Predicted fixed / Predicted live | setting | settingChip setup.floorOrder | all | FloorOrder.defaultsKey | open |
-| CGM-012 | Quarters row: One game · 4 quarters by time · by points; Each quarter [min] / [points]; explanation line | setting | CreateGameSheet quarters | all | `game.periods.mode/minutes/points`; ids setup.quarters.* | open |
-| CGM-013 | Teams header: Last game's teams toggle, Team colours toggle | setting | CreateGameSheet | all | ids setup.reuse, setup.teamBackdrop (`game.teamPhotoBackground`) | open |
-| CGM-014 | Team row: colour/animal picker menu (taken colours disabled), name, starters/bench count, ✕ remove team | action | teamHeader / colorPickerMenu | all | | open |
-| CGM-015 | Team slots: starter slots + bench slots with photos; level/team-colour backdrop | screen | teamRow / slot | all | ids setup.slot.<key> | open |
-| CGM-016 | Player badge on photo corner (archetype animal) | state | slot | all | id setup.badge.<raw> | open |
-| CGM-017 | Tap a player → options popover: Make a starter / Move to the bench / To the bench / To <team> / Back to the roster | menu | optionsPopover | all | | open |
-| CGM-018 | Hold (0.35 s) and carry a player: drop on player = swap, empty slot/team = join, roster = off, bench = bench | gesture | pageCarryGesture / carryGesture | all | in-app carry (not system DnD); edge auto-scroll | open |
-| CGM-019 | Roster grid of photos; "Quick assign…" menu: Balance by skill / Distribute randomly | menu | roster section | all | id setup.roster(.player) | open |
-| CGM-020 | Common bench card (drop target) | screen | CreateGameSheet bench | all | id setup.bench(.player) | open |
-| CGM-021 | Add Team | action | teamsButtons | all | | open |
-| CGM-022 | Balance teams + Undo | action | teamsButtons | all | ids setup.balance, setup.balance.undo; TeamBalance (blend + badges) | open |
+| CGM-001 | Create Game page (Cancel / Create) | screen | Coaching/CreateGameSheet.swift | all | full-screen cover | done (Mac): Create Game sheet |
+| CGM-002 | Mac wide (≥ 1000 pt): settings + roster column left, teams side by side as columns right | screen | CreateGameSheet.macLayout | Mac-catalyst | id setup.macLayout | done (Mac) |
+| CGM-003 | Game Day: Opponent vs <opponent> | Among ourselves | action | CreateGameSheet | all | ids setup.opponent.vs / .scrimmage; opponent card (no players) | done (Mac) |
+| CGM-004 | Game type picker | setting | CreateGameSheet | all | Battle Royal etc. | done (Mac) |
+| CGM-005 | Chip FORMAT 2v2–5v5 | setting | settingChip setup.format | all | `game.playersPerSide` | done (Mac) |
+| CGM-006 | Chip TIME (minutes) | setting | settingChip setup.duration | all | hidden with quarters | done (Mac) |
+| CGM-007 | Chip BASKET 1/2/3 pts (standard value) | setting | settingChip setup.basket | all | `SessionGame.basketValueDefaultsKey` | done (Mac) |
+| CGM-008 | Chip PLAYERS Present (n) / All (n) | setting | settingChip | all | "No one is marked present — use the full roster" button | done (Mac) |
+| CGM-009 | Chip SHOTS Makes only / Makes and misses | setting | settingChip setup.shots | all | `game.tracksShots` | done (Mac) |
+| CGM-010 | Chip BENCH Each team's own / Common | setting | settingChip setup.bench | all | `game.commonBench` | done (Mac) |
+| CGM-011 | Chip PLAYER ORDER Lineup / Predicted fixed / Predicted live | setting | settingChip setup.floorOrder | all | FloorOrder.defaultsKey | done (Mac) |
+| CGM-012 | Quarters row: One game · 4 quarters by time · by points; Each quarter [min] / [points]; explanation line | setting | CreateGameSheet quarters | all | `game.periods.mode/minutes/points`; ids setup.quarters.* | done (Mac) |
+| CGM-013 | Teams header: Last game's teams toggle, Team colours toggle | setting | CreateGameSheet | all | ids setup.reuse, setup.teamBackdrop (`game.teamPhotoBackground`) | part (Mac): no Last game's teams / team colours toggle yet |
+| CGM-014 | Team row: colour/animal picker menu (taken colours disabled), name, starters/bench count, ✕ remove team | action | teamHeader / colorPickerMenu | all | | done (Mac) |
+| CGM-015 | Team slots: starter slots + bench slots with photos; level/team-colour backdrop | screen | teamRow / slot | all | ids setup.slot.<key> | done (Mac): starters / bench columns |
+| CGM-016 | Player badge on photo corner (archetype animal) | state | slot | all | id setup.badge.<raw> | done (Mac) |
+| CGM-017 | Tap a player → options popover: Make a starter / Move to the bench / To the bench / To <team> / Back to the roster | menu | optionsPopover | all | | done (Mac): player context menu |
+| CGM-018 | Hold (0.35 s) and carry a player: drop on player = swap, empty slot/team = join, roster = off, bench = bench | gesture | pageCarryGesture / carryGesture | all | in-app carry (not system DnD); edge auto-scroll | done (Mac): drag and drop |
+| CGM-019 | Roster grid of photos; "Quick assign…" menu: Balance by skill / Distribute randomly | menu | roster section | all | id setup.roster(.player) | part (Mac): roster grid; Balance Teams is the quick assign |
+| CGM-020 | Common bench card (drop target) | screen | CreateGameSheet bench | all | id setup.bench(.player) | part (Mac): Common bench setting; no bench card |
+| CGM-021 | Add Team | action | teamsButtons | all | | done (Mac) |
+| CGM-022 | Balance teams + Undo | action | teamsButtons | all | ids setup.balance, setup.balance.undo; TeamBalance (blend + badges) | done (Mac): shared TeamBalance, Undo |
 | CGM-023 | Team octagon per team vs others' average, Strength, "N of M with data" | state | teamRow octagon | all | id setup.team.<i>.octagon | open |
-| CGM-024 | Verdict line (Evenly matched / who is stronger) + badge gaps warning | state | CreateGameSheet verdict | all | ids setup.balance.verdict / .badges | open |
+| CGM-024 | Verdict line (Evenly matched / who is stronger) + badge gaps warning | state | CreateGameSheet verdict | all | ids setup.balance.verdict / .badges | part (Mac): team counts line |
 | CGM-025 | Prediction line "On past results: X favoured by ~N baskets" | state | CreateGameSheet prediction | all | id setup.prediction | open |
 
 ## Games · Live game
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| LIV-001 | Live game screen (Done; title "Game N" / "Battle Royal N") | screen | Coaching/LiveGameScoringView.swift | all | full-screen cover; screen kept awake while clock runs | open |
-| LIV-002 | Next Game (principal toolbar) → saves this, opens new game; >2 teams → "Who plays next?" chooser | action | nextGameTapped / NextTeamsChooser | all | ids live.nextGame, live.next.team, live.next.start | open |
-| LIV-003 | End Game | action | toolbar endGame | all | | open |
-| LIV-004 | ⋯ menu: Gesture scheme picker (court), Reset clock, Team colour behind photos toggle, Stats by quarter, End Qn now, Game history, Reset game (confirm), Delete game (confirm) | menu | toolbar Menu | all | ids live.more, live.quarters, live.endQuarter, live.resetGame, live.deleteGame | open |
-| LIV-005 | Court board (iPad regular or Mac, two teams): scoreboard with team animals, scores, team fouls, waiting teams | screen | courtScoreboard | iPad / Mac-catalyst | ids live.court.score.N, live.teamFouls | open |
-| LIV-006 | Clock = play/pause button (Space); quarter badge menu (End quarter, Stats by quarter) | shortcut | CourtClock (Coaching/LiveCourt.swift) | iPad / Mac | ids live.clock, live.period(.end/.stats) | open |
-| LIV-007 | Basket value strip +1/+2/+3 (keys 1 2 3); returns to standard after basket or miss | shortcut | basketValueStrip | all | ids live.value.N | open |
+| LIV-001 | Live game screen (Done; title "Game N" / "Battle Royal N") | screen | Coaching/LiveGameScoringView.swift | all | full-screen cover; screen kept awake while clock runs | done (Mac): its own window |
+| LIV-002 | Next Game (principal toolbar) → saves this, opens new game; >2 teams → "Who plays next?" chooser | action | nextGameTapped / NextTeamsChooser | all | ids live.nextGame, live.next.team, live.next.start | done (Mac) |
+| LIV-003 | End Game | action | toolbar endGame | all | | done (Mac) |
+| LIV-004 | ⋯ menu: Gesture scheme picker (court), Reset clock, Team colour behind photos toggle, Stats by quarter, End Qn now, Game history, Reset game (confirm), Delete game (confirm) | menu | toolbar Menu | all | ids live.more, live.quarters, live.endQuarter, live.resetGame, live.deleteGame | part (Mac): scheme, reset clock, end quarter, history, reset, delete |
+| LIV-005 | Court board (iPad regular or Mac, two teams): scoreboard with team animals, scores, team fouls, waiting teams | screen | courtScoreboard | iPad / Mac-catalyst | ids live.court.score.N, live.teamFouls | done (Mac) |
+| LIV-006 | Clock = play/pause button (Space); quarter badge menu (End quarter, Stats by quarter) | shortcut | CourtClock (Coaching/LiveCourt.swift) | iPad / Mac | ids live.clock, live.period(.end/.stats) | done (Mac): Space, quarter badge |
+| LIV-007 | Basket value strip +1/+2/+3 (keys 1 2 3); returns to standard after basket or miss | shortcut | basketValueStrip | all | ids live.value.N | done (Mac): ⌥1–3 |
 | LIV-008 | Who's up: team score menu swaps a waiting team in (before the clock runs) | menu | teamScoreSwitchLabel / teamScoreSwitch | all | id live.team.N | open |
-| LIV-009 | Court cards per player (photo outer edge, name, points, figures); hold fills green and arms "✓ +2" = basket; release early = miss (Tap=miss scheme) | gesture | LiveTeamPanel + CourtCard + CourtTouchLayer | iPad / Mac | ids live.card, live.card.armed; UIKit touch layer | open |
-| LIV-010 | Tap card = miss → "REBOUND?" 5 s window; next card tapped = rebound; empty tap = no rebound | gesture | courtEntry / CourtFooterLine | iPad / Mac | id live.rebound | open |
-| LIV-011 | Drag card onto teammate = basket + assist; onto opponent = lost ball (steal + turnover); onto opponent's score pad = turnover to that team | gesture | CourtBoard / CourtDragOverlay | iPad / Mac | | open |
-| LIV-012 | Stat island chips REB · BLK · STL · TO · FOUL (MISS in Classic) — drag onto a player | gesture | CourtStatIsland | iPad / Mac | ids live.island, live.chip.<raw> | open |
-| LIV-013 | Footer line: rebound stripe, last message, gesture hint (first 3 games) | state | CourtFooterLine | iPad / Mac | id live.hint | open |
+| LIV-009 | Court cards per player (photo outer edge, name, points, figures); hold fills green and arms "✓ +2" = basket; release early = miss (Tap=miss scheme) | gesture | LiveTeamPanel + CourtCard + CourtTouchLayer | iPad / Mac | ids live.card, live.card.armed; UIKit touch layer | done (Mac): hold fills the card |
+| LIV-010 | Tap card = miss → "REBOUND?" 5 s window; next card tapped = rebound; empty tap = no rebound | gesture | courtEntry / CourtFooterLine | iPad / Mac | id live.rebound | done (Mac) |
+| LIV-011 | Drag card onto teammate = basket + assist; onto opponent = lost ball (steal + turnover); onto opponent's score pad = turnover to that team | gesture | CourtBoard / CourtDragOverlay | iPad / Mac | | part (Mac): assist and steal drags; no drop on the score pad |
+| LIV-012 | Stat island chips REB · BLK · STL · TO · FOUL (MISS in Classic) — drag onto a player | gesture | CourtStatIsland | iPad / Mac | ids live.island, live.chip.<raw> | done (Mac): drag a chip |
+| LIV-013 | Footer line: rebound stripe, last message, gesture hint (first 3 games) | state | CourtFooterLine | iPad / Mac | id live.hint | done (Mac): footer with the typed command |
 | LIV-014 | Phone layout: scoreboard (team switcher), one team's rows; row tap = basket, drag to teammate = assist | gesture | liveScoreboard / liveEntry / LiveTeamPanel rows | phone | id live.row; StatPressButton REB/MISS/STL/BLK/TO (hold removes one) | dropped |
 | LIV-015 | Phone: "Taken from?" after a steal (other team's floor players / skip) | action | LiveTeamPanel steal ask | phone | ids live.steal.ask/.from/.skip | dropped |
-| LIV-016 | Bench strip: drag bench player onto floor player = sub; tap → "<name> in for…" popover | gesture | LiveTeamPanel bench | all | ids live.bench, live.bench.player, live.sub.out | open |
+| LIV-016 | Bench strip: drag bench player onto floor player = sub; tap → "<name> in for…" popover | gesture | LiveTeamPanel bench | all | ids live.bench, live.bench.player, live.sub.out | done (Mac): drag or menu |
 | LIV-017 | Planned subs prompts (Game Day): chip makes the sub, ✕ skips; orange NOW when due | action | LiveTeamPanel planned | all | ids live.planned(.sub/.skip) | open |
-| LIV-018 | Opponent score pad: +1/+2/+3, Take 1 back, tap number → type score on number pad | action | LiveTeamPanel opponent | all | ids live.opponent.add.N / .minus / .score / .typed | open |
-| LIV-019 | Last action bar: text; long-press → Game history; Undo (⌘Z) | gesture | lastActionBar | all | ids live.last, live.undo | open |
-| LIV-020 | Game history sheet: every event; tap → edit (player, value, assist, other player) / Delete; swipe Delete | screen | Coaching/GameHistorySheet.swift | all | ids history.row, history.edit.* | open |
+| LIV-018 | Opponent score pad: +1/+2/+3, Take 1 back, tap number → type score on number pad | action | LiveTeamPanel opponent | all | ids live.opponent.add.N / .minus / .score / .typed | done (Mac) |
+| LIV-019 | Last action bar: text; long-press → Game history; Undo (⌘Z) | gesture | lastActionBar | all | ids live.last, live.undo | done (Mac): ⌘Z |
+| LIV-020 | Game history sheet: every event; tap → edit (player, value, assist, other player) / Delete; swipe Delete | screen | Coaching/GameHistorySheet.swift | all | ids history.row, history.edit.* | part (Mac): history list; editing an entry not yet |
 | LIV-021 | Stats by quarter sheet (score line Q1…T, pick quarter, each team's players) | screen | Coaching/QuarterStatsView.swift | all | ids quarters.* | open |
-| LIV-022 | Battle Royal: compact header (play/pause, reset) and ranked player rows with +1/+2/+3 REB STL BLK (undoable) | screen | battleRoyalCompactHeader / battleRoyalPlayersList | all | | open |
-| LIV-023 | Quarter buzzer: clock stops at quarter end, alarm sound, message; points-mode milestones; expiry alarm | state | onReceive(timer) | all | | open |
-| LIV-024 | Court time and plus-minus recorded while clock runs | state | flushCourtSeconds / onChange(teamScores) | all | | open |
-| LIV-025 | Player order: busiest first (fixed or live re-order) | state | LiveTeamPanel orderedPlayers | all | CourtOrder | open |
-| LIV-026 | DEAD: battleRoyalHeader, compactGameHeader, gameHeader, sideBySideTeamsView, playersList (+ their rows), statButton; StealLineOverlay (LiveTeamPanel.swift) | state | LiveGameScoringView / LiveTeamPanel | — | DEAD | open |
+| LIV-022 | Battle Royal: compact header (play/pause, reset) and ranked player rows with +1/+2/+3 REB STL BLK (undoable) | screen | battleRoyalCompactHeader / battleRoyalPlayersList | all | | done (Mac) |
+| LIV-023 | Quarter buzzer: clock stops at quarter end, alarm sound, message; points-mode milestones; expiry alarm | state | onReceive(timer) | all | | done (Mac) |
+| LIV-024 | Court time and plus-minus recorded while clock runs | state | flushCourtSeconds / onChange(teamScores) | all | | done (Mac) |
+| LIV-025 | Player order: busiest first (fixed or live re-order) | state | LiveTeamPanel orderedPlayers | all | CourtOrder | part (Mac): the stored lineup order |
+| LIV-026 | DEAD: battleRoyalHeader, compactGameHeader, gameHeader, sideBySideTeamsView, playersList (+ their rows), statButton; StealLineOverlay (LiveTeamPanel.swift) | state | LiveGameScoringView / LiveTeamPanel | — | DEAD | dropped |
 
 ## Games · Recap and stats sheet export
 

@@ -1,0 +1,235 @@
+import Foundation
+
+// THE LIVE GAME'S RULES, written once (lifted from Hoopwise/Views/Coaching/
+// LiveGameScoringView.swift, 14 Dec 2026, so the native Mac game window plays
+// by the same rules; the iPhone / iPad call these). Unchanged in behaviour.
+
+extension SessionGame {
+    /// The game's whole length in seconds: every quarter by time, else its minutes.
+    var totalSeconds: Int {
+        if let p = periods, p.mode == .time { return p.quarterSeconds * p.count }
+        return durationMinutes * 60
+    }
+
+    /// The teams being scored: those on court, else every team.
+    var teamsForScoring: [GameTeam] { activeTeams.isEmpty ? teams : activeTeams }
+
+    /// The highest score on court (quarters by points read it).
+    var topScore: Int { teamsForScoring.map { score(for: $0.id) }.max() ?? 0 }
+
+    /// The quarter being played at `clock` seconds (1 without quarters).
+    func quarter(at clock: Int) -> Int { periods?.quarter(clock: clock, topScore: topScore) ?? 1 }
+
+    /// Records one action: the clock and quarter it happened in, the value of
+    /// a miss, the history; a miss means the game counts its shots.
+    mutating func log(_ action: GameStatAction, clock: Int, basketValue: Int) {
+        if action.kind == .miss, tracksShots != true { tracksShots = true }
+        var action = action
+        action.clock = clock
+        // The quarter it happened in (before it counts: the basket that
+        // reaches 30 belongs to Q1), so the stats split by quarter.
+        if periods != nil { action.period = quarter(at: clock) }
+        // A miss is a miss of the value selected (+1 = a free throw).
+        if action.kind == .miss, action.shotValue == nil { action.shotValue = basketValue }
+        action.apply(to: &self)
+        events = (events ?? []) + [action]
+    }
+
+    /// Takes the last action back. False when there is none.
+    @discardableResult
+    mutating func undoLastAction() -> Bool {
+        guard let last = events?.last else { return false }
+        last.undo(on: &self)
+        events?.removeLast()
+        if events?.isEmpty == true { events = nil }
+        return true
+    }
+
+    /// Each team's score when a quarter ends — how a team without players
+    /// (the score pad) splits by quarter. Kept once a quarter.
+    mutating func noteQuarterEnd(_ quarter: Int, scores: [UUID: Int]) {
+        var ends = (quarterEnds ?? []).filter { $0.quarter != quarter }
+        ends.append(QuarterEnd(quarter: quarter, scores: scores))
+        quarterEnds = ends.sorted { $0.quarter < $1.quarter }
+    }
+
+    /// A score typed in for a team (the opponent's, often after the game):
+    /// written as it is; a finished game's result follows the new score.
+    /// False when nothing changed.
+    @discardableResult
+    mutating func typeScore(_ team: UUID, _ value: Int) -> Bool {
+        guard score(for: team) != value else { return false }
+        teamScores[team] = value
+        updatedAt = Date()
+        if status == .completed {
+            let ids = activeTeamIds
+            let scores = ids.map { score(for: $0) }
+            var winner: UUID?
+            if let top = scores.max(), scores.filter({ $0 == top }).count == 1 {
+                winner = ids.first { score(for: $0) == top }
+            }
+            if winner != winningTeamId {
+                // The record follows the new result: the old one taken back,
+                // the new one counted (as End Game counts it).
+                func record(_ w: UUID?, _ step: Int) {
+                    guard let w else { return }
+                    for id in ids {
+                        guard let i = teams.firstIndex(where: { $0.id == id }) else { continue }
+                        if id == w { teams[i].wins = max(0, teams[i].wins + step) }
+                        else { teams[i].losses = max(0, teams[i].losses + step) }
+                    }
+                }
+                record(winningTeamId, -1)
+                record(winner, 1)
+                winningTeamId = winner
+            }
+        }
+        return true
+    }
+
+    /// RESET GAME: back to before the first point — scores, stat lines, the
+    /// basket and steal logs, the history, court time, plus-minus and the
+    /// clock. Teams, lineups and settings stay. A game already finished gives
+    /// back the win and loss it recorded.
+    mutating func resetToStart() {
+        if status == .completed, let winner = winningTeamId {
+            for id in activeTeamIds {
+                guard let i = teams.firstIndex(where: { $0.id == id }) else { continue }
+                if id == winner { teams[i].wins = max(0, teams[i].wins - 1) }
+                else { teams[i].losses = max(0, teams[i].losses - 1) }
+            }
+        }
+        for id in teamScores.keys { teamScores[id] = 0 }
+        playerStats = []
+        baskets = []
+        stealLog = nil
+        events = nil
+        secondsOnCourt = nil
+        plusMinus = nil
+        subbedIds = []
+        clockSeconds = nil
+        quarterEnds = nil
+        winningTeamId = nil
+        endedAt = nil
+        startedAt = nil
+        status = .ready
+    }
+
+    /// END GAME: completed now; the winner is the top score; its record and
+    /// the others' losses counted.
+    mutating func endGame(now: Date = Date()) {
+        status = .completed
+        endedAt = now
+        if let maxScore = teamScores.values.max(),
+           let winningTeamId = teamScores.first(where: { $0.value == maxScore })?.key {
+            self.winningTeamId = winningTeamId
+        }
+        if let winnerId = winningTeamId {
+            if let winnerIndex = teams.firstIndex(where: { $0.id == winnerId }) { teams[winnerIndex].wins += 1 }
+            for teamId in activeTeamIds where teamId != winnerId {
+                if let loserIndex = teams.firstIndex(where: { $0.id == teamId }) { teams[loserIndex].losses += 1 }
+            }
+        }
+    }
+
+    /// NEXT GAME, first half: this game finishes (a unique top score above
+    /// zero wins and is counted) unless it already did.
+    mutating func finishForNextGame(now: Date = Date()) {
+        guard status != .completed else { return }
+        status = .completed
+        endedAt = now
+        let scores = activeTeamIds.map { ($0, score(for: $0)) }
+        if let best = scores.max(by: { $0.1 < $1.1 }), best.1 > 0,
+           scores.filter({ $0.1 == best.1 }).count == 1 {
+            winningTeamId = best.0
+            for (id, _) in scores {
+                guard let i = teams.firstIndex(where: { $0.id == id }) else { continue }
+                if id == best.0 { teams[i].wins += 1 } else { teams[i].losses += 1 }
+            }
+        }
+    }
+
+    /// NEXT GAME, second half: a fresh game with the same teams and lineups,
+    /// minutes, basket value, format, quarters and bench; `onCourt` playing.
+    func nextGame(number: Int, onCourt: [UUID]) -> SessionGame {
+        var next = SessionGame(
+            sessionId: sessionId,
+            gameNumber: number,
+            gameType: gameType,
+            teams: teams,
+            activeTeamIds: onCourt,
+            durationMinutes: durationMinutes,
+            basketValue: basketValue,
+            status: .ready)
+        next.playersPerSide = playersPerSide
+        next.plannedSubsDone = plannedSubsDone
+        next.tracksShots = tracksShots
+        next.periods = periods
+        next.commonBench = commonBench
+        return next
+    }
+
+    /// The teams the next game starts with when more teams wait than fit:
+    /// the winner stays on, the next waiting team comes in.
+    func suggestedNextTeams() -> [UUID] {
+        let onCourt = max(2, gameType.requiredTeams)
+        if teams.count <= onCourt { return teams.map(\.id) }
+        let active = teamsForScoring
+        var pick: [UUID] = []
+        if gameType == .twoTeam {
+            if let winner = active.max(by: { score(for: $0.id) < score(for: $1.id) }), score(for: winner.id) > 0 {
+                pick.append(winner.id)
+            }
+            pick += waitingTeams.map(\.id)
+            pick += active.map(\.id)
+        } else {
+            pick = active.map(\.id)
+        }
+        var seen = Set<UUID>()
+        return Array(pick.filter { seen.insert($0).inserted }.prefix(onCourt))
+    }
+
+    // MARK: Substitutions
+
+    /// Players on the floor for a team: its first `starters` (everyone on a
+    /// team set up before starters existed).
+    func onCourtCount(of team: GameTeam) -> Int { min(team.starters ?? team.playerIds.count, team.playerIds.count) }
+
+    /// A substitution is possible: the outgoing player is on the team and the
+    /// incoming one on its bench or the common bench.
+    func canSubstitute(in incoming: UUID, out outgoing: UUID, team teamId: UUID) -> Bool {
+        guard let t = teams.firstIndex(where: { $0.id == teamId }),
+              teams[t].playerIds.contains(outgoing) else { return false }
+        return commonBench?.contains(incoming) == true || teams[t].playerIds.contains(incoming)
+    }
+
+    /// `incoming` comes on for `outgoing`. From the common bench he takes the
+    /// place on THIS team and the replaced player goes back to the shared
+    /// bench (remembered as having played for this team); on a team's own
+    /// bench they swap places. Once the game is under way both played.
+    /// `answering` = the planned subs this answers.
+    mutating func substitute(in incoming: UUID, out outgoing: UUID, team teamId: UUID, onCourt: Int, answering: [UUID] = []) {
+        guard let t = teams.firstIndex(where: { $0.id == teamId }),
+              let b = teams[t].playerIds.firstIndex(of: outgoing) else { return }
+        let fromCommon = commonBench?.firstIndex(of: incoming)
+        let a = teams[t].playerIds.firstIndex(of: incoming)
+        guard fromCommon != nil || a != nil else { return }
+        if teams[t].starters == nil { teams[t].starters = onCourt }
+        if let fromCommon {
+            teams[t].playerIds[b] = incoming
+            commonBench?[fromCommon] = outgoing
+            var last = benchTeams ?? [:]
+            last[outgoing] = teamId
+            last[incoming] = nil
+            benchTeams = last
+        } else if let a {
+            teams[t].playerIds.swapAt(a, b)
+        }
+        if startedAt != nil || status == .inProgress || status == .paused {
+            for p in [incoming, outgoing] where !subbedIds.contains(p) { subbedIds.append(p) }
+        }
+        let answered = answering.filter { !(plannedSubsDone ?? []).contains($0) }
+        if !answered.isEmpty { plannedSubsDone = (plannedSubsDone ?? []) + answered }
+        updatedAt = Date()
+    }
+}

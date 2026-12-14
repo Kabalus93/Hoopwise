@@ -195,3 +195,34 @@ commit that builds and passes (D7).
   today-*.png.
 - Open: the pinned play card (with Plays), opening a pinned team (with Teams),
   Next cycle's Open Class (with Classes).
+
+## Step 4 · Live Game and Games (14 Dec 2026)
+
+- Mac: the session's GAMES tab (⌥⌘3; Notes is ⌥⌘4; a scrimmage opens on it):
+  game tiles (status, each team's score and top performer, the winner;
+  double-click opens), New Game ⌃⌘G, the leaderboard as a sortable table
+  (this session / month / class, per game / totals), this session against
+  their usual. CREATE GAME (sheet): format, game type, quarters (time /
+  points), minutes, basket value, shots, bench, player order — each
+  remembered as on the iPhone — the roster and the teams as columns (drag a
+  player onto starters / bench / roster, or its menu), Add Team, Balance
+  Teams (shared TeamBalance) with Undo, a Game Day's "vs <opponent>". THE
+  LIVE GAME WINDOW (its own window): scoreboard, the clock (Space), quarter
+  badge, +1 / +2 / +3 (⌥1–3), each team's floor as numbered cards (click =
+  miss / basket by the scheme, hold fills to a basket, drag to a teammate =
+  assist, to an opponent = steal), the stat island (drag a chip), the bench
+  (drag onto a player or its menu = sub), the opponent's score pad (+1–3,
+  type a score), keys (1–5 / 6–0 select, ⏎ M R A S B T F, Esc), a footer
+  saying the typed command or what happened, Undo ⌘Z, History, Next Game
+  (who plays next with more teams), End Game, Reset / Delete.
+- Lifted to Shared (iPhone calls them): the live game's rules (log, undo,
+  quarter end, typed score, reset, end game, finish-for-next, next game,
+  suggested next teams, substitution), GameClock, LiveGameWrites,
+  CourtGesture, the team display colour.
+- Checked: self-test game (clock by wall time, basket + assist, plus-minus,
+  a miss of 3 opens Rebound? and the value returns to standard, steal and
+  its turnover, undo, a points quarter stops the clock, a sub, written to
+  the store, End Game, Next Game); 955 unit tests; evidence games-*.png.
+- Open: the recap and the stats sheet export (next commit), stats by
+  quarter, planned subs, who's up, editing a history entry, the leaders card,
+  team octagons and the prediction on Create Game.

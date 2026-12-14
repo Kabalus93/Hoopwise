@@ -73,6 +73,12 @@ enum MacDebugOpen {
                     ? sessions.last { $0.startTime < Date() && !$0.actualAttendeeIds.isEmpty }
                     : sessions.first { $0.startTime > Date() } ?? sessions.last
                 if let pick { NotificationCenter.default.post(name: .macOpenRoute, object: MacRoute.session(pick.id)) }
+            case "game":
+                // The newest session with a played game: its last game in a window.
+                if let s = data.scoped.sessionEvents.filter({ !$0.games.isEmpty }).max(by: { $0.startTime < $1.startTime }),
+                   let g = s.games.max(by: { $0.gameNumber < $1.gameNumber }) {
+                    NotificationCenter.default.post(name: .macOpenGameWindow, object: MacRoute.game(session: s.id, game: g.id))
+                }
             case "selftest":
                 #if HOOPWISE_MACDEV
                 if MacDevStore.isDemo { MacSelfTest.run(parts.count > 1 ? parts[1] : "", data: data) }
@@ -105,6 +111,8 @@ enum MacOpenURL {
 extension Notification.Name {
     /// Object: a MacRoute. The key main window shows it.
     static let macOpenRoute = Notification.Name("macOpenRoute")
+    /// Object: a MacRoute opened in a window of its own (DEBUG hooks).
+    static let macOpenGameWindow = Notification.Name("macOpenGameWindow")
 }
 
 /// Settings ▸ opened from places that are not views (the palette, Help).

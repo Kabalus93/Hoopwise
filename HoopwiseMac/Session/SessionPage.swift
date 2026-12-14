@@ -6,13 +6,14 @@ import SwiftUI
 // ⋯ menu AND the menu bar's Session menu (enabled by what the session allows).
 
 enum SessionTab: String, CaseIterable, Identifiable {
-    case plan, rollCall, notes
+    case plan, rollCall, games, notes
     var id: String { rawValue }
 
     var title: String {
         switch self {
         case .plan: tr("Plan", "计划")
         case .rollCall: tr("Roll Call", "点名")
+        case .games: tr("Games", "比赛")
         case .notes: tr("Notes", "笔记")
         }
     }
@@ -21,19 +22,21 @@ enum SessionTab: String, CaseIterable, Identifiable {
         switch self {
         case .plan: "list.bullet.rectangle"
         case .rollCall: "checklist"
+        case .games: "sportscourt"
         case .notes: "note.text"
         }
     }
 
     /// The tabs built so far (step 4 lands a screen at a time; a tab appears
     /// once it does everything its ledger lines say).
-    static let available: [SessionTab] = [.plan, .rollCall, .notes]
+    static let available: [SessionTab] = [.plan, .rollCall, .games, .notes]
 
     /// The tab a session opens on, as on the iPhone: a team practice, game,
     /// game prep or assessment opens on its plan; everything else on roll call.
     static func opening(_ type: SessionType) -> SessionTab {
         let wanted: SessionTab = switch type {
         case .teamPractice, .game, .gamePrep, .assessment: .plan
+        case .scrimmage: .games
         default: .rollCall
         }
         return available.contains(wanted) ? wanted : .rollCall
@@ -46,6 +49,8 @@ struct SessionPage: View {
     let sessionId: UUID
 
     @State private var tab: SessionTab?
+    @State private var creatingGame = false
+    @Environment(\.openWindow) private var openGameWindow
     @State private var marks = SessionMarks()
     @State private var skipping = false
     @State private var editing = false
@@ -72,6 +77,8 @@ struct SessionPage: View {
                                      addAthletes: { addingAthletes = true })
                     case .plan:
                         PlanView(session: shown, inspectorShown: $balanceShown)
+                    case .games:
+                        GamesTab(session: shown, creating: $creatingGame)
                     case .notes:
                         SessionNotesView(session: shown)
                     }
@@ -82,6 +89,12 @@ struct SessionPage: View {
             .navigationSubtitle(shown.startTime.formatted(.dateTime.weekday(.wide).day().month(.wide)))
             .toolbar { toolbar(stored, current: current) }
             .focusedSceneValue(\.sessionCommands, commands(stored, current: current))
+            .sheet(isPresented: $creatingGame) {
+                CreateGameSheet(session: stored) { game in
+                    tab = .games
+                    openGameWindow(value: MacRoute.game(session: stored.id, game: game.id))
+                }
+            }
             .onAppear {
                 marks.bind(sessionId: sessionId, data: data)
                 #if DEBUG

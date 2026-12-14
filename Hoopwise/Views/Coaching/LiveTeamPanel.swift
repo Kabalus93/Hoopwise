@@ -726,36 +726,11 @@ struct LiveTeamPanel: View {
     /// The bench player takes the floor player's place; he goes to the
     /// bench in the other's spot. Stats stay with each player.
     private func substitute(in incoming: UUID, out outgoing: UUID) {
-        guard let t = game.teams.firstIndex(where: { $0.id == team.id }),
-              let b = game.teams[t].playerIds.firstIndex(of: outgoing) else { return }
-        let fromCommon = game.commonBench?.firstIndex(of: incoming)
-        let a = game.teams[t].playerIds.firstIndex(of: incoming)
-        guard fromCommon != nil || a != nil else { return }
+        guard game.canSubstitute(in: incoming, out: outgoing, team: team.id) else { return }
+        // Coming on answers this player's planned subs, however it was done.
+        let answered = plannedSubs.filter { $0.playerIn == incoming && $0.shows(inPeriod: period) }.map(\.id)
         withAnimation(.spring(response: 0.32, dampingFraction: 0.86)) {
-            if game.teams[t].starters == nil { game.teams[t].starters = onCourtCount }
-            if let fromCommon {
-                // COMMON BENCH: he takes the place on THIS team; the player
-                // he replaces goes back to the bench everyone shares, and is
-                // remembered as having played for this team.
-                game.teams[t].playerIds[b] = incoming
-                game.commonBench?[fromCommon] = outgoing
-                var last = game.benchTeams ?? [:]
-                last[outgoing] = team.id
-                last[incoming] = nil
-                game.benchTeams = last
-            } else if let a {
-                game.teams[t].playerIds.swapAt(a, b)
-            }
-            // Once the game is under way both have stepped on the floor —
-            // they played. Before it starts it is only a lineup change.
-            if game.startedAt != nil || game.status == .inProgress || game.status == .paused {
-                for p in [incoming, outgoing] where !game.subbedIds.contains(p) { game.subbedIds.append(p) }
-            }
-            // Coming on answers this player's planned subs, however it was done.
-            let answered = plannedSubs.filter { $0.playerIn == incoming && $0.shows(inPeriod: period) }.map(\.id)
-                .filter { !(game.plannedSubsDone ?? []).contains($0) }
-            if !answered.isEmpty { game.plannedSubsDone = (game.plannedSubsDone ?? []) + answered }
-            game.updatedAt = Date()
+            game.substitute(in: incoming, out: outgoing, team: team.id, onCourt: onCourtCount, answering: answered)
         }
         subTick += 1
     }
@@ -1199,20 +1174,3 @@ struct LiveTeamPanel: View {
     }
 }
 
-// MARK: - Team colour on screen
-
-extension GameTeam {
-    /// The team's colour as the live screen draws it: a black team is light
-    /// grey in dark mode and a white team mid-grey in light mode (November
-    /// 2026 — the black team's rows, points and score vanished in dark mode).
-    func displayColor(for scheme: ColorScheme) -> Color {
-        let hex = colorHex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
-        var value: UInt64 = 0
-        guard hex.count == 6, Scanner(string: hex).scanHexInt64(&value) else { return Color(hex: colorHex) }
-        let r = Double((value >> 16) & 0xFF) / 255, g = Double((value >> 8) & 0xFF) / 255, b = Double(value & 0xFF) / 255
-        let luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
-        if scheme == .dark && luminance < 0.18 { return Color(white: 0.78) }
-        if scheme == .light && luminance > 0.85 { return Color(white: 0.45) }
-        return Color(hex: colorHex)
-    }
-}

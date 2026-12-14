@@ -10,6 +10,7 @@ struct MainWindow: View {
     @SceneStorage("main.destination") private var storedDestination = ""
     @State private var columns: NavigationSplitViewVisibility = .all
     @Environment(\.controlActiveState) private var controlActiveState
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         NavigationSplitView(columnVisibility: $columns) {
@@ -48,6 +49,10 @@ struct MainWindow: View {
             guard MainWindowRegistry.lastActive === model, let route = note.object as? MacRoute else { return }
             if case .athlete(let id) = route { model.showAthlete(id) } else { model.go(.route(route)) }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .macOpenGameWindow)) { note in
+            guard MainWindowRegistry.lastActive === model, let route = note.object as? MacRoute else { return }
+            openWindow(value: route)
+        }
         .onChange(of: controlActiveState) { _, state in
             if state == .key { MainWindowRegistry.lastActive = model }
         }
@@ -82,6 +87,7 @@ struct MainWindow: View {
         case .place(let place): place.title
         case .route(.session(let id)): data.sessionEvents.first { $0.id == id }?.title ?? tr("Session", "课程")
         case .route(.athlete(let id)): data.students.first { $0.id == id }?.primaryDisplayName ?? tr("Athlete", "学员")
+        case .route(.game): tr("Game", "比赛")
         case nil: "HoopWise"
         }
     }
@@ -116,6 +122,8 @@ struct RouteView: View {
             SessionPage(sessionId: id)
         case .athlete(let id):
             AthleteWindow(studentId: id)
+        case .game(let session, let game):
+            GameWindow(sessionId: session, gameId: game)
         }
     }
 }

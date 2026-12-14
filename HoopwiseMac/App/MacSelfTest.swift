@@ -513,6 +513,55 @@ enum MacSelfTest {
             for r in made.reversed() { data.undoSessionCreation(r) }
             check("cleaned up", !data.sessionEvents.contains { $0.id == session.id })
 
+        case "game":
+            // A 3v3 in four quarters by points (to 10 a quarter) on a past
+            // session, scored through MacLiveGame — the window's own engine.
+            guard let session = data.sessionEvents.filter({ $0.startTime < Date() && $0.actualAttendeeIds.count >= 7 })
+                .max(by: { $0.startTime < $1.startTime }) else { log.append("FAIL no session with 7 present"); break }
+            let ids = Array(session.actualAttendeeIds.prefix(7))
+            var red = GameTeam(name: "Red", colorHex: "#E74C3C"); red.playerIds = Array(ids[0..<4]); red.starters = 3
+            var blue = GameTeam(name: "Blue", colorHex: "#3B82F6"); blue.playerIds = Array(ids[4..<7]); blue.starters = 3
+            var game = SessionGame(sessionId: session.id, gameNumber: (session.games.map(\.gameNumber).max() ?? 0) + 1,
+                                   gameType: .twoTeam, teams: [red, blue], durationMinutes: 8, basketValue: 2, status: .ready)
+            game.periods = GamePeriods(mode: .points, minutes: 10, points: 10)
+            data.appendSessionGame(toSessionId: session.id, game: game)
+            let live = MacLiveGame(game: game, sessionId: session.id, data: data)
+            func stored() -> SessionGame? { data.sessionEvents.first { $0.id == session.id }?.games.first { $0.id == game.id } }
+            let t0 = Date()
+            live.toggleClock()
+            live.tick(now: t0.addingTimeInterval(0.01))
+            live.tick(now: t0.addingTimeInterval(30.2))
+            check("clock ran 30 s (\(live.timerSeconds))", live.timerSeconds == 30)
+            var basket = GameStatAction(playerId: ids[0], teamId: red.id, kind: .points(2)); basket.assistId = ids[1]
+            live.log(basket)
+            check("basket + assist", live.game.score(for: red.id) == 2 && live.game.stats(for: ids[1])?.assists == 1)
+            check("plus-minus to the floor", live.game.plusMinus?[ids[0]] == 2 && live.game.plusMinus?[ids[4]] == -2)
+            live.basketValue = 3
+            live.log(GameStatAction(playerId: ids[4], teamId: blue.id, kind: .miss))
+            check("a miss of 3 opens Rebound?", live.reboundOpen && live.game.events?.last?.shotValue == 3 && live.game.tracksShots == true)
+            check("value back to standard", live.basketValue == 2)
+            live.log(GameStatAction(playerId: ids[1], teamId: red.id, kind: .rebound))
+            check("rebound closes it", !live.reboundOpen)
+            var steal = GameStatAction(playerId: ids[5], teamId: blue.id, kind: .steal); steal.counterpartId = ids[2]; steal.counterpartTeamId = red.id
+            live.log(steal)
+            check("steal + their turnover", live.game.stats(for: ids[5])?.steals == 1 && live.game.stats(for: ids[2])?.turnovers == 1)
+            live.undo()
+            check("undo takes the steal back", live.game.stats(for: ids[5])?.steals ?? 0 == 0 && live.game.stats(for: ids[2])?.turnovers ?? 0 == 0)
+            for _ in 0..<4 { live.log(GameStatAction(playerId: ids[0], teamId: red.id, kind: .points(2))) }
+            check("10 points ends Q1 (clock stopped)", !live.running && live.game.quarterEnds?.first?.quarter == 1 && live.quarter == 2)
+            live.substitute(in: ids[3], out: ids[2], team: red.id)
+            check("sub: the bench player on the floor", Array(live.game.teams[0].playerIds.prefix(3)).contains(ids[3]))
+            live.flush()
+            check("written to the store", stored()?.score(for: red.id) == 10 && stored()?.events?.count == live.game.events?.count)
+            live.endGame()
+            check("end game: Red won", stored()?.winningTeamId == red.id && stored()?.status == .completed)
+            let next = live.startNextGame(onCourt: [red.id, blue.id], number: game.gameNumber + 1)
+            let storedNext = data.sessionEvents.first { $0.id == session.id }?.games.first { $0.id == next.id }
+            check("next game made, same teams and quarters", storedNext?.teams.count == 2 && storedNext?.periods == game.periods && storedNext?.status == .ready)
+            data.deleteSessionGame(inSessionId: session.id, gameId: next.id)
+            data.deleteSessionGame(inSessionId: session.id, gameId: game.id)
+            check("cleaned up", stored() == nil)
+
         case "shotchart":
             // The ten-zone map from sample numbers, drawn into ~/HoopwiseEvidence
             // (the demo season logs no tracked shooting).

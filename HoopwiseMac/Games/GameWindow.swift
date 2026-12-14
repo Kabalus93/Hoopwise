@@ -1,0 +1,722 @@
+import SwiftUI
+import Combine
+
+// THE LIVE GAME WINDOW (SPEC.md §4.4; LEDGER LIV-*). Scoreboard and clock on
+// top, the two teams' floors with the stat island between, the benches, a
+// footer saying what just happened or what is being typed.
+//
+// POINTER (the court board's gestures, CourtGesture shared): click a card =
+// a miss (Tap = miss) or a basket (Classic); press and hold until the card
+// fills = a basket; drag onto a teammate = basket + assist, onto an opponent
+// = they stole it; a click while "Rebound?" is open = the rebound; drag an
+// island chip onto a player; drag a bench player onto a floor player = sub.
+// KEYS (Linear): each floor player has a number (left 1–5, right 6–0); type
+// it, then ⏎ basket · M miss · R rebound · S steal · B block · T turnover ·
+// F foul · A + a number = basket with that assist. ⌥1–3 = basket value,
+// Space = clock, ⌘Z = undo, Esc cancels.
+
+struct GameWindow: View {
+    @EnvironmentObject private var data: DataManager
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openWindow) private var openWindow
+    let sessionId: UUID
+    let gameId: UUID
+
+    @State private var live: MacLiveGame?
+    @State private var selected: UUID?
+    @State private var awaitingAssist = false
+    @State private var frames: [UUID: CGRect] = [:]
+    @State private var choosingNext = false
+    @State private var confirmReset = false
+    @State private var confirmDelete = false
+    @State private var historyShown = false
+    @FocusState private var focused: Bool
+    @AppStorage(GameScoringSettings.schemeKey) private var schemeRaw = GameScoringScheme.tapMiss.rawValue
+
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+    private let tick = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
+
+    var body: some View {
+        Group {
+            if let live {
+                board(live)
+            } else {
+                ContentUnavailableView(tr("No Game", "没有比赛"), systemImage: "sportscourt",
+                                       description: Text(tr("This game was deleted.", "这场比赛已被删除。")))
+            }
+        }
+        .frame(minWidth: 900, minHeight: 600)
+        .onAppear(perform: load)
+        .onDisappear { live?.flush() }
+        .onReceive(tick) { _ in live?.tick() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.willResignActiveNotification)) { _ in live?.flush() }
+    }
+
+    private func load() {
+        guard live == nil,
+              let session = data.sessionEvents.first(where: { $0.id == sessionId }),
+              let game = session.games.first(where: { $0.id == gameId }) else { return }
+        live = MacLiveGame(game: game, sessionId: sessionId, data: data)
+        focused = true
+    }
+
+    // MARK: Board
+
+    private func board(_ live: MacLiveGame) -> some View {
+        let teams = live.game.teamsForScoring
+        return VStack(spacing: 0) {
+            Scoreboard(live: live)
+            Divider()
+            if live.game.gameType.isIndividual {
+                BattleRoyalList(live: live)
+            } else {
+                HStack(alignment: .top, spacing: 0) {
+                    if let left = teams.first {
+                        TeamPanel(live: live, team: left, keyBase: 1, selected: $selected, frames: $frames,
+                                  act: { act($0, on: $1, team: left.id) })
+                    }
+                    StatIsland(scheme: GameScoringScheme(rawValue: schemeRaw) ?? .tapMiss)
+                    if teams.count > 1 {
+                        let right = teams[1]
+                        TeamPanel(live: live, team: right, keyBase: 6, selected: $selected, frames: $frames,
+                                  act: { act($0, on: $1, team: right.id) })
+                    }
+                }
+                .coordinateSpace(name: "court")
+                .padding(14)
+            }
+            Spacer(minLength: 0)
+            Divider()
+            footer(live)
+        }
+        .focusable()
+        .focusEffectDisabled()
+        .focused($focused)
+        .onKeyPress(phases: .down) { press in key(press, live) }
+        .toolbar { toolbar(live) }
+        .navigationTitle(live.game.gameType.isIndividual ? tr("Battle Royal \(live.game.gameNumber)", "混战 \(live.game.gameNumber)")
+                                                          : tr("Game \(live.game.gameNumber)", "第 \(live.game.gameNumber) 场"))
+        .sheet(isPresented: $choosingNext) { NextTeamsSheet(live: live) { picked in next(live, picked) } }
+        .sheet(isPresented: $historyShown) { GameHistoryList(live: live) }
+        .confirmationDialog(tr("Reset this game?", "重置这场比赛？"), isPresented: $confirmReset, titleVisibility: .visible) {
+            Button(tr("Reset Game", "重置比赛"), role: .destructive) { live.resetGame() }
+        } message: {
+            Text(tr("Scores, every player's stats, the history and the clock go back to zero. Teams and lineups stay.",
+                    "比分、所有球员数据、记录和时钟都会清零。队伍和阵容保留。"))
+        }
+        .confirmationDialog(tr("Delete this game?", "删除这场比赛？"), isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button(tr("Delete Game", "删除比赛"), role: .destructive) {
+                data.deleteSessionGame(inSessionId: sessionId, gameId: gameId)
+                self.live = nil
+                dismiss()
+            }
+        } message: {
+            Text(tr("The game and all its stats are removed. This can't be undone.", "这场比赛和它的所有数据都会删除，无法恢复。"))
+        }
+    }
+
+    // MARK: Pointer and chips
+
+    /// A press on a card, a chip dropped on it, or a bench player dropped on it.
+    enum CardEvent {
+        case press(moved: Bool, held: Bool, end: CGPoint)
+        case chip(GameStatAction.Kind)
+        case sub(UUID)
+    }
+
+    private func act(_ event: CardEvent, on player: UUID, team: UUID) {
+        guard let live else { return }
+        switch event {
+        case .press(let moved, let held, let end):
+            let target = frames.first { $0.key != player && $0.value.contains(end) }.flatMap { hit -> (player: UUID, team: UUID)? in
+                guard let t = live.game.teams.first(where: { $0.playerIds.contains(hit.key) }) else { return nil }
+                return (hit.key, t.id)
+            }
+            let outcome = CourtGesture.outcome(scheme: GameScoringScheme(rawValue: schemeRaw) ?? .tapMiss,
+                                               moved: moved, held: held, team: team, target: target,
+                                               reboundOpen: live.reboundOpen)
+            switch outcome {
+            case .bucket(let assist):
+                var a = GameStatAction(playerId: player, teamId: team, kind: .points(live.basketValue))
+                a.assistId = assist
+                live.log(a)
+            case .steal(let by, let byTeam):
+                var a = GameStatAction(playerId: by, teamId: byTeam, kind: .steal)
+                a.counterpartId = player; a.counterpartTeamId = team
+                live.log(a)
+            case .lost(let to):
+                var a = GameStatAction(playerId: player, teamId: team, kind: .turnover)
+                a.counterpartTeamId = to
+                live.log(a)
+            case .miss: live.log(GameStatAction(playerId: player, teamId: team, kind: .miss))
+            case .rebound: live.log(GameStatAction(playerId: player, teamId: team, kind: .rebound))
+            case .nothing: break
+            }
+            selected = player
+        case .chip(let kind):
+            live.log(GameStatAction(playerId: player, teamId: team, kind: kind))
+        case .sub(let incoming):
+            live.substitute(in: incoming, out: player, team: team)
+        }
+        focused = true
+    }
+
+    // MARK: Keys
+
+    /// Floor players in key order: left team 1–5, right team 6–0.
+    private func keyed(_ live: MacLiveGame) -> [Character: (player: UUID, team: UUID)] {
+        var out: [Character: (UUID, UUID)] = [:]
+        let keys: [Character] = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+        for (side, team) in live.game.teamsForScoring.prefix(2).enumerated() {
+            let floor = team.playerIds.prefix(live.game.onCourtCount(of: team))
+            for (i, id) in floor.prefix(5).enumerated() { out[keys[side * 5 + i]] = (id, team.id) }
+        }
+        return out
+    }
+
+    private func key(_ press: KeyPress, _ live: MacLiveGame) -> KeyPress.Result {
+        guard press.modifiers.subtracting([.shift, .numericPad]).isEmpty else { return .ignored }
+        if press.key == .escape { selected = nil; awaitingAssist = false; live.closeRebound(); return .handled }
+        let map = keyed(live)
+        let c = press.characters.lowercased().first ?? " "
+        if let hit = map[c] {
+            if awaitingAssist, let shooter = selected, let shooterTeam = teamOf(shooter, live) {
+                var a = GameStatAction(playerId: shooter, teamId: shooterTeam, kind: .points(live.basketValue))
+                if hit.team == shooterTeam, hit.player != shooter { a.assistId = hit.player }
+                live.log(a)
+                awaitingAssist = false
+            } else if live.reboundOpen, selected == nil || selected == hit.player {
+                selected = hit.player
+            } else {
+                selected = hit.player
+            }
+            return .handled
+        }
+        guard let player = selected, let team = teamOf(player, live) else { return .ignored }
+        switch press.key {
+        case .return: live.log(GameStatAction(playerId: player, teamId: team, kind: .points(live.basketValue))); return .handled
+        default: break
+        }
+        switch c {
+        case "m": live.log(GameStatAction(playerId: player, teamId: team, kind: .miss))
+        case "r": live.log(GameStatAction(playerId: player, teamId: team, kind: .rebound))
+        case "s": live.log(GameStatAction(playerId: player, teamId: team, kind: .steal))
+        case "b": live.log(GameStatAction(playerId: player, teamId: team, kind: .block))
+        case "t": live.log(GameStatAction(playerId: player, teamId: team, kind: .turnover))
+        case "f": live.log(GameStatAction(playerId: player, teamId: team, kind: .foul))
+        case "a": awaitingAssist = true
+        default: return .ignored
+        }
+        return .handled
+    }
+
+    private func finalLine(_ live: MacLiveGame) -> String {
+        let scores = live.game.teamsForScoring.map { "\(GameTeam.localizedColorName($0.name)) \(live.game.score(for: $0.id))" }
+            .joined(separator: " – ")
+        let winner = live.game.winningTeamId.flatMap { id in live.game.teams.first { $0.id == id } }
+        let won = winner.map { tr(" · \(GameTeam.localizedColorName($0.name)) won", " · \(GameTeam.localizedColorName($0.name))获胜") } ?? ""
+        return tr("Final · ", "终场 · ") + scores + won + tr(" · Next Game starts another", " · 点“下一场”开始新比赛")
+    }
+
+    private func teamOf(_ player: UUID, _ live: MacLiveGame) -> UUID? {
+        live.game.teams.first { $0.playerIds.contains(player) }?.id
+    }
+
+    // MARK: Footer and toolbar
+
+    private func footer(_ live: MacLiveGame) -> some View {
+        HStack(spacing: 12) {
+            Group {
+                if awaitingAssist, let s = selected {
+                    Text(tr("\(live.name(s)) scores · type the passer's number (Esc cancels)", "\(live.name(s)) 得分 · 输入传球人的号码（Esc 取消）"))
+                        .foregroundStyle(Color.accentColor)
+                } else if live.reboundOpen {
+                    Text(tr("Rebound? Click the player who got it (or type their number, then R)", "篮板？点击抢到的球员（或输入号码再按 R）"))
+                        .foregroundStyle(.orange)
+                } else if let s = selected {
+                    Text(tr("\(live.name(s)) · ⏎ basket  M miss  R reb  A assist  S steal  B block  T turnover  F foul",
+                            "\(live.name(s)) · ⏎ 得分  M 不中  R 篮板  A 助攻  S 抢断  B 盖帽  T 失误  F 犯规"))
+                        .foregroundStyle(.secondary)
+                } else if live.game.status == .completed {
+                    Text(finalLine(live)).foregroundStyle(.secondary)
+                } else if let m = live.message {
+                    Text(m)
+                } else if let last = live.game.events?.last {
+                    Text(live.describe(last)).foregroundStyle(.secondary)
+                } else {
+                    Text(tr("Space starts the clock · click a player for a miss, hold for a basket, drag to a teammate for an assist · or type their number",
+                            "空格开始计时 · 点击球员记不中，按住记得分，拖到队友记助攻 · 也可以输入号码"))
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier("live.last")
+            Button(tr("History", "记录")) { historyShown = true }
+                .disabled((live.game.events ?? []).isEmpty)
+            Button { live.undo() } label: { Label(tr("Undo", "撤销"), systemImage: "arrow.uturn.backward") }
+                .keyboardShortcut("z")
+                .disabled((live.game.events ?? []).isEmpty)
+                .accessibilityIdentifier("live.undo")
+        }
+        .padding(.horizontal, 16).padding(.vertical, 10)
+    }
+
+    @ToolbarContentBuilder
+    private func toolbar(_ live: MacLiveGame) -> some ToolbarContent {
+        ToolbarItemGroup(placement: .primaryAction) {
+            Button(tr("Next Game", "下一场")) {
+                if live.game.teams.count <= max(2, live.game.gameType.requiredTeams) {
+                    next(live, live.game.teams.map(\.id))
+                } else {
+                    choosingNext = true
+                }
+            }
+            .accessibilityIdentifier("live.nextGame")
+            Button(tr("End Game", "结束比赛")) { live.endGame() }
+                .disabled(live.game.status == .completed)
+            Menu {
+                Picker(tr("A click on a player", "点击球员"), selection: $schemeRaw) {
+                    Text(tr("Is a miss (hold for a basket)", "记不中（按住记得分）")).tag(GameScoringScheme.tapMiss.rawValue)
+                    Text(tr("Is a basket (Classic)", "记得分（经典）")).tag(GameScoringScheme.classic.rawValue)
+                }
+                Divider()
+                Button(tr("Reset Clock", "重置时钟")) { live.resetClock() }
+                if live.game.periods?.mode == .time {
+                    Button(tr("End Q\(live.quarter) Now", "现在结束第\(live.quarter)节")) { live.endQuarterNow() }
+                }
+                Button(tr("Game History…", "比赛记录…")) { historyShown = true }
+                Divider()
+                Button(tr("Reset Game…", "重置比赛…")) { confirmReset = true }
+                Button(tr("Delete Game…", "删除比赛…"), role: .destructive) { confirmDelete = true }
+            } label: {
+                Label(tr("More", "更多"), systemImage: "ellipsis.circle")
+            }
+            .accessibilityIdentifier("live.more")
+        }
+    }
+
+    private func next(_ live: MacLiveGame, _ onCourt: [UUID]) {
+        let number = (data.sessionEvents.first { $0.id == sessionId }?.games.map(\.gameNumber).max() ?? live.game.gameNumber) + 1
+        let made = live.startNextGame(onCourt: onCourt, number: number)
+        openWindow(value: MacRoute.game(session: sessionId, game: made.id))
+        dismiss()
+    }
+}
+
+// MARK: - Scoreboard
+
+private struct Scoreboard: View {
+    let live: MacLiveGame
+    @Environment(\.colorScheme) private var scheme
+    @State private var typing: UUID?
+    @State private var typed = ""
+
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    var body: some View {
+        let teams = live.game.teamsForScoring
+        HStack(alignment: .center, spacing: 18) {
+            if let a = teams.first { side(a, trailing: false) }
+            VStack(spacing: 6) {
+                Button { live.toggleClock() } label: {
+                    VStack(spacing: 2) {
+                        Text(live.clockText).font(.system(size: 44, weight: .semibold, design: .rounded)).monospacedDigit()
+                            .foregroundStyle(live.running ? Color.primary : Color.secondary)
+                        Text(live.game.status == .completed ? tr("FINAL", "终场")
+                             : live.running ? tr("LIVE · SPACE TO PAUSE", "进行中 · 空格暂停")
+                             : tr("PAUSED · SPACE TO PLAY", "暂停 · 空格开始"))
+                            .font(.caption2.weight(.semibold)).foregroundStyle(live.running ? Color.green : Color.orange)
+                    }
+                    .frame(width: 240)
+                }
+                .buttonStyle(.plain)
+                .keyboardShortcut(.space, modifiers: [])
+                .disabled(live.game.status == .completed)
+                .accessibilityIdentifier("live.clock")
+                if let p = live.game.periods {
+                    Text(p.mode == .points ? "Q\(live.quarter) · \(tr("to", "到")) \(min(live.quarter, p.count) * p.points)" : "Q\(min(live.quarter, p.count))")
+                        .font(.caption.weight(.semibold)).padding(.horizontal, 8).padding(.vertical, 2)
+                        .background(Color.secondary.opacity(0.15), in: Capsule())
+                        .accessibilityIdentifier("live.period")
+                }
+                valueStrip
+            }
+            if teams.count > 1 { side(teams[1], trailing: true) }
+        }
+        .padding(.horizontal, 20).padding(.vertical, 12)
+    }
+
+    private func side(_ team: GameTeam, trailing: Bool) -> some View {
+        let colour = team.displayColor(for: scheme)
+        let fouls = live.game.teamFouls(team.id)
+        return HStack(spacing: 14) {
+            if trailing { score(team, colour) }
+            VStack(alignment: trailing ? .leading : .trailing, spacing: 4) {
+                HStack(spacing: 6) {
+                    Circle().fill(colour).frame(width: 12, height: 12)
+                    Text(GameTeam.localizedColorName(team.name)).font(.title2.weight(.semibold))
+                }
+                if live.game.countsFouls {
+                    Text(tr("Team fouls \(fouls)", "全队犯规 \(fouls)"))
+                        .font(.caption).foregroundStyle(fouls >= GameScoringSettings.teamFoulPenalty ? Color.red : fouls >= 4 ? Color.orange : Color.secondary)
+                }
+                if team.wins + team.losses > 0 {
+                    Text("\(team.wins)–\(team.losses)").font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                }
+            }
+            if !trailing { score(team, colour) }
+        }
+        .frame(maxWidth: .infinity, alignment: trailing ? .leading : .trailing)
+    }
+
+    @ViewBuilder
+    private func score(_ team: GameTeam, _ colour: Color) -> some View {
+        let value = live.game.score(for: team.id)
+        if team.playerIds.isEmpty {
+            // A team with no players in the app (a Game Day opponent): a pad.
+            VStack(spacing: 4) {
+                Button { typed = "\(value)"; typing = team.id } label: {
+                    Text("\(value)").font(.system(size: 56, weight: .bold, design: .rounded)).monospacedDigit()
+                }
+                .buttonStyle(.plain)
+                .help(tr("Type their score", "输入对方得分"))
+                .popover(isPresented: Binding(get: { typing == team.id }, set: { if !$0 { typing = nil } })) {
+                    HStack {
+                        TextField(tr("Score", "得分"), text: $typed).frame(width: 80).onSubmit { commit(team.id) }
+                        Button(tr("Set", "确定")) { commit(team.id) }.keyboardShortcut(.defaultAction)
+                    }
+                    .padding(12)
+                }
+                .accessibilityIdentifier("live.opponent.score")
+                HStack(spacing: 4) {
+                    ForEach(1...3, id: \.self) { n in
+                        Button("+\(n)") { live.typeScore(team.id, value + n) }.controlSize(.small)
+                    }
+                    Button("−1") { live.typeScore(team.id, max(0, value - 1)) }.controlSize(.small)
+                }
+                .disabled(live.game.status == .completed)
+            }
+        } else {
+            Text("\(value)").font(.system(size: 56, weight: .bold, design: .rounded)).monospacedDigit()
+                .foregroundStyle(team.colorHex.isEmpty ? Color.primary : colour)
+                .accessibilityIdentifier("live.court.score")
+        }
+    }
+
+    private func commit(_ team: UUID) {
+        if let v = Int(typed.trimmingCharacters(in: .whitespaces)), v >= 0 { live.typeScore(team, v) }
+        typing = nil
+    }
+
+    private var valueStrip: some View {
+        HStack(spacing: 6) {
+            ForEach(1...3, id: \.self) { v in
+                Button {
+                    live.basketValue = v
+                } label: {
+                    Text("+\(v)").font(.headline).frame(width: 46, height: 26)
+                        .background(live.basketValue == v ? Color.accentColor : Color.secondary.opacity(0.15), in: RoundedRectangle(cornerRadius: 7))
+                        .foregroundStyle(live.basketValue == v ? Color.white : Color.primary)
+                        .overlay(alignment: .bottom) {
+                            if live.game.basketValue == v { Capsule().fill(Color.primary.opacity(0.5)).frame(width: 14, height: 2).offset(y: 4) }
+                        }
+                }
+                .buttonStyle(.plain)
+                .keyboardShortcut(KeyEquivalent(Character("\(v)")), modifiers: .option)
+                .help(tr("The next basket counts \(v) (⌥\(v))", "下一个进球算 \(v) 分（⌥\(v)）"))
+                .accessibilityIdentifier("live.value.\(v)")
+            }
+        }
+    }
+}
+
+// MARK: - Team panel
+
+private struct TeamPanel: View {
+    @EnvironmentObject private var data: DataManager
+    let live: MacLiveGame
+    let team: GameTeam
+    let keyBase: Int
+    @Binding var selected: UUID?
+    @Binding var frames: [UUID: CGRect]
+    let act: (GameWindow.CardEvent, UUID) -> Void
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let onCourt = live.game.onCourtCount(of: team)
+        let floor = Array(team.playerIds.prefix(onCourt))
+        let bench = live.game.commonBench ?? Array(team.playerIds.dropFirst(onCourt))
+        VStack(alignment: .leading, spacing: 8) {
+            if team.playerIds.isEmpty {
+                Text(tr("Their score is kept on the pad above.", "对方得分记在上面的计分板。"))
+                    .foregroundStyle(.secondary).frame(maxWidth: .infinity, minHeight: 120)
+            }
+            ForEach(Array(floor.enumerated()), id: \.element) { i, id in
+                PlayerCard(live: live, player: id, team: team, number: (keyBase + i) % 10,
+                           selected: selected == id, frames: $frames, act: { act($0, id) })
+            }
+            if !bench.isEmpty {
+                Text(tr("BENCH", "替补")).font(.caption2.weight(.semibold)).foregroundStyle(.secondary).padding(.top, 4)
+                ScrollView(.horizontal) {
+                    HStack(spacing: 10) {
+                        ForEach(bench, id: \.self) { id in benchPlayer(id, floor: floor) }
+                    }
+                }
+                .scrollIndicators(.never)
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func benchPlayer(_ id: UUID, floor: [UUID]) -> some View {
+        Menu {
+            Section(tr("\(live.name(id)) in for…", "\(live.name(id)) 换下…")) {
+                ForEach(floor, id: \.self) { out in
+                    Button(live.name(out)) { live.substitute(in: id, out: out, team: team.id) }
+                }
+            }
+        } label: {
+            VStack(spacing: 2) {
+                GamePersonAvatar(id: id, size: 34)
+                Text(live.name(id)).font(.caption2).lineLimit(1).frame(width: 64)
+            }
+        }
+        .menuStyle(.button).buttonStyle(.plain).fixedSize()
+        .draggable("sub:\(id.uuidString)")
+        .help(tr("Drag onto a player on the floor, or click to choose", "拖到场上球员，或点击选择"))
+        .accessibilityIdentifier("live.bench.player")
+    }
+}
+
+private struct PlayerCard: View {
+    @EnvironmentObject private var data: DataManager
+    let live: MacLiveGame
+    let player: UUID
+    let team: GameTeam
+    let number: Int
+    let selected: Bool
+    @Binding var frames: [UUID: CGRect]
+    let act: (GameWindow.CardEvent) -> Void
+    @Environment(\.colorScheme) private var scheme
+    @State private var pressStart: Date?
+    @State private var targeted = false
+
+    var body: some View {
+        let stats = live.game.stats(for: player)
+        let colour = team.displayColor(for: scheme)
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: pressStart == nil)) { context in
+            let fill = pressStart.map { min(1, context.date.timeIntervalSince($0) / GameScoringSettings.hold) } ?? 0
+            HStack(spacing: 12) {
+                Text("\(number)").font(.system(.title3, design: .rounded).weight(.bold)).monospacedDigit()
+                    .frame(width: 26, height: 26).background(Color.secondary.opacity(0.18), in: RoundedRectangle(cornerRadius: 6))
+                GamePersonAvatar(id: player, size: 46)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(live.name(player)).font(.headline).lineLimit(1)
+                    Text(figures(stats)).font(.caption).foregroundStyle(.secondary).monospacedDigit().lineLimit(1)
+                }
+                Spacer()
+                Text("\(stats?.points ?? 0)").font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
+                if fill >= 1 {
+                    Label("+\(live.basketValue)", systemImage: "checkmark").font(.headline).foregroundStyle(.green)
+                }
+            }
+            .padding(10)
+            .background {
+                ZStack(alignment: .leading) {
+                    RoundedRectangle(cornerRadius: 12).fill(colour.opacity(0.16))
+                    GeometryReader { geo in
+                        RoundedRectangle(cornerRadius: 12).fill(Color.green.opacity(0.35)).frame(width: geo.size.width * fill)
+                    }
+                }
+            }
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(selected ? Color.accentColor : targeted ? Color.orange : colour.opacity(0.5),
+                                                               lineWidth: selected || targeted ? 2.5 : 1))
+        }
+        .contentShape(Rectangle())
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("court")) } action: { frames[player] = $0 }
+        .gesture(
+            DragGesture(minimumDistance: 0, coordinateSpace: .named("court"))
+                .onChanged { _ in if pressStart == nil { pressStart = Date() } }
+                .onEnded { g in
+                    let held = pressStart.map { Date().timeIntervalSince($0) >= GameScoringSettings.hold } ?? false
+                    let moved = hypot(g.translation.width, g.translation.height) > CourtGesture.dragThreshold
+                    pressStart = nil
+                    act(.press(moved: moved, held: held, end: g.location))
+                })
+        .dropDestination(for: String.self) { items, _ in
+            guard let item = items.first else { return false }
+            if item.hasPrefix("sub:"), let id = UUID(uuidString: String(item.dropFirst(4))) { act(.sub(id)); return true }
+            if let kind = StatIsland.kind(item) { act(.chip(kind)); return true }
+            return false
+        } isTargeted: { targeted = $0 }
+        .disabled(live.game.status == .completed)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(number), \(live.name(player)), \(stats?.points ?? 0)")
+        .accessibilityIdentifier("live.card")
+    }
+
+    private func figures(_ s: SessionPlayerStats?) -> String {
+        guard let s else { return "—" }
+        var parts: [String] = []
+        if let shot = live.game.shooting(for: player) { parts.append("FG \(shot.made)/\(shot.attempts)") }
+        if s.rebounds > 0 { parts.append("\(s.rebounds) REB") }
+        if s.assists > 0 { parts.append("\(s.assists) AST") }
+        if s.steals > 0 { parts.append("\(s.steals) STL") }
+        if s.blocks > 0 { parts.append("\(s.blocks) BLK") }
+        if s.turnovers > 0 { parts.append("\(s.turnovers) TO") }
+        if s.fouls > 0 { parts.append("\(s.fouls) PF") }
+        return parts.isEmpty ? "—" : parts.joined(separator: " · ")
+    }
+}
+
+/// A player's photo in a game: an athlete's avatar, or a coach's initials.
+struct GamePersonAvatar: View {
+    @EnvironmentObject private var data: DataManager
+    let id: UUID
+    var size: CGFloat = 32
+
+    var body: some View {
+        if let s = data.students.first(where: { $0.id == id }) {
+            AthleteAvatar(student: s, size: size)
+        } else {
+            let name = data.staffCoaches.first { $0.id == id }?.name ?? "?"
+            Circle().fill(Color.gray.opacity(0.5)).frame(width: size, height: size)
+                .overlay(Text(String(name.prefix(1))).font(.system(size: size * 0.4, weight: .semibold)).foregroundStyle(.white))
+        }
+    }
+}
+
+// MARK: - The stat island
+
+private struct StatIsland: View {
+    let scheme: GameScoringScheme
+
+    static let chips: [(id: String, title: String, kind: GameStatAction.Kind, colour: Color)] = [
+        ("miss", tr("MISS", "不中"), .miss, .red),
+        ("rebound", tr("REB", "篮板"), .rebound, .blue),
+        ("block", tr("BLK", "盖帽"), .block, .purple),
+        ("steal", tr("STL", "抢断"), .steal, .orange),
+        ("turnover", tr("TO", "失误"), .turnover, .gray),
+        ("foul", tr("FOUL", "犯规"), .foul, .pink),
+    ]
+
+    static func kind(_ payload: String) -> GameStatAction.Kind? {
+        guard payload.hasPrefix("chip:") else { return nil }
+        let id = String(payload.dropFirst(5))
+        return chips.first { $0.id == id }?.kind
+    }
+
+    var body: some View {
+        VStack(spacing: 10) {
+            ForEach(Self.chips.filter { $0.id != "miss" || scheme == .classic }, id: \.id) { chip in
+                Text(chip.title).font(.caption.weight(.bold)).foregroundStyle(chip.colour)
+                    .frame(width: 54, height: 40)
+                    .background(chip.colour.opacity(0.15), in: RoundedRectangle(cornerRadius: 10))
+                    .draggable("chip:\(chip.id)") {
+                        Text(chip.title).font(.caption.weight(.bold)).padding(8)
+                            .background(chip.colour.opacity(0.3), in: RoundedRectangle(cornerRadius: 8))
+                    }
+                    .help(tr("Drag onto a player", "拖到球员身上"))
+                    .accessibilityIdentifier("live.chip.\(chip.id)")
+            }
+        }
+        .padding(.horizontal, 12).padding(.top, 8)
+        .accessibilityIdentifier("live.island")
+    }
+}
+
+// MARK: - Battle Royal
+
+private struct BattleRoyalList: View {
+    let live: MacLiveGame
+
+    var body: some View {
+        let ranked = live.game.playerStats.sorted { $0.points > $1.points }
+        List(Array(ranked.enumerated()), id: \.element.playerId) { i, s in
+            HStack(spacing: 12) {
+                Text("\(i + 1)").monospacedDigit().foregroundStyle(.secondary).frame(width: 24)
+                GamePersonAvatar(id: s.playerId, size: 34)
+                Text(live.name(s.playerId)).font(.headline)
+                Spacer()
+                Text("\(s.points)").font(.title2.weight(.bold)).monospacedDigit()
+                ForEach(1...3, id: \.self) { n in
+                    Button("+\(n)") { live.log(GameStatAction(playerId: s.playerId, teamId: s.teamId, kind: .points(n))) }
+                }
+                Button(tr("REB", "篮板")) { live.log(GameStatAction(playerId: s.playerId, teamId: s.teamId, kind: .rebound)) }
+                Button(tr("STL", "抢断")) { live.log(GameStatAction(playerId: s.playerId, teamId: s.teamId, kind: .steal)) }
+                Button(tr("BLK", "盖帽")) { live.log(GameStatAction(playerId: s.playerId, teamId: s.teamId, kind: .block)) }
+            }
+            .disabled(live.game.status == .completed)
+        }
+    }
+}
+
+// MARK: - Next game and history
+
+private struct NextTeamsSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let live: MacLiveGame
+    let start: ([UUID]) -> Void
+    @State private var picked: Set<UUID> = []
+
+    var body: some View {
+        let need = max(2, live.game.gameType.requiredTeams)
+        VStack(alignment: .leading, spacing: 12) {
+            Text(tr("Who plays next?", "下一场谁上？")).font(.headline)
+            Text(tr("Pick \(need) · this game ends and is saved", "选 \(need) 队 · 这一场会结束并保存")).foregroundStyle(.secondary)
+            ForEach(live.game.teams) { team in
+                Toggle(isOn: Binding(get: { picked.contains(team.id) },
+                                     set: { on in if on { picked.insert(team.id) } else { picked.remove(team.id) } })) {
+                    HStack {
+                        Circle().fill(Color(hex: team.colorHex)).frame(width: 10, height: 10)
+                        Text(GameTeam.localizedColorName(team.name))
+                        Text("\(team.wins)–\(team.losses)").foregroundStyle(.secondary).monospacedDigit()
+                    }
+                }
+                .disabled(!picked.contains(team.id) && picked.count >= need)
+            }
+            HStack {
+                Spacer()
+                Button(tr("Cancel", "取消"), role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
+                Button(tr("Start Game \(live.game.gameNumber + 1)", "开始第 \(live.game.gameNumber + 1) 场")) {
+                    let order = live.game.teams.map(\.id).filter(picked.contains)
+                    dismiss()
+                    start(order)
+                }
+                .keyboardShortcut(.defaultAction)
+                .disabled(picked.count != need)
+                .accessibilityIdentifier("live.next.start")
+            }
+        }
+        .padding(20)
+        .frame(width: 380)
+        .onAppear { picked = Set(live.game.suggestedNextTeams()) }
+    }
+}
+
+private struct GameHistoryList: View {
+    @Environment(\.dismiss) private var dismiss
+    let live: MacLiveGame
+
+    var body: some View {
+        VStack(spacing: 0) {
+            List(Array((live.game.events ?? []).enumerated().reversed()), id: \.offset) { _, e in
+                HStack {
+                    Text(e.clock.map { String(format: "%d:%02d", $0 / 60, $0 % 60) } ?? "—").monospacedDigit()
+                        .foregroundStyle(.secondary).frame(width: 50, alignment: .leading)
+                    if let p = e.period { Text("Q\(p)").foregroundStyle(.secondary).frame(width: 28) }
+                    Text(live.describe(e))
+                }
+            }
+            Divider()
+            HStack {
+                Text(tr("Undo (⌘Z) takes back the newest.", "撤销（⌘Z）会去掉最新的一条。")).font(.caption).foregroundStyle(.secondary)
+                Spacer()
+                Button(tr("Done", "完成")) { dismiss() }.keyboardShortcut(.defaultAction)
+            }
+            .padding(12)
+        }
+        .frame(width: 460, height: 480)
+    }
+}

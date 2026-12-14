@@ -5,6 +5,8 @@ import SwiftUI
 enum MacRoute: Hashable, Codable {
     case session(UUID)
     case athlete(UUID)
+    /// A game being scored (its own window, full-screen capable).
+    case game(session: UUID, game: UUID)
 
     /// The shared deep-link route, when there is one built on the Mac.
     init?(_ route: AppRoute) {
