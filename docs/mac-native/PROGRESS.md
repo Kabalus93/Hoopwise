@@ -85,9 +85,11 @@ commit that builds and passes (D7).
   Evidence launches now use `open -g` so the dev copy never takes the front.
 - Fifth commit: Restore Earlier Version (table of versions, restore asks,
   shooting results alone). Self-test versions passes.
+- Sixth commit: the make-up offer after a skip (alert on the last key main
+  window; its words shared). Self-test makeup passes.
 - Still open on this screen (next commits): Games tab (with the live game,
   Q2 order), Quick Peep (Space on a roster
   row), coaches on the roster, roll-call photo, Print Player
-  Cards, session photos, make-up offer, the plan's special cards (Guide bar
+  Cards, session photos, the plan's special cards (Guide bar
   with sheet/checks/rating, team practice, game plan, game prep, assessment,
   clips + coaching player, tracked drills and the shooting station).

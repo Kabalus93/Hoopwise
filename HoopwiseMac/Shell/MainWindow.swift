@@ -51,6 +51,16 @@ struct MainWindow: View {
         .onChange(of: controlActiveState) { _, state in
             if state == .key { MainWindowRegistry.lastActive = model }
         }
+        // After a skip, the class's plans moved on: offer the make-up
+        // session (one window asks — the one that was key last).
+        .alert(tr("Add a make-up session?", "要补一节课吗？"), isPresented: Binding(
+            get: { data.makeUpOffer != nil && MainWindowRegistry.lastActive === model },
+            set: { if !$0 { data.declineMakeUp() } }), presenting: data.makeUpOffer) { offer in
+            Button(tr("Add Make-up Session", "添加补课")) { data.acceptMakeUp(offer) }
+            Button(tr("No, Drop the Last Plan", "不用，去掉最后一个计划"), role: .cancel) { data.declineMakeUp() }
+        } message: { offer in
+            Text(MakeUpOfferWords.message(offer, chinese: LocalizationManager.shared.currentLanguage == .chinese))
+        }
         .onAppear {
             model.storedDestination = storedDestination
             if MainWindowRegistry.lastActive == nil || controlActiveState == .key { MainWindowRegistry.lastActive = model }

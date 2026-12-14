@@ -248,6 +248,19 @@ enum MacSelfTest {
                 log.append("FAIL no version with the athlete present")
             }
 
+        case "makeup":
+            guard let session = data.sessionEvents.filter({ $0.startTime > Date() && $0.status == .scheduled && $0.programId != nil
+                && !($0.curriculum.warmupDrillIds.isEmpty && $0.curriculum.skillDrillIds.isEmpty) })
+                .min(by: { $0.startTime < $1.startTime }) else { log.append("FAIL no planned upcoming session"); break }
+            let notes = (session.notes, session.coachNotes)
+            data.makeUpOffer = nil
+            check("skipped", data.skipSession(id: session.id, reason: .weather))
+            check("make-up offered (\(data.makeUpOffer.map { MakeUpOfferWords.message($0, chinese: false) } ?? "none"))", data.makeUpOffer != nil)
+            data.declineMakeUp()
+            check("declined", data.makeUpOffer == nil)
+            check("reopened", data.reopenSession(id: session.id))
+            data.setSessionNotes(sessionId: session.id, notes: notes.0, coachNotes: notes.1)
+
         default:
             log.append("FAIL unknown selftest")
         }

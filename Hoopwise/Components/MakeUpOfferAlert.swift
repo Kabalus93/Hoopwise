@@ -35,13 +35,7 @@ struct MakeUpOfferAlert: ViewModifier {
     }
 
     private func message(_ offer: MakeUpOffer) -> String {
-        let f = DateFormatter()
-        f.locale = Locale(identifier: isChinese ? "zh_CN" : "en_GB")
-        f.dateFormat = isChinese ? "M月d日 EEE HH:mm" : "EEE d MMM, HH:mm"
-        let when = f.string(from: offer.start)
-        return isChinese
-            ? "\(offer.className) 的训练计划已顺延一节课。在 \(when) 加一节补课，最后一个计划就不会丢。"
-            : "\(offer.className)'s plans moved on by one session. Add a make-up session on \(when) so the last plan isn't lost."
+        MakeUpOfferWords.message(offer, chinese: isChinese)
     }
 }
 

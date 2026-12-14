@@ -193,7 +193,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | SPG-020 | ⋯ Restore Earlier Version → versions sheet | action | ⋯ menu | all | see SPG-034 | done (Mac): ⋯ and Session menu |
 | SPG-021 | ⋯ Delete Session → alert | action | ⋯ menu / deleteSession | all | deleteSessionEvent (refunds) | done (Mac): ⌘⌫, asks |
 | SPG-022 | Skip sheet: reason list (SkipReason), Skip button, Cancel | screen | FlightySessionPageView.swift SkipSessionSheet | all | medium detent; writes "Skipped: reason"; refunds; plan moves on | done (Mac) |
-| SPG-023 | Make-up class offer alert after skip | state | `.makeUpOfferAlert()` | all | Components/MakeUpOfferAlert.swift | open |
+| SPG-023 | Make-up class offer alert after skip | state | `.makeUpOfferAlert()` | all | Components/MakeUpOfferAlert.swift | done (Mac): alert on the main window that was key last (words shared) |
 | SPG-024 | Live refresh from store (another device) keeping unsaved marks / notes | state | refreshSessionFromStore | all | | done (Mac): page reads the store; pending marks kept |
 | SPG-025 | Notes autosave 2 s after typing, on blur, tab leave, page close, app background | state | notesEdited / flushNotes | all | setSessionNotes | done (Mac) |
 | SPG-026 | Attendance marks batched 0.6 s, flushed on leave/background | state | setAttendanceState / flushAttendanceMarks | all | setStudentAttendanceStates → redemption | done (Mac): SessionMarks, one undo step a change |
