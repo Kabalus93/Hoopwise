@@ -79,6 +79,10 @@ commit that builds and passes (D7).
   common — now shared — or library rule options), Quick Text drills
   (DrillItem.quickNote, shared), reminders on a chosen date and with a note.
   The demo store has no plays until the Plays screen seeds the starters.
+- Fourth commit: Guide bar (headline, empty places, Phase Checks checkbox,
+  Coach Rating table with undo); Look for under Block 3. Self-test guide
+  (follow → toggle checks → rate → clear → stop) passes; seen on screen.
+  Evidence launches now use `open -g` so the dev copy never takes the front.
 - Still open on this screen (next commits): Games tab (with the live game,
   Q2 order), Quick Peep (Space on a roster
   row), coaches on the roster, roll-call photo, versions, Print Player

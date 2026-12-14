@@ -216,7 +216,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | PLN-001 | Plan tab layout by type: game → game plan card; team practice → team plan card; Guide session → Guide card; else Generate Plan | screen | planTab | all | | open |
 | PLN-002 | Game plan card (game sessions): opponent, score, keys, lineup, rotation, opponent, Game sheet, Edit | screen | SessionGamePlanCard (Views/Hub/TeamGameDay.swift) | all | other ledger lists internals | open |
 | PLN-003 | Team practice card: Working on, Build/Rebuild plan from team, who does what | screen | SessionTeamPlanCard (Views/Hub/TeamScreens.swift) | all | | open |
-| PLN-004 | Guide session card: Following the Guide bar, Session sheet, checks, coach rating | screen | GuideSessionCard (Views/Guide/GuideViews.swift) | all | | open |
+| PLN-004 | Guide session card: Following the Guide bar, Session sheet, checks, coach rating | screen | GuideSessionCard (Views/Guide/GuideViews.swift) | all | | part (Mac): Guide bar, phase checks, coach rating table — the printable Session sheet waits for the shared PDF pages (exports pass) |
 | PLN-005 | Generate Plan button (empty plan) → Generate sheet | action | generatePlanButtonContent | all | canEdit, non-Guide | done (Mac) |
 | PLN-006 | Plan rationale line + Regenerate (planned) | action | generatePlanButtonContent | all | id plan.rationale | done (Mac) |
 | PLN-007 | Generate sheet: Build it around (8 skill chips, preselected = phase gaps) | action | Coaching/PlanGenerateSheet.swift | all | ids generate.skill.<axis> | done (Mac) |
@@ -232,11 +232,11 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | PLN-017 | Plan balance dashboard: octagon plan vs target, Leans on, Neglected with "Find drills" | screen | Coaching/SessionPlanDashboard.swift SessionPlanDashboard | all | not on private sessions / types without skills; ids plan.dashboard, plan.find.<axis>, plan.groupWeakest | done (Mac): inspector ⌥⌘B |
 | PLN-018 | Find drills → library picker on that skill | action | onFind → DrillPickerRequest(attribute) | all | | done (Mac) |
 | PLN-019 | Blocks: WARM-UP (or LIGHT WORK for recovery; "BLOCK 1" on Guide), SKILLS ("BLOCK 2"), GAME · BLOCK 3 (Guide only), PRE-GAME WARM-UP (games) | screen | curriculumSection | all | header minutes = sum of drills | open |
-| PLN-020 | Guide notes "Then a small game…" / "Look for: …" | state | guideNote | all | | open |
+| PLN-020 | Guide notes "Then a small game…" / "Look for: …" | state | guideNote | all | | done (Mac): Look for line on Block 3 |
 | PLN-021 | Block "+" → library picker (multi-add) | action | curriculumSection | all | ids plan.add.warmup/skills/game | done (Mac): ⇧⌘A |
 | PLN-022 | Block "+" long-press → Quick Text inline field (Return/✓ adds a quick-note drill, ✕ closes) | gesture | curriculumSection contextMenu + addInlineTextDrill | all | creates private quick-note drill | done (Mac): a Quick text line in each block, Return adds |
 | PLN-023 | Library picker sheet: DrillsLibraryView(pick:) — add/remove taps, "Done · N added" | screen | FlightySessionPageView.swift SmartDrillPickerSheet | all | Views/Drills; id drillPicker.done | done (Mac): library sheet, multi-select, Space |
-| PLN-024 | Drill row: thumbnail, name, preference mark, Guide step label, done check; tap expands | action | drillRow | all | id guide.step | open |
+| PLN-024 | Drill row: thumbnail, name, preference mark, Guide step label, done check; tap expands | action | drillRow | all | id guide.step | done (Mac): name, preference mark, Guide step, kind icon |
 | PLN-025 | Drill row grip: drag to reorder within its block | gesture | planReorderGesture | all | high-priority drag; saves on release; id plan.drag | done (Mac): drag within a block; menu moves between |
 | PLN-026 | Expanded row: media carousel (photo/video → full-screen viewer; drawing → drawing sheet) | action | drillRow DrillMediaCarousel | all | DrillMediaViewer / DrillDrawingSheet | open |
 | PLN-027 | Expanded row: description, first 3 steps | state | drillRow | all | | done (Mac): Space / double-click |

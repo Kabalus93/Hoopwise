@@ -187,6 +187,51 @@ enum MacSelfTest {
                   && saved?.tags.contains("visibility:private") == true)
             check("quick text in the warm-up", data.sessionEvents.first { $0.id == session.id }!.curriculum.warmupDrillIds.last == quick.id)
 
+        case "guide":
+            // Puts the demo class on the Guide (no phase alignment), checks the
+            // bar's writers on its next session, then stops following.
+            guard let program = data.programs.first(where: { $0.programType != .privateSessions && $0.status != .archived }) else {
+                log.append("FAIL no group class"); break
+            }
+            let result = data.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false, alignPhases: false)
+            log.append("info followed: \(result)")
+            guard let session = data.sessionEvents.filter({ $0.programId == program.id && $0.startTime > Date() && $0.curriculum.guide != nil })
+                .min(by: { $0.startTime < $1.startTime }),
+                  let ctx = GuideSessionContext.make(session, programs: data.programs) else {
+                log.append("FAIL no Guide session after following"); data.stopGuide(programId: program.id); break
+            }
+            check("headline reads (\(ctx.headline(chinese: false)))", ctx.headline(chinese: false).contains("Session"))
+            let hadChecks = !(ctx.ref.checkAreas ?? []).isEmpty
+            data.setGuideChecks(sessionId: session.id, on: !hadChecks)
+            let flipped = !(data.sessionEvents.first { $0.id == session.id }?.curriculum.guide?.checkAreas ?? []).isEmpty
+            check("phase checks toggled", flipped != hadChecks)
+            data.setGuideChecks(sessionId: session.id, on: hadChecks)
+            let phase = ctx.pathway.phases.first { $0.phase == ctx.ref.phase }!
+            let rungs = GuideRatings.rungs(for: phase, age: ctx.age)
+            let athletes = GuideRatings.athletes(of: session, programs: data.programs)
+            if let rung = rungs.first, let athlete = athletes.first {
+                let next = GuideRatings.setting(.sometimes, athlete: athlete, rung: rung.id, in: [])
+                data.setGuideRatings(sessionId: session.id, ratings: next)
+                check("rating saved", GuideRatings.value(data.sessionEvents.first { $0.id == session.id }!.curriculum.guideRatings,
+                                                         athlete: athlete, rung: rung.id) == .sometimes)
+                data.setGuideRatings(sessionId: session.id, ratings: [])
+                check("rating cleared", data.sessionEvents.first { $0.id == session.id }!.curriculum.guideRatings.isEmpty)
+            } else {
+                log.append("FAIL no rungs or athletes to rate (\(rungs.count) rungs, \(athletes.count) athletes)")
+            }
+            data.stopGuide(programId: program.id)
+            check("stopped following", data.programs.first { $0.id == program.id }?.skillTargets?.guide == nil)
+
+        case "guidefollow", "guidestop":
+            if let program = data.programs.first(where: { $0.programType != .privateSessions && $0.status != .archived }) {
+                if name == "guidefollow" {
+                    _ = data.followGuide(programId: program.id, age: "U10", track: "C", phase: 1, replacePlanned: false, alignPhases: false)
+                } else {
+                    data.stopGuide(programId: program.id)
+                }
+                check(name, (data.programs.first { $0.id == program.id }?.skillTargets?.guide != nil) == (name == "guidefollow"))
+            }
+
         default:
             log.append("FAIL unknown selftest")
         }

@@ -147,8 +147,7 @@ struct PlanView: View {
     private var planBar: some View {
         HStack(spacing: 12) {
             if let guide {
-                Label(guide.headline(chinese: zh), systemImage: "map")
-                    .font(.mac(.callout)).foregroundStyle(.secondary)
+                GuideBar(session: session, context: guide, canEdit: canEdit)
             } else if let rationale {
                 Text(rationale.summary).font(.mac(.callout)).foregroundStyle(.secondary).lineLimit(2)
                     .help(rationale.notes.compactMap { DrillPlanGenerator.PlanRationale.readable($0, zh: zh) }.joined(separator: "\n"))
@@ -240,6 +239,10 @@ struct PlanView: View {
                 } header: {
                     HStack {
                         Label(block.title(for: session, guide: guide != nil), systemImage: block.symbol)
+                        if block == .game, let guide, !guide.lookFor.isEmpty {
+                            Text(tr("Look for: ", "观察：") + guide.lookFor.map { Guide.shared.rungLabel($0, age: guide.age, chinese: zh) }.joined(separator: ", "))
+                                .font(.mac(.caption)).foregroundStyle(.secondary).lineLimit(1)
+                        }
                         Spacer()
                         if session.sessionType != .game {
                             Text(tr("\(minutes(of: block)) min", "\(minutes(of: block)) 分钟")).monospacedDigit()
