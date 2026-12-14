@@ -416,57 +416,57 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| CLS-001 | Class page (hero, cards, roster) | screen | Coaching/FlightyProgramDetailView.swift FlightyProgramDetailView | all | opened from Classes list, routes, search | open |
-| CLS-002 | Mac wide (≥ 860 pt): plan column (schedule, insights, Guide, phases, balance, level, objectives) beside people column (athletes, group fit) | screen | page | Mac-catalyst | id program.macLayout | open (Mac today) |
-| CLS-003 | Hero: name, age group, format badge, schedule line, age-category tile (custom icon wins) | state | heroHeader / mascotTile | all | | open |
-| CLS-004 | Stats: Athletes · Phases · Sessions (tap → sessions list) · Avg rating · Recent sessions ★ | action | heroHeader | all | id program.classRating | open |
-| CLS-005 | Coach + venue row | state | heroHeader | all | | open |
+| CLS-001 | Class page (hero, cards, roster) | screen | Coaching/FlightyProgramDetailView.swift FlightyProgramDetailView | all | opened from Classes list, routes, search | done (Mac): Classes place, list by weekday + class page |
+| CLS-002 | Mac wide (≥ 860 pt): plan column (schedule, insights, Guide, phases, balance, level, objectives) beside people column (athletes, group fit) | screen | page | Mac-catalyst | id program.macLayout | done (Mac): plan | people columns from 1000 pt |
+| CLS-003 | Hero: name, age group, format badge, schedule line, age-category tile (custom icon wins) | state | heroHeader / mascotTile | all | | done (Mac): header (name, age, kind, schedule, venue, coach) |
+| CLS-004 | Stats: Athletes · Phases · Sessions (tap → sessions list) · Avg rating · Recent sessions ★ | action | heroHeader | all | id program.classRating | done (Mac): figures |
+| CLS-005 | Coach + venue row | state | heroHeader | all | | done (Mac) |
 | CLS-006 | ⋯ Skill Targets → targets sheet | menu | toolbar Menu | all | | open |
 | CLS-007 | ⋯ Share with Parents → Parent Guide | menu | toolbar Menu | all | | open |
 | CLS-008 | ⋯ Print Player Cards (A4) → CardBackdropSheet → PDF → share | export | toolbar Menu | all | disabled with no athletes | open |
-| CLS-009 | ⋯ Edit Class → Edit Class sheet | menu | toolbar Menu | all | | open |
+| CLS-009 | ⋯ Edit Class → Edit Class sheet | menu | toolbar Menu | all | | done (Mac): Edit Class in the inspector (⌘L) |
 | CLS-010 | ⋯ Move to Another Organization… → OrganizationMoveSheet | menu | toolbar Menu | all | only with two organizations; id program.moveOrganization | open |
 | CLS-011 | ⋯ Clean up duplicates (N) → confirm → result alert | menu | toolbar Menu | all | only when duplicates exist; SessionDedupe rule | open |
-| CLS-012 | ⋯ Delete Class → alert | menu | toolbar Menu | all | deleteProgram cascades + refunds | open |
-| CLS-013 | Schedule card: next session (tap opens), "N ahead · scheduled through <date>", All sessions | action | Coaching/ClassScheduleCard.swift | all | ids program.schedule(.next/.all/.none/.through) | open |
+| CLS-012 | ⋯ Delete Class → alert | menu | toolbar Menu | all | deleteProgram cascades + refunds | done (Mac): ⋯ Delete Class… (cascade + refunds) |
+| CLS-013 | Schedule card: next session (tap opens), "N ahead · scheduled through <date>", All sessions | action | Coaching/ClassScheduleCard.swift | all | ids program.schedule(.next/.all/.none/.through) | done (Mac) |
 | CLS-014 | Schedule card: Add the N sessions the Guide phases need | action | ClassScheduleCard | all | extendSchedule; id program.schedule.addGuide | open |
-| CLS-015 | Schedule card: Add weeks menu 4/8/12, One session… | menu | ClassScheduleCard | all | for Guide / no-phase classes; id program.schedule.addWeeks | open |
-| CLS-016 | Add a Session sheet: date, start, length stepper 15–240; footer names phase | screen | ClassScheduleCard.swift AddClassSessionSheet | all | id classSession.add; Guide class refilled | open |
-| CLS-017 | Insights card: GROUP FOCUS rows (rated bar + data tick, trained, sample) → class skill sheet | action | Coaching/ClassInsightsCard.swift | all | group classes ≥ 3; ids program.insights, insights.focus.<axis> | open |
-| CLS-018 | Insights: PRIVATE SESSION CANDIDATES (+ behind & missing sessions) → evidence sheet | action | ClassInsightsCard | all | ids insights.candidate, insights.absentees | open |
-| CLS-019 | Insights: YOUR RATING AGAINST THE DATA rows → evidence; Re-rate → ReRateSheet | action | ClassInsightsCard | all | ids insights.disagreement, insights.rerate | open |
+| CLS-015 | Schedule card: Add weeks menu 4/8/12, One session… | menu | ClassScheduleCard | all | for Guide / no-phase classes; id program.schedule.addWeeks | done (Mac): Add Weeks 4/8/12, One Session… |
+| CLS-016 | Add a Session sheet: date, start, length stepper 15–240; footer names phase | screen | ClassScheduleCard.swift AddClassSessionSheet | all | id classSession.add; Guide class refilled | done (Mac): New Session sheet with the class preset |
+| CLS-017 | Insights card: GROUP FOCUS rows (rated bar + data tick, trained, sample) → class skill sheet | action | Coaching/ClassInsightsCard.swift | all | group classes ≥ 3; ids program.insights, insights.focus.<axis> | done (Mac): group focus table |
+| CLS-018 | Insights: PRIVATE SESSION CANDIDATES (+ behind & missing sessions) → evidence sheet | action | ClassInsightsCard | all | ids insights.candidate, insights.absentees | done (Mac): candidates (double-click opens) |
+| CLS-019 | Insights: YOUR RATING AGAINST THE DATA rows → evidence; Re-rate → ReRateSheet | action | ClassInsightsCard | all | ids insights.disagreement, insights.rerate | done (Mac): Re-rate… opens the evaluation |
 | CLS-020 | Insights: Advanced stats → ClassDataSheet (sortable table) | action | ClassInsightsCard | all | Views/Components/AthleteDataViews.swift; id insights.advanced | open |
 | CLS-021 | Class skill sheet: athletes on one skill → their evidence | screen | ClassInsightsCard.swift ClassSkillSheet | all | id insights.skill.sheet | open |
 | CLS-022 | Class insights sheet (from Games tab) | screen | ClassInsightsCard.swift ClassInsightsSheet | all | | open |
 | CLS-023 | Guide card (follow the Guide / pathway, phase, series ladders, phase sheet, ⋯ change/fill/stop/match) | screen | GuideProgramCard (Views/Guide/GuideViews.swift) | all | not private classes; other ledger | open |
 | CLS-024 | Phases card: header with "From the Guide" tag / Generate sessions / Manage / Add | action | phasesSection | all | ids program.managePhases, program.phases.fromGuide | open |
 | CLS-025 | Phases empty state: Plan a cycle (when templates) / Add Phase | action | phasesEmptyState | all | | open |
-| CLS-026 | Phase row (NOW tag, "Guide phase n", focus, dates/weeks) → phase page | action | phase row NavigationLink | all | id program.phase.now | open |
+| CLS-026 | Phase row (NOW tag, "Guide phase n", focus, dates/weeks) → phase page | action | phase row NavigationLink | all | id program.phase.now | done (Mac): phase rows (NOW, Guide) → phase sheet |
 | CLS-027 | "Plan the next cycle" → cycle planner | action | phasesSection | all | not Guide/private; id cycle.planNext | open |
-| CLS-028 | Phase balance card: one phase (menu to switch), octagon vs target, neglected | screen | Coaching/SessionPlanDashboard.swift PhaseCoverageCard | all | ids program.coverage(.phase) | open |
+| CLS-028 | Phase balance card: one phase (menu to switch), octagon vs target, neglected | screen | Coaching/SessionPlanDashboard.swift PhaseCoverageCard | all | ids program.coverage(.phase) | done (Mac): octagon vs target, phase menu |
 | CLS-029 | Training level card: slider 1–5 + suggestion "Use" | action | Coaching/ProgramLevelCard.swift | all | hidden on Guide/private classes; id program.level | open |
-| CLS-030 | Objectives list | state | objectivesSection | all | | open |
-| CLS-031 | Athletes: grid of cards (photo, name, age) → athlete profile; folds after 6 (Show all) | action | athletesSection / AthleteCard | all | `program.roster.showAll`; id program.roster.toggle | open |
-| CLS-032 | Athletes: Add/Manage → AthletePickerSheet (enrolled students) | action | athletesSection | all | | open |
-| CLS-033 | Roster removal alert (upcoming sessions left, held kept, games kept) + result message | state | alert rosterRemovalTitle | all | setClassRoster; ids program.roster.confirmRemove/.message | open |
-| CLS-034 | Group fit card: older than band / could move up / bottom → athlete profile | action | Coaching/GroupFitCard.swift | all | group classes; ids program.groupFit(.row) | open |
-| CLS-035 | Class sessions list (all sessions, opens on the next) → session page | screen | FlightyProgramDetailView.swift ProgramSessionsListView | all | | open |
+| CLS-030 | Objectives list | state | objectivesSection | all | | done (Mac) |
+| CLS-031 | Athletes: grid of cards (photo, name, age) → athlete profile; folds after 6 (Show all) | action | athletesSection / AthleteCard | all | `program.roster.showAll`; id program.roster.toggle | done (Mac): roster Table (level, grade, attendance, balance) |
+| CLS-032 | Athletes: Add/Manage → AthletePickerSheet (enrolled students) | action | athletesSection | all | | done (Mac): Add… multi-select |
+| CLS-033 | Roster removal alert (upcoming sessions left, held kept, games kept) + result message | state | alert rosterRemovalTitle | all | setClassRoster; ids program.roster.confirmRemove/.message | done (Mac): removal alert + message (shared words) |
+| CLS-034 | Group fit card: older than band / could move up / bottom → athlete profile | action | Coaching/GroupFitCard.swift | all | group classes; ids program.groupFit(.row) | done (Mac) |
+| CLS-035 | Class sessions list (all sessions, opens on the next) → session page | screen | FlightyProgramDetailView.swift ProgramSessionsListView | all | | part (Mac): the phase sheet lists its sessions; next session from Schedule |
 | CLS-036 | Skill Targets sheet: overall target, eight sliders each unset until moved, ✕ remove, athletes comparison, Save | screen | ProgramSkillTargetsSheet | all | ids targets.slider/value.<axis> | open |
 | CLS-037 | Parent Guide sheet: PDF preview, Edit Wording, share PDF / Long Image | export | Coaching/ParentProgramSummaryView.swift | all | ProgramGuideDocument; UIActivityViewController | open |
 | CLS-038 | Parent Guide wording editor: academy name, phase names/summaries, intro, notes; Done | screen | ParentProgramSummaryView.swift ProgramGuideEditor | all | device-local (ProgramGuideStore) | open |
-| CLS-039 | Edit Class sheet: Name (auto preview), short name, schedule (weekdays, time, length, "Add a regular weekly slot" for private), Kind, Age group (locked on Guide), Venue, School, Lead coach, Start/End dates, Status Active/Archived | screen | Coaching/AddProgramView.swift EditProgramView | all | id editClass.addSlot | open |
-| CLS-040 | Edit Class: weekday change dialog — Move <day> sessions / Generate new day / Cancel removed days / Do both / Skip | state | EditProgramView confirmationDialog | all | reflowPlans / moveSessions / addDaySessions | open |
-| CLS-041 | Edit Class: archive with sessions ahead — remove them / keep them / cancel | state | EditProgramView confirmationDialog | all | | open |
-| CLS-042 | Edit Class: date move — remove sessions outside / Add sessions up to end / Do both / leave | state | EditProgramView confirmationDialog | all | extendSchedule(until:) | open |
+| CLS-039 | Edit Class sheet: Name (auto preview), short name, schedule (weekdays, time, length, "Add a regular weekly slot" for private), Kind, Age group (locked on Guide), Venue, School, Lead coach, Start/End dates, Status Active/Archived | screen | Coaching/AddProgramView.swift EditProgramView | all | id editClass.addSlot | done (Mac) |
+| CLS-040 | Edit Class: weekday change dialog — Move <day> sessions / Generate new day / Cancel removed days / Do both / Skip | state | EditProgramView confirmationDialog | all | reflowPlans / moveSessions / addDaySessions | done (Mac): weekday dialog (shared applyWeekdayChange) |
+| CLS-041 | Edit Class: archive with sessions ahead — remove them / keep them / cancel | state | EditProgramView confirmationDialog | all | | done (Mac) |
+| CLS-042 | Edit Class: date move — remove sessions outside / Add sessions up to end / Do both / leave | state | EditProgramView confirmationDialog | all | extendSchedule(until:) | done (Mac): date dialog (shared classDateChange) |
 
 ## Classes · phases & cycle
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| PHS-001 | Phase page: header (Guide phase tag), stats Weeks · Sessions · Held · Planned, sessions list, focus, objectives | screen | FlightyProgramDetailView.swift FlightyMicroCycleDetailView | all | id phase.fromGuide | open |
+| PHS-001 | Phase page: header (Guide phase tag), stats Weeks · Sessions · Held · Planned, sessions list, focus, objectives | screen | FlightyProgramDetailView.swift FlightyMicroCycleDetailView | all | id phase.fromGuide | part (Mac): phase sheet (figures, sessions, focus, objectives); Edit Phase with the next commit |
 | PHS-002 | Phase page: Edit Phase (not Guide phases) | action | toolbar | all | id phase.edit | open |
 | PHS-003 | Phase page: + Add a session → AddClassSessionSheet | action | toolbar / sessionsSection | all | | open |
-| PHS-004 | Phase session row → session page | action | sessionsSection | all | FlightyPhaseSessionRow | open |
+| PHS-004 | Phase session row → session page | action | sessionsSection | all | FlightyPhaseSessionRow | done (Mac) |
 | PHS-005 | Manage Phases (Training Phases): list, Edit (multi-select), Delete selected (alert), drag reorder (held phases locked), swipe delete, search, Add Phase | screen | Coaching/PhasesListView.swift | all | reorderPhases (only upcoming move by whole weeks); empty "No Phases" | open |
 | PHS-006 | Edit Phase sheet: name, summary, dates note, focus chips, numbered objectives (+ add), Save | screen | Coaching/EditPhaseSheet.swift | all | ids phase.edit.*, phase.focus.<raw> | open |
 | PHS-007 | Edit Phase: drills in this phase (dot strip per upcoming session, n/m) – remove → chooser | action | EditPhaseSheet | all | id phase.drill.remove | open |

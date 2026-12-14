@@ -40,13 +40,7 @@ struct EditProgramView: View {
     /// slot" instead of seven weekday rows and a default time.
     @State private var showsSlot = false
 
-    private struct DateChange: Identifiable {
-        let id = UUID()
-        /// Upcoming sessions now before the start or after the end.
-        let outside: [SessionEvent]
-        /// The end moved later and the class can add sessions up to it.
-        let extendTo: Date?
-    }
+    private typealias DateChange = SwiftDataManager.ClassDateChange
 
     private struct ScheduleDelta: Identifiable {
         let id = UUID()
@@ -488,12 +482,8 @@ struct EditProgramView: View {
     }
 
     private func commit(removingUpcoming: Bool) {
-        if removingUpcoming {
-            for session in dataManager.upcomingScheduledSessions(programId: program.id) {
-                dataManager.deleteSessionEvent(session)
-            }
-        }
-        if draft.status == .archived { CyclePlanner.cancelReminder(programId: program.id) }
+        dataManager.prepareClassSave(programId: program.id, removingUpcoming: removingUpcoming,
+                                     archiving: draft.status == .archived)
         // Resolve the name. Custom input wins; otherwise fall back to the
         // synthesised label so `hasCoachAuthoredName` correctly classifies it.
         let trimmed = customName.trimmingCharacters(in: .whitespaces)
@@ -528,22 +518,7 @@ struct EditProgramView: View {
     /// dates used to change alone: sessions stayed outside a shortened class
     /// and a longer class had no sessions to its new end.
     private func dateChange(from old: Program, to new: Program, removingUpcoming: Bool) -> DateChange? {
-        guard !removingUpcoming, new.status != .archived else { return nil }
-        let cal = Calendar.current
-        func day(_ d: Date?) -> Date? { d.map { cal.startOfDay(for: $0) } }
-        let startLater = day(new.startDate).map { n in day(old.startDate).map { n > $0 } ?? true } ?? false
-        let endEarlier = day(new.endDate).map { n in day(old.endDate).map { n < $0 } ?? true } ?? false
-        let outside = dataManager.upcomingSessions(programId: new.id,
-                                                   outsideStart: startLater ? new.startDate : nil,
-                                                   end: endEarlier ? new.endDate : nil)
-        var extendTo: Date?
-        if let n = day(new.endDate), let o = day(old.endDate), n > o, !new.recurringDays.isEmpty,
-           new.skillTargets?.guide != nil || !dataManager.microCycles.contains(where: { $0.programId == new.id }) {
-            let last = dataManager.sessionEvents.filter { $0.programId == new.id }.map(\.startTime).max()
-            if last.map({ cal.startOfDay(for: $0) < n }) ?? true, n >= cal.startOfDay(for: Date()) { extendTo = n }
-        }
-        guard !outside.isEmpty || extendTo != nil else { return nil }
-        return DateChange(outside: outside, extendTo: extendTo)
+        dataManager.classDateChange(from: old, to: new, removingUpcoming: removingUpcoming)
     }
 
     // MARK: - Schedule-delta dialog
@@ -599,19 +574,7 @@ struct EditProgramView: View {
     }
 
     private func applySchedule(addedDays: [Weekday], removedDays: [Weekday]) {
-        let mine = { dataManager.sessionEvents.filter { $0.programId == draft.id }.map(\.id) }
-        let before = Set(mine())
-        if !addedDays.isEmpty {
-            dataManager.backfillSessions(forProgramId: draft.id, addedDays: Set(addedDays))
-        }
-        if !removedDays.isEmpty {
-            // The sessions just made take plans but are not part of the plan
-            // sequence ("Do both" handed every other plan to nobody).
-            dataManager.cancelFutureSessions(forProgramId: draft.id, removedDays: Set(removedDays),
-                                             fresh: Set(mine()).subtracting(before))
-        }
-        // A class on the Guide: phases matched and new sessions filled.
-        dataManager.guideFollowsScheduleChange(programId: draft.id)
+        dataManager.applyWeekdayChange(programId: draft.id, added: addedDays, removed: removedDays)
         pendingScheduleDelta = nil
         finish()
     }
@@ -648,7 +611,7 @@ struct EditProgramView: View {
     }
 
     private func removeOutside(_ c: DateChange) {
-        for s in c.outside { dataManager.deleteSessionEvent(s) }
+        dataManager.removeSessions(c.outside)
     }
 
     private func extend(_ c: DateChange) {

@@ -564,20 +564,8 @@ struct FlightyProgramDetailView: View {
 
     /// What leaving the class touches — and that no game data is deleted.
     private var rosterRemovalMessage: String {
-        let zh = LocalizationManager.shared.currentLanguage == .chinese
         guard let c = pendingRoster?.change else { return "" }
-        var lines = [zh ? "他们离开训练班和之后的 \(c.upcoming) 节课（那些课上的考勤会清除）。"
-                        : "They leave the class and its \(c.upcoming) upcoming sessions (any marks on those are cleared)."]
-        lines.append(zh ? "已经上过的 \(c.heldKept) 节课不变：考勤和扣的课时都保留。"
-                        : "The \(c.heldKept) sessions already held stay as they were — attendance and charges included.")
-        lines.append(c.gamesKept > 0
-            ? (zh ? "他们在这个班的 \(c.gamesKept) 场比赛数据保留，照常计入个人资料——不会自动删除。"
-                  : "Their stats from \(c.gamesKept) game\(c.gamesKept == 1 ? "" : "s") in this class stay and still count on their profile — nothing is deleted.")
-            : (zh ? "他们在这个班没有比赛数据；其他比赛数据都保留。" : "They have no game stats in this class; all their other game stats stay."))
-        if !(pendingRoster?.change.added.isEmpty ?? true) {
-            lines.append(zh ? "同时加入 \(c.added.count) 人。" : "\(c.added.count) others join at the same time.")
-        }
-        return lines.joined(separator: "\n\n")
+        return RosterImpact.classRemovalMessage(c, chinese: LocalizationManager.shared.currentLanguage == .chinese)
     }
 
     /// The cascade lives in the manager (phases + sessions). The view's job

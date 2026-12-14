@@ -138,6 +138,7 @@ struct PlaceView: View {
         case .today: TodayPage(model: model)
         case .calendar: CalendarPage(model: model)
         case .athletes: AthletesPage(model: model)
+        case .classes: ClassesPage(model: model)
         default: WelcomeView(model: model)
         }
     }

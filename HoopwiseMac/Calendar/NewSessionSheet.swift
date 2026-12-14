@@ -10,6 +10,8 @@ struct NewSessionSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.undoManager) private var undoManager
     let start: Date
+    /// Opened from a class: that class, its time, length and venue.
+    var presetClass: UUID? = nil
     var onCreated: (UUID) -> Void = { _ in }
 
     @State private var type: SessionType = .training
@@ -69,6 +71,7 @@ struct NewSessionSheet: View {
             loaded = true
             day = start
             time = start
+            if let presetClass { programId = presetClass; fillFromClass(presetClass) }
         }
     }
 

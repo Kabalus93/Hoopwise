@@ -234,3 +234,27 @@ commit that builds and passes (D7).
 - Open: stats by
   quarter, planned subs, who's up, editing a history entry, the leaders card,
   team octagons and the prediction on Create Game.
+
+## Step 4 · Classes (14 Dec 2026)
+
+- Mac: the Classes place (⌘4): the list by weekday (Private lessons, No fixed
+  day after; archived behind a switch; search) | the class — header and
+  figures (athletes, phases, sessions held, average rating, recent ★),
+  SCHEDULE (next session, n ahead · scheduled through, orange within three
+  weeks; Add Weeks 4 / 8 / 12; One Session…), PHASES (NOW, Guide; each opens
+  its sheet with sessions, focus, objectives), PHASE BALANCE (octagon against
+  the target, leans on, neglected), INSIGHTS (group focus, private-session
+  candidates, rating against the data with Re-rate…), ROSTER table (level,
+  grade, attendance, balance; Add… multi-select; remove with the shared
+  words; one undo step), GROUP FIT, objectives. EDIT CLASS in the inspector
+  (⌘L) with the iPhone's three questions after Save — weekdays changed,
+  archiving with sessions ahead, dates moved.
+- Lifted to Shared (iPhone calls them): phase balance, group fit, GroupFit,
+  ProgramListGroup, the Edit Class rules (date change, weekday apply,
+  archive), the class roster removal words.
+- Checked: self-test classes (Add 2 weeks, a weekday added and removed, a
+  later end, roster leave / return, group fit, cleaned up); evidence
+  classes-*.png.
+- Open: New Class flow, Edit Phase / Add Phase / Manage phases / Plan a
+  cycle, the Guide card, Skill Targets, Parent Guide, Print Player Cards,
+  Training level, clean up duplicates, move organization.

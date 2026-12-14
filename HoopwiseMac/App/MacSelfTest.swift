@@ -587,6 +587,52 @@ enum MacSelfTest {
                 check("written \(url.path)", (try? pdf.write(to: url)) != nil)
             }
 
+        case "classes":
+            guard let program = data.programs.first(where: { $0.programType != .privateSessions && !$0.recurringDays.isEmpty }) else {
+                log.append("FAIL no weekly class"); break
+            }
+            let beforeIds = Set(data.sessionEvents.filter { $0.programId == program.id }.map(\.id))
+            let ahead = ClassSchedule.summary(programId: program.id, sessions: data.sessionEvents).upcoming
+            let added = data.extendSchedule(programId: program.id, weeks: 2)
+            check("Add 2 weeks made \(added) sessions", added > 0 &&
+                  ClassSchedule.summary(programId: program.id, sessions: data.sessionEvents).upcoming == ahead + added)
+            // A weekday added, then removed again.
+            let spare = Weekday.allCases.first { !program.recurringDays.contains($0) }!
+            var withDay = program; withDay.recurringDays.append(spare)
+            data.updateProgram(withDay)
+            data.applyWeekdayChange(programId: program.id, added: [spare], removed: [])
+            let onSpare = data.sessionEvents.filter { $0.programId == program.id && $0.startTime > Date()
+                && Calendar.current.component(.weekday, from: $0.startTime) == spare.rawValue }
+            check("a new weekday gets upcoming sessions (\(onSpare.count))", !onSpare.isEmpty)
+            data.updateProgram(program)
+            data.applyWeekdayChange(programId: program.id, added: [], removed: [spare])
+            check("removing it cancels them", !data.sessionEvents.contains { s in
+                onSpare.contains { $0.id == s.id } && !SessionLifecycle.didNotHappen(s) })
+            // A later end on a class with no phases offers sessions up to it.
+            var later = program
+            later.endDate = Calendar.current.date(byAdding: .month, value: 6, to: Date())
+            if program.endDate == nil { later.endDate = nil }
+            let change = data.classDateChange(from: { var o = program; o.endDate = Date(); return o }(), to: {
+                var n = program; n.endDate = Calendar.current.date(byAdding: .month, value: 6, to: Date()); return n }(), removingUpcoming: false)
+            check("a later end offers sessions up to it", change?.extendTo != nil || data.microCycles.contains { $0.programId == program.id })
+            // Roster: one leaves, comes back.
+            if let leaver = program.enrolledStudentIds.first {
+                let removal = RosterImpact.classChange(programId: program.id, before: program.enrolledStudentIds,
+                                                       after: program.enrolledStudentIds.filter { $0 != leaver },
+                                                       programs: data.programs, sessions: data.sessionEvents)
+                check("removal words say games are kept", RosterImpact.classRemovalMessage(removal, chinese: false).contains("nothing is deleted")
+                      || RosterImpact.classRemovalMessage(removal, chinese: false).contains("no game stats"))
+                data.setClassRoster(programId: program.id, to: program.enrolledStudentIds.filter { $0 != leaver })
+                check("left the class", !(data.programs.first { $0.id == program.id }?.enrolledStudentIds.contains(leaver) ?? true))
+                data.setClassRoster(programId: program.id, to: program.enrolledStudentIds)
+                check("back on the class", data.programs.first { $0.id == program.id }?.enrolledStudentIds.contains(leaver) == true)
+            }
+            check("group fit reads", data.groupFit(of: program).count <= program.enrolledStudentIds.count)
+            // Clean up what the test made.
+            for s in data.sessionEvents where s.programId == program.id && !beforeIds.contains(s.id) { data.deleteSessionEvent(s) }
+            data.updateProgram(program)
+            check("cleaned up", Set(data.sessionEvents.filter { $0.programId == program.id }.map(\.id)) == beforeIds)
+
         case "shotchart":
             // The ten-zone map from sample numbers, drawn into ~/HoopwiseEvidence
             // (the demo season logs no tracked shooting).

@@ -166,23 +166,9 @@ struct PhaseCoverageCard: View {
     }
 
     private func card(_ phase: MicroCycle) -> some View {
-        let sessions = dataManager.sessionEvents.filter {
-            $0.microCycleId == phase.id && !SessionLifecycle.didNotHappen($0)
-        }
-        let planned = sessions.filter { $0.curriculum.totalDrillCount > 0 }
-        var minutes: [DrillAttribute: Double] = [:]
-        for session in planned {
-            for (axis, v) in PlanCoverage.minutes(of: session.curriculum, drills: dataManager.drills,
-                                                  playProfile: { PlanCoverage.playProfile($0, teams: dataManager.teams) }) {
-                minutes[axis, default: 0] += v
-            }
-        }
-        // One of the Guide's own phases: its focus areas are a rough mapping
-        // of the Guide's skills made when the phases were matched, not a
-        // target the coach set — only the coach's skill targets are held
-        // against it (it flagged Shooting in a phase that teaches lay-ups).
-        let guidePhase = program.skillTargets?.guide?.guidePhaseIds.values.contains(phase.id) ?? false
-        let target = PlanCoverage.target(phaseFocus: guidePhase ? [] : phase.focus, skillTargets: program.skillTargets)
+        let balance = dataManager.phaseBalance(program: program, phase: phase)
+        let sessions = balance.sessions, planned = balance.planned
+        let minutes = balance.minutes, target = balance.target
         let neglected = PlanCoverage.neglected(plan: minutes, target: target)
         let leans = PlanCoverage.emphasis(minutes).prefix(3)
 
