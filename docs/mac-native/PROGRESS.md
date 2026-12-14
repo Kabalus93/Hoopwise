@@ -165,7 +165,16 @@ commit that builds and passes (D7).
   health, groups, search without tones, edit + one undo, contact log,
   enrol / leave, reminder tag, delete via undo); both apps build; evidence
   athletes-*.png (demo store).
+- Second commit: Why This Graph (blended value against the class, trend,
+  the strongest evidence in words — shared readers), Shooting (the ten-zone
+  map in court metres from the shared geometry, FT on the line, By % / own
+  average, a 3PT · 2PT · FT trend chart), Tracked drills (same-grade
+  standings), Guide ratings (latest word, last six), Team workout, the level
+  path sheet (level pill), Attendance period + mark filter. Lifted:
+  InsightText, the shot chart's band colours. Self-test shotchart renders the
+  map (evidence athletes-shotchart-bands.png — the demo season logs no
+  tracked shooting, so the card hides the section there).
 - Open on this screen: the contract page (with Revenue & Clients), player
-  card and progress report (with Exports), Why this graph, shooting map and
-  trend, tracked drills, Guide ratings, media vault, team workout, drawn face,
-  Move to another organization, Attendance History's period / filter.
+  card and progress report (with Exports), Why this graph's evidence sheets
+  and All data, the shot chart's full screen and share image, game shooting
+  %, media vault, drawn face, Move to another organization.

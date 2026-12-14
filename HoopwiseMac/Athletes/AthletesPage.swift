@@ -145,6 +145,7 @@ struct AthletesPage: View {
             if let student = data.students.first(where: { $0.id == id }) { EvaluateEveryoneSheet(students: [student]) }
         case .logContact(let id): LogContactSheet(studentId: id)
         case .versions(let id): StudentVersionsSheet(studentId: id)
+        case .level(let id): LevelPathSheet(studentId: id)
         case .delete, .deleteMany: EmptyView()
         }
     }
@@ -468,6 +469,7 @@ struct AthleteWindow: View {
                     if let student = data.students.first(where: { $0.id == id }) { EvaluateEveryoneSheet(students: [student]) }
                 case .logContact(let id): LogContactSheet(studentId: id)
                 case .versions(let id): StudentVersionsSheet(studentId: id)
+                case .level(let id): LevelPathSheet(studentId: id)
                 default: EmptyView()
                 }
             }

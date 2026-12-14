@@ -24,6 +24,7 @@ struct AthleteCard: View {
             if editing {
                 editor(student)
             } else {
+                ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
                         AthleteHeader(student: student, sheet: $sheet)
@@ -39,8 +40,13 @@ struct AthleteCard: View {
                         AthleteFigures(student: student)
                         AthleteContractsSection(student: student)
                         AthleteSkillsSection(student: student, sheet: $sheet)
+                        AthleteWhySection(student: student)
+                        AthleteShootingSection(student: student)
+                        AthleteTrackedSection(student: student)
                         AthleteGamesSection(student: student)
                         AthleteAttendanceSection(student: student)
+                        AthleteGuideRatingsSection(student: student)
+                        AthleteTeamWorkoutSection(student: student)
                         AthleteRemindersSection(student: student)
                         AthleteFamilySection(student: student, sheet: $sheet)
                         AthleteAboutSection(student: student, sheet: $sheet)
@@ -48,6 +54,16 @@ struct AthleteCard: View {
                     .padding(24)
                     .frame(maxWidth: 860, alignment: .leading)
                     .frame(maxWidth: .infinity)
+                }
+                #if DEBUG
+                // HOOPWISE_MAC_ATHLETE_SCROLL=<section id> (screenshots).
+                .task {
+                    if let to = ProcessInfo.processInfo.environment["HOOPWISE_MAC_ATHLETE_SCROLL"] {
+                        try? await Task.sleep(for: .seconds(1.5))
+                        proxy.scrollTo(to, anchor: .top)
+                    }
+                }
+                #endif
                 }
             }
         } else {
@@ -87,12 +103,13 @@ struct AthleteCard: View {
 
 /// What the card or list asks to show over the window.
 enum AthleteSheet: Identifiable, Equatable {
-    case evaluate(UUID), logContact(UUID), versions(UUID), delete(UUID), deleteMany([UUID])
+    case evaluate(UUID), logContact(UUID), versions(UUID), level(UUID), delete(UUID), deleteMany([UUID])
     var id: String {
         switch self {
         case .evaluate(let id): "evaluate.\(id)"
         case .logContact(let id): "contact.\(id)"
         case .versions(let id): "versions.\(id)"
+        case .level(let id): "level.\(id)"
         case .delete(let id): "delete.\(id)"
         case .deleteMany(let ids): "deleteMany.\(ids.count)"
         }
@@ -118,11 +135,17 @@ private struct AthleteHeader: View {
                 }
                 if !subtitle.isEmpty { Text(subtitle).foregroundStyle(.secondary) }
                 HStack(spacing: 8) {
-                    if let tier = data.skillTier(for: student.id) {
-                        pill(Color(hex: tier.hex), tier.title(chinese: zh))
-                            .help(tr("Level in the class — for you, never on anything shared", "在班里的水平——只给教练看，不会出现在分享内容里"))
-                            .accessibilityIdentifier("athlete.levelMark")
+                    Button { sheet = .level(student.id) } label: {
+                        if let tier = data.skillTier(for: student.id) {
+                            pill(Color(hex: tier.hex), tier.title(chinese: zh))
+                        } else {
+                            pill(Color.secondary.opacity(0.5), tr("No level yet", "暂无水平"))
+                        }
                     }
+                    .buttonStyle(.plain)
+                    .help(tr("Level in the class — for you, never on anything shared. Click for the path to the next level.",
+                             "在班里的水平——只给教练看，不会出现在分享内容里。点击查看如何升到下一级。"))
+                    .accessibilityIdentifier("athlete.levelMark")
                     badgeMenu
                     let focus = data.athleteFocus(student.id)
                     if !focus.isEmpty {
@@ -285,6 +308,7 @@ struct CardSection<Content: View, Trailing: View>: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(id)
+        .id(id)
     }
 }
 
@@ -505,27 +529,53 @@ private struct AthleteAttendanceSection: View {
     @Environment(\.undoManager) private var undoManager
     let student: Student
     @State private var showAll = false
+    /// Months back (0 = all time) and which marks show (LEDGER CON-012).
+    @AppStorage("mac.athlete.attendance.months") private var months = 0
+    @State private var only: AttendanceMark?
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
     var body: some View {
-        let entries = AthleteAttendance.entries(for: student.id, sessions: data.sessionEvents, programs: data.programs)
-        let totals = AthleteAttendance.totals(entries)
+        let since = months == 0 ? nil : Calendar.current.date(byAdding: .month, value: -months, to: Date())
+        let all = AthleteAttendance.entries(for: student.id, sessions: data.sessionEvents, programs: data.programs, since: since)
+        let totals = AthleteAttendance.totals(all)
+        let entries = only.map { m in all.filter { $0.mark == m } } ?? all
         CardSection(title: tr("Attendance", "出勤"), id: "athlete.attendance") {
-            if entries.count > 12 {
-                Button(showAll ? tr("Show Latest", "只看最近") : tr("Show All \(entries.count)", "显示全部 \(entries.count) 条")) {
-                    showAll.toggle()
+            HStack(spacing: 8) {
+                Picker(tr("Period", "时间"), selection: $months) {
+                    Text(tr("All time", "全部")).tag(0)
+                    Text(tr("Last month", "最近一个月")).tag(1)
+                    Text(tr("Last 3 months", "最近三个月")).tag(3)
+                    Text(tr("Last 12 months", "最近一年")).tag(12)
                 }
-                .controlSize(.small)
-                .accessibilityIdentifier("athlete.attendance.showAll")
+                .labelsHidden().fixedSize()
+                .accessibilityIdentifier("attendance.range")
+                Picker(tr("Show", "显示"), selection: $only) {
+                    Text(tr("Every mark", "全部记录")).tag(AttendanceMark?.none)
+                    Text(tr("Present", "出席")).tag(Optional(AttendanceMark.present))
+                    Text(tr("Excused", "请假")).tag(Optional(AttendanceMark.excused))
+                    Text(tr("Absent", "缺席")).tag(Optional(AttendanceMark.absent))
+                    Text(tr("Not marked", "未记录")).tag(Optional(AttendanceMark.unmarked))
+                }
+                .labelsHidden().fixedSize()
+                .accessibilityIdentifier("attendance.show")
+                if entries.count > 12 {
+                    Button(showAll ? tr("Show Latest", "只看最近") : tr("Show All \(entries.count)", "显示全部 \(entries.count) 条")) {
+                        showAll.toggle()
+                    }
+                    .accessibilityIdentifier("athlete.attendance.showAll")
+                }
             }
+            .controlSize(.small)
         } content: {
             Text(tr("\(totals.present) present · \(totals.excused) excused · \(totals.absent) absent · \(totals.notMarked) not marked",
                     "到场 \(totals.present) · 请假 \(totals.excused) · 缺席 \(totals.absent) · 未记录 \(totals.notMarked)")
                  + (totals.rate.map { "  ·  \($0)%" } ?? ""))
                 .monospacedDigit().foregroundStyle(.secondary)
+                .accessibilityIdentifier("attendance.summary")
             if entries.isEmpty {
-                Text(tr("No sessions yet.", "还没有课程。")).foregroundStyle(.secondary)
+                Text(all.isEmpty ? tr("No sessions in this period.", "这段时间没有课程。") : tr("None with this mark.", "没有这类记录。"))
+                    .foregroundStyle(.secondary)
             } else {
                 VStack(spacing: 0) {
                     ForEach(showAll ? entries : Array(entries.prefix(12))) { entry in

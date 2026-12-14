@@ -557,26 +557,26 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
 | ATH-001 | Profile page (scroll) | screen | Students/StudentDetailView.swift | all | | done (Mac): Athletes card |
-| ATH-002 | Player card (tap to flip, front/back as shared) + level pill (→ level path sheet) + badge pill (→ badge sheet) | action | AthleteCardFlip / SkillLevelMark / PlayerBadgeMark | phone/iPad | Views/Components; ids athlete.levelMark, athlete.badge | part (Mac): level pill + badge menu on the card; player card with Exports |
+| ATH-002 | Player card (tap to flip, front/back as shared) + level pill (→ level path sheet) + badge pill (→ badge sheet) | action | AthleteCardFlip / SkillLevelMark / PlayerBadgeMark | phone/iPad | Views/Components; ids athlete.levelMark, athlete.badge | part (Mac): level pill → level path sheet, badge menu; player card with Exports |
 | ATH-003 | Mac: glass header instead of the card | screen | MacAthleteHeader (Views/Mac) | Mac-catalyst | no card share / report on Mac | done (Mac): the card header |
 | ATH-004 | Quick stats: Age · Left · Done · Games | state | quickStatsRow | all | Left = headline contract (∞ PAYG) | done (Mac): figures row |
 | ATH-005 | Toolbar: Player card → AthleteCardShareSheet (image PNG / A4 print sheet, coach's word, photo background, month) | export | toolbar | phone/iPad | id athlete.shareCard | open (Mac form) |
 | ATH-006 | Toolbar: Progress report → ProgressReportSheet (period, focus chips, words, PDF/Image/Print) | export | toolbar | phone/iPad | id athlete.report | open (Mac form) |
 | ATH-007 | Toolbar: Edit → EditStudentView | action | toolbar | all | | done (Mac): ⌘L edit in place |
 | ATH-008 | Medical note banner | state | MedicalNoteBanner | all | | done (Mac) |
-| ATH-009 | Why this graph row → page (skills, evidence sheets, All data) | action | WhyThisGraphCard (Views/Components/WhyThisGraph.swift) | all | | open |
+| ATH-009 | Why this graph row → page (skills, evidence sheets, All data) | action | WhyThisGraphCard (Views/Components/WhyThisGraph.swift) | all | | part (Mac): Why This Graph section (rows, evidence words); evidence sheets / All data later |
 | ATH-010 | Skills evaluation card (8 sliders, Evaluate/Edit/Save, focus picker) | action | AthleteSkillsEvaluationCard | all | id athlete.evaluation | done (Mac): Skills + Evaluate… + Focus |
 | ATH-011 | Contracts card: each contract line (ring/dial, kind, headline) → ContractPage; group enrolment row; Add | action | Students/ContractViews.swift AthleteContractsCard | all | ids contract.row, athlete.groupEnrollment, contracts.add | part (Mac): lines on the card; contract page with Revenue & Clients |
 | ATH-012 | Contracts card: Attendance History link | action | AthleteContractsCard | all | id athlete.attendanceHistory | done (Mac): Attendance on the card |
 | ATH-013 | Reminders card (tagged reminders, one-line add) | action | StudentRemindersCard (Views/Components) | all | | done (Mac) |
 | ATH-014 | Skill growth card (sparklines per skill) | state | SkillGrowthCard | all | | done (Mac): start mark + change per skill |
 | ATH-015 | Shooting in games card (%, made/taken, last five) | state | Students/ShootingProfileSection.swift AthleteGameShootingCard | all | id athlete.gameShooting | open |
-| ATH-016 | Shooting section: shot chart card (All sessions / Last session) + trend graph 3PT·2PT·FT | state | ShootingProfileSection + ShootingTrendView | all | ids athlete.shooting, athlete.shootingTrend | open |
-| ATH-017 | Shot chart card → full screen (scope, colour By % / own average) → Share image | export | Students/AthleteShotChart.swift | all | `shotChart.scope`, `shotChart.colour`; id shotChart.share | open |
-| ATH-018 | Tracked drills section (last 3, best, sessions, same-grade rank, chart) | state | Students/CustomTrackProfileSection.swift | all | id athlete.tracked | open |
-| ATH-019 | Guide ratings section | state | GuideRatingsProfileSection (Views/Guide) | all | | open |
+| ATH-016 | Shooting section: shot chart card (All sessions / Last session) + trend graph 3PT·2PT·FT | state | ShootingProfileSection + ShootingTrendView | all | ids athlete.shooting, athlete.shootingTrend | done (Mac): ten-zone map with FT, 3PT · 2PT · FT trend chart |
+| ATH-017 | Shot chart card → full screen (scope, colour By % / own average) → Share image | export | Students/AthleteShotChart.swift | all | `shotChart.scope`, `shotChart.colour`; id shotChart.share | part (Mac): By % / own average switch; full screen + share image with Exports |
+| ATH-018 | Tracked drills section (last 3, best, sessions, same-grade rank, chart) | state | Students/CustomTrackProfileSection.swift | all | id athlete.tracked | done (Mac) |
+| ATH-019 | Guide ratings section | state | GuideRatingsProfileSection (Views/Guide) | all | | done (Mac) |
 | ATH-020 | Media vault card (Photos-indexed photos/videos, + add, Post) | action | AthleteMediaCard (Views/Components/AthleteMediaViews.swift) | all | other ledger lists internals | open |
-| ATH-021 | Team workout section | state | TeamWorkoutProfileSection (Views/Hub) | all | | open |
+| ATH-021 | Team workout section | state | TeamWorkoutProfileSection (Views/Hub) | all | | done (Mac): list per team (drills, roles) |
 | ATH-022 | Coach notes, parent/guardian (tel link, WeChat), second guardian (tel) | action | notesSection / parentSection | all | id athlete.secondGuardian | done (Mac) |
 | ATH-023 | Contact with the family card (last contacts, Log) | action | ParentContactCard (Views/Components/AthleteSafetyViews.swift) | all | | done (Mac): Log Contact… |
 | ATH-024 | About this athlete: private/excluded from export, origin bundle, Version History (count) | action | StudentDetailView.swift AboutAthleteCard | all | | done (Mac) |
@@ -598,7 +598,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | CON-009 | Used with no session on record → Refund | action | ContractPage | all | id contract.unresolved(.refund) | open |
 | CON-010 | Attendance row long-press: mark menu + "Return the session to the balance" | menu | Students/AthleteAttendanceViews.swift | all | id attendance.row | open |
 | CON-011 | Edit terms sheet: kind picker, start/purchase/joined dates, bundle size 1–50, prepaid sessions toggle + left 0–500, counts for (class/shared), price per session (number pad), payments add (amount, date), travel fee + basis, notes, Delete (confirm says what goes), Save/Cancel | screen | Students/AddEditContractSheet.swift | all | saves in place; ids contract.price/.payment/.travel/.delete | open |
-| CON-012 | Attendance History page: period menu, summary (Attended/Excused/Absent/Not marked, rate), Show filter, month sections with editable rows | screen | Students/AttendedSessionsListView.swift | all | ids attendance.range, attendance.show, attendance.summary | part (Mac): the card lists every session with its mark; no period / filter yet |
+| CON-012 | Attendance History page: period menu, summary (Attended/Excused/Absent/Not marked, rate), Show filter, month sections with editable rows | screen | Students/AttendedSessionsListView.swift | all | ids attendance.range, attendance.show, attendance.summary | done (Mac): period, mark filter, summary, editable rows on the card |
 | CON-013 | Document share sheet (UIActivityViewController for a file URL) | export | Students/DocumentShareSheet.swift | all | | open |
 
 ## Athletes · Add / Edit athlete

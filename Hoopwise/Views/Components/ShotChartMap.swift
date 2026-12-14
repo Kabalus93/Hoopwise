@@ -76,16 +76,8 @@ struct ShotChartMap: View {
         return att > 0 ? all.reduce(0) { $0 + $1.made } / att : nil
     }
 
-    /// The bands — the system's own hues, cool to hot.
-    static func bandColour(_ v: Double) -> Color {
-        switch v {
-        case ..<0.25: Color(red: 0.31, green: 0.52, blue: 0.97)
-        case ..<0.35: Color(red: 0.27, green: 0.76, blue: 0.80)
-        case ..<0.45: Color(red: 1.00, green: 0.80, blue: 0.26)
-        case ..<0.55: Color(red: 1.00, green: 0.58, blue: 0.20)
-        default: Color(red: 0.97, green: 0.33, blue: 0.29)
-        }
-    }
+    /// The bands — the system's own hues, cool to hot (ShotChartColour.band).
+    static func bandColour(_ v: Double) -> Color { ShotChartColour.band(v) }
 
     private var emptyFill: Color { forImage ? Color(white: 0.93) : Color.primary.opacity(0.07) }
 

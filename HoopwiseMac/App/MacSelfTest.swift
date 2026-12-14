@@ -482,6 +482,32 @@ enum MacSelfTest {
                   data.athletes(in: .privateClients, among: all).allSatisfy { s in data.contracts.contains { $0.studentId == s.id && $0.kind.isPrivate } })
             check("group stored and read back", AthleteGroup(stored: AthleteGroup.lowBalance.stored) == .lowBalance)
 
+        case "shotchart":
+            // The ten-zone map from sample numbers, drawn into ~/HoopwiseEvidence
+            // (the demo season logs no tracked shooting).
+            let zones: [ShotZoneValue?] = [ShotZoneValue(made: 14, attempted: 20), ShotZoneValue(made: 3, attempted: 10),
+                                           ShotZoneValue(made: 5, attempted: 12), ShotZoneValue(made: 6, attempted: 11),
+                                           nil, ShotZoneValue(made: 2, attempted: 8), ShotZoneValue(made: 4, attempted: 15),
+                                           ShotZoneValue(made: 7, attempted: 14), ShotZoneValue(made: 1, attempted: 9),
+                                           ShotZoneValue(made: 3, attempted: 6)]
+            for colour in ShotChartColour.allCases {
+                let view = VStack(spacing: 8) {
+                    ShotChart(zones: zones, freeThrows: ShotZoneValue(made: 12, attempted: 20), colour: colour)
+                    ShotChartLegend()
+                }
+                .padding(20).frame(width: 520).background(Color.white).environment(\.colorScheme, .light)
+                let renderer = ImageRenderer(content: view)
+                renderer.scale = 2
+                guard let image = renderer.nsImage, let tiff = image.tiffRepresentation,
+                      let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]),
+                      let home = getpwuid(getuid())?.pointee.pw_dir.map({ String(cString: $0) }) else {
+                    check("rendered \(colour.rawValue)", false); continue
+                }
+                let url = URL(fileURLWithPath: home).appendingPathComponent("HoopwiseEvidence/shotchart-\(colour.rawValue).png")
+                try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                check("rendered \(colour.rawValue) → \(url.path)", (try? png.write(to: url)) != nil)
+            }
+
         default:
             log.append("FAIL unknown selftest")
         }
