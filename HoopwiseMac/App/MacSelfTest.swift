@@ -261,6 +261,18 @@ enum MacSelfTest {
             check("reopened", data.reopenSession(id: session.id))
             data.setSessionNotes(sessionId: session.id, notes: notes.0, coachNotes: notes.1)
 
+        case "coaches":
+            guard let session = data.sessionEvents.first(where: { $0.startTime > Date() }), let coach = data.staffCoaches.first(where: \.isActive) else {
+                log.append("FAIL no session or coach"); break
+            }
+            let before = session.curriculum.coachIds
+            data.setSessionCoaches(sessionId: session.id) { $0.append(coach.id) }
+            let stored = data.sessionEvents.first { $0.id == session.id }!
+            check("coach on the session", stored.curriculum.coachIds.contains(coach.id))
+            check("coach never expected", !AttendanceMath.expectedIds(of: stored, programs: data.programs).contains(coach.id))
+            data.setSessionCoaches(sessionId: session.id) { $0 = before }
+            check("back as it was", data.sessionEvents.first { $0.id == session.id }!.curriculum.coachIds == before)
+
         default:
             log.append("FAIL unknown selftest")
         }

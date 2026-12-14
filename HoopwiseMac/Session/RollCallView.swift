@@ -18,6 +18,7 @@ struct RollCallView: View {
     @State private var selection = Set<Student.ID>()
     @State private var sortOrder = [KeyPathComparator(\RollCallRow.name)]
     @State private var removing: Set<UUID> = []
+    @State private var peeking: Student?
     @FocusState private var tableFocused: Bool
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
@@ -47,6 +48,7 @@ struct RollCallView: View {
             } else {
                 table(rows)
             }
+            coachesLine
         }
         .confirmationDialog(tr("Remove from this session?", "从这节课移除？"),
                             isPresented: Binding(get: { !removing.isEmpty }, set: { if !$0 { removing = [] } })) {
@@ -75,8 +77,6 @@ struct RollCallView: View {
                 Text(tr("This session didn't happen — attendance is closed.", "这节课没有上 — 不能点名。"))
                     .font(.mac(.callout)).foregroundStyle(.secondary)
             } else {
-                Text(tr("P present · E excused · ⌫ clear", "P 到场 · E 请假 · ⌫ 清除"))
-                    .font(.mac(.caption)).foregroundStyle(.tertiary)
                 Button(tr("Add Athletes…", "添加学员…"), action: addAthletes)
                 Button(tr("Mark All Present…", "全部到场…"), action: askAllPresent)
                     .disabled(SessionRoster.toMarkPresent(rows.map(\.student), session: session).isEmpty)
@@ -147,13 +147,30 @@ struct RollCallView: View {
             .width(min: 100, ideal: 180)
         }
         .tableStyle(.inset(alternatesRowBackgrounds: true))
+        .help(tr("P present · E excused · ⌫ clear · Space Quick Peep · ⌘A everyone", "P 到场 · E 请假 · ⌫ 清除 · 空格快速查看 · ⌘A 全选"))
         .focused($tableFocused)
-        .onAppear { tableFocused = true }
+        .onAppear {
+            tableFocused = true
+            #if DEBUG
+            // HOOPWISE_MAC_PEEP=1 — the first athlete's Quick Peep (screenshots).
+            if ProcessInfo.processInfo.environment["HOOPWISE_MAC_PEEP"] == "1" { peeking = rows.first?.student }
+            #endif
+        }
+        .onKeyPress(.space) {
+            guard selection.count == 1, let row = rows.first(where: { $0.id == selection.first }) else { return .ignored }
+            peeking = row.student
+            return .handled
+        }
+        .sheet(item: $peeking) { QuickPeepPanel(student: $0, program: session.programId).environmentObject(data) }
         .contextMenu(forSelectionType: Student.ID.self) { ids in
             if canMark, !ids.isEmpty {
                 Button(tr("Present", "到场")) { apply(.present, to: ids) }
                 Button(tr("Excused", "请假")) { apply(.excused, to: ids) }
                 Button(tr("Clear Mark", "清除考勤")) { apply(.unmarked, to: ids) }
+                Divider()
+            }
+            if ids.count == 1, let row = rows.first(where: { $0.id == ids.first }) {
+                Button(tr("Quick Peep", "快速查看")) { peeking = row.student }
                 Divider()
             }
             if !ids.isEmpty {
@@ -162,6 +179,8 @@ struct RollCallView: View {
                     removing = ids
                 }
             }
+        } primaryAction: { ids in
+            if ids.count == 1, let row = rows.first(where: { $0.id == ids.first }) { peeking = row.student }
         }
         .onKeyPress(characters: CharacterSet(charactersIn: "pPeE"), phases: .down) { press in
             guard canMark, !selection.isEmpty, press.modifiers.isEmpty || press.modifiers == .shift else { return .ignored }
@@ -171,6 +190,39 @@ struct RollCallView: View {
         .onDeleteCommand {
             guard canMark, !selection.isEmpty else { return }
             apply(.unmarked, to: selection)
+        }
+    }
+
+    // MARK: Coaches playing
+
+    @ViewBuilder
+    private var coachesLine: some View {
+        let playing = session.curriculum.coachIds.compactMap { id in data.staffCoaches.first { $0.id == id } }
+        if !playing.isEmpty {
+            Divider()
+            HStack(spacing: 10) {
+                Text(tr("Coaches playing:", "上场教练：")).foregroundStyle(.secondary)
+                ForEach(playing) { coach in
+                    HStack(spacing: 4) {
+                        Text(coach.name)
+                        Button {
+                            data.setSessionCoaches(sessionId: session.id) { $0.removeAll { $0 == coach.id } }
+                            let id = session.id
+                            undoManager?.registerUndo(withTarget: data) { dm in dm.setSessionCoaches(sessionId: id) { $0.append(coach.id) } }
+                            undoManager?.setActionName(tr("Remove Coach", "移除教练"))
+                        } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                            .buttonStyle(.plain)
+                            .help(tr("Take \(coach.name) off this session", "把\(coach.name)移出这节课"))
+                    }
+                    .padding(.horizontal, 8).padding(.vertical, 3)
+                    .background(.quaternary, in: Capsule())
+                }
+                Spacer()
+                Text(tr("No attendance mark — never charged or counted", "不点名 — 不扣课时，不计出勤"))
+                    .font(.mac(.caption)).foregroundStyle(.tertiary)
+            }
+            .font(.mac(.callout))
+            .padding(.horizontal, 20).padding(.vertical, 8)
         }
     }
 

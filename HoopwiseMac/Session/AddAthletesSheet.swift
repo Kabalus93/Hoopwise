@@ -15,6 +15,13 @@ struct AddAthletesSheet: View {
     @State private var query = ""
     @State private var selection = Set<UUID>()
     @State private var askingScope = false
+    @State private var coaches = Set<UUID>()
+
+    /// Coaches offered on a session where coaches play, not already on it.
+    private var coachesToOffer: [StaffCoach] {
+        guard session.sessionType.takesCoachesAsPlayers else { return [] }
+        return data.staffCoaches.filter { $0.isActive && !session.curriculum.coachIds.contains($0.id) }
+    }
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var program: Program? { session.programId.flatMap { id in data.programs.first { $0.id == id } } }
@@ -44,6 +51,21 @@ struct AddAthletesSheet: View {
                     .frame(width: 220)
             }
             .padding(14)
+            if !coachesToOffer.isEmpty {
+                HStack(spacing: 8) {
+                    Text(tr("Coaches:", "教练：")).foregroundStyle(.secondary)
+                    ForEach(coachesToOffer) { coach in
+                        Toggle(coach.name, isOn: Binding(get: { coaches.contains(coach.id) },
+                                                         set: { on in if on { coaches.insert(coach.id) } else { coaches.remove(coach.id) } }))
+                            .toggleStyle(.button)
+                    }
+                    Spacer()
+                }
+                .controlSize(.small)
+                .padding(.horizontal, 14).padding(.bottom, 10)
+                .help(tr("Coaches play and are scored like anyone; they are never charged or counted.",
+                         "教练和学员一样上场记录数据，但从不扣课时也不计入出勤。"))
+            }
             Divider()
             if rows.isEmpty {
                 ContentUnavailableView(query.isEmpty ? tr("Everyone Is Here", "所有学员都已在名单上") : tr("No Matches", "没有匹配的学员"),
@@ -76,9 +98,10 @@ struct AddAthletesSheet: View {
                     .font(.caption).foregroundStyle(.secondary)
                 Spacer()
                 Button(tr("Cancel", "取消"), role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
-                Button(selection.isEmpty ? tr("Add", "添加") : tr("Add \(selection.count)", "添加 \(selection.count) 人")) { add() }
+                Button(selection.count + coaches.count == 0 ? tr("Add", "添加")
+                       : tr("Add \(selection.count + coaches.count)", "添加 \(selection.count + coaches.count) 人")) { add() }
                     .keyboardShortcut(.defaultAction)
-                    .disabled(selection.isEmpty)
+                    .disabled(selection.isEmpty && coaches.isEmpty)
             }
             .padding(14)
         }
@@ -102,7 +125,14 @@ struct AddAthletesSheet: View {
     }
 
     private func add() {
-        guard !selection.isEmpty else { return }
+        if !coaches.isEmpty {
+            let new = Array(coaches)
+            data.setSessionCoaches(sessionId: session.id) { ids in ids += new.filter { !ids.contains($0) } }
+            let id = session.id
+            undoManager?.registerUndo(withTarget: data) { dm in dm.setSessionCoaches(sessionId: id) { ids in ids.removeAll { new.contains($0) } } }
+            coaches = []
+        }
+        guard !selection.isEmpty else { dismiss(); return }
         if program != nil, !isPrivate { askingScope = true } else { commit(toClass: false) }
     }
 

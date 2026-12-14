@@ -99,3 +99,16 @@ enum SessionTimes {
         return cal.date(bySettingHour: t.hour ?? 0, minute: t.minute ?? 0, second: 0, of: day) ?? time
     }
 }
+
+extension SwiftDataManager {
+    /// Organization coaches playing in a scrimmage, game prep, team practice
+    /// or game (curriculum.coachIds): never charged, never expected, no mark.
+    func setSessionCoaches(sessionId: UUID, _ change: (inout [UUID]) -> Void) {
+        guard var stored = sessionEvents.first(where: { $0.id == sessionId }) else { return }
+        var ids = stored.curriculum.coachIds
+        change(&ids)
+        guard ids != stored.curriculum.coachIds else { return }
+        stored.curriculum.coachIds = ids
+        updateSessionEvent(stored, keepLiveFields: true)
+    }
+}

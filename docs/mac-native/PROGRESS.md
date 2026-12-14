@@ -87,9 +87,16 @@ commit that builds and passes (D7).
   shooting results alone). Self-test versions passes.
 - Sixth commit: the make-up offer after a skip (alert on the last key main
   window; its words shared). Self-test makeup passes.
+- Seventh commit: coaches on scrimmage / game prep / team practice / game
+  sessions (Add Athletes ▸ Coaches, "Coaches playing" line; setSessionCoaches
+  shared), the Quick Peep panel (Space, double-click, menu). Self-test
+  coaches passes; the peep seen in a self-drawn snapshot.
+- EVIDENCE WITHOUT THE FRONT: HOOPWISE_MAC_SNAPSHOT=<name>[:seconds] makes the
+  dev build draw its own windows into ~/HoopwiseEvidence/ (dev-only sandbox
+  exception). Faithful for sheets; a main window loses its materials there,
+  so main windows still use screencapture when the window is on screen.
 - Still open on this screen (next commits): Games tab (with the live game,
-  Q2 order), Quick Peep (Space on a roster
-  row), coaches on the roster, roll-call photo, Print Player
-  Cards, session photos, the plan's special cards (Guide bar
-  with sheet/checks/rating, team practice, game plan, game prep, assessment,
-  clips + coaching player, tracked drills and the shooting station).
+  Q2 order), roll-call photo, Print Player Cards and the Guide Session
+  sheet (the exports pass: shared PDF pages), session photos, the plan's
+  special cards (team practice, game plan, game prep, assessment, clips +
+  coaching player, tracked drills and the shooting station).

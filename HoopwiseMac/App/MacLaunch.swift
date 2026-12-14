@@ -50,6 +50,19 @@ enum MacDebugOpen {
                 window.setContentSize(NSSize(width: w, height: h))
                 window.center()
             }
+            // HOOPWISE_MAC_SNAPSHOT=<name>[:seconds] — the app draws each of its
+            // windows into ~/HoopwiseEvidence/<name>-<n>.png (dev build only;
+            // no screen capture needed, so it works with HoopWise in the background).
+            #if HOOPWISE_MACDEV
+            if let spec = ProcessInfo.processInfo.environment["HOOPWISE_MAC_SNAPSHOT"] {
+                let bits = spec.split(separator: ":").map(String.init)
+                let wait = bits.count > 1 ? Double(bits[1]) ?? 6 : 6
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(wait))
+                    MacSnapshot.write(name: bits[0])
+                }
+            }
+            #endif
             switch parts.first {
             case "settings":
                 MacSettingsTab.requested = parts.count > 1 ? MacSettingsTab(rawValue: parts[1]) : nil
