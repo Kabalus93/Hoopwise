@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done (library, play page, editor, sheet export); next Coach Board |
+| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done (annotations next); next Drills |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -322,3 +322,21 @@ commit that builds and passes (D7).
   words as text, two players' files, the 1242 px long picture.
 - Open: annotations (with the Coach board), the team cast bar and team sheets
   (with Teams), by-coach arrangement in the chooser.
+
+## Step 4 · Coach Board (14 Dec 2026)
+
+- Mac: its own window (View ▸ Coach Board ⇧⌘B, the sidebar's Tools): the
+  shared step editor in drill mode (Player and Cone tools), kept on this Mac
+  as it changes (CoachBoardStore, moved to Shared — the same file the iPad's
+  board keeps). Board section first in the inspector: Court half / full
+  (converts), Lanes, Drawing Style, Save as Play… (the new play keeps the
+  board's steps), Save as Drill… (a personal drill, the drawing its first
+  visual), Clear… (asks). File ▸ Save Board as Play / Drill.
+- Found and fixed: the Mac never drew a drill drawing's picture
+  (DrillDrawingMedia.drawPicture is set by each app; only the iPhone set it),
+  so a drawing saved on the Mac would have failed. MacPictures sets it, and
+  Spotlight's play picture, at launch.
+- Checked: self-test board (blank board, kept and read back, court change,
+  clear, Save as Drill with its drawing read back, cleaned up); evidence
+  coach-board-dark.png.
+- Open: annotations (pen / highlighter ink, keep annotations).

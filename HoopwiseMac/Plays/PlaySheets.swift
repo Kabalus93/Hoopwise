@@ -13,6 +13,9 @@ struct NewPlaySheet: View {
     @Environment(\.modelContext) private var context
     /// The kind on screen in the library, when one group is shown.
     var suggested: JournalPlayCategory?
+    /// A play that starts from a drawing (the Coach board's Save as Play):
+    /// its steps become the concept's, on the drawing's court.
+    var drawing: DrillDrawing? = nil
     let created: (JournalPlay) -> Void
 
     @State private var name = ""
@@ -31,9 +34,10 @@ struct NewPlaySheet: View {
                         .focused($focused)
                         .accessibilityIdentifier("newPlay.name")
                     JournalPlayCategoryPicker(selection: Binding(get: { category }, set: { category = $0; chosen = true }))
-                    JournalPlayCourtPicker(selection: $court)
+                    if drawing == nil { JournalPlayCourtPicker(selection: $court) }
                 } footer: {
-                    Text(tr("It starts five out, ready for you to draw the first step.", "从五外站位开始，可以直接画第一步。"))
+                    Text(drawing.map { tr("It keeps the board's \($0.steps.count) steps.", "保留战术板的 \($0.steps.count) 步。") }
+                         ?? tr("It starts five out, ready for you to draw the first step.", "从五外站位开始，可以直接画第一步。"))
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
@@ -43,7 +47,8 @@ struct NewPlaySheet: View {
                 Spacer()
                 Button(tr("Cancel", "取消"), role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Button(tr("Create Play", "创建战术")) {
-                    let play = JournalPlay.create(name: trimmed, category: category, court: court, in: context)
+                    let play = JournalPlay.create(name: trimmed, category: category, court: drawing?.court ?? court, in: context)
+                    if let drawing, let concept = play.conceptPart { play.fill(concept, with: drawing, in: context) }
                     try? context.save()
                     dismiss()
                     created(play)

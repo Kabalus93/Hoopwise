@@ -12,6 +12,7 @@ final class MacLaunch {
     func start(data: DataManager) async {
         guard !started else { return }
         started = true
+        MacPictures.install()
         if let problem = SwiftDataManager.startupFailure {
             // The store opened local-only; say so, then carry on.
             failure = problem
@@ -79,6 +80,8 @@ enum MacDebugOpen {
                    let g = s.games.max(by: { $0.gameNumber < $1.gameNumber }) {
                     NotificationCenter.default.post(name: .macOpenGameWindow, object: MacRoute.game(session: s.id, game: g.id))
                 }
+            case "board":
+                NotificationCenter.default.post(name: .macOpenCoachBoard, object: nil)
             case "selftest":
                 #if HOOPWISE_MACDEV
                 if MacDevStore.isDemo { MacSelfTest.run(parts.count > 1 ? parts[1] : "", data: data) }
@@ -113,6 +116,7 @@ extension Notification.Name {
     static let macOpenRoute = Notification.Name("macOpenRoute")
     /// Object: a MacRoute opened in a window of its own (DEBUG hooks).
     static let macOpenGameWindow = Notification.Name("macOpenGameWindow")
+    static let macOpenCoachBoard = Notification.Name("macOpenCoachBoard")
 }
 
 /// Settings ▸ opened from places that are not views (the palette, Help).
@@ -125,5 +129,34 @@ struct SettingsOpenerInstaller: View {
     @Environment(\.openSettings) private var openSettings
     var body: some View {
         Color.clear.onAppear { MacSettingsOpener.action = openSettings }
+    }
+}
+
+/// The pictures Shared/ asks the app to draw (the court lives with the views):
+/// a drill drawing's saved picture, and a play's first step for Spotlight.
+@MainActor
+enum MacPictures {
+    static func install() {
+        DrillDrawingMedia.drawPicture = { drawing in
+            guard let first = drawing.steps.first else { return nil }
+            let width: CGFloat = 1200
+            let height = width / JournalPlayCourt.aspectRatio(drawing.court)
+            let view = JournalPlayDiagramView(diagram: first.diagram, court: drawing.court)
+                .frame(width: width, height: height)
+                .background(Color.white)
+                .environment(\.colorScheme, .light)
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1.5
+            renderer.isOpaque = true
+            return renderer.nsImage
+        }
+        SpotlightIndex.playPicture = { play in
+            guard let step = play.conceptPart?.sortedSteps.first else { return nil }
+            let view = JournalPlayThumbnail(diagram: step.diagram, court: play.court, width: 180, height: 180)
+                .environment(\.colorScheme, .light)
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1
+            return renderer.nsImage?.jpegData(compressionQuality: 0.82)
+        }
     }
 }

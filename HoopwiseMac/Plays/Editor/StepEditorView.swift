@@ -324,6 +324,7 @@ struct StepEditorInspector<Extras: View>: View {
 
     var body: some View {
         Form {
+            extras()
             Section(tr("This step", "这一步")) {
                 TextField(tr("Caption", "标题"), text: $caption, prompt: Text(tr("Caption", "标题")))
                     .labelsHidden()
@@ -339,7 +340,6 @@ struct StepEditorInspector<Extras: View>: View {
             if let selection = model.selection { selectionSection(selection) }
             offenseSection
             defenseSection
-            extras()
         }
         .formStyle(.grouped)
         .onAppear(perform: load)

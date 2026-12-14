@@ -49,6 +49,7 @@ struct MainWindow: View {
             guard MainWindowRegistry.lastActive === model, let route = note.object as? MacRoute else { return }
             if case .athlete(let id) = route { model.showAthlete(id) } else { model.go(.route(route)) }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .macOpenCoachBoard)) { _ in openWindow(id: CoachBoardWindow.id) }
         .onReceive(NotificationCenter.default.publisher(for: .macOpenGameWindow)) { note in
             guard MainWindowRegistry.lastActive === model, let route = note.object as? MacRoute else { return }
             openWindow(value: route)

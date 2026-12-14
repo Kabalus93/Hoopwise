@@ -27,6 +27,14 @@ struct Sidebar: View {
                     }
                 }
             }
+            Section(tr("Tools", "工具")) {
+                Button { openWindow(id: CoachBoardWindow.id) } label: {
+                    Label(tr("Coach Board", "战术板"), systemImage: "rectangle.on.rectangle.angled")
+                }
+                .buttonStyle(.plain)
+                .help(tr("Coach Board (⇧⌘B)", "战术板 (⇧⌘B)"))
+                .accessibilityIdentifier("sidebar.coachBoard")
+            }
             UpNextSection(model: model)
         }
         .listStyle(.sidebar)

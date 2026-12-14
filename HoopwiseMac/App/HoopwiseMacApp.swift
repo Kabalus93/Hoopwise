@@ -68,6 +68,16 @@ struct HoopwiseMacApp: App {
         }
         .defaultSize(width: 1360, height: 860)
 
+        // The Coach board: one window, kept as it is left (SPEC.md §4.15).
+        Window(tr("Coach Board", "战术板"), id: CoachBoardWindow.id) {
+            CoachBoardWindow()
+                .environmentObject(data)
+                .environmentObject(language)
+                .modelContainer(data.modelContainer)
+                .id(language.currentLanguage)
+        }
+        .defaultSize(width: 1400, height: 900)
+
         Settings {
             MacSettings()
                 .environmentObject(data)

@@ -10,6 +10,7 @@ struct HoopwiseCommands: Commands {
     @FocusedValue(\.calendarCommands) private var calendar
     @FocusedValue(\.athleteCommands) private var athlete
     @FocusedValue(\.playLibraryCommands) private var playLibrary
+    @FocusedValue(\.boardCommands) private var board
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
@@ -38,6 +39,9 @@ struct HoopwiseCommands: Commands {
             .keyboardShortcut("p", modifiers: [.command, .control])
             .disabled(window == nil && playLibrary == nil)
             Divider()
+            Button(tr("Save Board as Play…", "把战术板存为战术…")) { board?.saveAsPlay() }.disabled(board == nil)
+            Button(tr("Save Board as Drill…", "把战术板存为训练…")) { board?.saveAsDrill() }.disabled(board == nil)
+            Divider()
             Button(tr("New Window", "新建窗口")) { openWindow(id: HoopwiseMacApp.mainWindowId) }
                 .keyboardShortcut("n", modifiers: [.command, .option])
             Button(tr("New Tab", "新建标签页")) { MacTabs.newTab(openWindow: openWindow) }
@@ -56,6 +60,9 @@ struct HoopwiseCommands: Commands {
 
         // VIEW ▸ the calendar's scale (enabled with the calendar in front).
         CommandGroup(after: .toolbar) {
+            Divider()
+            Button(tr("Coach Board", "战术板")) { openWindow(id: CoachBoardWindow.id) }
+                .keyboardShortcut("b", modifiers: [.command, .shift])
             Divider()
             ForEach(Array(CalendarScale.allCases.enumerated()), id: \.element) { i, scale in
                 Button(scale.title) { calendar?.setScale(scale) }

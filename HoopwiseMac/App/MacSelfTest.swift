@@ -833,6 +833,31 @@ enum MacSelfTest {
             try? context.save()
             check("cleaned up", !((try? context.fetch(FetchDescriptor<JournalPlay>())) ?? []).contains { $0.name == "Selftest editor" })
 
+        case "board":
+            // The board's keeping on this Mac, a court change, Save as Drill.
+            let kept = CoachBoardStore.load()
+            var drawing = DrillDrawing.empty(court: .half)
+            check("an empty board is blank", CoachBoardStore.isBlank(drawing))
+            drawing.steps[0].diagram = JournalPlayMath.defaultAlignment(.half)
+            drawing.steps[0].diagram.actions = [.init(kind: .cut, player: 2, path: [drawing.steps[0].diagram.player(2)!.at, JournalCourtPoint(7, 3)])]
+            CoachBoardStore.save(drawing)
+            check("kept and read back", CoachBoardStore.load() == drawing && !CoachBoardStore.isBlank(drawing))
+            let full = JournalPlayMath.converted(drawing.steps[0].diagram, from: .half, to: .full)
+            check("court change converts the players", full.offense.count == 5 && full != drawing.steps[0].diagram)
+            CoachBoardStore.clear()
+            check("clear empties it", CoachBoardStore.load() == nil)
+            if let kept { CoachBoardStore.save(kept) }
+            let id = UUID()
+            let media = DrillDrawingMedia.save(drawing, drillId: id, existing: nil, sortOrder: 0)
+            data.addDrill(DrillItem(id: id, name: "Selftest board drill", category: .skills, media: media.map { [$0] } ?? []))
+            let drill = data.drills.first { $0.id == id }
+            log.append("info media \(media == nil ? "nil" : "made") drill media \(drill?.media.count ?? -1)")
+            check("Save as Drill: a personal drill", drill != nil && drill?.media.contains { $0.kind == .courtDiagram } == true)
+            let back = drill.flatMap { d in d.media.first.flatMap { DrillDrawingMedia.drawing(for: $0) } }
+            check("its drawing reads back (\(back?.steps.count ?? -1) steps)", back?.steps.map(\.diagram) == drawing.steps.map(\.diagram))
+            if let drill { data.deleteDrill(drill) }
+            check("cleaned up", !data.drills.contains { $0.id == id })
+
         case "playsheet":
             // The shared A4 play sheet drawn on the Mac: pages, text kept as
             // text, one file a player, the long picture.

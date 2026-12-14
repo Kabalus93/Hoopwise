@@ -864,13 +864,13 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| BRD-001 | Coach board (full-screen cover = step editor in BOARD mode) | screen | Views/Hub/CoachBoardScreen.swift:83 `CoachBoardScreen` | all | From Hub hero; Mac also a separate window (MAC-0xx) | open |
-| BRD-002 | Board autosaves every change to a device-local file | state | CoachBoardScreen.swift `CoachBoardStore` (App Support/CoachBoard/board.json) | all | Not synced | open |
-| BRD-003 | Court Half / Full (converts steps, rebuilds editor) | action | CoachBoardScreen.swift:143 `changeCourt` | all | via BoardActions.setCourt | open |
-| BRD-004 | Clear → "Clear the board?" (destructive) → empty one-step court | action | CoachBoardScreen.swift:125 `board.confirmClear` | all | | open |
-| BRD-005 | Save ▾ → Save as Play (JournalNewPlaySheet with the drawing) | action | CoachBoardScreen.swift:115 | all | toast "Saved as the play …" | open |
-| BRD-006 | Save ▾ → Save as Drill (AddDrillView with the drawing as first visual) | action | CoachBoardScreen.swift:121 | all | | open |
-| BRD-007 | Saved toast overlay | state | CoachBoardScreen.swift:104 | all | | open |
+| BRD-001 | Coach board (full-screen cover = step editor in BOARD mode) | screen | Views/Hub/CoachBoardScreen.swift:83 `CoachBoardScreen` | all | From Hub hero; Mac also a separate window (MAC-0xx) | done (Mac): its own window (⇧⌘B, sidebar Tools), the shared editor in drill mode |
+| BRD-002 | Board autosaves every change to a device-local file | state | CoachBoardScreen.swift `CoachBoardStore` (App Support/CoachBoard/board.json) | all | Not synced | done (Mac): CoachBoardStore moved to Shared |
+| BRD-003 | Court Half / Full (converts steps, rebuilds editor) | action | CoachBoardScreen.swift:143 `changeCourt` | all | via BoardActions.setCourt | done (Mac) |
+| BRD-004 | Clear → "Clear the board?" (destructive) → empty one-step court | action | CoachBoardScreen.swift:125 `board.confirmClear` | all | | done (Mac) |
+| BRD-005 | Save ▾ → Save as Play (JournalNewPlaySheet with the drawing) | action | CoachBoardScreen.swift:115 | all | toast "Saved as the play …" | done (Mac): Board ▸ / File ▸ Save Board as Play… |
+| BRD-006 | Save ▾ → Save as Drill (AddDrillView with the drawing as first visual) | action | CoachBoardScreen.swift:121 | all | | done (Mac): a short Save as Drill form (the full form with Drills) |
+| BRD-007 | Saved toast overlay | state | CoachBoardScreen.swift:104 | all | | done (Mac) |
 
 ## Teams · List and editor
 
@@ -1319,13 +1319,13 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 | EDT-034 | Advantage map toggle (READ THE FLOOR / top bar) | setting | JournalStepEditor.swift:1268 `board.advantageMap` | all | `plays.advantageMap` | done (Mac) |
 | EDT-035 | Scrub bar in editor (shows step at that moment; court takes no input until tap/edit) | gesture | JournalStepEditor.swift:2725 | all | | done (Mac) |
 | EDT-036 | Board transport bar: Scribble (iPad), ‹, ▶/❚❚ (plays in place), ›, + add step | action | JournalStepEditor.swift:1156–1196 `board.scribble`, `board.previous`, `board.play`, `board.next`, `board.addStep` | regular-width | | part (Mac): ‹ ▶ › + (Scribble dropped, iPad only) |
-| EDT-037 | Board top controls: Court Half/Full menu | action | JournalStepEditor.swift:1240 `board.court` | all | board + drill drawings | open |
+| EDT-037 | Board top controls: Court Half/Full menu | action | JournalStepEditor.swift:1240 `board.court` | all | board + drill drawings | done (Mac): Board ▸ Court |
 | EDT-038 | Play drawing style menu | setting | JournalStepEditor.swift:1257 | all | | done (Mac): inspector, Play ▸ Drawing Style |
 | EDT-039 | Lanes toggle (four dashed lines, all steps) | setting | JournalStepEditor.swift:1258 `board.lanes` | all | | done (Mac): inspector, Play ▸ Lanes |
 | EDT-040 | Annotate menu: Annotate toggle, Keep annotations, Clear this step's annotations | menu | JournalStepEditor.swift:1275–1299 `board.annotate`, `board.keepAnnotations`, `board.annotations` | all | @AppStorage `plays.keepAnnotations` | open |
 | EDT-041 | Annotation palette: Pen / Highlighter, 5 colours each, Done; ink canvas | action | JournalStepEditor.swift:1353–1392 `board.annotate.*`, `board.inkCanvas` | all | `plays.annotate.pen/penColor/highlighterColor` | open |
-| EDT-042 | Clear (board) | action | JournalStepEditor.swift:1301 `board.clear` | all | | open |
-| EDT-043 | Save ▾ Save as Play / Save as Drill (board only) | menu | JournalStepEditor.swift:1308 `board.save*` | all | | open |
+| EDT-042 | Clear (board) | action | JournalStepEditor.swift:1301 `board.clear` | all | | done (Mac) |
+| EDT-043 | Save ▾ Save as Play / Save as Drill (board only) | menu | JournalStepEditor.swift:1308 `board.save*` | all | | done (Mac): Board section and File menu |
 | EDT-044 | Phone: board controls folded into "More" menu at top left | menu | JournalStepEditor.swift:769 `board.more` | phone | | dropped |
 | EDT-045 | Apple Pencil: Pencil draws, finger moves toggle (section appears once a Pencil is seen) | setting | JournalStepEditor.swift:1545 `plays.editor.pencilDraws` | iPad | @AppStorage `plays.pencilDraws` | dropped |
 | EDT-046 | Pencil hover ring on what a stroke would use | state | JournalStepEditor.swift:2407 | iPad (Pencil hover) / Mac pointer | | done (Mac): pointer hover ring |
