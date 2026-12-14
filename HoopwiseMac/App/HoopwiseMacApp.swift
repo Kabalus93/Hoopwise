@@ -56,6 +56,18 @@ struct HoopwiseMacApp: App {
         }
         .defaultSize(width: 1040, height: 760)
 
+        // A play's steps drawn in a window of their own (SPEC.md §2).
+        WindowGroup(id: PlayEditorWindow.id, for: PlayEditorTarget.self) { $target in
+            Group {
+                if let target { PlayEditorWindow(target: target) } else { EmptyView() }
+            }
+            .environmentObject(data)
+            .environmentObject(language)
+            .modelContainer(data.modelContainer)
+            .id(language.currentLanguage)
+        }
+        .defaultSize(width: 1360, height: 860)
+
         Settings {
             MacSettings()
                 .environmentObject(data)

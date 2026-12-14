@@ -294,5 +294,22 @@ commit that builds and passes (D7).
 - Checked: self-test library (new play five out, steps added / moved /
   deleted and back, wrinkle from the set, Move to, court converted, play
   deleted and restored, cleaned up — 14 pass); evidence plays-*.png.
-- Open: the play editor window (drawing), play sheet export, the team cast
-  bar (with Teams), session plan plays (done on the Session page).
+- Second commit: THE PLAY EDITOR WINDOW (⌘E, Edit Steps, double-click a
+  step): a window per play part, restored on relaunch on its step. Tool
+  palette named with single keys (V C D P F H S X B A E; O K in a drill),
+  the court (draw from a player, the ball rule, Move picks up and selects,
+  bends, areas; a hover ring on what the pointer would use), scrub bar, ‹ ▶
+  › and Add Step, the steps strip (add / move / delete), the inspector:
+  this step's caption and words, the selection (player, defender, line
+  kind / shape / key action, area owner, delete), offense sets (5v5 … 1v1),
+  defense (None / By hand / Man / 2-3 / 3-2, colour, coverage, screens,
+  through screens, situation, inbounder, advantage map), the part, Wrinkle /
+  Variation from Here, drawing style, lanes. Keys on the court: ⌫, arrows
+  (⇧ 0.5 m), Esc, Space. Every change kept as made and undoable (D9).
+  Shared: the tool glyphs. Self-test editor (21 pass): a cut, the ball rule
+  refusing a pass, a pass, Move + undo / redo, a click only selects, nudge,
+  delete a line, steps added / moved, man defense and a scheme on every
+  step, no defense, an offense set, lanes, written to the records in order,
+  a deleted step's record removed and back on undo.
+- Open: play sheet export, annotations (with the Coach board), the team cast
+  bar (with Teams).

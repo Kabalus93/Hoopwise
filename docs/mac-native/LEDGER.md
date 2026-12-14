@@ -1283,58 +1283,58 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| EDT-001 | Step editor (full-screen cover) editing a part's steps as drafts; Done writes all; Cancel discards (asks if changed) | screen | Views/Plays/JournalStepEditor.swift:24 `JournalPlayStepEditor` | all | modes: play part (`step:court:`), drawing (`drawing:onSave:`), board (`board:`) | open |
-| EDT-002 | Layouts: phone compact (tools grid + steps bar), regular-width board layout (rail + court + docks), Mac desktop layout (named palette + inspector) | screen | JournalStepEditor.swift:689 | phone / regular-width / Mac-catalyst | inspector "workspace" layout kept but not reached for plays | open |
-| EDT-003 | Cancel → "Discard your changes to these steps?" | action | JournalStepEditor.swift:780,810 | all | Esc deselects first | open |
-| EDT-004 | Undo / Redo (⌘Z / ⇧⌘Z), per-step stacks | shortcut | JournalStepEditor.swift:786,792 | all | | open |
-| EDT-005 | Done (⌘↩ in regular width) | shortcut | JournalStepEditor.swift:800 | all | | open |
-| EDT-006 | Tools: Move(V) Cut(C) Dribble(D) Pass(P) Hand-off(F) Shot(H) Screen(S) Defender(X) Ball(B) Area(A) Erase(E); drill mode adds Player(O) Cone(K) | action | JournalStepEditor.swift:218,1435 `plays.editor.tool.<tool>` | all | single-letter keys (stand down while typing) | open |
-| EDT-007 | Tool rail hover shows name + keycap instantly | state | JournalStepEditor.swift:1460 | iPad pointer / Mac | | open |
-| EDT-008 | Draw a line from a player (cut/dribble/screen follow the stroke; pass/hand-off snap to receiver; shot to nearest rim) | gesture | JournalStepEditor.swift ~2350 `handle(_:size:)` | all | via CourtInputLayer (UIKit) | open |
-| EDT-009 | Ball rule: pass/dribble/shot/hand-off start only from a player holding a ball at that point | state | JournalStepEditor.swift `mayStart` | all | | open |
-| EDT-010 | Dribble hand-off: hand-off tool drawn from far adds a dribble then the hand-off | gesture | JournalStepEditor.swift | all | | open |
-| EDT-011 | Line shape Straight / Curved switch (live shaping) | setting | JournalStepEditor.swift:850,2039 `plays.editor.lineShape` | all | @AppStorage `plays.lineShape` | open |
-| EDT-012 | Move tool: drag player/defender/cone/area/line end/bend dot; on phone tap a line toggles its shape | gesture | JournalStepEditor.swift | all | | open |
-| EDT-013 | Arrow keys nudge selection on screen (⇧ = 0.5 m); ⌫ delete; Esc deselect | shortcut | Views/Plays/JournalEditorKeys.swift:63 | iPad keyboard / Mac | UIKit key catcher | open |
-| EDT-014 | Selection inspector — player: Has a ball, Erase their lines, (drill) delete player | action | JournalStepEditor.swift:2054,2059 | regular-width | | open |
-| EDT-015 | Selection — defender: "The one to read", Delete | action | JournalStepEditor.swift:2091 | regular-width | | open |
-| EDT-016 | Selection — line: Kind picker, Straight/Curved, Key action toggle ("prints blue"), Delete | action | JournalStepEditor.swift:2110,2139 `plays.editor.highlight` | regular-width | | open |
-| EDT-017 | Selection — area: Covered by (offense n / defender / Nobody) | setting | JournalStepEditor.swift:2073 | regular-width | | open |
-| EDT-018 | Delete selection button (⌫) | action | JournalStepEditor.swift:2158 | all | | open |
-| EDT-019 | Area tool: draw a loop or tap a player for a ring; Move/nudge; Erase removes | gesture | JournalStepEditor.swift | all | stored per step | open |
-| EDT-020 | Defender cut (Cut tool from a hand-drawn defender, By hand only) | gesture | JournalStepEditor.swift | all | | open |
-| EDT-021 | This step: caption and words fields | setting | JournalStepEditor.swift:831,862 | all | | open |
-| EDT-022 | Steps: phone steps bar ‹ "Step N of M ▾" › + Add a step; menu lists steps, Add after, Move earlier/later, Delete | menu | JournalStepEditor.swift:585–617 `plays.editor.steps`, `plays.editor.addStep` | phone | | dropped |
-| EDT-023 | Steps filmstrip (104×74 thumbnails, number, caption; current ringed; dashed Add a step) + move menu + delete | action | JournalStepEditor.swift:997–1076 `plays.editor.step.<n>`, `plays.editor.deleteStep` | regular-width | | open |
-| EDT-024 | ⌘[ / ⌘] previous/next step | shortcut | JournalStepEditor.swift:1082 | iPad keyboard / Mac | | open |
-| EDT-025 | Delete step → confirm (Cancel brings it back) | action | JournalStepEditor.swift:805 | all | never the last step | open |
-| EDT-026 | Board steps tile at rail's foot → popover (filmstrip, words, tool options, selection) | action | JournalStepEditor.swift:1098 `plays.editor.steps` | regular-width (not Mac) | | dropped |
-| EDT-027 | Wrinkle / variation from here (branch menu) → name alert → editor switches to new part | action | JournalStepEditor.swift:441–466,814 `plays.editor.branch*` | all | plays only | open |
-| EDT-028 | OFFENSE dock → popover of presets (5-Out, 4-Out 1-In, Horns, 1-4 High/Low, Box, 1-3-1, 4-Out, 3-Out 1-In, 3-Out, 2-Out 1-In, Top and wing, Wing and post, 1v1) | action | JournalStepEditor.swift:1732,1795 `plays.editor.offenseDock`, `plays.editor.preset.<id>` | regular-width | one undo step; Mac = inspector section | open |
-| EDT-029 | DEFENSE dock → popover: mode None / By hand / Man / 2-3 / 3-2 (zones need five) + explanation | setting | JournalStepEditor.swift:1823,1912 `plays.editor.defenseDock`, `plays.editor.defense` | regular-width | phone: under Defender tool; Mac: inspector | open |
-| EDT-030 | Man coverage: On the ball (Contain/No middle…), One pass away (Gap/Deny), Ball screens (Switch/Drop/Hedge/Trap/Chase), Help and rotate toggle | setting | JournalStepEditor.swift:1587,1699 `plays.editor.defense.onBall/offBall/screens/help` | all | | open |
-| EDT-031 | Through screens (Fights through / Average / Gets caught) | setting | JournalStepEditor.swift `plays.editor.defense.screenFight` | all | zones too | open |
-| EDT-032 | Situation (Auto / Live ball / Inbound) and Inbounder's defender (Pressure the pass / Protect the rim) | setting | JournalStepEditor.swift `plays.editor.defense.situation/inbounder` | all | | open |
-| EDT-033 | Defense colour (default X + 7 colours) | setting | JournalStepEditor.swift:1989,2001 `plays.editor.defense.color.*` | all | | open |
-| EDT-034 | Advantage map toggle (READ THE FLOOR / top bar) | setting | JournalStepEditor.swift:1268 `board.advantageMap` | all | `plays.advantageMap` | open |
-| EDT-035 | Scrub bar in editor (shows step at that moment; court takes no input until tap/edit) | gesture | JournalStepEditor.swift:2725 | all | | open |
-| EDT-036 | Board transport bar: Scribble (iPad), ‹, ▶/❚❚ (plays in place), ›, + add step | action | JournalStepEditor.swift:1156–1196 `board.scribble`, `board.previous`, `board.play`, `board.next`, `board.addStep` | regular-width | | open |
+| EDT-001 | Step editor (full-screen cover) editing a part's steps as drafts; Done writes all; Cancel discards (asks if changed) | screen | Views/Plays/JournalStepEditor.swift:24 `JournalPlayStepEditor` | all | modes: play part (`step:court:`), drawing (`drawing:onSave:`), board (`board:`) | done (Mac): own window, changes kept as made (D9) |
+| EDT-002 | Layouts: phone compact (tools grid + steps bar), regular-width board layout (rail + court + docks), Mac desktop layout (named palette + inspector) | screen | JournalStepEditor.swift:689 | phone / regular-width / Mac-catalyst | inspector "workspace" layout kept but not reached for plays | done (Mac): palette | court | inspector |
+| EDT-003 | Cancel → "Discard your changes to these steps?" | action | JournalStepEditor.swift:780,810 | all | Esc deselects first | dropped (Mac): nothing to discard — Edit ▸ Undo (D9) |
+| EDT-004 | Undo / Redo (⌘Z / ⇧⌘Z), per-step stacks | shortcut | JournalStepEditor.swift:786,792 | all | | done (Mac): the window's undo manager, one step a change |
+| EDT-005 | Done (⌘↩ in regular width) | shortcut | JournalStepEditor.swift:800 | all | | dropped (Mac): no Done — kept as made (D9) |
+| EDT-006 | Tools: Move(V) Cut(C) Dribble(D) Pass(P) Hand-off(F) Shot(H) Screen(S) Defender(X) Ball(B) Area(A) Erase(E); drill mode adds Player(O) Cone(K) | action | JournalStepEditor.swift:218,1435 `plays.editor.tool.<tool>` | all | single-letter keys (stand down while typing) | done (Mac): palette, single keys, Play ▸ Tools |
+| EDT-007 | Tool rail hover shows name + keycap instantly | state | JournalStepEditor.swift:1460 | iPad pointer / Mac | | done (Mac): named rows with keycaps, hover, tooltips |
+| EDT-008 | Draw a line from a player (cut/dribble/screen follow the stroke; pass/hand-off snap to receiver; shot to nearest rim) | gesture | JournalStepEditor.swift ~2350 `handle(_:size:)` | all | via CourtInputLayer (UIKit) | done (Mac) |
+| EDT-009 | Ball rule: pass/dribble/shot/hand-off start only from a player holding a ball at that point | state | JournalStepEditor.swift `mayStart` | all | | done (Mac): self-test |
+| EDT-010 | Dribble hand-off: hand-off tool drawn from far adds a dribble then the hand-off | gesture | JournalStepEditor.swift | all | | done (Mac) |
+| EDT-011 | Line shape Straight / Curved switch (live shaping) | setting | JournalStepEditor.swift:850,2039 `plays.editor.lineShape` | all | @AppStorage `plays.lineShape` | done (Mac): palette under a line tool |
+| EDT-012 | Move tool: drag player/defender/cone/area/line end/bend dot; on phone tap a line toggles its shape | gesture | JournalStepEditor.swift | all | | done (Mac): Move selects; the inspector changes the shape |
+| EDT-013 | Arrow keys nudge selection on screen (⇧ = 0.5 m); ⌫ delete; Esc deselect | shortcut | Views/Plays/JournalEditorKeys.swift:63 | iPad keyboard / Mac | UIKit key catcher | done (Mac): onKeyPress on the court |
+| EDT-014 | Selection inspector — player: Has a ball, Erase their lines, (drill) delete player | action | JournalStepEditor.swift:2054,2059 | regular-width | | done (Mac) |
+| EDT-015 | Selection — defender: "The one to read", Delete | action | JournalStepEditor.swift:2091 | regular-width | | done (Mac) |
+| EDT-016 | Selection — line: Kind picker, Straight/Curved, Key action toggle ("prints blue"), Delete | action | JournalStepEditor.swift:2110,2139 `plays.editor.highlight` | regular-width | | done (Mac) |
+| EDT-017 | Selection — area: Covered by (offense n / defender / Nobody) | setting | JournalStepEditor.swift:2073 | regular-width | | done (Mac) |
+| EDT-018 | Delete selection button (⌫) | action | JournalStepEditor.swift:2158 | all | | done (Mac) |
+| EDT-019 | Area tool: draw a loop or tap a player for a ring; Move/nudge; Erase removes | gesture | JournalStepEditor.swift | all | stored per step | done (Mac) |
+| EDT-020 | Defender cut (Cut tool from a hand-drawn defender, By hand only) | gesture | JournalStepEditor.swift | all | | done (Mac) |
+| EDT-021 | This step: caption and words fields | setting | JournalStepEditor.swift:831,862 | all | | done (Mac): inspector |
+| EDT-022 | Steps: phone steps bar ‹ "Step N of M ▾" › + Add a step; menu lists steps, Add after, Move earlier/later, Delete | menu | JournalStepEditor.swift:585–617 `plays.editor.steps`, `plays.editor.addStep` | phone | | done (Mac): play bar + strip right-click |
+| EDT-023 | Steps filmstrip (104×74 thumbnails, number, caption; current ringed; dashed Add a step) + move menu + delete | action | JournalStepEditor.swift:997–1076 `plays.editor.step.<n>`, `plays.editor.deleteStep` | regular-width | | done (Mac) |
+| EDT-024 | ⌘[ / ⌘] previous/next step | shortcut | JournalStepEditor.swift:1082 | iPad keyboard / Mac | | done (Mac): ⌥⌘← → (⌘[ ] is Go Back / Forward) |
+| EDT-025 | Delete step → confirm (Cancel brings it back) | action | JournalStepEditor.swift:805 | all | never the last step | done (Mac): undoable instead of a confirm |
+| EDT-026 | Board steps tile at rail's foot → popover (filmstrip, words, tool options, selection) | action | JournalStepEditor.swift:1098 `plays.editor.steps` | regular-width (not Mac) | | done (Mac): steps strip under the court |
+| EDT-027 | Wrinkle / variation from here (branch menu) → name alert → editor switches to new part | action | JournalStepEditor.swift:441–466,814 `plays.editor.branch*` | all | plays only | done (Mac): inspector ▸ Wrinkle / Variation from Here… |
+| EDT-028 | OFFENSE dock → popover of presets (5-Out, 4-Out 1-In, Horns, 1-4 High/Low, Box, 1-3-1, 4-Out, 3-Out 1-In, 3-Out, 2-Out 1-In, Top and wing, Wing and post, 1v1) | action | JournalStepEditor.swift:1732,1795 `plays.editor.offenseDock`, `plays.editor.preset.<id>` | regular-width | one undo step; Mac = inspector section | done (Mac): inspector ▸ Offense set |
+| EDT-029 | DEFENSE dock → popover: mode None / By hand / Man / 2-3 / 3-2 (zones need five) + explanation | setting | JournalStepEditor.swift:1823,1912 `plays.editor.defenseDock`, `plays.editor.defense` | regular-width | phone: under Defender tool; Mac: inspector | done (Mac): inspector ▸ Defense |
+| EDT-030 | Man coverage: On the ball (Contain/No middle…), One pass away (Gap/Deny), Ball screens (Switch/Drop/Hedge/Trap/Chase), Help and rotate toggle | setting | JournalStepEditor.swift:1587,1699 `plays.editor.defense.onBall/offBall/screens/help` | all | | done (Mac) |
+| EDT-031 | Through screens (Fights through / Average / Gets caught) | setting | JournalStepEditor.swift `plays.editor.defense.screenFight` | all | zones too | done (Mac) |
+| EDT-032 | Situation (Auto / Live ball / Inbound) and Inbounder's defender (Pressure the pass / Protect the rim) | setting | JournalStepEditor.swift `plays.editor.defense.situation/inbounder` | all | | done (Mac) |
+| EDT-033 | Defense colour (default X + 7 colours) | setting | JournalStepEditor.swift:1989,2001 `plays.editor.defense.color.*` | all | | done (Mac) |
+| EDT-034 | Advantage map toggle (READ THE FLOOR / top bar) | setting | JournalStepEditor.swift:1268 `board.advantageMap` | all | `plays.advantageMap` | done (Mac) |
+| EDT-035 | Scrub bar in editor (shows step at that moment; court takes no input until tap/edit) | gesture | JournalStepEditor.swift:2725 | all | | done (Mac) |
+| EDT-036 | Board transport bar: Scribble (iPad), ‹, ▶/❚❚ (plays in place), ›, + add step | action | JournalStepEditor.swift:1156–1196 `board.scribble`, `board.previous`, `board.play`, `board.next`, `board.addStep` | regular-width | | part (Mac): ‹ ▶ › + (Scribble dropped, iPad only) |
 | EDT-037 | Board top controls: Court Half/Full menu | action | JournalStepEditor.swift:1240 `board.court` | all | board + drill drawings | open |
-| EDT-038 | Play drawing style menu | setting | JournalStepEditor.swift:1257 | all | | open |
-| EDT-039 | Lanes toggle (four dashed lines, all steps) | setting | JournalStepEditor.swift:1258 `board.lanes` | all | | open |
+| EDT-038 | Play drawing style menu | setting | JournalStepEditor.swift:1257 | all | | done (Mac): inspector, Play ▸ Drawing Style |
+| EDT-039 | Lanes toggle (four dashed lines, all steps) | setting | JournalStepEditor.swift:1258 `board.lanes` | all | | done (Mac): inspector, Play ▸ Lanes |
 | EDT-040 | Annotate menu: Annotate toggle, Keep annotations, Clear this step's annotations | menu | JournalStepEditor.swift:1275–1299 `board.annotate`, `board.keepAnnotations`, `board.annotations` | all | @AppStorage `plays.keepAnnotations` | open |
 | EDT-041 | Annotation palette: Pen / Highlighter, 5 colours each, Done; ink canvas | action | JournalStepEditor.swift:1353–1392 `board.annotate.*`, `board.inkCanvas` | all | `plays.annotate.pen/penColor/highlighterColor` | open |
 | EDT-042 | Clear (board) | action | JournalStepEditor.swift:1301 `board.clear` | all | | open |
 | EDT-043 | Save ▾ Save as Play / Save as Drill (board only) | menu | JournalStepEditor.swift:1308 `board.save*` | all | | open |
 | EDT-044 | Phone: board controls folded into "More" menu at top left | menu | JournalStepEditor.swift:769 `board.more` | phone | | dropped |
 | EDT-045 | Apple Pencil: Pencil draws, finger moves toggle (section appears once a Pencil is seen) | setting | JournalStepEditor.swift:1545 `plays.editor.pencilDraws` | iPad | @AppStorage `plays.pencilDraws` | dropped |
-| EDT-046 | Pencil hover ring on what a stroke would use | state | JournalStepEditor.swift:2407 | iPad (Pencil hover) / Mac pointer | | open |
+| EDT-046 | Pencil hover ring on what a stroke would use | state | JournalStepEditor.swift:2407 | iPad (Pencil hover) / Mac pointer | | done (Mac): pointer hover ring |
 | EDT-047 | Pencil double-tap / squeeze: eraser toggle, previous tool, or tool palette at tip | gesture | Views/Plays/CourtInputLayer.swift:85, JournalStepEditor.swift:2436 | iPad | not Catalyst | dropped |
 | EDT-048 | Two-finger tap = undo, three-finger tap = redo | gesture | CourtInputLayer.swift:67,74 | iPad/phone | | dropped |
-| EDT-049 | Mac desktop editor: named tool palette (LINES / ON THE COURT, tooltips), named control strip (Court, Style, Lanes, Annotate, Clear, Save), play bar, 320 pt inspector (Steps, This step, selection, tool, Offense sets, Defense) | screen | JournalStepEditor.swift:2822+ (`isMacLayout`), 2929, 3040 | Mac-catalyst | icon rail below 1100 pt | open (Mac today) |
-| EDT-050 | JournalPlayPartEditor (host that swaps to a new part after branching) | screen | JournalStepEditor.swift:2822 | all | | open |
-| EDT-051 | Tool icons drawn (EditorToolGlyph) | state | Views/Plays/EditorToolGlyph.swift | all | | open |
-| EDT-052 | Court drawing engine: themes HoopWise / Classic, upright full court, bubbles/faces, follow focus, hidden defense, advantage map | state | Views/Plays/JournalPlayCourt.swift, Views/Plays/PlayBubbles.swift | all | rebuild target | open |
+| EDT-049 | Mac desktop editor: named tool palette (LINES / ON THE COURT, tooltips), named control strip (Court, Style, Lanes, Annotate, Clear, Save), play bar, 320 pt inspector (Steps, This step, selection, tool, Offense sets, Defense) | screen | JournalStepEditor.swift:2822+ (`isMacLayout`), 2929, 3040 | Mac-catalyst | icon rail below 1100 pt | done (Mac): native editor window |
+| EDT-050 | JournalPlayPartEditor (host that swaps to a new part after branching) | screen | JournalStepEditor.swift:2822 | all | | done (Mac): the window turns to the new part; Part picker |
+| EDT-051 | Tool icons drawn (EditorToolGlyph) | state | Views/Plays/EditorToolGlyph.swift | all | | done (Mac): glyphs moved to Shared |
+| EDT-052 | Court drawing engine: themes HoopWise / Classic, upright full court, bubbles/faces, follow focus, hidden defense, advantage map | state | Views/Plays/JournalPlayCourt.swift, Views/Plays/PlayBubbles.swift | all | rebuild target | done (Mac): renderer moved to Shared |
 
 ## Drills · Library (page and plan picker)
 

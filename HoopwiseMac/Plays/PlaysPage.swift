@@ -406,6 +406,7 @@ struct PlayLibraryCommands {
 
 struct PlayCommands {
     var playPause: () -> Void
+    var editSteps: () -> Void
     var previous: (() -> Void)?
     var next: (() -> Void)?
     var editDetails: () -> Void
@@ -422,18 +423,36 @@ extension FocusedValues {
 /// Menu bar ▸ Play (SPEC.md §5): enabled with a play in the key window.
 struct PlayMenu: Commands {
     @FocusedValue(\.playCommands) private var play
+    @FocusedValue(\.stepEditor) private var editor
 
     var body: some Commands {
         CommandMenu(tr("Play", "战术")) {
-            Button(tr("Play / Pause", "播放 / 暂停")) { play?.playPause() }
+            Button(tr("Play / Pause", "播放 / 暂停")) { if let editor { editor.togglePlay() } else { play?.playPause() } }
                 .keyboardShortcut(.return, modifiers: [.command])
-                .disabled(play == nil)
-            Button(tr("Previous Step", "上一步")) { play?.previous?() }
+                .disabled(play == nil && editor == nil)
+            Button(tr("Previous Step", "上一步")) { if let editor { editor.show(editor.current - 1) } else { play?.previous?() } }
                 .keyboardShortcut(.leftArrow, modifiers: [.command, .option])
-                .disabled(play?.previous == nil)
-            Button(tr("Next Step", "下一步")) { play?.next?() }
+                .disabled(editor.map { $0.current == 0 } ?? (play?.previous == nil))
+            Button(tr("Next Step", "下一步")) { if let editor { editor.show(editor.current + 1) } else { play?.next?() } }
                 .keyboardShortcut(.rightArrow, modifiers: [.command, .option])
-                .disabled(play?.next == nil)
+                .disabled(editor.map { $0.current >= $0.steps.count - 1 } ?? (play?.next == nil))
+            Divider()
+            Button(tr("Edit Steps…", "编辑步骤…")) { play?.editSteps() }
+                .keyboardShortcut("e")
+                .disabled(play == nil || editor != nil)
+            Button(tr("Add Step", "添加一步")) { editor?.addStep() }
+                .keyboardShortcut("=", modifiers: [.command, .shift])
+                .disabled(editor == nil)
+            Button(tr("Delete Step", "删除这一步")) { editor?.deleteStep() }
+                .keyboardShortcut(.delete, modifiers: [.command])
+                .disabled(editor.map { $0.steps.count < 2 } ?? true)
+            Menu(tr("Tools", "工具")) {
+                ForEach(EditorTool.allCases) { tool in
+                    Button(jp(tool.label) + "    " + String(tool.key).uppercased()) { editor?.tool = tool }
+                        .disabled(editor == nil || !(editor?.tools.flatMap { $0 }.contains(tool) ?? false))
+                }
+            }
+            Button(tr("Lanes", "分道线")) { editor?.toggleLanes() }.disabled(editor == nil)
             Divider()
             Button(tr("Edit Details…", "编辑资料…")) { play?.editDetails() }
                 .keyboardShortcut("l")

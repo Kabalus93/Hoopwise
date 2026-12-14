@@ -13,6 +13,7 @@ struct PlayDetail: View {
     @EnvironmentObject private var data: DataManager
     @Environment(\.modelContext) private var context
     @Environment(\.undoManager) private var undoManager
+    @Environment(\.openWindow) private var openWindow
     @Bindable var play: JournalPlay
     var onDeleted: () -> Void = {}
 
@@ -69,6 +70,10 @@ struct PlayDetail: View {
         }
         .toolbar {
             ToolbarItemGroup {
+                Button { editSteps() } label: { Label(tr("Edit Steps", "编辑步骤"), systemImage: "pencil.and.outline") }
+                    .help(tr("Draw this part's steps in the editor (⌘E)", "在编辑器里画这一部分的步骤 (⌘E)"))
+                    .disabled(part == nil)
+                    .accessibilityIdentifier("play.editSteps")
                 if narrow {
                     Button { factsShown.toggle() } label: { Label(tr("Details", "详情"), systemImage: "sidebar.right") }
                         .help(tr("The play's details, this step's words, parts and footage", "战术资料、这一步的说明、组成和录像"))
@@ -125,6 +130,7 @@ struct PlayDetail: View {
         }
         .focusedSceneValue(\.playCommands, PlayCommands(
             playPause: { playing.toggle() },
+            editSteps: { editSteps() },
             previous: index > 0 ? { go(index - 1) } : nil,
             next: index < steps.count - 1 ? { go(index + 1) } : nil,
             editDetails: { editingDetails = true },
@@ -135,6 +141,10 @@ struct PlayDetail: View {
             PlayActivity.opened(play)
             if let pinned = PlayActivity.pinnedStep(of: play) { index = pinned }
             index = max(0, min(index, steps.count - 1))
+            #if DEBUG
+            // HOOPWISE_MAC_PLAY_EDIT=1 opens the editor window on this play.
+            if ProcessInfo.processInfo.environment["HOOPWISE_MAC_PLAY_EDIT"] == "1" { editSteps() }
+            #endif
         }
     }
 
@@ -182,8 +192,10 @@ struct PlayDetail: View {
                             .foregroundStyle(i == index ? .primary : .secondary)
                     }
                     .contentShape(Rectangle())
+                    .onTapGesture(count: 2) { go(i); editSteps() }
                     .onTapGesture { go(i) }
                     .contextMenu {
+                        Button(tr("Edit Drawing…", "编辑图…")) { go(i); editSteps() }
                         Button(tr("Add a Step After", "在后面添加一步")) { addStep(after: step) }
                         Button(tr("Move Earlier", "前移")) { move(step, by: -1) }.disabled(i == 0)
                         Button(tr("Move Later", "后移")) { move(step, by: 1) }.disabled(i == steps.count - 1)
@@ -301,6 +313,14 @@ struct PlayDetail: View {
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier("play.part")
+    }
+
+    /// The play editor window, on this part and step.
+    private func editSteps() {
+        guard let part else { return }
+        playing = false
+        let index = play.sortedParts.firstIndex { $0 === part } ?? 0
+        openWindow(id: PlayEditorWindow.id, value: PlayEditorTarget(play: play.planRef.key, part: index, step: self.index))
     }
 
     // MARK: - Writes (each one undoable)

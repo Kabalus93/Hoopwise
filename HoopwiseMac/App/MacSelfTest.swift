@@ -720,6 +720,119 @@ enum MacSelfTest {
             if let back { context.delete(back); try? context.save() }
             check("cleaned up", fetch().count == before)
 
+        case "editor":
+            // The play editor's rules on a scratch play: drawing, the ball rule,
+            // moving, undo / redo through an UndoManager, steps, defense, a set,
+            // and the writer onto the part's records.
+            let context = data.modelContainer.mainContext
+            let play = JournalPlay.create(name: "Selftest editor", category: .setSeries, court: .half, in: context)
+            try? context.save()
+            guard let part = play.conceptPart else { check("concept", false); break }
+            var records: [UUID: JournalPlayStep] = [:]
+            let first = part.sortedSteps[0]
+            let start = StepEditorModel.Step(diagram: first.diagram, caption: "", text: "")
+            records[start.id] = first
+            let m = StepEditorModel(court: .half, steps: [start], isDrill: false)
+            let undo = UndoManager()
+            undo.groupsByEvent = false
+            m.undoManager = undo
+            func step(_ name: String, _ body: () -> Void) { undo.beginUndoGrouping(); body(); undo.endUndoGrouping() }
+            let r = m.radius(width: 600)
+            let holder = m.diagram.balls.first ?? 1
+            let other = m.diagram.offense.first { $0.number != holder }!
+            let from = other.at
+            // A cut from a player without the ball.
+            m.tool = .cut
+            step("cut") {
+                m.began(at: from, radius: r)
+                m.moved(to: JournalCourtPoint(from.x + 1, from.y + 1))
+                m.moved(to: JournalCourtPoint(from.x + 2, from.y + 3))
+                m.ended(at: JournalCourtPoint(from.x + 2, from.y + 3), isTap: false, radius: r)
+            }
+            check("a cut is drawn", m.diagram.actions.count == 1 && m.diagram.actions[0].kind == .cut && m.diagram.actions[0].player == other.number)
+            // THE BALL RULE: a pass from a player without the ball draws nothing.
+            m.tool = .pass
+            step("pass refused") {
+                m.began(at: from, radius: r)
+                m.moved(to: m.diagram.player(holder)!.at)
+                m.ended(at: m.diagram.player(holder)!.at, isTap: false, radius: r)
+            }
+            check("ball rule: no pass without the ball", m.diagram.actions.count == 1)
+            // A pass from the holder to a teammate.
+            let holderAt = m.diagram.player(holder)!.at
+            let receiver = m.diagram.offense.first { $0.number != holder && $0.number != other.number }!
+            step("pass") {
+                m.began(at: holderAt, radius: r)
+                m.moved(to: receiver.at)
+                m.ended(at: receiver.at, isTap: false, radius: r)
+            }
+            check("a pass to a teammate", m.diagram.actions.count == 2 && m.diagram.actions[1].kind == .pass
+                  && m.diagram.actions[1].receiver == receiver.number)
+            // Move a player, then undo / redo.
+            m.tool = .move
+            let target = JournalCourtPoint(receiver.at.x + 1.5, receiver.at.y)
+            step("move") {
+                m.began(at: receiver.at, radius: r)
+                m.moved(to: target)
+                m.ended(at: target, isTap: false, radius: r)
+            }
+            check("Move picks up and moves", (m.diagram.player(receiver.number)?.at.distance(to: target) ?? 9) < 0.01)
+            check("Move selects", m.selection == .player(receiver.number))
+            undo.undo()
+            check("undo puts it back", (m.diagram.player(receiver.number)?.at.distance(to: receiver.at) ?? 9) < 0.01)
+            undo.redo()
+            check("redo moves it again", (m.diagram.player(receiver.number)?.at.distance(to: target) ?? 9) < 0.01)
+            // A click that doesn't move only selects: nothing to undo.
+            let drawn = m.steps
+            step("click") {
+                m.began(at: target, radius: r)
+                m.ended(at: target, isTap: true, radius: r)
+            }
+            check("a click only selects", m.steps == drawn && m.selection == .player(receiver.number))
+            // Nudge, then delete the selected line.
+            m.selection = .player(receiver.number)
+            step("nudge") { m.nudgeOnScreen(0.5, 0) }
+            check("arrow nudges 0.5 m", abs((m.diagram.player(receiver.number)?.at.x ?? 0) - (target.x + 0.5)) < 0.01)
+            m.selection = .action(0)
+            step("delete line") { m.deleteSelection() }
+            check("⌫ deletes the selected line", m.diagram.actions.count == 1)
+            // Steps: add (starts where this one ends), move, delete.
+            step("add step") { m.addStep() }
+            check("add step: second step, starts without lines", m.steps.count == 2 && m.current == 1 && m.diagram.actions.isEmpty)
+            step("caption") { m.setCaption("Second") }
+            step("move step") { m.moveStep(by: -1) }
+            check("move step earlier", m.steps[0].caption == "Second" && m.current == 0)
+            // Defense: man for every step, then none.
+            step("man") { m.setDefense(.man) }
+            check("man defense on every step", m.steps.allSatisfy { $0.diagram.defenseMode == .man && $0.diagram.defense.count == 5 })
+            step("drop") { m.setScheme { $0.screens = .drop } }
+            check("scheme on every step", m.steps.allSatisfy { $0.diagram.defenseScheme?.screens == .drop })
+            step("none") { m.removeDefense() }
+            check("no defense anywhere", m.steps.allSatisfy { $0.diagram.defense.isEmpty && $0.diagram.defenseMode == nil })
+            // An offense set on this step.
+            if let preset = OffensePresets.with(players: 5).first(where: { $0.id != "5out" }) ?? OffensePresets.with(players: 5).first {
+                step("preset") { m.apply(preset) }
+                check("offense set applied (\(preset.name))", OffensePresets.matching(m.diagram, court: .half)?.id == preset.id)
+            }
+            step("lanes") { m.toggleLanes() }
+            check("lanes on every step", m.steps.allSatisfy(\.diagram.lanes))
+            // Written onto the part: two records in the editor's order.
+            PlayEditorWriter.write(m.steps, records: &records, part: part, context: context)
+            let stored = part.sortedSteps
+            check("written: two steps in order", stored.count == 2 && stored[0].caption == "Second" && stored[1].diagram.lanes)
+            step("delete step") { m.deleteStep() }
+            PlayEditorWriter.write(m.steps, records: &records, part: part, context: context)
+            check("a deleted step's record goes", part.sortedSteps.count == 1)
+            undo.undo()
+            PlayEditorWriter.write(m.steps, records: &records, part: part, context: context)
+            check("undo brings it back as a record", part.sortedSteps.count == 2)
+            for leftover in ((try? context.fetch(FetchDescriptor<JournalPlay>())) ?? []) where leftover.name == "Selftest editor" {
+                context.delete(leftover)
+            }
+            _ = play
+            try? context.save()
+            check("cleaned up", !((try? context.fetch(FetchDescriptor<JournalPlay>())) ?? []).contains { $0.name == "Selftest editor" })
+
         case "shotchart":
             // The ten-zone map from sample numbers, drawn into ~/HoopwiseEvidence
             // (the demo season logs no tracked shooting).

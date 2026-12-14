@@ -8,7 +8,7 @@ import SwiftUI
 /// diagonal so the rail reads as a family. Monochrome — the tint is the
 /// caller's (white on the selected tool's accent tile).
 struct EditorToolGlyph: View {
-    let tool: JournalPlayStepEditor.Tool
+    let tool: EditorGlyphKind
     var size: CGFloat = 20
     /// The two marks that carry the diagram's colours (18 Nov 2026, Luther:
     /// "color the shoot to the basket red and the circle around the
@@ -213,4 +213,10 @@ struct EditorToolGlyph: View {
         .frame(width: size, height: size)
         .accessibilityHidden(true)
     }
+}
+
+/// The editor tools the glyphs draw (the same raw values as each app's own
+/// tool list, so either can name one).
+enum EditorGlyphKind: String, CaseIterable {
+    case move, cut, dribble, pass, handoff, shot, screen, player, defender, ball, cone, area, erase
 }

@@ -55,3 +55,11 @@ copies differ. Such pages move to `Shared/Documents/` with platform images
 sheets around them stay per app. Shared already held small views (the academy
 logo, the team mascot badge), so this extends a precedent rather than breaking
 a rule. The iPhone's pages are byte-for-byte the same views.
+
+**D9 — 14 Dec 2026. The Mac's step editor keeps changes as they are made.**
+On the iPhone the editor is a full-screen cover with drafts, Cancel and Done.
+On the Mac it is a window of its own (SPEC.md §2: "nothing modal"), so each
+change is written to the play's step records as it happens (debounced) and Edit
+▸ Undo takes it back, one step a change, through the window's undo manager.
+There is no Cancel / Done and no "discard your changes" question. The rules
+for drawing are the iPhone's; only when they are written differs.
