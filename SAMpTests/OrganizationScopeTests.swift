@@ -338,7 +338,7 @@ final class OrganizationScopeTests: XCTestCase {
         let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let fm = FileManager.default
         var offenders: [String] = []
-        for folder in ["Hoopwise/Managers", "Hoopwise/Services"] {
+        for folder in ["Shared/Managers", "Shared/Services"] {
             let root = repo.appendingPathComponent(folder)
             guard let walker = fm.enumerator(at: root, includingPropertiesForKeys: nil) else {
                 return XCTFail("cannot read \(root.path)")

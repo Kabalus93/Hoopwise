@@ -1,0 +1,102 @@
+import SwiftUI
+
+/// What the Mac does once at launch — the same sequence as the iPhone and iPad
+/// (SAMApp.initializeApp): load everything, start the session monitor, then
+/// the services only the Mac runs (the Claude Desktop connector).
+@MainActor @Observable
+final class MacLaunch {
+    private(set) var ready = false
+    private(set) var failure: String?
+    private var started = false
+
+    func start(data: DataManager) async {
+        guard !started else { return }
+        started = true
+        if let problem = SwiftDataManager.startupFailure {
+            // The store opened local-only; say so, then carry on.
+            failure = problem
+        }
+        await data.loadAllData()
+        await SessionStatusMonitor.shared.startMonitoring(dataManager: data)
+        #if HOOPWISE_MACDEV
+        if MacDevStore.isDemo {
+            SampleSeason.seedIfNeeded(dataManager: data)
+            await data.refreshAllCaches()
+        }
+        #endif
+        ConnectorLauncher.startIfWanted(data: data)
+        ready = true
+        #if DEBUG
+        MacDebugOpen.run(data: data)
+        #endif
+    }
+}
+
+#if DEBUG
+/// HOOPWISE_MAC_OPEN=settings:<tab> | session (the next session, else the
+/// latest) — opens a screen at launch so it can be captured by window id
+/// without clicking (the coach's own HoopWise may be open beside it).
+enum MacDebugOpen {
+    @MainActor static func run(data: DataManager) {
+        guard let value = ProcessInfo.processInfo.environment["HOOPWISE_MAC_OPEN"] else { return }
+        let parts = value.split(separator: ":", maxSplits: 1).map(String.init)
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(800))
+            // HOOPWISE_MAC_WINDOW=1100x720 — the main window's content size.
+            if let size = ProcessInfo.processInfo.environment["HOOPWISE_MAC_WINDOW"]?.split(separator: "x"),
+               size.count == 2, let w = Double(size[0]), let h = Double(size[1]),
+               let window = NSApp.windows.first(where: { $0.isVisible && $0.identifier?.rawValue.hasPrefix(HoopwiseMacApp.mainWindowId) == true })
+                ?? NSApp.windows.first(where: { $0.isVisible }) {
+                window.setContentSize(NSSize(width: w, height: h))
+                window.center()
+            }
+            switch parts.first {
+            case "settings":
+                MacSettingsTab.requested = parts.count > 1 ? MacSettingsTab(rawValue: parts[1]) : nil
+                MacSettingsOpener.open()
+            case "session":
+                let sessions = data.scoped.sessionEvents.sorted { $0.startTime < $1.startTime }
+                let pick = sessions.first { $0.startTime > Date() } ?? sessions.last
+                if let pick { NotificationCenter.default.post(name: .macOpenRoute, object: MacRoute.session(pick.id)) }
+            default: break
+            }
+        }
+    }
+}
+#endif
+
+/// hoopwise:// links, Spotlight results and .hoopwise files.
+enum MacOpenURL {
+    static func handle(_ url: URL) {
+        if url.scheme == AppRoute.scheme {
+            if let route = AppRoute(url: url) { open(route) }
+            return
+        }
+        // A .hoopwise bundle opened from Finder, Mail or AirDrop.
+        NotificationCenter.default.post(name: .hoopwiseBundleOpenRequest, object: nil, userInfo: ["url": url])
+    }
+
+    /// Shows a route in the key main window, else in a window of its own.
+    static func open(_ route: AppRoute) {
+        guard let mac = MacRoute(route) else { return }
+        NotificationCenter.default.post(name: .macOpenRoute, object: mac)
+    }
+}
+
+extension Notification.Name {
+    /// Object: a MacRoute. The key main window shows it.
+    static let macOpenRoute = Notification.Name("macOpenRoute")
+}
+
+/// Settings ▸ opened from places that are not views (the palette, Help).
+enum MacSettingsOpener {
+    @MainActor static var action: OpenSettingsAction?
+    @MainActor static func open() { action?() }
+}
+
+struct SettingsOpenerInstaller: View {
+    @Environment(\.openSettings) private var openSettings
+    var body: some View {
+        Color.clear.onAppear { MacSettingsOpener.action = openSettings }
+    }
+}

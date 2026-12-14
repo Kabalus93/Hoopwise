@@ -1,6 +1,17 @@
 # HoopWise — Project Context
 
 ## Start here
+- SHARED CODE MOVED (14 Dec 2026, the native Mac rebuild — docs/mac-native/):
+  Models, Services, Managers, Resources, the non-UI Utilities, Assets and the
+  DEBUG store helpers now live in `Shared/`, compiled by BOTH the iPhone/iPad
+  target (Hoopwise) and the new native macOS target (HoopwiseMac, interface in
+  `HoopwiseMac/`). Paths below that say `Hoopwise/Models/…`,
+  `Hoopwise/Services/…` etc. mean `Shared/…`. Shared/ imports no UIKit outside
+  `canImport(UIKit)` branches and names no view type (PlatformImage shims in
+  Shared/Utilities/PlatformImage.swift). The HoopwiseMac Debug build is
+  OKTO.SAMp.macdev with iCloud OFF, opening a COPY of the 11 Dec backup
+  (Shared/Debug/MacDevStore.swift; HOOPWISE_MAC_DEMO=1 = the sample season).
+  Catalyst still ships until the rebuild's step 5.
 - THE VISION IS ACHIEVED (17 November 2026, Luther: "I'm happy with the
   current state of the app, page design and functioning … consider this as
   having achieved my vision … edits will be building"). Git tag

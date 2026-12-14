@@ -1289,39 +1289,15 @@ struct FlightyCoachProfileView: View {
     }
     
     private func scheduleSessionReminders() {
-        let center = UNUserNotificationCenter.current()
-        let upcomingSessions = dataManager.sessionEvents.filter { $0.date > Date() && $0.status == .scheduled }
-        
-        for session in upcomingSessions.prefix(10) {
-            let content = UNMutableNotificationContent()
-            let minutes = localSettings.reminderMinutesBefore
-            let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-            content.sound = .default
-            NotificationCard.stamp(content, kind: .upcoming,
-                                   headline: isChinese ? "\(minutes) 分钟后上课" : "Session in \(minutes) minutes",
-                                   detail: "\(session.title) · \(NotificationCard.time(session.startTime))")
-            
-            let triggerDate = session.startTime.addingTimeInterval(-Double(localSettings.reminderMinutesBefore * 60))
-            guard triggerDate > Date() else { continue }
-            
-            let components = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: triggerDate)
-            let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
-            
-            let request = UNNotificationRequest(identifier: "session-\(session.id)", content: content, trigger: trigger)
-            center.add(request)
-        }
+        SessionReminderScheduler.schedule(sessions: dataManager.sessionEvents,
+                                          minutesBefore: localSettings.reminderMinutesBefore)
     }
-    
+
     /// Cancels only THESE reminders ("session-<id>"). It used to remove every
     /// pending request — the coach's own reminders and the next-cycle reminder
     /// with them — whenever Session Reminders was switched off.
     private func cancelSessionReminders() {
-        let center = UNUserNotificationCenter.current()
-        center.getPendingNotificationRequests { requests in
-            let ids = requests.map(\.identifier)
-                .filter { $0.hasPrefix("session-") && !$0.hasPrefix("session-start-") }
-            center.removePendingNotificationRequests(withIdentifiers: ids)
-        }
+        SessionReminderScheduler.cancel()
     }
 }
 
@@ -1786,69 +1762,11 @@ struct FlightyEditCoachProfileView: View {
         updatedCoach.certifications = certifications
         updatedCoach.specializations = specializations
         updatedCoach.achievements = achievements
-        updatedCoach.updatedAt = Date()
-        
-        if profileImageData == nil, (updatedCoach.profileImageData ?? Data()).isEmpty,
-           let staffPhoto = dataManager.myPhotoData {
-            updatedCoach.profileImageData = staffPhoto
-        }
-        if let imageData = profileImageData {
-            updatedCoach.profileImageData = imageData
+        dataManager.saveCoachProfile(updatedCoach, photo: profileImageData)
 
-            let savedUrl = saveProfileImageFromEdit(data: imageData)
-            if !savedUrl.isEmpty {
-                updatedCoach.profileImageUrl = savedUrl
-            }
-        }
-        
-        dataManager.updateCoach(updatedCoach)
-        
-        if !trimmedName.isEmpty {
-            syncStaffCoachWithProfile(updatedCoach)
-        }
-        
         dismiss()
     }
     
-    private func saveProfileImageFromEdit(data: Data) -> String {
-        let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
-        let fileName = "coach_profile_\(dataManager.coach.id.uuidString).jpg"
-        let fileURL = documentsDirectory.appendingPathComponent(fileName)
-        
-        do {
-            try data.write(to: fileURL)
-            return fileURL.absoluteString
-        } catch {
-            debugLog("Error saving profile image: \(error)")
-            return ""
-        }
-    }
-    
-    private func syncStaffCoachWithProfile(_ coach: Coach) {
-        // One person, two records: your Organization row takes the profile's
-        // facts (never blanking one) — SwiftDataManager+MyCoach.
-        if dataManager.myStaffCoach != nil {
-            dataManager.copyProfileToMyStaffRow(coach)
-        } else {
-            let staffCoach = StaffCoach(
-                id: coach.id,
-                organizationId: nil,
-                name: coach.name,
-                chineseName: coach.chineseName,
-                email: coach.email,
-                phone: coach.phone,
-                role: .head,
-                specializations: coach.specializations,
-                ageGroups: AgeGroup.allCases,
-                avatarColor: .purple,
-                isActive: true,
-                hireDate: coach.createdAt,
-                notes: "Main app profile coach",
-                profileImageData: coach.profileImageData
-            )
-            dataManager.addStaffCoach(staffCoach)
-        }
-    }
 }
 
 #Preview {
@@ -1856,17 +1774,6 @@ struct FlightyEditCoachProfileView: View {
         .environmentObject(DataManager.shared)
 }
 
-#if targetEnvironment(macCatalyst)
-/// The bridge script as a file the coach saves (Profile → Claude Desktop).
-struct ConnectorBridgeDocument: FileDocument {
-    static var readableContentTypes: [UTType] { [.pythonScript] }
-    init() {}
-    init(configuration: ReadConfiguration) throws {}
-    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-        FileWrapper(regularFileWithContents: Data(ConnectorBridgeScript.source.utf8))
-    }
-}
-#endif
 
 /// READ-ONLY list of charges the audit's billing bugs may have made
 /// (ChargeAudit). Nothing is changed here: refunds are made on the contract.

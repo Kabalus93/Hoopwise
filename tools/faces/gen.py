@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drawn faces — turns DiceBear's Notionists definitions into the app's resource.
 
-    python3 tools/faces/gen.py           # writes Hoopwise/Resources/DrawnFaces.json
+    python3 tools/faces/gen.py           # writes Shared/Resources/DrawnFaces.json
     python3 tools/faces/gen.py --check   # converts, reports, writes nothing
 
 Source: tools/faces/src/notionists.json and notionists-neutral.json (CC0 1.0,
@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "tools/faces/src"
-OUT = ROOT / "Hoopwise/Resources/DrawnFaces.json"
+OUT = ROOT / "Shared/Resources/DrawnFaces.json"
 STYLES = {"notionists": "notionists.json", "neutral": "notionists-neutral.json"}
 SKIPPED_COMPONENTS = {"clothesGraphic"}
 

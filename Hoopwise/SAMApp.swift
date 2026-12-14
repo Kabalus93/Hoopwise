@@ -3,19 +3,6 @@ import SwiftData
 import UserNotifications
 import CoreSpotlight
 
-extension Notification.Name {
-    /// Fired by SAMApp's `.onOpenURL` when the user taps a `.hoopwise`
-    /// file outside the app. OrganizationView observes this and opens
-    /// the import preview sheet.
-    static let hoopwiseBundleOpenRequest = Notification.Name("hoopwiseBundleOpenRequest")
-    /// Widget deep links (hoopwise://session/<id>, hoopwise://athlete/<id>).
-    /// MainTabView observes these (the one sanctioned freeze exception).
-    static let hoopwiseOpenSessionRequest = Notification.Name("hoopwiseOpenSessionRequest")
-    static let hoopwiseOpenAthleteRequest = Notification.Name("hoopwiseOpenAthleteRequest")
-    /// An athlete was deleted (object: the UUID) — pages showing them close.
-    static let hoopwiseStudentDeleted = Notification.Name("hoopwiseStudentDeleted")
-}
-
 @main
 struct SAMApp: App {
     @StateObject private var dataManager = SwiftDataManager.shared
@@ -34,6 +21,31 @@ struct SAMApp: App {
     }
 
     init() {
+        // Spotlight draws a play's first step with the library's thumbnail,
+        // which lives with the views (Shared/ hands the drawing in).
+        SpotlightIndex.playPicture = { play in
+            guard let step = play.conceptPart?.sortedSteps.first else { return nil }
+            let view = JournalPlayThumbnail(diagram: step.diagram, court: play.court, width: 180, height: 180)
+                .environment(\.colorScheme, .light)
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1
+            return renderer.uiImage?.jpegData(compressionQuality: 0.82)
+        }
+        // A drill drawing's saved picture: its first step on its court
+        // (the court is drawn by the views; Shared/ hands the drawing in).
+        DrillDrawingMedia.drawPicture = { drawing in
+            guard let first = drawing.steps.first else { return nil }
+            let width: CGFloat = 1200
+            let height = width / JournalPlayCourt.aspectRatio(drawing.court)
+            let view = JournalPlayDiagramView(diagram: first.diagram, court: drawing.court)
+                .frame(width: width, height: height)
+                .background(Color.white)
+                .environment(\.colorScheme, .light)
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1.5
+            renderer.isOpaque = true
+            return renderer.uiImage
+        }
         // The Mac's window is frosted glass and every layer above it is
         // clear (MacGlass; nothing off the Mac).
         MacGlass.install()

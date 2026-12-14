@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes Hoopwise/Models/Guide/GuideData.swift from tools/guide/.
+"""Writes Shared/Models/Guide/GuideData.swift from tools/guide/.
 
 The HoopWise Guide's source of truth (1 Dec 2026, Luther: "a program names
 rungs, never drills"). Files:
@@ -35,7 +35,7 @@ import json, os, sys, glob, re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.join(ROOT, "tools", "guide")
 LIB = os.path.join(ROOT, "tools", "library", "items")
-OUT = os.path.join(ROOT, "Hoopwise", "Models", "Guide", "GuideData.swift")
+OUT = os.path.join(ROOT, "Shared", "Models", "Guide", "GuideData.swift")
 
 TRACKS = ["C", "B", "A"]
 RUNG = re.compile(r"^([a-zA-Z]+)\.([1-8])$")

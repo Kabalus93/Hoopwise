@@ -37,18 +37,6 @@ struct OrgInactiveTag: View {
     }
 }
 
-extension CoachRole {
-    var localizedName: String {
-        guard LocalizationManager.shared.currentLanguage == .chinese else { return rawValue }
-        switch self {
-        case .head: return "主教练"
-        case .assistant: return "助理教练"
-        case .volunteer: return "志愿者"
-        case .trainee: return "实习教练"
-        }
-    }
-}
-
 // MARK: - Coach
 
 struct OrgCoachRow: View {

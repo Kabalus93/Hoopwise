@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn the rater log ("rate <key>|<eight scores>" lines, from
 HOOPWISE_SHOT=rateLibrary on the Mac demo copy) into
-Hoopwise/Models/ActivityLibraryAttributes.swift.
+Shared/Models/ActivityLibraryAttributes.swift.
 
 usage: merge.py ratings.txt [more.txt …]   (later files win)
 """
@@ -18,7 +18,7 @@ for path in sys.argv[1:]:
         if len(values) == 8:
             ratings[key] = [max(0, min(3, v)) for v in values]
 
-out = pathlib.Path(__file__).resolve().parents[2] / "Hoopwise/Models/ActivityLibraryAttributes.swift"
+out = pathlib.Path(__file__).resolve().parents[2] / "Shared/Models/ActivityLibraryAttributes.swift"
 lines = [
     "// GENERATED — what each library activity develops, rated by Claude on the",
     "// eight DrillAttribute axes (DrillAttribute.allCases order: ballHandling,",

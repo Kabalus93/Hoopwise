@@ -1,0 +1,74 @@
+import SwiftUI
+
+/// Something a window can show on its own (WindowGroup(for:)), or the main
+/// window's detail can show. Codable so windows restore on relaunch.
+enum MacRoute: Hashable, Codable {
+    case session(UUID)
+
+    /// The shared deep-link route, when there is one built on the Mac.
+    init?(_ route: AppRoute) {
+        switch route {
+        case .session(let id): self = .session(id)
+        default: return nil
+        }
+    }
+}
+
+/// What the main window's detail column shows.
+enum MacDestination: Hashable, Codable {
+    case place(MacPlace)
+    case route(MacRoute)
+}
+
+/// One main window's state: where it is, where it has been, what floats over
+/// it. Each window has its own (tabs and windows are independent).
+@MainActor @Observable
+final class WindowModel {
+    var destination: MacDestination?
+    private(set) var back: [MacDestination] = []
+    private(set) var forward: [MacDestination] = []
+    var paletteShown = false
+    var inspectorShown = true
+
+    /// Moves to a destination, keeping history (Go ▸ Back / Forward, ⌘[ ⌘]).
+    func go(_ next: MacDestination?) {
+        guard next != destination else { return }
+        if let current = destination { back.append(current) }
+        if back.count > 50 { back.removeFirst(back.count - 50) }
+        forward.removeAll()
+        destination = next
+    }
+
+    var canGoBack: Bool { !back.isEmpty }
+    var canGoForward: Bool { !forward.isEmpty }
+
+    func goBack() {
+        guard let previous = back.popLast() else { return }
+        if let current = destination { forward.append(current) }
+        destination = previous
+    }
+
+    func goForward() {
+        guard let next = forward.popLast() else { return }
+        if let current = destination { back.append(current) }
+        destination = next
+    }
+
+    // Restoration: the destination as a string in @SceneStorage.
+    var storedDestination: String {
+        get {
+            guard let destination, let data = try? JSONEncoder().encode(destination) else { return "" }
+            return String(decoding: data, as: UTF8.self)
+        }
+        set {
+            guard let data = newValue.data(using: .utf8),
+                  let value = try? JSONDecoder().decode(MacDestination.self, from: data) else { return }
+            destination = value
+        }
+    }
+}
+
+extension FocusedValues {
+    /// The key main window's model, for the menu bar's commands.
+    @Entry var windowModel: WindowModel?
+}

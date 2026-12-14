@@ -16,7 +16,7 @@ final class SessionCoachesTests: XCTestCase {
     }
 
     func testOnlyScrimmageGamePrepAndTeamPracticeTakeCoaches() {
-        XCTAssertEqual(SessionType.allCases.filter(\.takesCoachesAsPlayers), [.scrimmage, .gamePrep, .teamPractice])
+        XCTAssertEqual(SessionType.allCases.filter(\.takesCoachesAsPlayers), [.scrimmage, .gamePrep, .teamPractice, .game])
     }
 
     func testACoachsLinesStayOutOfTheReport() {

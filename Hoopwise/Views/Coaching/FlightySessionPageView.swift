@@ -4504,26 +4504,6 @@ struct SkipSessionSheet: View {
 }
 
 // MARK: - Live Attendance Row
-/// Shared mapping between the stored arrays and the four-state control.
-extension SessionEvent {
-    func attendanceMark(for studentId: UUID) -> AttendanceMark {
-        if actualAttendeeIds.contains(studentId) { return .present }
-        if excusedAbsences.contains(studentId) { return .excused }
-        if unexcusedAbsences.contains(studentId) { return .absent }
-        return .unmarked
-    }
-
-    /// What the coach sees: the recorded mark, except that an unmarked
-    /// student reads ABSENT once roll call has started (AttendanceInference).
-    /// Display only — the absence is charged an hour after class.
-    func effectiveAttendanceMark(for studentId: UUID) -> AttendanceMark {
-        let recorded = attendanceMark(for: studentId)
-        if recorded == .unmarked, AttendanceInference.isInferredAbsent(studentId, in: self) {
-            return .absent
-        }
-        return recorded
-    }
-}
 
 extension AttendanceMark {
     var triState: AttendanceTriState {

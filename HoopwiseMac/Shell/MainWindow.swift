@@ -1,0 +1,121 @@
+import SwiftUI
+
+/// The main window (SPEC.md §2–3): sidebar | the place or item, a unified
+/// toolbar, the inspector, the ⌘K palette. Each window or tab has its own
+/// WindowModel and restores where it was.
+struct MainWindow: View {
+    @EnvironmentObject private var data: DataManager
+    @EnvironmentObject private var language: LocalizationManager
+    @State private var model = WindowModel()
+    @SceneStorage("main.destination") private var storedDestination = ""
+    @State private var columns: NavigationSplitViewVisibility = .all
+    @Environment(\.controlActiveState) private var controlActiveState
+
+    var body: some View {
+        NavigationSplitView(columnVisibility: $columns) {
+            Sidebar(model: model)
+        } detail: {
+            DetailRouter(destination: model.destination, model: model)
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .navigation) {
+                Button { model.goBack() } label: { Label(tr("Back", "后退"), systemImage: "chevron.backward") }
+                    .disabled(!model.canGoBack)
+                    .help(tr("Back", "后退") + "  ⌘[")
+                Button { model.goForward() } label: { Label(tr("Forward", "前进"), systemImage: "chevron.forward") }
+                    .disabled(!model.canGoForward)
+                    .help(tr("Forward", "前进") + "  ⌘]")
+            }
+            ToolbarItem(placement: .primaryAction) {
+                Button { model.paletteShown = true } label: {
+                    Label(tr("Search Everything", "搜索全部"), systemImage: "magnifyingglass")
+                }
+                .help(tr("Search Everything", "搜索全部") + "  ⌘K")
+            }
+        }
+        .navigationTitle(title)
+        .overlay(alignment: .top) {
+            if model.paletteShown {
+                CommandPalette(model: model)
+                    .padding(.top, 60)
+                    .transition(.opacity)
+            }
+        }
+        .focusedSceneValue(\.windowModel, model)
+        // A link, Spotlight result or Siri asked for something: the key main
+        // window shows it.
+        .onReceive(NotificationCenter.default.publisher(for: .macOpenRoute)) { note in
+            guard controlActiveState == .key, let route = note.object as? MacRoute else { return }
+            model.go(.route(route))
+        }
+        .onAppear { model.storedDestination = storedDestination }
+        .onChange(of: model.destination) { _, _ in storedDestination = model.storedDestination }
+        .frame(minWidth: 900, minHeight: 600)
+        // The language switch rebuilds the window in the new language.
+        .id(language.currentLanguage)
+    }
+
+    private var title: String {
+        switch model.destination {
+        case .place(let place): place.title
+        case .route(.session(let id)): data.sessionEvents.first { $0.id == id }?.title ?? tr("Session", "课程")
+        case nil: "HoopWise"
+        }
+    }
+}
+
+/// What a destination shows. Item kinds are added here as their screens
+/// are built (MacRoute grows with them).
+struct DetailRouter: View {
+    let destination: MacDestination?
+    let model: WindowModel
+
+    var body: some View {
+        switch destination {
+        case .route(let route):
+            RouteView(route: route)
+        case .place(let place):
+            PlaceView(place: place, model: model)
+        case nil:
+            WelcomeView(model: model)
+        }
+    }
+}
+
+/// An item, in the main window's detail or a window of its own.
+struct RouteView: View {
+    let route: MacRoute
+
+    var body: some View {
+        switch route {
+        case .session(let id):
+            SessionPage(sessionId: id)
+        }
+    }
+}
+
+/// A place's page. Places are added as their screens are built.
+struct PlaceView: View {
+    let place: MacPlace
+    let model: WindowModel
+
+    var body: some View {
+        WelcomeView(model: model)
+    }
+}
+
+/// Nothing chosen yet: what to do, and the shortcut to do it.
+struct WelcomeView: View {
+    let model: WindowModel
+
+    var body: some View {
+        ContentUnavailableView {
+            Label("HoopWise", systemImage: "basketball")
+        } description: {
+            Text(tr("Choose a session under Up Next, or search for anything.",
+                    "在“接下来”中选择一节课，或搜索任何内容。"))
+        } actions: {
+            Button(tr("Search Everything", "搜索全部")) { model.paletteShown = true }
+        }
+    }
+}

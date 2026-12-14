@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes Hoopwise/Resources/ActivityLibrary.json from tools/library/.
+"""Writes Shared/Resources/ActivityLibrary.json from tools/library/.
 
 The library's source of truth since 30 Nov 2026 (Luther: "cleaned, extended
 and illustrated"): tabs.json (the age tabs' guidance) and items/<type>.json
@@ -24,7 +24,7 @@ import json, os, sys, glob, uuid
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.join(ROOT, "tools", "library")
-OUT = os.path.join(ROOT, "Hoopwise", "Resources", "ActivityLibrary.json")
+OUT = os.path.join(ROOT, "Shared", "Resources", "ActivityLibrary.json")
 
 AGES = ["U6", "U7", "U8", "U10", "U12", "U14", "U16"]
 BLOCKS = ["routine", "smallGames", "compete", "game"]
