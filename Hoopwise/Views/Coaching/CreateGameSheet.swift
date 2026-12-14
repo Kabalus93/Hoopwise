@@ -514,7 +514,7 @@ struct CreateGameSheet: View {
                     } label: {
                         quarterValue(isChinese ? "\(quarterMinutes) 分钟" : "\(quarterMinutes) min")
                     }
-                    .accessibilityIdentifier("setup.quarters.minutes")
+                    .accessibilityIdentifier("setup.quarters.minutesMenu")
                     Spacer(minLength: 0)
                 }
             } else if periodsMode == GamePeriods.Mode.points.rawValue {
@@ -530,7 +530,7 @@ struct CreateGameSheet: View {
                     } label: {
                         quarterValue(isChinese ? "\(quarterPoints) 分" : "\(quarterPoints) points")
                     }
-                    .accessibilityIdentifier("setup.quarters.points")
+                    .accessibilityIdentifier("setup.quarters.pointsMenu")
                     Spacer(minLength: 0)
                 }
             }

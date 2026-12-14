@@ -9251,7 +9251,7 @@ the stats per players can be split per quarter."
   own: One game · 4 quarters · time · 4 quarters · points (buttons
   `setup.quarters.one|time|points` — the page's segmented controls ignore
   UI-test taps), then "Each quarter [10 min]" / "[30 points]"
-  (`setup.quarters.minutes|points`) and one line saying how the game will run
+  (`setup.quarters.minutesMenu|pointsMenu`) and one line saying how the game will run
   (`setup.quarters.explain`, `CreateGameSheet.quartersExplanation` — also
   under Game Day's quarters picker).
 - FIXED: a game PAUSED (by hand, or by a quarter's buzzer) reopened with its
@@ -9281,3 +9281,41 @@ the stats per players can be split per quarter."
 Tests: GameQuartersTests, QuarterStatsUITests (iPad mini);
 LiveGameLineupUITests updated for the team animals' names (it looked for
 "Yellow" since 8 Dec).
+
+## The busiest players on top; the hold as a visible timer (14 Dec 2026, Luther)
+"Predict from the beginning of the game the players who are more likely to get
+stats so while scoring live I don't need to search too long … the ones less
+likely to score move to the bottom" and "make the green light … visually
+time-able … if I release the button before it's full it'll be a miss. I have
+accidentally added a score so many times".
+- ORDER: Services/CourtOrder.swift (pure) — a player's ACTIVITY = things
+  recorded for them a game (baskets, misses, rebounds, assists, steals,
+  blocks, turnovers, fouls) over their recent games (GameLedger.recent),
+  pulled toward the group's median by 3 games, the game being played left
+  out; no games = the median. LiveGameScoringView works it out once
+  (`activity`, `.task(id: game.id)`) and LiveTeamPanel shows the FLOOR busiest
+  first (`orderedPlayers`) — display only, team.playerIds is untouched. The
+  order is decided when the team appears (`slotOrder`, fixOrder) and KEPT for
+  the game: a sub takes the slot of the player going off; a late-arriving
+  prediction may re-place it only while nothing is recorded for that team.
+  Court board (iPad / Mac) and the phone's rows alike.
+- HOLD: on the court cards the hold FILLS the card in green from the photo's
+  edge across, linear over the hold time, with a bright white front
+  (`holdFill`); FULL = armed: solid green, a 4 pt green frame and "✓ +2" over
+  the photo's foot (`live.card.armed`, `armedLabel` = the strip's value).
+  Letting go before it is full is a miss. The release counts as a basket only
+  past the hold time + 0.05 s (`LiveTeamPanel.holdGrace`) unless the armed
+  state was already set, so a basket is never recorded before the card could
+  show itself full.
+- FOUND UNCOMMITTED AND KEPT (a quarter follow-up left in the tree): the
+  clock's quarter badge is a menu (how the quarter ends, End Q2 now, Stats by
+  quarter — `live.period`, `.period.end`, `.period.stats`) and between
+  quarters the clock reads "TAP TO START Q3". Fixed with it: the badge took
+  the clock's accessibility name and identifier (they sit on the button now);
+  Create Game's "Each quarter" menus are `setup.quarters.minutesMenu` /
+  `pointsMenu` (the points one clashed with the option button).
+- Seen on the iPad mini: the armed cards, the reordered floor (the sample
+  season's history). NOT seen: the fill mid-hold (a screenshot cannot catch
+  it), the phone, real games' order.
+Tests: CourtOrderTests, CourtBoardUITests, QuarterStatsUITests,
+LiveGameLineupUITests.

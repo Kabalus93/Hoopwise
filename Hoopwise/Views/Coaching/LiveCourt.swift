@@ -358,6 +358,8 @@ struct CourtCard: View {
     /// A finger is on the card (it sinks a little, at once).
     var pressed: Bool = false
     let fx: CourtFX?
+    /// What letting go now records ("+2"), shown once the hold is full.
+    var armedLabel: String? = nil
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let zh = LocalizationManager.shared.currentLanguage == .chinese
@@ -386,6 +388,11 @@ struct CourtCard: View {
             // background, below) → the team's colour as a translucent sheet →
             // a frost with a sheen and a light edge → the words and photo.
             glassSheet
+            // THE HOLD AS A TIMER (14 Dec 2026, Luther: "make the green light
+            // visually time-able … if I release before it's full it'll be a
+            // miss"): green fills the card from the photo's edge across, with
+            // a bright front; full = the basket is armed.
+            holdFill
             // The photo keeps its natural width (a cut-out's hair or
             // shoulders are not cut at the column's edge): it may run under
             // the words, which stay where the column puts them.
@@ -419,6 +426,33 @@ struct CourtCard: View {
                 .allowsHitTesting(false)
             }
         }
+        // ARMED: a green frame and "✓ +2" — letting go now is a basket.
+        .overlay {
+            if held {
+                RoundedRectangle(cornerRadius: corner, style: .continuous)
+                    .strokeBorder(Self.holdRing, lineWidth: 4)
+                    .allowsHitTesting(false)
+            }
+        }
+        // Over the photo's foot, clear of the name and the numbers.
+        .overlay(alignment: photoLeading ? .bottomLeading : .bottomTrailing) {
+            if held {
+                HStack(spacing: 4) {
+                    Image(systemName: "checkmark").font(.system(size: compact ? 11 : 13, weight: .black))
+                    Text(armedLabel ?? (zh ? "进球" : "Basket"))
+                        .font(.system(size: compact ? 13 : 16, weight: .black, design: .rounded))
+                }
+                .foregroundStyle(.white)
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .background(Capsule().fill(Self.holdRing))
+                .overlay(Capsule().strokeBorder(.white.opacity(0.8), lineWidth: 1.5))
+                .padding(8)
+                .transition(.scale(scale: 0.6).combined(with: .opacity))
+                .allowsHitTesting(false)
+                .accessibilityIdentifier("live.card.armed")
+            }
+        }
+        .animation(.spring(duration: 0.18, bounce: 0.35), value: held)
         .frame(height: height)
         // THE HOLD LIGHT (8 Dec 2026, Luther: "a blurred light wrapping the
         // button around, lighting up from under the button — very noticeable
@@ -488,6 +522,27 @@ struct CourtCard: View {
         }
         .onChange(of: held) { _, now in if !now { ring = 0 } }
         .onChange(of: fx?.token) { _, _ in if let fx { play(fx) } }
+    }
+
+    /// The hold filling the card: from the photo's edge across, linear over
+    /// the hold time, a bright front while it fills; full and steady once
+    /// armed. Nothing while no hold is building.
+    private var holdFill: some View {
+        GeometryReader { geo in
+            let progress: CGFloat = held ? 1 : (holding ? ring : 0)
+            Rectangle()
+                .fill(Self.holdRing.opacity(held ? 0.62 : 0.42))
+                .frame(width: geo.size.width * progress)
+                .overlay(alignment: photoLeading ? .trailing : .leading) {
+                    if holding && !held && progress > 0.01 {
+                        Rectangle().fill(.white.opacity(0.95)).frame(width: 3)
+                            .shadow(color: .white.opacity(0.8), radius: 4)
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: photoLeading ? .leading : .trailing)
+        }
+        .opacity(holding || held ? 1 : 0)
+        .allowsHitTesting(false)
     }
 
     /// The team's colour as a translucent sheet under a frost: a sheen from
@@ -1283,6 +1338,15 @@ struct CourtClock: View {
     let started: Bool
     /// The quarter, when the game is played in quarters ("Q2", "Q2 · to 60").
     var period: String? = nil
+    /// Between quarters (14 Dec 2026): the quarter a tap starts ("Q3") — the
+    /// caption reads START Q3.
+    var startsQuarter: String? = nil
+    /// The quarter badge is a menu: a line saying how the quarter ends, then
+    /// End Q2 now (when the coach may end it) and Stats by quarter.
+    var periodNote: String? = nil
+    var onEndQuarter: (() -> Void)? = nil
+    var endQuarterTitle: String? = nil
+    var onQuarterStats: (() -> Void)? = nil
     let action: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let zh = LocalizationManager.shared.currentLanguage == .chinese
@@ -1337,30 +1401,53 @@ struct CourtClock: View {
                         .offset(x: 10, y: -8)
                 }
             }
-            .overlay(alignment: .topTrailing) {
-                if let period {
-                    Text(period)
-                        .font(.system(size: 11, weight: .black)).tracking(0.6)
-                        .foregroundStyle(.white)
-                        .lineLimit(1)
-                        .padding(.horizontal, 8).padding(.vertical, 3)
-                        .background(Capsule().fill(Color.accentColor))
-                        .offset(x: -10, y: -8)
-                        .accessibilityIdentifier("live.period")
-                }
-            }
             .contentShape(RoundedRectangle(cornerRadius: 18))
         }
         .buttonStyle(.plain)
         .keyboardShortcut(.space, modifiers: [])
+        // The clock's own name — on the button, so the badge over it keeps
+        // its own (it was announced, and found, as the clock).
+        .accessibilityLabel(spokenLabel)
+        .accessibilityHint(spokenHint)
+        .accessibilityIdentifier("live.clock")
+        // The quarter badge sits OVER the clock, a menu of its own (a menu
+        // inside the clock's button would start the clock instead).
+        .overlay(alignment: .topTrailing) {
+            if let period {
+                Menu {
+                    if let periodNote { Text(periodNote) }
+                    if let onEndQuarter, let endQuarterTitle {
+                        Button(action: onEndQuarter) { Label(endQuarterTitle, systemImage: "forward.end.fill") }
+                            .accessibilityIdentifier("live.period.end")
+                    }
+                    if let onQuarterStats {
+                        Button(action: onQuarterStats) {
+                            Label(zh ? "分节数据" : "Stats by quarter", systemImage: "square.grid.3x2")
+                        }
+                        .accessibilityIdentifier("live.period.stats")
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(period)
+                        Image(systemName: "chevron.down").font(.system(size: 8, weight: .black))
+                    }
+                    .font(.system(size: 12, weight: .black)).tracking(0.6)
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(Capsule().fill(Color.accentColor))
+                    .contentShape(Capsule())
+                }
+                .offset(x: -10, y: -11)
+                .accessibilityLabel(period)
+                .accessibilityIdentifier("live.period")
+            }
+        }
         .onChange(of: running, initial: true) { _, now in
             livePulse = false
             guard now, !reduceMotion else { return }
             withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) { livePulse = true }
         }
-        .accessibilityLabel(spokenLabel)
-        .accessibilityHint(spokenHint)
-        .accessibilityIdentifier("live.clock")
     }
 
     // Plain String properties: built inline in `body` these concatenations
@@ -1383,6 +1470,7 @@ struct CourtClock: View {
 
     private var caption: String {
         if running { return zh ? "进行中 · 点击暂停" : "LIVE · TAP TO PAUSE" }
+        if let startsQuarter { return zh ? "点击开始\(startsQuarter)" : "TAP TO START \(startsQuarter)" }
         if !started { return zh ? "点击开始" : "TAP TO START" }
         return zh ? "已暂停 · 点击继续" : "PAUSED · TAP TO PLAY"
     }

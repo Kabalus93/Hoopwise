@@ -224,6 +224,8 @@ struct LiveTeamPanel: View {
 
     /// A press on a card: where it started, whether it moved (a drag) or
     /// completed the hold (a basket), where on the card (the miss's ripple).
+    static let holdGrace = 0.05
+
     private struct CourtPress: Equatable {
         let player: UUID
         let start: CGPoint
@@ -262,6 +264,21 @@ struct LiveTeamPanel: View {
         let ids = game.commonBench ?? Array(team.playerIds.dropFirst(onCourtCount))
         return ids.compactMap { id in students.first { $0.id == id } }
     }
+    /// The floor in the order shown: most likely to get a stat on top.
+    private var orderedPlayers: [Student] {
+        let count = onCourtCount
+        let order = (slotOrder.count == count && Set(slotOrder) == Set(0..<count))
+            ? slotOrder : CourtOrder.order(Array(team.playerIds.prefix(count)), activity: activity)
+        return order.compactMap { i in
+            team.playerIds.indices.contains(i) ? students.first { $0.id == team.playerIds[i] } : nil
+        }
+    }
+
+    /// Decide the order from who stands in each slot now.
+    private func fixOrder() {
+        slotOrder = CourtOrder.order(Array(team.playerIds.prefix(onCourtCount)), activity: activity)
+    }
+
     private var onCourtCount: Int {
         min(team.starters ?? team.playerIds.count, team.playerIds.count)
     }
@@ -282,6 +299,12 @@ struct LiveTeamPanel: View {
     /// Who writes a typed score (the live screen, so it is not counted as
     /// points scored while the floor was on). nil = written here.
     var onTypedScore: ((UUID, Int) -> Void)? = nil
+    /// Expected stats a game per player (CourtOrder): the floor is shown
+    /// from the busiest to the quietest (14 Dec 2026).
+    var activity: [UUID: Double] = [:]
+    /// The floor's slots in the order shown, decided when the team appears
+    /// and kept for the game — a sub takes the slot of the player going off.
+    @State private var slotOrder: [Int] = []
 
     var body: some View {
         if team.playerIds.isEmpty {
@@ -420,7 +443,7 @@ struct LiveTeamPanel: View {
             let cap: CGFloat = court != nil ? (FilmRoom.isOn ? 260 : 190) : (FilmRoom.isOn ? 300 : 150)
             let rowHeight = min(cap, max(56, (proxy.size.height - benchHeight - spacing * CGFloat(count - 1)) / CGFloat(count)))
             VStack(spacing: spacing) {
-                ForEach(players) { student in
+                ForEach(orderedPlayers) { student in
                     if court != nil {
                         courtCard(student, height: rowHeight, compact: proxy.size.width < 430)
                     } else {
@@ -454,11 +477,19 @@ struct LiveTeamPanel: View {
             court?.rows[team.id] = frames
         }
         .onDisappear { stealBoard?.rows[team.id] = nil; court?.rows[team.id] = nil }
+        .onAppear { fixOrder() }
+        .onChange(of: onCourtCount) { _, _ in fixOrder() }
+        // The prediction arrives a moment after the screen: it may still
+        // place the floor while nothing has been recorded.
+        .onChange(of: activity) { _, _ in
+            if !(game.events ?? []).contains(where: { $0.teamId == team.id }) { fixOrder() }
+        }
         // The same panel can be handed another team (who is up, the next
         // game): the old team's frames must not stay behind.
         .onChange(of: team.id) { old, _ in
             stealBoard?.rows[old] = nil
             court?.rows[old] = nil
+            fixOrder()
         }
         .task(id: stealAsk?.token) {
             // "Taken from?" stays a few seconds; ignoring it is the answer
@@ -848,7 +879,7 @@ struct LiveTeamPanel: View {
                          held: mine?.held == true || Self.demoHeld(student.id, in: players), holdDuration: holdSeconds,
                          highlight: highlight, lifted: mine?.moved == true,
                          pressed: mine != nil && mine?.moved == false,
-                         fx: court?.fx[student.id])
+                         fx: court?.fx[student.id], armedLabel: "+\(pointValue)")
             .contentShape(RoundedRectangle(cornerRadius: 18))
             .background(GeometryReader { geo in
                 Color.clear.preference(key: RowFrameKey.self,
@@ -915,8 +946,11 @@ struct LiveTeamPanel: View {
             press = nil
             // The hold is decided by how long the finger was down before it
             // moved (the timer only draws the tick).
+            // A small grace past the hold time: a basket only once the card
+            // could have shown itself full (14 Dec 2026 — baskets were being
+            // recorded on releases the coach meant as misses).
             let held = p.held || (scheme == .tapMiss
-                                  && (p.movedAt ?? Date()).timeIntervalSince(p.began) >= holdSeconds)
+                                  && (p.movedAt ?? Date()).timeIntervalSince(p.began) >= holdSeconds + Self.holdGrace)
             let outcome = CourtGesture.outcome(scheme: scheme, moved: p.moved, held: held, team: team.id,
                                                target: hit, reboundOpen: court.rebound != nil, pad: pad)
             perform(outcome, on: student, at: p.at)

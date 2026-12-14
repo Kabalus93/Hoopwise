@@ -37,6 +37,9 @@ struct LiveGameScoringView: View {
     @State private var selectedTeamIndex: Int = 0
     @State private var headerCollapsed = false
     @State private var showingRecap = false
+    /// Expected stats a game per player, from their recent games before this
+    /// one (CourtOrder) — the floor is shown busiest first.
+    @State private var activity: [UUID: Double] = [:]
     /// Stats by quarter (14 Dec 2026).
     @State private var showingQuarters = false
     /// Value of the next basket scored by tapping a row; back to the game's
@@ -87,6 +90,42 @@ struct LiveGameScoringView: View {
     private var playedToPoints: Bool { periods?.mode == .points }
     private var topScore: Int { activeTeamsForScoring.map { game.score(for: $0.id) }.max() ?? 0 }
     private var quarter: Int { periods?.quarter(clock: timerSeconds, topScore: topScore) ?? 1 }
+
+    /// BETWEEN QUARTERS (14 Dec 2026): the last quarter ended and nothing has
+    /// happened in the next one yet — the clock's caption says START Q3.
+    private var quarterToStart: String? {
+        guard periods != nil, !isTimerRunning, game.status != .completed,
+              let lastEnded = game.quarterEnds?.map(\.quarter).max(),
+              quarter == lastEnded + 1,
+              periods.map({ !$0.finished(topScore: topScore) }) ?? false,
+              !(game.events ?? []).contains(where: { $0.period == quarter }) else { return nil }
+        return GamePeriods.label(quarter, chinese: isChinese)
+    }
+
+    /// How the quarter being played ends, for the badge's menu.
+    private var periodNote: String? {
+        guard let p = periods else { return nil }
+        switch p.mode {
+        case .time:
+            return isChinese ? "每节 \(p.minutes) 分钟，时间到时钟自动停止" : "\(p.minutes) min a quarter — the clock stops at the end"
+        case .points:
+            let m = p.milestone(topScore: topScore)
+            return isChinese ? "一队先到 \(m) 分时本节结束" : "The quarter ends when a team reaches \(m)"
+        }
+    }
+
+    private var canEndQuarter: Bool {
+        guard let p = periods, game.status != .completed else { return false }
+        switch p.mode {
+        case .time: return timerSeconds < totalSeconds
+        case .points: return false
+        }
+    }
+
+    private var endQuarterTitle: String? {
+        guard canEndQuarter else { return nil }
+        return isChinese ? "现在结束\(GamePeriods.label(quarter, chinese: true))" : "End Q\(quarter) now"
+    }
 
     /// The badge over the clock: "Q2", "Q2 · to 60", "Final".
     private var periodBadge: String? {
@@ -350,6 +389,11 @@ struct LiveGameScoringView: View {
             .onChange(of: isTimerRunning) { _, running in
                 UIApplication.shared.isIdleTimerDisabled = running
                 if !running { clockMark = nil }
+            }
+            // Who is likely to get stats, from their games before this one.
+            .task(id: game.id) {
+                let lines = GameLedger.lines(sessions: SwiftDataManager.shared.sessionEvents)
+                activity = CourtOrder.activity(lines: lines, excludingGame: game.id)
             }
             .onAppear {
                 if usesCourt { showsCourtHint = GameScoringSettings.showsHint(gameId: game.id) }
@@ -687,12 +731,18 @@ struct LiveGameScoringView: View {
                     } else if screenWidth >= 1000 {
                         HStack(spacing: 16) {
                             CourtClock(text: formattedClock, tint: clockTint, running: isTimerRunning,
-                                       started: timerSeconds > 0 || game.startedAt != nil, period: periodBadge, action: toggleTimer)
+                                       started: timerSeconds > 0 || game.startedAt != nil, period: periodBadge, startsQuarter: quarterToStart,
+                                       periodNote: periodNote, onEndQuarter: canEndQuarter ? { endQuarterNow() } : nil,
+                                       endQuarterTitle: endQuarterTitle, onQuarterStats: { showingQuarters = true },
+                                       action: toggleTimer)
                             basketValueStrip.frame(width: 200)
                         }
                     } else {
                         CourtClock(text: formattedClock, tint: clockTint, running: isTimerRunning,
-                                   started: timerSeconds > 0 || game.startedAt != nil, period: periodBadge, action: toggleTimer)
+                                   started: timerSeconds > 0 || game.startedAt != nil, period: periodBadge, startsQuarter: quarterToStart,
+                                       periodNote: periodNote, onEndQuarter: canEndQuarter ? { endQuarterNow() } : nil,
+                                       endQuarterTitle: endQuarterTitle, onQuarterStats: { showingQuarters = true },
+                                       action: toggleTimer)
                         basketValueStrip
                             .frame(width: 220)
                     }
@@ -961,7 +1011,7 @@ struct LiveGameScoringView: View {
                 LiveTeamPanel(game: $game, team: team, students: students,
                               pointValue: basketValue, onAction: log,
                               plannedSubs: plannedSubs, period: period, elapsedSeconds: timerSeconds,
-                              onTypedScore: typeScore)
+                              onTypedScore: typeScore, activity: activity)
                     .id(team.id)
                     .transition(.asymmetric(
                         insertion: .move(edge: selectedTeamIndex == 0 ? .leading : .trailing),
@@ -1031,7 +1081,7 @@ struct LiveGameScoringView: View {
                       plannedSubs: plannedSubs, period: period, elapsedSeconds: timerSeconds,
                       court: court, photoLeading: leading, scheme: scheme,
                       holdSeconds: GameScoringSettings.clampHold(holdSeconds),
-                      onTypedScore: typeScore)
+                      onTypedScore: typeScore, activity: activity)
             // A finished game stays read-only — but the opponent's score can
             // still be typed in after the game (13 Dec 2026).
             .allowsHitTesting(game.status != .completed || team.playerIds.isEmpty)
@@ -1597,9 +1647,13 @@ struct LiveGameScoringView: View {
         } else {
             let ended = min(p.count, after / p.points)
             noteQuarterEnd(ended, scores: new)
+            // The quarter is over: the clock stops, as at a buzzer (14 Dec
+            // 2026 — the quarter changed with nothing on screen saying so).
+            if isTimerRunning { toggleTimer() }
             CourtHaptics.play(.heavy)
-            court.say(isChinese ? "第\(ended)节 · \(name) 先到 \(ended * p.points) 分"
-                                : "Q\(ended) to \(name) · \(ended * p.points)")
+            AudioServicesPlayAlertSound(SystemSoundID(1005))
+            court.say(isChinese ? "第\(ended)节结束 · \(name) 先到 \(ended * p.points) 分 · 点时钟开始第\(ended + 1)节"
+                                : "End of Q\(ended) · \(name) reached \(ended * p.points) · tap the clock for Q\(ended + 1)")
         }
     }
 

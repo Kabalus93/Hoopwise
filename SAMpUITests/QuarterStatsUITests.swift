@@ -32,7 +32,7 @@ final class QuarterStatsUITests: XCTestCase {
         let explain = app.staticTexts["setup.quarters.explain"]
         XCTAssertTrue(explain.waitForExistence(timeout: 3))
         XCTAssertTrue(explain.label.contains("first to"), explain.label)
-        XCTAssertTrue(app.buttons["setup.quarters.points"].exists)
+        XCTAssertTrue(app.buttons["setup.quarters.pointsMenu"].exists)
         attach(app, "quarters by points")
         app.buttons["setup.quarters.time"].tap()
         XCTAssertTrue(app.staticTexts["setup.quarters.explain"].label.contains("clock stops"))
@@ -57,8 +57,9 @@ final class QuarterStatsUITests: XCTestCase {
         // End Q1 by hand, then Q2: another basket by someone else.
         app.buttons["live.more"].tap()
         app.buttons["live.endQuarter"].tap()
-        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "live.period").firstMatch.label.contains("Q2")
-                      || app.staticTexts["Q2"].exists)
+        let badge = app.descendants(matching: .any).matching(identifier: "live.period").firstMatch
+        XCTAssertTrue(badge.waitForExistence(timeout: 3) && badge.label.contains("Q2"), "the badge says Q2")
+        XCTAssertTrue(app.staticTexts["TAP TO START Q2"].exists, "the clock says what a tap starts")
         clock.tap()
         cards.element(boundBy: 1).press(forDuration: 0.8)
         cards.element(boundBy: 1).press(forDuration: 0.8)
