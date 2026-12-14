@@ -138,6 +138,31 @@ enum MacSelfTest {
                 check("removed", !plan().skillDrillIds.contains(extra.id))
             }
 
+        case "roster":
+            guard let session = data.sessionEvents.filter({ $0.startTime < Date() && !SessionLifecycle.didNotHappen($0) && $0.programId != nil })
+                .max(by: { $0.startTime < $1.startTime }) else { log.append("FAIL no past class session"); break }
+            func stored() -> SessionEvent { data.sessionEvents.first { $0.id == session.id }! }
+            let listedBefore = SessionRoster.ids(of: session, programs: data.programs)
+            // A scratch athlete in the DEMO store, deleted at the end.
+            let newcomer = Student(name: "Selftest Newcomer")
+            data.addStudent(newcomer)
+            defer { if let s = data.students.first(where: { $0.id == newcomer.id }) { data.deleteStudent(s) } }
+            let undo = UndoManager(); undo.groupsByEvent = false
+            undo.beginUndoGrouping()
+            data.addStudentsToSessionOnly(sessionId: session.id, studentIds: [newcomer.id])
+            undo.registerUndo(withTarget: data) { dm in dm.removeStudentsFromSessionOnly(sessionId: session.id, studentIds: [newcomer.id]) }
+            undo.endUndoGrouping()
+            check("listed after adding", SessionRoster.ids(of: stored(), programs: data.programs).contains(newcomer.id))
+            check("marked present (the session has started)", stored().attendanceMark(for: newcomer.id) == .present)
+            check("classmates still listed", listedBefore.isSubset(of: SessionRoster.ids(of: stored(), programs: data.programs)))
+            check("the class is unchanged", !(data.programs.first { $0.id == session.programId }?.enrolledStudentIds.contains(newcomer.id) ?? true))
+            undo.undo()
+            check("undo takes them off", !SessionRoster.ids(of: stored(), programs: data.programs).contains(newcomer.id))
+            check("and clears the mark", stored().attendanceMark(for: newcomer.id) == .unmarked)
+            check("classmates kept their marks", listedBefore.allSatisfy { stored().attendanceMark(for: $0) == session.attendanceMark(for: $0) })
+            data.deleteStudent(data.students.first { $0.id == newcomer.id }!)
+            check("scratch athlete gone", !data.students.contains { $0.id == newcomer.id })
+
         default:
             log.append("FAIL unknown selftest")
         }

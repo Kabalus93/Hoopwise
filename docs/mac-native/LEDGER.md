@@ -183,7 +183,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | SPG-010 | CTA "Complete Session" (in progress) | action | primarySessionCTA | all | ends live engine + Live Activity; RollCallPhotoSheet .completed unless photo exists (not Mac) | done (Mac): no roll-call photo prompt (Q11) |
 | SPG-011 | ⋯ menu button | menu | page overlay Menu | all | id session.more | done (Mac): toolbar ⋯ + menu bar Session menu |
 | SPG-012 | ⋯ Edit Details → Edit Session sheet | action | ⋯ menu | all | see SPG-030 | done (Mac): ⌘E |
-| SPG-013 | ⋯ Manage Students → Manage Students sheet | action | ⋯ menu | all | id session.manageStudents | open |
+| SPG-013 | ⋯ Manage Students → Manage Students sheet | action | ⋯ menu | all | id session.manageStudents | done (Mac): Add Athletes + Remove (Roll Call) + Use the Class Roster… |
 | SPG-014 | ⋯ Mark All Present (confirmed; money line differs billed vs never-billed) | action | allPresentMenuItem / allPresentConfirmation | all | id attendance.allPresent; excused stay excused; one batched write | done (Mac): ⌥⌘P |
 | SPG-015 | ⋯ Print Player Cards (A4) → card print setup → PDF → share sheet | export | ⋯ menu, CardBackdropSheet, exportPlayerCards | all | AthleteCardRenderer.printSheet; "No players to export"/"Export Failed" alerts; spinner overlay | open |
 | SPG-016 | ⋯ Mark Completed (scheduled & past) / Complete Session (in progress) | action | ⋯ menu | all | | done (Mac) |
@@ -201,8 +201,8 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | SPG-028 | Remove-from-session alert (shared by swipe, menus) | state | .alert "Remove from this session?" | all | message from RosterImpact; clears mark + refunds; games kept; id attendance.confirmRemove | done (Mac) |
 | SPG-029 | Swipe-back gesture enabled with hidden nav bar | gesture | EnableSwipeBackGesture | phone/iPad | | dropped |
 | SPG-030 | Edit Session sheet: Name (one-offs only), Date, Starts, Ends, Venue, Type (5 own types), Save/Cancel | screen | Coaching/SessionPageView.swift EditSessionDetailsView | all | moving the date moves start/end the same day; Save off when end ≤ start; ids editSession.type/.save | done (Mac) |
-| SPG-031 | Manage Students sheet: search, tick athletes, "Back to the class roster", Done/Cancel | screen | FlightySessionPageView.swift ManageSessionStudentsSheet | all | opens on who is expected; Done off when emptying a class session; ids sessionRoster.* | open |
-| SPG-032 | Manage Students: removal confirmation (mark cleared, refunded, games kept) | state | ManageSessionStudentsSheet alert | all | setSessionRoster; id sessionRoster.confirmRemove | open |
+| SPG-031 | Manage Students sheet: search, tick athletes, "Back to the class roster", Done/Cancel | screen | FlightySessionPageView.swift ManageSessionStudentsSheet | all | opens on who is expected; Done off when emptying a class session; ids sessionRoster.* | done (Mac): as SPG-013 |
+| SPG-032 | Manage Students: removal confirmation (mark cleared, refunded, games kept) | state | ManageSessionStudentsSheet alert | all | setSessionRoster; id sessionRoster.confirmRemove | done (Mac) |
 | SPG-033 | Player of the Session picker sheet (tap to select/deselect, Done) | screen | Coaching/SessionPageView.swift SessionStudentPickerView | all | lists present once roll call started, else expected | open |
 | SPG-034 | Restore Earlier Version sheet: Now + last 10 revisions (games, stat lines, points, present/excused/absent, photo, shooting) | screen | Coaching/SessionVersionsSheet.swift | all | | open |
 | SPG-035 | Versions: tap a revision → "Restore this version?" alert | action | SessionVersionsSheet | all | restoreSession (keeps current first) | open |
@@ -292,9 +292,9 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | ATT-007 | Leading swipe "Photo" → masked back camera, replaces profile photo (+ level backdrop) | gesture | swipeActions(.leading) + ProfilePhotoCamera | phone (list) | card menu "Photo" on iPad (not Catalyst) | open |
 | ATT-008 | Trailing swipe "Remove" → remove-from-session alert | gesture | swipeActions(.trailing) | phone (list) | id attendance.remove | done (Mac): menu ▸ Remove from This Session |
 | ATT-009 | Coaches on roster (scrimmage/game prep): rows with Coach tag, ⋯ Remove from session | action | coachesOnRoster | all | no attendance mark; id session.coachRow(.more) | open |
-| ATT-010 | Add Athlete button ("Add to this session, or to the class" / private: "this session only") → AthletePickerSheet with banner; coaches listed first on scrimmage/game prep | action | addAthleteButton + sheet | all | Views/Components/AthletePickerSheet.swift | open |
-| ATT-011 | After picking (group session): dialog "This session only" / "This session and the class" with what each does | state | confirmationDialog addScopeTitle | all | ids addAthlete.sessionOnly/.class; marked present only once started | open |
-| ATT-012 | Private session add = this session only, charged to their own bundle | action | addToThisSessionOnly | all | addStudentsToSessionOnly | open |
+| ATT-010 | Add Athlete button ("Add to this session, or to the class" / private: "this session only") → AthletePickerSheet with banner; coaches listed first on scrimmage/game prep | action | addAthleteButton + sheet | all | Views/Components/AthletePickerSheet.swift | done (Mac): Add Athletes… (Roll Call bar, ⋯, Session menu) |
+| ATT-011 | After picking (group session): dialog "This session only" / "This session and the class" with what each does | state | confirmationDialog addScopeTitle | all | ids addAthlete.sessionOnly/.class; marked present only once started | done (Mac) |
+| ATT-012 | Private session add = this session only, charged to their own bundle | action | addToThisSessionOnly | all | addStudentsToSessionOnly | done (Mac) |
 | ATT-013 | Roll-call photo section: Take photo (empty) | action | sessionPhotoSection | all | RollCallPhotoSheet reason .manual | open |
 | ATT-014 | Roll-call photo: thumbnail → full screen viewer | action | sessionPhotoSection | all | RollCallPhotoLoader (Photos/iCloud) | open |
 | ATT-015 | Roll-call photo: Replace | action | sessionPhotoSection | all | | open |

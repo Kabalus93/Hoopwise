@@ -13,6 +13,7 @@ struct RollCallView: View {
     let session: SessionEvent
     let marks: SessionMarks
     let askAllPresent: () -> Void
+    let addAthletes: () -> Void
 
     @State private var selection = Set<Student.ID>()
     @State private var sortOrder = [KeyPathComparator(\RollCallRow.name)]
@@ -35,9 +36,14 @@ struct RollCallView: View {
             summaryBar(rows)
             Divider()
             if rows.isEmpty {
-                ContentUnavailableView(tr("No Athletes Expected", "这节课没有学员"), systemImage: "person.2.slash",
-                                       description: Text(tr("Athletes come from the class roster, or are added to this session alone.",
-                                                            "学员来自训练班名单，或单独加入这节课。")))
+                ContentUnavailableView {
+                    Label(tr("No Athletes Expected", "这节课没有学员"), systemImage: "person.2.slash")
+                } description: {
+                    Text(tr("Athletes come from the class roster, or are added to this session alone.",
+                            "学员来自训练班名单，或单独加入这节课。"))
+                } actions: {
+                    if canMark { Button(tr("Add Athletes…", "添加学员…"), action: addAthletes) }
+                }
             } else {
                 table(rows)
             }
@@ -71,6 +77,7 @@ struct RollCallView: View {
             } else {
                 Text(tr("P present · E excused · ⌫ clear", "P 到场 · E 请假 · ⌫ 清除"))
                     .font(.mac(.caption)).foregroundStyle(.tertiary)
+                Button(tr("Add Athletes…", "添加学员…"), action: addAthletes)
                 Button(tr("Mark All Present…", "全部到场…"), action: askAllPresent)
                     .disabled(SessionRoster.toMarkPresent(rows.map(\.student), session: session).isEmpty)
                     .help(tr("Mark everyone present (⌥⌘P)", "全部标记为到场（⌥⌘P）"))

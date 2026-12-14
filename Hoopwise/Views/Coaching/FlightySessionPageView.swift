@@ -2816,16 +2816,9 @@ struct FlightySessionPageView: View {
     }
 
     private var addScopeMessage: String {
-        let started = RosterImpact.hasStarted(session, now: Date())
         let upcoming = parentProgram.map { ProgramSessionSync.upcoming(of: $0.id, in: dataManager.sessionEvents, now: Date()).count } ?? 0
-        let mark = started
-            ? (isChinese ? "这节课已开始：标记为到场（有课时的话扣 1 节）。" : "This session has started: they're marked present (one session from their balance, if they have one).")
-            : (isChinese ? "这节课还没开始：先列入名单，点名时再标记。" : "This session hasn't started: they're on the roster, marked at roll call.")
-        let scope = isChinese
-            ? "「只加入这节课」：训练班和其他课不变。「并加入训练班」：之后的 \(upcoming) 节课也都有他们。"
-            : "This session only: the class and its other sessions are unchanged. With the class: they're also on its \(upcoming) upcoming sessions."
-        let games = isChinese ? "他们在其他训练班的比赛数据都保留，照常计入。" : "Their game stats from other classes stay and still count."
-        return [mark, scope, games].joined(separator: "\n\n")
+        return RosterImpact.sessionAddMessage(started: RosterImpact.hasStarted(session, now: Date()), upcoming: upcoming,
+                                              chinese: isChinese)
     }
 
     private func addPending(toClass: Bool) {

@@ -357,6 +357,10 @@ of truth.)
 | P / E / ⌫ | Mark present / excused / clear | Roll Call |
 | ⌥⌘P | All present | session |
 | ⌥⌘G | Generate Plan | session |
+| ⇧⌘A | Add Drills (Plan) | session |
+| ⌥⌘B | Plan Balance inspector | session |
+| ⇧⌘↩ | Complete Session | session |
+| P / E / ⌫ | Present / Excused / clear the mark (Roll Call selection) | session |
 | ⌃⌘G | New Game (⇧⌘G stays Find Previous) | session |
 | ⇧⌘= | Add Step | editors |
 | ⇧L | Loop selection | film |

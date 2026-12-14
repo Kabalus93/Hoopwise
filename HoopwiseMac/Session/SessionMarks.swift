@@ -83,6 +83,8 @@ struct SessionCommands {
     var editDetails: () -> Void
     var delete: () -> Void
     var markAllPresent: (() -> Void)? = nil
+    var addAthletes: (() -> Void)? = nil
+    var useClassRoster: (() -> Void)? = nil
     var complete: (() -> Void)? = nil
     var completeTitle = ""
     var skip: (() -> Void)? = nil
@@ -120,8 +122,12 @@ struct SessionMenu: Commands {
                 .disabled(plan == nil)
             Divider()
             Button(tr("Edit Details…", "编辑详情…")) { session?.editDetails() }
-                .keyboardShortcut("e")
+                .keyboardShortcut("l")
                 .disabled(session == nil)
+            Button(tr("Add Athletes…", "添加学员…")) { session?.addAthletes?() }
+                .disabled(session?.addAthletes == nil)
+            Button(tr("Use the Class Roster…", "恢复为本班名单…")) { session?.useClassRoster?() }
+                .disabled(session?.useClassRoster == nil)
             Button(tr("Mark All Present…", "全部到场…")) { session?.markAllPresent?() }
                 .keyboardShortcut("p", modifiers: [.command, .option])
                 .disabled(session?.markAllPresent == nil)

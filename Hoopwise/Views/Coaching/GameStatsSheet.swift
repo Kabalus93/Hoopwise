@@ -30,6 +30,29 @@ struct GameStatsSheetFacts {
     var comparison: [GameRecapFacts.Comparison] = []
     var chinese = false
     var dark = false
+    /// One game played in quarters, with its stats logged by quarter: the
+    /// score line on the first page and a second page, quarter by quarter.
+    var split: QuarterSplit?
+
+    /// A game split by quarter, as the sheet prints it (GameQuarters).
+    struct QuarterSplit {
+        struct Team: Identifiable {
+            let id: UUID
+            var name: String
+            var colorHex: String
+            var total: Int
+            /// Points in each quarter, in `quarters` order.
+            var byQuarter: [Int]
+            /// The players, in the first page's order (empty = a score pad).
+            var players: [UUID]
+        }
+        var quarters: [GameQuarters.Quarter]
+        var teams: [Team]
+        var turnovers = false
+        var fouls = false
+        var shots = false
+        var freeThrows = false
+    }
 
     func name(_ id: UUID) -> String { names[id] ?? (chinese ? "队员" : "Player") }
 
@@ -40,7 +63,7 @@ struct GameStatsSheetFacts {
     /// `session` nil = a scratch game (the gallery): nothing but the games is read.
     @MainActor
     static func make(games: [SessionGame], session: SessionEvent?, name: (UUID) -> String?,
-                     faces: [UUID: UIImage] = [:], advanced: Bool = true,
+                     faces: [UUID: UIImage] = [:], advanced: Bool = true, byQuarter: Bool = true,
                      chinese: Bool, dark: Bool = false, organization: UUID? = nil) -> GameStatsSheetFacts {
         let now = Date()
         let host = session ?? SessionEvent(programId: nil, title: "", date: now, startTime: now,
@@ -73,15 +96,50 @@ struct GameStatsSheetFacts {
         }
         f.whenLine = parts.joined(separator: "  ·  ")
 
-        // The paired rows, for one game between two teams.
+        // The paired rows, for one game between two teams that both have
+        // players (against a score pad every row of theirs would read 0).
         if f.sheet.gameIds.count == 1, f.sheet.groups.count == 2,
+           f.sheet.groups.allSatisfy({ !$0.lines.isEmpty }),
            let game = games.first(where: { $0.id == f.sheet.gameIds[0] }) {
             let teams = game.activeTeams.isEmpty ? game.teams : game.activeTeams
             if teams.count == 2 {
                 f.comparison = GameRecapFacts.comparison(game: game, left: teams[0], right: teams[1], chinese: chinese)
             }
         }
+
+        // By quarter: one game whose stats know their quarter.
+        if byQuarter, f.sheet.gameIds.count == 1,
+           let game = games.first(where: { $0.id == f.sheet.gameIds[0] }) {
+            f.split = quarterSplit(game, sheet: f.sheet)
+        }
         return f
+    }
+
+    static func quarterSplit(_ game: SessionGame, sheet: GameBox.Sheet) -> QuarterSplit? {
+        guard GameQuarters.isSplit(game) else { return nil }
+        let quarters = GameQuarters.quarters(of: game)
+        guard !quarters.isEmpty else { return nil }
+        let order = sheet.groups.flatMap(\.lines).map(\.playerId)
+        let court = game.activeTeams.isEmpty ? game.teams : game.activeTeams
+        let teams: [QuarterSplit.Team] = court.map { team in
+            // Everyone the first page lists for this team, then anyone who
+            // only shows up in a quarter.
+            var players = order.filter { id in
+                sheet.groups.first { $0.teamId == team.id }?.lines.contains { $0.playerId == id }
+                    ?? (game.team(of: id) == team.id)
+            }
+            for q in quarters {
+                for (id, teamId) in q.teams where teamId == team.id && !players.contains(id) { players.append(id) }
+            }
+            return QuarterSplit.Team(id: team.id, name: team.name, colorHex: team.colorHex,
+                                     total: game.score(for: team.id),
+                                     byQuarter: quarters.map { $0.teamPoints[team.id] ?? 0 },
+                                     players: players)
+        }
+        return QuarterSplit(quarters: quarters, teams: teams,
+                            turnovers: game.countsTurnovers, fouls: game.countsFouls,
+                            shots: game.tracksShots == true,
+                            freeThrows: game.oneIsFreeThrow && quarters.contains { q in q.lines.values.contains { $0.freeThrows.attempts > 0 } })
     }
 
     var fileStem: String {
@@ -128,11 +186,16 @@ struct GameStatsSheetPage: View {
 
     private var hasScoreboard: Bool { sheet.groups.count == 2 && sheet.groups.allSatisfy { $0.score != nil } }
 
+    /// The tables printed: a team without players (a Game Day's score pad)
+    /// has its score in the scoreboard and no empty table.
+    private var shownGroups: [GameBox.Group] { sheet.groups.filter { !$0.lines.isEmpty } }
+
     /// The room the players' rows share, once everything else is counted.
     private var roomForRows: CGFloat {
-        let header: CGFloat = hasScoreboard ? 118 : 74 + (sheet.results.isEmpty ? 0 : 26)
+        let header: CGFloat = (hasScoreboard ? 118 : 74 + (sheet.results.isEmpty ? 0 : 26))
+            + (facts.split == nil ? 0 : 16 + CGFloat(facts.split?.teams.count ?? 0) * 15)
         let leaders: CGFloat = sheet.leaders.isEmpty ? 0 : 82
-        let groups = CGFloat(sheet.groups.count) * 66
+        let groups = CGFloat(shownGroups.count) * 66
         let notes: CGFloat = 44
         return Self.size.height - 52 - header - leaders - groups - notes
     }
@@ -196,7 +259,7 @@ struct GameStatsSheetPage: View {
                 if hasScoreboard { scoreboard } else { titleBlock }
                 if !sheet.leaders.isEmpty { leaders.padding(.top, 14) }
                 if compare != .none { comparison.padding(.top, 14) }
-                ForEach(sheet.groups) { table($0).padding(.top, 14) }
+                ForEach(shownGroups) { table($0).padding(.top, 14) }
             }
             Spacer(minLength: 0)
             notes

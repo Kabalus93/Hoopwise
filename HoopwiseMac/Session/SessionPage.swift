@@ -51,6 +51,8 @@ struct SessionPage: View {
     @State private var editing = false
     @State private var confirmingDelete = false
     @State private var confirmingAllPresent = false
+    @State private var addingAthletes = false
+    @State private var confirmingClassRoster = false
     @SceneStorage("session.balanceShown") private var balanceShown = false
 
     private var session: SessionEvent? { data.sessionEvents.first { $0.id == sessionId } }
@@ -65,7 +67,8 @@ struct SessionPage: View {
                 Group {
                     switch current {
                     case .rollCall:
-                        RollCallView(session: shown, marks: marks, askAllPresent: { confirmingAllPresent = true })
+                        RollCallView(session: shown, marks: marks, askAllPresent: { confirmingAllPresent = true },
+                                     addAthletes: { addingAthletes = true })
                     case .plan:
                         PlanView(session: shown, inspectorShown: $balanceShown)
                     case .notes:
@@ -93,6 +96,12 @@ struct SessionPage: View {
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.willResignActiveNotification)) { _ in marks.flush() }
             .sheet(isPresented: $skipping) { SkipSessionSheet { reason in skip(stored, reason) } }
             .sheet(isPresented: $editing) { EditSessionSheet(sessionId: stored.id).environmentObject(data) }
+            .sheet(isPresented: $addingAthletes) { AddAthletesSheet(session: shown).environmentObject(data) }
+            .confirmationDialog(tr("Use the class roster?", "恢复为本班名单？"), isPresented: $confirmingClassRoster) {
+                Button(tr("Use the Class Roster", "恢复为本班名单")) { useClassRoster(stored) }
+            } message: {
+                Text(classRosterMessage(stored))
+            }
             .confirmationDialog(tr("Delete this session?", "删除这节课？"), isPresented: $confirmingDelete) {
                 Button(tr("Delete Session", "删除课程"), role: .destructive) { data.deleteSessionEvent(stored) }
             } message: {
@@ -138,10 +147,10 @@ struct SessionPage: View {
     private func actionsMenu(_ session: SessionEvent) -> some View {
         let c = commands(session, current: tab ?? .rollCall)
         Button(tr("Edit Details…", "编辑详情…")) { editing = true }
-            .keyboardShortcut("e", modifiers: .command)
+        if let add = c.addAthletes { Button(tr("Add Athletes…", "添加学员…"), action: add) }
+        if let classRoster = c.useClassRoster { Button(tr("Use the Class Roster…", "恢复为本班名单…"), action: classRoster) }
         if let markAll = c.markAllPresent {
             Button(tr("Mark All Present…", "全部到场…"), action: markAll)
-                .keyboardShortcut("p", modifiers: [.command, .option])
         }
         Divider()
         if let complete = c.complete { Button(c.completeTitle, action: complete) }
@@ -162,6 +171,13 @@ struct SessionPage: View {
                                 current: current,
                                 editDetails: { editing = true },
                                 delete: { confirmingDelete = true })
+        if !SessionLifecycle.didNotHappen(session) {
+            c.addAthletes = { addingAthletes = true }
+        }
+        if let program = data.programs.first(where: { $0.id == session.programId }), !session.attendeeIds.isEmpty,
+           Set(session.attendeeIds) != Set(program.enrolledStudentIds) {
+            c.useClassRoster = { confirmingClassRoster = true }
+        }
         if !listed.isEmpty, !SessionLifecycle.didNotHappen(session),
            !SessionRoster.toMarkPresent(listed, session: marks.applied(to: session)).isEmpty {
             c.markAllPresent = { confirmingAllPresent = true }
@@ -218,6 +234,30 @@ struct SessionPage: View {
         marks.set(Dictionary(uniqueKeysWithValues: targets.map { ($0.id, .present) }), on: shown, undo: undoManager,
                   actionName: tr("Mark All Present", "全部到场"))
         marks.flush()
+    }
+
+    /// The session's own roster gives way to the class's: who leaves has their
+    /// mark here cleared (and refunded); games stay.
+    private func useClassRoster(_ session: SessionEvent) {
+        guard let program = data.programs.first(where: { $0.id == session.programId }) else { return }
+        let leaving = Set(AttendanceMath.expectedIds(of: session, programs: data.programs)).subtracting(program.enrolledStudentIds)
+        marks.discard(leaving)
+        marks.flush()
+        data.setSessionRoster(sessionId: session.id, to: program.enrolledStudentIds)
+    }
+
+    private func classRosterMessage(_ session: SessionEvent) -> String {
+        guard let program = data.programs.first(where: { $0.id == session.programId }) else { return "" }
+        let leaving = AttendanceMath.expectedIds(of: session, programs: data.programs).filter { !program.enrolledStudentIds.contains($0) }
+        let joining = program.enrolledStudentIds.filter { !session.attendeeIds.contains($0) }
+        var parts = [tr("This session's roster becomes the class's: \(joining.count) join, \(leaving.count) leave.",
+                        "这节课的名单改为本班名单：加入 \(joining.count) 人，离开 \(leaving.count) 人。")]
+        if !leaving.isEmpty {
+            let names = data.students.filter { leaving.contains($0.id) }.map(\.primaryDisplayName)
+            parts.append(RosterImpact.sessionRemovalMessage(names: names, removal: RosterImpact.sessionRemoval(leaving, from: session),
+                                                            chinese: LocalizationManager.shared.currentLanguage == .chinese))
+        }
+        return parts.joined(separator: "\n\n")
     }
 
     private func allPresentMessage(_ session: SessionEvent) -> String {

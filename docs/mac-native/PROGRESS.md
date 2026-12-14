@@ -72,8 +72,11 @@ commit that builds and passes (D7).
   pass; evidence session-*.png. Not driven by keyboard or mouse: the coach
   declined computer-use access to the dev copy, so P/E/⌫, drag to reorder
   and the menus were not pressed by hand.
+- Second commit: Add Athletes (this session only / with the class, RosterImpact's
+  words, now shared), Use the Class Roster…, Edit Details on ⌘L (spec §6).
+  Self-test roster passes (scratch athlete, deleted after).
 - Still open on this screen (next commits): Games tab (with the live game,
-  Q2 order), Manage Students, Add Athlete, Quick Peep (Space on a roster
+  Q2 order), Quick Peep (Space on a roster
   row), coaches on the roster, roll-call photo, versions, Print Player
   Cards, session photos, make-up offer, the plan's special cards (Guide bar
   with sheet/checks/rating, team practice, game plan, game prep, assessment,
