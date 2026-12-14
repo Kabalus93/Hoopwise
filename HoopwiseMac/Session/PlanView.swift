@@ -89,7 +89,7 @@ struct PlanView: View {
     private var showsPlays: Bool { data.sessionFormat(session) != .privateClient }
 
     private var isEmpty: Bool {
-        session.sessionType != .gamePrep && session.sessionType != .assessment
+        session.sessionType != .gamePrep && session.sessionType != .assessment && showsPlays
             && blocks.allSatisfy { session.curriculum[keyPath: $0.keyPath].isEmpty }
             && session.curriculum.plays.isEmpty && session.curriculum.rules.isEmpty
     }
@@ -275,7 +275,13 @@ struct PlanView: View {
                 }
             }
             orphanResults
-            if showsPlays { playsSection }
+            if showsPlays { playsSection } else {
+                Section {
+                    ClipsList(owner: .session(session.id), canEdit: canEdit)
+                } header: {
+                    Label(tr("Clips", "片段"), systemImage: "film")
+                }
+            }
         }
         .listStyle(.inset(alternatesRowBackgrounds: false))
         .onDeleteCommand { if canEdit { remove(Array(selection)) } }

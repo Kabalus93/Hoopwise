@@ -104,9 +104,13 @@ commit that builds and passes (D7).
   or a typed opponent) and Assessment (tests as checkboxes, Evaluate Everyone);
   the evaluation save is now one shared writer (saveEvaluation) both apps
   call. Self-test evaluation passes; 955 unit tests pass.
+- Eleventh commit: clips on private sessions (Photos / Files / drop) and the
+  coaching player (AVPlayerLayer surface; ClipPlayback is now shared) with
+  keys, loop, trim and moments. Self-tests clips and player pass — the player
+  ran on a generated clip in ~/HoopwiseEvidence, never the coach's Photos.
 - Still open on this screen (next commits): Games tab (with the live game,
   Q2 order), roll-call photo, Print Player Cards and the Guide Session
   sheet (the exports pass: shared PDF pages), session photos, the plan's
-  special cards (team practice, game plan — with Teams / Game Day — clips +
-  coaching player, the shot chart court map,
+  special cards (team practice, game plan — with Teams / Game Day — the shot
+  chart court map,
   breakdown and share card, the station's sort menu).

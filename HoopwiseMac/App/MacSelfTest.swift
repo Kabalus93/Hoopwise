@@ -1,6 +1,7 @@
 #if DEBUG && HOOPWISE_MACDEV
 import SwiftUI
 import SwiftData
+import AVFoundation
 
 /// HOOPWISE_MAC_OPEN=selftest:<name> with HOOPWISE_MAC_DEMO=1 — runs a
 /// screen's write path through the same objects the screen uses, on the DEMO
@@ -339,6 +340,54 @@ enum MacSelfTest {
                 session.curriculum.prep = prepBefore
                 data.updateSessionEvent(session, keepLiveFields: true)
             }
+
+        case "clips":
+            guard let session = data.sessionEvents.first(where: { $0.startTime > Date() }) else { log.append("FAIL no session"); break }
+            let owner = ClipOwner.session(session.id)
+            let before = data.clips(of: owner)
+            let media = VaultPhoto(localId: "selftest-local", cloudId: nil, addedAt: Date())
+            data.setClips(of: owner) { $0 = SessionClips.adding([media], to: $0) }
+            guard let clip = data.clips(of: owner).last else { log.append("FAIL clip not added"); break }
+            check("clip added", clip.media.localId == "selftest-local")
+            data.setClips(of: owner) { $0 = SessionClips.adding([media], to: $0) }
+            check("never twice", data.clips(of: owner).filter { $0.media.localId == "selftest-local" }.count == 1)
+            if let m = ClipMoments.moment(name: "Plants the outside foot", note: nil, time: 1.0, end: nil, duration: 4, frame: 1.0 / 30) {
+                data.setClips(of: owner) { $0 = SessionClips.setting(m, onClip: clip.id, in: $0) }
+                check("moment kept", data.clips(of: owner).first { $0.id == clip.id }?.moments?.first?.name == "Plants the outside foot")
+            }
+            let trim = ClipMoments.trim(start: 0.5, end: 3.5, duration: 4, frame: 1.0 / 30)
+            data.setClips(of: owner) { $0 = SessionClips.setting(trim: trim, onClip: clip.id, in: $0) }
+            check("trim kept", data.clips(of: owner).first { $0.id == clip.id }?.trim != nil)
+            data.setClips(of: owner) { $0 = before }
+            check("back as it was", data.clips(of: owner) == before)
+
+        case "player":
+            // A generated 4 s, 30 fps clip in ~/HoopwiseEvidence (never Photos).
+            guard let home = getpwuid(getuid())?.pointee.pw_dir.map({ String(cString: $0) }) else { break }
+            let url = URL(fileURLWithPath: home).appendingPathComponent("HoopwiseEvidence/selftest-clip.mp4")
+            let playback = ClipPlayback()
+            Task { @MainActor in
+                await playback.load(AVURLAsset(url: url))
+                var log2: [String] = []
+                func c(_ l: String, _ ok: Bool) { log2.append("\(ok ? "PASS" : "FAIL") \(l)") }
+                c("loaded (\(String(format: "%.2f", playback.duration)) s, frame \(String(format: "%.4f", playback.frame)))", abs(playback.duration - 4) < 0.1)
+                playback.pause()
+                playback.seek(to: 1.0)
+                try? await Task.sleep(for: .milliseconds(400))
+                playback.step(1)
+                try? await Task.sleep(for: .milliseconds(400))
+                c("one frame on from 1.000 (\(String(format: "%.3f", playback.time)))", abs(playback.time - (1.0 + playback.frame)) < 0.01)
+                playback.markLoopStart()
+                playback.seek(to: 2.0)
+                try? await Task.sleep(for: .milliseconds(300))
+                playback.markLoopEnd()
+                c("loop marked", playback.loop != nil)
+                playback.setSpeed(0.25)
+                c("quarter speed", playback.speed == 0.25)
+                c("muted at first", playback.isMuted)
+                FileHandle.standardError.write(Data(("selftest player\n" + log2.joined(separator: "\n") + "\n").utf8))
+            }
+            return
 
         default:
             log.append("FAIL unknown selftest")
