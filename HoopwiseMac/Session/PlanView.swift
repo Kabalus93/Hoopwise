@@ -89,7 +89,8 @@ struct PlanView: View {
     private var showsPlays: Bool { data.sessionFormat(session) != .privateClient }
 
     private var isEmpty: Bool {
-        blocks.allSatisfy { session.curriculum[keyPath: $0.keyPath].isEmpty }
+        session.sessionType != .gamePrep && session.sessionType != .assessment
+            && blocks.allSatisfy { session.curriculum[keyPath: $0.keyPath].isEmpty }
             && session.curriculum.plays.isEmpty && session.curriculum.rules.isEmpty
     }
     private var canEdit: Bool { !SessionLifecycle.didNotHappen(session) }
@@ -223,6 +224,12 @@ struct PlanView: View {
 
     private func list(_ byId: [UUID: DrillItem]) -> some View {
         List(selection: $selection) {
+            if session.sessionType == .gamePrep {
+                GamePrepSection(session: session, canEdit: canEdit, change: change)
+            }
+            if session.sessionType == .assessment {
+                AssessmentSection(session: session, canEdit: canEdit, change: change)
+            }
             ForEach(blocks) { block in
                 let ids = session.curriculum[keyPath: block.keyPath]
                 Section {
@@ -470,6 +477,7 @@ struct PlanView: View {
             now.curriculum.gameDrillIds = before.gameDrillIds
             now.curriculum.plays = before.plays
             now.curriculum.rules = before.rules
+            now.curriculum.prep = before.prep
             dm.updateSessionEvent(now, keepLiveFields: true)
             _ = redo
         }

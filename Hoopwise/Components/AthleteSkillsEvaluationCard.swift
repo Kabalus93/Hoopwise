@@ -213,13 +213,7 @@ struct AthleteSkillsEvaluationCard: View {
         // An athlete with no player record yet (one added through the Claude
         // connector has none) gets one here — Save used to keep nothing for
         // them, silently (found 5 Dec 2026).
-        let existing = player
-        var updatedPlayer = existing ?? Player(studentId: student.id)
-        editedSkills.swept = true   // every rating here was set skill by skill
-        editedSkills.recordEvaluation(replacing: updatedPlayer.skills)
-        updatedPlayer.skills = editedSkills
-        updatedPlayer.updatedAt = Date()
-        if existing == nil { dataManager.addPlayer(updatedPlayer) } else { dataManager.updatePlayer(updatedPlayer) }
+        dataManager.saveEvaluation(editedSkills, for: student.id)
     }
 
 }

@@ -318,6 +318,28 @@ enum MacSelfTest {
             if let d = data.drills.first(where: { $0.id == drill.id }) { data.deleteDrill(d) }
             check("scratch drill gone", !data.drills.contains { $0.id == drill.id })
 
+        case "evaluation":
+            guard let student = data.students.first else { log.append("FAIL no athlete"); break }
+            let before = data.player(for: student.id)?.skills ?? SkillsEvaluation()
+            var edited = before
+            let was = edited.rating(.passing)
+            edited.setRating(was == 9 ? 8 : 9, for: .passing)
+            data.saveEvaluation(edited, for: student.id)
+            let after = data.player(for: student.id)?.skills
+            check("rating saved", after?.rating(.passing) == (was == 9 ? 8 : 9))
+            check("the one replaced is in the history", (after?.history.count ?? 0) >= 1)
+            check("marked as set skill by skill", after?.swept == true)
+            data.saveEvaluation(before, for: student.id)
+            check("put back", data.player(for: student.id)?.skills.rating(.passing) == was)
+            if var session = data.sessionEvents.first(where: { $0.startTime > Date() }) {
+                let prepBefore = session.curriculum.prep
+                session.curriculum.prep = GamePrep(opponent: "Selftest Hawks", keys: ["Box out"])
+                data.updateSessionEvent(session, keepLiveFields: true)
+                check("game prep saved", data.sessionEvents.first { $0.id == session.id }?.curriculum.prep?.opponent == "Selftest Hawks")
+                session.curriculum.prep = prepBefore
+                data.updateSessionEvent(session, keepLiveFields: true)
+            }
+
         default:
             log.append("FAIL unknown selftest")
         }

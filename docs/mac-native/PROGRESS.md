@@ -100,9 +100,13 @@ commit that builds and passes (D7).
   results that left the plan. Self-test shooting passes; seen in a snapshot.
 - Ninth commit: the coach's own tracked drills' station (decimal cells,
   rounds, a stopwatch that fills the next athlete). Self-test tracked passes.
+- Tenth commit: Game Prep (a coming game's keys / defense / opponent / plays,
+  or a typed opponent) and Assessment (tests as checkboxes, Evaluate Everyone);
+  the evaluation save is now one shared writer (saveEvaluation) both apps
+  call. Self-test evaluation passes; 955 unit tests pass.
 - Still open on this screen (next commits): Games tab (with the live game,
   Q2 order), roll-call photo, Print Player Cards and the Guide Session
   sheet (the exports pass: shared PDF pages), session photos, the plan's
-  special cards (team practice, game plan, game prep, assessment, clips +
+  special cards (team practice, game plan — with Teams / Game Day — clips +
   coaching player, the shot chart court map,
   breakdown and share card, the station's sort menu).
