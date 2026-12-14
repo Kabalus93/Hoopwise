@@ -747,8 +747,12 @@ struct GameStatsQuarterPage: View {
     private var heading: some View {
         HStack(alignment: .center, spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(zh ? "分节数据" : "Quarter by quarter").font(c.cond(24)).lineLimit(1)
-                Text(facts.whenLine).font(.system(size: 9.5, weight: .medium)).foregroundStyle(c.soft).lineLimit(1)
+                Text(zh ? "分节数据" : "Quarter by quarter").font(c.cond(24)).lineLimit(1).minimumScaleFactor(0.7)
+                // Beside the score line: the details wrap rather than run out.
+                Text(facts.whenLine.components(separatedBy: "  ·  ")
+                        .map { $0.replacingOccurrences(of: " ", with: "\u{00A0}") }.joined(separator: " · "))
+                    .font(.system(size: 9.5, weight: .medium)).foregroundStyle(c.soft)
+                    .lineLimit(3).fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 8)
             GameStatsQuarterLine(split: split, ink: c, chinese: zh, size: 12)

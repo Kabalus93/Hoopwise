@@ -297,4 +297,51 @@ final class GameBoxTests: XCTestCase {
             print("GAME STATS SAMPLES: \(folder.path)")
         }
     }
+
+    /// A game played in quarters (14 Dec 2026): the score line on the first
+    /// page and a second page, quarter by quarter; the PDF has both pages and
+    /// the picture stacks them. "Stats by quarter" off = one page again.
+    @MainActor
+    func testAGameInQuartersGetsAQuarterPage() throws {
+        let write = ProcessInfo.processInfo.environment["HOOPWISE_RENDER_STATS"] == "1"
+        var s = session()
+        var g = bigGame(in: s, side: 5, bench: 2)
+        g.periods = GamePeriods(mode: .time, minutes: 8)
+        g.events = g.events?.enumerated().map { i, e in var e = e; e.period = i % 4 + 1; return e }
+        s.games = [g]
+
+        func facts(byQuarter: Bool, chinese: Bool = false) -> GameStatsSheetFacts {
+            GameStatsSheetFacts.make(games: [g], session: s, name: { pid in
+                let n = Int(pid.uuidString.suffix(4)) ?? 0
+                return (chinese ? self.chineseNames : self.givenNames)[(n % 10 + (n > 10 ? 4 : 0)) % 10]
+            }, byQuarter: byQuarter, chinese: chinese)
+        }
+        let f = facts(byQuarter: true)
+        let split = try XCTUnwrap(f.split)
+        XCTAssertEqual(split.quarters.map(\.number), [1, 2, 3, 4])
+        for team in split.teams {
+            XCTAssertEqual(team.byQuarter.reduce(0, +), team.total, "the quarters add up to the score")
+            XCTAssertEqual(team.players.count, 7, "every player of the team, in every quarter")
+        }
+        XCTAssertEqual(GameStatsSheetDocument.pages(f).count, 2)
+        let data = GameStatsSheetDocument.pdf(f)
+        let document = try XCTUnwrap(CGPDFDocument(CGDataProvider(data: data as CFData)!))
+        XCTAssertEqual(document.numberOfPages, 2)
+        let image = try XCTUnwrap(GameStatsSheetDocument.image(f, scale: 2))
+        XCTAssertEqual(image.size.height, GameStatsSheetPage.size.height * 2 + 1, accuracy: 1)
+
+        XCTAssertNil(facts(byQuarter: false).split)
+        XCTAssertEqual(GameStatsSheetDocument.pages(facts(byQuarter: false)).count, 1)
+
+        if write {
+            let folder = FileManager.default.temporaryDirectory.appendingPathComponent("game-stats-quarters", isDirectory: true)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try image.pngData()?.write(to: folder.appendingPathComponent("quarters-en.png"))
+            try GameStatsSheetDocument.image(facts(byQuarter: true, chinese: true), scale: 2)?.pngData()?
+                .write(to: folder.appendingPathComponent("quarters-zh.png"))
+            try data.write(to: folder.appendingPathComponent("quarters-en.pdf"))
+            print("GAME STATS SAMPLES: \(folder.path)")
+        }
+    }
+
 }

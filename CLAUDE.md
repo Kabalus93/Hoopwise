@@ -9140,6 +9140,28 @@ one page export that can be shared in the group chat. clean with each's stats."
   3v3 (whether the clock ran there decides MIN and +/−).
 Tests: GameBoxTests (TEST_RUNNER_HOOPWISE_RENDER_STATS=1 writes the sample
 pages and prints the folder).
+BY QUARTER + EXPORT FIXED (14 Dec 2026, Luther: "unable to export the game
+stats pdfs … the coach's game sheet to … also show stats per quarter. clean
+it up a little"). One game whose stats were logged by quarter
+(GameQuarters.isSplit) gets the score line Q1 … T in the scoreboard AND A
+SECOND PAGE (`GameStatsQuarterPage`): the line large, then each quarter — its
+score, each team's players side by side (PTS REB AST STL BLK, TO / PF where
+counted, FG / FT where shots are) — same rows every quarter, the quarter's top
+scorer in the accent. `GameStatsSheetFacts.split` (`quarterSplit`); Options →
+"Stats by quarter" (`gameStats.sheet.quarters`, on). The PDF has both pages;
+the picture stacks them. EXPORT: no crash was found on his iPhone / iPad (the
+one crash log, 13 Dec, is unrelated) and the simulator exported — but the page
+was rebuilt on every redraw, the PDF drawn on the tap with no feedback (~3 s),
+the buttons stayed live (a second tap collided with the share sheet coming up)
+and a failed write was ignored. Now: the page is worked out once per change
+(`built`, `.task(id: inputs)`), the tapped button says "Preparing…" and the
+others wait, each export goes to a fresh folder, a failure shows an alert, the
+share sheet is `sheet(item:)`. CLEAN-UP: a team without players (a Game Day's
+score pad) has no empty table; comparison rows where both teams have 0 are
+left out; a player with nothing recorded is named in grey. Seen on the iPad
+mini (recap → sheet → PDF → share sheet; page 2 on a 2-quarter demo game) and
+as renders (4 quarters, English and Chinese). NOT seen: on his device, the
+iPhone layout, a print.
 
 ## Film Study — Player Study grows into cutting, marking up and filing film (10 Dec 2026, Luther)
 "Change the Player study into Film study … where I go to cut and edit film be it
