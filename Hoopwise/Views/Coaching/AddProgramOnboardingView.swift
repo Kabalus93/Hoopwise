@@ -59,7 +59,7 @@ struct AddProgramOnboardingView: View {
     enum Step: Int { case type, age, dates, schedule, location, athletes, plan, review }
 
     /// How the class's sessions get their plans.
-    enum PlanChoice: String { case guide, cycle, none }
+    typealias PlanChoice = ClassCreation.Plan
 
     struct CyclePhasePreview: Identifiable {
         let id = UUID()
@@ -767,8 +767,7 @@ struct AddProgramOnboardingView: View {
 
     /// The Guide's age for this class's age group, when it has a programme.
     private func guideAge(for group: AgeGroup) -> String? {
-        let id = group.rawValue.uppercased()
-        return Guide.shared.pathways.contains { $0.age == id } ? id : nil
+        ClassCreation.guideAge(for: group)
     }
 
     /// What the chosen athletes' evaluations point at (nil until at least half
@@ -781,7 +780,7 @@ struct AddProgramOnboardingView: View {
     /// The Guide level a training level (1…5) points at: 1–2 the beginners'
     /// programme, 3 the middle one, 4–5 the top one. A suggestion only.
     static func suggestedTrack(level: Int) -> String {
-        level <= 2 ? "C" : (level == 3 ? "B" : "A")
+        ClassCreation.suggestedTrack(level: level)
     }
 
     /// On reaching the question: the Guide is preselected when the age has a
@@ -1042,41 +1041,42 @@ struct AddProgramOnboardingView: View {
     // MARK: - Derived
 
     /// The class has two dates (a camp always; others when the coach set one).
-    private var hasFixedEnd: Bool { isCamp || (hasEndDate && !isPrivate) }
+    /// The class as the flow stands — the shared rules (ClassCreation).
+    private var classDraft: ClassCreation.Draft {
+        var d = ClassCreation.Draft()
+        d.type = programType ?? .group
+        d.ageGroup = ageGroup
+        d.customName = customName
+        d.placeName = placeName
+        d.startDate = startDate
+        d.endDate = endDate
+        d.hasEndDate = hasEndDate
+        d.recurringDays = Array(recurringDays)
+        d.sessionTime = sessionTime
+        d.sessionDurationMinutes = sessionDurationMinutes
+        d.locationId = programType == .school ? nil : locationId
+        d.locationName = locationId.flatMap { id in dataManager.locations.first(where: { $0.id == id }) }?.name
+        d.schoolId = programType == .school ? dataManager.school(for: schoolId)?.id : nil
+        d.studentIds = Array(selectedStudentIds)
+        d.plan = steps.contains(.plan) ? plan : .none
+        d.track = track
+        d.coachId = dataManager.loggedInCoachId
+        d.organization = chosenOrganization
+        return d
+    }
+
+    private var hasFixedEnd: Bool { classDraft.hasFixedEnd }
 
     /// Without an end date, this many weeks go on the calendar now; more are
     /// added from the class page (ClassScheduleCard).
-    static let openEndedHorizonWeeks = 12
+    static let openEndedHorizonWeeks = ClassCreation.openEndedHorizonWeeks
 
-    private var effectiveEndDate: Date {
-        if hasFixedEnd { return endDate }
-        return Calendar.current.date(byAdding: .weekOfYear, value: Self.openEndedHorizonWeeks, to: startDate) ?? startDate
-    }
+    private var effectiveEndDate: Date { classDraft.effectiveEndDate }
 
-    /// No weekday picked means every day ONLY for a camp. For a private client
-    /// it means lessons are booked one by one; every other kind must pick days
-    /// (it used to mean a session every day for twelve weeks).
-    private var runsEveryDay: Bool { recurringDays.isEmpty && isCamp }
-    private var createsNoSessions: Bool { recurringDays.isEmpty && !isCamp }
+    private var runsEveryDay: Bool { classDraft.runsEveryDay }
+    private var createsNoSessions: Bool { classDraft.createsNoSessions }
 
-    private var sessionDates: [Date] {
-        guard !createsNoSessions else { return [] }
-        let cal = Calendar.current
-        let first = cal.startOfDay(for: isPrivate ? Date() : startDate)
-        let last = cal.startOfDay(for: isPrivate
-            ? (cal.date(byAdding: .weekOfYear, value: Self.openEndedHorizonWeeks, to: first) ?? first)
-            : effectiveEndDate)
-        guard last >= first else { return [] }
-        let wanted = Set(recurringDays.map(\.rawValue))
-        var out: [Date] = []
-        var d = first
-        while d <= last {
-            if runsEveryDay || wanted.contains(cal.component(.weekday, from: d)) { out.append(d) }
-            guard let next = cal.date(byAdding: .day, value: 1, to: d) else { break }
-            d = next
-        }
-        return out
-    }
+    private var sessionDates: [Date] { classDraft.sessionDates }
 
     private var plannedSessionCount: Int { sessionDates.count }
 
@@ -1129,10 +1129,7 @@ struct AddProgramOnboardingView: View {
     }
 
     private var autoNamePreview: String {
-        let parts = [placeName, programType == .coachWorkshop ? nil : ageGroup.rawValue]
-            .compactMap { $0 }
-            .filter { !$0.isEmpty }
-        return parts.isEmpty ? (programType?.displayName ?? ageGroup.rawValue) : parts.joined(separator: " · ")
+        programType == nil && placeName == nil ? ageGroup.rawValue : classDraft.autoName
     }
 
     private static let dayFormatter: DateFormatter = {
@@ -1145,40 +1142,7 @@ struct AddProgramOnboardingView: View {
 
     /// The class as it will be saved.
     private func draftProgram(id: UUID) -> Program {
-        let type = programType ?? .group
-        let location = locationId.flatMap { id in dataManager.locations.first(where: { $0.id == id }) }
-        let school = type == .school ? dataManager.school(for: schoolId) : nil
-        let cal = Calendar.current
-        let weeks = max(1, cal.dateComponents([.weekOfYear], from: startDate, to: effectiveEndDate).weekOfYear ?? 1)
-        // A camp with no days picked meets on every weekday its dates hold.
-        let days: [Weekday] = runsEveryDay
-            ? Array(Set(sessionDates.compactMap { Weekday(rawValue: cal.component(.weekday, from: $0)) })).sorted { $0.rawValue < $1.rawValue }
-            : recurringDays.sorted { $0.rawValue < $1.rawValue }
-        let trimmed = customName.trimmingCharacters(in: .whitespaces)
-        let age: AgeGroup = type == .coachWorkshop ? .adult : ageGroup
-        return Program(
-            id: id,
-            name: trimmed.isEmpty ? autoNamePreview : trimmed,
-            programType: type,
-            ageGroup: age,
-            durationWeeks: weeks,
-            enrolledStudentIds: Array(selectedStudentIds),
-            coachId: dataManager.loggedInCoachId,
-            createdByCoachId: dataManager.loggedInCoachId,
-            status: .active,
-            mascot: .eagle,
-            startDate: isPrivate ? cal.startOfDay(for: Date()) : startDate,
-            endDate: hasFixedEnd ? endDate : nil,
-            recurringDays: days,
-            // A private class with no regular slot has no time of day either
-            // (so nothing takes it for a weekly group class).
-            defaultSessionTime: createsNoSessions ? nil : sessionTime,
-            defaultSessionDurationMinutes: sessionDurationMinutes,
-            locationId: type == .school ? nil : locationId,
-            locationName: type == .school ? nil : location?.name,
-            schoolId: type == .school ? school?.id : nil,
-            usesPhases: steps.contains(.plan) && plan != .none
-        )
+        classDraft.program(id: id)
     }
 
     /// The organization the class goes in.
@@ -1205,52 +1169,9 @@ struct AddProgramOnboardingView: View {
     private func createProgram() {
         guard let type = programType else { return }
         if type != .school, locationId == nil { return }
-
-        var program = draftProgram(id: UUID())
-        program.organizationId = SwiftDataManager.storedOrganization(chosenOrganization)
-        dataManager.addProgram(program)
-
-        let chosen: PlanChoice = steps.contains(.plan) ? plan : .none
-        switch chosen {
-        case .cycle:
-            // Phases over the dates, their sessions, and a first plan for each.
-            let input = cycleInput(for: program)
-            let planned = CyclePlanner.plan(input)
-            if planned.isEmpty {
-                createRecurringSessions(for: program)
-            } else {
-                CyclePlanner.apply(planned, input: input, dataManager: dataManager, includePast: true)
-            }
-        case .guide:
-            createRecurringSessions(for: program)
-            if let age = guideAge(for: ageGroup) {
-                // The class's phases become the Guide's and its sessions fill.
-                dataManager.followGuide(programId: program.id, age: age, track: track, phase: 1, replacePlanned: false)
-            }
-        case .none:
-            createRecurringSessions(for: program)
-        }
-
-        onCreated?(dataManager.programs.first { $0.id == program.id } ?? program)
+        let program = dataManager.createClass(classDraft, level: levelSuggestion?.level ?? 3)
+        onCreated?(program)
         dismiss()
-    }
-
-    /// One session per date, through the one creation service: one series, the
-    /// class's venue and roster, the phase from the date.
-    private func createRecurringSessions(for program: Program) {
-        let cal = Calendar.current
-        let time = cal.dateComponents([.hour, .minute], from: sessionTime)
-        let seriesId = UUID()
-        for date in sessionDates {
-            let start = cal.date(bySettingHour: time.hour ?? 18, minute: time.minute ?? 0, second: 0, of: date) ?? date
-            dataManager.createSession(SessionCreation.Intent(
-                group: .program(program.id),
-                start: start,
-                durationMinutes: sessionDurationMinutes,
-                title: program.name,
-                seriesId: seriesId,
-                createdByCoachId: dataManager.loggedInCoachId))
-        }
     }
 }
 

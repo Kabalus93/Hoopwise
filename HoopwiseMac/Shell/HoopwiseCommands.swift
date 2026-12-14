@@ -28,6 +28,9 @@ struct HoopwiseCommands: Commands {
             }
             .keyboardShortcut("n", modifiers: [.command, .shift])
             .disabled(window == nil && athlete == nil)
+            Button(tr("New Class…", "新建训练班…")) { window?.go(.place(.classes)); window?.pendingNewClass = true }
+                .keyboardShortcut("c", modifiers: [.command, .control])
+                .disabled(window == nil)
             Divider()
             Button(tr("New Window", "新建窗口")) { openWindow(id: HoopwiseMacApp.mainWindowId) }
                 .keyboardShortcut("n", modifiers: [.command, .option])

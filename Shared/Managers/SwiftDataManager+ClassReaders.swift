@@ -101,3 +101,42 @@ extension SwiftDataManager {
         for s in sessions { deleteSessionEvent(s) }
     }
 }
+
+// MARK: - Phases (lifted from AddPhaseOnboardingView, 14 Dec 2026)
+
+extension SwiftDataManager {
+    /// A hand-added phase: the day after the class's LATEST phase ends, never
+    /// before today (inclusive windows — three weeks are 21 days), numbered
+    /// after the others; its sessions on the class's weekdays, none in the past.
+    @discardableResult
+    func addPhase(to programId: UUID, title: String, focus: [TrainingFocus], weeks: Int,
+                  note: String?, objectives: [String], intensity: Int = 3, volume: Int = 3) -> MicroCycle {
+        let cal = Calendar.current
+        let existing = microCycles.filter { $0.programId == programId }
+        let today = cal.startOfDay(for: Date())
+        let afterLast = existing.compactMap(\.endDate).max()
+            .flatMap { cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: $0)) }
+        let startDate = max(afterLast ?? today, today)
+        let endDate = cal.date(byAdding: .day, value: weeks * 7 - 1, to: startDate) ?? startDate
+        let phase = MicroCycle(
+            programId: programId,
+            phaseNumber: (existing.map(\.phaseNumber).max() ?? 0) + 1,
+            title: title,
+            focus: focus,
+            durationWeeks: weeks,
+            description: note,
+            objectives: objectives,
+            // No "suggested drills" (the Parent Guide printed a category's
+            // first four as the phase's examples).
+            suggestedDrillIds: [],
+            startDate: startDate,
+            endDate: endDate,
+            intensity: intensity,
+            volume: volume
+        )
+        addMicroCycle(phase)
+        _ = materializeSessions(for: phase, includePast: false)
+        _ = normalizePhaseNumbers(programId: programId)
+        return phase
+    }
+}

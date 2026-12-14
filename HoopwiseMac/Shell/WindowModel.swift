@@ -37,6 +37,8 @@ final class WindowModel {
     var pendingNewSession = false
     /// File ▸ New Athlete from anywhere: Athletes opens and asks.
     var pendingNewAthlete = false
+    /// File ▸ New ▸ Class from anywhere: Classes opens and asks.
+    var pendingNewClass = false
     /// An athlete asked for by a link, the palette or another page: Athletes
     /// opens with them selected.
     var pendingAthlete: UUID?

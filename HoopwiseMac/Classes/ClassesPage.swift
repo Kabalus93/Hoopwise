@@ -13,6 +13,7 @@ struct ClassesPage: View {
     @SceneStorage("classes.inspector") private var inspectorShown = false
     @State private var showArchived = false
     @State private var query = ""
+    @State private var creating = false
 
     private var selected: UUID? { UUID(uuidString: selectedRaw) }
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
@@ -79,7 +80,16 @@ struct ClassesPage: View {
             }
             .inspectorColumnWidth(min: 300, ideal: 340, max: 420)
         }
+        .sheet(isPresented: $creating) {
+            NewClassSheet { program in selectedRaw = program.id.uuidString }
+        }
+        .onChange(of: model.pendingNewClass) { _, wanted in if wanted { model.pendingNewClass = false; creating = true } }
         .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button { creating = true } label: { Label(tr("New Class", "新建训练班"), systemImage: "plus") }
+                    .help(tr("New Class", "新建训练班") + "  ⌃⌘C")
+                    .accessibilityIdentifier("classes.new")
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button { inspectorShown.toggle() } label: { Label(tr("Edit Class", "编辑训练班"), systemImage: "sidebar.trailing") }
                     .keyboardShortcut("l")
@@ -88,7 +98,9 @@ struct ClassesPage: View {
             }
         }
         .onAppear {
+            if model.pendingNewClass { model.pendingNewClass = false; creating = true }
             #if DEBUG
+            if ProcessInfo.processInfo.environment["HOOPWISE_MAC_NEW_CLASS"] == "1" { creating = true }
             // HOOPWISE_MAC_CLASS=first selects a class; HOOPWISE_MAC_CLASS_EDIT=1 opens the form.
             let env = ProcessInfo.processInfo.environment
             if selected == nil, env["HOOPWISE_MAC_CLASS"] != nil,

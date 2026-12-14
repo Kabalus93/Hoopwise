@@ -315,6 +315,7 @@ private struct PhasesBlock: View {
     @EnvironmentObject private var data: DataManager
     let program: Program
     let open: (MicroCycle) -> Void
+    @State private var adding = false
 
     var body: some View {
         let phases = ClassSchedule.chronological(data.microCycles.filter { $0.programId == program.id },
@@ -322,6 +323,12 @@ private struct PhasesBlock: View {
         let guideIds = Set(program.skillTargets?.guide?.guidePhaseIds.values.map { $0 } ?? [])
         if !phases.isEmpty || !SessionPrivacy.isPrivate(program) {
             CardSection(title: tr("Phases", "阶段"), id: "program.phases") {
+                if program.skillTargets?.guide == nil {
+                    Button(tr("Add Phase…", "添加阶段…")) { adding = true }
+                        .controlSize(.small)
+                        .accessibilityIdentifier("program.phases.add")
+                }
+            } content: {
                 if phases.isEmpty {
                     Text(program.skillTargets?.guide != nil ? tr("The Guide's phases appear once sessions are on the calendar.", "日历上有课后会出现训练指南的阶段。")
                                                             : tr("No phases — sessions are planned one by one.", "没有阶段——课程逐节计划。"))
@@ -351,6 +358,7 @@ private struct PhasesBlock: View {
                     .accessibilityIdentifier(current ? "program.phase.now" : "program.phase")
                 }
             }
+            .sheet(isPresented: $adding) { PhaseEditor(programId: program.id, phase: nil) }
         }
     }
 
@@ -367,8 +375,13 @@ private struct PhaseSheet: View {
     let program: Program
     let phase: MicroCycle
     let open: (UUID) -> Void
+    @State private var editing = false
+    @State private var confirmDelete = false
+
+    private var fromGuide: Bool { program.skillTargets?.guide?.guidePhaseIds.values.contains(phase.id) ?? false }
 
     var body: some View {
+        let phase = data.microCycles.first { $0.id == self.phase.id } ?? self.phase
         let sessions = data.sessionEvents.filter { $0.microCycleId == phase.id }.sorted { $0.startTime < $1.startTime }
         let held = sessions.filter { $0.startTime < Date() && !SessionLifecycle.didNotHappen($0) }.count
         let planned = sessions.filter { $0.curriculum.totalDrillCount > 0 }.count
@@ -399,10 +412,31 @@ private struct PhaseSheet: View {
                 .contextMenu { Button(tr("Open Session", "打开课程")) { dismiss(); open(s.id) } }
             }
             Divider()
-            HStack { Spacer(); Button(tr("Done", "完成")) { dismiss() }.keyboardShortcut(.defaultAction) }.padding(12)
+            HStack {
+                if fromGuide {
+                    Text(tr("A Guide phase — the Guide sets it.", "训练指南的阶段——由指南安排。")).font(.caption).foregroundStyle(.secondary)
+                } else {
+                    Button(tr("Edit Phase…", "编辑阶段…")) { editing = true }.accessibilityIdentifier("phase.edit")
+                    Button(tr("Delete Phase…", "删除阶段…"), role: .destructive) { confirmDelete = true }
+                }
+                Spacer()
+                Button(tr("Done", "完成")) { dismiss() }.keyboardShortcut(.defaultAction)
+            }
+            .padding(12)
         }
         .frame(width: 560, height: 620)
         .accessibilityIdentifier("phase.page")
+        .sheet(isPresented: $editing) { PhaseEditor(programId: program.id, phase: phase) }
+        .confirmationDialog(tr("Delete this phase?", "删除这个阶段？"), isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button(tr("Delete Phase", "删除阶段"), role: .destructive) {
+                data.deleteMicroCycle(phase)
+                _ = data.normalizePhaseNumbers(programId: program.id)
+                dismiss()
+            }
+        } message: {
+            Text(tr("Its sessions stay on the calendar, with their plans, attendance and games — they just no longer belong to a phase.",
+                    "它的课程留在日历上，计划、考勤和比赛都保留——只是不再属于某个阶段。"))
+        }
     }
 }
 

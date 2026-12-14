@@ -633,6 +633,48 @@ enum MacSelfTest {
             data.updateProgram(program)
             check("cleaned up", Set(data.sessionEvents.filter { $0.programId == program.id }.map(\.id)) == beforeIds)
 
+        case "newclass":
+            let cal = Calendar.current
+            func draft(_ plan: ClassCreation.Plan) -> ClassCreation.Draft {
+                var d = ClassCreation.Draft()
+                d.type = .group; d.ageGroup = .u10; d.customName = "Selftest \(plan.rawValue)"
+                d.startDate = cal.date(byAdding: .day, value: 7, to: cal.startOfDay(for: Date()))!
+                d.hasEndDate = true; d.endDate = cal.date(byAdding: .weekOfYear, value: 8, to: d.startDate)!
+                d.recurringDays = [.tuesday, .thursday]
+                d.sessionTime = cal.date(bySettingHour: 18, minute: 0, second: 0, of: Date())!
+                d.sessionDurationMinutes = 60
+                d.locationId = data.locations.first?.id; d.locationName = data.locations.first?.name
+                d.plan = plan; d.track = "C"; d.coachId = data.loggedInCoachId
+                return d
+            }
+            var made: [Program] = []
+            for plan in [ClassCreation.Plan.none, .guide, .cycle] {
+                let d = draft(plan)
+                let p = data.createClass(d, level: 3)
+                made.append(p)
+                let sessions = data.sessionEvents.filter { $0.programId == p.id }
+                check("\(plan.rawValue): \(sessions.count) sessions for \(d.sessionDates.count) dates", sessions.count == d.sessionDates.count && !sessions.isEmpty)
+                check("\(plan.rawValue): Tue / Thu at 18:00", sessions.allSatisfy { s in
+                    [3, 5].contains(cal.component(.weekday, from: s.startTime)) && cal.component(.hour, from: s.startTime) == 18 })
+                switch plan {
+                case .guide:
+                    let stored = data.programs.first { $0.id == p.id }
+                    check("guide: follows U10-C", stored?.skillTargets?.guide?.pathwayKey == "U10-C")
+                    check("guide: phases matched", data.microCycles.contains { $0.programId == p.id })
+                case .cycle:
+                    check("cycle: phases made (\(data.microCycles.filter { $0.programId == p.id }.count))", data.microCycles.contains { $0.programId == p.id })
+                case .none:
+                    check("none: no phases", !data.microCycles.contains { $0.programId == p.id })
+                    let phase = data.addPhase(to: p.id, title: "Selftest phase", focus: [.passing], weeks: 3, note: nil, objectives: ["Pass"])
+                    check("add phase: starts today or later, 21 days", (phase.startDate ?? .distantPast) >= cal.startOfDay(for: Date())
+                          && cal.dateComponents([.day], from: phase.startDate!, to: phase.endDate!).day == 20)
+                    check("add phase: its sessions filed", data.sessionEvents.contains { $0.microCycleId == phase.id })
+                }
+            }
+            for p in made { if let stored = data.programs.first(where: { $0.id == p.id }) { data.deleteProgram(stored) } }
+            check("cleaned up", !data.programs.contains { p in made.contains { $0.id == p.id } }
+                  && !data.sessionEvents.contains { s in made.contains { $0.id == s.programId } })
+
         case "shotchart":
             // The ten-zone map from sample numbers, drawn into ~/HoopwiseEvidence
             // (the demo season logs no tracked shooting).

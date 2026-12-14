@@ -439,7 +439,7 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 | CLS-021 | Class skill sheet: athletes on one skill → their evidence | screen | ClassInsightsCard.swift ClassSkillSheet | all | id insights.skill.sheet | open |
 | CLS-022 | Class insights sheet (from Games tab) | screen | ClassInsightsCard.swift ClassInsightsSheet | all | | open |
 | CLS-023 | Guide card (follow the Guide / pathway, phase, series ladders, phase sheet, ⋯ change/fill/stop/match) | screen | GuideProgramCard (Views/Guide/GuideViews.swift) | all | not private classes; other ledger | open |
-| CLS-024 | Phases card: header with "From the Guide" tag / Generate sessions / Manage / Add | action | phasesSection | all | ids program.managePhases, program.phases.fromGuide | open |
+| CLS-024 | Phases card: header with "From the Guide" tag / Generate sessions / Manage / Add | action | phasesSection | all | ids program.managePhases, program.phases.fromGuide | part (Mac): Add Phase…; Generate sessions / Manage with the next pass |
 | CLS-025 | Phases empty state: Plan a cycle (when templates) / Add Phase | action | phasesEmptyState | all | | open |
 | CLS-026 | Phase row (NOW tag, "Guide phase n", focus, dates/weeks) → phase page | action | phase row NavigationLink | all | id program.phase.now | done (Mac): phase rows (NOW, Guide) → phase sheet |
 | CLS-027 | "Plan the next cycle" → cycle planner | action | phasesSection | all | not Guide/private; id cycle.planNext | open |
@@ -463,32 +463,32 @@ Built from the code (read-only), 14 Dec 2026. Paths relative to `Hoopwise/`. "re
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| PHS-001 | Phase page: header (Guide phase tag), stats Weeks · Sessions · Held · Planned, sessions list, focus, objectives | screen | FlightyProgramDetailView.swift FlightyMicroCycleDetailView | all | id phase.fromGuide | part (Mac): phase sheet (figures, sessions, focus, objectives); Edit Phase with the next commit |
-| PHS-002 | Phase page: Edit Phase (not Guide phases) | action | toolbar | all | id phase.edit | open |
+| PHS-001 | Phase page: header (Guide phase tag), stats Weeks · Sessions · Held · Planned, sessions list, focus, objectives | screen | FlightyProgramDetailView.swift FlightyMicroCycleDetailView | all | id phase.fromGuide | done (Mac): phase sheet (figures, sessions, focus, objectives) |
+| PHS-002 | Phase page: Edit Phase (not Guide phases) | action | toolbar | all | id phase.edit | done (Mac): Edit Phase… (not Guide phases) |
 | PHS-003 | Phase page: + Add a session → AddClassSessionSheet | action | toolbar / sessionsSection | all | | open |
 | PHS-004 | Phase session row → session page | action | sessionsSection | all | FlightyPhaseSessionRow | done (Mac) |
 | PHS-005 | Manage Phases (Training Phases): list, Edit (multi-select), Delete selected (alert), drag reorder (held phases locked), swipe delete, search, Add Phase | screen | Coaching/PhasesListView.swift | all | reorderPhases (only upcoming move by whole weeks); empty "No Phases" | open |
-| PHS-006 | Edit Phase sheet: name, summary, dates note, focus chips, numbered objectives (+ add), Save | screen | Coaching/EditPhaseSheet.swift | all | ids phase.edit.*, phase.focus.<raw> | open |
+| PHS-006 | Edit Phase sheet: name, summary, dates note, focus chips, numbered objectives (+ add), Save | screen | Coaching/EditPhaseSheet.swift | all | ids phase.edit.*, phase.focus.<raw> | part (Mac): name, summary, focus, objectives; the phase drills and series with the Drills screen |
 | PHS-007 | Edit Phase: drills in this phase (dot strip per upcoming session, n/m) – remove → chooser | action | EditPhaseSheet | all | id phase.drill.remove | open |
 | PHS-008 | Edit Phase: Add a recurring drill → library picker → chooser (Warm-up/Skills, sessions ticked) | action | EditPhaseSheet + PhaseDrillChooser | all | applies at once; ids phase.drill.add, phase.chooser.* | open |
 | PHS-009 | Edit Phase: Add a series → series list → spread sheet (block, overflow, preview, Apply) | action | EditPhaseSheet + SeriesSpreadSheet | all | ids phase.series.*, series.overflow/apply | open |
-| PHS-010 | Add Phase flow: template, name, weeks 1–12, focus, objectives (suggestions), review | screen | Coaching/AddPhaseOnboardingView.swift | all | trilingual strings in code | open |
+| PHS-010 | Add Phase flow: template, name, weeks 1–12, focus, objectives (suggestions), review | screen | Coaching/AddPhaseOnboardingView.swift | all | trilingual strings in code | done (Mac): Add Phase… (shared addPhase) |
 | PHS-011 | Plan a cycle: Starts, Deliver by, overlap warning + "Start after the last phase", level slider, emphasis chips, phase preview, Create | screen | Coaching/CyclePlannerSheet.swift | all | ids cycle.create/.target/.overlap/.phase; result message on class page | open |
 
 ## Sessions · New Class flow and Add Session flow
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| NCL-001 | New Class flow (progress bar, Back/Continue, Cancel); steps follow kind | screen | Coaching/AddProgramOnboardingView.swift | all | ids newClass.step/.back/.continue/.blocked | open |
-| NCL-002 | Step kind: group / school / private / camp-clinic / coach workshop | action | typeStep | all | | open |
+| NCL-001 | New Class flow (progress bar, Back/Continue, Cancel); steps follow kind | screen | Coaching/AddProgramOnboardingView.swift | all | ids newClass.step/.back/.continue/.blocked | done (Mac): one New Class sheet (⌃⌘C), shared ClassCreation |
+| NCL-002 | Step kind: group / school / private / camp-clinic / coach workshop | action | typeStep | all | | done (Mac) |
 | NCL-003 | Organization row (two orgs) | action | AddProgramOnboardingView | all | id newClass.organization | open |
-| NCL-004 | Step age group chips | action | ageStep | all | ids newClass.age.<g> | open |
-| NCL-005 | Step dates: start, optional end (camp: two dates) | action | datesStep | all | | open |
-| NCL-006 | Step weekly schedule: day chips, time, length chips, count of sessions it will make | action | scheduleStep | all | ids newClass.day.N, newClass.time, newClass.length.N, newClass.count; group must pick a day | open |
-| NCL-007 | Step venue: pick or add a new venue | action | locationStep | all | id newClass.newVenue | open |
-| NCL-008 | Step athletes → AthletePickerSheet | action | athletesStep | all | id newClass.athletes.choose | open |
-| NCL-009 | Step plan: Follow the Guide (recommended, levels C·B·A with suggestion from evaluations) / Your own phases (preview) / Session by session | action | planStep | all | ids newClass.track.<t>, newClass.track.suggestion | open |
-| NCL-010 | Step review: name (optional), rows jump back to their step; Create | action | reviewStep / createProgram | all | id newClass.name; creates sessions, then followGuide or CyclePlanner | open |
+| NCL-004 | Step age group chips | action | ageStep | all | ids newClass.age.<g> | done (Mac) |
+| NCL-005 | Step dates: start, optional end (camp: two dates) | action | datesStep | all | | done (Mac) |
+| NCL-006 | Step weekly schedule: day chips, time, length chips, count of sessions it will make | action | scheduleStep | all | ids newClass.day.N, newClass.time, newClass.length.N, newClass.count; group must pick a day | done (Mac): days, time, length, the count |
+| NCL-007 | Step venue: pick or add a new venue | action | locationStep | all | id newClass.newVenue | part (Mac): pick a venue (adding a new one with Staff & Venues) |
+| NCL-008 | Step athletes → AthletePickerSheet | action | athletesStep | all | id newClass.athletes.choose | done (Mac): athlete chooser |
+| NCL-009 | Step plan: Follow the Guide (recommended, levels C·B·A with suggestion from evaluations) / Your own phases (preview) / Session by session | action | planStep | all | ids newClass.track.<t>, newClass.track.suggestion | done (Mac): Guide with level + suggestion / own phases (preview) / session by session |
+| NCL-010 | Step review: name (optional), rows jump back to their step; Create | action | reviewStep / createProgram | all | id newClass.name; creates sessions, then followGuide or CyclePlanner | done (Mac): name (auto name as prompt), Create |
 | ASN-001 | Add Session flow: type → class (or team for team practice) → when → length → venue → repeat → review | screen | Coaching/AddSessionOnboardingView.swift | all | game type not offered | open |
 | ASN-002 | Step type: training / scrimmage / game prep / recovery / assessment / team practice | action | typeStep | all | purpose line per type | open |
 | ASN-003 | Step class: pick a class (fills time, length, venue, weekdays) or none; organization picker | action | programStep | all | id addSession.organization | open |

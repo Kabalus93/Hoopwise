@@ -255,6 +255,15 @@ commit that builds and passes (D7).
 - Checked: self-test classes (Add 2 weeks, a weekday added and removed, a
   later end, roster leave / return, group fit, cleaned up); evidence
   classes-*.png.
-- Open: New Class flow, Edit Phase / Add Phase / Manage phases / Plan a
+- Second commit: NEW CLASS (⌃⌘C, File ▸ New Class…, Classes' +): one sheet —
+  kind, age, dates (open-ended = 12 weeks), weekly schedule with the count,
+  venue, athletes, how it is planned (the Guide with its level and the
+  athletes' suggestion, your own phases with a preview, session by session);
+  created through ClassCreation (lifted: the iPhone's flow builds the same
+  draft). ADD PHASE / EDIT PHASE / DELETE PHASE on the class page (addPhase
+  lifted). Self-test newclass: all three plans make 16 sessions on Tue / Thu
+  at 18:00, the Guide class follows U10-C with its phases, the cycle makes
+  four phases, Add Phase starts today or later for 21 days with its sessions.
+- Open: Manage phases (reorder), Plan a
   cycle, the Guide card, Skill Targets, Parent Guide, Print Player Cards,
   Training level, clean up duplicates, move organization.
