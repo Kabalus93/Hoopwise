@@ -1000,49 +1000,49 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| ORG-001 | Staff & venues page (inset-grouped list, centred ≤860 pt column) | screen | Views/Hub/OrganizationView.swift:45 `OrganizationView` | all | Title "Staff & venues", large | open |
-| ORG-002 | Mac two-column layout ≥1100 pt (identity, tiles, coaches · venues, schools, share) | screen | OrganizationView.swift:123 | Mac-catalyst | | open (Mac today) |
-| ORG-003 | Search coaches, venues, schools (one field filters every section) | action | OrganizationView.swift:191 | all | ContentUnavailableView.search when nothing | open |
-| ORG-004 | Organization switcher in toolbar | setting | OrganizationView.swift:189 | all | only with 2+ orgs | open |
-| ORG-005 | YOUR ORGANIZATION card (logo, name, tagline) → identity editor | action | Views/Hub/OrganizationIdentityViews.swift:9 `organization.identity` | all | | open |
-| ORG-006 | Summary tiles Coaches · Venues · Schools (tap scrolls to section) | action | OrganizationView.swift:265 | all | | open |
-| ORG-007 | COACHES section: you first, head coaches next; row → CoachProfileDetailView sheet | action | OrganizationView.swift:323, OrganizationRows.swift `OrgCoachRow` | all | Chinese name first in zh | open |
-| ORG-008 | Add coach row → AddEditCoachView | action | OrganizationView.swift:311 | all | | open |
-| ORG-009 | VENUES section row → LocationDetailView sheet | action | OrganizationView.swift:338, `OrgVenueRow` | all | | open |
-| ORG-010 | Add venue → AddEditLocationView | action | OrganizationView.swift:194 | all | | open |
-| ORG-011 | SCHOOLS section row → AddEditSchoolView (edit) ; Add school | action | OrganizationView.swift:353,196 `OrgSchoolRow` | all | | open |
-| ORG-012 | SHARE & IMPORT: Export (.hoopwise bundle) → share sheet | export | OrganizationView.swift:377,488 | all | ActivityShareSheet; with Both orgs shown it asks to choose first; "Export Failed" alert | open |
-| ORG-013 | Import a .hoopwise bundle (fileImporter) → Review Import sheet | action | OrganizationView.swift:401,218,517 `BundleImportPreviewSheet` | all | diff counts; Import / Done / Cancel; "Import Failed" / "Import Complete" alerts | open |
-| ORG-014 | Inactive tag on rows | state | OrganizationRows.swift:29 `OrgInactiveTag` | all | | open |
-| ORG-020 | Organization identity sheet: logo (Photos / From Files… / Remove logo), name, Chinese name, short name, tagline, brand colour toggle + picker, address, city, phone, email, website, WeChat, notes | screen | OrganizationIdentityViews.swift:86 `organization.logo.photos`, `organization.logo.files`, `organization.save` | all | logo kept as PNG ≤1024 px ≤300 KB; synced via drill-less media row | open |
-| ORG-030 | Add / Edit Location: name, address (MapKit autocomplete), city, courts stepper 1–10, court type, max capacity, active, contact phone, amenities (add/remove), organization picker | screen | OrganizationView.swift:876 `AddEditLocationView`, `AddressAutocompleteField`:1666 | all | English-only labels | open |
-| ORG-031 | Delete Location | action | OrganizationView.swift:1115 | all | | open |
-| ORG-032 | Location detail: map (geocoded address) or "No address added", name, address, courts, type, capacity, amenities, phone; Edit | screen | OrganizationView.swift:1743 `LocationDetailView` | all | map snapshot cache | open |
-| ORG-040 | Add / Edit School: name, Chinese name, contact name, phone, email, address, notes, active | screen | Views/Hub/SchoolsManagementView.swift:4 `AddEditSchoolView` | all | | open |
-| ORG-041 | Delete school → alert | action | SchoolsManagementView.swift:63,87 | all | | open |
-| ORG-050 | Reassign Class sheet (pick another coach) | screen | OrganizationView.swift:722 `ReassignProgramSheet` | all | From coach form's classes | open |
+| ORG-001 | Staff & venues page (inset-grouped list, centred ≤860 pt column) | screen | Views/Hub/OrganizationView.swift:45 `OrganizationView` | all | Title "Staff & venues", large | done (Mac) |
+| ORG-002 | Mac two-column layout ≥1100 pt (identity, tiles, coaches · venues, schools, share) | screen | OrganizationView.swift:123 | Mac-catalyst | | done (Mac) |
+| ORG-003 | Search coaches, venues, schools (one field filters every section) | action | OrganizationView.swift:191 | all | ContentUnavailableView.search when nothing | done (Mac) |
+| ORG-004 | Organization switcher in toolbar | setting | OrganizationView.swift:189 | all | only with 2+ orgs | open (Mac): with the Organizations work |
+| ORG-005 | YOUR ORGANIZATION card (logo, name, tagline) → identity editor | action | Views/Hub/OrganizationIdentityViews.swift:9 `organization.identity` | all | | done (Mac) |
+| ORG-006 | Summary tiles Coaches · Venues · Schools (tap scrolls to section) | action | OrganizationView.swift:265 | all | | done (Mac) |
+| ORG-007 | COACHES section: you first, head coaches next; row → CoachProfileDetailView sheet | action | OrganizationView.swift:323, OrganizationRows.swift `OrgCoachRow` | all | Chinese name first in zh | done (Mac) |
+| ORG-008 | Add coach row → AddEditCoachView | action | OrganizationView.swift:311 | all | | done (Mac) |
+| ORG-009 | VENUES section row → LocationDetailView sheet | action | OrganizationView.swift:338, `OrgVenueRow` | all | | done (Mac) |
+| ORG-010 | Add venue → AddEditLocationView | action | OrganizationView.swift:194 | all | | done (Mac) |
+| ORG-011 | SCHOOLS section row → AddEditSchoolView (edit) ; Add school | action | OrganizationView.swift:353,196 `OrgSchoolRow` | all | | done (Mac) |
+| ORG-012 | SHARE & IMPORT: Export (.hoopwise bundle) → share sheet | export | OrganizationView.swift:377,488 | all | ActivityShareSheet; with Both orgs shown it asks to choose first; "Export Failed" alert | open (Mac): with the exports step |
+| ORG-013 | Import a .hoopwise bundle (fileImporter) → Review Import sheet | action | OrganizationView.swift:401,218,517 `BundleImportPreviewSheet` | all | diff counts; Import / Done / Cancel; "Import Failed" / "Import Complete" alerts | open (Mac): with the exports step |
+| ORG-014 | Inactive tag on rows | state | OrganizationRows.swift:29 `OrgInactiveTag` | all | | done (Mac) |
+| ORG-020 | Organization identity sheet: logo (Photos / From Files… / Remove logo), name, Chinese name, short name, tagline, brand colour toggle + picker, address, city, phone, email, website, WeChat, notes | screen | OrganizationIdentityViews.swift:86 `organization.logo.photos`, `organization.logo.files`, `organization.save` | all | logo kept as PNG ≤1024 px ≤300 KB; synced via drill-less media row | done (Mac) |
+| ORG-030 | Add / Edit Location: name, address (MapKit autocomplete), city, courts stepper 1–10, court type, max capacity, active, contact phone, amenities (add/remove), organization picker | screen | OrganizationView.swift:876 `AddEditLocationView`, `AddressAutocompleteField`:1666 | all | English-only labels | done (Mac): address typed (Apple Maps finds it on the card); no autocomplete list |
+| ORG-031 | Delete Location | action | OrganizationView.swift:1115 | all | | done (Mac) |
+| ORG-032 | Location detail: map (geocoded address) or "No address added", name, address, courts, type, capacity, amenities, phone; Edit | screen | OrganizationView.swift:1743 `LocationDetailView` | all | map snapshot cache | done (Mac) |
+| ORG-040 | Add / Edit School: name, Chinese name, contact name, phone, email, address, notes, active | screen | Views/Hub/SchoolsManagementView.swift:4 `AddEditSchoolView` | all | | done (Mac) |
+| ORG-041 | Delete school → alert | action | SchoolsManagementView.swift:63,87 | all | | done (Mac) |
+| ORG-050 | Reassign Class sheet (pick another coach) | screen | OrganizationView.swift:722 `ReassignProgramSheet` | all | From coach form's classes | done (Mac) |
 
 ## Coaches · Profile and form
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| COA-001 | Coach profile (sheet, Done / Edit): header photo, names, role/position/You/Inactive tags | screen | Views/Hub/CoachProfileViews.swift:89 `CoachProfileDetailView` `coach.edit` | all | | open |
-| COA-002 | Game stats by format: All · 3v3 · 5v5 … picker | setting | Views/Hub/CoachGameStats.swift:42 `coach.format` | all | only formats played | open |
-| COA-003 | Stat tiles (games W–L, PTS/REB/AST a game), PER GAME (STL BLK TO PF MIN, FG made/taken %) | screen | CoachGameStats.swift:54 `coach.statTiles` | all | | open |
-| COA-004 | ADVANCED rows (PPS, usage, AST/TO, eff, +/- …) each with basis | screen | CoachGameStats.swift:102 `coach.advanced.<id>` | all | | open |
-| COA-005 | On the floor: position, tendency chips, last played; empty hint | screen | CoachProfileViews.swift ~194–230 | all | | open |
-| COA-006 | Teams section: Team practices "N of M" → TeamPracticeRecordView; per team workout → TeamWorkoutView | action | CoachProfileViews.swift:243,252 `profile.teamPractices` | all | | open |
-| COA-007 | Recent games (5) | screen | CoachProfileViews.swift:267 | all | | open |
-| COA-008 | Coaching: classes (N athletes), age groups, specialties / "No classes assigned" | screen | CoachProfileViews.swift:298 | all | | open |
-| COA-009 | Contact: tap to call / mail | action | CoachProfileViews.swift:328 | all | | open |
-| COA-010 | Notes | screen | CoachProfileViews.swift:135 | all | | open |
-| COA-020 | Add / Edit Coach form: photo (PhotosPicker, Remove photo), organization picker, English name (required), Chinese name, phone, email | screen | CoachProfileViews.swift:361 `AddEditCoachView` `coach.form.name`, `coach.form.save` | all | Draft of stored coach; photo cut out (Vision) on pick | open |
-| COA-021 | Role, Access level, Active toggle (+ access description footer) | setting | CoachProfileViews.swift:424–434 | all | | open |
-| COA-022 | On the floor: Position segmented PG SG SF PF C; tendency chips (shooter, high IQ, rebounder, all-around, defender, playmaker, slasher) | setting | CoachProfileViews.swift:523,534 `coach.form.position` | all | stored as tags in specializations | open |
-| COA-023 | Coaching: age-group chips; specialties list (delete, add with Return/+) | setting | CoachProfileViews.swift:563–590 | all | | open |
-| COA-024 | Classes with Reassign… | action | CoachProfileViews.swift:450 | all | ReassignProgramSheet | open |
-| COA-025 | Notes | setting | CoachProfileViews.swift:462 | all | | open |
-| COA-026 | Delete Coach → alert (permanent, every device) | action | CoachProfileViews.swift:468,489 | all | edit only | open |
+| COA-001 | Coach profile (sheet, Done / Edit): header photo, names, role/position/You/Inactive tags | screen | Views/Hub/CoachProfileViews.swift:89 `CoachProfileDetailView` `coach.edit` | all | | done (Mac) |
+| COA-002 | Game stats by format: All · 3v3 · 5v5 … picker | setting | Views/Hub/CoachGameStats.swift:42 `coach.format` | all | only formats played | done (Mac) |
+| COA-003 | Stat tiles (games W–L, PTS/REB/AST a game), PER GAME (STL BLK TO PF MIN, FG made/taken %) | screen | CoachGameStats.swift:54 `coach.statTiles` | all | | done (Mac) |
+| COA-004 | ADVANCED rows (PPS, usage, AST/TO, eff, +/- …) each with basis | screen | CoachGameStats.swift:102 `coach.advanced.<id>` | all | | done (Mac) |
+| COA-005 | On the floor: position, tendency chips, last played; empty hint | screen | CoachProfileViews.swift ~194–230 | all | | done (Mac) |
+| COA-006 | Teams section: Team practices "N of M" → TeamPracticeRecordView; per team workout → TeamWorkoutView | action | CoachProfileViews.swift:243,252 `profile.teamPractices` | all | | open (Mac): team practices on the coach card with the athlete page pass |
+| COA-007 | Recent games (5) | screen | CoachProfileViews.swift:267 | all | | done (Mac): games by format; recent games list with the athlete page pass |
+| COA-008 | Coaching: classes (N athletes), age groups, specialties / "No classes assigned" | screen | CoachProfileViews.swift:298 | all | | done (Mac) |
+| COA-009 | Contact: tap to call / mail | action | CoachProfileViews.swift:328 | all | | done (Mac) |
+| COA-010 | Notes | screen | CoachProfileViews.swift:135 | all | | done (Mac) |
+| COA-020 | Add / Edit Coach form: photo (PhotosPicker, Remove photo), organization picker, English name (required), Chinese name, phone, email | screen | CoachProfileViews.swift:361 `AddEditCoachView` `coach.form.name`, `coach.form.save` | all | Draft of stored coach; photo cut out (Vision) on pick | done (Mac) |
+| COA-021 | Role, Access level, Active toggle (+ access description footer) | setting | CoachProfileViews.swift:424–434 | all | | done (Mac) |
+| COA-022 | On the floor: Position segmented PG SG SF PF C; tendency chips (shooter, high IQ, rebounder, all-around, defender, playmaker, slasher) | setting | CoachProfileViews.swift:523,534 `coach.form.position` | all | stored as tags in specializations | done (Mac) |
+| COA-023 | Coaching: age-group chips; specialties list (delete, add with Return/+) | setting | CoachProfileViews.swift:563–590 | all | | done (Mac) |
+| COA-024 | Classes with Reassign… | action | CoachProfileViews.swift:450 | all | ReassignProgramSheet | done (Mac) |
+| COA-025 | Notes | setting | CoachProfileViews.swift:462 | all | | done (Mac) |
+| COA-026 | Delete Coach → alert (permanent, every device) | action | CoachProfileViews.swift:468,489 | all | edit only | done (Mac) |
 
 ## Organizations (multi-organization)
 
@@ -1060,13 +1060,13 @@ Built from the code at branch `claude/player-study` (HEAD 6b5f5da), 14 Dec 2026.
 
 | ID | Item | Kind | Where | Platforms | Notes | Status |
 |---|---|---|---|---|---|---|
-| LEX-001 | Glossary home: section tiles (adaptive grid; Mac ≥240 pt tiles naming first four terms) | screen | Views/Hub/LexiconViews.swift:50 `lexicon.screen`, `lexicon.section` | all / Mac-catalyst | read-only bundled JSON | open |
-| LEX-002 | Search all terms (term, other names, definition) | action | LexiconViews.swift:63 `lexicon.result` | all | | open |
-| LEX-003 | Sources (N) → LexiconSourcesView | action | LexiconViews.swift:86,338 | all | | open |
-| LEX-004 | Section page: grouped list, notes, search within section | screen | LexiconViews.swift:182,218 `lexicon.entry` | all | | open |
-| LEX-005 | "See the comparison table" (FIBA·NBA·NCAA grid) | action | LexiconViews.swift:196,358 `LexiconCompareView` | all | compare groups | open |
-| LEX-006 | Entry page: definition, by-rulebook values, "This term means more than one thing" → disputed entry, Terms it mentions, Sources as links | screen | LexiconViews.swift:233 `lexicon.definition`, `lexicon.related` | all | | open |
-| LEX-007 | Source rows open URL | action | LexiconViews.swift:315 `LexiconSourceRow` | all | | open |
+| LEX-001 | Glossary home: section tiles (adaptive grid; Mac ≥240 pt tiles naming first four terms) | screen | Views/Hub/LexiconViews.swift:50 `lexicon.screen`, `lexicon.section` | all / Mac-catalyst | read-only bundled JSON | done (Mac) |
+| LEX-002 | Search all terms (term, other names, definition) | action | LexiconViews.swift:63 `lexicon.result` | all | | done (Mac) |
+| LEX-003 | Sources (N) → LexiconSourcesView | action | LexiconViews.swift:86,338 | all | | done (Mac) |
+| LEX-004 | Section page: grouped list, notes, search within section | screen | LexiconViews.swift:182,218 `lexicon.entry` | all | | done (Mac) |
+| LEX-005 | "See the comparison table" (FIBA·NBA·NCAA grid) | action | LexiconViews.swift:196,358 `LexiconCompareView` | all | compare groups | done (Mac) |
+| LEX-006 | Entry page: definition, by-rulebook values, "This term means more than one thing" → disputed entry, Terms it mentions, Sources as links | screen | LexiconViews.swift:233 `lexicon.definition`, `lexicon.related` | all | | done (Mac) |
+| LEX-007 | Source rows open URL | action | LexiconViews.swift:315 `LexiconSourceRow` | all | | done (Mac) |
 
 ## Film Study · Home
 

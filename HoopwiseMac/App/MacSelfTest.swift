@@ -1120,6 +1120,45 @@ enum MacSelfTest {
             data.deleteStudyPlayer(player.id)
             check("cleaned up", data.studyFilm(film.id) == nil && data.studyReel(reel.id) == nil && !data.studyPlayers.contains { $0.id == player.id })
 
+        case "staff":
+            // A coach with a position, tendencies, age groups and a specialty;
+            // a class reassigned to them and back; a venue and a school added
+            // and removed; the glossary's search and links.
+            var coach = StaffCoach(name: "Selftest Coach", role: .assistant)
+            coach.playerPosition = .pointGuard
+            coach.playerTendencies = [.shooter, .playmaker]
+            coach.coachingSpecializations = ["Footwork"]
+            coach.ageGroups = [.u10]
+            data.addStaffCoach(coach)
+            let stored = data.staffCoaches.first { $0.id == coach.id }
+            check("coach: position, tendencies, specialty", stored?.playerPosition == .pointGuard
+                  && stored?.playerTendencies == [.shooter, .playmaker] && stored?.coachingSpecializations == ["Footwork"])
+            check("tags kept apart from specialties", stored?.specializations.count == 4)
+            if let program = data.programs.first {
+                let before = program
+                var moved = program; moved.coachId = coach.id
+                data.updateProgram(moved)
+                check("class reassigned", data.programs.first { $0.id == program.id }?.coachId == coach.id)
+                data.updateProgram(before)
+                check("and back", data.programs.first { $0.id == program.id }?.coachId == before.coachId)
+            }
+            check("their games: none yet", data.sessionsPlayed(byCoach: coach.id).isEmpty)
+            if let c = data.staffCoaches.first(where: { $0.id == coach.id }) { data.deleteStaffCoach(c) }
+            check("coach removed", !data.staffCoaches.contains { $0.id == coach.id })
+            let venue = Location(name: "Selftest Gym", address: "1 Test Road", courtCount: 3, amenities: ["Showers"])
+            data.addLocation(venue)
+            check("venue added", data.locations.first { $0.id == venue.id }?.courtCount == 3)
+            if let v = data.locations.first(where: { $0.id == venue.id }) { data.deleteLocation(v) }
+            let school = School(name: "Selftest Primary", chineseName: "测试小学")
+            data.addSchool(school)
+            check("school added", data.schools.contains { $0.id == school.id })
+            if let s = data.schools.first(where: { $0.id == school.id }) { data.deleteSchool(s) }
+            check("venue and school removed", !data.locations.contains { $0.id == venue.id } && !data.schools.contains { $0.id == school.id })
+            let lexicon = Lexicon.shared
+            let hits = lexicon.search("pick and roll")
+            check("glossary search (\(hits.count))", hits.first?.entry.term.lowercased().contains("pick") == true)
+            if let first = hits.first { check("related terms", !lexicon.related(to: first).isEmpty) }
+
         case "playsheet":
             // The shared A4 play sheet drawn on the Mac: pages, text kept as
             // text, one file a player, the long picture.

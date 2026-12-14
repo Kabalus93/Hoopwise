@@ -8,7 +8,7 @@ a restart or a loss of context.
 | 1. Ledger, audit, spec | Written 14 Dec 2026 (LEDGER.md, AUDIT.md, SPEC.md) |
 | 2. One batch of questions | QUESTIONS.md, answered 14 Dec 2026: ok to all |
 | 3. Shared module + native shell | DONE 14 Dec 2026 (see below) |
-| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; Revenue & Clients done; Teams and Game Day done; Film done; next Guide, Glossary, Staff & Venues |
+| 4. Screens in order | Session, Calendar, Athletes, Today, Live Game & Games, Classes done; Plays done; Coach Board done; Drills done; Revenue & Clients done; Teams and Game Day done; Film done; Glossary and Staff & Venues done; next Guide |
 | 5. Whole-app pass, Catalyst removal | not started |
 | 6. HANDOVER.md | not started |
 
@@ -508,3 +508,41 @@ commit that builds and passes (D7).
   CustomTrackingTests.testADrillsTrackingSurvivesTheLibraryRefresh and
   passed alone and on the rerun — order-dependent, not from this step (it
   touches no drill or tracking code). Noted for the whole-app pass.
+
+## Step 4 · Glossary (14 Dec 2026)
+
+- Mac: the Glossary place, Dictionary-style: the sections (with their term
+  counts) | the section's terms grouped with its notes, or every term found
+  by the toolbar search | the entry — term, other names, definition, by
+  rulebook, "means more than one thing", terms it mentions as links (Back
+  returns), sources opening in the browser; the comparison table and every
+  source as sheets. Read-only bundled content.
+- Checked: in self-test staff (search finds "pick and roll", related terms);
+  evidence glossary-light.png.
+
+## Step 4 · Staff & Venues (14 Dec 2026)
+
+- Shared (iOS calls them; its screens unchanged): CoachGameStatsSections
+  (Shared/Design/CoachGameStats.swift — the Mac's tile is a quiet pane),
+  `sessionsPlayed(byCoach:)` and AccessLevel's localized words
+  (Shared/Services/CoachGames.swift).
+- Mac: the Staff & Venues place, Contacts-style: Your Organization (opens
+  its identity editor) and the groups Coaches · Venues · Schools with counts
+  | the group's list, searched from the toolbar (you first, head coaches
+  next) | the card — a coach (photo, names, role / position / You / Inactive,
+  games by format with advanced numbers, on the floor, classes, age groups,
+  specialties, phone and email as links, access, notes), a venue (the map
+  from its address, courts, type, capacity, phone, amenities, notes), a
+  school. Edit… / Delete… in the card's menu; Add in the toolbar. Forms:
+  coach (photo, names, contact, role, access with its meaning, active,
+  position and tendencies, age groups, specialties, classes with Reassign,
+  notes), venue (address, courts, type, capacity, phone, active,
+  amenities, notes), school. Every save and delete undoable.
+- Checked: self-test staff (11 pass: a coach's position, tendencies and
+  specialties kept apart in the tags, a class reassigned and back, no games
+  yet, removed; a venue and a school added and removed; the glossary's
+  search and links); evidence staff-coach-dark.png, staff-venue-light.png,
+  selftest-staff.txt.
+- Not here: Share & Import of a .hoopwise bundle (with the exports step);
+  Move to another organization (with the Organizations work). The venue map
+  asks Apple Maps for the address, as the iPhone does.

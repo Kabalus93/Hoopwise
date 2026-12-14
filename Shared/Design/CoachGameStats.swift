@@ -11,6 +11,15 @@ import SwiftUI
 
 private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
+/// The tile's fill: the film-room card on the iPhone and iPad, a quiet pane on the Mac.
+private var coachStatsCard: Color {
+    #if canImport(UIKit)
+    Color.filmCard
+    #else
+    Color.secondary.opacity(0.07)
+    #endif
+}
+
 struct CoachGameStatsSections: View {
     let formats: GameBox.Formats
     /// 0 = every game, 1…5 = that many a side, −1 = games without a format.
@@ -126,7 +135,7 @@ struct CoachGameStatsSections: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
-        .background(Color.filmCard, in: .rect(cornerRadius: 14, style: .continuous))
+        .background(coachStatsCard, in: .rect(cornerRadius: 14, style: .continuous))
     }
 
     private func mini(_ value: String, _ label: String) -> some View {

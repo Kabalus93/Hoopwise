@@ -1,0 +1,11 @@
+PASS coach: position, tendencies, specialty
+PASS tags kept apart from specialties
+PASS class reassigned
+PASS and back
+PASS their games: none yet
+PASS coach removed
+PASS venue added
+PASS school added
+PASS venue and school removed
+PASS glossary search (15)
+PASS related terms
