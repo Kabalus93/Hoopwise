@@ -85,6 +85,8 @@ struct StudentDetailView: View {
 
                     // The media vault (26 Nov 2026).
                     AthleteMediaCard(studentId: student.id)
+                    // Game highlights from the game camera (17 Dec 2026).
+                    GameHighlightsCard(student: student)
 
                     // Team workout (Hub → Teams): drills from the roles
                     // this athlete plays in a team's play breakdowns.

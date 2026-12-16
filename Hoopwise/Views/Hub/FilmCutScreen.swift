@@ -407,7 +407,8 @@ struct FilmCutScreen: View {
         return HStack(spacing: 10) {
             RoundedRectangle(cornerRadius: 2).fill(on ? Color.accentColor : Color.blue.opacity(0.6)).frame(width: 4, height: 30)
             VStack(alignment: .leading, spacing: 2) {
-                Text(cut.trimmedName ?? (isChinese ? "片段" : "Clip")).font(.subheadline.weight(.semibold)).lineLimit(1)
+                Text(cut.trimmedName ?? film.flatMap { dataManager.highlightTitle(cut, in: $0, chinese: isChinese) } ?? (isChinese ? "片段" : "Clip"))
+                    .font(.subheadline.weight(.semibold)).lineLimit(1)
                 Text(cutDetail(cut)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 6)

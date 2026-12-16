@@ -678,6 +678,23 @@ enum SheetGalleryDebug {
             // its games (TeamStatsDemo); HOOPWISE_TEAM_TAB=players|games|playbook.
             teamPageShot(dm)
 
+        case "gameFilm":
+            // The game camera's film page (17 Dec 2026). HOOPWISE_GAMEFILM_DEMO=1
+            // makes a demo game film (demo store only; =clear removes it).
+            GameFilmDemoPage()
+
+        case "gameCamera":
+            // The game camera screen on the newest session (no camera or
+            // Bluetooth on the simulator — the screen and its states).
+            if let session = dm.sessionEvents.max(by: { $0.startTime < $1.startTime }) {
+                GameCameraScreen(session: session)
+            } else {
+                missing("gameCamera: no session")
+            }
+
+        case "gameCameraSettings":
+            NavigationStack { GameCameraSettingsView() }
+
         case "filmStudy":
             // Hub → Film Study. HOOPWISE_FILM_DEMO=1 files a demo film (=clear
             // removes it); HOOPWISE_FILM_OPEN=1 opens it in the cutting screen

@@ -161,6 +161,16 @@ struct SessionGamesTabView: View {
         }
         .onChange(of: scenePhase) { _, phase in if phase != .active { gameWrites.flush() } }
         .onDisappear { gameWrites.flush() }
+        // The game camera follows the live screen: rolling while a game is
+        // on screen, stopping 20 s after the last one closes (17 Dec 2026).
+        .onChange(of: selectedGame?.id) { old, new in
+            if old == nil, new != nil {
+                GameCameraController.shared.liveGameOpened(session.id)
+            } else if new == nil {
+                let underWay = session.games.contains { $0.status == .inProgress || $0.status == .paused }
+                GameCameraController.shared.liveGameClosed(session.id, underWay: underWay)
+            }
+        }
         .fullScreenCover(item: $selectedRecapGame) { game in
             GameRecapView(game: game, students: players, allGamesInSession: session.games)
         }
@@ -191,6 +201,13 @@ struct SessionGamesTabView: View {
             gamesHeader
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
+            // The game camera filming this session, and its films (17 Dec 2026).
+            VStack(spacing: 8) {
+                GameCameraBar(sessionId: session.id)
+                SessionGameFilmsSection(sessionId: session.id)
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 8)
             if session.games.isEmpty {
                 emptyGamesState
                     .padding(.horizontal, 16)

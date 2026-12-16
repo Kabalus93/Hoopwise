@@ -204,7 +204,7 @@ struct FilmCutWindow: View {
                     Button { open(cut) } label: {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(cut.trimmedName ?? FilmStudy.label(cut.start)).lineLimit(1)
+                                Text(cut.trimmedName ?? data.highlightTitle(cut, in: film, chinese: zh) ?? FilmStudy.label(cut.start)).lineLimit(1)
                                 Text(FilmStudy.label(cut.start) + "–" + FilmStudy.label(cut.end) + (cut.result.map { " · " + $0.title(chinese: zh) } ?? ""))
                                     .font(.caption).foregroundStyle(.secondary).monospacedDigit()
                             }

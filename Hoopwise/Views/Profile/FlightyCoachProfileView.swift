@@ -626,6 +626,16 @@ struct FlightyCoachProfileView: View {
             }
             .accessibilityIdentifier("profile.gameScoring")
 
+            // The game camera (17 Dec 2026): what it records, how highlights
+            // are kept, the clip window.
+            NavigationLink {
+                GameCameraSettingsView()
+            } label: {
+                Label(isChinese ? "比赛相机" : "Game Camera", systemImage: "video.badge.waveform")
+                    .contentShape(Rectangle())
+            }
+            .accessibilityIdentifier("profile.gameCamera")
+
             NavigationLink {
                 PhaseTemplatesEditorView()
                     .environmentObject(dataManager)

@@ -205,6 +205,9 @@ private struct GameEventEditor: View {
     @State private var value: Int
     @State private var assist: UUID?
     @State private var other: UUID?
+    /// Seconds it really happened before it was logged (the game camera's
+    /// clips follow it).
+    @State private var earlier = 0
 
     init(event: GameStatAction, game: SessionGame, students: [Student], onDone: @escaping (Result) -> Void) {
         self.event = event
@@ -279,6 +282,19 @@ private struct GameEventEditor: View {
                     }
                 }
                 Section {
+                    Picker(isChinese ? "其实更早" : "It happened earlier", selection: $earlier) {
+                        Text(isChinese ? "就是这时" : "No").tag(0)
+                        ForEach(GameFilmEarlier.choices, id: \.self) { Text(isChinese ? "早 \($0) 秒" : "\($0) s").tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("history.edit.earlier")
+                } header: {
+                    Text(isChinese ? "什么时候" : "When")
+                } footer: {
+                    Text(event.movedEarlier.map { isChinese ? "已提前 \($0) 秒。比赛录像的片段跟着它走。" : "Already moved \($0) s earlier. The game film's clips follow it." }
+                         ?? (isChinese ? "记录晚了？把它往前挪，比赛录像的片段就对得上。" : "Logged it late? Move it back so the game film's clip lands on the play."))
+                }
+                Section {
                     Button(role: .destructive) {
                         onDone(.delete)
                         dismiss()
@@ -316,9 +332,10 @@ private struct GameEventEditor: View {
         }
         new.basketId = event.basketId
         new.stealId = event.stealId
-        new.at = event.at
+        new.at = event.at.addingTimeInterval(-Double(earlier))
         new.clock = event.clock
         new.period = event.period
+        new.movedEarlier = earlier > 0 ? (event.movedEarlier ?? 0) + earlier : event.movedEarlier
         return new
     }
 }

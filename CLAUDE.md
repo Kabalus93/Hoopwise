@@ -9593,3 +9593,64 @@ previous choices."
   seen: the iPhone layout, Chinese, the coach profile cards on screen, a
   real device. Tests: SquadStatsTests (9); TeamsUITests and GameDayUITests
   tap the parts first.
+
+## The game camera and the XbotGo Chameleon (17 Dec 2026, Luther)
+"I have an XbotGo Chameleon — is there any way it can work with Hoopwise?" →
+"iPhone records, iPad scores: both are mine … the iPhone sits on the gimbal,
+so it would hold the Bluetooth link, and the iPad would send it start and
+stop." TWENTY-FIFTH SANCTIONED iPHONE EXCEPTION (his request): the Game
+Camera screen, the session ⋯ item, the Games tab camera bar and game films,
+the live screen's REC mark and Earlier button, the athlete's Game highlights.
+- THE GIMBAL (Shared/Camera/ChameleonProtocol.swift — read its header). No
+  SDK; the protocol was read from a capture of the XbotGo app (iPhone
+  Bluetooth logging profile + sysdiagnose) and replayed from the Mac. BLE
+  service AE30, AE01 commands / AE02 replies, no pairing or encryption.
+  Frame `aa 55` · length LE · payload · CRC-16/XMODEM (whole frame, LE).
+  BASKETBALL TRACKING RUNS ON THE GIMBAL ITSELF (the phone only switches it
+  on/off) and it streams a text log (where it sees the play, 2560×1440,
+  ~16/s). "Track me" = the phone steers with pan commands — how Hoopwise aims
+  it by hand. ONLY COMMANDS SEEN IN THE CAPTURE ARE SENT. One connection at a
+  time: the XbotGo app must be closed. Link: Hoopwise/Services/GameCamera/
+  ChameleonLink.swift (hold-to-aim, reconnect, battery from command 0x67).
+- THE FLOW (GameCameraController — camera and scorer roles): the phone opens
+  session ⋯ → Game Camera (records with the back camera via
+  GameCameraRecorder; first frame's time from the recording's startPTS); the
+  iPad with that session's page open finds it over MultipeerConnectivity
+  (GameCameraLink, service `hwgamecam`, invitation must name the session),
+  measures the clock difference (8 pings, fastest round trip — ClockSync),
+  and starts/stops it: GAMES ONLY (default) = start when a live game screen
+  opens, stop 20 s after it closes with no game under way; WHOLE SESSION =
+  follows the session's status. On Stop the iPad sends the session's games;
+  the phone saves the film into Photos (album Hoopwise › Game film; a failed
+  save keeps the file and retries — GameFilmWaiting), makes the game film and
+  cuts its highlights. A lost link never stops a recording.
+- GAME FILM = a Film Study film with `game: GameFilmInfo` (session, first
+  frame on the SCORER's clock, settings, `hidden`) — no schema change.
+  Highlights = FilmCuts with `auto`, `event` (the stat's basketId), `players`,
+  `edited`; DETERMINISTIC ids (GameFilmKeys.cutId), so `reconcile` (run after
+  every refresh, coalesced) agrees on every device and never duplicates.
+  Rules (Services/GameHighlights.swift): baskets, steals, blocks; 12 s before
+  the tap → 3 s after; same-team plays within the lead = one clip (≤ 25 s);
+  credited to scorer, passer, stealer, blocker. A clip the coach moved is his
+  (never redone); one he took out is `hidden`. "Check these" = moved earlier,
+  bursts (3 stats in 6 s), off the film. LATE TAPS: GameStatAction.
+  `movedEarlier` (live screen's Earlier button, the history editor).
+- HIGHLIGHTS ARE LINKED by default (derived from the film's cuts, nothing
+  copied); Copies mode (setting) exports each athlete's clips into Photos and
+  their media through FilmCopy (`makeGameCopies`). Settings: Profile →
+  Coaching → Game Camera (GameCameraSettings, device-local, sent with Start).
+- Screens: GameCameraScreen / GameCameraBar / GameCameraPanel /
+  GameCameraSettingsView (Views/Coaching/GameCameraViews.swift);
+  GameFilmScreen, SessionGameFilmsSection, GameHighlightsCard
+  (GameFilmViews.swift); Film Study opens a game film on its highlights; Mac:
+  AthleteGameHighlightsSection + highlight names in the cut window.
+- Info.plist: Bluetooth, local network (`_hwgamecam._tcp/_udp`), wider
+  camera/microphone strings.
+- DEBUG: HOOPWISE_SHOT=gameFilm (+ HOOPWISE_GAMEFILM_DEMO=1, demo store: a
+  60 s synthetic film and stamped stats), =gameCamera, =gameCameraSettings.
+  Tests: ChameleonProtocolTests, GameFilmTests.
+- NOT SEEN on a device (needs his iPhone + iPad + gimbal, TestFlight only):
+  recording, the startPTS timing, the pairing, auto start/stop, the film
+  reaching the iPad through iCloud Photos, Copies mode. Later: vertical reels
+  following the gimbal's readout (kept beside each film on the camera,
+  GameFilmReadout), its zoom suggestions, another person's phone, a GoPro.

@@ -60,6 +60,11 @@ struct GameStatAction: Hashable, Codable {
     /// The quarter it was logged in (14 Dec 2026; games with quarters only)
     /// — what splits a player's stats by quarter (GameQuarters).
     var period: Int? = nil
+    /// "THAT WAS EARLIER" (17 Dec 2026, the game camera): seconds the coach
+    /// moved this stat back after logging it late — `at` already holds the
+    /// moved time; this says it was moved (the film page lists it to check).
+    /// Optional key, written only when set; older builds ignore it.
+    var movedEarlier: Int? = nil
 
     private var stat: StatType {
         switch kind {

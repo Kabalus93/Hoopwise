@@ -461,6 +461,7 @@ struct StudentQuickPeepView: View {
                 ShootingProfileSection(studentId: student.id)
                 CustomTrackProfileSection(student: student)
                 AthleteMediaCard(studentId: student.id)
+                GameHighlightsCard(student: student)
             }
             .frame(maxWidth: .infinity)
             VStack(spacing: 16) {
@@ -505,6 +506,7 @@ struct StudentQuickPeepView: View {
                 ShootingProfileSection(studentId: student.id)
                 CustomTrackProfileSection(student: student)
                 AthleteMediaCard(studentId: student.id)
+                GameHighlightsCard(student: student)
 
                 if !insights.isEmpty {
                     insightsSection
@@ -535,6 +537,7 @@ struct StudentQuickPeepView: View {
             ShootingProfileSection(studentId: student.id)
             CustomTrackProfileSection(student: student)
             AthleteMediaCard(studentId: student.id)
+                GameHighlightsCard(student: student)
             
             // Coach notes (only show if has custom notes)
             if let notes = player?.coachNotes, !notes.isEmpty {

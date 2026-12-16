@@ -49,6 +49,7 @@ struct AthleteCard: View {
                         TeamPracticesRecordRow(memberId: student.id)
                         AthleteGuideRatingsSection(student: student)
                         AthleteMediaSection(student: student)
+                        AthleteGameHighlightsSection(student: student)
                         AthleteTeamWorkoutSection(student: student)
                         AthleteRemindersSection(student: student)
                         AthleteFamilySection(student: student, sheet: $sheet)

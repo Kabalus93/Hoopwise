@@ -1145,6 +1145,15 @@ struct LiveGameScoringView: View {
 
     private var lastActionBar: some View {
         HStack(spacing: 10) {
+            // The game camera is filming (17 Dec 2026).
+            if GameCameraController.shared.remoteRecording {
+                Label("REC", systemImage: "circle.fill")
+                    .font(.caption2.weight(.heavy))
+                    .foregroundStyle(.red)
+                    .labelStyle(.titleAndIcon)
+                    .accessibilityLabel(isChinese ? "比赛相机正在录像" : "The game camera is recording")
+                    .accessibilityIdentifier("live.camera")
+            }
             Text(lastActionText)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
@@ -1160,6 +1169,27 @@ struct LiveGameScoringView: View {
                 .accessibilityHint(isChinese ? "按住查看比赛记录" : "Hold for the game's history")
                 .accessibilityAction(named: isChinese ? "比赛记录" : "Game history") { showingHistory = true }
                 .accessibilityIdentifier("live.last")
+            // "THAT WAS EARLIER" (17 Dec 2026): the last stat was logged
+            // late — move it back so the game film's clip lands on the play.
+            if let last = game.events?.last {
+                Menu {
+                    ForEach(GameFilmEarlier.choices, id: \.self) { seconds in
+                        Button(isChinese ? "早 \(seconds) 秒" : "\(seconds) s earlier") {
+                            game.moveEarlier(event: last.basketId.uuidString, seconds: seconds)
+                            HapticFeedback.impact(.light)
+                        }
+                    }
+                } label: {
+                    Label(isChinese ? "更早" : "Earlier", systemImage: "clock.arrow.circlepath")
+                        .font(.subheadline.weight(.semibold))
+                        .labelStyle(.iconOnly)
+                        .frame(width: usesCourt ? 30 : 40, height: usesCourt ? 30 : 40)
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.circle)
+                .accessibilityLabel(isChinese ? "上一条其实更早" : "The last stat happened earlier")
+                .accessibilityIdentifier("live.earlier")
+            }
             Button(action: undoLast) {
                 Label(isChinese ? "撤销" : "Undo", systemImage: "arrow.uturn.backward")
                     .font(.subheadline.weight(.semibold))

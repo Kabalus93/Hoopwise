@@ -70,7 +70,10 @@ struct FilmStudyScreen: View {
             picked = []
             add(ids)
         }
-        .navigationDestination(item: $opened) { film in FilmCutScreen(filmId: film.id) }
+        .navigationDestination(item: $opened) { film in
+            // A game camera's film opens on its highlights (17 Dec 2026).
+            if film.game != nil { GameFilmScreen(filmId: film.id) } else { FilmCutScreen(filmId: film.id) }
+        }
         .navigationDestination(item: $openedReel) { reel in ReelScreen(reelId: reel.id) }
         .task { if !access && !films.isEmpty { access = await PhotoVault.requestAccess() } }
         #if DEBUG

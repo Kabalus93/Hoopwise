@@ -96,9 +96,19 @@ nonisolated struct FilmCut: Codable, Hashable, Identifiable, Sendable {
     var tags: [FilmTag] = []
     var result: FilmResult?
     var createdAt = Date()
+    /// GAME FILM (17 Dec 2026 — Models/GameFilm.swift): a highlight worked
+    /// out from the stats logged during the game. `event` = the key of the
+    /// first stat it shows, `players` = who it is credited to, `auto` = made
+    /// by the app, `edited` = the coach moved it since (never redone).
+    /// Optional keys, written only when set.
+    var event: String?
+    var players: [UUID]?
+    var auto: Bool?
+    var edited: Bool?
 
     init(id: UUID = UUID(), name: String = "", start: Double, end: Double, tags: [FilmTag] = [],
-         result: FilmResult? = nil, createdAt: Date = Date()) {
+         result: FilmResult? = nil, createdAt: Date = Date(), event: String? = nil, players: [UUID]? = nil,
+         auto: Bool? = nil, edited: Bool? = nil) {
         self.id = id
         self.name = name
         self.start = start
@@ -106,6 +116,10 @@ nonisolated struct FilmCut: Codable, Hashable, Identifiable, Sendable {
         self.tags = tags
         self.result = result
         self.createdAt = createdAt
+        self.event = event
+        self.players = players
+        self.auto = auto
+        self.edited = edited
     }
 
     init(from decoder: Decoder) throws {
@@ -117,9 +131,16 @@ nonisolated struct FilmCut: Codable, Hashable, Identifiable, Sendable {
         tags = (try? c.decodeIfPresent([FilmTag].self, forKey: .tags)) ?? []
         result = try? c.decodeIfPresent(FilmResult.self, forKey: .result)
         createdAt = (try? c.decodeIfPresent(Date.self, forKey: .createdAt)) ?? Date(timeIntervalSince1970: 0)
+        event = try? c.decodeIfPresent(String.self, forKey: .event)
+        players = try? c.decodeIfPresent([UUID].self, forKey: .players)
+        auto = try? c.decodeIfPresent(Bool.self, forKey: .auto)
+        edited = try? c.decodeIfPresent(Bool.self, forKey: .edited)
     }
 
     var length: Double { max(0, end - start) }
+
+    /// A highlight the app made from the game's stats.
+    var isAuto: Bool { auto == true }
 
     var trimmedName: String? {
         let t = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -142,9 +163,12 @@ nonisolated struct StudyFilm: Codable, Hashable, Identifiable, Sendable {
     var duration: Double = 0
     var cuts: [FilmCut] = []
     var createdAt = Date()
+    /// A game camera's film: the session it filmed and when (GameFilm.swift).
+    /// Optional key, written only when set.
+    var game: GameFilmInfo?
 
     init(id: UUID = UUID(), media: VaultPhoto, title: String, kind: FilmKind = .game, duration: Double = 0,
-         cuts: [FilmCut] = [], createdAt: Date = Date()) {
+         cuts: [FilmCut] = [], createdAt: Date = Date(), game: GameFilmInfo? = nil) {
         self.id = id
         self.media = media
         self.title = title
@@ -152,6 +176,7 @@ nonisolated struct StudyFilm: Codable, Hashable, Identifiable, Sendable {
         self.duration = duration
         self.cuts = cuts
         self.createdAt = createdAt
+        self.game = game
     }
 
     init(from decoder: Decoder) throws {
@@ -163,6 +188,7 @@ nonisolated struct StudyFilm: Codable, Hashable, Identifiable, Sendable {
         duration = (try? c.decodeIfPresent(Double.self, forKey: .duration)) ?? 0
         cuts = (try? c.decodeIfPresent([FilmCut].self, forKey: .cuts)) ?? []
         createdAt = (try? c.decodeIfPresent(Date.self, forKey: .createdAt)) ?? Date(timeIntervalSince1970: 0)
+        game = try? c.decodeIfPresent(GameFilmInfo.self, forKey: .game)
     }
 
     func cut(_ id: UUID) -> FilmCut? { cuts.first { $0.id == id } }

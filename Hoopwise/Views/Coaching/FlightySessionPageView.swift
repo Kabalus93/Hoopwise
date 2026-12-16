@@ -37,6 +37,8 @@ struct FlightySessionPageView: View {
     @State private var showingDeleteConfirmation = false
     @State private var showingSessionVersions = false
     @State private var showingClassPhotos = false
+    /// This device films the session (the game camera, 17 Dec 2026).
+    @State private var showingGameCamera = false
     @State private var showingSkipSheet = false
     @State private var skipReason: SkipReason = .holiday
     /// The student whose profile photo the leading swipe is retaking.
@@ -550,6 +552,15 @@ struct FlightySessionPageView: View {
                         }
                         .accessibilityIdentifier("session.photos")
 
+                        // The game camera (17 Dec 2026): this device films
+                        // the games — on the XbotGo Chameleon — while another
+                        // keeps score.
+                        Button(action: { showingGameCamera = true }) {
+                            Label(LocalizationManager.shared.currentLanguage == .chinese ? "比赛相机" : "Game Camera",
+                                  systemImage: "video.badge.waveform")
+                        }
+                        .accessibilityIdentifier("session.gameCamera")
+
                         // Recovery: every attendance mark, game change and
                         // overwrite keeps a copy (SessionVersionsSheet).
                         Button(action: { showingSessionVersions = true }) {
@@ -626,6 +637,14 @@ struct FlightySessionPageView: View {
         .sheet(isPresented: $showingClassPhotos) {
             SessionPhotosSheet(session: session).environmentObject(dataManager)
         }
+        .fullScreenCover(isPresented: $showingGameCamera) {
+            GameCameraScreen(session: session).environmentObject(dataManager)
+        }
+        // The scorer side of the game camera: find the device filming this
+        // session, and let whole-session recording follow its status.
+        .task(id: session.id) { GameCameraController.shared.watch(session.id) }
+        .onDisappear { GameCameraController.shared.unwatch(session.id) }
+        .onChange(of: session.status) { _, _ in GameCameraController.shared.sessionChanged(session) }
         .sheet(isPresented: $showingSkipSheet) {
             SkipSessionSheet(reason: $skipReason) {
                 skipSession(reason: skipReason)
