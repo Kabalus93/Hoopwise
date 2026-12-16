@@ -598,6 +598,20 @@ struct FlightyCoachProfileView: View {
             }
             .accessibilityIdentifier("profile.ratingPreset")
 
+            // What the back of a player card shows (15 Dec 2026).
+            NavigationLink {
+                CardBackSettingsView()
+                    .environmentObject(dataManager)
+            } label: {
+                HStack {
+                    Label(isChinese ? "球员卡背面" : "Player Card Back", systemImage: "rectangle.portrait.on.rectangle.portrait")
+                    Spacer()
+                    Text(CardBackStyle.current.title(chinese: isChinese)).foregroundStyle(.secondary)
+                }
+                .contentShape(Rectangle())
+            }
+            .accessibilityIdentifier("profile.cardBack")
+
             // How taps, holds and drags score on the iPad / Mac live game
             // (6 Dec 2026).
             NavigationLink {

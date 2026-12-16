@@ -34,15 +34,18 @@ enum ExportFiles {
 /// Keep each athlete's level colour behind a cut-out photo, or one colour for all.
 struct CardBackdropRow: View {
     @Binding var backdrop: CardBackdrop
+    /// On a Progress card the automatic colour is the class's (15 Dec 2026).
+    var back: CardBackStyle = .current
 
     var body: some View {
         HStack(spacing: 8) {
             Text(tr("Photo background", "照片背景"))
             Spacer()
-            Button(tr("Level Colour", "水平颜色")) { backdrop = .level }
+            Button(back == .progress ? tr("Class Colour", "班级颜色") : tr("Level Colour", "水平颜色")) { backdrop = .level }
                 .buttonStyle(.bordered)
                 .tint(backdrop == .level ? .accentColor : nil)
-                .help(tr("Each athlete's level colour, as in the app", "每位学员的水平颜色，和应用里一样"))
+                .help(back == .progress ? tr("Each athlete's class colour", "每位学员的班级颜色")
+                                        : tr("Each athlete's level colour, as in the app", "每位学员的水平颜色，和应用里一样"))
             ForEach(PhotoPalette.all, id: \.self) { hex in
                 Button { backdrop = .color(hex) } label: {
                     Circle().fill(Color(hex: hex)).frame(width: 18, height: 18)
@@ -147,6 +150,8 @@ struct PlayerCardSheet: View {
 
     @State private var month = AthleteCardFacts.monthChoices().first ?? Date()
     @State private var backdrop: CardBackdrop = .level
+    @State private var back = CardBackStyle.current
+    @State private var highlight: String?
     @State private var coachLine = ""
     @State private var copies = 1
     @State private var exporting: Export?
@@ -158,7 +163,8 @@ struct PlayerCardSheet: View {
     private var student: Student? { data.students.first { $0.id == studentId } }
 
     private var card: AthleteCardFacts? {
-        student.map { data.athleteCard(for: $0, coachLine: coachLine, backdrop: backdrop, period: .month(month), shared: true) }
+        student.map { data.athleteCard(for: $0, coachLine: coachLine, backdrop: backdrop, period: .month(month), shared: true,
+                                       back: back, highlightId: highlight) }
     }
     private var stem: String {
         "\(student?.primaryDisplayName ?? "Athlete") card \(AthleteCardMonth.label(month, chinese: false))"
@@ -176,7 +182,9 @@ struct PlayerCardSheet: View {
                         ForEach(AthleteCardFacts.monthChoices(), id: \.self) { Text(AthleteCardMonth.label($0, chinese: zh)).tag($0) }
                     }
                     .accessibilityIdentifier("cardPrint.month")
-                    CardBackdropRow(backdrop: $backdrop)
+                    CardBackPicker(back: $back, chinese: zh)
+                    if back == .progress, let card { CardHighlightPicker(card: card, picked: $highlight, chinese: zh) }
+                    CardBackdropRow(backdrop: $backdrop, back: back)
                     TextField(tr("A word from the coach", "教练寄语"), text: $coachLine, prompt: Text(tr("Not stored — on this card only", "不保存——只印在这张卡上")))
                         .accessibilityIdentifier("athleteCard.coachLine")
                 }
@@ -209,7 +217,7 @@ struct PlayerCardSheet: View {
                 month = choices.first { Calendar.current.isDate($0, equalTo: shown, toGranularity: .month) } ?? choices.first ?? month
             }
         }
-        .task(id: "\(coachLine)|\(month.timeIntervalSince1970)|\(String(describing: backdrop))") { makeImage() }
+        .task(id: "\(coachLine)|\(month.timeIntervalSince1970)|\(String(describing: backdrop))|\(back.rawValue)|\(highlight ?? "")") { makeImage() }
         .fileExporter(isPresented: Binding(get: { exporting != nil }, set: { if !$0 { exporting = nil } }),
                       document: DataDocument(data: exporting?.data ?? Data()),
                       contentType: exporting?.type ?? .png, defaultFilename: exporting?.name) { result in
@@ -257,6 +265,7 @@ struct ClassCardsSheet: View {
     /// One month for the whole sheet: through the 7th, the month just ended.
     @State private var month = AthleteCardFacts.cardMonth(for: Date()).lowerBound
     @State private var backdrop: CardBackdrop = .level
+    @State private var back = CardBackStyle.current
     @State private var only = CardPrint.only
     @State private var unticked = Set<UUID>()
     @State private var copies = 1
@@ -269,6 +278,7 @@ struct ClassCardsSheet: View {
     private var selection: CardPrint.Selection {
         var s = CardPrint.Selection.make(cards: cards, only: only, unticked: unticked, copies: copies)
         s.month = month
+        s.back = back
         return s
     }
     private var title: String {
@@ -285,7 +295,8 @@ struct ClassCardsSheet: View {
                         ForEach(AthleteCardFacts.monthChoices(), id: \.self) { Text(AthleteCardMonth.label($0, chinese: zh)).tag($0) }
                     }
                     .accessibilityIdentifier("cardPrint.month")
-                    CardBackdropRow(backdrop: $backdrop)
+                    CardBackPicker(back: $back, chinese: zh)
+                    CardBackdropRow(backdrop: $backdrop, back: back)
                 }
                 Section(tr("Only athletes who", "只印")) {
                     ForEach(CardPrint.Only.allCases) { o in
@@ -347,7 +358,7 @@ struct ClassCardsSheet: View {
         }
         .frame(width: 620, height: 760)
         .navigationTitle(title)
-        .task(id: "\(month.timeIntervalSince1970)|\(String(describing: backdrop))") { load() }
+        .task(id: "\(month.timeIntervalSince1970)|\(String(describing: backdrop))|\(back.rawValue)") { load() }
         .fileExporter(isPresented: Binding(get: { exporting != nil }, set: { if !$0 { exporting = nil } }),
                       document: DataDocument(data: exporting ?? Data()), contentType: .pdf,
                       defaultFilename: "\(title) player cards \(AthleteCardMonth.label(month, chinese: false)).pdf") { result in
@@ -360,9 +371,9 @@ struct ClassCardsSheet: View {
 
     private func load() {
         if let programId, let program = data.programs.first(where: { $0.id == programId }) {
-            cards = data.athleteCards(forProgram: program, backdrop: backdrop, month: month)
+            cards = data.athleteCards(forProgram: program, backdrop: backdrop, month: month, back: back)
         } else if let sessionId, let session = data.sessionEvents.first(where: { $0.id == sessionId }) {
-            cards = data.athleteCards(forSession: session, backdrop: backdrop, month: month)
+            cards = data.athleteCards(forSession: session, backdrop: backdrop, month: month, back: back)
         }
     }
 

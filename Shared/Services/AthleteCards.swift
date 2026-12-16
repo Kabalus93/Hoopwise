@@ -7,7 +7,10 @@ import SwiftUI
 /// (20 Nov 2026, Luther: the level colour is shown in the app; before sharing
 /// or printing the coach chooses to keep it or pick one colour).
 enum CardBackdrop: Equatable {
-    /// Each athlete's skill level colour (in the card's program).
+    /// Each athlete's skill level colour (in the card's program) on a class
+    /// comparison card; the CLASS'S colour on a Progress card (15 Dec 2026:
+    /// kids learn which colour means "best", and the Progress card compares
+    /// them with nobody).
     case level
     /// One colour for every card.
     case color(String)
@@ -22,14 +25,15 @@ extension DataManager {
     func athleteCard(for original: Student, coachLine: String = "", backdrop: CardBackdrop = .level,
                      levelProgram: UUID? = nil, now: Date = Date(),
                      period: AthleteCardFacts.Period = .live,
-                     blend: SkillBlend.ClassBlend? = nil, shared: Bool = false) -> AthleteCardFacts {
+                     blend: SkillBlend.ClassBlend? = nil, shared: Bool = false,
+                     back: CardBackStyle = .current, highlightId: String? = nil) -> AthleteCardFacts {
         let student = withStoredFace(original).showingDrawnFace(in: shared ? .cardShared : .cardInApp)
         // The athlete's own organization's name and logo (ORGANIZATIONS.md).
         let organization = organizationScope.of(student)
         let academy = ProgramGuideStore.academyName(for: organization).trimmingCharacters(in: .whitespacesAndNewlines)
         let backdropHex: String
         switch backdrop {
-        case .level: backdropHex = photoBackdropHex(for: student.id, program: levelProgram)
+        case .level: backdropHex = automaticBackdropHex(for: student, back: back, program: levelProgram)
         case .color(let hex): backdropHex = hex
         }
         // The class's blend the levels were built from (classBlends), when it
@@ -43,9 +47,29 @@ extension DataManager {
             student: student, players: players, programs: programs, sessions: sessionEvents, drills: drills,
             categoryHex: ageCategory(for: student)?.colorHex ?? "#007AFF",
             coach: coach.name, academy: academy, coachLine: coachLine, backdropHex: backdropHex,
-            blend: cached, now: now, period: period)
+            blend: cached, now: now, period: period, back: back)
         facts.organizationId = organization
+        facts.highlightId = highlightId
         return facts
+    }
+
+    /// What goes behind a cut-out photo when the coach keeps the automatic
+    /// colour: the skill level on a class comparison card, the class's own
+    /// colour on a Progress card.
+    func automaticBackdropHex(for student: Student, back: CardBackStyle = .current, program: UUID? = nil) -> String {
+        guard back == .progress else { return photoBackdropHex(for: student.id, program: program) }
+        let chosen = program.flatMap { id in programs.first { $0.id == id } }
+            ?? student.programId.flatMap { id in programs.first { $0.id == id } }
+            ?? AthleteCardFacts.comparisonClass(of: student, in: programs)
+        return chosen?.colorHex ?? ageCategory(for: student)?.colorHex ?? "#007AFF"
+    }
+
+    /// The organization's card back (one for both organizations).
+    func setCardBackStyle(_ style: CardBackStyle) {
+        guard CardBackStyle.current != style else { return }
+        var identity = OrganizationStore.homeIdentity
+        identity.cardBack = style == .progress ? "" : style.rawValue
+        saveOrganization(identity, logo: OrganizationStore.entry(for: OrganizationStore.recordId).logoData)
     }
 
     /// The class an athlete's card is compared with (as AthleteCardFacts picks it).
@@ -67,7 +91,7 @@ extension DataManager {
     /// A sheet's cards are all ONE month: the one chosen, else the month just
     /// ended through the 7th.
     func athleteCards(forSession session: SessionEvent, backdrop: CardBackdrop = .level,
-                      month: Date? = nil) -> [AthleteCardFacts] {
+                      month: Date? = nil, back: CardBackStyle = .current) -> [AthleteCardFacts] {
         var ids = AttendanceMath.expectedIds(of: session, programs: programs)
         for id in session.actualAttendeeIds + session.excusedAbsences + session.unexcusedAbsences where !ids.contains(id) {
             ids.append(id)
@@ -75,12 +99,12 @@ extension DataManager {
         return ids.compactMap { id in students.first { $0.id == id } }
             .sorted { $0.primaryDisplayName < $1.primaryDisplayName }
             .map { athleteCard(for: $0, backdrop: backdrop, levelProgram: session.programId,
-                               period: month.map { .month($0) } ?? .byDate, shared: true) }
+                               period: month.map { .month($0) } ?? .byDate, shared: true, back: back) }
     }
 
     /// Cards for a program's enrolled athletes.
     func athleteCards(forProgram program: Program, backdrop: CardBackdrop = .level,
-                      month: Date? = nil) -> [AthleteCardFacts] {
+                      month: Date? = nil, back: CardBackStyle = .current) -> [AthleteCardFacts] {
         let blend = skillBlend(for: program)
         return program.enrolledStudentIds.compactMap { id in students.first { $0.id == id } }
             .sorted { $0.primaryDisplayName < $1.primaryDisplayName }
@@ -89,7 +113,7 @@ extension DataManager {
             .map { student in
                 athleteCard(for: student, backdrop: backdrop, levelProgram: program.id,
                             period: month.map { .month($0) } ?? .byDate,
-                            blend: cardProgramId(of: student) == program.id ? blend : nil, shared: true)
+                            blend: cardProgramId(of: student) == program.id ? blend : nil, shared: true, back: back)
             }
     }
 }
@@ -103,3 +127,59 @@ enum AthleteCardMonth {
     }
 }
 
+
+// MARK: - Choosing the back
+
+/// Progress | Class comparison, with what the choice means under it. Used by
+/// the class print setup and one athlete's share sheet (both apps); the
+/// organization's choice in Settings is where it starts.
+struct CardBackPicker: View {
+    @Binding var back: CardBackStyle
+    var chinese = LocalizationManager.shared.currentLanguage == .chinese
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(chinese ? "卡片背面" : "Card back")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+            Picker(chinese ? "卡片背面" : "Card back", selection: $back) {
+                ForEach(CardBackStyle.allCases) { Text($0.title(chinese: chinese)).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .accessibilityIdentifier("cardPrint.back")
+            Text(back.summary(chinese: chinese))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// The month's highlight on one athlete's Progress card: the app's pick, or
+/// any other true thing about this month the coach would rather print.
+struct CardHighlightPicker: View {
+    let card: AthleteCardFacts
+    @Binding var picked: String?
+    var chinese = LocalizationManager.shared.currentLanguage == .chinese
+
+    var body: some View {
+        let choices = card.progress?.items.filter(\.thisMonth) ?? []
+        if choices.count > 1 {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(chinese ? "本月亮点" : "This month's highlight")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Picker(chinese ? "本月亮点" : "This month's highlight", selection: Binding(
+                    get: { card.highlight?.id ?? "" }, set: { picked = $0 })) {
+                    ForEach(choices) { Text($0.short).tag($0.id) }
+                }
+                .pickerStyle(.menu)
+                .labelsHidden()
+                .accessibilityIdentifier("athleteCard.highlight")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}

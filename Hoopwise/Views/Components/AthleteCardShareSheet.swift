@@ -11,6 +11,8 @@ struct AthleteCardShareSheet: View {
     @State private var showingPrintOptions = false
     @State private var coachLine = ""
     @State private var backdrop: CardBackdrop = .level
+    @State private var back = CardBackStyle.current
+    @State private var highlight: String?
     @State private var shareItems: [Any]?
     @State private var working = false
     @State private var problem: String?
@@ -20,7 +22,8 @@ struct AthleteCardShareSheet: View {
     @State private var month: Date?
     private var card: AthleteCardFacts {
         dataManager.athleteCard(for: student, coachLine: coachLine, backdrop: backdrop,
-                                period: month.map { .month($0) } ?? .live, shared: true)
+                                period: month.map { .month($0) } ?? .live, shared: true,
+                                back: back, highlightId: highlight)
     }
     /// Only a cut-out photo has a background to choose.
     private var photoIsCutOut: Bool { card.backdropHex != nil }
@@ -32,9 +35,16 @@ struct AthleteCardShareSheet: View {
                     preview
                     CardMonthPicker(month: Binding(get: { month ?? card.month }, set: { month = $0 }))
                         .frame(maxWidth: 620)
+                    CardBackPicker(back: $back)
+                        .frame(maxWidth: 620)
+                    if back == .progress {
+                        CardHighlightPicker(card: card, picked: $highlight)
+                            .frame(maxWidth: 620)
+                    }
                     if photoIsCutOut {
                         CardBackdropPicker(backdrop: $backdrop,
-                                           levelHex: dataManager.photoBackdropHex(for: student.id))
+                                           levelHex: dataManager.automaticBackdropHex(for: student, back: back),
+                                           back: back)
                             .frame(maxWidth: 620)
                     }
                     VStack(alignment: .leading, spacing: 6) {
@@ -74,8 +84,8 @@ struct AthleteCardShareSheet: View {
                     }
                     .accessibilityIdentifier("athleteCard.printOptions")
                     .sheet(isPresented: $showingPrintOptions) { CardPrintOptionsSheet() }
-                    Text(isChinese ? "卡片只显示应用里记录的内容：本月到课、比赛数据和所上课程的训练重点。"
-                                   : "The card shows only what the app has recorded: this month's sessions, game stats and what their sessions worked on.")
+                    Text(isChinese ? "卡片只显示应用里记录的内容：到课、比赛数据、评估和所上课程的训练重点。"
+                                   : "The card shows only what the app has recorded: sessions, game stats, evaluations and what their sessions worked on.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -201,8 +211,11 @@ struct CardMonthPicker: View {
 /// written (the card goes to the child and parents).
 struct CardBackdropPicker: View {
     @Binding var backdrop: CardBackdrop
-    /// This athlete's level colour (or one per athlete on a print sheet: nil).
+    /// This athlete's automatic colour (or one per athlete on a print sheet: nil).
     var levelHex: String?
+    /// The back the card has: on a Progress card the automatic colour is the
+    /// class's, not the level's.
+    var back: CardBackStyle = .current
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
@@ -220,7 +233,8 @@ struct CardBackdropPicker: View {
                             } else {
                                 Image(systemName: "circle.hexagongrid.fill").font(.title3)
                             }
-                            Text(isChinese ? "保留水平颜色" : "Keep level colour")
+                            Text(back == .progress ? (isChinese ? "班级颜色" : "Class colour")
+                                                   : (isChinese ? "保留水平颜色" : "Keep level colour"))
                                 .font(.subheadline.weight(.semibold))
                         }
                         .padding(.horizontal, 12).frame(minHeight: 40)
@@ -419,44 +433,101 @@ struct CardPrintOptionsSheet: View {
     }
 }
 
-/// THE PRINT SETUP for a class's or a program's cards: who gets a card, what
-/// goes behind the cut-out photos, and how the sheet is printed.
+/// THE PRINT SETUP for a class's or a program's cards (16 Dec 2026, Luther:
+/// "give me control over [the back] here … improve this page so that it
+/// doesn't get messy with the options we add"). One page in three parts:
+/// THE CARD (a live preview of the cards that will print — paged with ‹ › —
+/// then the month, the back and the photo colour), WHO GETS A CARD, and
+/// PRINTING — the printer settings, set once for a print shop, folded into one
+/// row that opens their own page. New per-print choices go under The card;
+/// new printer settings go on the Printing page.
 struct CardBackdropSheet: View {
     @Environment(\.dismiss) private var dismiss
-    /// The roster's cards (the session's or the program's), read when the
-    /// sheet opens — what the "who" choices count.
-    let cards: (Date) -> [AthleteCardFacts]
+    /// The roster's cards (the session's or the program's) for a month and a
+    /// back — what the "who" choices count and the preview shows.
+    let cards: (Date, CardBackStyle) -> [AthleteCardFacts]
     let onChoose: (CardBackdrop, CardPrint.Selection) -> Void
     /// The month every card on the sheet is for.
     @State private var month = AthleteCardFacts.cardMonth(for: Date()).lowerBound
     @State private var backdrop: CardBackdrop = .level
+    @State private var back = CardBackStyle.current
     @State private var roster: [AthleteCardFacts] = []
     @State private var only = CardPrint.only
     @State private var unticked: Set<UUID> = []
     @State private var copies = 1
+    /// Which of the cards to print the preview shows.
+    @State private var previewIndex = 0
+    /// The printer settings in a few words, read again on coming back.
+    @State private var printingSummary = ""
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var selection: CardPrint.Selection {
         var chosen = CardPrint.Selection.make(cards: roster, only: only, unticked: unticked, copies: copies)
         chosen.month = month
+        chosen.back = back
         return chosen
+    }
+    /// The cards that will print (else the whole roster, so there is always
+    /// something to look at).
+    private var previewCards: [AthleteCardFacts] {
+        let chosen = roster.filter { selection.ids.contains($0.studentId) }
+        return chosen.isEmpty ? roster : chosen
     }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    CardMonthPicker(month: $month)
-                    CardPrintWho(cards: roster, only: $only, unticked: $unticked, copies: $copies)
-                    Divider()
-                    Text(isChinese ? "抠图照片的背景用什么颜色？" : "What colour goes behind the cut-out photos?")
-                        .font(.headline)
-                    CardBackdropPicker(backdrop: $backdrop, levelHex: nil)
-                    Divider()
-                    CardPrintOptions()
+                VStack(alignment: .leading, spacing: 22) {
+                    PrintSetupSection(isChinese ? "卡片" : "The card") {
+                        preview
+                        PrintSetupDivider()
+                        CardMonthPicker(month: $month)
+                        PrintSetupDivider()
+                        CardBackChoice(back: $back)
+                        PrintSetupDivider()
+                        CardBackdropPicker(backdrop: $backdrop, levelHex: nil, back: back)
+                    }
+                    PrintSetupSection(isChinese ? "给谁打印" : "Who gets a card") {
+                        CardPrintWho(cards: roster, only: $only, unticked: $unticked, copies: $copies, titled: false)
+                    }
+                    PrintSetupSection(isChinese ? "打印" : "Printing") {
+                        NavigationLink {
+                            ScrollView { CardPrintOptions().padding(20) }
+                                .filmRoomPage()
+                                .navigationTitle(isChinese ? "打印设置" : "Printing")
+                                .navigationBarTitleDisplayMode(.inline)
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "printer")
+                                    .font(.title3)
+                                    .foregroundStyle(Color.accentColor)
+                                    .frame(width: 28)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(isChinese ? "打印机与打印店说明" : "Printer and print shop")
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(.primary)
+                                    Text(printingSummary)
+                                        .font(.footnote)
+                                        .foregroundStyle(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                Spacer(minLength: 8)
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(.tertiary)
+                            }
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("cardPrint.printing")
+                    }
                 }
                 .padding(20)
+                .frame(maxWidth: 680)
+                .frame(maxWidth: .infinity)
             }
+            .filmRoomPage()
             .navigationTitle(isChinese ? "打印球员卡" : "Print player cards")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -472,11 +543,196 @@ struct CardBackdropSheet: View {
                     .accessibilityIdentifier("cardBackdrop.print")
                 }
             }
+            .onAppear { printingSummary = Self.printingWords(chinese: isChinese) }
         }
         .presentationDetents([.large])
-        .onAppear { if roster.isEmpty { roster = cards(month) } }
-        .onChange(of: month) { _, value in roster = cards(value) }
+        // Read after the tap has drawn (a class's cards take a moment), so
+        // the month or back chosen shows at once.
+        .task(id: "\(month.timeIntervalSince1970)|\(back.rawValue)") {
+            await Task.yield()
+            roster = cards(month, back)
+        }
         .onChange(of: only) { _, value in CardPrint.only = value }
+    }
+
+    // MARK: Preview
+
+    /// The front and back of one card as it will print, with ‹ name › to go
+    /// through the others. The photo colour picked is laid on at once.
+    private var preview: some View {
+        let list = previewCards
+        let index = list.isEmpty ? 0 : min(previewIndex, list.count - 1)
+        return VStack(spacing: 10) {
+            if list.indices.contains(index) {
+                let card = withBackdrop(list[index])
+                GeometryReader { proxy in
+                    let natural = CGSize(width: AthleteCardLayout.size.width * 2 + AthleteCardSpread.gap * 3,
+                                         height: AthleteCardLayout.size.height + AthleteCardSpread.gap * 2)
+                    let scale = min(1, proxy.size.width / natural.width)
+                    AthleteCardSpread(card: card)
+                        .scaleEffect(scale, anchor: .topLeading)
+                        .frame(width: natural.width * scale, height: natural.height * scale, alignment: .topLeading)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .aspectRatio((AthleteCardLayout.size.width * 2 + AthleteCardSpread.gap * 3)
+                             / (AthleteCardLayout.size.height + AthleteCardSpread.gap * 2), contentMode: .fit)
+                .accessibilityElement()
+                .accessibilityLabel(isChinese ? "球员卡预览" : "Player card preview")
+                .accessibilityIdentifier("cardPrint.preview")
+                HStack(spacing: 12) {
+                    previewStep("chevron.left", enabled: index > 0) { previewIndex = index - 1 }
+                        .accessibilityIdentifier("cardPrint.preview.previous")
+                    VStack(spacing: 1) {
+                        Text(list[index].name)
+                            .font(.subheadline.weight(.semibold))
+                            .lineLimit(1)
+                        Text("\(index + 1) / \(list.count)")
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                    previewStep("chevron.right", enabled: index < list.count - 1) { previewIndex = index + 1 }
+                        .accessibilityIdentifier("cardPrint.preview.next")
+                }
+            } else {
+                Text(isChinese ? "没有可打印的球员" : "No athletes to print")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, minHeight: 120)
+            }
+        }
+    }
+
+    /// The card with the photo colour picked here (the roster is read with
+    /// the automatic colour; only a cut-out photo has one to change).
+    private func withBackdrop(_ card: AthleteCardFacts) -> AthleteCardFacts {
+        guard case .color(let hex) = backdrop, card.backdropHex != nil else { return card }
+        var shown = card
+        shown.backdropHex = hex
+        return shown
+    }
+
+    private func previewStep(_ symbol: String, enabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.subheadline.weight(.bold))
+                .frame(width: 40, height: 36)
+                .background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.3)
+    }
+
+    /// "Short edge · dashed lines across the sheet · backs moved 1 mm right"
+    static func printingWords(chinese zh: Bool) -> String {
+        var parts = [CardPrint.flip.title(chinese: zh), CardPrint.cutGuide.title(chinese: zh)]
+        let shift = CardPrint.backShift
+        if shift == .zero {
+            parts.append(zh ? "背面未移动" : "backs not moved")
+        } else {
+            parts.append(zh ? "背面已移动" : "backs moved")
+        }
+        if CardPrint.lighten != .off { parts.append(CardPrint.lighten.title(chinese: zh)) }
+        return parts.joined(separator: " · ")
+    }
+}
+
+/// One part of the print setup: a caps heading over a quiet rounded panel.
+struct PrintSetupSection<Content: View>: View {
+    let title: String
+    @ViewBuilder let content: Content
+    init(_ title: String, @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title.uppercased())
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .padding(.leading, 4)
+            VStack(alignment: .leading, spacing: 14) { content }
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.filmCard, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+    }
+}
+
+struct PrintSetupDivider: View {
+    var body: some View { Divider().padding(.horizontal, -16) }
+}
+
+/// THE BACK OF THE CARD as two choices side by side, each saying what it
+/// shows; the organization's choice (Settings) is where it starts, and the
+/// choice here is for this print only.
+struct CardBackChoice: View {
+    @Binding var back: CardBackStyle
+    private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(isChinese ? "卡片背面" : "Card back")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: 10) { tiles }
+                VStack(spacing: 10) { tiles }
+            }
+            if back != CardBackStyle.current {
+                Text(isChinese ? "只用于这次打印；默认背面在 设置 → 教练 → 球员卡背面。"
+                               : "For this print only — the usual back is set in Settings → Coaching → Player Card Back.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("cardPrint.back")
+    }
+
+    @ViewBuilder private var tiles: some View {
+        tile(.progress, symbol: "chart.line.uptrend.xyaxis",
+             line: isChinese ? "本月亮点、技能的过去与现在、进步。只和自己比。"
+                             : "This month's highlight, skills then and now, progress. Only against their own past.")
+        tile(.comparison, symbol: "person.3",
+             line: isChinese ? "技能图与本班平均比较，亮点以“本组前 N%”表示。"
+                             : "Skills against the class average, strengths as \"top N% of the group\".")
+    }
+
+    private func tile(_ style: CardBackStyle, symbol: String, line: String) -> some View {
+        let on = back == style
+        return Button { back = style } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 8) {
+                    Image(systemName: symbol)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(on ? Color.accentColor : Color.secondary)
+                    Text(style.title(chinese: isChinese))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Spacer(minLength: 4)
+                    Image(systemName: on ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(on ? Color.accentColor : Color.secondary.opacity(0.5))
+                }
+                Text(line)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(12)
+            .frame(minWidth: 240, maxWidth: .infinity, alignment: .topLeading)
+            .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(on ? Color.accentColor.opacity(0.08) : Color.primary.opacity(0.04)))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(on ? Color.accentColor : Color.clear, lineWidth: 1.5))
+            .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
+        .accessibilityIdentifier("cardPrint.back.\(style.rawValue)")
     }
 }
 
@@ -493,10 +749,13 @@ struct CardPrintWho: View {
     @Binding var unticked: Set<UUID>
     @Binding var copies: Int
     @State private var showsNames: Bool
+    /// "Who gets a card" over the summary (off where a section names it).
+    var titled = true
 
     init(cards: [AthleteCardFacts], only: Binding<Set<CardPrint.Only>>, unticked: Binding<Set<UUID>>,
-         copies: Binding<Int>, namesOpen: Bool = false) {
+         copies: Binding<Int>, namesOpen: Bool = false, titled: Bool = true) {
         self.cards = cards
+        self.titled = titled
         _only = only
         _unticked = unticked
         _copies = copies
@@ -527,8 +786,10 @@ struct CardPrintWho: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(isChinese ? "给谁打印" : "Who gets a card")
-                    .font(.headline)
+                if titled {
+                    Text(isChinese ? "给谁打印" : "Who gets a card")
+                        .font(.headline)
+                }
                 Text(summary)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(selection.ids.isEmpty ? Color.red : Color.accentColor)

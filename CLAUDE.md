@@ -4716,6 +4716,66 @@ with a coach's word). NOT seen in the app, on paper, or with Frank's data.
 Tests: AthleteCardWorkoutTests (TEST_RUNNER_HOOPWISE_RENDER_CARDS=1 writes
 the samples).
 
+## The card's back as a feel-good place: Progress | Class comparison (15 Dec 2026, Luther)
+"I want the back of the card to be a feel good place. I realize that kids
+compare to each other … the option to have the current state at the back of
+the card or showing the kid's improvements and something particular about them
+that stood out." He took every recommendation ("go with recommendations").
+- TWO BACKS: `CardBackStyle` (Services/AthleteProgress.swift) .progress (THE
+  DEFAULT) | .comparison (the back as it was: the class-average octagon, "top
+  N%" strengths). ONE PER ORGANIZATION, on the home identity record like the
+  rating preset (`OrganizationIdentity.cardBack`, "" = progress; no schema
+  change; an older build that saves the organization drops the key → back to
+  Progress). Writer `setCardBackStyle`. Settings: Profile → Coaching → Player
+  Card Back (`profile.cardBack` → CardBackSettingsView, rows `cardBack.<raw>`);
+  Mac Settings → Coaching (`settings.cardBack`). Changed for ONE print: the
+  class print setup (`CardBackPicker`, `cardPrint.back` — one back for the
+  whole sheet, `CardPrint.Selection.back`) and one athlete's share sheet (both
+  apps). The card in the app follows the organization's choice.
+- THE PROGRESS BACK (AthleteCardBack.progressContent), top to bottom: THIS
+  MONTH'S HIGHLIGHT (one ruled line, the figure large in the class colour);
+  SKILLS · THEN AND NOW (the first evaluation dashed, today filled — zoomed so a
+  point shows; until there are two evaluations with four shared skills, "What
+  we worked on"); PROGRESS (two ruled lines; one running line beside a coach's
+  word); the coach's word; the academy. A private client's shot-chart back is
+  unchanged in both styles (it was always against their own past).
+- WHAT IT SAYS (`AthleteProgress.make`, pure): a NEW BEST in a game this month
+  (≥ 3 earlier games; floors pts 4 · reb 3 · ast/stl/blk 2), a FIRST (points,
+  assist, games), a GUIDE rung now "most of the time" or starting to, a TRACKED
+  drill first → latest (shares +10 points, others +10 %), a SKILL rating that
+  rose since the first evaluation (top two), a game number on the rise (this
+  month vs before: +0.5 and +25 %), Player of the session this month, every
+  session this month (≥ 4), and the strengths that compare with nobody
+  (`AthleteStrengths.Strength.ranked` = false). Nothing yet → "N sessions this
+  month". THE HIGHLIGHT = the strongest item from the card's month; the coach
+  can pick another on the share sheet (`CardHighlightPicker`,
+  `athleteCard.highlight`, `AthleteCardFacts.highlightId`; never stored).
+- RULES: nothing compared with anyone (no percentile, no class average, no
+  level name); nothing that went down is printed — a skill rated lower than at
+  the first evaluation draws at today's value on both lines, so the shape never
+  shrinks; a fallen result is simply not said.
+- THE PHOTO'S COLOUR: on a Progress card the automatic backdrop behind a
+  cut-out is the CLASS'S colour, not the skill level's (kids learn which colour
+  means "best") — `automaticBackdropHex`; the picker says "Class colour".
+- KNOWN: evaluation history began 25 Nov 2026, so most athletes have one
+  evaluation and get "What we worked on" until the next round.
+- THE CLASS PRINT SETUP REORGANISED (16 Dec 2026, Luther, iPad screenshots:
+  "give me control over [the back] here … improve this page so that it doesn't
+  get messy with the option we add"). CardBackdropSheet is three sections
+  (`PrintSetupSection`: caps heading over a quiet panel, ≤ 680 pt): THE CARD —
+  a live PREVIEW of the cards that will print (front | back, ‹ name n / N ›,
+  `cardPrint.preview`, `.previous` / `.next`; the photo colour picked is laid
+  on at once), Card month, CARD BACK as two tiles (`CardBackChoice`,
+  `cardPrint.back.progress` / `.comparison`; "for this print only" when it
+  differs from Settings), Photo background; WHO GETS A CARD (CardPrintWho
+  `titled: false`); PRINTING — ONE row (`cardPrint.printing`: "Short edge ·
+  Dashed … · backs not moved") that opens the printer settings and the print
+  shop's notes on their own page. New per-print choices go under The card,
+  printer settings on the Printing page. The roster is read again when the
+  month or the back changes (`cards: (Date, CardBackStyle)`).
+Tests: AthleteProgressTests (TEST_RUNNER_HOOPWISE_RENDER_CARDS=1 writes sample
+backs, both styles, with and without a coach's word).
+
 ## Who gets a card: the class print setup (1 Dec 2026, Luther)
 "On the printing setup page let me select things like: only print for student
 that have game data, or that attended at least a session this month, or a

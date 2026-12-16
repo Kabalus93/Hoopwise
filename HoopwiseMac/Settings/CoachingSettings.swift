@@ -10,6 +10,7 @@ struct CoachingSettings: View {
         Form {
             OrganizationsSection()
             RatingPresetSection()
+            CardBackSection()
             GameScoringSection()
             PhaseTemplatesSection()
         }
@@ -276,6 +277,37 @@ struct OrganizationIdentityEditor: View {
         let ns = NSColor(color).usingColorSpace(.sRGB) ?? .black
         func c(_ v: CGFloat) -> Int { Int((max(0, min(1, v)) * 255).rounded()) }
         return String(format: "#%02X%02X%02X", c(ns.redComponent), c(ns.greenComponent), c(ns.blueComponent))
+    }
+}
+
+// MARK: - Player card back (15 Dec 2026)
+
+private struct CardBackSection: View {
+    @EnvironmentObject private var data: DataManager
+    @State private var chosen = CardBackStyle.current
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    var body: some View {
+        Section {
+            Picker(tr("Back", "背面"), selection: Binding(get: { chosen }, set: { chosen = $0; data.setCardBackStyle($0) })) {
+                ForEach(CardBackStyle.allCases) { style in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(style.title(chinese: zh))
+                        Text(style.summary(chinese: zh)).font(.caption).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .tag(style)
+                }
+            }
+            .pickerStyle(.radioGroup)
+            .labelsHidden()
+            .accessibilityIdentifier("settings.cardBack")
+        } header: {
+            Text(tr("Player Card Back", "球员卡背面"))
+        } footer: {
+            Text(tr("One back for the whole organization. You can still change it when printing a class or sharing one card.",
+                    "整个机构用同一种背面。打印全班或分享单张时仍可改。"))
+        }
     }
 }
 

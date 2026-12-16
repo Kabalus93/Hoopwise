@@ -344,7 +344,206 @@ struct AthleteCardBack: View {
 
     private var accent: Color { Color(hex: card.accentHex) }
 
+    /// The Progress back (15 Dec 2026) — except for a private client with
+    /// shots, whose shot chart back was always against their own past.
+    private var showsProgress: Bool {
+        card.backStyle == .progress && card.progress != nil && card.workout?.hasShots != true
+    }
+
     var body: some View {
+        Group {
+            if showsProgress { progressContent } else { comparisonContent }
+        }
+        // The academy stands at the card's foot on its own (17 Nov 2026,
+        // Luther: no coach name, no HoopWise credit) — not as the stack's
+        // last line: there a spacer and two gaps came with it, and a card
+        // with two strengths ran 16 points past its margins.
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .padding(.bottom, card.academy.isEmpty ? 0 : 18)
+        .overlay(alignment: .bottom) {
+            if !card.academy.isEmpty {
+                Text(card.academy)
+                    .withAcademyLogo(14, spacing: 5)
+                    .environment(\.academyOrganization, card.organizationId)
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(AthleteCardStyle.label)
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        // ROOM AT THE EDGES (2 Dec 2026): a duplex machine prints the back a
+        // millimetre or so off its front, and the card is cut by its front.
+        // The back's content therefore stays 4.6 mm (26 points) inside the
+        // cut at the sides and top and 4.2 mm at the foot — it was 3.5 and
+        // 2.8 — so a back that sits off keeps a margin all round.
+        .padding(.horizontal, AthleteCardLayout.backInset)
+        .padding(.top, 24)
+        .padding(.bottom, 24)
+        .frame(width: AthleteCardLayout.size.width, height: AthleteCardLayout.size.height)
+        .background { AthleteCardStyle.stock.padding(-edge.bleed) }
+        .cardOutline(edge)
+        .environment(\.colorScheme, .light)
+    }
+
+    /// The month and the name, at the top of either back.
+    private var nameBlock: some View {
+        VStack(spacing: 2) {
+            Text(w.month(card.month).uppercased())
+                .font(.system(size: 10, weight: .bold, design: .monospaced))
+                .tracking(1)
+                .foregroundStyle(AthleteCardStyle.label)
+            Text(card.name)
+                .font(.system(size: 21, weight: .bold))
+                .foregroundStyle(.black)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        // Its own height: a long name shrinks to fit the WIDTH, never
+        // because the stack shared the card's height out unevenly.
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    // MARK: The Progress back
+
+    /// THE CHILD AGAINST THEIR OWN PAST (15 Dec 2026, Luther: "a feel good
+    /// place … showing the kid's improvements and something particular about
+    /// them that stood out"). Top to bottom: the month's highlight, the
+    /// skills then and now (else what their sessions worked on), two lines of
+    /// progress, the coach's word. Nothing compared with anyone; nothing that
+    /// went down.
+    private var progressContent: some View {
+        let progress = card.progress!
+        let highlight = card.highlight
+        let lines = progress.lines(after: highlight)
+        let wordShares = !card.coachLine.isEmpty
+        return VStack(spacing: 10) {
+            nameBlock
+
+            if let highlight {
+                VStack(spacing: 6) {
+                    sectionHeader(w.zh ? "本月亮点" : "This month's highlight")
+                    VStack(spacing: 0) {
+                        Rectangle().fill(AthleteCardStyle.frame).frame(height: 1.5)
+                        ruledRow(title: highlight.title, detail: highlight.detail, figure: highlight.figure,
+                                 label: highlight.figureLabel, large: true)
+                        Rectangle().fill(AthleteCardStyle.frame).frame(height: 1.5)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+
+            VStack(spacing: 2) {
+                if progress.hasGrowthShape {
+                    sectionHeader(w.zh ? "技能 · 过去与现在" : "Skills · then and now")
+                    AttributeOctagon(values: progress.now, tint: accent, standing: progress.start,
+                                     standingColor: Color.black.opacity(0.6), chineseLabels: w.zh)
+                        .frame(height: wordShares ? 138 : 150)
+                        .frame(maxWidth: .infinity)
+                    HStack(spacing: 14) {
+                        legendItem(swatch: AnyView(RoundedRectangle(cornerRadius: 2).fill(accent.opacity(0.35))
+                            .overlay(RoundedRectangle(cornerRadius: 2).stroke(accent, lineWidth: 1.2))),
+                                   w.zh ? "现在" : "Now")
+                        legendItem(swatch: AnyView(Capsule().stroke(Color.black.opacity(0.6),
+                            style: StrokeStyle(lineWidth: 1.6, dash: [4, 2])).frame(height: 2)),
+                                   progress.since.map { (w.zh ? "" : "In ") + w.month($0) } ?? (w.zh ? "开始时" : "At the start"))
+                    }
+                    .frame(maxWidth: .infinity)
+                } else {
+                    sectionHeader(w.zh ? "训练内容" : "What we worked on")
+                    if card.trained.isEmpty {
+                        Text(w.zh ? "参加有计划的课程后，这里会显示练了什么。" : "Shows what sessions worked on once they attend planned sessions.")
+                            .font(.system(size: 12))
+                            .foregroundStyle(AthleteCardStyle.label)
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity, minHeight: 120)
+                    } else {
+                        AttributeOctagon(values: card.trained, tint: accent, chineseLabels: w.zh)
+                            .frame(height: wordShares ? 138 : 158)
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+            }
+
+            if !lines.isEmpty {
+                if !wordShares {
+                    VStack(spacing: 6) {
+                        sectionHeader(w.zh ? "进步" : "Progress")
+                        VStack(spacing: 0) {
+                            Rectangle().fill(AthleteCardStyle.frame).frame(height: 1.5)
+                            ForEach(Array(lines.enumerated()), id: \.element.id) { index, line in
+                                if index > 0 { Rectangle().fill(AthleteCardStyle.frame.opacity(0.35)).frame(height: 0.5) }
+                                ruledRow(title: line.title, detail: line.detail, figure: line.figure,
+                                         label: line.figureLabel, large: false)
+                            }
+                            Rectangle().fill(AthleteCardStyle.frame).frame(height: 1.5)
+                        }
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                } else if let line = lines.first {
+                    Text("\(Text(line.title).font(.system(size: 12, weight: .heavy)).foregroundStyle(.black))  \(Text(line.detail).font(.system(size: 11, weight: .medium)).foregroundStyle(AthleteCardStyle.label))")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity)
+                }
+            }
+
+            if wordShares { coachWord }
+        }
+    }
+
+    /// One line of a printed table: what it is and the fact behind it at the
+    /// left, its number large at the right over what the number counts.
+    private func ruledRow(title: String, detail: String, figure: String?, label: String?, large: Bool) -> some View {
+        HStack(alignment: .center, spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(size: large ? 16 : 14, weight: .heavy))
+                    .foregroundStyle(.black)
+                Text(detail)
+                    .font(.system(size: 10.5, weight: .medium))
+                    .foregroundStyle(AthleteCardStyle.label)
+                    .monospacedDigit()
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if let figure {
+                VStack(alignment: .trailing, spacing: 0) {
+                    Text(figure)
+                        .font(.system(size: large ? 26 : 18, weight: .bold, design: .rounded))
+                        .foregroundStyle(large ? accent : .black)
+                        .monospacedDigit()
+                    if let label {
+                        Text(label)
+                            .font(.system(size: 8, weight: .semibold))
+                            .tracking(0.6)
+                            .foregroundStyle(AthleteCardStyle.label)
+                    }
+                }
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .fixedSize(horizontal: true, vertical: false)
+            }
+        }
+        .padding(.vertical, large ? 7 : 5)
+        .padding(.horizontal, 2)
+    }
+
+    private var coachWord: some View {
+        Text("“\(card.coachLine)”")
+            .font(.system(size: 13, weight: .medium))
+            .italic()
+            .foregroundStyle(.black.opacity(0.8))
+            .lineLimit(3)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.white.opacity(0.6), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    }
+
+    // MARK: The class comparison back
+
+    private var comparisonContent: some View {
         VStack(spacing: card.strengths.isEmpty ? 12 : 10) {
             VStack(spacing: 2) {
                 Text(w.month(card.month).uppercased())
@@ -482,48 +681,8 @@ struct AthleteCardBack: View {
                 }
             }
 
-            if !card.coachLine.isEmpty {
-                Text("“\(card.coachLine)”")
-                    .font(.system(size: 13, weight: .medium))
-                    .italic()
-                    .foregroundStyle(.black.opacity(0.8))
-                    .lineLimit(3)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(10)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.white.opacity(0.6), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            }
-
+            if !card.coachLine.isEmpty { coachWord }
         }
-        // The academy stands at the card's foot on its own (17 Nov 2026,
-        // Luther: no coach name, no HoopWise credit) — not as the stack's
-        // last line: there a spacer and two gaps came with it, and a card
-        // with two strengths ran 16 points past its margins.
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .padding(.bottom, card.academy.isEmpty ? 0 : 18)
-        .overlay(alignment: .bottom) {
-            if !card.academy.isEmpty {
-                Text(card.academy)
-                    .withAcademyLogo(14, spacing: 5)
-                    .environment(\.academyOrganization, card.organizationId)
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(AthleteCardStyle.label)
-                    .lineLimit(1)
-                    .frame(maxWidth: .infinity)
-            }
-        }
-        // ROOM AT THE EDGES (2 Dec 2026): a duplex machine prints the back a
-        // millimetre or so off its front, and the card is cut by its front.
-        // The back's content therefore stays 4.6 mm (26 points) inside the
-        // cut at the sides and top and 4.2 mm at the foot — it was 3.5 and
-        // 2.8 — so a back that sits off keeps a margin all round.
-        .padding(.horizontal, AthleteCardLayout.backInset)
-        .padding(.top, 24)
-        .padding(.bottom, 24)
-        .frame(width: AthleteCardLayout.size.width, height: AthleteCardLayout.size.height)
-        .background { AthleteCardStyle.stock.padding(-edge.bleed) }
-        .cardOutline(edge)
-        .environment(\.colorScheme, .light)
     }
 
     /// One strength as a line of a printed table: what it is and the fact
@@ -1306,6 +1465,10 @@ enum CardPrint {
         var copies = 1
         /// The month the sheet's cards are for (nil = by the date).
         var month: Date? = nil
+        /// What every back on the sheet shows — one for the whole sheet: a
+        /// class where some backs say "top 15%" and others not is a
+        /// comparison in itself.
+        var back: CardBackStyle = .current
 
         static func everyone(_ cards: [AthleteCardFacts]) -> Selection { Selection(ids: Set(cards.map(\.studentId))) }
 

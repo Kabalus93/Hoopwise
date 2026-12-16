@@ -664,8 +664,18 @@ struct FlightySessionPageView: View {
             .environmentObject(dataManager)
         }
         #if os(iOS)
+        #if DEBUG
+        // HOOPWISE_PRINT_CARDS=1 opens the class print setup (simulator taps
+        // on the ⋯ menu land on the wrong item).
+        .task {
+            if ProcessInfo.processInfo.environment["HOOPWISE_PRINT_CARDS"] == "1" {
+                try? await Task.sleep(for: .seconds(1))
+                choosingCardBackdrop = true
+            }
+        }
+        #endif
         .sheet(isPresented: $choosingCardBackdrop) {
-            CardBackdropSheet(cards: { dataManager.athleteCards(forSession: session, month: $0) }) { exportPlayerCards(backdrop: $0, selection: $1) }
+            CardBackdropSheet(cards: { dataManager.athleteCards(forSession: session, month: $0, back: $1) }) { exportPlayerCards(backdrop: $0, selection: $1) }
         }
         .sheet(isPresented: $showingCardShareSheet) {
             if let url = exportedCardsURL {
@@ -827,7 +837,7 @@ struct FlightySessionPageView: View {
         isExportingCards = true
         Task { @MainActor in
             defer { isExportingCards = false }
-            let cards = selection.apply(to: dataManager.athleteCards(forSession: session, backdrop: backdrop, month: selection.month))
+            let cards = selection.apply(to: dataManager.athleteCards(forSession: session, backdrop: backdrop, month: selection.month, back: selection.back))
             guard !cards.isEmpty else {
                 cardExportError = isChinese ? "没有可导出的球员" : "No players to export"
                 return

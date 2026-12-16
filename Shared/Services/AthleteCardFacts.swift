@@ -34,7 +34,7 @@ struct AthleteCardFacts: Equatable {
     /// The colour painted behind a TRANSPARENT (cut-out) photo — the athlete's
     /// skill level in the app, or what the coach picked when sharing (20 Nov
     /// 2026). nil = the photo is opaque, nothing is painted behind it.
-    let backdropHex: String?
+    var backdropHex: String?
     /// The program's colour (else the age category's).
     let accentHex: String
     /// The month on the card (its first day).
@@ -103,6 +103,20 @@ struct AthleteCardFacts: Equatable {
     /// the front's game numbers were all dashes — and the back's octagon
     /// stood against nobody. nil for anyone in a group class.
     var workout: Workout? = nil
+
+    /// WHAT THE BACK SHOWS (15 Dec 2026, Luther: "I want the back of the card
+    /// to be a feel good place"): the child's own progress (the default) or
+    /// the class comparison. A private client's shot chart back is the same
+    /// in both — it was always against their own past.
+    var backStyle: CardBackStyle = .progress
+    /// The Progress back's content (Services/AthleteProgress.swift); nil on
+    /// a class comparison back.
+    var progress: AthleteProgress? = nil
+    /// The coach's pick of the month's highlight (an AthleteProgress.Item
+    /// id), made when sharing; nil = the app's pick.
+    var highlightId: String? = nil
+
+    var highlight: AthleteProgress.Item? { progress?.highlight(picked: highlightId) }
 
     /// A private client's tracked shooting, over every session they had.
     struct Workout: Equatable {
@@ -264,6 +278,7 @@ struct AthleteCardFacts: Equatable {
                      coachLine: String = "", backdropHex: String? = nil,
                      blend: SkillBlend.ClassBlend? = nil, preset: SkillBlend.Preset = .current,
                      now: Date = Date(), calendar: Calendar = .current, period: Period = .live,
+                     back: CardBackStyle = .current,
                      chinese: Bool = AreaLanguage.isChinese(.playerCard)) -> AthleteCardFacts {
         let player = players.first { $0.studentId == student.id }
         let program = student.programId.flatMap { id in programs.first { $0.id == id } }
@@ -402,6 +417,13 @@ struct AthleteCardFacts: Equatable {
             coach: coach,
             academy: academy)
         facts.ratingPreset = usedPreset
+        facts.backStyle = back
+        if back == .progress {
+            facts.progress = AthleteProgress.make(
+                studentId: student.id, skills: player?.skills, sessions: sessions, month: month, now: now,
+                drills: drills, strengths: strengths, attendedThisMonth: attendedThisMonth.count,
+                markedThisMonth: markedThisMonth.count, chinese: chinese, calendar: calendar)
+        }
         if Self.isPrivateClient(student, in: programs) {
             facts.workout = Workout.make(
                 student: student.id, sessions: sessions.filter { $0.startTime <= now },

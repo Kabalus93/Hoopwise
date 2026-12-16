@@ -43,6 +43,10 @@ nonisolated struct OrganizationIdentity: Codable, Equatable, Sendable {
     /// it lives here so every device of the organization reads the same one.
     /// An older build ignores the key (and drops it if it saves this record).
     var ratingPreset: String = ""
+    /// WHAT THE BACK OF A PLAYER CARD SHOWS (15 Dec 2026): `CardBackStyle`
+    /// raw value, "" = Progress (the child against their own past). One for
+    /// both organizations, on the home record, like the rating preset.
+    var cardBack: String = ""
 
     init() {}
 
@@ -54,6 +58,7 @@ nonisolated struct OrganizationIdentity: Codable, Equatable, Sendable {
         city = s(.city); phone = s(.phone); email = s(.email)
         website = s(.website); wechat = s(.wechat); notes = s(.notes)
         ratingPreset = s(.ratingPreset)
+        cardBack = s(.cardBack)
     }
 
     /// The name to print: the one in the reader's language when there is one.
@@ -69,6 +74,7 @@ nonisolated struct OrganizationIdentity: Codable, Equatable, Sendable {
     var isEmpty: Bool {
         var plain = self
         plain.ratingPreset = ""
+        plain.cardBack = ""
         return plain == OrganizationIdentity()
     }
 

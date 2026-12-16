@@ -98,6 +98,9 @@ enum AthleteStrengths {
         let short: String
         /// Which line leads (higher first).
         let weight: Double
+        /// Stands on the athlete's place in the group ("top 15%"): the
+        /// Progress back never shows it (15 Dec 2026).
+        var ranked = false
     }
 
     /// "Top N%": `level` athletes of `count` are level with or ahead of them
@@ -195,7 +198,8 @@ enum AthleteStrengths {
                     category: (en: String, zh: String), bonus: Double = 0) -> Strength {
             Strength(family: family, axis: axis, title: title, detail: detail, figure: figure(percent),
                      figureLabel: label(zh ? category.zh : category.en),
-                     short: short(percent, zh ? category.zh : category.en), weight: 100 - Double(percent) + bonus)
+                     short: short(percent, zh ? category.zh : category.en), weight: 100 - Double(percent) + bonus,
+                     ranked: true)
         }
 
         // SCORING: top of the group, else efficient, else steady.
