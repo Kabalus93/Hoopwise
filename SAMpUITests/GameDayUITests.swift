@@ -24,6 +24,12 @@ final class GameDayUITests: XCTestCase {
         return app
     }
 
+    /// The team page is three parts (16 Dec 2026): show one.
+    private func showTab(_ app: XCUIApplication, _ tab: String) {
+        let button = app.buttons["team.tab.\(tab)"]
+        if button.waitForExistence(timeout: 5) { button.tap() }
+    }
+
     private func any(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
@@ -33,6 +39,7 @@ final class GameDayUITests: XCTestCase {
         let rows = app.buttons.matching(identifier: "teams.row").matching(NSPredicate(format: "label CONTAINS %@", team))
         while rows.firstMatch.waitForExistence(timeout: 3) {
             rows.firstMatch.tap()
+            showTab(app, "games")
             let plan = app.buttons["team.gameDay.plan"]
             while plan.waitForExistence(timeout: 3) {
                 for _ in 0..<3 where !plan.isHittable { app.swipeUp() }
@@ -64,6 +71,7 @@ final class GameDayUITests: XCTestCase {
         let row = app.buttons.matching(identifier: "teams.row").matching(NSPredicate(format: "label CONTAINS 'UITest Gamers'")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.tap()
+        showTab(app, "players")
         app.buttons["team.addPlayers"].tap()
         // The first two athletes listed (whoever the demo store holds).
         let athletes = app.buttons.matching(NSPredicate(format: "label CONTAINS ', Age '"))
@@ -73,6 +81,7 @@ final class GameDayUITests: XCTestCase {
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Add ('")).firstMatch.tap()
 
         // Schedule and plan.
+        showTab(app, "games")
         let schedule = app.buttons["team.gameDay.schedule"]
         for _ in 0..<4 where !schedule.exists || !schedule.isHittable { app.swipeUp() }
         XCTAssertTrue(schedule.waitForExistence(timeout: 5), "the team page has a Game day block")
@@ -196,6 +205,7 @@ final class GameDayUITests: XCTestCase {
         let row = app.buttons.matching(identifier: "teams.row").matching(NSPredicate(format: "label CONTAINS 'UITest Coaches'")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.tap()
+        showTab(app, "players")
         app.buttons["team.addPlayers"].tap()
         let coach = app.staticTexts["Marcus Lee"].firstMatch
         XCTAssertTrue(coach.waitForExistence(timeout: 5), "the sample season's head coach is offered")
@@ -203,6 +213,7 @@ final class GameDayUITests: XCTestCase {
         // The picker's confirm button reads "Add" (the team page's media + has an identifier).
         app.buttons.matching(NSPredicate(format: "label == 'Add' AND identifier == ''")).firstMatch.tap()
 
+        showTab(app, "games")
         let schedule = app.buttons["team.gameDay.schedule"]
         for _ in 0..<4 where !schedule.exists || !schedule.isHittable { app.swipeUp() }
         XCTAssertTrue(schedule.waitForExistence(timeout: 5))

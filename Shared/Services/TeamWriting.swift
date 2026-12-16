@@ -81,6 +81,17 @@ func teamPractices(of memberId: UUID, in dataManager: DataManager) -> [SessionEv
         .sorted { $0.startTime > $1.startTime }
 }
 
+/// Whether a member was at a team practice: marked present, or — a coach,
+/// who takes no roll call — on the session as a coach or in one of its
+/// games. A recorded absence says no. (16 Dec 2026: a team of coaches read
+/// "0 of 2 attended".)
+func wasAtTeamPractice(_ session: SessionEvent, _ memberId: UUID) -> Bool {
+    if session.actualAttendeeIds.contains(memberId) { return true }
+    if session.excusedAbsences.contains(memberId) || session.unexcusedAbsences.contains(memberId) { return false }
+    if session.games.contains(where: { GameStatsReport.played($0) && $0.participants[memberId] != nil }) { return true }
+    return session.curriculum.coachIds.contains(memberId)
+}
+
 extension SwiftDataManager {
     /// A POSITION WORKOUT: a team practice (never billed) with only that
     /// athlete, the chosen drills as Skills, the plays when asked.

@@ -305,7 +305,7 @@ struct CoachCard: View {
 
     var body: some View {
         let played = data.sessionsPlayed(byCoach: coach.id)
-        let formats = GameBox.formats(coach.id, GameLedger.lines(sessions: played, now: Date())[coach.id] ?? [])
+        let group = SquadStats.Group(lines: GameLedger.lines(sessions: played, now: Date()))
         let classes = data.programs.filter { $0.coachId == coach.id && $0.status != .archived }
         CardShell(title: tr("Coach", "教练"), edit: { editing = true }, delete: { deleting = true }) {
             HStack(spacing: 16) {
@@ -324,8 +324,12 @@ struct CoachCard: View {
                 }
             }
             .accessibilityIdentifier("coach.header")
-            if formats.all.games > 0 {
-                Form { CoachGameStatsSections(formats: formats, choice: $formatChoice) }
+            if !group.formats(of: coach.id).isEmpty {
+                Form {
+                    CoachGameStatsSections(person: coach.asGuestPlayer(dataManager: data), group: group, choice: $formatChoice) { size in
+                        CoachAvatar(coach: coach, size: size)
+                    }
+                }
                     .formStyle(.grouped)
                     .scrollDisabled(true)
                     .frame(minHeight: 380)

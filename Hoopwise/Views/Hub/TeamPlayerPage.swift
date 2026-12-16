@@ -41,6 +41,8 @@ struct TeamWorkoutView: View {
             VStack(spacing: 16) {
                 header(roles: roles, drills: drills.count, minutes: minutes, tint: tint)
                 actions(roles: roles, drills: drills, tint: tint)
+                // Their games with the team, in depth (16 Dec 2026).
+                if let team { gamesPanel(team) }
                 // Their own photos and posters, from the team too (28 Nov 2026).
                 if athlete != nil { AthleteMediaCard(studentId: playerId) }
                 if roles.isEmpty {
@@ -87,6 +89,16 @@ struct TeamWorkoutView: View {
                                       roles: roles, library: library)
                     .environmentObject(dataManager)
             }
+        }
+    }
+
+    private func gamesPanel(_ team: Team) -> some View {
+        let sessions = SquadStats.sessions(of: team.id, in: dataManager.sessionEvents)
+        let members = Set(team.playerIds)
+        let group = SquadStats.Group(lines: GameLedger.lines(sessions: sessions, now: Date()).filter { members.contains($0.key) })
+        return MemberGamesPanel(playerId: playerId, teamName: team.name, group: group,
+                                chemistry: GameChemistry.player(playerId, sessions: sessions)) { id in
+            dataManager.gamePerson(id)?.primaryDisplayName ?? "—"
         }
     }
 
@@ -325,7 +337,7 @@ struct TeamWorkoutView: View {
                                 Spacer()
                                 if session.startTime > Date() {
                                     Text(isChinese ? "即将进行" : "Upcoming").font(.caption.weight(.semibold)).foregroundStyle(tint)
-                                } else if session.actualAttendeeIds.contains(playerId) {
+                                } else if wasAtTeamPractice(session, playerId) {
                                     Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
                                 }
                                 Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)

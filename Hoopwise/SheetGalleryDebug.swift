@@ -673,6 +673,11 @@ enum SheetGalleryDebug {
             // Hub → Teams.
             NavigationStack { TeamsScreen() }
 
+        case "teamPage":
+            // A team's page. HOOPWISE_DEMO_TEAM=1 writes the demo team with
+            // its games (TeamStatsDemo); HOOPWISE_TEAM_TAB=players|games|playbook.
+            teamPageShot(dm)
+
         case "filmStudy":
             // Hub → Film Study. HOOPWISE_FILM_DEMO=1 files a demo film (=clear
             // removes it); HOOPWISE_FILM_OPEN=1 opens it in the cutting screen
@@ -1030,6 +1035,16 @@ enum SheetGalleryDebug {
         components.year = 2026; components.month = 8; components.day = 25
         components.hour = 18; components.minute = 30
         return Calendar.current.date(from: components) ?? Date()
+    }
+
+    private static func teamPageShot(_ dm: DataManager) -> AnyView {
+        if let tab = ProcessInfo.processInfo.environment["HOOPWISE_TEAM_TAB"] {
+            UserDefaults.standard.set(tab, forKey: "team.page.tab")
+        }
+        guard let team = dm.teams.first(where: { $0.id == TeamStatsDemo.teamId }) ?? dm.teams.first else {
+            return AnyView(missing("teamPage: no team (HOOPWISE_DEMO_TEAM=1)"))
+        }
+        return AnyView(NavigationStack { TeamDetailView(teamId: team.id) })
     }
 
     private static func missing(_ reason: String) -> some View {

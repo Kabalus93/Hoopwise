@@ -4,6 +4,12 @@ import XCTest
 /// base offense, see it all on the team page, delete the team. Demo store.
 final class TeamsUITests: XCTestCase {
 
+    /// The team page is three parts (16 Dec 2026): show one.
+    private func showTab(_ app: XCUIApplication, _ tab: String) {
+        let button = app.buttons["team.tab.\(tab)"]
+        if button.waitForExistence(timeout: 5) { button.tap() }
+    }
+
     func testATeamHoldsItsRosterAndItsPlays() {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -35,18 +41,24 @@ final class TeamsUITests: XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout: 5), "the team is listed")
         row.tap()
 
-        // An athlete and a coach.
+        // An athlete and a coach, on the Players part.
+        showTab(app, "players")
         let addPlayers = app.buttons["team.addPlayers"]
         XCTAssertTrue(addPlayers.waitForExistence(timeout: 5))
         addPlayers.tap()
         XCTAssertTrue(app.staticTexts["Coaches"].waitForExistence(timeout: 5), "coaches are offered too")
         app.staticTexts["Coach"].firstMatch.tap()
-        app.staticTexts["Maya Chen"].firstMatch.tap()
+        // The first athlete listed (whoever the demo store holds).
+        let athleteRow = app.buttons.matching(NSPredicate(format: "label CONTAINS ', Age '")).firstMatch
+        XCTAssertTrue(athleteRow.waitForExistence(timeout: 5))
+        let who = athleteRow.label.components(separatedBy: ",").first?.components(separatedBy: " ").first ?? ""
+        athleteRow.tap()
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Add ('")).firstMatch.tap()
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "team.athlete").firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "team.coach").firstMatch.exists)
 
         // A play in the base offense, through "Add a section".
+        showTab(app, "playbook")
         app.buttons["team.addSection"].tap()
         app.buttons["Base offense"].firstMatch.tap()
         let pick = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'plan.plays.pick.'")).firstMatch
@@ -76,7 +88,7 @@ final class TeamsUITests: XCTestCase {
         XCTAssertTrue(drill.waitForExistence(timeout: 5))
         drill.tap()
         app.buttons["drillPick.done"].tap()
-        let maya = app.buttons.matching(identifier: "role.player").matching(NSPredicate(format: "label CONTAINS 'Maya'")).firstMatch
+        let maya = app.buttons.matching(identifier: "role.player").matching(NSPredicate(format: "label CONTAINS %@", who)).firstMatch
         XCTAssertTrue(maya.waitForExistence(timeout: 5))
         maya.tap()
         attach(app, "role")
@@ -86,8 +98,9 @@ final class TeamsUITests: XCTestCase {
         app.navigationBars.buttons.firstMatch.tap()
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(app.buttons["team.standards"].waitForExistence(timeout: 5), "the system's demands add up")
-        let workout = app.buttons.matching(identifier: "team.athlete").matching(NSPredicate(format: "label CONTAINS 'Maya' AND label CONTAINS '1 drill'")).firstMatch
-        XCTAssertTrue(workout.exists, "Maya's workout has the drill")
+        showTab(app, "players")
+        let workout = app.buttons.matching(identifier: "team.athlete").matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS '1 drill'", who)).firstMatch
+        XCTAssertTrue(workout.waitForExistence(timeout: 5), "Maya's card says her role and drill")
         attach(app, "team page with standards")
 
         // Her page (23 Nov 2026): roles, skills, workout; a position workout

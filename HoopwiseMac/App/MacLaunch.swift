@@ -30,6 +30,7 @@ final class MacLaunch {
         #if HOOPWISE_MACDEV
         if MacDevStore.isDemo {
             SampleSeason.seedIfNeeded(dataManager: data)
+            TeamStatsDemo.run(data)
             await data.refreshAllCaches()
         }
         #endif
@@ -62,7 +63,7 @@ final class MacLaunch {
 
 #if DEBUG
 /// HOOPWISE_MAC_OPEN=settings:<tab> | session (the next session, else the
-/// latest) | session:past (the latest with roll call taken) — opens a screen at launch so it can be captured by window id
+/// latest) | session:past (the latest with roll call taken) | team[:<name>] — opens a screen at launch so it can be captured by window id
 /// without clicking (the coach's own HoopWise may be open beside it).
 enum MacDebugOpen {
     @MainActor static func run(data: DataManager) {
@@ -113,6 +114,19 @@ enum MacDebugOpen {
                 }
             case "board":
                 NotificationCenter.default.post(name: .macOpenCoachBoard, object: nil)
+            case "team":
+                // HOOPWISE_MAC_OPEN=team[:<name>] (+ HOOPWISE_MAC_TEAM_TAB=players|games|playbook).
+                if let tab = ProcessInfo.processInfo.environment["HOOPWISE_MAC_TEAM_TAB"] {
+                    UserDefaults.standard.set(tab, forKey: "team.page.tab")
+                }
+                let teams = data.scoped.teams
+                let pick = parts.count > 1 ? teams.first { $0.name.localizedCaseInsensitiveContains(parts[1]) } : teams.first
+                if let pick { NotificationCenter.default.post(name: .macOpenAppRoute, object: AppRoute.team(pick.id)) }
+            case "coach":
+                // HOOPWISE_MAC_OPEN=coach[:<name>] — the coach's card under Staff & Venues.
+                let coaches = data.staffCoaches
+                let pick = parts.count > 1 ? coaches.first { $0.name.localizedCaseInsensitiveContains(parts[1]) } : coaches.first
+                if let pick { NotificationCenter.default.post(name: .macOpenAppRoute, object: AppRoute.coach(pick.id)) }
             case "selftest":
                 #if HOOPWISE_MACDEV
                 if MacDevStore.isDemo { MacSelfTest.run(parts.count > 1 ? parts[1] : "", data: data) }

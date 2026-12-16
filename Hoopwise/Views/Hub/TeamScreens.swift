@@ -154,6 +154,12 @@ struct TeamDetailView: View {
     @State private var openStudent: Student?
     @State private var openCoach: StaffCoach?
     @State private var pickingFor: TeamPlaybook.Kind?
+    /// Which part of the page is shown, and how the cards are ranked (this device).
+    @AppStorage("team.page.tab") private var tabRaw = TeamPageTab.players.rawValue
+    @AppStorage("team.page.sort") private var sortRaw = SquadStats.Stat.overall.rawValue
+    /// The format the cards are in (0 = the one played most).
+    @State private var formatChoice = 0
+    @State private var showAllResults = false
 
     private var team: Team? { dataManager.teams.first { $0.id == teamId } }
 
@@ -165,26 +171,26 @@ struct TeamDetailView: View {
         }
     }
 
+    private var tab: TeamPageTab { TeamPageTab(rawValue: tabRaw) ?? .players }
+    private var sort: SquadStats.Stat { SquadStats.Stat(rawValue: sortRaw) ?? .overall }
+
     private func content(_ team: Team) -> some View {
         let roster = TeamRoster(team: team, dataManager: dataManager)
+        let results = SquadStats.results(teamId: team.id, sessions: dataManager.sessionEvents, chinese: isChinese)
         return ScrollView {
             VStack(spacing: 16) {
-                hero(team, roster: roster)
-                if sizeClass == .regular {
-                    HStack(alignment: .top, spacing: 16) {
-                        VStack(spacing: 16) { focusBlock(team); playbookBlock(team); standardsBlock(team) }
-                        VStack(spacing: 16) { rosterBlock(team, roster: roster); TeamMediaBlock(team: team); gameDayBlock(team); practicesBlock(team) }
-                    }
-                } else {
-                    focusBlock(team)
-                    playbookBlock(team)
-                    standardsBlock(team)
-                    rosterBlock(team, roster: roster)
-                    TeamMediaBlock(team: team)
-                    gameDayBlock(team)
-                    practicesBlock(team)
+                hero(team, roster: roster, results: results)
+                TeamTabBar(selection: Binding(get: { tab }, set: { tabRaw = $0.rawValue }),
+                           accent: Color(hex: team.colorHex),
+                           counts: [.players: roster.count, .games: results.count, .playbook: team.playbook.playCount])
+                switch tab {
+                case .players: playersTab(team, roster: roster)
+                case .games: gamesTab(team, roster: roster, results: results)
+                case .playbook: playbookTab(team)
                 }
             }
+            .frame(maxWidth: 1240)
+            .frame(maxWidth: .infinity)
             .padding(16)
             .padding(.bottom, 60)
         }
@@ -256,34 +262,49 @@ struct TeamDetailView: View {
 
     // MARK: Blocks
 
-    private func hero(_ team: Team, roster: TeamRoster) -> some View {
+    /// The team: badge, name, who coaches it and where, its record against
+    /// opponents and the next game. (The faces left the header: the cards
+    /// under it are the people.)
+    private func hero(_ team: Team, roster: TeamRoster, results: [SquadStats.Result]) -> some View {
         let colour = Color(hex: team.colorHex)
         let coach = team.coachId.flatMap { id in dataManager.staffCoaches.first { $0.id == id } }
-        let subtitle = [coach.map { isChinese ? "教练 \($0.name)" : "Coach \($0.name)" }, team.homeVenue]
+        let subtitle = [coach.map { isChinese ? "教练 \($0.name)" : "Coach \($0.name)" }, team.homeVenue,
+                        isChinese ? "\(roster.count) 名队员" : "\(roster.count) players"]
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
-        return AnyView(HStack(alignment: .center, spacing: 16) {
-            VStack(alignment: .leading, spacing: 10) {
-                TeamBadge(team: team, size: 64)
+        let record = SquadStats.record(results).all
+        let next = dataManager.sessionEvents
+            .filter { $0.curriculum.teamId == team.id && $0.sessionType == .game && $0.endTime >= Date()
+                      && !SessionLifecycle.didNotHappen($0) && $0.status != .completed }
+            .min { $0.startTime < $1.startTime }
+        let regular = sizeClass == .regular
+        return HStack(alignment: .center, spacing: 16) {
+            TeamBadge(team: team, size: regular ? 72 : 54)
+            VStack(alignment: .leading, spacing: 4) {
                 Text(team.name).font(.largeTitle.weight(.bold)).foregroundStyle(.white)
-                    .lineLimit(2).minimumScaleFactor(0.7)
-                if !subtitle.isEmpty {
-                    Text(subtitle).font(.subheadline).foregroundStyle(.white.opacity(0.85))
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                Text(subtitle).font(.subheadline).foregroundStyle(.white.opacity(0.85)).lineLimit(2)
+                if let next {
+                    let plan = next.curriculum.gamePlan ?? GamePlan()
+                    Label((isChinese ? "下一场 " : "Next ") + (plan.isHome ? "vs " : "@ ") + plan.opponentName(chinese: isChinese)
+                          + " · " + next.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()),
+                          systemImage: "flag.checkered")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+                        .lineLimit(1).minimumScaleFactor(0.8)
                 }
             }
             Spacer(minLength: 8)
-            if !roster.athletes.isEmpty || !roster.coaches.isEmpty {
-                TodaysRosterCluster(
-                    members: TodaysRosterCluster.members(hero: nil, students: roster.everyone(dataManager),
-                                                         sessions: dataManager.sessionEvents),
-                    total: roster.count,
-                    scale: sizeClass == .regular ? 1.5 : 1.1,
-                    onSelect: open,
-                    onMore: { })
+            if record.games > 0 {
+                VStack(alignment: .trailing, spacing: 0) {
+                    Text(record.text).font(StatCardInk.cond(regular ? 44 : 32)).foregroundStyle(.white).monospacedDigit()
+                    Text(isChinese ? "对外战绩" : "RECORD").font(StatCardInk.cond(12, .semibold)).foregroundStyle(.white.opacity(0.75))
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("team.hero.record")
             }
         }
         .padding(20)
         .background(LinearGradient(colors: [colour, colour.opacity(0.65)], startPoint: .topLeading, endPoint: .bottomTrailing),
-                    in: .rect(cornerRadius: 26, style: .continuous)))
+                    in: .rect(cornerRadius: 26, style: .continuous))
     }
 
     private func open(_ player: Student) {
@@ -296,7 +317,7 @@ struct TeamDetailView: View {
     private func focusBlock(_ team: Team) -> some View {
         let book = team.playbook
         let plays = book.focusPlays
-        return TeamBlock(title: isChinese ? "当前重点" : "Focus now", icon: "scope") {
+        return TeamBlock(title: isChinese ? "训练重点" : "Practice focus", icon: "scope") {
             VStack(alignment: .leading, spacing: 10) {
                 if plays.isEmpty {
                     Text(book.playCount == 0
@@ -446,72 +467,199 @@ struct TeamDetailView: View {
         }
     }
 
-    /// The team's people in ONE block (Luther: Workouts and Roster were
-    /// redundant): who they are, the roles they play, their workout. A row
-    /// opens the player's workout; ⋯ opens the profile or removes them.
-    private func rosterBlock(_ team: Team, roster: TeamRoster) -> some View {
-        let book = team.playbook
+    // MARK: Players (16 Dec 2026 — the roster became stat cards)
+
+    /// Who plays and how: a card each (coaches too), in one format at a
+    /// time, ranked; then the team's records and who plays well together.
+    /// A card opens the player's page on the team; ⋯ opens the profile or
+    /// takes them off the team.
+    @ViewBuilder
+    private func playersTab(_ team: Team, roster: TeamRoster) -> some View {
         let people = roster.everyone(dataManager)
-        return TeamBlock(title: isChinese ? "队员 · \(roster.count)" : "Roster · \(roster.count)", icon: "person.3.fill") {
-            VStack(spacing: 0) {
-                ForEach(people) { player in
-                    let isCoach = roster.coaches.contains { $0.id == player.id }
-                    let drills = book.workout(for: player.id).count
-                    let roles = book.roles(of: player.id)
-                    HStack(spacing: 8) {
-                        NavigationLink(destination: TeamWorkoutView(teamId: teamId, playerId: player.id)) {
-                            HStack(spacing: 12) {
-                                StudentAvatarView(student: player, size: 40)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    HStack(spacing: 6) {
-                                        Text(player.primaryDisplayName).font(.body.weight(.medium)).lineLimit(1)
-                                        if isCoach {
-                                            Text(isChinese ? "教练" : "Coach")
-                                                .font(.caption2.weight(.bold)).foregroundStyle(.white)
-                                                .padding(.horizontal, 7).padding(.vertical, 2)
-                                                .background(Color.indigo, in: .capsule)
-                                        }
-                                    }
-                                    Text(roles.isEmpty ? (isChinese ? "还没有分配号位" : "No role yet") : roles.joined(separator: ", "))
-                                        .font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                                }
-                                Spacer(minLength: 6)
-                                if drills > 0 {
-                                    Text(isChinese ? "\(drills) 个练习" : (drills == 1 ? "1 drill" : "\(drills) drills"))
-                                        .font(.caption.weight(.semibold).monospacedDigit())
-                                        .foregroundStyle(.green)
-                                }
-                                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-                            }
-                            .padding(.vertical, 8)
-                            .contentShape(.rect)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier(isCoach ? "team.coach" : "team.athlete")
-                        Menu {
-                            Button { open(player) } label: {
-                                Label(isChinese ? "查看资料" : "View profile", systemImage: "person.crop.circle")
-                            }
-                            Button(role: .destructive) {
-                                TeamStore.update(teamId, in: dataManager) { team in
-                                    team.playerIds.removeAll { $0 == player.id }
-                                }
-                            } label: { Label(isChinese ? "移出球队" : "Remove from team", systemImage: "minus.circle") }
-                        } label: {
-                            Image(systemName: "ellipsis").foregroundStyle(.secondary).frame(width: 30, height: 30)
-                        }
-                        .accessibilityIdentifier("team.member.menu")
+        let coachIds = Set(roster.coaches.map(\.id))
+        let members = Set(team.playerIds)
+        let group = SquadStats.group(teamId: team.id, members: members, sessions: dataManager.sessionEvents)
+        let format = group.format(formatChoice)
+        let order = format.map { group.ranked(people.map(\.id), format: $0, by: sort) } ?? people.map(\.id)
+        let leaders = format.map { group.leaders(format: $0) } ?? [:]
+        let records = format.map { group.records(format: $0) } ?? []
+        let together = SquadStats.together(teamId: team.id, members: members, sessions: dataManager.sessionEvents)
+        let compact = sizeClass != .regular
+        let book = team.playbook
+        VStack(alignment: .leading, spacing: 14) {
+            if !group.isEmpty {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 10) {
+                        formatControls(group: group, format: format)
+                        Spacer(minLength: 0)
                     }
-                    if player.id != people.last?.id { Divider().padding(.leading, 52) }
+                    VStack(alignment: .leading, spacing: 8) { formatControls(group: group, format: format) }
+                }
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: compact ? 158 : 250), spacing: 12, alignment: .top)],
+                      alignment: .leading, spacing: 12) {
+                ForEach(Array(order.enumerated()), id: \.element) { index, id in
+                    if let person = people.first(where: { $0.id == id }) {
+                        let isCoach = coachIds.contains(id)
+                        let ranked = format.flatMap { f in group.line(id, format: f).flatMap { sort.value($0) }.map { sort.ranks($0) } } ?? false
+                        let facts = MemberCardFacts.make(person, isCoach: isCoach, group: group, format: format,
+                                                         rank: ranked ? index + 1 : nil, leads: leaders[id] ?? [], records: records,
+                                                         badge: isCoach ? nil : dataManager.badge(for: id),
+                                                         footer: teamRoleLine(roles: book.roles(of: id).count, drills: book.workout(for: id).count,
+                                                                              chinese: isChinese),
+                                                         chinese: isChinese)
+                        memberCard(team, person: person, facts: facts, isCoach: isCoach, compact: compact)
+                    }
                 }
                 Button { addingPlayers = true } label: {
-                    Label(isChinese ? "添加队员" : "Add Players", systemImage: "plus.circle.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.top, 8)
+                    VStack(spacing: 6) {
+                        Image(systemName: "person.badge.plus").font(.title2.weight(.semibold))
+                        Text(isChinese ? "添加队员" : "Add Players").font(.subheadline.weight(.semibold))
+                    }
+                    .frame(maxWidth: .infinity, minHeight: compact ? 120 : 170)
+                    .foregroundStyle(.secondary)
+                    .background(RoundedRectangle(cornerRadius: 20).strokeBorder(Color.secondary.opacity(0.35),
+                                                                                  style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
+                    .contentShape(.rect)
                 }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("team.addPlayers")
             }
+            if !records.isEmpty || !together.isEmpty {
+                SquadInsightsPanel(records: records, format: format, together: together) { id in
+                    people.first { $0.id == id }?.primaryDisplayName ?? "—"
+                }
+            }
+            if let format {
+                Text(isChinese
+                     ? "只统计\(team.name)的训练和比赛日里的 \(SquadStats.formatLabel(format, chinese: true)) 比赛，按每场\(sort.title(chinese: true))排名。金色 = 全队最高，橙色 = 全队纪录。每人的全部比赛在其资料页。" + (sort == .overall ? SquadStats.Stat.gameScoreNote(chinese: true) : "")
+                     : "\(SquadStats.formatLabel(format, chinese: false)) games in \(team.name)'s practices and Game Days, ranked by \(sort.title(chinese: false).lowercased()) a game. Gold = the team's best, orange = a team record. Each profile holds all their games." + (sort == .overall ? " " + SquadStats.Stat.gameScoreNote(chinese: false) : ""))
+                    .font(.footnote).foregroundStyle(.secondary)
+            } else if !people.isEmpty {
+                Text(isChinese ? "球队训练或比赛日打过比赛后，每个人的数据卡会显示在这里——3v3 和 5v5 分开统计。"
+                               : "Once the team plays games in its practices or Game Days, each card fills in — 3v3 and 5v5 kept apart.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func formatControls(group: SquadStats.Group, format: Int?) -> some View {
+        HStack(spacing: 10) {
+            if group.formats.count >= 2 {
+                SquadFormatPicker(group: group, selection: Binding(get: { format ?? formatChoice }, set: { formatChoice = $0 }))
+            } else if let format {
+                Text(SquadStats.formatLabel(format, chinese: isChinese) + (isChinese ? " 比赛" : " games"))
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+            }
+            SquadSortMenu(selection: Binding(get: { sort }, set: { sortRaw = $0.rawValue }))
+        }
+    }
+
+    private func memberCard(_ team: Team, person: Student, facts: MemberCardFacts, isCoach: Bool, compact: Bool) -> some View {
+        NavigationLink(destination: TeamWorkoutView(teamId: teamId, playerId: person.id)) {
+            TeamMemberCard(facts: facts, accent: Color(hex: team.colorHex), compact: compact) { size in
+                StudentAvatarView(student: person, size: size)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(isCoach ? "team.coach" : "team.athlete")
+        .contextMenu { memberMenu(person) }
+        .overlay(alignment: .bottomTrailing) {
+            Menu { memberMenu(person) } label: {
+                Image(systemName: "ellipsis").font(.system(size: 14, weight: .bold)).foregroundStyle(.white.opacity(0.6))
+                    .frame(width: 36, height: 30).contentShape(.rect)
+            }
+            .accessibilityIdentifier("team.member.menu")
+        }
+    }
+
+    @ViewBuilder
+    private func memberMenu(_ person: Student) -> some View {
+        Button { open(person) } label: {
+            Label(isChinese ? "查看资料" : "View profile", systemImage: "person.crop.circle")
+        }
+        Button(role: .destructive) {
+            TeamStore.update(teamId, in: dataManager) { team in team.playerIds.removeAll { $0 == person.id } }
+        } label: { Label(isChinese ? "移出球队" : "Remove from team", systemImage: "minus.circle") }
+    }
+
+    // MARK: Games
+
+    @ViewBuilder
+    private func gamesTab(_ team: Team, roster: TeamRoster, results: [SquadStats.Result]) -> some View {
+        let record = SquadStats.record(results)
+        let scrimmages = results.filter { !$0.isGameDay }.count
+        if sizeClass == .regular {
+            HStack(alignment: .top, spacing: 16) {
+                VStack(spacing: 16) {
+                    if record.all.games > 0 || scrimmages > 0 {
+                        SquadRecordStrip(record: record.all, byFormat: record.byFormat, scrimmages: scrimmages)
+                    }
+                    resultsBlock(team, results: results)
+                }
+                VStack(spacing: 16) {
+                    gameDayBlock(team)
+                    practicesBlock(team, roster: roster)
+                    TeamMediaBlock(team: team)
+                }
+                .frame(maxWidth: 420)
+            }
+        } else {
+            if record.all.games > 0 || scrimmages > 0 {
+                SquadRecordStrip(record: record.all, byFormat: record.byFormat, scrimmages: scrimmages)
+            }
+            gameDayBlock(team)
+            resultsBlock(team, results: results)
+            practicesBlock(team, roster: roster)
+            TeamMediaBlock(team: team)
+        }
+    }
+
+    /// Every result: Game Days and the games among ourselves, newest first.
+    @ViewBuilder
+    private func resultsBlock(_ team: Team, results: [SquadStats.Result]) -> some View {
+        if !results.isEmpty {
+            let shown = showAllResults ? results : Array(results.prefix(8))
+            VStack(alignment: .leading, spacing: 4) {
+                StatCardInk.title(isChinese ? "比赛结果" : "Results").padding(.horizontal, 14).padding(.top, 12)
+                ForEach(shown) { result in
+                    if let session = dataManager.sessionEvents.first(where: { $0.id == result.sessionId }) {
+                        NavigationLink(destination: FlightySessionPageView(session: session, accessMode: .execution)) {
+                            SquadResultRow(result: result, teamName: team.name)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("team.result")
+                    }
+                    if result.id != shown.last?.id { Rectangle().fill(.white.opacity(0.06)).frame(height: 1).padding(.horizontal, 14) }
+                }
+                if results.count > 8 {
+                    Button(showAllResults ? (isChinese ? "收起" : "Show fewer") : (isChinese ? "全部 \(results.count) 场" : "Show all \(results.count)")) {
+                        withAnimation { showAllResults.toggle() }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 14).padding(.bottom, 12)
+                }
+            }
+            .padding(.bottom, 4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(StatCardInk.pane(accent: .clear))
+            .environment(\.colorScheme, .dark)
+        }
+    }
+
+    // MARK: Playbook
+
+    @ViewBuilder
+    private func playbookTab(_ team: Team) -> some View {
+        if sizeClass == .regular {
+            HStack(alignment: .top, spacing: 16) {
+                playbookBlock(team)
+                VStack(spacing: 16) { focusBlock(team); standardsBlock(team) }
+            }
+        } else {
+            focusBlock(team)
+            playbookBlock(team)
+            standardsBlock(team)
         }
     }
 
@@ -523,7 +671,7 @@ struct TeamDetailView: View {
         let upcoming = games
             .filter { $0.endTime >= Date() && !SessionLifecycle.didNotHappen($0) && $0.status != .completed }
             .sorted { $0.startTime < $1.startTime }
-        let played = games.filter { g in !upcoming.contains { $0.id == g.id } }.sorted { $0.startTime > $1.startTime }
+        // Played games are under Results (with the games among ourselves).
         TeamBlock(title: isChinese ? "比赛日" : "Game day", icon: "flag.checkered", tint: AppTheme.amber) {
             if let next = upcoming.first {
                 nextGame(next, team: team)
@@ -532,10 +680,9 @@ struct TeamDetailView: View {
                                : "Schedule a game: the opponent, when, the lineup, the plays to run and the keys to the game.")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
-            if upcoming.count > 1 || !played.isEmpty {
+            if upcoming.count > 1 {
                 VStack(spacing: 0) {
                     ForEach(upcoming.dropFirst().prefix(3)) { gameRow($0) }
-                    ForEach(played.prefix(3)) { gameRow($0) }
                 }
             }
             Button { gameSheet = GameSheetTarget(session: nil) } label: {
@@ -630,7 +777,8 @@ struct TeamDetailView: View {
     }
 
     @ViewBuilder
-    private func practicesBlock(_ team: Team) -> some View {
+    private func practicesBlock(_ team: Team, roster: TeamRoster) -> some View {
+        let members = Set(team.playerIds)
         let practices = dataManager.sessionEvents
             .filter { $0.curriculum.teamId == team.id && $0.sessionType != .game }
             .sorted { $0.startTime > $1.startTime }
@@ -652,7 +800,9 @@ struct TeamDetailView: View {
                                 }
                                 Spacer()
                                 if session.startTime < Date() && !SessionLifecycle.didNotHappen(session) {
-                                    Text(isChinese ? "\(session.actualAttendeeIds.count) 人到场" : "\(session.actualAttendeeIds.count) present")
+                                    // Present, a coach on the session, or in one of its games.
+                                    let there = SquadStats.there(session, roster: members)
+                                    Text(isChinese ? "\(there) 人到场" : "\(there) there")
                                         .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                                 }
                                 Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
@@ -1454,7 +1604,7 @@ struct TeamPracticeRecordRow: View {
     var body: some View {
         let practices = teamPractices(of: memberId, in: dataManager)
         if !practices.isEmpty {
-            let attended = practices.filter { $0.actualAttendeeIds.contains(memberId) }.count
+            let attended = practices.filter { wasAtTeamPractice($0, memberId) }.count
             NavigationLink(destination: TeamPracticeRecordView(memberId: memberId)) {
                 HStack(spacing: 12) {
                     Image(systemName: SessionType.teamPractice.icon)
@@ -1484,7 +1634,7 @@ struct TeamPracticeRecordView: View {
     var body: some View {
         List(teamPractices(of: memberId, in: dataManager)) { session in
             let team = session.curriculum.teamId.flatMap { id in dataManager.teams.first { $0.id == id } }
-            let mark: (String, Color) = session.actualAttendeeIds.contains(memberId)
+            let mark: (String, Color) = wasAtTeamPractice(session, memberId)
                 ? (isChinese ? "到场" : "Present", .green)
                 : session.excusedAbsences.contains(memberId)
                     ? (isChinese ? "请假" : "Excused", .orange)

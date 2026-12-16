@@ -9518,3 +9518,78 @@ It replaces his hand-written weekly sample-lesson PDFs per age ("第5周 + 第6�
   is the Guide's, per age; WeChat long image.
 Tests: GuideWeeklySheetTests (TEST_RUNNER_HOOPWISE_RENDER_WEEKLY=1 writes sample
 PDFs and PNGs).
+
+## Stat cards for every player, coaches too; the team page in three parts (16 Dec 2026, Luther)
+"I need every coach to also have their own stats cards … keeps the
+competitiveness. So the team page should be also organized in a way that
+displays those stats. make sure there is a difference between an
+individual's stat in a 3v3 vs a 5v5. it should tell … use [the data
+analysis] fully on coaches and teams … Navigation through it should be
+intuitive and redundancies should be cut to a minimum … question some
+previous choices."
+- THE ENGINE (Shared/Services/SquadStats.swift, pure): a GROUP = players'
+  game-ledger lines — a team's members over the team's OWN sessions
+  (practices + Game Days, `SquadStats.sessions(of:)`), or a coach and
+  everyone they played with (the profile). FORMATS NEVER MIX: every number
+  is inside one format (a line's `side`; nil = "Other", −1); `mainFormat` =
+  most games, a tie → the most recent, then the bigger side; there is no
+  "All" for per-game numbers anywhere now (the coach profile lost it too).
+  `ranked` (a zero ranks nobody, plus-minus aside), `leaders` (marked only
+  when somebody is behind), `records` (best single game a format, from 3
+  games, floors PTS 6 · REB 4 · AST/STL 3 · BLK 2), `scoringShare`, `tell`
+  (their share of the team's baskets in their two most played formats, said
+  when it moves ≥ 8 points — "27% of the team's scoring in 3v3, 13% in
+  4v4"), `badge` FROM GAMES (coaches have no ratings): the trait furthest
+  above the group in its own spread, one format, ≥ 3 games, ≥ 3 players —
+  Seal AST÷(AST+TO), Hummingbird points a shot (10 shots), Orca assists,
+  Ram baskets, Gorilla rebounds, Bear STL+BLK; under 0.75 = Octopus; the
+  reason says the numbers. An ATHLETE keeps their own badge (ratings +
+  data). `Stat.overall` = "Game score" = the recap's weighting a game.
+  Team: `results` (a Game Day = one result, its periods added; each game
+  among ourselves its own row), `record` (finished Game Days, all and by
+  format; W–L–T), `there` (present ∪ coaches on the session ∪ played),
+  `together` (duos ≥ 2 assists, pairs ≥ 4 games winning together,
+  `GameImpact` worth from 6 games between our own sides).
+- THE CARD (Shared/Design/TeamMemberCard.swift, `TeamMemberCard` +
+  `MemberCardFacts.make`): the recap's dark pane with the team colour, photo
+  with the badge, name (an athlete given/family, a coach as written), COACH
+  tag, "3V3 · 6 GP", W–L, rank; PTS · REB · AST big (gold = leads the
+  team), STL · BLK · FG% made/att · +/− (wraps, FlowLayout); then team
+  records they hold (orange), their OTHER formats as rows, the tell line,
+  "2 roles · 9 drills". Shared too: `SquadFormatPicker` ("3v3 · 11
+  games"), `SquadSortMenu`, `SquadInsightsPanel` (records + Together),
+  `SquadRecordStrip`, `SquadResultRow`, `TeamTabBar`, `MemberGamesPanel`.
+- TEAM PAGE, iPhone/iPad (TeamScreens.swift) AND Mac (TeamDetail.swift):
+  hero = badge, name, coach · venue · N players, the next game, the record
+  (the faces left — the cards are the people); THREE PARTS (`TeamTabBar`,
+  `team.tab.<players|games|playbook>`, device setting `team.page.tab`):
+  PLAYERS = the cards (format picker, rank by — `team.page.sort`; a card
+  opens the player's team page; ⋯ / right-click = profile, remove), Add
+  Players, records + Together, a footnote saying what is counted; the old
+  roster list / Table is gone. GAMES = the record strip, RESULTS (dark rows,
+  → the session; Show all), Game Day (next + upcoming only — played games
+  are in Results), Practices ("N there"), Media. PLAYBOOK = shelves /
+  section tiles, Practice focus (was Focus now; on the Mac no second
+  thumbnail — focus plays carry a FOCUS tag on the shelf), Standards.
+- FIXED: the Mac's Game Day rows printed `plan.opponent` raw ("vs " and
+  nothing); they use `opponentName`. Practices said "0 present" for a team of
+  coaches (coaches take no roll call). "1 roles".
+- COACH PROFILE (CoachGameStatsSections, both apps): format picker (their
+  formats, most played first) → THEIR CARD (`coach.statCard`; it replaced
+  the four tiles) → "Also a game" (TO · PF · MIN, FG) → Advanced
+  (`GameBox.advancedRows`, now shared), headed with the format.
+- PLAYER'S TEAM PAGE (iPad TeamWorkoutView, Mac TeamPlayerPage):
+  `MemberGamesPanel` (`team.player.games`) — their games with the team in one
+  format, every advanced number, who they find / who finds them.
+- DEBUG: HOOPWISE_DEMO_TEAM=1 | clear (demo store) writes "Riverside
+  Coaches" (the sample season's 2 coaches + 6 athletes, practices of 3v3 and
+  "5v5" — it is 4v4 with 8 players — and three Game Days;
+  Shared/Debug/TeamStatsDemoDebug.swift); HOOPWISE_SHOT=teamPage
+  (+ HOOPWISE_TEAM_TAB). Mac: HOOPWISE_MAC_OPEN=team[:<name>]
+  (+ HOOPWISE_MAC_TEAM_TAB), coach[:<name>].
+- Seen: the Mac dev copy of the 11 Dec backup (Kuxun: the 3v3 to 100 and
+  the 4v4, seven coach cards, Together, Games, Playbook, a player's page);
+  the iPad mini (demo team: all three parts, records, tell lines). NOT
+  seen: the iPhone layout, Chinese, the coach profile cards on screen, a
+  real device. Tests: SquadStatsTests (9); TeamsUITests and GameDayUITests
+  tap the parts first.

@@ -58,6 +58,16 @@ struct TeamPlayerPage: View {
         }
     }
 
+    private func gamesPanel(_ team: Team) -> some View {
+        let sessions = SquadStats.sessions(of: team.id, in: data.sessionEvents)
+        let members = Set(team.playerIds)
+        let group = SquadStats.Group(lines: GameLedger.lines(sessions: sessions, now: Date()).filter { members.contains($0.key) })
+        return MemberGamesPanel(playerId: playerId, teamName: team.name, group: group,
+                                chemistry: GameChemistry.player(playerId, sessions: sessions)) { id in
+            data.gamePerson(id)?.primaryDisplayName ?? "—"
+        }
+    }
+
     private struct RefTarget: Identifiable { let ref: SessionPlayRef; var id: String { ref.key } }
     private struct DrillTarget: Identifiable { let id: UUID }
 
@@ -99,6 +109,8 @@ struct TeamPlayerPage: View {
                         .disabled(roles.isEmpty)
                         .accessibilityIdentifier("team.player.export")
                 }
+                // Their games with the team, in depth (16 Dec 2026).
+                gamesPanel(team)
                 let skills = book.skills(of: playerId)
                 if !skills.isEmpty {
                     section(tr("Skills Needed", "需要的技术")) {

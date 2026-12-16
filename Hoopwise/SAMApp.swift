@@ -172,6 +172,7 @@ struct SAMApp: App {
         #if os(iOS)
         ScreenshotStore.prune(dataManager: dataManager)
         SampleSeason.seedIfNeeded(dataManager: dataManager)
+        TeamStatsDemo.run(dataManager)
         liveActivityDemoIfRequested()
         notificationCardDemoIfRequested()
         CalendarSync.runLocalTestIfRequested(dataManager: dataManager)

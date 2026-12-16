@@ -93,11 +93,9 @@ struct CoachProfileDetailView: View {
     private var played: [SessionEvent] { dataManager.sessionsPlayed(byCoach: coach.id) + scratchSessions }
     private var lastPlayed: SessionEvent? { played.last { $0.startTime <= Date() } }
     private var report: GameStatsReport.PlayerReport { GameStatsReport.player(coach.id, sessions: played) }
-    /// Their games by format (3v3, 5v5 …), from the game ledger.
-    private var formats: GameBox.Formats {
-        GameBox.formats(coach.id, GameLedger.lines(sessions: played, now: Date())[coach.id] ?? [])
-    }
-    /// 0 = every game, 1…5 = that many a side, −1 = games without a format.
+    /// Everyone in their games, by format (3v3, 5v5 …), from the game ledger.
+    private var group: SquadStats.Group { SquadStats.Group(lines: GameLedger.lines(sessions: played, now: Date())) }
+    /// The format shown (0 = the one they played most).
     @State private var formatChoice = 0
 
     private var names: (primary: String, secondary: String?) {
@@ -113,9 +111,12 @@ struct CoachProfileDetailView: View {
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
 
-                let formats = formats
-                if formats.all.games > 0 {
-                    CoachGameStatsSections(formats: formats, choice: $formatChoice)
+                let group = group
+                if !group.formats(of: coach.id).isEmpty {
+                    CoachGameStatsSections(person: current.asGuestPlayer(dataManager: dataManager), group: group,
+                                           choice: $formatChoice) { size in
+                        CoachAvatar(coach: current, size: size)
+                    }
                 }
 
                 onTheFloor
@@ -232,7 +233,7 @@ struct CoachProfileDetailView: View {
         if !practices.isEmpty || !teams.isEmpty {
             Section(isChinese ? "球队" : "Teams") {
                 if !practices.isEmpty {
-                    let attended = practices.filter { $0.actualAttendeeIds.contains(current.id) }.count
+                    let attended = practices.filter { wasAtTeamPractice($0, current.id) }.count
                     NavigationLink(destination: TeamPracticeRecordView(memberId: current.id)) {
                         LabeledContent(isChinese ? "球队训练" : "Team practices") {
                             Text(isChinese ? "到场 \(attended) / \(practices.count)" : "\(attended) of \(practices.count)")

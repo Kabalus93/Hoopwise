@@ -73,7 +73,7 @@ struct TeamPracticesRecordRow: View {
     var body: some View {
         let practices = teamPractices(of: memberId, in: data)
         if !practices.isEmpty {
-            let attended = practices.filter { $0.actualAttendeeIds.contains(memberId) }.count
+            let attended = practices.filter { wasAtTeamPractice($0, memberId) }.count
             Button { showing = true } label: {
                 HStack(spacing: 12) {
                     Image(systemName: SessionType.teamPractice.icon).foregroundStyle(.indigo).frame(width: 22)
@@ -116,7 +116,7 @@ struct TeamPracticesRecordSheet: View {
     static func rows(_ memberId: UUID, in data: DataManager) -> [Row] {
         teamPractices(of: memberId, in: data).map { s in
             let team = s.curriculum.teamId.flatMap { id in data.teams.first { $0.id == id }?.name } ?? "—"
-            if s.actualAttendeeIds.contains(memberId) { return Row(id: s.id, date: s.startTime, team: team, mark: tr("Present", "到场"), tone: 0) }
+            if wasAtTeamPractice(s, memberId) { return Row(id: s.id, date: s.startTime, team: team, mark: tr("Present", "到场"), tone: 0) }
             if s.excusedAbsences.contains(memberId) { return Row(id: s.id, date: s.startTime, team: team, mark: tr("Excused", "请假"), tone: 1) }
             return Row(id: s.id, date: s.startTime, team: team, mark: tr("Absent", "缺席"), tone: 2)
         }
