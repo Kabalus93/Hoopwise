@@ -676,6 +676,7 @@ class SwiftDataManager: ObservableObject {
         await refreshAllCaches()
         loadOrganization()
         loadPlayFootage()
+        loadGuideWeeklyEdits()
         loadPlayerStudy()
         loadFilms()
         loadReels()
@@ -942,6 +943,7 @@ class SwiftDataManager: ObservableObject {
             // another device showed only after some local write.
             loadOrganization()
             loadPlayFootage()
+            loadGuideWeeklyEdits()
             loadPlayerStudy()
             loadFilms()
             loadReels()
@@ -5304,6 +5306,7 @@ class SwiftDataManager: ObservableObject {
             loadOrganization()
             // … or a play's game footage (8 Dec 2026).
             loadPlayFootage()
+            loadGuideWeeklyEdits()
             // … or a studied player (9 Dec 2026).
             loadPlayerStudy()
             // … or a film or a reel (10 Dec 2026).

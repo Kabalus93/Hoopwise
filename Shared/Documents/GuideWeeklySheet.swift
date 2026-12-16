@@ -133,7 +133,18 @@ struct GuideWeeklyFacts {
         var goal: GuideLine
         var goalLines: [GuideLine]
         var items: [Item]
+        /// The row's own details; each item's key points follow them.
         var details: [GuideLine]
+
+        /// What the Details column shows: the row's lines, then the key points
+        /// of every item still on the sheet.
+        var shownDetails: [GuideLine] { details + items.filter { !$0.removed }.flatMap(\.points) }
+    }
+
+    /// What kind of thing an item is — which drills the coach is offered to
+    /// swap it for.
+    enum Role: String, Hashable {
+        case routine, smallGame, review, technical, game, coachRule, other
     }
 
     struct Item: Hashable {
@@ -141,6 +152,18 @@ struct GuideWeeklyFacts {
         var lead: GuideLine?
         var text: GuideLine
         var empty = false
+        /// The item's key points, shown in the Details column.
+        var points: [GuideLine] = []
+        /// Where it sits in the Guide (`GuideWeeklyEdits`), when the coach can
+        /// change it.
+        var place: String? = nil
+        var role: Role = .other
+        /// What the Guide says, when the coach changed it.
+        var guideText: GuideLine? = nil
+        /// Taken off the sheet by the coach (kept so it can come back).
+        var removed = false
+
+        var edited: Bool { guideText != nil || removed }
     }
 
     struct Diagram: Hashable {
@@ -181,6 +204,7 @@ struct GuideWeeklyFacts {
     }
 
     static func make(_ settings: GuideWeeklySettings, organizationId: UUID? = nil,
+                     edits: [String: GuideWeeklyReplacement] = [:],
                      guide g: Guide = .shared, library: [LibraryActivity] = ActivityLibrary.shared.items) -> GuideWeeklyFacts {
         let perPhase = g.ages.sessionsPerPhase
         let byKey = Dictionary(library.filter { !$0.isRemoved }.map { ($0.key, $0) }, uniquingKeysWith: { a, _ in a })
@@ -219,9 +243,40 @@ struct GuideWeeklyFacts {
         func plan(_ pathway: Guide.Pathway, _ s: GuideWeekly.Slot) -> GuideFill.Plan? {
             GuideFill.plan(pathway: pathway, phase: s.phase, session: s.session, guide: g, library: library)
         }
-        func targetName(_ p: GuideFill.Plan?) -> GuideLine? {
+        func pointLines(_ en: [String], _ zh: [String]?) -> [GuideLine] {
+            en.enumerated().map { i, p in line(p, zh?.count == en.count ? zh?[i] : nil) }
+        }
+        /// The item with the coach's change laid over it. `keepLead`: a swap
+        /// keeps "New" / "Compete" / "Game", not a ladder's name.
+        func applying(_ item: Item, keepLead: Bool = true) -> Item {
+            guard let place = item.place, let r = edits[place], r.changes else { return item }
+            var out = item
+            switch r.kind {
+            case .removed:
+                out.removed = true
+            case .drill, .text:
+                out.guideText = item.text
+                out.text = line(r.name.isEmpty ? (r.nameZh ?? "") : r.name, r.nameZh)
+                out.points = pointLines(r.points, r.pointsZh)
+                out.empty = false
+                if !keepLead { out.lead = nil }
+            case .guide:
+                break
+            }
+            return out
+        }
+        /// The name the session's new skill goes by on the sheet (the
+        /// coach's swap counts): what the next session reviews.
+        func targetName(_ p: GuideFill.Plan?, _ s: GuideWeekly.Slot, track: String) -> GuideLine? {
             guard let block = p?.blocks.first(where: { $0.id == "target" }) else { return nil }
-            for a in block.activities { if let k = a.key, let item = byKey[k] { return name(item) } }
+            for (i, a) in block.activities.enumerated() where a.role == "technical" {
+                let place = GuideWeeklyEdits.session(age: age, track: track, phase: s.phase, session: s.session, item: i)
+                if let r = edits[place], r.changes {
+                    if r.kind == .removed { continue }
+                    return line(r.name.isEmpty ? (r.nameZh ?? "") : r.name, r.nameZh)
+                }
+                if let k = a.key, let item = byKey[k] { return name(item) }
+            }
             return nil
         }
 
@@ -271,32 +326,36 @@ struct GuideWeeklyFacts {
                             for rung in r.guideRungs {
                                 guard let slot = g.slot(for: rung, age: age), seen.insert(slot.rungs).inserted else { continue }
                                 let steps = GuideFill.ladder(slot, byKey: byKey)
+                                let place = GuideWeeklyEdits.routine(age: age, track: track, phase: ph, rungs: slot.rungs)
+                                var keyPoints = points(steps.first, 2)
+                                if keyPoints.isEmpty, !r.text.isEmpty { keyPoints = [line(r.text, nil)] }
                                 var items: [Item] = []
                                 if steps.isEmpty {
-                                    items.append(Item(lead: nil, text: line("Not in the library yet\(slot.technical.gap.map { ": \($0)" } ?? "")",
-                                                                           "资料库暂缺"), empty: true))
+                                    items.append(applying(Item(lead: nil, text: line("Not in the library yet\(slot.technical.gap.map { ": \($0)" } ?? "")",
+                                                                                    "资料库暂缺"), empty: true,
+                                                               points: keyPoints, place: place, role: .routine)))
                                 } else {
                                     let ladder = GuideFill.ladderName(slot, levels: steps, age: age, guide: g)
                                     let ladderZh = GuideFill.ladderName(slot, levels: steps, age: age, guide: g, chinese: true)
-                                    let from = r.from == "top"
-                                    items.append(Item(lead: line(steps.count > 1 ? "\(ladder) · \(steps.count) steps" : ladder,
-                                                                 steps.count > 1 ? "\(ladderZh) · 共\(steps.count)步" : ladderZh),
-                                                      text: chain(steps)))
-                                    if from {
+                                    let ladderItem = applying(Item(lead: line(steps.count > 1 ? "\(ladder) · \(steps.count) steps" : ladder,
+                                                                              steps.count > 1 ? "\(ladderZh) · 共\(steps.count)步" : ladderZh),
+                                                                   text: chain(steps), points: keyPoints, place: place, role: .routine),
+                                                              keepLead: false)
+                                    items.append(ladderItem)
+                                    if r.from == "top", !ladderItem.edited {
                                         items.append(Item(lead: nil, text: line("Start from the last step", "从最后一步开始")))
                                     }
                                 }
-                                var details: [GuideLine] = []
-                                details += points(steps.first, 2)
-                                if details.isEmpty, !r.text.isEmpty { details.append(line(r.text, nil)) }
                                 chunks.append(.row(Row(tag: nil, goal: rungLine(rung),
                                                        goalLines: learns(rung).map { [$0] } ?? [],
-                                                       items: items, details: details)))
+                                                       items: items, details: [])))
                             }
                         }
                         chunks.append(.row(Row(tag: nil, goal: line("Small game", "小游戏"), goalLines: [],
-                                               items: [Item(lead: nil, text: line("The coach chooses, based on how ready the kids are",
-                                                                                  "教练根据孩子的准备情况来选"))],
+                                               items: [applying(Item(lead: nil, text: line("The coach chooses, based on how ready the kids are",
+                                                                                           "教练根据孩子的准备情况来选"),
+                                                                     place: GuideWeeklyEdits.smallGame(age: age, track: track, phase: ph),
+                                                                     role: .smallGame))],
                                                details: [])))
                     }
 
@@ -314,30 +373,43 @@ struct GuideWeeklyFacts {
                         let rung = acts.compactMap(\.rung).first
                         var items: [Item] = []
                         if let prev = GuideWeekly.slot(index: s.index - 1, pathway: pathway, perPhase: perPhase),
-                           let review = targetName(plan(pathway, prev)) {
-                            items.append(Item(lead: line("Review", "复习"), text: review))
+                           let review = targetName(plan(pathway, prev), prev, track: track) {
+                            items.append(Item(lead: line("Review", "复习"), text: review, role: .review))
                         }
                         var details: [GuideLine] = []
                         if let covers = acts.compactMap(\.covers).first { details.append(line(covers, nil)) }
-                        for a in acts {
-                            let lead = a.role == "technical" ? line("New", "新内容") : line("Compete", "对抗")
+                        func addDiagram(_ key: String?) {
+                            guard let key, let item = byKey[key], item.diagram?.steps.isEmpty == false,
+                                  !diagrams.contains(where: { $0.key == key }) else { return }
+                            diagrams.append(Diagram(key: key, name: name(item)))
+                        }
+                        for (i, a) in acts.enumerated() {
+                            let technical = a.role == "technical"
+                            let lead = technical ? line("New", "新内容") : line("Compete", "对抗")
+                            let place = GuideWeeklyEdits.session(age: age, track: track, phase: s.phase, session: s.session, item: i)
+                            let role: Role = technical ? .technical : .game
+                            var guideKey: String?
+                            var item: Item
                             switch a.content {
                             case .item(let key):
-                                guard let item = byKey[key] else { continue }
-                                var text = name(item)
+                                guard let lib = byKey[key] else { continue }
+                                var text = name(lib)
                                 if let l = a.seriesLevel, let n = a.seriesLevels {
                                     text = line("\(text.en) (step \(l) of \(n))", text.zh.map { "\($0)（第\(l)/\(n)步）" })
                                 }
                                 if let rule = a.rule { text = line("\(text.en) · rule: \(rule)", text.zh.map { "\($0) · 规则：\(rule)" }) }
-                                items.append(Item(lead: lead, text: text))
-                                details += points(item, a.role == "technical" ? 2 : 1)
-                                if item.diagram?.steps.isEmpty == false, !diagrams.contains(where: { $0.key == key }) {
-                                    diagrams.append(Diagram(key: key, name: name(item)))
-                                }
+                                item = Item(lead: lead, text: text, points: points(lib, technical ? 2 : 1), place: place, role: role)
+                                guideKey = key
                             case .empty(let why):
-                                items.append(Item(lead: lead, text: line("Not in the library yet: \(why)", "资料库暂缺"), empty: true))
+                                item = Item(lead: lead, text: line("Not in the library yet: \(why)", "资料库暂缺"), empty: true,
+                                            place: place, role: role)
                             case .coachChoice:
-                                break
+                                continue
+                            }
+                            item = applying(item)
+                            items.append(item)
+                            if !item.removed {
+                                addDiagram(item.edited ? edits[place]?.libraryKey : guideKey)
                             }
                         }
                         chunks.append(.row(Row(tag: line("Session \(s.session)", "第\(s.session)节"),
@@ -370,21 +442,26 @@ struct GuideWeeklyFacts {
                         for f in phase.game.forms {
                             guard let rung = GuideRung(f.rung) else { continue }
                             let slot = g.slot(for: rung, age: age)
+                            let place = GuideWeeklyEdits.game(age: age, track: track, phase: ph, rung: f.rung)
                             if let key = slot?.game?.libraryKey, let gm = byKey[key] {
                                 var text = name(gm)
                                 if let rule = f.rule { text = line("\(text.en) · rule: \(rule)", text.zh.map { "\($0) · 规则：\(rule)" }) }
-                                items.append(Item(lead: line("Game", "比赛"), text: text))
-                                details += points(gm, 1)
+                                items.append(applying(Item(lead: line("Game", "比赛"), text: text, points: points(gm, 1),
+                                                           place: place, role: .game)))
                             } else if let gm = slot?.game {
-                                items.append(Item(lead: line("Game", "比赛"),
-                                                  text: line("\(gm.name) — not in the library yet", "\(gm.name) · 资料库暂缺"), empty: true))
+                                items.append(applying(Item(lead: line("Game", "比赛"),
+                                                           text: line("\(gm.name) — not in the library yet", "\(gm.name) · 资料库暂缺"),
+                                                           empty: true, place: place, role: .game)))
                             } else {
-                                items.append(Item(lead: line("Game", "比赛"),
-                                                  text: line(slot?.gap ?? "No game for this skill yet", "暂无这个技能的比赛"), empty: true))
+                                items.append(applying(Item(lead: line("Game", "比赛"),
+                                                           text: line(slot?.gap ?? "No game for this skill yet", "暂无这个技能的比赛"),
+                                                           empty: true, place: place, role: .game)))
                             }
                         }
-                        items.append(Item(lead: nil, text: line("+ one coach rule related to what was learned",
-                                                                "+ 一条教练规则，配合所学内容")))
+                        items.append(applying(Item(lead: nil, text: line("+ one coach rule related to what was learned",
+                                                                         "+ 一条教练规则，配合所学内容"),
+                                                   place: GuideWeeklyEdits.coachRule(age: age, track: track, phase: ph),
+                                                   role: .coachRule)))
                         details = team.compactMap(learns) + details
                         chunks.append(.row(Row(tag: nil, goal: line("Look for", "观察重点"),
                                                goalLines: team.map(rungLine), items: items, details: details)))
@@ -587,14 +664,8 @@ private struct ChunkView: View {
             .frame(maxHeight: .infinity, alignment: .topLeading)
             Rectangle().fill(hair).frame(width: 0.5).frame(maxHeight: .infinity)
             VStack(alignment: .leading, spacing: 4) {
-                ForEach(row.items, id: \.self) { item in
-                    VStack(alignment: .leading, spacing: 1) {
-                        if let lead = item.lead {
-                            Text(lead.primary(zhFirst) + (lead.secondary(zhFirst).map { " · \($0)" } ?? ""))
-                                .font(.system(size: 6.5, weight: .bold)).foregroundStyle(item.empty ? .orange : tint)
-                        }
-                        Duo(l: item.text, zhFirst: zhFirst, size: 8, color: item.empty ? .orange : ink)
-                    }
+                ForEach(row.items.filter { !$0.removed }, id: \.self) { item in
+                    ItemCell(item: item, zhFirst: zhFirst, tint: tint)
                 }
             }
             .padding(cellPad)
@@ -602,7 +673,7 @@ private struct ChunkView: View {
             .frame(maxHeight: .infinity, alignment: .topLeading)
             Rectangle().fill(hair).frame(width: 0.5).frame(maxHeight: .infinity)
             VStack(alignment: .leading, spacing: 3) {
-                ForEach(row.details, id: \.self) { d in
+                ForEach(row.shownDetails, id: \.self) { d in
                     HStack(alignment: .top, spacing: 4) {
                         Text("●").font(.system(size: 4.5)).foregroundStyle(ink).padding(.top, 2.5)
                         Duo(l: d, zhFirst: zhFirst, size: 7.5)
@@ -615,6 +686,54 @@ private struct ChunkView: View {
         .fixedSize(horizontal: false, vertical: true)
         .overlay(alignment: .bottom) { Rectangle().fill(hair).frame(height: 0.5) }
     }
+}
+
+/// One item in the Items column. On screen (the share sheet sets
+/// `guideWeeklyEdit`) an item the coach can change is a button, and a changed
+/// one carries a small mark; the PDF has neither.
+private struct ItemCell: View {
+    let item: GuideWeeklyFacts.Item
+    let zhFirst: Bool
+    let tint: Color
+    @Environment(\.guideWeeklyEdit) private var edit
+
+    var body: some View {
+        let content = VStack(alignment: .leading, spacing: 1) {
+            if let lead = item.lead {
+                Text(lead.primary(zhFirst) + (lead.secondary(zhFirst).map { " · \($0)" } ?? ""))
+                    .font(.system(size: 6.5, weight: .bold)).foregroundStyle(item.empty ? .orange : tint)
+            }
+            Duo(l: item.text, zhFirst: zhFirst, size: 8, color: item.empty ? .orange : ink)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        if let edit, item.place != nil {
+            Button { edit(item) } label: {
+                content
+                    .contentShape(Rectangle())
+                    .background(alignment: .leading) {
+                        RoundedRectangle(cornerRadius: 3)
+                            .fill(item.edited ? Color.orange.opacity(0.12) : tint.opacity(0.06))
+                            .padding(-2)
+                    }
+                    .overlay(alignment: .topTrailing) {
+                        if item.edited {
+                            Image(systemName: "pencil.circle.fill").font(.system(size: 7)).foregroundStyle(.orange)
+                                .offset(x: 3, y: -3)
+                        }
+                    }
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("guideWeekly.item")
+        } else {
+            content
+        }
+    }
+}
+
+extension EnvironmentValues {
+    /// Set on the share sheet's preview: tapping an item the coach can change
+    /// calls it. nil when the page is printed.
+    @Entry var guideWeeklyEdit: ((GuideWeeklyFacts.Item) -> Void)? = nil
 }
 
 private struct PageFooter: View {

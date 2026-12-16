@@ -76,4 +76,89 @@ final class GuideWeeklySheetTests: XCTestCase {
             print("GUIDE WEEKLY:", dir.path)
         }
     }
+
+    // MARK: The coach's changes (16 Dec 2026)
+
+    private func rows(_ f: GuideWeeklyFacts, _ track: Int = 0) -> [GuideWeeklyFacts.Row] {
+        f.levels[track].chunks.compactMap { c -> GuideWeeklyFacts.Row? in if case .row(let r) = c { return r } else { return nil } }
+    }
+
+    func testTheCoachCanSwapRewriteRemoveAndRestore() throws {
+        let settings = GuideWeeklySettings(age: "U10", tracks: ["C"], week: 5, weeks: 1, perWeek: 2)
+        let plain = GuideWeeklyFacts.make(settings)
+        let s9 = try XCTUnwrap(rows(plain).first { $0.tag?.en == "Session 9" })
+        let new9 = try XCTUnwrap(s9.items.first { $0.role == .technical })
+        let place = try XCTUnwrap(new9.place)
+        XCTAssertTrue(place.hasPrefix("U10|C|p1|s9|"), place)
+
+        // SWAP for a library drill: its name and key points take the place.
+        let other = try XCTUnwrap(ActivityLibrary.shared.items.first { !$0.isRemoved && ($0.points ?? []).count >= 2 && $0.name != new9.text.en })
+        let swap = GuideWeeklyReplacement(kind: .drill, name: other.name, nameZh: other.nameZh,
+                                          points: Array(other.points!.prefix(2)), libraryKey: other.key)
+        let swapped = GuideWeeklyFacts.make(settings, edits: [place: swap])
+        let row9 = try XCTUnwrap(rows(swapped).first { $0.tag?.en == "Session 9" })
+        let item = try XCTUnwrap(row9.items.first { $0.place == place })
+        XCTAssertEqual(item.text.en, other.name)
+        XCTAssertEqual(item.lead?.en, "New", "a swap keeps its lead")
+        XCTAssertEqual(item.guideText, new9.text)
+        XCTAssertTrue(row9.shownDetails.contains { $0.en == other.points![0] })
+        XCTAssertFalse(row9.shownDetails.contains { new9.points.contains($0) && !other.points!.contains($0.en) },
+                       "the Guide drill's key points left with it")
+        // Session 10 reviews what session 9 now teaches.
+        let row10 = try XCTUnwrap(rows(swapped).first { $0.tag?.en == "Session 10" })
+        XCTAssertEqual(row10.items.first { $0.role == .review }?.text.en, other.name)
+
+        // The place does not depend on the pace: at one a week, session 9 is week 9.
+        let weekly = GuideWeeklyFacts.make(GuideWeeklySettings(age: "U10", tracks: ["C"], week: 9, weeks: 1, perWeek: 1),
+                                           edits: [place: swap])
+        XCTAssertTrue(rows(weekly).flatMap(\.items).contains { $0.text.en == other.name })
+
+        // REWRITE in the coach's own words.
+        let own = GuideWeeklyReplacement(kind: .text, name: "Two-ball dribble", nameZh: "双球运球", points: ["Eyes up"])
+        let rewritten = GuideWeeklyFacts.make(settings, edits: [place: own])
+        let ownItem = try XCTUnwrap(rows(rewritten).flatMap(\.items).first { $0.place == place })
+        XCTAssertEqual(ownItem.text, GuideLine(en: "Two-ball dribble", zh: "双球运球"))
+        XCTAssertEqual(ownItem.points.map(\.en), ["Eyes up"])
+
+        // REMOVE: kept in the facts (so it can come back), not on the page.
+        let removed = GuideWeeklyFacts.make(settings, edits: [place: GuideWeeklyReplacement(kind: .removed)])
+        let gone = try XCTUnwrap(rows(removed).flatMap(\.items).first { $0.place == place })
+        XCTAssertTrue(gone.removed)
+        let pdf = try XCTUnwrap(PDFDocument(data: GuideSheetRenderer.pdf(GuideWeeklyRenderer.pages(removed))))
+        let text = (0..<pdf.pageCount).compactMap { pdf.page(at: $0)?.string }.joined()
+        XCTAssertFalse(text.contains(new9.text.en), "a removed item is not printed")
+
+        // BACK TO THE GUIDE'S.
+        let restored = GuideWeeklyFacts.make(settings, edits: [place: GuideWeeklyReplacement(kind: .guide)])
+        XCTAssertEqual(rows(restored).flatMap(\.items).first { $0.place == place }, new9)
+
+        // Routine, small game, Block 3 game and the coach rule can be changed too.
+        let roles = Set(rows(plain).flatMap(\.items).filter { $0.place != nil }.map(\.role))
+        XCTAssertTrue(roles.isSuperset(of: [.routine, .smallGame, .technical, .game, .coachRule]), "\(roles)")
+    }
+
+    func testTwoDevicesChangesMergeNewestWins() throws {
+        let old = Date(timeIntervalSince1970: 1000), new = Date(timeIntervalSince1970: 2000)
+        let a = GuideWeeklyEditsRecord(edits: ["x": GuideWeeklyReplacement(kind: .text, name: "A", editedAt: old),
+                                               "y": GuideWeeklyReplacement(kind: .removed, editedAt: new)])
+        let b = GuideWeeklyEditsRecord(edits: ["x": GuideWeeklyReplacement(kind: .guide, editedAt: new),
+                                               "y": GuideWeeklyReplacement(kind: .text, name: "B", editedAt: old)])
+        let merged = GuideWeeklyEdits.merged([a, b])
+        XCTAssertEqual(merged["x"]?.kind, .guide, "back to the Guide's later wins over an older change")
+        XCTAssertEqual(merged["y"]?.kind, .removed)
+        // The caption round-trips.
+        let caption = try XCTUnwrap(GuideWeeklyEdits.caption(a))
+        XCTAssertEqual(GuideWeeklyEdits.decode(caption: caption), a)
+    }
+
+    func testTheWriterKeepsOneRowAndStoresTheChange() throws {
+        let manager = SwiftDataManager.inMemoryForTesting()
+        manager.setGuideWeeklyEdit("U10|C|p1|s9|a0", GuideWeeklyReplacement(kind: .text, name: "Mine"))
+        manager.setGuideWeeklyEdit("U10|C|p1|smallgame", GuideWeeklyReplacement(kind: .removed))
+        XCTAssertEqual(GuideWeeklyEditStore.shared.edits["U10|C|p1|s9|a0"]?.name, "Mine")
+        XCTAssertEqual(GuideWeeklyEditStore.shared.changes(age: "U10").count, 2)
+        manager.setGuideWeeklyEdit("U10|C|p1|s9|a0", GuideWeeklyReplacement(kind: .guide))
+        XCTAssertEqual(GuideWeeklyEditStore.shared.changes(age: "U10").count, 1)
+        manager.setGuideWeeklyEdit("U10|C|p1|smallgame", GuideWeeklyReplacement(kind: .guide))
+    }
 }

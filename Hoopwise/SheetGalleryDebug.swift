@@ -823,6 +823,10 @@ enum SheetGalleryDebug {
             // Hub → Age categories, each with its part of the Guide.
             NavigationStack { AgeCategoriesScreen() }
 
+        case "guideWeekly":
+            // The Guide's weekly sheet for coaches (HOOPWISE_GUIDE_AGE, default U8).
+            GuideWeeklySheetShare(age: ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_AGE"] ?? "U8")
+
         case "gameRecap":
             // A finished 2-team game over the demo roster, with a basket log
             // (scratch, never saved) — the Game Recap sheet.

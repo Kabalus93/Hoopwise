@@ -9429,6 +9429,31 @@ It replaces his hand-written weekly sample-lesson PDFs per age ("第5周 + 第6�
   (`guide.weeklySheet` → GuideWeeklySheetMac: choices | PDF preview, Share… /
   Print… / Save PDF…). DEBUG HOOPWISE_MAC_GUIDE=U8 + HOOPWISE_MAC_GUIDE_SHEET=
   weekly opens it.
+- THE COACH CHANGES IT (16 Dec 2026, Luther: "allow me to change things in
+  it like if I don't like the drill change it with something else even if
+  that's more appropriate in my opinion"). On screen (iPhone / iPad preview,
+  and the Mac's preview — now the live pages, not a PDFView) every item that
+  comes from the Guide is a button (env `guideWeeklyEdit`, `guideWeekly.item`;
+  a changed one is tinted orange with a pencil — never on the PDF) →
+  GuideWeeklyItemEditor (Shared/Documents/GuideWeeklyEditor.swift): SWAP for a
+  library drill (this age's, games first for a game place; search = the whole
+  library) or one of the coach's own (Personal as the drills page defines it),
+  WRITE YOUR OWN (English, Chinese, key points), TAKE IT OFF, BACK TO THE
+  GUIDE'S. "Your changes · n" above the sheet lists them (the only way back for
+  a removed item). A PLACE is age | level | phase | session + item (or the
+  phase's routine ladder / small game / Block 3 game / coach rule) — never the
+  week, so a change holds at any pace (`GuideWeeklyEdits` place helpers). A swap
+  copies the drill's name and two key points (they replace the old ones in
+  Details); the next session's Review follows a swapped new skill; a swapped
+  library drill brings its diagram. STORED with no schema change: ONE
+  SDDrillMedia row, kind "guideWeekly", `caption` "hoopwise-weekly:" + base64
+  {edits: place → replacement}; newest change of a place wins across rows;
+  "back to the Guide's" is kept as `.guide` so another row cannot bring an old
+  change back. THE writer `setGuideWeeklyEdit`; `loadGuideWeeklyEdits` on the
+  three refresh paths. The Guide itself never changes. DEBUG HOOPWISE_SHOT=
+  guideWeekly (+ HOOPWISE_GUIDE_AGE). Seen on the iPad mini: a swap, its mark,
+  the changes list, back to the Guide's. NOT seen: write your own and search on
+  screen, the Mac's preview clicks, two devices.
 - NOT built: a class's own week (its series levels, its real dates) — the sheet
   is the Guide's, per age; WeChat long image.
 Tests: GuideWeeklySheetTests (TEST_RUNNER_HOOPWISE_RENDER_WEEKLY=1 writes sample

@@ -13,6 +13,8 @@ struct GuideWeeklySheetShare: View {
     @State private var stem = "Guide"
     @State private var sharing: [Any]?
     @State private var working = false
+    @State private var facts: GuideWeeklyFacts?
+    @State private var editing: GuideWeeklyEditTarget?
 
     private let g = Guide.shared
     private let pageSize = GuideSheetRenderer.pageSize
@@ -25,6 +27,11 @@ struct GuideWeeklySheetShare: View {
                 ScrollView {
                     VStack(spacing: 16) {
                         if let binding = Binding($settings) { controls(binding) }
+                        if let facts {
+                            GuideWeeklyChangesList(facts: facts, age: age) { editing = GuideWeeklyEditTarget(item: $0) }
+                                .padding(.horizontal, 16)
+                                .frame(maxWidth: 620, alignment: .leading)
+                        }
                         ForEach(pages.indices, id: \.self) { i in
                             pages[i]
                                 .compositingGroup()
@@ -37,6 +44,7 @@ struct GuideWeeklySheetShare: View {
                     .padding(.vertical, 16)
                 }
                 .accessibilityIdentifier("guideWeekly.preview")
+                .environment(\.guideWeeklyEdit) { editing = GuideWeeklyEditTarget(item: $0) }
             }
             .filmRoomPage()
             .safeAreaInset(edge: .bottom) {
@@ -61,6 +69,10 @@ struct GuideWeeklySheetShare: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button(zh ? "完成" : "Done") { dismiss() } }
             }
+            .sheet(item: $editing) { target in
+                GuideWeeklyItemEditor(item: target.item, age: age)
+                    .environmentObject(dataManager)
+            }
             .sheet(isPresented: Binding(get: { sharing != nil }, set: { if !$0 { sharing = nil } })) {
                 ShareSheet(items: sharing ?? [])
             }
@@ -70,7 +82,7 @@ struct GuideWeeklySheetShare: View {
                                                              sessions: dataManager.sessionEvents)
                 }
             }
-            .task(id: settings) { build() }
+            .task(id: BuildKey(settings: settings, edits: GuideWeeklyEditStore.shared.edits)) { build() }
         }
     }
 
@@ -144,7 +156,9 @@ struct GuideWeeklySheetShare: View {
     private func build() {
         guard let settings else { return }
         settings.remember()
-        let facts = GuideWeeklyFacts.make(settings, organizationId: dataManager.organizationForNewRecords)
+        let facts = GuideWeeklyFacts.make(settings, organizationId: dataManager.organizationForNewRecords,
+                                          edits: GuideWeeklyEditStore.shared.edits)
+        self.facts = facts
         stem = facts.fileStem
         pages = GuideWeeklyRenderer.pages(facts)
     }
@@ -170,4 +184,10 @@ struct GuideWeeklySheetShare: View {
         controller.printingItem = GuideSheetRenderer.pdf(pages)
         controller.present(animated: true)
     }
+}
+
+/// What the sheet is rebuilt for: the choices and the coach's changes.
+private struct BuildKey: Hashable {
+    var settings: GuideWeeklySettings?
+    var edits: [String: GuideWeeklyReplacement]
 }

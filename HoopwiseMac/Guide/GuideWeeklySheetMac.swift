@@ -15,6 +15,9 @@ struct GuideWeeklySheetMac: View {
     @State private var url: URL?
     @State private var saving = false
     @State private var failed = false
+    @State private var facts: GuideWeeklyFacts?
+    @State private var pages: [AnyView] = []
+    @State private var editing: GuideWeeklyEditTarget?
 
     private let g = Guide.shared
 
@@ -23,10 +26,27 @@ struct GuideWeeklySheetMac: View {
             HStack(spacing: 0) {
                 if let s = Binding($settings) { controls(s).frame(width: 290) }
                 Divider()
-                Group {
-                    if let url { PDFPreview(url: url) } else { ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity) }
+                GeometryReader { geo in
+                    let size = GuideSheetRenderer.pageSize
+                    let scale = min((geo.size.width - 40) / size.width, 1.4)
+                    ScrollView {
+                        VStack(spacing: 18) {
+                            if pages.isEmpty { ProgressView().padding(.top, 80) }
+                            ForEach(pages.indices, id: \.self) { i in
+                                pages[i]
+                                    .compositingGroup()
+                                    .scaleEffect(scale)
+                                    .frame(width: size.width * scale, height: size.height * scale)
+                                    .shadow(color: .black.opacity(0.2), radius: 8, y: 3)
+                            }
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 20)
+                    }
+                    .environment(\.guideWeeklyEdit) { editing = GuideWeeklyEditTarget(item: $0) }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color.gray.opacity(0.12))
                 .accessibilityIdentifier("guideWeekly.preview")
             }
             Divider()
@@ -49,7 +69,10 @@ struct GuideWeeklySheetMac: View {
                 settings = GuideWeeklySettings.suggested(age: age, programs: data.programs, sessions: data.sessionEvents)
             }
         }
-        .task(id: settings) { build() }
+        .task(id: BuildKey(settings: settings, edits: GuideWeeklyEditStore.shared.edits)) { build() }
+        .sheet(item: $editing) { target in
+            GuideWeeklyItemEditor(item: target.item, age: age).environmentObject(data)
+        }
         .fileExporter(isPresented: $saving,
                       document: DataDocument(data: url.flatMap { try? Data(contentsOf: $0) } ?? Data()),
                       contentType: .pdf, defaultFilename: url?.lastPathComponent ?? "Guide.pdf") { result in
@@ -96,6 +119,11 @@ struct GuideWeeklySheetMac: View {
                 .pickerStyle(.radioGroup)
                 .accessibilityIdentifier("guideWeekly.language")
             }
+            if let facts {
+                Section(tr("Your changes", "你的修改")) {
+                    GuideWeeklyChangesList(facts: facts, age: age) { editing = GuideWeeklyEditTarget(item: $0) }
+                }
+            }
             Section {
                 Text(tr("A week is that week's sessions, counted at the Guide's pace: 20 held sessions a phase.",
                         "一周 = 这周的课次，按指南的节奏数：每个阶段 20 节课。"))
@@ -111,8 +139,12 @@ struct GuideWeeklySheetMac: View {
     private func build() {
         guard let settings else { return }
         settings.remember()
-        let facts = GuideWeeklyFacts.make(settings, organizationId: data.organizationForNewRecords)
-        url = GuideSheetFile.write(GuideWeeklyRenderer.pages(facts), stem: facts.fileStem)
+        let facts = GuideWeeklyFacts.make(settings, organizationId: data.organizationForNewRecords,
+                                          edits: GuideWeeklyEditStore.shared.edits)
+        let pages = GuideWeeklyRenderer.pages(facts)
+        self.facts = facts
+        self.pages = pages
+        url = GuideSheetFile.write(pages, stem: facts.fileStem)
     }
 
     private func printPDF() {
@@ -122,4 +154,10 @@ struct GuideWeeklySheetMac: View {
         }
         operation.runModal(for: NSApp.keyWindow ?? NSWindow(), delegate: nil, didRun: nil, contextInfo: nil)
     }
+}
+
+/// What the sheet is rebuilt for: the choices and the coach's changes.
+private struct BuildKey: Hashable {
+    var settings: GuideWeeklySettings?
+    var edits: [String: GuideWeeklyReplacement]
 }
