@@ -262,6 +262,9 @@ struct AgeCategoryScreen: View {
     @Environment(\.dismiss) private var dismiss
     let categoryId: UUID
     @State private var editing = false
+    @State private var weeklyAge: String?
+
+    private struct WeeklyAge: Identifiable { let id: String }
 
     private var category: CustomAgeCategory? { dataManager.ageCategories.first { $0.id == categoryId } }
     private let g = Guide.shared
@@ -291,6 +294,14 @@ struct AgeCategoryScreen: View {
         .navigationTitle(category?.name ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            if let category, let age = g.ageId(for: category), g.pathways.contains(where: { $0.age == age }) {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { weeklyAge = age } label: {
+                        Label(zhGuide ? "分享每周训练单" : "Share weekly sheet", systemImage: "square.and.arrow.up")
+                    }
+                    .accessibilityIdentifier("ageCategory.weeklySheet")
+                }
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button(zhGuide ? "编辑" : "Edit") { editing = true }
                     .accessibilityIdentifier("ageCategory.edit")
@@ -298,6 +309,9 @@ struct AgeCategoryScreen: View {
         }
         .sheet(isPresented: $editing) {
             if let category { AddEditCategoryView(category: category).environmentObject(dataManager) }
+        }
+        .sheet(item: Binding(get: { weeklyAge.map(WeeklyAge.init) }, set: { weeklyAge = $0?.id })) { w in
+            GuideWeeklySheetShare(age: w.id).environmentObject(dataManager)
         }
         .onChange(of: category == nil) { _, gone in if gone { dismiss() } }
         .filmRoomPage()

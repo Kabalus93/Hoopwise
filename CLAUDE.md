@@ -9390,3 +9390,46 @@ the game). Also after a 3pt miss, the points type should go back to standard."
   carry the selected trait.
 Tests: CourtOrderTests (dynamic, stored choice), CourtBoardUITests (a 3 missed
 → +2 selected), GameDayUITests (both tests go through the setup page).
+
+## The Guide's weekly sheet for coaches (16 Dec 2026, Luther)
+"Add a share button, to export the guide on a weekly basis, as I am supposed
+to share it with the coaches so they learn my methods. Something in this
+structure of Amigo but instead of three months set it to our guide's pace."
+It replaces his hand-written weekly sample-lesson PDFs per age ("第5周 + 第6周
+示例课 U5…U8": Chinese first, English under, 0–30 / 30–60 / 60–90, a diagram).
+- THE PACE (Shared/Documents/GuideWeeklySheet.swift, `GuideWeekly`, pure): a
+  week = that week's sessions (1–3), counted through the pathway's phases of 20
+  held sessions (week 5 at two a week = phase 1, sessions 9–10; three a week can
+  straddle two phases; once a week a phase is 20 weeks). `suggested(age:…)`
+  opens on every level the age has, the weekday count of the classes following
+  that age (else what was chosen last, else 2) and the week the first such class
+  is in (its phase + held + 1). Device settings `guide.weekly.perWeek /
+  .chineseFirst / .weeks`.
+- THE SHEET (`GuideWeeklyFacts.make` → `GuideWeeklyRenderer.pages`): Amigo's
+  layout — the organization's logo and name, the age big, a band in the
+  level's colour (C green · B blue · A purple) "U8 · B级 · 中级 — 周训练计划",
+  then Goal 目标 | Items 项目 | Details 细节, grouped by WEEK (sessions, the
+  phase's purpose the first time) and BLOCK: 0–30 routine = each routine
+  skill's LADDER shown whole as an arrow chain (the coach climbs it when the
+  group has it; "start from the last step" for a routine from the top) + the
+  coach's small game; 30–60 = a row a session: Review (the previous session's
+  target) · New (the drill, step n of N) · Compete (its game), the test day's
+  checks when it is one; 60–90 = format, the phase's games and rules, "+ one
+  coach rule", what to look for. A second week of the same phase shows Block 2
+  only ("Warm-up and game as week 5"). Up to two library diagrams of the week's
+  drills at the end. One level a page or more — rows are measured and flow onto
+  the next A4 page; a heading is never left alone at a foot. Chinese first or
+  English first (default Chinese first). Footer: the academy spaced like a
+  letterhead, page n/m; draft pathways say so under the band. Nothing invented:
+  a place the library does not fill reads "资料库暂缺" in orange.
+- WHERE: iPhone / iPad — the age category page's share button
+  (`ageCategory.weeklySheet` → GuideWeeklySheetShare: levels, week, sessions a
+  week, weeks on the sheet, language, the pages, Share PDF / Print). Mac — the
+  Guide's toolbar "Weekly Sheet…" once an age with a pathway is chosen
+  (`guide.weeklySheet` → GuideWeeklySheetMac: choices | PDF preview, Share… /
+  Print… / Save PDF…). DEBUG HOOPWISE_MAC_GUIDE=U8 + HOOPWISE_MAC_GUIDE_SHEET=
+  weekly opens it.
+- NOT built: a class's own week (its series levels, its real dates) — the sheet
+  is the Guide's, per age; WeChat long image.
+Tests: GuideWeeklySheetTests (TEST_RUNNER_HOOPWISE_RENDER_WEEKLY=1 writes sample
+PDFs and PNGs).

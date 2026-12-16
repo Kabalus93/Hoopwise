@@ -23,6 +23,7 @@ struct GuidePage: View {
     @State private var adding = false
     @State private var sheet: ContractDocument?
     @State private var drillShown: UUID?
+    @State private var weeklyAge: String?
 
     private let g = Guide.shared
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
@@ -61,6 +62,9 @@ struct GuidePage: View {
         .sheet(isPresented: $adding) { AgeCategoryForm(category: nil) { ageRaw = $0.uuidString } }
         .sheet(item: $editing) { c in AgeCategoryForm(category: c) { _ in } }
         .sheet(item: $sheet) { ContractDocumentSheet(document: $0) }
+        .sheet(item: Binding(get: { weeklyAge.map(GuideWeeklyAgeBox.init) }, set: { weeklyAge = $0?.id })) { box in
+            GuideWeeklySheetMac(age: box.id).environmentObject(data)
+        }
         .sheet(item: Binding(get: { drillShown.map(GuideIDBox.init) }, set: { drillShown = $0?.id })) { box in
             VStack(spacing: 0) {
                 DrillPage(drillId: box.id)
@@ -87,6 +91,12 @@ struct GuidePage: View {
                 Button { printPhase() } label: { Label(tr("Phase Sheet…", "阶段计划单…"), systemImage: "doc.richtext") }
                     .help(tr("The phase as a printable A4 sheet", "这个阶段的 A4 计划单"))
                     .accessibilityIdentifier("guidePhase.sheet")
+            }
+            if let ageId, g.pathways.contains(where: { $0.age == ageId }) {
+                Button { weeklyAge = ageId } label: { Label(tr("Weekly Sheet…", "每周训练单…"), systemImage: "square.and.arrow.up") }
+                    .help(tr("Share this age's week with your coaches: each level, the Guide's three blocks, as a PDF",
+                             "把这个年龄组这一周的内容分享给教练：每个级别、指南的三个板块，生成 PDF"))
+                    .accessibilityIdentifier("guide.weeklySheet")
             }
             Button { if let category { editing = category } } label: { Label(tr("Edit Age Category…", "编辑年龄组…"), systemImage: "pencil") }
                 .disabled(category == nil)
@@ -323,6 +333,7 @@ struct GuidePage: View {
         if parts.count > 2, let n = Int(parts[2]) { phaseRaw = n; skillRaw = parts.count > 3 ? parts[3] : "" }
         else { phaseRaw = 0; skillRaw = parts.count > 2 ? parts[2] : "" }
         if env["HOOPWISE_MAC_GUIDE_SHEET"] == "phase" { DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { printPhase() } }
+        if env["HOOPWISE_MAC_GUIDE_SHEET"] == "weekly" { DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { weeklyAge = ageId } }
     }
     #endif
 }
@@ -330,6 +341,8 @@ struct GuidePage: View {
 struct GuideIDBox: Identifiable { let id: UUID }
 
 /// A printed Guide sheet written to a temporary file for the preview sheet.
+private struct GuideWeeklyAgeBox: Identifiable { let id: String }
+
 enum GuideSheetFile {
     @MainActor
     static func write(_ pages: [AnyView], stem: String) -> URL? {
