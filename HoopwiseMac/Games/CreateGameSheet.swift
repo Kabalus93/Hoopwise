@@ -12,6 +12,7 @@ import SwiftUI
 struct CreateGameSheet: View {
     @EnvironmentObject private var data: DataManager
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
     let session: SessionEvent
     var onCreated: (SessionGame) -> Void = { _ in }
 
@@ -80,7 +81,10 @@ struct CreateGameSheet: View {
             }
             .padding(14)
         }
-        .frame(width: 980, height: 660)
+        // Resizable: a 13-player roster and three teams need room, and a
+        // fixed 980 × 660 pushed the headers off the top of the sheet.
+        .frame(minWidth: 1120, idealWidth: 1240, maxWidth: .infinity,
+               minHeight: 620, idealHeight: 780, maxHeight: .infinity)
         .onAppear(perform: setUp)
     }
 
@@ -178,23 +182,39 @@ struct CreateGameSheet: View {
                 }
             }
             if gameType == .battleRoyal {
-                personGrid(pool, drop: nil)
+                ScrollView {
+                    personGrid(pool, drop: nil).frame(maxWidth: .infinity, alignment: .leading)
+                }
             } else {
                 HStack(alignment: .top, spacing: 12) {
+                    // The roster: its own column, scrolling, three across.
                     column(title: tr("Roster · \(roster.count)", "名单 · \(roster.count)"), tint: .secondary) {
-                        personGrid(roster, drop: nil)
+                        ScrollView {
+                            personGrid(roster, drop: nil).frame(maxWidth: .infinity, alignment: .leading)
+                        }
                     }
+                    .frame(width: 250)
                     .dropDestination(for: String.self) { items, _ in move(items, to: nil, starter: false) }
-                    ForEach(teams.indices, id: \.self) { i in teamColumn(i) }
-                    if againstOpponent, let opponent = opponentName {
-                        column(title: opponent, tint: .gray) {
-                            Text(tr("Their score is kept on a pad in the game.", "对方得分在比赛中用计分板记录。"))
-                                .font(.caption).foregroundStyle(.secondary)
+                    // The teams: side by side, wrapping onto a second row from
+                    // a fourth team, scrolling when they do not fit.
+                    ScrollView {
+                        // Up to three teams across, then the next row.
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 170), spacing: 12, alignment: .top),
+                                                 count: max(1, min(3, teams.count + (againstOpponent ? 1 : 0)))),
+                                  alignment: .leading, spacing: 12) {
+                            ForEach(teams.indices, id: \.self) { i in teamColumn(i) }
+                            if againstOpponent, let opponent = opponentName {
+                                column(title: opponent, tint: .gray) {
+                                    Text(tr("Their score is kept on a pad in the game.", "对方得分在比赛中用计分板记录。"))
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                                .frame(minHeight: 200)
+                            }
                         }
                     }
                 }
+                .frame(maxHeight: .infinity)
             }
-            Spacer(minLength: 0)
         }
         .padding(14)
     }
@@ -244,16 +264,20 @@ struct CreateGameSheet: View {
             personGrid(bench, drop: nil)
                 .frame(minHeight: 50, alignment: .topLeading)
                 .dropDestination(for: String.self) { items, _ in move(items, to: team.id, starter: false) }
-            Spacer(minLength: 0)
             if !againstOpponent, !team.playerIds.isEmpty {
-                teamOctagon(index: i, color: Color(hex: team.colorHex))
+                teamOctagon(index: i, color: team.displayColor(for: colorScheme))
                     .frame(maxWidth: .infinity)
             }
         }
         .padding(10)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, minHeight: 300, alignment: .topLeading)
+        .contentShape(Rectangle())
+        // Dropped anywhere else on the team: onto its bench.
+        .dropDestination(for: String.self) { items, _ in move(items, to: team.id, starter: false) }
         .background(Color(hex: team.colorHex).opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(hex: team.colorHex).opacity(0.5)))
+        // A pale team (White) gets a grey edge — its own colour vanished.
+        .overlay(RoundedRectangle(cornerRadius: 10)
+            .stroke(team.displayColor(for: colorScheme).opacity(0.5)))
         .accessibilityIdentifier("setup.team.\(i)")
     }
 

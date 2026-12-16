@@ -309,3 +309,56 @@ extension SwiftDataManager {
         return earlier.flatMap { GameStatsReport.withoutPlayers(coachIds, in: $0).games.filter(GameStatsReport.played) } + earlierHere
     }
 }
+
+// CONTINUOUS (16 Dec 2026): three teams, one possession at a time — the
+// attackers against the defenders of the basket they attack, the third team
+// waiting at the other basket. When the possession ends (a basket, or the
+// defense wins the ball) the defenders attack the other way against the team
+// waiting there, and the old attackers stay to defend this basket. Kept in
+// each team's `role` (attacking · defendingA = this basket · defendingB = the
+// other), so it survives a reopened game. It replaces a role flip that ran
+// only at the end of a round and could leave two teams "attacking".
+extension SessionGame {
+    /// [attacking, defending this basket, waiting at the other one].
+    var continuousOrder: [GameTeam] {
+        guard gameType == .continuousFullCourt else { return [] }
+        let three = Array(teamsForScoring.prefix(3))
+        guard three.count == 3 else { return three }
+        func with(_ role: TeamRole) -> GameTeam? { three.first { $0.role == role } }
+        if let a = with(.attacking), let d = with(.defendingA), let w = with(.defendingB) { return [a, d, w] }
+        return three
+    }
+
+    /// The two teams playing this possession (attackers first).
+    var continuousMatchup: [GameTeam] { Array(continuousOrder.prefix(2)) }
+
+    /// The possession is over: the defenders attack, the waiting team defends.
+    mutating func nextContinuousPossession() {
+        let order = continuousOrder
+        guard order.count == 3 else { return }
+        setContinuousOrder([order[1].id, order[2].id, order[0].id])
+    }
+
+    /// Back one possession (a tap too many).
+    mutating func previousContinuousPossession() {
+        let order = continuousOrder
+        guard order.count == 3 else { return }
+        setContinuousOrder([order[2].id, order[0].id, order[1].id])
+    }
+
+    /// Puts a team on the attack, keeping the cycle's order.
+    mutating func setContinuousAttacker(_ id: UUID) {
+        var order = continuousOrder.map(\.id)
+        guard order.count == 3, let i = order.firstIndex(of: id) else { return }
+        order = Array(order[i...] + order[..<i])
+        setContinuousOrder(order)
+    }
+
+    private mutating func setContinuousOrder(_ ids: [UUID]) {
+        let roles: [TeamRole] = [.attacking, .defendingA, .defendingB]
+        for (id, role) in zip(ids, roles) {
+            if let i = teams.firstIndex(where: { $0.id == id }) { teams[i].role = role }
+        }
+        updatedAt = Date()
+    }
+}

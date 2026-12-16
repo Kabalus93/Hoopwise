@@ -77,12 +77,13 @@ struct GameWindow: View {
     }
 
     private func board(_ live: MacLiveGame) -> some View {
-        let teams = live.game.teamsForScoring
+        let teams = live.scoringTeams
         let subs = plannedSubs
         let recap = live.game.status == .completed && (showsRecap ?? true)
         return VStack(spacing: 0) {
             if !recap {
                 Scoreboard(live: live)
+                ContinuousBar(live: live)
                 Divider()
             }
             if live.game.status == .completed && (showsRecap ?? true) {
@@ -195,7 +196,7 @@ struct GameWindow: View {
     private func keyed(_ live: MacLiveGame) -> [Character: (player: UUID, team: UUID)] {
         var out: [Character: (UUID, UUID)] = [:]
         let keys: [Character] = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
-        for (side, team) in live.game.teamsForScoring.prefix(2).enumerated() {
+        for (side, team) in live.scoringTeams.prefix(2).enumerated() {
             let floor = team.playerIds.prefix(live.game.onCourtCount(of: team))
             for (i, id) in floor.prefix(5).enumerated() { out[keys[side * 5 + i]] = (id, team.id) }
         }
@@ -358,7 +359,7 @@ private struct Scoreboard: View {
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
     var body: some View {
-        let teams = live.game.teamsForScoring
+        let teams = live.scoringTeams
         HStack(alignment: .center, spacing: 18) {
             if let a = teams.first { side(a, trailing: false) }
             VStack(spacing: 6) {
@@ -758,24 +759,135 @@ private struct StatIsland: View {
 
 private struct BattleRoyalList: View {
     let live: MacLiveGame
+    @Environment(\.colorScheme) private var scheme
+
+    // Everyone for themselves: a card each, in roster order (a card never
+    // moves under the pointer; the rank is a badge). Click the card = a
+    // basket at the value strip's value; REB · STL · BLK under it. Every stat
+    // goes through the game's history, so ⌘Z works as in a team game.
+    var body: some View {
+        let ranks = Self.ranks(live.game.playerStats)
+        ScrollView {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 260), spacing: 12)], spacing: 12) {
+                ForEach(live.game.playerStats, id: \.playerId) { s in card(s, rank: ranks[s.playerId]) }
+            }
+            .padding(14)
+        }
+        .disabled(live.game.status == .completed)
+    }
+
+    static func ranks(_ stats: [SessionPlayerStats]) -> [UUID: Int] {
+        let sorted = stats.filter { $0.points > 0 }.sorted { $0.points > $1.points }
+        var out: [UUID: Int] = [:]
+        for (i, s) in sorted.enumerated() {
+            out[s.playerId] = i > 0 && sorted[i - 1].points == s.points ? out[sorted[i - 1].playerId] : i + 1
+        }
+        return out
+    }
+
+    private func card(_ s: SessionPlayerStats, rank: Int?) -> some View {
+        let leader = rank == 1
+        return VStack(spacing: 10) {
+            Button {
+                live.log(GameStatAction(playerId: s.playerId, teamId: s.teamId, kind: .points(live.basketValue)))
+            } label: {
+                HStack(spacing: 10) {
+                    GamePersonAvatar(id: s.playerId, size: 46)
+                        .overlay(alignment: .topLeading) {
+                            if let rank {
+                                Text(leader ? "👑" : "\(rank)")
+                                    .font(.system(size: 11, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+                                    .frame(width: 20, height: 20)
+                                    .background(Circle().fill(leader ? Color.orange : Color.secondary))
+                                    .offset(x: -4, y: -4)
+                            }
+                        }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(live.name(s.playerId)).font(.headline).lineLimit(1)
+                        Text(tr("\(s.rebounds) REB · \(s.steals) STL · \(s.blocks) BLK", "\(s.rebounds) 篮板 · \(s.steals) 抢断 · \(s.blocks) 盖帽"))
+                            .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                    Spacer(minLength: 4)
+                    Text("\(s.points)").font(.system(size: 34, weight: .heavy, design: .rounded)).monospacedDigit()
+                        .foregroundStyle(leader ? Color.orange : Color.accentColor)
+                        .contentTransition(.numericText(value: Double(s.points)))
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help(tr("Click for a basket at the selected value", "点一下记一个进球（按所选分值）"))
+            .accessibilityIdentifier("live.royal.player")
+            HStack(spacing: 6) {
+                stat(tr("REB", "篮板"), .purple) { live.log(GameStatAction(playerId: s.playerId, teamId: s.teamId, kind: .rebound)) }
+                stat(tr("STL", "抢断"), .orange) { live.log(GameStatAction(playerId: s.playerId, teamId: s.teamId, kind: .steal)) }
+                stat(tr("BLK", "盖帽"), .teal) { live.log(GameStatAction(playerId: s.playerId, teamId: s.teamId, kind: .block)) }
+            }
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.08)))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(leader ? Color.orange.opacity(0.7) : Color.primary.opacity(0.08), lineWidth: leader ? 2 : 1))
+    }
+
+    private func stat(_ title: String, _ color: Color, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).font(.callout.weight(.bold)).foregroundStyle(color)
+                .frame(maxWidth: .infinity, minHeight: 30)
+                .background(RoundedRectangle(cornerRadius: 8).fill(color.opacity(0.14)))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// CONTINUOUS: who attacks, who defends this basket, who waits at the other —
+/// and "Possession over" (N): the defenders attack the other way, the team
+/// waiting there defends, the old attackers stay.
+private struct ContinuousBar: View {
+    let live: MacLiveGame
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        let ranked = live.game.playerStats.sorted { $0.points > $1.points }
-        List(Array(ranked.enumerated()), id: \.element.playerId) { i, s in
+        let order = live.game.continuousOrder
+        if live.game.gameType == .continuousFullCourt, order.count == 3 {
             HStack(spacing: 12) {
-                Text("\(i + 1)").monospacedDigit().foregroundStyle(.secondary).frame(width: 24)
-                GamePersonAvatar(id: s.playerId, size: 34)
-                Text(live.name(s.playerId)).font(.headline)
+                team(order[0], tr("ATTACK", "进攻"))
+                Image(systemName: "arrow.right").foregroundStyle(.secondary)
+                team(order[1], tr("DEFEND", "防守"))
+                Divider().frame(height: 28)
+                team(order[2], tr("WAITS AT THE OTHER END", "另一端等候"), score: true)
                 Spacer()
-                Text("\(s.points)").font(.title2.weight(.bold)).monospacedDigit()
-                ForEach(1...3, id: \.self) { n in
-                    Button("+\(n)") { live.log(GameStatAction(playerId: s.playerId, teamId: s.teamId, kind: .points(n))) }
+                if live.game.status != .completed {
+                    Button { live.changePossession(back: true) } label: { Image(systemName: "arrow.uturn.backward") }
+                        .help(tr("Back one possession", "退回上一回合"))
+                        .accessibilityIdentifier("live.continuous.previous")
+                    Button {
+                        live.changePossession()
+                    } label: {
+                        Label(tr("Possession over · \(GameTeam.localizedColorName(order[1].name)) attack \(GameTeam.localizedColorName(order[2].name))",
+                                 "换攻 · \(GameTeam.localizedColorName(order[1].name))进攻\(GameTeam.localizedColorName(order[2].name))"),
+                              systemImage: "arrow.triangle.2.circlepath")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .keyboardShortcut("n", modifiers: [])
+                    .help(tr("N — the defenders attack the other way", "N — 防守方转向另一端进攻"))
+                    .accessibilityIdentifier("live.continuous.next")
                 }
-                Button(tr("REB", "篮板")) { live.log(GameStatAction(playerId: s.playerId, teamId: s.teamId, kind: .rebound)) }
-                Button(tr("STL", "抢断")) { live.log(GameStatAction(playerId: s.playerId, teamId: s.teamId, kind: .steal)) }
-                Button(tr("BLK", "盖帽")) { live.log(GameStatAction(playerId: s.playerId, teamId: s.teamId, kind: .block)) }
             }
-            .disabled(live.game.status == .completed)
+            .padding(.horizontal, 20).padding(.vertical, 8)
+            .background(Color.secondary.opacity(0.06))
+            .accessibilityIdentifier("live.continuous")
+        }
+    }
+
+    private func team(_ t: GameTeam, _ caption: String, score: Bool = false) -> some View {
+        HStack(spacing: 6) {
+            TeamMark(team: t, size: 24)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(caption).font(.system(size: 9, weight: .bold)).foregroundStyle(.secondary)
+                HStack(spacing: 4) {
+                    Text(GameTeam.localizedColorName(t.name)).font(.callout.weight(.semibold))
+                    if score { Text("\(live.game.score(for: t.id))").font(.callout.weight(.heavy)).monospacedDigit().foregroundStyle(t.displayColor(for: scheme)) }
+                }
+            }
         }
     }
 }

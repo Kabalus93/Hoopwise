@@ -201,12 +201,13 @@ struct LiveGameScoringView: View {
             VStack(spacing: 0) {
                 if isBattleRoyal {
                     battleRoyalCompactHeader
-                    battleRoyalPlayersList
+                    battleRoyalBoard
                 } else if usesCourt {
                     // THE COURT BOARD (6 Dec 2026): iPad and Mac, two teams —
                     // a scoreboard whose clock is the play / pause button,
                     // the teams as photo cards either side of the stat island.
                     courtScoreboard
+                    continuousBar
                     courtEntry
                         .frame(maxWidth: 2000, maxHeight: .infinity)
                         .frame(maxWidth: .infinity)
@@ -214,6 +215,7 @@ struct LiveGameScoringView: View {
                     // iPhone: one team at a time, all its players on screen
                     // (October 2026 field redesign — see LiveTeamPanel).
                     liveScoreboard
+                    continuousBar
                     liveEntry
                 }
             }
@@ -245,8 +247,7 @@ struct LiveGameScoringView: View {
                         }
                     }
                 }
-                if !isBattleRoyal {
-                    ToolbarItem(placement: .primaryAction) {
+                ToolbarItem(placement: .primaryAction) {
                         Menu {
                             if usesCourt {
                                 Picker(selection: $schemeRaw) {
@@ -262,9 +263,11 @@ struct LiveGameScoringView: View {
                                     }
                                 }
                             }
-                            Toggle(isOn: $teamBackdrop) {
-                                Label(isChinese ? "照片背景用队伍颜色" : "Team colour behind photos",
-                                      systemImage: "paintpalette")
+                            if !isBattleRoyal {
+                                Toggle(isOn: $teamBackdrop) {
+                                    Label(isChinese ? "照片背景用队伍颜色" : "Team colour behind photos",
+                                          systemImage: "paintpalette")
+                                }
                             }
                             if periods != nil {
                                 Divider()
@@ -301,7 +304,6 @@ struct LiveGameScoringView: View {
                         }
                         .accessibilityIdentifier("live.more")
                     }
-                }
             }
             .confirmationDialog(isChinese ? "重置这场比赛？" : "Reset this game?", isPresented: $confirmReset,
                                 titleVisibility: .visible) {
@@ -1186,6 +1188,9 @@ struct LiveGameScoringView: View {
             if usesCourt {
                 return isChinese ? "第 \(game.gameNumber) 场 · 点时钟开始" : "Game \(game.gameNumber) · tap the clock to start"
             }
+            if isBattleRoyal {
+                return isChinese ? "点球员卡片记进球 · 下面记篮板、抢断、盖帽" : "Tap a player for a basket · REB, STL, BLK under each"
+            }
             return isChinese ? "点击球员得分 · 按住拖到传球人记助攻" : "Tap a player to score · drag to the passer for an assist"
         }
         let who = name(last.playerId)
@@ -1236,7 +1241,12 @@ struct LiveGameScoringView: View {
 
     // Teams currently on court for scoring
     private var activeTeamsForScoring: [GameTeam] {
-        game.activeTeams.isEmpty ? game.teams : game.activeTeams
+        // CONTINUOUS: only the two teams of this possession are scored; the
+        // third waits at the other basket (shown on the possession bar).
+        if game.gameType == .continuousFullCourt, game.continuousOrder.count == 3 {
+            return game.continuousMatchup
+        }
+        return game.activeTeams.isEmpty ? game.teams : game.activeTeams
     }
     
     private var teamTabs: some View {
@@ -1397,82 +1407,210 @@ struct LiveGameScoringView: View {
         .tint(color)
     }
     
-    // MARK: - Battle Royal Players List
-    private var battleRoyalPlayersList: some View {
-        ScrollView {
-            LazyVStack(spacing: 8) {
-                // Sort by points descending
-                let sortedPlayers = game.playerStats.sorted { $0.points > $1.points }
-                ForEach(Array(sortedPlayers.enumerated()), id: \.element.playerId) { index, stats in
-                    if let student = students.first(where: { $0.id == stats.playerId }) {
-                        battleRoyalPlayerRow(student: student, stats: stats, rank: index + 1)
-                    }
+    // MARK: - Continuous (16 Dec 2026)
+
+    /// CONTINUOUS: who attacks, who defends this basket, who waits at the
+    /// other — and one tap when the possession ends (a basket, or the
+    /// defense wins the ball): the defenders attack the other way, the team
+    /// waiting there defends, the old attackers stay at this basket.
+    @ViewBuilder
+    private var continuousBar: some View {
+        let order = game.continuousOrder
+        if game.gameType == .continuousFullCourt, order.count == 3 {
+            let attack = order[0], defend = order[1], wait = order[2]
+            HStack(spacing: 12) {
+                HStack(spacing: 8) {
+                    possessionTeam(attack, caption: isChinese ? "进攻" : "ATTACK")
+                    Image(systemName: "arrow.right").font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                    possessionTeam(defend, caption: isChinese ? "防守" : "DEFEND")
+                    Rectangle().fill(Color.secondary.opacity(0.3)).frame(width: 1, height: 30).padding(.horizontal, 4)
+                    possessionTeam(wait, caption: isChinese ? "另一端等候" : "WAITING", score: true)
                 }
-            }.padding(16)
+                Spacer(minLength: 4)
+                if game.status != .completed {
+                    Button {
+                        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+                            game.previousContinuousPossession()
+                            selectedTeamIndex = 0
+                        }
+                        onSave()
+                    } label: {
+                        Image(systemName: "arrow.uturn.backward").font(.subheadline.weight(.semibold))
+                            .frame(width: 36, height: 36)
+                    }
+                    .buttonStyle(.bordered).buttonBorderShape(.circle)
+                    .accessibilityLabel(isChinese ? "退回上一回合" : "Back one possession")
+                    .accessibilityIdentifier("live.continuous.previous")
+                    Button {
+                        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+                            game.nextContinuousPossession()
+                            selectedTeamIndex = 0
+                        }
+                        court.closeRebound()
+                        HapticFeedback.impact(.medium)
+                        onSave()
+                    } label: {
+                        VStack(spacing: 1) {
+                            Label(isChinese ? "换攻" : "Possession over", systemImage: "arrow.triangle.2.circlepath")
+                                .font(.subheadline.weight(.bold))
+                            Text(isChinese
+                                 ? "\(GameTeam.localizedColorName(defend.name))进攻\(GameTeam.localizedColorName(wait.name))"
+                                 : "\(GameTeam.localizedColorName(defend.name)) attack \(GameTeam.localizedColorName(wait.name))")
+                                .font(.caption2).opacity(0.85).lineLimit(1)
+                        }
+                        .fixedSize()
+                        .padding(.horizontal, 14).padding(.vertical, 6)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.capsule)
+                    .keyboardShortcut("n", modifiers: [])
+                    .accessibilityIdentifier("live.continuous.next")
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(Color.filmCard)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("live.continuous")
         }
     }
-    
-    private func battleRoyalPlayerRow(student: Student, stats: SessionPlayerStats, rank: Int) -> some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 10) {
-                // Rank indicator
-                ZStack {
-                    Circle()
-                        .fill(rank == 1 ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(HierarchicalShapeStyle.quaternary))
-                        .frame(width: 24, height: 24)
-                    if rank == 1 {
-                        Image(systemName: "crown.fill")
-                            .font(.caption.bold())
-                            .foregroundStyle(.white)
-                    } else {
-                        Text("\(rank)")
-                            .font(.caption2.bold())
-                            .foregroundStyle(.secondary)
+
+    private func possessionTeam(_ team: GameTeam, caption: String, score: Bool = false) -> some View {
+        HStack(spacing: 6) {
+            TeamMark(team: team, size: 26)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(caption).font(.system(size: 9, weight: .bold)).foregroundStyle(.secondary).lineLimit(1)
+                HStack(spacing: 4) {
+                    Text(GameTeam.localizedColorName(team.name)).font(.subheadline.weight(.semibold)).lineLimit(1)
+                    if score {
+                        Text("\(game.score(for: team.id))").font(.subheadline.weight(.heavy)).monospacedDigit()
+                            .foregroundStyle(team.displayColor(for: colorScheme))
                     }
                 }
-                
-                StudentAvatarView(student: student, size: 40)
-                
-                VStack(alignment: .leading, spacing: 2) {
-                    // Show both English and Chinese names
-                    HStack(spacing: 6) {
-                        Text(student.primaryDisplayName).font(.system(size: 13, weight: .semibold)).foregroundStyle(.primary).lineLimit(1)
-                        if let chineseName = student.secondaryNameLine {
-                            Text(chineseName).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+            }
+        }
+        .minimumScaleFactor(0.7)
+    }
+
+    // MARK: - Battle Royal (16 Dec 2026)
+
+    /// BATTLE ROYAL: everyone for themselves. The players stay in roster
+    /// order (a card never moves under the finger; the rank is a badge), each
+    /// a card: TAP the card = a basket at the strip's value, REB · STL · BLK
+    /// under it. Every stat goes through the game's history, so Undo and the
+    /// game history work as in a team game.
+    private var battleRoyalBoard: some View {
+        let ranks = battleRoyalRanks
+        let columns = [GridItem(.adaptive(minimum: isIPad ? 300 : 170), spacing: 10)]
+        return VStack(spacing: 10) {
+            if game.status != .completed { basketValueStrip }
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 10) {
+                    ForEach(game.playerStats, id: \.playerId) { stats in
+                        if let student = students.first(where: { $0.id == stats.playerId }) {
+                            battleRoyalCard(student: student, stats: stats, rank: ranks[stats.playerId])
                         }
                     }
-                    // Show all stats (no assists for Battle Royal)
-                    HStack(spacing: 8) {
-                        statLabel("PTS", value: stats.points)
-                        statLabel("REB", value: stats.rebounds)
-                        statLabel("STL", value: stats.steals)
-                        statLabel("BLK", value: stats.blocks)
-                    }
                 }
-                
-                Spacer()
+                .padding(.bottom, 8)
             }
-            
-            // Scoring buttons
-            if game.status != .completed {
-                VStack(spacing: 6) {
-                    HStack(spacing: 6) {
-                        undoableStatButton("+1", color: Color.accentColor, add: { game.addStat(.points(1), for: student.id, teamId: student.id); onSave() }, remove: { game.removeStat(.points(1), for: student.id, teamId: student.id); onSave() })
-                        undoableStatButton("+2", color: Color.accentColor, add: { game.addStat(.points(2), for: student.id, teamId: student.id); onSave() }, remove: { game.removeStat(.points(2), for: student.id, teamId: student.id); onSave() })
-                        undoableStatButton("+3", color: Color.accentColor, add: { game.addStat(.points(3), for: student.id, teamId: student.id); onSave() }, remove: { game.removeStat(.points(3), for: student.id, teamId: student.id); onSave() })
+            .allowsHitTesting(game.status != .completed)
+            lastActionBar
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 10)
+        .padding(.bottom, 6)
+    }
+
+    /// Rank by points (ties share a place); nobody ranks before a point.
+    private var battleRoyalRanks: [UUID: Int] {
+        let sorted = game.playerStats.filter { $0.points > 0 }.sorted { $0.points > $1.points }
+        var out: [UUID: Int] = [:]
+        for (i, s) in sorted.enumerated() {
+            out[s.playerId] = i > 0 && sorted[i - 1].points == s.points ? out[sorted[i - 1].playerId] : i + 1
+        }
+        return out
+    }
+
+    private func battleRoyalCard(student: Student, stats: SessionPlayerStats, rank: Int?) -> some View {
+        let leader = rank == 1
+        let tick = (game.events ?? []).filter { $0.playerId == student.id }.count
+        return VStack(spacing: 10) {
+            Button {
+                log(GameStatAction(playerId: student.id, teamId: student.id, kind: .points(basketValue)))
+                HapticFeedback.impact(.heavy)
+            } label: {
+                HStack(spacing: 10) {
+                    StudentAvatarView(student: student, size: isIPad ? 54 : 42)
+                        .overlay(alignment: .topLeading) {
+                            if let rank {
+                                Text(leader ? "👑" : "\(rank)")
+                                    .font(.system(size: leader ? 14 : 11, weight: .heavy, design: .rounded))
+                                    .foregroundStyle(.white)
+                                    .frame(width: 22, height: 22)
+                                    .background(Circle().fill(leader ? Color.orange : Color.secondary))
+                                    .offset(x: -4, y: -4)
+                            }
+                        }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(student.primaryDisplayName).font(.subheadline.weight(.semibold)).lineLimit(1)
+                        if let second = student.secondaryNameLine {
+                            Text(second).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        }
+                        Text(battleRoyalLine(stats)).font(.caption2.weight(.medium)).foregroundStyle(.secondary).lineLimit(1)
                     }
-                    HStack(spacing: 6) {
-                        undoableStatButton("REB", color: .secondary, add: { game.addStat(.rebound, for: student.id, teamId: student.id); onSave() }, remove: { game.removeStat(.rebound, for: student.id, teamId: student.id); onSave() })
-                        undoableStatButton("STL", color: .secondary, add: { game.addStat(.steal, for: student.id, teamId: student.id); onSave() }, remove: { game.removeStat(.steal, for: student.id, teamId: student.id); onSave() })
-                        undoableStatButton("BLK", color: .secondary, add: { game.addStat(.block, for: student.id, teamId: student.id); onSave() }, remove: { game.removeStat(.block, for: student.id, teamId: student.id); onSave() })
-                    }
+                    .minimumScaleFactor(0.8)
+                    Spacer(minLength: 4)
+                    Text("\(stats.points)")
+                        .font(.system(size: isIPad ? 40 : 30, weight: .heavy, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(leader ? Color.orange : Color.accentColor)
+                        .contentTransition(.numericText(value: Double(stats.points)))
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(student.primaryDisplayName), \(stats.points) \(isChinese ? "分" : "points")")
+            .accessibilityHint(isChinese ? "点按记一个进球" : "Tap for a basket")
+            .accessibilityIdentifier("live.royal.player")
+            HStack(spacing: 6) {
+                royalStatButton(isChinese ? "篮板" : "REB", color: .purple) {
+                    log(GameStatAction(playerId: student.id, teamId: student.id, kind: .rebound))
+                }
+                royalStatButton(isChinese ? "抢断" : "STL", color: .orange) {
+                    log(GameStatAction(playerId: student.id, teamId: student.id, kind: .steal))
+                }
+                royalStatButton(isChinese ? "盖帽" : "BLK", color: .teal) {
+                    log(GameStatAction(playerId: student.id, teamId: student.id, kind: .block))
                 }
             }
         }
         .padding(12)
-        .filmGlass(.regular, in: .rect(cornerRadius: 12))
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color.filmCard))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(leader ? Color.orange.opacity(0.7) : Color.primary.opacity(0.08),
+                                                           lineWidth: leader ? 2 : 1))
+        .hitGlow(trigger: tick, color: leader ? .orange : .accentColor, cornerRadius: 14)
     }
-    
+
+    private func battleRoyalLine(_ s: SessionPlayerStats) -> String {
+        isChinese ? "\(s.rebounds) 篮板 · \(s.steals) 抢断 · \(s.blocks) 盖帽"
+                  : "\(s.rebounds) REB · \(s.steals) STL · \(s.blocks) BLK"
+    }
+
+    private func royalStatButton(_ title: String, color: Color, action: @escaping () -> Void) -> some View {
+        Button {
+            action()
+            HapticFeedback.impact(.medium)
+        } label: {
+            Text(title)
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(color)
+                .frame(maxWidth: .infinity, minHeight: 36)
+                .background(RoundedRectangle(cornerRadius: 9).fill(color.opacity(0.14)))
+        }
+        .buttonStyle(.plain)
+    }
+
     private var playersList: some View {
         ScrollView {
             LazyVStack(spacing: 8) {
@@ -1805,8 +1943,6 @@ struct LiveGameScoringView: View {
                 game.status = .ready
                 game.startedAt = nil
                 hasFiredAlarm = false
-            } else if game.gameType == .continuousFullCourt {
-                game.rotateTeamsForContinuous(scoringTeamId: winner.0)
             }
         }
         onSave()

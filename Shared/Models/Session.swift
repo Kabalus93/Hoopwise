@@ -1129,25 +1129,6 @@ struct SessionGame: Codable, Hashable, Identifiable {
         updatedAt = Date()
     }
     
-    /// Rotate teams for continuous full court (3-team game)
-    mutating func rotateTeamsForContinuous(scoringTeamId: UUID) {
-        guard gameType == .continuousFullCourt else { return }
-        
-        // In continuous: scoring team becomes defending, defending team that got scored on goes to attack
-        // The other defending team stays
-        // This creates a rotation based on who scores
-        
-        for i in teams.indices {
-            if teams[i].id == scoringTeamId {
-                // Scorer moves to defense
-                teams[i].role = teams[i].role == .attacking ? .defendingA : .attacking
-            }
-        }
-        
-        roundNumber += 1
-        updatedAt = Date()
-    }
-    
     func score(for teamId: UUID) -> Int { teamScores[teamId] ?? 0 }
     func stats(for playerId: UUID) -> SessionPlayerStats? { playerStats.first { $0.playerId == playerId } }
     

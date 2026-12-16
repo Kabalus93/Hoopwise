@@ -1090,6 +1090,27 @@ private struct LiveGameGalleryHost: View {
             _game = State(initialValue: g)
             return
         }
+        // HOOPWISE_LIVE_TYPE=continuous|battleRoyal: the other two game types.
+        switch ProcessInfo.processInfo.environment["HOOPWISE_LIVE_TYPE"] {
+        case "battleRoyal":
+            var br = SessionGame(sessionId: UUID(), gameType: .battleRoyal, teams: [], status: .ready)
+            for pid in ids.prefix(10) { br.playerStats.append(SessionPlayerStats(playerId: pid, gameId: br.id, teamId: pid)) }
+            _game = State(initialValue: br)
+            return
+        case "continuous":
+            let third = GameTeam(name: "Yellow", colorHex: "#FFCC00", playerIds: Array(ids.dropFirst(10).prefix(5)))
+            if third.playerIds.isEmpty {
+                // Not enough players for a third team: split them in three.
+                let n = max(1, ids.count / 3)
+                home.playerIds = Array(ids.prefix(n)); away.playerIds = Array(ids.dropFirst(n).prefix(n))
+                let yellow = GameTeam(name: "Yellow", colorHex: "#FFCC00", playerIds: Array(ids.dropFirst(2 * n)))
+                _game = State(initialValue: SessionGame(sessionId: UUID(), gameType: .continuousFullCourt, teams: [home, away, yellow], status: .ready))
+            } else {
+                _game = State(initialValue: SessionGame(sessionId: UUID(), gameType: .continuousFullCourt, teams: [home, away, third], status: .ready))
+            }
+            return
+        default: break
+        }
         var g = SessionGame(sessionId: UUID(), teams: [home, away], status: .inProgress, startedAt: Date())
         if benched { g.playersPerSide = 3 }
         // HOOPWISE_LIVE_QUARTERS=points|time: four quarters (30 a quarter, or

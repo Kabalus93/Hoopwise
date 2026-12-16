@@ -202,6 +202,26 @@ final class MacLiveGame {
 
     func closeRebound() { reboundUntil = nil }
 
+    /// The teams on the board: in a Continuous game the two of this
+    /// possession (the third waits at the other basket), else every team on
+    /// court.
+    var scoringTeams: [GameTeam] {
+        game.gameType == .continuousFullCourt && game.continuousOrder.count == 3 ? game.continuousMatchup : game.teamsForScoring
+    }
+
+    /// Continuous: the possession is over (or, back = a tap too many).
+    func changePossession(back: Bool = false) {
+        guard game.status != .completed else { return }
+        if back { game.previousContinuousPossession() } else { game.nextContinuousPossession() }
+        reboundUntil = nil
+        if let a = game.continuousOrder.first, game.continuousOrder.count == 3 {
+            let d = game.continuousOrder[1]
+            say(zh ? "\(GameTeam.localizedColorName(a.name))进攻\(GameTeam.localizedColorName(d.name))"
+                   : "\(GameTeam.localizedColorName(a.name)) attack \(GameTeam.localizedColorName(d.name))")
+        }
+        save()
+    }
+
     /// Plus-minus to the floor; quarters by points end at their milestone.
     private func scoresChanged(old: [UUID: Int]) {
         let new = game.teamScores
