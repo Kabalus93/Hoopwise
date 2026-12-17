@@ -178,3 +178,30 @@ extension FilmDeskTests {
         XCTAssertFalse(FilmDeskFind().isFiltering)
     }
 }
+
+extension FilmDeskTests {
+    func testAnOpenHighlightReadsNext() {
+        let range = FilmDeskRange(inPoint: 2, outPoint: 6)
+        XCTAssertEqual(FilmDeskAction.make(range: range, duration: 60, reelAttached: false, editing: true, changed: true, highlight: true), .next)
+        XCTAssertFalse(FilmDeskAction.next.commits)
+        XCTAssertEqual(FilmDeskAction.next.key, "↓")
+    }
+
+    func testFindCanShowOneAthletesHighlights() {
+        let chen = UUID(), wang = UUID()
+        var a = FilmCut(name: "", start: 1, end: 3); a.players = [chen, wang]
+        var b = FilmCut(name: "", start: 5, end: 7); b.players = [wang]
+        let own = FilmCut(name: "Hand cut", start: 9, end: 10)
+        let find = FilmDeskFind(player: chen)
+        XCTAssertTrue(find.matches(a, name: "x"))
+        XCTAssertFalse(find.matches(b, name: "x"))
+        XCTAssertFalse(find.matches(own, name: "Hand cut"))
+        XCTAssertTrue(find.isFiltering)
+    }
+
+    func testAClickNearAStatTickJumpsToIt() {
+        XCTAssertEqual(FilmDeskCutting.nearestTick(to: 10.2, in: [4, 10, 18], within: 0.5), 10)
+        XCTAssertNil(FilmDeskCutting.nearestTick(to: 12, in: [4, 10, 18], within: 0.5))
+        XCTAssertNil(FilmDeskCutting.nearestTick(to: 12, in: [], within: 5))
+    }
+}

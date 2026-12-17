@@ -19,6 +19,8 @@ struct FilmDeskFindPanel: View {
     let thumbnail: (FilmCut) -> CGImage?
     /// The window has a reel: ⌘↩ adds the selected clip to it.
     let canAddToReel: Bool
+    /// A game film's athletes (id, name): pick one to see only their highlights.
+    var people: [(UUID, String)] = []
     @Binding var selected: UUID?
     let open: (FilmCut) -> Void
     let addToReel: (FilmCut) -> Void
@@ -98,6 +100,24 @@ struct FilmDeskFindPanel: View {
             chip(findTr("Athletes", "学员"), on: find.kind == .athlete, id: "athlete") { find.kind = .athlete }
             chip(findTr("Drills", "训练"), on: find.kind == .drill, id: "drill") { find.kind = .drill }
             chip(findTr("Players", "球员"), on: find.kind == .study, id: "study") { find.kind = .study }
+            if !people.isEmpty {
+                Menu {
+                    Button(findTr("Everyone", "全部")) { find.player = nil }
+                    Divider()
+                    ForEach(people, id: \.0) { id, name in Button(name) { find.player = id } }
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(find.player.flatMap { p in people.first { $0.0 == p }?.1 } ?? findTr("Athlete", "学员"))
+                        Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold))
+                    }
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(find.player != nil ? Color.black : .white.opacity(0.85))
+                    .padding(.horizontal, 10).frame(height: 24)
+                    .background(find.player != nil ? Color.white.opacity(0.92) : Color.white.opacity(0.08), in: Capsule())
+                }
+                .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+                .accessibilityIdentifier("filmDesk.find.athlete")
+            }
             Spacer(minLength: 8)
             ForEach(FilmResult.allCases, id: \.self) { r in
                 let on = find.results.contains(r)

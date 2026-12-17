@@ -65,11 +65,34 @@ struct FilmWindow: View {
     @State private var notice: String?
     @State private var video: AVAsset?
     @State private var thumbs: [UUID: CGImage] = [:]
+    // Game film: the cameras (step 4).
+    @State private var angleId: UUID?
+    @State private var footage = AngleFootage()
+    @State private var sync = AngleSyncPlayback()
+    @State private var sideBySide = true
+    @State private var pendingTime: Double?
+    @State private var keepPlaying = false
+    @State private var openedTarget = false
 
     private enum LoadState { case opening, ready, missing }
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
-    private var film: StudyFilm? { data.studyFilm(target.film) }
+    /// The film on screen: the one opened, or another camera of its game.
+    private var filmId: UUID { angleId ?? target.film }
+    private var film: StudyFilm? { data.studyFilm(filmId) }
+    /// Every camera that filmed this film's game, best first (none: not a game film).
+    private var angles: [StudyFilm] { film?.game.map { data.gameAngles(ofSession: $0.sessionId) } ?? [] }
+    private var games: [SessionGame] { film.map { data.games(of: $0) } ?? [] }
+    /// The open clip's play across every angle, when it is a highlight.
+    private var openPlay: GamePlay? {
+        guard let cut = openCut, cut.isAuto else { return nil }
+        return GameAngles.plays(angles).first { $0.angle(in: filmId)?.cut.id == cut.id }
+    }
+    /// Every logged stat inside this film, as a tick on the strip.
+    private var ticks: [Double] {
+        guard let film, let info = film.game else { return [] }
+        return GameHighlights.events(info, games: games).filter { GameHighlights.inFilm($0, duration: film.duration) }.map(\.time)
+    }
     private var duration: Double { playback.duration > 0 ? playback.duration : (film?.duration ?? 0) }
     private var cardOpen: Bool { range.isClosed || finding || detailsOpen }
     private var showing: Bool { chrome.visible || state != .ready || cardOpen }
@@ -80,14 +103,19 @@ struct FilmWindow: View {
     }
     private var action: FilmDeskAction {
         FilmDeskAction.make(range: range, duration: duration, reelAttached: target.reel != nil,
-                            editing: openCut != nil, changed: changed)
+                            editing: openCut != nil, changed: changed, highlight: openCut?.isAuto == true)
     }
     private var foundCuts: [FilmCut] { (film?.cutsInOrder ?? []).filter { find.matches($0, name: clipName($0)) } }
 
     var body: some View {
         ZStack {
             Color.black
-            picture
+            HStack(spacing: 0) {
+                picture
+                if sideBySide, angles.count > 1, state == .ready {
+                    followerColumn.frame(width: 320)
+                }
+            }
             if showing {
                 VStack(spacing: 0) {
                     topBar.transition(.opacity)
@@ -119,18 +147,7 @@ struct FilmWindow: View {
                     .padding(.bottom, 104 - 32 - FilmDeskStrip.height)
                     .transition(.opacity)
                 }
-                FilmDeskStrip(duration: duration, time: playback.time, cuts: film?.cutsInOrder ?? [], range: range, thin: !showing,
-                              name: { cut in clipName(cut) },
-                              sweeps: { NSEvent.modifierFlags.contains(.option) },
-                              seek: { t in
-                                  playback.pause()
-                                  playback.seek(to: t)
-                                  chrome.poke()
-                              },
-                              setRange: { next in setRange(next) },
-                              openCut: { cut in open(cut) },
-                              openId: editing,
-                              lit: finding && find.isFiltering ? Set(foundCuts.map(\.id)) : nil)
+                strip
                 .padding(.horizontal, 24)
                 .padding(.bottom, 32)
                 .opacity(film == nil ? 0 : 1)
@@ -158,7 +175,7 @@ struct FilmWindow: View {
                     "它会从归档的地方移除；已复制到学员媒体中的保留。"))
         }
         .confirmationDialog(tr("Remove this film from Film?", "从录像中移除这段录像？"), isPresented: $confirmingRemoveFilm, titleVisibility: .visible) {
-            Button(tr("Remove", "移除"), role: .destructive) { data.deleteFilm(target.film); dismiss() }
+            Button(tr("Remove", "移除"), role: .destructive) { data.deleteFilm(filmId); dismiss() }
         } message: {
             Text(tr("The footage stays in Photos.", "视频仍留在照片中。"))
         }
@@ -179,10 +196,35 @@ struct FilmWindow: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEnterFullScreenNotification)) { _ in fullScreen = true }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didExitFullScreenNotification)) { _ in fullScreen = false }
-        .task { await load() }
+        .task(id: filmId) { await load() }
+        .task(id: "\(sideBySide)|\(filmId)|\(state == .ready)|\(angles.count)") { await followOthers() }
+        .task(id: film?.game?.sessionId) {
+            // Cameras filed by their date only are lined up by their sound.
+            guard let session = film?.game?.sessionId, angles.count > 1 else { return }
+            let said = await data.lineUpBySound(session: session)
+            if !said.isEmpty { say(said.joined(separator: " · ")) }
+        }
         .onAppear { focused = true }
-        .onDisappear { playback.stop() }
+        .onDisappear { commitHighlightName(); playback.stop(); sync.stop() }
         .accessibilityIdentifier("filmDesk")
+    }
+
+    private var strip: some View {
+        let lit: Set<UUID>? = finding && find.isFiltering ? Set(foundCuts.map(\.id)) : nil
+        return FilmDeskStrip(duration: duration, time: playback.time, cuts: film?.cutsInOrder ?? [], range: range, thin: !showing,
+                             name: { cut in clipName(cut) },
+                             sweeps: { NSEvent.modifierFlags.contains(.option) },
+                             seek: { t in
+                                 playback.pause()
+                                 playback.seek(to: t)
+                                 chrome.poke()
+                             },
+                             setRange: { next in setRange(next) },
+                             openCut: { cut in open(cut) },
+                             openId: editing,
+                             lit: lit,
+                             ticks: ticks,
+                             endsMovable: openCut?.isAuto != true)
     }
 
     // MARK: - Picture
@@ -213,7 +255,7 @@ struct FilmWindow: View {
 
     private var topBar: some View {
         FilmDeskTopBar(
-            title: film?.title ?? tr("Film", "录像"),
+            title: film.map { $0.game != nil ? data.sessionFilmTitle($0, chinese: zh) : $0.title } ?? tr("Film", "录像"),
             detail: detail,
             view: .film,
             // The window's own close / minimise / zoom buttons sit at the top left.
@@ -221,6 +263,7 @@ struct FilmWindow: View {
             reel: target.reel.map { reel in { openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: reel)) } },
             detailTap: { toggleFind() }
         ) {
+            if angles.count > 1 { cameraChips }
             FilmDeskRoundButton(symbol: "magnifyingglass", help: tr("Find Clips  ⌘F", "查找片段  ⌘F"), id: "filmDesk.findButton") { toggleFind() }
             moreMenu
         }
@@ -236,8 +279,15 @@ struct FilmWindow: View {
         guard let film else { return "" }
         var bits = [film.kind.title(chinese: zh)]
         if duration > 0 { bits.append(FilmStudy.label(duration)) }
-        let n = film.cuts.count
-        bits.append(zh ? "\(n) 个片段" : (n == 1 ? "1 clip" : "\(n) clips"))
+        if film.game != nil {
+            if angles.count > 1 { bits.append(zh ? "\(angles.count) 个机位" : "\(angles.count) cameras") }
+            let h = film.cuts.filter(\.isAuto).count, own = film.cuts.count - h
+            bits.append(zh ? "\(h) 个精彩片段" : (h == 1 ? "1 highlight" : "\(h) highlights"))
+            if own > 0 { bits.append(zh ? "\(own) 个片段" : (own == 1 ? "1 clip" : "\(own) clips")) }
+        } else {
+            let n = film.cuts.count
+            bits.append(zh ? "\(n) 个片段" : (n == 1 ? "1 clip" : "\(n) clips"))
+        }
         return bits.joined(separator: " · ")
     }
 
@@ -249,10 +299,18 @@ struct FilmWindow: View {
     private var moreMenu: some View {
         Menu {
             Button(tr("Film Details…", "录像信息…")) { openDetails() }
-            Picker(tr("Kind", "类型"), selection: Binding(get: { film?.kind ?? .game }, set: { v in data.setFilm(target.film) { $0.kind = v } })) {
+            Picker(tr("Kind", "类型"), selection: Binding(get: { film?.kind ?? .game }, set: { v in data.setFilm(filmId) { $0.kind = v } })) {
                 ForEach(FilmKind.allCases, id: \.self) { k in Text(k.title(chinese: zh)).tag(k) }
             }
             Button(tr("Find Clips…", "查找片段…")) { toggleFind() }
+            if let session = film?.game?.sessionId {
+                Divider()
+                Button(tr("Session Highlights Reel", "本节精彩集锦")) { sessionReel(session, replays: true) }
+                if angles.count > 1 {
+                    Button(tr("Reel Without Replays", "集锦（不加回放）")) { sessionReel(session, replays: false) }
+                    Toggle(tr("Side by Side", "并排看"), isOn: $sideBySide)
+                }
+            }
             // Sound has its key and Film menu entry in step 7; until then here.
             Button(playback.isMuted ? tr("Turn Sound On", "打开声音") : tr("Turn Sound Off", "关闭声音")) {
                 playback.setMuted(!playback.isMuted)
@@ -262,7 +320,7 @@ struct FilmWindow: View {
             Divider()
             #if DEBUG
             Button(tr("Open in the Cutting Window", "在剪切窗口中打开")) {
-                openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: target.film, cut: target.cut, reel: target.reel, startAt: playback.time))
+                openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: filmId, cut: target.cut, reel: target.reel, startAt: playback.time))
             }
             #endif
             Button(fullScreen ? tr("Exit Full Screen", "退出全屏") : tr("Enter Full Screen", "进入全屏")) { toggleFullScreen() }
@@ -296,7 +354,9 @@ struct FilmWindow: View {
     private var clipCard: some View {
         let length = range.valid(duration: duration).map { $0.end - $0.start }
         let leave = { nameFocused = false; focused = true }
-        if let cut = openCut, let film {
+        if let cut = openCut, let play = openPlay {
+            highlightCard(cut, play: play, length: length)
+        } else if let cut = openCut, let film {
             let ordered = film.cutsInOrder
             let n = (ordered.firstIndex { $0.id == cut.id } ?? 0) + 1
             FilmClipCard(kicker: tr("Clip \(n) of \(ordered.count)", "片段 \(n) / \(ordered.count)"),
@@ -306,7 +366,7 @@ struct FilmWindow: View {
                     ForEach(cut.tags.filter { $0.kind == .athlete }) { tag in
                         if let line = copyState(cut: cut, tag: tag) {
                             FilmDeskCopyLine(athlete: tag.label, state: line) {
-                                data.retryCopy(cut: cut.id, athlete: tag.ref, in: target.film)
+                                data.retryCopy(cut: cut.id, athlete: tag.ref, in: filmId)
                             }
                         }
                     }
@@ -334,7 +394,7 @@ struct FilmWindow: View {
     private var findPanel: some View {
         FilmDeskFindPanel(find: $find, cuts: foundCuts, total: film?.cuts.count ?? 0,
                           name: { clipName($0) }, thumbnail: { thumbs[$0.id] },
-                          canAddToReel: target.reel != nil, selected: $findSelection,
+                          canAddToReel: target.reel != nil, people: findPeople, selected: $findSelection,
                           open: { cut in finding = false; open(cut) },
                           addToReel: { cut in if let reel = target.reel { add(cut, toReel: reel) } },
                           close: { closeFind() })
@@ -343,7 +403,7 @@ struct FilmWindow: View {
 
     private var detailsCard: some View {
         FilmDeskCard(kicker: tr("Film", "录像"), trailing: duration > 0 ? FilmStudy.label(duration) : "") {
-            TextField(tr("Title", "标题"), text: Binding(get: { film?.title ?? "" }, set: { v in data.setFilm(target.film) { $0.title = v } }))
+            TextField(tr("Title", "标题"), text: Binding(get: { film?.title ?? "" }, set: { v in data.setFilm(filmId) { $0.title = v } }))
                 .textFieldStyle(.plain)
                 .font(.system(size: 17, weight: .semibold))
                 .padding(.horizontal, 10).frame(height: 34)
@@ -353,7 +413,7 @@ struct FilmWindow: View {
             HStack(spacing: 4) {
                 ForEach(FilmKind.allCases, id: \.self) { k in
                     let on = film?.kind == k
-                    Button { data.setFilm(target.film) { $0.kind = k } } label: {
+                    Button { data.setFilm(filmId) { $0.kind = k } } label: {
                         Text(k.title(chinese: zh))
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(on ? Color.black : .white)
@@ -381,6 +441,9 @@ struct FilmWindow: View {
     // MARK: - Cutting
 
     private func setRange(_ next: FilmDeskRange) {
+        // A highlight moves with −1 s / +1 s / Start here (its window stays its
+        // length, and the coach's move keeps it his); its ends do not drag.
+        if openCut?.isAuto == true, next.isClosed { return }
         let opened = !range.isClosed && next.isClosed
         withAnimation(.easeOut(duration: 0.2)) { range = next }
         if opened { openCard() }
@@ -402,6 +465,7 @@ struct FilmWindow: View {
         case .addClip, .addToReel: addClip()
         case .save: saveOpenClip()
         case .done: closeCard()
+        case .next: step(forward: true)
         case .tooShort: break
         }
         chrome.poke()
@@ -412,6 +476,7 @@ struct FilmWindow: View {
     /// Opens a saved clip on the card: the playhead to its start, its range in
     /// yellow with fat ends to re-trim (sheet B3).
     private func open(_ cut: FilmCut) {
+        commitHighlightName()
         detailsOpen = false
         editing = cut.id
         withAnimation(.easeOut(duration: 0.2)) { range = FilmDeskRange(inPoint: cut.start, outPoint: cut.end) }
@@ -427,14 +492,15 @@ struct FilmWindow: View {
     private func saveOpenClip() {
         guard let cut = openCut, let valid = range.valid(duration: duration) else { return }
         let saved = FilmDeskCutting.edited(cut, name: name, range: valid, tags: tags, result: result)
-        data.saveCut(saved, in: target.film)
+        data.saveCut(saved, in: filmId)
         // The stored places carry an athlete's copy once it is made.
-        tags = data.studyFilm(target.film)?.cut(cut.id)?.tags ?? tags
+        tags = data.studyFilm(filmId)?.cut(cut.id)?.tags ?? tags
         name = saved.name
     }
 
     /// Closes the card on a saved clip; the places stay for the next clip.
     private func closeCard() {
+        commitHighlightName()
         editing = nil
         withAnimation(.easeOut(duration: 0.2)) { range.clear() }
         name = defaultName
@@ -454,7 +520,7 @@ struct FilmWindow: View {
 
     private func deleteOpenClip() {
         guard let id = editing else { return }
-        data.deleteCut(id, in: target.film)
+        data.deleteCut(id, in: filmId)
         closeCard()
     }
 
@@ -473,7 +539,7 @@ struct FilmWindow: View {
 
     /// A clip onto a reel (nil = a new reel); says so for a moment.
     private func add(_ cut: FilmCut, toReel reel: UUID?) {
-        guard let film = data.studyFilm(target.film), let stored = film.cut(cut.id) else { return }
+        guard let film = data.studyFilm(filmId), let stored = film.cut(cut.id) else { return }
         var id = reel
         if id == nil {
             let new = StudyReel(title: Reels.defaultTitle(chinese: zh, count: data.studyReels.count))
@@ -492,6 +558,252 @@ struct FilmWindow: View {
             try? await Task.sleep(for: .seconds(2.2))
             if notice == words { withAnimation { notice = nil } }
         }
+    }
+
+    // MARK: - Game film
+
+    private var cameraChips: some View {
+        HStack(spacing: 2) {
+            ForEach(angles) { angle in
+                let on = angle.id == filmId
+                Button { show(angle) } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "video.fill").font(.system(size: 10))
+                        Text(angle.game?.cameraAngle.label(chinese: zh) ?? "")
+                        if angle.game?.needsLineUp == true { Circle().fill(.orange).frame(width: 6, height: 6) }
+                    }
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(on ? Color.black : .white.opacity(0.85))
+                    .padding(.horizontal, 12)
+                    .frame(height: 28)
+                    .background(on ? Color.white.opacity(0.92) : .clear, in: Capsule())
+                    .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .help(tr("Make this the main picture, at the same moment", "设为主画面，同一时刻"))
+                .accessibilityAddTraits(on ? .isSelected : [])
+                .accessibilityIdentifier("filmDesk.camera")
+            }
+            Button { sideBySide.toggle() } label: {
+                Image(systemName: "rectangle.split.2x1")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(sideBySide ? FilmDeskInk.here : .white.opacity(0.85))
+                    .frame(width: 32, height: 28)
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .help(tr("Side by side", "并排看"))
+            .accessibilityLabel(tr("Side by side", "并排看"))
+            .accessibilityIdentifier("filmDesk.sideBySide")
+        }
+        .padding(3)
+        .filmDeskGlass(Capsule())
+    }
+
+    /// The other cameras beside the main picture, following it; a tile swaps
+    /// itself in; each says how it was lined up and can be nudged.
+    private var followerColumn: some View {
+        ScrollView {
+            VStack(spacing: 12) {
+                ForEach(sync.followers) { follower in followerTile(follower) }
+            }
+            .padding(.top, 72)
+            .padding(.bottom, 150)
+            .padding(.horizontal, 12)
+        }
+        .scrollIndicators(.never)
+    }
+
+    private func followerTile(_ follower: AngleSyncPlayback.Follower) -> some View {
+        let other = angles.first { $0.id == follower.filmId }
+        let covers = other.map { GameAngles.covers($0, at: playback.time + follower.delta) } ?? false
+        let info = other?.game
+        return VStack(alignment: .leading, spacing: 8) {
+            PlayerSurface(player: follower.playback.player)
+                .aspectRatio(16 / 9, contentMode: .fit)
+                .overlay {
+                    if !covers {
+                        Text(tr("Not rolling at this moment", "这时还没开拍"))
+                            .font(.system(size: 11, weight: .semibold)).foregroundStyle(.white)
+                            .padding(.horizontal, 10).frame(height: 24)
+                            .filmDeskGlass(Capsule())
+                    }
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .contentShape(Rectangle())
+                .onTapGesture { if let other { show(other) } }
+                .help(tr("Make this the main picture", "设为主画面"))
+            HStack(spacing: 4) {
+                Text(info?.cameraAngle.label(chinese: zh) ?? "").font(.system(size: 12, weight: .semibold))
+                Text(lineUpWords(info)).font(.system(size: 11))
+                    .foregroundStyle(info?.needsLineUp == true ? Color.orange : .white.opacity(0.55))
+                    .lineLimit(1)
+            }
+            HStack(spacing: 4) {
+                ForEach([-1.0, -0.1, 0.1, 1.0], id: \.self) { step in
+                    Button {
+                        guard let other else { return }
+                        data.lineUp(film: other.id, by: -step)
+                        Task { await followOthers() }
+                    } label: {
+                        Text(step.magnitude >= 1 ? String(format: "%+.0f s", step) : String(format: "%+.1f", step))
+                            .font(.system(size: 11, weight: .semibold).monospacedDigit())
+                            .frame(maxWidth: .infinity).frame(height: 24)
+                            .background(Color.white.opacity(0.1), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("filmDesk.lineUp")
+                }
+            }
+        }
+        .padding(10)
+        .filmDeskGlass(RoundedRectangle(cornerRadius: 14), card: true)
+        .foregroundStyle(.white)
+        .accessibilityIdentifier("filmDesk.follower")
+    }
+
+    private func lineUpWords(_ info: GameFilmInfo?) -> String {
+        switch info?.alignedBy {
+        case "sound": tr("lined up by sound", "按声音对齐")
+        case "hand": tr("lined up by hand", "手动对齐")
+        case "date": tr("by the video's date only", "只按视频时间")
+        default: tr("lined up by the clock", "按时钟对齐")
+        }
+    }
+
+    private func followOthers() async {
+        guard sideBySide, state == .ready, let current = film, angles.count > 1 else { sync.stop(); return }
+        var list: [(filmId: UUID, asset: AVAsset, delta: Double)] = []
+        for other in angles where other.id != current.id {
+            guard let asset = await footage.load(other) else { continue }
+            list.append((other.id, asset, GameAngles.time(0, from: current, to: other)))
+        }
+        await sync.follow(playback, angles: list)
+    }
+
+    /// Another camera becomes the main picture at the same moment.
+    private func show(_ other: StudyFilm) {
+        guard let current = film, other.id != current.id else { return }
+        closeCard()
+        finding = false
+        pendingTime = GameAngles.time(playback.time, from: current, to: other)
+        keepPlaying = playback.isPlaying
+        angleId = other.id
+    }
+
+    /// The highlight card (sheets B4, L2): its name from the stat sheet until
+    /// one is typed, the camera the reel uses, −1 s / +1 s / Start here, take out.
+    private func highlightCard(_ cut: FilmCut, play: GamePlay, length: Double?) -> some View {
+        let statTitle = film.map { GameHighlights.title(of: cut, in: $0, games: games, chinese: zh, name: data.shortName) } ?? ""
+        return FilmDeskCard(kicker: tr("Highlight · from the stat sheet", "精彩片段 · 来自数据"),
+                            trailing: length.map { String(format: zh ? "%.1f 秒" : "%.1f s", $0) } ?? "") {
+            TextField("", text: $name, prompt: Text(statTitle).foregroundStyle(.white.opacity(0.6)))
+                .textFieldStyle(.plain)
+                .font(.system(size: 17, weight: .semibold))
+                .focused($nameFocused)
+                .onKeyPress(.escape) { nameFocused = false; focused = true; return .handled }
+                .onSubmit { commitHighlightName(); nameFocused = false; focused = true }
+                .padding(.horizontal, 10).frame(height: 34)
+                .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+                .accessibilityIdentifier("filmDesk.highlight.name")
+            if play.angles.count > 1 {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(tr("Shown from", "使用机位")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.55))
+                    HStack(spacing: 4) {
+                        ForEach(play.angles, id: \.filmId) { angle in
+                            let on = angle.filmId == play.chosen.filmId
+                            Button { data.chooseAngle(play: play, film: on && play.picked ? nil : angle.filmId) } label: {
+                                Text(angle.angle.label(chinese: zh))
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundStyle(on ? Color.black : .white)
+                                    .padding(.horizontal, 12).frame(height: 28)
+                                    .background(on ? FilmDeskInk.here : Color.white.opacity(0.08), in: Capsule())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(on ? .isSelected : [])
+                            .accessibilityIdentifier("filmDesk.highlight.angle")
+                        }
+                        if !play.picked {
+                            Text(tr("automatic", "自动")).font(.system(size: 11)).foregroundStyle(.white.opacity(0.45))
+                        }
+                    }
+                }
+            }
+            HStack(spacing: 6) {
+                smallButton(tr("−1 s", "−1 秒"), id: "filmDesk.highlight.earlier") { nudge(play, by: -1) }
+                smallButton(tr("+1 s", "+1 秒"), id: "filmDesk.highlight.later") { nudge(play, by: 1) }
+                smallButton(tr("Start here", "从这里开始"), id: "filmDesk.highlight.here") {
+                    data.place(play: play, inFilm: filmId, at: playback.time)
+                    followMove(cut.id)
+                }
+                Spacer(minLength: 0)
+                Button { takeOut(play) } label: {
+                    Image(systemName: "trash")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(FilmDeskInk.stop)
+                        .frame(width: 28, height: 28)
+                        .background(Color.white.opacity(0.08), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .help(tr("Take this highlight out", "删掉这个精彩片段"))
+                .accessibilityLabel(tr("Take this highlight out", "删掉这个精彩片段"))
+                .accessibilityIdentifier("filmDesk.highlight.takeOut")
+            }
+        }
+        .accessibilityIdentifier("filmDesk.card.highlight")
+    }
+
+    private func smallButton(_ title: String, id: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).font(.system(size: 12, weight: .semibold))
+                .padding(.horizontal, 12).frame(height: 28)
+                .background(Color.white.opacity(0.1), in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(id)
+    }
+
+    private func nudge(_ play: GamePlay, by seconds: Double) {
+        data.nudge(play: play, by: seconds)
+        if let id = editing { followMove(id) }
+    }
+
+    /// The open highlight moved: its range and the playhead follow.
+    private func followMove(_ id: UUID) {
+        guard let cut = film?.cut(id) else { return }
+        range = FilmDeskRange(inPoint: cut.start, outPoint: cut.end)
+        playback.seek(to: cut.start)
+    }
+
+    /// Takes the highlight out of every camera; the next one opens.
+    private func takeOut(_ play: GamePlay) {
+        let next = film.flatMap { FilmDeskCutting.neighbour(of: editing, at: playback.time, in: $0.cuts, forward: true) }
+        name = ""   // nothing to keep
+        editing = nil
+        data.hide(play: play)
+        if let next, let again = film?.cut(next.id) { open(again) } else { closeCard() }
+    }
+
+    /// A name typed on a highlight is kept (the box turns solid); emptied, the
+    /// stat sheet's comes back.
+    private func commitHighlightName() {
+        guard let cut = openCut, cut.isAuto else { return }
+        let typed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard typed != cut.name else { return }
+        data.saveCut(FilmDeskCutting.edited(cut, name: typed, range: (cut.start, cut.end), tags: cut.tags, result: cut.result), in: filmId)
+    }
+
+    private func sessionReel(_ session: UUID, replays: Bool) {
+        if let id = data.makeSessionReel(session: session, replays: replays, chinese: zh) {
+            openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: id))
+        }
+    }
+
+    /// The athletes credited in this film's highlights, for Find.
+    private var findPeople: [(UUID, String)] {
+        guard film?.game != nil else { return [] }
+        let ids = Set((film?.cuts ?? []).flatMap { $0.players ?? [] })
+        return ids.map { ($0, data.shortName($0)) }.sorted { $0.1 < $1.1 }
     }
 
     // MARK: - Find and details
@@ -530,8 +842,8 @@ struct FilmWindow: View {
     private func addClip() {
         guard let valid = range.valid(duration: duration) else { return }
         let cut = FilmDeskCutting.newCut(name: name, range: valid, tags: tags, result: result)
-        data.saveCut(cut, in: target.film)
-        if let reel = target.reel, let stored = data.studyFilm(target.film), let saved = stored.cut(cut.id) {
+        data.saveCut(cut, in: filmId)
+        if let reel = target.reel, let stored = data.studyFilm(filmId), let saved = stored.cut(cut.id) {
             data.setReel(reel) { $0.clips.append(ReelClip(cut: saved, of: stored)) }
         }
         withAnimation(.easeOut(duration: 0.2)) { range.clear() }
@@ -606,23 +918,17 @@ struct FilmWindow: View {
 
     private func load() async {
         guard let film else { return }
-        #if DEBUG
-        // The demo film (HOOPWISE_MAC_DEMO_FILM) is a file, never Photos.
-        if let demo = ReelComposition.debugAssets[film.media.localId] {
-            await open(demo)
-            return
-        }
-        #endif
-        guard await PhotoVault.requestAccess(),
-              let asset = PhotoVault.assets(for: [film.media]).first?.asset,
-              let av = await VideoPost.asset(for: asset) else {
+        // Photos (or, in DEBUG, a demo film made as a file); every camera of
+        // a game through the same loader.
+        guard let av = await footage.load(film) else {
             state = .missing
             return
         }
+        thumbs = [:]
         await open(av)
         if film.duration <= 0, playback.duration > 0 {
             let length = playback.duration
-            data.setFilm(target.film) { $0.duration = length }
+            data.setFilm(filmId) { $0.duration = length }
         }
     }
 
@@ -631,6 +937,17 @@ struct FilmWindow: View {
         await playback.load(asset)
         playback.pause()
         name = defaultName
+        // Another camera of the game: the same moment, still playing if it was.
+        if let at = pendingTime {
+            pendingTime = nil
+            if let film, GameAngles.covers(film, at: at) { playback.seek(to: at) } else { playback.seek(to: 0) }
+            if keepPlaying { playback.play() }
+            keepPlaying = false
+            withAnimation(.easeOut(duration: 0.2)) { state = .ready }
+            return
+        }
+        guard !openedTarget else { playback.seek(to: 0); state = .ready; return }
+        openedTarget = true
         if let cutId = target.cut, let cut = film?.cut(cutId) {
             playback.seek(to: cut.start)
             DispatchQueue.main.async { open(cut) }
@@ -677,7 +994,7 @@ struct FilmWindow: View {
                     runAction()
                     let encoder = JSONEncoder()
                     encoder.outputFormatting = .sortedKeys
-                    for cut in data.studyFilm(target.film)?.cuts ?? [] where !before.contains(cut.id) {
+                    for cut in data.studyFilm(filmId)?.cuts ?? [] where !before.contains(cut.id) {
                         let json = (try? encoder.encode(cut)).flatMap { String(data: $0, encoding: .utf8) } ?? "?"
                         FileHandle.standardError.write(Data("filmDesk added \(json)\n".utf8))
                     }

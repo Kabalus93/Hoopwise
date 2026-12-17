@@ -1569,8 +1569,9 @@ enum MacFilmDemo {
     }
 
     /// 12 s, 1280×720, 30 fps: a court green, a ball crossing, a clock bar.
-    private static func makeFilm() async throws -> URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("demo-film.mov")
+    static func makeFilm(name: String = "demo-film", seconds: Int = 12,
+                         court: (Double, Double, Double) = (0.62, 0.42, 0.24)) async throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name + ".mov")
         if FileManager.default.fileExists(atPath: url.path) { return url }
         let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
@@ -1583,7 +1584,7 @@ enum MacFilmDemo {
         writer.add(input)
         writer.startWriting()
         writer.startSession(atSourceTime: .zero)
-        let frames = 360
+        let frames = seconds * 30
         for i in 0..<frames {
             while !input.isReadyForMoreMediaData { try await Task.sleep(for: .milliseconds(5)) }
             guard let pool = adaptor.pixelBufferPool else { break }
@@ -1595,7 +1596,7 @@ enum MacFilmDemo {
                                    bytesPerRow: CVPixelBufferGetBytesPerRow(buffer), space: CGColorSpaceCreateDeviceRGB(),
                                    bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue) {
                 let t = Double(i) / Double(frames)
-                ctx.setFillColor(CGColor(red: 0.62, green: 0.42, blue: 0.24, alpha: 1)); ctx.fill(CGRect(x: 0, y: 0, width: 1280, height: 720))
+                ctx.setFillColor(CGColor(red: court.0, green: court.1, blue: court.2, alpha: 1)); ctx.fill(CGRect(x: 0, y: 0, width: 1280, height: 720))
                 ctx.setStrokeColor(CGColor(gray: 1, alpha: 0.85)); ctx.setLineWidth(6)
                 ctx.stroke(CGRect(x: 60, y: 60, width: 1160, height: 600))
                 ctx.strokeEllipse(in: CGRect(x: 540, y: 260, width: 200, height: 200))

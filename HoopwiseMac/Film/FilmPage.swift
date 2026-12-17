@@ -39,7 +39,9 @@ struct FilmPage: View {
             switch route {
             case .studyPlayer(let id): playerRaw = id.uuidString; return true
             case .film(let id):
-                if let session = data.studyFilm(id)?.game?.sessionId {
+                if FilmDeskRouting.opensDesk {
+                    openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: id))
+                } else if let session = data.studyFilm(id)?.game?.sessionId {
                     openWindow(id: GameFilmWindow.id, value: GameFilmTarget(session: session, film: id))
                 } else if FilmDeskRouting.opensDesk {
                     openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: id))
@@ -114,12 +116,14 @@ struct FilmPage: View {
     private func debugOpen() async {
         #if DEBUG && HOOPWISE_MACDEV
         await MacFilmDemo.apply(data: data)
+        await MacGameFilmDemo.apply(data: data)
         // HOOPWISE_MAC_FILM_OPEN=cut|desk|reel|player opens the demo's film, reel or player (once).
         guard !MacFilmDemo.opened, ProcessInfo.processInfo.environment["HOOPWISE_MAC_FILM_OPEN"] != nil else { return }
         MacFilmDemo.opened = true
         try? await Task.sleep(for: .seconds(1.5))   // after the scene's restored state
         switch ProcessInfo.processInfo.environment["HOOPWISE_MAC_FILM_OPEN"] {
         case "cut": openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: MacFilmDemo.filmId, cut: data.studyFilm(MacFilmDemo.filmId)?.cutsInOrder.first?.id))
+        case "gamedesk": openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: MacGameFilmDemo.gimbalId))
         case "desk": openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: MacFilmDemo.filmId, reel: MacFilmDemo.reelId))
         case "reel": openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: MacFilmDemo.reelId))
         case "player": playerRaw = MacFilmDemo.playerId.uuidString
@@ -333,7 +337,9 @@ struct FilmPage: View {
 
     private func openCut(_ film: StudyFilm) {
         // A game camera's film opens with every angle of its game.
-        if let session = film.game?.sessionId {
+        if FilmDeskRouting.opensDesk {
+            openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id))
+        } else if let session = film.game?.sessionId {
             openWindow(id: GameFilmWindow.id, value: GameFilmTarget(session: session, film: film.id))
         } else if FilmDeskRouting.opensDesk {
             openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id))

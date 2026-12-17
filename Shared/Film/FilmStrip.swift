@@ -30,6 +30,10 @@ struct FilmDeskStrip: View {
     var openId: UUID? = nil
     /// Find is filtering: only these clips stay lit.
     var lit: Set<UUID>? = nil
+    /// A game film's logged stats: a tick on the strip's lower edge each.
+    var ticks: [Double] = []
+    /// The range's ends can be dragged (not on a highlight: it moves whole).
+    var endsMovable = true
 
     static let height: CGFloat = 56
     private static let handle: CGFloat = 12
@@ -58,6 +62,7 @@ struct FilmDeskStrip: View {
                     Capsule().fill(FilmDeskInk.here).frame(width: max(3, wholeX(time, w)), height: 3)
                 } else {
                     track
+                    tickMarks(x: x, width: w)
                     clipBoxes(x: x, width: w)
                     rangeLayer(x: x, t: t, width: w)
                     playhead(x(time), width: w)
@@ -102,7 +107,8 @@ struct FilmDeskStrip: View {
             let lane = lanes[cut.id] ?? 0
             if right > 0, left < w, cut.id != openId {
                 let shown = max(4, right - left)
-                clipBox(auto: cut.auto == true)
+                // A highlight is dashed until the coach names it.
+                clipBox(auto: cut.isAuto && cut.trimmedName == nil)
                     .overlay(alignment: .leading) {
                         if shown > 44 {
                             Text(name(cut))
@@ -118,6 +124,19 @@ struct FilmDeskStrip: View {
                     .accessibilityIdentifier("filmDesk.strip.clip")
             }
         }
+    }
+
+    private func tickMarks(x: @escaping (Double) -> CGFloat, width w: CGFloat) -> some View {
+        ForEach(Array(ticks.enumerated()), id: \.offset) { _, t in
+            let px = x(t)
+            if px >= 0, px <= w {
+                Rectangle().fill(Color.white.opacity(0.75))
+                    .frame(width: 1.5, height: 7)
+                    .offset(x: px - 0.75, y: -2)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityIdentifier("filmDesk.strip.tick")
     }
 
     /// Clips that overlap go in two lanes (a clip in the second lane when it
@@ -161,7 +180,7 @@ struct FilmDeskStrip: View {
                 .offset(x: left, y: -6)
                 .allowsHitTesting(false)
                 .accessibilityIdentifier("filmDesk.strip.range")
-            if range.outPoint != nil {
+            if range.outPoint != nil, endsMovable {
                 endHandle(at: left - Self.handle / 2, isIn: true, t: t, width: w)
                 endHandle(at: right - Self.handle / 2, isIn: false, t: t, width: w)
             }
@@ -262,6 +281,11 @@ struct FilmDeskStrip: View {
                 if dragMode == .scrub, let openCut, hypot(g.translation.width, g.translation.height) < 3,
                    let cut = FilmDeskCutting.cut(at: t(g.location.x), in: cuts.filter { lit?.contains($0.id) ?? true }) {
                     openCut(cut)
+                } else if dragMode == .scrub, hypot(g.translation.width, g.translation.height) < 3,
+                          let near = FilmDeskCutting.nearestTick(to: t(g.location.x), in: ticks,
+                                                                 within: t(g.location.x + 8) - t(g.location.x)) {
+                    // A click near a stat's tick jumps to it.
+                    seek(near)
                 }
                 dragMode = nil; sweepStart = nil
             }

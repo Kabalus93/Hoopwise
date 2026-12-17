@@ -50,9 +50,12 @@ nonisolated enum FilmDeskAction: Equatable, Sendable {
     case markIn, markOut, addClip, addToReel, tooShort
     /// A saved clip is open: changed → Save, unchanged → Done (sheet L1).
     case save, done
+    /// A highlight is open (game film): the next one (sheet L1).
+    case next
 
     static func make(range: FilmDeskRange, duration: Double, reelAttached: Bool,
-                     editing: Bool = false, changed: Bool = false) -> FilmDeskAction {
+                     editing: Bool = false, changed: Bool = false, highlight: Bool = false) -> FilmDeskAction {
+        if editing && highlight { return .next }
         if editing {
             guard range.valid(duration: duration) != nil else { return .tooShort }
             return changed ? .save : .done
@@ -75,6 +78,7 @@ nonisolated enum FilmDeskAction: Equatable, Sendable {
         case .tooShort: chinese ? "太短" : "Too short"
         case .save: chinese ? "保存" : "Save"
         case .done: chinese ? "完成" : "Done"
+        case .next: chinese ? "下一个" : "Next"
         }
     }
 
@@ -85,6 +89,7 @@ nonisolated enum FilmDeskAction: Equatable, Sendable {
         case .markOut: "O"
         case .addClip, .addToReel, .save: "⌘↩"
         case .done: "esc"
+        case .next: "↓"
         case .tooShort: ""
         }
     }
@@ -142,6 +147,11 @@ enum FilmDeskCutting {
         return forward ? ordered.first { $0.start > time + 0.001 } : ordered.last { $0.start < time - 0.001 }
     }
 
+    /// The stat tick a click lands near (within `within` seconds), if any.
+    static func nearestTick(to time: Double, in ticks: [Double], within: Double) -> Double? {
+        ticks.min { abs($0 - time) < abs($1 - time) }.flatMap { abs($0 - time) <= within ? $0 : nil }
+    }
+
     /// The clip a click on the strip lands on (the shorter one when two overlap).
     static func cut(at time: Double, in cuts: [FilmCut]) -> FilmCut? {
         cuts.filter { $0.start <= time && time <= $0.end }.min { ($0.end - $0.start) < ($1.end - $1.start) }
@@ -163,8 +173,11 @@ nonisolated struct FilmDeskFind: Equatable, Sendable {
     var query = ""
     var kind: FilmTag.Kind?
     var results: Set<FilmResult> = []
+    /// A game film: only the highlights crediting this athlete.
+    var player: UUID?
 
     func matches(_ cut: FilmCut, name: String) -> Bool {
+        if let player, !(cut.players ?? []).contains(player) { return false }
         if let kind, !cut.tags.contains(where: { $0.kind == kind }) { return false }
         if !results.isEmpty, !(cut.result.map(results.contains) ?? false) { return false }
         let words = query.lowercased().split(whereSeparator: \.isWhitespace)
@@ -173,5 +186,5 @@ nonisolated struct FilmDeskFind: Equatable, Sendable {
         return words.allSatisfy { text.contains($0) }
     }
 
-    var isFiltering: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty || kind != nil || !results.isEmpty }
+    var isFiltering: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty || kind != nil || !results.isEmpty || player != nil }
 }

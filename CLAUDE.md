@@ -9824,7 +9824,39 @@ blue #2563EB do · teal #37C8DC clip (dashed = from the stat sheet) · purple
   details card. Not seen: a Save written from screen (the writer and
   `edited` are tested), the copy lines (the dev copy writes no Photos), Add
   to Reel's menu, ⌫'s question, Play clip stopping, Chinese.
-- NEXT, in order (L4): 4 game film · 5 reel build · 6 mark up · 7 voice, send, keys,
+- STEP 4 DONE (17 Dec 2026), game film. A game film opens in the desk (DEBUG
+  routes FilmPage and the athlete's highlights there; release keeps
+  GameFilmWindow): the title is the session's, the detail "Game · 0:22.0 · 2
+  cameras · 4 highlights". CAMERA CHIPS in the top bar (an orange dot = still
+  to line up) make another camera the main picture at the same moment, still
+  playing (`angleId`; every data call reads `filmId`, the film on screen); the
+  split button (and More → Side by Side) puts the other cameras in a 320 pt
+  column on the right, following (AngleSyncPlayback), a tile swaps itself in,
+  each says how it was lined up (orange "by the video's date only") with −1 s
+  −0.1 +0.1 +1 s; cameras filed by date are lined up by sound on opening.
+  HIGHLIGHTS are dashed boxes (solid once the coach names one), every logged
+  stat a TICK on the strip's lower edge (a click near one jumps there). A
+  highlight opens the HIGHLIGHT CARD: the stat sheet's name as the prompt
+  (typed = kept, saved on Return / Next / closing — `commitHighlightName`),
+  Shown from (a chip per camera; the lit one again = back to automatic), −1 s
+  / +1 s / Start here (`nudge` / `place` on every camera — its ends do NOT
+  drag: a re-trim through saveCut would be undone by the reconcile, which only
+  keeps `edited` highlights), the bin (`hide`, then the next opens). The action
+  reads Next ↓. Find gets an Athlete menu (`FilmDeskFind.player`, the
+  highlights crediting them). More: Session Highlights Reel, Reel Without
+  Replays (several cameras), Side by Side. Cut by hand = I and O. The shared
+  `AngleFootage` loader now also serves DEBUG demo files. DEBUG
+  HOOPWISE_MAC_DEMO_GAMEFILM=1|clear (HoopwiseMac/Film/FilmDeskDebug.swift —
+  two 22 s films as files, stats stamped into the newest sample game, filed
+  through `fileGameFilm`; the corner by date only), HOOPWISE_MAC_FILM_OPEN=
+  gamedesk. Seen on the Mac demo copy: the chips, the column following while
+  playing, the highlight card with Shown from, Next, ticks, Find's Athlete
+  menu. Not seen: switching camera by a click, a nudge, Start here, take out,
+  lining up by sound (the demo films have no sound), a session reel. NOT
+  CARRIED OVER: a play filmed only by another camera is on that camera's strip,
+  not this one's (GameFilmWindow listed every play) — switch camera to reach
+  it. Tests: FilmDeskTests, MulticamTests, GameFilmTests.
+- NEXT, in order (L4): · 5 reel build · 6 mark up · 7 voice, send, keys,
   the Film menu, then remove the old Mac windows. KEEP FilmOverviewBar,
   FilmZoomStrip and ReelEditorScreen in step 7: the iPhone's FilmCutScreen and
   the iPad's ReelEditor use them (the mockup's step 7 says retire them).

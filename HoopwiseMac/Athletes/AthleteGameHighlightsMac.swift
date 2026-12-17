@@ -39,7 +39,12 @@ struct AthleteGameHighlightsSection: View {
                     ForEach(latest.plays.prefix(8)) { play in
                         let film = latest.films.first { $0.id == play.chosen.filmId } ?? first
                         Button {
-                            openWindow(id: GameFilmWindow.id, value: GameFilmTarget(session: latest.session, film: film.id))
+                            // The film desk opens at that highlight (DEBUG until step 7).
+                            if FilmDeskRouting.opensDesk {
+                                openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id, cut: play.chosen.cut.id))
+                            } else {
+                                openWindow(id: GameFilmWindow.id, value: GameFilmTarget(session: latest.session, film: film.id))
+                            }
                         } label: {
                             HStack(spacing: 10) {
                                 Image(systemName: "play.circle.fill").foregroundStyle(.orange)

@@ -102,6 +102,10 @@ final class AngleFootage {
 
     func load(_ film: StudyFilm) async -> AVAsset? {
         if let asset = assets[film.id] { return asset }
+        #if DEBUG
+        // A demo film made as a file (never Photos).
+        if let demo = ReelComposition.debugAssets[film.media.localId] { assets[film.id] = demo; return demo }
+        #endif
         guard !loading.contains(film.id) else { return nil }
         loading.insert(film.id)
         defer { loading.remove(film.id) }
