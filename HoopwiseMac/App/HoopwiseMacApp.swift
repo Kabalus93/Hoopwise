@@ -93,6 +93,19 @@ struct HoopwiseMacApp: App {
             .id(language.currentLanguage)
         }
         .defaultSize(width: 1320, height: 860)
+        // The film desk: Film Study as one window (Direction B, 17 Dec 2026 —
+        // step 1 of 7; HoopwiseMac/Film/FilmWindow.swift).
+        WindowGroup(id: FilmWindow.id, for: FilmWindowTarget.self) { $target in
+            Group {
+                if let target { FilmWindow(target: target) } else { EmptyView() }
+            }
+            .environmentObject(data)
+            .environmentObject(language)
+            .modelContainer(data.modelContainer)
+            .id(language.currentLanguage)
+        }
+        .windowStyle(.hiddenTitleBar)
+        .defaultSize(width: 1440, height: 900)
         // A session's game film, every angle together (17 Dec 2026 — multicam).
         WindowGroup(id: GameFilmWindow.id, for: GameFilmTarget.self) { $target in
             Group {

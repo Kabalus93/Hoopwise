@@ -9743,3 +9743,46 @@ of the twenty-fifth sanctioned exception, at his request.
   corner 1.3 s late and filed by date only); HOOPWISE_SHOT=guestCamera
   (+ HOOPWISE_GUEST=invite for the QR sheet), =cameraPanel.
 Tests: MulticamTests.
+
+## The film desk: Film Study as one window (17 Dec 2026, Luther)
+His mockup "HoopWise Film: visual guide and page wiring" (Direction B,
+claude.ai/artifact/PCvEKZU29yVvUFHqnSXhrj — 18 boards: B0 rules, B1–B13
+screens, L1 the action button, L2 cards and menus, L3 keys, L4 wiring and a
+7-step build order). The Mac's three film windows (FilmCutWindow,
+ReelEditorWindow, GameFilmWindow) become ONE: the picture fills it, dark glass
+controls float over it and fade while it plays, one dock (pill: play, time,
+speed, then ONE action button that names the next step) at the bottom centre,
+one strip that is the film, the clip list and the timeline, cards for what is
+selected instead of an inspector, tools only while a reel is paused. No schema
+change. Its colours, one job each (`FilmDeskInk`): yellow #FFD60A here ·
+blue #2563EB do · teal #37C8DC clip (dashed = from the stat sheet) · purple
+#B48CFF freeze · green #3ED36B voice · red #FF453A recording / delete.
+- STEP 1 DONE (17 Dec 2026), the shell: HoopwiseMac/Film/FilmWindow.swift
+  (scene `filmDesk`, hidden title bar, 1440 × 900; `FilmWindowTarget` film,
+  reel, cut, startAt), Shared/Film/FilmDesk.swift (`FilmDeskChrome` — fades
+  after 2 s playing with nothing moving, back on any key, click or pointer
+  move; `.filmDeskGlass`, top bar, Film | Reel switch, the pill, messages) and
+  Shared/Film/FilmStrip.swift (whole-film strip: named clip boxes, dashed for
+  highlights, yellow playhead, click / drag seeks; thins to a 3 px line).
+  Keys: Space / K play, J / L ±5 s, comma / full stop a frame (repeats when
+  held); click the picture plays, double-click = full screen. Reel switch
+  opens the attached reel's existing editor (else disabled). DEBUG builds open
+  a film (not a game film) in the desk; RELEASE still opens FilmCutWindow, and
+  HOOPWISE_FILM_OLD=1 / More → "Open in the Cutting Window" reach the old one
+  in DEBUG. A paused player that was never seeked draws no frame — open()
+  always seeks.
+- Looked at: run the dev binary with HOOPWISE_MAC_DEMO=1
+  HOOPWISE_MAC_STORE_TAG=filmdesk HOOPWISE_MAC_DEMO_FILM=1
+  HOOPWISE_MAC_PLACE=film HOOPWISE_MAC_FILM_OPEN=desk (+
+  HOOPWISE_FILM_DESK_PLAY=1 plays at once) and capture by window id
+  (`screencapture -l`). HOOPWISE_MAC_SNAPSHOT draws the desk's picture BLACK
+  (it misses the AVPlayer layer here) — use screencapture for this window.
+- NEXT, in order (L4): 2 strip and cutting (I / O, sweep, fat ends,
+  self-zoom, the new-range card, the action's first states) · 3 open, Find,
+  film details · 4 game film · 5 reel build · 6 mark up · 7 voice, send, keys,
+  the Film menu, then remove the old Mac windows. KEEP FilmOverviewBar,
+  FilmZoomStrip and ReelEditorScreen in step 7: the iPhone's FilmCutScreen and
+  the iPad's ReelEditor use them (the mockup's step 7 says retire them).
+  Open questions in L4 (K plays in both views, moment key → M; drawing on a
+  moving frame freezes it; Line / Zoom leave the rail; iPad after the Mac) —
+  the mockup assumes yes.
