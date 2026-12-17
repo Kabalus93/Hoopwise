@@ -110,15 +110,27 @@ enum ReelComposition {
             cursor = cursor + length
         }
 
-        if let voice, let place = reel.voice,
-           let track = try? await AVURLAsset(url: voice).loadTracks(withMediaType: .audio).first,
+        // The voice's asset is KEPT while its track is inserted: a track whose
+        // asset was released inserts nothing (-11800 / -12780). Until 17 Dec
+        // 2026 the asset was made inline and released, the error swallowed,
+        // and every voice-over was missing from playback and exports.
+        let voiceAsset = voice.map { AVURLAsset(url: $0) }
+        if let voiceAsset, let place = reel.voice,
+           let track = try? await voiceAsset.loadTracks(withMediaType: .audio).first,
            let voiceTrack = composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) {
-            let voiceLength = (try? await AVURLAsset(url: voice).load(.duration)) ?? .zero
+            let voiceLength = (try? await voiceAsset.load(.duration)) ?? .zero
             let room = CMTime(seconds: max(0, timeline.duration - place.start), preferredTimescale: scale)
             let span = CMTimeMinimum(voiceLength, room)
             if span > .zero {
-                try? voiceTrack.insertTimeRange(CMTimeRange(start: .zero, duration: span), of: track,
-                                                at: CMTime(seconds: place.start, preferredTimescale: scale))
+                // In at 0:00, then an empty range before it pushes it to its
+                // place (an empty track takes nothing past its end).
+                let at = CMTime(seconds: place.start, preferredTimescale: scale)
+                do {
+                    try voiceTrack.insertTimeRange(CMTimeRange(start: .zero, duration: span), of: track, at: .zero)
+                    if at > .zero { voiceTrack.insertEmptyTimeRange(CMTimeRange(start: .zero, duration: at)) }
+                } catch {
+                    debugLog("🎙️ voice-over not placed: \(error)")
+                }
             }
         }
 

@@ -39,15 +39,7 @@ struct FilmPage: View {
             switch route {
             case .studyPlayer(let id): playerRaw = id.uuidString; return true
             case .film(let id):
-                if FilmDeskRouting.opensDesk {
-                    openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: id))
-                } else if let session = data.studyFilm(id)?.game?.sessionId {
-                    openWindow(id: GameFilmWindow.id, value: GameFilmTarget(session: session, film: id))
-                } else if FilmDeskRouting.opensDesk {
-                    openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: id))
-                } else {
-                    openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: id, cut: nil))
-                }
+                openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: id))
                 return true
             case .reel(let id): FilmDeskRouting.openReel(id, data: data, openWindow: openWindow); return true
             default: return false
@@ -117,12 +109,13 @@ struct FilmPage: View {
         #if DEBUG && HOOPWISE_MACDEV
         await MacFilmDemo.apply(data: data)
         await MacGameFilmDemo.apply(data: data)
+        if ProcessInfo.processInfo.environment["HOOPWISE_REEL_VOICE_CHECK"] != nil { await ReelExportCheck.runVoice() }
         // HOOPWISE_MAC_FILM_OPEN=cut|desk|reel|player opens the demo's film, reel or player (once).
         guard !MacFilmDemo.opened, ProcessInfo.processInfo.environment["HOOPWISE_MAC_FILM_OPEN"] != nil else { return }
         MacFilmDemo.opened = true
         try? await Task.sleep(for: .seconds(1.5))   // after the scene's restored state
         switch ProcessInfo.processInfo.environment["HOOPWISE_MAC_FILM_OPEN"] {
-        case "cut": openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: MacFilmDemo.filmId, cut: data.studyFilm(MacFilmDemo.filmId)?.cutsInOrder.first?.id))
+        case "cut": openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: MacFilmDemo.filmId, cut: data.studyFilm(MacFilmDemo.filmId)?.cutsInOrder.first?.id))
         case "gamedesk": openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: MacGameFilmDemo.gimbalId))
         case "desk": openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: MacFilmDemo.filmId, reel: MacFilmDemo.reelId))
         case "reel": FilmDeskRouting.openReel(MacFilmDemo.reelId, data: data, openWindow: openWindow)
@@ -251,7 +244,7 @@ struct FilmPage: View {
             VStack(alignment: .leading, spacing: 8) {
                 header(tr("Recently Filed", "最近归档"))
                 ForEach(recent, id: \.cut.id) { item in
-                    Button { openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: item.film.id, cut: item.cut.id)) } label: {
+                    Button { openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: item.film.id, cut: item.cut.id)) } label: {
                         HStack(spacing: 10) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(item.cut.trimmedName ?? FilmStudy.label(item.cut.start)).lineLimit(1)
@@ -336,16 +329,8 @@ struct FilmPage: View {
     // MARK: - Actions
 
     private func openCut(_ film: StudyFilm) {
-        // A game camera's film opens with every angle of its game.
-        if FilmDeskRouting.opensDesk {
-            openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id))
-        } else if let session = film.game?.sessionId {
-            openWindow(id: GameFilmWindow.id, value: GameFilmTarget(session: session, film: film.id))
-        } else if FilmDeskRouting.opensDesk {
-            openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id))
-        } else {
-            openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: film.id))
-        }
+        // The film desk (a game film shows its cameras there).
+        openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id))
     }
 
     private func add(_ localIds: [String]) {

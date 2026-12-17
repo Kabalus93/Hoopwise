@@ -9912,10 +9912,39 @@ blue #2563EB do · teal #37C8DC clip (dashed = from the stat sheet) · purple
   (a 2 s stop made, the reel 9.4 → 11.4 s). Not seen: drawing with a real mouse,
   moving a mark, Shows switched on screen (tested), the right-click menu, text
   marks, an export of a reel marked here. Tests: FilmDeskTests, FilmReelTests.
-- NEXT, in order (L4): · 5 reel build · 6 mark up · 7 voice, send, keys,
-  the Film menu, then remove the old Mac windows. KEEP FilmOverviewBar,
-  FilmZoomStrip and ReelEditorScreen in step 7: the iPhone's FilmCutScreen and
-  the iPad's ReelEditor use them (the mockup's step 7 says retire them).
-  Open questions in L4 (K plays in both views, moment key → M; drawing on a
-  moving frame freezes it; Line / Zoom leave the rail; iPad after the Mac) —
-  the mockup assumes yes.
+- STEP 7 DONE ON THE MAC (17 Dec 2026). VOICE-OVER in the Reel view: the
+  mic in the dock (R) records from the playhead while the reel plays muted
+  (ReelVoiceRecorder, as before); recording, everything but the red Stop
+  (Space, R or esc) dims to 45 % and stands still, a line above the dock says
+  "Recording from 0:04 · the reel plays muted 0:07.2 / 3:00", the voice line
+  under the strip grows red; after, it is green and opens the VOICE CARD
+  (times, Record again — asks first, one voice a reel —, the bin); a refused
+  microphone is said in the dock with Open Settings (no alert). THE FILM MENU
+  (HoopwiseMac/Film/FilmDeskCommands.swift, `FilmDeskMenu` in the app's
+  commands): every desk command with its key, acting on the desk window in
+  front through `FocusedValues.filmDesk` (dimmed with none); it NAMES the keys
+  (the views handle them, letters only while nothing is typed) rather than
+  binding them twice. The Keyboard Shortcuts window (⌘/) has "Film: the Film
+  view" and "Film: the Reel view". THE OLD WINDOWS ARE GONE: FilmCutWindow,
+  ReelEditorWindow and GameFilmWindow and their scenes are deleted; every way
+  in opens the desk in DEBUG AND RELEASE (FilmPage, Recently Filed, the
+  athlete's highlights and reels, studied players' and sent reels — via
+  `FilmDeskRouting.openReel`); HOOPWISE_FILM_OLD is gone. FilmCutTarget,
+  ReelEditorScreen, ReelToolStrip, ReelTimelineView, FilmOverviewBar and
+  FilmZoomStrip STAY: the iPhone and iPad screens use them.
+  A BUG FOUND BY THE VOICE CHECK, fixed in Shared/Services/ReelComposition.
+  swift: the voice-over's AVURLAsset was made inline and released before its
+  track was inserted, so the insert failed (-11800/-12780), the error was
+  swallowed and EVERY VOICE-OVER WAS MISSING from reel playback and exports
+  on every device. The asset is kept now, and the voice goes in at 0:00 with
+  an empty range before it (an empty track takes nothing past its end).
+  DEBUG HOOPWISE_REEL_VOICE_CHECK=1 (with HOOPWISE_MAC_PLACE=film on the dev
+  copy): a 2 s tone as the voice at 0.5 s, a 16:9 export, read back — "reel
+  voice export 4.00 s · 1 sound track(s) · in 0.519 out 0.000" (before the
+  fix: 0 sound tracks). A REAL MICROPHONE RECORDING WAS NOT MADE (the dev copy
+  would ask for the microphone and nothing here can answer the prompt).
+  Build clean (no warnings in the desk's files). Tests: 76 film / reel / game
+  / multicam tests pass. NOT DONE: the iPad taking the same views (L4's last
+  line) — the desk's window and Reel view live in HoopwiseMac/; the iPad keeps
+  today's FilmCutScreen / ReelEditor until that port; the iPhone keeps its
+  watch screen by design.

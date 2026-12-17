@@ -38,6 +38,7 @@ struct HoopwiseMacApp: App {
         .defaultSize(width: 1280, height: 820)
         .commands {
             HoopwiseCommands(data: data, language: language)
+            FilmDeskMenu()
             SessionMenu()
             AthleteMenu()
             PlayMenu()
@@ -82,17 +83,6 @@ struct HoopwiseMacApp: App {
         }
         .defaultSize(width: 1360, height: 860)
 
-        // A film being cut, and a reel being edited, each in its own window (SPEC.md §4.12).
-        WindowGroup(id: FilmCutWindow.id, for: FilmCutTarget.self) { $target in
-            Group {
-                if let target { FilmCutWindow(target: target) } else { EmptyView() }
-            }
-            .environmentObject(data)
-            .environmentObject(language)
-            .modelContainer(data.modelContainer)
-            .id(language.currentLanguage)
-        }
-        .defaultSize(width: 1320, height: 860)
         // The film desk: Film Study as one window (Direction B, 17 Dec 2026 —
         // step 1 of 7; HoopwiseMac/Film/FilmWindow.swift).
         WindowGroup(id: FilmWindow.id, for: FilmWindowTarget.self) { $target in
@@ -106,27 +96,6 @@ struct HoopwiseMacApp: App {
         }
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1440, height: 900)
-        // A session's game film, every angle together (17 Dec 2026 — multicam).
-        WindowGroup(id: GameFilmWindow.id, for: GameFilmTarget.self) { $target in
-            Group {
-                if let target { GameFilmWindow(target: target) } else { EmptyView() }
-            }
-            .environmentObject(data)
-            .environmentObject(language)
-            .modelContainer(data.modelContainer)
-            .id(language.currentLanguage)
-        }
-        .defaultSize(width: 1480, height: 900)
-        WindowGroup(id: ReelEditorWindow.id, for: ReelTarget.self) { $target in
-            Group {
-                if let target { ReelEditorWindow(target: target) } else { EmptyView() }
-            }
-            .environmentObject(data)
-            .environmentObject(language)
-            .modelContainer(data.modelContainer)
-            .id(language.currentLanguage)
-        }
-        .defaultSize(width: 1400, height: 900)
 
         // The Coach board: one window, kept as it is left (SPEC.md §4.15).
         Window(tr("Keyboard Shortcuts", "键盘快捷键"), id: ShortcutsWindow.id) {

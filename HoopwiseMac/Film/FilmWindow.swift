@@ -2,17 +2,13 @@ import SwiftUI
 import AVFoundation
 import AppKit
 
-// THE FILM WINDOW (Direction B, 17 Dec 2026): Film Study as one window. Step 1
-// of 7 — the shell: the picture edge to edge, the top bar, the dock's pill
-// (play, time, speed) and the strip as a whole-film scrubber; the controls
-// fade while it plays and come back on any key, click or pointer movement.
-// Keys: Space or K play, J / L −5 s / +5 s, comma / full stop a frame (held:
-// repeats), double-click the picture for full screen.
-//
-// Until the desk can cut (steps 2–3) it is the DEBUG way a film opens; a
-// release build still opens FilmCutWindow. HOOPWISE_FILM_OLD=1 (or the
-// More menu's "Open in the Cutting Window") opens the old window in DEBUG.
-// The three old windows go in step 7.
+// THE FILM WINDOW (Direction B, 17 Dec 2026 — Luther's mockup "HoopWise Film:
+// visual guide and page wiring"): Film Study as ONE window on the Mac. Film
+// view here (watch, cut, open a clip, Find, a game film's cameras and
+// highlights); the Reel view is FilmDeskReel. The picture edge to edge, glass
+// controls that fade while it plays, one dock, one strip, a card for what is
+// selected. It replaced FilmCutWindow, ReelEditorWindow and GameFilmWindow
+// (deleted in step 7). CLAUDE.md "The film desk" has the whole record.
 
 /// What the window opens on. Later steps use the reel, cut and session.
 struct FilmWindowTarget: Codable, Hashable {
@@ -26,23 +22,14 @@ struct FilmWindowTarget: Codable, Hashable {
 }
 
 enum FilmDeskRouting {
-    /// A reel opens in the desk's Reel view (DEBUG until step 7), else its
-    /// own editor window. The desk's Film side starts on its first clip's film.
+    /// A reel opens in the desk's Reel view. The desk's Film side starts on
+    /// its first clip's film.
     @MainActor
     static func openReel(_ id: UUID, data: DataManager, openWindow: OpenWindowAction) {
-        guard opensDesk else { openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: id)); return }
         let film = data.studyReel(id)?.clips.first?.filmId ?? id
         openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film, reel: id, view: .reel))
     }
 
-    /// Whether a film opens in the new one-window desk.
-    static var opensDesk: Bool {
-        #if DEBUG
-        return ProcessInfo.processInfo.environment["HOOPWISE_FILM_OLD"] == nil
-        #else
-        return false
-        #endif
-    }
 }
 
 struct FilmWindow: View {
@@ -244,7 +231,29 @@ struct FilmWindow: View {
         }
         .onAppear { focused = true }
         .onDisappear { commitHighlightName(); playback.stop(); sync.stop() }
+        .focusedSceneValue(\.filmDesk, menuActions)
         .accessibilityIdentifier("filmDesk")
+    }
+
+    /// The Film menu's commands for this view.
+    private var menuActions: FilmDeskActions {
+        let ready = state == .ready
+        return FilmDeskActions(
+            view: .film,
+            playPause: { playback.toggle() },
+            showFilm: nil,
+            showReel: { if attachedReel != nil { showReel() } else { choosingReel = true } },
+            markIn: ready ? { startNew(); setRange({ var r = range; r.markIn(at: playback.time); return r }()) } : nil,
+            markOut: ready ? { setRange({ var r = range; r.markOut(at: playback.time); return r }()) } : nil,
+            clearRange: range.isEmpty ? nil : { if editing != nil { closeCard() } else { dropRange() } },
+            commit: action.commits ? { runAction() } : nil,
+            commitTitle: action.commits ? action.title(chinese: zh) : nil,
+            find: { toggleFind() },
+            previousClip: ready ? { step(forward: false) } : nil,
+            nextClip: ready ? { step(forward: true) } : nil,
+            back5: ready ? { jump(-5) } : nil,
+            forward5: ready ? { jump(5) } : nil,
+            fileUnder: range.isClosed && openCut?.isAuto != true ? { choosingTags = true } : nil)
     }
 
     private var strip: some View {
@@ -356,11 +365,6 @@ struct FilmWindow: View {
             Divider()
             Button(tr("Remove from Film…", "从录像中移除…"), role: .destructive) { confirmingRemoveFilm = true }
             Divider()
-            #if DEBUG
-            Button(tr("Open in the Cutting Window", "在剪切窗口中打开")) {
-                openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: filmId, cut: target.cut, reel: attachedReel, startAt: playback.time))
-            }
-            #endif
             Button(fullScreen ? tr("Exit Full Screen", "退出全屏") : tr("Enter Full Screen", "进入全屏")) { toggleFullScreen() }
         } label: {
             Image(systemName: "ellipsis")

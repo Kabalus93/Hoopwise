@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 // THE FILM DESK'S MARKING UP (Direction B step 6 — sheets B7, B8, L2, L3).
 // Paused, a TOOL RAIL on the right: Arrow A · Circle C · Pen P · Text T ·
@@ -122,6 +123,7 @@ extension FilmDeskReel {
         case .freeze(let id): edit { $0 = Reels.removingFreeze(id, from: $0) }
         case .drawing(let id): edit { $0 = Reels.removingDrawing(id, from: $0) }
         case .moment(let id): edit { $0.moments.removeAll { $0.id == id } }
+        case .voice: data.setReelVoice(reelId, audio: nil, start: 0, length: 0)
         default: return
         }
         selection = .none
@@ -255,6 +257,8 @@ extension FilmDeskReel {
             if let f = Reels.freeze(id, in: reel) { freezeCard(f, reel: reel, timeline: timeline) }
         case .moment(let id):
             if let m = reel.moments.first(where: { $0.id == id }) { momentCard(m) }
+        case .voice:
+            if let v = reel.voice { voiceCard(v, reel: reel) }
         default:
             EmptyView()
         }
@@ -472,5 +476,121 @@ extension FilmDeskReel {
         .help(label)
         .accessibilityLabel(label)
         .accessibilityIdentifier("filmDesk.card.delete")
+    }
+}
+
+// MARK: - The voice-over (step 7; sheets B9, B11)
+
+/// While recording everything but Stop dims and stands still.
+struct RecordingDim: ViewModifier {
+    let on: Bool
+    func body(content: Content) -> some View {
+        content.opacity(on ? 0.45 : 1).allowsHitTesting(!on)
+    }
+}
+
+extension FilmDeskReel {
+    /// The mic (R): records from the playhead while the reel plays muted. A
+    /// reel has one voice-over; recording again replaces it and asks first.
+    func record(_ reel: StudyReel) {
+        if reel.voice != nil { confirmRerecord = true } else { startRecording(reel) }
+    }
+
+    func startRecording(_ reel: StudyReel) {
+        tool = nil
+        Task {
+            guard await recorder.permitted() else { micRefused = true; return }
+            micRefused = false
+            playback.pause()
+            if playback.time >= playback.duration - 0.2 { playback.seek(to: 0) }
+            // The film's own sound off while recording, so it is not recorded twice.
+            playback.setMuted(true)
+            if recorder.start(at: playback.time) { playback.play() } else { playback.setMuted(false) }
+        }
+    }
+
+    func stopRecording() {
+        playback.pause()
+        playback.setMuted(false)
+        if let made = recorder.stop() {
+            data.setReelVoice(reelId, audio: made.data, start: recorder.started, length: made.length)
+            selection = .voice
+        }
+        focused = true
+    }
+
+    var recordingLine: some View {
+        HStack(spacing: 8) {
+            Circle().fill(FilmDeskInk.stop).frame(width: 8, height: 8)
+                .opacity(0.6 + Double(recorder.level) * 0.4)
+            Text(tr("Recording from \(FilmStudy.label(recorder.started)) · the reel plays muted",
+                    "从 \(FilmStudy.label(recorder.started)) 开始录音 · 剪辑静音播放"))
+            Text(FilmStudy.label(max(0, playback.time - recorder.started)) + " / " + FilmStudy.label(Reels.longestVoice))
+                .monospacedDigit().foregroundStyle(.white.opacity(0.6))
+        }
+        .font(.system(size: 12, weight: .semibold))
+        .foregroundStyle(.white)
+        .padding(.horizontal, 14).frame(height: 30)
+        .filmDeskGlass(Capsule())
+        .accessibilityIdentifier("filmDesk.reel.recordingLine")
+    }
+
+    /// The Mac refused the microphone: said in the dock until fixed or dismissed.
+    var micMessage: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "mic.slash.fill").foregroundStyle(FilmDeskInk.stop)
+            Text(tr("Microphone needed", "需要麦克风")).font(.system(size: 13, weight: .semibold))
+            Button(tr("Open Settings", "打开设置")) {
+                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone") {
+                    NSWorkspace.shared.open(url)
+                }
+            }
+            .buttonStyle(.plain)
+            .font(.system(size: 12, weight: .semibold))
+            .padding(.horizontal, 10).frame(height: 24)
+            .background(Color.white.opacity(0.12), in: Capsule())
+            Button { micRefused = false } label: { Image(systemName: "xmark").font(.system(size: 10, weight: .bold)) }
+                .buttonStyle(.plain)
+                .accessibilityLabel(tr("Dismiss", "关闭"))
+        }
+        .foregroundStyle(.white)
+        .padding(.horizontal, 14).frame(height: 34)
+        .filmDeskGlass(Capsule())
+        .accessibilityIdentifier("filmDesk.reel.micRefused")
+    }
+
+    func voiceCard(_ voice: ReelVoice, reel: StudyReel) -> some View {
+        FilmDeskCard(kicker: tr("Voice-over", "旁白"), trailing: String(format: zh ? "%.1f 秒" : "%.1f s", voice.length)) {
+            Text(tr("\(FilmStudy.label(voice.start)) to \(FilmStudy.label(voice.start + voice.length))",
+                    "\(FilmStudy.label(voice.start)) 到 \(FilmStudy.label(voice.start + voice.length))"))
+                .font(.system(size: 13).monospacedDigit()).foregroundStyle(.white.opacity(0.75))
+            HStack {
+                Button { playback.seek(to: voice.start); record(reel) } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "mic.fill").foregroundStyle(FilmDeskInk.stop)
+                        Text(tr("Record again", "重新录制"))
+                        Text("R").foregroundStyle(.white.opacity(0.45))
+                    }
+                    .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
+                    .padding(.horizontal, 12).frame(height: 28)
+                    .background(Color.white.opacity(0.1), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("filmDesk.voice.again")
+                Spacer()
+                Button {
+                    data.setReelVoice(reelId, audio: nil, start: 0, length: 0)
+                    selection = .none
+                } label: {
+                    Image(systemName: "trash").font(.system(size: 12, weight: .semibold)).foregroundStyle(FilmDeskInk.stop)
+                        .frame(width: 28, height: 28)
+                        .background(Color.white.opacity(0.08), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(tr("Delete the voice-over", "删除旁白"))
+                .accessibilityIdentifier("filmDesk.voice.delete")
+            }
+        }
+        .accessibilityIdentifier("filmDesk.card.voice")
     }
 }

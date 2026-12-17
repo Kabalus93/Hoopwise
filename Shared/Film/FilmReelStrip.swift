@@ -27,6 +27,10 @@ struct FilmDeskReelStrip: View {
     var selectFreeze: (UUID) -> Void = { _ in }
     var selectMoment: (UUID) -> Void = { _ in }
     var selectMark: (UUID) -> Void = { _ in }
+    /// The voice line (step 7): selected, its tap, and a recording growing.
+    var voiceSelected = false
+    var selectVoice: () -> Void = {}
+    var recording: ClosedRange<Double>? = nil
 
     static let height: CGFloat = 56
     @State private var trimDrag: (id: UUID, start: Double, end: Double)?
@@ -215,16 +219,25 @@ struct FilmDeskReelStrip: View {
 
     private func voiceLine(x: @escaping (Double) -> CGFloat) -> some View {
         ZStack(alignment: .leading) {
-            if let voice = reel.voice {
+            if let r = recording {
+                // Red while recording.
+                Capsule().fill(FilmDeskInk.stop)
+                    .frame(width: max(4, x(r.upperBound) - x(r.lowerBound)), height: 4)
+                    .offset(x: x(r.lowerBound))
+                    .accessibilityIdentifier("filmDesk.reel.recording")
+            } else if let voice = reel.voice {
                 Capsule().fill(FilmDeskInk.voice)
-                    .frame(width: max(4, x(voice.start + voice.length) - x(voice.start)), height: 3)
+                    .frame(width: max(4, x(voice.start + voice.length) - x(voice.start)), height: voiceSelected ? 5 : 3)
+                    .overlay(Capsule().strokeBorder(Color.white, lineWidth: voiceSelected ? 1 : 0))
+                    .padding(.vertical, 4)
+                    .contentShape(Rectangle())
                     .offset(x: x(voice.start))
+                    .onTapGesture { selectVoice() }
                     .accessibilityIdentifier("filmDesk.reel.voice")
             }
         }
-        .frame(height: 3)
-        .offset(y: 8)
-        .allowsHitTesting(false)
+        .frame(height: 11)
+        .offset(y: 12)
     }
 
     // MARK: Gesture

@@ -316,6 +316,73 @@ enum ReelExportCheck {
         exit(0)
     }
 
+    /// HOOPWISE_REEL_VOICE_CHECK=1 (the Mac's film desk, step 7): a voice-over
+    /// (a 2 s 440 Hz tone written as AAC like the recorder's, placed at reel
+    /// 0.5 s) mixed into a 16:9 export of the synthetic film; reads the
+    /// export's sound back and reports the loudest sample inside and outside
+    /// the voice-over to stderr: "reel voice export … in <peak> out <peak>".
+    @MainActor
+    static func runVoice() async {
+        do {
+            let film = try await syntheticFilm()
+            let media = VaultPhoto(localId: "debug-film", addedAt: Date())
+            ReelComposition.debugAssets[media.localId] = AVURLAsset(url: film)
+            let voiceURL = FileManager.default.temporaryDirectory.appendingPathComponent("debug-voice.m4a")
+            try? FileManager.default.removeItem(at: voiceURL)
+            // Written in its own scope: an AVAudioFile finishes the file when released.
+            try {
+                let format = AVAudioFormat(standardFormatWithSampleRate: 22_050, channels: 1)!
+                let file = try AVAudioFile(forWriting: voiceURL, settings: [
+                    AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 22_050, AVNumberOfChannelsKey: 1, AVEncoderBitRateKey: 32_000,
+                ])
+                let frames = AVAudioFrameCount(22_050 * 2)
+                let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames)!
+                buffer.frameLength = frames
+                for i in 0..<Int(frames) { buffer.floatChannelData![0][i] = Float(0.5 * sin(2 * Double.pi * 440 * Double(i) / 22_050)) }
+                try file.write(from: buffer)
+            }()
+            let written = (try? await AVURLAsset(url: voiceURL).load(.duration))?.seconds ?? 0
+            FileHandle.standardError.write(Data(String(format: "reel voice file %.2f s\n", written).utf8))
+            var reel = StudyReel(title: "Voice check", clips: [ReelClip(media: media, name: "Check", start: 0, end: 4)])
+            reel.voice = ReelVoice(start: 0.5, length: 2)
+            let url = try await ReelExport.export(reel, aspect: .wide, voice: voiceURL)
+            let asset = AVURLAsset(url: url)
+            let length = (try? await asset.load(.duration))?.seconds ?? 0
+            let tracks = (try? await asset.loadTracks(withMediaType: .audio)) ?? []
+            var inside: Float = 0, outside: Float = 0
+            if let track = tracks.first {
+                let reader = try AVAssetReader(asset: asset)
+                let output = AVAssetReaderTrackOutput(track: track, outputSettings: [
+                    AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 32, AVLinearPCMIsFloatKey: true,
+                    AVLinearPCMIsNonInterleaved: false, AVSampleRateKey: 22_050, AVNumberOfChannelsKey: 1,
+                ])
+                reader.add(output)
+                reader.startReading()
+                var t = 0.0
+                while let sample = output.copyNextSampleBuffer(), let block = CMSampleBufferGetDataBuffer(sample) {
+                    var length = 0
+                    var pointer: UnsafeMutablePointer<Int8>?
+                    CMBlockBufferGetDataPointer(block, atOffset: 0, lengthAtOffsetOut: nil, totalLengthOut: &length, dataPointerOut: &pointer)
+                    guard let pointer else { continue }
+                    let count = length / MemoryLayout<Float>.size
+                    pointer.withMemoryRebound(to: Float.self, capacity: count) { f in
+                        for i in 0..<count {
+                            let at = t + Double(i) / 22_050
+                            let v = abs(f[i])
+                            if at > 0.7 && at < 2.3 { inside = max(inside, v) } else if at < 0.4 || at > 2.7 { outside = max(outside, v) }
+                        }
+                    }
+                    t += Double(count) / 22_050
+                }
+            }
+            FileHandle.standardError.write(Data(String(format: "reel voice export %.2f s · %d sound track(s) · in %.3f out %.3f\n",
+                                                       length, tracks.count, inside, outside).utf8))
+            try? FileManager.default.removeItem(at: url)
+        } catch {
+            FileHandle.standardError.write(Data("reel voice export failed: \(error)\n".utf8))
+        }
+    }
+
     private static func pixel(_ image: CGImage, at point: CGPoint, frameSize: CGSize) -> String {
         let x = Int(point.x / frameSize.width * CGFloat(image.width))
         let y = Int(point.y / frameSize.height * CGFloat(image.height))

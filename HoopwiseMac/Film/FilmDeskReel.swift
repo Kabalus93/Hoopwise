@@ -45,6 +45,10 @@ struct FilmDeskReel: View {
     @State var momentNote = ""
     @FocusState var wordsFocused: Bool
     @State var drewDemo = false
+    // The voice-over (step 7).
+    @State var recorder = ReelVoiceRecorder()
+    @State var micRefused = false
+    @State var confirmRerecord = false
     @State var name = ""
     @State var addingClips = false
     @State var sending = false
@@ -104,7 +108,17 @@ struct FilmDeskReel: View {
                     "录像和已剪的片段都保留；已发送的副本留在原处。"))
         }
         .onAppear { focused = true }
-        .onDisappear { commitName(); playback.stop() }
+        .onDisappear {
+            commitName()
+            if recorder.isRecording { _ = recorder.stop() }
+            playback.stop()
+        }
+        .confirmationDialog(tr("Replace the voice-over?", "替换旁白？"), isPresented: $confirmRerecord, titleVisibility: .visible) {
+            Button(tr("Record Again", "重新录制"), role: .destructive) { if let reel { startRecording(reel) } }
+        } message: {
+            Text(tr("A reel has one voice-over; the new one replaces it.", "一个剪辑只有一段旁白，新的会替换它。"))
+        }
+        .focusedSceneValue(\.filmDesk, menuActions)
         .accessibilityIdentifier("filmDesk.reelView")
     }
 
@@ -116,7 +130,7 @@ struct FilmDeskReel: View {
             picture(reel, timeline)
             if showing {
                 VStack(spacing: 0) {
-                    topBar(reel, timeline).transition(.opacity)
+                    topBar(reel, timeline).transition(.opacity).modifier(RecordingDim(on: recorder.isRecording))
                     Spacer(minLength: 0)
                 }
             }
@@ -124,9 +138,14 @@ struct FilmDeskReel: View {
                 Spacer(minLength: 0)
                 if showing {
                     VStack(spacing: 8) {
-                        if renaming { renameCard(reel) }
-                        else if let i = selectedIndex { clipCard(reel, timeline, index: i) }
-                        else { markupCard(reel, timeline) }
+                        Group {
+                            if renaming { renameCard(reel) }
+                            else if let i = selectedIndex { clipCard(reel, timeline, index: i) }
+                            else { markupCard(reel, timeline) }
+                        }
+                        .modifier(RecordingDim(on: recorder.isRecording))
+                        if recorder.isRecording { recordingLine }
+                        if micRefused { micMessage }
                         pill(reel, timeline)
                     }
                     .padding(.bottom, 104 - 32 - FilmDeskReelStrip.height)
@@ -150,7 +169,11 @@ struct FilmDeskReel: View {
                                   selectMark: { id in
                                       commitName(); selection = .drawing(id)
                                       if let s = Reels.drawing(id, in: reel)?.start { playback.pause(); playback.seek(to: s) }
-                                  })
+                                  },
+                                  voiceSelected: selection == .voice,
+                                  selectVoice: { commitName(); selection = .voice },
+                                  recording: recorder.isRecording ? recorder.started...max(recorder.started, playback.time) : nil)
+                    .modifier(RecordingDim(on: recorder.isRecording))
                     .padding(.horizontal, 24)
                     .padding(.bottom, 32)
             }
@@ -210,7 +233,7 @@ struct FilmDeskReel: View {
             .contextMenu { pictureMenu(reel, timeline) }
         }
         .overlay(alignment: .trailing) {
-            if !playback.isPlaying, !reel.clips.isEmpty, showing {
+            if !playback.isPlaying, !reel.clips.isEmpty, showing, !recorder.isRecording {
                 toolRail.padding(.trailing, 20).transition(.opacity)
             }
         }
@@ -283,7 +306,21 @@ struct FilmDeskReel: View {
     func pill(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
         FilmDeskPill(isPlaying: playback.isPlaying, time: playback.time, duration: playback.duration, speed: nil,
                      togglePlay: { playback.toggle(); chrome.poke() }) {
-            if reel.clips.isEmpty {
+            if recorder.isRecording {
+                Button { stopRecording() } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "stop.fill")
+                        Text(tr("Stop", "停止"))
+                        Text(tr("Space", "空格")).foregroundStyle(.white.opacity(0.6))
+                    }
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 14).frame(height: 34)
+                    .background(FilmDeskInk.stop, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("filmDesk.reel.stop")
+            } else if reel.clips.isEmpty {
                 FilmDeskActionButton(action: .addClip) { addingClips = true }
             } else {
                 if let held = timeline.freeze(at: playback.time) {
@@ -307,6 +344,17 @@ struct FilmDeskReel: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("filmDesk.reel.loop")
+                Button { record(reel) } label: {
+                    Image(systemName: "mic.fill")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(FilmDeskInk.stop)
+                        .frame(width: 34, height: 34)
+                        .background(Color.white.opacity(0.12), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .help(tr("Record a voice-over from the playhead  R", "从播放头录旁白  R"))
+                .accessibilityLabel(tr("Record a voice-over", "录旁白"))
+                .accessibilityIdentifier("filmDesk.reel.mic")
             }
         }
     }
@@ -522,6 +570,11 @@ struct FilmDeskReel: View {
     func key(_ press: KeyPress) -> KeyPress.Result {
         chrome.poke()
         guard !nameFocused, !renaming else { return .ignored }
+        // While recording only Stop answers (Space, or R again).
+        if recorder.isRecording {
+            if press.characters == " " || press.characters == "r" || press.key == .escape { stopRecording(); return .handled }
+            return .handled
+        }
         let repeating = press.phase == .repeat
         if press.modifiers == .option {
             switch press.key {
@@ -564,11 +617,35 @@ struct FilmDeskReel: View {
                   let n = Int(press.characters) else { return .ignored }
             setArrow(ReelArrowKind.allCases[n - 1], on: id)
         case "f": if !repeating, let reel { freezeHere(reel, ReelTimeline(reel)) }
+        case "r": if !repeating, let reel, !reel.clips.isEmpty { record(reel) }
         case "m": if !repeating { addMoment() }
         case "[": trimToPlayhead(start: true)
         case "]": trimToPlayhead(start: false)
         default: return .ignored
         }
         return .handled
+    }
+
+    /// The Film menu's commands for this view.
+    var menuActions: FilmDeskActions {
+        let has = reel.map { !$0.clips.isEmpty } ?? false
+        let timeline = reel.map(ReelTimeline.init)
+        return FilmDeskActions(
+            view: .reel,
+            playPause: { if recorder.isRecording { stopRecording() } else { playback.toggle() } },
+            showFilm: {
+                guard let reel, let timeline, let show = showFilm,
+                      let u = FilmDeskReelRules.filmUnder(playback.time, in: reel, timeline: timeline) else { return }
+                commitName(); playback.pause(); show(u.film, u.at, nil)
+            },
+            showReel: nil,
+            split: has ? { if let reel, let timeline { split(reel, timeline) } } : nil,
+            freeze: has ? { if let reel, let timeline { freezeHere(reel, timeline) } } : nil,
+            moment: has ? { addMoment() } : nil,
+            record: has ? { if let reel { if recorder.isRecording { stopRecording() } else { record(reel) } } } : nil,
+            loop: has ? { if let reel, let timeline { toggleLoop(reel, timeline) } } : nil,
+            export: has ? { exporting = true } : nil,
+            addClips: { addingClips = true },
+            tool: has ? { t in playback.pause(); tool = t } : nil)
     }
 }
