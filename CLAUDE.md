@@ -9856,6 +9856,34 @@ blue #2563EB do · teal #37C8DC clip (dashed = from the stat sheet) · purple
   CARRIED OVER: a play filmed only by another camera is on that camera's strip,
   not this one's (GameFilmWindow listed every play) — switch camera to reach
   it. Tests: FilmDeskTests, MulticamTests, GameFilmTests.
+- STEP 5 DONE (17 Dec 2026), building a reel. HoopwiseMac/Film/
+  FilmDeskReel.swift is the REEL VIEW, in the same window: Film | Reel
+  switches both ways (⇧⌘1 ⇧⌘2) — Reel → Film opens the film under the
+  playhead at that frame (`FilmDeskReelRules.filmUnder`; angleId + pendingTime),
+  Film → Reel the attached reel, else a chooser card (recent reels + New Reel,
+  sheet B11). `FilmWindowTarget.view` = .reel opens on it; `FilmDeskRouting.
+  openReel` routes every place that opened ReelEditorWindow (library tiles,
+  New Reel, the athlete's and studied player's reels, the session reels) to the
+  desk in DEBUG. The view: picture with the reel's marks (as the old editor
+  draws them), top bar (undo, redo, More: Add Clips · Export ⌘E · Rename ·
+  Delete; Send, blue), the pill (play, time, Loop ⌘L; "Frozen · 2.0 s" while a
+  stop holds; Add Clips on an empty reel), the REEL STRIP (Shared/Film/
+  FilmReelStrip.swift: clips end to end with names and speed, freezes purple
+  inside their clip, moment flags and mark bars above, the voice line under, +
+  at the end; a click selects, the selected clip has fat ends that trim it in
+  film seconds at its speed — `FilmDeskReelRules.dragged` — and a drag that
+  starts on it moves it — `dropIndex`). The CLIP CARD: name, "2.5 s on the
+  reel", the source, speed ⅛×–2×, Film sound, Split ⌘B, Re-trim in Film (the
+  film view on that clip), the bin. Every change through `edit` (one undo
+  step, 50 kept — the stacks live in FilmWindow so switching views keeps
+  them). Keys: Space/K , . ⌘B ⌘Z ⇧⌘Z ⌥← ⌥→ [ ] ⌘L ↑ ↓ ⌫ esc. Add Clips' "cut a
+  new clip" opens the Film view with the reel attached (Add to the Reel). DEBUG
+  HOOPWISE_FILM_REEL_AT=<s>, _CLIP=<n>; HOOPWISE_MAC_FILM_OPEN=reel now opens
+  the desk. Seen on the Mac demo copy: the demo reel (freeze, arrow, moment)
+  playing as before, a clip's card, the Frozen readout. Not seen: a drag to
+  reorder or trim by a real mouse, undo, split, Re-trim, the chooser, Send /
+  Export from here. Tests: FilmDeskTests (drop, brackets, handle at speed,
+  film under the playhead), FilmReelTests.
 - NEXT, in order (L4): · 5 reel build · 6 mark up · 7 voice, send, keys,
   the Film menu, then remove the old Mac windows. KEEP FilmOverviewBar,
   FilmZoomStrip and ReelEditorScreen in step 7: the iPhone's FilmCutScreen and

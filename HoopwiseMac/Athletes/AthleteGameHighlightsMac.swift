@@ -26,7 +26,7 @@ struct AthleteGameHighlightsSection: View {
             CardSection(title: tr("Game Highlights · \(latest.plays.count)", "比赛精彩片段 · \(latest.plays.count)"), id: "athlete.highlights") {
                 Button(tr("Make Reel", "做成集锦")) {
                     if let id = data.makeAthleteReel(athlete: student, session: latest.session, chinese: zh) {
-                        openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: id))
+                        FilmDeskRouting.openReel(id, data: data, openWindow: openWindow)
                     }
                 }
                 .accessibilityIdentifier("athlete.highlights.reel")

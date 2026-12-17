@@ -205,3 +205,48 @@ extension FilmDeskTests {
         XCTAssertNil(FilmDeskCutting.nearestTick(to: 12, in: [], within: 5))
     }
 }
+
+// MARK: Step 5 — the reel
+extension FilmDeskTests {
+    private func clip(_ s: Double, _ e: Double, speed: Double = 1, film: UUID? = UUID()) -> ReelClip {
+        ReelClip(filmId: film, media: VaultPhoto(localId: "x", cloudId: nil, addedAt: Date()), start: s, end: e, speed: speed)
+    }
+
+    func testADraggedClipLandsBeforeTheFirstMiddleAfterTheDrop() {
+        let ranges: [ClosedRange<Double>] = [0...4, 4...10, 10...12]
+        XCTAssertEqual(FilmDeskReelRules.dropIndex(clipRanges: ranges, dragged: 0, dropTime: 8), 1)   // past clip 2's middle (7)
+        XCTAssertEqual(FilmDeskReelRules.dropIndex(clipRanges: ranges, dragged: 0, dropTime: 12), 2)
+        XCTAssertEqual(FilmDeskReelRules.dropIndex(clipRanges: ranges, dragged: 2, dropTime: 1), 0)
+        XCTAssertEqual(FilmDeskReelRules.dropIndex(clipRanges: ranges, dragged: 1, dropTime: 5), 1)  // back where it was
+    }
+
+    func testBracketsTrimToThePlayhead() {
+        let c = clip(10, 16)
+        XCTAssertEqual(FilmDeskReelRules.trimmed(c, toFilm: 12, start: true)?.start, 12)
+        XCTAssertEqual(FilmDeskReelRules.trimmed(c, toFilm: 14, start: false)?.end, 14)
+        XCTAssertNil(FilmDeskReelRules.trimmed(c, toFilm: 16, start: true))       // nothing would stay
+        XCTAssertNil(FilmDeskReelRules.trimmed(c, toFilm: 10, start: true))       // no change
+    }
+
+    func testAHandleMovesTheFilmByTheClipsSpeed() {
+        let slow = clip(10, 16, speed: 0.5)
+        // One reel second at ½× is half a film second.
+        XCTAssertEqual(FilmDeskReelRules.dragged(slow, start: true, reelSeconds: 1, filmLength: 60).start, 10.5, accuracy: 0.0001)
+        XCTAssertEqual(FilmDeskReelRules.dragged(slow, start: false, reelSeconds: 100, filmLength: 20).end, 20)
+        XCTAssertEqual(FilmDeskReelRules.dragged(slow, start: true, reelSeconds: 100, filmLength: 60).start,
+                       16 - FilmStudy.shortest, accuracy: 0.0001)
+    }
+
+    func testReelToFilmFindsTheFilmUnderThePlayhead() {
+        let a = UUID(), b = UUID()
+        let reel = StudyReel(title: "R", clips: [clip(10, 14, film: a), clip(20, 22, speed: 0.5, film: b)])
+        let timeline = ReelTimeline(reel)
+        let first = FilmDeskReelRules.filmUnder(1, in: reel, timeline: timeline)
+        XCTAssertEqual(first?.film, a)
+        XCTAssertEqual(first?.at ?? 0, 11, accuracy: 0.001)
+        let second = FilmDeskReelRules.filmUnder(5, in: reel, timeline: timeline)   // 1 s into the ½× clip
+        XCTAssertEqual(second?.film, b)
+        XCTAssertEqual(second?.at ?? 0, 20.5, accuracy: 0.001)
+        XCTAssertEqual(FilmDeskReelRules.detail(reel, duration: timeline.duration, chinese: false), "Reel · 2 clips · 0:08.0")
+    }
+}

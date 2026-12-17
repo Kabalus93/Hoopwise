@@ -21,9 +21,20 @@ struct FilmWindowTarget: Codable, Hashable {
     var reel: UUID? = nil
     var cut: UUID? = nil
     var startAt: Double? = nil
+    /// Opens on Reel (a reel opened from the library) — else Film.
+    var view: FilmDeskView? = nil
 }
 
 enum FilmDeskRouting {
+    /// A reel opens in the desk's Reel view (DEBUG until step 7), else its
+    /// own editor window. The desk's Film side starts on its first clip's film.
+    @MainActor
+    static func openReel(_ id: UUID, data: DataManager, openWindow: OpenWindowAction) {
+        guard opensDesk else { openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: id)); return }
+        let film = data.studyReel(id)?.clips.first?.filmId ?? id
+        openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film, reel: id, view: .reel))
+    }
+
     /// Whether a film opens in the new one-window desk.
     static var opensDesk: Bool {
         #if DEBUG
@@ -73,6 +84,13 @@ struct FilmWindow: View {
     @State private var pendingTime: Double?
     @State private var keepPlaying = false
     @State private var openedTarget = false
+    // The reel (step 5): which view, the reel attached, its undo.
+    @State private var viewChoice: FilmDeskView?
+    @State private var chosenReel: UUID?
+    @State private var reelUndo: [StudyReel] = []
+    @State private var reelRedo: [StudyReel] = []
+    @State private var pendingCut: UUID?
+    @State private var choosingReel = false
 
     private enum LoadState { case opening, ready, missing }
 
@@ -94,20 +112,35 @@ struct FilmWindow: View {
         return GameHighlights.events(info, games: games).filter { GameHighlights.inFilm($0, duration: film.duration) }.map(\.time)
     }
     private var duration: Double { playback.duration > 0 ? playback.duration : (film?.duration ?? 0) }
-    private var cardOpen: Bool { range.isClosed || finding || detailsOpen }
+    private var cardOpen: Bool { range.isClosed || finding || detailsOpen || choosingReel }
     private var showing: Bool { chrome.visible || state != .ready || cardOpen }
+    private var deskView: FilmDeskView { viewChoice ?? target.view ?? .film }
+    private var attachedReel: UUID? { chosenReel ?? target.reel }
+
     private var openCut: FilmCut? { editing.flatMap { film?.cut($0) } }
     private var changed: Bool {
         guard let openCut else { return false }
         return FilmDeskCutting.isChanged(openCut, name: name, range: range.valid(duration: duration), tags: tags, result: result)
     }
     private var action: FilmDeskAction {
-        FilmDeskAction.make(range: range, duration: duration, reelAttached: target.reel != nil,
+        FilmDeskAction.make(range: range, duration: duration, reelAttached: attachedReel != nil,
                             editing: openCut != nil, changed: changed, highlight: openCut?.isAuto == true)
     }
     private var foundCuts: [FilmCut] { (film?.cutsInOrder ?? []).filter { find.matches($0, name: clipName($0)) } }
 
     var body: some View {
+        if deskView == .reel, let reel = attachedReel {
+            FilmDeskReel(reelId: reel, fullScreen: fullScreen,
+                         showFilm: { film, at, cut in showFilm(film, at: at, cut: cut) },
+                         undo: $reelUndo, redo: $reelRedo)
+                .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEnterFullScreenNotification)) { _ in fullScreen = true }
+                .onReceive(NotificationCenter.default.publisher(for: NSWindow.didExitFullScreenNotification)) { _ in fullScreen = false }
+        } else {
+            filmDesk
+        }
+    }
+
+    private var filmDesk: some View {
         ZStack {
             Color.black
             HStack(spacing: 0) {
@@ -133,7 +166,9 @@ struct FilmWindow: View {
                                 .transition(.opacity)
                                 .accessibilityIdentifier("filmDesk.notice")
                         }
-                        if finding {
+                        if choosingReel {
+                            reelChooser.transition(.opacity.combined(with: .move(edge: .bottom)))
+                        } else if finding {
                             findPanel.transition(.opacity.combined(with: .move(edge: .bottom)))
                         } else {
                             if detailsOpen {
@@ -185,13 +220,16 @@ struct FilmWindow: View {
             // too); in Find it adds the selected clip to the window's reel.
             Button("") {
                 if finding {
-                    if let reel = target.reel, let cut = foundCuts.first(where: { $0.id == findSelection }) { add(cut, toReel: reel) }
+                    if let reel = attachedReel, let cut = foundCuts.first(where: { $0.id == findSelection }) { add(cut, toReel: reel) }
                 } else if action.commits { runAction() }
             }
             .keyboardShortcut(.return, modifiers: .command)
             .opacity(0).allowsHitTesting(false)
             Button("") { toggleFind() }
                 .keyboardShortcut("f", modifiers: .command)
+                .opacity(0).allowsHitTesting(false)
+            Button("") { if attachedReel != nil { showReel() } else { choosingReel = true } }
+                .keyboardShortcut("2", modifiers: [.command, .shift])
                 .opacity(0).allowsHitTesting(false)
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEnterFullScreenNotification)) { _ in fullScreen = true }
@@ -260,7 +298,7 @@ struct FilmWindow: View {
             view: .film,
             // The window's own close / minimise / zoom buttons sit at the top left.
             leadingInset: fullScreen ? 0 : 64,
-            reel: target.reel.map { reel in { openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: reel)) } },
+            reel: { if attachedReel != nil { showReel() } else { closeCard(); finding = false; choosingReel = true } },
             detailTap: { toggleFind() }
         ) {
             if angles.count > 1 { cameraChips }
@@ -320,7 +358,7 @@ struct FilmWindow: View {
             Divider()
             #if DEBUG
             Button(tr("Open in the Cutting Window", "在剪切窗口中打开")) {
-                openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: filmId, cut: target.cut, reel: target.reel, startAt: playback.time))
+                openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: filmId, cut: target.cut, reel: attachedReel, startAt: playback.time))
             }
             #endif
             Button(fullScreen ? tr("Exit Full Screen", "退出全屏") : tr("Enter Full Screen", "进入全屏")) { toggleFullScreen() }
@@ -371,7 +409,7 @@ struct FilmWindow: View {
                         }
                     }
                     FilmDeskClipFooter(
-                        attachedReel: target.reel.flatMap { id in data.studyReel(id).map { .init(id: id, title: $0.title) } },
+                        attachedReel: attachedReel.flatMap { id in data.studyReel(id).map { .init(id: id, title: $0.title) } },
                         recentReels: data.studyReels.sorted { $0.createdAt > $1.createdAt }.prefix(5).map { .init(id: $0.id, title: $0.title) },
                         addTo: { reel in add(cut, toReel: reel) },
                         play: { playOnce(cut) },
@@ -394,9 +432,9 @@ struct FilmWindow: View {
     private var findPanel: some View {
         FilmDeskFindPanel(find: $find, cuts: foundCuts, total: film?.cuts.count ?? 0,
                           name: { clipName($0) }, thumbnail: { thumbs[$0.id] },
-                          canAddToReel: target.reel != nil, people: findPeople, selected: $findSelection,
+                          canAddToReel: attachedReel != nil, people: findPeople, selected: $findSelection,
                           open: { cut in finding = false; open(cut) },
-                          addToReel: { cut in if let reel = target.reel { add(cut, toReel: reel) } },
+                          addToReel: { cut in if let reel = attachedReel { add(cut, toReel: reel) } },
                           close: { closeFind() })
             .task(id: film?.cuts.count) { await makeThumbnails() }
     }
@@ -795,7 +833,8 @@ struct FilmWindow: View {
 
     private func sessionReel(_ session: UUID, replays: Bool) {
         if let id = data.makeSessionReel(session: session, replays: replays, chinese: zh) {
-            openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: id))
+            chosenReel = id
+            showReel()
         }
     }
 
@@ -804,6 +843,70 @@ struct FilmWindow: View {
         guard film?.game != nil else { return [] }
         let ids = Set((film?.cuts ?? []).flatMap { $0.players ?? [] })
         return ids.map { ($0, data.shortName($0)) }.sorted { $0.1 < $1.1 }
+    }
+
+    // MARK: - Film | Reel
+
+    private func showReel() {
+        commitHighlightName()
+        playback.pause()
+        choosingReel = false
+        viewChoice = .reel
+    }
+
+    /// Reel → Film: that film at that frame (and a clip to open: Re-trim).
+    private func showFilm(_ id: UUID, at: Double, cut: UUID?) {
+        viewChoice = .film
+        if id == filmId, state == .ready {
+            playback.seek(to: at)
+            if let cut, let found = film?.cut(cut) { open(found) }
+        } else {
+            pendingTime = at
+            pendingCut = cut
+            keepPlaying = false
+            angleId = id
+        }
+    }
+
+    /// Film → Reel with no reel attached: which one (sheet B11).
+    private var reelChooser: some View {
+        let recent = data.studyReels.sorted { $0.createdAt > $1.createdAt }.prefix(6)
+        return FilmDeskCard(kicker: tr("Recent reels", "最近的剪辑")) {
+            VStack(spacing: 2) {
+                ForEach(Array(recent)) { reel in
+                    Button { chosenReel = reel.id; showReel() } label: {
+                        HStack {
+                            Image(systemName: "film.stack").foregroundStyle(.white.opacity(0.55))
+                            Text(reel.title).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                            Spacer()
+                            Text(FilmStudy.label(reel.duration)).font(.system(size: 11).monospacedDigit()).foregroundStyle(.white.opacity(0.5))
+                        }
+                        .padding(.horizontal, 8).frame(height: 32)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("filmDesk.chooser.reel")
+                }
+            }
+            HStack {
+                Button(tr("Cancel", "取消")) { choosingReel = false; focused = true }
+                    .buttonStyle(.plain).font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.7))
+                Spacer()
+                Button {
+                    let new = StudyReel(title: Reels.defaultTitle(chinese: zh, count: data.studyReels.count))
+                    data.addReel(new)
+                    chosenReel = new.id
+                    showReel()
+                } label: {
+                    Text(tr("New Reel", "新剪辑")).font(.system(size: 12, weight: .semibold))
+                        .padding(.horizontal, 12).frame(height: 28)
+                        .background(FilmDeskInk.act, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("filmDesk.chooser.new")
+            }
+        }
+        .accessibilityIdentifier("filmDesk.chooser")
     }
 
     // MARK: - Find and details
@@ -843,7 +946,7 @@ struct FilmWindow: View {
         guard let valid = range.valid(duration: duration) else { return }
         let cut = FilmDeskCutting.newCut(name: name, range: valid, tags: tags, result: result)
         data.saveCut(cut, in: filmId)
-        if let reel = target.reel, let stored = data.studyFilm(filmId), let saved = stored.cut(cut.id) {
+        if let reel = attachedReel, let stored = data.studyFilm(filmId), let saved = stored.cut(cut.id) {
             data.setReel(reel) { $0.clips.append(ReelClip(cut: saved, of: stored)) }
         }
         withAnimation(.easeOut(duration: 0.2)) { range.clear() }
@@ -866,6 +969,7 @@ struct FilmWindow: View {
         guard state == .ready, press.modifiers.subtracting(.shift).isEmpty else { return .ignored }
         if press.key == .escape {
             if nameFocused { nameFocused = false; focused = true; return .handled }
+            if choosingReel { choosingReel = false; return .handled }
             if finding { closeFind(); return .handled }
             if detailsOpen { detailsOpen = false; return .handled }
             if editing != nil { closeCard(); return .handled }
@@ -940,10 +1044,11 @@ struct FilmWindow: View {
         // Another camera of the game: the same moment, still playing if it was.
         if let at = pendingTime {
             pendingTime = nil
-            if let film, GameAngles.covers(film, at: at) { playback.seek(to: at) } else { playback.seek(to: 0) }
+            if let film, film.game == nil || GameAngles.covers(film, at: at) { playback.seek(to: at) } else { playback.seek(to: 0) }
             if keepPlaying { playback.play() }
             keepPlaying = false
             withAnimation(.easeOut(duration: 0.2)) { state = .ready }
+            if let id = pendingCut, let cut = film?.cut(id) { pendingCut = nil; open(cut) }
             return
         }
         guard !openedTarget else { playback.seek(to: 0); state = .ready; return }

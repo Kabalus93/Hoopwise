@@ -6,6 +6,7 @@ import SwiftUI
 
 struct ReelsSentList: View {
     @Environment(\.openWindow) private var openWindow
+    @EnvironmentObject private var data: DataManager
     let kind: FilmTag.Kind
     let ref: String
     var aspect: UUID? = nil
@@ -14,7 +15,7 @@ struct ReelsSentList: View {
 
     var body: some View {
         ForEach(reels) { reel in
-            Button { openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: reel.id)) } label: {
+            Button { FilmDeskRouting.openReel(reel.id, data: data, openWindow: openWindow) } label: {
                 HStack(spacing: 10) {
                     Image(systemName: "film.stack").font(.title3).foregroundStyle(Color.accentColor)
                     VStack(alignment: .leading, spacing: 2) {

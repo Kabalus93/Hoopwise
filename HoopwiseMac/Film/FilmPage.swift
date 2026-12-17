@@ -49,7 +49,7 @@ struct FilmPage: View {
                     openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: id, cut: nil))
                 }
                 return true
-            case .reel(let id): openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: id)); return true
+            case .reel(let id): FilmDeskRouting.openReel(id, data: data, openWindow: openWindow); return true
             default: return false
             }
         }
@@ -125,7 +125,7 @@ struct FilmPage: View {
         case "cut": openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: MacFilmDemo.filmId, cut: data.studyFilm(MacFilmDemo.filmId)?.cutsInOrder.first?.id))
         case "gamedesk": openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: MacGameFilmDemo.gimbalId))
         case "desk": openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: MacFilmDemo.filmId, reel: MacFilmDemo.reelId))
-        case "reel": openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: MacFilmDemo.reelId))
+        case "reel": FilmDeskRouting.openReel(MacFilmDemo.reelId, data: data, openWindow: openWindow)
         case "player": playerRaw = MacFilmDemo.playerId.uuidString
         default: break
         }
@@ -176,10 +176,10 @@ struct FilmPage: View {
                 ScrollView(.horizontal) {
                     HStack(spacing: 14) {
                         ForEach(list) { reel in
-                            Button { openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: reel.id)) } label: { ReelTile(reel: reel) }
+                            Button { FilmDeskRouting.openReel(reel.id, data: data, openWindow: openWindow) } label: { ReelTile(reel: reel) }
                                 .buttonStyle(.plain)
                                 .contextMenu {
-                                    Button(tr("Open", "打开")) { openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: reel.id)) }
+                                    Button(tr("Open", "打开")) { FilmDeskRouting.openReel(reel.id, data: data, openWindow: openWindow) }
                                     Button(tr("Delete Reel", "删除剪辑"), role: .destructive) { deleteReel(reel) }
                                 }
                                 .accessibilityIdentifier("reel.card")
@@ -363,7 +363,7 @@ struct FilmPage: View {
         let id = reel.id
         undoManager?.registerUndo(withTarget: data) { dm in dm.deleteReel(id) }
         undoManager?.setActionName(tr("New Reel", "新剪辑"))
-        openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: reel.id))
+        FilmDeskRouting.openReel(reel.id, data: data, openWindow: openWindow)
     }
 
     private func deleteReel(_ reel: StudyReel) {

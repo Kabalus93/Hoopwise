@@ -80,7 +80,7 @@ private var deskChinese: Bool { LocalizationManager.shared.currentLanguage == .c
 private func deskTr(_ en: String, _ zh: String) -> String { deskChinese ? zh : en }
 
 /// Film | Reel, dead centre of the top bar.
-enum FilmDeskView: Hashable { case film, reel }
+enum FilmDeskView: String, Codable, Hashable { case film, reel }
 
 struct FilmDeskSwitch: View {
     let current: FilmDeskView
@@ -186,9 +186,10 @@ struct FilmDeskPill<Action: View>: View {
     let isPlaying: Bool
     let time: Double
     let duration: Double
-    let speed: Double
+    /// Nil: no speed control (a reel's clips each have their own).
+    let speed: Double?
     let togglePlay: () -> Void
-    let setSpeed: (Double) -> Void
+    var setSpeed: (Double) -> Void = { _ in }
     @ViewBuilder var action: () -> Action
 
     static var speeds: [Double] { [0.125, 0.25, 0.5, 1, 1.5, 2] }
@@ -221,6 +222,17 @@ struct FilmDeskPill<Action: View>: View {
                 .font(.system(size: 17).monospacedDigit())
                 .accessibilityIdentifier("filmDesk.time")
 
+            if let speed { speedMenu(speed) }
+
+            action()
+        }
+        .padding(.leading, 6)
+        .padding(.trailing, 8)
+        .frame(height: 48)
+        .filmDeskGlass(Capsule())
+    }
+
+    private func speedMenu(_ speed: Double) -> some View {
             Menu {
                 ForEach(Self.speeds, id: \.self) { s in
                     Button { setSpeed(s) } label: {
@@ -241,13 +253,6 @@ struct FilmDeskPill<Action: View>: View {
             .fixedSize()
             .help(deskTr("Speed", "速度"))
             .accessibilityIdentifier("filmDesk.speed")
-
-            action()
-        }
-        .padding(.leading, 6)
-        .padding(.trailing, 8)
-        .frame(height: 48)
-        .filmDeskGlass(Capsule())
     }
 }
 

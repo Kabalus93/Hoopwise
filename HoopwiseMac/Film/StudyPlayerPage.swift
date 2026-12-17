@@ -160,7 +160,7 @@ struct StudyPlayerPage: View {
                     if !reels.isEmpty {
                         Text(tr("Reels", "剪辑")).font(.headline).padding(.top, 8)
                         ForEach(reels) { r in
-                            Button { openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: r.id)) } label: {
+                            Button { FilmDeskRouting.openReel(r.id, data: data, openWindow: openWindow) } label: {
                                 Label(r.title, systemImage: "film.stack")
                             }
                             .buttonStyle(.link)

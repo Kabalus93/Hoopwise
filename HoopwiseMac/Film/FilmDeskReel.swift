@@ -1,0 +1,497 @@
+import SwiftUI
+import AVFoundation
+import AppKit
+
+// THE FILM DESK'S REEL VIEW (Direction B step 5 — sheets B6, L1, L2, L3): a
+// reel in the same window as its films. The picture with the reel's marks
+// (drawn as the old editor draws them — marking up comes in step 6), the top
+// bar (title, Film | Reel, undo, redo, More, Send), the pill (play, time,
+// Loop; a "Frozen" readout while a stop holds; Add Clips on an empty reel),
+// and the REEL STRIP. A clip selected opens its card: speed ⅛×–2×, film sound,
+// Split ⌘B, Re-trim in Film, the bin. Every change goes through `edit` — one
+// undo step, the reel's one writer — exactly as the old editor's.
+// Keys: Space / K play, , . a frame, ⌘B split, ⌘Z ⇧⌘Z, ⌥← ⌥→ move the clip,
+// [ ] trim it to the playhead, ⌘L loop, ↑ ↓ the clip before / after, ⌫ delete
+// it, esc lets it go.
+
+struct FilmDeskReel: View {
+    let reelId: UUID
+    let fullScreen: Bool
+    /// Film | Reel → Film: the film under the playhead at that frame (nil when
+    /// there is none — an empty reel).
+    let showFilm: ((UUID, Double, UUID?) -> Void)?
+    @Binding var undo: [StudyReel]
+    @Binding var redo: [StudyReel]
+    @EnvironmentObject private var data: DataManager
+    @Environment(\.openWindow) private var openWindow
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var playback = ReelPlayback()
+    @State private var chrome = FilmDeskChrome()
+    @State private var selected: UUID?
+    @State private var name = ""
+    @State private var addingClips = false
+    @State private var sending = false
+    @State private var exporting = false
+    @State private var renaming = false
+    @State private var confirmDelete = false
+    @FocusState private var focused: Bool
+    @FocusState private var nameFocused: Bool
+
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+    private var reel: StudyReel? { data.studyReel(reelId) }
+    private var selectedIndex: Int? { selected.flatMap { id in reel?.clips.firstIndex { $0.id == id } } }
+    private var cardOpen: Bool { selectedIndex != nil || renaming }
+    private var showing: Bool { chrome.visible || cardOpen || playback.loading }
+
+    var body: some View {
+        Group {
+            if let reel {
+                desk(reel, ReelTimeline(reel))
+            } else {
+                ZStack {
+                    Color.black
+                    FilmDeskMessage(title: tr("This Reel Was Deleted", "剪辑已删除"), symbol: "film.stack")
+                }
+            }
+        }
+        .ignoresSafeArea()
+        .frame(minWidth: 900, minHeight: 560)
+        .navigationTitle(reel?.title ?? tr("Reel", "剪辑"))
+        .focusable()
+        .focused($focused)
+        .focusEffectDisabled()
+        .onKeyPress(phases: [.down, .repeat], action: key)
+        .onContinuousHover { _ in chrome.poke() }
+        .onChange(of: playback.isPlaying) { _, playing in chrome.setPlaying(playing) }
+        .onChange(of: cardOpen) { _, open in chrome.pinned = open }
+        .onChange(of: selected) { _, _ in
+            if let i = selectedIndex, let reel { name = reel.clips[i].name }
+        }
+        .background { shortcuts }
+        .sheet(isPresented: $addingClips) {
+            ReelAddClipsSheet(reelId: reelId) { target in
+                addingClips = false
+                // Cut a new clip from that film, in the Film view, onto this reel.
+                showFilm?(target.filmId, target.at ?? 0, nil)
+            }
+            .environmentObject(data)
+        }
+        .sheet(isPresented: $sending) { ReelSendSheet(reelId: reelId).environmentObject(data) }
+        .sheet(isPresented: $exporting) { ReelExportSheet(reelId: reelId).environmentObject(data) }
+        .confirmationDialog(tr("Delete this reel?", "删除这个剪辑？"), isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button(tr("Delete", "删除"), role: .destructive) { data.deleteReel(reelId); dismiss() }
+        } message: {
+            Text(tr("The films and their clips stay; copies already sent stay where they went.",
+                    "录像和已剪的片段都保留；已发送的副本留在原处。"))
+        }
+        .onAppear { focused = true }
+        .onDisappear { commitName(); playback.stop() }
+        .accessibilityIdentifier("filmDesk.reelView")
+    }
+
+    // MARK: - Layout
+
+    private func desk(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
+        ZStack {
+            Color.black
+            picture(reel, timeline)
+            if showing {
+                VStack(spacing: 0) {
+                    topBar(reel, timeline).transition(.opacity)
+                    Spacer(minLength: 0)
+                }
+            }
+            VStack(spacing: 0) {
+                Spacer(minLength: 0)
+                if showing {
+                    VStack(spacing: 8) {
+                        if renaming { renameCard(reel) }
+                        else if let i = selectedIndex { clipCard(reel, timeline, index: i) }
+                        pill(reel, timeline)
+                    }
+                    .padding(.bottom, 104 - 32 - FilmDeskReelStrip.height)
+                    .transition(.opacity)
+                }
+                FilmDeskReelStrip(reel: reel, timeline: timeline, time: playback.time, selected: selected, thin: !showing,
+                                  filmLength: { data.studyFilm($0)?.duration },
+                                  seek: { t in playback.pause(); playback.seek(to: t); chrome.poke() },
+                                  select: { id in commitName(); selected = id },
+                                  trim: { id, s, e in edit { r in
+                                      if let i = r.clips.firstIndex(where: { $0.id == id }) { r.clips[i].start = s; r.clips[i].end = e }
+                                  } },
+                                  move: { id, to in edit { $0 = Reels.moving(id, to: to, in: $0) } },
+                                  addClips: { addingClips = true })
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 32)
+            }
+        }
+        .task(id: reel) {
+            await playback.load(reel, voice: voiceURL(reel))
+            #if DEBUG
+            // HOOPWISE_FILM_REEL_AT=<s> seeks there; HOOPWISE_FILM_REEL_CLIP=<n> selects clip n.
+            let env = ProcessInfo.processInfo.environment
+            if let at = env["HOOPWISE_FILM_REEL_AT"].flatMap(Double.init) { playback.seek(to: at) }
+            if let n = env["HOOPWISE_FILM_REEL_CLIP"].flatMap(Int.init), reel.clips.indices.contains(n - 1), selected == nil {
+                selected = reel.clips[n - 1].id
+            }
+            #endif
+        }
+    }
+
+    private func picture(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
+        let items = Reels.visible(at: playback.time, in: reel, timeline: timeline, editing: !playback.isPlaying)
+        let zoom = Reels.zoom(at: playback.time, in: reel, timeline: timeline)
+        return GeometryReader { geo in
+            ZStack {
+                PlayerSurface(player: playback.player)
+                ReelDrawingOverlay(items: items.filter { $0.drawing.kind != .zoom })
+            }
+            .aspectRatio(16 / 9, contentMode: .fit)
+            .frame(width: geo.size.width, height: geo.size.height)
+            .modifier(ReelZoomModifier(box: zoom, size: geo.size))
+            .clipped()
+            .contentShape(Rectangle())
+            .onTapGesture(count: 2) { NSApp.keyWindow?.toggleFullScreen(nil) }
+            .onTapGesture { playback.toggle(); chrome.poke(); focused = true }
+        }
+        .overlay {
+            if reel.clips.isEmpty {
+                FilmDeskMessage(title: tr("Add Clips", "添加片段"),
+                                detail: tr("A reel is clips end to end, from any film.", "剪辑是首尾相连的片段，可以来自任何录像。"))
+                    .allowsHitTesting(false)
+            } else if playback.missing > 0 {
+                FilmDeskMessage(title: tr("\(playback.missing) clips' films are not in Photos on this Mac",
+                                          "有 \(playback.missing) 个片段的录像不在这台 Mac 的照片中"),
+                                symbol: "icloud.and.arrow.down")
+                    .allowsHitTesting(false)
+            }
+        }
+        .accessibilityIdentifier("filmDesk.reel.picture")
+    }
+
+    private func topBar(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
+        let under = FilmDeskReelRules.filmUnder(playback.time, in: reel, timeline: timeline)
+            ?? reel.clips.first.flatMap { c in c.filmId.map { ($0, c.start) } }
+        return FilmDeskTopBar(title: reel.title,
+                              detail: FilmDeskReelRules.detail(reel, duration: timeline.duration, chinese: zh),
+                              view: .reel,
+                              leadingInset: fullScreen ? 0 : 64,
+                              film: under.flatMap { u in showFilm.map { show in { commitName(); playback.pause(); show(u.film, u.at, nil) } } },
+                              detailTap: { renaming = true }) {
+            FilmDeskRoundButton(symbol: "arrow.uturn.backward", help: tr("Undo  ⌘Z", "撤销  ⌘Z"), id: "filmDesk.reel.undo") { stepUndo() }
+                .opacity(undo.isEmpty ? 0.4 : 1).disabled(undo.isEmpty)
+            FilmDeskRoundButton(symbol: "arrow.uturn.forward", help: tr("Redo  ⇧⌘Z", "重做  ⇧⌘Z"), id: "filmDesk.reel.redo") { stepRedo() }
+                .opacity(redo.isEmpty ? 0.4 : 1).disabled(redo.isEmpty)
+            moreMenu
+            Button { sending = true } label: {
+                Text(tr("Send", "发送"))
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 16).frame(height: 32)
+                    .background(FilmDeskInk.act, in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .disabled(reel.clips.isEmpty)
+            .accessibilityIdentifier("filmDesk.reel.send")
+        }
+        .background(alignment: .top) {
+            LinearGradient(colors: [.black.opacity(0.55), .clear], startPoint: .top, endPoint: .bottom)
+                .frame(height: 96).allowsHitTesting(false)
+        }
+    }
+
+    private var moreMenu: some View {
+        Menu {
+            Button(tr("Add Clips…", "添加片段…")) { addingClips = true }
+            Button(tr("Export…", "导出…")) { exporting = true }
+            Button(tr("Rename Reel…", "重命名剪辑…")) { renaming = true }
+            Divider()
+            Button(tr("Delete Reel…", "删除剪辑…"), role: .destructive) { confirmDelete = true }
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 32, height: 32)
+                .contentShape(Circle())
+        }
+        .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+        .filmDeskGlass(Circle())
+        .help(tr("More", "更多"))
+        .accessibilityIdentifier("filmDesk.reel.more")
+    }
+
+    private func pill(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
+        FilmDeskPill(isPlaying: playback.isPlaying, time: playback.time, duration: playback.duration, speed: nil,
+                     togglePlay: { playback.toggle(); chrome.poke() }) {
+            if reel.clips.isEmpty {
+                FilmDeskActionButton(action: .addClip) { addingClips = true }
+            } else {
+                if let held = timeline.freeze(at: playback.time) {
+                    Text(String(format: zh ? "定格 · %.1f 秒" : "Frozen · %.1f s", held.end - held.start))
+                        .font(.system(size: 12, weight: .semibold).monospacedDigit())
+                        .foregroundStyle(FilmDeskInk.freeze)
+                        .padding(.horizontal, 10).frame(height: 26)
+                        .background(FilmDeskInk.freeze.opacity(0.16), in: Capsule())
+                        .accessibilityIdentifier("filmDesk.reel.frozen")
+                }
+                Button { toggleLoop(reel, timeline) } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "repeat")
+                        Text(tr("Loop", "循环"))
+                        Text("⌘L").foregroundStyle(.white.opacity(0.45))
+                    }
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(playback.loop != nil ? Color.black : .white)
+                    .padding(.horizontal, 12).frame(height: 34)
+                    .background(playback.loop != nil ? FilmDeskInk.here : Color.white.opacity(0.12), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("filmDesk.reel.loop")
+            }
+        }
+    }
+
+    // MARK: - Cards
+
+    private func clipCard(_ reel: StudyReel, _ timeline: ReelTimeline, index: Int) -> some View {
+        let clip = reel.clips[index]
+        let source = clip.filmId.flatMap { data.studyFilm($0) }
+        let sourceLine = (source.map { $0.game != nil ? data.sessionFilmTitle($0, chinese: zh) : $0.title } ?? tr("Film", "录像"))
+            + " · " + FilmStudy.label(clip.start) + " – " + FilmStudy.label(clip.end)
+        return FilmDeskCard(kicker: tr("Clip \(index + 1) of \(reel.clips.count)", "片段 \(index + 1) / \(reel.clips.count)"),
+                            trailing: String(format: zh ? "剪辑中 %.1f 秒" : "%.1f s on the reel", clip.reelLength)) {
+            TextField(tr("Clip name", "片段名称"), text: $name)
+                .textFieldStyle(.plain)
+                .font(.system(size: 17, weight: .semibold))
+                .focused($nameFocused)
+                .onSubmit { commitName(); nameFocused = false; focused = true }
+                .onKeyPress(.escape) { commitName(); nameFocused = false; focused = true; return .handled }
+                .padding(.horizontal, 10).frame(height: 34)
+                .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+                .accessibilityIdentifier("filmDesk.reel.clip.name")
+            Text(sourceLine).font(.system(size: 12)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(tr("Speed", "速度")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.55))
+                HStack(spacing: 4) {
+                    ForEach(ReelClip.speeds, id: \.self) { s in
+                        let on = clip.speed == s
+                        Button { let id = clip.id; edit { r in if let i = r.clips.firstIndex(where: { $0.id == id }) { r.clips[i].speed = s } } } label: {
+                            Text(ClipPlayback.speedLabel(s))
+                                .font(.system(size: 12, weight: .semibold).monospacedDigit())
+                                .foregroundStyle(on ? Color.black : .white)
+                                .frame(maxWidth: .infinity).frame(height: 28)
+                                .background(on ? FilmDeskInk.here : Color.white.opacity(0.08), in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(on ? .isSelected : [])
+                        .accessibilityIdentifier("filmDesk.reel.clip.speed")
+                    }
+                }
+            }
+            HStack(spacing: 6) {
+                Button { let id = clip.id; edit { r in if let i = r.clips.firstIndex(where: { $0.id == id }) { r.clips[i].sound.toggle() } } } label: {
+                    Label(tr("Film sound", "录像原声"), systemImage: clip.sound ? "speaker.wave.2.fill" : "speaker.slash")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(clip.sound ? Color.black : .white)
+                        .padding(.horizontal, 12).frame(height: 28)
+                        .background(clip.sound ? FilmDeskInk.here : Color.white.opacity(0.1), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("filmDesk.reel.clip.sound")
+                smallButton(tr("Split", "分割"), key: "⌘B", id: "filmDesk.reel.clip.split") { split(reel, timeline) }
+                if let film = clip.filmId, showFilm != nil {
+                    smallButton(tr("Re-trim in Film", "到录像里重剪"), key: nil, id: "filmDesk.reel.clip.retrim") {
+                        commitName()
+                        showFilm?(film, clip.start, clip.cutId)
+                    }
+                }
+                Spacer(minLength: 0)
+                Button { deleteSelected() } label: {
+                    Image(systemName: "trash")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(FilmDeskInk.stop)
+                        .frame(width: 28, height: 28)
+                        .background(Color.white.opacity(0.08), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .help(tr("Delete clip · the gap closes  ⌫", "删除片段 · 空隙自动合上  ⌫"))
+                .accessibilityLabel(tr("Delete clip", "删除片段"))
+                .accessibilityIdentifier("filmDesk.reel.clip.delete")
+            }
+        }
+        .accessibilityIdentifier("filmDesk.reel.card")
+    }
+
+    private func renameCard(_ reel: StudyReel) -> some View {
+        FilmDeskCard(kicker: tr("Reel", "剪辑"), trailing: FilmStudy.label(ReelTimeline(reel).duration)) {
+            TextField(tr("Title", "标题"), text: Binding(get: { reel.title }, set: { v in data.setReel(reelId) { $0.title = v } }))
+                .textFieldStyle(.plain)
+                .font(.system(size: 17, weight: .semibold))
+                .padding(.horizontal, 10).frame(height: 34)
+                .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+                .onSubmit { renaming = false; focused = true }
+                .onKeyPress(.escape) { renaming = false; focused = true; return .handled }
+                .accessibilityIdentifier("filmDesk.reel.title")
+            HStack {
+                Spacer()
+                smallButton(tr("Done", "完成"), key: nil, id: "filmDesk.reel.title.done") { renaming = false; focused = true }
+            }
+        }
+    }
+
+    private func smallButton(_ title: String, key: String?, id: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                Text(title)
+                if let key { Text(key).foregroundStyle(.white.opacity(0.45)) }
+            }
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 12).frame(height: 28)
+            .background(Color.white.opacity(0.1), in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(id)
+    }
+
+    // MARK: - Editing (the old editor's rules)
+
+    /// Every change goes through here: one undo step, THE writer.
+    private func edit(_ change: (inout StudyReel) -> Void) {
+        guard let before = reel else { return }
+        var after = before
+        change(&after)
+        guard after != before else { return }
+        undo.append(before)
+        if undo.count > 50 { undo.removeFirst() }
+        redo.removeAll()
+        data.setReel(reelId) { $0 = after }
+    }
+
+    private func stepUndo() {
+        guard let previous = undo.popLast(), let now = reel else { return }
+        redo.append(now)
+        data.setReel(reelId) { $0 = previous }
+    }
+
+    private func stepRedo() {
+        guard let next = redo.popLast(), let now = reel else { return }
+        undo.append(now)
+        data.setReel(reelId) { $0 = next }
+    }
+
+    private func commitName() {
+        guard let i = selectedIndex, let reel else { return }
+        let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard clean != reel.clips[i].name else { return }
+        let id = reel.clips[i].id
+        edit { r in if let j = r.clips.firstIndex(where: { $0.id == id }) { r.clips[j].name = clean } }
+    }
+
+    private func split(_ reel: StudyReel, _ timeline: ReelTimeline) {
+        guard let index = timeline.clipIndex(at: playback.time),
+              let at = timeline.filmTime(at: playback.time, in: reel) else { return }
+        let id = reel.clips[index].id
+        edit { $0 = Reels.splitting(id, at: at, in: $0) }
+    }
+
+    private func deleteSelected() {
+        guard let id = selected else { return }
+        edit { $0.clips.removeAll { $0.id == id } }
+        selected = nil
+        focused = true
+    }
+
+    private func toggleLoop(_ reel: StudyReel, _ timeline: ReelTimeline) {
+        if playback.loop != nil { playback.loop = nil; return }
+        if let i = selectedIndex, timeline.clipRanges.indices.contains(i) {
+            playback.loop = timeline.clipRanges[i]
+        } else if let i = timeline.clipIndex(at: playback.time) {
+            playback.loop = timeline.clipRanges[i]
+        }
+        if let loop = playback.loop { playback.seek(to: loop.lowerBound); playback.play() }
+    }
+
+    private func trimToPlayhead(start: Bool) {
+        guard let reel, let i = selectedIndex else { return }
+        let timeline = ReelTimeline(reel)
+        guard timeline.clipIndex(at: playback.time) == i, let t = timeline.filmTime(at: playback.time, in: reel),
+              let next = FilmDeskReelRules.trimmed(reel.clips[i], toFilm: t, start: start) else { return }
+        let id = reel.clips[i].id
+        edit { r in if let j = r.clips.firstIndex(where: { $0.id == id }) { r.clips[j].start = next.start; r.clips[j].end = next.end } }
+    }
+
+    private func stepClip(forward: Bool) {
+        guard let reel, !reel.clips.isEmpty else { return }
+        let timeline = ReelTimeline(reel)
+        let from = selectedIndex ?? timeline.clipIndex(at: playback.time) ?? (forward ? -1 : reel.clips.count)
+        let to = forward ? from + 1 : from - 1
+        guard reel.clips.indices.contains(to) else { return }
+        commitName()
+        selected = reel.clips[to].id
+        playback.pause()
+        playback.seek(to: timeline.clipRanges[to].lowerBound)
+    }
+
+    private func voiceURL(_ reel: StudyReel) -> URL? {
+        guard reel.voice != nil, data.reelVoiceData(reel.id) != nil else { return nil }
+        return ReelVoiceFiles.url(reel: reel.id)
+    }
+
+    // MARK: - Keys
+
+    private var shortcuts: some View {
+        Group {
+            Button("") { if let reel { split(reel, ReelTimeline(reel)) } }.keyboardShortcut("b", modifiers: .command)
+            Button("") { stepUndo() }.keyboardShortcut("z", modifiers: .command)
+            Button("") { stepRedo() }.keyboardShortcut("z", modifiers: [.command, .shift])
+            Button("") { if let reel { toggleLoop(reel, ReelTimeline(reel)) } }.keyboardShortcut("l", modifiers: .command)
+            Button("") { exporting = true }.keyboardShortcut("e", modifiers: .command)
+            Button("") {
+                guard let reel, let show = showFilm else { return }
+                let timeline = ReelTimeline(reel)
+                if let u = FilmDeskReelRules.filmUnder(playback.time, in: reel, timeline: timeline) {
+                    commitName(); playback.pause(); show(u.film, u.at, nil)
+                }
+            }
+            .keyboardShortcut("1", modifiers: [.command, .shift])
+        }
+        .opacity(0).accessibilityHidden(true).allowsHitTesting(false)
+    }
+
+    private func key(_ press: KeyPress) -> KeyPress.Result {
+        chrome.poke()
+        guard !nameFocused, !renaming else { return .ignored }
+        let repeating = press.phase == .repeat
+        if press.modifiers == .option {
+            switch press.key {
+            case .leftArrow: if let id = selected { edit { $0 = Reels.moving(id, by: -1, in: $0) } }; return .handled
+            case .rightArrow: if let id = selected { edit { $0 = Reels.moving(id, by: 1, in: $0) } }; return .handled
+            default: return .ignored
+            }
+        }
+        guard press.modifiers.subtracting(.shift).isEmpty else { return .ignored }
+        switch press.key {
+        case .escape:
+            if selected != nil { commitName(); selected = nil; return .handled }
+            return .ignored
+        case .upArrow: stepClip(forward: false); return .handled
+        case .downArrow: stepClip(forward: true); return .handled
+        case .delete, .deleteForward:
+            if selected != nil, !repeating { deleteSelected(); return .handled }
+            return .ignored
+        default: break
+        }
+        switch press.characters {
+        case " ", "k":
+            if !repeating { playback.toggle() }
+        case ",": playback.pause(); playback.step(-1)
+        case ".": playback.pause(); playback.step(1)
+        case "[": trimToPlayhead(start: true)
+        case "]": trimToPlayhead(start: false)
+        default: return .ignored
+        }
+        return .handled
+    }
+}
