@@ -101,3 +101,80 @@ extension FilmDeskTests {
         XCTAssertFalse(FilmDeskStrip.lanes([a, c]).values.contains(1))
     }
 }
+
+extension FilmDeskTests {
+    func testASavedClipReadsSaveWhenChangedAndDoneWhenNot() {
+        let range = FilmDeskRange(inPoint: 2, outPoint: 6)
+        XCTAssertEqual(FilmDeskAction.make(range: range, duration: 60, reelAttached: false, editing: true, changed: false), .done)
+        XCTAssertEqual(FilmDeskAction.make(range: range, duration: 60, reelAttached: false, editing: true, changed: true), .save)
+        XCTAssertTrue(FilmDeskAction.save.commits)
+        XCTAssertFalse(FilmDeskAction.done.commits)
+    }
+
+    func testWhatCountsAsAChange() {
+        var tag = FilmTag(kind: .athlete, ref: UUID().uuidString, label: "Chen")
+        let cut = FilmCut(name: "Horns", start: 2, end: 6, tags: [tag], result: .make)
+        XCTAssertFalse(FilmDeskCutting.isChanged(cut, name: " Horns ", range: (2, 6), tags: cut.tags, result: .make))
+        // The copy an athlete got is not a change.
+        tag.copy = VaultPhoto(localId: "x", cloudId: nil, addedAt: Date())
+        XCTAssertFalse(FilmDeskCutting.isChanged(cut, name: "Horns", range: (2, 6), tags: [tag], result: .make))
+        XCTAssertTrue(FilmDeskCutting.isChanged(cut, name: "Horns 2", range: (2, 6), tags: cut.tags, result: .make))
+        XCTAssertTrue(FilmDeskCutting.isChanged(cut, name: "Horns", range: (2.5, 6), tags: cut.tags, result: .make))
+        XCTAssertTrue(FilmDeskCutting.isChanged(cut, name: "Horns", range: (2, 6), tags: [], result: .make))
+        XCTAssertTrue(FilmDeskCutting.isChanged(cut, name: "Horns", range: (2, 6), tags: cut.tags, result: nil))
+    }
+
+    /// A highlight keeps its stat, players and camera when re-trimmed.
+    func testSavingAnOpenClipKeepsWhatTheCardDoesNotShow() {
+        var cut = FilmCut(name: "", start: 10, end: 17)
+        cut.auto = true
+        cut.event = "basket-1"
+        cut.players = [UUID()]
+        cut.angleChosen = true
+        let saved = FilmDeskCutting.edited(cut, name: " Chen three ", range: (9.5, 17), tags: [], result: .make)
+        XCTAssertEqual(saved.id, cut.id)
+        XCTAssertEqual(saved.createdAt, cut.createdAt)
+        XCTAssertEqual(saved.auto, true)
+        XCTAssertEqual(saved.event, "basket-1")
+        XCTAssertEqual(saved.players, cut.players)
+        XCTAssertEqual(saved.angleChosen, true)
+        XCTAssertEqual(saved.name, "Chen three")
+        XCTAssertEqual(saved.start, 9.5)
+        XCTAssertEqual(saved.result, .make)
+    }
+
+    func testUpAndDownStepThroughTheClips() {
+        let a = FilmCut(name: "a", start: 1, end: 3), b = FilmCut(name: "b", start: 5, end: 7), c = FilmCut(name: "c", start: 9, end: 11)
+        let cuts = [c, a, b]
+        XCTAssertEqual(FilmDeskCutting.neighbour(of: a.id, at: 0, in: cuts, forward: true)?.id, b.id)
+        XCTAssertEqual(FilmDeskCutting.neighbour(of: a.id, at: 0, in: cuts, forward: false)?.id, nil)
+        // Nothing open: from the playhead.
+        XCTAssertEqual(FilmDeskCutting.neighbour(of: nil, at: 6, in: cuts, forward: true)?.id, c.id)
+        XCTAssertEqual(FilmDeskCutting.neighbour(of: nil, at: 6, in: cuts, forward: false)?.id, b.id)
+    }
+
+    func testAClickOnTheStripFindsTheShorterOfTwoOverlappingClips() {
+        let long = FilmCut(name: "long", start: 1, end: 9), short = FilmCut(name: "short", start: 4, end: 6)
+        XCTAssertEqual(FilmDeskCutting.cut(at: 5, in: [long, short])?.id, short.id)
+        XCTAssertEqual(FilmDeskCutting.cut(at: 2, in: [long, short])?.id, long.id)
+        XCTAssertNil(FilmDeskCutting.cut(at: 10, in: [long, short]))
+    }
+
+    func testFindMatchesNamesPlacesKindsAndResults() {
+        let horns = FilmTag(kind: .play, ref: "starter:horns", label: "Horns")
+        let chen = FilmTag(kind: .athlete, ref: UUID().uuidString, label: "Chen Zhichen")
+        let a = FilmCut(name: "Read the drop", start: 1, end: 3, tags: [horns, chen], result: .make)
+        let b = FilmCut(name: "Late closeout", start: 5, end: 7, tags: [], result: .miss)
+        XCTAssertTrue(FilmDeskFind(query: "horns").matches(a, name: a.name))
+        XCTAssertTrue(FilmDeskFind(query: "drop chen").matches(a, name: a.name))
+        XCTAssertFalse(FilmDeskFind(query: "horns").matches(b, name: b.name))
+        XCTAssertTrue(FilmDeskFind(kind: .athlete).matches(a, name: a.name))
+        XCTAssertFalse(FilmDeskFind(kind: .athlete).matches(b, name: b.name))
+        XCTAssertTrue(FilmDeskFind(results: [.miss]).matches(b, name: b.name))
+        XCTAssertFalse(FilmDeskFind(results: [.miss]).matches(a, name: a.name))
+        // A highlight is found by the name the stat sheet gives it.
+        let auto = FilmCut(name: "", start: 9, end: 12)
+        XCTAssertTrue(FilmDeskFind(query: "three").matches(auto, name: "Chen three"))
+        XCTAssertFalse(FilmDeskFind().isFiltering)
+    }
+}

@@ -24,6 +24,12 @@ struct FilmDeskStrip: View {
     let seek: (Double) -> Void
     /// A new range from a sweep, or an end dragged. Nil: the strip only seeks.
     var setRange: ((FilmDeskRange) -> Void)? = nil
+    /// A click on a clip's box opens it (step 3).
+    var openCut: ((FilmCut) -> Void)? = nil
+    /// The clip open on the card: the range draws it, so its box steps aside.
+    var openId: UUID? = nil
+    /// Find is filtering: only these clips stay lit.
+    var lit: Set<UUID>? = nil
 
     static let height: CGFloat = 56
     private static let handle: CGFloat = 12
@@ -94,7 +100,7 @@ struct FilmDeskStrip: View {
         return ForEach(cuts) { cut in
             let left = x(cut.start), right = x(cut.end)
             let lane = lanes[cut.id] ?? 0
-            if right > 0, left < w {
+            if right > 0, left < w, cut.id != openId {
                 let shown = max(4, right - left)
                 clipBox(auto: cut.auto == true)
                     .overlay(alignment: .leading) {
@@ -108,7 +114,7 @@ struct FilmDeskStrip: View {
                     }
                     .frame(width: shown, height: boxHeight)
                     .offset(x: left, y: stacked ? -10 - CGFloat(1 - lane) * (boxHeight + 2) : -10)
-                    .opacity(range.isClosed ? 0.45 : 1)
+                    .opacity(range.isClosed || (lit.map { !$0.contains(cut.id) } ?? false) ? 0.3 : 1)
                     .accessibilityIdentifier("filmDesk.strip.clip")
             }
         }
@@ -251,6 +257,13 @@ struct FilmDeskStrip: View {
                     seek(at)
                 }
             }
-            .onEnded { _ in dragMode = nil; sweepStart = nil }
+            .onEnded { g in
+                // A click (no travel) on a clip's box opens it.
+                if dragMode == .scrub, let openCut, hypot(g.translation.width, g.translation.height) < 3,
+                   let cut = FilmDeskCutting.cut(at: t(g.location.x), in: cuts.filter { lit?.contains($0.id) ?? true }) {
+                    openCut(cut)
+                }
+                dragMode = nil; sweepStart = nil
+            }
     }
 }

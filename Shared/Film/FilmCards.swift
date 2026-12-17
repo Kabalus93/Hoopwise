@@ -39,8 +39,11 @@ struct FilmDeskCard<Content: View>: View {
     }
 }
 
-/// The card for a range just marked: what the new clip will be.
-struct FilmNewRangeCard: View {
+/// The card for a clip: a range just marked (kicker "New clip") or a saved
+/// clip (kicker "Clip 6 of 14", with its footer — the athlete copy lines,
+/// Add to Reel, Play clip, the bin; sheet B3).
+struct FilmClipCard<Footer: View>: View {
+    let kicker: String
     @Binding var name: String
     @Binding var tags: [FilmTag]
     @Binding var result: FilmResult?
@@ -48,9 +51,10 @@ struct FilmNewRangeCard: View {
     var focus: FocusState<Bool>.Binding
     let chooseTags: () -> Void
     let leaveField: () -> Void
+    @ViewBuilder var footer: () -> Footer
 
     var body: some View {
-        FilmDeskCard(kicker: cardTr("New clip", "新片段"),
+        FilmDeskCard(kicker: kicker,
                      trailing: length.map { String(format: cardChinese ? "%.1f 秒" : "%.1f s", $0) } ?? cardTr("Too short", "太短")) {
             TextField(cardTr("Name", "名称"), text: $name)
                 .textFieldStyle(.plain)
@@ -68,8 +72,116 @@ struct FilmNewRangeCard: View {
             }
 
             FilmDeskResultPicker(result: $result)
+            footer()
         }
-        .accessibilityIdentifier("filmDesk.card.newRange")
+        .accessibilityIdentifier("filmDesk.card.clip")
+    }
+}
+
+extension FilmClipCard where Footer == EmptyView {
+    /// The new-range card (sheet B2).
+    init(name: Binding<String>, tags: Binding<[FilmTag]>, result: Binding<FilmResult?>, length: Double?,
+         focus: FocusState<Bool>.Binding, chooseTags: @escaping () -> Void, leaveField: @escaping () -> Void) {
+        self.init(kicker: cardTr("New clip", "新片段"), name: name, tags: tags, result: result, length: length,
+                  focus: focus, chooseTags: chooseTags, leaveField: leaveField) { EmptyView() }
+    }
+}
+
+/// An athlete copy's state on the saved-clip card: Copying…, Copied, or
+/// Couldn't save with Retry (the copies the old inspector showed).
+struct FilmDeskCopyLine: View {
+    enum State { case copying, copied, failed }
+    let athlete: String
+    let state: State
+    let retry: () -> Void
+
+    var body: some View {
+        HStack(spacing: 6) {
+            switch state {
+            case .copying:
+                ProgressView().controlSize(.mini)
+                Text(cardTr("Copying to \(athlete)'s media…", "正在复制到\(athlete)的媒体…"))
+            case .copied:
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(FilmDeskInk.voice)
+                Text(cardTr("Copied to \(athlete)'s media", "已复制到\(athlete)的媒体"))
+            case .failed:
+                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                Text(cardTr("Couldn't save to \(athlete)'s media", "无法保存到\(athlete)的媒体"))
+                Spacer(minLength: 4)
+                Button(cardTr("Retry", "重试"), action: retry)
+                    .buttonStyle(.plain)
+                    .font(.system(size: 12, weight: .semibold))
+                    .padding(.horizontal, 10).frame(height: 22)
+                    .background(Color.white.opacity(0.12), in: Capsule())
+                    .accessibilityIdentifier("filmDesk.card.copy.retry")
+            }
+        }
+        .font(.system(size: 12))
+        .foregroundStyle(.white.opacity(0.75))
+        .accessibilityIdentifier("filmDesk.card.copy")
+    }
+}
+
+/// The saved-clip card's last row: Add to Reel, Play clip, the bin.
+struct FilmDeskClipFooter: View {
+    struct ReelChoice: Identifiable { let id: UUID; let title: String }
+    /// The window was opened from this reel: one click adds to it.
+    let attachedReel: ReelChoice?
+    let recentReels: [ReelChoice]
+    let addTo: (UUID?) -> Void
+    let play: () -> Void
+    let delete: () -> Void
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if let attachedReel {
+                pillButton(cardTr("Add to \(attachedReel.title)", "加入\(attachedReel.title)"), symbol: "film.stack") { addTo(attachedReel.id) }
+                    .accessibilityIdentifier("filmDesk.card.addToReel")
+            } else {
+                Menu {
+                    ForEach(recentReels) { reel in Button(reel.title) { addTo(reel.id) } }
+                    if !recentReels.isEmpty { Divider() }
+                    Button(cardTr("New Reel", "新剪辑")) { addTo(nil) }
+                } label: {
+                    Label(cardTr("Add to Reel", "加入剪辑"), systemImage: "film.stack")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 12).frame(height: 28)
+                        .background(Color.white.opacity(0.1), in: Capsule())
+                }
+                .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+                .accessibilityIdentifier("filmDesk.card.addToReel")
+            }
+            pillButton(cardTr("Play clip", "播放片段"), symbol: "play.fill", key: "↩", action: play)
+                .accessibilityIdentifier("filmDesk.card.play")
+            Spacer(minLength: 0)
+            Button(action: delete) {
+                Image(systemName: "trash")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(FilmDeskInk.stop)
+                    .frame(width: 28, height: 28)
+                    .background(Color.white.opacity(0.08), in: Circle())
+            }
+            .buttonStyle(.plain)
+            .help(cardTr("Delete clip  ⌫", "删除片段  ⌫"))
+            .accessibilityLabel(cardTr("Delete clip", "删除片段"))
+            .accessibilityIdentifier("filmDesk.card.delete")
+        }
+    }
+
+    private func pillButton(_ title: String, symbol: String, key: String = "", action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                Image(systemName: symbol)
+                Text(title).lineLimit(1)
+                if !key.isEmpty { Text(key).foregroundStyle(.white.opacity(0.45)) }
+            }
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 12).frame(height: 28)
+            .background(Color.white.opacity(0.1), in: Capsule())
+        }
+        .buttonStyle(.plain)
     }
 }
 

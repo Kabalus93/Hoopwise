@@ -124,6 +124,8 @@ struct FilmDeskTopBar<Trailing: View>: View {
     var leadingInset: CGFloat = 0
     var reel: (() -> Void)?
     var film: (() -> Void)?
+    /// A click on the detail line (the clip count opens Find).
+    var detailTap: (() -> Void)? = nil
     @ViewBuilder var trailing: () -> Trailing
 
     var body: some View {
@@ -133,7 +135,12 @@ struct FilmDeskTopBar<Trailing: View>: View {
                     Text(title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
                         .accessibilityIdentifier("filmDesk.title")
                     if !detail.isEmpty {
-                        Text(detail).font(.system(size: 12)).foregroundStyle(.white.opacity(0.62)).lineLimit(1)
+                        Button { detailTap?() } label: {
+                            Text(detail).font(.system(size: 12)).foregroundStyle(.white.opacity(0.62)).lineLimit(1)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(detailTap == nil)
+                        .accessibilityIdentifier("filmDesk.detail")
                     }
                 }
                 .foregroundStyle(.white)

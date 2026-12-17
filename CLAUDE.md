@@ -9801,8 +9801,30 @@ blue #2563EB do · teal #37C8DC clip (dashed = from the stat sheet) · purple
   end dragged by a real mouse, the tag picker, Chinese. Stat ticks moved to
   step 4 (only game films have stats; they open in GameFilmWindow until then).
   Tests: FilmDeskTests.
-- NEXT, in order (L4): 3 open, Find,
-  film details · 4 game film · 5 reel build · 6 mark up · 7 voice, send, keys,
+- STEP 3 DONE (17 Dec 2026), open, Find, film details. A SAVED CLIP opens
+  on the card (click its box — the shorter of two overlapping —, ↑ / ↓, or
+  Find): "Clip 2 of 4", its range in yellow with fat ends to re-trim, name,
+  places, result, the athlete copy lines (Copying… · Copied · Couldn't save +
+  Retry), Add to Reel (the window's reel in one click, else recent reels + New
+  Reel), Play clip ↩ (once, stops at its end), the bin / ⌫ (asks). The action
+  reads Done esc when nothing changed, Save ⌘↩ when something did
+  (`FilmDeskCutting.isChanged` — an athlete's copy is not a change). SAVE
+  EDITS THE STORED CUT (`FilmDeskCutting.edited`): a highlight keeps its stat,
+  players and camera — the old window rebuilt the record and dropped them.
+  FIND (Shared/Film/FilmFind.swift, ⌘F, the magnifier, or the clip count
+  under the title) takes the dock's place: search over names and places
+  (`FilmDeskFind`), All · Plays · Athletes · Drills · Players and the result
+  chips, rows with a frame, times, two places, the result; ↑ ↓ ↩ esc, ⌘↩ adds
+  to the window's reel; the strip lights only the matches. MORE: Film
+  Details… (a card: title, kind, Remove from Film…), Kind, Find, Sound on /
+  off (its key comes in step 7), Remove from Film…. Every control of
+  FilmCutWindow's inspector now has a home. DEBUG HOOPWISE_FILM_DESK_CLIP=<n>
+  (+ _EDIT=1 changes the name), _FIND=<query|1>, _DETAILS=1. Seen on the Mac
+  demo copy: a clip open (Done), changed (Save), Find filtered and whole, the
+  details card. Not seen: a Save written from screen (the writer and
+  `edited` are tested), the copy lines (the dev copy writes no Photos), Add
+  to Reel's menu, ⌫'s question, Play clip stopping, Chinese.
+- NEXT, in order (L4): 4 game film · 5 reel build · 6 mark up · 7 voice, send, keys,
   the Film menu, then remove the old Mac windows. KEEP FilmOverviewBar,
   FilmZoomStrip and ReelEditorScreen in step 7: the iPhone's FilmCutScreen and
   the iPad's ReelEditor use them (the mockup's step 7 says retire them).
