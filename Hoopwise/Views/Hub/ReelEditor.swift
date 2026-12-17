@@ -10,12 +10,13 @@ private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chi
 struct ReelScreen: View {
     let reelId: UUID
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @EnvironmentObject var dataManager: DataManager
 
     var body: some View {
-        // Regular width (iPad, Mac) edits; compact (iPhone, a narrow Split
-        // View) watches.
+        // Regular width (iPad) edits in the film desk (18 Dec 2026; it was
+        // ReelEditorScreen); compact (iPhone, a narrow Split View) watches.
         if sizeClass == .regular {
-            ReelEditorScreen(reelId: reelId)
+            FilmDeskHost(target: .reel(reelId, data: dataManager))
         } else {
             ReelWatchScreen(reelId: reelId)
         }

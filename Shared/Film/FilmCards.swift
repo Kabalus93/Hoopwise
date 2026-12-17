@@ -11,6 +11,7 @@ private var cardChinese: Bool { LocalizationManager.shared.currentLanguage == .c
 private func cardTr(_ en: String, _ zh: String) -> String { cardChinese ? zh : en }
 
 struct FilmDeskCard<Content: View>: View {
+    @Environment(\.filmDeskWideCards) private var wide
     let kicker: String
     var trailing: String = ""
     @ViewBuilder var content: () -> Content
@@ -33,7 +34,8 @@ struct FilmDeskCard<Content: View>: View {
             content()
         }
         .padding(16)
-        .frame(width: Self.width, alignment: .leading)
+        .frame(maxWidth: wide ? .infinity : Self.width, alignment: .leading)
+        .frame(width: wide ? nil : Self.width)
         .filmDeskGlass(RoundedRectangle(cornerRadius: 18), card: true)
         .foregroundStyle(.white)
     }
@@ -146,7 +148,7 @@ struct FilmDeskClipFooter: View {
                     Label(cardTr("Add to Reel", "加入剪辑"), systemImage: "film.stack")
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(.white)
-                        .padding(.horizontal, 12).frame(height: 28)
+                        .padding(.horizontal, 12).frame(height: FilmDeskMetrics.control)
                         .background(Color.white.opacity(0.1), in: Capsule())
                 }
                 .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
@@ -178,7 +180,7 @@ struct FilmDeskClipFooter: View {
             }
             .font(.system(size: 12, weight: .semibold))
             .foregroundStyle(.white)
-            .padding(.horizontal, 12).frame(height: 28)
+            .padding(.horizontal, 12).frame(height: FilmDeskMetrics.control)
             .background(Color.white.opacity(0.1), in: Capsule())
         }
         .buttonStyle(.plain)
@@ -208,7 +210,7 @@ struct FilmDeskTagRow: View {
                 HStack(spacing: 4) {
                     Image(systemName: "plus")
                     if tags.isEmpty { Text(cardTr("Choose where", "选择归档")) }
-                    Text("T").foregroundStyle(.white.opacity(0.45))
+                    if !FilmDeskPlatform.touch { Text("T").foregroundStyle(.white.opacity(0.45)) }
                 }
                 .font(.system(size: 12, weight: .semibold))
                 .padding(.horizontal, 10)
@@ -233,12 +235,14 @@ struct FilmDeskResultPicker: View {
                 Button { result = on ? nil : r } label: {
                     HStack(spacing: 5) {
                         Text(r.title(chinese: cardChinese))
-                        Text("\(i + 1)").foregroundStyle(on ? Color.black.opacity(0.45) : .white.opacity(0.4))
+                        if !FilmDeskPlatform.touch {
+                            Text("\(i + 1)").foregroundStyle(on ? Color.black.opacity(0.45) : .white.opacity(0.4))
+                        }
                     }
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(on ? Color.black : .white)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 28)
+                    .frame(height: FilmDeskMetrics.control)
                     .background(on ? FilmDeskInk.here : Color.white.opacity(0.08), in: Capsule())
                     .contentShape(Capsule())
                 }
@@ -259,7 +263,7 @@ struct FilmDeskActionButton: View {
         Button(action: run) {
             HStack(spacing: 6) {
                 Text(action.title(chinese: cardChinese))
-                if !action.key.isEmpty {
+                if !action.key.isEmpty, !FilmDeskPlatform.touch {
                     Text(action.key).foregroundStyle(.white.opacity(0.55))
                 }
             }

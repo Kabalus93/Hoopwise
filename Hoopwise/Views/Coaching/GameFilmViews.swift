@@ -501,13 +501,16 @@ struct GameFilmScreen: View {
 struct SessionGameFilmsSection: View {
     let sessionId: UUID
     @EnvironmentObject var dataManager: DataManager
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var opened: StudyFilm?
+    /// The iPad opens the film desk over the whole screen (18 Dec 2026).
+    @State private var openedDesk: StudyFilm?
 
     var body: some View {
         let films = dataManager.gameAngles(ofSession: sessionId)
         if let first = films.first {
             let plays = GameAngles.plays(films).count
-            Button { opened = first } label: {
+            Button { if sizeClass == .regular { openedDesk = first } else { opened = first } } label: {
                 HStack(spacing: 12) {
                     Image(systemName: films.count > 1 ? "video.badge.plus" : "film.fill").font(.title3).foregroundStyle(.orange)
                     VStack(alignment: .leading, spacing: 2) {
@@ -522,6 +525,10 @@ struct SessionGameFilmsSection: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("games.film")
+            .fullScreenCover(item: $openedDesk) { film in
+                FilmDeskHost(target: FilmWindowTarget(film: film.id))
+                    .environmentObject(dataManager)
+            }
             .sheet(item: $opened) { film in
                 NavigationStack {
                     GameFilmScreen(filmId: film.id)

@@ -1,6 +1,8 @@
 import SwiftUI
 import AVFoundation
+#if canImport(AppKit) && !canImport(UIKit)
 import AppKit
+#endif
 
 // THE FILM WINDOW (Direction B, 17 Dec 2026 — Luther's mockup "HoopWise Film:
 // visual guide and page wiring"): Film Study as ONE window on the Mac. Film
@@ -21,21 +23,10 @@ struct FilmWindowTarget: Codable, Hashable {
     var view: FilmDeskView? = nil
 }
 
-enum FilmDeskRouting {
-    /// A reel opens in the desk's Reel view. The desk's Film side starts on
-    /// its first clip's film.
-    @MainActor
-    static func openReel(_ id: UUID, data: DataManager, openWindow: OpenWindowAction) {
-        let film = data.studyReel(id)?.clips.first?.filmId ?? id
-        openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film, reel: id, view: .reel))
-    }
-
-}
 
 struct FilmWindow: View {
     static let id = FilmWindowTarget.windowId
     @EnvironmentObject private var data: DataManager
-    @Environment(\.openWindow) private var openWindow
     @Environment(\.dismiss) private var dismiss
     let target: FilmWindowTarget
 
@@ -78,6 +69,7 @@ struct FilmWindow: View {
     @State private var reelRedo: [StudyReel] = []
     @State private var pendingCut: UUID?
     @State private var choosingReel = false
+    @State private var upright = false
 
     private enum LoadState { case opening, ready, missing }
 
@@ -116,12 +108,19 @@ struct FilmWindow: View {
     private var foundCuts: [FilmCut] { (film?.cutsInOrder ?? []).filter { find.matches($0, name: clipName($0)) } }
 
     var body: some View {
+        desk
+            .onGeometryChange(for: Bool.self) { $0.size.width < $0.size.height } action: { upright = $0 }
+            .environment(\.filmDeskWideCards, FilmDeskPlatform.touch && upright)
+            .modifier(FilmDeskStatusBar())
+    }
+
+    @ViewBuilder
+    private var desk: some View {
         if deskView == .reel, let reel = attachedReel {
             FilmDeskReel(reelId: reel, fullScreen: fullScreen,
                          showFilm: { film, at, cut in showFilm(film, at: at, cut: cut) },
                          undo: $reelUndo, redo: $reelRedo)
-                .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEnterFullScreenNotification)) { _ in fullScreen = true }
-                .onReceive(NotificationCenter.default.publisher(for: NSWindow.didExitFullScreenNotification)) { _ in fullScreen = false }
+                .modifier(FullScreenWatch(fullScreen: $fullScreen))
         } else {
             filmDesk
         }
@@ -148,7 +147,7 @@ struct FilmWindow: View {
                     VStack(spacing: 8) {
                         if let notice {
                             Text(notice).font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
-                                .padding(.horizontal, 12).frame(height: 28)
+                                .padding(.horizontal, 12).frame(height: FilmDeskMetrics.control)
                                 .filmDeskGlass(Capsule())
                                 .transition(.opacity)
                                 .accessibilityIdentifier("filmDesk.notice")
@@ -167,6 +166,7 @@ struct FilmWindow: View {
                         }
                     }
                     .padding(.bottom, 104 - 32 - FilmDeskStrip.height)
+                    .padding(.horizontal, 24)
                     .transition(.opacity)
                 }
                 strip
@@ -175,8 +175,9 @@ struct FilmWindow: View {
                 .opacity(film == nil ? 0 : 1)
             }
         }
-        .ignoresSafeArea()
-        .frame(minWidth: 900, minHeight: 560)
+        // The iPad: the on-screen keyboard still pushes the dock up.
+        .ignoresSafeArea(FilmDeskPlatform.touch ? .container : .all)
+        .frame(minWidth: FilmDeskPlatform.touch ? nil : 900, minHeight: FilmDeskPlatform.touch ? nil : 560)
         .navigationTitle(film?.title ?? tr("Film", "录像"))
         .focusable()
         .focused($focused)
@@ -219,8 +220,7 @@ struct FilmWindow: View {
                 .keyboardShortcut("2", modifiers: [.command, .shift])
                 .opacity(0).allowsHitTesting(false)
         }
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEnterFullScreenNotification)) { _ in fullScreen = true }
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didExitFullScreenNotification)) { _ in fullScreen = false }
+        .modifier(FullScreenWatch(fullScreen: $fullScreen))
         .task(id: filmId) { await load() }
         .task(id: "\(sideBySide)|\(filmId)|\(state == .ready)|\(angles.count)") { await followOthers() }
         .task(id: film?.game?.sessionId) {
@@ -260,7 +260,7 @@ struct FilmWindow: View {
         let lit: Set<UUID>? = finding && find.isFiltering ? Set(foundCuts.map(\.id)) : nil
         return FilmDeskStrip(duration: duration, time: playback.time, cuts: film?.cutsInOrder ?? [], range: range, thin: !showing,
                              name: { cut in clipName(cut) },
-                             sweeps: { NSEvent.modifierFlags.contains(.option) },
+                             sweeps: { FilmDeskPlatform.optionHeld },
                              seek: { t in
                                  playback.pause()
                                  playback.seek(to: t)
@@ -271,7 +271,8 @@ struct FilmWindow: View {
                              openId: editing,
                              lit: lit,
                              ticks: ticks,
-                             endsMovable: openCut?.isAuto != true)
+                             endsMovable: openCut?.isAuto != true,
+                             holdToSweep: FilmDeskPlatform.touch)
     }
 
     // MARK: - Picture
@@ -289,10 +290,14 @@ struct FilmWindow: View {
                                 detail: tr("iCloud Photos may still be bringing it.", "iCloud 照片可能还在同步。"),
                                 symbol: "icloud.and.arrow.down")
             case .ready:
-                PlayerSurfaceMac(player: playback.player)
+                PlayerSurface(player: playback.player)
                     .contentShape(Rectangle())
                     .onTapGesture(count: 2) { toggleFullScreen() }
-                    .onTapGesture { playback.toggle(); chrome.poke(); focused = true }
+                    .onTapGesture {
+                        // The iPad: a tap shows or hides the controls; the Mac plays.
+                        if FilmDeskPlatform.touch { chrome.toggle() } else { playback.toggle(); chrome.poke() }
+                        focused = true
+                    }
                     .accessibilityIdentifier("filmDesk.picture")
             }
         }
@@ -306,9 +311,10 @@ struct FilmWindow: View {
             detail: detail,
             view: .film,
             // The window's own close / minimise / zoom buttons sit at the top left.
-            leadingInset: fullScreen ? 0 : 64,
+            leadingInset: FilmDeskPlatform.touch || fullScreen ? 0 : 64,
             reel: { if attachedReel != nil { showReel() } else { closeCard(); finding = false; choosingReel = true } },
-            detailTap: { toggleFind() }
+            detailTap: { toggleFind() },
+            back: FilmDeskPlatform.touch ? { dismiss() } : nil
         ) {
             if angles.count > 1 { cameraChips }
             FilmDeskRoundButton(symbol: "magnifyingglass", help: tr("Find Clips  ⌘F", "查找片段  ⌘F"), id: "filmDesk.findButton") { toggleFind() }
@@ -385,10 +391,17 @@ struct FilmWindow: View {
     // MARK: - Dock
 
     private var pill: some View {
-        FilmDeskPill(isPlaying: playback.isPlaying, time: playback.time, duration: duration, speed: playback.speed,
-                     togglePlay: { playback.toggle(); chrome.poke() },
-                     setSpeed: { playback.setSpeed($0); chrome.poke() }) {
-            FilmDeskActionButton(action: action, run: runAction)
+        let touch = FilmDeskPlatform.touch
+        return FilmDeskPill(isPlaying: playback.isPlaying, time: playback.time, duration: duration, speed: playback.speed,
+                            togglePlay: { playback.toggle(); chrome.poke() },
+                            setSpeed: { playback.setSpeed($0); chrome.poke() },
+                            markIn: touch ? { startNew(); setRange({ var r = range; r.markIn(at: playback.time); return r }()) } : nil,
+                            markOut: touch ? { setRange({ var r = range; r.markOut(at: playback.time); return r }()) } : nil) {
+            // By touch, In and Out are their own buttons: the action shows
+            // only what commits (Add Clip, Save, Done, Next, Too short).
+            if !(touch && (action == .markIn || action == .markOut)) {
+                FilmDeskActionButton(action: action, run: runAction)
+            }
         }
     }
 
@@ -459,7 +472,7 @@ struct FilmWindow: View {
                         Text(k.title(chinese: zh))
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(on ? Color.black : .white)
-                            .frame(maxWidth: .infinity).frame(height: 28)
+                            .frame(maxWidth: .infinity).frame(height: FilmDeskMetrics.control)
                             .background(on ? FilmDeskInk.here : Color.white.opacity(0.08), in: Capsule())
                     }
                     .buttonStyle(.plain)
@@ -495,7 +508,8 @@ struct FilmWindow: View {
         playback.pause()
         if name.trimmingCharacters(in: .whitespaces).isEmpty { name = defaultName }
         // The name is selected for typing, so typing replaces it.
-        DispatchQueue.main.async { nameFocused = true }
+        // (By touch the keyboard would cover the dock: the name is tapped to type.)
+        if !FilmDeskPlatform.touch { DispatchQueue.main.async { nameFocused = true } }
     }
 
     private var defaultName: String { FilmStudy.defaultName(after: film?.cuts ?? [], chinese: zh) }
@@ -617,7 +631,7 @@ struct FilmWindow: View {
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(on ? Color.black : .white.opacity(0.85))
                     .padding(.horizontal, 12)
-                    .frame(height: 28)
+                    .frame(height: FilmDeskMetrics.control)
                     .background(on ? Color.white.opacity(0.92) : .clear, in: Capsule())
                     .contentShape(Capsule())
                 }
@@ -758,7 +772,7 @@ struct FilmWindow: View {
                                 Text(angle.angle.label(chinese: zh))
                                     .font(.system(size: 12, weight: .semibold))
                                     .foregroundStyle(on ? Color.black : .white)
-                                    .padding(.horizontal, 12).frame(height: 28)
+                                    .padding(.horizontal, 12).frame(height: FilmDeskMetrics.control)
                                     .background(on ? FilmDeskInk.here : Color.white.opacity(0.08), in: Capsule())
                             }
                             .buttonStyle(.plain)
@@ -798,7 +812,7 @@ struct FilmWindow: View {
     private func smallButton(_ title: String, id: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title).font(.system(size: 12, weight: .semibold))
-                .padding(.horizontal, 12).frame(height: 28)
+                .padding(.horizontal, 12).frame(height: FilmDeskMetrics.control)
                 .background(Color.white.opacity(0.1), in: Capsule())
         }
         .buttonStyle(.plain)
@@ -903,7 +917,7 @@ struct FilmWindow: View {
                     showReel()
                 } label: {
                     Text(tr("New Reel", "新剪辑")).font(.system(size: 12, weight: .semibold))
-                        .padding(.horizontal, 12).frame(height: 28)
+                        .padding(.horizontal, 12).frame(height: FilmDeskMetrics.control)
                         .background(FilmDeskInk.act, in: Capsule())
                 }
                 .buttonStyle(.plain)
@@ -1019,7 +1033,7 @@ struct FilmWindow: View {
     private func jump(_ seconds: Double) { playback.seek(to: ClipTime.clamped(playback.time + seconds, to: duration)) }
 
     private func toggleFullScreen() {
-        (NSApp.keyWindow ?? NSApp.windows.first { $0.isVisible && $0.title == (film?.title ?? "") })?.toggleFullScreen(nil)
+        FilmDeskPlatform.toggleFullScreen()
     }
 
     // MARK: - Loading

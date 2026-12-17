@@ -1,6 +1,5 @@
 import SwiftUI
 import AVFoundation
-import AppKit
 
 // THE FILM DESK'S REEL VIEW (Direction B step 5 — sheets B6, L1, L2, L3): a
 // reel in the same window as its films. The picture with the reel's marks
@@ -23,7 +22,6 @@ struct FilmDeskReel: View {
     @Binding var undo: [StudyReel]
     @Binding var redo: [StudyReel]
     @EnvironmentObject var data: DataManager
-    @Environment(\.openWindow) var openWindow
     @Environment(\.dismiss) var dismiss
 
     @State var playback = ReelPlayback()
@@ -75,8 +73,9 @@ struct FilmDeskReel: View {
                 }
             }
         }
-        .ignoresSafeArea()
-        .frame(minWidth: 900, minHeight: 560)
+        // The iPad: the on-screen keyboard still pushes the dock up.
+        .ignoresSafeArea(FilmDeskPlatform.touch ? .container : .all)
+        .frame(minWidth: FilmDeskPlatform.touch ? nil : 900, minHeight: FilmDeskPlatform.touch ? nil : 560)
         .navigationTitle(reel?.title ?? tr("Reel", "剪辑"))
         .focusable()
         .focused($focused)
@@ -149,6 +148,7 @@ struct FilmDeskReel: View {
                         pill(reel, timeline)
                     }
                     .padding(.bottom, 104 - 32 - FilmDeskReelStrip.height)
+                    .padding(.horizontal, 24)
                     .transition(.opacity)
                 }
                 FilmDeskReelStrip(reel: reel, timeline: timeline, time: playback.time, selected: selected, thin: !showing,
@@ -228,9 +228,13 @@ struct FilmDeskReel: View {
             .aspectRatio(16 / 9, contentMode: .fit)
             .frame(width: geo.size.width, height: geo.size.height)
             .contentShape(Rectangle())
-            .onTapGesture(count: 2) { NSApp.keyWindow?.toggleFullScreen(nil) }
-            .onTapGesture { playback.toggle(); chrome.poke(); focused = true }
-            .contextMenu { pictureMenu(reel, timeline) }
+            .onTapGesture(count: 2) { FilmDeskPlatform.toggleFullScreen() }
+            .onTapGesture {
+                // The iPad: a tap shows or hides the controls; the Mac plays.
+                if FilmDeskPlatform.touch { chrome.toggle() } else { playback.toggle(); chrome.poke() }
+                focused = true
+            }
+            .modifier(PictureMenu(on: !FilmDeskPlatform.touch) { pictureMenu(reel, timeline) })
         }
         .overlay(alignment: .trailing) {
             if !playback.isPlaying, !reel.clips.isEmpty, showing, !recorder.isRecording {
@@ -258,9 +262,10 @@ struct FilmDeskReel: View {
         return FilmDeskTopBar(title: reel.title,
                               detail: FilmDeskReelRules.detail(reel, duration: timeline.duration, chinese: zh),
                               view: .reel,
-                              leadingInset: fullScreen ? 0 : 64,
+                              leadingInset: FilmDeskPlatform.touch || fullScreen ? 0 : 64,
                               film: under.flatMap { u in showFilm.map { show in { commitName(); playback.pause(); show(u.film, u.at, nil) } } },
-                              detailTap: { renaming = true }) {
+                              detailTap: { renaming = true },
+                              back: FilmDeskPlatform.touch ? { dismiss() } : nil) {
             FilmDeskRoundButton(symbol: "arrow.uturn.backward", help: tr("Undo  ⌘Z", "撤销  ⌘Z"), id: "filmDesk.reel.undo") { stepUndo() }
                 .opacity(undo.isEmpty ? 0.4 : 1).disabled(undo.isEmpty)
             FilmDeskRoundButton(symbol: "arrow.uturn.forward", help: tr("Redo  ⇧⌘Z", "重做  ⇧⌘Z"), id: "filmDesk.reel.redo") { stepRedo() }
@@ -288,6 +293,15 @@ struct FilmDeskReel: View {
             Button(tr("Add Clips…", "添加片段…")) { addingClips = true }
             Button(tr("Export…", "导出…")) { exporting = true }
             Button(tr("Rename Reel…", "重命名剪辑…")) { renaming = true }
+            if FilmDeskPlatform.touch, let reel, !reel.clips.isEmpty {
+                // No right-click or keys by touch: the picture's menu is here.
+                Divider()
+                let timeline = ReelTimeline(reel)
+                Button(tr("Freeze Here", "在这里定格")) { freezeHere(reel, timeline) }
+                Button(tr("Name This Moment", "标记这一刻")) { addMoment() }
+                Button(tr("Line", "直线")) { playback.pause(); tool = .line }
+                Button(tr("Zoom In Here", "在这里放大")) { playback.pause(); tool = .zoom }
+            }
             Divider()
             Button(tr("Delete Reel…", "删除剪辑…"), role: .destructive) { confirmDelete = true }
         } label: {
@@ -311,7 +325,7 @@ struct FilmDeskReel: View {
                     HStack(spacing: 6) {
                         Image(systemName: "stop.fill")
                         Text(tr("Stop", "停止"))
-                        Text(tr("Space", "空格")).foregroundStyle(.white.opacity(0.6))
+                        if !FilmDeskPlatform.touch { Text(tr("Space", "空格")).foregroundStyle(.white.opacity(0.6)) }
                     }
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.white)
@@ -335,7 +349,7 @@ struct FilmDeskReel: View {
                     HStack(spacing: 5) {
                         Image(systemName: "repeat")
                         Text(tr("Loop", "循环"))
-                        Text("⌘L").foregroundStyle(.white.opacity(0.45))
+                        if !FilmDeskPlatform.touch { Text("⌘L").foregroundStyle(.white.opacity(0.45)) }
                     }
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(playback.loop != nil ? Color.black : .white)
@@ -387,7 +401,7 @@ struct FilmDeskReel: View {
                             Text(ClipPlayback.speedLabel(s))
                                 .font(.system(size: 12, weight: .semibold).monospacedDigit())
                                 .foregroundStyle(on ? Color.black : .white)
-                                .frame(maxWidth: .infinity).frame(height: 28)
+                                .frame(maxWidth: .infinity).frame(height: FilmDeskMetrics.control)
                                 .background(on ? FilmDeskInk.here : Color.white.opacity(0.08), in: Capsule())
                         }
                         .buttonStyle(.plain)
@@ -401,7 +415,7 @@ struct FilmDeskReel: View {
                     Label(tr("Film sound", "录像原声"), systemImage: clip.sound ? "speaker.wave.2.fill" : "speaker.slash")
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(clip.sound ? Color.black : .white)
-                        .padding(.horizontal, 12).frame(height: 28)
+                        .padding(.horizontal, 12).frame(height: FilmDeskMetrics.control)
                         .background(clip.sound ? FilmDeskInk.here : Color.white.opacity(0.1), in: Capsule())
                 }
                 .buttonStyle(.plain)
@@ -451,11 +465,11 @@ struct FilmDeskReel: View {
         Button(action: action) {
             HStack(spacing: 5) {
                 Text(title)
-                if let key { Text(key).foregroundStyle(.white.opacity(0.45)) }
+                if let key, !FilmDeskPlatform.touch { Text(key).foregroundStyle(.white.opacity(0.45)) }
             }
             .font(.system(size: 12, weight: .semibold))
             .foregroundStyle(.white)
-            .padding(.horizontal, 12).frame(height: 28)
+            .padding(.horizontal, 12).frame(height: FilmDeskMetrics.control)
             .background(Color.white.opacity(0.1), in: Capsule())
         }
         .buttonStyle(.plain)

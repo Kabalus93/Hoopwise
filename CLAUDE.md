@@ -9944,7 +9944,39 @@ blue #2563EB do · teal #37C8DC clip (dashed = from the stat sheet) · purple
   fix: 0 sound tracks). A REAL MICROPHONE RECORDING WAS NOT MADE (the dev copy
   would ask for the microphone and nothing here can answer the prompt).
   Build clean (no warnings in the desk's files). Tests: 76 film / reel / game
-  / multicam tests pass. NOT DONE: the iPad taking the same views (L4's last
-  line) — the desk's window and Reel view live in HoopwiseMac/; the iPad keeps
-  today's FilmCutScreen / ReelEditor until that port; the iPhone keeps its
-  watch screen by design.
+  / multicam tests pass.
+- THE iPAD TAKES THE DESK (18 Dec 2026, Luther: "Yes, the iPad"; sheets B12 /
+  B13). The window and both views MOVED to Shared/Film/ (FilmDeskWindow.swift
+  = FilmWindow, FilmDeskReel.swift, FilmDeskReelMarkup.swift) and compile in
+  both apps; `tr(_:_:)` moved to Shared/Utilities/Tr.swift, FilmDeskActions +
+  the `filmDesk` FocusedValue to Shared/Film/FilmDeskActions.swift (the Film
+  MENU stays in HoopwiseMac/Film/FilmDeskCommands.swift), the Mac's reel
+  routing to HoopwiseMac/Film/FilmDeskRouting.swift.
+  Shared/Film/FilmDeskPlatform.swift is every platform difference:
+  `FilmDeskPlatform.touch`, optionHeld, toggleFullScreen, openMicrophoneSettings,
+  `FilmDeskStatusBar` (iOS hides the status bar and home indicator),
+  `FilmDeskMetrics.control` (36 pt controls on touch, 28 on the Mac).
+  ON TOUCH: a Back button (chevron) leads the top bar; a tap on the picture
+  shows / hides the controls (it does not play — Play is in the pill); the
+  pill puts In and Out either side of Play and the action button then shows
+  only Add Clip / Save / Done (no Mark In / Mark Out duplicate); the strip
+  sweeps a range with a 0.35 s HOLD then drag (no ⌥ on a touchscreen) and its
+  handles take a 14 pt wider touch; key hints are hidden; the name field is
+  not focused by itself (the keyboard would cover the dock); upright, cards
+  run the window's width (`filmDeskWideCards`); the Reel picture's
+  right-click menu items are in More (Freeze Here, Name This Moment, Line,
+  Zoom In Here). The 900 pt minimum width is the Mac's only.
+  WHERE IT OPENS (Hoopwise/Views/Hub/FilmDeskScreens.swift): `FilmDeskHost`
+  (the window, navigation and tab bars hidden) and `FilmScreen(filmId:cutId:)`
+  — regular width = the desk, compact = today's GameFilmScreen /
+  FilmCutScreen; Film Study's films, `ReelScreen` (regular width opens the
+  desk's Reel view) and the Games tab's game films (a full-screen cover).
+  The iPhone keeps FilmCutScreen, GameFilmScreen and ReelWatchScreen.
+  SEEN on the iPad mini simulator (upright, demo film): the desk fitting the
+  screen, In / Out on the pill, a range → the full-width card with Add Clip,
+  the self-zoomed strip, the chooser, the Reel view (rail, strip, Send), an
+  arrow drawn by finger making a 2 s stop and opening its card. NOT SEEN:
+  landscape, the hold-to-sweep, dragging a range end or a reel clip by
+  finger, Find and the highlight card on the iPad, Apple Pencil, a hardware
+  keyboard's keys, Chinese, a device. Tool taps sent while the film PLAYED
+  did not register on the simulator (paused they did) — check on the iPad.

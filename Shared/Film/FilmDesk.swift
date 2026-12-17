@@ -45,6 +45,17 @@ final class FilmDeskChrome {
         schedule()
     }
 
+    /// The iPad: a tap on the picture shows or hides the controls (it does not
+    /// play). A card that is open keeps them (pinned).
+    func toggle() {
+        if visible, !pinned {
+            hideTask?.cancel()
+            withAnimation(.easeInOut(duration: 0.25)) { visible = false }
+        } else {
+            poke()
+        }
+    }
+
     func setPlaying(_ value: Bool) {
         playing = value
         poke()
@@ -74,6 +85,11 @@ extension View {
             }
             .environment(\.colorScheme, .dark)
     }
+}
+
+extension EnvironmentValues {
+    /// An upright iPad: the desk's cards take the dock's full width (sheet B12).
+    @Entry var filmDeskWideCards: Bool = false
 }
 
 private var deskChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
@@ -126,11 +142,16 @@ struct FilmDeskTopBar<Trailing: View>: View {
     var film: (() -> Void)?
     /// A click on the detail line (the clip count opens Find).
     var detailTap: (() -> Void)? = nil
+    /// The iPad: back to the page the desk was opened from.
+    var back: (() -> Void)? = nil
     @ViewBuilder var trailing: () -> Trailing
 
     var body: some View {
         ZStack {
             HStack(spacing: 12) {
+                if let back {
+                    FilmDeskRoundButton(symbol: "chevron.left", help: deskTr("Back", "返回"), id: "filmDesk.back", action: back)
+                }
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
                         .accessibilityIdentifier("filmDesk.title")
@@ -190,6 +211,9 @@ struct FilmDeskPill<Action: View>: View {
     let speed: Double?
     let togglePlay: () -> Void
     var setSpeed: (Double) -> Void = { _ in }
+    /// The iPad: In and Out flank Play, under the thumbs (sheet B12).
+    var markIn: (() -> Void)? = nil
+    var markOut: (() -> Void)? = nil
     @ViewBuilder var action: () -> Action
 
     static var speeds: [Double] { [0.125, 0.25, 0.5, 1, 1.5, 2] }
@@ -204,6 +228,7 @@ struct FilmDeskPill<Action: View>: View {
 
     var body: some View {
         HStack(spacing: 12) {
+            if let markIn { markButton(deskTr("In", "入点"), id: "filmDesk.in", action: markIn) }
             Button(action: togglePlay) {
                 Image(systemName: isPlaying ? "pause.fill" : "play.fill")
                     .font(.system(size: 14, weight: .bold))
@@ -216,6 +241,7 @@ struct FilmDeskPill<Action: View>: View {
             .help(isPlaying ? deskTr("Pause  Space", "暂停  空格") : deskTr("Play  Space", "播放  空格"))
             .accessibilityLabel(isPlaying ? deskTr("Pause", "暂停") : deskTr("Play", "播放"))
             .accessibilityIdentifier("filmDesk.play")
+            if let markOut { markButton(deskTr("Out", "出点"), id: "filmDesk.out", action: markOut) }
 
             (Text(FilmStudy.label(time)).foregroundStyle(.white)
              + Text(" / " + FilmStudy.label(duration)).foregroundStyle(.white.opacity(0.5)))
@@ -230,6 +256,19 @@ struct FilmDeskPill<Action: View>: View {
         .padding(.trailing, 8)
         .frame(height: 48)
         .filmDeskGlass(Capsule())
+    }
+
+    private func markButton(_ title: String, id: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(minWidth: 52, minHeight: 44)
+                .background(Color.white.opacity(0.12), in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(id)
     }
 
     private func speedMenu(_ speed: Double) -> some View {

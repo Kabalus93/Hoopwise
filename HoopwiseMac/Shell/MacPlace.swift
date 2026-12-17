@@ -1,11 +1,5 @@
 import SwiftUI
 
-/// English or Chinese, by the app's own language switch (Q15).
-@MainActor
-func tr(_ english: String, _ chinese: String) -> String {
-    LocalizationManager.shared.currentLanguage == .chinese ? chinese : english
-}
-
 /// The places in the sidebar (SPEC.md §3). Each one appears once its screen
 /// is built — `MacPlace.built` grows screen by screen, so the sidebar never
 /// offers a place that isn't there.

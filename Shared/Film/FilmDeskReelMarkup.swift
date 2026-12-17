@@ -1,5 +1,4 @@
 import SwiftUI
-import AppKit
 
 // THE FILM DESK'S MARKING UP (Direction B step 6 — sheets B7, B8, L2, L3).
 // Paused, a TOOL RAIL on the right: Arrow A · Circle C · Pen P · Text T ·
@@ -40,9 +39,8 @@ extension FilmDeskReel {
                                  inkColor = hit.color
                                  if let a = hit.arrow { arrowKind = a }
                              } else if tool == nil {
-                                 // A click on empty picture plays.
-                                 playback.toggle()
-                                 chrome.poke()
+                                 // A click on empty picture plays (the iPad: shows or hides the controls).
+                                 if FilmDeskPlatform.touch { chrome.toggle() } else { playback.toggle(); chrome.poke() }
                              }
                              focused = true
                          },
@@ -324,7 +322,7 @@ extension FilmDeskReel {
                 }
             }
             HStack {
-                Text(tr("Drag to move · ⌫ deletes", "拖动移动 · ⌫ 删除")).font(.system(size: 11)).foregroundStyle(.white.opacity(0.45))
+                Text(FilmDeskPlatform.touch ? tr("Drag to move", "拖动移动") : tr("Drag to move · ⌫ deletes", "拖动移动 · ⌫ 删除")).font(.system(size: 11)).foregroundStyle(.white.opacity(0.45))
                 Spacer()
                 binButton(tr("Delete this mark", "删除这个标注")) { deleteSelection() }
             }
@@ -360,7 +358,7 @@ extension FilmDeskReel {
                             stepButton("chevron.down", id: "filmDesk.freeze.later") { edit { $0 = Reels.movingDrawing(d.id, by: 1, in: $0) } }
                                 .disabled(i == f.drawings.count - 1).opacity(i == f.drawings.count - 1 ? 0.35 : 1)
                         }
-                        .frame(height: 28)
+                        .frame(height: FilmDeskMetrics.control)
                         .accessibilityIdentifier("filmDesk.freeze.mark")
                     }
                 }
@@ -431,11 +429,11 @@ extension FilmDeskReel {
                 Button { pick(i) } label: {
                     HStack(spacing: 4) {
                         Text(item.0)
-                        if !item.1.isEmpty { Text(item.1).foregroundStyle(item.2 ? Color.black.opacity(0.45) : .white.opacity(0.4)) }
+                        if !item.1.isEmpty, !FilmDeskPlatform.touch { Text(item.1).foregroundStyle(item.2 ? Color.black.opacity(0.45) : .white.opacity(0.4)) }
                     }
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(item.2 ? Color.black : .white)
-                    .frame(maxWidth: .infinity).frame(height: 28)
+                    .frame(maxWidth: .infinity).frame(height: FilmDeskMetrics.control)
                     .background(item.2 ? FilmDeskInk.here : Color.white.opacity(0.08), in: Capsule())
                     .contentShape(Capsule())
                 }
@@ -449,7 +447,7 @@ extension FilmDeskReel {
     private func cardButton(_ title: String, id: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title).font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
-                .padding(.horizontal, 12).frame(height: 28)
+                .padding(.horizontal, 12).frame(height: FilmDeskMetrics.control)
                 .background(Color.white.opacity(0.1), in: Capsule())
         }
         .buttonStyle(.plain)
@@ -480,6 +478,15 @@ extension FilmDeskReel {
 }
 
 // MARK: - The voice-over (step 7; sheets B9, B11)
+
+/// The picture's right-click menu (the Mac); none by touch.
+struct PictureMenu<Items: View>: ViewModifier {
+    let on: Bool
+    @ViewBuilder var items: () -> Items
+    func body(content: Content) -> some View {
+        if on { content.contextMenu { items() } } else { content }
+    }
+}
 
 /// While recording everything but Stop dims and stands still.
 struct RecordingDim: ViewModifier {
@@ -541,9 +548,7 @@ extension FilmDeskReel {
             Image(systemName: "mic.slash.fill").foregroundStyle(FilmDeskInk.stop)
             Text(tr("Microphone needed", "需要麦克风")).font(.system(size: 13, weight: .semibold))
             Button(tr("Open Settings", "打开设置")) {
-                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone") {
-                    NSWorkspace.shared.open(url)
-                }
+                FilmDeskPlatform.openMicrophoneSettings()
             }
             .buttonStyle(.plain)
             .font(.system(size: 12, weight: .semibold))
@@ -569,10 +574,10 @@ extension FilmDeskReel {
                     HStack(spacing: 5) {
                         Image(systemName: "mic.fill").foregroundStyle(FilmDeskInk.stop)
                         Text(tr("Record again", "重新录制"))
-                        Text("R").foregroundStyle(.white.opacity(0.45))
+                        if !FilmDeskPlatform.touch { Text("R").foregroundStyle(.white.opacity(0.45)) }
                     }
                     .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
-                    .padding(.horizontal, 12).frame(height: 28)
+                    .padding(.horizontal, 12).frame(height: FilmDeskMetrics.control)
                     .background(Color.white.opacity(0.1), in: Capsule())
                 }
                 .buttonStyle(.plain)

@@ -34,11 +34,14 @@ struct FilmDeskStrip: View {
     var ticks: [Double] = []
     /// The range's ends can be dragged (not on a highlight: it moves whole).
     var endsMovable = true
+    /// The iPad: a touch held still 0.35 s before it moves sweeps a range.
+    var holdToSweep = false
 
     static let height: CGFloat = 56
     private static let handle: CGFloat = 12
     @State private var dragMode: DragMode?
     @State private var sweepStart: Double?
+    @State private var touchedAt: Date?
 
     private enum DragMode { case scrub, sweep }
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
@@ -192,7 +195,7 @@ struct FilmDeskStrip: View {
             .fill(FilmDeskInk.here)
             .overlay(Capsule().fill(Color.black.opacity(0.55)).frame(width: 2, height: 16))
             .frame(width: Self.handle, height: Self.height)
-            .contentShape(Rectangle().inset(by: -6))
+            .contentShape(Rectangle().inset(by: FilmDeskPlatform.touch ? -14 : -6))
             .offset(x: left)
             .highPriorityGesture(
                 DragGesture(minimumDistance: 0, coordinateSpace: .named("filmDesk.strip"))
@@ -262,7 +265,15 @@ struct FilmDeskStrip: View {
             .onChanged { g in
                 guard duration > 0 else { return }
                 if dragMode == nil {
-                    dragMode = (setRange != nil && sweeps()) ? .sweep : .scrub
+                    if holdToSweep && setRange != nil {
+                        // Touch: the first contact starts the clock; moving
+                        // after a still hold sweeps, moving at once scrubs.
+                        if touchedAt == nil { touchedAt = Date() }
+                        guard hypot(g.translation.width, g.translation.height) > 4 else { return }
+                        dragMode = Date().timeIntervalSince(touchedAt ?? Date()) >= 0.35 ? .sweep : .scrub
+                    } else {
+                        dragMode = (setRange != nil && sweeps()) ? .sweep : .scrub
+                    }
                     sweepStart = t(g.startLocation.x)
                 }
                 let at = t(g.location.x)
@@ -277,17 +288,20 @@ struct FilmDeskStrip: View {
                 }
             }
             .onEnded { g in
-                // A click (no travel) on a clip's box opens it.
-                if dragMode == .scrub, let openCut, hypot(g.translation.width, g.translation.height) < 3,
+                // A click (no travel — by touch the mode is never set) on a
+                // clip's box opens it.
+                let tap = (dragMode ?? .scrub) == .scrub && hypot(g.translation.width, g.translation.height) < 4
+                if tap, let openCut,
                    let cut = FilmDeskCutting.cut(at: t(g.location.x), in: cuts.filter { lit?.contains($0.id) ?? true }) {
                     openCut(cut)
-                } else if dragMode == .scrub, hypot(g.translation.width, g.translation.height) < 3,
-                          let near = FilmDeskCutting.nearestTick(to: t(g.location.x), in: ticks,
-                                                                 within: t(g.location.x + 8) - t(g.location.x)) {
+                } else if tap, let near = FilmDeskCutting.nearestTick(to: t(g.location.x), in: ticks,
+                                                                      within: t(g.location.x + 8) - t(g.location.x)) {
                     // A click near a stat's tick jumps to it.
                     seek(near)
+                } else if tap, dragMode == nil {
+                    seek(t(g.location.x))
                 }
-                dragMode = nil; sweepStart = nil
+                dragMode = nil; sweepStart = nil; touchedAt = nil
             }
     }
 }
