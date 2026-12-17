@@ -9,6 +9,8 @@ struct SAMApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var isInitialized = false
+    /// Someone else's phone filming for a coach (a scanned game camera code).
+    @State private var guestCamera = GuestCameraLauncher.shared
     @State private var hasOnboarded = UserDefaults.standard.bool(forKey: "hasOnboarded") || SAMApp.isSampleDevice
 
     /// A simulator marked for the sample season skips onboarding (DEBUG).
@@ -87,6 +89,9 @@ struct SAMApp: App {
                 }
             }
             .task { await initializeApp() }
+            // A game camera code scanned on someone else's phone opens the
+            // guest camera above everything, onboarding included.
+            .fullScreenCover(item: Bindable(guestCamera).join) { join in GuestCameraScreen(join: join) }
             // A Spotlight result tapped (its identifier is the route).
             .onContinueUserActivity(CSSearchableItemActionType) { activity in
                 if let id = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String,
@@ -98,6 +103,7 @@ struct SAMApp: App {
                 // hoopwise:// links (widgets, Spotlight, Shortcuts, Siri):
                 // every page with an AppRoute.
                 if url.scheme == AppRoute.scheme {
+                    if GuestCameraLauncher.shared.open(url) { return }
                     if let route = AppRoute(url: url) { AppRouter.open(route) }
                     return
                 }
@@ -167,6 +173,8 @@ struct SAMApp: App {
         await SessionStatusMonitor.shared.startMonitoring(dataManager: dataManager)
 
         isInitialized = true
+        // A film this phone recorded for a coach and never sent.
+        GuestCameraLauncher.shared.reopenUnsent()
 
         #if DEBUG
         #if os(iOS)

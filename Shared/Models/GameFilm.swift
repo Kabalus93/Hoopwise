@@ -81,9 +81,19 @@ nonisolated struct GameFilmInfo: Codable, Hashable, Sendable {
     var copiesMade: Bool?
     /// Highlights the coach took out (their first stat's key): never cut again.
     var hidden: [String]?
+    /// MULTICAM (17 Dec 2026): where this camera stood. Nil = a film from
+    /// before angles (read as the gimbal: it was the only camera).
+    var angle: GameCameraAngle?
+    /// Seconds added to `start` after it was worked out (lined up by sound or
+    /// by hand against another angle). Nil = as the clock said.
+    var alignment: Double?
+    /// How the film is lined up with the game: "clock" · "sound" · "hand" ·
+    /// "date" (only the video's own date — no clock was measured).
+    var alignedBy: String?
 
     init(sessionId: UUID, start: Date, cameraName: String = "", clockOffset: Double = 0,
-         settings: GameFilmSettings = GameFilmSettings(), tracked: Bool? = nil, copiesMade: Bool? = nil) {
+         settings: GameFilmSettings = GameFilmSettings(), tracked: Bool? = nil, copiesMade: Bool? = nil,
+         angle: GameCameraAngle? = nil, alignedBy: String? = nil) {
         self.sessionId = sessionId
         self.start = start
         self.cameraName = cameraName
@@ -91,6 +101,8 @@ nonisolated struct GameFilmInfo: Codable, Hashable, Sendable {
         self.settings = settings
         self.tracked = tracked
         self.copiesMade = copiesMade
+        self.angle = angle
+        self.alignedBy = alignedBy
     }
 
     init(from decoder: Decoder) throws {
@@ -103,10 +115,122 @@ nonisolated struct GameFilmInfo: Codable, Hashable, Sendable {
         tracked = try? c.decodeIfPresent(Bool.self, forKey: .tracked)
         copiesMade = try? c.decodeIfPresent(Bool.self, forKey: .copiesMade)
         hidden = try? c.decodeIfPresent([String].self, forKey: .hidden)
+        angle = try? c.decodeIfPresent(GameCameraAngle.self, forKey: .angle)
+        alignment = try? c.decodeIfPresent(Double.self, forKey: .alignment)
+        alignedBy = try? c.decodeIfPresent(String.self, forKey: .alignedBy)
     }
 
+    /// The film's first frame on the scorer's clock, with any line-up applied.
+    var effectiveStart: Date { start.addingTimeInterval(alignment ?? 0) }
+
     /// Where a moment on the scorer's clock falls in the film (seconds).
-    func filmTime(of date: Date) -> Double { date.timeIntervalSince(start) }
+    func filmTime(of date: Date) -> Double { date.timeIntervalSince(effectiveStart) }
+
+    /// The angle, a film from before angles counting as the gimbal.
+    var cameraAngle: GameCameraAngle { angle ?? GameCameraAngle(mount: .gimbal) }
+
+    /// The clock was never measured: only the video's own date placed it.
+    var needsLineUp: Bool { alignedBy == "date" }
+}
+
+/// WHERE A CAMERA STANDS (17 Dec 2026, Luther: "for the location of the
+/// second phone, let that be a quick setup when starting game recording. it
+/// might even be handheld"). Asked on the camera phone when Game Camera opens;
+/// the iPad can change it. It names the camera everywhere ("Gimbal",
+/// "Corner", "Handheld · Mike") — `UIDevice.name` is just "iPhone".
+nonisolated struct GameCameraAngle: Codable, Hashable, Sendable {
+    enum Mount: String, Codable, CaseIterable, Sendable {
+        /// On the Chameleon: follows the play.
+        case gimbal
+        case tripod
+        case handheld
+    }
+
+    enum Place: String, Codable, CaseIterable, Sendable {
+        case sideline
+        case corner
+        /// Behind the basket.
+        case baseline
+        case other
+    }
+
+    var mount: Mount = .tripod
+    /// Where a tripod stands (nil = not said).
+    var place: Place?
+    /// The words for "Other".
+    var note: String?
+    /// Who is filming ("Filmed by Mike").
+    var by: String?
+    /// Answered on the phone or the iPad (false / nil = the camera's guess).
+    var confirmed: Bool?
+
+    init(mount: Mount = .tripod, place: Place? = nil, note: String? = nil, by: String? = nil, confirmed: Bool? = nil) {
+        self.mount = mount
+        self.place = place
+        self.note = note
+        self.by = by
+        self.confirmed = confirmed
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        mount = (try? c.decodeIfPresent(Mount.self, forKey: .mount)) ?? .tripod
+        place = try? c.decodeIfPresent(Place.self, forKey: .place)
+        note = try? c.decodeIfPresent(String.self, forKey: .note)
+        by = try? c.decodeIfPresent(String.self, forKey: .by)
+        confirmed = try? c.decodeIfPresent(Bool.self, forKey: .confirmed)
+    }
+
+    /// Which angle a highlight plays from first: gimbal, then tripod, then
+    /// handheld.
+    var rank: Int {
+        switch mount {
+        case .gimbal: return 0
+        case .tripod: return 1
+        case .handheld: return 2
+        }
+    }
+
+    var isAnswered: Bool { confirmed == true }
+
+    func label(chinese: Bool) -> String {
+        let base: String
+        switch mount {
+        case .gimbal: base = chinese ? "云台" : "Gimbal"
+        case .handheld: base = chinese ? "手持" : "Handheld"
+        case .tripod:
+            switch place {
+            case .sideline: base = chinese ? "边线" : "Sideline"
+            case .corner: base = chinese ? "角落" : "Corner"
+            case .baseline: base = chinese ? "篮下底线" : "Baseline"
+            case .other:
+                let words = note?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                base = words.isEmpty ? (chinese ? "三脚架" : "Tripod") : words
+            case nil: base = chinese ? "三脚架" : "Tripod"
+            }
+        }
+        let who = by?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return who.isEmpty ? base : base + " · " + who
+    }
+
+    /// The camera's guess before anyone answers.
+    static func guess(gimbalConnected: Bool) -> GameCameraAngle {
+        GameCameraAngle(mount: gimbalConnected ? .gimbal : .tripod)
+    }
+
+    private static let key = "gameCamera.angle"
+
+    /// The last answer on this phone (asked again, preselected).
+    static func remembered(_ defaults: UserDefaults = .standard) -> GameCameraAngle? {
+        guard let data = defaults.data(forKey: key) else { return nil }
+        return try? JSONDecoder().decode(GameCameraAngle.self, from: data)
+    }
+
+    func remember(_ defaults: UserDefaults = .standard) {
+        var kept = self
+        kept.confirmed = nil
+        if let data = try? JSONEncoder().encode(kept) { defaults.set(data, forKey: Self.key) }
+    }
 }
 
 nonisolated enum GameFilmKeys {

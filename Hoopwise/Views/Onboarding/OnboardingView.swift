@@ -17,6 +17,8 @@ struct OnboardingView: View {
     @State private var selectedPhoto: PhotosPickerItem?
     @State private var imageData: Data?
     @FocusState private var nameFocused: Bool
+    /// Here only to film a game for a coach (multicam, 17 Dec 2026).
+    @State private var scanningCameraCode = false
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
@@ -82,6 +84,21 @@ struct OnboardingView: View {
                 .padding(.horizontal, 24)
 
             Spacer()
+
+            #if os(iOS)
+            // Someone who installed Hoopwise only to film a game for a coach
+            // never has to set it up.
+            Button {
+                scanningCameraCode = true
+            } label: {
+                Label(isChinese ? "来帮教练录比赛？扫码" : "Here to film a game for a coach? Scan the code",
+                      systemImage: "qrcode.viewfinder")
+                    .font(.footnote.weight(.semibold))
+            }
+            .padding(.bottom, 12)
+            .accessibilityIdentifier("onboarding.filmForCoach")
+            .sheet(isPresented: $scanningCameraCode) { GuestCodeScanner() }
+            #endif
 
             // Continue
             Button(isChinese ? "继续" : "Continue", action: complete)

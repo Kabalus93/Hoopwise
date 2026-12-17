@@ -695,6 +695,29 @@ enum SheetGalleryDebug {
         case "gameCameraSettings":
             NavigationStack { GameCameraSettingsView() }
 
+        case "guestCamera":
+            // Someone else's phone filming for a coach (multicam, 17 Dec
+            // 2026): the guest screen for the newest session's code.
+            // HOOPWISE_GUEST=invite shows the iPad's QR sheet instead.
+            if let session = dm.sessionEvents.max(by: { $0.startTime < $1.startTime }) {
+                if ProcessInfo.processInfo.environment["HOOPWISE_GUEST"] == "invite" {
+                    GuestInvitationSheet(join: GuestJoin(sessionId: session.id, key: "demo12345k"))
+                } else {
+                    GuestCameraScreen(join: GuestJoin(sessionId: session.id, key: "demo12345k"))
+                }
+            } else {
+                missing("guestCamera: no session")
+            }
+
+        case "cameraPanel":
+            // The iPad's camera panel (no cameras on the simulator: the
+            // empty state, add someone's phone, add a film).
+            if let session = dm.sessionEvents.max(by: { $0.startTime < $1.startTime }) {
+                GameCameraPanel(sessionId: session.id)
+            } else {
+                missing("cameraPanel: no session")
+            }
+
         case "filmStudy":
             // Hub → Film Study. HOOPWISE_FILM_DEMO=1 files a demo film (=clear
             // removes it); HOOPWISE_FILM_OPEN=1 opens it in the cutting screen

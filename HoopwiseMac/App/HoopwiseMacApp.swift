@@ -93,6 +93,17 @@ struct HoopwiseMacApp: App {
             .id(language.currentLanguage)
         }
         .defaultSize(width: 1320, height: 860)
+        // A session's game film, every angle together (17 Dec 2026 — multicam).
+        WindowGroup(id: GameFilmWindow.id, for: GameFilmTarget.self) { $target in
+            Group {
+                if let target { GameFilmWindow(target: target) } else { EmptyView() }
+            }
+            .environmentObject(data)
+            .environmentObject(language)
+            .modelContainer(data.modelContainer)
+            .id(language.currentLanguage)
+        }
+        .defaultSize(width: 1480, height: 900)
         WindowGroup(id: ReelEditorWindow.id, for: ReelTarget.self) { $target in
             Group {
                 if let target { ReelEditorWindow(target: target) } else { EmptyView() }

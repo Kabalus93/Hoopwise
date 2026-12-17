@@ -2,15 +2,26 @@ import Foundation
 import MultipeerConnectivity
 import UIKit
 
-// THE LOCAL LINK BETWEEN THE GAME CAMERA AND THE SCORER (17 Dec 2026).
-// MultipeerConnectivity: Wi-Fi or peer-to-peer Wi-Fi/Bluetooth, no router
-// needed, encrypted. The camera ADVERTISES the session it films; a scorer
-// with that session open finds it and invites it, and the camera accepts an
-// invitation that names its session (a device that does not know the session
-// is never let in). Messages: Shared/Camera/GameCameraMessage.swift.
+// THE LOCAL LINK BETWEEN THE GAME CAMERAS AND THE SCORER (17 Dec 2026;
+// multicam the same day). MultipeerConnectivity: Wi-Fi or peer-to-peer
+// Wi-Fi/Bluetooth, no router needed, encrypted, up to 8 devices.
+// · A CAMERA (the coach's own phone, opened from the session page)
+//   ADVERTISES the session it films; a scorer with that session open finds it
+//   and invites it; the camera accepts an invitation that names its session.
+// · A GUEST (someone else's phone, joined from the iPad's QR code) advertises
+//   the session AND its one-time key; the scorer invites only guests whose
+//   key it issued, with "session|key"; the guest accepts only that.
+// · A device that does not know the session is never let in.
+// · Files: a guest sends its film with `sendResource`; the scorer MOVES the
+//   received file before the delegate returns (Multipeer deletes it after).
+// Messages: Shared/Camera/GameCameraMessage.swift.
 @MainActor
 final class GameCameraLink: NSObject {
-    enum Role { case camera, scorer }
+    enum Role: Equatable {
+        case camera
+        case guest(key: String)
+        case scorer
+    }
 
     static let serviceType = "hwgamecam"
 
@@ -23,6 +34,12 @@ final class GameCameraLink: NSObject {
 
     var onMessage: ((GameCameraMessage, MCPeerID) -> Void)?
     var onPeersChanged: (([MCPeerID]) -> Void)?
+    /// Scorer: a file started arriving (name, from, its progress).
+    var onReceiveStarted: ((String, MCPeerID, Progress) -> Void)?
+    /// Scorer: a file arrived (name, from, where it now is — nil on failure).
+    var onReceived: ((String, MCPeerID, URL?) -> Void)?
+    /// Scorer: the guest keys it may invite (the guest's key → true).
+    var guestKeys: () -> Set<String> = { [] }
 
     var peers: [MCPeerID] { mcSession.connectedPeers }
 
@@ -37,9 +54,10 @@ final class GameCameraLink: NSObject {
 
     func start() {
         switch role {
-        case .camera:
-            let advertiser = MCNearbyServiceAdvertiser(peer: me, discoveryInfo: ["session": sessionId.uuidString],
-                                                       serviceType: Self.serviceType)
+        case .camera, .guest:
+            var info = ["session": sessionId.uuidString]
+            if case .guest(let key) = role { info["key"] = key }
+            let advertiser = MCNearbyServiceAdvertiser(peer: me, discoveryInfo: info, serviceType: Self.serviceType)
             advertiser.delegate = self
             advertiser.startAdvertisingPeer()
             self.advertiser = advertiser
@@ -65,6 +83,23 @@ final class GameCameraLink: NSObject {
         try? mcSession.send(data, toPeers: targets, with: .reliable)
     }
 
+    /// Guest: sends a film to the scorer. The progress, or nil when it could
+    /// not start (no scorer connected).
+    func sendFile(_ url: URL, name: String, completion: @escaping @MainActor (Bool) -> Void) -> Progress? {
+        guard let peer = mcSession.connectedPeers.first else { return nil }
+        return mcSession.sendResource(at: url, withName: name, toPeer: peer) { error in
+            Task { @MainActor in completion(error == nil) }
+        }
+    }
+
+    /// Where received films wait until they are filed.
+    nonisolated static var incomingFolder: URL {
+        let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("GameFilmIncoming", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder
+    }
+
     private var sessionData: Data { Data(sessionId.uuidString.utf8) }
 }
 
@@ -81,28 +116,57 @@ extension GameCameraLink: MCSessionDelegate, MCNearbyServiceAdvertiserDelegate, 
 
     nonisolated func session(_ session: MCSession, didReceive stream: InputStream, withName streamName: String,
                              fromPeer peerID: MCPeerID) {}
-    nonisolated func session(_ session: MCSession, didStartReceivingResourceWithName resourceName: String,
-                             fromPeer peerID: MCPeerID, with progress: Progress) {}
-    nonisolated func session(_ session: MCSession, didFinishReceivingResourceWithName resourceName: String,
-                             fromPeer peerID: MCPeerID, at localURL: URL?, withError error: Error?) {}
 
-    // The camera: accept a scorer that names this session.
+    nonisolated func session(_ session: MCSession, didStartReceivingResourceWithName resourceName: String,
+                             fromPeer peerID: MCPeerID, with progress: Progress) {
+        Task { @MainActor in self.onReceiveStarted?(resourceName, peerID, progress) }
+    }
+
+    nonisolated func session(_ session: MCSession, didFinishReceivingResourceWithName resourceName: String,
+                             fromPeer peerID: MCPeerID, at localURL: URL?, withError error: Error?) {
+        // Multipeer deletes the file when this returns: move it first.
+        var kept: URL?
+        if error == nil, let localURL {
+            let safe = resourceName.replacingOccurrences(of: "/", with: "_")
+            let target = Self.incomingFolder.appendingPathComponent(safe)
+            try? FileManager.default.removeItem(at: target)
+            if (try? FileManager.default.moveItem(at: localURL, to: target)) != nil { kept = target }
+        }
+        let result = kept
+        Task { @MainActor in self.onReceived?(resourceName, peerID, result) }
+    }
+
+    // A camera accepts a scorer that names its session; a guest only one that
+    // also names its key.
     nonisolated func advertiser(_ advertiser: MCNearbyServiceAdvertiser, didReceiveInvitationFromPeer peerID: MCPeerID,
                                 withContext context: Data?, invitationHandler: @escaping (Bool, MCSession?) -> Void) {
         // Multipeer calls back on its own queue.
         Task { @MainActor in
-            let ok = context == self.sessionData
+            let expected: Data
+            switch self.role {
+            case .guest(let key): expected = GuestJoin(sessionId: self.sessionId, key: key).invitation
+            default: expected = self.sessionData
+            }
+            let ok = context == expected
             invitationHandler(ok, ok ? self.mcSession : nil)
         }
     }
 
-    // The scorer: invite a camera filming this session.
+    // The scorer: invite a camera filming this session (a guest only with a
+    // key this scorer issued).
     nonisolated func browser(_ browser: MCNearbyServiceBrowser, foundPeer peerID: MCPeerID,
                              withDiscoveryInfo info: [String: String]?) {
         let session = info?["session"]
+        let key = info?["key"]
         Task { @MainActor in
             guard session == self.sessionId.uuidString, !self.mcSession.connectedPeers.contains(peerID) else { return }
-            browser.invitePeer(peerID, to: self.mcSession, withContext: self.sessionData, timeout: 15)
+            if let key {
+                guard self.guestKeys().contains(key) else { return }
+                browser.invitePeer(peerID, to: self.mcSession,
+                                   withContext: GuestJoin(sessionId: self.sessionId, key: key).invitation, timeout: 15)
+            } else {
+                browser.invitePeer(peerID, to: self.mcSession, withContext: self.sessionData, timeout: 15)
+            }
         }
     }
 

@@ -74,6 +74,82 @@ nonisolated struct GameCameraStatus: Codable, Hashable, Sendable {
     var lastFilmId: UUID?
     /// Something the coach should know (storage, heat, battery).
     var warning: String?
+    /// MULTICAM (17 Dec 2026). Where the camera stands (optional keys — an
+    /// older build's status still reads).
+    var angle: GameCameraAngle?
+    /// Someone else's phone: its film comes to the scorer over the link.
+    var guest: Bool?
+    /// A guest sending its film: 0…1.
+    var sending: Double?
+    /// A guest's films recorded and not yet with the coach.
+    var unsent: Int?
+}
+
+/// A guest's finished recording, told to the scorer the moment it stops (so
+/// the scorer can still file the film if it arrives later another way —
+/// AirDrop into Photos).
+nonisolated struct GuestFilmOffer: Codable, Hashable, Sendable, Identifiable {
+    var id: UUID
+    var sessionId: UUID
+    /// The first frame, on the GUEST's clock.
+    var start: Date
+    var duration: Double
+    var bytes: Int64
+    var angle: GameCameraAngle
+    /// The guest's clock minus the scorer's, as given with Start.
+    var offset: Double
+
+    /// The first frame on the scorer's clock.
+    var scorerStart: Date { ClockSync.scorerTime(start, offset: offset) }
+
+    /// The name the file travels under.
+    var fileName: String { id.uuidString + ".mov" }
+}
+
+/// The link a guest's phone opens (scanned from the iPad's QR code):
+/// `hoopwise://camera/join?s=<session>&k=<one-time key>`. Nothing else rides
+/// it — no names, no data.
+nonisolated struct GuestJoin: Codable, Hashable, Sendable, Identifiable {
+    var sessionId: UUID
+    var key: String
+
+    var id: String { sessionId.uuidString + "|" + key }
+
+    var url: URL {
+        var c = URLComponents()
+        c.scheme = "hoopwise"
+        c.host = "camera"
+        c.path = "/join"
+        c.queryItems = [URLQueryItem(name: "s", value: sessionId.uuidString), URLQueryItem(name: "k", value: key)]
+        return c.url!
+    }
+
+    init(sessionId: UUID, key: String) {
+        self.sessionId = sessionId
+        self.key = key
+    }
+
+    init?(url: URL) {
+        guard url.scheme?.lowercased() == "hoopwise", url.host?.lowercased() == "camera",
+              url.path.lowercased().hasPrefix("/join"),
+              let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
+              let s = items.first(where: { $0.name == "s" })?.value, let session = UUID(uuidString: s),
+              let k = items.first(where: { $0.name == "k" })?.value, Self.isKey(k) else { return nil }
+        self.init(sessionId: session, key: k)
+    }
+
+    /// A one-time key: 10 letters and digits (no look-alikes).
+    static func newKey() -> String {
+        let alphabet = Array("abcdefghjkmnpqrstuvwxyz23456789")
+        return String((0..<10).map { _ in alphabet.randomElement()! })
+    }
+
+    static func isKey(_ text: String) -> Bool {
+        text.count >= 6 && text.count <= 32 && text.allSatisfy { $0.isLetter || $0.isNumber }
+    }
+
+    /// What the scorer sends when it invites this guest (and the guest checks).
+    var invitation: Data { Data((sessionId.uuidString + "|" + key).utf8) }
 }
 
 nonisolated enum GameCameraMessage: Codable, Sendable, Equatable {
@@ -90,6 +166,15 @@ nonisolated enum GameCameraMessage: Codable, Sendable, Equatable {
     /// Aim by hand: "left" / "right" (the camera's), nil = stop turning.
     case aim(String?)
     case status(GameCameraStatus)
+    /// MULTICAM. Where a camera stands: from the camera (its answer) or from
+    /// the scorer (the coach changed it). An older build drops these.
+    case angle(GameCameraAngle)
+    /// Scorer → guest: who it films for ("Coach Luther").
+    case hello(coach: String)
+    /// Guest → scorer: a recording stopped; its file follows over the link.
+    case filmOffer(GuestFilmOffer)
+    /// Scorer → guest: the film is filed — the guest may delete its copy.
+    case received(UUID)
 
     /// Versioned envelope: a newer message an older build cannot read is
     /// dropped, not a crash.

@@ -105,6 +105,9 @@ nonisolated struct FilmCut: Codable, Hashable, Identifiable, Sendable {
     var players: [UUID]?
     var auto: Bool?
     var edited: Bool?
+    /// MULTICAM (17 Dec 2026, GameAngles): the coach picked this angle for
+    /// the play (nil = the app picks).
+    var angleChosen: Bool?
 
     init(id: UUID = UUID(), name: String = "", start: Double, end: Double, tags: [FilmTag] = [],
          result: FilmResult? = nil, createdAt: Date = Date(), event: String? = nil, players: [UUID]? = nil,
@@ -135,6 +138,7 @@ nonisolated struct FilmCut: Codable, Hashable, Identifiable, Sendable {
         players = try? c.decodeIfPresent([UUID].self, forKey: .players)
         auto = try? c.decodeIfPresent(Bool.self, forKey: .auto)
         edited = try? c.decodeIfPresent(Bool.self, forKey: .edited)
+        angleChosen = try? c.decodeIfPresent(Bool.self, forKey: .angleChosen)
     }
 
     var length: Double { max(0, end - start) }

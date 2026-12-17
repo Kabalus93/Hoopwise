@@ -9654,3 +9654,92 @@ the live screen's REC mark and Earlier button, the athlete's Game highlights.
   reaching the iPad through iCloud Photos, Copies mode. Later: vertical reels
   following the gimbal's readout (kept beside each film on the camera,
   GameFilmReadout), its zoom suggestions, another person's phone, a GoPro.
+
+## Multicam: several phones film one game (17 Dec 2026, Luther)
+"Can we do multicam? say for example two iphones running hoopwise contribute
+two different angles" → "Plan for the case where the second iphone is mine and
+the case where it's someone else's. For the location of the second phone, let
+that be a quick setup when starting game recording. it might even be
+handheld." Built on the game camera above; no schema change. The iPhone
+screens here (the angle question, the guest camera, the angle switch) are part
+of the twenty-fifth sanctioned exception, at his request.
+- WHERE A PHONE STANDS: `GameCameraAngle` (Models/GameFilm.swift) — mount
+  gimbal | tripod | handheld, place sideline | corner | baseline | other (+
+  note), `by` (who films), `confirmed`. The camera screen asks "Where is this
+  phone?" (`AngleSetupCard`, `gameCamera.angle.*`) until answered; it never
+  blocks recording (the guess: gimbal when one is connected, else the phone's
+  last answer, else tripod). A pill in the top bar changes it
+  (`gameCamera.anglePill`); the iPad can set it per camera. It NAMES the
+  camera everywhere ("Gimbal", "Corner", "Handheld · Mike") — `UIDevice.name`
+  is only "iPhone" on iOS 16+. Only the phone answered "on the Chameleon"
+  holds the gimbal (`followAngleWithGimbal`): two of his phones never fight
+  over its one connection. Stored on the film: `GameFilmInfo.angle`
+  (optional; a film from before reads as the gimbal).
+- THE iPAD TRACKS EACH CAMERA: `GameCameraController.cameras`
+  ([RemoteCamera], by join order) — status, angle, its OWN clock offset
+  (pings and samples per peer), receiving progress. Start / stop go to each
+  camera with its own offset; the games JSON only to his own cameras; aim and
+  tracking only to the gimbal one. Messages added (envelope still v1 — an
+  older build drops them): `.angle`, `.hello(coach:)`, `.filmOffer`,
+  `.received`; status gained optional angle / guest / sending / unsent.
+- HIS OWN SECOND PHONE: exactly the first camera's path (session ⋯ → Game
+  Camera); each phone saves its film into his Photos and files it
+  (`fileGameFilm` — THE way a game film is made now; title ends with the
+  angle).
+- SOMEONE ELSE'S PHONE (a guest): the iPad's panel → "Add someone's phone"
+  shows a QR code `hoopwise://camera/join?s=<session>&k=<key>` (GuestJoin;
+  key from `GuestKeys`, 7 days, per session). Scanned with the iPhone's
+  Camera (or Profile → Game Camera → "Film for another coach", or the
+  onboarding page's "Here to film a game for a coach?" — VisionKit
+  DataScanner), Hoopwise opens `GuestCameraScreen` ABOVE everything,
+  onboarding included (SAMApp fullScreenCover, `GuestCameraLauncher`). The
+  guest advertises the session + key; the iPad invites only keys it issued.
+  The guest gets no games, names or data and writes nothing to its store; its
+  film stays in Hoopwise's own folder (`GuestFilmStore`, Documents/GuestFilm),
+  NEVER in its Photos. On Stop it sends a `GuestFilmOffer` (its start on its
+  clock, length, size, angle, offset) then the file (`sendResource`); the
+  iPad moves the file before the delegate returns, imports it into HIS Photos,
+  files it with the offer's id as the film id (sent twice = filed once), then
+  sends `.received` — only then is the guest's copy deleted. Not sent: Try
+  again · Send with AirDrop (lands in the iPad's Photos; the iPad keeps the
+  offer in `GuestOffers` and "Find it in Photos" files it with the right
+  timing) · Delete; unsent films are deleted after 7 days; the guest screen
+  reopens at launch while one waits. The guest needs Hoopwise (TestFlight).
+- ANGLES TOGETHER (Services/GameAngles.swift, pure): a session's films
+  (`gameAngles(ofSession:)`, gimbal → tripod → handheld). A PLAY = one
+  highlight seen from every angle: cuts matched by stat (`event`), or — a
+  camera that started late begins its clip with a later stat — by half the
+  shorter clip overlapping on the clock. The angle it plays from: the coach's
+  pick (`FilmCut.angleChosen`), else the best-ranked angle whose clip is
+  whole. Writers: `nudge(play:)`, `place(play:inFilm:at:)`, `hide(play:)`
+  (every angle), `chooseAngle(play:film:)`, `makeSessionReel(session:
+  replays:)` (plays worth ≥ 4 replayed from the next angle at ½×, ≤ 6),
+  `makeAthleteReel(athlete:session:)`, `makeGameCopies(session:)` (Copies
+  mode: one copy per play per athlete, from its angle).
+- THE FILM PAGE (GameFilmScreen, session-wide; opening any angle opens the
+  game on it): the angle bar (`gameFilm.angle` — the same moment in the
+  other angle), SIDE BY SIDE in regular width (`gameFilm.sideBySide`;
+  `AngleSyncPlayback` keeps each follower on the master's moment four times a
+  second — muted, paused where it was not rolling), highlights once per play
+  with angle chips (`gameFilm.play.angle`), −1 s / +1 s / Here on every
+  angle. Games tab: one row "Game film · 2 angles (…) · N highlights".
+  Athlete card and clip sheet: plays once, an angle switch in the sheet.
+  The iPad panel: a section per camera, "Films still to come", "Add a film
+  from Photos…" (any video of the game — placed by its own date,
+  `alignedBy: "date"`).
+- LINING UP: `GameFilmInfo.alignment` (seconds added to the start; the
+  highlights follow — `filmTime` reads `effectiveStart`) + `alignedBy`
+  (clock · sound · hand · date). BY SOUND (Services/AngleAlignment.swift):
+  each film's sound (8 kHz mono) → onsets every 10 ms → normalised
+  cross-correlation (Accelerate); clear only when ≥ 0.2 and ≥ 1.3 × the next
+  peak; ±60 s for a film with no clock (applied), ±1 s for a clock-placed
+  one (applied only past ¼ s). Runs once a run per film when the film page
+  opens (`lineUpBySound`). BY HAND: −1 s / −0.1 / +0.1 / +1 s under each
+  follower. Honest limit: sound crosses a court in up to ~80 ms.
+- MAC: `GameFilmWindow` (HoopwiseMac/Film, its own window, side by side by
+  default); Film page and the athlete card open it.
+- DEBUG: HOOPWISE_SHOT=gameFilm + HOOPWISE_GAMEFILM_DEMO=angles (two
+  synthetic films of a sample game with the same bounces on their sound, the
+  corner 1.3 s late and filed by date only); HOOPWISE_SHOT=guestCamera
+  (+ HOOPWISE_GUEST=invite for the QR sheet), =cameraPanel.
+Tests: MulticamTests.

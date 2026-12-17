@@ -157,7 +157,7 @@ enum GameHighlights {
             return Planned(id: GameFilmKeys.cutId(film: filmId, event: first.key), events: group,
                            start: start, end: end, players: players,
                            score: score(group, closing: closing),
-                           createdAt: info.start.addingTimeInterval(first.time))
+                           createdAt: info.effectiveStart.addingTimeInterval(first.time))
         }
     }
 

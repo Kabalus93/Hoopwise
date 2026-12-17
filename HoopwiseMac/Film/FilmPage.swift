@@ -38,7 +38,13 @@ struct FilmPage: View {
         .takingOpen(model) { route in
             switch route {
             case .studyPlayer(let id): playerRaw = id.uuidString; return true
-            case .film(let id): openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: id, cut: nil)); return true
+            case .film(let id):
+                if let session = data.studyFilm(id)?.game?.sessionId {
+                    openWindow(id: GameFilmWindow.id, value: GameFilmTarget(session: session, film: id))
+                } else {
+                    openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: id, cut: nil))
+                }
+                return true
             case .reel(let id): openWindow(id: ReelEditorWindow.id, value: ReelTarget(reel: id)); return true
             default: return false
             }
@@ -323,7 +329,12 @@ struct FilmPage: View {
     // MARK: - Actions
 
     private func openCut(_ film: StudyFilm) {
-        openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: film.id))
+        // A game camera's film opens with every angle of its game.
+        if let session = film.game?.sessionId {
+            openWindow(id: GameFilmWindow.id, value: GameFilmTarget(session: session, film: film.id))
+        } else {
+            openWindow(id: FilmCutWindow.id, value: FilmCutTarget(film: film.id))
+        }
     }
 
     private func add(_ localIds: [String]) {
