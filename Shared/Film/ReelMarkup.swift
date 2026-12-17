@@ -279,7 +279,11 @@ struct ReelDrawingInput: View {
                         if kind == .text { points = [end] }
                         let simple = Reels.simplified(points, for: kind)
                         // A tap is not a box or a line (except text).
-                        if kind != .text, let a = simple.first, let b = simple.last, abs(a.x - b.x) + abs(a.y - b.y) < 0.015 { return }
+                        // (A tap with a tool in hand selects what is under it.)
+                        if kind != .text, let a = simple.first, let b = simple.last, abs(a.x - b.x) + abs(a.y - b.y) < 0.015 {
+                            onSelect(end)
+                            return
+                        }
                         onDraw(ReelDrawing(kind: kind, points: simple, color: color, arrow: kind == .arrow ? arrow : nil))
                     }
             )

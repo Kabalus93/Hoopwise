@@ -250,3 +250,64 @@ extension FilmDeskTests {
         XCTAssertEqual(FilmDeskReelRules.detail(reel, duration: timeline.duration, chinese: false), "Reel · 2 clips · 0:08.0")
     }
 }
+
+// MARK: Step 6 — marking up
+extension FilmDeskTests {
+    private func reel() -> StudyReel {
+        StudyReel(title: "R", clips: [ReelClip(filmId: UUID(), media: VaultPhoto(localId: "x", cloudId: nil, addedAt: Date()),
+                                               start: 10, end: 16)])
+    }
+    private func arrow() -> ReelDrawing {
+        ReelDrawing(kind: .arrow, points: [ReelPoint(0.2, 0.8), ReelPoint(0.7, 0.3)], arrow: .pass)
+    }
+
+    func testDrawingOnAMovingFrameMakesATwoSecondStopFirst() {
+        let r = reel()
+        let placed = FilmDeskReelRules.placing(arrow(), at: 2, in: r, timeline: ReelTimeline(r))
+        XCTAssertTrue(placed.made)
+        let stop = try? XCTUnwrap(placed.reel.clips[0].freezes.first)
+        XCTAssertEqual(stop?.at ?? 0, 12, accuracy: 0.001)       // the frame under the playhead
+        XCTAssertEqual(stop?.hold, 2)
+        XCTAssertEqual(stop?.drawings.count, 1)
+        XCTAssertTrue(placed.reel.drawings.isEmpty)
+        XCTAssertEqual(ReelTimeline(placed.reel).duration, 8, accuracy: 0.001)  // 6 s of film + 2 s held
+        // Drawing again while that stop holds adds to it.
+        let t = ReelTimeline(placed.reel)
+        let again = FilmDeskReelRules.placing(arrow(), at: 2.5, in: placed.reel, timeline: t)
+        XCTAssertFalse(again.made)
+        XCTAssertEqual(again.reel.clips[0].freezes.count, 1)
+        XCTAssertEqual(again.reel.clips[0].freezes.first?.drawings.count, 2)
+    }
+
+    func testAZoomStillPlaysOverTheMovingFilm() {
+        let r = reel()
+        let zoom = ReelDrawing(kind: .zoom, points: [ReelPoint(0.2, 0.2), ReelPoint(0.5, 0.5)])
+        let placed = FilmDeskReelRules.placing(zoom, at: 1, in: r, timeline: ReelTimeline(r))
+        XCTAssertNil(placed.freeze)
+        XCTAssertEqual(placed.reel.drawings.first?.start, 1)
+        XCTAssertEqual(placed.reel.drawings.first?.end ?? 0, 3.5, accuracy: 0.001)
+    }
+
+    func testShowsMovesAMarkBetweenTheStopAndThePlay() throws {
+        let r = reel()
+        let mark = arrow()
+        let placed = FilmDeskReelRules.placing(mark, at: 2, in: r, timeline: ReelTimeline(r)).reel
+        let over = try XCTUnwrap(FilmDeskReelRules.showing(mark.id, overThePlay: true, at: 2, in: placed))
+        XCTAssertEqual(over.clips[0].freezes.first?.drawings.count, 0)
+        XCTAssertEqual(over.drawings.first?.id, mark.id)
+        XCTAssertEqual(over.drawings.first?.start, 2)
+        XCTAssertEqual(over.drawings.first?.end ?? 0, 6, accuracy: 0.001)   // 2 s of hold left + 2 s
+        let back = try XCTUnwrap(FilmDeskReelRules.showing(mark.id, overThePlay: false, at: 2, in: over))
+        XCTAssertTrue(back.drawings.isEmpty)
+        XCTAssertEqual(back.clips[0].freezes.first?.drawings.first?.id, mark.id)
+        XCTAssertNil(back.clips[0].freezes.first?.drawings.first?.start)
+        XCTAssertNil(FilmDeskReelRules.showing(mark.id, overThePlay: false, at: 2, in: back))   // already there
+    }
+
+    func testAHoldIsHalfSecondsFromHalfToTen() {
+        XCTAssertEqual(FilmDeskReelRules.hold(0.2), 0.5)
+        XCTAssertEqual(FilmDeskReelRules.hold(2.3), 2.5)
+        XCTAssertEqual(FilmDeskReelRules.hold(12), 10)
+        XCTAssertEqual(FilmDeskReelRules.title(of: arrow(), chinese: false), "Pass arrow")
+    }
+}

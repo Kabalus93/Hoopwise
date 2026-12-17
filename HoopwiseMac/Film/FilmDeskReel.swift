@@ -22,27 +22,43 @@ struct FilmDeskReel: View {
     let showFilm: ((UUID, Double, UUID?) -> Void)?
     @Binding var undo: [StudyReel]
     @Binding var redo: [StudyReel]
-    @EnvironmentObject private var data: DataManager
-    @Environment(\.openWindow) private var openWindow
-    @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject var data: DataManager
+    @Environment(\.openWindow) var openWindow
+    @Environment(\.dismiss) var dismiss
 
-    @State private var playback = ReelPlayback()
-    @State private var chrome = FilmDeskChrome()
-    @State private var selected: UUID?
-    @State private var name = ""
-    @State private var addingClips = false
-    @State private var sending = false
-    @State private var exporting = false
-    @State private var renaming = false
-    @State private var confirmDelete = false
-    @FocusState private var focused: Bool
-    @FocusState private var nameFocused: Bool
+    @State var playback = ReelPlayback()
+    @State var chrome = FilmDeskChrome()
+    /// What is selected: a clip, a stop, a mark, a moment (step 6).
+    @State var selection: ReelSelection = .none
+    /// The clip selected, when it is one.
+    var selected: UUID? {
+        get { if case .clip(let id) = selection { return id } else { return nil } }
+        nonmutating set { selection = newValue.map { .clip($0) } ?? .none }
+    }
+    // Marking up (step 6).
+    @State var tool: ReelDrawTool?
+    @State var inkColor = ReelColors.yellow
+    @State var arrowKind: ReelArrowKind = .cut
+    @State var moveOrigin: ReelDrawing?
+    @State var markText = ""
+    @State var momentName = ""
+    @State var momentNote = ""
+    @FocusState var wordsFocused: Bool
+    @State var drewDemo = false
+    @State var name = ""
+    @State var addingClips = false
+    @State var sending = false
+    @State var exporting = false
+    @State var renaming = false
+    @State var confirmDelete = false
+    @FocusState var focused: Bool
+    @FocusState var nameFocused: Bool
 
-    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
-    private var reel: StudyReel? { data.studyReel(reelId) }
-    private var selectedIndex: Int? { selected.flatMap { id in reel?.clips.firstIndex { $0.id == id } } }
-    private var cardOpen: Bool { selectedIndex != nil || renaming }
-    private var showing: Bool { chrome.visible || cardOpen || playback.loading }
+    var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+    var reel: StudyReel? { data.studyReel(reelId) }
+    var selectedIndex: Int? { selected.flatMap { id in reel?.clips.firstIndex { $0.id == id } } }
+    var cardOpen: Bool { selection != .none || renaming }
+    var showing: Bool { chrome.visible || cardOpen || playback.loading }
 
     var body: some View {
         Group {
@@ -68,6 +84,8 @@ struct FilmDeskReel: View {
         .onChange(of: selected) { _, _ in
             if let i = selectedIndex, let reel { name = reel.clips[i].name }
         }
+        .onChange(of: selection) { old, new in selectionChanged(from: old, to: new) }
+        .onChange(of: playback.isPlaying) { _, playing in if playing { tool = nil } }
         .background { shortcuts }
         .sheet(isPresented: $addingClips) {
             ReelAddClipsSheet(reelId: reelId) { target in
@@ -92,7 +110,7 @@ struct FilmDeskReel: View {
 
     // MARK: - Layout
 
-    private func desk(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
+    func desk(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
         ZStack {
             Color.black
             picture(reel, timeline)
@@ -108,6 +126,7 @@ struct FilmDeskReel: View {
                     VStack(spacing: 8) {
                         if renaming { renameCard(reel) }
                         else if let i = selectedIndex { clipCard(reel, timeline, index: i) }
+                        else { markupCard(reel, timeline) }
                         pill(reel, timeline)
                     }
                     .padding(.bottom, 104 - 32 - FilmDeskReelStrip.height)
@@ -121,7 +140,17 @@ struct FilmDeskReel: View {
                                       if let i = r.clips.firstIndex(where: { $0.id == id }) { r.clips[i].start = s; r.clips[i].end = e }
                                   } },
                                   move: { id, to in edit { $0 = Reels.moving(id, to: to, in: $0) } },
-                                  addClips: { addingClips = true })
+                                  addClips: { addingClips = true },
+                                  selectedOther: selectedOtherId,
+                                  selectFreeze: { id in commitName(); selection = .freeze(id) },
+                                  selectMoment: { id in
+                                      commitName(); selection = .moment(id)
+                                      if let m = reel.moments.first(where: { $0.id == id }) { playback.pause(); playback.seek(to: m.time) }
+                                  },
+                                  selectMark: { id in
+                                      commitName(); selection = .drawing(id)
+                                      if let s = Reels.drawing(id, in: reel)?.start { playback.pause(); playback.seek(to: s) }
+                                  })
                     .padding(.horizontal, 24)
                     .padding(.bottom, 32)
             }
@@ -135,25 +164,55 @@ struct FilmDeskReel: View {
             if let n = env["HOOPWISE_FILM_REEL_CLIP"].flatMap(Int.init), reel.clips.indices.contains(n - 1), selected == nil {
                 selected = reel.clips[n - 1].id
             }
+            // HOOPWISE_FILM_REEL_SELECT=freeze|mark|moment selects the first one;
+            // HOOPWISE_FILM_REEL_TOOL=arrow|circle|… picks a tool;
+            // HOOPWISE_FILM_REEL_DRAW=1 draws an arrow at the playhead (pause and draw).
+            if selection == .none, let what = env["HOOPWISE_FILM_REEL_SELECT"] {
+                switch what {
+                case "freeze": if let f = reel.clips.flatMap(\.freezes).first { selection = .freeze(f.id) }
+                case "mark": if let d = reel.clips.flatMap(\.freezes).flatMap(\.drawings).first ?? reel.drawings.first { selection = .drawing(d.id) }
+                case "moment": if let m = reel.moments.first { selection = .moment(m.id) }
+                default: break
+                }
+            }
+            if tool == nil, let t = env["HOOPWISE_FILM_REEL_TOOL"].flatMap(ReelDrawTool.init(rawValue:)) { tool = t }
+            if env["HOOPWISE_FILM_REEL_DRAW"] != nil, !drewDemo {
+                drewDemo = true
+                place(ReelDrawing(kind: .arrow, points: [ReelPoint(0.3, 0.7), ReelPoint(0.5, 0.45), ReelPoint(0.75, 0.3)],
+                                  color: ReelColors.blue, arrow: .pass), reel: reel, timeline: ReelTimeline(reel))
+            }
             #endif
         }
     }
 
-    private func picture(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
+    func picture(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
         let items = Reels.visible(at: playback.time, in: reel, timeline: timeline, editing: !playback.isPlaying)
         let zoom = Reels.zoom(at: playback.time, in: reel, timeline: timeline)
         return GeometryReader { geo in
             ZStack {
-                PlayerSurface(player: playback.player)
-                ReelDrawingOverlay(items: items.filter { $0.drawing.kind != .zoom })
+                ZStack {
+                    PlayerSurface(player: playback.player)
+                    ReelDrawingOverlay(items: items.filter { $0.drawing.kind != .zoom || tool != nil }, selected: selectedDrawingId)
+                }
+                .modifier(ReelZoomModifier(box: tool == nil ? zoom : nil, size: geo.size))
+                .clipped()
+                // Paused: draw with the tool in hand; without one, a click on a
+                // mark selects it, a drag moves it, a click elsewhere plays.
+                if !playback.isPlaying, !reel.clips.isEmpty {
+                    drawingInput(reel, timeline, items: items)
+                }
             }
             .aspectRatio(16 / 9, contentMode: .fit)
             .frame(width: geo.size.width, height: geo.size.height)
-            .modifier(ReelZoomModifier(box: zoom, size: geo.size))
-            .clipped()
             .contentShape(Rectangle())
             .onTapGesture(count: 2) { NSApp.keyWindow?.toggleFullScreen(nil) }
             .onTapGesture { playback.toggle(); chrome.poke(); focused = true }
+            .contextMenu { pictureMenu(reel, timeline) }
+        }
+        .overlay(alignment: .trailing) {
+            if !playback.isPlaying, !reel.clips.isEmpty, showing {
+                toolRail.padding(.trailing, 20).transition(.opacity)
+            }
         }
         .overlay {
             if reel.clips.isEmpty {
@@ -170,7 +229,7 @@ struct FilmDeskReel: View {
         .accessibilityIdentifier("filmDesk.reel.picture")
     }
 
-    private func topBar(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
+    func topBar(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
         let under = FilmDeskReelRules.filmUnder(playback.time, in: reel, timeline: timeline)
             ?? reel.clips.first.flatMap { c in c.filmId.map { ($0, c.start) } }
         return FilmDeskTopBar(title: reel.title,
@@ -201,7 +260,7 @@ struct FilmDeskReel: View {
         }
     }
 
-    private var moreMenu: some View {
+    var moreMenu: some View {
         Menu {
             Button(tr("Add Clips…", "添加片段…")) { addingClips = true }
             Button(tr("Export…", "导出…")) { exporting = true }
@@ -221,7 +280,7 @@ struct FilmDeskReel: View {
         .accessibilityIdentifier("filmDesk.reel.more")
     }
 
-    private func pill(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
+    func pill(_ reel: StudyReel, _ timeline: ReelTimeline) -> some View {
         FilmDeskPill(isPlaying: playback.isPlaying, time: playback.time, duration: playback.duration, speed: nil,
                      togglePlay: { playback.toggle(); chrome.poke() }) {
             if reel.clips.isEmpty {
@@ -254,7 +313,7 @@ struct FilmDeskReel: View {
 
     // MARK: - Cards
 
-    private func clipCard(_ reel: StudyReel, _ timeline: ReelTimeline, index: Int) -> some View {
+    func clipCard(_ reel: StudyReel, _ timeline: ReelTimeline, index: Int) -> some View {
         let clip = reel.clips[index]
         let source = clip.filmId.flatMap { data.studyFilm($0) }
         let sourceLine = (source.map { $0.game != nil ? data.sessionFilmTitle($0, chinese: zh) : $0.title } ?? tr("Film", "录像"))
@@ -323,7 +382,7 @@ struct FilmDeskReel: View {
         .accessibilityIdentifier("filmDesk.reel.card")
     }
 
-    private func renameCard(_ reel: StudyReel) -> some View {
+    func renameCard(_ reel: StudyReel) -> some View {
         FilmDeskCard(kicker: tr("Reel", "剪辑"), trailing: FilmStudy.label(ReelTimeline(reel).duration)) {
             TextField(tr("Title", "标题"), text: Binding(get: { reel.title }, set: { v in data.setReel(reelId) { $0.title = v } }))
                 .textFieldStyle(.plain)
@@ -340,7 +399,7 @@ struct FilmDeskReel: View {
         }
     }
 
-    private func smallButton(_ title: String, key: String?, id: String, action: @escaping () -> Void) -> some View {
+    func smallButton(_ title: String, key: String?, id: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 5) {
                 Text(title)
@@ -358,7 +417,7 @@ struct FilmDeskReel: View {
     // MARK: - Editing (the old editor's rules)
 
     /// Every change goes through here: one undo step, THE writer.
-    private func edit(_ change: (inout StudyReel) -> Void) {
+    func edit(_ change: (inout StudyReel) -> Void) {
         guard let before = reel else { return }
         var after = before
         change(&after)
@@ -369,19 +428,19 @@ struct FilmDeskReel: View {
         data.setReel(reelId) { $0 = after }
     }
 
-    private func stepUndo() {
+    func stepUndo() {
         guard let previous = undo.popLast(), let now = reel else { return }
         redo.append(now)
         data.setReel(reelId) { $0 = previous }
     }
 
-    private func stepRedo() {
+    func stepRedo() {
         guard let next = redo.popLast(), let now = reel else { return }
         undo.append(now)
         data.setReel(reelId) { $0 = next }
     }
 
-    private func commitName() {
+    func commitName() {
         guard let i = selectedIndex, let reel else { return }
         let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard clean != reel.clips[i].name else { return }
@@ -389,21 +448,21 @@ struct FilmDeskReel: View {
         edit { r in if let j = r.clips.firstIndex(where: { $0.id == id }) { r.clips[j].name = clean } }
     }
 
-    private func split(_ reel: StudyReel, _ timeline: ReelTimeline) {
+    func split(_ reel: StudyReel, _ timeline: ReelTimeline) {
         guard let index = timeline.clipIndex(at: playback.time),
               let at = timeline.filmTime(at: playback.time, in: reel) else { return }
         let id = reel.clips[index].id
         edit { $0 = Reels.splitting(id, at: at, in: $0) }
     }
 
-    private func deleteSelected() {
+    func deleteSelected() {
         guard let id = selected else { return }
         edit { $0.clips.removeAll { $0.id == id } }
         selected = nil
         focused = true
     }
 
-    private func toggleLoop(_ reel: StudyReel, _ timeline: ReelTimeline) {
+    func toggleLoop(_ reel: StudyReel, _ timeline: ReelTimeline) {
         if playback.loop != nil { playback.loop = nil; return }
         if let i = selectedIndex, timeline.clipRanges.indices.contains(i) {
             playback.loop = timeline.clipRanges[i]
@@ -413,7 +472,7 @@ struct FilmDeskReel: View {
         if let loop = playback.loop { playback.seek(to: loop.lowerBound); playback.play() }
     }
 
-    private func trimToPlayhead(start: Bool) {
+    func trimToPlayhead(start: Bool) {
         guard let reel, let i = selectedIndex else { return }
         let timeline = ReelTimeline(reel)
         guard timeline.clipIndex(at: playback.time) == i, let t = timeline.filmTime(at: playback.time, in: reel),
@@ -422,7 +481,7 @@ struct FilmDeskReel: View {
         edit { r in if let j = r.clips.firstIndex(where: { $0.id == id }) { r.clips[j].start = next.start; r.clips[j].end = next.end } }
     }
 
-    private func stepClip(forward: Bool) {
+    func stepClip(forward: Bool) {
         guard let reel, !reel.clips.isEmpty else { return }
         let timeline = ReelTimeline(reel)
         let from = selectedIndex ?? timeline.clipIndex(at: playback.time) ?? (forward ? -1 : reel.clips.count)
@@ -434,14 +493,14 @@ struct FilmDeskReel: View {
         playback.seek(to: timeline.clipRanges[to].lowerBound)
     }
 
-    private func voiceURL(_ reel: StudyReel) -> URL? {
+    func voiceURL(_ reel: StudyReel) -> URL? {
         guard reel.voice != nil, data.reelVoiceData(reel.id) != nil else { return nil }
         return ReelVoiceFiles.url(reel: reel.id)
     }
 
     // MARK: - Keys
 
-    private var shortcuts: some View {
+    var shortcuts: some View {
         Group {
             Button("") { if let reel { split(reel, ReelTimeline(reel)) } }.keyboardShortcut("b", modifiers: .command)
             Button("") { stepUndo() }.keyboardShortcut("z", modifiers: .command)
@@ -460,7 +519,7 @@ struct FilmDeskReel: View {
         .opacity(0).accessibilityHidden(true).allowsHitTesting(false)
     }
 
-    private func key(_ press: KeyPress) -> KeyPress.Result {
+    func key(_ press: KeyPress) -> KeyPress.Result {
         chrome.poke()
         guard !nameFocused, !renaming else { return .ignored }
         let repeating = press.phase == .repeat
@@ -472,14 +531,22 @@ struct FilmDeskReel: View {
             }
         }
         guard press.modifiers.subtracting(.shift).isEmpty else { return .ignored }
+        guard !wordsFocused else { return .ignored }
         switch press.key {
         case .escape:
-            if selected != nil { commitName(); selected = nil; return .handled }
+            if tool != nil { tool = nil; return .handled }
+            if selection != .none { commitName(); selection = .none; return .handled }
+            return .ignored
+        case .return:
+            // ↩ on a moment's card goes to it.
+            if case .moment(let id) = selection, let m = reel?.moments.first(where: { $0.id == id }) {
+                playback.pause(); playback.seek(to: m.time); return .handled
+            }
             return .ignored
         case .upArrow: stepClip(forward: false); return .handled
         case .downArrow: stepClip(forward: true); return .handled
         case .delete, .deleteForward:
-            if selected != nil, !repeating { deleteSelected(); return .handled }
+            if selection != .none, !repeating { deleteSelection(); return .handled }
             return .ignored
         default: break
         }
@@ -488,6 +555,16 @@ struct FilmDeskReel: View {
             if !repeating { playback.toggle() }
         case ",": playback.pause(); playback.step(-1)
         case ".": playback.pause(); playback.step(1)
+        case "a", "c", "p", "t", "s":
+            guard !playback.isPlaying, reel?.clips.isEmpty == false else { return .ignored }
+            let pick: ReelDrawTool = ["a": .arrow, "c": .circle, "p": .pen, "t": .text, "s": .spotlight][press.characters] ?? .arrow
+            tool = tool == pick ? nil : pick
+        case "1", "2", "3", "4":
+            guard let id = selectedDrawingId, let reel, Reels.drawing(id, in: reel)?.kind == .arrow,
+                  let n = Int(press.characters) else { return .ignored }
+            setArrow(ReelArrowKind.allCases[n - 1], on: id)
+        case "f": if !repeating, let reel { freezeHere(reel, ReelTimeline(reel)) }
+        case "m": if !repeating { addMoment() }
         case "[": trimToPlayhead(start: true)
         case "]": trimToPlayhead(start: false)
         default: return .ignored

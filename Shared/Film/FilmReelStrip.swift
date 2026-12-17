@@ -22,6 +22,11 @@ struct FilmDeskReelStrip: View {
     let trim: (UUID, Double, Double) -> Void
     let move: (UUID, Int) -> Void
     let addClips: () -> Void
+    /// A freeze, flag or mark bar selected (step 6) — its card opens.
+    var selectedOther: UUID? = nil
+    var selectFreeze: (UUID) -> Void = { _ in }
+    var selectMoment: (UUID) -> Void = { _ in }
+    var selectMark: (UUID) -> Void = { _ in }
 
     static let height: CGFloat = 56
     @State private var trimDrag: (id: UUID, start: Double, end: Double)?
@@ -101,6 +106,7 @@ struct FilmDeskReelStrip: View {
                     if let f = timeline.range(ofFreeze: freeze.id) {
                         RoundedRectangle(cornerRadius: 4)
                             .fill(FilmDeskInk.freeze.opacity(0.85))
+                            .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Color.white, lineWidth: selectedOther == freeze.id ? 2 : 0))
                             .overlay(Text(String(format: "%.1f s", freeze.hold)).font(.system(size: 10, weight: .bold)).foregroundStyle(.black)
                                         .lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 2))
                             .frame(width: max(4, x(f.upperBound) - x(f.lowerBound)), height: Self.height - 26)
@@ -185,8 +191,11 @@ struct FilmDeskReelStrip: View {
             ForEach(reel.drawings) { d in
                 let s = d.start ?? 0, e = d.end ?? (s + 2)
                 Capsule().fill(Color(hex: d.color))
-                    .frame(width: max(4, x(e) - x(s)), height: 3)
-                    .offset(x: x(s), y: -6)
+                    .frame(width: max(4, x(e) - x(s)), height: selectedOther == d.id ? 5 : 3)
+                    .padding(.vertical, 4)
+                    .contentShape(Rectangle())
+                    .offset(x: x(s), y: -10)
+                    .onTapGesture { selectMark(d.id) }
                     .accessibilityIdentifier("filmDesk.reel.markBar")
             }
             ForEach(reel.moments) { m in
@@ -196,9 +205,9 @@ struct FilmDeskReelStrip: View {
                 }
                 .foregroundStyle(.white)
                 .padding(.horizontal, 5).frame(height: 16)
-                .background(Color.black.opacity(0.6), in: Capsule())
+                .background(selectedOther == m.id ? FilmDeskInk.here.opacity(0.5) : Color.black.opacity(0.6), in: Capsule())
                 .offset(x: x(m.time) - 4, y: -26)
-                .onTapGesture { seek(m.time) }
+                .onTapGesture { selectMoment(m.id) }
                 .accessibilityIdentifier("filmDesk.reel.flag")
             }
         }
@@ -254,6 +263,17 @@ struct FilmDeskReelStrip: View {
                 default:
                     if !moved {
                         let at = t(g.location.x)
+                        // A click on a stop opens its card.
+                        for clip in reel.clips {
+                            for f in clip.freezes {
+                                if let r = timeline.range(ofFreeze: f.id), r.contains(at) {
+                                    selectFreeze(f.id)
+                                    seek(r.lowerBound + 0.01)
+                                    moveDrag = nil; dragging = nil
+                                    return
+                                }
+                            }
+                        }
                         let hit = timeline.clipIndex(at: at).flatMap { reel.clips.indices.contains($0) ? reel.clips[$0].id : nil }
                         select(hit)
                         seek(at)

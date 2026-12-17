@@ -9884,6 +9884,34 @@ blue #2563EB do · teal #37C8DC clip (dashed = from the stat sheet) · purple
   reorder or trim by a real mouse, undo, split, Re-trim, the chooser, Send /
   Export from here. Tests: FilmDeskTests (drop, brackets, handle at speed,
   film under the playhead), FilmReelTests.
+- STEP 6 DONE (17 Dec 2026), marking up (HoopwiseMac/Film/
+  FilmDeskReelMarkup.swift, an extension of FilmDeskReel — its state is
+  internal for that). Paused, a TOOL RAIL on the right (52 pt): Arrow A ·
+  Circle C · Pen P · Text T · Spotlight S, then the five inks; Esc puts the
+  tool down, play takes it away. No Select tool: without one, a click on a mark
+  selects it, a drag moves it, a click on empty picture plays; with one, a tap
+  still selects (the shared ReelDrawingInput now calls onSelect for a tap — the
+  iPad / iPhone editor too). PAUSE AND DRAW MAKES THE STOP (Luther's yes, 17
+  Dec 2026): `FilmDeskReelRules.placing` — a stop holding the picture takes the
+  mark; on a moving frame a 2 s stop is made there first; a zoom still plays
+  over the film (2.5 s). F makes an empty stop (the key the old panel printed
+  and never wired); M a moment, named on its card. Selection is ReelSelection
+  (clip / freeze / drawing / moment); the strip's stops, flags and mark bars
+  select. CARDS: a MARK (arrow meaning 1–4, colour, Shows: On the freeze |
+  Over the play — `FilmDeskReelRules.showing` moves it between the stop's list
+  and the reel's timed list —, a text mark's words typed in place (a text mark
+  left empty goes), from / to with Start here / End here, the bin); a STOP
+  (hold − / + in half seconds 0.5–10, its marks in order with ↑ ↓, draws
+  themselves on, Name this moment, the bin); a MOMENT (name, what to look for,
+  Go to ↩, the bin). The picture's right-click menu: the five tools, Line,
+  Zoom In Here, Freeze Here F, Name This Moment M, Split Here ⌘B, Cut a New Clip
+  from This Film…. Same data and the same Reels functions as the old editor, so
+  either opens the other's work. DEBUG HOOPWISE_FILM_REEL_SELECT=freeze|mark|
+  moment, _TOOL=<tool>, _DRAW=1 (an arrow at the playhead). Seen on the Mac demo
+  copy: the rail, a stop's card, a mark's card, a moment's card, pause and draw
+  (a 2 s stop made, the reel 9.4 → 11.4 s). Not seen: drawing with a real mouse,
+  moving a mark, Shows switched on screen (tested), the right-click menu, text
+  marks, an export of a reel marked here. Tests: FilmDeskTests, FilmReelTests.
 - NEXT, in order (L4): · 5 reel build · 6 mark up · 7 voice, send, keys,
   the Film menu, then remove the old Mac windows. KEEP FilmOverviewBar,
   FilmZoomStrip and ReelEditorScreen in step 7: the iPhone's FilmCutScreen and
