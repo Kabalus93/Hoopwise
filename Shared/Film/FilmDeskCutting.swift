@@ -1,0 +1,109 @@
+import Foundation
+
+// THE FILM DESK'S CUTTING RULES (step 2; mockup sheets B2 and L1), pure so the
+// window and the tests read the same thing.
+//
+// The range is an in and an out point, either missing. The ONE ACTION's label
+// is worked out from the range, the film and whether a reel is attached —
+// nothing else (sheet L1, Film view, its first six rows). Marking follows the
+// old cutting window exactly: In drops an Out that would leave under two
+// frames; Out with no In (or an In too close) puts In five seconds earlier.
+// A new clip is the same FilmCut the old window writes.
+
+nonisolated struct FilmDeskRange: Equatable, Sendable {
+    var inPoint: Double?
+    var outPoint: Double?
+
+    var isEmpty: Bool { inPoint == nil && outPoint == nil }
+    /// Both ends set: the card is open.
+    var isClosed: Bool { inPoint != nil && outPoint != nil }
+
+    /// I: the range starts at the playhead.
+    mutating func markIn(at t: Double) {
+        inPoint = t
+        if let out = outPoint, out - t < FilmStudy.shortest { outPoint = nil }
+    }
+
+    /// O: the range closes at the playhead (In 5 s earlier when it has none).
+    mutating func markOut(at t: Double) {
+        if inPoint == nil || (inPoint ?? 0) > t - FilmStudy.shortest { inPoint = max(0, t - 5) }
+        outPoint = t
+    }
+
+    /// A sweep across the strip, either way.
+    mutating func sweep(from a: Double, to b: Double) {
+        inPoint = min(a, b)
+        outPoint = max(a, b)
+    }
+
+    mutating func clear() { inPoint = nil; outPoint = nil }
+
+    /// The range in order and inside the film; nil when under two frames.
+    func valid(duration: Double) -> (start: Double, end: Double)? {
+        guard let a = inPoint, let b = outPoint else { return nil }
+        return FilmStudy.cut(start: a, end: b, duration: duration)
+    }
+}
+
+/// What the one action button says (and does) in Film view.
+nonisolated enum FilmDeskAction: Equatable, Sendable {
+    case markIn, markOut, addClip, addToReel, tooShort
+
+    static func make(range: FilmDeskRange, duration: Double, reelAttached: Bool) -> FilmDeskAction {
+        if range.inPoint == nil && range.outPoint == nil { return .markIn }
+        if range.outPoint == nil { return .markOut }
+        guard range.valid(duration: duration) != nil else { return .tooShort }
+        return reelAttached ? .addToReel : .addClip
+    }
+
+    /// It commits something (drawn in the "do" blue).
+    var commits: Bool { self == .addClip || self == .addToReel }
+
+    func title(chinese: Bool) -> String {
+        switch self {
+        case .markIn: chinese ? "入点" : "Mark In"
+        case .markOut: chinese ? "出点" : "Mark Out"
+        case .addClip: chinese ? "添加片段" : "Add Clip"
+        case .addToReel: chinese ? "加入剪辑" : "Add to the Reel"
+        case .tooShort: chinese ? "太短" : "Too short"
+        }
+    }
+
+    /// The key shown beside the label.
+    var key: String {
+        switch self {
+        case .markIn: "I"
+        case .markOut: "O"
+        case .addClip, .addToReel: "⌘↩"
+        case .tooShort: ""
+        }
+    }
+}
+
+enum FilmDeskCutting {
+    /// While a range is open the strip shows about this many seconds around it,
+    /// so one frame is draggable (sheet B2 ⑥; a starting value).
+    static let zoomSpan: Double = 30
+
+    /// The part of the film the strip shows: the whole film, or — with a closed
+    /// range — about `zoomSpan` seconds around it (wider for a long range),
+    /// kept inside the film.
+    static func window(range: FilmDeskRange, duration: Double) -> ClosedRange<Double> {
+        guard duration > 0 else { return 0...1 }
+        guard let a = range.inPoint, let b = range.outPoint else { return 0...duration }
+        let lo = min(a, b), hi = max(a, b)
+        let span = min(duration, max(zoomSpan, (hi - lo) * 1.4))
+        guard span < duration else { return 0...duration }
+        var start = (lo + hi) / 2 - span / 2
+        start = min(max(0, start), duration - span)
+        return start...(start + span)
+    }
+
+    /// The clip the old cutting window writes for a new range: a fresh id, the
+    /// name trimmed, the range in order, the places and the result.
+    static func newCut(name: String, range: (start: Double, end: Double), tags: [FilmTag], result: FilmResult?,
+                       id: UUID = UUID(), now: Date = Date()) -> FilmCut {
+        FilmCut(id: id, name: name.trimmingCharacters(in: .whitespacesAndNewlines),
+                start: range.start, end: range.end, tags: tags, result: result, createdAt: now)
+    }
+}

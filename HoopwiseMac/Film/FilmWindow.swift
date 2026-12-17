@@ -46,13 +46,21 @@ struct FilmWindow: View {
     @State private var state: LoadState = .opening
     @State private var fullScreen = false
     @FocusState private var focused: Bool
+    // The range being marked and the clip it will be (step 2).
+    @State private var range = FilmDeskRange()
+    @State private var name = ""
+    @State private var tags: [FilmTag] = []
+    @State private var result: FilmResult?
+    @State private var choosingTags = false
+    @FocusState private var nameFocused: Bool
 
     private enum LoadState { case opening, ready, missing }
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var film: StudyFilm? { data.studyFilm(target.film) }
     private var duration: Double { playback.duration > 0 ? playback.duration : (film?.duration ?? 0) }
-    private var showing: Bool { chrome.visible || state != .ready }
+    private var showing: Bool { chrome.visible || state != .ready || range.isClosed }
+    private var action: FilmDeskAction { FilmDeskAction.make(range: range, duration: duration, reelAttached: target.reel != nil) }
 
     var body: some View {
         ZStack {
@@ -67,16 +75,22 @@ struct FilmWindow: View {
             VStack(spacing: 0) {
                 Spacer(minLength: 0)
                 if showing, state == .ready {
-                    pill
-                        .padding(.bottom, 104 - 32 - FilmDeskStrip.height)
-                        .transition(.opacity)
+                    VStack(spacing: 8) {
+                        if range.isClosed { newRangeCard.transition(.opacity.combined(with: .move(edge: .bottom))) }
+                        pill
+                    }
+                    .padding(.bottom, 104 - 32 - FilmDeskStrip.height)
+                    .transition(.opacity)
                 }
-                FilmDeskStrip(duration: duration, time: playback.time, cuts: film?.cutsInOrder ?? [], thin: !showing,
-                              name: { cut in clipName(cut) }) { t in
-                    playback.pause()
-                    playback.seek(to: t)
-                    chrome.poke()
-                }
+                FilmDeskStrip(duration: duration, time: playback.time, cuts: film?.cutsInOrder ?? [], range: range, thin: !showing,
+                              name: { cut in clipName(cut) },
+                              sweeps: { NSEvent.modifierFlags.contains(.option) },
+                              seek: { t in
+                                  playback.pause()
+                                  playback.seek(to: t)
+                                  chrome.poke()
+                              },
+                              setRange: { next in setRange(next) })
                 .padding(.horizontal, 24)
                 .padding(.bottom, 32)
                 .opacity(film == nil ? 0 : 1)
@@ -91,6 +105,14 @@ struct FilmWindow: View {
         .onKeyPress(phases: [.down, .repeat], action: key)
         .onContinuousHover { _ in chrome.poke() }
         .onChange(of: playback.isPlaying) { _, playing in chrome.setPlaying(playing) }
+        .onChange(of: range.isClosed) { _, closed in chrome.pinned = closed }
+        .sheet(isPresented: $choosingTags) { FilmTagPicker(tags: $tags) }
+        .background {
+            // ⌘↩ adds the clip wherever the focus is (the name field too).
+            Button("") { if action.commits { runAction() } }
+                .keyboardShortcut(.return, modifiers: .command)
+                .opacity(0).allowsHitTesting(false)
+        }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEnterFullScreenNotification)) { _ in fullScreen = true }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didExitFullScreenNotification)) { _ in fullScreen = false }
         .task { await load() }
@@ -188,8 +210,64 @@ struct FilmWindow: View {
         FilmDeskPill(isPlaying: playback.isPlaying, time: playback.time, duration: duration, speed: playback.speed,
                      togglePlay: { playback.toggle(); chrome.poke() },
                      setSpeed: { playback.setSpeed($0); chrome.poke() }) {
-            EmptyView()
+            FilmDeskActionButton(action: action, run: runAction)
         }
+    }
+
+    private var newRangeCard: some View {
+        FilmNewRangeCard(name: $name, tags: $tags, result: $result,
+                         length: range.valid(duration: duration).map { $0.end - $0.start },
+                         focus: $nameFocused,
+                         chooseTags: { choosingTags = true },
+                         leaveField: { nameFocused = false; focused = true })
+    }
+
+    // MARK: - Cutting
+
+    private func setRange(_ next: FilmDeskRange) {
+        let opened = !range.isClosed && next.isClosed
+        withAnimation(.easeOut(duration: 0.2)) { range = next }
+        if opened { openCard() }
+    }
+
+    private func openCard() {
+        playback.pause()
+        if name.trimmingCharacters(in: .whitespaces).isEmpty { name = defaultName }
+        // The name is selected for typing, so typing replaces it.
+        DispatchQueue.main.async { nameFocused = true }
+    }
+
+    private var defaultName: String { FilmStudy.defaultName(after: film?.cuts ?? [], chinese: zh) }
+
+    private func runAction() {
+        switch action {
+        case .markIn: setRange({ var r = range; r.markIn(at: playback.time); return r }())
+        case .markOut: setRange({ var r = range; r.markOut(at: playback.time); return r }())
+        case .addClip, .addToReel: addClip()
+        case .tooShort: break
+        }
+        chrome.poke()
+    }
+
+    /// Saved and filed as the old window does; the card closes, the places stay.
+    private func addClip() {
+        guard let valid = range.valid(duration: duration) else { return }
+        let cut = FilmDeskCutting.newCut(name: name, range: valid, tags: tags, result: result)
+        data.saveCut(cut, in: target.film)
+        if let reel = target.reel, let stored = data.studyFilm(target.film), let saved = stored.cut(cut.id) {
+            data.setReel(reel) { $0.clips.append(ReelClip(cut: saved, of: stored)) }
+        }
+        withAnimation(.easeOut(duration: 0.2)) { range.clear() }
+        result = nil
+        name = defaultName
+        nameFocused = false
+        focused = true
+    }
+
+    private func dropRange() {
+        withAnimation(.easeOut(duration: 0.2)) { range.clear() }
+        nameFocused = false
+        focused = true
     }
 
     // MARK: - Keys
@@ -197,8 +275,24 @@ struct FilmWindow: View {
     private func key(_ press: KeyPress) -> KeyPress.Result {
         chrome.poke()
         guard state == .ready, press.modifiers.subtracting(.shift).isEmpty else { return .ignored }
+        if press.key == .escape {
+            if nameFocused { nameFocused = false; focused = true; return .handled }
+            if !range.isEmpty { dropRange(); return .handled }
+            return .ignored
+        }
+        // Letter keys only act when no text field is being typed in (sheet L3).
+        guard !nameFocused else { return .ignored }
         let repeating = press.phase == .repeat
         switch press.characters {
+        case "i": if !repeating { setRange({ var r = range; r.markIn(at: playback.time); return r }()) }
+        case "o": if !repeating { setRange({ var r = range; r.markOut(at: playback.time); return r }()) }
+        case "t" where range.isClosed: choosingTags = true
+        case "1", "2", "3", "4":
+            guard range.isClosed else { return .ignored }
+            if let n = Int(press.characters), n >= 1, n <= FilmResult.allCases.count {
+                let r = FilmResult.allCases[n - 1]
+                result = result == r ? nil : r
+            }
         case " ", "k":
             if repeating { return .handled }
             playback.toggle()
@@ -244,6 +338,7 @@ struct FilmWindow: View {
     private func open(_ asset: AVAsset) async {
         await playback.load(asset)
         playback.pause()
+        name = defaultName
         if let cutId = target.cut, let cut = film?.cut(cutId) {
             playback.seek(to: cut.start)
         } else {
@@ -254,6 +349,36 @@ struct FilmWindow: View {
         #if DEBUG
         // HOOPWISE_FILM_DESK_PLAY=1 starts playing at once (the playing-idle look).
         if ProcessInfo.processInfo.environment["HOOPWISE_FILM_DESK_PLAY"] != nil { playback.play() }
+        // HOOPWISE_FILM_DESK_RANGE=<in>[,<out>] marks a range at launch (no out:
+        // an open range at the playhead); HOOPWISE_FILM_DESK_ADD=1 then adds it
+        // as a clip and prints the saved cut's JSON to stderr.
+        let env = ProcessInfo.processInfo.environment
+        if let spec = env["HOOPWISE_FILM_DESK_RANGE"] {
+            let bits = spec.split(separator: ",").compactMap { Double($0) }
+            if let a = bits.first {
+                playback.seek(to: a)
+                setRange({ var r = range; r.markIn(at: a); return r }())
+                if bits.count > 1 {
+                    playback.seek(to: bits[1])
+                    setRange({ var r = range; r.markOut(at: bits[1]); return r }())
+                }
+            }
+            if env["HOOPWISE_FILM_DESK_ADD"] != nil {
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(2))
+                    tags = [FilmTag(kind: .play, ref: "starter:horns", label: "Horns")]
+                    result = .make
+                    let before = Set(film?.cuts.map(\.id) ?? [])
+                    runAction()
+                    let encoder = JSONEncoder()
+                    encoder.outputFormatting = .sortedKeys
+                    for cut in data.studyFilm(target.film)?.cuts ?? [] where !before.contains(cut.id) {
+                        let json = (try? encoder.encode(cut)).flatMap { String(data: $0, encoding: .utf8) } ?? "?"
+                        FileHandle.standardError.write(Data("filmDesk added \(json)\n".utf8))
+                    }
+                }
+            }
+        }
         #endif
     }
 }

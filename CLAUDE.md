@@ -9777,8 +9777,31 @@ blue #2563EB do · teal #37C8DC clip (dashed = from the stat sheet) · purple
   HOOPWISE_FILM_DESK_PLAY=1 plays at once) and capture by window id
   (`screencapture -l`). HOOPWISE_MAC_SNAPSHOT draws the desk's picture BLACK
   (it misses the AVPlayer layer here) — use screencapture for this window.
-- NEXT, in order (L4): 2 strip and cutting (I / O, sweep, fat ends,
-  self-zoom, the new-range card, the action's first states) · 3 open, Find,
+- STEP 2 DONE (17 Dec 2026), the strip and cutting: Shared/Film/
+  FilmDeskCutting.swift (pure: `FilmDeskRange` markIn / markOut — the old
+  window's rules: O with no In puts In 5 s earlier, I drops an Out under two
+  frames — / sweep; `FilmDeskAction` Mark In · Mark Out · Add Clip · Add to
+  the Reel · Too short; `FilmDeskCutting.window` = ~30 s around a closed range,
+  wider for a long one; `newCut` = the FilmCut the old window writes) and
+  Shared/Film/FilmCards.swift (`FilmDeskCard` 410 pt on the pill, the
+  NEW-RANGE card: name selected for typing, filed under + / T → FilmTagPicker,
+  Make · Miss · TO · Foul 1–4, the length; `FilmDeskActionButton`, blue when
+  it commits). The strip: the range in yellow (open: to the playhead), fat
+  ends to drag (each drag seeks to its frame), in / out times under them, the
+  self-zoom with the whole film as a thin line above, ⌥-drag sweeps a range
+  (a plain drag scrubs), overlapping clips in two lanes. Keys I · O · ⌘↩ (a
+  hidden shortcut, works while typing) · Esc (leaves the name field, then
+  drops the range) · 1–4 · T; letters stand down while the name is typed.
+  Adding: saveCut, + the reel when the window has one; the card closes, the
+  places stay, the name counts on. DEBUG HOOPWISE_FILM_DESK_RANGE=<in>[,<out>]
+  (+ HOOPWISE_FILM_DESK_ADD=1 adds it and prints the cut's JSON to stderr).
+  Seen on the Mac demo copy: Mark Out after In, the card, Add to the Reel →
+  the clip on the strip (JSON as the old window), lanes. Not seen: the
+  self-zoom (the demo film is 12 s; covered by FilmDeskTests), a sweep or an
+  end dragged by a real mouse, the tag picker, Chinese. Stat ticks moved to
+  step 4 (only game films have stats; they open in GameFilmWindow until then).
+  Tests: FilmDeskTests.
+- NEXT, in order (L4): 3 open, Find,
   film details · 4 game film · 5 reel build · 6 mark up · 7 voice, send, keys,
   the Film menu, then remove the old Mac windows. KEEP FilmOverviewBar,
   FilmZoomStrip and ReelEditorScreen in step 7: the iPhone's FilmCutScreen and
