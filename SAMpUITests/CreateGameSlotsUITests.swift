@@ -33,33 +33,35 @@ final class CreateGameSlotsUITests: XCTestCase {
         app.buttons["setup.pool"].tap()
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'All'")).firstMatch.tap()
 
+        // The page scrolls (18 Dec 2026: on the iPhone it would not — the
+        // hold-then-drag gesture sat over the whole page).
+        let formatTop = format.frame.minY
         app.swipeUp()
-        let rosterPlayer = app.buttons.matching(identifier: "setup.roster.player").firstMatch
-        XCTAssertTrue(rosterPlayer.waitForExistence(timeout: 5), "the roster shows players")
-        let rosterBefore = app.buttons.matching(identifier: "setup.roster.player").count
+        XCTAssertLessThan(format.frame.minY, formatTop - 40, "the page scrolled")
+
+        // White's first player and an empty place on the same team, both on
+        // screen (whatever the store holds).
+        let first = app.buttons["setup.slot.1.0"]
+        for _ in 0..<3 where !first.isHittable { app.swipeUp() }
+        XCTAssertTrue(first.waitForExistence(timeout: 5) && first.isHittable, "White has a player on screen")
+        let name = first.label
+        let empty = (1..<12).lazy.map { self.app.staticTexts["setup.slot.1.\($0)"] }.first { $0.exists && $0.isHittable }
+        XCTAssertNotNil(empty, "White has an empty place")
         attach("before")
 
-        // Drag a roster player onto Black's second starter slot.
-        let target = any("setup.slot.0.1")
-        XCTAssertTrue(target.exists)
-        rosterPlayer.press(forDuration: 1.0, thenDragTo: target, withVelocity: .slow, thenHoldForDuration: 0.6)
+        // Drag straight away, no hold first (18 Dec 2026, Luther: "drag to
+        // move"): the player leaves the first place for the empty one.
+        first.press(forDuration: 0.05, thenDragTo: empty!, withVelocity: .slow, thenHoldForDuration: 0.3)
         sleep(1)
-        XCTAssertEqual(app.buttons.matching(identifier: "setup.roster.player").count, rosterBefore - 1, "dropped onto the team")
-        XCTAssertTrue(app.staticTexts["2/3 starters · 0 bench"].waitForExistence(timeout: 3), "Black has two starters")
+        XCTAssertNotEqual(app.buttons["setup.slot.1.0"].label, name, "the player moved out of the first place")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'setup.slot.1.' AND label == %@", name)).firstMatch.exists,
+                      "still on White, in another place")
         attach("dragged")
 
-        // Tap the player: options, move him to the bench.
-        any("setup.slot.0.1").tap()
-        let bench = app.buttons["Move to the bench"]
-        XCTAssertTrue(bench.waitForExistence(timeout: 3), "tap shows options")
+        // A tap still opens the player's options.
+        app.buttons["setup.slot.1.0"].tap()
+        let options = app.buttons.matching(NSPredicate(format: "label IN {'Move to the bench', 'Make a starter', 'Back to the roster'}")).firstMatch
+        XCTAssertTrue(options.waitForExistence(timeout: 3), "tap shows options")
         attach("menu")
-        bench.tap()
-        XCTAssertTrue(app.staticTexts["1/3 starters · 1 bench"].waitForExistence(timeout: 3), "now on the bench")
-
-        // Drag him back to the roster.
-        any("setup.slot.0.3").press(forDuration: 1.0, thenDragTo: rosterPlayer, withVelocity: .slow, thenHoldForDuration: 0.6)
-        sleep(1)
-        XCTAssertEqual(app.buttons.matching(identifier: "setup.roster.player").count, rosterBefore, "back in the roster")
-        attach("after")
     }
 }

@@ -2,10 +2,11 @@
 import Foundation
 
 /// A demo team to look at the stat cards with (16 Dec 2026): "Riverside
-/// Coaches" — the sample season's two coaches and six of its athletes — with
-/// five practices of 3v3, three of 5v5 and three Game Days against opponents
-/// (3v3), spread over the last four weeks. DEMO STORE ONLY; fixed ids;
-/// HOOPWISE_DEMO_TEAM=1 writes it once, =clear removes it.
+/// Coaches" — the sample season's two coaches and eight of its athletes (ten,
+/// so the 5v5 practices are five a side) — with practices of 3v3 and 5v5 and
+/// three Game Days against opponents (3v3), spread over the last four weeks.
+/// DEMO STORE ONLY; fixed ids; HOOPWISE_DEMO_TEAM=1 writes it once (again
+/// when the stored team is an older, smaller one), =clear removes it.
 enum TeamStatsDemo {
     private static func id(_ n: Int) -> UUID { UUID(uuidString: String(format: "5A301E00-0000-4000-9000-%012d", n))! }
     static let teamId = id(1)
@@ -14,7 +15,10 @@ enum TeamStatsDemo {
     static func run(_ dm: DataManager) {
         guard ScreenshotStore.isActive, let mode = ProcessInfo.processInfo.environment["HOOPWISE_DEMO_TEAM"] else { return }
         if mode == "clear" { remove(dm); return }
-        guard !dm.teams.contains(where: { $0.id == teamId }) else { return }
+        if let team = dm.teams.first(where: { $0.id == teamId }) {
+            guard team.playerIds != members else { return }
+            remove(dm)   // an older demo team (eight people: its "5v5" was 4v4)
+        }
         write(dm)
     }
 
@@ -24,18 +28,20 @@ enum TeamStatsDemo {
         if let team = dm.teams.first(where: { $0.id == teamId }) { dm.deleteTeam(team) }
     }
 
+    static let members = SampleSeason.coachIds + Array(SampleSeason.studentIds.prefix(8))
+
     /// How much each member scores, passes, rebounds and defends, 0…1.
     private static let profiles: [(scoring: Double, passing: Double, boards: Double, defense: Double)] = [
         (0.9, 0.5, 0.5, 0.4), (0.5, 0.9, 0.3, 0.6),          // the two coaches
         (0.7, 0.3, 0.4, 0.4), (0.3, 0.7, 0.3, 0.5), (0.4, 0.3, 0.9, 0.7),
         (0.3, 0.4, 0.4, 0.3), (0.6, 0.6, 0.5, 0.5), (0.2, 0.3, 0.6, 0.8),
+        (0.5, 0.4, 0.7, 0.6), (0.4, 0.5, 0.3, 0.4),
     ]
 
     @MainActor
     private static func write(_ dm: DataManager) {
-        let members = SampleSeason.coachIds + Array(SampleSeason.studentIds.prefix(6))
         let present = members.filter { m in dm.staffCoaches.contains { $0.id == m } || dm.students.contains { $0.id == m } }
-        guard present.count >= 6 else { return }
+        guard present.count == members.count else { return }
         dm.addTeam(Team(id: teamId, name: "Riverside Coaches", shortName: "RVC", colorHex: "#E94560",
                         playerIds: members, coachId: SampleSeason.coachIds[0], coachName: "Marcus Lee",
                         homeVenue: "Riverside Court"))
@@ -58,7 +64,7 @@ enum TeamStatsDemo {
             }
             var intent = SessionCreation.Intent(group: .unassigned, start: start, durationMinutes: 90, status: .completed)
             intent.sessionType = opponent == nil ? .teamPractice : .game
-            intent.roster = Array(SampleSeason.studentIds.prefix(6))
+            intent.roster = Array(SampleSeason.studentIds.prefix(8))
             intent.curriculum = curriculum
             var session = dm.createSession(intent).session
             if opponent != nil {
@@ -88,8 +94,7 @@ enum TeamStatsDemo {
     }
 
     private static func profile(_ p: UUID) -> (scoring: Double, passing: Double, boards: Double, defense: Double) {
-        let all = SampleSeason.coachIds + Array(SampleSeason.studentIds.prefix(6))
-        return profiles[all.firstIndex(of: p) ?? 0]
+        return profiles[members.firstIndex(of: p) ?? 0]
     }
 
     private static func pick(_ ids: [UUID], _ dice: inout Dice, weight: (UUID) -> Double) -> UUID {

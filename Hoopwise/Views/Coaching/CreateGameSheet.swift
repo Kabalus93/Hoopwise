@@ -1,5 +1,6 @@
 import SwiftUI
 import Combine
+import UIKit.UIGestureRecognizerSubclass
 
 // MARK: - Create Game Sheet
 /// Native-Form layout for creating an in-session scrimmage game.
@@ -40,12 +41,7 @@ struct CreateGameSheet: View {
     /// drawn depends on them; only the carry reads them.
     @State private var geometry = CarryGeometry()
     @State private var scrollPosition = ScrollPosition()
-    /// The hold began on no player: ignore the rest of this gesture.
-    @State private var carryMissed = false
     @State private var liftTick = 0
-    /// True while a carry gesture is under way; going false with a player
-    /// still carried means the gesture was cancelled — put it back.
-    @GestureState private var carryGestureActive = false
     /// When a carry last ended — the Button under it must not open options.
     @State private var carryEndedAt = Date.distantPast
     @State private var dropTick = 0
@@ -179,7 +175,11 @@ struct CreateGameSheet: View {
               .frame(maxWidth: 860)
               .frame(maxWidth: .infinity)
               .coordinateSpace(name: Self.space)
-              .simultaneousGesture(pageCarryGesture)
+              // Where the content is on screen, so the carry's touches
+              // (UIKit, in the content's own points) meet the targets'
+              // screen frames.
+              .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { [geometry] in geometry.contentFrame = $0 }
+              .background(carryTouches)
               .onPreferenceChange(TargetFrameKey.self) { [geometry] in geometry.frames = $0 }
             }
             .scrollPosition($scrollPosition)
@@ -204,12 +204,6 @@ struct CreateGameSheet: View {
             }
             .onScrollGeometryChange(for: CGFloat.self) { max(0, $0.contentSize.height + $0.contentInsets.top + $0.contentInsets.bottom - $0.containerSize.height) } action: { [geometry] _, v in geometry.maxScroll = v }
             .onReceive(edgeTimer) { _ in scrollWhileCarrying() }
-            .onChange(of: carryGestureActive) { _, active in
-                if !active {
-                    carryMissed = false
-                    if carrying != nil { finishCarry(false) }
-                }
-            }
             .sensoryFeedback(.impact(weight: .medium), trigger: liftTick)
             .sensoryFeedback(.impact(weight: .light), trigger: dropTick)
             .sensoryFeedback(.selection, trigger: dropTargetKey)
@@ -989,7 +983,7 @@ struct CreateGameSheet: View {
         beforeBalance = nil
     }
 
-    /// One slot of a team: a player (tap = options; press, hold and carry
+    /// One slot of a team: a player (tap = options; drag to carry
     /// to move) or an empty place.
     @ViewBuilder
     private func slot(teamIndex: Int, position: Int, playerId: UUID?, color: Color, starter: Bool) -> some View {
@@ -1250,8 +1244,8 @@ struct CreateGameSheet: View {
     //
     // 21 Nov 2026, Luther: the system drag and drop crashed on the court —
     // its preview is rendered outside the page (no data for the photo) and
-    // the drop wrote the teams while the page redrew. Now: press and hold
-    // lifts the player (a bump), it follows the finger above everything,
+    // the drop wrote the teams while the page redrew. Now: a drag that starts on a player
+    // lifts it (a bump) and it follows the finger above everything,
     // the slot under it swells, letting go drops it — on a player = swap, on
     // an empty slot or a team row = join, on the roster = off the team;
     // anywhere else = back where it was. The page scrolls near its edges.
@@ -1259,39 +1253,44 @@ struct CreateGameSheet: View {
 
     fileprivate func isCarrying(_ pid: UUID) -> Bool { carrying?.pid == pid }
 
-    /// ONE carry gesture for the whole page (a gesture on each player broke:
-    /// when a drop swapped players, the slot's still-running gesture picked
-    /// up the newcomer). Hold 0.3 s on a player, then move. It runs
-    /// alongside everything — the players' Buttons still take a tap, and a
-    /// swipe that moves before the hold completes still scrolls the page.
-    fileprivate var pageCarryGesture: some Gesture {
-        // A finger that MOVES is scrolling: only a hold that stays put lifts
-        // a player (0.35 s within 6 pt — it was 0.3 s within 10, and on a
-        // page full of players a scroll that began slowly lifted one).
-        LongPressGesture(minimumDuration: 0.35, maximumDistance: 6)
-            .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
-            .updating($carryGestureActive) { _, active, _ in active = true }
-            .onChanged { value in
-                guard case .second(true, let drag?) = value else { return }
-                if carrying == nil {
-                    guard !carryMissed else { return }
-                    // Whose photo is under the finger where the hold began?
-                    guard let hit = geometry.frames.first(where: { $0.key.hasPrefix("p.") && $0.value.contains(drag.startLocation) }),
-                          let pid = UUID(uuidString: String(hit.key.dropFirst(2))) else {
-                        carryMissed = true
-                        return
-                    }
-                    optionsFor = nil
-                    withAnimation(.snappy(duration: 0.2)) { carrying = (pid, drag.location) }
-                    liftTick += 1
-                    dropTargetKey = target(at: drag.location)
-                } else {
-                    carrying?.at = drag.location
-                    let k = target(at: drag.location)
-                    if k != dropTargetKey { dropTargetKey = k }
-                }
-            }
-            .onEnded { _ in finishCarry(true) }
+    /// ONE carry for the whole page (a gesture on each player broke: when a
+    /// drop swapped players, the slot's still-running gesture picked up the
+    /// newcomer). DRAG TO MOVE (18 Dec 2026, Luther: "I don't want to have
+    /// to hold to then being able to drag … drag to move", and the page
+    /// would not scroll on the iPhone): a finger that lands on a player and
+    /// moves carries it at once; a finger that lands anywhere else scrolls.
+    /// It is a UIKit recognizer on the page's own scroll view, which waits
+    /// for it — it gives up the moment a touch starts off a player, so
+    /// scrolling never waits. The SwiftUI hold-then-drag that was here sat
+    /// as a simultaneous gesture on the whole scroll content and kept the
+    /// scroll view from scrolling.
+    private var carryTouches: some View {
+        PlayerCarryTouches(
+            toScreen: { [geometry] p in CGPoint(x: p.x + geometry.contentFrame.minX, y: p.y + geometry.contentFrame.minY) },
+            canStart: { [geometry] p in geometry.player(at: p) != nil },
+            onChange: { phase, p in carry(phase, at: p) }
+        )
+    }
+
+    private func carry(_ phase: PlayerCarryTouches.Phase, at p: CGPoint) {
+        switch phase {
+        case .began(let start):
+            guard let pid = geometry.player(at: start) else { return }
+            optionsFor = nil
+            geometry.carryStart = start
+            withAnimation(.snappy(duration: 0.2)) { carrying = (pid, p) }
+            liftTick += 1
+            dropTargetKey = target(at: p)
+        case .moved:
+            guard carrying != nil else { return }
+            carrying?.at = p
+            let k = target(at: p)
+            if k != dropTargetKey { dropTargetKey = k }
+        case .ended:
+            finishCarry(true)
+        case .cancelled:
+            finishCarry(false)
+        }
     }
 
     /// The drop target under a point: a slot first, then a team row, then
@@ -1335,6 +1334,9 @@ struct CreateGameSheet: View {
     /// the carried player.
     private func scrollWhileCarrying() {
         guard let c = carrying, geometry.scrollFrame.height > 0, geometry.visibleRect.height > 0 else { return }
+        // A player picked up near an edge does not set the page moving
+        // until the finger has gone somewhere.
+        guard hypot(c.at.x - geometry.carryStart.x, c.at.y - geometry.carryStart.y) > 24 else { return }
         let edge: CGFloat = 90, step: CGFloat = 14
         var y = geometry.visibleRect.minY
         if c.at.y < geometry.scrollFrame.minY + edge { y -= step } else if c.at.y > geometry.scrollFrame.maxY - edge { y += step }
@@ -1919,6 +1921,185 @@ private final class CarryGeometry {
     var visibleRect: CGRect = .zero
     var scrollFrame: CGRect = .zero
     var maxScroll: CGFloat = 0
+    /// The page content's frame on screen, and where the carry began.
+    var contentFrame: CGRect = .zero
+    var carryStart: CGPoint = .zero
+
+    /// The player whose photo is under a screen point.
+    func player(at p: CGPoint) -> UUID? {
+        guard let hit = frames.first(where: { $0.key.hasPrefix("p.") && $0.value.contains(p) }) else { return nil }
+        return UUID(uuidString: String(hit.key.dropFirst(2)))
+    }
+}
+
+/// The page's carry, in UIKit. A probe behind the page content finds the
+/// scroll view around it and adds `PlayerCarryRecognizer` there; the scroll
+/// view's own pan waits for it to fail. Points are reported on SCREEN (the
+/// space the drop targets measure in): the touch in the content's points
+/// plus the content's frame on screen.
+private struct PlayerCarryTouches: UIViewRepresentable {
+    enum Phase { case began(start: CGPoint), moved, ended, cancelled }
+    /// A point in the content's own points → on screen.
+    var toScreen: (CGPoint) -> CGPoint
+    var canStart: (CGPoint) -> Bool
+    var onChange: (Phase, CGPoint) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> Probe {
+        let probe = Probe()
+        probe.coordinator = context.coordinator
+        probe.isUserInteractionEnabled = false
+        probe.backgroundColor = .clear
+        return probe
+    }
+
+    func updateUIView(_ uiView: Probe, context: Context) {
+        context.coordinator.toScreen = toScreen
+        context.coordinator.canStart = canStart
+        context.coordinator.onChange = onChange
+    }
+
+    static func dismantleUIView(_ uiView: Probe, coordinator: Coordinator) {
+        coordinator.uninstall()
+    }
+
+    final class Probe: UIView {
+        weak var coordinator: Coordinator?
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if window == nil { coordinator?.uninstall() } else { coordinator?.install(from: self) }
+        }
+    }
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        var toScreen: (CGPoint) -> CGPoint = { $0 }
+        var canStart: (CGPoint) -> Bool = { _ in false }
+        var onChange: (Phase, CGPoint) -> Void = { _, _ in }
+        private weak var probe: UIView?
+        private weak var scrollView: UIScrollView?
+        private lazy var recognizer: PlayerCarryRecognizer = {
+            let r = PlayerCarryRecognizer(target: self, action: #selector(handle(_:)))
+            r.delaysTouchesEnded = false
+            r.delegate = self
+            r.canStart = { [weak self] p in
+                guard let self, let screen = self.screen(p) else { return false }
+                return self.canStart(screen)
+            }
+            return r
+        }()
+
+        func install(from probe: UIView) {
+            self.probe = probe
+            var view = probe.superview
+            while let current = view, !(current is UIScrollView) { view = current.superview }
+            guard let scroll = view as? UIScrollView, scroll !== scrollView else { return }
+            uninstall()
+            scroll.addGestureRecognizer(recognizer)
+            scroll.panGestureRecognizer.require(toFail: recognizer)
+            scrollView = scroll
+        }
+
+        /// SwiftUI's own gestures on the player (its Button's press starts at
+        /// touch-down) would otherwise knock the carry out before it moves.
+        /// Never alongside the page's scroll: that one waits for the carry.
+        func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                               shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
+            other !== scrollView?.panGestureRecognizer
+        }
+
+        func uninstall() {
+            scrollView?.removeGestureRecognizer(recognizer)
+            scrollView = nil
+        }
+
+        /// A point in the window → the same point on SCREEN as SwiftUI
+        /// measures it: through the probe, which fills the page content.
+        private func screen(_ windowPoint: CGPoint) -> CGPoint? {
+            guard let probe, let window = probe.window else { return nil }
+            return toScreen(probe.convert(windowPoint, from: window))
+        }
+
+        @objc private func handle(_ r: PlayerCarryRecognizer) {
+            guard let p = screen(r.windowPoint) else { return }
+            switch r.state {
+            case .began:
+                onChange(.began(start: screen(r.windowStart) ?? p), p)
+            case .changed: onChange(.moved, p)
+            case .ended: onChange(.ended, p)
+            case .cancelled, .failed: onChange(.cancelled, p)
+            default: break
+            }
+        }
+    }
+}
+
+/// A drag that belongs to a player from the first touch: it fails at once
+/// when the touch does not start on a player (so the page scrolls without
+/// waiting), and begins after 4 pt of movement — before the scroll view's
+/// own pan would. A tap without movement fails, so the player's Button
+/// still opens its options.
+///
+/// TWO FINGERS SCROLL (18 Dec 2026, Luther: "on iPhone and iPad it scrolls 2
+/// times out of ten when using 2 fingers"). The fingers of a two-finger
+/// swipe land a few milliseconds apart: the first, on a player, was taken
+/// for a carry and the second was ignored — and the page's pan, which waits
+/// for this recognizer to fail, never started. Now a second finger before
+/// the carry has begun fails it, so the page scrolls. (The simulator scrolls
+/// with the trackpad — no touches — which is why it looked fine there.)
+private final class PlayerCarryRecognizer: UIGestureRecognizer {
+    var canStart: (CGPoint) -> Bool = { _ in false }
+    private(set) var windowStart: CGPoint = .zero
+    private var touch: UITouch?
+    var windowPoint: CGPoint { touch?.location(in: nil) ?? windowStart }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+        if touch != nil {
+            // A second finger before the carry began: it's a scroll.
+            if state == .possible { state = .failed; return }
+            for t in touches { ignore(t, for: event) }
+            return
+        }
+        guard touches.count == 1, let t = touches.first else { state = .failed; return }
+        let p = t.location(in: nil)
+        guard canStart(p) else { state = .failed; return }
+        touch = t
+        windowStart = p
+    }
+
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {
+        guard let t = touch, touches.contains(t) else { return }
+        let p = t.location(in: nil)
+        switch state {
+        case .possible:
+            // More than one finger down (they landed together): a scroll.
+            if activeTouches(event) > 1 { state = .failed; return }
+            if hypot(p.x - windowStart.x, p.y - windowStart.y) >= 4 { state = .began }
+        case .began, .changed:
+            state = .changed
+        default: break
+        }
+    }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) {
+        guard let t = touch, touches.contains(t) else { return }
+        state = (state == .began || state == .changed) ? .ended : .failed
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) {
+        guard let t = touch, touches.contains(t) else { return }
+        state = (state == .began || state == .changed) ? .cancelled : .failed
+    }
+
+    override func reset() {
+        super.reset()
+        touch = nil
+    }
+
+    /// Fingers on the glass in this event (ended / cancelled ones left out).
+    private func activeTouches(_ event: UIEvent) -> Int {
+        (event.allTouches ?? []).filter { $0.phase != .ended && $0.phase != .cancelled }.count
+    }
 }
 
 private struct TargetFrameKey: PreferenceKey {
@@ -1939,7 +2120,7 @@ private extension View {
         })
     }
 
-    /// Press, hold and carry this player; the original fades while carried.
+    /// Drag this player to carry it; the original fades while carried.
     func carryable(_ pid: UUID, in sheet: CreateGameSheet) -> some View {
         opacity(sheet.isCarrying(pid) ? 0.0 : 1)
             .dropTarget("p.\(pid)")
