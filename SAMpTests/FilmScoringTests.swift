@@ -1,0 +1,134 @@
+import XCTest
+@testable import Hoopwise
+
+/// Scoring a game from film (18 Dec 2026): stats, substitutions and the game
+/// clock on video time; the game rebuilt in video order whatever order they
+/// were logged in.
+@MainActor
+final class FilmScoringTests: XCTestCase {
+    private let start = Date(timeIntervalSince1970: 1_800_000_000)
+    private let blue = UUID(), white = UUID()
+    private let a = UUID(), b = UUID(), bench = UUID(), c = UUID()
+
+    /// Blue: A on the floor, B on the floor, the bench player waiting; White: C.
+    private func game(periods: GamePeriods? = nil) -> SessionGame {
+        var x = GameTeam(id: blue, name: "Blue", colorHex: "#2F6FED", playerIds: [a, b, bench])
+        x.starters = 2
+        var y = GameTeam(id: white, name: "White", colorHex: "#FFFFFF", playerIds: [c])
+        y.starters = 1
+        var g = SessionGame(sessionId: UUID(), gameType: .twoTeam, teams: [x, y], status: .ready)
+        g.activeTeamIds = [blue, white]
+        g.periods = periods
+        return FilmScoring.begin(g, filmId: UUID(), start: start)
+    }
+
+    private func basket(_ player: UUID, _ team: UUID, _ n: Int = 2) -> GameStatAction {
+        GameStatAction(playerId: player, teamId: team, kind: .points(n))
+    }
+
+    func testStatsLoggedOutOfOrderAreReplayedInVideoOrder() throws {
+        var g = game()
+        g = FilmScoring.logging(basket(a, blue), at: 40, basketValue: 2, to: g)
+        g = FilmScoring.logging(basket(c, white, 3), at: 10, basketValue: 2, to: g)   // scrubbed back
+        XCTAssertEqual(g.score(for: blue), 2)
+        XCTAssertEqual(g.score(for: white), 3)
+        let record = try XCTUnwrap(g.film)
+        XCTAssertEqual(g.events?.map { FilmScoring.time(of: $0, in: record) }, [10, 40], "stored in video order")
+        let at20 = FilmScoring.state(g, at: 20)
+        XCTAssertEqual(at20.score(for: white), 3)
+        XCTAssertEqual(at20.score(for: blue), 0, "the board shows the game at that moment")
+        XCTAssertEqual(g.stats(for: a)?.points, 2)
+    }
+
+    func testTheClockRunsOnVideoTimeAndMinutesFollowTheSubs() throws {
+        var g = game()
+        g.film = FilmScoring.togglingClock(g.film!, at: 0)       // start at 0:00
+        g.film = FilmScoring.togglingClock(g.film!, at: 60)      // stop at 1:00 (a timeout)
+        g.film = FilmScoring.togglingClock(g.film!, at: 100)     // start again
+        g.film = FilmScoring.togglingClock(g.film!, at: 130)     // stop
+        g = FilmScoring.rebuilt(g)
+        XCTAssertEqual(FilmScoring.gameClock(at: 80, in: g.film!), 60, "stopped through the timeout")
+        XCTAssertTrue(FilmScoring.isRunning(at: 110, in: g.film!))
+        XCTAssertFalse(FilmScoring.isRunning(at: 70, in: g.film!))
+
+        // The bench player comes on for A at 0:30.
+        let shown = FilmScoring.state(g, at: 30)
+        var board = shown
+        board.substitute(in: bench, out: a, team: blue, onCourt: 2)
+        g = FilmScoring.applying(board: board, shown: shown, to: g, at: 30)
+        XCTAssertEqual(g.film?.subs.count, 1)
+        XCTAssertEqual(g.secondsOnCourt?[a], 30, "on until the sub")
+        XCTAssertEqual(g.secondsOnCourt?[bench], 30 + 30, "the rest of the first run and the whole second")
+        XCTAssertEqual(g.secondsOnCourt?[b], 90)
+        XCTAssertEqual(g.clockSeconds, 90)
+        XCTAssertTrue(g.subbedIds.contains(bench))
+        XCTAssertEqual(FilmScoring.state(g, at: 10).floorPlayers[a], blue, "before the sub, A is on")
+        XCTAssertNil(FilmScoring.state(g, at: 45).floorPlayers[a])
+    }
+
+    func testPlusMinusGoesToTheFloorOfThatMoment() {
+        var g = game()
+        let shown = FilmScoring.state(g, at: 30)
+        var board = shown
+        board.substitute(in: bench, out: a, team: blue, onCourt: 2)
+        g = FilmScoring.applying(board: board, shown: shown, to: g, at: 30)
+        g = FilmScoring.logging(basket(b, blue), at: 20, basketValue: 2, to: g)     // A still on
+        g = FilmScoring.logging(basket(c, white), at: 40, basketValue: 2, to: g)    // the bench player on
+        XCTAssertEqual(g.plusMinus?[a], 2)
+        XCTAssertEqual(g.plusMinus?[bench], -2)
+        XCTAssertEqual(g.plusMinus?[b], 0)
+        XCTAssertEqual(g.plusMinus?[c], 0)
+    }
+
+    func testAStealDraggedToTheOpponentAndUndo() {
+        var g = game()
+        var steal = GameStatAction(playerId: c, teamId: white, kind: .steal)
+        steal.counterpartId = a; steal.counterpartTeamId = blue
+        g = FilmScoring.logging(steal, at: 15, basketValue: 2, to: g)
+        XCTAssertEqual(g.stats(for: c)?.steals, 1)
+        XCTAssertEqual(g.stats(for: a)?.turnovers, 1)
+        g = FilmScoring.undoing(.stat(steal.basketId), in: g)
+        XCTAssertNil(g.events)
+        XCTAssertEqual(g.stats(for: a)?.turnovers ?? 0, 0)
+    }
+
+    func testAnOpponentPadsPointsAreKeptOnVideoTime() {
+        var x = GameTeam(id: blue, name: "Us", colorHex: "#2F6FED", playerIds: [a, b])
+        x.starters = 2
+        let pad = GameTeam(id: white, name: "Them", colorHex: "#FFFFFF", playerIds: [])
+        var g = SessionGame(sessionId: UUID(), gameType: .twoTeam, teams: [x, pad], status: .ready)
+        g.activeTeamIds = [blue, white]
+        g = FilmScoring.begin(g, filmId: UUID(), start: start)
+        let shown = FilmScoring.state(g, at: 50)
+        var board = shown
+        board.teamScores[white] = 3
+        g = FilmScoring.applying(board: board, shown: shown, to: g, at: 50)
+        XCTAssertEqual(g.score(for: white), 3)
+        XCTAssertEqual(g.plusMinus?[a], -3)
+        XCTAssertEqual(FilmScoring.state(g, at: 40).score(for: white), 0)
+    }
+
+    func testQuartersByTimeEndWhereTheClockReachesThem() throws {
+        var g = game(periods: GamePeriods(mode: .time, count: 4, minutes: 1))
+        g.film = FilmScoring.togglingClock(g.film!, at: 0)
+        g.film = FilmScoring.togglingClock(g.film!, at: 100)
+        g = FilmScoring.logging(basket(a, blue), at: 30, basketValue: 2, to: g)
+        g = FilmScoring.logging(basket(c, white), at: 80, basketValue: 2, to: g)
+        XCTAssertEqual(g.events?.map(\.period), [1, 2])
+        XCTAssertEqual(g.quarterEnds?.first?.quarter, 1)
+        XCTAssertEqual(g.quarterEnds?.first?.scores[blue], 2)
+        XCTAssertEqual(FilmScoring.moment(whenClockReaches: 60, in: g.film!, openEnd: 100), 60)
+        XCTAssertEqual(FilmScoring.clockLabel(g, at: 80, chinese: false), "Q2 · 0:40")
+    }
+
+    func testTheRecordRoundTripsInTheGamesJSONAndOldGamesDecode() throws {
+        var g = game()
+        g.film = FilmScoring.togglingClock(g.film!, at: 5)
+        let data = try JSONEncoder().encode(g)
+        let back = try JSONDecoder().decode(SessionGame.self, from: data)
+        XCTAssertEqual(back.film, g.film)
+        let plain = SessionGame(sessionId: UUID())
+        let json = String(data: try JSONEncoder().encode(plain), encoding: .utf8)!
+        XCTAssertFalse(json.contains("\"film\""), "written only on a game scored from film")
+    }
+}

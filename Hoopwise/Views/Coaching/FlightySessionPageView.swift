@@ -42,6 +42,14 @@ struct FlightySessionPageView: View {
     /// not a sheet: the page's focus state (the reminder line's options, the
     /// notes' save on leaving the editor) does not reach a sheet.
     @State private var notesExpanded = false
+    /// Score a game from film: the start sheet, a new game being set up for
+    /// a film, and the screen.
+    @State private var showingFilmScoreStart = false
+    @State private var newGameForFilm: UUID?
+    @State private var gamesBeforeNewGame: Set<UUID> = []
+    @State private var filmScoring: FilmScoringTarget?
+    @State private var filmGameWrites = LiveGameWrites()
+    @State private var lastFilmForNewGame: UUID?
     /// This device films the session (the game camera, 17 Dec 2026).
     @State private var showingGameCamera = false
     @State private var showingSkipSheet = false
@@ -623,6 +631,32 @@ struct FlightySessionPageView: View {
         }
         .makeUpOfferAlert()
         .mediaUndoToast()
+        .sheet(isPresented: $showingFilmScoreStart) {
+            FilmScoreStartSheet(session: session) { filmId, gameId in
+                if let gameId {
+                    startFilmScoring(filmId: filmId, gameId: gameId)
+                } else {
+                    gamesBeforeNewGame = Set(session.games.map(\.id))
+                    newGameForFilm = filmId
+                }
+            }
+            .environmentObject(dataManager)
+        }
+        .fullScreenCover(isPresented: Binding(get: { newGameForFilm != nil }, set: { if !$0 { newGameForFilm = nil } }),
+                         onDismiss: {
+            // The game just set up is scored from the film.
+            guard let filmId = newGameForFilm ?? lastFilmForNewGame else { return }
+            if let created = session.games.first(where: { !gamesBeforeNewGame.contains($0.id) }) {
+                startFilmScoring(filmId: filmId, gameId: created.id)
+            }
+        }) {
+            CreateGameSheet(session: $session, enrolledStudents: enrolledStudents + guestCoaches,
+                            programColor: programColor, onSave: saveSession)
+                .onAppear { lastFilmForNewGame = newGameForFilm }
+        }
+        .fullScreenCover(item: $filmScoring, onDismiss: { filmGameWrites.flush() }) { target in
+            filmScoringScreen(target)
+        }
         .sheet(isPresented: $showingSessionVersions) {
             SessionVersionsSheet(sessionId: session.id, students: dataManager.students)
         }
@@ -3396,7 +3430,40 @@ struct FlightySessionPageView: View {
     private var mediaTab: some View {
         SessionMediaTab(session: session, canEdit: accessMode.canEdit,
                         onRecord: { showingGameCamera = true },
-                        onFilePhotos: { showingClassPhotos = true })
+                        onFilePhotos: { showingClassPhotos = true },
+                        onScoreFromFilm: { showingFilmScoreStart = true },
+                        onContinueFilmScore: { filmScoring = $0 })
+    }
+
+    /// Scoring a game from film (18 Dec 2026 — FilmScoringScreen.swift): the
+    /// game's binding into the session, written through the live game's
+    /// batcher (only that game's entry changes).
+    @ViewBuilder
+    private func filmScoringScreen(_ target: FilmScoringTarget) -> some View {
+        if let index = session.games.firstIndex(where: { $0.id == target.gameId }),
+           let film = dataManager.studyFilm(target.filmId) {
+            FilmScoringScreen(
+                game: Binding(get: { session.games[index] }, set: { updated in
+                    session.games[index] = updated
+                    filmGameWrites.schedule(updated, sessionId: session.id, dataManager: dataManager)
+                }),
+                film: film,
+                students: enrolledStudents + guestCoaches)
+            .environmentObject(dataManager)
+        }
+    }
+
+    /// The film and game chosen: a game not yet set up for film is started
+    /// on it (its lineups now = the film's first second).
+    private func startFilmScoring(filmId: UUID, gameId: UUID) {
+        guard let index = session.games.firstIndex(where: { $0.id == gameId }),
+              let film = dataManager.studyFilm(filmId) else { return }
+        if session.games[index].film?.filmId != filmId {
+            let start = film.game?.effectiveStart ?? session.startTime
+            session.games[index] = FilmScoring.begin(session.games[index], filmId: filmId, start: start)
+            dataManager.updateSessionGame(inSessionId: session.id, game: session.games[index])
+        }
+        filmScoring = FilmScoringTarget(filmId: filmId, gameId: gameId)
     }
 
     /// One card at the foot of the Plan: the notes' first line and the open

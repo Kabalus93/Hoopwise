@@ -1,4 +1,6 @@
 import SwiftUI
+import PhotosUI
+import Photos
 
 // THE SESSION'S MEDIA ON THE MAC (18 Dec 2026, Luther: "change the Note tab …
 // into Media tab … a complete one stop tab for media"). The Notes tab became
@@ -19,6 +21,10 @@ struct SessionMediaPane: View {
     @State private var selection: Set<MediaPick> = []
     @State private var confirming = false
     @State private var opened: Opened?
+    /// Score a game from film (18 Dec 2026): pick the film and the game;
+    /// a new game is set up first.
+    @State private var startingFilmScore = false
+    @State private var newGameFilm: UUID?
 
     struct Opened: Identifiable {
         let student: UUID
@@ -55,6 +61,7 @@ struct SessionMediaPane: View {
             VStack(alignment: .leading, spacing: 22) {
                 recording
                 if let first = films.first { filmSection(first) }
+                filmScoring
                 if !rows.isEmpty { athletes(rows) }
                 sessionSection
             }
@@ -81,6 +88,18 @@ struct SessionMediaPane: View {
                       "录像仍在“照片”中。数据默认保留；删除数据会改变比分和球员数据。编辑 ▸ 撤销可全部放回。"))
         }
         .sheet(item: $opened) { o in VaultItemPage(studentId: o.student, entry: o.entry).environmentObject(data) }
+        .sheet(isPresented: $startingFilmScore) {
+            MacFilmScoreStart(session: session) { filmId, gameId in
+                if let gameId { openFilmScore(filmId: filmId, gameId: gameId) } else { newGameFilm = filmId }
+            }
+            .environmentObject(data)
+        }
+        .sheet(isPresented: Binding(get: { newGameFilm != nil }, set: { if !$0 { newGameFilm = nil } })) {
+            CreateGameSheet(session: session) { game in
+                if let film = newGameFilm { openFilmScore(filmId: film, gameId: game.id, created: game) }
+            }
+            .environmentObject(data)
+        }
         .accessibilityIdentifier("session.media")
     }
 
@@ -124,6 +143,53 @@ struct SessionMediaPane: View {
             }
             .buttonStyle(.plain)
         }
+    }
+
+    // MARK: Score from film
+
+    @ViewBuilder
+    private var filmScoring: some View {
+        let scored = session.games.filter { $0.film != nil }
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(tr("Score from Film", "从录像记分")).font(.title3)
+                Spacer()
+                Button(tr("Score a Game from Film…", "从录像记一场比赛…")) { startingFilmScore = true }
+                    .controlSize(.small)
+                    .accessibilityIdentifier("media.filmScore")
+            }
+            Text(tr("Play any video of the game and log each play at its moment, with the same board as a live game: the score, minutes, plus-minus and highlights follow.",
+                    "播放任何一段比赛视频，在每一刻记下发生的事，用和现场比赛一样的记分板：比分、上场时间、正负值和精彩片段都会跟着更新。"))
+                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            ForEach(scored) { g in
+                HStack {
+                    Image(systemName: "sportscourt.fill").foregroundStyle(.orange)
+                    Text(tr("Game \(g.gameNumber)", "第 \(g.gameNumber) 场")).font(.headline)
+                    Text(g.teams.map { "\(GameTeam.localizedColorName($0.name)) \(g.score(for: $0.id))" }.joined(separator: " – "))
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button(g.status == .completed ? tr("Edit", "修改") : tr("Continue", "继续")) {
+                        if let f = g.film { openFilmScore(filmId: f.filmId, gameId: g.id) }
+                    }
+                    .accessibilityIdentifier("media.filmScore.continue")
+                }
+                .padding(10)
+                .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.06)))
+            }
+        }
+    }
+
+    /// Opens the game window on the film; a game not yet set up for this
+    /// film starts on it (its lineups now = the film's first second).
+    private func openFilmScore(filmId: UUID, gameId: UUID, created: SessionGame? = nil) {
+        guard let film = data.studyFilm(filmId),
+              let game = created ?? data.sessionEvents.first(where: { $0.id == session.id })?.games.first(where: { $0.id == gameId })
+        else { return }
+        if game.film?.filmId != filmId {
+            let begun = FilmScoring.begin(game, filmId: filmId, start: film.game?.effectiveStart ?? session.startTime)
+            data.updateSessionGame(inSessionId: session.id, game: begun)
+        }
+        openWindow(value: MacRoute.filmScore(session: session.id, game: gameId, film: filmId))
     }
 
     // MARK: By athlete
@@ -268,5 +334,91 @@ struct SessionMediaPane: View {
         let undo = data.remove(selection, alsoStats: alsoStats)
         data.registerMediaUndo(undo, undoManager: undoManager, name: zh ? "移出\(what)" : "Remove \(what)")
         selection = []
+    }
+}
+
+
+/// "Score a Game from Film…": the film (this session's game film, or a
+/// video from Photos filed as one) and the game.
+struct MacFilmScoreStart: View {
+    @EnvironmentObject private var data: DataManager
+    @Environment(\.dismiss) private var dismiss
+    let session: SessionEvent
+    let onStart: (_ filmId: UUID, _ gameId: UUID?) -> Void
+    @State private var filmId: UUID?
+    @State private var pickerShown = false
+    @State private var item: PhotosPickerItem?
+    @State private var problem: String?
+
+    private var films: [StudyFilm] { data.gameAngles(ofSession: session.id) }
+    private var games: [SessionGame] {
+        session.games.filter { g in
+            guard !g.gameType.isIndividual else { return false }
+            if let f = g.film { return f.filmId == filmId }
+            return (g.events ?? []).isEmpty && g.playerStats.isEmpty
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(tr("Score a Game from Film", "从录像记一场比赛")).font(.headline)
+            Text(tr("Film", "录像")).font(.subheadline.weight(.semibold))
+            ForEach(films) { film in filmRow(film) }
+            Button(tr("Choose a Video from Photos…", "从照片选一段视频…")) { pickerShown = true }
+            if let problem { Text(problem).foregroundStyle(.orange) }
+            if filmId != nil {
+                Divider()
+                Text(tr("Game", "比赛")).font(.subheadline.weight(.semibold))
+                ForEach(games) { g in
+                    Button(g.film != nil ? tr("Continue Game \(g.gameNumber)", "继续第 \(g.gameNumber) 场")
+                                         : tr("Game \(g.gameNumber) · not scored yet", "第 \(g.gameNumber) 场 · 还没记分")) { start(g.id) }
+                }
+                Button(tr("Set Up a New Game…", "设置一场新比赛…")) { start(nil) }
+                    .accessibilityIdentifier("filmScore.newGame")
+            }
+            Spacer(minLength: 0)
+            HStack {
+                Spacer()
+                Button(tr("Cancel", "取消")) { dismiss() }.keyboardShortcut(.cancelAction)
+            }
+        }
+        .padding(20)
+        .frame(width: 460, height: 420)
+        .onAppear { if filmId == nil { filmId = films.first?.id } }
+        .photosPicker(isPresented: $pickerShown, selection: $item, matching: .videos, photoLibrary: .shared())
+        .onChange(of: item) { _, new in Task { await file(new) } }
+    }
+
+    private func filmRow(_ film: StudyFilm) -> some View {
+        let name: String = film.game?.cameraAngle.label(chinese: false) ?? film.title
+        let label: String = name + " · " + FilmStudy.length(film.duration)
+        let on = filmId == film.id
+        return Button { filmId = film.id } label: {
+            Label(label, systemImage: on ? "largecircle.fill.circle" : "circle")
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func start(_ gameId: UUID?) {
+        guard let filmId else { return }
+        dismiss()
+        onStart(filmId, gameId)
+    }
+
+    private func file(_ item: PhotosPickerItem?) async {
+        problem = nil
+        guard let id = item?.itemIdentifier else { return }
+        guard await PhotoVault.requestAccess(),
+              let media = PhotoVault.entries(localIds: [id], sessionId: session.id).first,
+              let asset = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else {
+            problem = tr("That video could not be read", "读不到这段视频")
+            return
+        }
+        if let existing = films.first(where: { $0.media.sameAsset(as: media) }) { filmId = existing.id; return }
+        var angle = GameCameraAngle(mount: .handheld)
+        angle.confirmed = true
+        filmId = data.fileGameFilm(media: media, sessionId: session.id,
+                                   start: asset.creationDate ?? session.startTime, duration: asset.duration,
+                                   angle: angle, offset: 0, settings: GameFilmSettings(), alignedBy: "date")
     }
 }

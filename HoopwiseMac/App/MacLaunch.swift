@@ -113,6 +113,32 @@ enum MacDebugOpen {
                    let g = s.games.max(by: { $0.gameNumber < $1.gameNumber }) {
                     NotificationCenter.default.post(name: .macOpenGameWindow, object: MacRoute.game(session: s.id, game: g.id))
                 }
+            case "filmscore":
+                // Scoring from film (18 Dec 2026): with HOOPWISE_MAC_DEMO_GAMEFILM=1
+                // and HOOPWISE_MAC_PLACE=film (where the demo film is made),
+                // a new game of the filmed session (the first game's teams)
+                // opened on the demo film, once the film is in.
+                Task { @MainActor in
+                    for _ in 0..<40 {
+                        if data.studyFilms.contains(where: { $0.game != nil }) { break }
+                        try? await Task.sleep(for: .milliseconds(500))
+                    }
+                    guard let film = data.studyFilms.first(where: { $0.game != nil }), let sid = film.game?.sessionId,
+                          let session = data.sessionEvents.first(where: { $0.id == sid }),
+                          let source = session.games.first(where: { $0.teams.count >= 2 }) else { return }
+                    var g = session.games.first(where: { $0.film?.filmId == film.id }) ?? {
+                        var made = SessionGame(sessionId: sid, gameNumber: (session.games.map(\.gameNumber).max() ?? 0) + 1,
+                                               gameType: .twoTeam, teams: source.teams, activeTeamIds: source.activeTeamIds, status: .ready)
+                        for i in made.teams.indices { made.teams[i].wins = 0; made.teams[i].losses = 0 }
+                        data.appendSessionGame(toSessionId: sid, game: made)
+                        return made
+                    }()
+                    if g.film == nil {
+                        g = FilmScoring.begin(g, filmId: film.id, start: film.game?.effectiveStart ?? session.startTime)
+                        data.updateSessionGame(inSessionId: sid, game: g)
+                    }
+                    NotificationCenter.default.post(name: .macOpenGameWindow, object: MacRoute.filmScore(session: sid, game: g.id, film: film.id))
+                }
             case "board":
                 NotificationCenter.default.post(name: .macOpenCoachBoard, object: nil)
             case "team":

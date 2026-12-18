@@ -788,6 +788,11 @@ struct SessionGame: Codable, Hashable, Identifiable {
     /// value. nil = fixed (what games made before the choice did). Games
     /// JSON, optional.
     var floorOrder: String?
+    /// SCORED FROM FILM (18 Dec 2026 — Services/FilmScoring.swift): the film,
+    /// the lineups at its start, the clock's runs, the subs and pad points on
+    /// video time. Games JSON, written only on such a game; an older build
+    /// ignores it (and keeps the stats it reads).
+    var film: FilmScoreRecord?
     
     init(id: UUID = UUID(), sessionId: UUID, gameNumber: Int = 1,
          gameType: SessionGameType = .twoTeam, teams: [GameTeam] = [], 
@@ -856,6 +861,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
         clockSeconds = try? container.decodeIfPresent(Int.self, forKey: .clockSeconds)
         quarterEnds = try? container.decodeIfPresent([QuarterEnd].self, forKey: .quarterEnds)
         floorOrder = try? container.decodeIfPresent(String.self, forKey: .floorOrder)
+        film = try? container.decodeIfPresent(FilmScoreRecord.self, forKey: .film)
     }
     
     private enum CodingKeys: String, CodingKey {
@@ -863,7 +869,7 @@ struct SessionGame: Codable, Hashable, Identifiable {
         case playerStats, durationMinutes, basketValue, roundNumber, status, startedAt, endedAt
         case winningTeamId, notes, createdAt, updatedAt, baskets, playersPerSide, subbedIds
         case plannedSubsDone, tracksShots, commonBench, benchTeams, secondsOnCourt, plusMinus, stealLog, events
-        case periods, clockSeconds, quarterEnds, floorOrder
+        case periods, clockSeconds, quarterEnds, floorOrder, film
     }
 
     /// Turnovers were recorded in this game (any player). A game with none is

@@ -30,6 +30,78 @@ final class MacLiveGame {
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
+    // MARK: Scored from film (18 Dec 2026 — Services/FilmScoring.swift)
+    //
+    // The stored game lives here and `game` is the game AT THE MOMENT of the
+    // video on screen, so the board, the keys and the scoreboard work as they
+    // do live; every stat, sub and clock start/stop is stamped with that
+    // moment.
+    private(set) var filmStored: SessionGame?
+    private var filmLogged: [FilmScoring.Logged] = []
+    private(set) var filmTime: Double = 0
+    var isFilm: Bool { filmStored != nil }
+
+    /// Starts film mode on a game that has its film record.
+    func startFilm() {
+        guard game.film != nil else { return }
+        filmStored = game
+        refreshFilm()
+    }
+
+    /// The video moved: the board shows that moment.
+    func setFilmTime(_ t: Double) {
+        guard isFilm, abs(t - filmTime) > 0.01 else { return }
+        filmTime = t
+        filmBuzzer()
+        refreshFilm()
+    }
+
+    private func refreshFilm() {
+        guard let stored = filmStored, let record = stored.film else { return }
+        game = FilmScoring.state(stored, at: filmTime)
+        timerSeconds = Int(FilmScoring.gameClock(at: filmTime, in: record))
+        running = FilmScoring.isRunning(at: filmTime, in: record)
+    }
+
+    private func filmStore(_ new: SessionGame, logging: [FilmScoring.Logged] = []) {
+        filmStored = new
+        filmLogged += logging
+        refreshFilm()
+        save()
+    }
+
+    /// Quarters by time: the clock stops where a quarter runs out while the film plays.
+    private func filmBuzzer() {
+        guard var stored = filmStored, let r = stored.film, let p = stored.periods, p.mode == .time,
+              r.clock.contains(where: { $0.to == nil && $0.from <= filmTime }) else { return }
+        let clock = FilmScoring.gameClock(at: filmTime, in: r)
+        let q = Int(clock) / max(1, p.quarterSeconds)
+        guard q >= 1, clock - Double(q * p.quarterSeconds) < 1.5,
+              let moment = FilmScoring.moment(whenClockReaches: Double(q * p.quarterSeconds), in: r, openEnd: filmTime) else { return }
+        stored.film = FilmScoring.stoppingClock(r, at: moment)
+        filmStored = FilmScoring.rebuilt(stored)
+        save()
+        say(q < p.count ? (zh ? "第\(q)节结束 · 下一节开始时按空格" : "End of Q\(q) · Space when Q\(q + 1) begins")
+                        : (zh ? "比赛时间到" : "Time is up"))
+    }
+
+    /// The board changed the game shown (a sub, a typed score, a planned sub
+    /// skipped): written onto the film's timeline.
+    private func filmApply(_ change: (inout SessionGame) -> Void) {
+        guard let stored = filmStored else { return }
+        var board = game
+        change(&board)
+        let before = stored.film
+        let after = FilmScoring.applying(board: board, shown: game, to: stored, at: filmTime)
+        var logged: [FilmScoring.Logged] = []
+        if let before, let r = after.film {
+            let subs = Set(before.subs.map(\.id)), pads = Set(before.pad.map(\.id))
+            logged += r.subs.filter { !subs.contains($0.id) }.map { .sub($0.id) }
+            logged += r.pad.filter { !pads.contains($0.id) }.map { .pad($0.id) }
+        }
+        filmStore(after, logging: logged)
+    }
+
     init(game: SessionGame, sessionId: UUID, data: DataManager) {
         self.game = game
         self.sessionId = sessionId
@@ -59,14 +131,25 @@ final class MacLiveGame {
     // MARK: Writing
 
     private func save() {
-        game.updatedAt = Date()
         guard let data else { return }
+        if var stored = filmStored {
+            stored.updatedAt = Date()
+            filmStored = stored
+            writes.schedule(stored, sessionId: sessionId, dataManager: data)
+            return
+        }
+        game.updatedAt = Date()
         writes.schedule(game, sessionId: sessionId, dataManager: data)
     }
 
     /// Writes everything now (the window closes, the app goes to the back).
     func flush() {
-        flushCourt()
+        if var stored = filmStored, let r = stored.film, r.clock.contains(where: { $0.to == nil }) {
+            // A clock left running stops where the film was left.
+            stored.film = FilmScoring.stoppingClock(r, at: filmTime)
+            filmStored = FilmScoring.rebuilt(stored)
+        }
+        if !isFilm { flushCourt() }
         save()
         writes.flush()
     }
@@ -92,6 +175,11 @@ final class MacLiveGame {
 
     func toggleClock() {
         guard game.status != .completed else { return }
+        if var stored = filmStored, let r = stored.film {
+            stored.film = FilmScoring.togglingClock(r, at: filmTime)
+            filmStore(FilmScoring.rebuilt(stored), logging: [.clock(r)])
+            return
+        }
         if running { flushCourt() }
         running.toggle()
         clockMark = running ? Date() : nil
@@ -105,6 +193,7 @@ final class MacLiveGame {
     }
 
     func resetClock() {
+        guard !isFilm else { return }
         pendingCourt = [:]
         game.secondsOnCourt = nil
         game.plusMinus = nil
@@ -121,6 +210,7 @@ final class MacLiveGame {
 
     /// One tick of the wall clock (the window calls it every second).
     func tick(now: Date = Date()) {
+        guard !isFilm else { return }   // the film's clock follows the video
         guard running, game.status == .inProgress else { clockMark = nil; return }
         let step = GameClock.advance(mark: clockMark, now: now)
         clockMark = step.mark
@@ -159,6 +249,7 @@ final class MacLiveGame {
     }
 
     func endQuarterNow() {
+        guard !isFilm else { return }
         guard let p = game.periods, p.mode == .time, timerSeconds < game.totalSeconds else { return }
         let ended = quarter
         running = false
@@ -175,6 +266,21 @@ final class MacLiveGame {
 
     func log(_ action: GameStatAction) {
         guard game.status != .completed else { return }
+        if let stored = filmStored {
+            filmStore(FilmScoring.logging(action, at: filmTime, basketValue: basketValue, to: stored),
+                      logging: [.stat(action.basketId)])
+            switch action.kind {
+            case .points, .miss: basketValue = game.basketValue
+            default: break
+            }
+            switch action.kind {
+            case .miss: reboundUntil = Date().addingTimeInterval(GameScoringSettings.reboundSeconds)
+            case .points, .rebound, .steal, .turnover: reboundUntil = nil
+            default: break
+            }
+            say(FilmStudy.label(filmTime) + " · " + describe(action))
+            return
+        }
         let old = game.teamScores
         game.log(action, clock: timerSeconds, basketValue: basketValue)
         scoresChanged(old: old)
@@ -191,7 +297,19 @@ final class MacLiveGame {
         save()
     }
 
+    /// Something to take back (film mode keeps its own list).
+    var canUndo: Bool { isFilm ? !filmLogged.isEmpty : !(game.events ?? []).isEmpty }
+
     func undo() {
+        if let stored = filmStored {
+            guard let last = filmLogged.popLast() else { return }
+            reboundUntil = nil
+            filmStored = FilmScoring.undoing(last, in: stored)
+            refreshFilm()
+            say(zh ? "已撤销" : "Undone")
+            save()
+            return
+        }
         let old = game.teamScores
         guard game.undoLastAction() else { return }
         reboundUntil = nil
@@ -211,7 +329,7 @@ final class MacLiveGame {
 
     /// Continuous: the possession is over (or, back = a tap too many).
     func changePossession(back: Bool = false) {
-        guard game.status != .completed else { return }
+        guard game.status != .completed, !isFilm else { return }
         if back { game.previousContinuousPossession() } else { game.nextContinuousPossession() }
         reboundUntil = nil
         if let a = game.continuousOrder.first, game.continuousOrder.count == 3 {
@@ -248,6 +366,7 @@ final class MacLiveGame {
     }
 
     func typeScore(_ team: UUID, _ value: Int) {
+        if isFilm { filmApply { $0.teamScores[team] = max(0, value) }; return }
         guard game.typeScore(team, value) else { return }
         save()
     }
@@ -255,6 +374,11 @@ final class MacLiveGame {
     func substitute(in incoming: UUID, out outgoing: UUID, team: UUID, answering: [UUID] = []) {
         guard let t = game.teams.first(where: { $0.id == team }),
               game.canSubstitute(in: incoming, out: outgoing, team: team) else { return }
+        if isFilm {
+            filmApply { $0.substitute(in: incoming, out: outgoing, team: team, onCourt: $0.onCourtCount(of: t), answering: answering) }
+            say(FilmStudy.label(filmTime) + " · " + (zh ? "\(name(incoming)) 换下 \(name(outgoing))" : "\(name(incoming)) in for \(name(outgoing))"))
+            return
+        }
         game.substitute(in: incoming, out: outgoing, team: team, onCourt: game.onCourtCount(of: t), answering: answering)
         say(zh ? "\(name(incoming)) 换下 \(name(outgoing))" : "\(name(incoming)) in for \(name(outgoing))")
         save()
@@ -262,6 +386,7 @@ final class MacLiveGame {
 
     /// A planned sub the coach skips (Game Day): not prompted again.
     func skipPlannedSub(_ sub: PlannedSub) {
+        if isFilm { filmApply { $0.plannedSubsDone = ($0.plannedSubsDone ?? []) + [sub.id] }; return }
         game.plannedSubsDone = (game.plannedSubsDone ?? []) + [sub.id]
         save()
     }
@@ -270,7 +395,7 @@ final class MacLiveGame {
     /// waiting can go on in another's place; that team takes its place in the
     /// queue (the iPhone's "Who's up instead?").
     var lineupEditable: Bool {
-        guard game.status != .completed, !game.waitingTeams.isEmpty, timerSeconds == 0, !running else { return false }
+        guard !isFilm, game.status != .completed, !game.waitingTeams.isEmpty, timerSeconds == 0, !running else { return false }
         let noStats = game.playerStats.allSatisfy {
             $0.points == 0 && $0.rebounds == 0 && $0.assists == 0 && $0.steals == 0 && $0.blocks == 0
         }
@@ -288,6 +413,7 @@ final class MacLiveGame {
     }
 
     func resetGame() {
+        guard !isFilm else { return }
         running = false
         clockMark = nil
         pendingCourt = [:]
@@ -300,6 +426,17 @@ final class MacLiveGame {
     }
 
     func endGame() {
+        if var stored = filmStored {
+            if let r = stored.film { stored.film = FilmScoring.stoppingClock(r, at: filmTime) }
+            stored = FilmScoring.rebuilt(stored)
+            stored.endGame()
+            filmStored = stored
+            game = stored
+            running = false
+            save()
+            writes.flush()
+            return
+        }
         flushCourt()
         running = false
         clockMark = nil

@@ -26,6 +26,11 @@ struct SessionMediaTab: View {
     let onRecord: () -> Void
     /// "File to athletes": the session's photos sheet.
     let onFilePhotos: () -> Void
+    /// SCORE A GAME FROM FILM (18 Dec 2026): pick the film and the game;
+    /// go on with a game already scored from a film. Regular width only.
+    var onScoreFromFilm: (() -> Void)? = nil
+    var onContinueFilmScore: ((FilmScoringTarget) -> Void)? = nil
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     @EnvironmentObject var dataManager: DataManager
     @State private var camera = GameCameraController.shared
@@ -94,9 +99,12 @@ struct SessionMediaTab: View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 18) {
                 recordCard
-                if !films.isEmpty {
+                if !films.isEmpty || (canEdit && sizeClass == .regular && onScoreFromFilm != nil) {
                     section(isChinese ? "比赛录像" : "GAME FILM") {
-                        SessionGameFilmsSection(sessionId: session.id)
+                        VStack(spacing: 8) {
+                            SessionGameFilmsSection(sessionId: session.id)
+                            filmScoring
+                        }
                     }
                 }
                 if !rows.isEmpty { athletesSection(rows) }
@@ -210,6 +218,57 @@ struct SessionMediaTab: View {
         if status.saving { return name + (isChinese ? " 保存中" : " saving") }
         if status.recording { return name + " ● REC" }
         return name + (isChinese ? " 就绪" : " ready")
+    }
+
+    // MARK: Score from film
+
+    /// The games scored from a film (go on with one) and "Score a game from film".
+    @ViewBuilder
+    private var filmScoring: some View {
+        if canEdit, sizeClass == .regular, let onScoreFromFilm {
+            ForEach(session.games.filter { $0.film != nil }) { g in
+                Button {
+                    if let f = g.film { onContinueFilmScore?(FilmScoringTarget(filmId: f.filmId, gameId: g.id)) }
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "sportscourt.fill").foregroundStyle(.orange)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(isChinese ? "第 \(g.gameNumber) 场 · 从录像记分" : "Game \(g.gameNumber) · scored from film")
+                                .font(.subheadline.weight(.semibold))
+                            Text(g.teams.map { "\(GameTeam.localizedColorName($0.name)) \(g.score(for: $0.id))" }.joined(separator: " – ")
+                                 + (g.status == .completed ? (isChinese ? " · 已结束" : " · final") : ""))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Text(g.status == .completed ? (isChinese ? "修改" : "Edit") : (isChinese ? "继续" : "Continue"))
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Color.accentColor)
+                    }
+                    .padding(.horizontal, 14).padding(.vertical, 10)
+                    .background(Color.filmCard, in: RoundedRectangle(cornerRadius: 14))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("media.filmScore.continue")
+            }
+            Button(action: onScoreFromFilm) {
+                HStack(spacing: 12) {
+                    Image(systemName: "sportscourt").foregroundStyle(Color.accentColor)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(isChinese ? "从录像记分" : "Score a game from film").font(.subheadline.weight(.semibold))
+                        Text(isChinese ? "看着录像记下每一球：比分、上场时间、正负值和精彩片段都会跟着更新。"
+                                       : "Log each play while the film runs: the score, minutes, plus-minus and highlights follow.")
+                            .font(.caption).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                }
+                .padding(.horizontal, 14).padding(.vertical, 10)
+                .background(Color.filmCard, in: RoundedRectangle(cornerRadius: 14))
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("media.filmScore")
+        }
     }
 
     // MARK: 3. By athlete

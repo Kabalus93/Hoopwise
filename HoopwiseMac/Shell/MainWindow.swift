@@ -134,7 +134,7 @@ struct MainWindow: View {
         case .place(let place): place.title
         case .route(.session(let id)): data.sessionEvents.first { $0.id == id }?.title ?? tr("Session", "课程")
         case .route(.athlete(let id)): data.students.first { $0.id == id }?.primaryDisplayName ?? tr("Athlete", "学员")
-        case .route(.game): tr("Game", "比赛")
+        case .route(.game), .route(.filmScore): tr("Game", "比赛")
         case nil: "HoopWise"
         }
     }
@@ -171,6 +171,8 @@ struct RouteView: View {
             AthleteWindow(studentId: id)
         case .game(let session, let game):
             GameWindow(sessionId: session, gameId: game)
+        case .filmScore(let session, let game, let film):
+            GameWindow(sessionId: session, gameId: game, filmId: film)
         }
     }
 }

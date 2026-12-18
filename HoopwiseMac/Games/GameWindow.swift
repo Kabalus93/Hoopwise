@@ -21,8 +21,13 @@ struct GameWindow: View {
     @Environment(\.openWindow) private var openWindow
     let sessionId: UUID
     let gameId: UUID
+    /// SCORED FROM FILM (18 Dec 2026): the film plays above the board, and
+    /// everything logged lands at the moment on screen.
+    var filmId: UUID? = nil
 
     @State private var live: MacLiveGame?
+    @State private var playback = ClipPlayback()
+    @State private var footage = AngleFootage()
     @State private var selected: UUID?
     @State private var awaitingAssist = false
     @State private var frames: [UUID: CGRect] = [:]
@@ -50,7 +55,21 @@ struct GameWindow: View {
         }
         .frame(minWidth: 900, minHeight: 600)
         .onAppear(perform: load)
-        .onDisappear { live?.flush() }
+        // A game written a moment ago (set up, then opened on its film) may
+        // reach the store's lists a beat after the window opens.
+        .task {
+            for _ in 0..<20 where live == nil {
+                try? await Task.sleep(for: .milliseconds(250))
+                load()
+            }
+        }
+        .onDisappear { live?.flush(); playback.stop() }
+        .onChange(of: playback.time) { _, t in live?.setFilmTime(t) }
+        .task(id: filmId) {
+            guard let filmId, let film = data.studyFilm(filmId), let asset = await footage.load(film) else { return }
+            await playback.load(asset)
+            playback.pause()
+        }
         .onReceive(tick) { _ in live?.tick() }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.willResignActiveNotification)) { _ in live?.flush() }
     }
@@ -59,7 +78,9 @@ struct GameWindow: View {
         guard live == nil,
               let session = data.sessionEvents.first(where: { $0.id == sessionId }),
               let game = session.games.first(where: { $0.id == gameId }) else { return }
-        live = MacLiveGame(game: game, sessionId: sessionId, data: data)
+        let made = MacLiveGame(game: game, sessionId: sessionId, data: data)
+        if filmId != nil, game.film?.filmId == filmId { made.startFilm() }
+        live = made
         focused = true
     }
 
@@ -81,6 +102,7 @@ struct GameWindow: View {
         let subs = plannedSubs
         let recap = live.game.status == .completed && (showsRecap ?? true)
         return VStack(spacing: 0) {
+            if live.isFilm, !recap { filmPane(live) }
             if !recap {
                 Scoreboard(live: live)
                 ContinuousBar(live: live)
@@ -142,6 +164,28 @@ struct GameWindow: View {
         } message: {
             Text(tr("The game and all its stats are removed. This can't be undone.", "这场比赛和它的所有数据都会删除，无法恢复。"))
         }
+    }
+
+    // MARK: The film
+
+    /// The film above the board: the coaching player, its scrub bar marked
+    /// where each stat was logged.
+    @ViewBuilder
+    private func filmPane(_ live: MacLiveGame) -> some View {
+        let marks = (live.filmStored?.events ?? []).compactMap { e in live.filmStored?.film.map { FilmScoring.time(of: e, in: $0) } }
+        Group {
+            if let filmId, footage.assets[filmId] != nil {
+                CoachingPlayer(playback: playback, marks: marks)
+            } else {
+                Text(filmId.map { footage.missing.contains($0) } == true
+                     ? tr("The film is not on this Mac yet (iCloud Photos).", "录像还没通过 iCloud 照片传到这台 Mac。")
+                     : tr("Opening the film…", "正在打开录像…"))
+                    .foregroundStyle(.secondary).frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .frame(minHeight: 260, idealHeight: 360, maxHeight: 420)
+        .padding(.horizontal, 14).padding(.top, 10)
+        .accessibilityIdentifier("filmScore.player")
     }
 
     // MARK: Pointer and chips
@@ -270,6 +314,10 @@ struct GameWindow: View {
                     Text(finalLine(live)).foregroundStyle(.secondary)
                 } else if let m = live.message {
                     Text(m)
+                } else if live.isFilm {
+                    Text(tr("Pause on a moment, then log what happened there · Space starts or stops the game clock at that moment",
+                            "暂停在某一刻，记下那时发生的事 · 空格在这一刻开始或停止比赛计时"))
+                        .foregroundStyle(.secondary)
                 } else if let last = live.game.events?.last {
                     Text(live.describe(last)).foregroundStyle(.secondary)
                 } else {
@@ -285,7 +333,7 @@ struct GameWindow: View {
                 .disabled((live.game.events ?? []).isEmpty)
             Button { live.undo() } label: { Label(tr("Undo", "撤销"), systemImage: "arrow.uturn.backward") }
                 .keyboardShortcut("z")
-                .disabled((live.game.events ?? []).isEmpty)
+                .disabled(!live.canUndo)
                 .accessibilityIdentifier("live.undo")
         }
         .padding(.horizontal, 16).padding(.vertical, 10)
@@ -305,15 +353,17 @@ struct GameWindow: View {
             Button(tr("Export Stats Sheet…", "导出数据表…")) { exporting = true }
                 .disabled(!GameStatsReport.played(live.game))
                 .accessibilityIdentifier("recap.export")
-            Button(tr("Next Game", "下一场")) {
-                if live.game.teams.count <= max(2, live.game.gameType.requiredTeams) {
-                    next(live, live.game.teams.map(\.id))
-                } else {
-                    choosingNext = true
+            if !live.isFilm {
+                Button(tr("Next Game", "下一场")) {
+                    if live.game.teams.count <= max(2, live.game.gameType.requiredTeams) {
+                        next(live, live.game.teams.map(\.id))
+                    } else {
+                        choosingNext = true
+                    }
                 }
+                .accessibilityIdentifier("live.nextGame")
             }
-            .accessibilityIdentifier("live.nextGame")
-            Button(tr("End Game", "结束比赛")) { live.endGame() }
+            Button(live.isFilm ? tr("Finish Game", "结束比赛") : tr("End Game", "结束比赛")) { live.endGame() }
                 .disabled(live.game.status == .completed)
             Menu {
                 Picker(tr("A click on a player", "点击球员"), selection: $schemeRaw) {
@@ -321,8 +371,8 @@ struct GameWindow: View {
                     Text(tr("Is a basket (Classic)", "记得分（经典）")).tag(GameScoringScheme.classic.rawValue)
                 }
                 Divider()
-                Button(tr("Reset Clock", "重置时钟")) { live.resetClock() }
-                if live.game.periods?.mode == .time {
+                if !live.isFilm { Button(tr("Reset Clock", "重置时钟")) { live.resetClock() } }
+                if live.game.periods?.mode == .time, !live.isFilm {
                     Button(tr("End Q\(live.quarter) Now", "现在结束第\(live.quarter)节")) { live.endQuarterNow() }
                 }
                 Button(tr("Game History…", "比赛记录…")) { historyShown = true }
@@ -331,7 +381,7 @@ struct GameWindow: View {
                         .accessibilityIdentifier("live.quarters")
                 }
                 Divider()
-                Button(tr("Reset Game…", "重置比赛…")) { confirmReset = true }
+                if !live.isFilm { Button(tr("Reset Game…", "重置比赛…")) { confirmReset = true } }
                 Button(tr("Delete Game…", "删除比赛…"), role: .destructive) { confirmDelete = true }
             } label: {
                 Label(tr("More", "更多"), systemImage: "ellipsis.circle")
@@ -368,6 +418,8 @@ private struct Scoreboard: View {
                         Text(live.clockText).font(.system(size: 44, weight: .semibold, design: .rounded)).monospacedDigit()
                             .foregroundStyle(live.running ? Color.primary : Color.secondary)
                         Text(live.game.status == .completed ? tr("FINAL", "终场")
+                             : live.isFilm ? (live.running ? tr("GAME CLOCK RUNNING HERE · SPACE STOPS IT", "此刻计时中 · 空格停止")
+                                                           : tr("GAME CLOCK STOPPED HERE · SPACE STARTS IT", "此刻计时停止 · 空格开始"))
                              : live.running ? tr("LIVE · SPACE TO PAUSE", "进行中 · 空格暂停")
                              : tr("PAUSED · SPACE TO PLAY", "暂停 · 空格开始"))
                             .font(.caption2.weight(.semibold)).foregroundStyle(live.running ? Color.green : Color.orange)

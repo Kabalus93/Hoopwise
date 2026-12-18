@@ -688,6 +688,12 @@ enum SheetGalleryDebug {
             // makes a demo game film (demo store only; =clear removes it).
             GameFilmDemoPage()
 
+        case "filmScore":
+            // Scoring a game from film (18 Dec 2026): the demo game film's
+            // session (HOOPWISE_GAMEFILM_DEMO=1 first), a scratch copy of its
+            // first game with no stats, kept in memory only.
+            FilmScoreDemoPage()
+
         case "gameCamera":
             // The game camera screen on the newest session (no camera or
             // Bluetooth on the simulator — the screen and its states).
@@ -1792,6 +1798,40 @@ enum DemoPortrait {
             body.fill()
         }
         return cutOut ? image.pngData() : image.jpegData(compressionQuality: 0.9)
+    }
+}
+#endif
+
+
+#if DEBUG
+/// HOOPWISE_SHOT=filmScore: the film-scoring screen on a scratch game (never saved).
+struct FilmScoreDemoPage: View {
+    @EnvironmentObject var dataManager: DataManager
+    @State private var game: SessionGame?
+    @State private var film: StudyFilm?
+
+    var body: some View {
+        Group {
+            if game != nil, let film {
+                FilmScoringScreen(game: Binding(get: { game! }, set: { game = $0 }), film: film,
+                                  students: dataManager.students)
+            } else {
+                Text("No game film (run HOOPWISE_SHOT=gameFilm HOOPWISE_GAMEFILM_DEMO=1 first)").foregroundStyle(.secondary)
+            }
+        }
+        .task {
+            guard game == nil,
+                  let f = dataManager.studyFilms.first(where: { $0.game != nil }),
+                  let session = dataManager.sessionEvents.first(where: { $0.id == f.game?.sessionId }),
+                  let source = session.games.first(where: { $0.teams.count >= 2 }) else { return }
+            var scratch = SessionGame(sessionId: session.id, gameNumber: 9, gameType: .twoTeam, teams: source.teams,
+                                      activeTeamIds: source.activeTeamIds, status: .ready)
+            for i in scratch.teams.indices { scratch.teams[i].wins = 0; scratch.teams[i].losses = 0 }
+            scratch.periods = ProcessInfo.processInfo.environment["HOOPWISE_FILMSCORE_QUARTERS"] == "1"
+                ? GamePeriods(mode: .time, count: 4, minutes: 1) : nil
+            film = f
+            game = FilmScoring.begin(scratch, filmId: f.id, start: f.game?.effectiveStart ?? Date())
+        }
     }
 }
 #endif

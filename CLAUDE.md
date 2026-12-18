@@ -10052,3 +10052,81 @@ film → By athlete → Session photos. iPhone UI change at his request.
   vault photos), the Mac selections by a real mouse, a device.
 Tests: MediaRemovalTests, SessionMediaTabUITests; SessionRemindersUITests and
 SessionNotesAutosaveUITests now open the notes from the Plan's card.
+
+## Scoring a game from film (18 Dec 2026, Luther)
+"Videos that I just recorded without really paying attention to the app … I
+want to be able to say, oh, here's a made basket. By who? This is a turnover by
+who? … like it creates a game from the media … at the top the video, at the
+bottom the game engine … a miss is a tap, an assist is a drag, a score is a
+hold, a turnover and steal is a drag to the opponent … if I pause a video at X
+moment and log a stat, the engine knows that at this moment of the video this
+has happened … a game timer that I could hit to say that the game is running
+or pause." Minutes and plus-minus included (his words).
+- THE ENGINE (Shared/Services/FilmScoring.swift, pure): a game scored from film
+  carries `SessionGame.film: FilmScoreRecord` (games JSON, written only on such
+  a game — no schema change; an older build ignores it and keeps the stats):
+  the film, `start` (video second 0 on the stats' clock — the film's
+  `effectiveStart`, so highlights line up with no offset), each team's lineup
+  and starters at the film's start, the common bench, the GAME CLOCK as runs of
+  video seconds (`ClockRun`, `to` nil = still running), SUBSTITUTIONS (video
+  second, team, in, out) and PAD POINTS (a team with no players). A stat is an
+  ordinary GameStatAction whose `at` = start + video second. `rebuilt(game)`
+  replays everything IN VIDEO ORDER (subs before stats at the same moment):
+  stats via `apply`, subs via `substitute`, pad points; court seconds credited
+  to the floor only while a clock run covers the time; plus-minus to the floor
+  of that moment; each stat's `clock` and `period` from the game clock;
+  `quarterEnds` (time: where the clock reaches each boundary; points: the
+  stat that reaches the milestone); `secondsOnCourt`, `plusMinus`,
+  `clockSeconds`. `state(game, at: t)` = the game AT A MOMENT (what the board
+  shows — scrub back and the score, the floor and the clock are as they were).
+  So logging out of order (scrub back to add a rebound) keeps everything right.
+  `togglingClock(at:)` starts a run or ends the one holding t (a run started
+  before a later one ends where it begins); `stoppingClock` closes an open run
+  (leaving the screen, a quarter's buzzer); `applying(board:shown:to:at:)`
+  turns the live board's own edits of the shown game (a sub, a pad score, a
+  planned sub answered) into timeline entries; `logging`, `undoing(Logged)`.
+- iPAD (Hoopwise/Views/Coaching/FilmScoringScreen.swift, regular width): the
+  coaching player on top (`filmScore.player`, every stat a mark on its scrub
+  bar), the bar between (the game clock `filmScore.clock` — "RUNNING · TAP TO
+  STOP" / "STOPPED · TAP TO START" at the moment on screen —, +1 +2 +3, what
+  was logged last with its video time `filmScore.last`, Undo), and the LIVE
+  COURT BOARD below — LiveTeamPanel for each team, the stat island, the drag
+  line, "Rebound?" — fed the shown game through a binding whose setter is
+  `FilmScoring.applying`. Top: Done, the score at the moment, History (the game
+  history editor, rebuilt after), Finish (stops the clock, `endGame`). A time
+  quarter's buzzer stops the clock where the quarter runs out while the film
+  plays. START: the session's Media tab → GAME FILM → "Score a game from film"
+  (`media.filmScore`) → FilmScoreStartSheet: the session's films or a video
+  from Photos (filed as the session's game film by its own date), then a game
+  of the session with no stats, a game already scored from that film
+  ("Continue scoring"), or Set Up a New Game… (the ordinary Create Game; the
+  game it makes opens on the film). Games scored from film are listed there
+  (`media.filmScore.continue`). The game is written through LiveGameWrites.
+- MAC: the live game window takes a film (`MacRoute.filmScore(session:game:
+  film:)`, `GameWindow(filmId:)`): CoachingPlayer above the scoreboard and the
+  same board, keys and chips. MacLiveGame has a FILM MODE (`startFilm`,
+  `setFilmTime` — the window feeds playback time; `game` is the shown state,
+  `filmStored` the stored game): log / substitute / typeScore / skipPlannedSub
+  / toggleClock / undo / endGame write on video time; Space = the game clock at
+  the moment on screen; Next Game, Reset and End Q now are hidden. The window
+  retries loading for 5 s (a game just set up may reach the store's lists a
+  beat after the window opens). Start: the session's Media pane → Score from
+  Film → MacFilmScoreStart (film, then game or Set Up a New Game… → Mac
+  CreateGameSheet).
+- DEBUG: HOOPWISE_SHOT=filmScore (a scratch copy of the demo film session's
+  first game, never saved; HOOPWISE_FILMSCORE_QUARTERS=1 = 4 × 1 min); Mac
+  HOOPWISE_MAC_OPEN=filmscore with HOOPWISE_MAC_DEMO_GAMEFILM=1 and
+  HOOPWISE_MAC_PLACE=film (the demo film is made by the Film page; a fresh store
+  tag takes over 40 s to seed — run it twice).
+- Seen on the iPad mini: the screen, the clock started, a held basket at 0:04.7
+  (score 2–0, its mark on the scrub bar), scrubbing back to 0:01.1 (0–0, clock
+  0:01), a bench drag = "Huáng Yì Chén in for Zhōu" at 0:01.1, the whole path
+  Media tab → Score from Film → Set Up a New Game → Create → scoring Game 2 →
+  Done → "Game 2 · scored from film · Black Wolves 2 – White Tigers 0" and a new
+  highlight cut from that basket. Mac: the window (film pane, scoreboard,
+  board, Finish Game). NOT seen: a real recorded video, the drag-to-opponent
+  steal and assist on film (same board code as live), the Mac start sheet and
+  clicks, quarters by time on screen, a phone (not offered there).
+Tests: FilmScoringTests (out-of-order replay, clock on video time, minutes
+through subs, plus-minus of the moment, a dragged steal + Undo, pad points,
+quarters by time, JSON), FilmScoringUITests (iPad mini; needs the demo film).

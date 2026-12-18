@@ -7,6 +7,8 @@ enum MacRoute: Hashable, Codable {
     case athlete(UUID)
     /// A game being scored (its own window, full-screen capable).
     case game(session: UUID, game: UUID)
+    /// A game scored from a film (18 Dec 2026): the same window, the film above.
+    case filmScore(session: UUID, game: UUID, film: UUID)
 
     /// The shared deep-link route, when there is one built on the Mac.
     init?(_ route: AppRoute) {
