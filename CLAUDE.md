@@ -45,6 +45,11 @@ primary, mature target. The macOS version was retired on 6 November 2026
 November 2026 (Luther: "change the app version to 3.0 everywhere" — the app,
 the widget and notification extensions and the test targets all read
 MARKETING_VERSION 3.0); build numbers come from the archive command line.
+VERSION 4.0 BUILD 330 since 19 Dec 2026 (Luther: "set version 4.0 build 330"):
+MARKETING_VERSION 4.0 on every target; CURRENT_PROJECT_VERSION 330 on the app,
+the Mac app and both extensions. Build numbers keep counting up across 4.0 —
+never restart at 1 (iOS and Mac share the counter; the Mac App Store wants a
+higher build than any approved one). Pass the next number when archiving.
 
 ## Sync architecture
 - CloudKit, via SwiftData's built-in integration. ModelConfiguration in
