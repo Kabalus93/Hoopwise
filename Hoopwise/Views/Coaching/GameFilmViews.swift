@@ -38,6 +38,10 @@ struct GameFilmScreen: View {
     /// Where the next angle opens (the same moment) and whether it plays.
     @State private var pendingTime: Double?
     @State private var keepPlaying = true
+    /// Take highlights out, several at once (18 Dec 2026).
+    @State private var question: MediaRemoveQuestion?
+    @State private var selecting = false
+    @State private var selectedPlays: Set<String> = []
 
     private var opened: StudyFilm? { dataManager.studyFilm(filmId) }
     private var angles: [StudyFilm] {
@@ -79,6 +83,8 @@ struct GameFilmScreen: View {
             playback.stop()
             sync.stop()
         }
+        .mediaRemoveDialog($question, dataManager: dataManager) { selectedPlays = []; selecting = false }
+        .mediaUndoToast()
     }
 
     private var moreMenu: some View {
@@ -167,7 +173,30 @@ struct GameFilmScreen: View {
                     }
                     .background(Color.filmCard, in: RoundedRectangle(cornerRadius: 14))
                 }
-                sectionHeader(isChinese ? "精彩片段 · \(plays.count)" : "HIGHLIGHTS · \(plays.count)")
+                HStack {
+                    sectionHeader(isChinese ? "精彩片段 · \(plays.count)" : "HIGHLIGHTS · \(plays.count)")
+                    Spacer()
+                    if !plays.isEmpty, let session = film.game?.sessionId {
+                        if selecting {
+                            Button(isChinese ? "全选" : "All") { selectedPlays = Set(plays.map(\.key)) }
+                                .font(.subheadline.weight(.semibold))
+                            Button(role: .destructive) {
+                                question = MediaRemoveQuestion(
+                                    picks: Set(selectedPlays.map { MediaPick.highlight(session: session, key: $0) }),
+                                    from: isChinese ? "比赛录像" : "the game film")
+                            } label: { Text(isChinese ? "移出 \(selectedPlays.count)" : "Remove \(selectedPlays.count)") }
+                            .font(.subheadline.weight(.semibold))
+                            .disabled(selectedPlays.isEmpty)
+                            .accessibilityIdentifier("gameFilm.removeSelected")
+                        }
+                        Button(selecting ? (isChinese ? "取消" : "Cancel") : (isChinese ? "选择" : "Select")) {
+                            selecting.toggle()
+                            selectedPlays = []
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .accessibilityIdentifier("gameFilm.select")
+                    }
+                }
                 if plays.isEmpty {
                     Text(isChinese ? "还没有精彩片段：进球、抢断和盖帽会自动剪成片段。"
                                    : "No highlights yet — baskets, steals and blocks logged during the games become clips by themselves.")
@@ -364,6 +393,17 @@ struct GameFilmScreen: View {
         let here = play.angle(in: current.id)
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 10) {
+                if selecting {
+                    let on = selectedPlays.contains(play.key)
+                    Button {
+                        if on { selectedPlays.remove(play.key) } else { selectedPlays.insert(play.key) }
+                    } label: {
+                        Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.title3)
+                            .foregroundStyle(on ? Color.accentColor : .secondary)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("gameFilm.pick")
+                }
                 Button { watch(play, current: current) } label: {
                     HStack(spacing: 10) {
                         Text(FilmStudy.label(here?.cut.start ?? current.game?.filmTime(of: play.time) ?? 0))
@@ -383,7 +423,12 @@ struct GameFilmScreen: View {
                 .accessibilityIdentifier("gameFilm.highlight")
                 nudgeButtons(play, current: current)
                 Menu {
-                    Button(role: .destructive) { dataManager.hide(play: play) } label: {
+                    Button(role: .destructive) {
+                        if let session = current.game?.sessionId {
+                            question = MediaRemoveQuestion(picks: [.highlight(session: session, key: play.key)],
+                                                           from: isChinese ? "比赛录像" : "the game film")
+                        }
+                    } label: {
                         Label(angles.count > 1 ? (isChinese ? "从所有角度删掉这个片段" : "Take this highlight out of every angle")
                                                : (isChinese ? "删掉这个片段" : "Take this highlight out"), systemImage: "trash")
                     }
@@ -561,6 +606,7 @@ struct GameHighlightsCard: View {
     @EnvironmentObject var dataManager: DataManager
     @State private var playing: PlayingClip?
     @State private var exportReel: StudyReel?
+    @State private var question: MediaRemoveQuestion?
 
     struct PlayingClip: Identifiable {
         let play: GamePlay
@@ -619,6 +665,14 @@ struct GameHighlightsCard: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .contextMenu {
+                        Button(role: .destructive) {
+                            question = MediaRemoveQuestion(picks: [.highlight(session: latest.session, key: play.key)],
+                                                           from: isChinese ? "比赛录像" : "the game film")
+                        } label: {
+                            Label(isChinese ? "从比赛录像移出…" : "Remove from the Game Film…", systemImage: "minus.circle")
+                        }
+                    }
                 }
                 if !dataManager.mayPublishMedia(for: student.id) {
                     Text(isChinese ? "没有媒体发布许可：集锦只发给家人。" : "No media consent on record — share the reel with the family only.")
@@ -630,6 +684,7 @@ struct GameHighlightsCard: View {
             .accessibilityIdentifier("athlete.highlights")
             .sheet(item: $playing) { clip in GameClipSheet(play: clip.play, films: clip.films).environmentObject(dataManager) }
             .sheet(item: $exportReel) { reel in ReelExportSheet(reelId: reel.id).environmentObject(dataManager) }
+            .mediaRemoveDialog($question, dataManager: dataManager)
         }
     }
 }

@@ -101,6 +101,7 @@ enum MacDebugOpen {
                 let which = parts.count > 1 ? parts[1] : ""
                 let pick: SessionEvent? = switch which {
                 case "past": sessions.last { $0.startTime < Date() && !$0.actualAttendeeIds.isEmpty }
+                case "filmed": sessions.last { !data.gameAngles(ofSession: $0.id).isEmpty }
                 case "gameday": sessions.first { $0.sessionType == .game && $0.startTime > Date() }
                 case "team": sessions.first { $0.sessionType == .teamPractice && $0.startTime > Date() } ?? sessions.last { $0.sessionType == .teamPractice }
                 default: sessions.first { $0.startTime > Date() } ?? sessions.last

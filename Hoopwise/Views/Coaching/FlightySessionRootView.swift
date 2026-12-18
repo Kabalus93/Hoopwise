@@ -1356,11 +1356,7 @@ extension SessionEvent {
     /// markers (skipped, auto-closed, plan moved, make-up).
     var hasCoachNotes: Bool {
         if !(coachNotes ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return true }
-        let markers = ["Skipped:", SessionLifecycle.autoCloseMarkerPrefix.trimmingCharacters(in: .whitespaces),
-                       SessionPlanShift.movedMarker, SessionPlanShift.makeUpPrefix.trimmingCharacters(in: .whitespaces)]
-        return (notes ?? "").split(whereSeparator: \.isNewline).contains { raw in
-            let line = raw.trimmingCharacters(in: .whitespaces)
-            return !line.isEmpty && !markers.contains { line.hasPrefix($0) }
-        }
+        return !coachNoteLines.isEmpty
     }
+
 }

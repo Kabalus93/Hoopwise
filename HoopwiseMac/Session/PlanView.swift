@@ -65,6 +65,8 @@ struct PlanView: View {
     @Binding var inspectorShown: Bool
 
     @State private var selection = Set<PlanItem>()
+    /// The notes and reminders, opened from the row at the foot of the plan.
+    @State private var notesShown = false
     @State private var adding: AddRequest?
     @State private var generating = false
     @State private var rationale: DrillPlanGenerator.PlanRationale?
@@ -312,15 +314,36 @@ struct PlanView: View {
                 }
             }
             orphanResults
-            if showsPlays { playsSection } else {
+            if showsPlays { playsSection } else if !session.curriculum.clips.isEmpty {
+                // A private session's clips, to check while coaching — added
+                // and managed on Media (18 Dec 2026).
                 Section {
-                    ClipsList(owner: .session(session.id), canEdit: canEdit)
+                    ClipsList(owner: .session(session.id), canEdit: false)
                 } header: {
                     Label(tr("Clips", "片段"), systemImage: "film")
                 }
             }
+            // The notes and reminders, folded to one row (18 Dec 2026, Luther:
+            // "move it to the bottom of the Plan page making it a small card").
+            Section {
+                notesRow
+            }
         }
         .listStyle(.inset(alternatesRowBackgrounds: false))
+        .sheet(isPresented: $notesShown) {
+            VStack(spacing: 0) {
+                HStack {
+                    Text(tr("Notes & Reminders", "笔记和提醒")).font(.headline)
+                    Spacer()
+                    Button(tr("Done", "完成")) { notesShown = false }.keyboardShortcut(.defaultAction)
+                }
+                .padding(.horizontal, 20).padding(.vertical, 12)
+                Divider()
+                SessionNotesView(session: session)
+            }
+            .frame(width: 920, height: 640)
+            .environmentObject(data)
+        }
         .onDeleteCommand { if canEdit { remove(Array(selection)) } }
         .onKeyPress(.space) {
             guard selection.count == 1, let item = selection.first, let drill = byId[item.drillId] else { return .ignored }
@@ -338,6 +361,34 @@ struct PlanView: View {
                 else { lookingAt = drill }
             }
         }
+    }
+
+    /// One row: the notes' first line and the open reminders; a click
+    /// opens the notes and reminders.
+    private var notesRow: some View {
+        let open = data.reminders.filter { $0.sessionId == session.id && !$0.isCompleted }.sorted { $0.dueDate < $1.dueDate }
+        let first = session.coachNoteLines.first
+        return Button { notesShown = true } label: {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: "note.text").foregroundStyle(Color.accentColor).frame(width: 20)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(tr("Notes & reminders", "笔记和提醒")).font(.headline)
+                    Text(first ?? tr("No notes yet", "还没有笔记"))
+                        .foregroundStyle(first == nil ? .tertiary : .secondary).lineLimit(2)
+                    if let next = open.first {
+                        Label(open.count == 1 ? next.title : tr("\(open.count) reminders · \(next.title)", "\(open.count) 个提醒 · \(next.title)"),
+                              systemImage: "bell")
+                            .foregroundStyle(.orange).lineLimit(1)
+                    }
+                }
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+            }
+            .padding(.vertical, 4)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("plan.notes")
     }
 
     /// "Round 2 · 5 of 12 logged · Group 46%" for a tracked shooting drill.

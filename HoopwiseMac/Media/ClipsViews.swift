@@ -20,6 +20,8 @@ struct ClipsList: View {
     @State private var importing = false
     @State private var viewing: SessionClip?
     @State private var dropTargeted = false
+    /// Several clips picked (click, ⌘-click) to remove at once (18 Dec 2026).
+    @State private var selected: Set<UUID> = []
 
     private var clips: [SessionClip] { data.clips(of: owner) }
 
@@ -30,8 +32,17 @@ struct ClipsList: View {
         VStack(alignment: .leading, spacing: 6) {
             ForEach(Array(clips.enumerated()), id: \.element.id) { index, clip in
                 ClipRow(clip: clip, number: index + 1)
+                    .padding(2)
+                    .background(RoundedRectangle(cornerRadius: 6).fill(Color.accentColor.opacity(selected.contains(clip.id) ? 0.18 : 0)))
                     .contentShape(Rectangle())
                     .onTapGesture(count: 2) { viewing = clip }
+                    .onTapGesture {
+                        if NSEvent.modifierFlags.contains(.command) {
+                            if selected.contains(clip.id) { selected.remove(clip.id) } else { selected.insert(clip.id) }
+                        } else {
+                            selected = selected == [clip.id] ? [] : [clip.id]
+                        }
+                    }
                     .contextMenu {
                         Button(tr("Open", "打开")) { viewing = clip }
                         if canEdit {
@@ -40,8 +51,12 @@ struct ClipsList: View {
                             Button(tr("Move Later", "后移")) { edit(tr("Move Clip", "移动片段")) { SessionClips.moving(clip.id, by: 1, in: &$0) } }
                                 .disabled(index == clips.count - 1)
                             Divider()
-                            Button(tr("Remove (Stays in Photos)", "移除（照片中保留）"), role: .destructive) {
-                                edit(tr("Remove Clip", "移除片段")) { $0.removeAll { $0.id == clip.id } }
+                            Button(selected.contains(clip.id) && selected.count > 1
+                                   ? tr("Remove \(selected.count) Clips (Stay in Photos)", "移除 \(selected.count) 个片段（照片中保留）")
+                                   : tr("Remove (Stays in Photos)", "移除（照片中保留）"), role: .destructive) {
+                                let ids = selected.contains(clip.id) ? selected : [clip.id]
+                                edit(tr("Remove Clips", "移除片段")) { $0.removeAll { ids.contains($0.id) } }
+                                selected = []
                             }
                         }
                     }
@@ -59,6 +74,18 @@ struct ClipsList: View {
                 HStack {
                     Button(tr("Add from Photos…", "从照片添加…")) { pickerShown = true }
                     Button(tr("Add from Files…", "从文件添加…")) { importing = true }
+                    Spacer()
+                    if clips.count > 1 {
+                        Button(tr("Select All", "全选")) { selected = Set(clips.map(\.id)) }
+                    }
+                    if !selected.isEmpty {
+                        Button(tr("Remove \(selected.count) Selected", "移除已选 \(selected.count) 个"), role: .destructive) {
+                            let ids = selected
+                            edit(tr("Remove Clips", "移除片段")) { $0.removeAll { ids.contains($0.id) } }
+                            selected = []
+                        }
+                        .accessibilityIdentifier("clips.removeSelected")
+                    }
                 }
                 .controlSize(.small)
             }

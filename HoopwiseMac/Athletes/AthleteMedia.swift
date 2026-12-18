@@ -202,59 +202,205 @@ extension DataManager {
 
 // MARK: - The whole vault
 
-/// Every photo and video, newest first (CMP-063); double-click opens one.
+/// Every photo and video, grouped by the session it came from, then what was
+/// added by hand (18 Dec 2026, Luther: "I can only do it one media at the time
+/// … change that"). Click selects, ⌘-click adds to the selection, ⌘A selects
+/// all, a group's "Select These" takes a whole session; Remove (⌫) and Move to
+/// Athletes… work on the selection; Edit ▸ Undo puts it back. Double-click
+/// opens one.
 struct AthleteMediaGrid: View {
     @EnvironmentObject private var data: DataManager
     @Environment(\.dismiss) private var dismiss
     @Environment(\.undoManager) private var undoManager
     let studentId: UUID
     @State private var opened: VaultPhoto?
-    @State private var selection: String?
+    @State private var selection: Set<UUID> = []
+    @State private var confirmingRemove = false
+    @State private var moving = false
 
     private var student: Student? { data.students.first { $0.id == studentId } }
+    private var vault: [VaultPhoto] { student?.mediaAssets.vault ?? [] }
 
     var body: some View {
-        let items = PhotoVault.assets(for: VaultPhoto.ordered(student?.mediaAssets.vault ?? []))
+        let vault = vault
+        let resolved = Dictionary(PhotoVault.assets(for: vault).map { ($0.entry.id, $0.asset) }, uniquingKeysWith: { a, _ in a })
+        let groups = MediaRemoval.groups(vault) { id in data.sessionEvents.first { $0.id == id }?.startTime }
         VStack(spacing: 0) {
-            HStack {
+            HStack(spacing: 10) {
                 Text(tr("Media · \(student?.primaryDisplayName ?? "")", "照片与视频 · \(student?.primaryDisplayName ?? "")")).font(.headline)
-                Text("\(items.count)").foregroundStyle(.secondary).monospacedDigit()
+                Text("\(vault.count)").foregroundStyle(.secondary).monospacedDigit()
                 Spacer()
+                if !selection.isEmpty {
+                    Text(tr("\(selection.count) selected", "已选 \(selection.count) 项")).foregroundStyle(.secondary).monospacedDigit()
+                    Button(tr("Move to Athletes…", "移给学员…")) { moving = true }
+                        .accessibilityIdentifier("media.move")
+                    Button(tr("Remove…", "移出…"), role: .destructive) { confirmingRemove = true }
+                        .keyboardShortcut(.delete, modifiers: [])
+                        .accessibilityIdentifier("media.remove")
+                }
+                Button(tr("Select All", "全选")) { selection = Set(vault.map(\.id)) }
+                    .keyboardShortcut("a", modifiers: .command)
+                    .disabled(vault.isEmpty)
                 Button(tr("Done", "完成")) { dismiss() }.keyboardShortcut(.defaultAction)
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
             Divider()
             ScrollView {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 132), spacing: 8)], spacing: 8) {
-                    ForEach(items, id: \.entry.id) { item in
-                        VaultThumb(entry: item.entry, side: 132)
-                            .overlay(RoundedRectangle(cornerRadius: 8)
-                                .strokeBorder(selection == item.entry.id.uuidString ? Color.accentColor : .clear, lineWidth: 3))
+                VStack(alignment: .leading, spacing: 18) {
+                    ForEach(groups) { group in groupView(group, resolved: resolved) }
+                }
+                .padding(16)
+            }
+            .contentShape(Rectangle())
+            .onTapGesture { selection = [] }
+        }
+        .frame(width: 880, height: 680)
+        .sheet(item: $opened) { entry in VaultItemPage(studentId: studentId, entry: entry) }
+        .sheet(isPresented: $moving) {
+            MoveMediaSheet(excluding: studentId) { targets in
+                let undo = data.moveVaultEntries(selection, from: studentId, to: targets)
+                data.registerMediaUndo(undo, undoManager: undoManager, name: tr("Move Media", "移动照片"))
+                selection = []
+            }
+            .environmentObject(data)
+        }
+        .confirmationDialog(tr("Remove \(MediaRemoval.count(selection.count, of: .media, chinese: false)) from this athlete's media?",
+                               "从这位学员的照片中移出 \(selection.count) 项？"),
+                            isPresented: $confirmingRemove, titleVisibility: .visible) {
+            Button(tr("Remove", "移出"), role: .destructive) {
+                let undo = data.remove(Set(selection.map { MediaPick.vault(student: studentId, entry: $0) }))
+                data.registerMediaUndo(undo, undoManager: undoManager, name: tr("Remove Media", "移出照片"))
+                selection = []
+            }
+        } message: {
+            Text(tr("They stay in your Photos library. Edit ▸ Undo puts them back.", "它们仍保留在“照片”App 中。编辑 ▸ 撤销可放回。"))
+        }
+    }
+
+    @ViewBuilder
+    private func groupView(_ group: MediaRemoval.VaultGroup, resolved: [UUID: PHAsset]) -> some View {
+        let ids = Set(group.entries.map(\.id))
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(groupTitle(group)).font(.subheadline.weight(.semibold))
+                Text("\(group.entries.count)").foregroundStyle(.secondary).monospacedDigit()
+                Spacer()
+                Button(ids.isSubset(of: selection) ? tr("Deselect", "取消选择") : tr("Select These", "选择这组")) {
+                    if ids.isSubset(of: selection) { selection.subtract(ids) } else { selection.formUnion(ids) }
+                }
+                .buttonStyle(.borderless)
+                .controlSize(.small)
+                .accessibilityIdentifier("media.selectGroup")
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 132), spacing: 8)], spacing: 8) {
+                ForEach(group.entries) { entry in
+                    if resolved[entry.id] != nil {
+                        let on = selection.contains(entry.id)
+                        VaultThumb(entry: entry, side: 132)
+                            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(on ? Color.accentColor : .clear, lineWidth: 3))
+                            .overlay(alignment: .topTrailing) {
+                                if on {
+                                    Image(systemName: "checkmark.circle.fill").symbolRenderingMode(.palette)
+                                        .foregroundStyle(.white, Color.accentColor).font(.title3).padding(5)
+                                }
+                            }
                             .overlay(alignment: .bottomLeading) {
-                                if let date = item.entry.takenAt {
+                                if let date = entry.takenAt {
                                     Text(date.formatted(.dateTime.day().month(.abbreviated)))
                                         .font(.caption2).foregroundStyle(.white).padding(4)
                                         .shadow(radius: 2)
                                 }
                             }
                             .contentShape(Rectangle())
-                            .onTapGesture(count: 2) { opened = item.entry }
-                            .onTapGesture { selection = item.entry.id.uuidString }
+                            .onTapGesture(count: 2) { opened = entry }
+                            .onTapGesture { click(entry.id) }
                             .contextMenu {
-                                Button(tr("Open", "打开")) { opened = item.entry }
+                                Button(tr("Open", "打开")) { opened = entry }
                                 Divider()
-                                Button(tr("Remove from Vault", "从照片库中移出"), role: .destructive) {
-                                    data.removeFromVault(item.entry, of: studentId, undoManager: undoManager)
+                                Button(tr("Move to Athletes…", "移给学员…")) {
+                                    if !selection.contains(entry.id) { selection = [entry.id] }
+                                    moving = true
+                                }
+                                Button(selection.contains(entry.id) && selection.count > 1
+                                       ? tr("Remove \(selection.count)…", "移出 \(selection.count) 项…")
+                                       : tr("Remove from Vault…", "从照片库中移出…"), role: .destructive) {
+                                    if !selection.contains(entry.id) { selection = [entry.id] }
+                                    confirmingRemove = true
                                 }
                             }
                             .accessibilityIdentifier("media.vault.photo")
+                            .accessibilityAddTraits(on ? .isSelected : [])
                     }
                 }
-                .padding(16)
             }
         }
-        .frame(width: 880, height: 680)
-        .sheet(item: $opened) { entry in VaultItemPage(studentId: studentId, entry: entry) }
+    }
+
+    /// Click selects one; ⌘-click adds or takes away.
+    private func click(_ id: UUID) {
+        if NSEvent.modifierFlags.contains(.command) {
+            if selection.contains(id) { selection.remove(id) } else { selection.insert(id) }
+        } else {
+            selection = [id]
+        }
+    }
+
+    private func groupTitle(_ group: MediaRemoval.VaultGroup) -> String {
+        guard let id = group.sessionId, let session = data.sessionEvents.first(where: { $0.id == id }) else {
+            return tr("Added by hand", "手动添加")
+        }
+        return session.title + " · " + session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+    }
+}
+
+/// The athletes to move media to: search, tick, Move.
+struct MoveMediaSheet: View {
+    @EnvironmentObject private var data: DataManager
+    @Environment(\.dismiss) private var dismiss
+    let excluding: UUID
+    let onMove: ([UUID]) -> Void
+    @State private var query = ""
+    @State private var picked: Set<UUID> = []
+
+    var body: some View {
+        let people = data.students
+            .filter { $0.id != excluding && (query.isEmpty || $0.matchesSearch(query)) }
+            .sorted { $0.primaryDisplayName.localizedStandardCompare($1.primaryDisplayName) == .orderedAscending }
+        VStack(spacing: 0) {
+            HStack {
+                Text(tr("Move to Which Athletes?", "移给哪些学员？")).font(.headline)
+                Spacer()
+            }
+            .padding(16)
+            TextField(tr("Search", "搜索"), text: $query).textFieldStyle(.roundedBorder).padding(.horizontal, 16)
+            List(people) { s in
+                Toggle(isOn: Binding(get: { picked.contains(s.id) },
+                                     set: { if $0 { picked.insert(s.id) } else { picked.remove(s.id) } })) {
+                    Text(s.primaryDisplayName)
+                }
+                .toggleStyle(.checkbox)
+            }
+            .frame(minHeight: 300)
+            HStack {
+                Spacer()
+                Button(tr("Cancel", "取消")) { dismiss() }.keyboardShortcut(.cancelAction)
+                Button(tr("Move", "移过去")) { onMove(Array(picked)); dismiss() }
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(picked.isEmpty)
+            }
+            .padding(16)
+        }
+        .frame(width: 420, height: 520)
+    }
+}
+
+extension DataManager {
+    /// A media removal or move as one Edit ▸ Undo step.
+    @MainActor
+    func registerMediaUndo(_ undo: SwiftDataManager.MediaUndo, undoManager: UndoManager?, name: String) {
+        guard !undo.isEmpty else { return }
+        undoManager?.registerUndo(withTarget: self) { dm in dm.undo(undo) }
+        undoManager?.setActionName(name)
     }
 }
 

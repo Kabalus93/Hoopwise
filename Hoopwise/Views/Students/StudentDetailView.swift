@@ -33,6 +33,12 @@ struct StudentDetailView: View {
     }
     
     var body: some View {
+        profileScroll
+            // Undo after a photo, video or highlight is removed (18 Dec 2026).
+            .mediaUndoToast()
+    }
+
+    private var profileScroll: some View {
         ScrollView {
             VStack(spacing: 0) {
                 // The player card — the same two sides that are shared and

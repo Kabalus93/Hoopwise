@@ -47,7 +47,9 @@ struct AthleteMediaCard: View {
     @EnvironmentObject var dataManager: DataManager
     @State private var picked: [PhotosPickerItem] = []
     @State private var showingVault = false
+    @State private var vaultSelecting = false
     @State private var opened: VaultPhoto?
+    @State private var question: MediaRemoveQuestion?
     @State private var access = PhotoVault.hasAccess
     @State private var tick = 0
     /// "Make a post" straight from the card: their newest photo.
@@ -77,7 +79,7 @@ struct AthleteMediaCard: View {
                     .accessibilityIdentifier("media.quickPost")
                 }
                 if !entries.isEmpty {
-                    Button(isChinese ? "全部" : "See all") { showingVault = true }
+                    Button(isChinese ? "全部" : "See all") { vaultSelecting = false; showingVault = true }
                         .font(.subheadline.weight(.semibold))
                         .accessibilityIdentifier("media.all")
                 }
@@ -105,6 +107,15 @@ struct AthleteMediaCard: View {
                                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                             }
                             .buttonStyle(.plain)
+                            .contextMenu {
+                                Button(role: .destructive) {
+                                    question = MediaRemoveQuestion(picks: [.vault(student: studentId, entry: item.entry.id)],
+                                                                   from: fromWords)
+                                } label: { Label(isChinese ? "移出（“照片”中保留）" : "Remove (stays in Photos)", systemImage: "minus.circle") }
+                                Button { vaultSelecting = true; showingVault = true } label: {
+                                    Label(isChinese ? "选择多个…" : "Select Several…", systemImage: "checkmark.circle")
+                                }
+                            }
                             .accessibilityIdentifier("media.photo")
                         }
                     }
@@ -122,9 +133,10 @@ struct AthleteMediaCard: View {
         .accessibilityIdentifier("athlete.media")
         .onChange(of: picked) { _, items in add(items) }
         .sheet(isPresented: $showingVault) {
-            NavigationStack { AthleteMediaVaultView(studentId: studentId) }
+            NavigationStack { AthleteMediaVaultView(studentId: studentId, startSelecting: vaultSelecting) }
                 .environmentObject(dataManager)
         }
+        .mediaRemoveDialog($question, dataManager: dataManager)
         .sheet(item: $opened) { entry in
             NavigationStack { VaultPhotoView(studentId: studentId, entry: entry) }
                 .environmentObject(dataManager)
@@ -142,6 +154,11 @@ struct AthleteMediaCard: View {
             try? await Task.sleep(for: .seconds(1.5))
             await FaceIndex.index(studentId: studentId, vault: entries, dataManager: dataManager)
         }
+    }
+
+    private var fromWords: String {
+        let name = student?.primaryDisplayName ?? ""
+        return isChinese ? "\(name)的照片" : "\(name)'s media"
     }
 
     /// Their newest photo into the post composer.
@@ -174,38 +191,159 @@ struct AthleteMediaCard: View {
 
 // MARK: - The whole vault
 
+/// Every photo and video of an athlete, grouped by the session it came from
+/// (then what was added by hand). SELECT (18 Dec 2026, Luther: "I can only do
+/// it one media at the time … change that"): tick any number — a whole
+/// session's at once — then Remove or Move them to other athletes, with Undo.
 struct AthleteMediaVaultView: View {
     let studentId: UUID
+    var startSelecting = false
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
     @State private var opened: VaultPhoto?
+    @State private var selecting = false
+    @State private var picked: Set<UUID> = []
+    @State private var question: MediaRemoveQuestion?
+    @State private var moving = false
 
     private var student: Student? { dataManager.students.first { $0.id == studentId } }
+    private var vault: [VaultPhoto] { student?.mediaAssets.vault ?? [] }
 
     var body: some View {
-        let items = PhotoVault.assets(for: VaultPhoto.ordered(student?.mediaAssets.vault ?? []))
+        let resolved = Dictionary(PhotoVault.assets(for: vault).map { ($0.entry.id, $0.asset) }, uniquingKeysWith: { a, _ in a })
+        let groups = MediaRemoval.groups(vault) { id in dataManager.sessionEvents.first { $0.id == id }?.startTime }
         ScrollView {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 4)], spacing: 4) {
-                ForEach(items, id: \.entry.id) { item in
-                    Button { opened = item.entry } label: {
-                        VaultThumbnail(asset: item.asset, side: 300)
-                            .aspectRatio(1, contentMode: .fill)
-                            .clipped()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("media.vault.photo")
+            LazyVStack(alignment: .leading, spacing: 14, pinnedViews: []) {
+                ForEach(groups) { group in
+                    section(group, resolved: resolved)
+                }
+                let missing = vault.filter { resolved[$0.id] == nil }.count
+                if missing > 0 {
+                    Text(isChinese ? "还有 \(missing) 个不在这台设备的“照片”里（还在同步，或已从“照片”删除）。"
+                                   : "\(missing) more not in Photos on this device (still syncing, or deleted from Photos).")
+                        .font(.caption).foregroundStyle(.secondary)
+                        .padding(.horizontal, 8)
                 }
             }
-            .padding(4)
+            .padding(.vertical, 8)
+            .padding(.bottom, selecting ? 70 : 0)
         }
         .navigationTitle(student.map { (isChinese ? "照片 · " : "Media · ") + $0.primaryDisplayName } ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) { Button(isChinese ? "完成" : "Done") { dismiss() } }
+            ToolbarItem(placement: .topBarLeading) {
+                Button(selecting ? (isChinese ? "取消" : "Cancel") : (isChinese ? "选择" : "Select")) {
+                    selecting.toggle()
+                    picked = []
+                }
+                .disabled(vault.isEmpty)
+                .accessibilityIdentifier("media.select")
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if selecting {
+                MediaSelectionBar(count: picked.count, total: vault.count, canMove: true,
+                                  selectAll: { picked = Set(vault.map(\.id)) },
+                                  selectNone: { picked = [] },
+                                  move: { moving = true },
+                                  remove: {
+                                      question = MediaRemoveQuestion(
+                                        picks: Set(picked.map { MediaPick.vault(student: studentId, entry: $0) }),
+                                        from: fromWords)
+                                  })
+            }
+        }
+        .mediaRemoveDialog($question, dataManager: dataManager) { picked = []; selecting = false }
+        .mediaUndoToast()
+        .sheet(isPresented: $moving) {
+            AthletePickerSheet(title: isChinese ? "移给哪些学员？" : "Move to which athletes?",
+                               students: dataManager.students.filter { $0.id != studentId },
+                               confirmLabel: isChinese ? "移过去" : "Move",
+                               showSelectionCounter: false) { targets in
+                guard !targets.isEmpty else { return }
+                let count = picked.count
+                let undo = dataManager.moveVaultEntries(picked, from: studentId, to: targets)
+                let names = targets.compactMap { id in dataManager.students.first { $0.id == id }?.primaryDisplayName }
+                    .joined(separator: isChinese ? "、" : ", ")
+                MediaUndoCenter.shared.offer(undo, message: isChinese ? "已把 \(count) 项移给\(names)" : "Moved \(count) to \(names)",
+                                             dataManager: dataManager)
+                picked = []
+                selecting = false
+            }
+            .environmentObject(dataManager)
         }
         .navigationDestination(item: $opened) { entry in
             VaultPhotoView(studentId: studentId, entry: entry, pushed: true)
         }
+        .onAppear { if startSelecting { selecting = true } }
+    }
+
+    private var fromWords: String {
+        let name = student?.primaryDisplayName ?? ""
+        return isChinese ? "\(name)的照片" : "\(name)'s media"
+    }
+
+    @ViewBuilder
+    private func section(_ group: MediaRemoval.VaultGroup, resolved: [UUID: PHAsset]) -> some View {
+        let ids = Set(group.entries.map(\.id))
+        let all = !ids.isEmpty && ids.isSubset(of: picked)
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(groupTitle(group)).font(.subheadline.weight(.semibold)).lineLimit(1)
+                Text("\(group.entries.count)").font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                Spacer()
+                if selecting {
+                    Button(all ? (isChinese ? "取消全选" : "Deselect") : (isChinese ? "全选这组" : "Select these")) {
+                        if all { picked.subtract(ids) } else { picked.formUnion(ids) }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .accessibilityIdentifier("media.selectGroup")
+                }
+            }
+            .padding(.horizontal, 8)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 4)], spacing: 4) {
+                ForEach(group.entries) { entry in
+                    if let asset = resolved[entry.id] {
+                        let on = picked.contains(entry.id)
+                        Button {
+                            if selecting {
+                                if on { picked.remove(entry.id) } else { picked.insert(entry.id) }
+                            } else {
+                                opened = entry
+                            }
+                        } label: {
+                            VaultThumbnail(asset: asset, side: 300)
+                                .aspectRatio(1, contentMode: .fill)
+                                .clipped()
+                                .mediaSelectable(selecting, picked: on)
+                        }
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            if !selecting {
+                                Button(role: .destructive) {
+                                    question = MediaRemoveQuestion(picks: [.vault(student: studentId, entry: entry.id)], from: fromWords)
+                                } label: { Label(isChinese ? "移出（“照片”中保留）" : "Remove (stays in Photos)", systemImage: "minus.circle") }
+                                Button { selecting = true; picked = [entry.id] } label: {
+                                    Label(isChinese ? "选择…" : "Select…", systemImage: "checkmark.circle")
+                                }
+                            }
+                        }
+                        .accessibilityIdentifier("media.vault.photo")
+                    }
+                }
+            }
+            .padding(.horizontal, 4)
+        }
+    }
+
+    private func groupTitle(_ group: MediaRemoval.VaultGroup) -> String {
+        guard let id = group.sessionId, let session = dataManager.sessionEvents.first(where: { $0.id == id }) else {
+            return isChinese ? "手动添加" : "Added by hand"
+        }
+        let day = session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)
+            .locale(Locale(identifier: isChinese ? "zh_CN" : "en_GB")))
+        return session.title + " · " + day
     }
 }
 
@@ -284,7 +422,9 @@ struct VaultPhotoView: View {
         .confirmationDialog(isChinese ? "从这位学员的照片中移出？" : "Remove from this athlete's media?",
                             isPresented: $confirmingRemove, titleVisibility: .visible) {
             Button(isChinese ? "移出" : "Remove", role: .destructive) {
-                dataManager.setVault(studentId: studentId) { $0.removeAll { $0.id == entry.id } }
+                let undo = dataManager.remove([.vault(student: studentId, entry: entry.id)])
+                MediaUndoCenter.shared.offer(undo, message: isChinese ? "已移出 1 个照片或视频" : "Removed 1 photo or video",
+                                             dataManager: dataManager)
                 dismiss()
             }
         } message: {

@@ -9980,3 +9980,75 @@ blue #2563EB do · teal #37C8DC clip (dashed = from the stat sheet) · purple
   finger, Find and the highlight card on the iPad, Apple Pencil, a hardware
   keyboard's keys, Chinese, a device. Tool taps sent while the film PLAYED
   did not register on the simulator (paused they did) — check on the iPad.
+
+## Taking media back out; the session's Media tab (18 Dec 2026, Luther)
+"I still lack the ability to delete from hoopwise footage … it feels like once
+added it's sealed in. I can only do it one media at the time … within a session
+change the Note tab into Media tab … a complete one stop tab for media … the
+button to record a game … and links to the ipad. Not a bloated page but one
+that is thoughtful. As for the notes and reminders move it to the bottom of the
+Plan page making it a small card." His answers: REMOVE only (never delete from
+Photos); a highlight's STAT — ask, the default keeps it; order Record → Game
+film → By athlete → Session photos. iPhone UI change at his request.
+- THE RULES (Shared/Models/MediaRemoval.swift, pure; writers in Shared/
+  Managers/SwiftDataManager+MediaRemoval.swift): `MediaPick` = .vault(student,
+  entry) · .clip(owner, clip) · .highlight(session, key). `remove(_ picks:,
+  alsoStats:)` takes them out through the existing writers (setVault, setClips,
+  hideHighlight) and returns a `MediaUndo`; `undo(_:)` puts it all back (vault
+  entries with their ids, clips at their places, highlights un-hidden with
+  their cuts — every angle). `moveVaultEntries(_:from:to:)` files entries under
+  other athletes (new ids, no face carried) and takes them off the first.
+  `removeHighlights(alsoStats: true)` takes back the stats a clip was cut for
+  (`GameHighlights.stats` = the planned group behind the clip — a steal and the
+  basket after it are ONE clip, two stats) via `SessionGame.removeEvents(keys:)`
+  (the history editor's Delete) and `updateSessionGame`; Undo restores the game
+  only if nobody changed it since. Nothing touches Photos.
+- iPHONE / iPAD (Hoopwise/Views/Components/MediaSelection.swift): Select, tap
+  to tick (`.mediaSelectable`), `MediaSelectionBar` (Select All / None, n
+  selected, Move… where it applies, Remove), `mediaRemoveDialog` — says what
+  goes; with highlights: "Remove — keep the stats" (first, plain) or "Remove
+  and delete N stats" (red, only when there are some); `MediaUndoCenter` + the
+  `.mediaUndoToast()` (8 s, `media.undo`) on the session page, the athlete
+  profile, the Quick Peep, the vault and the game film page. Long-press any
+  thumbnail: Remove / Select Several…. Applied to: the athlete's media (See all
+  = grouped by the session each came from, "Select these" per group, Move… to
+  athletes through AthletePickerSheet), every ClipsCard (session, drill, play,
+  studied player), the game film page's highlights (Select, Remove N), an
+  athlete's Game highlights card (long-press).
+- THE SESSION'S MEDIA TAB (Hoopwise/Views/Coaching/SessionMediaTab.swift; tab
+  3, "Media" / 媒体 — the Notes tab is gone): RECORD THE GAME (Record with This
+  Device → GameCameraScreen, which asks where the phone stands; LINKED DEVICES
+  → GameCameraPanel, each camera's state), GAME FILM (the session's film row,
+  moved off the Games tab — the Games tab keeps the live camera bar), BY
+  ATHLETE (each athlete with media filed from this session or highlights that
+  credit them: highlights as orange tiles, then photos/videos; Select / per-row
+  All), SESSION PHOTOS AND VIDEOS (roll-call photo, what this device shot
+  during the session and nobody filed yet, File to Athletes → SessionPhotosSheet,
+  the session's ClipsCard). The ⋯ menu lost "Add Session Photos to Athletes" and
+  "Game Camera" (both here now). A private session's Plan keeps its clips
+  read-only when it has some. NOTES & REMINDERS: one card at the foot of the
+  Plan (`plan.notes`: the coach's first line — `SessionEvent.coachNoteLines`,
+  Shared/Models/SessionCoachNotes.swift, the app's markers left out — and the
+  open reminders); a tap UNFOLDS the notebook and the reminders under it, in
+  place. Not a sheet: the page's FocusState (the reminder line's options, the
+  notes' save on leaving the editor) does not reach a sheet —
+  SessionRemindersUITests caught it.
+- MAC: the session's Notes tab is Media (`SessionTab.media`, HoopwiseMac/
+  Session/SessionMediaPane.swift: how to record from the phone/iPad, the game
+  film (opens the film desk), by athlete with click / ⌘-click selection,
+  Remove… ⌫ with the same stats question, File Photos to Athletes…, the clips);
+  Plan ends with a Notes & reminders row → SessionNotesView in a sheet; the
+  athlete's media grid groups by session with Select These, ⌘A, Remove… ⌫, Move
+  to Athletes… (MoveMediaSheet); ClipsList takes ⌘-click and Remove N Selected;
+  every removal / move is one Edit ▸ Undo (`registerMediaUndo`).
+- DEBUG HOOPWISE_SESSION_FILMED=1 (shot sessionPage) opens the session that has
+  game film; Mac HOOPWISE_MAC_OPEN=session:filmed.
+- Seen on the iPad mini: the Media tab on the 3-angle demo film, Select, the
+  stats question ("delete 3 stats" for a steal clip + a block), Remove, the
+  toast; the Plan's notes card; the iPhone 17 Pro's Media tab (no film); the
+  Mac Media pane (no film). NOT seen: the toast's Undo tapped in time on the
+  simulator (the tool's lag outran 6 s; the store's Undo is tested, multi-angle
+  too), the athlete vault's select/move on screen (the simulator has few
+  vault photos), the Mac selections by a real mouse, a device.
+Tests: MediaRemovalTests, SessionMediaTabUITests; SessionRemindersUITests and
+SessionNotesAutosaveUITests now open the notes from the Plan's card.

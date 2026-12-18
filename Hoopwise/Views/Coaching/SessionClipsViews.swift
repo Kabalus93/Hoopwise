@@ -19,9 +19,21 @@ struct ClipsCard: View {
     @State private var picked: [PhotosPickerItem] = []
     @State private var opened: SessionClip?
     @State private var access = PhotoVault.hasAccess
+    /// Select several to remove at once (18 Dec 2026).
+    @State private var selecting = false
+    @State private var selected: Set<UUID> = []
+    @State private var question: MediaRemoveQuestion?
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var clips: [SessionClip] { dataManager.clips(of: owner) }
+    private var fromWords: String {
+        switch owner {
+        case .session: return isChinese ? "这节课" : "this session"
+        case .drill: return isChinese ? "这个训练" : "this drill"
+        case .play: return isChinese ? "这套战术" : "this play"
+        case .study: return isChinese ? "这项研究" : "this study"
+        }
+    }
     private var id: String { owner.idPrefix }
     private var title: String {
         if case .play = owner { return isChinese ? "比赛录像" : "Game footage" }
@@ -62,7 +74,15 @@ struct ClipsCard: View {
                     Text("· \(clips.count)").font(.caption2.weight(.bold)).monospaced().foregroundStyle(Color.accentColor)
                 }
                 Spacer()
-                if canEdit {
+                if canEdit && clips.count > 1 {
+                    Button(selecting ? (isChinese ? "取消" : "Cancel") : (isChinese ? "选择" : "Select")) {
+                        selecting.toggle()
+                        selected = []
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .accessibilityIdentifier("\(id).select")
+                }
+                if canEdit && !selecting {
                     VaultAddButton(picked: $picked,
                                    matching: .any(of: [.videos, .images]), identifier: "\(id).add")
                 }
@@ -79,8 +99,25 @@ struct ClipsCard: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(alignment: .top, spacing: 10) {
                         ForEach(Array(found.enumerated()), id: \.element.clip.id) { index, item in
-                            Button { opened = item.clip } label: { tile(index, item.clip, item.asset) }
+                            let on = selected.contains(item.clip.id)
+                            Button {
+                                if selecting {
+                                    if on { selected.remove(item.clip.id) } else { selected.insert(item.clip.id) }
+                                } else {
+                                    opened = item.clip
+                                }
+                            } label: { tile(index, item.clip, item.asset, picked: on) }
                                 .buttonStyle(.plain)
+                                .contextMenu {
+                                    if canEdit && !selecting {
+                                        Button(role: .destructive) {
+                                            question = MediaRemoveQuestion(picks: [.clip(owner: owner, clip: item.clip.id)], from: fromWords)
+                                        } label: { Label(isChinese ? "移出（“照片”中保留）" : "Remove (stays in Photos)", systemImage: "minus.circle") }
+                                        Button { selecting = true; selected = [item.clip.id] } label: {
+                                            Label(isChinese ? "选择多个…" : "Select Several…", systemImage: "checkmark.circle")
+                                        }
+                                    }
+                                }
                                 .accessibilityIdentifier("\(id).clip")
                         }
                     }
@@ -92,6 +129,16 @@ struct ClipsCard: View {
                         .font(.caption).foregroundStyle(.secondary)
                         .accessibilityIdentifier("\(id).missing")
                 }
+                if selecting {
+                    MediaSelectionBar(count: selected.count, total: clips.count,
+                                      selectAll: { selected = Set(clips.map(\.id)) },
+                                      selectNone: { selected = [] },
+                                      remove: {
+                                          question = MediaRemoveQuestion(
+                                            picks: Set(selected.map { MediaPick.clip(owner: owner, clip: $0) }), from: fromWords)
+                                      })
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
             }
         }
         .padding(18)
@@ -99,6 +146,7 @@ struct ClipsCard: View {
         .filmGlass(.regular, in: .rect(cornerRadius: 22))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(id)
+        .mediaRemoveDialog($question, dataManager: dataManager) { selected = []; selecting = false }
         .onChange(of: picked) { _, items in
             let ids = items.compactMap(\.itemIdentifier)
             picked = []
@@ -124,11 +172,12 @@ struct ClipsCard: View {
     /// One clip in the strip: its picture (numbered; trimmed and how many
     /// moments), what to look for, and the moments marked in it — where the
     /// observations about this clip live.
-    private func tile(_ index: Int, _ clip: SessionClip, _ asset: PHAsset) -> some View {
+    private func tile(_ index: Int, _ clip: SessionClip, _ asset: PHAsset, picked: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             VaultThumbnail(asset: asset, side: 340)
                 .frame(width: 168, height: 108)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .mediaSelectable(selecting, picked: picked)
                 .overlay(alignment: .topLeading) {
                     Text("\(index + 1)")
                         .font(.caption2.weight(.bold).monospacedDigit())
@@ -439,7 +488,8 @@ struct ClipViewer: View {
     private func remove(_ found: [(clip: SessionClip, asset: PHAsset)]) {
         let id = current
         let next = found.first { $0.clip.id != id }?.clip.id
-        dataManager.setClips(of: owner) { $0.removeAll { $0.id == id } }
+        let undo = dataManager.remove([.clip(owner: owner, clip: id)])
+        MediaUndoCenter.shared.offer(undo, message: isChinese ? "已移出 1 个片段" : "Removed 1 clip", dataManager: dataManager)
         if let next { current = next } else { dismiss() }
     }
 }

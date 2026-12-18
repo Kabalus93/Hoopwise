@@ -7,11 +7,13 @@ final class SessionRemindersUITests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchEnvironment["HOOPWISE_SHOT"] = "sessionPage"
-        app.launchEnvironment["HOOPWISE_SESSION_TAB"] = "3"
+        app.launchEnvironment["HOOPWISE_SESSION_TAB"] = "0"
         app.launchEnvironment["HOOPWISE_SCREENSHOT_STORE"] = "1"   // never the synced store
         app.launchEnvironment["HOOPWISE_GALLERY_FULL"] = "1"
         app.launchArguments += ["-app_language", "en", "-hasOnboarded", "YES"]
         app.launch()
+        // The notes and reminders are a card at the foot of the Plan (18 Dec 2026).
+        SessionNotesCard.open(in: app)
         let field = app.textFields["reminders.quickAdd"]
         XCTAssertTrue(field.waitForExistence(timeout: 30), "the add line")
         XCTAssertEqual(field.placeholderValue, "Add a reminder")
@@ -43,5 +45,16 @@ final class SessionRemindersUITests: XCTestCase {
             _ = row.waitForNonExistence(timeout: 2)
         }
         XCTAssertFalse(row.waitForExistence(timeout: 3))
+    }
+}
+
+/// Opens the session's notes and reminders from the card at the foot of the
+/// Plan (the Notes tab became Media, 18 Dec 2026).
+enum SessionNotesCard {
+    static func open(in app: XCUIApplication) {
+        let card = app.buttons["plan.notes"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 30), "the notes card on the Plan")
+        for _ in 0..<10 where !card.isHittable { app.swipeUp() }
+        card.tap()
     }
 }

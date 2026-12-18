@@ -64,7 +64,9 @@ struct VaultVideoView: View {
         .confirmationDialog(isChinese ? "从这位学员的照片中移出？" : "Remove from this athlete's media?",
                             isPresented: $confirmingRemove, titleVisibility: .visible) {
             Button(isChinese ? "移出" : "Remove", role: .destructive) {
-                dataManager.setVault(studentId: studentId) { $0.removeAll { $0.id == entry.id } }
+                let undo = dataManager.remove([.vault(student: studentId, entry: entry.id)])
+                MediaUndoCenter.shared.offer(undo, message: isChinese ? "已移出 1 个视频" : "Removed 1 video",
+                                             dataManager: dataManager)
                 dismiss()
             }
         } message: {

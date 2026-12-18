@@ -6,7 +6,9 @@ import SwiftUI
 // ⋯ menu AND the menu bar's Session menu (enabled by what the session allows).
 
 enum SessionTab: String, CaseIterable, Identifiable {
-    case plan, rollCall, games, notes
+    /// `media` replaced `notes` (18 Dec 2026): the notes and reminders are a
+    /// card at the foot of the Plan.
+    case plan, rollCall, games, media
     var id: String { rawValue }
 
     var title: String {
@@ -14,7 +16,7 @@ enum SessionTab: String, CaseIterable, Identifiable {
         case .plan: tr("Plan", "计划")
         case .rollCall: tr("Roll Call", "点名")
         case .games: tr("Games", "比赛")
-        case .notes: tr("Notes", "笔记")
+        case .media: tr("Media", "媒体")
         }
     }
 
@@ -23,13 +25,13 @@ enum SessionTab: String, CaseIterable, Identifiable {
         case .plan: "list.bullet.rectangle"
         case .rollCall: "checklist"
         case .games: "sportscourt"
-        case .notes: "note.text"
+        case .media: "photo.on.rectangle"
         }
     }
 
     /// The tabs built so far (step 4 lands a screen at a time; a tab appears
     /// once it does everything its ledger lines say).
-    static let available: [SessionTab] = [.plan, .rollCall, .games, .notes]
+    static let available: [SessionTab] = [.plan, .rollCall, .games, .media]
 
     /// The tab a session opens on, as on the iPhone: a team practice, game,
     /// game prep or assessment opens on its plan; everything else on roll call.
@@ -81,8 +83,8 @@ struct SessionPage: View {
                         PlanView(session: shown, inspectorShown: $balanceShown)
                     case .games:
                         GamesTab(session: shown, creating: $creatingGame)
-                    case .notes:
-                        SessionNotesView(session: shown)
+                    case .media:
+                        SessionMediaPane(session: shown, filePhotos: { addingPhotos = true })
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

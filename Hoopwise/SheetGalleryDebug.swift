@@ -357,7 +357,12 @@ enum SheetGalleryDebug {
             if let program = ProcessInfo.processInfo.environment["HOOPWISE_DEMO_GUIDE"] == nil
                 ? dm.programs.first
                 : dm.programs.first(where: { p in !SessionPrivacy.isPrivate(p) && dm.sessionEvents.contains { $0.programId == p.id } }),
-               let session = (ProcessInfo.processInfo.environment["HOOPWISE_SESSION_TODAY"] == "1"
+               // HOOPWISE_SESSION_FILMED=1: the session that has game film
+               // (after HOOPWISE_GAMEFILM_DEMO — the Media tab, 18 Dec 2026).
+               let session = (ProcessInfo.processInfo.environment["HOOPWISE_SESSION_FILMED"] == "1"
+                    ? dm.sessionEvents.first(where: { !dm.gameAngles(ofSession: $0.id).isEmpty })
+                    : nil)
+                ?? (ProcessInfo.processInfo.environment["HOOPWISE_SESSION_TODAY"] == "1"
                     ? dm.sessionEvents.first(where: { Calendar.current.isDateInToday($0.startTime) && !$0.games.isEmpty })
                     : nil)
                 ?? dm.sessionEvents

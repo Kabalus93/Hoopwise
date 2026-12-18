@@ -374,6 +374,10 @@ struct StudentQuickPeepView: View {
     }
     
     var body: some View {
+        peepStack.mediaUndoToast()
+    }
+
+    private var peepStack: some View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
                 if columns == 3 {

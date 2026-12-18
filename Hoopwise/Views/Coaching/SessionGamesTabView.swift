@@ -201,10 +201,10 @@ struct SessionGamesTabView: View {
             gamesHeader
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
-            // The game camera filming this session, and its films (17 Dec 2026).
+            // The game camera filming this session (17 Dec 2026); its films
+            // are on the Media tab (18 Dec 2026).
             VStack(spacing: 8) {
                 GameCameraBar(sessionId: session.id)
-                SessionGameFilmsSection(sessionId: session.id)
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 8)

@@ -37,6 +37,11 @@ struct FlightySessionPageView: View {
     @State private var showingDeleteConfirmation = false
     @State private var showingSessionVersions = false
     @State private var showingClassPhotos = false
+    /// The session's notes and reminders, opened IN PLACE from the card at the
+    /// foot of the Plan (18 Dec 2026 — the Notes tab became Media). In place,
+    /// not a sheet: the page's focus state (the reminder line's options, the
+    /// notes' save on leaving the editor) does not reach a sheet.
+    @State private var notesExpanded = false
     /// This device films the session (the game camera, 17 Dec 2026).
     @State private var showingGameCamera = false
     @State private var showingSkipSheet = false
@@ -265,7 +270,7 @@ struct FlightySessionPageView: View {
                     Group {
                         switch selectedTab {
                         case 2: gamesTab
-                        case 3: notesTab
+                        case 3: mediaTab
                         default: planTab
                         }
                     }
@@ -381,7 +386,7 @@ struct FlightySessionPageView: View {
     /// Plan · Games · Notes — the roster has its own column.
     private var macWorkSelector: some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        let tabs: [(Int, String)] = [(0, isChinese ? "计划" : "Plan"), (2, isChinese ? "比赛" : "Games"), (3, isChinese ? "笔记" : "Notes")]
+        let tabs: [(Int, String)] = [(0, isChinese ? "计划" : "Plan"), (2, isChinese ? "比赛" : "Games"), (3, isChinese ? "媒体" : "Media")]
             .filter { $0.0 != 2 || showsGamesTab }
         let current = selectedTab == 1 ? 0 : selectedTab
         return HStack(spacing: 2) {
@@ -544,22 +549,8 @@ struct FlightySessionPageView: View {
                             }
                         }
 
-                        // The photos shot during this class, into the
-                        // athletes' media vaults (26 Nov 2026).
-                        Button(action: { showingClassPhotos = true }) {
-                            Label(LocalizationManager.shared.currentLanguage == .chinese ? "把课堂照片加给学员" : "Add Session Photos to Athletes",
-                                  systemImage: "photo.stack")
-                        }
-                        .accessibilityIdentifier("session.photos")
-
-                        // The game camera (17 Dec 2026): this device films
-                        // the games — on the XbotGo Chameleon — while another
-                        // keeps score.
-                        Button(action: { showingGameCamera = true }) {
-                            Label(LocalizationManager.shared.currentLanguage == .chinese ? "比赛相机" : "Game Camera",
-                                  systemImage: "video.badge.waveform")
-                        }
-                        .accessibilityIdentifier("session.gameCamera")
+                        // The session's photos and the game camera live on
+                        // the Media tab now (18 Dec 2026).
 
                         // Recovery: every attendance mark, game change and
                         // overwrite keeps a copy (SessionVersionsSheet).
@@ -631,6 +622,7 @@ struct FlightySessionPageView: View {
             Text(LocalizationManager.shared.currentLanguage == .chinese ? "此操作无法撤销。" : "This action cannot be undone.")
         }
         .makeUpOfferAlert()
+        .mediaUndoToast()
         .sheet(isPresented: $showingSessionVersions) {
             SessionVersionsSheet(sessionId: session.id, students: dataManager.students)
         }
@@ -1026,7 +1018,7 @@ struct FlightySessionPageView: View {
         case 2:
             gamesTab
         case 3:
-            notesTab
+            mediaTab
         #else
         case 2:
             notesTab
@@ -1122,7 +1114,7 @@ struct FlightySessionPageView: View {
             Text(isChinese ? "出勤" : "Attend").tag(1)
             #if os(iOS)
             if showsGamesTab { Text(isChinese ? "比赛" : "Games").tag(2) }
-            Text(isChinese ? "笔记" : "Notes").tag(3)
+            Text(isChinese ? "媒体" : "Media").tag(3)
             #else
             Text(isChinese ? "笔记" : "Notes").tag(2)
             #endif
@@ -1464,10 +1456,10 @@ struct FlightySessionPageView: View {
                     rules: gameCalls == nil ? $session.curriculum.rules : nil,
                     ruleAge: parentProgram.map { DrillPlanGenerator.libraryAge(for: $0.ageGroup) }
                 )
-                } else {
-                    // A private session's clips: footage from Photos to plan
-                    // with and to check while coaching.
-                    ClipsCard(owner: .session(session.id), canEdit: accessMode.canEdit)
+                } else if !session.curriculum.clips.isEmpty {
+                    // A private session's clips: footage to check while
+                    // coaching — read here, added and managed on Media.
+                    ClipsCard(owner: .session(session.id), canEdit: false)
                 }
 
                 if session.sessionType == .game {
@@ -1480,6 +1472,11 @@ struct FlightySessionPageView: View {
                     section: .warmup
                 )
                 }
+
+                // The session's notes and reminders, folded to one card
+                // (18 Dec 2026, Luther: "move it to the bottom of the Plan
+                // page making it a small card").
+                notesSummaryCard
 
                 Spacer(minLength: 100)
             }
@@ -3395,6 +3392,71 @@ struct FlightySessionPageView: View {
     // notes, then the rating and player of the session as cards. Reminders =
     // this session's follow-ups, added in one line ("before next class" by
     // default), due ones surface in Home's attention as before.
+    // THE MEDIA TAB (18 Dec 2026 — SessionMediaTab.swift).
+    private var mediaTab: some View {
+        SessionMediaTab(session: session, canEdit: accessMode.canEdit,
+                        onRecord: { showingGameCamera = true },
+                        onFilePhotos: { showingClassPhotos = true })
+    }
+
+    /// One card at the foot of the Plan: the notes' first line and the open
+    /// reminders; a tap unfolds the notebook and the reminders under it.
+    @ViewBuilder
+    private var notesSummaryCard: some View {
+        notesCardHeader
+        if notesExpanded {
+            VStack(spacing: 14) {
+                notebookColumn
+                sessionRemindersPane
+            }
+            .sheet(item: $editingSessionReminder) { reminder in
+                AddReminderSheet(sessionId: session.id, programId: session.programId, existingReminder: reminder)
+                    .environmentObject(dataManager)
+            }
+            .onDisappear { flushNotes() }
+            .transition(.opacity)
+        }
+    }
+
+    private var notesCardHeader: some View {
+        let open = dataManager.reminders.filter { $0.sessionId == session.id && !$0.isCompleted }
+            .sorted { $0.dueDate < $1.dueDate }
+        let firstLine = session.coachNoteLines.first
+        return Button {
+            withAnimation(.snappy) {
+                if notesExpanded { flushNotes() }
+                notesExpanded.toggle()
+            }
+        } label: {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "note.text").font(.title3).foregroundStyle(programColor)
+                    .frame(width: 26)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(isChinese ? "笔记和提醒" : "Notes & reminders").font(.subheadline.weight(.semibold))
+                    Text(firstLine ?? (isChinese ? "还没有笔记" : "No notes yet"))
+                        .font(.caption).foregroundStyle(firstLine == nil ? .tertiary : .secondary)
+                        .lineLimit(2).multilineTextAlignment(.leading)
+                    if let next = open.first {
+                        Label(open.count == 1 ? next.title
+                              : (isChinese ? "\(open.count) 个提醒 · \(next.title)" : "\(open.count) reminders · \(next.title)"),
+                              systemImage: "bell")
+                            .font(.caption).foregroundStyle(.orange).lineLimit(1)
+                    }
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                    .rotationEffect(.degrees(notesExpanded ? 90 : 0))
+                    .padding(.top, 4)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.filmCard, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("plan.notes")
+    }
+
     private var notesTab: some View {
         ZStack(alignment: .bottom) {
             ScrollView(showsIndicators: false) {

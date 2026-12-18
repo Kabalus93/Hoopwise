@@ -14,18 +14,17 @@ final class SessionNotesAutosaveUITests: XCTestCase {
         let app = XCUIApplication()
         if resetNotes { app.launchEnvironment["HOOPWISE_DEMO_NOTES"] = original }
         app.launchEnvironment["HOOPWISE_SHOT"] = "sessionPage"
-        app.launchEnvironment["HOOPWISE_SESSION_TAB"] = "3"
+        app.launchEnvironment["HOOPWISE_SESSION_TAB"] = "0"
         app.launchEnvironment["HOOPWISE_SCREENSHOT_STORE"] = "1"   // never the synced store
         app.launchEnvironment["HOOPWISE_GALLERY_FULL"] = "1"
         app.launchArguments += ["-app_language", "en", "-hasOnboarded", "YES"]
         app.launch()
         // The first launch of a run can come up without its environment.
-        // (An iPad upright has no Reminders | Notes switch — the notebook is
-        // simply there, above the reminders.)
-        if !app.descendants(matching: .any).matching(identifier: "notes.pane").firstMatch.waitForExistence(timeout: 8),
-           !app.textViews.firstMatch.waitForExistence(timeout: 8) {
+        if !app.buttons["plan.notes"].firstMatch.waitForExistence(timeout: 15) {
             app.terminate(); app.launch()
         }
+        // The notes are a card at the foot of the Plan (18 Dec 2026).
+        SessionNotesCard.open(in: app)
         return app
     }
 
