@@ -37,6 +37,8 @@ struct FilmScoringScreen: View {
     @State private var attempt = 0
     /// Photos has said nothing for a while.
     @State private var slow = false
+    /// Stalled downloads asked again on their own.
+    @State private var autoRestarts = 0
     @AppStorage(GameScoringSettings.schemeKey) private var schemeRaw = GameScoringScheme.tapMiss.rawValue
     @AppStorage(GameScoringSettings.holdKey) private var holdSeconds = GameScoringSettings.defaultHold
 
@@ -64,7 +66,13 @@ struct FilmScoringScreen: View {
         .task(id: attempt) {
             slow = false
             let watch = Task { try? await Task.sleep(for: .seconds(12)); if !Task.isCancelled { slow = true } }
-            defer { watch.cancel() }
+            // A STALLED DOWNLOAD STARTS AGAIN (19 Dec 2026, Luther: the film
+            // played in the Hub's film study but stayed on "Downloading the
+            // original" here). A Photos request can stop moving and never
+            // finish while a fresh one for the same video goes through: no
+            // progress for 20 s → ask Photos again, up to three times.
+            let stall = Task { await restartIfStalled() }
+            defer { watch.cancel(); stall.cancel() }
             if let asset = await footage.load(film) { await playback.load(asset) ; playback.pause() }
         }
         .onChange(of: playback.time) { _, now in buzzer(at: now) }
@@ -159,8 +167,7 @@ struct FilmScoringScreen: View {
                     ProgressView(value: p).frame(maxWidth: 260)
                         .accessibilityIdentifier("filmScore.download")
                 }
-                if footage.problems[film.id] != nil || footage.missing.contains(film.id)
-                    || (slow && footage.progress[film.id] == nil) {
+                if footage.problems[film.id] != nil || footage.missing.contains(film.id) || slow {
                     Button(isChinese ? "再试一次" : "Try Again") {
                         footage.cancel(film.id)
                         footage.forget(film.id)
@@ -172,6 +179,27 @@ struct FilmScoringScreen: View {
             }
             .padding(.horizontal, 24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+
+    /// Asks Photos again when the download has not moved for 20 s (at most
+    /// three times on its own; Try Again stays there after that).
+    private func restartIfStalled() async {
+        var last = footage.progress[film.id]
+        var still = 0
+        while !Task.isCancelled, footage.assets[film.id] == nil {
+            try? await Task.sleep(for: .seconds(5))
+            guard !Task.isCancelled else { return }
+            let now = footage.progress[film.id]
+            if now != nil, now == last { still += 5 } else { still = 0; last = now }
+            if still >= 20, autoRestarts < 3 {
+                debugLog("🎞️ film load stalled at \(Int((now ?? 0) * 100))% — asking Photos again")
+                autoRestarts += 1
+                footage.cancel(film.id)
+                footage.forget(film.id)
+                attempt += 1
+                return
+            }
         }
     }
 

@@ -76,12 +76,27 @@ enum VideoPost {
         options.isNetworkAccessAllowed = true
         options.deliveryMode = .highQualityFormat
         options.version = .current
-        options.progressHandler = { value, _, _, _ in progress(value) }
+        // What happened, step by step, in the console (19 Dec 2026: a film
+        // stayed on "Downloading the original…" on the iPad mini).
+        let started = Date()
+        let label = String(asset.localIdentifier.prefix(8))
+        debugLog("🎞️ film load \(label): start — \(Int(asset.duration)) s, \(asset.pixelWidth)×\(asset.pixelHeight), edited: \(asset.hasAdjustments)")
+        let lastTenth = LastTenth()
+        options.progressHandler = { value, error, _, _ in
+            if let error { debugLog("🎞️ film load \(label): download error at \(Int(value * 100))% — \(error)") }
+            if lastTenth.passes(value) {
+                debugLog("🎞️ film load \(label): \(Int(value * 100))% after \(Int(Date().timeIntervalSince(started))) s")
+            }
+            progress(value)
+        }
         let request = RequestBox()
         return await withTaskCancellationHandler {
             await withCheckedContinuation { (continuation: CheckedContinuation<Result<AVAsset, LoadProblem>, Never>) in
                 let id = PHImageManager.default().requestAVAsset(forVideo: asset, options: options) { av, _, info in
-                    if let av { continuation.resume(returning: .success(av)); return }
+                    if let av {
+                        debugLog("🎞️ film load \(label): ready after \(Int(Date().timeIntervalSince(started))) s (\(type(of: av)))")
+                        continuation.resume(returning: .success(av)); return
+                    }
                     let inCloud = (info?[PHImageResultIsInCloudKey] as? Bool) == true
                     let cancelled = (info?[PHImageCancelledKey] as? Bool) == true
                     let error = info?[PHImageErrorKey] as? Error
@@ -94,6 +109,19 @@ enum VideoPost {
             }
         } onCancel: {
             request.cancel()
+        }
+    }
+
+    /// Says yes once per tenth of a download (for the console).
+    private final class LastTenth: @unchecked Sendable {
+        private let lock = NSLock()
+        private var tenth = -1
+        func passes(_ value: Double) -> Bool {
+            lock.lock(); defer { lock.unlock() }
+            let t = Int(value * 10)
+            guard t > tenth else { return false }
+            tenth = t
+            return true
         }
     }
 
