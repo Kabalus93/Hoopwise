@@ -1,6 +1,15 @@
 # HoopWise — Project Context
 
 ## Start here
+- ONE BRANCH: `main` (19 Dec 2026, Luther: "If I validate a work and want
+  you to commit it, how do we still have things in the past that need my
+  attention?"). What Luther has validated IS the app, and it lives on `main`
+  only. Commit validated work straight to `main` and push it. No feature,
+  release or `claude/*` branches and no leftover worktrees: if a session needs
+  a worktree, it merges into `main` (or is dropped) before it ends. Never ask
+  Luther to weigh what an old branch or tag holds against `main`. Everything
+  older is kept only as `backup/2026-12-19/*` tags — reference, not work.
+  TestFlight / App Store builds are archived from `main`.
 - SHARED CODE MOVED (14 Dec 2026, the native Mac rebuild — docs/mac-native/):
   Models, Services, Managers, Resources, the non-UI Utilities, Assets and the
   DEBUG store helpers now live in `Shared/`, compiled by BOTH the iPhone/iPad
