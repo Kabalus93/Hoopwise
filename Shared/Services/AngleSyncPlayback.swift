@@ -98,7 +98,13 @@ final class AngleSyncPlayback {
 final class AngleFootage {
     private(set) var assets: [UUID: AVAsset] = [:]
     private(set) var missing: Set<UUID> = []
-    @ObservationIgnored private var loading: Set<UUID> = []
+    /// iCloud download of a film, 0…1, while Photos reports one.
+    private(set) var progress: [UUID: Double] = [:]
+    /// Photos' own reason a film could not be opened.
+    private(set) var problems: [UUID: String] = [:]
+    /// A load already under way — a second caller waits for the same one
+    /// (it used to get nil and give up, leaving its screen on "Opening…").
+    @ObservationIgnored private var inFlight: [UUID: (token: UUID, task: Task<AVAsset?, Never>)] = [:]
 
     func load(_ film: StudyFilm) async -> AVAsset? {
         if let asset = assets[film.id] { return asset }
@@ -106,17 +112,45 @@ final class AngleFootage {
         // A demo film made as a file (never Photos).
         if let demo = ReelComposition.debugAssets[film.media.localId] { assets[film.id] = demo; return demo }
         #endif
-        guard !loading.contains(film.id) else { return nil }
-        loading.insert(film.id)
-        defer { loading.remove(film.id) }
-        guard await PhotoVault.requestAccess(), let found = PhotoVault.assets(for: [film.media]).first?.asset,
-              let loaded = await VideoPost.asset(for: found) else {
-            missing.insert(film.id)
-            return nil
+        if let running = inFlight[film.id] { return await running.task.value }
+        let id = film.id, media = film.media, token = UUID()
+        let task = Task { @MainActor [weak self] () -> AVAsset? in
+            guard let self else { return nil }
+            defer { if self.inFlight[id]?.token == token { self.inFlight[id] = nil; self.progress[id] = nil } }
+            self.problems[id] = nil
+            self.missing.remove(id)
+            // From Photos or from Files (FilmFiles.swift).
+            let result = await FilmFiles.load(media) { value in
+                Task { @MainActor [weak self] in
+                    guard let self, self.inFlight[id]?.token == token else { return }
+                    self.progress[id] = value
+                }
+            }
+            switch result {
+            case .success(let loaded):
+                self.assets[id] = loaded
+                return loaded
+            case .failure(let problem):
+                if problem.notHere { self.missing.insert(id) }
+                else if !problem.cancelled { self.problems[id] = problem.message }
+                return nil
+            }
         }
-        missing.remove(film.id)
-        assets[film.id] = loaded
-        return loaded
+        inFlight[film.id] = (token, task)
+        return await task.value
+    }
+
+    /// Stops loading a film (its screen went), so the download isn't left running.
+    func cancel(_ filmId: UUID) {
+        inFlight[filmId]?.task.cancel()
+        inFlight[filmId] = nil
+        progress[filmId] = nil
+    }
+
+    /// Clears a failed film so `load` tries Photos again.
+    func forget(_ filmId: UUID) {
+        problems[filmId] = nil
+        missing.remove(filmId)
     }
 }
 

@@ -277,9 +277,9 @@ struct FlightySessionPageView: View {
                     // (2 Dec 2026, Luther).
                     Group {
                         switch selectedTab {
-                        case 2: gamesTab
-                        case 3: mediaTab
-                        default: planTab
+                        case 2: AnyView(gamesTab)
+                        case 3: AnyView(mediaTab)
+                        default: AnyView(planTab)
                         }
                     }
                     .frame(maxHeight: .infinity, alignment: .top)
@@ -1043,22 +1043,24 @@ struct FlightySessionPageView: View {
     // MARK: - Tab Content
     @ViewBuilder
     private var tabContent: some View {
+        // Each tab type-erased: together they made one type too deep for
+        // the iPhone's stack (see planTab).
         switch selectedTab {
         case 0:
-            planTab
+            AnyView(planTab)
         case 1:
-            attendanceTab
+            AnyView(attendanceTab)
         #if os(iOS)
         case 2:
-            gamesTab
+            AnyView(gamesTab)
         case 3:
-            mediaTab
+            AnyView(mediaTab)
         #else
         case 2:
-            notesTab
+            AnyView(notesTab)
         #endif
         default:
-            planTab
+            AnyView(planTab)
         }
     }
     
@@ -1366,152 +1368,18 @@ struct FlightySessionPageView: View {
         .accessibilityIdentifier("guide.ladder")
     }
 
+    // THE PLAN IN PIECES (19 Dec 2026, Luther: "opening the plan tab in
+    // sessions crashes the app"). The tab was one view type nested so deep
+    // that building it at runtime overflowed the iPhone's main-thread stack
+    // (EXC_BAD_ACCESS in the Swift runtime's type decoder, under
+    // `tabContent`); the simulator's bigger stack hid it. Each part below is
+    // its own type-erased view, and each tab is erased where it is chosen.
     private var planTab: some View {
-        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        return ScrollView(showsIndicators: false) {
+        ScrollView(showsIndicators: false) {
             VStack(spacing: 12) {
-                if session.sessionType == .game {
-                    // A team's GAME: its plan (opponent, lineup, keys) on top.
-                    SessionGamePlanCard(session: $session, canEdit: accessMode.canEdit)
-                } else if let teamId = session.curriculum.teamId {
-                    // A team practice plans from its TEAM (focus plays, their
-                    // roles' drills), not from age · level · phase.
-                    SessionTeamPlanCard(
-                        teamId: teamId,
-                        rosterIds: AttendanceMath.expectedIds(of: session, programs: dataManager.programs) + session.curriculum.coachIds,
-                        durationMinutes: session.durationMinutes,
-                        canEdit: accessMode.canEdit,
-                        curriculum: $session.curriculum,
-                        onChange: saveSession)
-                } else if guideContext != nil {
-                    // A class following the Guide plans from its pathway, not
-                    // from Generate Plan (1 Dec 2026).
-                    GuideSessionCard(session: session, canEdit: accessMode.canEdit,
-                                     onChange: refreshSessionFromStore)
-                } else if accessMode.canEdit {
-                    generatePlanButton
-                }
-
-                // What the kind of session does (4 Dec 2026).
-                if session.sessionType == .gamePrep {
-                    GamePrepCard(session: $session, canEdit: accessMode.canEdit, onChange: saveSession)
-                }
-                if session.sessionType == .assessment {
-                    AssessmentCard(session: $session, canEdit: accessMode.canEdit,
-                                   students: enrolledStudents, onChange: saveSession)
-                }
-
-                // What the plan trains vs what it should (November 2026).
-                // Not on a private lesson (20 Nov 2026, Luther: plan balance
-                // and plays are not relevant there).
-                // Nor on a GAME (24 Nov 2026, Luther: "plan balance, warmup
-                // and skills is actually useless here") — a game keeps only a
-                // short pre-game warm-up, without minutes.
-                // Nor on a scrimmage or recovery (4 Dec 2026): no skills
-                // block, nothing to balance.
-                if !isPrivateSession, session.sessionType.hasSkillsBlock {
-                SessionPlanDashboard(
-                    curriculum: session.curriculum,
-                    drills: dataManager.drills,
-                    teams: dataManager.teams,
-                    phaseFocus: guideContext != nil ? [] : (parentPhase?.focus ?? []),
-                    skillTargets: parentProgram?.skillTargets,
-                    teamSkills: teamFocusSkills,
-                    groupRatings: DrillPlanGenerator.groupRatings(
-                        students: AttendanceMath.expectedIds(of: session, programs: dataManager.programs)
-                            .compactMap { id in dataManager.students.first { $0.id == id } },
-                        players: dataManager.players),
-                    canEdit: accessMode.canEdit,
-                    onFind: { axis in
-                        drillPickerRequest = DrillPickerRequest(section: .main, attribute: axis)
-                    })
-                }
-
-                // Warmup (a game's short pre-game routine comes last, under
-                // the calls).
-                let guideCtx = guideContext
-                if session.sessionType != .game {
-                curriculumSection(
-                    title: guideCtx != nil ? (isChinese ? "热身 · 第一部分" : "WARM-UP · BLOCK 1") : session.sessionType == .recovery ? (isChinese ? "轻松练习" : "LIGHT WORK") : (isChinese ? "热身" : "WARMUP"),
-                    icon: "flame.fill",
-                    color: Color.accentColor,
-                    drillIds: session.curriculum.warmupDrillIds,
-                    minutes: session.curriculum.warmupMinutes,
-                    section: .warmup
-                )
-                if guideCtx != nil {
-                    guideNote(isChinese ? "然后：教练自选一个小游戏。" : "Then a small game of your choice.")
-                }
-                }
-
-                // Skills (not on a scrimmage or recovery unless it already
-                // holds drills)
-                if session.sessionType != .game,
-                   session.sessionType.hasSkillsBlock || !session.curriculum.skillDrillIds.isEmpty {
-                curriculumSection(
-                    title: guideCtx != nil ? (isChinese ? "技能 · 第二部分" : "SKILLS · BLOCK 2") : (isChinese ? "技能" : "SKILLS"),
-                    icon: "figure.basketball",
-                    color: Color.accentColor,
-                    drillIds: session.curriculum.skillDrillIds,
-                    minutes: session.curriculum.skillsMinutes,
-                    section: .main
-                )
-                }
-
-                // Block 3, the game (2 Dec 2026, Luther: the Guide's game
-                // belongs in the plan, not only in the Guide card).
-                if let guideCtx, session.sessionType != .game {
-                curriculumSection(
-                    title: isChinese ? "比赛 · 第三部分" : "GAME · BLOCK 3",
-                    icon: "sportscourt.fill",
-                    color: Color.accentColor,
-                    drillIds: session.curriculum.gameDrillIds,
-                    minutes: session.curriculum.gameMinutes,
-                    section: .cooldown
-                )
-                if !guideCtx.lookFor.isEmpty {
-                    guideNote((isChinese ? "观察重点：" : "Look for: ")
-                              + Array(NSOrderedSet(array: guideCtx.lookFor.map { Guide.shared.rungLabel($0, age: guideCtx.age, chinese: isChinese) })).compactMap { $0 as? String }.joined(separator: " · "))
-                }
-                }
-
-                // Tracked drills with results that left the plan.
-                shootingAddOns
-
-                // Plays from the Hub's library this session runs.
-                if !isPrivateSession {
-                SessionPlanPlaysSection(
-                    plays: $session.curriculum.plays,
-                    canEdit: accessMode.canEdit,
-                    color: Color.accentColor,
-                    onChange: saveSession,
-                    teamId: session.curriculum.teamId,
-                    calls: gameCalls,
-                    rules: gameCalls == nil ? $session.curriculum.rules : nil,
-                    ruleAge: parentProgram.map { DrillPlanGenerator.libraryAge(for: $0.ageGroup) }
-                )
-                } else if !session.curriculum.clips.isEmpty {
-                    // A private session's clips: footage to check while
-                    // coaching — read here, added and managed on Media.
-                    ClipsCard(owner: .session(session.id), canEdit: false)
-                }
-
-                if session.sessionType == .game {
-                curriculumSection(
-                    title: isChinese ? "赛前热身" : "PRE-GAME WARM-UP",
-                    icon: "flame.fill",
-                    color: Color.accentColor,
-                    drillIds: session.curriculum.warmupDrillIds,
-                    minutes: session.curriculum.warmupMinutes,
-                    section: .warmup
-                )
-                }
-
-                // The session's notes and reminders, folded to one card
-                // (18 Dec 2026, Luther: "move it to the bottom of the Plan
-                // page making it a small card").
-                notesSummaryCard
-
+                planTopCards
+                planDrillBlocks
+                planBottomCards
                 Spacer(minLength: 100)
             }
             .padding(.horizontal, 12)
@@ -1569,6 +1437,169 @@ struct FlightySessionPageView: View {
         }
     }
     
+    /// The plan's head: how it is planned, the kind of session, the balance.
+    private var planTopCards: AnyView {
+        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
+        return AnyView(VStack(spacing: 12) {
+                if session.sessionType == .game {
+                    // A team's GAME: its plan (opponent, lineup, keys) on top.
+                    SessionGamePlanCard(session: $session, canEdit: accessMode.canEdit)
+                } else if let teamId = session.curriculum.teamId {
+                    // A team practice plans from its TEAM (focus plays, their
+                    // roles' drills), not from age · level · phase.
+                    SessionTeamPlanCard(
+                        teamId: teamId,
+                        rosterIds: AttendanceMath.expectedIds(of: session, programs: dataManager.programs) + session.curriculum.coachIds,
+                        durationMinutes: session.durationMinutes,
+                        canEdit: accessMode.canEdit,
+                        curriculum: $session.curriculum,
+                        onChange: saveSession)
+                } else if guideContext != nil {
+                    // A class following the Guide plans from its pathway, not
+                    // from Generate Plan (1 Dec 2026).
+                    GuideSessionCard(session: session, canEdit: accessMode.canEdit,
+                                     onChange: refreshSessionFromStore)
+                } else if accessMode.canEdit {
+                    generatePlanButton
+                }
+
+                // What the kind of session does (4 Dec 2026).
+                if session.sessionType == .gamePrep {
+                    GamePrepCard(session: $session, canEdit: accessMode.canEdit, onChange: saveSession)
+                }
+                if session.sessionType == .assessment {
+                    AssessmentCard(session: $session, canEdit: accessMode.canEdit,
+                                   students: enrolledStudents, onChange: saveSession)
+                }
+
+                // What the plan trains vs what it should (November 2026).
+                // Not on a private lesson (20 Nov 2026, Luther: plan balance
+                // and plays are not relevant there).
+                // Nor on a GAME (24 Nov 2026, Luther: "plan balance, warmup
+                // and skills is actually useless here") — a game keeps only a
+                // short pre-game warm-up, without minutes.
+                // Nor on a scrimmage or recovery (4 Dec 2026): no skills
+                // block, nothing to balance.
+                if !isPrivateSession, session.sessionType.hasSkillsBlock {
+                SessionPlanDashboard(
+                    curriculum: session.curriculum,
+                    drills: dataManager.drills,
+                    teams: dataManager.teams,
+                    phaseFocus: guideContext != nil ? [] : (parentPhase?.focus ?? []),
+                    skillTargets: parentProgram?.skillTargets,
+                    teamSkills: teamFocusSkills,
+                    groupRatings: DrillPlanGenerator.groupRatings(
+                        students: AttendanceMath.expectedIds(of: session, programs: dataManager.programs)
+                            .compactMap { id in dataManager.students.first { $0.id == id } },
+                        players: dataManager.players),
+                    canEdit: accessMode.canEdit,
+                    onFind: { axis in
+                        drillPickerRequest = DrillPickerRequest(section: .main, attribute: axis)
+                    })
+                }
+
+        })
+    }
+
+    /// Warm-up, skills and the Guide's game block.
+    private var planDrillBlocks: AnyView {
+        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
+        return AnyView(VStack(spacing: 12) {
+                // Warmup (a game's short pre-game routine comes last, under
+                // the calls).
+                let guideCtx = guideContext
+                if session.sessionType != .game {
+                curriculumSection(
+                    title: guideCtx != nil ? (isChinese ? "热身 · 第一部分" : "WARM-UP · BLOCK 1") : session.sessionType == .recovery ? (isChinese ? "轻松练习" : "LIGHT WORK") : (isChinese ? "热身" : "WARMUP"),
+                    icon: "flame.fill",
+                    color: Color.accentColor,
+                    drillIds: session.curriculum.warmupDrillIds,
+                    minutes: session.curriculum.warmupMinutes,
+                    section: .warmup
+                )
+                if guideCtx != nil {
+                    guideNote(isChinese ? "然后：教练自选一个小游戏。" : "Then a small game of your choice.")
+                }
+                }
+
+                // Skills (not on a scrimmage or recovery unless it already
+                // holds drills)
+                if session.sessionType != .game,
+                   session.sessionType.hasSkillsBlock || !session.curriculum.skillDrillIds.isEmpty {
+                curriculumSection(
+                    title: guideCtx != nil ? (isChinese ? "技能 · 第二部分" : "SKILLS · BLOCK 2") : (isChinese ? "技能" : "SKILLS"),
+                    icon: "figure.basketball",
+                    color: Color.accentColor,
+                    drillIds: session.curriculum.skillDrillIds,
+                    minutes: session.curriculum.skillsMinutes,
+                    section: .main
+                )
+                }
+
+                // Block 3, the game (2 Dec 2026, Luther: the Guide's game
+                // belongs in the plan, not only in the Guide card).
+                if let guideCtx, session.sessionType != .game {
+                curriculumSection(
+                    title: isChinese ? "比赛 · 第三部分" : "GAME · BLOCK 3",
+                    icon: "sportscourt.fill",
+                    color: Color.accentColor,
+                    drillIds: session.curriculum.gameDrillIds,
+                    minutes: session.curriculum.gameMinutes,
+                    section: .cooldown
+                )
+                if !guideCtx.lookFor.isEmpty {
+                    guideNote((isChinese ? "观察重点：" : "Look for: ")
+                              + Array(NSOrderedSet(array: guideCtx.lookFor.map { Guide.shared.rungLabel($0, age: guideCtx.age, chinese: isChinese) })).compactMap { $0 as? String }.joined(separator: " · "))
+                }
+                }
+
+        })
+    }
+
+    /// Tracked drills, plays, a game's warm-up, notes.
+    private var planBottomCards: AnyView {
+        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
+        return AnyView(VStack(spacing: 12) {
+                // Tracked drills with results that left the plan.
+                shootingAddOns
+
+                // Plays from the Hub's library this session runs.
+                if !isPrivateSession {
+                SessionPlanPlaysSection(
+                    plays: $session.curriculum.plays,
+                    canEdit: accessMode.canEdit,
+                    color: Color.accentColor,
+                    onChange: saveSession,
+                    teamId: session.curriculum.teamId,
+                    calls: gameCalls,
+                    rules: gameCalls == nil ? $session.curriculum.rules : nil,
+                    ruleAge: parentProgram.map { DrillPlanGenerator.libraryAge(for: $0.ageGroup) }
+                )
+                } else if !session.curriculum.clips.isEmpty {
+                    // A private session's clips: footage to check while
+                    // coaching — read here, added and managed on Media.
+                    ClipsCard(owner: .session(session.id), canEdit: false)
+                }
+
+                if session.sessionType == .game {
+                curriculumSection(
+                    title: isChinese ? "赛前热身" : "PRE-GAME WARM-UP",
+                    icon: "flame.fill",
+                    color: Color.accentColor,
+                    drillIds: session.curriculum.warmupDrillIds,
+                    minutes: session.curriculum.warmupMinutes,
+                    section: .warmup
+                )
+                }
+
+                // The session's notes and reminders, folded to one card
+                // (18 Dec 2026, Luther: "move it to the bottom of the Plan
+                // page making it a small card").
+                notesSummaryCard
+
+        })
+    }
+
     // MARK: - Generate Plan Button (auto-fill / regenerate via DrillPlanGenerator)
 
     /// Pinned at the top of the Plan tab. When the curriculum is empty it

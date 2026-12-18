@@ -9451,6 +9451,30 @@ the game). Also after a 3pt miss, the points type should go back to standard."
 Tests: CourtOrderTests (dynamic, stored choice), CourtBoardUITests (a 3 missed
 → +2 selected), GameDayUITests (both tests go through the setup page).
 
+## Create Game: drag to move, and the page scrolls (18 Dec 2026, Luther)
+"A severe bug on the game setup page that does not let me scroll on iOS …
+I don't want to have to hold to then being able to drag … drag to move."
+REPLACES the hold-then-drag of 21/28 Nov (IN-APP CARRY above). The cause: the
+page's carry was a SwiftUI LongPress→Drag added as a SIMULTANEOUS gesture on
+the whole scroll content, and it kept the scroll view from scrolling. Now
+(CreateGameSheet.swift, `PlayerCarryTouches` + `PlayerCarryRecognizer`): a
+probe behind the page content finds the UIScrollView around it and adds a
+UIKit recognizer there; the scroll view's pan `require(toFail:)` it. A touch
+that does NOT start on a player (`CarryGeometry.player(at:)`, the "p.<id>"
+frames) fails it at touch-down, so scrolling never waits; one that starts on
+a player and moves 4 pt carries it at once. A tap without movement fails it,
+so the player's Button still opens its options. It must recognize
+SIMULTANEOUSLY with SwiftUI's own gestures (the Button's press starts at
+touch-down and otherwise knocks it out before it moves) but never with the
+scroll pan. Points: the touch in the probe's (= content's) points + the
+content's frame on screen (`contentFrame`), so they meet the targets' screen
+frames. Edge auto-scroll starts only after the finger moved 24 pt. Drops,
+swaps, the ghost and haptics are unchanged. THE TRADE-OFF: a drag that starts
+ON a player moves the player — scroll from anywhere else. Test:
+CreateGameSlotsUITests (rewritten without data assumptions: scrolls, drags
+with no hold, a tap opens options) passes on the iPhone Duo sim folded (phone
+layout). Seen by hand on the iPad mini: scroll, a no-hold drag between teams.
+
 ## The Guide's weekly sheet for coaches (16 Dec 2026, Luther)
 "Add a share button, to export the guide on a weekly basis, as I am supposed
 to share it with the coaches so they learn my methods. Something in this
@@ -9582,8 +9606,9 @@ previous choices."
   `MemberGamesPanel` (`team.player.games`) — their games with the team in one
   format, every advanced number, who they find / who finds them.
 - DEBUG: HOOPWISE_DEMO_TEAM=1 | clear (demo store) writes "Riverside
-  Coaches" (the sample season's 2 coaches + 6 athletes, practices of 3v3 and
-  "5v5" — it is 4v4 with 8 players — and three Game Days;
+  Coaches" (the sample season's 2 coaches + 8 athletes — ten, so its 5v5
+  practices are five a side; an older 8-person demo team is rewritten — practices
+  of 3v3 and 5v5, and three Game Days;
   Shared/Debug/TeamStatsDemoDebug.swift); HOOPWISE_SHOT=teamPage
   (+ HOOPWISE_TEAM_TAB). Mac: HOOPWISE_MAC_OPEN=team[:<name>]
   (+ HOOPWISE_MAC_TEAM_TAB), coach[:<name>].
@@ -10130,3 +10155,34 @@ or pause." Minutes and plus-minus included (his words).
 Tests: FilmScoringTests (out-of-order replay, clock on video time, minutes
 through subs, plus-minus of the moment, a dragged steal + Undo, pad points,
 quarters by time, JSON), FilmScoringUITests (iPad mini; needs the demo film).
+
+## Two-finger scroll, game film from Files, the Plan tab crash (18–19 Dec 2026, Luther)
+- CREATE GAME, TWO FINGERS SCROLL ("on iPhone and iPad it scrolls 2 times out
+  of ten when using 2 fingers"): the fingers of a two-finger swipe land a few ms
+  apart; the first, on a player, became a carry and the page's pan (which waits
+  for `PlayerCarryRecognizer` to fail) never began. A second finger before the
+  carry begins — or two fingers down when it would begin — now fails it. The
+  simulator hid it (trackpad scrolling has no touches).
+- FILM THAT NEVER OPENED ("stuck on opening the film"): `VideoPost.loadVideo`
+  reports the iCloud download (0…1), returns Photos' own error, cancels with
+  the task. `AngleFootage` shares one load per film (a second caller used to get
+  nil and give up), keeps `progress` / `problems`, `cancel` / `forget`. The
+  film-scoring screen shows the percentage, the error, Try Again after 12 s.
+- GAME FILM IN FILES (Shared/Services/FilmFiles.swift — "not have my personal
+  photos … populated by game stuff"): a video chosen from Files (iPad
+  FilmScoreStartSheet, Mac MacFilmScoreStart) is copied into iCloud Drive ›
+  Hoopwise › Game Film (the iCloud container's Documents; entitlements
+  CloudDocuments + ubiquity container, Info.plist NSUbiquitousContainers),
+  else Application Support on the device. `VaultPhoto.file` = its path,
+  `localId` = "file:<path>" (optional key, old builds ignore it).
+  `FilmFiles.load` / `.video` open either kind (downloading from iCloud Drive
+  with NSMetadataQuery progress); films, highlights, reels, session clips,
+  sound line-up and thumbnails go through them. Athlete copies of a cut still
+  go to Photos (athlete media is Photos-based). Tests: FilmFilesTests.
+- THE PLAN TAB CRASH (iPhone only, SIGSEGV in the Swift runtime's type decoder
+  under `FlightySessionPageView.tabContent`): the page's view type was nested
+  too deep for the iPhone's main-thread stack (the simulator's is bigger).
+  `planTab` is now `planTopCards` / `planDrillBlocks` / `planBottomCards`
+  (AnyView each) and every tab is AnyView where it is chosen. Keep new Plan
+  cards inside one of those parts. Device crashes: `xcrun devicectl device
+  process launch --console` + the .ips from `--domain-type systemCrashLogs`.

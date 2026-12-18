@@ -71,7 +71,7 @@ extension SwiftDataManager {
     /// A film saved a moment ago may not have its iCloud Photos id yet (the
     /// other devices find it by that id): the device holding it fills it in.
     private func fillCloudId(film: StudyFilm) {
-        guard film.media.cloudId == nil, PhotoVault.hasAccess,
+        guard film.media.file == nil, film.media.cloudId == nil, PhotoVault.hasAccess,
               let cloud = PhotoVault.entries(localIds: [film.media.localId]).first?.cloudId else { return }
         setFilm(film.id) { $0.media.cloudId = cloud }
     }
@@ -97,16 +97,14 @@ extension SwiftDataManager {
     func lineUpBySound(session sessionId: UUID) async -> [String] {
         let chinese = LocalizationManager.shared.currentLanguage == .chinese
         let films = gameAngles(ofSession: sessionId)
-        guard films.count > 1, PhotoVault.hasAccess else { return [] }
+        guard films.count > 1 else { return [] }
         // The reference: the best angle the clock placed, else the best.
         guard let reference = films.first(where: { $0.game?.needsLineUp == false }) ?? films.first,
               let refInfo = reference.game,
-              let refFound = PhotoVault.assets(for: [reference.media]).first?.asset,
-              let refAsset = await VideoPost.asset(for: refFound) else { return [] }
+              let refAsset = await FilmFiles.video(reference.media) else { return [] }
         var said: [String] = []
         for film in films where film.id != reference.id && !SoundLineUp.tried.contains(film.id) {
-            guard let info = film.game, let found = PhotoVault.assets(for: [film.media]).first?.asset,
-                  let asset = await VideoPost.asset(for: found) else { continue }
+            guard let info = film.game, let asset = await FilmFiles.video(film.media) else { continue }
             SoundLineUp.tried.insert(film.id)
             let delta = info.filmTime(of: refInfo.effectiveStart)
             let clock = !info.needsLineUp

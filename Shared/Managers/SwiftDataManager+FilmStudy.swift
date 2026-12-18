@@ -167,10 +167,10 @@ extension SwiftDataManager {
 @MainActor
 enum FilmCopy {
     static func make(from media: VaultPhoto, start: Double, end: Double, album: String) async -> VaultPhoto? {
+        // The film from Photos or Files; the copy itself goes to Photos (an
+        // athlete's media is Photos-based).
         guard await PhotoVault.requestAccess(),
-              let asset = PhotoVault.assets(for: [media]).first?.asset,
-              asset.mediaType == .video,
-              let source = await VideoPost.asset(for: asset),
+              let source = await FilmFiles.video(media),
               let export = AVAssetExportSession(asset: source, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         export.timeRange = CMTimeRange(start: CMTime(seconds: start, preferredTimescale: 600),
                                        end: CMTime(seconds: end, preferredTimescale: 600))

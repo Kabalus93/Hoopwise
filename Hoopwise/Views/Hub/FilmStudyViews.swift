@@ -250,6 +250,8 @@ private struct ReelCard: View {
                 Color(.tertiarySystemFill)
                 if access, let media = reel.clips.first?.media, let asset = PhotoVault.assets(for: [media]).first?.asset {
                     VaultThumbnail(asset: asset, side: 420)
+                } else if let media = reel.clips.first?.media, media.file != nil {
+                    FilmFileThumb(media: media, side: 420)
                 } else {
                     Image(systemName: "film.stack").font(.title2).foregroundStyle(.tertiary)
                 }
@@ -288,6 +290,8 @@ private struct FilmCard: View {
                 Color(.tertiarySystemFill)
                 if access, let asset = PhotoVault.assets(for: [film.media]).first?.asset {
                     VaultThumbnail(asset: asset, side: 420)
+                } else if film.media.file != nil {
+                    FilmFileThumb(media: film.media, side: 420)
                 } else {
                     Image(systemName: "film").font(.title2).foregroundStyle(.tertiary)
                 }

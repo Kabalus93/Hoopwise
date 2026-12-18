@@ -28,7 +28,8 @@ struct ClipsList: View {
     var body: some View {
         let clips = clips
         let available = Set(PhotoVault.assets(for: clips.map(\.media)).map(\.entry))
-        let missing = clips.filter { !available.contains($0.media) }.count
+        // A clip of a film kept as a file (FilmFiles.swift) is here when its file is.
+        let missing = clips.filter { !available.contains($0.media) && !($0.media.file != nil && FilmFiles.url(for: $0.media) != nil) }.count
         VStack(alignment: .leading, spacing: 6) {
             ForEach(Array(clips.enumerated()), id: \.element.id) { index, clip in
                 ClipRow(clip: clip, number: index + 1)
@@ -170,6 +171,11 @@ private struct ClipRow: View {
             Spacer()
         }
         .task(id: clip.media) {
+            if clip.media.file != nil {
+                thumb = await FilmFiles.thumbnail(clip.media, side: 200).map { NSImage(cgImage: $0, size: .zero) }
+                if let trim = clip.trim { length = trim.end - trim.start }
+                return
+            }
             guard let asset = PhotoVault.assets(for: [clip.media]).first?.asset else { return }
             thumb = await PhotoVault.image(asset, side: 200)
             if asset.mediaType == .video { length = asset.duration }
@@ -312,6 +318,11 @@ struct ClipViewer: View {
         playback.stop()
         photo = nil
         Task {
+            if clip.media.file != nil {
+                isVideo = true
+                if let av = await FilmFiles.video(clip.media) { await playback.load(av, trim: clip.trim) }
+                return
+            }
             guard let asset = PhotoVault.assets(for: [clip.media]).first?.asset else { isVideo = false; return }
             if asset.mediaType == .video {
                 isVideo = true

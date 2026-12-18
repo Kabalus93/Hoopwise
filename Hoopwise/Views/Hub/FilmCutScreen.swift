@@ -488,9 +488,7 @@ struct FilmCutScreen: View {
     // MARK: Actions
 
     private func load() async {
-        guard let film, await PhotoVault.requestAccess(),
-              let asset = PhotoVault.assets(for: [film.media]).first?.asset,
-              let av = await VideoPost.asset(for: asset) else {
+        guard let film, let av = await FilmFiles.video(film.media) else {
             missing = true
             return
         }

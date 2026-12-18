@@ -1148,6 +1148,8 @@ private struct ReelClipBlock: View {
                            startPoint: .top, endPoint: .bottom)
             if let asset = PhotoVault.assets(for: [clip.media]).first?.asset {
                 VaultThumbnail(asset: asset, side: 160).opacity(0.55)
+            } else if clip.media.file != nil {
+                FilmFileThumb(media: clip.media, side: 160).opacity(0.55)
             }
             VStack(alignment: .leading, spacing: 0) {
                 Text(clip.name.isEmpty ? (isChinese ? "片段" : "Clip") : clip.name)

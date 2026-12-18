@@ -172,9 +172,11 @@ struct ClipsCard: View {
     /// One clip in the strip: its picture (numbered; trimmed and how many
     /// moments), what to look for, and the moments marked in it — where the
     /// observations about this clip live.
-    private func tile(_ index: Int, _ clip: SessionClip, _ asset: PHAsset, picked: Bool = false) -> some View {
+    private func tile(_ index: Int, _ clip: SessionClip, _ asset: PHAsset?, picked: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 5) {
-            VaultThumbnail(asset: asset, side: 340)
+            Group {
+                if let asset { VaultThumbnail(asset: asset, side: 340) } else { FilmFileThumb(media: clip.media, side: 340) }
+            }
                 .frame(width: 168, height: 108)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .mediaSelectable(selecting, picked: picked)
@@ -246,12 +248,27 @@ struct ClipsCard: View {
     }
 }
 
+/// A clip's picture: its Photos asset, or a frame of its film file.
+struct ClipThumb: View {
+    let media: VaultPhoto
+    let asset: PHAsset?
+    var side: CGFloat = 220
+    var body: some View {
+        if let asset { VaultThumbnail(asset: asset, side: side) } else { FilmFileThumb(media: media, side: side) }
+    }
+}
+
 /// The clips that are in Photos on this device, in the session's order.
 enum SessionClipAssets {
-    static func resolve(_ clips: [SessionClip]) -> [(clip: SessionClip, asset: PHAsset)] {
+    /// A clip of a film kept as a file (FilmFiles.swift) comes with no Photos
+    /// asset; its picture is drawn from the file.
+    static func resolve(_ clips: [SessionClip]) -> [(clip: SessionClip, asset: PHAsset?)] {
         let assets = PhotoVault.assets(for: clips.map(\.media))
         let byEntry = Dictionary(assets.map { ($0.entry.id, $0.asset) }, uniquingKeysWith: { a, _ in a })
-        return clips.compactMap { clip in byEntry[clip.media.id].map { (clip, $0) } }
+        return clips.compactMap { clip -> (clip: SessionClip, asset: PHAsset?)? in
+            if clip.media.file != nil, FilmFiles.url(for: clip.media) != nil { return (clip, nil) }
+            return byEntry[clip.media.id].map { (clip, $0) }
+        }
     }
 }
 
@@ -347,7 +364,10 @@ struct ClipViewer: View {
                             HStack(spacing: 8) {
                                 ForEach(found, id: \.clip.id) { item in
                                     Button { show(item.clip.id) } label: {
-                                        VaultThumbnail(asset: item.asset)
+                                        Group {
+                                            if let asset = item.asset { VaultThumbnail(asset: asset) }
+                                            else { FilmFileThumb(media: item.clip.media) }
+                                        }
                                             .frame(width: 84, height: 56)
                                             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                                             .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -433,7 +453,7 @@ struct ClipViewer: View {
         }
     }
 
-    private func step(_ symbol: String, to target: Int?, in found: [(clip: SessionClip, asset: PHAsset)]) -> some View {
+    private func step(_ symbol: String, to target: Int?, in found: [(clip: SessionClip, asset: PHAsset?)]) -> some View {
         let valid = target.map { found.indices.contains($0) } ?? false
         return Button { if let target, valid { show(found[target].clip.id) } } label: {
             Image(systemName: symbol).font(.title3.weight(.semibold))
@@ -459,9 +479,15 @@ struct ClipViewer: View {
         video = nil; image = nil
         showsWhole = false
         note = clips.first { $0.id == current }?.note ?? ""
-        guard let clip = clips.first(where: { $0.id == current }),
-              let asset = PhotoVault.assets(for: [clip.media]).first?.asset else { return }
+        guard let clip = clips.first(where: { $0.id == current }) else { return }
         let shown = current
+        if clip.media.file != nil {
+            // A clip of a film kept as a file (FilmFiles.swift).
+            guard let av = await FilmFiles.video(clip.media), shown == current else { return }
+            video = av
+            return
+        }
+        guard let asset = PhotoVault.assets(for: [clip.media]).first?.asset else { return }
         if asset.mediaType == .video {
             guard let av = await VideoPost.asset(for: asset), shown == current else { return }
             video = av
@@ -485,7 +511,7 @@ struct ClipViewer: View {
         dataManager.setClips(of: owner) { $0 = SessionClips.moving(id, by: step, in: $0) }
     }
 
-    private func remove(_ found: [(clip: SessionClip, asset: PHAsset)]) {
+    private func remove(_ found: [(clip: SessionClip, asset: PHAsset?)]) {
         let id = current
         let next = found.first { $0.clip.id != id }?.clip.id
         let undo = dataManager.remove([.clip(owner: owner, clip: id)])

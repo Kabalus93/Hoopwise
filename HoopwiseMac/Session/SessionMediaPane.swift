@@ -349,6 +349,8 @@ struct MacFilmScoreStart: View {
     @State private var pickerShown = false
     @State private var item: PhotosPickerItem?
     @State private var problem: String?
+    @State private var importing = false
+    @State private var copying = false
 
     private var films: [StudyFilm] { data.gameAngles(ofSession: session.id) }
     private var games: [SessionGame] {
@@ -364,7 +366,12 @@ struct MacFilmScoreStart: View {
             Text(tr("Score a Game from Film", "从录像记一场比赛")).font(.headline)
             Text(tr("Film", "录像")).font(.subheadline.weight(.semibold))
             ForEach(films) { film in filmRow(film) }
-            Button(tr("Choose a Video from Photos…", "从照片选一段视频…")) { pickerShown = true }
+            HStack {
+                Button(tr("Choose a Video from Photos…", "从照片选一段视频…")) { pickerShown = true }
+                Button(tr("Choose a Video from Files…", "从文件选一段视频…")) { importing = true }
+                    .accessibilityIdentifier("filmScore.pickFile")
+                if copying { ProgressView().controlSize(.small) }
+            }
             if let problem { Text(problem).foregroundStyle(.orange) }
             if filmId != nil {
                 Divider()
@@ -387,6 +394,28 @@ struct MacFilmScoreStart: View {
         .onAppear { if filmId == nil { filmId = films.first?.id } }
         .photosPicker(isPresented: $pickerShown, selection: $item, matching: .videos, photoLibrary: .shared())
         .onChange(of: item) { _, new in Task { await file(new) } }
+        .fileImporter(isPresented: $importing, allowedContentTypes: FilmFiles.types) { result in
+            if case .success(let url) = result { Task { await fileFromFiles(url) } }
+        }
+    }
+
+    /// A video file filed as the session's game film — kept in iCloud Drive ›
+    /// Hoopwise › Game Film, never in Photos (FilmFiles.swift).
+    private func fileFromFiles(_ url: URL) async {
+        problem = nil
+        copying = true
+        defer { copying = false }
+        do {
+            let filed = try await FilmFiles.file(url, sessionId: session.id)
+            if let existing = films.first(where: { $0.media.sameAsset(as: filed.media) }) { filmId = existing.id; return }
+            var angle = GameCameraAngle(mount: .handheld)
+            angle.confirmed = true
+            filmId = data.fileGameFilm(media: filed.media, sessionId: session.id,
+                                       start: filed.shot ?? session.startTime, duration: filed.duration,
+                                       angle: angle, offset: 0, settings: GameFilmSettings(), alignedBy: "date")
+        } catch {
+            problem = tr("That video could not be filed: \(error.localizedDescription)", "这段视频存不进来：\(error.localizedDescription)")
+        }
     }
 
     private func filmRow(_ film: StudyFilm) -> some View {

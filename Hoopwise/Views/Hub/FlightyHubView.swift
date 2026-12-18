@@ -664,6 +664,10 @@ private struct FilmPreview: View {
             }
         }
         .task(id: film?.id) {
+            if let film, film.media.file != nil {
+                image = await FilmFiles.thumbnail(film.media, side: 400).map { UIImage(cgImage: $0) }
+                return
+            }
             guard let film, let asset = PhotoVault.assets(for: [film.media]).first?.asset else { image = nil; return }
             image = await PhotoVault.image(asset, side: 400)
         }

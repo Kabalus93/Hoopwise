@@ -29,6 +29,10 @@ nonisolated struct VaultPhoto: Codable, Hashable, Identifiable, Sendable {
     var face: VaultFace?
     /// The photo has been looked at for faces (images only).
     var facesChecked: Bool?
+    /// A GAME FILM KEPT AS A FILE, not in Photos (FilmFiles.swift): its path
+    /// inside the Hoopwise folder ("Game Film/Game 3.mov"); `localId` is then
+    /// "file:<path>". Optional key, written only when set.
+    var file: String?
 
     /// The same photo in Photos (by either identifier).
     func sameAsset(as other: VaultPhoto) -> Bool {

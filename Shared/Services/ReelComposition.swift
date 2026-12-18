@@ -38,8 +38,8 @@ enum ReelComposition {
         for (key, asset) in debugAssets where out[key] == nil { out[key] = asset }
         #endif
         for clip in reel.clips where out[clip.media.localId] == nil {
-            guard let found = PhotoVault.assets(for: [clip.media]).first?.asset,
-                  let av = await VideoPost.asset(for: found) else { continue }
+            // From Photos or from Files (FilmFiles.swift).
+            guard let av = await FilmFiles.video(clip.media) else { continue }
             out[clip.media.localId] = av
         }
         return out

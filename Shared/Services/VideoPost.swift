@@ -53,6 +53,67 @@ enum VideoPost {
         }
     }
 
+    /// Why a film could not be opened, in Photos' words.
+    struct LoadProblem: Error, Sendable {
+        let message: String
+        /// Photos had it in iCloud and could not bring it down.
+        let inCloud: Bool
+        let cancelled: Bool
+        /// Not on this device at all (not just still downloading).
+        var notHere = false
+    }
+
+    /// THE FILM, TELLING HOW IT'S GOING (18 Dec 2026, Luther: "it's been stuck
+    /// on opening the film and never actually opened it"). `asset(for:)` waits
+    /// in silence: a long game film whose original is still in iCloud (Photos
+    /// PLAYS a video by streaming it, without the original on the device)
+    /// downloads with no sign of life, and an error came back as a bare nil.
+    /// This one reports the download (0…1), returns Photos' own error, and
+    /// cancels the request when the caller's task is cancelled.
+    static func loadVideo(_ asset: PHAsset,
+                          progress: @escaping @Sendable (Double) -> Void) async -> Result<AVAsset, LoadProblem> {
+        let options = PHVideoRequestOptions()
+        options.isNetworkAccessAllowed = true
+        options.deliveryMode = .highQualityFormat
+        options.version = .current
+        options.progressHandler = { value, _, _, _ in progress(value) }
+        let request = RequestBox()
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { (continuation: CheckedContinuation<Result<AVAsset, LoadProblem>, Never>) in
+                let id = PHImageManager.default().requestAVAsset(forVideo: asset, options: options) { av, _, info in
+                    if let av { continuation.resume(returning: .success(av)); return }
+                    let inCloud = (info?[PHImageResultIsInCloudKey] as? Bool) == true
+                    let cancelled = (info?[PHImageCancelledKey] as? Bool) == true
+                    let error = info?[PHImageErrorKey] as? Error
+                    debugLog("🎞️ film load failed: \(String(describing: error)) info: \(String(describing: info))")
+                    continuation.resume(returning: .failure(LoadProblem(
+                        message: error?.localizedDescription ?? "Photos did not hand the video over",
+                        inCloud: inCloud, cancelled: cancelled)))
+                }
+                request.set(id)
+            }
+        } onCancel: {
+            request.cancel()
+        }
+    }
+
+    /// The Photos request id, cancellable from any thread.
+    private final class RequestBox: @unchecked Sendable {
+        private let lock = NSLock()
+        private var id: PHImageRequestID?
+        private var cancelled = false
+        func set(_ value: PHImageRequestID) {
+            lock.lock(); defer { lock.unlock() }
+            id = value
+            if cancelled { PHImageManager.default().cancelImageRequest(value) }
+        }
+        func cancel() {
+            lock.lock(); defer { lock.unlock() }
+            cancelled = true
+            if let id { PHImageManager.default().cancelImageRequest(id) }
+        }
+    }
+
     // MARK: The cut
 
     struct Cut {

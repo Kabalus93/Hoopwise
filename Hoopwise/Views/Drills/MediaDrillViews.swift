@@ -59,7 +59,7 @@ struct MediaDrillForm: View {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 10) {
                                 ForEach(SessionClipAssets.resolve(clips), id: \.clip.id) { item in
-                                    VaultThumbnail(asset: item.asset, side: 300)
+                                    ClipThumb(media: item.clip.media, asset: item.asset, side: 300)
                                         .frame(width: 140, height: 92)
                                         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                                         .overlay(alignment: .topTrailing) {
@@ -219,7 +219,7 @@ struct MediaClipsLine: View {
                         .foregroundStyle(Color.accentColor)
                     ForEach(found, id: \.clip.id) { item in
                         Button { opened = item.clip } label: {
-                            VaultThumbnail(asset: item.asset, side: 200)
+                            ClipThumb(media: item.clip.media, asset: item.asset, side: 200)
                                 .frame(width: 92, height: 60)
                                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         }

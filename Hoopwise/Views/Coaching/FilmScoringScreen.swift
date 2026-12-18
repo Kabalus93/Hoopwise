@@ -33,6 +33,10 @@ struct FilmScoringScreen: View {
     @State private var logged: [FilmScoring.Logged] = []
     @State private var showingHistory = false
     @State private var confirmFinish = false
+    /// Opening the film again after it failed (Try Again).
+    @State private var attempt = 0
+    /// Photos has said nothing for a while.
+    @State private var slow = false
     @AppStorage(GameScoringSettings.schemeKey) private var schemeRaw = GameScoringScheme.tapMiss.rawValue
     @AppStorage(GameScoringSettings.holdKey) private var holdSeconds = GameScoringSettings.defaultHold
 
@@ -56,8 +60,11 @@ struct FilmScoringScreen: View {
         }
         .background(GameRecapView.page.ignoresSafeArea())
         .environment(\.colorScheme, .dark)
-        .task(id: film.id) {
-            basketValue = game.basketValue
+        .onAppear { basketValue = game.basketValue }
+        .task(id: attempt) {
+            slow = false
+            let watch = Task { try? await Task.sleep(for: .seconds(12)); if !Task.isCancelled { slow = true } }
+            defer { watch.cancel() }
             if let asset = await footage.load(film) { await playback.load(asset) ; playback.pause() }
         }
         .onChange(of: playback.time) { _, now in buzzer(at: now) }
@@ -68,6 +75,7 @@ struct FilmScoringScreen: View {
                 game = FilmScoring.rebuilt(game)
             }
             playback.stop()
+            footage.cancel(film.id)
         }
         .sheet(isPresented: $showingHistory) {
             GameHistorySheet(game: Binding(get: { game }, set: { game = FilmScoring.rebuilt($0) }), students: students)
@@ -141,16 +149,63 @@ struct FilmScoringScreen: View {
                                 marks: (game.events ?? []).compactMap { e in record.map { FilmScoring.time(of: e, in: $0) } })
                 .padding(.horizontal, 16)
         } else {
-            VStack(spacing: 8) {
-                Image(systemName: footage.missing.contains(film.id) ? "icloud.and.arrow.down" : "film")
+            VStack(spacing: 10) {
+                Image(systemName: footage.missing.contains(film.id) || footage.progress[film.id] != nil
+                      ? "icloud.and.arrow.down" : (footage.problems[film.id] != nil ? "exclamationmark.triangle" : "film"))
                     .font(.largeTitle).foregroundStyle(.secondary)
-                Text(footage.missing.contains(film.id)
-                     ? (isChinese ? "录像还没通过 iCloud 照片传到这台设备" : "The film has not reached this device through iCloud Photos yet")
-                     : (isChinese ? "正在打开录像…" : "Opening the film…"))
-                    .font(.subheadline).foregroundStyle(.secondary)
+                Text(loadingLine)
+                    .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                if let p = footage.progress[film.id] {
+                    ProgressView(value: p).frame(maxWidth: 260)
+                        .accessibilityIdentifier("filmScore.download")
+                }
+                if footage.problems[film.id] != nil || footage.missing.contains(film.id)
+                    || (slow && footage.progress[film.id] == nil) {
+                    Button(isChinese ? "再试一次" : "Try Again") {
+                        footage.cancel(film.id)
+                        footage.forget(film.id)
+                        attempt += 1
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("filmScore.retry")
+                }
             }
+            .padding(.horizontal, 24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+    }
+
+    /// What the film is doing while it isn't on screen — never a silent wait.
+    private var loadingLine: String {
+        if let problem = footage.problems[film.id] {
+            if film.media.file != nil {
+                return isChinese ? "打不开这段录像文件：\(problem)" : "This film file couldn't be opened: \(problem)"
+            }
+            return isChinese ? "“照片”打不开这段录像：\(problem)" : "Photos couldn't open this film: \(problem)"
+        }
+        let inFiles = film.media.file != nil
+        if footage.missing.contains(film.id) {
+            if inFiles {
+                return isChinese ? "录像还没通过 iCloud 云盘传到这台设备（Hoopwise › Game Film）"
+                                 : "The film has not reached this device through iCloud Drive (Hoopwise › Game Film) yet"
+            }
+            return isChinese ? "录像还没通过 iCloud 照片传到这台设备" : "The film has not reached this device through iCloud Photos yet"
+        }
+        if let p = footage.progress[film.id] {
+            let pct = Int((p * 100).rounded())
+            if inFiles {
+                return isChinese ? "正在从 iCloud 云盘下载录像… \(pct)%" : "Downloading the film from iCloud Drive… \(pct)%"
+            }
+            return isChinese ? "正在从 iCloud 下载录像原片… \(pct)%" : "Downloading the original film from iCloud… \(pct)%"
+        }
+        if slow {
+            if inFiles {
+                return isChinese ? "录像还在从 iCloud 云盘下载。" : "The film is still coming down from iCloud Drive."
+            }
+            return isChinese ? "“照片”还没把录像交过来。长录像要先下载原片。"
+                             : "Photos hasn't handed the film over yet. A long film's original has to download first."
+        }
+        return isChinese ? "正在打开录像…" : "Opening the film…"
     }
 
     // MARK: Clock, value, undo
@@ -388,6 +443,7 @@ struct FilmScoreStartSheet: View {
     @State private var item: PhotosPickerItem?
     @State private var problem: String?
     @State private var loading = false
+    @State private var importing = false
 
     private var films: [StudyFilm] { dataManager.gameAngles(ofSession: session.id) }
     /// Games that can be scored from a film: not scored live (no stats), or
@@ -421,13 +477,17 @@ struct FilmScoreStartSheet: View {
                         Label(isChinese ? "从“照片”选一段视频" : "Choose a video from Photos", systemImage: "film.stack")
                     }
                     .accessibilityIdentifier("filmScore.pick")
+                    Button { importing = true } label: {
+                        Label(isChinese ? "从“文件”选一段视频" : "Choose a video from Files", systemImage: "folder")
+                    }
+                    .accessibilityIdentifier("filmScore.pickFile")
                     if loading { ProgressView() }
                     if let problem { Text(problem).foregroundStyle(.orange) }
                 } header: {
                     Text(isChinese ? "录像" : "Film")
                 } footer: {
-                    Text(isChinese ? "随手拍的比赛视频就可以：它会成为这节课的比赛录像，你记下的每条数据都落在它的时间线上，精彩片段自动剪出来。"
-                                   : "Any video of the game will do: it becomes this session's game film, every stat you log lands on its timeline, and the highlights cut themselves.")
+                    Text(isChinese ? "随手拍的比赛视频就可以：它会成为这节课的比赛录像，你记下的每条数据都落在它的时间线上，精彩片段自动剪出来。从“文件”选的视频存在 iCloud 云盘 › Hoopwise › Game Film，不进“照片”。"
+                                   : "Any video of the game will do: it becomes this session's game film, every stat you log lands on its timeline, and the highlights cut themselves. A video from Files is kept in iCloud Drive › Hoopwise › Game Film, out of your Photos.")
                 }
                 if filmId != nil {
                     Section {
@@ -461,6 +521,29 @@ struct FilmScoreStartSheet: View {
             }
             .onAppear { if filmId == nil { filmId = films.first?.id } }
             .onChange(of: item) { _, new in Task { await file(new) } }
+            .fileImporter(isPresented: $importing, allowedContentTypes: FilmFiles.types) { result in
+                if case .success(let url) = result { Task { await fileFromFiles(url) } }
+            }
+        }
+    }
+
+    /// A video file filed as the session's game film — kept in iCloud Drive ›
+    /// Hoopwise › Game Film, never in Photos (FilmFiles.swift).
+    private func fileFromFiles(_ url: URL) async {
+        problem = nil
+        loading = true
+        defer { loading = false }
+        do {
+            let filed = try await FilmFiles.file(url, sessionId: session.id)
+            if let existing = films.first(where: { $0.media.sameAsset(as: filed.media) }) { filmId = existing.id; return }
+            var angle = GameCameraAngle(mount: .handheld)
+            angle.confirmed = true
+            filmId = dataManager.fileGameFilm(media: filed.media, sessionId: session.id,
+                                              start: filed.shot ?? session.startTime, duration: filed.duration,
+                                              angle: angle, offset: 0, settings: GameCameraSettings.load().film,
+                                              alignedBy: "date")
+        } catch {
+            problem = isChinese ? "这段视频存不进来：\(error.localizedDescription)" : "That video could not be filed: \(error.localizedDescription)"
         }
     }
 
