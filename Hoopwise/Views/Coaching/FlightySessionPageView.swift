@@ -372,6 +372,7 @@ struct FlightySessionPageView: View {
                              value: session.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
                 heroMetaPill(icon: "clock",
                              value: "\(session.startTime.formatted(date: .omitted, time: .shortened)) – \(session.endTime.formatted(date: .omitted, time: .shortened))")
+                heroCompleteButton
             }
             .padding(.leading, 16)
             .padding(.trailing, 68)
@@ -972,6 +973,7 @@ struct FlightySessionPageView: View {
                     icon: "clock",
                     value: "\(session.startTime.formatted(date: .omitted, time: .shortened)) – \(session.endTime.formatted(date: .omitted, time: .shortened))"
                 )
+                heroCompleteButton
             }
         }
         .padding(.horizontal, 16)
@@ -1027,6 +1029,36 @@ struct FlightySessionPageView: View {
         CardCourtBackground(color: programColor, style: CourtArtStyle(session.sessionType))
     }
     
+    /// Complete Session as the last pill of the header's row, while the
+    /// session is under way (19 Dec 2026, Luther: it was a full-width green
+    /// bar under the header).
+    @ViewBuilder
+    private var heroCompleteButton: some View {
+        if session.status == .inProgress && accessMode.canEdit {
+            let isChinese = LocalizationManager.shared.currentLanguage == .chinese
+            Button {
+                completeSession()
+            } label: {
+                Label {
+                    Text(isChinese ? "完成课程" : "Complete Session")
+                        .font(.caption2.weight(.bold))
+                        .lineLimit(1)
+                } icon: {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.caption2.weight(.bold))
+                }
+                .foregroundStyle(Color.white)
+                .padding(.horizontal, 11)
+                .padding(.vertical, 5)
+                .background(Capsule().fill(Color.green))
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("session.complete")
+            .sensoryFeedback(.success, trigger: session.status == .completed)
+        }
+    }
+
     private func heroMetaPill(icon: String, value: String) -> some View {
         Label {
             Text(value)
@@ -1126,22 +1158,9 @@ struct FlightySessionPageView: View {
             // Upcoming: nothing to press. It starts by itself at its time.
             EmptyView()
         case .inProgress:
-            if accessMode.canEdit {
-                Button {
-                    completeSession()
-                } label: {
-                    Label(isChinese ? "完成课程" : "Complete Session", systemImage: "checkmark.circle.fill")
-                        .font(.body.weight(.semibold))
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.roundedRectangle(radius: 14))
-                .controlSize(.large)
-                .tint(.green)
-                .padding(.horizontal, 16)
-                .padding(.top, 12)
-                .sensoryFeedback(.success, trigger: session.status == .completed)
-            }
+            // Complete Session sits in the header's row, after the time
+            // (19 Dec 2026, Luther's markup) — `heroCompleteButton`.
+            EmptyView()
         default:
             EmptyView()
         }

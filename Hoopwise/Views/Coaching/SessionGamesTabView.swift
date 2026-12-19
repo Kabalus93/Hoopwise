@@ -224,10 +224,9 @@ struct SessionGamesTabView: View {
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 8)
-            if session.games.isEmpty {
-                emptyGamesState
-                    .padding(.horizontal, 16)
-            } else {
+            // No "Why play games?" tip card on an empty tab (19 Dec 2026,
+            // Luther: "Remove").
+            if !session.games.isEmpty {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 330), spacing: 12)], spacing: 12) {
                     ForEach(session.games, id: \.id) { game in
                         GameTile(game: game, students: players,
@@ -309,61 +308,6 @@ struct SessionGamesTabView: View {
         }
     }
     
-    /// "Why play games?" — one coaching tip, unattributed (17 Nov 2026,
-    /// before App Store submission: the card used to credit quotes to real
-    /// players and coaches that could not be sourced).
-    private var emptyGamesState: some View {
-        let isChinese = LocalizationManager.shared.currentLanguage == .chinese
-        let tips: [String] = isChinese ? [
-            "孩子们通过打比赛学得最快：竞争、应对压力、与队友沟通，这些是技术练习教不会的。",
-            "多比赛、少说教。比赛本身就是最好的老师。",
-            "让比赛成为老师。在有意义的比赛情境中，孩子们学得更快。",
-            "训练中学到的东西，只有放进比赛里才真正有意义。",
-            "允许孩子犯错。比赛中的错误是最好的学习机会。",
-            "篮球智商是在比赛中打出来的，不是在训练中讲出来的。",
-            "孩子们需要感受比赛的节奏，任何练习都无法完全模拟。",
-            "让比赛保持有趣——孩子们在玩乐中学得最快。",
-            "真正的判断力只能在真实的比赛压力下培养。",
-            "让孩子在比赛中自己解决问题，而不是直接告诉他们答案。",
-            "比赛给孩子最真实的反馈。",
-            "3对3、4对4、5对5，让每个孩子都有更多触球和决策的机会。",
-        ] : [
-            "Kids learn fastest by playing games: competing, handling pressure and talking to teammates are things drills can't teach.",
-            "Coach less, play more. The game itself is the best teacher.",
-            "Let the game be the teacher. Kids learn faster in game situations that mean something.",
-            "What kids learn in drills only makes sense once they use it in a game.",
-            "Let kids make mistakes. Mistakes in games are the best learning moments.",
-            "Basketball IQ is built by playing, not explained in practice.",
-            "Kids need to feel the rhythm of a game. No drill quite recreates it.",
-            "Keep games fun — kids learn fastest when they're enjoying it.",
-            "Real decision-making only grows under real game pressure.",
-            "Let kids solve problems in games instead of handing them the answers.",
-            "Games give kids the most honest feedback there is.",
-            "Small-sided games — 3v3, 4v4 — give every child more touches and more decisions.",
-        ]
-        let tip = tips[Int.random(in: 0..<tips.count)]
-
-        return VStack(alignment: .leading, spacing: 12) {
-            Label {
-                Text(isChinese ? "为什么要打比赛？" : "Why Play Games?")
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(.primary)
-            } icon: {
-                Image(systemName: "lightbulb.fill")
-                    .font(.subheadline)
-                    .foregroundStyle(Color.accentColor)
-            }
-
-            Text(tip)
-                .font(.footnote)
-                .foregroundStyle(.primary)
-                .lineSpacing(3)
-        }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .filmGlass(.regular, in: .rect(cornerRadius: 16))
-    }
-
     private func quickStartGameButton(
         title: String,
         subtitle: String,
