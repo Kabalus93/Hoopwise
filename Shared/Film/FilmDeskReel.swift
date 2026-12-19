@@ -35,6 +35,9 @@ struct FilmDeskReel: View {
     }
     // Marking up (step 6).
     @State var tool: ReelDrawTool?
+    /// A follow running: how far it got (0…1).
+    @State var following: Double?
+    @State var followNote: String?
     @State var inkColor = ReelColors.yellow
     @State var arrowKind: ReelArrowKind = .cut
     @State var moveOrigin: ReelDrawing?
@@ -179,7 +182,11 @@ struct FilmDeskReel: View {
                                   },
                                   voiceSelected: selection == .voice,
                                   selectVoice: { commitName(); selection = .voice },
-                                  recording: recorder.isRecording ? recorder.started...max(recorder.started, playback.time) : nil)
+                                  recording: recorder.isRecording ? recorder.started...max(recorder.started, playback.time) : nil,
+                                  personKey: { clip in
+                                      guard let f = clip.filmId, let c = clip.cutId, let cut = data.studyFilm(f)?.cut(c) else { return nil }
+                                      return (cut.credits?.first?.player ?? cut.players?.first)?.uuidString
+                                  })
                     .modifier(RecordingDim(on: recorder.isRecording))
                     .padding(.horizontal, 24)
                     .padding(.bottom, 32)
@@ -232,7 +239,7 @@ struct FilmDeskReel: View {
                     drawingInput(reel, timeline, items: items)
                 }
             }
-            .aspectRatio(16 / 9, contentMode: .fit)
+            .aspectRatio(playback.aspect, contentMode: .fit)
             .frame(width: geo.size.width, height: geo.size.height)
             .contentShape(Rectangle())
             .onTapGesture(count: 2) { FilmDeskPlatform.toggleFullScreen() }
@@ -246,6 +253,7 @@ struct FilmDeskReel: View {
             .scrubsOnDrag(.reel(playback), allowed: { playback.isPlaying || reel.clips.isEmpty }) { chrome.poke() }
             .modifier(PictureMenu(on: !FilmDeskPlatform.touch) { pictureMenu(reel, timeline) })
         }
+        .overlay(alignment: .top) { followBadge }
         .overlay(alignment: .trailing) {
             if !playback.isPlaying, !reel.clips.isEmpty, showing, !recorder.isRecording {
                 toolRail.padding(.trailing, 20).transition(.opacity)

@@ -35,27 +35,34 @@ struct FilmStudyScreen: View {
     @State private var access = PhotoVault.hasAccess
     @State private var width: CGFloat = 0
 
+    /// The home in three parts, one thing to look at each (19 Dec 2026,
+    /// Luther: "such a mess, overwhelming … don't know where to look —
+    /// rethink it"): GAMES — one card a game, however many cameras filmed
+    /// it; REELS; FILED — where the clips live. Every other film (practice,
+    /// reference, a player) sits under Games as OTHER FILM.
+    @AppStorage("film.home.part") private var partRaw = FilmHomePart.games.rawValue
+    private var part: FilmHomePart { FilmHomePart(rawValue: partRaw) ?? .games }
+
     var body: some View {
         let films = dataManager.studyFilms
         ScrollView {
-            VStack(alignment: .leading, spacing: 22) {
-                Text(isChinese ? "剪辑录像、在画面上标注，再发送给学员、战术、训练或你研究的球员。"
-                               : "Cut film, draw on it, send it to an athlete, a play, a drill or a player you study.")
-                    .font(.subheadline).foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if width >= 900 {
-                    HStack(alignment: .top, spacing: 22) {
-                        mainColumn(films).frame(maxWidth: .infinity, alignment: .leading)
-                        FilmPlacesPanel().frame(width: 340)
-                    }
-                } else {
-                    mainColumn(films)
-                    FilmPlacesPanel()
+            VStack(alignment: .leading, spacing: 18) {
+                Picker("", selection: $partRaw) {
+                    ForEach(FilmHomePart.allCases) { p in Text(p.title).tag(p.rawValue) }
+                }
+                .pickerStyle(.segmented)
+                .frame(maxWidth: 460)
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("film.home.part")
+                switch part {
+                case .games: gamesPart(films)
+                case .reels: reelsPart
+                case .filed: FilmPlacesPanel()
                 }
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
-            .frame(maxWidth: 1240, alignment: .leading)
+            .frame(maxWidth: 1100, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
@@ -107,32 +114,56 @@ struct FilmStudyScreen: View {
             .accessibilityIdentifier("film.import")
     }
 
+    private var columns: [GridItem] { [GridItem(.adaptive(minimum: 230), spacing: 16, alignment: .top)] }
+
+    /// A game: its session and every camera's film of it.
+    private struct GameGroup: Identifiable {
+        let id: UUID
+        let films: [StudyFilm]
+        let date: Date
+    }
+
+    private func games(_ films: [StudyFilm]) -> [GameGroup] {
+        let byGame = Dictionary(grouping: films.filter { $0.game != nil }, by: { $0.game!.sessionId })
+        return byGame.map { id, list in
+            let session = dataManager.sessionEvents.first { $0.id == id }
+            let date = session?.startTime ?? list.compactMap { $0.game?.start }.min() ?? list[0].createdAt
+            return GameGroup(id: id, films: GameAngles.films(list, session: id), date: date)
+        }
+        .sorted { $0.date > $1.date }
+    }
+
     @ViewBuilder
-    private func mainColumn(_ films: [StudyFilm]) -> some View {
-        VStack(alignment: .leading, spacing: 22) {
-            if films.isEmpty {
-                VStack(alignment: .leading, spacing: 12) {
-                    Label(isChinese ? "还没有录像" : "No films yet", systemImage: "film.stack")
-                        .font(.title3.weight(.semibold))
-                    Text(isChinese
-                         ? "从“照片”导入一段录像：比赛、训练、球员录屏或参考片段。录像留在“照片”里，通过 iCloud 照片在你的其他设备上也能看到。打开它就能剪出片段，并归到战术、学员、训练或你研究的球员下面。"
-                         : "Import a film from Photos — a game, a practice, a screen recording of a player, a reference clip. It stays in Photos and reaches your other devices through iCloud Photos. Open it to cut clips and file each one under a play, an athlete, a drill or a player you study.")
-                        .font(.subheadline).foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Button { showingPhotos = true } label: {
-                        Label(isChinese ? "导入录像" : "Import film", systemImage: "plus")
+    private func gamesPart(_ films: [StudyFilm]) -> some View {
+        let groups = games(films)
+        let others = films.filter { $0.game == nil }.sorted { $0.createdAt > $1.createdAt }
+        if films.isEmpty {
+            emptyFilms
+        } else {
+            if !groups.isEmpty {
+                LazyVGrid(columns: columns, spacing: 18) {
+                    ForEach(groups) { group in
+                        Button { if let main = group.films.first { opened = main } } label: {
+                            GameFilmCard(films: group.films, date: group.date, access: access)
+                        }
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            ForEach(group.films) { film in
+                                Button(role: .destructive) { removeFilm(film) } label: {
+                                    Label(isChinese ? "移除 \(film.title)（原片保留）" : "Remove \(film.title) (the original stays)",
+                                          systemImage: "minus.circle")
+                                }
+                            }
+                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("film.game")
                     }
-                    .buttonStyle(.borderedProminent)
-                    .accessibilityIdentifier("film.import.empty")
                 }
-                .padding(18)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .filmGlass(.regular, in: .rect(cornerRadius: 22))
-            } else {
-                reelsSection
-                sectionHeader(isChinese ? "录像 · 点一段开始剪辑" : "FILMS · TAP ONE TO START CUTTING")
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: 14, alignment: .top)], spacing: 16) {
-                    ForEach(films) { film in
+            }
+            if !others.isEmpty {
+                sectionHeader(isChinese ? "其他录像" : "OTHER FILM")
+                LazyVGrid(columns: columns, spacing: 18) {
+                    ForEach(others) { film in
                         Button { opened = film } label: { FilmCard(film: film, access: access) }
                             .buttonStyle(.plain)
                             .contextMenu {
@@ -144,53 +175,58 @@ struct FilmStudyScreen: View {
                             .accessibilityIdentifier("film.card")
                     }
                 }
-                let recent = FilmStudy.recent(films)
-                if !recent.isEmpty {
-                    sectionHeader(isChinese ? "最近归档" : "RECENTLY FILED")
-                    VStack(spacing: 0) {
-                        ForEach(recent, id: \.cut.id) { item in
-                            Button { opened = item.film } label: { recentRow(item.film, item.cut) }
-                                .buttonStyle(.plain)
-                            if item.cut.id != recent.last?.cut.id { Divider().padding(.leading, 14) }
-                        }
-                    }
-                    .filmGlass(.regular, in: .rect(cornerRadius: 18))
-                    .accessibilityElement(children: .contain)
-                    .accessibilityIdentifier("film.recent")
-                }
             }
         }
     }
 
-    /// The reels to keep editing, and a new one.
+    private var emptyFilms: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label(isChinese ? "还没有录像" : "No films yet", systemImage: "film.stack")
+                .font(.title3.weight(.semibold))
+            Text(isChinese
+                 ? "比赛录像会自动出现在这里。也可以从“照片”导入训练、参考片段或球员录屏。"
+                 : "Game film appears here by itself. You can also import a practice, a reference clip or a screen recording from Photos.")
+                .font(.subheadline).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Button { showingPhotos = true } label: {
+                Label(isChinese ? "导入录像" : "Import film", systemImage: "plus")
+            }
+            .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("film.import.empty")
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .filmGlass(.regular, in: .rect(cornerRadius: 22))
+    }
+
+    /// The reels, newest first, and a new one.
     @ViewBuilder
-    private var reelsSection: some View {
-        let reels = dataManager.studyReels
+    private var reelsPart: some View {
+        let reels = dataManager.studyReels.sorted { $0.createdAt > $1.createdAt }
         HStack {
-            sectionHeader(isChinese ? "继续编辑" : "CONTINUE EDITING")
+            Text(reels.isEmpty ? "" : (isChinese ? "\(reels.count) 个剪辑" : "\(reels.count) \(reels.count == 1 ? "reel" : "reels")"))
+                .font(.subheadline).foregroundStyle(.secondary)
             Spacer()
             Button { newReel() } label: { Label(isChinese ? "新剪辑" : "New reel", systemImage: "plus") }
-                .font(.footnote.weight(.semibold))
+                .buttonStyle(.bordered)
                 .accessibilityIdentifier("reel.new")
         }
         if reels.isEmpty {
             Text(isChinese ? "剪辑把多个片段（也可以来自不同录像）连在一起，可以定格、标注、配旁白，再发送出去。"
                            : "A reel puts clips end to end — from one film or several — to freeze, draw on, talk over and send.")
-                .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                .font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         } else {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: 12) {
-                    ForEach(reels) { reel in
-                        Button { openedReel = reel } label: { ReelCard(reel: reel, access: access) }
-                            .buttonStyle(.plain)
-                            .contextMenu {
-                                Button(role: .destructive) { removeReel(reel) } label: {
-                                    Label(isChinese ? "删除剪辑" : "Delete Reel", systemImage: "trash")
-                                }
+            LazyVGrid(columns: columns, spacing: 18) {
+                ForEach(reels) { reel in
+                    Button { openedReel = reel } label: { ReelCard(reel: reel, access: access) }
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            Button(role: .destructive) { removeReel(reel) } label: {
+                                Label(isChinese ? "删除剪辑" : "Delete Reel", systemImage: "trash")
                             }
-                            .accessibilityElement(children: .combine)
-                            .accessibilityIdentifier("reel.card")
-                    }
+                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("reel.card")
                 }
             }
         }
@@ -271,17 +307,15 @@ private struct ReelCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            ZStack {
-                Color(.tertiarySystemFill)
-                if access, let media = reel.clips.first?.media, let asset = PhotoVault.assets(for: [media]).first?.asset {
-                    VaultThumbnail(asset: asset, side: 420)
-                } else if let media = reel.clips.first?.media, media.file != nil {
-                    FilmFileThumb(media: media, side: 420)
-                } else {
-                    Image(systemName: "film.stack").font(.title2).foregroundStyle(.tertiary)
+            Color(.tertiarySystemFill)
+                .aspectRatio(16 / 9, contentMode: .fit)
+                .overlay {
+                    if let first = reel.clips.first {
+                        ClipPicture(filmId: first.filmId, cutId: first.cutId)
+                    } else {
+                        Image(systemName: "film.stack").font(.title2).foregroundStyle(.tertiary)
+                    }
                 }
-            }
-            .frame(width: 220, height: 124)
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .overlay(alignment: .bottomTrailing) {
                 if reel.duration > 0 {
@@ -293,14 +327,15 @@ private struct ReelCard: View {
             Text(reel.title).font(.subheadline.weight(.semibold)).lineLimit(1)
             Text(line).font(.caption).foregroundStyle(.secondary).lineLimit(1)
         }
-        .frame(width: 220, alignment: .leading)
         .contentShape(Rectangle())
     }
 
     private var line: String {
         let n = reel.clips.count, d = reel.drawingCount
-        if isChinese { return "\(n) 个片段 · \(d) 个标注" + (reel.voice != nil ? " · 旁白" : "") }
-        return "\(n) \(n == 1 ? "clip" : "clips") · \(d) \(d == 1 ? "drawing" : "drawings")" + (reel.voice != nil ? " · voice-over" : "")
+        let length = reel.duration > 0 ? " · " + FilmStudy.length(reel.duration) : ""
+        if isChinese { return "\(n) 个片段" + (d > 0 ? " · \(d) 个标注" : "") + (reel.voice != nil ? " · 旁白" : "") + length }
+        return "\(n) \(n == 1 ? "clip" : "clips")" + (d > 0 ? " · \(d) \(d == 1 ? "drawing" : "drawings")" : "")
+            + (reel.voice != nil ? " · voice-over" : "") + length
     }
 }
 
@@ -561,3 +596,83 @@ enum FilmStudyDemo {
     }
 }
 #endif
+
+
+/// The Film Study home's parts.
+enum FilmHomePart: String, CaseIterable, Identifiable {
+    case games, reels, filed
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .games: return isChinese ? "录像" : "Film"
+        case .reels: return isChinese ? "剪辑" : "Reels"
+        case .filed: return isChinese ? "已归档" : "Filed"
+        }
+    }
+}
+
+/// One game, however many cameras filmed it: the main camera's picture (a
+/// highlight's frame when the film is not on this device), the session's
+/// name and date, the cameras and the highlights.
+private struct GameFilmCard: View {
+    @EnvironmentObject var dataManager: DataManager
+    let films: [StudyFilm]
+    let date: Date
+    let access: Bool
+
+    private var main: StudyFilm? { films.first }
+    private var session: SessionEvent? {
+        guard let id = main?.game?.sessionId else { return nil }
+        return dataManager.sessionEvents.first { $0.id == id }
+    }
+
+    var body: some View {
+        let plays = main.flatMap { $0.game.map { dataManager.gamePlays(ofSession: $0.sessionId) } } ?? []
+        VStack(alignment: .leading, spacing: 7) {
+            Color(.tertiarySystemFill)
+                .aspectRatio(16 / 9, contentMode: .fit)
+                .overlay {
+                    if let main, access, let asset = PhotoVault.assets(for: [main.media]).first?.asset {
+                        VaultThumbnail(asset: asset, side: 420)
+                    } else if let main, main.media.file != nil {
+                        FilmFileThumb(media: main.media, side: 420)
+                    } else if let play = plays.first {
+                        HighlightPicture(play: play)
+                    } else {
+                        Image(systemName: "film").font(.title2).foregroundStyle(.tertiary)
+                    }
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(alignment: .topLeading) {
+                    if films.count > 1 {
+                        Label(isChinese ? "\(films.count) 个机位" : "\(films.count) cameras", systemImage: "video.fill")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 7).padding(.vertical, 3)
+                            .background(Capsule().fill(.black.opacity(0.6)))
+                            .padding(6)
+                    }
+                }
+                .overlay(alignment: .bottomTrailing) {
+                    if let main, main.duration > 0 {
+                        Text(FilmStudy.length(main.duration))
+                            .font(.caption2.weight(.bold).monospacedDigit()).foregroundStyle(.white)
+                            .padding(.horizontal, 6).padding(.vertical, 2)
+                            .background(RoundedRectangle(cornerRadius: 5).fill(.black.opacity(0.62))).padding(6)
+                    }
+                }
+            Text(session?.title ?? main?.title ?? "")
+                .font(.subheadline.weight(.semibold)).lineLimit(1)
+            Text(detail(plays.count))
+                .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+        }
+        .contentShape(Rectangle())
+    }
+
+    private func detail(_ highlights: Int) -> String {
+        let day = date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+        let h = highlights == 0 ? (isChinese ? "还没有精彩片段" : "No highlights yet")
+            : (isChinese ? "\(highlights) 个精彩片段" : "\(highlights) \(highlights == 1 ? "highlight" : "highlights")")
+        return "\(day) · \(h)"
+    }
+}

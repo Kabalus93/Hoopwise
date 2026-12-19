@@ -151,6 +151,23 @@ enum ReelComposition {
                      duration: composition.duration.seconds, renderSize: render)
     }
 
+    /// The picture the editor plays in (19 Dec 2026, Luther: "better
+    /// framing" — an upright phone film sat small in a wide box): upright
+    /// when most of the reel's time is upright footage, else wide.
+    static func shape(of reel: StudyReel, assets: [String: AVAsset]) async -> CGSize {
+        var upright = 0.0, wide = 0.0
+        for clip in reel.clips {
+            guard let asset = assets[clip.media.localId],
+                  let track = try? await asset.loadTracks(withMediaType: .video).first else { continue }
+            let natural = (try? await track.load(.naturalSize)) ?? .zero
+            let preferred = (try? await track.load(.preferredTransform)) ?? .identity
+            let r = CGRect(origin: .zero, size: natural).applying(preferred)
+            let length = max(0.1, abs(clip.end - clip.start))
+            if abs(r.height) > abs(r.width) { upright += length } else { wide += length }
+        }
+        return upright > wide ? CGSize(width: 1080, height: 1920) : ReelPlayback.render
+    }
+
     /// The transform that turns a track upright and fits it inside `render`,
     /// centred (black bars where the shapes differ).
     nonisolated static func fit(natural: CGSize, preferred: CGAffineTransform, into render: CGSize) -> CGAffineTransform {
@@ -178,6 +195,10 @@ final class ReelPlayback {
     private(set) var loading = true
     /// The films not in Photos on this device.
     private(set) var missing = 0
+    /// The picture's shape for this reel (ReelComposition.shape).
+    private(set) var frameSize: CGSize = ReelPlayback.render
+    /// Width over height of `frameSize`.
+    var aspect: CGFloat { frameSize.width / max(1, frameSize.height) }
     /// Repeat this part of the reel while playing.
     var loop: ClosedRange<Double>?
     /// Seconds a frame lasts on the reel.
@@ -202,7 +223,10 @@ final class ReelPlayback {
         guard mine == generation else { return }
         missing = reel.clips.filter { assets[$0.media.localId] == nil }.count
         debugLog("🎞️ reel load: \(reel.clips.count) clips, \(missing) not on this device, access \(PhotoVault.hasAccess)")
-        guard let made = try? await ReelComposition.build(reel, assets: assets, render: Self.render, voice: voice),
+        let shape = await ReelComposition.shape(of: reel, assets: assets)
+        guard mine == generation else { return }
+        if shape != frameSize { frameSize = shape }
+        guard let made = try? await ReelComposition.build(reel, assets: assets, render: shape, voice: voice),
               mine == generation else { loading = false; return }
         built = reel
         let item = AVPlayerItem(asset: made.composition)

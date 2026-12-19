@@ -14,7 +14,7 @@ import AVFoundation
 private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
 enum ReelDrawTool: String, CaseIterable, Identifiable {
-    case select, pen, arrow, line, circle, spotlight, text, zoom
+    case select, pen, arrow, line, circle, spotlight, follow, text, zoom
     var id: String { rawValue }
 
     var symbol: String {
@@ -25,6 +25,7 @@ enum ReelDrawTool: String, CaseIterable, Identifiable {
         case .line: return "line.diagonal"
         case .circle: return "circle"
         case .spotlight: return "light.max"
+        case .follow: return "figure.run.circle"
         case .text: return "textformat"
         case .zoom: return "plus.magnifyingglass"
         }
@@ -38,6 +39,7 @@ enum ReelDrawTool: String, CaseIterable, Identifiable {
         case .line: return isChinese ? "直线" : "Line"
         case .circle: return isChinese ? "圆圈" : "Circle"
         case .spotlight: return isChinese ? "聚光" : "Spotlight"
+        case .follow: return isChinese ? "跟随球员" : "Follow"
         case .text: return isChinese ? "文字" : "Text"
         case .zoom: return isChinese ? "放大" : "Zoom"
         }
@@ -50,7 +52,7 @@ enum ReelDrawTool: String, CaseIterable, Identifiable {
         case .arrow: return .arrow
         case .line: return .line
         case .circle: return .circle
-        case .spotlight: return .spotlight
+        case .spotlight, .follow: return .spotlight
         case .text: return .text
         case .zoom: return .zoom
         }
@@ -164,7 +166,7 @@ struct ReelToolStrip: View {
 
     var body: some View {
         HStack(spacing: 2) {
-            ForEach(ReelDrawTool.allCases) { t in
+            ForEach(ReelDrawTool.allCases.filter { $0 != .follow }) { t in
                 Button { tool = (tool == t ? nil : t) } label: {
                     Image(systemName: t.symbol)
                         .font(.system(size: 16, weight: .semibold))

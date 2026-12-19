@@ -39,7 +39,7 @@ struct SessionGamesSummaryView: View {
             header
             if report.rows.isEmpty {
                 Text(zh ? "这节课还没有打过的比赛。" : "No game played in this session yet.")
-                    .font(GamesInk.cond(16, .medium)).foregroundStyle(.secondary)
+                    .font(GamesUI.font(16, .medium)).foregroundStyle(.secondary)
             } else {
                 standouts
             }
@@ -58,10 +58,10 @@ struct SessionGamesSummaryView: View {
 
     private var header: some View {
         HStack(alignment: .lastTextBaseline) {
-            GamesInk.title(zh ? "与平时比" : "AGAINST THEIR USUAL")
+            GamesUI.title(zh ? "与平时比" : "AGAINST THEIR USUAL")
             Spacer(minLength: 8)
             Text(zh ? "\(report.games) 场 · \(report.rows.count) 人上场" : "\(report.games) game\(report.games == 1 ? "" : "s") · \(report.rows.count) played")
-                .font(GamesInk.cond(14, .semibold)).foregroundStyle(.secondary)
+                .font(GamesUI.font(14, .semibold)).foregroundStyle(.secondary)
         }
     }
 
@@ -80,7 +80,7 @@ struct SessionGamesSummaryView: View {
         return VStack(alignment: .leading, spacing: 12) {
             if marked.isEmpty {
                 Text(zh ? "没有人明显高于或低于平时。" : "Nobody was far from their usual.")
-                    .font(GamesInk.cond(16, .medium)).foregroundStyle(.secondary)
+                    .font(GamesUI.font(16, .medium)).foregroundStyle(.secondary)
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 270), spacing: 12)], spacing: 12) {
                 ForEach(up + down) { row in card(row) }
@@ -97,7 +97,7 @@ struct SessionGamesSummaryView: View {
     private func summaryLine(_ label: String, _ rows: [SessionGameSummary.Row]) -> some View {
         (Text(label + " · ").foregroundStyle(.secondary)
          + Text(rows.compactMap { student($0.playerId)?.primaryDisplayName }.joined(separator: zh ? "、" : ", ")).foregroundStyle(.primary))
-            .font(GamesInk.cond(14, .medium))
+            .font(GamesUI.font(14, .medium))
             .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -114,31 +114,31 @@ struct SessionGamesSummaryView: View {
         return Button { if let s { onOpen?(s) } } label: {
             HStack(alignment: .center, spacing: 12) {
                 Group {
-                    if let s { StudentAvatarView(student: s, size: 48) } else { Circle().fill(.white.opacity(0.12)).frame(width: 48, height: 48) }
+                    if let s { StudentAvatarView(student: s, size: 48) } else { Circle().fill(.primary.opacity(0.12)).frame(width: 48, height: 48) }
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(alignment: .firstTextBaseline) {
-                        GamesInk.nameLines(s, chinese: zh, size: 16)
+                        GamesUI.nameLines(s, chinese: zh, size: 16)
                         Spacer(minLength: 6)
                         Text(anyUp ? (zh ? "高于平时" : "ABOVE USUAL") : (zh ? "低于平时" : "BELOW USUAL"))
-                            .font(GamesInk.cond(11, .bold)).tracking(0.5)
-                            .foregroundStyle(anyUp ? GamesInk.gold : .white.opacity(0.5))
+                            .font(GamesUI.font(11, .bold)).tracking(0.5)
+                            .foregroundStyle(anyUp ? GamesUI.lead : .primary.opacity(0.5))
                     }
                     HStack(alignment: .top, spacing: 16) {
                         ForEach(stats) { stat in
                             let up = better(stat, row)
                             VStack(alignment: .leading, spacing: 0) {
                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    Text(number(row.now[stat])).font(GamesInk.cond(28)).monospacedDigit()
-                                        .foregroundStyle(up ? GamesInk.gold : .white.opacity(0.75))
+                                    Text(number(row.now[stat])).font(GamesUI.font(28)).monospacedDigit()
+                                        .foregroundStyle(up ? GamesUI.lead : .primary.opacity(0.75))
                                     Image(systemName: (row.now[stat] ?? 0) > (row.usual[stat] ?? 0) ? "arrow.up" : "arrow.down")
                                         .font(.system(size: 11, weight: .heavy))
-                                        .foregroundStyle(up ? GamesInk.gold : .white.opacity(0.5))
+                                        .foregroundStyle(up ? GamesUI.lead : .primary.opacity(0.5))
                                 }
                                 Text(stat.title(chinese: zh))
-                                    .font(GamesInk.cond(12, .bold)).foregroundStyle(.white.opacity(0.75))
+                                    .font(GamesUI.font(12, .bold)).foregroundStyle(.primary.opacity(0.75))
                                 Text("\(zh ? "平时" : "usual") \(number(row.usual[stat]))")
-                                    .font(GamesInk.cond(11, .medium)).foregroundStyle(.white.opacity(0.5))
+                                    .font(GamesUI.font(11, .medium)).foregroundStyle(.primary.opacity(0.5))
                             }
                         }
                     }
@@ -146,7 +146,7 @@ struct SessionGamesSummaryView: View {
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(GamesInk.paneBackground(radius: 20))
+            .background(GamesUI.pane(radius: 20))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

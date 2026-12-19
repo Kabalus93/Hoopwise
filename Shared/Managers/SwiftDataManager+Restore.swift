@@ -14,7 +14,7 @@ extension SwiftDataManager {
     func restoreFilm(_ snapshot: StudyFilm) {
         guard let current = studyFilm(snapshot.id) else {
             addFilm(snapshot)
-            if snapshot.game != nil { scheduleHighlightFrames() }
+            scheduleHighlightFrames()
             return
         }
         for cut in current.cuts where snapshot.cut(cut.id) == nil { deleteCut(cut.id, in: snapshot.id) }

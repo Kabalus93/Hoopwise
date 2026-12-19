@@ -40,3 +40,29 @@ struct HighlightRowPicture: View {
             .accessibilityHidden(true)
     }
 }
+
+/// Any clip's picture (19 Dec 2026, Luther: "names don't mean too much in
+/// relation to the video if there is no thumbnails"): the frame taken from
+/// its film (HighlightFrames — every film's clips now), else a quiet card
+/// with a film mark. Fills its frame — give it one and clip it.
+struct ClipPicture: View {
+    let filmId: UUID?
+    let cutId: UUID?
+    var tint: Color = .gray
+
+    var body: some View {
+        if let filmId, let cutId, let image = HighlightFrameStore.shared.image(film: filmId, cut: cutId) {
+            Image(decorative: image, scale: 1)
+                .resizable()
+                .scaledToFill()
+        } else {
+            ZStack {
+                LinearGradient(colors: [tint.opacity(0.55), tint.opacity(0.3)],
+                               startPoint: .topLeading, endPoint: .bottomTrailing)
+                Image(systemName: "film")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.7))
+            }
+        }
+    }
+}

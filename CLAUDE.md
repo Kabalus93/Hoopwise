@@ -10392,3 +10392,50 @@ step and it should be foolproof."
 Tests: UndoEverywhereTests (history steps / folding / limit, a deleted clip
 refiled on its play, a removed film back exactly with credits, a deleted reel
 back).
+
+## Eight iPad markups (19 Dec 2026, Luther)
+- SESSION HEADER: Complete Session is a green pill at the end of the header's
+  row (`session.complete`, `heroCompleteButton`), not a full-width bar; the
+  empty Games tab's "Why Play Games?" card is gone.
+- HUB AS ONE PAGE (regular width): board hero 132 pt, study cards 104 pt,
+  clients THREE across (six shown) with small Contract / Log session, the
+  Reference rows 48 pt, section titles title3. The phone is unchanged.
+- FILM STUDY HOME REDONE ("such a mess … rethink it"): a segmented Film ·
+  Reels · Filed (`film.home.part`, remembered). FILM = one card a GAME
+  (`GameFilmCard`, `film.game`: every camera of a session together — "2
+  cameras", date, highlights; long-press removes one camera's film), then
+  OTHER FILM. REELS = a grid, newest first. FILED = the places panel. The
+  description line, Continue editing row and Recently filed are gone.
+- GAMES TAB IN APPLE'S LOOK ("too far from the made by Apple look"):
+  `GamesUI` (GamesTabDesign.swift) — system grouped cards, SF type, the
+  accent colour for a lead, sentence-case titles — on the game tiles, the
+  leaders and Against their usual; New Game in the accent. The RECAP and
+  QuarterStatsView keep `GamesInk`'s dark page.
+- CLIP PICTURES FOR EVERY FILM: the highlight-frame job now takes a picture
+  of every cut of every film (it did game films only). `ClipPicture(filmId:
+  cutId:)` (HighlightPicture.swift) — the frame, else a tinted film mark.
+  ADD CLIPS (ReelAddClipsSheet) is a grid of pictures a film (films with
+  clips first), search, a check on what is in the reel, Cut new per film.
+- THE REEL STRIP: each clip shows its picture under a wash of its colour
+  (`ReelClipColors` — eight, one per first credited player, else per film).
+- REEL FRAMING: the editor's picture takes the footage's shape
+  (`ReelComposition.shape` — upright when most of the reel is upright film;
+  `ReelPlayback.frameSize` / `aspect`); exports place marks on that shape
+  (`pictureRect(ratio:)`). Marks drawn on an upright reel before this were on
+  a 16:9 box and now sit relative to the upright one.
+- FACES ON THE NEW-CLIP BUBBLES: `FilmDeskPerson.photo` (thumbnail via
+  ImageIO, `FilmDeskFaces`), initials only without a photo.
+- FOLLOW AN ATHLETE (the desk's Reel view; "a spotlight that I can shine on
+  an athlete and track him to show his motion"): tool `.follow`
+  (`filmDesk.tool.follow`, also the picture menu) — paused, draw a box round
+  the athlete; Services/ReelTracker.swift runs Vision's VNTrackObjectRequest
+  over the reel's own picture at 12 samples a second, from the playhead to
+  the end of the clip (≤ 12 s; stops after four low-confidence frames),
+  smoothed. Stored as a SPOTLIGHT with `track: [ReelTrackPoint]` (optional
+  key — an older build shows a still spotlight). `ReelDrawing.following(at:)`
+  slides the box between samples; drawn as the rest of the picture dimmed
+  with a ring on the athlete; the export animates the same (`followLayer`,
+  path keyframes). Not on the phone's or old reel editors' strips. Tests:
+  ReelTrackerTests (a made-up square followed across). NOT seen on screen:
+  simulator taps did not reach the desk; a real player, the export with a
+  follow on a device.

@@ -119,7 +119,11 @@ struct FilmWindow: View {
         let ids = FilmCredits.people(present: session.actualAttendeeIds,
                                      expected: AttendanceMath.expectedIds(of: session, programs: data.programs),
                                      onTeams: session.games.flatMap { $0.teams.flatMap(\.playerIds) })
-        return ids.map { FilmDeskPerson(id: $0, name: data.shortName($0)) }.filter { $0.name != "—" }
+        return ids.map { id in
+            let photo: Data? = data.students.first(where: { $0.id == id })?.thumbnailData(for: .appPhotos)
+                ?? data.staffCoaches.first(where: { $0.id == id })?.profileImageData
+            return FilmDeskPerson(id: id, name: data.shortName(id), photo: FilmDeskFaces.image(photo, key: id))
+        }.filter { $0.name != "—" }
     }
     private var creditBinding: Binding<[FilmCredit]>? {
         guard creditsShown else { return nil }

@@ -225,7 +225,7 @@ struct ReelEditorScreen: View {
             }
             .clipped()
         }
-        .aspectRatio(16 / 9, contentMode: .fit)
+        .aspectRatio(playback.aspect, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(alignment: .topLeading) { pictureBadges(reel, timeline).padding(10) }
         .overlay(alignment: .bottom) {
@@ -833,52 +833,123 @@ struct ReelAddClipsSheet: View {
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
 
+    @State private var search = ""
+
+    private var films: [StudyFilm] {
+        // Films with clips first, the newest first within each.
+        dataManager.studyFilms.sorted { a, b in
+            if a.cuts.isEmpty != b.cuts.isEmpty { return !a.cuts.isEmpty }
+            return a.createdAt > b.createdAt
+        }
+    }
+
+    private func matches(_ cut: FilmCut) -> Bool {
+        let q = search.trimmingCharacters(in: .whitespaces)
+        return q.isEmpty || SearchText.matches(cut.trimmedName ?? "", q)
+    }
+
+    /// Clips as pictures, a film at a time (19 Dec 2026, Luther: the list of
+    /// names was "useless … I can't find what's what").
     var body: some View {
         NavigationStack {
-            List {
-                let films = dataManager.studyFilms
-                if films.isEmpty {
-                    Text(isChinese ? "还没有录像。先在录像研究首页导入一段。" : "No films yet. Import one on the Film Study home first.")
-                        .foregroundStyle(.secondary)
-                }
-                ForEach(films) { film in
-                    Section(film.title) {
-                        ForEach(film.cutsInOrder) { item in
-                            let added = dataManager.studyReel(reelId)?.clips.contains { $0.cutId == item.id } ?? false
-                            Button {
-                                let clip = ReelClip(cut: item, of: film)
-                                dataManager.setReel(reelId) { $0.clips.append(clip) }
-                            } label: {
-                                HStack {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(item.trimmedName ?? (isChinese ? "片段" : "Clip")).foregroundStyle(.primary)
-                                        Text("\(FilmStudy.label(item.start))–\(FilmStudy.label(item.end))")
-                                            .font(.caption).foregroundStyle(.secondary)
-                                    }
-                                    Spacer()
-                                    Image(systemName: added ? "checkmark.circle.fill" : "plus.circle")
-                                        .foregroundStyle(added ? Color.green : Color.accentColor)
-                                }
-                                .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("reel.add.cut")
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 22) {
+                    if films.isEmpty {
+                        Text(isChinese ? "还没有录像。先在录像研究首页导入一段。" : "No films yet. Import one on the Film Study home first.")
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 40)
+                    }
+                    ForEach(films) { film in
+                        let cuts = film.cutsInOrder.filter(matches)
+                        if !cuts.isEmpty || search.isEmpty {
+                            filmSection(film, cuts: cuts)
                         }
-                        Button { cut(ReelCutTarget(filmId: film.id, at: nil)) } label: {
-                            Label(isChinese ? "从这段录像剪一个新片段…" : "Cut a new clip from this film…", systemImage: "scissors")
-                        }
-                        .accessibilityIdentifier("reel.add.cutNew")
                     }
                 }
+                .padding(16)
             }
-            .macSheetSize(width: 560, height: 620)
+            .searchable(text: $search, prompt: isChinese ? "搜索片段" : "Search clips")
+            .macSheetSize(width: 760, height: 680)
             .navigationTitle(isChinese ? "添加片段" : "Add clips")
             .navigationBarTitleDisplayModeCompat(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button(isChinese ? "完成" : "Done") { dismiss() } }
             }
+            .task { dataManager.scheduleHighlightFrames() }
         }
         .presentationSizing(.page)
+    }
+
+    private func filmSection(_ film: StudyFilm, cuts: [FilmCut]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(film.title).font(.headline).lineLimit(1)
+                    Text(cuts.isEmpty
+                         ? (isChinese ? "还没有剪片段" : "No clips cut yet")
+                         : (isChinese ? "\(cuts.count) 个片段" : "\(cuts.count) clip\(cuts.count == 1 ? "" : "s")"))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Button { cut(ReelCutTarget(filmId: film.id, at: nil)) } label: {
+                    Label(isChinese ? "剪新片段" : "Cut new", systemImage: "scissors")
+                        .font(.subheadline.weight(.semibold))
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .accessibilityIdentifier("reel.add.cutNew")
+            }
+            if !cuts.isEmpty {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 168), spacing: 12)], spacing: 14) {
+                    ForEach(cuts) { item in clipTile(item, film: film) }
+                }
+            }
+        }
+    }
+
+    private func clipTile(_ item: FilmCut, film: StudyFilm) -> some View {
+        let added = dataManager.studyReel(reelId)?.clips.contains { $0.cutId == item.id } ?? false
+        return Button {
+            let clip = ReelClip(cut: item, of: film)
+            dataManager.setReel(reelId) { $0.clips.append(clip) }
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                ClipPicture(filmId: film.id, cutId: item.id)
+                    .frame(maxWidth: .infinity)
+                    .aspectRatio(16 / 9, contentMode: .fit)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .overlay(alignment: .bottomTrailing) {
+                        Text(FilmStudy.length(max(0, item.end - item.start)))
+                            .font(.caption2.weight(.semibold).monospacedDigit())
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 6).padding(.vertical, 2)
+                            .background(Capsule().fill(.black.opacity(0.55)))
+                            .padding(6)
+                    }
+                    .overlay(alignment: .topTrailing) {
+                        Image(systemName: added ? "checkmark.circle.fill" : "plus.circle.fill")
+                            .font(.title3)
+                            .symbolRenderingMode(.palette)
+                            .foregroundStyle(.white, added ? Color.green : Color.accentColor)
+                            .padding(6)
+                    }
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .strokeBorder(added ? Color.green : .clear, lineWidth: 2.5)
+                    }
+                Text(item.trimmedName ?? (isChinese ? "片段" : "Clip"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                Text(FilmStudy.label(item.start))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("reel.add.cut")
     }
 }
 

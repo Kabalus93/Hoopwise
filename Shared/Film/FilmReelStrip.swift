@@ -31,6 +31,9 @@ struct FilmDeskReelStrip: View {
     var voiceSelected = false
     var selectVoice: () -> Void = {}
     var recording: ClosedRange<Double>? = nil
+    /// Who a clip is about (its first credited player), for its colour
+    /// (19 Dec 2026, Luther: "colour code and if possible images").
+    var personKey: (ReelClip) -> String? = { _ in nil }
 
     static let height: CGFloat = 56
     @State private var trimDrag: (id: UUID, start: Double, end: Double)?
@@ -101,10 +104,20 @@ struct FilmDeskReelStrip: View {
             let on = selected == clip.id
             let dx: CGFloat = moveDrag?.id == clip.id ? moveDrag!.dx : 0
             let left = x(range.lowerBound) + 1, width = max(6, x(range.upperBound) - x(range.lowerBound) - 2)
+            let hue = ReelClipColors.color(personKey(clip) ?? clip.filmId?.uuidString ?? clip.name)
             ZStack(alignment: .leading) {
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(Color.white.opacity(on ? 0.2 : 0.12))
-                    .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(on ? FilmDeskInk.here : Color.white.opacity(0.22), lineWidth: on ? 2 : 1))
+                // The clip's picture under a wash of its colour.
+                ClipPicture(filmId: clip.filmId, cutId: clip.cutId, tint: hue)
+                    .frame(width: width, height: Self.height - 12)
+                    .clipped()
+                    .overlay(LinearGradient(colors: [hue.opacity(0.55), .black.opacity(0.55)],
+                                            startPoint: .top, endPoint: .bottom))
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .overlay(alignment: .top) {
+                        Rectangle().fill(hue).frame(height: 3)
+                            .clipShape(UnevenRoundedRectangle(topLeadingRadius: 8, topTrailingRadius: 8))
+                    }
+                    .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(on ? FilmDeskInk.here : hue.opacity(0.7), lineWidth: on ? 2 : 1))
                 // Freezes inside the clip.
                 ForEach(clip.freezes) { freeze in
                     if let f = timeline.range(ofFreeze: freeze.id) {
@@ -127,6 +140,7 @@ struct FilmDeskReelStrip: View {
                 }
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(.white)
+                .shadow(color: .black.opacity(0.7), radius: 2)
                 .padding(.horizontal, 8)
                 .allowsHitTesting(false)
             }
@@ -295,5 +309,22 @@ struct FilmDeskReelStrip: View {
                 moveDrag = nil
                 dragging = nil
             }
+    }
+}
+
+
+/// A clip's colour on the strip: one of eight, the same for the same person
+/// (or film) everywhere — the key's characters summed, never Swift's hash
+/// (it changes between launches).
+enum ReelClipColors {
+    static let palette: [Color] = [
+        Color(red: 0.23, green: 0.49, blue: 0.93), Color(red: 0.94, green: 0.45, blue: 0.13),
+        Color(red: 0.18, green: 0.65, blue: 0.55), Color(red: 0.62, green: 0.40, blue: 0.90),
+        Color(red: 0.90, green: 0.29, blue: 0.40), Color(red: 0.85, green: 0.68, blue: 0.10),
+        Color(red: 0.25, green: 0.70, blue: 0.86), Color(red: 0.42, green: 0.70, blue: 0.27)]
+
+    static func color(_ key: String) -> Color {
+        let sum = key.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0xFFFFFF }
+        return palette[sum % palette.count]
     }
 }

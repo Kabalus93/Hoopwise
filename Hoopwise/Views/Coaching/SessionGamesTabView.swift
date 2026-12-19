@@ -261,10 +261,10 @@ struct SessionGamesTabView: View {
         let played = session.games.filter { $0.status == .completed }.count
         return HStack(alignment: .lastTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
-                GamesInk.title(isTeamGame && !gameDayInQuarters ? (isChinese ? "比赛 · 各节" : "THE GAME · PERIODS")
+                GamesUI.title(isTeamGame && !gameDayInQuarters ? (isChinese ? "比赛 · 各节" : "THE GAME · PERIODS")
                                : isTeamGame ? (isChinese ? "比赛" : "THE GAME") : (isChinese ? "比赛" : "GAMES"))
                 Text(isChinese ? "\(session.games.count) 场 · 已结束 \(played)" : "\(session.games.count) game\(session.games.count == 1 ? "" : "s") · \(played) final")
-                    .font(GamesInk.cond(14, .semibold))
+                    .font(.subheadline.weight(.regular) as Font)
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText(value: Double(session.games.count)))
             }
@@ -274,9 +274,9 @@ struct SessionGamesTabView: View {
                 Button { statsExport = StatsExport(games: []) } label: {
                     Image(systemName: "square.and.arrow.up")
                         .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(GamesInk.orange)
+                        .foregroundStyle(Color.accentColor)
                         .frame(width: 38, height: 36)
-                        .background(GamesInk.orange.opacity(0.14), in: Capsule())
+                        .background(Color.accentColor.opacity(0.12), in: Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(isChinese ? "导出技术统计单" : "Export stats sheet")
@@ -345,11 +345,11 @@ struct SessionGamesTabView: View {
 
     private func newGameLabel(_ title: String) -> some View {
         Label(title, systemImage: "plus")
-            .font(GamesInk.cond(16, .bold))
+            .font(.body.weight(.semibold))
             .foregroundStyle(.white)
             .padding(.horizontal, 16)
             .padding(.vertical, 9)
-            .background(GamesInk.orange, in: Capsule())
+            .background(Color.accentColor, in: Capsule())
     }
 
     private func openSetupIfAsked() {

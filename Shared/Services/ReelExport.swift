@@ -66,7 +66,10 @@ enum ReelExport {
             holder.frame = parent.frame
             holder.isGeometryFlipped = true
             parent.addSublayer(holder)
-            let picture = pictureRect(in: size, fill: aspect.fills)
+            // The marks were drawn on the editor's picture, which takes the
+            // footage's shape (ReelComposition.shape — upright for phone film).
+            let shape = await ReelComposition.shape(of: reel, assets: assets)
+            let picture = pictureRect(in: size, fill: aspect.fills, ratio: shape.width / max(1, shape.height))
             addDrawings(of: reel, to: holder, picture: picture, duration: built.duration)
             addZooms(of: reel, to: videoLayer, size: size, picture: picture, duration: built.duration)
             videoComposition.animationTool = AVVideoCompositionCoreAnimationTool(postProcessingAsVideoLayer: videoLayer, in: parent)
@@ -96,8 +99,7 @@ enum ReelExport {
     }
 
     /// Where the 16:9 picture the marks were drawn on lands in the frame.
-    static func pictureRect(in size: CGSize, fill: Bool) -> CGRect {
-        let ratio: CGFloat = 16.0 / 9.0
+    static func pictureRect(in size: CGSize, fill: Bool, ratio: CGFloat = 16.0 / 9.0) -> CGRect {
         var w = size.width, h = size.width / ratio
         if fill {
             if h < size.height { h = size.height; w = h * ratio }
@@ -130,6 +132,11 @@ enum ReelExport {
     private static func addDrawings(of reel: StudyReel, to holder: CALayer, picture: CGRect, duration: Double) {
         guard duration > 0 else { return }
         for item in schedule(reel) where item.drawing.kind != .zoom {
+            if let track = item.drawing.track, track.count > 1 {
+                holder.addSublayer(followLayer(item.drawing, track: track, picture: picture,
+                                               from: item.start, to: item.end, duration: duration))
+                continue
+            }
             let group = CALayer()
             group.frame = picture
             group.opacity = 0
@@ -150,6 +157,53 @@ enum ReelExport {
             group.add(visibility(from: item.start, to: item.end, total: duration), forKey: "show")
             holder.addSublayer(group)
         }
+    }
+
+    /// A followed athlete in the video: the dim and the ring move with the
+    /// tracked path (a path keyframe per sample, on the reel's clock).
+    private static func followLayer(_ d: ReelDrawing, track: [ReelTrackPoint], picture: CGRect,
+                                    from: Double, to: Double, duration: Double) -> CALayer {
+        let group = CALayer()
+        group.frame = picture
+        group.opacity = 0
+        let size = picture.size
+        let w = ReelDrawingRenderer.lineWidth(in: size)
+        let color = PlatformColor(Color(hex: d.color))
+        func ring(_ p: ReelTrackPoint) -> CGPath {
+            CGPath(ellipseIn: CGRect(x: p.x * size.width, y: p.y * size.height,
+                                     width: max(2, p.w * size.width), height: max(2, p.h * size.height)), transform: nil)
+        }
+        func hole(_ p: ReelTrackPoint) -> CGPath {
+            let box = CGRect(x: p.x * size.width, y: p.y * size.height, width: p.w * size.width, height: p.h * size.height)
+            let path = CGMutablePath()
+            path.addRect(CGRect(origin: .zero, size: size))
+            var t = ReelDrawingRenderer.scaledAbout(box, 1.25)
+            path.addPath(CGPath(ellipseIn: box, transform: &t))
+            return path
+        }
+        let dim = CAShapeLayer()
+        dim.fillRule = .evenOdd
+        dim.fillColor = PlatformColor.black.withAlphaComponent(0.42).cgColor
+        dim.path = hole(track[0])
+        let line = CAShapeLayer()
+        line.fillColor = PlatformColor.clear.cgColor
+        line.strokeColor = color.cgColor
+        line.lineWidth = w * 0.9
+        line.path = ring(track[0])
+        for (layer, make) in [(dim, hole), (line, ring)] as [(CAShapeLayer, (ReelTrackPoint) -> CGPath)] {
+            let move = CAKeyframeAnimation(keyPath: "path")
+            move.values = track.map(make)
+            move.keyTimes = track.map { NSNumber(value: max(0, min(1, $0.t / duration))) }
+            move.calculationMode = .linear
+            move.beginTime = AVCoreAnimationBeginTimeAtZero
+            move.duration = duration
+            move.isRemovedOnCompletion = false
+            move.fillMode = .both
+            layer.add(move, forKey: "follow")
+            group.addSublayer(layer)
+        }
+        group.add(visibility(from: from, to: to, total: duration), forKey: "show")
+        return group
     }
 
     /// Opacity 0 → 1 at `from`, → 0 after `to`, over the whole reel.

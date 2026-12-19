@@ -1,4 +1,5 @@
 import SwiftUI
+import ImageIO
 
 // THE FILM DESK'S CARDS (sheet L2): one card at a time, sitting on the dock's
 // pill and growing upward, 410 pt wide; Esc closes it; it never fades while
@@ -104,6 +105,8 @@ extension FilmClipCard where Footer == EmptyView {
 struct FilmDeskPerson: Identifiable, Hashable {
     let id: UUID
     let name: String
+    /// Their photo, small (19 Dec 2026, Luther: "Faces aren't appearing").
+    var photo: PlatformImage? = nil
     /// "Chén Yǔ Tóng" → "CY", as the avatars elsewhere; a name in Chinese
     /// characters keeps its first one.
     var initial: String {
@@ -112,6 +115,26 @@ struct FilmDeskPerson: Identifiable, Hashable {
             return name.first.map { String($0).uppercased() } ?? "?"
         }
         return words.prefix(2).compactMap(\.first).map { String($0).uppercased() }.joined()
+    }
+}
+
+/// A person's photo decoded once, small, for the bubbles (ImageIO, so the
+/// full photo is never decoded per redraw).
+enum FilmDeskFaces {
+    nonisolated(unsafe) private static var cache: [String: PlatformImage] = [:]
+
+    static func image(_ data: Data?, key: UUID) -> PlatformImage? {
+        guard let data, !data.isEmpty else { return nil }
+        let k = "\(key.uuidString)-\(data.count)"
+        if let hit = cache[k] { return hit }
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceThumbnailMaxPixelSize: 144] as CFDictionary) else { return nil }
+        let image = PlatformImage(cgImage: cg)
+        cache[k] = image
+        return image
     }
 }
 
@@ -159,11 +182,23 @@ struct FilmCreditRow: View {
             }
         } label: {
             VStack(spacing: 4) {
-                Text(person.initial)
-                    .font(.system(size: 17, weight: .bold))
-                    .foregroundStyle(act == nil ? Color.white : .black)
-                    .frame(width: 44, height: 44)
-                    .background(act == nil ? Color.white.opacity(0.12) : FilmDeskInk.here, in: Circle())
+                Group {
+                    if let photo = person.photo {
+                        Image(platformImage: photo)
+                            .resizable().scaledToFill()
+                            .frame(width: 44, height: 44)
+                            .background(Color.white.opacity(0.12))
+                            .clipShape(Circle())
+                            .overlay(Circle().strokeBorder(act == nil ? Color.white.opacity(0.18) : FilmDeskInk.here,
+                                                           lineWidth: act == nil ? 1 : 3))
+                    } else {
+                        Text(person.initial)
+                            .font(.system(size: 17, weight: .bold))
+                            .foregroundStyle(act == nil ? Color.white : .black)
+                            .frame(width: 44, height: 44)
+                            .background(act == nil ? Color.white.opacity(0.12) : FilmDeskInk.here, in: Circle())
+                    }
+                }
                     .overlay(alignment: .topTrailing) {
                         if let act {
                             Text(act.badge)

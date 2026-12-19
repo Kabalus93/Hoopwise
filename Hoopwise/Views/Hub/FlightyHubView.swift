@@ -90,7 +90,7 @@ struct FlightyHubView: View {
     // Glossary, Guide, Teams, Staff & venues as a quiet grid.
     private var hubColumn: some View {
         ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: wide ? 32 : 26) {
+            VStack(alignment: .leading, spacing: wide ? 18 : 26) {
                 header
                 boardHero
                 studySection
@@ -99,7 +99,7 @@ struct FlightyHubView: View {
                 Spacer(minLength: 100)
             }
             .padding(.horizontal, wide ? 28 : 16)
-            .padding(.top, 12)
+            .padding(.top, wide ? 4 : 12)
             .frame(maxWidth: 1100, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
@@ -258,7 +258,7 @@ struct FlightyHubView: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .frame(height: wide ? 230 : 190)
+        .frame(height: wide ? 132 : 190)
         .background(JPalette.courtTile, in: .rect(cornerRadius: 14))
         .contentShape(.rect(cornerRadius: 14))
         .onTapGesture { boardOpen = true }
@@ -271,24 +271,24 @@ struct FlightyHubView: View {
                 .foregroundStyle(Color.accentColor)
             Text(waiting ? (isChinese ? "画板进行中" : "Drawing in progress")
                          : (isChinese ? "空白球场" : "A blank court"))
-                .font(wide ? .title.weight(.bold) : .title2.weight(.bold))
+                .font(wide ? .title2.weight(.bold) : .title2.weight(.bold))
                 .foregroundStyle(.primary)
             Text(waiting ? (isChinese ? "画板停在你离开的地方。" : "Your board is saved exactly where you stopped.")
                          : (isChinese ? "画下的内容会一直保留，直到你清空。" : "Whatever you draw stays until you clear it."))
-                .font(.body)
+                .font(wide ? .subheadline : .body)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: wide ? 12 : 4)
+            Spacer(minLength: 4)
             HStack(spacing: 12) {
                 Button { boardOpen = true } label: {
                     Text(waiting ? (isChinese ? "继续" : "Resume") : (isChinese ? "打开战术板" : "Open board"))
-                        .heroButton(primary: true)
+                        .heroButton(primary: true, small: wide)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("hub.board")
                 if waiting {
                     Button { confirmingNewBoard = true } label: {
-                        Text(isChinese ? "新画板" : "New board").heroButton(primary: false)
+                        Text(isChinese ? "新画板" : "New board").heroButton(primary: false, small: wide)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("hub.board.new")
@@ -299,18 +299,18 @@ struct FlightyHubView: View {
 
         return Group {
             if wide {
-                HStack(alignment: .top, spacing: 26) {
-                    preview.frame(maxWidth: .infinity)
+                HStack(alignment: .top, spacing: 20) {
+                    preview.frame(width: 240)
                     words.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                        .padding(.vertical, 6)
+                        .padding(.vertical, 2)
                 }
                 .fixedSize(horizontal: false, vertical: true)
             } else {
                 VStack(alignment: .leading, spacing: 16) { preview; words }
             }
         }
-        .padding(wide ? 18 : 14)
-        .filmGlass(.regular, in: .rect(cornerRadius: 28))
+        .padding(wide ? 12 : 14)
+        .filmGlass(.regular, in: .rect(cornerRadius: wide ? 22 : 28))
     }
 
     // MARK: - Study
@@ -321,9 +321,9 @@ struct FlightyHubView: View {
         let filmLine = isChinese ? "\(films.count) 段录像 · \(clips) 个片段"
             : "\(films.count) \(films.count == 1 ? "film" : "films") · \(clips) \(clips == 1 ? "clip" : "clips")"
         let drills = dataManager.drills.count
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: wide ? 8 : 12) {
             sectionTitle(isChinese ? "研究" : "Study")
-            HStack(spacing: wide ? 18 : 10) {
+            HStack(spacing: wide ? 14 : 10) {
                 NavigationLink(destination: FilmStudyScreen()) {
                     studyCard(title: isChinese ? "录像研究" : "Film Study", detail: filmLine) {
                         FilmPreview(film: films.sorted { $0.createdAt > $1.createdAt }.first)
@@ -359,26 +359,26 @@ struct FlightyHubView: View {
 
     private func studyCard<Preview: View>(title: String, detail: String,
                                           @ViewBuilder preview: () -> Preview) -> some View {
-        VStack(alignment: .leading, spacing: wide ? 12 : 8) {
+        VStack(alignment: .leading, spacing: 8) {
             preview()
                 .frame(maxWidth: .infinity)
-                .frame(height: wide ? 190 : 92)
-                .clipShape(.rect(cornerRadius: wide ? 16 : 12))
+                .frame(height: wide ? 104 : 92)
+                .clipShape(.rect(cornerRadius: 12))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(wide ? .title3.weight(.semibold) : .subheadline.weight(.semibold))
+                    .font(wide ? .headline : .subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                 Text(detail)
-                    .font(wide ? .subheadline : .caption)
+                    .font(wide ? .footnote : .caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
             .padding(.horizontal, 4)
         }
-        .padding(wide ? 12 : 8)
+        .padding(8)
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(.rect(cornerRadius: 22))
     }
@@ -392,14 +392,17 @@ struct FlightyHubView: View {
     private var clientLines: [ContractStanding.Line] { dataManager.privateClientLines() }
 
     private static let shownClients = 5
+    /// Wide: three across, two rows (19 Dec 2026, Luther: the Hub as one
+    /// page — "a one pager is better than having to scroll").
+    private static let shownClientsWide = 6
 
     private var clientsSection: some View {
         let lines = clientLines
         let running = lines.filter { $0.kind == .privateBundle && ($0.state == .running || $0.state == .low) }.count
-        let shown = Array(lines.prefix(Self.shownClients))
+        let shown = Array(lines.prefix(wide ? Self.shownClientsWide : Self.shownClients))
         let summary = isChinese ? "\(running) 个进行中的课包"
             : "\(running) active \(running == 1 ? "bundle" : "bundles")"
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: wide ? 8 : 12) {
             HStack(alignment: .firstTextBaseline) {
                 sectionTitle(isChinese ? "私教客户" : "Clients")
                 Spacer()
@@ -427,17 +430,18 @@ struct FlightyHubView: View {
                     .frame(minHeight: 64)
                 }
                 if wide {
-                    // Two across, like the Reference grid (12 Dec 2026, Luther).
-                    let pairs = stride(from: 0, to: shown.count, by: 2).map { Array(shown[$0..<min($0 + 2, shown.count)]) }
-                    ForEach(Array(pairs.enumerated()), id: \.offset) { index, pair in
+                    // Three across (19 Dec 2026, Luther: one page).
+                    let rows = stride(from: 0, to: shown.count, by: 3).map { Array(shown[$0..<min($0 + 3, shown.count)]) }
+                    ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                         if index > 0 { Divider() }
                         HStack(spacing: 0) {
-                            clientRow(pair[0]).frame(maxWidth: .infinity)
-                            Divider()
-                            if pair.count > 1 {
-                                clientRow(pair[1]).frame(maxWidth: .infinity)
-                            } else {
-                                Color.clear.frame(maxWidth: .infinity)
+                            ForEach(0..<3, id: \.self) { i in
+                                if i > 0 { Divider() }
+                                if i < row.count {
+                                    clientRow(row[i]).frame(maxWidth: .infinity)
+                                } else {
+                                    Color.clear.frame(maxWidth: .infinity)
+                                }
                             }
                         }
                         .fixedSize(horizontal: false, vertical: true)
@@ -484,14 +488,14 @@ struct FlightyHubView: View {
         let low = line.needsRenewal && !usedUp
         // The bundle as a RING round the photo (ContractPhotoRing — Revenue
         // and the Sessions tab draw the same one).
-        let photo: CGFloat = wide ? 58 : 44
+        let photo: CGFloat = wide ? 40 : 44
         let ringed = ContractPhotoRing(line: line, student: student, photo: photo)
         let name = Text(student?.primaryDisplayName ?? "—")
-            .font(wide ? .title3.weight(.semibold) : .headline)
+            .font(.headline)
             .foregroundStyle(usedUp ? .secondary : .primary)
             .lineLimit(1)
         let detailText = Text(detail)
-            .font(wide ? .subheadline : .footnote)
+            .font(.footnote)
             .foregroundStyle(low ? line.tint : .secondary)
             .lineLimit(1)
         // The row opens the client's PROFILE, as the Athletes list does; the
@@ -499,7 +503,7 @@ struct FlightyHubView: View {
         let identity = Button {
             if let student { searchStudent = student } else { presentedClient = contract }
         } label: {
-            HStack(spacing: wide ? 14 : 12) {
+            HStack(spacing: wide ? 10 : 12) {
                 ringed
                 // "N sessions left" beside the name, under it when the
                 // column is too narrow for both.
@@ -514,15 +518,15 @@ struct FlightyHubView: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("hub.client")
 
-        let actions = HStack(spacing: 10) {
+        let actions = HStack(spacing: wide ? 8 : 10) {
             Button { presentedClient = contract } label: {
-                Text(isChinese ? "合同" : "Contract").clientButton(primary: false, stretch: wide)
+                Text(isChinese ? "合同" : "Contract").clientButton(primary: false, stretch: wide, small: wide)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("hub.client.contract")
             if !usedUp {
                 Button { loggingClient = contract } label: {
-                    Text(isChinese ? "记录课时" : "Log session").clientButton(primary: true, stretch: wide)
+                    Text(isChinese ? "记录课时" : "Log session").clientButton(primary: true, stretch: wide, small: wide)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("hub.client.log")
@@ -537,12 +541,12 @@ struct FlightyHubView: View {
 
         // Wide: a cell of the two-column grid — photo and name, the two
         // buttons sharing the cell's width under them. Phone: one column.
-        VStack(alignment: .leading, spacing: wide ? 16 : 12) {
+        VStack(alignment: .leading, spacing: wide ? 10 : 12) {
             identity
             if wide { actions } else { actions.padding(.leading, 70) }
         }
-        .padding(.horizontal, wide ? 22 : 14)
-        .padding(.vertical, wide ? 18 : 14)
+        .padding(.horizontal, 14)
+        .padding(.vertical, wide ? 12 : 14)
     }
 
     // MARK: - Reference
@@ -572,7 +576,7 @@ struct FlightyHubView: View {
         }
         .buttonStyle(.plain).accessibilityIdentifier("hub.organization")
 
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: wide ? 8 : 12) {
             Text(isChinese ? "参考" : "REFERENCE")
                 .font(.footnote.weight(.semibold))
                 .tracking(0.6)
@@ -604,18 +608,18 @@ struct FlightyHubView: View {
     private func referenceRow(_ title: String, _ detail: String) -> some View {
         HStack(spacing: 12) {
             Text(title)
-                .font(wide ? .title3 : .body)
+                .font(.body)
                 .foregroundStyle(.primary)
                 .lineLimit(1)
             Spacer(minLength: 8)
             Text(detail)
-                .font(wide ? .body : .subheadline)
+                .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
         .padding(.horizontal, wide ? 26 : 20)
-        .frame(maxWidth: .infinity, minHeight: wide ? 72 : 56)
+        .frame(maxWidth: .infinity, minHeight: wide ? 48 : 56)
         .contentShape(Rectangle())
     }
 
@@ -623,7 +627,7 @@ struct FlightyHubView: View {
 
     private func sectionTitle(_ title: String) -> some View {
         Text(title)
-            .font(.title2.weight(.bold))
+            .font(wide ? .title3.weight(.bold) : .title2.weight(.bold))
             .foregroundStyle(.primary)
             .padding(.leading, 6)
             .accessibilityAddTraits(.isHeader)
@@ -733,22 +737,22 @@ private extension View {
 }
 
 private extension Text {
-    func heroButton(primary: Bool) -> some View {
-        font(.headline)
+    func heroButton(primary: Bool, small: Bool = false) -> some View {
+        font(small ? .subheadline.weight(.semibold) : .headline)
             .foregroundStyle(primary ? Color.white : Color.accentColor)
-            .padding(.horizontal, 26)
-            .frame(minHeight: 50)
+            .padding(.horizontal, small ? 18 : 26)
+            .frame(minHeight: small ? 38 : 50)
             .background(primary ? Color.accentColor : Color.accentColor.opacity(0.12), in: Capsule())
             .contentShape(Capsule())
     }
 
-    func clientButton(primary: Bool, stretch: Bool = false) -> some View {
-        font(.subheadline.weight(.semibold))
+    func clientButton(primary: Bool, stretch: Bool = false, small: Bool = false) -> some View {
+        font((small ? Font.footnote : .subheadline).weight(.semibold))
             .foregroundStyle(primary ? Color.white : Color.accentColor)
             .lineLimit(1)
-            .minimumScaleFactor(0.85)
-            .padding(.horizontal, 18)
-            .frame(maxWidth: stretch ? .infinity : nil, minHeight: 40)
+            .minimumScaleFactor(0.8)
+            .padding(.horizontal, small ? 10 : 18)
+            .frame(maxWidth: stretch ? .infinity : nil, minHeight: small ? 32 : 40)
             .background(primary ? Color.accentColor : Color.accentColor.opacity(0.12), in: Capsule())
             .contentShape(Capsule())
     }

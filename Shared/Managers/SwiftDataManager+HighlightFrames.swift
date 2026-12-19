@@ -74,14 +74,15 @@ extension SwiftDataManager {
     /// can be taken now.
     func highlightFootageArrived(film id: UUID) {
         HighlightFrameJob.shared.arrived(id)
-        guard let film = studyFilm(id), film.game != nil,
+        guard let film = studyFilm(id),
               !HighlightFrames.needed(film, have: HighlightFrameStore.shared.frames(of: id)).isEmpty else { return }
         scheduleHighlightFrames()
     }
 
     private func makeHighlightFrames() async {
         let job = HighlightFrameJob.shared
-        for film in studyFilms where film.game != nil && !film.cuts.isEmpty {
+        // Every film (19 Dec 2026): a clip cut by hand gets its picture too.
+        for film in studyFilms where !film.cuts.isEmpty {
             // Read again: an earlier film's writing may have taken a while.
             guard let current = studyFilm(film.id) else { continue }
             let wanted = HighlightFrames.needed(current, have: HighlightFrameStore.shared.frames(of: current.id))

@@ -63,6 +63,11 @@ enum ReelDrawingRenderer {
         return p
     }
 
+    /// Grows a shape about its own centre.
+    static func scaledAbout(_ box: CGRect, _ k: CGFloat) -> CGAffineTransform {
+        CGAffineTransform(translationX: box.midX, y: box.midY).scaledBy(x: k, y: k).translatedBy(x: -box.midX, y: -box.midY)
+    }
+
     static func dash(_ d: ReelDrawing, in size: CGSize) -> [CGFloat] {
         d.kind == .arrow && d.arrow == .pass ? [lineWidth(in: size) * 3, lineWidth(in: size) * 2.2] : []
     }
@@ -75,6 +80,19 @@ enum ReelDrawingRenderer {
             let color = Color(hex: d.color)
             let p = min(1, max(0, progress))
             switch d.kind {
+            case .spotlight where d.track != nil:
+                // A FOLLOWED athlete: the rest of the picture dims, a soft
+                // light and a ring stay on them as they move.
+                let ring = path(d, in: size)
+                var dim = Path(CGRect(origin: .zero, size: size))
+                dim.addPath(ring.applying(scaledAbout(ring.boundingRect, 1.25)))
+                context.fill(dim, with: .color(.black.opacity(0.42 * p)), style: FillStyle(eoFill: true))
+                let box = ring.boundingRect
+                context.fill(ring.applying(scaledAbout(box, 1.25)),
+                             with: .radialGradient(Gradient(colors: [color.opacity(0.22 * p), .clear]),
+                                                   center: CGPoint(x: box.midX, y: box.midY), startRadius: 0,
+                                                   endRadius: max(box.width, box.height) * 0.7))
+                context.stroke(ring, with: .color(color.opacity(p)), lineWidth: w * 0.9)
             case .spotlight:
                 let box = path(d, in: size).boundingRect
                 let centre = CGPoint(x: box.midX, y: box.midY)

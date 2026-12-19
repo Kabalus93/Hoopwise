@@ -48,6 +48,10 @@ extension FilmDeskReel {
     }
 
     func place(_ drawing: ReelDrawing, reel: StudyReel, timeline: ReelTimeline) {
+        if tool == .follow, drawing.kind == .spotlight {
+            follow(drawing, reel: reel, timeline: timeline)
+            return
+        }
         let result = FilmDeskReelRules.placing(drawing, at: playback.time, in: reel, timeline: timeline)
         guard result.reel != reel else { return }
         edit { $0 = result.reel }
@@ -60,6 +64,63 @@ extension FilmDeskReel {
         if drawing.kind == .text {
             markText = drawing.text ?? ""
             DispatchQueue.main.async { wordsFocused = true }
+        }
+    }
+
+    /// FOLLOW: the box drawn round an athlete becomes a spotlight that moves
+    /// with them (ReelTracker) from the playhead to the end of the clip.
+    func follow(_ drawing: ReelDrawing, reel: StudyReel, timeline: ReelTimeline) {
+        guard following == nil, drawing.box.width > 0.01, drawing.box.height > 0.01 else { return }
+        let start = playback.time
+        let index = timeline.clipRanges.firstIndex { start >= $0.lowerBound && start < $0.upperBound }
+        let until = index.map { timeline.clipRanges[$0].upperBound } ?? timeline.duration
+        following = 0
+        followNote = nil
+        Task { @MainActor in
+            let path = await ReelTracker.follow(reel, box: drawing.box, from: start, until: until) { following = $0 }
+            following = nil
+            guard path.count > 1, let last = path.last else {
+                followNote = tr("Couldn't follow — draw a tighter box round the athlete", "无法跟随——把框画得更贴近球员再试")
+                Task { try? await Task.sleep(for: .seconds(3)); followNote = nil }
+                return
+            }
+            var mark = drawing
+            mark.track = path
+            mark.start = start
+            mark.end = last.t
+            edit { $0.drawings.append(mark) }
+            commitName()
+            selection = .drawing(mark.id)
+            tool = nil
+            playback.seek(to: start)
+        }
+    }
+
+    /// "Following… 40 %" while the tracker runs, or why it could not.
+    @ViewBuilder
+    var followBadge: some View {
+        if let following {
+            HStack(spacing: 8) {
+                ProgressView().controlSize(.small).tint(.white)
+                Text(tr("Following the athlete… \(Int(following * 100))%", "正在跟随球员… \(Int(following * 100))%"))
+            }
+            .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
+            .padding(.horizontal, 14).padding(.vertical, 8)
+            .filmDeskGlass(Capsule())
+            .padding(.top, 70)
+            .accessibilityIdentifier("filmDesk.follow.progress")
+        } else if let followNote {
+            Text(followNote)
+                .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .filmDeskGlass(Capsule())
+                .padding(.top, 70)
+        } else if tool == .follow {
+            Text(tr("Draw a box round the athlete to follow", "框住要跟随的球员"))
+                .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .filmDeskGlass(Capsule())
+                .padding(.top, 70)
         }
     }
 
@@ -191,7 +252,7 @@ extension FilmDeskReel {
 
     var toolRail: some View {
         VStack(spacing: 6) {
-            ForEach([ReelDrawTool.arrow, .circle, .pen, .text, .spotlight], id: \.self) { t in
+            ForEach([ReelDrawTool.arrow, .circle, .pen, .text, .spotlight, .follow], id: \.self) { t in
                 let on = tool == t
                 Button { tool = on ? nil : t; focused = true } label: {
                     Image(systemName: t.symbol)
@@ -238,6 +299,7 @@ extension FilmDeskReel {
         case .pen: tr("Pen  P", "画笔  P")
         case .text: tr("Text  T", "文字  T")
         case .spotlight: tr("Spotlight  S", "聚光  S")
+        case .follow: tr("Follow an athlete — box them, they're tracked to the end of the clip", "跟随球员——框住他，一直跟到片段结束")
         default: ""
         }
     }
@@ -250,6 +312,7 @@ extension FilmDeskReel {
             Button(tr("Pen  P", "画笔  P")) { playback.pause(); tool = .pen }
             Button(tr("Text  T", "文字  T")) { playback.pause(); tool = .text }
             Button(tr("Spotlight  S", "聚光  S")) { playback.pause(); tool = .spotlight }
+            Button(tr("Follow an Athlete", "跟随球员")) { playback.pause(); tool = .follow }
             Button(tr("Line", "直线")) { playback.pause(); tool = .line }
             Button(tr("Zoom In Here", "在这里放大")) { playback.pause(); tool = .zoom }
             Divider()

@@ -45,6 +45,18 @@ nonisolated struct ReelPoint: Codable, Hashable, Sendable {
     func point(in size: CGSize) -> CGPoint { CGPoint(x: x * size.width, y: y * size.height) }
 }
 
+/// Where a FOLLOWED athlete was at a reel second (19 Dec 2026, Luther: "a
+/// spotlight that I can shine on an athlete and track him to show his
+/// motion"): the box round them, 0…1 of the picture, top-left origin.
+nonisolated struct ReelTrackPoint: Codable, Hashable, Sendable {
+    var t: Double
+    var x: Double
+    var y: Double
+    var w: Double
+    var h: Double
+    var rect: CGRect { CGRect(x: x, y: y, width: w, height: h) }
+}
+
 /// One mark on the film.
 nonisolated struct ReelDrawing: Codable, Hashable, Identifiable, Sendable {
     enum Kind: String, Codable, CaseIterable, Sendable {
@@ -65,6 +77,10 @@ nonisolated struct ReelDrawing: Codable, Hashable, Identifiable, Sendable {
     /// stop's drawings have none (the stop times them).
     var start: Double?
     var end: Double?
+    /// A spotlight that FOLLOWS an athlete over the moving film: where they
+    /// were, by reel second (Vision's tracker). Optional key — an older build
+    /// shows a still spotlight where the athlete first stood.
+    var track: [ReelTrackPoint]?
 
     init(id: UUID = UUID(), kind: Kind, points: [ReelPoint], color: String = ReelColors.yellow, text: String? = nil,
          arrow: ReelArrowKind? = nil, start: Double? = nil, end: Double? = nil) {
@@ -82,6 +98,26 @@ nonisolated struct ReelDrawing: Codable, Hashable, Identifiable, Sendable {
         arrow = try? c.decodeIfPresent(ReelArrowKind.self, forKey: .arrow)
         start = try? c.decodeIfPresent(Double.self, forKey: .start)
         end = try? c.decodeIfPresent(Double.self, forKey: .end)
+        track = (try? c.decodeIfPresent([ReelTrackPoint].self, forKey: .track)) ?? nil
+    }
+
+    /// A followed spotlight where the athlete is at a reel second (between
+    /// two samples, the box slides); any other mark as it is.
+    func following(at time: Double) -> ReelDrawing {
+        guard let track, let first = track.first, let last = track.last else { return self }
+        let box: CGRect
+        if time <= first.t { box = first.rect }
+        else if time >= last.t { box = last.rect }
+        else {
+            let i = track.firstIndex { $0.t >= time } ?? track.count - 1
+            let a = track[max(0, i - 1)], b = track[i]
+            let f = b.t > a.t ? (time - a.t) / (b.t - a.t) : 0
+            box = CGRect(x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f,
+                         width: a.w + (b.w - a.w) * f, height: a.h + (b.h - a.h) * f)
+        }
+        var out = self
+        out.points = [ReelPoint(box.minX, box.minY), ReelPoint(box.maxX, box.maxY)]
+        return out
     }
 
     /// The box two corners make (circle, spotlight, zoom), 0…1.
@@ -488,7 +524,7 @@ nonisolated enum Reels {
             }
             for d in reel.drawings {
                 guard let s = d.start, let e = d.end, time >= s - 0.0001, time <= e else { continue }
-                out.append((d, 1))
+                out.append((d.following(at: time), 1))
             }
             return out
         }
@@ -504,7 +540,7 @@ nonisolated enum Reels {
         }
         for d in reel.drawings {
             guard let s = d.start, let e = d.end, time >= s, time <= e else { continue }
-            out.append((d, min(1, (time - s) / 0.6)))
+            out.append((d.following(at: time), d.track != nil ? min(1, (time - s) / 0.3) : min(1, (time - s) / 0.6)))
         }
         return out
     }
