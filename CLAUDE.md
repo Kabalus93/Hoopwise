@@ -10439,3 +10439,13 @@ back).
   ReelTrackerTests (a made-up square followed across). NOT seen on screen:
   simulator taps did not reach the desk; a real player, the export with a
   follow on a device.
+- FOUR MORE (20 Dec 2026, Luther, on build 334): the film desk's camera chips
+  (bare icons upright, "Gi…" / "Sid el…" on its side) are ONE button
+  (`filmDesk.cameras`: "Gimbal 1 · 5 ▾", a menu of every camera — two of a
+  kind numbered, the phone under it, "to line up" — and Show Cameras Side by
+  Side); the iPad's missing-film message says "Not on This iPad Yet" (it said
+  Mac). The Quick Peep and profile's MEDIA card holds the game highlights
+  (`GameHighlightsCard(embedded: true)` — a strip of pictures with Share reel;
+  the separate card is gone). Level names say where they stand: Top of the
+  group · Above average · Average · Below average · Bottom of the group, and
+  the pill reads "Level · Above average".

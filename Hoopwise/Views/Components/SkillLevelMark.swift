@@ -25,7 +25,12 @@ struct SkillLevelMark: View {
             Button { showingPath = true } label: {
                 HStack(spacing: 7) {
                     Circle().fill(Color(hex: tier?.hex ?? PhotoPalette.unranked)).frame(width: 9, height: 9)
-                    Text(tier?.title(chinese: zh) ?? (zh ? "暂无水平" : "No level yet")).lineLimit(1)
+                    if let tier {
+                        Text(zh ? "组内水平" : "Level").foregroundStyle(.secondary)
+                        Text(tier.title(chinese: zh))
+                    } else {
+                        Text(zh ? "暂无水平" : "No level yet")
+                    }
                     Image(systemName: "chevron.right").font(.caption2.weight(.bold)).foregroundStyle(.tertiary)
                 }
                 .font(.footnote.weight(.semibold))

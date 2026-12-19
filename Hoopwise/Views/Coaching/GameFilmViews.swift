@@ -545,6 +545,10 @@ struct GameFilmScreen: View {
 /// plays of theirs, each once, played from its angle; a reel to share.
 struct GameHighlightsCard: View {
     let student: Student
+    /// Inside the athlete's Media card (19 Dec 2026, Luther: "Media & Game
+    /// highlights should be one"): a strip of pictures under a small heading,
+    /// no card of its own.
+    var embedded = false
     @EnvironmentObject var dataManager: DataManager
     @State private var playing: PlayingClip?
     @State private var exportReel: StudyReel?
@@ -570,7 +574,9 @@ struct GameHighlightsCard: View {
 
     var body: some View {
         let all = sessions
-        if let latest = all.first, let first = latest.films.first {
+        if embedded, let latest = all.first, let first = latest.films.first {
+            strip(latest, first: first, count: all.count)
+        } else if let latest = all.first, let first = latest.films.first {
             let games = dataManager.games(of: first)
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
@@ -628,6 +634,87 @@ struct GameHighlightsCard: View {
             .sheet(item: $exportReel) { reel in ReelExportSheet(reelId: reel.id).environmentObject(dataManager) }
             .mediaRemoveDialog($question, dataManager: dataManager)
         }
+    }
+}
+
+extension GameHighlightsCard {
+    /// The embedded strip: the latest filmed game's plays as pictures.
+    @ViewBuilder
+    func strip(_ latest: (session: UUID, films: [StudyFilm], plays: [GamePlay]), first: StudyFilm, count: Int) -> some View {
+        let games = dataManager.games(of: first)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(isChinese ? "比赛精彩片段" : "Game highlights")
+                        .font(.subheadline.weight(.semibold))
+                    Text(dataManager.sessionFilmTitle(first, chinese: isChinese) + " · "
+                         + (isChinese ? "\(latest.plays.count) 个片段" : "\(latest.plays.count) clip\(latest.plays.count == 1 ? "" : "s")")
+                         + (count > 1 ? (isChinese ? " · 共 \(count) 场" : " · \(count) games filmed") : ""))
+                        .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                }
+                Spacer()
+                Button {
+                    if let id = dataManager.makeAthleteReel(athlete: student, session: latest.session, chinese: isChinese),
+                       let reel = dataManager.studyReel(id) { exportReel = reel }
+                } label: {
+                    Label(isChinese ? "分享集锦" : "Share reel", systemImage: "square.and.arrow.up")
+                        .font(.subheadline.weight(.semibold))
+                }
+                .accessibilityIdentifier("athlete.highlights.share")
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 8) {
+                    ForEach(latest.plays) { play in
+                        let film = latest.films.first { $0.id == play.chosen.filmId } ?? first
+                        Button { playing = PlayingClip(play: play, films: latest.films) } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                HighlightPicture(play: play)
+                                    .frame(width: 132, height: 76)
+                                    .overlay {
+                                        Image(systemName: "play.fill")
+                                            .font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                                            .shadow(color: .black.opacity(0.5), radius: 2)
+                                    }
+                                    .overlay(alignment: .bottomTrailing) {
+                                        Text(ClipTime.label(play.chosen.cut.length))
+                                            .font(.caption2.weight(.semibold).monospacedDigit()).foregroundStyle(.white)
+                                            .padding(.horizontal, 5).padding(.vertical, 1)
+                                            .background(Capsule().fill(.black.opacity(0.55))).padding(4)
+                                    }
+                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                Text(GameHighlights.title(of: play.chosen.cut, in: film, games: games, chinese: isChinese, name: dataManager.shortName))
+                                    .font(.caption).foregroundStyle(.primary).lineLimit(2)
+                                    .frame(width: 132, alignment: .leading)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            Button(role: .destructive) {
+                                question = MediaRemoveQuestion(picks: [.highlight(session: latest.session, key: play.key)],
+                                                               from: isChinese ? "比赛录像" : "the game film")
+                            } label: {
+                                Label(isChinese ? "从比赛录像移出…" : "Remove from the Game Film…", systemImage: "minus.circle")
+                            }
+                        }
+                    }
+                }
+            }
+            if !dataManager.mayPublishMedia(for: student.id) {
+                Text(isChinese ? "没有媒体发布许可：集锦只发给家人。" : "No media consent on record — share the reel with the family only.")
+                    .font(.caption).foregroundStyle(.orange)
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("athlete.highlights")
+        .sheet(item: $playing) { clip in GameClipSheet(play: clip.play, films: clip.films).environmentObject(dataManager) }
+        .sheet(item: $exportReel) { reel in ReelExportSheet(reelId: reel.id).environmentObject(dataManager) }
+        .mediaRemoveDialog($question, dataManager: dataManager)
+    }
+
+    /// Whether the athlete has any filmed highlight (the Media card's empty words).
+    static func has(_ student: Student, dataManager: DataManager) -> Bool {
+        let ids = Set(dataManager.studyFilms.compactMap { $0.game?.sessionId })
+        return ids.contains { !GameAngles.plays(of: student.id, in: dataManager.gamePlays(ofSession: $0)).isEmpty }
     }
 }
 

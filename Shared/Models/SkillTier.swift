@@ -55,8 +55,10 @@ enum SkillTier: Int, CaseIterable, Codable, Sendable {
     /// Coach-facing name. Never printed on anything a child or parent sees.
     func title(chinese: Bool) -> String {
         switch self {
-        case .best: chinese ? "最佳" : "Best"
-        case .better: chinese ? "较好" : "Better"
+        // Words that say where they stand in the group (19 Dec 2026, Luther:
+        // "Better" on its own was unclear — "clearly better").
+        case .best: chinese ? "组内顶尖" : "Top of the group"
+        case .better: chinese ? "高于平均" : "Above average"
         case .average: chinese ? "平均" : "Average"
         case .belowAverage: chinese ? "低于平均" : "Below average"
         case .bottom: chinese ? "组内末位" : "Bottom of the group"

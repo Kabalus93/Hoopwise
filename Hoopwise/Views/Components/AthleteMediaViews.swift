@@ -86,6 +86,11 @@ struct AthleteMediaCard: View {
                 VaultAddButton(picked: $picked,
                                matching: .any(of: [.images, .videos]), identifier: "media.add")
             }
+            // The game highlights live in this card too (19 Dec 2026, Luther).
+            if let student { GameHighlightsCard(student: student, embedded: true) }
+            if !entries.isEmpty, let student, GameHighlightsCard.has(student, dataManager: dataManager) {
+                Text(isChinese ? "照片和视频" : "Photos and videos").font(.subheadline.weight(.semibold))
+            }
             if !access && !entries.isEmpty {
                 Button {
                     Task { access = await PhotoVault.requestAccess() }
@@ -94,8 +99,7 @@ struct AthleteMediaCard: View {
                         .font(.subheadline)
                 }
             } else if entries.isEmpty {
-                Text(isChinese ? "你给这位学员拍的照片和视频：用 + 添加，或在课程的 ⋯ → 把课堂照片加给学员 里选。"
-                               : "Photos and videos you shot of this athlete. Add them with +, or from a session's ⋯ → Add Session Photos to Athletes.")
+                Text(isChinese ? "用 + 添加你给这位学员拍的照片和视频。" : "Add photos and videos of this athlete with +.")
                     .font(.subheadline).foregroundStyle(.secondary)
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {

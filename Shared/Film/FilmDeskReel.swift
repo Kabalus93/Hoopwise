@@ -265,8 +265,10 @@ struct FilmDeskReel: View {
                                 detail: tr("A reel is clips end to end, from any film.", "剪辑是首尾相连的片段，可以来自任何录像。"))
                     .allowsHitTesting(false)
             } else if playback.missing > 0 {
-                FilmDeskMessage(title: tr("\(playback.missing) clips' films are not in Photos on this Mac",
-                                          "有 \(playback.missing) 个片段的录像不在这台 Mac 的照片中"),
+                FilmDeskMessage(title: FilmDeskPlatform.touch
+                                    ? tr("\(playback.missing) clips' films are not on this iPad yet", "有 \(playback.missing) 个片段的录像还不在这台 iPad 上")
+                                    : tr("\(playback.missing) clips' films are not in Photos on this Mac",
+                                         "有 \(playback.missing) 个片段的录像不在这台 Mac 的照片中"),
                                 symbol: "icloud.and.arrow.down")
                     .allowsHitTesting(false)
             }

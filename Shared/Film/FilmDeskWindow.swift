@@ -314,8 +314,11 @@ struct FilmWindow: View {
             case .opening:
                 FilmDeskMessage(title: tr("Opening the Film…", "正在打开录像…"), busy: true)
             case .missing:
-                FilmDeskMessage(title: tr("Not in Photos on This Mac", "这台 Mac 的照片中没有它"),
-                                detail: tr("iCloud Photos may still be bringing it.", "iCloud 照片可能还在同步。"),
+                FilmDeskMessage(title: FilmDeskPlatform.touch ? tr("Not on This iPad Yet", "这台 iPad 上还没有它")
+                                                                 : tr("Not in Photos on This Mac", "这台 Mac 的照片中没有它"),
+                                detail: angles.count > 1
+                                    ? tr("iCloud may still be bringing it. Try another camera from the camera menu.", "iCloud 可能还在同步。可以从机位菜单换一个机位。")
+                                    : tr("iCloud may still be bringing it.", "iCloud 可能还在同步。"),
                                 symbol: "icloud.and.arrow.down")
             case .ready:
                 PlayerSurface(player: playback.player)
@@ -724,42 +727,68 @@ struct FilmWindow: View {
 
     // MARK: - Game film
 
+    /// Each camera's name; two of the same kind are numbered ("Gimbal 1",
+    /// "Gimbal 2"), with the phone that filmed it when there is one.
+    private func cameraName(_ angle: StudyFilm) -> String {
+        let label = angle.game?.cameraAngle.label(chinese: zh) ?? tr("Camera", "机位")
+        let same = angles.filter { ($0.game?.cameraAngle.label(chinese: zh) ?? "") == label }
+        guard same.count > 1, let i = same.firstIndex(where: { $0.id == angle.id }) else { return label }
+        return "\(label) \(i + 1)"
+    }
+
+    /// ONE button for the cameras (19 Dec 2026, Luther: the chips were bare
+    /// icons upright and "Gi…" / "Sid el…" on its side — "fix this"): the
+    /// camera on screen by name, a menu of every camera, side by side.
     private var cameraChips: some View {
-        HStack(spacing: 2) {
-            ForEach(angles) { angle in
-                let on = angle.id == filmId
-                Button { show(angle) } label: {
-                    HStack(spacing: 5) {
-                        Image(systemName: "video.fill").font(.system(size: 10))
-                        Text(angle.game?.cameraAngle.label(chinese: zh) ?? "")
-                        if angle.game?.needsLineUp == true { Circle().fill(.orange).frame(width: 6, height: 6) }
+        let current = angles.first { $0.id == filmId }
+        return Menu {
+            Section(tr("Main picture", "主画面")) {
+                ForEach(angles) { angle in
+                    Button { show(angle) } label: {
+                        let on = angle.id == filmId
+                        let device = angle.game?.cameraName ?? ""
+                        Label {
+                            Text(cameraName(angle) + (angle.game?.needsLineUp == true ? tr(" · to line up", " · 待对齐") : ""))
+                            if !device.isEmpty { Text(device) }
+                        } icon: {
+                            Image(systemName: on ? "checkmark" : "video")
+                        }
                     }
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(on ? Color.black : .white.opacity(0.85))
-                    .padding(.horizontal, 12)
-                    .frame(height: FilmDeskMetrics.control)
-                    .background(on ? Color.white.opacity(0.92) : .clear, in: Capsule())
-                    .contentShape(Capsule())
+                    .accessibilityIdentifier("filmDesk.camera")
                 }
-                .buttonStyle(.plain)
-                .help(tr("Make this the main picture, at the same moment", "设为主画面，同一时刻"))
-                .accessibilityAddTraits(on ? .isSelected : [])
-                .accessibilityIdentifier("filmDesk.camera")
             }
+            Divider()
             Button { sideBySide.toggle() } label: {
-                Image(systemName: "rectangle.split.2x1")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(sideBySide ? FilmDeskInk.here : .white.opacity(0.85))
-                    .frame(width: 32, height: 28)
-                    .contentShape(Capsule())
+                Label(sideBySide ? tr("Hide the Other Cameras", "隐藏其他机位") : tr("Show Cameras Side by Side", "并排显示所有机位"),
+                      systemImage: "rectangle.split.2x1")
             }
-            .buttonStyle(.plain)
-            .help(tr("Side by side", "并排看"))
-            .accessibilityLabel(tr("Side by side", "并排看"))
             .accessibilityIdentifier("filmDesk.sideBySide")
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "video.fill").font(.system(size: 11))
+                Text(current.map(cameraName) ?? tr("Camera", "机位"))
+                    .lineLimit(1)
+                    .fixedSize()
+                Text("\(angles.count)")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(.white.opacity(0.6))
+                if angles.contains(where: { $0.game?.needsLineUp == true }) {
+                    Circle().fill(.orange).frame(width: 6, height: 6)
+                }
+                Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold))
+            }
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 12)
+            .frame(height: FilmDeskMetrics.control)
+            .contentShape(Capsule())
         }
-        .padding(3)
+        .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden)
+        .fixedSize()
         .filmDeskGlass(Capsule())
+        .help(tr("Cameras", "机位"))
+        .accessibilityLabel(tr("Camera: ", "机位：") + (current.map(cameraName) ?? ""))
+        .accessibilityIdentifier("filmDesk.cameras")
     }
 
     /// The other cameras beside the main picture, following it; a tile swaps
