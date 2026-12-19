@@ -680,6 +680,7 @@ class SwiftDataManager: ObservableObject {
         loadPlayerStudy()
         loadFilms()
         loadReels()
+        loadHighlightFrames()
         
         // Run one-time migrations
         migrateSessionDurationsTo30()
@@ -947,6 +948,7 @@ class SwiftDataManager: ObservableObject {
             loadPlayerStudy()
             loadFilms()
             loadReels()
+            loadHighlightFrames()
             scheduleGameFilmReconcile()
         } catch {
             debugLog("❌ Failed to refresh caches: \(error)")
@@ -5313,6 +5315,7 @@ class SwiftDataManager: ObservableObject {
             // … or a film or a reel (10 Dec 2026).
             loadFilms()
             loadReels()
+            loadHighlightFrames()
             // … or a game whose film's highlights follow it (17 Dec 2026).
             scheduleGameFilmReconcile()
 

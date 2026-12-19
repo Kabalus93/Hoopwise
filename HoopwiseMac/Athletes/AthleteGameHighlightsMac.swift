@@ -43,7 +43,7 @@ struct AthleteGameHighlightsSection: View {
                             openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id, cut: play.chosen.cut.id))
                         } label: {
                             HStack(spacing: 10) {
-                                Image(systemName: "play.circle.fill").foregroundStyle(.orange)
+                                HighlightRowPicture(play: play, width: 56, height: 32)
                                 Text(GameHighlights.title(of: play.chosen.cut, in: film, games: sessionGames,
                                                           chinese: zh, name: data.shortName))
                                     .lineLimit(1)

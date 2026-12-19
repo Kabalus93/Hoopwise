@@ -406,14 +406,13 @@ struct GameFilmScreen: View {
                 }
                 Button { watch(play, current: current) } label: {
                     HStack(spacing: 10) {
-                        Text(FilmStudy.label(here?.cut.start ?? current.game?.filmTime(of: play.time) ?? 0))
-                            .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                            .frame(width: 56, alignment: .leading)
+                        HighlightRowPicture(play: play)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(GameHighlights.title(of: chosen.cut, in: chosenFilm, games: games, chinese: isChinese, name: dataManager.shortName))
                                 .font(.subheadline.weight(.semibold)).lineLimit(2)
-                            Text((chosen.cut.edited == true ? (isChinese ? "已调整 · " : "Moved · ") : "") + ClipTime.label(chosen.cut.length))
-                                .font(.caption).foregroundStyle(.secondary)
+                            Text(FilmStudy.label(here?.cut.start ?? current.game?.filmTime(of: play.time) ?? 0) + " · "
+                                 + (chosen.cut.edited == true ? (isChinese ? "已调整 · " : "Moved · ") : "") + ClipTime.label(chosen.cut.length))
+                                .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                         }
                         Spacer(minLength: 4)
                     }
@@ -653,7 +652,7 @@ struct GameHighlightsCard: View {
                     let film = latest.films.first { $0.id == play.chosen.filmId } ?? first
                     Button { playing = PlayingClip(play: play, films: latest.films) } label: {
                         HStack(spacing: 10) {
-                            Image(systemName: "play.circle.fill").font(.title3).foregroundStyle(.orange)
+                            HighlightRowPicture(play: play, width: 56, height: 32)
                             Text(GameHighlights.title(of: play.chosen.cut, in: film, games: games, chinese: isChinese, name: dataManager.shortName))
                                 .font(.subheadline).lineLimit(2)
                             Spacer()

@@ -129,6 +129,8 @@ final class AngleFootage {
             switch result {
             case .success(let loaded):
                 self.assets[id] = loaded
+                // On this device now: its highlights can get their pictures.
+                SwiftDataManager.shared.highlightFootageArrived(film: id)
                 return loaded
             case .failure(let problem):
                 if problem.notHere { self.missing.insert(id) }

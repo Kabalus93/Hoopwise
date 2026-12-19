@@ -65,6 +65,8 @@ extension SwiftDataManager {
                 self.fillCloudId(film: film)
                 self.reconcileHighlights(film: film.id)
             }
+            // Pictures for the highlights this device has the footage of.
+            self.scheduleHighlightFrames()
         }
     }
 

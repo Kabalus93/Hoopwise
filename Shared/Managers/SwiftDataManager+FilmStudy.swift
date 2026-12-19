@@ -60,6 +60,8 @@ extension SwiftDataManager {
         row.updatedAt = Date()
         do { try modelContext.save() } catch { debugLog("❌ setFilm: \(error)") }
         loadFilms()
+        // New or moved highlights want their pictures (19 Dec 2026).
+        if film.game != nil, film.cuts != stored.cuts { scheduleHighlightFrames() }
     }
 
     /// Removes the film from Film Study. The video stays in Photos and every
@@ -70,6 +72,7 @@ extension SwiftDataManager {
         for row in rows { modelContext.delete(row) }
         do { try modelContext.save() } catch { debugLog("❌ deleteFilm: \(error)") }
         loadFilms()
+        deleteHighlightFrames(film: id)
     }
 
     // MARK: Cuts and filing

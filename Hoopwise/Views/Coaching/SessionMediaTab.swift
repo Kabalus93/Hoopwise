@@ -130,6 +130,8 @@ struct SessionMediaTab: View {
             GameClipSheet(play: clip.play, films: clip.films).environmentObject(dataManager)
         }
         .task(id: session.id) { await loadUnfiled() }
+        // Highlights still without a picture, from footage this device holds.
+        .task(id: session.id) { dataManager.scheduleHighlightFrames() }
         .onChange(of: allFiledIds) { _, _ in Task { await loadUnfiled() } }
     }
 
@@ -384,6 +386,8 @@ struct SessionMediaTab: View {
         return Button {
             if selecting { toggle(pick) } else { playing = PlayingClip(play: play, films: films) }
         } label: {
+            // The play's frame from the film (19 Dec 2026), else the orange card.
+            let pictured = HighlightPicture.has(play)
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Image(systemName: "play.fill").font(.caption.weight(.bold))
@@ -394,10 +398,23 @@ struct SessionMediaTab: View {
                 Text(title).font(.caption.weight(.semibold)).lineLimit(3).multilineTextAlignment(.leading)
             }
             .foregroundStyle(.white)
+            .shadow(color: pictured ? .black.opacity(0.6) : .clear, radius: 2)
             .padding(8)
             .frame(width: 124, height: 104, alignment: .topLeading)
-            .background(LinearGradient(colors: [.orange, .orange.opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing),
-                        in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .background {
+                HighlightPicture(play: play)
+                    .frame(width: 124, height: 104)
+                    .overlay {
+                        if pictured {
+                            LinearGradient(stops: [.init(color: .black.opacity(0.35), location: 0),
+                                                   .init(color: .clear, location: 0.3),
+                                                   .init(color: .clear, location: 0.45),
+                                                   .init(color: .black.opacity(0.75), location: 1)],
+                                           startPoint: .top, endPoint: .bottom)
+                        }
+                    }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .mediaSelectable(selecting, picked: on)
         }
         .buttonStyle(.plain)

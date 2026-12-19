@@ -10200,3 +10200,32 @@ quarters by time, JSON), FilmScoringUITests (iPad mini; needs the demo film).
   (AnyView each) and every tab is AnyView where it is chosen. Keep new Plan
   cards inside one of those parts. Device crashes: `xcrun devicectl device
   process launch --console` + the .ips from `--domain-type systemCrashLogs`.
+
+## Highlight pictures (19 Dec 2026, Luther)
+"The videos shot with the iPhone should show the thumbnail on the iPhone, and
+on the iPad as soon as it appears in iCloud." Highlight tiles were orange
+cards: nothing read a picture from the film.
+- Models/HighlightFrames.swift: one JPEG (≤ 400 px, ~10–20 KB) a highlight,
+  taken 1.5 s before the clip's last logged stat (a hand cut: its middle).
+  SYNCED, NO SCHEMA CHANGE: one SDDrillMedia row a film, no drill, kind
+  "studyFilmFrames", caption "hoopwise-frames:" + JSON; at most 600 KB of
+  pictures a row (later clips keep the orange card). `HighlightFrameStore`
+  holds them; `addHighlightFrames` is THE writer (keeps only the film's cuts,
+  folds two rows); deleting a film deletes its pictures.
+- TAKEN ONLY FROM FOOTAGE ON THIS DEVICE (Services/HighlightFrameMaker.swift:
+  Photos asked with no network, a downloaded Files film, DEBUG demo files) —
+  never a game pulled down from iCloud for a picture. The phone that filmed
+  makes them and they sync, so the iPad has them once the ROW syncs, usually
+  before iCloud Photos has the video. A device that opens a film (AngleFootage
+  loaded it) makes the missing ones too. `HighlightFrameJob`: runs 4 s after
+  things go quiet, at most every 45 s while changes keep coming (a game scored
+  from film is not re-uploaded after every stat); a film not on this device
+  is asked about again after 10 min. Triggered by the reconcile after every
+  refresh, by setFilm when a game film's cuts change, and by the Media tab.
+- Shown: the Media tab's By athlete tiles (frame under a scrim, words
+  shadowed), the game film page's highlight rows and the athlete's Game
+  highlights card (iPhone/iPad and Mac) — `HighlightPicture` /
+  `HighlightRowPicture` (Shared/Design).
+- Seen on the iPad mini: the Media tab's tiles over the demo film. NOT seen:
+  a real iPhone film, the iPad receiving the row, the athlete card, the Mac.
+Tests: HighlightFrameTests.
