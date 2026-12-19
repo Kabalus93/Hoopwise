@@ -10258,7 +10258,8 @@ start. Starting a game start recording on the linked device."
   still waits for its own tap. From "Score from film" Start opens the film
   scoring, no cameras.
 - Seen in the simulator: the iPhone cutting screen scrubs both ways and a
-  vertical drag on the picture scrolls the page; Start on the iPad mini opens
-  the live screen. NOT seen: the iPad film desk and reel scrub by hand, a
-  real linked camera starting, the Mac.
+  vertical drag on the picture scrolls the page; the iPad mini film desk
+  scrubs (Film view 0:00 → 0:02.9; the paused Reel view off the marks, no
+  edit made); Start on the iPad mini opens the live screen. NOT seen: a real
+  linked camera starting, the Mac.
 Tests: DragScrubTests; GameDayUITests updated for Start (not run).
