@@ -298,6 +298,8 @@ struct FilmWindow: View {
                         if FilmDeskPlatform.touch { chrome.toggle() } else { playback.toggle(); chrome.poke() }
                         focused = true
                     }
+                    // A sideways drag scrubs, the controls showing the time.
+                    .scrubsOnDrag(.clip(playback)) { chrome.poke() }
                     .accessibilityIdentifier("filmDesk.picture")
             }
         }

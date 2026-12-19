@@ -38,6 +38,8 @@ struct FilmDeskReel: View {
     @State var inkColor = ReelColors.yellow
     @State var arrowKind: ReelArrowKind = .cut
     @State var moveOrigin: ReelDrawing?
+    /// Where a drag on the picture (off every mark) started scrubbing from.
+    @State var scrubFrom: Double?
     @State var markText = ""
     @State var momentName = ""
     @State var momentNote = ""
@@ -234,6 +236,9 @@ struct FilmDeskReel: View {
                 if FilmDeskPlatform.touch { chrome.toggle() } else { playback.toggle(); chrome.poke() }
                 focused = true
             }
+            // Playing, a sideways drag scrubs (DragScrub); paused, the
+            // markup input above takes the drag and scrubs off the marks.
+            .scrubsOnDrag(.reel(playback), allowed: { playback.isPlaying || reel.clips.isEmpty }) { chrome.poke() }
             .modifier(PictureMenu(on: !FilmDeskPlatform.touch) { pictureMenu(reel, timeline) })
         }
         .overlay(alignment: .trailing) {

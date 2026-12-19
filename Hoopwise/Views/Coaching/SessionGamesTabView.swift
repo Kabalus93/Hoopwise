@@ -29,6 +29,9 @@ struct SessionGamesTabView: View {
     
     @State private var showingCreateGame = false
     @State private var selectedGame: SessionGame?
+    /// Start on the setup page (19 Dec 2026): the game it made, opened on its
+    /// live screen once the page has gone.
+    @State private var startedGame: SessionGame?
     /// The live game's writes, batched (6 Dec 2026, Luther: the scoring
     /// "felt a bit unresponsive"): each stat used to save the session —
     /// a revision, a store save and a reload of every cache — before the
@@ -101,8 +104,16 @@ struct SessionGamesTabView: View {
         } message: {
             Text(LocalizationManager.shared.currentLanguage == .chinese ? "确定要删除这场比赛吗？" : "Are you sure you want to delete this game?")
         }
-        .fullScreenCover(isPresented: $showingCreateGame) {
-            CreateGameSheet(session: $session, enrolledStudents: players, programColor: programColor, onSave: onSave)
+        .fullScreenCover(isPresented: $showingCreateGame, onDismiss: {
+            // Start: straight to the live screen, and the linked cameras roll
+            // (whatever the recording scope — it still decides when they stop).
+            guard let started = startedGame else { return }
+            startedGame = nil
+            selectedGame = session.games.first { $0.id == started.id } ?? started
+            GameCameraController.shared.gameStarted(session.id)
+        }) {
+            CreateGameSheet(session: $session, enrolledStudents: players, programColor: programColor, onSave: onSave,
+                            onStart: { startedGame = $0 })
         }
         .fullScreenCover(item: $selectedGame, onDismiss: {
             gameWrites.flush()

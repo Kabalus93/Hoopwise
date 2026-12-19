@@ -150,9 +150,11 @@ struct VideoPostComposerMac: View {
             .frame(width: size.width * scale, height: size.height * scale)
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
+            // A sideways drag scrubs the preview; it plays on when let go.
+            .scrubsOnDrag(.player(player, resumes: true))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .onTapGesture { player.seek(to: .zero); player.play() }
-            .help(tr("Click to play from the start", "点击从头播放"))
+            .help(tr("Click to play from the start · drag across to scrub", "点击从头播放 · 横向拖动快速浏览"))
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(tr("Preview", "预览"))

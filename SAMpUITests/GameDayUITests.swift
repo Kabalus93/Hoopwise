@@ -161,10 +161,8 @@ final class GameDayUITests: XCTestCase {
         attach(app, "setup page among ourselves")
         vs.tap()
         XCTAssertTrue(any(app, "setup.opponent.card").waitForExistence(timeout: 3))
-        app.buttons["Create"].firstMatch.tap()
-        let tile = app.descendants(matching: .any).matching(identifier: "games.row").firstMatch
-        XCTAssertTrue(tile.waitForExistence(timeout: 8), "the game is listed")
-        tile.tap()
+        // Start goes straight to the live screen (19 Dec 2026).
+        app.buttons["setup.start"].firstMatch.tap()
         // The planned sub is prompted above the bench; one tap makes it.
         let planned = app.buttons["live.planned.sub"]
         XCTAssertTrue(planned.waitForExistence(timeout: 8), "the live screen lists the planned sub")
@@ -238,11 +236,11 @@ final class GameDayUITests: XCTestCase {
         let start = app.buttons.matching(NSPredicate(format: "label == 'Start the game'")).firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         start.tap()
-        let create = app.buttons["Create"].firstMatch
-        XCTAssertTrue(create.waitForExistence(timeout: 8), "the setup page opens")
+        let startGame = app.buttons["setup.start"].firstMatch
+        XCTAssertTrue(startGame.waitForExistence(timeout: 8), "the setup page opens")
         XCTAssertTrue(any(app, "setup.opponent.card").exists, "against the opponent")
-        create.tap()
-        app.descendants(matching: .any).matching(identifier: "games.row").firstMatch.tap()
+        startGame.tap()
+        // Start goes straight to the live screen (19 Dec 2026).
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Marcus'")).firstMatch
                         .waitForExistence(timeout: 8), "the coach is on the live screen")
         attach(app, "live game with the coach")

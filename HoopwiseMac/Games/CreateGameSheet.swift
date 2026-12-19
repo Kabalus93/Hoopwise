@@ -74,7 +74,9 @@ struct CreateGameSheet: View {
                 }
                 Spacer()
                 Button(tr("Cancel", "取消"), role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
-                Button(tr("Create Game", "创建比赛"), action: create)
+                // Start, not Create (19 Dec 2026, as on the iPhone and iPad):
+                // the game window opens on it at once.
+                Button(tr("Start Game", "开始比赛"), action: create)
                     .keyboardShortcut(.defaultAction)
                     .disabled(!canCreate)
                     .accessibilityIdentifier("setup.create")

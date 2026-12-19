@@ -57,6 +57,7 @@ struct ReelWatchScreen: View {
                         .clipped()
                         .contentShape(Rectangle())
                         .onTapGesture { playback.toggle() }
+                        .scrubsOnDrag(.reel(playback))
                     }
                     .aspectRatio(16 / 9, contentMode: .fit)
                     ClipScrubBar(time: playback.time, duration: playback.duration, ticks: reel.moments.map(\.time)) { t in

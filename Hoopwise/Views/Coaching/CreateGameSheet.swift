@@ -14,6 +14,10 @@ struct CreateGameSheet: View {
     let enrolledStudents: [Student]
     let programColor: Color
     let onSave: () -> Void
+    /// Start: the game just made, to open on its live screen once this sheet
+    /// has gone (nil = the caller does something else with it — scoring
+    /// from film).
+    var onStart: ((SessionGame) -> Void)? = nil
 
     // Configuration
     @State private var gameType: SessionGameType = .twoTeam
@@ -214,10 +218,15 @@ struct CreateGameSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(isChinese ? "取消" : "Cancel") { dismiss() }
                 }
+                // START, not Create (19 Dec 2026, Luther: "instead of create up
+                // there, it should be start. starting a game start recording
+                // on the linked device"): the game is made and goes straight
+                // to its live screen (`onStart`), and the linked cameras roll.
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(isChinese ? "创建" : "Create") { createGame() }
+                    Button(isChinese ? "开始" : "Start") { createGame() }
                         .fontWeight(.semibold)
                         .disabled(!canCreate)
+                        .accessibilityIdentifier("setup.start")
                 }
             }
             .onAppear {
@@ -1840,6 +1849,7 @@ struct CreateGameSheet: View {
         // canonical SDSessionEvent.
         session.games.append(newGame)
         dataManager.appendSessionGame(toSessionId: session.id, game: newGame)
+        onStart?(newGame)
         dismiss()
     }
 

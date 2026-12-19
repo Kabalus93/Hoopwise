@@ -434,6 +434,15 @@ final class GameCameraController {
         if GameCameraSettings.load().scope == .games { requestStart() }
     }
 
+    /// Start on a game's setup page (19 Dec 2026, Luther: "starting a game
+    /// start recording on the linked device"): every linked camera of this
+    /// session rolls, whatever the recording scope. A camera already rolling
+    /// ignores a second Start.
+    func gameStarted(_ sessionId: UUID) {
+        guard case .scorer(let current) = mode, current == sessionId else { return }
+        requestStart()
+    }
+
     /// A live game screen closed; `underWay` = a game of the session is still
     /// in progress or paused.
     func liveGameClosed(_ sessionId: UUID, underWay: Bool) {

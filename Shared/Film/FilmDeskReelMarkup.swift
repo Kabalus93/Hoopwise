@@ -65,6 +65,13 @@ extension FilmDeskReel {
 
     func moveDrawing(from p: ReelPoint, dx: Double, dy: Double, done: Bool, items: [(drawing: ReelDrawing, progress: Double)]) {
         if moveOrigin == nil {
+            // Off every mark, with no drawing tool in hand, the drag scrubs
+            // the reel (19 Dec 2026, DragScrub); a mark under the finger
+            // still moves.
+            if scrubFrom != nil || ((tool == nil || tool == .select) && Reels.hit(p, in: items) == nil) {
+                scrubDrag(dx: dx, done: done)
+                return
+            }
             guard let hit = Reels.hit(p, in: items) else { return }
             moveOrigin = hit
             selection = .drawing(hit.id)
@@ -75,6 +82,18 @@ extension FilmDeskReel {
             edit { $0 = Reels.changingDrawing(origin.id, in: $0) { $0.points = moved.points } }
             moveOrigin = nil
         }
+    }
+
+    /// A drag across the paused picture: `dx` is the share of its width moved.
+    func scrubDrag(dx: Double, done: Bool) {
+        if scrubFrom == nil {
+            scrubFrom = playback.time
+            playback.pause()
+            chrome.poke()
+        }
+        playback.seek(to: ClipPlayback.dragged(from: scrubFrom ?? 0, translation: CGFloat(dx), width: 1,
+                                               duration: playback.duration))
+        if done { scrubFrom = nil }
     }
 
     /// F: an empty stop at the playhead (it shows the F it always promised).

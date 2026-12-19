@@ -149,6 +149,7 @@ struct FilmCutScreen: View {
                 PlayerSurface(player: playback.player)
                     .contentShape(Rectangle())
                     .onTapGesture { playback.toggle() }
+                    .scrubsOnDrag(.clip(playback))
             } else if missing {
                 VStack(spacing: 8) {
                     Image(systemName: "icloud.slash").font(.title2)

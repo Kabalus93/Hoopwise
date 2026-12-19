@@ -20,26 +20,29 @@ struct VaultVideoView: View {
     var pushed = false
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
-    @State private var player: AVPlayer?
+    /// The coaching player, as on the Mac (19 Dec 2026, Luther: "On all video
+    /// players make scrubbing the finger on the screen scrub through the
+    /// film" — the system player's picture could not be dragged through).
+    @State private var video: AVAsset?
+    @State private var playback = ClipPlayback()
     @State private var composing = false
     @State private var confirmingRemove = false
 
     var body: some View {
         VStack(spacing: 16) {
             Group {
-                if let player {
-                    VideoPlayer(player: player)
+                if let video {
+                    CoachingVideoPlayer(asset: video, identifier: "media.video.player", playback: playback)
                 } else {
                     ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             if let date = entry.takenAt {
                 Text(date.formatted(date: .abbreviated, time: .shortened) + " · " + VideoTime.text(asset.duration))
                     .font(.caption).foregroundStyle(.secondary)
             }
-            Button { player?.pause(); composing = true } label: {
+            Button { playback.pause(); composing = true } label: {
                 Label(isChinese ? "加上数据制作视频" : "Make a video with their stats", systemImage: "wand.and.stars")
                     .font(.headline).frame(maxWidth: .infinity, minHeight: 50)
             }
@@ -73,9 +76,9 @@ struct VaultVideoView: View {
             Text(isChinese ? "视频仍保留在“照片”App 中。" : "The video stays in your Photos library.")
         }
         .task {
-            if let av = await VideoPost.asset(for: asset) { player = AVPlayer(playerItem: AVPlayerItem(asset: av)) }
+            if let av = await VideoPost.asset(for: asset) { video = av }
         }
-        .onDisappear { player?.pause() }
+        .onDisappear { playback.pause() }
         .fullScreenCover(isPresented: $composing) {
             if let student = dataManager.students.first(where: { $0.id == studentId }) {
                 VideoPostComposer(student: student, clip: .photos(asset)).environmentObject(dataManager)
@@ -215,6 +218,8 @@ struct VideoPostComposer: View {
             .frame(width: size.width * scale, height: size.height * scale)
             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
+            // A sideways drag scrubs the preview; it plays on when let go.
+            .scrubsOnDrag(.player(player, resumes: true))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .onTapGesture { player.seek(to: .zero); player.play() }
         }

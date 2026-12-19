@@ -954,7 +954,8 @@ struct VaultFull: View {
     var body: some View {
         ZStack {
             Color.black
-            if let player { PlayerSurfaceMac(player: player) }
+            // A sideways drag scrubs the video; it plays on when let go.
+            if let player { PlayerSurfaceMac(player: player).scrubsOnDrag(.player(player, resumes: true)) }
             else if let image { Image(nsImage: image).resizable().scaledToFit() }
             else { ProgressView() }
         }

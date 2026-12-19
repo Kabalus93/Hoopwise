@@ -10229,3 +10229,36 @@ cards: nothing read a picture from the film.
 - Seen on the iPad mini: the Media tab's tiles over the demo film. NOT seen:
   a real iPhone film, the iPad receiving the row, the athlete card, the Mac.
 Tests: HighlightFrameTests.
+
+## Drag the picture to scrub; Start instead of Create (19 Dec 2026, Luther)
+"On all video players make scrubbing the finger on the screen scrub through
+the film. When setting up a game, instead of create up there, it should be
+start. Starting a game start recording on the linked device."
+- Shared/Film/DragScrub.swift: `.scrubsOnDrag(ScrubTarget)` — a sideways drag
+  across the picture scrubs, the coaching player's own measure (a full width
+  = 4 s, ClipPlayback.dragged), pausing; a bare AVPlayer target can play on
+  when the finger lifts. On iPhone/iPad it is a UIKit pan that only BEGINS
+  sideways (UIGestureRecognizerRepresentable): a SwiftUI DragGesture on the
+  picture, even a simultaneous one, stopped the page under it scrolling.
+  Mac: a DragGesture. `allowed` is asked as the drag starts.
+- On: the cutting screen, the phone's reel, the film desk's Film view and
+  Reel view (playing: the modifier; paused: the markup input scrubs a drag
+  that starts off every mark with no drawing tool — `scrubDrag`), the
+  video-post preview (iPhone/iPad and Mac), the Mac's team media video. The
+  athlete media-vault video on iPhone/iPad is now the COACHING PLAYER (as on
+  the Mac) instead of Apple's player. The coaching player already scrubbed.
+  NOT changed: the drill media viewer (Apple's player in a paging TabView —
+  a scrub would trap the swipe; no way left in the app to add drill videos)
+  and YouTube embeds.
+- Create Game's button is START (iPhone/iPad `setup.start`; Mac "Start
+  Game"). From the Games tab Start makes the game, opens its live screen as
+  the setup closes (`onStart`) and calls GameCameraController.gameStarted,
+  which starts every linked camera of the session whatever the recording
+  scope (a camera already rolling ignores a second Start). The game clock
+  still waits for its own tap. From "Score from film" Start opens the film
+  scoring, no cameras.
+- Seen in the simulator: the iPhone cutting screen scrubs both ways and a
+  vertical drag on the picture scrolls the page; Start on the iPad mini opens
+  the live screen. NOT seen: the iPad film desk and reel scrub by hand, a
+  real linked camera starting, the Mac.
+Tests: DragScrubTests; GameDayUITests updated for Start (not run).
