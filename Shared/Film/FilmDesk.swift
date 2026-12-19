@@ -2,7 +2,7 @@ import SwiftUI
 
 // THE FILM DESK — Film Study as one screen (17 Dec 2026, Luther's mockup
 // "HoopWise Film: visual guide and page wiring", Direction B). The picture
-// fills the window; dark glass controls float over it and fade while it plays;
+// fills the window; dark glass controls float over it and stay while it plays;
 // one dock at the bottom centre; one strip under it. Step 1 of 7: the shell —
 // picture, top bar, the dock (play, time, speed) and the strip as a whole-film
 // scrubber. Cutting, cards, Find, game film and the reel come in later steps
@@ -26,48 +26,30 @@ enum FilmDeskInk {
     static let stop = Color(red: 1, green: 0.271, blue: 0.227)          // #FF453A
 }
 
-/// Whether the controls show. While the film plays and nothing moves for
-/// `idle` seconds they fade (the strip thins to a progress line); any key,
-/// click or pointer movement brings them back. Paused, they always show.
+/// Whether the controls show: always, playing or paused, unless a tap on the
+/// picture hid them (touch); any key, click or tap brings them back.
 @MainActor
 @Observable
 final class FilmDeskChrome {
-    static let idle: Double = 2
+    /// The controls stay on screen while the film plays (19 Dec 2026, Luther:
+    /// "make the UI not disappear during video playback"); they used to fade
+    /// after 2 s. Only a tap on the picture (touch) hides them.
     private(set) var visible = true
-    @ObservationIgnored private var hideTask: Task<Void, Never>?
-    @ObservationIgnored private var playing = false
-    /// Something that must not fade is open (a card, a menu, Find).
-    @ObservationIgnored var pinned = false { didSet { poke() } }
+    /// Something that must not hide is open (a card, a menu, Find).
+    var pinned = false { didSet { poke() } }
 
-    /// Activity: show the controls and start the idle clock again.
+    /// Activity: the controls are on screen.
     func poke() {
         if !visible { withAnimation(.easeOut(duration: 0.18)) { visible = true } }
-        schedule()
     }
 
     /// The iPad: a tap on the picture shows or hides the controls (it does not
     /// play). A card that is open keeps them (pinned).
     func toggle() {
         if visible, !pinned {
-            hideTask?.cancel()
             withAnimation(.easeInOut(duration: 0.25)) { visible = false }
         } else {
             poke()
-        }
-    }
-
-    func setPlaying(_ value: Bool) {
-        playing = value
-        poke()
-    }
-
-    private func schedule() {
-        hideTask?.cancel()
-        guard playing, !pinned else { return }
-        hideTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(FilmDeskChrome.idle))
-            guard !Task.isCancelled, let self, self.playing, !self.pinned else { return }
-            withAnimation(.easeInOut(duration: 0.45)) { self.visible = false }
         }
     }
 }

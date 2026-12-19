@@ -44,7 +44,11 @@ struct FlightySessionPageView: View {
     @State private var notesExpanded = false
     /// Score a game from film: the start sheet, a new game being set up for
     /// a film, and the screen.
-    @State private var showingFilmScoreStart = false
+    /// A film whose Score was tapped on the Media tab: choose the game.
+    @State private var filmToScore: UUID?
+    /// "Score with This Device" on the Media tab: the Games tab opens the
+    /// game's setup (19 Dec 2026).
+    @State private var openGameSetup = false
     @State private var newGameForFilm: UUID?
     @State private var gamesBeforeNewGame: Set<UUID> = []
     @State private var filmScoring: FilmScoringTarget?
@@ -631,8 +635,8 @@ struct FlightySessionPageView: View {
         }
         .makeUpOfferAlert()
         .mediaUndoToast()
-        .sheet(isPresented: $showingFilmScoreStart) {
-            FilmScoreStartSheet(session: session) { filmId, gameId in
+        .sheet(isPresented: Binding(get: { filmToScore != nil }, set: { if !$0 { filmToScore = nil } })) {
+            FilmScoreStartSheet(session: session, filmId: filmToScore ?? UUID()) { filmId, gameId in
                 if let gameId {
                     startFilmScoring(filmId: filmId, gameId: gameId)
                 } else {
@@ -669,6 +673,12 @@ struct FlightySessionPageView: View {
         // The scorer side of the game camera: find the device filming this
         // session, and let whole-session recording follow its status.
         .task(id: session.id) { GameCameraController.shared.watch(session.id) }
+        // The iPad's "Score with This Device" called this phone: it films.
+        .onChange(of: GameCameraController.shared.cameraCall) { _, call in
+            guard call == session.id else { return }
+            GameCameraController.shared.answerCall()
+            showingGameCamera = true
+        }
         .onDisappear { GameCameraController.shared.unwatch(session.id) }
         .onChange(of: session.status) { _, _ in GameCameraController.shared.sessionChanged(session) }
         .sheet(isPresented: $showingSkipSheet) {
@@ -3425,7 +3435,8 @@ struct FlightySessionPageView: View {
             enrolledStudents: enrolledStudents,
             programColor: programColor,
             onSave: saveSession,
-            guestPlayers: guestCoaches
+            guestPlayers: guestCoaches,
+            openSetup: $openGameSetup
         )
     }
     #endif
@@ -3461,9 +3472,21 @@ struct FlightySessionPageView: View {
     private var mediaTab: some View {
         SessionMediaTab(session: session, canEdit: accessMode.canEdit,
                         onRecord: { showingGameCamera = true },
+                        onScore: showsGamesTab ? { scoreWithThisDevice() } : nil,
                         onFilePhotos: { showingClassPhotos = true },
-                        onScoreFromFilm: { showingFilmScoreStart = true },
+                        onScoreFilm: { filmToScore = $0 },
                         onContinueFilmScore: { filmScoring = $0 })
+    }
+
+    /// "Score with This Device" (19 Dec 2026, Luther: "this first links the
+    /// available phone and open the camera in hoopwise, then open the create
+    /// new game page that is accessed through games page"): the phone with
+    /// this session open is called to film, and the Games tab opens the
+    /// setup; its Start starts the camera (gameStarted).
+    private func scoreWithThisDevice() {
+        GameCameraController.shared.callCamera(session.id)
+        openGameSetup = true
+        selectedTab = 2
     }
 
     /// Scoring a game from film (18 Dec 2026 — FilmScoringScreen.swift): the

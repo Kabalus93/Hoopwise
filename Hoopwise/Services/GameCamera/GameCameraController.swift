@@ -97,6 +97,15 @@ final class GameCameraController {
 
     /// The cameras connected now, in the order they joined.
     private(set) var cameras: [RemoteCamera] = []
+    /// Phones with this session open, not filming yet (standby): "Score with
+    /// This Device" calls them.
+    private(set) var phones: [MCPeerID] = []
+    /// "Score with This Device" was tapped: a phone is called as soon as one
+    /// is found, until a camera links.
+    private(set) var callingCamera = false
+    /// A phone: a scorer called it to film this session (the session page
+    /// opens the camera screen, then `answerCall`).
+    private(set) var cameraCall: UUID?
     /// Guest films told about and not yet filed (this session).
     private(set) var waitingOffers: [GuestFilmOffer] = []
     @ObservationIgnored private var liveOpen = false
@@ -422,6 +431,20 @@ final class GameCameraController {
         leave()
     }
 
+    /// "Score with This Device" (19 Dec 2026, Luther: "this first links the
+    /// available phone and open the camera in hoopwise"): every phone with
+    /// this session open is asked to open its camera — now, or as soon as one
+    /// appears — until a camera links.
+    func callCamera(_ sessionId: UUID) {
+        guard case .scorer(let current) = mode, current == sessionId else { return }
+        guard !cameraConnected else { callingCamera = false; return }
+        callingCamera = true
+        for phone in phones { link?.call(phone) }
+    }
+
+    /// The phone opened its camera screen for the call.
+    func answerCall() { cameraCall = nil }
+
     /// A QR code for someone else's phone to join as a camera.
     func guestInvitation(_ sessionId: UUID) -> GuestJoin { GuestKeys.issue(session: sessionId) }
 
@@ -568,6 +591,8 @@ final class GameCameraController {
         link.onReceiveStarted = { [weak self] _, peer, progress in self?.receiveStarted(peer, progress) }
         link.onReceived = { [weak self] name, peer, url in self?.received(name, from: peer, at: url) }
         link.guestKeys = { GuestKeys.valid(session: sessionId) }
+        link.onStandby = { [weak self] peer, here in self?.standbyChanged(peer, here: here) }
+        link.onCalled = { [weak self] in self?.called(sessionId) }
         link.start()
         self.link = link
     }
@@ -580,6 +605,8 @@ final class GameCameraController {
         link?.stop()
         link = nil
         cameras = []
+        phones = []
+        callingCamera = false
         samples = [:]
         pings = [:]
         receiveProgress = [:]
@@ -601,6 +628,7 @@ final class GameCameraController {
         case .scorer:
             let ids = Set(peers)
             cameras.removeAll { !ids.contains($0.peer) }
+            if !peers.isEmpty { callingCamera = false }
             for peer in peers where !cameras.contains(where: { $0.peer == peer }) {
                 cameras.append(RemoteCamera(peer: peer, number: nextNumber))
                 nextNumber += 1
@@ -611,6 +639,22 @@ final class GameCameraController {
         case .idle:
             break
         }
+    }
+
+    private func standbyChanged(_ peer: MCPeerID, here: Bool) {
+        guard case .scorer = mode else { return }
+        if here {
+            guard !phones.contains(peer) else { return }
+            phones.append(peer)
+            if callingCamera, !cameraConnected { link?.call(peer) }
+        } else {
+            phones.removeAll { $0 == peer }
+        }
+    }
+
+    private func called(_ sessionId: UUID) {
+        guard case .scorer(let current) = mode, current == sessionId else { return }
+        cameraCall = sessionId
     }
 
     private func measureClock(_ peer: MCPeerID) {

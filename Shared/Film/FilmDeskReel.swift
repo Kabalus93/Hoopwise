@@ -84,7 +84,6 @@ struct FilmDeskReel: View {
         .focusEffectDisabled()
         .onKeyPress(phases: [.down, .repeat], action: key)
         .onContinuousHover { _ in chrome.poke() }
-        .onChange(of: playback.isPlaying) { _, playing in chrome.setPlaying(playing) }
         .onChange(of: cardOpen) { _, open in chrome.pinned = open }
         .onChange(of: selected) { _, _ in
             if let i = selectedIndex, let reel { name = reel.clips[i].name }

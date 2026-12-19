@@ -12,6 +12,12 @@ import UIKit
 //   the session AND its one-time key; the scorer invites only guests whose
 //   key it issued, with "session|key"; the guest accepts only that.
 // · A device that does not know the session is never let in.
+// · A PHONE WITH THE SESSION PAGE OPEN (a scorer, 19 Dec 2026) also
+//   advertises "standby": the iPad sees it, and its "Score with This Device"
+//   CALLS it — an invitation whose context is "session|camera", which the
+//   phone declines and answers by opening its camera screen (then it
+//   advertises as a camera and is invited the ordinary way). A standby phone
+//   accepts nothing else.
 // · Files: a guest sends its film with `sendResource`; the scorer MOVES the
 //   received file before the delegate returns (Multipeer deletes it after).
 // Messages: Shared/Camera/GameCameraMessage.swift.
@@ -40,12 +46,19 @@ final class GameCameraLink: NSObject {
     var onReceived: ((String, MCPeerID, URL?) -> Void)?
     /// Scorer: the guest keys it may invite (the guest's key → true).
     var guestKeys: () -> Set<String> = { [] }
+    /// Scorer: a phone with this session open came and went (standby).
+    var onStandby: ((MCPeerID, Bool) -> Void)?
+    /// A standby phone: a scorer called it to film.
+    var onCalled: (() -> Void)?
+    /// A scorer that is a phone also advertises itself as standby.
+    let standby: Bool
 
     var peers: [MCPeerID] { mcSession.connectedPeers }
 
     init(role: Role, sessionId: UUID) {
         self.role = role
         self.sessionId = sessionId
+        standby = role == .scorer && UIDevice.current.userInterfaceIdiom == .phone
         me = MCPeerID(displayName: UIDevice.current.name)
         mcSession = MCSession(peer: me, securityIdentity: nil, encryptionPreference: .required)
         super.init()
@@ -66,6 +79,13 @@ final class GameCameraLink: NSObject {
             browser.delegate = self
             browser.startBrowsingForPeers()
             self.browser = browser
+            if standby {
+                let advertiser = MCNearbyServiceAdvertiser(peer: me, discoveryInfo: ["session": sessionId.uuidString, "standby": "1"],
+                                                           serviceType: Self.serviceType)
+                advertiser.delegate = self
+                advertiser.startAdvertisingPeer()
+                self.advertiser = advertiser
+            }
         }
     }
 
@@ -100,7 +120,13 @@ final class GameCameraLink: NSObject {
         return folder
     }
 
+    /// Scorer: asks a standby phone to open its camera.
+    func call(_ peer: MCPeerID) {
+        browser?.invitePeer(peer, to: mcSession, withContext: callData, timeout: 10)
+    }
+
     private var sessionData: Data { Data(sessionId.uuidString.utf8) }
+    private var callData: Data { Data((sessionId.uuidString + "|camera").utf8) }
 }
 
 extension GameCameraLink: MCSessionDelegate, MCNearbyServiceAdvertiserDelegate, MCNearbyServiceBrowserDelegate {
@@ -142,6 +168,12 @@ extension GameCameraLink: MCSessionDelegate, MCNearbyServiceAdvertiserDelegate, 
                                 withContext context: Data?, invitationHandler: @escaping (Bool, MCSession?) -> Void) {
         // Multipeer calls back on its own queue.
         Task { @MainActor in
+            if self.role == .scorer {
+                // A standby phone: the call is the message; it joins nothing.
+                invitationHandler(false, nil)
+                if context == self.callData { self.onCalled?() }
+                return
+            }
             let expected: Data
             switch self.role {
             case .guest(let key): expected = GuestJoin(sessionId: self.sessionId, key: key).invitation
@@ -158,8 +190,10 @@ extension GameCameraLink: MCSessionDelegate, MCNearbyServiceAdvertiserDelegate, 
                              withDiscoveryInfo info: [String: String]?) {
         let session = info?["session"]
         let key = info?["key"]
+        let standby = info?["standby"] == "1"
         Task { @MainActor in
             guard session == self.sessionId.uuidString, !self.mcSession.connectedPeers.contains(peerID) else { return }
+            if standby { self.onStandby?(peerID, true); return }
             if let key {
                 guard self.guestKeys().contains(key) else { return }
                 browser.invitePeer(peerID, to: self.mcSession,
@@ -170,5 +204,7 @@ extension GameCameraLink: MCSessionDelegate, MCNearbyServiceAdvertiserDelegate, 
         }
     }
 
-    nonisolated func browser(_ browser: MCNearbyServiceBrowser, lostPeer peerID: MCPeerID) {}
+    nonisolated func browser(_ browser: MCNearbyServiceBrowser, lostPeer peerID: MCPeerID) {
+        Task { @MainActor in self.onStandby?(peerID, false) }
+    }
 }

@@ -10,7 +10,7 @@ import AVFoundation
 //   highlights once per play with their angles (tap one to watch it; −1 s /
 //   +1 s / "here" to move it on every angle; take it out), "check these",
 //   the session's highlight reel (with replays from another angle).
-// · SessionGameFilmsSection — one row on the session's Games tab.
+// · The session's films are listed on its Media tab (SessionMediaTab, GAME FILM).
 // · GameHighlightsCard — an athlete's highlights (profile, Quick Peep).
 
 private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
@@ -538,63 +538,6 @@ struct GameFilmScreen: View {
             await dataManager.makeGameCopies(session: session)
             makingCopies = false
         }
-    }
-}
-
-/// The session's game film, on its Games tab: one row, however many angles.
-struct SessionGameFilmsSection: View {
-    let sessionId: UUID
-    @EnvironmentObject var dataManager: DataManager
-    @Environment(\.horizontalSizeClass) private var sizeClass
-    @State private var opened: StudyFilm?
-    /// The iPad opens the film desk over the whole screen (18 Dec 2026).
-    @State private var openedDesk: StudyFilm?
-
-    var body: some View {
-        let films = dataManager.gameAngles(ofSession: sessionId)
-        if let first = films.first {
-            let plays = GameAngles.plays(films).count
-            Button { if sizeClass == .regular { openedDesk = first } else { opened = first } } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: films.count > 1 ? "video.badge.plus" : "film.fill").font(.title3).foregroundStyle(.orange)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(isChinese ? "比赛录像" : "Game film").font(.subheadline.weight(.semibold))
-                        Text(line(films, plays: plays)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
-                }
-                .padding(.horizontal, 14).padding(.vertical, 10)
-                .background(Color.filmCard, in: RoundedRectangle(cornerRadius: 14))
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("games.film")
-            .fullScreenCover(item: $openedDesk) { film in
-                FilmDeskHost(target: FilmWindowTarget(film: film.id))
-                    .environmentObject(dataManager)
-            }
-            .sheet(item: $opened) { film in
-                NavigationStack {
-                    GameFilmScreen(filmId: film.id)
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button(isChinese ? "完成" : "Done") { opened = nil }
-                            }
-                        }
-                }
-                .environmentObject(dataManager)
-            }
-        }
-    }
-
-    private func line(_ films: [StudyFilm], plays: Int) -> String {
-        let longest = films.map(\.duration).max() ?? 0
-        if films.count > 1 {
-            let names = films.compactMap { $0.game?.cameraAngle.label(chinese: isChinese) }.joined(separator: " · ")
-            return isChinese ? "\(films.count) 个角度（\(names)）· \(plays) 个精彩片段"
-                             : "\(films.count) angles (\(names)) · \(plays) highlights"
-        }
-        return "\(FilmStudy.length(longest)) · " + (isChinese ? "\(plays) 个精彩片段" : "\(plays) highlights")
     }
 }
 

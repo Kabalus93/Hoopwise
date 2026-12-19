@@ -56,6 +56,63 @@ nonisolated enum FilmResult: String, Codable, CaseIterable, Sendable {
     }
 }
 
+/// What a player did in a clip of a game film (19 Dec 2026, Luther: the new
+/// clip card shows "the players marked present … tapping on one of them
+/// opens … attribute a basket (1, 2, 3), an assist or a highlight move").
+/// A tag for the player's highlights — never written into the box score
+/// (scoring from film does that).
+nonisolated enum FilmCreditAct: String, Codable, CaseIterable, Sendable {
+    case one, two, three, assist, move
+
+    /// A basket's points (nil: an assist or a move).
+    var points: Int? {
+        switch self {
+        case .one: return 1
+        case .two: return 2
+        case .three: return 3
+        case .assist, .move: return nil
+        }
+    }
+
+    /// The menu's words.
+    func title(chinese: Bool) -> String {
+        switch self {
+        case .one: return chinese ? "罚球 1 分" : "Basket · 1 pt"
+        case .two: return chinese ? "投篮 2 分" : "Basket · 2 pts"
+        case .three: return chinese ? "三分 3 分" : "Basket · 3 pts"
+        case .assist: return chinese ? "助攻" : "Assist"
+        case .move: return chinese ? "精彩动作" : "Highlight move"
+        }
+    }
+
+    /// The bubble's badge.
+    var badge: String {
+        switch self {
+        case .one: return "1"
+        case .two: return "2"
+        case .three: return "3"
+        case .assist: return "A"
+        case .move: return "★"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .one: return "1.circle"
+        case .two: return "2.circle"
+        case .three: return "3.circle"
+        case .assist: return "arrow.turn.up.right"
+        case .move: return "star"
+        }
+    }
+}
+
+/// One player's part in a clip.
+nonisolated struct FilmCredit: Codable, Hashable, Sendable {
+    var player: UUID
+    var act: FilmCreditAct
+}
+
 /// A place a cut is filed under.
 nonisolated struct FilmTag: Codable, Hashable, Identifiable, Sendable {
     enum Kind: String, Codable, CaseIterable, Sendable {
@@ -108,6 +165,9 @@ nonisolated struct FilmCut: Codable, Hashable, Identifiable, Sendable {
     /// MULTICAM (17 Dec 2026, GameAngles): the coach picked this angle for
     /// the play (nil = the app picks).
     var angleChosen: Bool?
+    /// A cut by hand on a game film: who did what (FilmCredits). `players`
+    /// follows it, so the clip is that player's highlight. Optional key.
+    var credits: [FilmCredit]?
 
     init(id: UUID = UUID(), name: String = "", start: Double, end: Double, tags: [FilmTag] = [],
          result: FilmResult? = nil, createdAt: Date = Date(), event: String? = nil, players: [UUID]? = nil,
@@ -139,6 +199,7 @@ nonisolated struct FilmCut: Codable, Hashable, Identifiable, Sendable {
         auto = try? c.decodeIfPresent(Bool.self, forKey: .auto)
         edited = try? c.decodeIfPresent(Bool.self, forKey: .edited)
         angleChosen = try? c.decodeIfPresent(Bool.self, forKey: .angleChosen)
+        credits = try? c.decodeIfPresent([FilmCredit].self, forKey: .credits)
     }
 
     var length: Double { max(0, end - start) }

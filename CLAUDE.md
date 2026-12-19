@@ -10263,3 +10263,74 @@ start. Starting a game start recording on the linked device."
   edit made); Start on the iPad mini opens the live screen. NOT seen: a real
   linked camera starting, the Mac.
 Tests: DragScrubTests; GameDayUITests updated for Start (not run).
+
+## Controls stay while film plays; credit players on a clip; the Media tab refined (19 Dec 2026, Luther)
+"Make the UI not disappear during video playback. Make the New clip pop up …
+more practical … with bubble profile of the players marked present … tapping
+on one of them opens … a basket (1, 2, 3), an assist or a highlight move. The
+media page needs refinement … record with this device, score with this device
+(this first links the available phone and open the camera in hoopwise, then
+open the create new game page) … Game Film … videos recorded using hoopwise or
+imported … a plus button to actually import … Session photos and videos …
+game highlight … player highlight … clean execution and no redundancy."
+- THE DESK'S CONTROLS NO LONGER FADE (`FilmDeskChrome`, Shared/Film/FilmDesk.swift):
+  the 2 s idle fade is gone, playing or paused; only a tap on the picture
+  (touch) hides them. Film and Reel views, iPad and Mac.
+- CREDITS ON A CLIP (Shared/Film/FilmCredits.swift, pure; `FilmCredit` /
+  `FilmCreditAct` in Models/FilmStudy.swift; `FilmCut.credits`, optional key —
+  no schema change). On a GAME FILM the clip card (new or saved, not an
+  app-made highlight) shows the session's players as bubbles (`FilmCreditRow`,
+  FilmCards.swift: the roll call, else everyone expected, then anyone on a
+  game's team; two-letter initials). A tap opens a menu: Basket · 1 / 2 / 3
+  pts, Assist, Highlight move; one act a player, the same again takes it off;
+  lit bubble + badge (1 2 3 A ★). The name follows ("Chén Yǔ Tóng 3 pts · ast
+  Wú Kě Xīn") until the coach types one; a basket sets the result to Make.
+  Saving sets `players` from the credits. NOT the box score (scoring from film
+  is). Films that are not game films keep "Filed under" and the result row.
+- A CREDITED CLIP IS A HIGHLIGHT (`GameAngles.isCredited`): `GameAngles.plays`
+  adds it as a play of its own (key = the cut's id, one angle, never merged
+  with another camera's clip), worth `replayScore` in the session reel. So it
+  is in the player's reel, the session reel, Find's Athlete filter, the
+  athlete's Game highlights card, the desk header's highlight count.
+- THE MEDIA TAB (Hoopwise/Views/Coaching/SessionMediaTab.swift, rewritten):
+  1. RECORD THE GAME: Record with This Device · Score with This Device
+     (`media.score`, side by side in regular width). Score calls the phone
+     (below), switches to the Games tab and opens its Create Game
+     (`SessionGamesTabView.openSetup`); its Start starts the camera
+     (gameStarted). One line under them (`media.linked` → GameCameraPanel):
+     the cameras linked, "Looking for your phone…", "<phone> is ready to film"
+     or how to link.
+  2. GAME FILM with + (`media.film.import`: From Photos / From Files —
+     `GameFilmImport`, Hoopwise/Services/GameFilmImport.swift, the filing that
+     was in FilmScoreStartSheet). One row a film (`media.film.open` → the desk
+     on iPad, GameFilmScreen on iPhone): its first highlight's frame, "Gimbal"
+     / "Corner" / "Imported video", length, highlights, the game scored from it;
+     regular width: Score / Continue / Edit (`media.film.score`).
+     FilmScoreStartSheet now only picks the game for a given film.
+  3. SESSION PHOTOS AND VIDEOS: GAME HIGHLIGHTS (`media.gameHighlights`, the
+     frame of a play, "N plays · every player's highlights, stitched" →
+     makeSessionReel → the desk's Reel view / ReelWatchScreen) and PLAYER
+     HIGHLIGHTS (`media.playerHighlights`, avatar + count → makeAthleteReel);
+     then the roll call / unfiled photos with File to Athletes, the ClipsCard.
+  GONE (redundant): the By athlete list and its Select / Remove (removing a
+  highlight stays in the desk, the game film page and the athlete's card), the
+  "Score a game from film" rows, SessionGameFilmsSection.
+- CALLING THE PHONE (GameCameraLink / GameCameraController): a PHONE with a
+  session page open (scorer) also advertises "standby" for that session. The
+  scorer lists them (`phones`) and never invites them; `callCamera` sends an
+  invitation with context "session|camera" to each (now, and to any found
+  later while `callingCamera`, until a camera links). The phone declines it
+  (it joins nothing; a standby phone accepts no other invitation) and sets
+  `cameraCall`; its session page opens GameCameraScreen (`answerCall`), which
+  makes it a camera that links the ordinary way.
+- Seen on the iPad mini (demo store): the controls on screen 6.7 s into
+  playback; a video imported with + → "Imported video · 1:00 · Score"; a clip
+  credited (Chén 3 pts, Wú assist) → the bubbles, the name, saved, reopened
+  with its credits; the Media tab's Game highlights and Player highlights
+  (WK 1, CY 1); Chén's reel in the desk; Score with This Device → Games tab →
+  Create Game (cancelled). NOT seen: a real phone called and opening its camera
+  (needs two devices on one session), Start rolling that camera, iPhone
+  layout, the Mac (its Media pane is unchanged; the desk's bubbles and
+  controls are shared), Chinese.
+Tests: FilmCreditsTests (one act a player, names, round trip, people, a
+credited play in plays and the reel, never merged).

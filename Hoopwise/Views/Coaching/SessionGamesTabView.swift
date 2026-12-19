@@ -19,6 +19,9 @@ struct SessionGamesTabView: View {
     /// Organization coaches playing in this scrimmage / game prep: on game
     /// teams like anyone, left out of every stat and insight.
     var guestPlayers: [Student] = []
+    /// Set by the Media tab's "Score with This Device": open the game's
+    /// setup as this tab appears (then it is cleared).
+    var openSetup: Binding<Bool> = .constant(false)
     /// The athlete a leaderboard row or an analytics finding opened (the
     /// session page hosts its own peep on the Attend tab only).
     @State private var peepStudent: Student?
@@ -104,6 +107,8 @@ struct SessionGamesTabView: View {
         } message: {
             Text(LocalizationManager.shared.currentLanguage == .chinese ? "确定要删除这场比赛吗？" : "Are you sure you want to delete this game?")
         }
+        .onAppear { openSetupIfAsked() }
+        .onChange(of: openSetup.wrappedValue) { _, _ in openSetupIfAsked() }
         .fullScreenCover(isPresented: $showingCreateGame, onDismiss: {
             // Start: straight to the live screen, and the linked cameras roll
             // (whatever the recording scope — it still decides when they stop).
@@ -401,6 +406,12 @@ struct SessionGamesTabView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 9)
             .background(GamesInk.orange, in: Capsule())
+    }
+
+    private func openSetupIfAsked() {
+        guard openSetup.wrappedValue else { return }
+        openSetup.wrappedValue = false
+        newGameTapped()
     }
 
     /// New Game: a team's game starts its next PERIOD against the opponent;

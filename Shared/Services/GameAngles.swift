@@ -104,6 +104,14 @@ nonisolated enum GameAngles {
         var byEvent: [String: Int] = [:]
         for film in ordered {
             guard let info = film.game else { continue }
+            // A clip cut by hand and credited to players (FilmCredits) is a
+            // play of its own: one angle, never matched with another camera's.
+            for cut in film.cuts where isCredited(cut) {
+                plays.append(GamePlay(key: cut.id.uuidString, angles: [
+                    GamePlay.Angle(filmId: film.id, cut: cut, angle: info.cameraAngle,
+                                   from: info.effectiveStart.addingTimeInterval(cut.start),
+                                   to: info.effectiveStart.addingTimeInterval(cut.end))]))
+            }
             let autos = film.cuts.filter { $0.isAuto && $0.event != nil }.sorted { $0.start < $1.start }
             for cut in autos {
                 let angle = GamePlay.Angle(filmId: film.id, cut: cut, angle: info.cameraAngle,
@@ -124,10 +132,13 @@ nonisolated enum GameAngles {
         return plays.sorted { $0.time == $1.time ? $0.key < $1.key : $0.time < $1.time }
     }
 
+    /// The coach's own clip, credited to someone on the clip card.
+    static func isCredited(_ cut: FilmCut) -> Bool { !cut.isAuto && !(cut.players ?? []).isEmpty }
+
     /// A play the clip overlaps enough (one this film has no angle in yet).
     private static func match(_ angle: GamePlay.Angle, in plays: [GamePlay], film: UUID) -> Int? {
         var best: (index: Int, share: Double)?
-        for (i, play) in plays.enumerated() where play.angle(in: film) == nil {
+        for (i, play) in plays.enumerated() where play.angle(in: film) == nil && !play.angles.contains(where: { isCredited($0.cut) }) {
             for other in play.angles {
                 let shared = min(angle.to, other.to).timeIntervalSince(max(angle.from, other.from))
                 let shorter = min(angle.length, other.length)
@@ -166,7 +177,10 @@ nonisolated enum GameAngles {
             }
         }
         let all = plays(films)
-        func worth(_ play: GamePlay) -> Int { play.angles.map { score[$0.cut.id] ?? 1 }.max() ?? 1 }
+        // A clip the coach credited by hand is worth a place and a replay.
+        func worth(_ play: GamePlay) -> Int {
+            play.angles.map { isCredited($0.cut) ? replayScore : (score[$0.cut.id] ?? 1) }.max() ?? 1
+        }
         let best = all.sorted { (worth($0), $1.time) > (worth($1), $0.time) }.prefix(limit)
             .sorted { $0.time < $1.time }
         var out: [ReelItem] = []

@@ -458,22 +458,18 @@ struct FilmScoringTarget: Identifiable, Hashable {
     var id: String { filmId.uuidString + gameId.uuidString }
 }
 
-/// "Score a game from film": a film of this session (or a video from Photos,
-/// filed as one), then the game — one of the session's games not scored live,
-/// one already scored from this film (to go on), or a new game set up first.
+/// Scoring a film (19 Dec 2026: the Media tab's GAME FILM lists the films,
+/// with + to import; each film's Score opens this): the game to score from
+/// it — one of the session with no stats, one already scored from this film
+/// (Continue scoring), or Set Up a New Game….
 struct FilmScoreStartSheet: View {
     let session: SessionEvent
+    let filmId: UUID
     /// The film and the game; the game nil = set up a new one first.
     let onStart: (_ filmId: UUID, _ gameId: UUID?) -> Void
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
-    @State private var filmId: UUID?
-    @State private var item: PhotosPickerItem?
-    @State private var problem: String?
-    @State private var loading = false
-    @State private var importing = false
 
-    private var films: [StudyFilm] { dataManager.gameAngles(ofSession: session.id) }
     /// Games that can be scored from a film: not scored live (no stats), or
     /// already scored from this film.
     private var games: [SessionGame] {
@@ -488,58 +484,26 @@ struct FilmScoreStartSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    ForEach(films) { film in
-                        Button { filmId = film.id } label: {
+                    ForEach(games) { g in
+                        Button { start(g.id) } label: {
                             HStack {
-                                Image(systemName: filmId == film.id ? "checkmark.circle.fill" : "circle")
-                                    .foregroundStyle(filmId == film.id ? Color.accentColor : .secondary)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(film.game?.cameraAngle.label(chinese: isChinese) ?? film.title).foregroundStyle(.primary)
-                                    Text(FilmStudy.length(film.duration)).font(.caption).foregroundStyle(.secondary)
-                                }
+                                Text(isChinese ? "第 \(g.gameNumber) 场" : "Game \(g.gameNumber)").foregroundStyle(.primary)
+                                Spacer()
+                                Text(g.film != nil ? (isChinese ? "继续记分" : "Continue scoring") : g.teams.map { GameTeam.localizedColorName($0.name) }.joined(separator: " v "))
+                                    .font(.caption).foregroundStyle(.secondary)
                             }
                         }
-                        .accessibilityIdentifier("filmScore.film")
+                        .accessibilityIdentifier("filmScore.game")
                     }
-                    PhotosPicker(selection: $item, matching: .videos, photoLibrary: .shared()) {
-                        Label(isChinese ? "从“照片”选一段视频" : "Choose a video from Photos", systemImage: "film.stack")
+                    Button { start(nil) } label: {
+                        Label(isChinese ? "设置一场新比赛…" : "Set Up a New Game…", systemImage: "plus")
                     }
-                    .accessibilityIdentifier("filmScore.pick")
-                    Button { importing = true } label: {
-                        Label(isChinese ? "从“文件”选一段视频" : "Choose a video from Files", systemImage: "folder")
-                    }
-                    .accessibilityIdentifier("filmScore.pickFile")
-                    if loading { ProgressView() }
-                    if let problem { Text(problem).foregroundStyle(.orange) }
+                    .accessibilityIdentifier("filmScore.newGame")
                 } header: {
-                    Text(isChinese ? "录像" : "Film")
+                    Text(isChinese ? "比赛" : "Game")
                 } footer: {
-                    Text(isChinese ? "随手拍的比赛视频就可以：它会成为这节课的比赛录像，你记下的每条数据都落在它的时间线上，精彩片段自动剪出来。从“文件”选的视频存在 iCloud 云盘 › Hoopwise › Game Film，不进“照片”。"
-                                   : "Any video of the game will do: it becomes this session's game film, every stat you log lands on its timeline, and the highlights cut themselves. A video from Files is kept in iCloud Drive › Hoopwise › Game Film, out of your Photos.")
-                }
-                if filmId != nil {
-                    Section {
-                        ForEach(games) { g in
-                            Button { start(g.id) } label: {
-                                HStack {
-                                    Text(isChinese ? "第 \(g.gameNumber) 场" : "Game \(g.gameNumber)").foregroundStyle(.primary)
-                                    Spacer()
-                                    Text(g.film != nil ? (isChinese ? "继续记分" : "Continue scoring") : g.teams.map { GameTeam.localizedColorName($0.name) }.joined(separator: " v "))
-                                        .font(.caption).foregroundStyle(.secondary)
-                                }
-                            }
-                            .accessibilityIdentifier("filmScore.game")
-                        }
-                        Button { start(nil) } label: {
-                            Label(isChinese ? "设置一场新比赛…" : "Set Up a New Game…", systemImage: "plus")
-                        }
-                        .accessibilityIdentifier("filmScore.newGame")
-                    } header: {
-                        Text(isChinese ? "比赛" : "Game")
-                    } footer: {
-                        Text(isChinese ? "选队伍和首发，就像现场比赛一样；之后看着录像记分。"
-                                       : "Pick the teams and starters as for a live game; then score it while the film plays.")
-                    }
+                    Text(isChinese ? "选队伍和首发，就像现场比赛一样；之后看着录像记分：你记下的每条数据都落在录像的时间线上，精彩片段自动剪出来。"
+                                   : "Pick the teams and starters as for a live game; then score it while the film plays — every stat lands on the film's timeline and the highlights cut themselves.")
                 }
             }
             .navigationTitle(isChinese ? "从录像记分" : "Score from Film")
@@ -547,58 +511,11 @@ struct FilmScoreStartSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "取消" : "Cancel") { dismiss() } }
             }
-            .onAppear { if filmId == nil { filmId = films.first?.id } }
-            .onChange(of: item) { _, new in Task { await file(new) } }
-            .fileImporter(isPresented: $importing, allowedContentTypes: FilmFiles.types) { result in
-                if case .success(let url) = result { Task { await fileFromFiles(url) } }
-            }
-        }
-    }
-
-    /// A video file filed as the session's game film — kept in iCloud Drive ›
-    /// Hoopwise › Game Film, never in Photos (FilmFiles.swift).
-    private func fileFromFiles(_ url: URL) async {
-        problem = nil
-        loading = true
-        defer { loading = false }
-        do {
-            let filed = try await FilmFiles.file(url, sessionId: session.id)
-            if let existing = films.first(where: { $0.media.sameAsset(as: filed.media) }) { filmId = existing.id; return }
-            var angle = GameCameraAngle(mount: .handheld)
-            angle.confirmed = true
-            filmId = dataManager.fileGameFilm(media: filed.media, sessionId: session.id,
-                                              start: filed.shot ?? session.startTime, duration: filed.duration,
-                                              angle: angle, offset: 0, settings: GameCameraSettings.load().film,
-                                              alignedBy: "date")
-        } catch {
-            problem = isChinese ? "这段视频存不进来：\(error.localizedDescription)" : "That video could not be filed: \(error.localizedDescription)"
         }
     }
 
     private func start(_ gameId: UUID?) {
-        guard let filmId else { return }
         dismiss()
         onStart(filmId, gameId)
-    }
-
-    /// A video from Photos becomes the session's game film, placed by its own date.
-    private func file(_ item: PhotosPickerItem?) async {
-        problem = nil
-        guard let id = item?.itemIdentifier else { return }
-        loading = true
-        defer { loading = false }
-        guard await PhotoVault.requestAccess(),
-              let media = PhotoVault.entries(localIds: [id], sessionId: session.id).first,
-              let asset = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else {
-            problem = isChinese ? "读不到这段视频" : "That video could not be read"
-            return
-        }
-        if let existing = films.first(where: { $0.media.sameAsset(as: media) }) { filmId = existing.id; return }
-        var angle = GameCameraAngle(mount: .handheld)
-        angle.confirmed = true
-        filmId = dataManager.fileGameFilm(media: media, sessionId: session.id,
-                                          start: asset.creationDate ?? session.startTime, duration: asset.duration,
-                                          angle: angle, offset: 0, settings: GameCameraSettings.load().film,
-                                          alignedBy: "date")
     }
 }

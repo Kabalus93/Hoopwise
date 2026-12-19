@@ -53,6 +53,10 @@ struct FilmClipCard<Footer: View>: View {
     var focus: FocusState<Bool>.Binding
     let chooseTags: () -> Void
     let leaveField: () -> Void
+    /// A game film (19 Dec 2026): who did what — the session's players as
+    /// bubbles, in place of "Filed under" and the result.
+    var credits: Binding<[FilmCredit]>? = nil
+    var people: [FilmDeskPerson] = []
     @ViewBuilder var footer: () -> Footer
 
     var body: some View {
@@ -68,12 +72,17 @@ struct FilmClipCard<Footer: View>: View {
                 .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
                 .accessibilityIdentifier("filmDesk.card.name")
 
-            VStack(alignment: .leading, spacing: 6) {
-                Text(cardTr("Filed under", "归档到")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.55))
-                FilmDeskTagRow(tags: $tags, add: chooseTags)
+            if let credits {
+                FilmCreditRow(credits: credits, people: people)
+                // Places filed before the bubbles came stay reachable.
+                if !tags.isEmpty { FilmDeskTagRow(tags: $tags, add: chooseTags) }
+            } else {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(cardTr("Filed under", "归档到")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.55))
+                    FilmDeskTagRow(tags: $tags, add: chooseTags)
+                }
+                FilmDeskResultPicker(result: $result)
             }
-
-            FilmDeskResultPicker(result: $result)
             footer()
         }
         .accessibilityIdentifier("filmDesk.card.clip")
@@ -83,9 +92,99 @@ struct FilmClipCard<Footer: View>: View {
 extension FilmClipCard where Footer == EmptyView {
     /// The new-range card (sheet B2).
     init(name: Binding<String>, tags: Binding<[FilmTag]>, result: Binding<FilmResult?>, length: Double?,
-         focus: FocusState<Bool>.Binding, chooseTags: @escaping () -> Void, leaveField: @escaping () -> Void) {
+         focus: FocusState<Bool>.Binding, chooseTags: @escaping () -> Void, leaveField: @escaping () -> Void,
+         credits: Binding<[FilmCredit]>? = nil, people: [FilmDeskPerson] = []) {
         self.init(kicker: cardTr("New clip", "新片段"), name: name, tags: tags, result: result, length: length,
-                  focus: focus, chooseTags: chooseTags, leaveField: leaveField) { EmptyView() }
+                  focus: focus, chooseTags: chooseTags, leaveField: leaveField,
+                  credits: credits, people: people) { EmptyView() }
+    }
+}
+
+/// A player on the clip card: a bubble with their initial.
+struct FilmDeskPerson: Identifiable, Hashable {
+    let id: UUID
+    let name: String
+    /// "Chén Yǔ Tóng" → "CY", as the avatars elsewhere; a name in Chinese
+    /// characters keeps its first one.
+    var initial: String {
+        let words = name.split(separator: " ")
+        guard words.count > 1, let a = words[0].first, a.isASCII || a.isLetter, !a.isCJK else {
+            return name.first.map { String($0).uppercased() } ?? "?"
+        }
+        return words.prefix(2).compactMap(\.first).map { String($0).uppercased() }.joined()
+    }
+}
+
+private extension Character {
+    var isCJK: Bool { unicodeScalars.first.map { (0x4E00...0x9FFF).contains($0.value) } ?? false }
+}
+
+/// The session's players as bubbles; a tap asks what they did (a basket of
+/// 1, 2 or 3, an assist, a highlight move). A credited bubble is lit with its
+/// act on a badge; the same act again takes it off.
+struct FilmCreditRow: View {
+    @Binding var credits: [FilmCredit]
+    let people: [FilmDeskPerson]
+
+    var body: some View {
+        if people.isEmpty {
+            Text(cardTr("Take the roll call to credit the players here.", "点名后，可在这里记下球员。"))
+                .font(.system(size: 12)).foregroundStyle(.white.opacity(0.55))
+        } else {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 10) {
+                    ForEach(people) { person in bubble(person) }
+                }
+                .padding(.vertical, 2)
+            }
+            .accessibilityIdentifier("filmDesk.card.players")
+        }
+    }
+
+    private func bubble(_ person: FilmDeskPerson) -> some View {
+        let act = FilmCredits.act(of: person.id, in: credits)
+        return Menu {
+            ForEach(FilmCreditAct.allCases, id: \.self) { choice in
+                Button {
+                    credits = FilmCredits.toggled(credits, player: person.id, act: choice)
+                } label: {
+                    if act == choice {
+                        Label(choice.title(chinese: cardChinese), systemImage: "checkmark")
+                    } else {
+                        Label(choice.title(chinese: cardChinese), systemImage: choice.symbol)
+                    }
+                }
+                .accessibilityIdentifier("filmDesk.credit.\(choice.rawValue)")
+                if choice == .three { Divider() }
+            }
+        } label: {
+            VStack(spacing: 4) {
+                Text(person.initial)
+                    .font(.system(size: 17, weight: .bold))
+                    .foregroundStyle(act == nil ? Color.white : .black)
+                    .frame(width: 44, height: 44)
+                    .background(act == nil ? Color.white.opacity(0.12) : FilmDeskInk.here, in: Circle())
+                    .overlay(alignment: .topTrailing) {
+                        if let act {
+                            Text(act.badge)
+                                .font(.system(size: 11, weight: .heavy))
+                                .foregroundStyle(.white)
+                                .frame(minWidth: 18, minHeight: 18)
+                                .background(FilmDeskInk.act, in: Circle())
+                                .offset(x: 4, y: -4)
+                        }
+                    }
+                Text(person.name)
+                    .font(.system(size: 11, weight: act == nil ? .regular : .semibold))
+                    .foregroundStyle(.white.opacity(act == nil ? 0.7 : 1))
+                    .lineLimit(1)
+                    .frame(width: 60)
+            }
+            .contentShape(Rectangle())
+        }
+        .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden)
+        .accessibilityLabel(person.name + (act.map { ", " + $0.title(chinese: cardChinese) } ?? ""))
+        .accessibilityIdentifier("filmDesk.card.player")
     }
 }
 

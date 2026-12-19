@@ -8,7 +8,7 @@ import AppKit
 // visual guide and page wiring"): Film Study as ONE window on the Mac. Film
 // view here (watch, cut, open a clip, Find, a game film's cameras and
 // highlights); the Reel view is FilmDeskReel. The picture edge to edge, glass
-// controls that fade while it plays, one dock, one strip, a card for what is
+// controls that stay while it plays, one dock, one strip, a card for what is
 // selected. It replaced FilmCutWindow, ReelEditorWindow and GameFilmWindow
 // (deleted in step 7). CLAUDE.md "The film desk" has the whole record.
 
@@ -40,6 +40,10 @@ struct FilmWindow: View {
     @State private var name = ""
     @State private var tags: [FilmTag] = []
     @State private var result: FilmResult?
+    /// A game film: who did what in the clip (FilmCredits), and the name the
+    /// credits gave it (replaced as they change until the coach types one).
+    @State private var credits: [FilmCredit] = []
+    @State private var saidName: String?
     @State private var choosingTags = false
     @FocusState private var nameFocused: Bool
     // A saved clip open on the card, Find, the film's details (step 3).
@@ -100,6 +104,23 @@ struct FilmWindow: View {
     private var changed: Bool {
         guard let openCut else { return false }
         return FilmDeskCutting.isChanged(openCut, name: name, range: range.valid(duration: duration), tags: tags, result: result)
+            || (creditsShown && credits != (openCut.credits ?? []))
+    }
+    /// A game film's clips are credited to the session's players (not a
+    /// highlight the app made: its stats say who).
+    private var creditsShown: Bool { film?.game != nil && openCut?.isAuto != true }
+    /// The bubbles: the session's players who were there.
+    private var people: [FilmDeskPerson] {
+        guard let info = film?.game,
+              let session = data.sessionEvents.first(where: { $0.id == info.sessionId }) else { return [] }
+        let ids = FilmCredits.people(present: session.actualAttendeeIds,
+                                     expected: AttendanceMath.expectedIds(of: session, programs: data.programs),
+                                     onTeams: session.games.flatMap { $0.teams.flatMap(\.playerIds) })
+        return ids.map { FilmDeskPerson(id: $0, name: data.shortName($0)) }.filter { $0.name != "—" }
+    }
+    private var creditBinding: Binding<[FilmCredit]>? {
+        guard creditsShown else { return nil }
+        return Binding(get: { credits }, set: { setCredits($0) })
     }
     private var action: FilmDeskAction {
         FilmDeskAction.make(range: range, duration: duration, reelAttached: attachedReel != nil,
@@ -184,7 +205,6 @@ struct FilmWindow: View {
         .focusEffectDisabled()
         .onKeyPress(phases: [.down, .repeat], action: key)
         .onContinuousHover { _ in chrome.poke() }
-        .onChange(of: playback.isPlaying) { _, playing in chrome.setPlaying(playing) }
         .onChange(of: cardOpen) { _, open in chrome.pinned = open }
         .onChange(of: playback.time) { _, t in
             // Play clip (↩): once, then stop at its end.
@@ -299,7 +319,7 @@ struct FilmWindow: View {
                         focused = true
                     }
                     // A sideways drag scrubs, the controls showing the time.
-                    .scrubsOnDrag(.clip(playback)) { chrome.poke() }
+                    .scrubsOnDrag(.clip(playback), began: { chrome.poke() })
                     .accessibilityIdentifier("filmDesk.picture")
             }
         }
@@ -336,7 +356,8 @@ struct FilmWindow: View {
         if duration > 0 { bits.append(FilmStudy.label(duration)) }
         if film.game != nil {
             if angles.count > 1 { bits.append(zh ? "\(angles.count) 个机位" : "\(angles.count) cameras") }
-            let h = film.cuts.filter(\.isAuto).count, own = film.cuts.count - h
+            // A clip credited to players is a highlight too (FilmCredits).
+            let h = film.cuts.filter { $0.isAuto || GameAngles.isCredited($0) }.count, own = film.cuts.count - h
             bits.append(zh ? "\(h) 个精彩片段" : (h == 1 ? "1 highlight" : "\(h) highlights"))
             if own > 0 { bits.append(zh ? "\(own) 个片段" : (own == 1 ? "1 clip" : "\(own) clips")) }
         } else {
@@ -418,7 +439,8 @@ struct FilmWindow: View {
             let n = (ordered.firstIndex { $0.id == cut.id } ?? 0) + 1
             FilmClipCard(kicker: tr("Clip \(n) of \(ordered.count)", "片段 \(n) / \(ordered.count)"),
                          name: $name, tags: $tags, result: $result, length: length, focus: $nameFocused,
-                         chooseTags: { choosingTags = true }, leaveField: leave) {
+                         chooseTags: { choosingTags = true }, leaveField: leave,
+                         credits: creditBinding, people: people) {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(cut.tags.filter { $0.kind == .athlete }) { tag in
                         if let line = copyState(cut: cut, tag: tag) {
@@ -437,7 +459,8 @@ struct FilmWindow: View {
             }
         } else {
             FilmClipCard(name: $name, tags: $tags, result: $result, length: length, focus: $nameFocused,
-                         chooseTags: { choosingTags = true }, leaveField: leave)
+                         chooseTags: { choosingTags = true }, leaveField: leave,
+                         credits: creditBinding, people: people)
         }
     }
 
@@ -541,6 +564,8 @@ struct FilmWindow: View {
         name = cut.name
         tags = cut.tags
         result = cut.result
+        credits = cut.credits ?? []
+        saidName = credits.isEmpty ? nil : FilmCredits.name(credits, chinese: zh, name: data.shortName)
         playback.pause()
         playback.seek(to: cut.start)
         nameFocused = false
@@ -549,7 +574,8 @@ struct FilmWindow: View {
 
     private func saveOpenClip() {
         guard let cut = openCut, let valid = range.valid(duration: duration) else { return }
-        let saved = FilmDeskCutting.edited(cut, name: name, range: valid, tags: tags, result: result)
+        var saved = FilmDeskCutting.edited(cut, name: name, range: valid, tags: tags, result: result)
+        if creditsShown { saved = FilmCredits.applied(credits, to: saved) }
         data.saveCut(saved, in: filmId)
         // The stored places carry an athlete's copy once it is made.
         tags = data.studyFilm(filmId)?.cut(cut.id)?.tags ?? tags
@@ -563,6 +589,7 @@ struct FilmWindow: View {
         withAnimation(.easeOut(duration: 0.2)) { range.clear() }
         name = defaultName
         result = nil
+        clearCredits()
         nameFocused = false
         focused = true
     }
@@ -574,6 +601,7 @@ struct FilmWindow: View {
         range.clear()
         name = defaultName
         result = nil
+        clearCredits()
     }
 
     private func deleteOpenClip() {
@@ -964,16 +992,34 @@ struct FilmWindow: View {
     /// Saved and filed as the old window does; the card closes, the places stay.
     private func addClip() {
         guard let valid = range.valid(duration: duration) else { return }
-        let cut = FilmDeskCutting.newCut(name: name, range: valid, tags: tags, result: result)
+        var cut = FilmDeskCutting.newCut(name: name, range: valid, tags: tags, result: result)
+        if creditsShown { cut = FilmCredits.applied(credits, to: cut) }
         data.saveCut(cut, in: filmId)
         if let reel = attachedReel, let stored = data.studyFilm(filmId), let saved = stored.cut(cut.id) {
             data.setReel(reel) { $0.clips.append(ReelClip(cut: saved, of: stored)) }
         }
         withAnimation(.easeOut(duration: 0.2)) { range.clear() }
         result = nil
+        clearCredits()
         name = defaultName
         nameFocused = false
         focused = true
+    }
+
+    /// The bubbles changed: the name follows while it is the one they gave
+    /// (or still the counted default), and a basket makes it a make.
+    private func setCredits(_ next: [FilmCredit]) {
+        credits = next
+        let typed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let said = next.isEmpty ? nil : FilmCredits.name(next, chinese: zh, name: data.shortName)
+        if typed.isEmpty || typed == saidName || typed == defaultName { name = said ?? defaultName }
+        saidName = said
+        result = FilmCredits.result(next)
+    }
+
+    private func clearCredits() {
+        credits = []
+        saidName = nil
     }
 
     private func dropRange() {
