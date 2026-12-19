@@ -4601,6 +4601,22 @@ attend more than one class? (I prefer that it all should be taken into account)"
   confirm, the athlete leaves the list). Not seen: the swipe and the card menu.
 Tests: RosterImpactTests, SkillLevelTests, SessionRosterRemoveUITests.
 
+## Ending a class (19 Dec 2026, Luther)
+"Some classes eventually end … just end it and it is archived in classes and
+they no longer appear in the calendar moving forward." The class page's ⋯ →
+END CLASS… (`program.endClass`, iPhone/iPad and Mac; hidden on an archived
+class) asks once — how many sessions ahead leave the calendar, how many held
+stay — then `endClass(programId:)` (Shared/Managers/
+SwiftDataManager+ClassSchedule.swift): every session not yet started
+(scheduled, or skipped / cancelled ahead of time) is deleted through
+deleteSessionEvent (anything consumed is returned), the class is ARCHIVED,
+its end date becomes today when later or open, the cycle reminder goes.
+Held sessions, attendance, games, enrolment and contracts stay. Restore in
+Archived Classes brings it back Active with no sessions ahead (Schedule →
+Add weeks). The Edit Class Status picker still archives too. iPhone/iPad
+dismiss to the class list; the Mac shows a note. No Undo. Test:
+ClassScheduleTests.testEndingAClassArchivesItAndClearsOnlyWhatIsAhead.
+
 ## Kinds of session DO different things (4 Dec 2026, Luther)
 "What's the difference between the types of sessions … most of them seem to
 be doing the same thing. make it mean something … their differences should

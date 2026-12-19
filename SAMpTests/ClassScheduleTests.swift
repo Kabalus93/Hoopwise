@@ -37,6 +37,28 @@ final class ClassScheduleTests: XCTestCase {
 
     private var mine: [SessionEvent] { dm.sessionEvents.filter { $0.programId == program.id } }
 
+    // MARK: - Ending a class
+
+    func testEndingAClassArchivesItAndClearsOnlyWhatIsAhead() {
+        let held = addSession(days: -3, status: .completed)
+        let skippedAhead = addSession(days: 1, status: .skipped)
+        let ahead1 = addSession(days: 2)
+        let ahead2 = addSession(days: 9)
+
+        let preview = dm.classEnding(programId: program.id, now: now)
+        XCTAssertEqual(preview.ahead, 3)
+        XCTAssertEqual(preview.held, 1)
+
+        let removed = dm.endClass(programId: program.id, now: now)
+        XCTAssertEqual(removed, 3)
+        XCTAssertEqual(mine.map(\.id), [held.id], "what happened stays; nothing ahead is left on the calendar")
+        XCTAssertFalse(mine.contains { [skippedAhead.id, ahead1.id, ahead2.id].contains($0.id) })
+
+        let ended = dm.programs.first { $0.id == program.id }
+        XCTAssertEqual(ended?.status, .archived)
+        XCTAssertEqual(ended?.endDate.map { abs($0.timeIntervalSince(now)) < 1 }, true, "an open class ends today")
+    }
+
     // MARK: - Pure
 
     func testNewStartsFallOnTheClassDaysNeverOnATakenDayNeverInThePast() {

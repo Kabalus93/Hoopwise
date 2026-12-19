@@ -17,6 +17,7 @@ struct ClassDetail: View {
     @State private var addingAthletes = false
     @State private var removing: (ids: [UUID], change: RosterImpact.ClassChange)?
     @State private var confirmDelete = false
+    @State private var ending: SwiftDataManager.ClassEnding?
     @State private var note: String?
     @State private var editingTargets = false
     @State private var parentGuide = false
@@ -87,6 +88,20 @@ struct ClassDetail: View {
                 Button(tr("Cancel", "取消"), role: .cancel) { removing = nil }
             } message: {
                 Text(removing.map { RosterImpact.classRemovalMessage($0.change, chinese: zh) } ?? "")
+            }
+            .confirmationDialog(tr("End \(p.name)?", "结束\(p.name)？"),
+                                isPresented: Binding(get: { ending != nil }, set: { if !$0 { ending = nil } }),
+                                titleVisibility: .visible) {
+                Button(tr("End Class", "结束训练班")) {
+                    ending = nil
+                    let removed = data.endClass(programId: p.id)
+                    show(removed == 0 ? tr("Class ended and archived", "训练班已结束并归档")
+                         : tr("Class ended · \(removed) upcoming session\(removed == 1 ? "" : "s") removed",
+                              "训练班已结束 · 删除了 \(removed) 节还没上的课"))
+                }
+                Button(tr("Cancel", "取消"), role: .cancel) { ending = nil }
+            } message: {
+                Text(endMessage(ending))
             }
             .confirmationDialog(tr("Delete \(p.name)?", "删除\(p.name)？"), isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button(tr("Delete Class", "删除训练班"), role: .destructive) { data.deleteProgram(p) }
@@ -195,6 +210,10 @@ struct ClassDetail: View {
                         .accessibilityIdentifier("program.moveOrganization")
                 }
                 Divider()
+                if p.status != .archived {
+                    Button(tr("End Class…", "结束训练班…")) { ending = data.classEnding(programId: p.id) }
+                        .accessibilityIdentifier("program.endClass")
+                }
                 Button(tr("Delete Class…", "删除训练班…"), role: .destructive) { confirmDelete = true }
             } label: {
                 Label(tr("More", "更多"), systemImage: "ellipsis.circle")
@@ -208,6 +227,17 @@ struct ClassDetail: View {
     /// Sessions the cleanup would remove: program + day + START TIME.
     private func duplicateCount(_ p: Program) -> Int {
         data.duplicateSessionGroups(forProgramId: p.id).reduce(0) { $0 + max(0, $1.count - 1) }
+    }
+
+    /// What End Class does, in words, before it is done.
+    private func endMessage(_ e: SwiftDataManager.ClassEnding?) -> String {
+        guard let e else { return "" }
+        let ahead = e.ahead == 0
+            ? tr("There are no sessions ahead on the calendar.", "日历上没有还没上的课。")
+            : tr("Its \(e.ahead) upcoming session\(e.ahead == 1 ? "" : "s") leave\(e.ahead == 1 ? "s" : "") the calendar.",
+                 "还没上的 \(e.ahead) 节课会从日历上移除。")
+        return ahead + " " + tr("The \(e.held) session\(e.held == 1 ? "" : "s") already held — attendance, games, athletes — stay. The class moves to Archived, where you can restore it.",
+                                "上过的 \(e.held) 节课、出勤、比赛和学员都保留。训练班移到“已归档”，可以随时恢复。")
     }
 
     private func show(_ text: String) {

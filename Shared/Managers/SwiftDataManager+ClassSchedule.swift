@@ -141,3 +141,54 @@ extension SwiftDataManager {
         return max(0, phasesLeft * total - min(held, total) - upcoming)
     }
 }
+
+// MARK: - Ending a class (19 Dec 2026, Luther: "some classes eventually end …
+// just end it and it is archived in classes and they no longer appear in the
+// calendar moving forward")
+
+extension SwiftDataManager {
+    /// What ending a class does, said before it is done.
+    struct ClassEnding {
+        /// Sessions that have not started yet: removed from the calendar.
+        let ahead: Int
+        /// Sessions that started or happened: kept, with their attendance,
+        /// games, notes and charges.
+        let held: Int
+    }
+
+    /// The class's sessions still to come — scheduled, or skipped / cancelled
+    /// ahead of time. A session under way or done is never one of them.
+    func sessionsAheadForEnding(programId: UUID, now: Date = Date()) -> [SessionEvent] {
+        sessionEvents.filter {
+            $0.programId == programId && $0.startTime > now
+                && ($0.status == .scheduled || SessionLifecycle.didNotHappen($0))
+        }
+    }
+
+    func classEnding(programId: UUID, now: Date = Date()) -> ClassEnding {
+        let ahead = sessionsAheadForEnding(programId: programId, now: now)
+        let aheadIds = Set(ahead.map(\.id))
+        let held = sessionEvents.filter { $0.programId == programId && !aheadIds.contains($0.id) }.count
+        return ClassEnding(ahead: ahead.count, held: held)
+    }
+
+    /// END THE CLASS in one step: its sessions still to come leave the
+    /// calendar (deleteSessionEvent — anything one consumed is returned), the
+    /// class is ARCHIVED (out of the class list, the pickers, attention and
+    /// Spotlight; in Archived Classes, where Restore brings it back) and its
+    /// end date becomes today when it was later or open. Everything that
+    /// happened stays: sessions, attendance, games, enrolment, contracts.
+    /// Returns how many sessions were removed.
+    @discardableResult
+    func endClass(programId: UUID, now: Date = Date()) -> Int {
+        guard var program = programs.first(where: { $0.id == programId }) else { return 0 }
+        let ahead = sessionsAheadForEnding(programId: programId, now: now)
+        for session in ahead { deleteSessionEvent(session) }
+        program.status = .archived
+        if program.endDate.map({ $0 > now }) ?? true { program.endDate = now }
+        program.updatedAt = now
+        updateProgram(program)
+        CyclePlanner.cancelReminder(programId: programId)
+        return ahead.count
+    }
+}

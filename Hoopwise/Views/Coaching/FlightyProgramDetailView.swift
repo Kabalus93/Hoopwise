@@ -15,6 +15,7 @@ struct FlightyProgramDetailView: View {
     /// organization (ORGANIZATIONS.md).
     @State private var showingMoveOrganization = false
     @State private var showingDeleteConfirmation = false
+    @State private var endingClass: SwiftDataManager.ClassEnding?
     @State private var showingSkillTargets = false
     @State private var showingParentSummary = false
     @State private var showingManagePhases = false
@@ -302,6 +303,16 @@ struct FlightyProgramDetailView: View {
 
                     Divider()
 
+                    if program.status != .archived {
+                        Button(action: { endingClass = dataManager.classEnding(programId: program.id) }) {
+                            Label(
+                                LocalizationManager.shared.currentLanguage == .chinese ? "结束训练班…" : "End Class…",
+                                systemImage: "flag.checkered"
+                            )
+                        }
+                        .accessibilityIdentifier("program.endClass")
+                    }
+
                     Button(role: .destructive, action: { showingDeleteConfirmation = true }) {
                         Label(
                             LocalizationManager.shared.currentLanguage == .chinese ? "删除训练班" : "Delete Class",
@@ -406,6 +417,18 @@ struct FlightyProgramDetailView: View {
         }
         .sheet(isPresented: $showingParentSummary) {
             ParentProgramSummaryView(program: program)
+        }
+        .alert(LocalizationManager.shared.currentLanguage == .chinese ? "结束这个训练班？" : "End this class?",
+               isPresented: Binding(get: { endingClass != nil }, set: { if !$0 { endingClass = nil } })) {
+            Button(LocalizationManager.shared.currentLanguage == .chinese ? "取消" : "Cancel", role: .cancel) { endingClass = nil }
+            Button(LocalizationManager.shared.currentLanguage == .chinese ? "结束训练班" : "End Class") {
+                endingClass = nil
+                dataManager.endClass(programId: program.id)
+                HapticFeedback.notification(.success)
+                dismiss()
+            }
+        } message: {
+            Text(endClassMessage(endingClass))
         }
         .alert(LocalizationManager.shared.currentLanguage == .chinese ? "删除训练班？" : "Delete Class?", isPresented: $showingDeleteConfirmation) {
             Button(LocalizationManager.shared.currentLanguage == .chinese ? "取消" : "Cancel", role: .cancel) { }
@@ -540,6 +563,20 @@ struct FlightyProgramDetailView: View {
 
     /// The cascade lives in the manager (phases + sessions). The view's job
     /// is the confirmation it already shows.
+    /// What End Class does, in words, before it is done.
+    private func endClassMessage(_ e: SwiftDataManager.ClassEnding?) -> String {
+        guard let e else { return "" }
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        let ahead = e.ahead == 0
+            ? (zh ? "日历上没有还没上的课。" : "There are no sessions ahead on the calendar.")
+            : (zh ? "还没上的 \(e.ahead) 节课会从日历上移除。"
+                  : "Its \(e.ahead) upcoming session\(e.ahead == 1 ? "" : "s") leave\(e.ahead == 1 ? "s" : "") the calendar.")
+        let held = zh
+            ? "上过的 \(e.held) 节课、出勤、比赛和学员都保留。训练班移到“已归档”，可以随时恢复。"
+            : "The \(e.held) session\(e.held == 1 ? "" : "s") already held — attendance, games, athletes — stay. The class moves to Archived, where you can restore it."
+        return ahead + " " + held
+    }
+
     private func deleteProgram() {
         dataManager.deleteProgram(program)
         dismiss()
