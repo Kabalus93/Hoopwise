@@ -36,7 +36,7 @@ struct AthleteCardFacts: Equatable {
     /// 2026). nil = the photo is opaque, nothing is painted behind it.
     var backdropHex: String?
     /// The program's colour (else the age category's).
-    let accentHex: String
+    var accentHex: String
     /// The month on the card (its first day).
     let month: Date
     /// THE NUMBER IN THE FRONT'S CORNER (1 Dec 2026, Luther: "since this is

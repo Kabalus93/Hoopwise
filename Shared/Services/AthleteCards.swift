@@ -50,18 +50,19 @@ extension DataManager {
             blend: cached, now: now, period: period, back: back)
         facts.organizationId = organization
         facts.highlightId = highlightId
+        // The whole card in that colour: the header, the month pill, the graph.
+        facts.accentHex = backdropHex
         return facts
     }
 
-    /// What goes behind a cut-out photo when the coach keeps the automatic
-    /// colour: the skill level on a class comparison card, the class's own
-    /// colour on a Progress card.
+    /// What colours a card when the coach keeps the automatic colour: the
+    /// athlete's SKILL LEVEL in the class they are enrolled in, on both backs
+    /// (20 Dec 2026, Luther: "colour cards by comparative level to the class
+    /// they are enrolled in" — the class's own colour was the default blue on
+    /// every class). No level yet = the slate.
     func automaticBackdropHex(for student: Student, back: CardBackStyle = .current, program: UUID? = nil) -> String {
-        guard back == .progress else { return photoBackdropHex(for: student.id, program: program) }
-        let chosen = program.flatMap { id in programs.first { $0.id == id } }
-            ?? student.programId.flatMap { id in programs.first { $0.id == id } }
-            ?? AthleteCardFacts.comparisonClass(of: student, in: programs)
-        return chosen?.colorHex ?? ageCategory(for: student)?.colorHex ?? "#007AFF"
+        let inClass = program ?? AthleteCardFacts.comparisonClass(of: student, in: programs)?.id
+        return photoBackdropHex(for: student.id, program: inClass)
     }
 
     /// The organization's card back (one for both organizations).

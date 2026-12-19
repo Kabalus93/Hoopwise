@@ -41,11 +41,10 @@ struct CardBackdropRow: View {
         HStack(spacing: 8) {
             Text(tr("Photo background", "照片背景"))
             Spacer()
-            Button(back == .progress ? tr("Class Colour", "班级颜色") : tr("Level Colour", "水平颜色")) { backdrop = .level }
+            Button(tr("Level Colour", "水平颜色")) { backdrop = .level }
                 .buttonStyle(.bordered)
                 .tint(backdrop == .level ? .accentColor : nil)
-                .help(back == .progress ? tr("Each athlete's class colour", "每位学员的班级颜色")
-                                        : tr("Each athlete's level colour, as in the app", "每位学员的水平颜色，和应用里一样"))
+                .help(tr("Each athlete's level in their class, as in the app", "每位学员在班里的水平颜色，和应用里一样"))
             ForEach(PhotoPalette.all, id: \.self) { hex in
                 Button { backdrop = .color(hex) } label: {
                     Circle().fill(Color(hex: hex)).frame(width: 18, height: 18)

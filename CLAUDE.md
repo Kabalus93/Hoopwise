@@ -10449,3 +10449,10 @@ back).
   the separate card is gone). Level names say where they stand: Top of the
   group · Above average · Average · Below average · Bottom of the group, and
   the pill reads "Level · Above average".
+- CARDS IN THE LEVEL'S COLOUR (20 Dec 2026, Luther: "colour cards by
+  comparative level to the class they are enrolled in"; every class was the
+  default blue): `automaticBackdropHex` = the athlete's skill level in their
+  comparison class (slate without one) on BOTH backs, and `accentHex` follows
+  the backdrop, so the header, month pill and graph are that colour. This
+  REVERSES the 15 Dec choice of the class colour on Progress cards (kept then
+  so children would not learn which colour means best) — at his request.

@@ -233,8 +233,7 @@ struct CardBackdropPicker: View {
                             } else {
                                 Image(systemName: "circle.hexagongrid.fill").font(.title3)
                             }
-                            Text(back == .progress ? (isChinese ? "班级颜色" : "Class colour")
-                                                   : (isChinese ? "保留水平颜色" : "Keep level colour"))
+                            Text(isChinese ? "组内水平颜色" : "Level in the class")
                                 .font(.subheadline.weight(.semibold))
                         }
                         .padding(.horizontal, 12).frame(minHeight: 40)
