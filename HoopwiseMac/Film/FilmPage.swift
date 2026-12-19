@@ -98,7 +98,11 @@ struct FilmPage: View {
         .confirmationDialog(tr("Remove this film from Film?", "从录像中移除这段录像？"),
                             isPresented: Binding(get: { deletingFilm != nil }, set: { if !$0 { deletingFilm = nil } }),
                             titleVisibility: .visible, presenting: deletingFilm) { film in
-            Button(tr("Remove", "移除"), role: .destructive) { data.deleteFilm(film.id) }
+            Button(tr("Remove", "移除"), role: .destructive) {
+                guard let removed = data.removeFilm(film.id) else { return }
+                undoManager?.registerUndo(withTarget: data) { dm in dm.restoreFilm(removed) }
+                undoManager?.setActionName(tr("Remove Film", "移除录像"))
+            }
         } message: { _ in
             Text(tr("Its clips go too; the footage stays in Photos, and clips already filed keep their place.",
                     "它的片段一起移除；视频仍留在照片中，已归档的片段保留。"))
@@ -352,9 +356,8 @@ struct FilmPage: View {
     }
 
     private func deleteReel(_ reel: StudyReel) {
-        let before = reel
-        data.deleteReel(reel.id)
-        undoManager?.registerUndo(withTarget: data) { dm in dm.addReel(before) }
+        guard let removed = data.removeReel(reel.id) else { return }
+        undoManager?.registerUndo(withTarget: data) { dm in dm.restoreReel(removed) }
         undoManager?.setActionName(tr("Delete Reel", "删除剪辑"))
     }
 }

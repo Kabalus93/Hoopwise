@@ -76,6 +76,7 @@ struct FilmStudyScreen: View {
             FilmScreen(filmId: film.id)
         }
         .navigationDestination(item: $openedReel) { reel in ReelScreen(reelId: reel.id) }
+        .mediaUndoToast()
         .task { if !access && !films.isEmpty { access = await PhotoVault.requestAccess() } }
         #if DEBUG
         // HOOPWISE_FILM_DEMO=1 (demo store only): the newest library video as a
@@ -134,6 +135,11 @@ struct FilmStudyScreen: View {
                     ForEach(films) { film in
                         Button { opened = film } label: { FilmCard(film: film, access: access) }
                             .buttonStyle(.plain)
+                            .contextMenu {
+                                Button(role: .destructive) { removeFilm(film) } label: {
+                                    Label(isChinese ? "移除（“照片”中保留）" : "Remove (stays in Photos)", systemImage: "minus.circle")
+                                }
+                            }
                             .accessibilityElement(children: .combine)
                             .accessibilityIdentifier("film.card")
                     }
@@ -177,12 +183,31 @@ struct FilmStudyScreen: View {
                     ForEach(reels) { reel in
                         Button { openedReel = reel } label: { ReelCard(reel: reel, access: access) }
                             .buttonStyle(.plain)
+                            .contextMenu {
+                                Button(role: .destructive) { removeReel(reel) } label: {
+                                    Label(isChinese ? "删除剪辑" : "Delete Reel", systemImage: "trash")
+                                }
+                            }
                             .accessibilityElement(children: .combine)
                             .accessibilityIdentifier("reel.card")
                     }
                 }
             }
         }
+    }
+
+    /// Long-press Remove: no question first — the toast's Undo puts the film
+    /// back with every clip (the video never leaves Photos).
+    private func removeFilm(_ film: StudyFilm) {
+        let store = dataManager
+        guard let removed = store.removeFilm(film.id) else { return }
+        MediaUndoCenter.shared.offer(isChinese ? "已移除“\(film.title)”" : "Removed “\(film.title)”") { store.restoreFilm(removed) }
+    }
+
+    private func removeReel(_ reel: StudyReel) {
+        let store = dataManager
+        guard let removed = store.removeReel(reel.id) else { return }
+        MediaUndoCenter.shared.offer(isChinese ? "已删除“\(reel.title)”" : "Deleted “\(reel.title)”") { store.restoreReel(removed) }
     }
 
     private func newReel() {

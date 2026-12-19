@@ -129,7 +129,13 @@ struct ReelEditorScreen: View {
             Text(isChinese ? "在 \(FilmStudy.label(playback.time)) 处" : "At \(FilmStudy.label(playback.time))")
         }
         .confirmationDialog(isChinese ? "删除这个剪辑？" : "Delete this reel?", isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button(isChinese ? "删除" : "Delete", role: .destructive) { dataManager.deleteReel(reelId); dismiss() }
+            Button(isChinese ? "删除" : "Delete", role: .destructive) {
+                let store = dataManager
+                if let removed = store.removeReel(reelId) {
+                    MediaUndoCenter.shared.offer(isChinese ? "剪辑已删除" : "Reel deleted") { store.restoreReel(removed) }
+                }
+                dismiss()
+            }
         } message: {
             Text(isChinese ? "录像和已剪的片段都保留；已发送的副本留在原处。" : "The films and their clips stay; copies already sent stay where they went.")
         }

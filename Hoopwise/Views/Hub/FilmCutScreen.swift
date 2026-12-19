@@ -97,7 +97,12 @@ struct FilmCutScreen: View {
         .confirmationDialog(isChinese ? "从录像研究中移除这段录像？" : "Remove this film from Film Study?",
                             isPresented: $confirmDelete, titleVisibility: .visible) {
             Button(isChinese ? "移除" : "Remove", role: .destructive) {
-                dataManager.deleteFilm(filmId)
+                let store = dataManager
+                if let removed = store.removeFilm(filmId) {
+                    MediaUndoCenter.shared.offer(isChinese ? "已移除录像，视频仍在照片中" : "Film removed — the video stays in Photos") {
+                        store.restoreFilm(removed)
+                    }
+                }
                 dismiss()
             }
         } message: {
@@ -107,6 +112,7 @@ struct FilmCutScreen: View {
         .task(id: filmId) { await load() }
         .onAppear { if name.isEmpty { name = FilmStudy.defaultName(after: film?.cuts ?? [], chinese: isChinese) } }
         .onDisappear { playback.stop() }
+        .mediaUndoToast()
         .background { keys }
     }
 
@@ -339,7 +345,12 @@ struct FilmCutScreen: View {
             .accessibilityIdentifier("film.clip.save")
             if let id = editing {
                 Button(role: .destructive) {
-                    dataManager.deleteCut(id, in: filmId)
+                    // Undo (the toast) puts it back, filed where it was.
+                    let store = dataManager
+                    if let before = store.studyFilm(filmId) {
+                        store.deleteCut(id, in: filmId)
+                        MediaUndoCenter.shared.offer(isChinese ? "片段已删除" : "Clip deleted") { store.restoreFilm(before) }
+                    }
                     startNew()
                 } label: {
                     Text(isChinese ? "删除片段" : "Delete clip").frame(maxWidth: .infinity, minHeight: 40)

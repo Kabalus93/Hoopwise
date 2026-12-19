@@ -10334,3 +10334,45 @@ game highlight … player highlight … clean execution and no redundancy."
   controls are shared), Chinese.
 Tests: FilmCreditsTests (one act a player, names, round trip, people, a
 credited play in plays and the reel, never merged).
+
+## Delete and undo at every step (19 Dec 2026, Luther)
+"Ability to delete clips and video and undo stuff should be built in at every
+step and it should be foolproof."
+- PUTTING BACK (Shared/Managers/SwiftDataManager+Restore.swift): `restoreFilm`
+  (a removed film comes back whole; otherwise each cut through saveCut /
+  deleteCut, so plays, drills and studied players get their linked clips back
+  or lose them again, then the rest of the record), `removeFilm` (returns the
+  snapshot), `removeReel` / `restoreReel` (the reel AND its voice-over).
+  Nothing touches Photos or Files — removing never deleted footage.
+- THE FILM DESK'S FILM VIEW HAS UNDO / REDO (top bar, `filmDesk.undo` /
+  `filmDesk.redo`, ⌘Z ⇧⌘Z — not while a name is typed), like its Reel view:
+  `UndoHistory<[StudyFilm]>` (Shared/Models/UndoHistory.swift, pure, 50 steps,
+  a key folds a run of the same edit — typing the title). The state is every
+  camera of the game (a highlight moves on all of them). Recorded before:
+  Add Clip, Save, delete clip, credits (saved with the clip), highlight
+  name, −1 s / +1 s / Start here, Shown from, take a highlight out, line up a
+  camera, title, kind. After undo / redo the open card reloads from the store
+  (`reloadOpenCard`) so nothing typed is saved over it. Deleting a clip asks
+  nothing now ("Clip deleted — Undo puts it back"); taking out a highlight
+  says the same.
+- REMOVING A WHOLE FILM OR REEL offers Undo on the page it lands on
+  (`MediaUndoCenter`, moved to Shared/Models/MediaUndoCenter.swift; the toast
+  now stays 15 s, was 8): the desk's Remove from Film…, the Media tab's
+  long-press "Remove Video (the original stays)" on a GAME FILM row, Film
+  Study's long-press Remove / Delete Reel on its tiles, the phone's cutting
+  screen (Remove from Film Study, Delete clip — it had no undo at all), and
+  Delete Reel in both reel views. `.mediaUndoToast()` is now also on Film
+  Study and the phone's cutting screen. MAC: Film page Remove and Delete Reel
+  register Edit ▸ Undo (`restoreFilm` / `restoreReel`); the Mac desk's Remove
+  from Film… still asks first and has no Undo after the window closes.
+- Already undoable before: session clips (ClipsCard), athletes' media,
+  highlights removed from the game film page / athlete card (MediaRemoval),
+  reel edits in both reel views, stats while scoring from film.
+- Seen on the iPad mini: a clip deleted in the desk, Undo → back ("1
+  highlight"), Redo lit; a video removed from the Media tab → the toast →
+  Undo → the row back. (A first try missed: the 8 s toast ran out while the
+  screenshot was read — hence 15 s.) NOT seen: Film Study's long-press, the
+  phone's cutting screen, reel delete + Undo, the Mac, Chinese.
+Tests: UndoEverywhereTests (history steps / folding / limit, a deleted clip
+refiled on its play, a removed film back exactly with credits, a deleted reel
+back).

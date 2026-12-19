@@ -11,31 +11,7 @@ private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chi
 
 // MARK: - Undo
 
-/// The one Undo after a removal, shown wherever `.mediaUndoToast()` is.
-@Observable
-final class MediaUndoCenter {
-    static let shared = MediaUndoCenter()
-
-    struct Item: Identifiable {
-        let id = UUID()
-        let message: String
-        let undo: () -> Void
-    }
-
-    private(set) var item: Item?
-
-    func offer(_ message: String, undo: @escaping () -> Void) {
-        item = Item(message: message, undo: undo)
-    }
-
-    func performUndo() {
-        let current = item
-        item = nil
-        current?.undo()
-    }
-
-    func dismiss(_ id: UUID) { if item?.id == id { item = nil } }
-}
+// MediaUndoCenter (the one Undo) is in Shared/Models/MediaUndoCenter.swift.
 
 extension MediaUndoCenter {
     /// "Removed 12 photos and videos · Undo".
@@ -71,7 +47,8 @@ private struct MediaUndoToast: View {
             .frame(maxWidth: 560)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .task(id: item.id) {
-                try? await Task.sleep(for: .seconds(8))
+                // 15 s (19 Dec 2026, was 8): long enough to notice on a busy court.
+                try? await Task.sleep(for: .seconds(15))
                 withAnimation(.spring(response: 0.3)) { center.dismiss(item.id) }
             }
             .accessibilityElement(children: .contain)

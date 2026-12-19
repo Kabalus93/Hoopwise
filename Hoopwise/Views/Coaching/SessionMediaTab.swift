@@ -311,6 +311,13 @@ struct SessionMediaTab: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .contextMenu {
+                if canEdit {
+                    Button(role: .destructive) { removeFilm(film) } label: {
+                        Label(isChinese ? "移除这段视频（原视频保留）" : "Remove Video (the original stays)", systemImage: "minus.circle")
+                    }
+                }
+            }
             .accessibilityIdentifier("media.film.open")
             if canEdit, regular, let onScoreFilm {
                 Button {
@@ -351,6 +358,17 @@ struct SessionMediaTab: View {
             parts.append((isChinese ? "第 \(scored.gameNumber) 场 " : "Game \(scored.gameNumber) ") + score)
         }
         return parts.joined(separator: " · ")
+    }
+
+    /// A video out of the game film: its clips and highlights go with it,
+    /// the stats stay, the video itself stays in Photos or Files. The page's
+    /// Undo toast puts it all back.
+    private func removeFilm(_ film: StudyFilm) {
+        let store = dataManager
+        guard let removed = store.removeFilm(film.id) else { return }
+        MediaUndoCenter.shared.offer(isChinese ? "已移除视频，原视频仍保留" : "Video removed — the original stays in Photos") {
+            store.restoreFilm(removed)
+        }
     }
 
     private func importVideo(_ work: @escaping () async throws -> UUID) {

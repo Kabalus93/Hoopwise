@@ -102,10 +102,16 @@ struct FilmDeskReel: View {
         .sheet(isPresented: $sending) { ReelSendSheet(reelId: reelId).environmentObject(data) }
         .sheet(isPresented: $exporting) { ReelExportSheet(reelId: reelId).environmentObject(data) }
         .confirmationDialog(tr("Delete this reel?", "删除这个剪辑？"), isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button(tr("Delete", "删除"), role: .destructive) { data.deleteReel(reelId); dismiss() }
+            Button(tr("Delete", "删除"), role: .destructive) {
+                let store = data
+                if let removed = store.removeReel(reelId) {
+                    MediaUndoCenter.shared.offer(tr("Reel deleted", "剪辑已删除")) { store.restoreReel(removed) }
+                }
+                dismiss()
+            }
         } message: {
-            Text(tr("The films and their clips stay; copies already sent stay where they went.",
-                    "录像和已剪的片段都保留；已发送的副本留在原处。"))
+            Text(tr("The films and their clips stay; copies already sent stay where they went. Undo brings it back.",
+                    "录像和已剪的片段都保留；已发送的副本留在原处。撤销可恢复。"))
         }
         .onAppear { focused = true }
         .onDisappear {

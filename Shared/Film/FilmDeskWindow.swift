@@ -52,7 +52,10 @@ struct FilmWindow: View {
     @State private var find = FilmDeskFind()
     @State private var findSelection: UUID?
     @State private var detailsOpen = false
-    @State private var confirmingDelete = false
+    /// Every change this view makes to its films, one step each (19 Dec
+    /// 2026, Luther: "undo stuff should be built in at every step"). The
+    /// state is every camera of the game (a highlight moves on all of them).
+    @State private var history = UndoHistory<[StudyFilm]>()
     @State private var confirmingRemoveFilm = false
     @State private var playOnceEnd: Double?
     @State private var notice: String?
@@ -211,16 +214,10 @@ struct FilmWindow: View {
             if let end = playOnceEnd, t >= end - 0.01 { playback.pause(); playOnceEnd = nil }
         }
         .onChange(of: playback.isPlaying) { _, playing in if !playing { playOnceEnd = nil } }
-        .confirmationDialog(tr("Delete this clip?", "删除这个片段？"), isPresented: $confirmingDelete, titleVisibility: .visible) {
-            Button(tr("Delete Clip", "删除片段"), role: .destructive) { deleteOpenClip() }
-        } message: {
-            Text(tr("It leaves the places it was filed under; a copy already in an athlete's media stays.",
-                    "它会从归档的地方移除；已复制到学员媒体中的保留。"))
-        }
         .confirmationDialog(tr("Remove this film from Film?", "从录像中移除这段录像？"), isPresented: $confirmingRemoveFilm, titleVisibility: .visible) {
-            Button(tr("Remove", "移除"), role: .destructive) { data.deleteFilm(filmId); dismiss() }
+            Button(tr("Remove", "移除"), role: .destructive) { removeThisFilm() }
         } message: {
-            Text(tr("The footage stays in Photos.", "视频仍留在照片中。"))
+            Text(tr("The video stays in Photos. Undo puts it back with its clips.", "视频仍留在照片中。撤销可连同片段一起恢复。"))
         }
         .sheet(isPresented: $choosingTags) { FilmTagPicker(tags: $tags) }
         .background {
@@ -233,6 +230,13 @@ struct FilmWindow: View {
             }
             .keyboardShortcut(.return, modifiers: .command)
             .opacity(0).allowsHitTesting(false)
+            // ⌘Z ⇧⌘Z step through the film's changes (not while a name is typed).
+            Button("") { if !nameFocused { stepUndo() } }
+                .keyboardShortcut("z", modifiers: .command)
+                .opacity(0).allowsHitTesting(false)
+            Button("") { if !nameFocused { stepRedo() } }
+                .keyboardShortcut("z", modifiers: [.command, .shift])
+                .opacity(0).allowsHitTesting(false)
             Button("") { toggleFind() }
                 .keyboardShortcut("f", modifiers: .command)
                 .opacity(0).allowsHitTesting(false)
@@ -339,6 +343,10 @@ struct FilmWindow: View {
             back: FilmDeskPlatform.touch ? { dismiss() } : nil
         ) {
             if angles.count > 1 { cameraChips }
+            FilmDeskRoundButton(symbol: "arrow.uturn.backward", help: tr("Undo  ⌘Z", "撤销  ⌘Z"), id: "filmDesk.undo") { stepUndo() }
+                .opacity(history.canUndo ? 1 : 0.4).disabled(!history.canUndo)
+            FilmDeskRoundButton(symbol: "arrow.uturn.forward", help: tr("Redo  ⇧⌘Z", "重做  ⇧⌘Z"), id: "filmDesk.redo") { stepRedo() }
+                .opacity(history.canRedo ? 1 : 0.4).disabled(!history.canRedo)
             FilmDeskRoundButton(symbol: "magnifyingglass", help: tr("Find Clips  ⌘F", "查找片段  ⌘F"), id: "filmDesk.findButton") { toggleFind() }
             moreMenu
         }
@@ -375,7 +383,7 @@ struct FilmWindow: View {
     private var moreMenu: some View {
         Menu {
             Button(tr("Film Details…", "录像信息…")) { openDetails() }
-            Picker(tr("Kind", "类型"), selection: Binding(get: { film?.kind ?? .game }, set: { v in data.setFilm(filmId) { $0.kind = v } })) {
+            Picker(tr("Kind", "类型"), selection: Binding(get: { film?.kind ?? .game }, set: { v in record("kind"); data.setFilm(filmId) { $0.kind = v } })) {
                 ForEach(FilmKind.allCases, id: \.self) { k in Text(k.title(chinese: zh)).tag(k) }
             }
             Button(tr("Find Clips…", "查找片段…")) { toggleFind() }
@@ -454,7 +462,7 @@ struct FilmWindow: View {
                         recentReels: data.studyReels.sorted { $0.createdAt > $1.createdAt }.prefix(5).map { .init(id: $0.id, title: $0.title) },
                         addTo: { reel in add(cut, toReel: reel) },
                         play: { playOnce(cut) },
-                        delete: { confirmingDelete = true })
+                        delete: { deleteOpenClip() })
                 }
             }
         } else {
@@ -483,7 +491,7 @@ struct FilmWindow: View {
 
     private var detailsCard: some View {
         FilmDeskCard(kicker: tr("Film", "录像"), trailing: duration > 0 ? FilmStudy.label(duration) : "") {
-            TextField(tr("Title", "标题"), text: Binding(get: { film?.title ?? "" }, set: { v in data.setFilm(filmId) { $0.title = v } }))
+            TextField(tr("Title", "标题"), text: Binding(get: { film?.title ?? "" }, set: { v in record("title"); data.setFilm(filmId) { $0.title = v } }))
                 .textFieldStyle(.plain)
                 .font(.system(size: 17, weight: .semibold))
                 .padding(.horizontal, 10).frame(height: 34)
@@ -493,7 +501,7 @@ struct FilmWindow: View {
             HStack(spacing: 4) {
                 ForEach(FilmKind.allCases, id: \.self) { k in
                     let on = film?.kind == k
-                    Button { data.setFilm(filmId) { $0.kind = k } } label: {
+                    Button { record("kind"); data.setFilm(filmId) { $0.kind = k } } label: {
                         Text(k.title(chinese: zh))
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(on ? Color.black : .white)
@@ -576,6 +584,7 @@ struct FilmWindow: View {
         guard let cut = openCut, let valid = range.valid(duration: duration) else { return }
         var saved = FilmDeskCutting.edited(cut, name: name, range: valid, tags: tags, result: result)
         if creditsShown { saved = FilmCredits.applied(credits, to: saved) }
+        record()
         data.saveCut(saved, in: filmId)
         // The stored places carry an athlete's copy once it is made.
         tags = data.studyFilm(filmId)?.cut(cut.id)?.tags ?? tags
@@ -604,10 +613,73 @@ struct FilmWindow: View {
         clearCredits()
     }
 
+    /// No question first: Undo (⌘Z, the top bar) puts it back, filed
+    /// where it was.
     private func deleteOpenClip() {
         guard let id = editing else { return }
+        record()
         data.deleteCut(id, in: filmId)
         closeCard()
+        say(tr("Clip deleted — Undo puts it back", "片段已删除，撤销可恢复"))
+    }
+
+    // MARK: - Undo
+
+    /// The films this view changes: every camera of a game, else the film.
+    private var touched: [StudyFilm] { angles.isEmpty ? (film.map { [$0] } ?? []) : angles }
+
+    /// Before a change. A `key` folds a run of the same edit into one step.
+    private func record(_ key: String? = nil) {
+        let now = touched
+        guard !now.isEmpty else { return }
+        history.record(now, key: key)
+    }
+
+    private func stepUndo() {
+        let now = touched
+        guard let back = history.undo(from: now) else { return }
+        for f in back { data.restoreFilm(f) }
+        reloadOpenCard()
+        say(tr("Undone", "已撤销"))
+    }
+
+    private func stepRedo() {
+        let now = touched
+        guard let next = history.redo(from: now) else { return }
+        for f in next { data.restoreFilm(f) }
+        reloadOpenCard()
+        say(tr("Redone", "已重做"))
+    }
+
+    /// After an undo or redo the card shows the clip as stored (or closes if
+    /// the clip is gone) — nothing typed is saved over it.
+    private func reloadOpenCard() {
+        guard let id = editing else { return }
+        guard let cut = film?.cut(id) else {
+            editing = nil
+            withAnimation(.easeOut(duration: 0.2)) { range.clear() }
+            name = defaultName
+            result = nil
+            clearCredits()
+            return
+        }
+        range = FilmDeskRange(inPoint: cut.start, outPoint: cut.end)
+        name = cut.name
+        tags = cut.tags
+        result = cut.result
+        credits = cut.credits ?? []
+        saidName = credits.isEmpty ? nil : FilmCredits.name(credits, chinese: zh, name: data.shortName)
+    }
+
+    /// Takes the film out of Hoopwise (never out of Photos); the page it
+    /// returns to offers Undo, which brings back the film and every clip.
+    private func removeThisFilm() {
+        let store = data
+        guard let removed = store.removeFilm(filmId) else { return }
+        MediaUndoCenter.shared.offer(tr("Film removed — the video stays in Photos", "已移除录像，视频仍在照片中")) {
+            store.restoreFilm(removed)
+        }
+        dismiss()
     }
 
     private func playOnce(_ cut: FilmCut) {
@@ -729,6 +801,7 @@ struct FilmWindow: View {
                 ForEach([-1.0, -0.1, 0.1, 1.0], id: \.self) { step in
                     Button {
                         guard let other else { return }
+                        record()
                         data.lineUp(film: other.id, by: -step)
                         Task { await followOthers() }
                     } label: {
@@ -798,7 +871,7 @@ struct FilmWindow: View {
                     HStack(spacing: 4) {
                         ForEach(play.angles, id: \.filmId) { angle in
                             let on = angle.filmId == play.chosen.filmId
-                            Button { data.chooseAngle(play: play, film: on && play.picked ? nil : angle.filmId) } label: {
+                            Button { record(); data.chooseAngle(play: play, film: on && play.picked ? nil : angle.filmId) } label: {
                                 Text(angle.angle.label(chinese: zh))
                                     .font(.system(size: 12, weight: .semibold))
                                     .foregroundStyle(on ? Color.black : .white)
@@ -819,6 +892,7 @@ struct FilmWindow: View {
                 smallButton(tr("−1 s", "−1 秒"), id: "filmDesk.highlight.earlier") { nudge(play, by: -1) }
                 smallButton(tr("+1 s", "+1 秒"), id: "filmDesk.highlight.later") { nudge(play, by: 1) }
                 smallButton(tr("Start here", "从这里开始"), id: "filmDesk.highlight.here") {
+                    record()
                     data.place(play: play, inFilm: filmId, at: playback.time)
                     followMove(cut.id)
                 }
@@ -850,6 +924,7 @@ struct FilmWindow: View {
     }
 
     private func nudge(_ play: GamePlay, by seconds: Double) {
+        record()
         data.nudge(play: play, by: seconds)
         if let id = editing { followMove(id) }
     }
@@ -866,7 +941,9 @@ struct FilmWindow: View {
         let next = film.flatMap { FilmDeskCutting.neighbour(of: editing, at: playback.time, in: $0.cuts, forward: true) }
         name = ""   // nothing to keep
         editing = nil
+        record()
         data.hide(play: play)
+        say(tr("Highlight taken out — Undo puts it back", "精彩片段已移出，撤销可恢复"))
         if let next, let again = film?.cut(next.id) { open(again) } else { closeCard() }
     }
 
@@ -876,6 +953,7 @@ struct FilmWindow: View {
         guard let cut = openCut, cut.isAuto else { return }
         let typed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard typed != cut.name else { return }
+        record()
         data.saveCut(FilmDeskCutting.edited(cut, name: typed, range: (cut.start, cut.end), tags: cut.tags, result: cut.result), in: filmId)
     }
 
@@ -994,6 +1072,7 @@ struct FilmWindow: View {
         guard let valid = range.valid(duration: duration) else { return }
         var cut = FilmDeskCutting.newCut(name: name, range: valid, tags: tags, result: result)
         if creditsShown { cut = FilmCredits.applied(credits, to: cut) }
+        record()
         data.saveCut(cut, in: filmId)
         if let reel = attachedReel, let stored = data.studyFilm(filmId), let saved = stored.cut(cut.id) {
             data.setReel(reel) { $0.clips.append(ReelClip(cut: saved, of: stored)) }
@@ -1052,7 +1131,7 @@ struct FilmWindow: View {
             if let cut = openCut { playOnce(cut); return .handled }
             return .ignored
         case .delete, .deleteForward:
-            if editing != nil, !repeating { confirmingDelete = true; return .handled }
+            if editing != nil, !repeating { deleteOpenClip(); return .handled }
             return .ignored
         default: break
         }
