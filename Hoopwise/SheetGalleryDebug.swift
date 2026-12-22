@@ -883,6 +883,20 @@ enum SheetGalleryDebug {
             // The Guide's weekly sheet for coaches (HOOPWISE_GUIDE_AGE, default U8).
             GuideWeeklySheetShare(age: ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_AGE"] ?? "U8")
 
+        case "guidePhaseGrid":
+            GuidePhaseGridScreen(target: GuidePhaseGridTarget(
+                age: ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_AGE"] ?? "U6",
+                track: ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_TRACK"] ?? "C",
+                phase: Int(ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_PHASE"] ?? "1") ?? 1,
+                programId: nil))
+
+        case "guidePhaseGridShare":
+            GuidePhaseGridShare(target: GuidePhaseGridTarget(
+                age: ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_AGE"] ?? "U6",
+                track: ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_TRACK"] ?? "C",
+                phase: Int(ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_PHASE"] ?? "1") ?? 1,
+                programId: nil))
+
         case "gameRecap":
             // A finished 2-team game over the demo roster, with a basket log
             // (scratch, never saved) — the Game Recap sheet.

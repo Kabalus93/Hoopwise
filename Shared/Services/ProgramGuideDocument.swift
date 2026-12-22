@@ -183,8 +183,12 @@ enum ProgramGuideDocument {
         var weeks: Int
         var focus: [String]
         var summary: String?
+        /// Two or three plain skill lines under the learning summary.
+        var learningSkills: [String] = []
         var objectives: [String]
         var activities: [Activity]
+        /// Guide classes print "what we are learning" and "the goal by the end".
+        var parentPhaseStory: Bool = false
     }
 
     struct SessionBlock {
@@ -283,6 +287,8 @@ enum ProgramGuideDocument {
 
             let overrideTitle = clean(notes.phaseTitles[key])
             let storedTitle = clean(phase.title) ?? (isChinese ? "第\(phase.phaseNumber)阶段" : "Phase \(phase.phaseNumber)")
+            let story = parentStory(for: phase, program: program, isChinese: isChinese)
+            let storedSummary = clean(phase.description).flatMap { GuidePhaseGrid.isInternalGuideSummary($0) ? nil : $0 }
             phases.append(Phase(
                 number: phase.phaseNumber,
                 title: overrideTitle ?? storedTitle,
@@ -291,9 +297,11 @@ enum ProgramGuideDocument {
                 end: end,
                 weeks: phase.durationWeeks,
                 focus: phase.focus.map { focusName($0, isChinese: isChinese) },
-                summary: clean(notes.phaseSummaries[key]) ?? clean(phase.description),
-                objectives: phase.objectives.compactMap { clean($0) },
-                activities: activities(for: phase, sessions: programSessions, drills: drillsById)))
+                summary: clean(notes.phaseSummaries[key]) ?? story?.learning ?? storedSummary,
+                learningSkills: story?.skills ?? [],
+                objectives: story?.goal ?? phase.objectives.compactMap { clean($0) },
+                activities: activities(for: phase, sessions: programSessions, drills: drillsById),
+                parentPhaseStory: story != nil))
         }
 
         // A typical session, read from a real planned session: the next one
@@ -758,12 +766,25 @@ enum ProgramGuideDocument {
             }
             doc.spacer(10 * s)
 
+            if phase.parentPhaseStory {
+                subLabel(doc, "本阶段学习内容", "What we are learning in this phase", layout, indent: indent)
+            }
             if let summary = phase.summary {
                 doc.text(summary, style: bodyStyle(layout), indent: indent)
                 doc.spacer(10 * s)
             }
+            if !phase.learningSkills.isEmpty {
+                for skill in phase.learningSkills {
+                    bullet(doc, skill, layout, indent: indent)
+                }
+                doc.spacer(6 * s)
+            }
             if !phase.objectives.isEmpty {
-                subLabel(doc, "练习重点", "What your child will practise", layout, indent: indent)
+                if phase.parentPhaseStory {
+                    subLabel(doc, "本阶段结束时的目标", "The goal by the end of this phase", layout, indent: indent)
+                } else {
+                    subLabel(doc, "练习重点", "What your child will practise", layout, indent: indent)
+                }
                 for objective in phase.objectives {
                     bullet(doc, objective, layout, indent: indent)
                 }
@@ -1072,6 +1093,22 @@ enum ProgramGuideDocument {
         guard let trimmed = string?.trimmingCharacters(in: .whitespacesAndNewlines),
               !trimmed.isEmpty else { return nil }
         return trimmed
+    }
+
+    /// The parent-facing words of a Guide phase, or nil when the class does not follow the Guide.
+    static func parentStory(for phase: MicroCycle, program: Program, isChinese: Bool)
+        -> (learning: String, skills: [String], goal: [String])? {
+        guard let guide = program.skillTargets?.guide,
+              let pathway = Guide.shared.pathway(age: guide.age, track: guide.track),
+              let number = guide.guidePhaseIds.first(where: { $0.value == phase.id })?.key,
+              let gp = pathway.phases.first(where: { $0.phase == number }) else { return nil }
+        return GuidePhaseGrid.parentPhase(pathway: pathway, phase: gp, chinese: isChinese)
+    }
+
+    static func defaultPhaseSummary(for phase: MicroCycle, program: Program, isChinese: Bool) -> String {
+        if let story = parentStory(for: phase, program: program, isChinese: isChinese) { return story.learning }
+        let stored = phase.description ?? ""
+        return GuidePhaseGrid.isInternalGuideSummary(stored) ? "" : stored
     }
 
     /// "Phase 1", "phase 2", "第3阶段", "阶段4" — a placeholder, not a name.

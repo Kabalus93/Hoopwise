@@ -81,10 +81,17 @@ enum GuideCurriculum {
     /// their deterministic ids, the blocks' minutes, the Block 3 rules (kept
     /// once), and the ref. Plays, notes, results, coaches and other rules stay.
     static func applying(_ plan: GuideFill.Plan, pathway: Guide.Pathway, to base: SessionCurriculum,
-                         calendarTest: Bool = false) -> SessionCurriculum {
+                         calendarTest: Bool = false,
+                         drills: GuidePhaseGrid.SessionDrills? = nil) -> SessionCurriculum {
         var c = base
         let keys = plan.keys
-        c.warmupDrillIds = keys.warmup.map(ActivityLibrary.drillId(forKey:))
+        let warmupIds = drills?.warmup ?? keys.warmup.map(ActivityLibrary.drillId(forKey:))
+        let skillIds = drills?.skills ?? keys.skills.map(ActivityLibrary.drillId(forKey:))
+        let gameIds = drills?.game ?? keys.game.map(ActivityLibrary.drillId(forKey:))
+        let warmupKeys = drills?.warmupKeys ?? keys.warmup
+        let skillKeys = drills?.skillKeys ?? keys.skills
+        let gameKeys = drills?.gameKeys ?? keys.game
+        c.warmupDrillIds = warmupIds
         // Checks the coach put in on this same session stay through a refill.
         let kept: [String] = {
             guard let ref = base.guide, ref.phase == plan.phase, ref.session == plan.session,
@@ -96,8 +103,8 @@ enum GuideCurriculum {
             ? (pathway.phases.first { $0.phase == plan.phase }.map { GuideCheck.rungs(for: $0).map(\.area) } ?? [])
             : []
         let areas = orderedChecks(plan.checks.map(\.area) + kept + due)
-        c.skillDrillIds = checkIds(areas) + keys.skills.map(ActivityLibrary.drillId(forKey:))
-        c.gameDrillIds = keys.game.map(ActivityLibrary.drillId(forKey:))
+        c.skillDrillIds = checkIds(areas) + skillIds
+        c.gameDrillIds = gameIds
         for block in plan.blocks {
             switch block.id {
             case "routine": c.warmupMinutes = block.minutes
@@ -112,10 +119,15 @@ enum GuideCurriculum {
             c.rules.append(SessionRule(text: text))
         }
         c.guide = GuideSessionRef(pathway: pathway.age + "-" + pathway.track, phase: plan.phase, session: plan.session,
-                                  warmupKeys: keys.warmup, skillKeys: keys.skills, gameKeys: keys.game,
+                                  warmupKeys: warmupKeys, skillKeys: skillKeys, gameKeys: gameKeys,
                                   checkAreas: areas.isEmpty ? nil : areas,
                                   calendarTest: declined ? false : (calendarTest && !due.isEmpty ? true : nil))
         return c
+    }
+
+    /// A stored key is a library key, or a drill id when the grid put a personal or written drill there.
+    static func drillId(forStored key: String) -> UUID {
+        UUID(uuidString: key) ?? ActivityLibrary.drillId(forKey: key)
     }
 
     /// Check areas once each, in the checks' order, measured areas only.
@@ -161,9 +173,9 @@ enum GuideCurriculum {
     /// moved by the coach), so a refill may replace it.
     static func isUntouched(_ c: SessionCurriculum) -> Bool {
         guard let ref = c.guide else { return false }
-        return c.warmupDrillIds == ref.warmupKeys.map(ActivityLibrary.drillId(forKey:))
-            && c.skillDrillIds == checkIds(ref.checkAreas ?? []) + ref.skillKeys.map(ActivityLibrary.drillId(forKey:))
-            && c.gameDrillIds == ref.gameKeys.map(ActivityLibrary.drillId(forKey:))
+        return c.warmupDrillIds == ref.warmupKeys.map(drillId(forStored:))
+            && c.skillDrillIds == checkIds(ref.checkAreas ?? []) + ref.skillKeys.map(drillId(forStored:))
+            && c.gameDrillIds == ref.gameKeys.map(drillId(forStored:))
     }
 
     /// Which sessions a phase fills: the program's upcoming classes that can

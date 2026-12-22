@@ -96,6 +96,11 @@ struct MainWindow: View {
         }
         .sheet(isPresented: $welcoming) { WelcomeSheet().environmentObject(data) }
         .onReceive(NotificationCenter.default.publisher(for: .macOpenCoachBoard)) { _ in openWindow(id: CoachBoardWindow.id) }
+        .onReceive(NotificationCenter.default.publisher(for: .macOpenPhasePlan)) { note in
+            guard MainWindowRegistry.lastActive == nil || MainWindowRegistry.lastActive === model else { return }
+            let target = (note.object as? GuidePhaseGridTarget) ?? GuidePhaseGridWindow.preferred(data: data)
+            openWindow(id: GuidePhaseGridWindow.id, value: target)
+        }
         .onReceive(NotificationCenter.default.publisher(for: .macOpenGameWindow)) { note in
             guard MainWindowRegistry.lastActive === model, let route = note.object as? MacRoute else { return }
             openWindow(value: route)

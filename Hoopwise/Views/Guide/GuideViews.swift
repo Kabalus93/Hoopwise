@@ -21,6 +21,8 @@ struct GuideProgramCard: View {
     @Binding var program: Program
     @State private var choosing = false
     @State private var showingPhaseSheet = false
+    @State private var showingPhaseGrid = false
+    @State private var sharingPhaseGrid = false
     @State private var message: String?
     @State private var confirmingStop = false
     @State private var confirmingAlign = false
@@ -88,6 +90,20 @@ struct GuideProgramCard: View {
         .sheet(isPresented: $showingPhaseSheet) {
             if let guide {
                 GuidePhaseSheetShare(program: stored, guide: guide)
+                    .environmentObject(dataManager)
+            }
+        }
+        .sheet(isPresented: $showingPhaseGrid) {
+            if let guide {
+                GuidePhaseGridScreen(target: GuidePhaseGridTarget(age: guide.age, track: guide.track,
+                                                                  phase: guide.phase, programId: stored.id))
+                    .environmentObject(dataManager)
+            }
+        }
+        .sheet(isPresented: $sharingPhaseGrid) {
+            if let guide {
+                GuidePhaseGridShare(target: GuidePhaseGridTarget(age: guide.age, track: guide.track,
+                                                                 phase: guide.phase, programId: stored.id))
                     .environmentObject(dataManager)
             }
         }
@@ -208,11 +224,23 @@ struct GuideProgramCard: View {
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("guide.teamSkills")
         }
-        Button { showingPhaseSheet = true } label: {
-            Label(zh ? "阶段计划单" : "Phase sheet", systemImage: "doc.richtext")
+        VStack(alignment: .leading, spacing: 8) {
+            Button { showingPhaseGrid = true } label: {
+                Label(zh ? "阶段计划" : "Phase plan", systemImage: "square.grid.3x3")
+            }
+            .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("guide.phaseGrid")
+            Button { sharingPhaseGrid = true } label: {
+                Label(zh ? "分享本班计划" : "Share this class’s plan", systemImage: "square.and.arrow.up")
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("guide.phaseGridShare")
+            Button { showingPhaseSheet = true } label: {
+                Label(zh ? "阶段计划单" : "Phase sheet", systemImage: "doc.richtext")
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("guide.phaseSheet")
         }
-        .buttonStyle(.bordered)
-        .accessibilityIdentifier("guide.phaseSheet")
     }
 
     /// One drill ladder: the skill, the drill the sessions use now, the next

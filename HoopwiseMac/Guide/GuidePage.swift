@@ -87,7 +87,14 @@ struct GuidePage: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
-            if phase != nil {
+            if let ageId {
+                Button { openPhasePlan(age: ageId) } label: {
+                    Label(tr("Phase Plan", "阶段计划"), systemImage: "square.grid.3x3")
+                }
+                .help(tr("This age as a grid of every session and stage", "这个年龄组每一节课、每一部分的计划表"))
+                .accessibilityIdentifier("guide.phasePlan")
+            }
+            if let pathway, let phase {
                 Button { printPhase() } label: { Label(tr("Phase Sheet…", "阶段计划单…"), systemImage: "doc.richtext") }
                     .help(tr("The phase as a printable A4 sheet", "这个阶段的 A4 计划单"))
                     .accessibilityIdentifier("guidePhase.sheet")
@@ -292,7 +299,9 @@ struct GuidePage: View {
         if let skill, let age = ageId {
             GuideSkillPage(rung: skill, age: age, openDrill: { drillShown = $0 }).id(skill.id + age)
         } else if let phase, let pathway {
-            GuidePhasePage(pathway: pathway, phase: phase, openSkill: { skillRaw = $0.id }, print: printPhase).id("\(pathway.key)-\(phase.phase)")
+            GuidePhasePage(pathway: pathway, phase: phase, openSkill: { skillRaw = $0.id }, print: printPhase,
+                           plan: { GuidePhaseGridWindow.open(GuidePhaseGridTarget(age: pathway.age, track: pathway.track, phase: phase.phase, programId: nil)) })
+                .id("\(pathway.key)-\(phase.phase)")
         } else if onMap, let age = ageId {
             GuideSkillMapPage(age: age, open: { skillRaw = $0.id })
         } else if let pathway {
@@ -307,6 +316,12 @@ struct GuidePage: View {
     }
 
     // MARK: Actions
+
+    private func openPhasePlan(age: String) {
+        let track = ["C", "B", "A"].contains(level) ? level : "C"
+        let n = phase?.phase ?? 1
+        GuidePhaseGridWindow.open(GuidePhaseGridTarget(age: age, track: track, phase: n, programId: nil))
+    }
 
     private func printPhase() {
         guard let pathway, let phase,
@@ -334,6 +349,15 @@ struct GuidePage: View {
         else { phaseRaw = 0; skillRaw = parts.count > 2 ? parts[2] : "" }
         if env["HOOPWISE_MAC_GUIDE_SHEET"] == "phase" { DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { printPhase() } }
         if env["HOOPWISE_MAC_GUIDE_SHEET"] == "weekly" { DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { weeklyAge = ageId } }
+        if env["HOOPWISE_MAC_GUIDE_SHEET"] == "phasePlan" {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                if let pathway, let phase {
+                    GuidePhaseGridWindow.open(GuidePhaseGridTarget(age: pathway.age, track: pathway.track, phase: phase.phase, programId: nil))
+                } else if let ageId {
+                    openPhasePlan(age: ageId)
+                }
+            }
+        }
     }
     #endif
 }

@@ -141,6 +141,8 @@ enum MacDebugOpen {
                 }
             case "board":
                 NotificationCenter.default.post(name: .macOpenCoachBoard, object: nil)
+            case "phaseplan":
+                GuidePhaseGridWindow.openPreferred(data: data)
             case "team":
                 // HOOPWISE_MAC_OPEN=team[:<name>] (+ HOOPWISE_MAC_TEAM_TAB=players|games|playbook).
                 if let tab = ProcessInfo.processInfo.environment["HOOPWISE_MAC_TEAM_TAB"] {
@@ -194,6 +196,8 @@ extension Notification.Name {
     /// Object: a MacRoute opened in a window of its own (DEBUG hooks).
     static let macOpenGameWindow = Notification.Name("macOpenGameWindow")
     static let macOpenCoachBoard = Notification.Name("macOpenCoachBoard")
+    /// Object: a GuidePhaseGridTarget, or nil for the last / preferred phase.
+    static let macOpenPhasePlan = Notification.Name("macOpenPhasePlan")
 }
 
 /// Settings ▸ opened from places that are not views (the palette, Help).

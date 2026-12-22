@@ -97,7 +97,8 @@ struct ParentProgramSummaryView: View {
                                phases: programPhases,
                                notes: $notes,
                                academyName: $academyName,
-                               isChinese: isChinese) {
+                               isChinese: isChinese,
+                               dataManager: dataManager) {
                 ProgramGuideStore.save(notes, for: program.id)
                 saveAcademyName()
                 regenerate()
@@ -269,6 +270,7 @@ private struct ProgramGuideEditor: View {
     @Binding var notes: ProgramGuideNotes
     @Binding var academyName: String
     let isChinese: Bool
+    let dataManager: DataManager
     let onSave: () -> Void
 
     @State private var draft = ProgramGuideNotes()
@@ -376,7 +378,8 @@ private struct ProgramGuideEditor: View {
         for phase in phases {
             let key = phase.id.uuidString
             titleDrafts[key] = notes.phaseTitles[key] ?? phase.title
-            summaryDrafts[key] = notes.phaseSummaries[key] ?? (phase.description ?? "")
+            summaryDrafts[key] = notes.phaseSummaries[key]
+                ?? ProgramGuideDocument.defaultPhaseSummary(for: phase, program: program, isChinese: isChinese)
         }
     }
 
@@ -394,7 +397,8 @@ private struct ProgramGuideEditor: View {
                 titles[key] = title
             }
             let summary = trimmed(summaryDrafts[key] ?? "")
-            if !summary.isEmpty && summary != trimmed(phase.description ?? "") {
+            let fallback = trimmed(ProgramGuideDocument.defaultPhaseSummary(for: phase, program: program, isChinese: isChinese))
+            if !summary.isEmpty && summary != fallback {
                 summaries[key] = summary
             }
         }

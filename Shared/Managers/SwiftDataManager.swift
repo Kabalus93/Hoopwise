@@ -360,9 +360,13 @@ class SwiftDataManager: ObservableObject {
         // process-wide, so they go back to "one organization, all shown".
         let mediaRows = (try? modelContext.fetch(FetchDescriptor<SDDrillMedia>())) ?? []
         for row in mediaRows where row.drill == nil && row.id != OrganizationStore.recordId
-            && (row.caption ?? "").hasPrefix(OrganizationIdentity.identityPrefix) {
+            && ((row.caption ?? "").hasPrefix(OrganizationIdentity.identityPrefix)
+                || row.kindRaw == GuideWeeklyEdits.kind
+                || row.kindRaw == GuidePhaseGridEdits.kind) {
             modelContext.delete(row)
         }
+        GuideWeeklyEditStore.shared.set([:])
+        GuidePhaseGridEditStore.shared.set(edits: [:], shape: GuidePhaseGridShape())
         try? modelContext.save()
         OrganizationStore.setAll(OrganizationStore.organizations.filter(\.isHome))
         OrganizationSelection.store(.all)
@@ -677,6 +681,7 @@ class SwiftDataManager: ObservableObject {
         loadOrganization()
         loadPlayFootage()
         loadGuideWeeklyEdits()
+        loadGuidePhaseGridEdits()
         loadPlayerStudy()
         loadFilms()
         loadReels()
@@ -945,6 +950,7 @@ class SwiftDataManager: ObservableObject {
             loadOrganization()
             loadPlayFootage()
             loadGuideWeeklyEdits()
+            loadGuidePhaseGridEdits()
             loadPlayerStudy()
             loadFilms()
             loadReels()
@@ -5310,6 +5316,7 @@ class SwiftDataManager: ObservableObject {
             // … or a play's game footage (8 Dec 2026).
             loadPlayFootage()
             loadGuideWeeklyEdits()
+            loadGuidePhaseGridEdits()
             // … or a studied player (9 Dec 2026).
             loadPlayerStudy()
             // … or a film or a reel (10 Dec 2026).

@@ -97,6 +97,19 @@ struct HoopwiseMacApp: App {
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1440, height: 900)
 
+        // The phase plan: a resizable window, drills on the left, the grid filling the rest.
+        WindowGroup(id: GuidePhaseGridWindow.id, for: GuidePhaseGridTarget.self) { $target in
+            Group {
+                if let target { GuidePhaseGridMac(target: target) } else { EmptyView() }
+            }
+            .environmentObject(data)
+            .environmentObject(language)
+            .modelContainer(data.modelContainer)
+            .id(language.currentLanguage)
+        }
+        .defaultSize(width: 1280, height: 840)
+        .windowResizability(.contentMinSize)
+
         // The Coach board: one window, kept as it is left (SPEC.md §4.15).
         Window(tr("Keyboard Shortcuts", "键盘快捷键"), id: ShortcutsWindow.id) {
             ShortcutsWindow()

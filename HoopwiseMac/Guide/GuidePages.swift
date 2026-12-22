@@ -339,6 +339,7 @@ struct GuidePhasePage: View {
     let phase: Guide.Phase
     let openSkill: (GuideRung) -> Void
     let print: () -> Void
+    var plan: (() -> Void)? = nil
     private let g = Guide.shared
     private var age: String { pathway.age }
 
@@ -355,7 +356,14 @@ struct GuidePhasePage: View {
                     if phase.entryTest == true || phase.exitTest == true {
                         Label(testLine, systemImage: "checklist").font(.callout.weight(.semibold)).foregroundStyle(.orange)
                     }
-                    Button(tr("Phase Sheet…", "阶段计划单…"), action: print).padding(.top, 4)
+                    HStack {
+                        if let plan {
+                            Button(tr("Phase Plan…", "阶段计划…"), action: plan)
+                                .accessibilityIdentifier("guide.phasePlan")
+                        }
+                        Button(tr("Phase Sheet…", "阶段计划单…"), action: print)
+                    }
+                    .padding(.top, 4)
                 }
                 block(0, "routine", lead: tr("Every session: skills already learned, at the step the group has reached.",
                                              "每节课都练：已经学过的技能，按全组所在的那一步。")) {

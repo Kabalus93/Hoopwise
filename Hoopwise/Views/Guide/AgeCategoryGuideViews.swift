@@ -263,6 +263,7 @@ struct AgeCategoryScreen: View {
     let categoryId: UUID
     @State private var editing = false
     @State private var weeklyAge: String?
+    @State private var phasePlanAge: String?
 
     private struct WeeklyAge: Identifiable { let id: String }
 
@@ -300,6 +301,10 @@ struct AgeCategoryScreen: View {
                         Label(zhGuide ? "分享每周训练单" : "Share weekly sheet", systemImage: "square.and.arrow.up")
                     }
                     .accessibilityIdentifier("ageCategory.weeklySheet")
+                    Button { phasePlanAge = age } label: {
+                        Label(zhGuide ? "分享阶段计划" : "Share phase plan", systemImage: "square.grid.3x3")
+                    }
+                    .accessibilityIdentifier("ageCategory.phasePlan")
                 }
             }
             ToolbarItem(placement: .primaryAction) {
@@ -312,6 +317,10 @@ struct AgeCategoryScreen: View {
         }
         .sheet(item: Binding(get: { weeklyAge.map(WeeklyAge.init) }, set: { weeklyAge = $0?.id })) { w in
             GuideWeeklySheetShare(age: w.id).environmentObject(dataManager)
+        }
+        .sheet(item: Binding(get: { phasePlanAge.map(WeeklyAge.init) }, set: { phasePlanAge = $0?.id })) { w in
+            GuidePhaseGridShare(target: GuidePhaseGridTarget(age: w.id, track: "C", phase: 1, programId: nil))
+                .environmentObject(dataManager)
         }
         .onChange(of: category == nil) { _, gone in if gone { dismiss() } }
         .filmRoomPage()
@@ -589,9 +598,11 @@ struct GuidePathwayScreen: View {
 // MARK: - A phase: one session, block by block
 
 struct GuidePhaseScreen: View {
+    @EnvironmentObject private var dataManager: DataManager
     let pathway: Guide.Pathway
     let phase: Guide.Phase
     @State private var showingSheet = false
+    @State private var showingGrid = false
     private let g = Guide.shared
     private var age: String { pathway.age }
 
@@ -608,12 +619,19 @@ struct GuidePhaseScreen: View {
                     if phase.entryTest == true || phase.exitTest == true {
                         Label(testLine, systemImage: "checklist").font(.footnote.weight(.semibold)).foregroundStyle(.orange)
                     }
-                    Button { showingSheet = true } label: {
-                        Label(zhGuide ? "阶段计划单（可打印）" : "Phase sheet (printable)", systemImage: "doc.richtext")
+                    HStack {
+                        Button { showingGrid = true } label: {
+                            Label(zhGuide ? "阶段计划" : "Phase plan", systemImage: "square.grid.3x3")
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("guidePhase.grid")
+                        Button { showingSheet = true } label: {
+                            Label(zhGuide ? "阶段计划单（可打印）" : "Phase sheet (printable)", systemImage: "doc.richtext")
+                        }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("guidePhase.sheet")
                     }
-                    .buttonStyle(.bordered)
                     .padding(.top, 4)
-                    .accessibilityIdentifier("guidePhase.sheet")
                 }
                 .guideCard()
 
@@ -673,6 +691,11 @@ struct GuidePhaseScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showingSheet) {
             GuidePhaseSheetShare(pathway: pathway, phase: phase.phase)
+        }
+        .sheet(isPresented: $showingGrid) {
+            GuidePhaseGridScreen(target: GuidePhaseGridTarget(age: pathway.age, track: pathway.track,
+                                                              phase: phase.phase, programId: nil))
+                .environmentObject(dataManager)
         }
         .filmRoomPage()
         .accessibilityIdentifier("guidePhase.screen")

@@ -193,6 +193,10 @@ enum PaletteActions {
                   detail: "HoopWise", symbol: "gearshape", shortcut: "⌘,", route: nil) {
                 MacSettingsOpener.open()
             },
+            .init(id: "action.phasePlan", kind: .action, title: tr("Phase Plan", "阶段计划"),
+                  detail: tr("Window", "窗口"), symbol: "square.grid.3x3", shortcut: "⇧⌘P", route: nil) {
+                GuidePhaseGridWindow.openPreferred(data: DataManager.shared)
+            },
         ]
     }
 }

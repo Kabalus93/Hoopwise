@@ -521,15 +521,16 @@ struct GuideActivityPage: View {
 @MainActor
 enum GuideSheetRenderer {
     nonisolated static let pageSize = CGSize(width: 595, height: 842)
+    nonisolated static let landscapeSize = CGSize(width: 842, height: 595)
 
-    static func pdf(_ pages: [AnyView]) -> Data {
-        let bounds = CGRect(origin: .zero, size: pageSize)
+    static func pdf(_ pages: [AnyView], size: CGSize = pageSize) -> Data {
+        let bounds = CGRect(origin: .zero, size: size)
         #if canImport(UIKit)
         return UIGraphicsPDFRenderer(bounds: bounds).pdfData { ctx in
             for page in pages {
                 ctx.beginPage()
                 let renderer = ImageRenderer(content: page)
-                renderer.proposedSize = ProposedViewSize(pageSize)
+                renderer.proposedSize = ProposedViewSize(size)
                 let cg = ctx.cgContext
                 renderer.render { size, draw in
                     cg.saveGState()
@@ -548,7 +549,7 @@ enum GuideSheetRenderer {
               let cg = CGContext(consumer: consumer, mediaBox: &box, nil) else { return Data() }
         for page in pages {
             let renderer = ImageRenderer(content: page)
-            renderer.proposedSize = ProposedViewSize(pageSize)
+            renderer.proposedSize = ProposedViewSize(size)
             cg.beginPDFPage(nil)
             renderer.render { _, draw in draw(cg) }
             cg.endPDFPage()

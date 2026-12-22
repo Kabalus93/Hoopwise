@@ -23,6 +23,7 @@ struct ShortcutsWindow: View {
                 Item(keys: "⌘T", what: tr("New Tab", "新建标签页")),
                 Item(keys: "⌘R", what: tr("Reload Data", "重新载入数据")),
                 Item(keys: "⌘K", what: tr("Search Everything…", "搜索全部…")),
+                Item(keys: "⇧⌘P", what: tr("Phase Plan", "阶段计划")),
                 Item(keys: "⇧⌘B", what: tr("Coach Board", "教练板")),
                 Item(keys: "⌘,", what: tr("Settings…", "设置…")),
                 Item(keys: "⌘/", what: tr("Keyboard Shortcuts", "键盘快捷键")),

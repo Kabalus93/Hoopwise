@@ -291,7 +291,9 @@ struct ParentGuideWordingSheet: View {
         for phase in phases {
             let key = phase.id.uuidString
             titleDrafts[key] = notes.phaseTitles[key] ?? phase.title
-            summaryDrafts[key] = notes.phaseSummaries[key] ?? (phase.description ?? "")
+            let zh = LocalizationManager.shared.currentLanguage == .chinese
+            summaryDrafts[key] = notes.phaseSummaries[key]
+                ?? ProgramGuideDocument.defaultPhaseSummary(for: phase, program: program, isChinese: zh)
         }
     }
 
@@ -306,7 +308,9 @@ struct ParentGuideWordingSheet: View {
             let title = trimmed(titleDrafts[key] ?? "")
             if !title.isEmpty && title != trimmed(phase.title) { titles[key] = title }
             let summary = trimmed(summaryDrafts[key] ?? "")
-            if !summary.isEmpty && summary != trimmed(phase.description ?? "") { summaries[key] = summary }
+            let zh = LocalizationManager.shared.currentLanguage == .chinese
+            let fallback = trimmed(ProgramGuideDocument.defaultPhaseSummary(for: phase, program: program, isChinese: zh))
+            if !summary.isEmpty && summary != fallback { summaries[key] = summary }
         }
         result.phaseTitles = titles
         result.phaseSummaries = summaries

@@ -28,6 +28,12 @@ struct Sidebar: View {
                 }
             }
             Section(tr("Tools", "工具")) {
+                Button { GuidePhaseGridWindow.openPreferred(data: data) } label: {
+                    Label(tr("Phase Plan", "阶段计划"), systemImage: "square.grid.3x3")
+                }
+                .buttonStyle(.plain)
+                .help(tr("Plan a Guide phase as a grid of every session", "把指南的一个阶段排成每一节课的计划表"))
+                .accessibilityIdentifier("sidebar.phasePlan")
                 Button { openWindow(id: CoachBoardWindow.id) } label: {
                     Label(tr("Coach Board", "战术板"), systemImage: "rectangle.on.rectangle.angled")
                 }

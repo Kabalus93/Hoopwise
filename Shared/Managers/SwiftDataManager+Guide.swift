@@ -91,8 +91,12 @@ extension SwiftDataManager {
             guard mayWrite else { result.keptPlanned += 1; continue }
             guard let plan = GuideFill.plan(pathway: pathway, phase: phase, session: number,
                                             state: guide.state, library: library) else { continue }
+            let resolved = GuidePhaseGrid.sessionDrills(pathway: pathway, phase: phase, session: number,
+                                                        state: guide.state, programId: programId,
+                                                        library: library, coachDrills: drills)
             let next = GuideCurriculum.applying(plan, pathway: pathway, to: c,
-                                                calendarTest: calendar.contains(session.id))
+                                                calendarTest: calendar.contains(session.id),
+                                                drills: resolved)
             result.emptyPlaces += plan.emptyCount
             guard next != c else { result.filled += 1; continue }
             stored.curriculum = next

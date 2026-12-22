@@ -122,8 +122,14 @@ struct ClassGuideBlock: View {
                 ProgressView(value: Double(min(held, total)), total: Double(total)).frame(maxWidth: 360)
             }
             Spacer()
-            Button(tr("Phase Sheet…", "阶段计划单…")) { openPhaseSheet() }
-                .accessibilityIdentifier("guide.phaseSheet")
+            VStack(alignment: .trailing, spacing: 6) {
+                Button(tr("Phase Plan", "阶段计划")) {
+                    GuidePhaseGridWindow.open(GuidePhaseGridTarget(age: guide.age, track: guide.track, phase: guide.phase, programId: program.id))
+                }
+                .accessibilityIdentifier("guide.phaseGrid")
+                Button(tr("Phase Sheet…", "阶段计划单…")) { openPhaseSheet() }
+                    .accessibilityIdentifier("guide.phaseSheet")
+            }
         }
         let rows = GuideFill.seriesRows(pathway: pathway, phase: guide.phase, state: guide.state, library: ActivityLibrary.shared.items)
         if !rows.isEmpty {

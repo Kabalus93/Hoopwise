@@ -75,6 +75,8 @@ struct HoopwiseCommands: Commands {
         // VIEW ▸ the calendar's scale (enabled with the calendar in front).
         CommandGroup(after: .toolbar) {
             Divider()
+            Button(tr("Phase Plan", "阶段计划")) { GuidePhaseGridWindow.openPreferred(data: data) }
+                .keyboardShortcut("p", modifiers: [.command, .shift])
             Button(tr("Coach Board", "战术板")) { openWindow(id: CoachBoardWindow.id) }
                 .keyboardShortcut("b", modifiers: [.command, .shift])
             Divider()

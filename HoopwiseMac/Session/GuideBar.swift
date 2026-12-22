@@ -39,6 +39,12 @@ struct GuideBar: View {
                     .help(hasChecks ? tr("Take the phase checks out of this session", "把阶段测试移出这节课")
                                     : tr("Put the phase checks in this session (a test day)", "把阶段测试加入这节课（测试日）"))
             }
+            Button(tr("Phase Plan", "阶段计划")) {
+                GuidePhaseGridWindow.open(GuidePhaseGridTarget(age: context.age, track: context.pathway.track,
+                                                               phase: context.ref.phase, programId: context.programId))
+            }
+            .help(tr("This phase as a grid of every session and stage", "这个阶段每一节课、每一部分的计划表"))
+            .accessibilityIdentifier("guide.phasePlan")
             Button(tr("Session Sheet…", "课程单…")) { openSessionSheet() }
                 .help(tr("This session as printable A4 pages: the blocks at a glance, then a page for each activity", "这节课的 A4 课程单：先看三部分，再每个活动一页"))
                 .accessibilityIdentifier("guide.sessionSheet")
