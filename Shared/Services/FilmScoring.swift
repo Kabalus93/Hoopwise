@@ -38,6 +38,33 @@ nonisolated struct FilmScoreRecord: Codable, Hashable, Sendable {
     var pad: [PadPoints] = []
     var continuousTimeline: Bool?
 
+    /// Keep the scored block intact. Earlier takes move the video origin back,
+    /// so existing event dates still point to exactly the same frames.
+    func extended(from original: FilmSequence?, to timeline: FilmSequence) -> Self? {
+        guard timeline.liveGame == nil, original?.liveGame == nil,
+              original?.id == nil || original?.id == filmId,
+              !((continuousTimeline == true) && original == nil),
+              Set(timeline.parts.map(\.source)).count == timeline.parts.count,
+              timeline.parts.allSatisfy({ $0.duration.isFinite && $0.duration > 0 }),
+              let index = timeline.parts.firstIndex(where: { $0.source == (original?.parts.first?.source ?? filmId) })
+        else { return nil }
+        if let original {
+            guard !original.parts.isEmpty, timeline.parts[index...].starts(with: original.parts) else { return nil }
+        }
+        let shift = timeline.parts.prefix(index).reduce(0.0) { $0 + $1.duration }
+        var result = self
+        result.filmId = timeline.id
+        result.continuousTimeline = true
+        result.start = start.addingTimeInterval(-shift)
+        for i in clock.indices {
+            result.clock[i].from += shift
+            result.clock[i].to = clock[i].to.map { $0 + shift }
+        }
+        for i in subs.indices { result.subs[i].time += shift }
+        for i in pad.indices { result.pad[i].time += shift }
+        return result
+    }
+
     nonisolated struct ClockRun: Codable, Hashable, Sendable {
         var from: Double
         /// Nil = still running (until it is stopped).

@@ -23,7 +23,11 @@ struct SessionMediaPane: View {
     @State private var opened: Opened?
     /// Score a game from film (18 Dec 2026): pick the film and the game;
     /// a new game is set up first.
-    @State private var startingFilmScore = false
+    private struct ScoreRequest: Identifiable {
+        let id = UUID()
+        let game: UUID?
+    }
+    @State private var scoreRequest: ScoreRequest?
     @State private var newGameFilm: UUID?
 
     struct Opened: Identifiable {
@@ -90,8 +94,8 @@ struct SessionMediaPane: View {
                       "录像仍在“照片”中。数据默认保留；删除数据会改变比分和球员数据。编辑 ▸ 撤销可全部放回。"))
         }
         .sheet(item: $opened) { o in VaultItemPage(studentId: o.student, entry: o.entry).environmentObject(data) }
-        .sheet(isPresented: $startingFilmScore) {
-            ScoreFilmSetup(session: session, initial: nil) { filmId, gameId in
+        .sheet(item: $scoreRequest) { request in
+            ScoreFilmSetup(session: session, initial: nil, initialGame: request.game) { filmId, gameId in
                 if let gameId { openFilmScore(filmId: filmId, gameId: gameId) } else { newGameFilm = filmId }
             }
             .environmentObject(data)
@@ -170,7 +174,7 @@ struct SessionMediaPane: View {
             HStack {
                 Text(tr("Score from Film", "从录像记分")).font(.title3)
                 Spacer()
-                Button(tr("Score a Game from Film…", "从录像记一场比赛…")) { startingFilmScore = true }
+                Button(tr("Score a Game from Film…", "从录像记一场比赛…")) { scoreRequest = ScoreRequest(game: nil) }
                     .controlSize(.small)
                     .accessibilityIdentifier("media.filmScore")
             }
@@ -181,6 +185,10 @@ struct SessionMediaPane: View {
                     Text(g.teams.map { "\(GameTeam.localizedColorName($0.name)) \(g.score(for: $0.id))" }.joined(separator: " – "))
                         .foregroundStyle(.secondary)
                     Spacer()
+                    Button(tr("Add recordings…", "添加录像…")) {
+                        scoreRequest = ScoreRequest(game: g.id)
+                    }
+                    .accessibilityIdentifier("media.filmScore.addRecordings")
                     Button(g.status == .completed ? tr("Edit", "修改") : tr("Continue", "继续")) {
                         if let f = g.film { openFilmScore(filmId: f.filmId, gameId: g.id) }
                     }
@@ -199,7 +207,7 @@ struct SessionMediaPane: View {
               let game = created ?? data.sessionEvents.first(where: { $0.id == session.id })?.games.first(where: { $0.id == gameId })
         else { return }
         if game.film?.filmId != filmId {
-            let begun = FilmScoring.begin(game, filmId: filmId, start: film.game?.effectiveStart ?? session.startTime, continuous: film.game?.sequence != nil)
+            guard let begun = data.gameForScoring(game, on: film) else { return }
             data.updateSessionGame(inSessionId: session.id, game: begun)
         }
         openWindow(value: MacRoute.filmScore(session: session.id, game: gameId, film: filmId))

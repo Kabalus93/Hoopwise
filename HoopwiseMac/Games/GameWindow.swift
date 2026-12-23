@@ -16,6 +16,11 @@ import Combine
 // Space = clock, ⌘Z = undo, Esc cancels.
 
 struct GameWindow: View {
+    // Each open board owns a batched writer. Never rebind footage underneath it.
+    private static var boards: [UUID: Set<UUID>] = [:]
+    @State private var boardID = UUID()
+    static func isOpen(_ id: UUID) -> Bool { boards[id]?.isEmpty == false }
+
     @EnvironmentObject private var data: DataManager
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openWindow) private var openWindow
@@ -56,7 +61,10 @@ struct GameWindow: View {
             }
         }
         .frame(minWidth: 900, minHeight: 600)
-        .onAppear(perform: load)
+        .onAppear {
+            Self.boards[gameId, default: []].insert(boardID)
+            load()
+        }
         // A game written a moment ago (set up, then opened on its film) may
         // reach the store's lists a beat after the window opens.
         .task {
@@ -65,7 +73,12 @@ struct GameWindow: View {
                 load()
             }
         }
-        .onDisappear { live?.flush(); playback.stop() }
+        .onDisappear {
+            live?.flush()
+            playback.stop()
+            Self.boards[gameId]?.remove(boardID)
+            if Self.boards[gameId]?.isEmpty == true { Self.boards[gameId] = nil }
+        }
         .onChange(of: playback.time) { _, t in live?.setFilmTime(t) }
         .task(id: "\(filmId?.uuidString ?? "")-\(retry)") {
             guard let filmId, let film = data.studyFilm(filmId), let asset = await footage.load(film) else { return }
@@ -80,6 +93,7 @@ struct GameWindow: View {
         guard live == nil,
               let session = data.sessionEvents.first(where: { $0.id == sessionId }),
               let game = session.games.first(where: { $0.id == gameId }) else { return }
+        if let filmId, game.film?.filmId != filmId { return }
         let made = MacLiveGame(game: game, sessionId: sessionId, data: data)
         if filmId != nil, game.film?.filmId == filmId { made.startFilm() }
         live = made

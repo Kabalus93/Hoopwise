@@ -434,8 +434,10 @@ struct ScoreFilmSetup: View {
     @Environment(\.dismiss) private var dismiss
     let session: SessionEvent
     let initial: UUID?
+    var initialGame: UUID? = nil
     let start: (UUID, UUID?) -> Void
     @State private var selected = Set<UUID>()
+    @State private var choseRecordings = false
     @State private var gameID: UUID?
     @State private var preview = false
     @State private var anchor: UUID?
@@ -460,6 +462,19 @@ struct ScoreFilmSetup: View {
     private var game: SessionGame? { session.games.first { $0.id == gameID } }
     private var events: [GameStatAction] { (game?.events ?? []).sorted { $0.at < $1.at } }
     private var resume: UUID? { game?.film?.filmId }
+    private var original: StudyFilm? { resume.flatMap { data.studyFilm($0) } }
+    private var required: Set<UUID> {
+        guard let resume else { return [] }
+        return Set(original?.game?.sequence?.parts.map(\.source) ?? [resume])
+    }
+    private var extending: Bool { resume != nil && !selected.subtracting(required).isEmpty }
+
+    private func resetSelection() {
+        if resume != nil { selected = required }
+        else if let id = initial, films.contains(where: { $0.id == id }) { selected = [id] }
+        else { selected = [] }
+    }
+
     private var live: Bool {
         guard let game, game.film == nil else { return false }
         return !events.isEmpty || !game.playerStats.isEmpty || game.teamScores.values.contains { $0 != 0 }
@@ -484,7 +499,7 @@ struct ScoreFilmSetup: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(zh ? "从录像记分" : "Score from film").font(.title2.bold())
-            Picker(zh ? "比赛" : "Game", selection: $gameID) {
+            Picker(zh ? "记分目标" : "Score for", selection: $gameID) {
                 Text(zh ? "新建比赛" : "Set up a new game").tag(nil as UUID?)
                 ForEach(session.games.filter { !$0.gameType.isIndividual }) { g in
                     Text(gameLabel(g)).tag(Optional(g.id))
@@ -493,13 +508,14 @@ struct ScoreFilmSetup: View {
             Divider()
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    if let resume {
-                        Text(data.studyFilm(resume)?.title ?? (zh ? "找不到原录像" : "Original timeline unavailable"))
-                        Text(zh ? "继续使用原时间线和记分记录。" : "Continue with the original timeline and saved score.").foregroundStyle(.secondary)
-                    } else {
-                        sources
-                        if live { syncOptions }
+                    if resume != nil {
+                        Text(original == nil
+                             ? (zh ? "找不到原录像" : "Original timeline unavailable")
+                             : (zh ? "已记分的录像已锁定。可在前后添加录像，保留原比分。" : "Scored recordings are locked. Add earlier or later recordings to keep the saved score."))
+                            .font(.callout).foregroundStyle(.secondary)
                     }
+                    sources
+                    if live { syncOptions }
                     if let error { Text(error).foregroundStyle(.red) }
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }.disabled(preparing)
@@ -510,7 +526,7 @@ struct ScoreFilmSetup: View {
                 if preparing { ProgressView().controlSize(.small) }
                 Button(actionTitle) { Task { await proceed() } }.disabled(preparing)
                     .buttonStyle(.borderedProminent)
-                    .disabled(resume.map { data.studyFilm($0) == nil } ?? (chosen.isEmpty || offset == nil || (live && linkedCount == 0)))
+                    .disabled((resume != nil && original == nil) || selected.isEmpty || offset == nil || (live && linkedCount == 0))
                     .accessibilityIdentifier("filmScore.newGame")
             }
         }
@@ -520,10 +536,21 @@ struct ScoreFilmSetup: View {
             ScoreSyncPreview(parts: chosen.map { FilmSourcePart(source: $0.id, media: $0.media, duration: $0.duration) }, seconds: $seconds)
         }
         .onAppear {
-            if selected.isEmpty, let id = initial ?? films.first?.id { selected.insert(id) }
+            if gameID == nil && selected.isEmpty {
+                gameID = initialGame
+                resetSelection()
+            }
         }
-        .onChange(of: gameID) { _, _ in anchor = nil; seconds = ""; error = nil }
-        .onChange(of: selected) { _, _ in seconds = "" }
+        .onChange(of: gameID) { old, _ in
+            if session.games.first(where: { $0.id == old })?.film != nil {
+                choseRecordings = false
+                resetSelection()
+            } else if resume != nil {
+                if choseRecordings { selected.formUnion(required) } else { resetSelection() }
+            }
+            anchor = nil; seconds = ""; error = nil
+        }
+        .onChange(of: selected) { _, _ in seconds = ""; error = nil }
         .onChange(of: anchor) { _, _ in seconds = "" }
         .onChange(of: picked) { _, items in
             guard !items.isEmpty else { return }
@@ -549,12 +576,35 @@ struct ScoreFilmSetup: View {
                 Button(zh ? "文件" : "Files") { files = true }.accessibilityIdentifier("filmScore.pickFile")
             }
             Text(zh ? "按拍摄时间拼接，自动跳过停录时段。请选择同一机位的连续录像。" : "Select successive recordings from one camera. Breaks are skipped.").font(.callout).foregroundStyle(.secondary)
+            let all = Set(films.map(\.id))
+            if !all.isEmpty {
+                HStack {
+                    Text(zh ? "已选 \(chosen.count) / \(films.count)" : "\(chosen.count) of \(films.count) selected")
+                        .font(.subheadline.monospacedDigit())
+                    Spacer()
+                    Button(zh ? "全选录像" : "Select all recordings") {
+                        choseRecordings = true
+                        selected = all.union(required)
+                    }
+                        .disabled(all.isSubset(of: selected))
+                        .accessibilityIdentifier("filmScore.selectAll")
+                    Button(zh ? "重置" : "Reset") {
+                        choseRecordings = false
+                        selected = required
+                    }.disabled(selected == required)
+                }.buttonStyle(.bordered)
+            }
             ForEach(films) { film in
+                let locked = required.contains(film.id)
+                let checked = selected.contains(film.id)
                 Button {
-                    if !selected.insert(film.id).inserted { selected.remove(film.id) }
+                    choseRecordings = true
+                    if checked { selected.remove(film.id) } else { selected.insert(film.id) }
                 } label: {
                     HStack {
-                        Image(systemName: selected.contains(film.id) ? "checkmark.circle.fill" : "circle").foregroundStyle(Color.accentColor)
+                        Image(systemName: checked ? "checkmark.square.fill" : "square")
+                            .font(.title3).foregroundStyle(Color.accentColor)
+                        if locked { Image(systemName: "lock.fill").font(.caption) }
                         VStack(alignment: .leading) {
                             Text(film.title).lineLimit(2)
                             Text((film.game?.start ?? film.createdAt).formatted(date: .abbreviated, time: .standard))
@@ -564,8 +614,11 @@ struct ScoreFilmSetup: View {
                         Text(FilmStudy.length(film.duration)).monospacedDigit()
                     }.padding(9).background(.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 9)).contentShape(Rectangle())
                 }.buttonStyle(.plain)
+                    .disabled(locked)
+                    .accessibilityAddTraits(checked ? .isSelected : [])
+                    .accessibilityIdentifier("filmScore.recording.\(film.id)")
             }
-            Text((zh ? "已选 \(chosen.count) 段" : "\(chosen.count) selected") + " · " + FilmStudy.length(plan.duration)).font(.headline)
+            Text((zh ? "时间线" : "Timeline") + " · " + FilmStudy.length(plan.duration)).font(.headline)
             if !plan.joins.isEmpty {
                 Text((zh ? "分段起点 " : "Part starts at ") + plan.joins.map { FilmStudy.label($0) }.joined(separator: " · ")).font(.caption)
             }
@@ -592,6 +645,7 @@ struct ScoreFilmSetup: View {
         }
     }
     private var actionTitle: String {
+        if extending { return zh ? "添加录像并继续" : "Add recordings & resume" }
         if resume != nil { return zh ? "继续记分" : "Resume game" }
         if live { return zh ? "关联并复盘" : "Link & review" }
         return game == nil ? (zh ? "设置队伍" : "Set up teams") : (zh ? "开始记分" : "Start scoring")
@@ -622,6 +676,7 @@ struct ScoreFilmSetup: View {
     }
 
     private func include(_ media: VaultPhoto, _ date: Date?, _ duration: Double) {
+        choseRecordings = true
         if let match = films.first(where: { $0.media.sameAsset(as: media) }) { selected.insert(match.id); return }
         let id = data.fileGameFilm(media: media, sessionId: session.id, start: date ?? session.startTime,
                                    duration: duration, angle: GameCameraAngle(mount: .handheld, confirmed: true),
@@ -630,10 +685,13 @@ struct ScoreFilmSetup: View {
     }
 
     private func proceed() async {
-        if let resume { dismiss(); start(resume, gameID); return }
+        if let resume, !extending { dismiss(); start(resume, gameID); return }
         error = nil
         let list = chosen
-        guard let first = list.first, let info = first.game, list.count == selected.count else { return }
+        guard let first = list.first, let info = first.game, list.count == selected.count else {
+            error = zh ? "缺少原录像。" : "A required recording is missing. Restore the original to extend this game."
+            return
+        }
         guard list.allSatisfy({ $0.duration.isFinite && $0.duration > 0 }) else {
             error = zh ? "请先打开时长未知的录像。" : "Open recordings with unknown duration first."
             return
@@ -652,6 +710,10 @@ struct ScoreFilmSetup: View {
         }
         var sequence = plan
         sequence.correction = offset ?? 0
+        if extending, game?.film?.extended(from: original?.game?.sequence, to: sequence) == nil {
+            error = zh ? "请保留原录像的顺序和时长，仅在前后添加。" : "Keep the scored recordings together and unchanged. Add takes before or after them."
+            return
+        }
         let overlapping = zip(sequence.parts, sequence.parts.dropFirst()).contains { a, b in
             b.date.timeIntervalSince(a.date) < a.duration - 1
         }
@@ -666,6 +728,12 @@ struct ScoreFilmSetup: View {
         do { _ = try await FilmFiles.joined(media.parts ?? [], localOnly: false, progress: { _ in }) }
         catch { self.error = error.localizedDescription; return }
         guard !cancelled else { return }
+        #if os(macOS)
+        if extending, let gameID, GameWindow.isOpen(gameID) {
+            error = zh ? "请先关闭该场比赛的记分窗口，再添加录像。" : "Close this game’s scoring window to save its latest plays, then try again."
+            return
+        }
+        #endif
         let existing = data.gameAngles(ofSession: session.id).first { $0.game?.sequence?.parts == sequence.parts && $0.game?.sequence?.liveGame == sequence.liveGame && $0.game?.sequence?.correction == sequence.correction }
         let id: UUID
         if let existing { id = existing.id }

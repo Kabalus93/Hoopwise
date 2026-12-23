@@ -159,3 +159,34 @@ extension FilmScoringTests {
         XCTAssertEqual(try JSONDecoder().decode(GameFilmInfo.self, from: JSONEncoder().encode(info)).sequence, sequence)
     }
 }
+
+extension FilmScoringTests {
+    func testExtendAnExistingScoreToFourRecordings() throws {
+        var g = FilmScoring.logging(basket(c, white), at: 12, basketValue: 2, to: game())
+        var old = try XCTUnwrap(g.film)
+        old.clock = [.init(from: 4, to: 24)]
+        old.subs = [.init(time: 18, team: blue, playerIn: bench, playerOut: b)]
+        let parts: [FilmSequence.Part] = [
+            .init(source: UUID(), date: start.addingTimeInterval(-99), duration: 95),
+            .init(source: old.filmId, date: start, duration: 608),
+            .init(source: UUID(), date: start.addingTimeInterval(612), duration: 276),
+            .init(source: UUID(), date: start.addingTimeInterval(1033), duration: 345)
+        ]
+        let all = FilmSequence(id: UUID(), parts: parts)
+        let updated = try XCTUnwrap(old.extended(from: nil, to: all))
+        XCTAssertEqual(all.duration, 1324)
+        XCTAssertEqual(all.joins, [95, 703, 979])
+        XCTAssertEqual(updated.clock, [.init(from: 99, to: 119)])
+        XCTAssertEqual(updated.subs.first?.time, 113)
+        g.film = updated
+        XCTAssertEqual(FilmScoring.state(g, at: 106).score(for: white), 0)
+        XCTAssertEqual(FilmScoring.state(g, at: 108).score(for: white), 2)
+        XCTAssertEqual(FilmScoring.rebuilt(g).score(for: white), 2)
+        XCTAssertEqual(FilmScoring.rebuilt(g).events?.count, 1)
+        let middle = FilmSequence(id: UUID(), parts: Array(parts[1...2]))
+        let partial = try XCTUnwrap(old.extended(from: nil, to: middle))
+        XCTAssertEqual(partial.extended(from: middle, to: all), updated)
+        XCTAssertNil(updated.extended(from: all, to: middle))
+        XCTAssertNil(old.extended(from: nil, to: .init(id: UUID(), parts: parts + parts)))
+    }
+}

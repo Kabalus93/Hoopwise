@@ -3539,8 +3539,8 @@ struct FlightySessionPageView: View {
         guard let index = session.games.firstIndex(where: { $0.id == gameId }),
               let film = dataManager.studyFilm(filmId) else { return }
         if session.games[index].film?.filmId != filmId {
-            let start = film.game?.effectiveStart ?? session.startTime
-            session.games[index] = FilmScoring.begin(session.games[index], filmId: filmId, start: start, continuous: film.game?.sequence != nil)
+            guard let updated = dataManager.gameForScoring(session.games[index], on: film) else { return }
+            session.games[index] = updated
             dataManager.updateSessionGame(inSessionId: session.id, game: session.games[index])
         }
         filmScoring = FilmScoringTarget(filmId: filmId, gameId: gameId)

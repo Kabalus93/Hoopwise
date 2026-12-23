@@ -8,6 +8,23 @@ import SwiftData
 // Study's reels and copies — never around them.
 extension SwiftDataManager {
 
+    /// Reuse the ledger when extending a film score. Beginning again would
+    /// replace its starting lineups, substitutions, clock and opponent points.
+    func gameForScoring(_ game: SessionGame, on film: StudyFilm) -> SessionGame? {
+        guard let info = film.game else { return nil }
+        guard let record = game.film else {
+            return FilmScoring.begin(game, filmId: film.id, start: info.effectiveStart, continuous: info.sequence != nil)
+        }
+        if record.filmId == film.id { return game }
+        guard let source = studyFilm(record.filmId), let timeline = info.sequence,
+              source.game?.sessionId == info.sessionId, timeline.id == film.id,
+              let updated = record.extended(from: source.game?.sequence, to: timeline) else { return nil }
+        var result = game
+        result.film = updated
+        result.updatedAt = Date()
+        return result
+    }
+
     /// The games of the session a film filmed.
     func games(of film: StudyFilm) -> [SessionGame] {
         guard let id = film.game?.sessionId else { return [] }
