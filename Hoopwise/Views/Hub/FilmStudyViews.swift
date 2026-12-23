@@ -3,12 +3,6 @@ import SwiftData
 import PhotosUI
 import Photos
 
-// FILM STUDY ON SCREEN (10 Dec 2026, Luther — Models/FilmStudy.swift). The
-// home: the films to cut (tap one to start cutting), what was filed last, and
-// on the right "where your clips live" — Players (the studied players, as
-// Player Study built them) · Athletes · Plays · Drills. Hub → Training and,
-// on the Mac, the sidebar's Film Study place open it.
-
 private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
 /// The parts of "where your clips live".
@@ -33,14 +27,10 @@ struct FilmStudyScreen: View {
     @State private var opened: StudyFilm?
     @State private var openedReel: StudyReel?
     @State private var access = PhotoVault.hasAccess
-    @State private var width: CGFloat = 0
+    @State private var renamingFilm: StudyFilm?
 
-    /// The home in three parts, one thing to look at each (19 Dec 2026,
-    /// Luther: "such a mess, overwhelming … don't know where to look —
-    /// rethink it"): GAMES — one card a game, however many cameras filmed
-    /// it; REELS; FILED — where the clips live. Every other film (practice,
-    /// reference, a player) sits under Games as OTHER FILM.
-    @AppStorage("film.home.part") private var partRaw = FilmHomePart.games.rawValue
+    @AppStorage("film.home.section") private var partRaw = FilmHomePart.games.rawValue
+    @State private var archive = false
     private var part: FilmHomePart { FilmHomePart(rawValue: partRaw) ?? .games }
 
     var body: some View {
@@ -55,9 +45,19 @@ struct FilmStudyScreen: View {
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier("film.home.part")
                 switch part {
-                case .games: gamesPart(films)
-                case .reels: reelsPart
-                case .filed: FilmPlacesPanel()
+                case .games:
+                    HStack {
+                        sectionHeader(archive ? (isChinese ? "全部录像" : "All recordings") : (isChinese ? "最近录像" : "Recent films"))
+                        Spacer()
+                        Button(archive ? (isChinese ? "最近" : "Recent") : (isChinese ? "全部录像与剪辑" : "All films & reels")) { archive.toggle() }
+                    }
+                    gamesPart(films)
+                    if archive {
+                        reelsPart
+                        DisclosureGroup(isChinese ? "已归档片段" : "Filed clips") { FilmPlacesPanel() }
+                    }
+                case .players: FilmPlacesPanel(destination: .players)
+                case .plays: FilmPlacesPanel(destination: .plays)
                 }
             }
             .padding(.horizontal, 20)
@@ -65,7 +65,7 @@ struct FilmStudyScreen: View {
             .frame(maxWidth: 1100, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        .modifier(FilmRename(film: $renamingFilm))
         .filmRoomPage()
         .navigationTitle(isChinese ? "录像研究" : "Film Study")
         .toolbar {
@@ -116,64 +116,36 @@ struct FilmStudyScreen: View {
 
     private var columns: [GridItem] { [GridItem(.adaptive(minimum: 230), spacing: 16, alignment: .top)] }
 
-    /// A game: its session and every camera's film of it.
-    private struct GameGroup: Identifiable {
-        let id: UUID
-        let films: [StudyFilm]
-        let date: Date
-    }
-
-    private func games(_ films: [StudyFilm]) -> [GameGroup] {
-        let byGame = Dictionary(grouping: films.filter { $0.game != nil }, by: { $0.game!.sessionId })
-        return byGame.map { id, list in
-            let session = dataManager.sessionEvents.first { $0.id == id }
-            let date = session?.startTime ?? list.compactMap { $0.game?.start }.min() ?? list[0].createdAt
-            return GameGroup(id: id, films: GameAngles.films(list, session: id), date: date)
-        }
-        .sorted { $0.date > $1.date }
-    }
-
     @ViewBuilder
     private func gamesPart(_ films: [StudyFilm]) -> some View {
-        let groups = games(films)
-        let others = films.filter { $0.game == nil }.sorted { $0.createdAt > $1.createdAt }
+        let groups = FilmLibraryGroup.grouped(films, sessions: dataManager.sessionEvents)
         if films.isEmpty {
             emptyFilms
         } else {
-            if !groups.isEmpty {
-                LazyVGrid(columns: columns, spacing: 18) {
-                    ForEach(groups) { group in
-                        Button { if let main = group.films.first { opened = main } } label: {
+            LazyVGrid(columns: columns, spacing: 18) {
+                ForEach(archive ? groups : Array(groups.prefix(4))) { group in
+                    let main = group.films[0]
+                    Button { opened = main } label: {
+                        if main.game != nil {
                             GameFilmCard(films: group.films, date: group.date, access: access)
-                        }
-                        .buttonStyle(.plain)
-                        .contextMenu {
-                            ForEach(group.films) { film in
-                                Button(role: .destructive) { removeFilm(film) } label: {
-                                    Label(isChinese ? "移除 \(film.title)（原片保留）" : "Remove \(film.title) (the original stays)",
-                                          systemImage: "minus.circle")
-                                }
+                        } else {
+                            VStack(alignment: .leading, spacing: 4) {
+                                FilmCard(film: main, access: access)
+                                Text(group.date.formatted(date: .abbreviated, time: .standard)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                             }
                         }
-                        .accessibilityElement(children: .combine)
-                        .accessibilityIdentifier("film.game")
                     }
-                }
-            }
-            if !others.isEmpty {
-                sectionHeader(isChinese ? "其他录像" : "OTHER FILM")
-                LazyVGrid(columns: columns, spacing: 18) {
-                    ForEach(others) { film in
-                        Button { opened = film } label: { FilmCard(film: film, access: access) }
-                            .buttonStyle(.plain)
-                            .contextMenu {
-                                Button(role: .destructive) { removeFilm(film) } label: {
-                                    Label(isChinese ? "移除（“照片”中保留）" : "Remove (stays in Photos)", systemImage: "minus.circle")
-                                }
+                    .buttonStyle(.plain)
+                    .contextMenu {
+                        ForEach(group.films) { film in
+                            Button(film.title) { opened = film }
+                            Button(isChinese ? "重命名 \(film.title)" : "Rename \(film.title)") { renamingFilm = film }
+                            Button(role: .destructive) { removeFilm(film) } label: {
+                                Label(isChinese ? "移除 \(film.title)" : "Remove \(film.title)", systemImage: "minus.circle")
                             }
-                            .accessibilityElement(children: .combine)
-                            .accessibilityIdentifier("film.card")
+                        }
                     }
+                    .accessibilityIdentifier(main.game == nil ? "film.card" : "film.game")
                 }
             }
         }
@@ -288,7 +260,7 @@ struct FilmStudyScreen: View {
                 if asset.mediaType == .video { lengths[asset.localIdentifier] = asset.duration }
             }
             var made: [StudyFilm] = []
-            for entry in PhotoVault.entries(localIds: ids) where lengths[entry.localId] != nil {
+            for entry in PhotoVault.entries(localIds: ids) where lengths[entry.localId] != nil && !dataManager.studyFilms.contains(where: { $0.media.localId == entry.localId }) {
                 let film = StudyFilm(media: entry,
                                      title: FilmStudy.defaultTitle(kind: .game, shot: entry.takenAt, chinese: isChinese),
                                      kind: .game, duration: lengths[entry.localId] ?? 0)
@@ -388,6 +360,8 @@ private struct FilmCard: View {
 /// Where the clips live: the studied players, the athletes, the plays and the
 /// drills that have footage.
 private struct FilmPlacesPanel: View {
+    var destination: FilmPlaceTab? = nil
+    @State private var playSearch = ""
     @EnvironmentObject var dataManager: DataManager
     @AppStorage("film.places.tab") private var tabRaw = FilmPlaceTab.plays.rawValue
     @State private var creatingPlayer = false
@@ -397,15 +371,17 @@ private struct FilmPlacesPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(isChinese ? "片段归在哪里" : "WHERE YOUR CLIPS LIVE")
-                .font(.caption.weight(.bold)).foregroundStyle(.secondary).tracking(0.6)
-            Picker("", selection: $tabRaw) {
-                ForEach(FilmPlaceTab.allCases) { Text($0.title).tag($0.rawValue) }
+            if destination == nil {
+                Text(isChinese ? "片段归在哪里" : "WHERE YOUR CLIPS LIVE")
+                    .font(.caption.weight(.bold)).foregroundStyle(.secondary).tracking(0.6)
+                Picker("", selection: $tabRaw) {
+                    ForEach(FilmPlaceTab.allCases) { Text($0.title).tag($0.rawValue) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .accessibilityIdentifier("film.places.tab")
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .accessibilityIdentifier("film.places.tab")
-            switch tab {
+            switch destination ?? tab {
             case .players: players
             case .athletes: athletes
             case .plays: plays
@@ -418,7 +394,7 @@ private struct FilmPlacesPanel: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("film.places")
         .sheet(isPresented: $creatingPlayer) { StudyPlayerForm(playerId: nil).environmentObject(dataManager) }
-        .task(id: PlayFootageStore.shared.records.count) { loadPlays() }
+        .task(id: PlayFootageStore.shared.records) { loadPlays() }
     }
 
     // MARK: The four lists
@@ -430,13 +406,17 @@ private struct FilmPlacesPanel: View {
             empty(isChinese ? "还没有研究的球员。添加一位你欣赏的球员，按技术分类整理他们的片段。"
                             : "No players yet. Add a player you admire and file their clips by aspect of the game.")
         }
-        ForEach(list) { player in
-            NavigationLink(destination: StudyPlayerPage(playerId: player.id)) {
-                row(icon: AnyView(StudyPortrait(playerId: player.id, name: player.name, size: 34)),
-                    title: player.name, detail: clipWord(player.clipCount) + aspectLine(player))
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 240), spacing: 12)], spacing: 12) {
+            ForEach(list) { player in
+                NavigationLink(destination: StudyPlayerPage(playerId: player.id)) {
+                    row(icon: AnyView(StudyPortrait(playerId: player.id, name: player.name, size: 52)),
+                        title: player.name, detail: clipWord(player.clipCount) + aspectLine(player))
+                }
+                .buttonStyle(.plain)
+                .padding(12)
+                .background(.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 14))
+                .accessibilityIdentifier("film.places.player")
             }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("film.places.player")
         }
         Button { creatingPlayer = true } label: {
             Label(isChinese ? "添加球员" : "Add a player", systemImage: "plus").font(.subheadline.weight(.semibold))
@@ -471,11 +451,16 @@ private struct FilmPlacesPanel: View {
             empty(isChinese ? "剪辑时给片段标上战术，片段会出现在战术页面的比赛录像里。"
                             : "Tag a clip with a play while cutting and it shows in the play's game footage.")
         }
-        ForEach(playsWithFootage, id: \.play.persistentModelID) { item in
-            NavigationLink(destination: JournalPlayScreen(play: item.play)) {
-                row(icon: AnyView(glyph("sportscourt", .blue)), title: item.play.name, detail: clipWord(item.count))
+        TextField(isChinese ? "搜索战术" : "Find a play", text: $playSearch).textFieldStyle(.roundedBorder)
+        ForEach(playsWithFootage.filter { playSearch.isEmpty || $0.play.name.localizedCaseInsensitiveContains(playSearch) }, id: \.play.persistentModelID) { item in
+            HStack {
+                NavigationLink(destination: JournalPlayScreen(play: item.play)) {
+                    row(icon: AnyView(glyph("sportscourt", .blue)), title: item.play.name, detail: clipWord(item.count))
+                }
+                .buttonStyle(.plain)
+                PlayReferencePhoto(key: item.play.planRef.key)
+                CutForDestination(tag: FilmTag(kind: .play, ref: item.play.planRef.key, label: item.play.name))
             }
-            .buttonStyle(.plain)
         }
     }
 
@@ -534,11 +519,11 @@ private struct FilmPlacesPanel: View {
 
     private func loadPlays() {
         let records = PlayFootageStore.shared.records
-        guard !records.isEmpty else { playsWithFootage = []; return }
+
         let all = (try? dataManager.modelContext.fetch(FetchDescriptor<JournalPlay>())) ?? []
-        playsWithFootage = all.compactMap { play in
+        playsWithFootage = all.map { play in
             let n = PlayFootage.clips(for: play.planRef.key, in: records).count
-            return n > 0 ? (play, n) : nil
+            return (play, n)
         }
         .sorted { $0.play.name.localizedStandardCompare($1.play.name) == .orderedAscending }
     }
@@ -600,13 +585,13 @@ enum FilmStudyDemo {
 
 /// The Film Study home's parts.
 enum FilmHomePart: String, CaseIterable, Identifiable {
-    case games, reels, filed
+    case players, games, plays
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .games: return isChinese ? "录像" : "Film"
-        case .reels: return isChinese ? "剪辑" : "Reels"
-        case .filed: return isChinese ? "已归档" : "Filed"
+        case .games: return isChinese ? "录像库" : "Library"
+        case .players: return isChinese ? "职业球员" : "Pro Athletes"
+        case .plays: return isChinese ? "战术" : "Plays"
         }
     }
 }
@@ -661,7 +646,7 @@ private struct GameFilmCard: View {
                             .background(RoundedRectangle(cornerRadius: 5).fill(.black.opacity(0.62))).padding(6)
                     }
                 }
-            Text(session?.title ?? main?.title ?? "")
+            Text(main?.title ?? session?.title ?? "")
                 .font(.subheadline.weight(.semibold)).lineLimit(1)
             Text(detail(plays.count))
                 .font(.caption).foregroundStyle(.secondary).lineLimit(1)
@@ -670,7 +655,7 @@ private struct GameFilmCard: View {
     }
 
     private func detail(_ highlights: Int) -> String {
-        let day = date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+        let day = date.formatted(date: .abbreviated, time: .shortened)
         let h = highlights == 0 ? (isChinese ? "还没有精彩片段" : "No highlights yet")
             : (isChinese ? "\(highlights) 个精彩片段" : "\(highlights) \(highlights == 1 ? "highlight" : "highlights")")
         return "\(day) · \(h)"

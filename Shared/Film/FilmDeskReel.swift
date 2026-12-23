@@ -57,6 +57,7 @@ struct FilmDeskReel: View {
     @State var sending = false
     @State var exporting = false
     @State var renaming = false
+    @State private var sideDock = false
     @State var confirmDelete = false
     @FocusState var focused: Bool
     @FocusState var nameFocused: Bool
@@ -116,6 +117,7 @@ struct FilmDeskReel: View {
             Text(tr("The films and their clips stay; copies already sent stay where they went. Undo brings it back.",
                     "录像和已剪的片段都保留；已发送的副本留在原处。撤销可恢复。"))
         }
+        .onGeometryChange(for: Bool.self) { $0.size.width >= 1120 } action: { sideDock = $0 }
         .onAppear { focused = true }
         .onDisappear {
             commitName()
@@ -149,7 +151,10 @@ struct FilmDeskReel: View {
                     VStack(spacing: 8) {
                         Group {
                             if renaming { renameCard(reel) }
-                            else if let i = selectedIndex { clipCard(reel, timeline, index: i) }
+                            else if let i = selectedIndex {
+                                clipCard(reel, timeline, index: i)
+                                    .frame(maxWidth: .infinity, alignment: sideDock ? .leading : .center)
+                            }
                             else { markupCard(reel, timeline) }
                         }
                         .modifier(RecordingDim(on: recorder.isRecording))

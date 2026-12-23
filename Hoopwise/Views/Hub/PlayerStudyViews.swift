@@ -407,6 +407,7 @@ private struct StudyAspectSection: View {
                     .accessibilityLabel(skill.title)
                 }
                 Spacer()
+                CutForDestination(tag: FilmTag(kind: .study, ref: playerId.uuidString, aspect: aspect.id, label: aspect.name))
                 Menu {
                     Button { onEdit() } label: {
                         Label(isChinese ? "名称与技能…" : "Name and skill…", systemImage: "pencil")

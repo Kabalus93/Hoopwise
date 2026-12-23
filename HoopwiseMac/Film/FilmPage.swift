@@ -3,12 +3,7 @@ import SwiftData
 import PhotosUI
 import UniformTypeIdentifiers
 
-// FILM (SPEC.md §4.12; LEDGER FLM-001…013, STU-001…009): shelves — CONTINUE
-// EDITING (reels; New Reel), FILMS (frame, title, kind, length, clips cut;
-// double-click opens the cutting window), PLAYERS STUDIED (→ their page in
-// place), RECENTLY FILED — beside WHERE YOUR CLIPS LIVE (athletes, plays,
-// drills with clips). Import from Photos or Files (named in Photos, never
-// copied). Films and reels open in windows of their own.
+// Recent sessions, player study and plays. The archive retains all sources and reels.
 
 struct FilmPage: View {
     @EnvironmentObject private var data: DataManager
@@ -20,6 +15,7 @@ struct FilmPage: View {
     @State private var pickerShown = false
     @State private var importing = false
     @State private var addingPlayer = false
+    @State private var renamingFilm: StudyFilm?
     @State private var deletingFilm: StudyFilm?
     @State private var sheetDrill: UUID?
     @State private var sheetPlay: SessionPlayRef?
@@ -82,6 +78,7 @@ struct FilmPage: View {
                 add(ids)
             }
         }
+        .modifier(FilmRename(film: $renamingFilm))
         .task { await debugOpen() }
         .sheet(isPresented: $addingPlayer) { StudyPlayerForm(player: nil) { playerRaw = $0.uuidString } }
         .sheet(item: Binding(get: { sheetDrill.map(IDBox.init) }, set: { sheetDrill = $0?.id })) { box in
@@ -134,28 +131,58 @@ struct FilmPage: View {
 
     // MARK: - Library
 
+    @SceneStorage("film.section") private var section = "games"
+    @State private var archive = false
+    @State private var playSearch = ""
+
     private var library: some View {
-        let films = data.studyFilms
-        return GeometryReader { geo in
-            ScrollView {
-                HStack(alignment: .top, spacing: 24) {
-                    VStack(alignment: .leading, spacing: 26) {
-                        Text(tr("Cut film, draw on it, send it to an athlete, a play, a drill or a player you study.",
-                                "剪辑录像、在画面上标注，再发送给学员、战术、训练或你研究的球员。")).foregroundStyle(.secondary)
-                        reels
-                        filmsShelf(films)
-                        players
-                        recent(films)
+        let groups = FilmLibraryGroup.grouped(data.studyFilms, sessions: data.sessionEvents)
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                Picker("", selection: $section) {
+                    Text(tr("Pro Athletes", "职业球员")).tag("players")
+                    Text(tr("Library", "录像库")).tag("games")
+                    Text(tr("Plays", "战术")).tag("plays")
+                }.pickerStyle(.segmented).labelsHidden().frame(maxWidth: 450).frame(maxWidth: .infinity)
+                switch section {
+                case "players": players
+                case "plays": playLibrary
+                default:
+                    HStack {
+                        header(archive ? tr("All recordings", "全部录像") : tr("Recent films", "最近录像"))
+                        Spacer()
+                        Button(archive ? tr("Recent", "最近") : tr("All films & reels", "全部录像与剪辑")) { archive.toggle() }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    if geo.size.width >= 1000 {
-                        places.frame(width: 300)
+                    filmsShelf(archive ? groups.flatMap(\.films) : groups.prefix(4).map { $0.films[0] })
+                    if archive {
+                        reels
+                        DisclosureGroup(tr("Filed clips", "已归档片段")) { places }
                     }
                 }
-                .padding(22)
+            }.padding(24).frame(maxWidth: 1080, alignment: .leading).frame(maxWidth: .infinity)
+        }.accessibilityIdentifier("film.library")
+    }
+
+    private var playLibrary: some View {
+        let list = plays.filter { playSearch.isEmpty || $0.name.localizedCaseInsensitiveContains(playSearch) }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        return VStack(alignment: .leading, spacing: 12) {
+            TextField(tr("Find a play", "搜索战术"), text: $playSearch).textFieldStyle(.roundedBorder)
+            if list.isEmpty { Text(tr("No plays found", "未找到战术")).foregroundStyle(.secondary) }
+            ForEach(list, id: \.persistentModelID) { play in
+                HStack {
+                    Button { sheetPlay = play.planRef } label: {
+                        Label(play.name, systemImage: "sportscourt").font(.headline)
+                    }.buttonStyle(.plain)
+                    Spacer()
+                    let count = PlayFootage.clips(for: play.planRef.key, in: PlayFootageStore.shared.records).count
+                    Text(tr(plural(count, "clip"), "\(count) 个片段")).foregroundStyle(.secondary)
+                    PlayReferencePhoto(key: play.planRef.key)
+                    CutForDestination(tag: FilmTag(kind: .play, ref: play.planRef.key, label: play.name))
+                }.padding(.vertical, 6)
+                Divider()
             }
         }
-        .accessibilityIdentifier("film.library")
     }
 
     private func header(_ title: String) -> some View {
@@ -191,7 +218,7 @@ struct FilmPage: View {
     @ViewBuilder
     private func filmsShelf(_ films: [StudyFilm]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            header(tr("Films", "录像"))
+
             if films.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(tr("Import a film from Photos — a game, a practice, a screen recording of a player, a reference clip. It stays in Photos and reaches your other devices through iCloud Photos. Open it to cut clips and file each one under a play, an athlete, a drill or a player you study.",
@@ -205,9 +232,10 @@ struct FilmPage: View {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 210), spacing: 16, alignment: .top)], spacing: 16) {
                     ForEach(films) { film in
                         FilmTile(film: film)
-                            .onTapGesture(count: 2) { openCut(film) }
+
                             .onTapGesture { openCut(film) }
                             .contextMenu {
+                                Button(tr("Rename…", "重命名…")) { renamingFilm = film }
                                 Button(tr("Cut Clips", "剪辑片段")) { openCut(film) }
                                 Button(tr("Remove from Film…", "从录像中移除…"), role: .destructive) { deletingFilm = film }
                             }
@@ -242,34 +270,6 @@ struct FilmPage: View {
     }
 
     @ViewBuilder
-    private func recent(_ films: [StudyFilm]) -> some View {
-        let recent = FilmStudy.recent(films)
-        if !recent.isEmpty {
-            VStack(alignment: .leading, spacing: 8) {
-                header(tr("Recently Filed", "最近归档"))
-                ForEach(recent, id: \.cut.id) { item in
-                    Button { openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: item.film.id, cut: item.cut.id)) } label: {
-                        HStack(spacing: 10) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(item.cut.trimmedName ?? FilmStudy.label(item.cut.start)).lineLimit(1)
-                                Text(item.film.title + " · " + FilmStudy.label(item.cut.start) + "–" + FilmStudy.label(item.cut.end))
-                                    .font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                            }
-                            Spacer()
-                            ForEach(item.cut.tags.prefix(3)) { FilmTagChip(tag: $0, compact: true) }
-                        }
-                        .padding(.vertical, 4).contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("film.recent")
-                    Divider()
-                }
-            }
-        }
-    }
-
-    // MARK: - Where your clips live
-
     private var places: some View {
         let films = data.studyFilms
         let athleteCounts = FilmStudy.counts(of: .athlete, in: films)
@@ -341,8 +341,10 @@ struct FilmPage: View {
         guard !localIds.isEmpty else { return }
         let entries = PhotoVault.entries(localIds: localIds)
         for entry in entries where !data.studyFilms.contains(where: { $0.media.localId == entry.localId }) {
-            let shot = PhotoVault.assets(for: [entry]).first?.asset.creationDate
-            data.addFilm(StudyFilm(media: entry, title: FilmStudy.defaultTitle(kind: .game, shot: shot, chinese: zh)))
+            let asset = PhotoVault.assets(for: [entry]).first?.asset
+            let film = StudyFilm(media: entry, title: FilmStudy.defaultTitle(kind: .game, shot: asset?.creationDate, chinese: zh), duration: asset?.duration ?? 0)
+            data.addFilm(film)
+            if entries.count == 1 { openCut(film) }
         }
     }
 
@@ -366,6 +368,7 @@ struct FilmPage: View {
 
 struct FilmTile: View {
     let film: StudyFilm
+    @EnvironmentObject private var data: DataManager
     @State private var hovering = false
 
     var body: some View {
@@ -380,10 +383,20 @@ struct FilmTile: View {
             }
             .frame(width: 210, height: 118)
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(hovering ? Color.accentColor : .clear, lineWidth: 2))
-            Text(film.title).font(.headline).lineLimit(1)
-            Text(film.kind.title(chinese: LocalizationManager.shared.currentLanguage == .chinese)
-                 + " · " + tr(plural(film.cuts.count, "clip"), "\(film.cuts.count) 个片段"))
-                .font(.caption).foregroundStyle(.secondary)
+            Text(film.title).font(.headline).lineLimit(2)
+            Text((film.game?.start ?? film.media.takenAt ?? film.createdAt).formatted(date: .abbreviated, time: .standard))
+                .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+            if let info = film.game {
+                let sources = data.gameAngles(ofSession: info.sessionId)
+                let count = GameAngles.plays(sources).count
+                Text(tr(plural(sources.count, "recording") + " · " + plural(count, "highlight"),
+                        "\(sources.count) 段录像 · \(count) 个精彩片段"))
+                    .font(.caption).foregroundStyle(.secondary)
+            } else {
+                Text(film.kind.title(chinese: LocalizationManager.shared.currentLanguage == .chinese)
+                     + " · " + tr(plural(film.cuts.count, "clip"), "\(film.cuts.count) 个片段"))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
         }
         .frame(width: 210, alignment: .leading)
         .contentShape(Rectangle())

@@ -113,17 +113,19 @@ struct FilmDeskStrip: View {
                 // A highlight is dashed until the coach names it.
                 clipBox(auto: cut.isAuto && cut.trimmedName == nil)
                     .overlay(alignment: .leading) {
-                        if shown > 44 {
-                            Text(name(cut))
+                        if shown > 32 {
+                            Text(shown >= 100 ? name(cut) : FilmStudy.length(cut.start))
                                 .font(.system(size: 11, weight: .semibold))
                                 .foregroundStyle(.white)
                                 .lineLimit(1)
-                                .padding(.horizontal, 8)
+                                .minimumScaleFactor(0.8)
+                                .padding(.horizontal, shown >= 100 ? 8 : 3)
                         }
                     }
                     .frame(width: shown, height: boxHeight)
                     .offset(x: left, y: stacked ? -10 - CGFloat(1 - lane) * (boxHeight + 2) : -10)
                     .opacity(range.isClosed || (lit.map { !$0.contains(cut.id) } ?? false) ? 0.3 : 1)
+                    .help(name(cut) + " · " + FilmStudy.label(cut.start) + " – " + FilmStudy.label(cut.end))
                     .accessibilityIdentifier("filmDesk.strip.clip")
             }
         }

@@ -187,3 +187,41 @@ final class FilmStudyTests: XCTestCase {
         manager.setPlayClips(play.ref) { $0 = [] }
     }
 }
+
+extension FilmStudyTests {
+    func testLibraryGroupsAnglesButKeepsIndependentRecordings() {
+        let session = UUID()
+        let info = GameFilmInfo(sessionId: session, start: made)
+        let a = StudyFilm(media: photo("A"), title: "Game", game: info)
+        let b = StudyFilm(media: photo("B"), title: "Game", game: info)
+        let independent = StudyFilm(media: photo("C"), title: "Game", createdAt: made.addingTimeInterval(-60))
+        let groups = FilmLibraryGroup.grouped([independent, b, a], sessions: [])
+        XCTAssertEqual(groups.map(\.id), [session, independent.id])
+        XCTAssertEqual(Set(groups.first?.films.map(\.id) ?? []), Set([a.id, b.id]))
+    }
+
+    func testEditedReelSurvivesReopeningAndChangesToSources() throws {
+        let data = cleanManager()
+        data.loadReels()
+        let player = UUID()
+        let first = UUID()
+        let other = UUID()
+        let cut = FilmCut(name: "Drive", start: 2, end: 7, players: [player])
+        let source = StudyFilm(media: photo("game-a"), title: "Game", duration: 30, cuts: [cut],
+                               game: GameFilmInfo(sessionId: first, start: made))
+        data.addFilm(source)
+        data.addFilm(StudyFilm(media: photo("game-b"), title: "Game", duration: 30, cuts: [cut],
+                               game: GameFilmInfo(sessionId: other, start: made)))
+        let id = try XCTUnwrap(data.makeSessionReel(session: first, chinese: false))
+        data.setReel(id) { $0.clips[0].speed = 0.5 }
+        data.loadReels()
+        XCTAssertEqual(data.makeSessionReel(session: first, chinese: true), id)
+        XCTAssertNotEqual(try XCTUnwrap(data.makeSessionReel(session: other, chinese: false)), id)
+        data.setFilm(source.id) { $0.cuts[0].end = 8 }
+        let revised = try XCTUnwrap(data.makeSessionReel(session: first, chinese: false))
+        XCTAssertNotEqual(revised, id)
+        XCTAssertEqual(data.studyReel(revised)?.clips.first?.end, 8)
+        XCTAssertEqual(data.studyReel(id)?.clips.first?.speed, 0.5)
+        XCTAssertEqual(data.studyReel(id)?.clips.first?.end, 7)
+    }
+}

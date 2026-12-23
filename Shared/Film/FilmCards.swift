@@ -75,8 +75,7 @@ struct FilmClipCard<Footer: View>: View {
 
             if let credits {
                 FilmCreditRow(credits: credits, people: people)
-                // Places filed before the bubbles came stay reachable.
-                if !tags.isEmpty { FilmDeskTagRow(tags: $tags, add: chooseTags) }
+                FilmDeskTagRow(tags: $tags, add: chooseTags)
             } else {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(cardTr("Filed under", "归档到")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.55))
@@ -92,10 +91,10 @@ struct FilmClipCard<Footer: View>: View {
 
 extension FilmClipCard where Footer == EmptyView {
     /// The new-range card (sheet B2).
-    init(name: Binding<String>, tags: Binding<[FilmTag]>, result: Binding<FilmResult?>, length: Double?,
+    init(kicker: String = cardTr("New clip", "新片段"), name: Binding<String>, tags: Binding<[FilmTag]>, result: Binding<FilmResult?>, length: Double?,
          focus: FocusState<Bool>.Binding, chooseTags: @escaping () -> Void, leaveField: @escaping () -> Void,
          credits: Binding<[FilmCredit]>? = nil, people: [FilmDeskPerson] = []) {
-        self.init(kicker: cardTr("New clip", "新片段"), name: name, tags: tags, result: result, length: length,
+        self.init(kicker: kicker, name: name, tags: tags, result: result, length: length,
                   focus: focus, chooseTags: chooseTags, leaveField: leaveField,
                   credits: credits, people: people) { EmptyView() }
     }
@@ -343,12 +342,12 @@ struct FilmDeskTagRow: View {
             Button(action: add) {
                 HStack(spacing: 4) {
                     Image(systemName: "plus")
-                    if tags.isEmpty { Text(cardTr("Choose where", "选择归档")) }
+                    if tags.isEmpty { Text(cardTr("Link play, player or drill", "关联战术、球员或训练")) }
                     if !FilmDeskPlatform.touch { Text("T").foregroundStyle(.white.opacity(0.45)) }
                 }
                 .font(.system(size: 12, weight: .semibold))
                 .padding(.horizontal, 10)
-                .frame(height: 22)
+                .frame(height: FilmDeskPlatform.touch ? 36 : 24)
                 .background(Color.white.opacity(0.1), in: Capsule())
             }
             .buttonStyle(.plain)

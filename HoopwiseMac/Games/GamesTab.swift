@@ -22,6 +22,7 @@ struct GamesTab: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 header
+                SessionFilmActions(session: session)
                 if session.games.isEmpty {
                     ContentUnavailableView {
                         Label(tr("No Games Yet", "还没有比赛"), systemImage: "sportscourt")

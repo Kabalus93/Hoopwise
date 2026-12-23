@@ -254,6 +254,7 @@ nonisolated struct StudyReel: Codable, Hashable, Identifiable, Sendable {
     var drawings: [ReelDrawing] = []
     var voice: ReelVoice?
     /// Where it was sent LINKED: a studied player's aspect, a play, a drill.
+    var sourceRevision: String?
     var sentTo: [FilmTag] = []
     var createdAt = Date()
 
@@ -271,6 +272,7 @@ nonisolated struct StudyReel: Codable, Hashable, Identifiable, Sendable {
         moments = (try? c.decodeIfPresent([ReelMoment].self, forKey: .moments)) ?? []
         drawings = (try? c.decodeIfPresent([ReelDrawing].self, forKey: .drawings)) ?? []
         voice = try? c.decodeIfPresent(ReelVoice.self, forKey: .voice)
+        sourceRevision = try? c.decodeIfPresent(String.self, forKey: .sourceRevision)
         sentTo = (try? c.decodeIfPresent([FilmTag].self, forKey: .sentTo)) ?? []
         createdAt = (try? c.decodeIfPresent(Date.self, forKey: .createdAt)) ?? Date(timeIntervalSince1970: 0)
     }

@@ -132,6 +132,7 @@ struct StudyPlayerPage: View {
                         .background(Color.accentColor.opacity(0.15), in: Capsule())
                 }
                 Spacer()
+                CutForDestination(tag: FilmTag(kind: .study, ref: playerId.uuidString, aspect: aspect.id, label: aspect.name))
                 Menu {
                     Button(tr("Name and Skill…", "名称和技术…")) { aspectForm = AspectTarget(aspect: aspect.id) }
                     Button(tr("Move Up", "上移")) { change(tr("Move Aspect", "移动方面")) { $0 = PlayerStudy.moving(aspect: aspect.id, by: -1, in: $0) } }

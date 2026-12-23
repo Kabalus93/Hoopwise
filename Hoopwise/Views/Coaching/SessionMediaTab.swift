@@ -344,13 +344,13 @@ struct SessionMediaTab: View {
     private func filmTitle(_ film: StudyFilm) -> String {
         guard let info = film.game else { return film.title }
         // Brought in with + (placed by the video's own date, no camera).
-        if info.alignedBy == "date" || info.cameraName.isEmpty { return isChinese ? "导入的视频" : "Imported video" }
+        if info.alignedBy == "date" || info.cameraName.isEmpty { return film.title }
         let place = info.cameraAngle.label(chinese: isChinese)
         return info.cameraName == place ? place : place + " · " + info.cameraName
     }
 
     private func filmLine(_ film: StudyFilm, scored: SessionGame?) -> String {
-        var parts = [FilmStudy.length(film.duration)]
+        var parts = [(film.game?.start ?? film.createdAt).formatted(date: .omitted, time: .standard), FilmStudy.length(film.duration)]
         let count = plays.filter { $0.angle(in: film.id) != nil }.count
         if count > 0 { parts.append(isChinese ? "\(count) 个精彩片段" : (count == 1 ? "1 highlight" : "\(count) highlights")) }
         if let scored {
@@ -417,8 +417,7 @@ struct SessionMediaTab: View {
                     HStack(alignment: .bottom) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(isChinese ? "比赛精彩集锦" : "Game highlights").font(.headline)
-                            Text(isChinese ? "\(plays.count) 个片段 · 所有球员的精彩时刻连在一起"
-                                           : (plays.count == 1 ? "1 play" : "\(plays.count) plays") + " · every player's highlights, stitched")
+                            Text(isChinese ? "从 \(plays.count) 个回合中精选" : "Selected from \(plays.count) plays")
                                 .font(.caption)
                         }
                         Spacer()
@@ -437,31 +436,23 @@ struct SessionMediaTab: View {
             if !reels.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(isChinese ? "球员集锦" : "Player highlights").font(.subheadline.weight(.semibold))
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(alignment: .top, spacing: 14) {
-                            ForEach(reels, id: \.person.id) { reel in
-                                Button { openPlayerReel(reel.person) } label: {
-                                    VStack(spacing: 5) {
-                                        StudentAvatarView(student: reel.person, size: 54)
-                                            .overlay(alignment: .bottomTrailing) {
-                                                Text("\(reel.count)")
-                                                    .font(.caption2.weight(.heavy)).foregroundStyle(.white)
-                                                    .frame(minWidth: 20, minHeight: 20)
-                                                    .background(Color.orange, in: Circle())
-                                                    .offset(x: 3, y: 3)
-                                            }
-                                        Text(reel.person.primaryDisplayName)
-                                            .font(.caption).lineLimit(1)
-                                            .frame(width: 70)
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 210), spacing: 10)], spacing: 10) {
+                        ForEach(reels, id: \.person.id) { reel in
+                            Button { openPlayerReel(reel.person) } label: {
+                                HStack {
+                                    StudentAvatarView(student: reel.person, size: 38)
+                                    VStack(alignment: .leading) {
+                                        Text(reel.person.primaryDisplayName).font(.subheadline.weight(.semibold)).lineLimit(2)
+                                        Text(isChinese ? "\(reel.count) 个片段" : (reel.count == 1 ? "1 clip" : "\(reel.count) clips"))
+                                            .font(.caption).foregroundStyle(.secondary)
                                     }
-                                    .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityLabel(reel.person.primaryDisplayName + (isChinese ? "，\(reel.count) 个片段" : ", \(reel.count) highlights"))
-                                .accessibilityIdentifier("media.playerHighlights")
+                                    Spacer()
+                                    Image(systemName: "play.fill").foregroundStyle(Color.accentColor)
+                                }.padding(10).background(.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
                             }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("media.playerHighlights")
                         }
-                        .padding(.vertical, 2)
                     }
                 }
             }
@@ -472,7 +463,7 @@ struct SessionMediaTab: View {
         .accessibilityIdentifier("media.highlights")
     }
 
-    /// The session reel, made (or remade) from the plays as they are now.
+    /// Open the edited reel for this selection.
     private func openSessionReel() {
         guard let id = dataManager.makeSessionReel(session: session.id, replays: films.count > 1, chinese: isChinese) else { return }
         openedReel = Opened(id: id)

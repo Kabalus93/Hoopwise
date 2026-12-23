@@ -182,7 +182,8 @@ extension FilmDeskTests {
 extension FilmDeskTests {
     func testAnOpenHighlightReadsNext() {
         let range = FilmDeskRange(inPoint: 2, outPoint: 6)
-        XCTAssertEqual(FilmDeskAction.make(range: range, duration: 60, reelAttached: false, editing: true, changed: true, highlight: true), .next)
+        XCTAssertEqual(FilmDeskAction.make(range: range, duration: 60, reelAttached: false, editing: true, changed: true, highlight: true), .save)
+        XCTAssertEqual(FilmDeskAction.make(range: range, duration: 60, reelAttached: false, editing: true, changed: false, highlight: true), .next)
         XCTAssertFalse(FilmDeskAction.next.commits)
         XCTAssertEqual(FilmDeskAction.next.key, "↓")
     }

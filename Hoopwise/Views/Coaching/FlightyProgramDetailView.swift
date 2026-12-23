@@ -7,6 +7,8 @@ struct FlightyProgramDetailView: View {
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
     @State var program: Program
+    @State private var classFilm: StudyFilm?
+    @State private var classReel: StudyReel?
     
     @State private var showingEditStudents = false
     @State private var showingAddPhase = false
@@ -194,6 +196,8 @@ struct FlightyProgramDetailView: View {
 
                     // What the class needs, who needs a private session, where
                     // the ratings and the data disagree (5 Dec 2026).
+                    ClassFilmArchive(programID: program.id, openFilm: { classFilm = $0 },
+                                     openReel: { classReel = dataManager.studyReel($0) })
                     ClassInsightsCard(program: program)
 
                     // The HoopWise Guide (1 Dec 2026): a group class can follow
@@ -324,6 +328,8 @@ struct FlightyProgramDetailView: View {
                 }
             }
         }
+        .navigationDestination(item: $classFilm) { FilmScreen(filmId: $0.id) }
+        .navigationDestination(item: $classReel) { ReelScreen(reelId: $0.id) }
         .navigationDestination(isPresented: $showingManagePhases) {
             PhasesListView(program: program)
                 .environmentObject(dataManager)

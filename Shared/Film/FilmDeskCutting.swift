@@ -55,7 +55,7 @@ nonisolated enum FilmDeskAction: Equatable, Sendable {
 
     static func make(range: FilmDeskRange, duration: Double, reelAttached: Bool,
                      editing: Bool = false, changed: Bool = false, highlight: Bool = false) -> FilmDeskAction {
-        if editing && highlight { return .next }
+        if editing && highlight && !changed { return .next }
         if editing {
             guard range.valid(duration: duration) != nil else { return .tooShort }
             return changed ? .save : .done

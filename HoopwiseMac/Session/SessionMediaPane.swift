@@ -48,6 +48,7 @@ struct SessionMediaPane: View {
             let theirs = GameAngles.plays(of: s.id, in: plays)
             if !media.isEmpty || !theirs.isEmpty { out.append((s, media, theirs)) }
         }
+        order += plays.flatMap(\.players)
         for id in order { if let s = data.students.first(where: { $0.id == id }) { add(s) } }
         for s in data.students where s.mediaAssets.vault.contains(where: { $0.sessionId == session.id }) { add(s) }
         return out
@@ -59,8 +60,7 @@ struct SessionMediaPane: View {
         let stats = statCount(highlights)
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                recording
-                if let first = films.first { filmSection(first) }
+                if films.isEmpty { recording } else { filmSection }
                 filmScoring
                 if !rows.isEmpty { athletes(rows) }
                 sessionSection
@@ -69,6 +69,7 @@ struct SessionMediaPane: View {
             .frame(maxWidth: 980, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .task(id: session.id) { data.scheduleHighlightFrames() }
         .confirmationDialog(tr("Remove \(MediaRemoval.describe(selection, chinese: false)) from this session?",
                                "从这节课移出\(MediaRemoval.describe(selection, chinese: true))？"),
                             isPresented: $confirming, titleVisibility: .visible) {
@@ -123,26 +124,40 @@ struct SessionMediaPane: View {
 
     // MARK: Game film
 
-    private func filmSection(_ first: StudyFilm) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(tr("Game Film", "比赛录像")).font(.title3)
-            Button {
-                openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: first.id))
-            } label: {
-                HStack(spacing: 10) {
-                    Image(systemName: films.count > 1 ? "video.badge.plus" : "film.fill").foregroundStyle(.orange)
-                    Text(films.count > 1
-                         ? tr("\(films.count) angles · \(GameAngles.plays(films).count) highlights", "\(films.count) 个角度 · \(GameAngles.plays(films).count) 个精彩片段")
-                         : tr("\(FilmStudy.length(first.duration)) · \(GameAngles.plays(films).count) highlights", "\(FilmStudy.length(first.duration)) · \(GameAngles.plays(films).count) 个精彩片段"))
-                    Spacer()
-                    Text(tr("Open", "打开")).foregroundStyle(Color.accentColor)
+    private var filmSection: some View {
+        let plays = GameAngles.plays(films)
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text(tr("Game film", "比赛录像")).font(.title3)
+                Spacer()
+                if !plays.isEmpty {
+                    Button(tr("Session highlights", "本节集锦")) {
+                        openReel(data.makeSessionReel(session: session.id, replays: films.count > 1, chinese: zh))
+                    }.buttonStyle(.borderedProminent)
                 }
-                .padding(12)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.06)))
-                .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            ForEach(films) { film in
+                Button { openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id)) } label: {
+                    HStack(spacing: 14) {
+                        VaultThumb(entry: film.media, side: 124).frame(width: 124, height: 70).clipped()
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(film.title).font(.headline).lineLimit(2)
+                            let date = film.game?.start ?? film.createdAt
+                            Text(date.formatted(date: .omitted, time: .standard) + " · " + FilmStudy.length(film.duration))
+                                .monospacedDigit().foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Label(tr("Cut clips", "剪片段"), systemImage: "scissors").foregroundStyle(Color.accentColor)
+                    }.padding(10).background(.secondary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+                    .contentShape(Rectangle())
+                }.buttonStyle(.plain)
+            }
         }
+    }
+
+    private func openReel(_ id: UUID?) {
+        if let id { FilmDeskRouting.openReel(id, data: data, openWindow: openWindow) }
     }
 
     // MARK: Score from film
@@ -158,9 +173,6 @@ struct SessionMediaPane: View {
                     .controlSize(.small)
                     .accessibilityIdentifier("media.filmScore")
             }
-            Text(tr("Play any video of the game and log each play at its moment, with the same board as a live game: the score, minutes, plus-minus and highlights follow.",
-                    "播放任何一段比赛视频，在每一刻记下发生的事，用和现场比赛一样的记分板：比分、上场时间、正负值和精彩片段都会跟着更新。"))
-                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             ForEach(scored) { g in
                 HStack {
                     Image(systemName: "sportscourt.fill").foregroundStyle(.orange)
@@ -217,20 +229,27 @@ struct SessionMediaPane: View {
             }
             .controlSize(.small)
             ForEach(rows, id: \.student.id) { row in
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 8) {
-                        AthleteAvatar(student: row.student, size: 26)
-                        Text(row.student.primaryDisplayName).font(.headline)
-                        Text(countLine(row.media.count, row.plays.count)).foregroundStyle(.secondary)
-                    }
-                    ScrollView(.horizontal) {
-                        HStack(spacing: 8) {
+                HStack {
+                    DisclosureGroup {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 164), spacing: 10)], spacing: 10) {
                             ForEach(row.plays) { play in highlightTile(play) }
                             ForEach(row.media) { entry in mediaTile(row.student, entry) }
+                        }.padding(.vertical, 8)
+                    } label: {
+                        HStack(spacing: 8) {
+                            AthleteAvatar(student: row.student, size: 32)
+                            Text(row.student.primaryDisplayName).font(.headline)
+                            Text(countLine(row.media.count, row.plays.count)).foregroundStyle(.secondary)
+                            Spacer()
                         }
-                        .padding(.vertical, 2)
                     }
-                }
+                    if !row.plays.isEmpty {
+                        Button {
+                            openReel(data.makeAthleteReel(athlete: row.student, session: session.id, chinese: zh))
+                        } label: { Label(tr("Player reel", "球员集锦"), systemImage: "play.fill") }
+                    }
+                }.padding(.vertical, 4)
+                Divider()
             }
         }
     }
@@ -258,15 +277,19 @@ struct SessionMediaPane: View {
         let film = films.first { $0.id == play.chosen.filmId } ?? films.first
         let title = film.map { GameHighlights.title(of: play.chosen.cut, in: $0, games: data.games(of: $0), chinese: zh, name: data.shortName) } ?? ""
         let open = { if let film { openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id, cut: play.chosen.cut.id)) } }
-        return VStack(alignment: .leading, spacing: 4) {
-            Image(systemName: "play.fill").font(.caption.weight(.bold))
-            Spacer(minLength: 0)
-            Text(title).font(.caption.weight(.semibold)).lineLimit(3)
-        }
-        .foregroundStyle(.white)
-        .padding(8)
-        .frame(width: 120, height: 96, alignment: .topLeading)
-        .background(RoundedRectangle(cornerRadius: 8).fill(Color.orange.gradient))
+        return VStack(alignment: .leading, spacing: 5) {
+            ZStack {
+                if HighlightPicture.has(play) {
+                    HighlightPicture(play: play).frame(width: 164, height: 92).clipped()
+                } else if let film {
+                    VaultThumb(entry: film.media, side: 164).frame(width: 164, height: 92).clipped()
+                }
+                Image(systemName: "play.circle.fill").font(.title).foregroundStyle(.white).shadow(radius: 3)
+            }.frame(width: 164, height: 92).background(.black).clipShape(RoundedRectangle(cornerRadius: 8))
+            Text(title).font(.caption.weight(.semibold)).lineLimit(2)
+            Text(FilmStudy.label(play.chosen.cut.start) + " – " + FilmStudy.label(play.chosen.cut.end))
+                .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+        }.frame(width: 164, alignment: .leading)
         .overlay(selectionMark(pick))
         .contentShape(Rectangle())
         .onTapGesture(count: 2) { open() }

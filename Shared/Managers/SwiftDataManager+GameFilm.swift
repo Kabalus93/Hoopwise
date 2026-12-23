@@ -201,7 +201,7 @@ extension SwiftDataManager {
 
     /// The session's highlight reel: its best plays, each from its angle;
     /// with `replays`, the biggest again from another angle at half speed.
-    /// Made, or remade with the same title.
+    /// Reopen the edited version until the source selection changes.
     @discardableResult
     func makeSessionReel(session sessionId: UUID, replays: Bool = true, chinese: Bool) -> UUID? {
         let films = gameAngles(ofSession: sessionId)
@@ -210,7 +210,7 @@ extension SwiftDataManager {
         let items = GameAngles.reel(films, games: games, replays: replays)
         guard !items.isEmpty else { return nil }
         let title = (chinese ? "精彩集锦 · " : "Highlights · ") + sessionFilmTitle(first, chinese: chinese)
-        return makeHighlightReel(title: title, items: items, films: films, games: games, chinese: chinese)
+        return makeHighlightReel(source: sessionId.uuidString, title: title, items: items, films: films, games: games, chinese: chinese)
     }
 
     /// A reel of one athlete's plays in a session, each from its angle.
@@ -222,7 +222,7 @@ extension SwiftDataManager {
         guard !plays.isEmpty else { return nil }
         let items = plays.map { GameAngles.ReelItem(play: $0.key, filmId: $0.chosen.filmId, cut: $0.chosen.cut, speed: 1, replay: false) }
         let title = athlete.primaryName(chinese: chinese) + " · " + sessionFilmTitle(first, chinese: chinese)
-        return makeHighlightReel(title: title, items: items, films: films, games: games(of: first), chinese: chinese)
+        return makeHighlightReel(source: sessionId.uuidString + athlete.id.uuidString, title: title, items: items, films: films, games: games(of: first), chinese: chinese)
     }
 
     /// The session part of a game film's title ("U10 Development · 17 Dec").
@@ -232,7 +232,7 @@ extension SwiftDataManager {
         return film.title
     }
 
-    private func makeHighlightReel(title: String, items: [GameAngles.ReelItem], films: [StudyFilm],
+    private func makeHighlightReel(source: String, title: String, items: [GameAngles.ReelItem], films: [StudyFilm],
                                    games: [SessionGame], chinese: Bool) -> UUID? {
         let byId = Dictionary(films.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let clips = items.compactMap { item -> ReelClip? in
@@ -245,11 +245,17 @@ extension SwiftDataManager {
             return clip
         }
         guard !clips.isEmpty else { return nil }
-        if let existing = studyReels.first(where: { $0.title == title }) {
-            setReel(existing.id) { $0.clips = clips }
+        // A changed source produces a new draft. Preserve the previous timeline,
+        // including splits, drawings and voiceover, even for namesakes.
+        let revision = source + items.map { item in
+            let cut = item.cut
+            return "|\(item.filmId)/\(cut.id)/\(cut.start)/\(cut.end)/\(item.speed)/\(cut.trimmedName ?? "")"
+        }.joined()
+        if let existing = studyReels.first(where: { $0.sourceRevision == revision }) {
             return existing.id
         }
-        let reel = StudyReel(title: title, clips: clips)
+        var reel = StudyReel(title: title, clips: clips)
+        reel.sourceRevision = revision
         addReel(reel)
         return reel.id
     }

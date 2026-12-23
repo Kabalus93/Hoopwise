@@ -7,6 +7,7 @@ import SwiftUI
 // ClassInsights, groupFit, RosterImpact).
 
 struct ClassDetail: View {
+    @Environment(\.openWindow) private var filmWindow
     @EnvironmentObject private var data: DataManager
     @Environment(\.undoManager) private var undoManager
     let programId: UUID
@@ -138,6 +139,9 @@ struct ClassDetail: View {
     @ViewBuilder
     private func plan(_ p: Program) -> some View {
         ScheduleBlock(program: p, open: openSession, addSession: { addingSession = true }, show: show)
+        ClassFilmArchive(programID: p.id, openFilm: { film in
+            filmWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id))
+        }, openReel: { FilmDeskRouting.openReel($0, data: data, openWindow: filmWindow) })
         if !SessionPrivacy.isPrivate(p) { ClassGuideBlock(program: p) }
         if p.skillTargets?.guide == nil && !SessionPrivacy.isPrivate(p) { TrainingLevelBlock(program: p) }
         PhasesBlock(program: p, open: { phaseShown = $0 }, show: show)
