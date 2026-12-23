@@ -70,7 +70,7 @@ private struct PhasePrintBand {
 }
 
 /// Stored words for one drill on a stretch export. Empty fields stay empty.
-struct GuidePhaseGridDrillNote: Hashable, Identifiable {
+struct GuidePhaseGridDrillNote: Identifiable {
     var id: String
     var name: String
     var nameZh: String?
@@ -82,6 +82,8 @@ struct GuidePhaseGridDrillNote: Hashable, Identifiable {
     var stepsZh: [String]?
     var points: [String]
     var pointsZh: [String]?
+    /// Coach drawing first, else the library diagram. Nil when the drill has none.
+    var drawing: DrillDrawing? = nil
 }
 
 enum GuidePhaseGridNotes {
@@ -127,7 +129,8 @@ enum GuidePhaseGridNotes {
                 stages: [stage], sessions: [session],
                 howItRuns: activity.howItRuns, howItRunsZh: emptyToNil(activity.howItRunsZh),
                 steps: activity.steps ?? [], stepsZh: activity.stepsZh,
-                points: activity.points ?? [], pointsZh: activity.pointsZh)
+                points: activity.points ?? [], pointsZh: activity.pointsZh,
+                drawing: drawing(record: record, library: activity))
         }
         if let id = drill.drillId, let record = pendingOwn[id] ?? stored[id] {
             if let activity = record.libraryEntry {
@@ -136,7 +139,8 @@ enum GuidePhaseGridNotes {
                     stages: [stage], sessions: [session],
                     howItRuns: activity.howItRuns, howItRunsZh: emptyToNil(activity.howItRunsZh),
                     steps: activity.steps ?? [], stepsZh: activity.stepsZh,
-                    points: activity.points ?? [], pointsZh: activity.pointsZh)
+                    points: activity.points ?? [], pointsZh: activity.pointsZh,
+                    drawing: drawing(record: record, library: activity))
             }
             let cache = DrillChinese.read(record.tags)
             let stepsZh = record.instructions.enumerated().map { cache.match("steps.\($0.offset)", $0.element) ?? "" }
@@ -146,11 +150,62 @@ enum GuidePhaseGridNotes {
                 stages: [stage], sessions: [session],
                 howItRuns: record.description, howItRunsZh: cache.match("description", record.description),
                 steps: record.instructions, stepsZh: stepsZh.contains(where: { !$0.isEmpty }) ? stepsZh : nil,
-                points: record.keyPoints, pointsZh: pointsZh.contains(where: { !$0.isEmpty }) ? pointsZh : nil)
+                points: record.keyPoints, pointsZh: pointsZh.contains(where: { !$0.isEmpty }) ? pointsZh : nil,
+                drawing: drawing(record: record, library: nil))
         }
         return GuidePhaseGridDrillNote(
             id: key, name: drill.name, nameZh: drill.nameZh, stages: [stage], sessions: [session],
             howItRuns: "", howItRunsZh: nil, steps: [], stepsZh: nil, points: [], pointsZh: nil)
+    }
+
+    /// The coach's own drawing first, else the library diagram. Nothing is invented.
+    @MainActor
+    static func drawing(record: DrillItem?, library: LibraryActivity?) -> DrillDrawing? {
+        if let record,
+           let own = record.media.sorted(by: { $0.sortOrder < $1.sortOrder }).compactMap({ DrillDrawingMedia.drawing(for: $0) }).first {
+            return own
+        }
+        if let diagram = library?.diagram, !diagram.steps.isEmpty { return diagram }
+        return nil
+    }
+
+    struct Slice {
+        var left: [GuidePhaseGridDrillNote]
+        var right: [GuidePhaseGridDrillNote]
+    }
+
+    /// Packs notes onto as many pages as the diagrams need. Left column first.
+    static func slices(_ notes: [GuidePhaseGridDrillNote]) -> [Slice] {
+        if notes.isEmpty { return [Slice(left: [], right: [])] }
+        let budget: CGFloat = 478
+        var pages: [Slice] = []
+        var i = 0
+        while i < notes.count {
+            var left: [GuidePhaseGridDrillNote] = []
+            var right: [GuidePhaseGridDrillNote] = []
+            var leftHeight: CGFloat = 0
+            var rightHeight: CGFloat = 0
+            while i < notes.count {
+                let h = height(notes[i])
+                if left.isEmpty || leftHeight + h <= budget {
+                    left.append(notes[i]); leftHeight += h; i += 1
+                } else if right.isEmpty || rightHeight + h <= budget {
+                    right.append(notes[i]); rightHeight += h; i += 1
+                } else {
+                    break
+                }
+            }
+            pages.append(Slice(left: left, right: right))
+        }
+        return pages
+    }
+
+    static func height(_ note: GuidePhaseGridDrillNote) -> CGFloat {
+        var text: CGFloat = 14
+        if !note.howItRuns.isEmpty { text += 16 }
+        if let zh = note.howItRunsZh, !zh.isEmpty, zh != note.howItRuns { text += 14 }
+        guard let drawing = note.drawing, !drawing.steps.isEmpty else { return text + 6 }
+        return max(text, 74) + 8
     }
 
     private static func emptyToNil(_ text: String?) -> String? {
@@ -193,15 +248,15 @@ enum GuidePhaseGridRenderer {
             if !bands.isEmpty { sheets.append((sessions,bands,part)) }
         }
         }
-        let notePages = facts.sessionRange == nil ? 0 : 1
-        let pageCount = sheets.count + notePages
+        let slices = facts.sessionRange == nil ? [] : GuidePhaseGridNotes.slices(notes)
+        let pageCount = sheets.count + slices.count
         var pages: [AnyView] = sheets.enumerated().map { index, sheet in
             AnyView(GuidePhaseGridPage(facts: facts, sessions: sheet.0, bands: sheet.1,
                                        part: sheet.2, page: index + 1, pages: pageCount))
         }
-        if notePages == 1 {
-            pages.append(AnyView(GuidePhaseGridNotesPage(facts: facts, notes: notes,
-                                                         page: pageCount, pages: pageCount)))
+        for (offset, slice) in slices.enumerated() {
+            pages.append(AnyView(GuidePhaseGridNotesPage(facts: facts, slice: slice,
+                                                         page: sheets.count + offset + 1, pages: pageCount)))
         }
         return pages
     }
@@ -321,7 +376,7 @@ private struct GuidePhaseGridPage: View {
 
 private struct GuidePhaseGridNotesPage: View {
     let facts: GuidePhaseGridFacts
-    let notes: [GuidePhaseGridDrillNote]
+    let slice: GuidePhaseGridNotes.Slice
     let page: Int
     let pages: Int
     private var z: Bool { facts.chineseFirst }
@@ -330,6 +385,7 @@ private struct GuidePhaseGridNotesPage: View {
     private let rule = Color(white: 0.78)
     private var first: Int { facts.sessionRange?.lowerBound ?? 1 }
     private var last: Int { facts.sessionRange?.upperBound ?? first }
+    private var empty: Bool { slice.left.isEmpty && slice.right.isEmpty }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -345,19 +401,19 @@ private struct GuidePhaseGridNotesPage: View {
                 Spacer()
                 Text(z ? "第 \(first)–\(last) 节" : "Sessions \(first)–\(last)").font(.system(size: 14,weight: .semibold))
             }.frame(height: 39)
-            if notes.isEmpty {
+            if empty {
                 Text(z ? "这一段还没有安排训练。" : "No drills are placed in this stretch.")
                     .font(.system(size: 12)).foregroundStyle(soft).padding(.top, 12)
             } else {
                 HStack(alignment: .top, spacing: 18) {
-                    noteColumn(leftNotes)
-                    noteColumn(rightNotes)
+                    GuidePhaseGridNoteColumn(notes: slice.left, chineseFirst: z)
+                    GuidePhaseGridNoteColumn(notes: slice.right, chineseFirst: z)
                 }
                 .padding(.top, 4)
             }
             Spacer(minLength: 0)
             HStack {
-                Text(z ? "每项只取训练原文的第一句。" : "Each line is the first sentence of the stored drill text.")
+                Text(z ? "每项只取训练原文的第一句。有图的训练在说明旁印出现成的图。" : "Each line is the first sentence of the stored drill text. A stored diagram sits beside that drill.")
                 Spacer()
                 Text("\(page)  /  \(pages)").bold()
             }.font(.system(size: 9)).foregroundStyle(soft).frame(height: 21)
@@ -366,31 +422,37 @@ private struct GuidePhaseGridNotesPage: View {
         .padding(.horizontal,24).padding(.vertical,20)
         .frame(width: 842,height: 595).background(.white).environment(\.colorScheme,.light)
     }
+}
 
-    private var leftNotes: [GuidePhaseGridDrillNote] {
-        Array(notes.prefix((notes.count + 1) / 2))
-    }
-    private var rightNotes: [GuidePhaseGridDrillNote] {
-        Array(notes.suffix(notes.count / 2))
-    }
+private struct GuidePhaseGridNoteColumn: View {
+    let notes: [GuidePhaseGridDrillNote]
+    let chineseFirst: Bool
 
-    private func noteColumn(_ column: [GuidePhaseGridDrillNote]) -> some View {
+    var body: some View {
         VStack(alignment: .leading, spacing: 7) {
-            ForEach(column) { note in
-                noteBlock(note)
+            ForEach(notes) { note in
+                GuidePhaseGridNoteBlock(note: note, chineseFirst: chineseFirst)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
+}
 
-    private func noteBlock(_ note: GuidePhaseGridDrillNote) -> some View {
-        let title = z ? ((note.nameZh?.isEmpty == false) ? note.nameZh! : note.name) : (note.name.isEmpty ? (note.nameZh ?? "") : note.name)
-        let other = z ? note.name : (note.nameZh ?? "")
-        let howSource = z ? ((note.howItRunsZh?.isEmpty == false) ? note.howItRunsZh! : note.howItRuns) : note.howItRuns
-        let howOtherSource = z ? note.howItRuns : (note.howItRunsZh ?? "")
+private struct GuidePhaseGridNoteBlock: View {
+    let note: GuidePhaseGridDrillNote
+    let chineseFirst: Bool
+    private let ink = Color(red: 0.06, green: 0.14, blue: 0.22)
+    private let soft = Color(white: 0.32)
+    private let rule = Color(white: 0.78)
+
+    var body: some View {
+        let title = chineseFirst ? ((note.nameZh?.isEmpty == false) ? note.nameZh! : note.name) : (note.name.isEmpty ? (note.nameZh ?? "") : note.name)
+        let other = chineseFirst ? note.name : (note.nameZh ?? "")
+        let howSource = chineseFirst ? ((note.howItRunsZh?.isEmpty == false) ? note.howItRunsZh! : note.howItRuns) : note.howItRuns
+        let howOtherSource = chineseFirst ? note.howItRuns : (note.howItRunsZh ?? "")
         let how = firstSentence(howSource)
         let howOther = firstSentence(howOtherSource)
-        return VStack(alignment: .leading, spacing: 1) {
+        VStack(alignment: .leading, spacing: 3) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(title).font(.system(size: 10, weight: .bold)).lineLimit(1)
                 if !other.isEmpty, other != title {
@@ -399,15 +461,31 @@ private struct GuidePhaseGridNotesPage: View {
                 Spacer(minLength: 4)
                 Text(placeLine(note)).font(.system(size: 8, weight: .semibold)).foregroundStyle(soft).lineLimit(1)
             }
-            if !how.isEmpty {
-                Text(how).font(.system(size: 8.5)).lineLimit(2)
-                if !howOther.isEmpty, howOther != how {
-                    Text(howOther).font(.system(size: 8)).foregroundStyle(soft).lineLimit(2)
+            if let drawing = note.drawing, !drawing.steps.isEmpty {
+                HStack(alignment: .top, spacing: 8) {
+                    GuidePhaseGridNoteDiagrams(drawing: drawing)
+                    description(how: how, howOther: howOther)
                 }
+            } else {
+                description(how: how, howOther: howOther)
             }
         }
         .padding(.bottom, 4)
         .overlay(alignment: .bottom) { Rectangle().fill(rule).frame(height: 0.5) }
+        .foregroundStyle(ink)
+    }
+
+    @ViewBuilder
+    private func description(how: String, howOther: String) -> some View {
+        if !how.isEmpty {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(how).font(.system(size: 8.5)).lineLimit(3)
+                if !howOther.isEmpty, howOther != how {
+                    Text(howOther).font(.system(size: 8)).foregroundStyle(soft).lineLimit(3)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 
     /// First sentence of the stored how-it-runs line. Nothing is rewritten.
@@ -420,7 +498,7 @@ private struct GuidePhaseGridNotesPage: View {
     }
 
     private func placeLine(_ note: GuidePhaseGridDrillNote) -> String {
-        let blocks = note.stages.map { GuidePhaseGrid.stageTitle($0, chinese: z) }.joined(separator: z ? " · " : " · ")
+        let blocks = note.stages.map { GuidePhaseGrid.stageTitle($0, chinese: chineseFirst) }.joined(separator: " · ")
         let sessions = sessionLine(note.sessions)
         return blocks + "   " + sessions
     }
@@ -436,6 +514,33 @@ private struct GuidePhaseGridNotesPage: View {
         }
         ranges.append((start, end))
         let body = ranges.map { $0.0 == $0.1 ? "\($0.0)" : "\($0.0)–\($0.1)" }.joined(separator: ", ")
-        return z ? "第 \(body) 节" : "Sessions \(body)"
+        return chineseFirst ? "第 \(body) 节" : "Sessions \(body)"
+    }
+}
+
+/// Existing diagram pictures, consecutive steps side by side.
+private struct GuidePhaseGridNoteDiagrams: View {
+    let drawing: DrillDrawing
+    private let rule = Color(white: 0.78)
+    private let soft = Color(white: 0.32)
+
+    var body: some View {
+        let count = max(1, drawing.steps.count)
+        let height: CGFloat = count > 2 ? 58 : 68
+        let natural = min(78, height * JournalPlayCourt.aspectRatio(drawing.court))
+        let width = min(natural, max(36, 210 / CGFloat(count) - 4))
+        HStack(alignment: .top, spacing: 4) {
+            ForEach(Array(drawing.steps.enumerated()), id: \.offset) { index, step in
+                VStack(spacing: 1) {
+                    JournalPlayDiagramView(diagram: step.diagram, court: drawing.court, compact: true)
+                        .environment(\.playThemeOverride, .classic)
+                        .frame(width: width, height: height)
+                        .overlay { Rectangle().stroke(rule, lineWidth: 0.4) }
+                    if count > 1 {
+                        Text("\(index + 1)").font(.system(size: 7, weight: .semibold)).foregroundStyle(soft)
+                    }
+                }
+            }
+        }
     }
 }

@@ -2214,9 +2214,11 @@ private struct PhaseDrillQuickView: View {
             load()
             #if DEBUG
             if ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_QUICK_EDIT"] == "1" { editing = true }
+            #if os(macOS)
             if ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_QUICK_SCROLL"] == "1" {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { Self.scrollSheetToEnd() }
             }
+            #endif
             #endif
         }
         .accessibilityIdentifier("phaseGrid.drillSheet")
@@ -2363,7 +2365,7 @@ private struct PhaseDrillQuickView: View {
         }
     }
 
-    #if DEBUG
+    #if DEBUG && os(macOS)
     /// Scrolls the open drill sheet so a snapshot can show the lower fields.
     private static func scrollSheetToEnd() {
         for window in NSApp.windows where window.isVisible {

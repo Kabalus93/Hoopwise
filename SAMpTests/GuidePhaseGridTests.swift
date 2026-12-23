@@ -328,18 +328,38 @@ final class GuidePhaseGridTests: XCTestCase {
         XCTAssertFalse(notes.isEmpty)
         XCTAssertTrue(notes.contains { !$0.howItRuns.isEmpty })
         let pages = GuidePhaseGridRenderer.pages(facts, notes: notes)
-        XCTAssertEqual(pages.count, 2)
+        XCTAssertGreaterThanOrEqual(pages.count, 2)
         let pdf = try XCTUnwrap(PDFDocument(data: GuideSheetRenderer.pdf(pages, size: GuideSheetRenderer.landscapeSize)))
-        XCTAssertEqual(pdf.pageCount, 2)
+        XCTAssertEqual(pdf.pageCount, pages.count)
         let grid = try XCTUnwrap(pdf.page(at: 0)?.string) ?? ""
         XCTAssertTrue(grid.contains("6") && grid.contains("10"), grid)
         XCTAssertFalse(grid.contains("第 1–5 节") || grid.contains("Sessions 1–5"), grid)
-        let last = try XCTUnwrap(pdf.page(at: 1)?.string) ?? ""
+        let notesText = (1..<pdf.pageCount).compactMap { pdf.page(at: $0)?.string }.joined(separator: "\n")
         let sample = try XCTUnwrap(notes.first { !$0.howItRuns.isEmpty })
-        XCTAssertTrue(last.contains("训练说明") || last.contains("DRILL NOTES")
-                      || last.contains(sample.name) || last.contains(sample.nameZh ?? ""), last)
-        XCTAssertFalse(last.contains("步骤") && last.contains("要点"))
+        XCTAssertTrue(notesText.contains("训练说明") || notesText.contains("DRILL NOTES")
+                      || notesText.contains(sample.name) || notesText.contains(sample.nameZh ?? ""), notesText)
+        XCTAssertFalse(notesText.contains("步骤") && notesText.contains("要点"))
         XCTAssertEqual(facts.fileStem, "PhasePlan_U6A_P1_S6-10")
+        if let drawn = notes.first(where: { $0.drawing != nil }) {
+            XCTAssertFalse(drawn.drawing?.steps.isEmpty ?? true)
+        }
+    }
+
+    func testNotesKeepAStoredDiagramAndItsConsecutivePictures() throws {
+        let drawn = try XCTUnwrap(ActivityLibrary.shared.items.first { ($0.diagram?.steps.count ?? 0) > 1 })
+        let boxes = [
+            GuidePhaseGrid.Box(session: 1, stage: "game", drills: [
+                GuidePhaseGrid.Drill(name: drawn.name, nameZh: drawn.nameZh,
+                                     drillId: drawn.id, libraryKey: drawn.key)
+            ], empty: false, spanStart: 1, spanEnd: 1, edited: false, handChanged: false)
+        ]
+        let notes = GuidePhaseGridNotes.notes(boxes: boxes, range: 1...1, drills: [])
+        let note = try XCTUnwrap(notes.first)
+        XCTAssertEqual(note.drawing?.steps.count, drawn.diagram?.steps.count)
+        XCTAssertGreaterThan(note.drawing?.steps.count ?? 0, 1)
+        let plain = try XCTUnwrap(ActivityLibrary.shared.items.first { $0.name == "1-2-3 Stop" })
+        XCTAssertNil(GuidePhaseGridNotes.drawing(record: nil, library: plain),
+                     "a drill the library left undrawn stays without a picture")
     }
 
     private var pathwayPurposePrefix: String {
