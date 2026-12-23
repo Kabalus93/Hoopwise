@@ -115,6 +115,9 @@ struct GuidePhaseGridPlanner: View {
     @State private var facts: GuidePhaseGridFacts?
     @State private var saving = false
     @State private var showingPDF = false
+    @State private var exportWholePhase = true
+    @State private var exportFrom = 1
+    @State private var exportTo = 5
     @State private var showingGuidePages = false
     @State private var columnWidth: CGFloat = 140
     @State private var pickerBarWidth: CGFloat = 0
@@ -213,6 +216,9 @@ struct GuidePhaseGridPlanner: View {
             #if os(macOS)
             GuidePhaseGridWindow.remember(shown)
             #endif
+            #if DEBUG
+            debugApplyLaunchTarget()
+            #endif
             loadDraft()
             refreshBoxes()
             refreshLists()
@@ -223,13 +229,16 @@ struct GuidePhaseGridPlanner: View {
             if ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_SHRINK"] == "1" {
                 debugShrinkFirstRoutine()
             }
-            if ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_QUICK"] == "1",
-               let first = ActivityLibrary.shared.plannable.first {
-                quick = .library(first)
+            if let which = ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_QUICK"], !which.isEmpty {
+                let pick = which == "1" ? ActivityLibrary.shared.plannable.first
+                    : ActivityLibrary.shared.plannable.first { $0.key == which || $0.name.localizedCaseInsensitiveContains(which) }
+                if let pick { quick = .library(pick) }
             }
             if ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_PDF"] == "1" {
-                buildPDF()
+                debugApplyExportRange()
                 showingPDF = true
+                buildPDF()
+                debugWritePDF()
             }
             #endif
         }
@@ -246,6 +255,7 @@ struct GuidePhaseGridPlanner: View {
         }
         .onChange(of: chineseFirst) { _, _ in
             UserDefaults.standard.set(chineseFirst, forKey: "guide.phaseGrid.chineseFirst")
+            if showingPDF { buildPDF() }
         }
         .onReceive(data.$cachedDrills.debounce(for:.milliseconds(500),scheduler:RunLoop.main)) { _ in
             refreshLists()
@@ -257,7 +267,7 @@ struct GuidePhaseGridPlanner: View {
         .sheet(isPresented: $showingPDF) { pdfSheet }
         .sheet(isPresented: $showingGuidePages) { guidePagesSheet }
         .sheet(item: $quick) { item in
-            PhaseDrillQuickView(item: item, chinese: zh) { saved in
+            PhaseDrillQuickView(item: item, chinese: zh, drawing: drawing(for: item)) { saved in
                 rememberQuick(saved)
                 quick = nil
                 refreshLists()
@@ -627,7 +637,7 @@ struct GuidePhaseGridPlanner: View {
             .disabled(!dirty)
             .help(tr("Write this plan into Guide sessions, past and future", "把这份计划写进指南课程，过去和将来都算"))
             .accessibilityIdentifier("phaseGrid.save")
-            Button { showingPDF = true; buildPDF() } label: {
+            Button { prepareExportRange(); showingPDF = true; buildPDF() } label: {
                 Label(tr("Preview PDF", "预览 PDF"), systemImage: "doc.richtext")
             }
             .help(tr("The phase plan as a PDF for coaches", "给教练看的阶段计划 PDF"))
@@ -638,9 +648,9 @@ struct GuidePhaseGridPlanner: View {
                 Button { buildPDF(); saving = true } label: { Label(tr("Save PDF","保存 PDF"),systemImage:"square.and.arrow.down") }
             } label: { Label(tr("Export","导出"),systemImage:"square.and.arrow.up") }
             #else
-            Button { share() } label: { Label(tr("Share…", "分享…"), systemImage: "square.and.arrow.up") }
-            Button { printPDF() } label: { Label(tr("Print…", "打印…"), systemImage: "printer") }
-            Button { saving = true; buildPDF() } label: { Label(tr("Save PDF…", "保存 PDF…"), systemImage: "square.and.arrow.down") }
+            Button { prepareExportRange(); share() } label: { Label(tr("Share…", "分享…"), systemImage: "square.and.arrow.up") }
+            Button { prepareExportRange(); printPDF() } label: { Label(tr("Print…", "打印…"), systemImage: "printer") }
+            Button { prepareExportRange(); saving = true; buildPDF() } label: { Label(tr("Save PDF…", "保存 PDF…"), systemImage: "square.and.arrow.down") }
             #endif
         }
     }
@@ -1798,6 +1808,26 @@ struct GuidePhaseGridPlanner: View {
         dirty = true
     }
 
+    /// The coach's own drawing first, else the library diagram.
+    private func drawing(for item: PhaseQuickDrill) -> DrillDrawing? {
+        let record: DrillItem?
+        let library: LibraryActivity?
+        switch item {
+        case .library(let activity, _):
+            library = activity
+            record = data.drills.first { $0.id == activity.id }
+        case .own(let drill):
+            library = drill.libraryEntry
+            record = pendingOwn[drill.id] ?? drill
+        }
+        if let record,
+           let own = record.media.sorted(by: { $0.sortOrder < $1.sortOrder }).compactMap({ DrillDrawingMedia.drawing(for: $0) }).first {
+            return own
+        }
+        if let diagram = library?.diagram, !diagram.steps.isEmpty { return diagram }
+        return nil
+    }
+
     #if DEBUG
     private func debugStretchFirstRoutine() {
         guard let box = GuidePhaseGrid.box(boxes, session: 1, stage: "routine"),
@@ -1810,6 +1840,36 @@ struct GuidePhaseGridPlanner: View {
               let drill = box.drills.first else { return }
         stretch(drill, stage: "routine", from: 1, through: 3)
     }
+
+    private func debugApplyLaunchTarget() {
+        let env = ProcessInfo.processInfo.environment
+        let age = env["HOOPWISE_PHASEGRID_AGE"] ?? shown.age
+        let track = env["HOOPWISE_PHASEGRID_TRACK"] ?? shown.track
+        let phase = Int(env["HOOPWISE_PHASEGRID_PHASE"] ?? "") ?? shown.phase
+        if age != shown.age || track != shown.track || phase != shown.phase {
+            shown = GuidePhaseGridTarget(age: age, track: track, phase: phase, programId: nil)
+        }
+        if let n = Int(env["HOOPWISE_PHASEGRID_PAGE"] ?? "") { page = max(0, n) }
+    }
+
+    private func debugApplyExportRange() {
+        let env = ProcessInfo.processInfo.environment
+        if let from = Int(env["HOOPWISE_PHASEGRID_FROM"] ?? ""),
+           let to = Int(env["HOOPWISE_PHASEGRID_TO"] ?? "") {
+            exportWholePhase = false
+            exportFrom = min(from, to)
+            exportTo = max(from, to)
+        }
+    }
+
+    private func debugWritePDF() {
+        guard ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_PDF_WRITE"] == "1" else { return }
+        guard let home = getpwuid(getuid())?.pointee.pw_dir.map({ String(cString: $0) }) else { return }
+        let folder = URL(fileURLWithPath: home).appendingPathComponent("HoopwiseEvidence")
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent((facts?.fileStem ?? "PhasePlan") + ".pdf")
+        try? pdfData().write(to: url)
+    }
     #endif
 
     private func saveDraft() {
@@ -1821,6 +1881,9 @@ struct GuidePhaseGridPlanner: View {
         }
         for drill in pendingOwn.values {
             data.updateDrill(drill)
+            // updateDrill keeps the store's Chinese tag, so a coach's Chinese
+            // edits from this sheet are written after that save.
+            data.setDrillChinese(drill.id, DrillChinese.read(drill.tags))
         }
         data.commitGuidePhaseGrid(edits: draftEdits, shape: draftShape, age: shown.age, track: shown.track)
         loadDraft()
@@ -1854,9 +1917,11 @@ struct GuidePhaseGridPlanner: View {
 
     private var pdfSheet: some View {
         VStack(spacing: 0) {
+            exportRangeBar
+            Divider()
             GeometryReader { geo in
                 let size = GuideSheetRenderer.landscapeSize
-                let scale = min((geo.size.width - 40) / size.width, 1.2)
+                let scale = min((geo.size.width - 40) / size.width, (geo.size.height - 24) / size.height, 1.2)
                 ScrollView {
                     VStack(spacing: 18) {
                         ForEach(pages.indices, id: \.self) { i in
@@ -1883,6 +1948,59 @@ struct GuidePhaseGridPlanner: View {
         #if os(macOS)
         .frame(minWidth: 860, minHeight: 640)
         #endif
+        .onAppear {
+            #if DEBUG
+            if ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_PDF_SCROLL"] == "1" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { Self.scrollPDFPreviewToEnd() }
+            }
+            #endif
+        }
+        .accessibilityIdentifier("phaseGrid.pdfPreview")
+    }
+
+    private var exportRangeBar: some View {
+        HStack(alignment: .center, spacing: 16) {
+            Picker(tr("Export", "导出"), selection: $exportWholePhase) {
+                Text(tr("Whole phase", "整个阶段")).tag(true)
+                Text(tr("Chosen sessions", "选定课次")).tag(false)
+            }
+            .pickerStyle(.segmented)
+            .frame(width: 280)
+            .accessibilityIdentifier("phaseGrid.exportScope")
+            if !exportWholePhase {
+                labeledPicker(tr("From", "从")) {
+                    countStepper(value: exportFromBinding, range: 1...max(sessionTotal, 1), shown: exportFrom)
+                }
+                labeledPicker(tr("To", "到")) {
+                    countStepper(value: exportToBinding, range: 1...max(sessionTotal, 1), shown: exportTo)
+                }
+                Text(tr("Sessions \(min(exportFrom, exportTo))–\(max(exportFrom, exportTo))",
+                        "第 \(min(exportFrom, exportTo))–\(max(exportFrom, exportTo)) 节"))
+                    .font(.callout.weight(.semibold))
+                    .monospacedDigit()
+            }
+            Spacer()
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .onChange(of: exportWholePhase) { _, _ in buildPDF() }
+        .onChange(of: exportFrom) { _, _ in if !exportWholePhase { buildPDF() } }
+        .onChange(of: exportTo) { _, _ in if !exportWholePhase { buildPDF() } }
+    }
+
+    private var exportFromBinding: Binding<Int> {
+        Binding(get: { exportFrom }, set: { exportFrom = min(max(1, $0), sessionTotal); if exportFrom > exportTo { exportTo = exportFrom } })
+    }
+    private var exportToBinding: Binding<Int> {
+        Binding(get: { exportTo }, set: { exportTo = min(max(1, $0), sessionTotal); if exportTo < exportFrom { exportFrom = exportTo } })
+    }
+
+    /// Toolbar Share / Print / Save start from the sessions on screen.
+    private func prepareExportRange() {
+        if exportWholePhase {
+            exportFrom = pageSessions.first ?? 1
+            exportTo = pageSessions.last ?? exportFrom
+        }
     }
 
     private func buildPDF() {
@@ -1894,10 +2012,47 @@ struct GuidePhaseGridPlanner: View {
         }
         if var made = facts {
             made.boxes = boxes
+            if exportWholePhase {
+                made.sessionFrom = nil
+                made.sessionTo = nil
+            } else {
+                made.sessionFrom = min(exportFrom, exportTo)
+                made.sessionTo = max(exportFrom, exportTo)
+            }
             facts = made
         }
-        pages = facts.map { GuidePhaseGridRenderer.pages($0) } ?? []
+        let notes: [GuidePhaseGridDrillNote]
+        if let range = facts?.sessionRange {
+            notes = GuidePhaseGridNotes.notes(boxes: boxes, range: range, drills: data.drills,
+                                              pendingLibrary: pendingLibrary, pendingOwn: pendingOwn)
+        } else {
+            notes = []
+        }
+        pages = facts.map { GuidePhaseGridRenderer.pages($0, notes: notes) } ?? []
     }
+
+    #if DEBUG
+    /// Scrolls the PDF preview so a snapshot can show the drill-notes pages.
+    private static func scrollPDFPreviewToEnd() {
+        #if canImport(AppKit)
+        for window in NSApp.windows where window.isVisible {
+            scrollPreviewToEnd(in: window.contentView)
+        }
+        #endif
+    }
+
+    #if canImport(AppKit)
+    private static func scrollPreviewToEnd(in view: NSView?) {
+        guard let view else { return }
+        if let scroll = view as? NSScrollView, let document = scroll.documentView {
+            let maxY = max(0, document.bounds.height - scroll.contentView.bounds.height)
+            scroll.contentView.scroll(to: NSPoint(x: 0, y: maxY))
+            scroll.reflectScrolledClipView(scroll.contentView)
+        }
+        view.subviews.forEach { scrollPreviewToEnd(in: $0) }
+    }
+    #endif
+    #endif
 
     private func pdfData() -> Data { GuideSheetRenderer.pdf(pages, size: GuideSheetRenderer.landscapeSize) }
 
@@ -1999,6 +2154,7 @@ private enum PhaseQuickDrill: Identifiable {
 private struct PhaseDrillQuickView: View {
     let item: PhaseQuickDrill
     let chinese: Bool
+    let drawing: DrillDrawing?
     var onSave: (PhaseQuickDrill) -> Void
     var onCancel: () -> Void
 
@@ -2007,47 +2163,40 @@ private struct PhaseDrillQuickView: View {
     @State private var detail = ""
     @State private var detailZh = ""
     @State private var steps = ""
+    @State private var stepsZh = ""
+    @State private var points = ""
+    @State private var pointsZh = ""
+    @State private var equipment = ""
+    @State private var equipmentZh = ""
+    @State private var editing = false
+    @State private var drawingStep = 0
+    @State private var drawingPlaying = false
+    @State private var showChineseDetail = false
+    @State private var showChineseSteps = false
+    @State private var showChinesePoints = false
+    @State private var showChineseEquipment = false
+
+    private var ownDrill: Bool {
+        if case .own = item { return true }
+        return false
+    }
+
+    private var pointText: String { chinese && !detailZh.isEmpty ? detailZh : detail }
+    private var otherPoint: String { chinese ? detail : detailZh }
+    private var pointLines: [String] { lines(chinese && !pointsZh.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? pointsZh : points) }
+    private var otherPoints: [String] { lines(chinese ? points : pointsZh) }
+    private var stepLines: [String] { lines(chinese && !stepsZh.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? stepsZh : steps) }
+    private var otherSteps: [String] { lines(chinese ? steps : stepsZh) }
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack {
-                Text(chinese ? "训练" : "Drill").font(.title2.weight(.semibold))
-                Spacer()
-            }
-            .padding(.horizontal, 24)
-            .padding(.top, 22)
-            .padding(.bottom, 8)
-            Form {
-                Section(chinese ? "名称" : "Name") {
-                    TextField(chinese ? "名称" : "Name", text: $name)
-                    TextField(chinese ? "中文名" : "Chinese name", text: $nameZh)
-                }
-                Section(chinese ? "说明" : "Description") {
-                    TextEditor(text: $detail)
-                        .font(.body)
-                        .frame(minHeight: 110)
-                    TextEditor(text: $detailZh)
-                        .font(.body)
-                        .frame(minHeight: 72)
-                        .overlay(alignment: .topLeading) {
-                            if detailZh.isEmpty {
-                                Text(chinese ? "中文说明" : "Chinese description")
-                                    .foregroundStyle(.tertiary)
-                                    .padding(.top, 8)
-                                    .padding(.leading, 5)
-                                    .allowsHitTesting(false)
-                            }
-                        }
-                }
-                Section(chinese ? "步骤，一行一步" : "Steps, one a line") {
-                    TextEditor(text: $steps)
-                        .font(.body)
-                        .frame(minHeight: 120)
-                }
-            }
-            .formStyle(.grouped)
+            header
+            if editing { editor } else { reader }
             Divider()
             HStack {
+                if !editing {
+                    Button(chinese ? "编辑" : "Edit") { editing = true }
+                }
                 Spacer()
                 Button(chinese ? "取消" : "Cancel", action: onCancel)
                     .keyboardShortcut(.cancelAction)
@@ -2057,13 +2206,183 @@ private struct PhaseDrillQuickView: View {
             }
             .padding(16)
         }
-        .frame(minWidth: 420, idealWidth: 600, minHeight: 520)
+        .frame(minWidth: 420, idealWidth: 640, minHeight: 520)
         #if os(macOS)
-        .frame(minWidth: 560, minHeight: 620)
+        .frame(minWidth: 620, idealWidth: 680, minHeight: 680, idealHeight: drawing == nil ? 720 : 820)
         #endif
-        .onAppear(perform: load)
+        .onAppear {
+            load()
+            #if DEBUG
+            if ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_QUICK_EDIT"] == "1" { editing = true }
+            if ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_QUICK_SCROLL"] == "1" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { Self.scrollSheetToEnd() }
+            }
+            #endif
+        }
+        .accessibilityIdentifier("phaseGrid.drillSheet")
     }
 
+    private var header: some View {
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(chinese && !nameZh.isEmpty ? nameZh : name)
+                    .font(.title2.weight(.semibold))
+                    .textSelection(.enabled)
+                let other = chinese ? name : nameZh
+                if !other.isEmpty, other != (chinese && !nameZh.isEmpty ? nameZh : name) {
+                    Text(other).font(.callout).foregroundStyle(.secondary)
+                }
+                if case .library(let a, _) = item {
+                    Text("\(a.age.rawValue) · \(a.block.title) · \(a.type.title)")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 22)
+        .padding(.bottom, 8)
+    }
+
+    private var reader: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if let drawing {
+                    drawingCard(drawing)
+                }
+                if !pointText.isEmpty {
+                    PhaseDrillReadCard(title: chinese ? "这个训练" : "The point") {
+                        Text(pointText).font(.body).textSelection(.enabled)
+                        if !otherPoint.isEmpty, otherPoint != pointText {
+                            Text(otherPoint).font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
+                        }
+                    }
+                }
+                if !pointLines.isEmpty {
+                    PhaseDrillReadCard(title: chinese ? "要点" : "Key points") {
+                        ForEach(Array(pointLines.enumerated()), id: \.offset) { _, line in
+                            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                Text("•").foregroundStyle(.secondary)
+                                Text(line).textSelection(.enabled)
+                            }
+                        }
+                        if !otherPoints.isEmpty, otherPoints != pointLines {
+                            ForEach(Array(otherPoints.enumerated()), id: \.offset) { _, line in
+                                Text(line).font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
+                            }
+                        }
+                    }
+                }
+                if !stepLines.isEmpty {
+                    PhaseDrillReadCard(title: chinese ? "怎么练" : "How it runs") {
+                        ForEach(Array(stepLines.enumerated()), id: \.offset) { i, line in
+                            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                Text("\(i + 1).").foregroundStyle(.secondary).monospacedDigit()
+                                Text(line).textSelection(.enabled)
+                            }
+                        }
+                        if !otherSteps.isEmpty, otherSteps != stepLines {
+                            ForEach(Array(otherSteps.enumerated()), id: \.offset) { _, line in
+                                Text(line).font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
+                            }
+                        }
+                    }
+                }
+                if ownDrill, !lines(equipment).isEmpty {
+                    PhaseDrillReadCard(title: chinese ? "器材" : "Equipment") {
+                        Text(lines(equipment).joined(separator: " · ")).textSelection(.enabled)
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    @ViewBuilder
+    private func drawingCard(_ drawing: DrillDrawing) -> some View {
+        #if os(macOS)
+        PlayPlayer(steps: drawing.steps.map { PlayPlayer.Step(diagram: $0.diagram, caption: $0.caption, text: $0.text) },
+                   court: drawing.court, index: $drawingStep, playing: $drawingPlaying, showsText: false)
+            .frame(height: 320)
+            .accessibilityIdentifier("phaseGrid.drillSheet.drawing")
+        #else
+        DrillDrawingPlayer(drawing: drawing, viewportHeight: 280)
+            .accessibilityIdentifier("phaseGrid.drillSheet.drawing")
+        #endif
+    }
+
+    private var editor: some View {
+        Form {
+            Section(chinese ? "名称" : "Name") {
+                TextField(chinese ? "名称" : "Name", text: $name)
+                TextField(chinese ? "中文名" : "Chinese name", text: $nameZh)
+            }
+            Section(chinese ? "说明" : "Description") {
+                compactEditor($detail, minHeight: 56)
+                chineseField(chinese ? "中文说明" : "Chinese description", text: $detailZh, shown: $showChineseDetail)
+            }
+            Section(chinese ? "要点，一行一条" : "Key points, one a line") {
+                compactEditor($points, minHeight: 44)
+                chineseField(chinese ? "中文要点" : "Chinese key points", text: $pointsZh, shown: $showChinesePoints)
+            }
+            Section(chinese ? "步骤，一行一步" : "Steps, one a line") {
+                compactEditor($steps, minHeight: 56)
+                chineseField(chinese ? "中文步骤" : "Chinese steps", text: $stepsZh, shown: $showChineseSteps)
+            }
+            if ownDrill {
+                Section(chinese ? "器材，一行一件" : "Equipment, one a line") {
+                    compactEditor($equipment, minHeight: 36)
+                    chineseField(chinese ? "中文器材" : "Chinese equipment", text: $equipmentZh, shown: $showChineseEquipment)
+                }
+            }
+        }
+        .formStyle(.grouped)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func compactEditor(_ text: Binding<String>, minHeight: CGFloat) -> some View {
+        TextEditor(text: text)
+            .font(.body)
+            .frame(minHeight: minHeight)
+    }
+
+    @ViewBuilder
+    private func chineseField(_ title: String, text: Binding<String>, shown: Binding<Bool>) -> some View {
+        if shown.wrappedValue || !text.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(.caption).foregroundStyle(.secondary)
+                compactEditor(text, minHeight: 44)
+            }
+        } else {
+            Button(chinese ? "添加\(title)" : "Add \(title.lowercased())") { shown.wrappedValue = true }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    #if DEBUG
+    /// Scrolls the open drill sheet so a snapshot can show the lower fields.
+    private static func scrollSheetToEnd() {
+        for window in NSApp.windows where window.isVisible {
+            scrollToEnd(in: window.contentView)
+        }
+    }
+
+    private static func scrollToEnd(in view: NSView?) {
+        guard let view else { return }
+        if let scroll = view as? NSScrollView, let document = scroll.documentView {
+            let maxY = max(0, document.bounds.height - scroll.contentView.bounds.height)
+            scroll.contentView.scroll(to: NSPoint(x: 0, y: maxY))
+            scroll.reflectScrolledClipView(scroll.contentView)
+        }
+        view.subviews.forEach { scrollToEnd(in: $0) }
+    }
+    #endif
+
+    /// Original stored lines, never the language-switched display.
     private func load() {
         switch item {
         case .library(let a, _):
@@ -2072,25 +2391,60 @@ private struct PhaseDrillQuickView: View {
             detail = a.howItRuns
             detailZh = a.howItRunsZh ?? ""
             steps = (a.steps ?? []).joined(separator: "\n")
+            stepsZh = (a.stepsZh ?? []).joined(separator: "\n")
+            points = (a.points ?? []).joined(separator: "\n")
+            pointsZh = (a.pointsZh ?? []).joined(separator: "\n")
         case .own(let d):
             name = d.name
-            nameZh = ""
+            nameZh = storedChinese("name", d.name, in: d) ?? d.chineseDrillName ?? ""
             detail = d.description
-            detailZh = ""
+            detailZh = storedChinese("description", d.description, in: d) ?? ""
             steps = d.instructions.joined(separator: "\n")
+            stepsZh = storedChineseLines("steps", d.instructions, in: d).joined(separator: "\n")
+            points = d.keyPoints.joined(separator: "\n")
+            pointsZh = storedChineseLines("points", d.keyPoints, in: d).joined(separator: "\n")
+            equipment = d.equipmentNeeded.joined(separator: "\n")
+            equipmentZh = storedChineseLines("equipment", d.equipmentNeeded, in: d).joined(separator: "\n")
         }
+        showChineseDetail = !detailZh.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        showChineseSteps = !stepsZh.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        showChinesePoints = !pointsZh.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        showChineseEquipment = !equipmentZh.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private func storedChinese(_ field: String, _ source: String, in drill: DrillItem) -> String? {
+        DrillChinese.read(drill.tags).match(field, source)
+    }
+
+    private func storedChineseLines(_ field: String, _ values: [String], in drill: DrillItem) -> [String] {
+        let cache = DrillChinese.read(drill.tags)
+        return values.enumerated().map { cache.match("\(field).\($0)", $1) ?? "" }
     }
 
     private func edited() -> PhaseQuickDrill {
-        let stepList = steps.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        let stepList = lines(steps)
+        let stepZhList = aligned(stepsZh, count: stepList.count)
+        let pointList = lines(points)
+        let pointZhList = aligned(pointsZh, count: pointList.count)
+        let equipmentList = lines(equipment)
+        let equipmentZhList = aligned(equipmentZh, count: equipmentList.count)
         switch item {
         case .library(let a, _):
-            var edit = LibraryEdit()
+            var edit = a.edit ?? LibraryEdit()
             if name != a.name { edit.name = name }
             if nameZh != (a.nameZh ?? "") { edit.nameZh = nameZh }
             if detail != a.howItRuns { edit.howItRuns = detail }
             if detailZh != (a.howItRunsZh ?? "") { edit.howItRunsZh = detailZh }
-            if stepList != (a.steps ?? []) { edit.steps = stepList }
+            let keptStepsZh = stepZhList.contains(where: { !$0.isEmpty }) ? stepZhList : []
+            let keptPointsZh = pointZhList.contains(where: { !$0.isEmpty }) ? pointZhList : []
+            if stepList != (a.steps ?? []) || keptStepsZh != (a.stepsZh ?? []) {
+                edit.steps = stepList
+                edit.stepsZh = keptStepsZh
+            }
+            if pointList != (a.points ?? []) || keptPointsZh != (a.pointsZh ?? []) {
+                edit.points = pointList
+                edit.pointsZh = keptPointsZh
+            }
             edit.by = "coach"
             edit.at = Date()
             var copy = a
@@ -2099,13 +2453,75 @@ private struct PhaseDrillQuickView: View {
             copy.howItRuns = detail
             copy.howItRunsZh = detailZh.isEmpty ? nil : detailZh
             copy.steps = stepList
+            copy.stepsZh = keptStepsZh.isEmpty ? nil : keptStepsZh
+            copy.points = pointList
+            copy.pointsZh = keptPointsZh.isEmpty ? nil : keptPointsZh
+            copy.edit = edit.isEmpty ? a.edit : edit
             return .library(copy, edit.isEmpty ? nil : edit)
         case .own(var d):
             d.name = name
             d.description = detail
             d.instructions = stepList
+            d.keyPoints = pointList
+            d.equipmentNeeded = equipmentList
+            d.tags = chineseTags(on: d, name: name, nameZh: nameZh, detail: detail, detailZh: detailZh,
+                                 steps: stepList, stepsZh: stepZhList, points: pointList, pointsZh: pointZhList,
+                                 equipment: equipmentList, equipmentZh: equipmentZhList)
             return .own(d)
         }
+    }
+
+    private func lines(_ text: String) -> [String] {
+        text.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+    }
+
+    /// Keep Chinese lines beside the English ones, including a blank.
+    private func aligned(_ text: String, count: Int) -> [String] {
+        var values = text.split(separator: "\n", omittingEmptySubsequences: false)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+        if values.count < count { values += Array(repeating: "", count: count - values.count) }
+        if values.count > count { values = Array(values.prefix(count)) }
+        return values
+    }
+
+    private func chineseTags(on drill: DrillItem, name: String, nameZh: String, detail: String, detailZh: String,
+                             steps: [String], stepsZh: [String], points: [String], pointsZh: [String],
+                             equipment: [String], equipmentZh: [String]) -> [String] {
+        var cache = DrillChinese.read(drill.tags)
+        func put(_ key: String, source: String, text: String) {
+            let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.isEmpty { cache.lines.removeValue(forKey: key) }
+            else { cache.lines[key] = .init(fingerprint: DrillChinese.fingerprint(source), text: trimmed) }
+        }
+        put("name", source: name, text: nameZh)
+        put("description", source: detail, text: detailZh)
+        func rewrite(_ prefix: String, _ sources: [String], _ translations: [String]) {
+            cache.lines = cache.lines.filter { !$0.key.hasPrefix(prefix) }
+            for (i, source) in sources.enumerated() {
+                put("\(prefix)\(i)", source: source, text: i < translations.count ? translations[i] : "")
+            }
+        }
+        rewrite("steps.", steps, stepsZh)
+        rewrite("points.", points, pointsZh)
+        rewrite("equipment.", equipment, equipmentZh)
+        var tags = drill.tags.filter { !$0.hasPrefix(DrillChinese.prefix) }
+        if !cache.lines.isEmpty, let tag = try? cache.tag() { tags.append(tag) }
+        return tags
+    }
+}
+
+private struct PhaseDrillReadCard<Content: View>: View {
+    let title: String
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title).font(.headline)
+            content()
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }
 

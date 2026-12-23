@@ -320,6 +320,28 @@ final class GuidePhaseGridTests: XCTestCase {
         XCTAssertFalse(text.contains(pathwayPurposePrefix), text)
     }
 
+    func testAChosenStretchPrintsThoseSessionsAndTheStoredDrillText() throws {
+        var facts = try XCTUnwrap(GuidePhaseGridFacts.guide(age: "U6", track: "A", phase: 1, chineseFirst: true))
+        facts.sessionFrom = 6
+        facts.sessionTo = 10
+        let notes = GuidePhaseGridNotes.notes(boxes: facts.boxes, range: 6...10, drills: [])
+        XCTAssertFalse(notes.isEmpty)
+        XCTAssertTrue(notes.contains { !$0.howItRuns.isEmpty })
+        let pages = GuidePhaseGridRenderer.pages(facts, notes: notes)
+        XCTAssertEqual(pages.count, 2)
+        let pdf = try XCTUnwrap(PDFDocument(data: GuideSheetRenderer.pdf(pages, size: GuideSheetRenderer.landscapeSize)))
+        XCTAssertEqual(pdf.pageCount, 2)
+        let grid = try XCTUnwrap(pdf.page(at: 0)?.string) ?? ""
+        XCTAssertTrue(grid.contains("6") && grid.contains("10"), grid)
+        XCTAssertFalse(grid.contains("第 1–5 节") || grid.contains("Sessions 1–5"), grid)
+        let last = try XCTUnwrap(pdf.page(at: 1)?.string) ?? ""
+        let sample = try XCTUnwrap(notes.first { !$0.howItRuns.isEmpty })
+        XCTAssertTrue(last.contains("训练说明") || last.contains("DRILL NOTES")
+                      || last.contains(sample.name) || last.contains(sample.nameZh ?? ""), last)
+        XCTAssertFalse(last.contains("步骤") && last.contains("要点"))
+        XCTAssertEqual(facts.fileStem, "PhasePlan_U6A_P1_S6-10")
+    }
+
     private var pathwayPurposePrefix: String {
         Guide.shared.pathway(age: "U6", track: "C")?.phases.first?.purpose ?? "Entry test"
     }

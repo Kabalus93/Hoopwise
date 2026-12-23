@@ -3241,6 +3241,24 @@ class SwiftDataManager: ObservableObject {
         }
     }
 
+    /// Writes a coach's Chinese lines onto a personal drill. `updateDrill`
+    /// keeps the store's previous `drillzh1:` tag, so this runs after it.
+    func setDrillChinese(_ drillId: UUID, _ cache: DrillChinese) {
+        do {
+            let descriptor = FetchDescriptor<SDDrill>(predicate: #Predicate { $0.id == drillId })
+            if let sdDrill = try modelContext.fetch(descriptor).first {
+                var tags = sdDrill.tags.filter { !$0.hasPrefix(DrillChinese.prefix) }
+                if !cache.lines.isEmpty, let tag = try? cache.tag() { tags.append(tag) }
+                guard tags != sdDrill.tags else { return }
+                sdDrill.tags = tags
+                sdDrill.updatedAt = Date()
+                saveAndRefresh()
+            }
+        } catch {
+            debugLog("❌ Failed to set a drill's Chinese: \(error)")
+        }
+    }
+
     /// THE writer of a library drill's reviewed edit (`LibraryEdit`, 30 Nov
     /// 2026): tags only — no revision, no lastModifiedAt, so the library's
     /// own refresh keeps reaching the drill. nil removes the edit.

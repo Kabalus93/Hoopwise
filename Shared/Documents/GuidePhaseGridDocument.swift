@@ -14,10 +14,19 @@ struct GuidePhaseGridFacts {
     var chineseFirst: Bool
     var boxes: [GuidePhaseGrid.Box]
     var draft: Bool
+    /// Inclusive session stretch for a partial export. nil prints the whole phase.
+    var sessionFrom: Int? = nil
+    var sessionTo: Int? = nil
+
+    var sessionRange: ClosedRange<Int>? {
+        guard let from = sessionFrom, let to = sessionTo else { return nil }
+        return min(from, to)...max(from, to)
+    }
 
     var fileStem: String {
         let who = className.map { $0.replacingOccurrences(of: " ", with: "") + "_" } ?? ""
-        return "PhasePlan_\(who)\(age)\(track)_P\(phase)"
+        let stretch = sessionRange.map { "_S\($0.lowerBound)-\($0.upperBound)" } ?? ""
+        return "PhasePlan_\(who)\(age)\(track)_P\(phase)\(stretch)"
     }
 
     @MainActor
@@ -60,14 +69,107 @@ private struct PhasePrintBand {
     let places: [GuidePhaseGrid.LanePlace]
 }
 
+/// Stored words for one drill on a stretch export. Empty fields stay empty.
+struct GuidePhaseGridDrillNote: Hashable, Identifiable {
+    var id: String
+    var name: String
+    var nameZh: String?
+    var stages: [String]
+    var sessions: [Int]
+    var howItRuns: String
+    var howItRunsZh: String?
+    var steps: [String]
+    var stepsZh: [String]?
+    var points: [String]
+    var pointsZh: [String]?
+}
+
+enum GuidePhaseGridNotes {
+    /// Unique drills whose bars cover the stretch, in first-seen order.
+    /// Text comes from the library row (with any coach edit) or the personal drill.
+    @MainActor
+    static func notes(boxes: [GuidePhaseGrid.Box], range: ClosedRange<Int>,
+                      drills: [DrillItem], pendingLibrary: [String: LibraryEdit] = [:],
+                      pendingOwn: [UUID: DrillItem] = [:]) -> [GuidePhaseGridDrillNote] {
+        let stored = Dictionary(drills.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        var order: [String] = []
+        var found: [String: GuidePhaseGridDrillNote] = [:]
+        for session in range {
+            for stage in GuidePhaseGrid.stages {
+                guard let box = GuidePhaseGrid.box(boxes, session: session, stage: stage) else { continue }
+                for drill in box.drills {
+                    let key = drill.libraryKey ?? drill.drillId?.uuidString ?? drill.name
+                    if var note = found[key] {
+                        if !note.stages.contains(stage) { note.stages.append(stage) }
+                        if !note.sessions.contains(session) { note.sessions.append(session) }
+                        found[key] = note
+                    } else {
+                        order.append(key)
+                        found[key] = note(for: drill, key: key, stage: stage, session: session,
+                                          stored: stored, pendingLibrary: pendingLibrary, pendingOwn: pendingOwn)
+                    }
+                }
+            }
+        }
+        return order.compactMap { found[$0] }
+    }
+
+    @MainActor
+    private static func note(for drill: GuidePhaseGrid.Drill, key: String, stage: String, session: Int,
+                             stored: [UUID: DrillItem], pendingLibrary: [String: LibraryEdit],
+                             pendingOwn: [UUID: DrillItem]) -> GuidePhaseGridDrillNote {
+        if let libraryKey = drill.libraryKey,
+           let original = ActivityLibrary.shared.items.first(where: { $0.key == libraryKey }) {
+            let record = stored[original.id]
+            let activity = original.applying(pendingLibrary[libraryKey] ?? record?.libraryEdit)
+            return GuidePhaseGridDrillNote(
+                id: key, name: activity.name, nameZh: activity.nameZh ?? drill.nameZh,
+                stages: [stage], sessions: [session],
+                howItRuns: activity.howItRuns, howItRunsZh: emptyToNil(activity.howItRunsZh),
+                steps: activity.steps ?? [], stepsZh: activity.stepsZh,
+                points: activity.points ?? [], pointsZh: activity.pointsZh)
+        }
+        if let id = drill.drillId, let record = pendingOwn[id] ?? stored[id] {
+            if let activity = record.libraryEntry {
+                return GuidePhaseGridDrillNote(
+                    id: key, name: activity.name, nameZh: activity.nameZh ?? drill.nameZh,
+                    stages: [stage], sessions: [session],
+                    howItRuns: activity.howItRuns, howItRunsZh: emptyToNil(activity.howItRunsZh),
+                    steps: activity.steps ?? [], stepsZh: activity.stepsZh,
+                    points: activity.points ?? [], pointsZh: activity.pointsZh)
+            }
+            let cache = DrillChinese.read(record.tags)
+            let stepsZh = record.instructions.enumerated().map { cache.match("steps.\($0.offset)", $0.element) ?? "" }
+            let pointsZh = record.keyPoints.enumerated().map { cache.match("points.\($0.offset)", $0.element) ?? "" }
+            return GuidePhaseGridDrillNote(
+                id: key, name: record.name, nameZh: cache.match("name", record.name) ?? drill.nameZh,
+                stages: [stage], sessions: [session],
+                howItRuns: record.description, howItRunsZh: cache.match("description", record.description),
+                steps: record.instructions, stepsZh: stepsZh.contains(where: { !$0.isEmpty }) ? stepsZh : nil,
+                points: record.keyPoints, pointsZh: pointsZh.contains(where: { !$0.isEmpty }) ? pointsZh : nil)
+        }
+        return GuidePhaseGridDrillNote(
+            id: key, name: drill.name, nameZh: drill.nameZh, stages: [stage], sessions: [session],
+            howItRuns: "", howItRunsZh: nil, steps: [], stepsZh: nil, points: [], pointsZh: nil)
+    }
+
+    private static func emptyToNil(_ text: String?) -> String? {
+        guard let text, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return text
+    }
+}
+
 enum GuidePhaseGridRenderer {
     @MainActor
-    static func pages(_ facts: GuidePhaseGridFacts) -> [AnyView] {
+    static func pages(_ facts: GuidePhaseGridFacts, notes: [GuidePhaseGridDrillNote] = []) -> [AnyView] {
         let total = facts.boxes.map(\.session).max() ?? 0
+        let first = max(1, facts.sessionRange?.lowerBound ?? 1)
+        let last = min(total, facts.sessionRange?.upperBound ?? total)
         let per = GuidePhaseGrid.columnsPerPage
         var sheets: [([Int], [PhasePrintBand], Int)] = []
-        for start in stride(from: 1, through: total, by: per) {
-            let sessions = Array(start...min(total,start + per - 1))
+        if last >= first {
+        for start in stride(from: first, through: last, by: per) {
+            let sessions = Array(start...min(last,start + per - 1))
             var bands: [PhasePrintBand] = []
             var available = 8
             var part = 1
@@ -90,10 +192,18 @@ enum GuidePhaseGridRenderer {
             }
             if !bands.isEmpty { sheets.append((sessions,bands,part)) }
         }
-        return sheets.enumerated().map { index, sheet in
-            AnyView(GuidePhaseGridPage(facts: facts, sessions: sheet.0, bands: sheet.1,
-                                       part: sheet.2, page: index + 1, pages: sheets.count))
         }
+        let notePages = facts.sessionRange == nil ? 0 : 1
+        let pageCount = sheets.count + notePages
+        var pages: [AnyView] = sheets.enumerated().map { index, sheet in
+            AnyView(GuidePhaseGridPage(facts: facts, sessions: sheet.0, bands: sheet.1,
+                                       part: sheet.2, page: index + 1, pages: pageCount))
+        }
+        if notePages == 1 {
+            pages.append(AnyView(GuidePhaseGridNotesPage(facts: facts, notes: notes,
+                                                         page: pageCount, pages: pageCount)))
+        }
+        return pages
     }
 }
 
@@ -206,5 +316,126 @@ private struct GuidePhaseGridPage: View {
         .background(Color(red: 0.94,green: 0.96,blue: 0.98))
         .overlay(alignment: .leading) { Rectangle().fill(ink).frame(width: 2) }
         .overlay { Rectangle().strokeBorder(Color(white:0.68),lineWidth:0.5) }
+    }
+}
+
+private struct GuidePhaseGridNotesPage: View {
+    let facts: GuidePhaseGridFacts
+    let notes: [GuidePhaseGridDrillNote]
+    let page: Int
+    let pages: Int
+    private var z: Bool { facts.chineseFirst }
+    private let ink = Color(red: 0.06, green: 0.14, blue: 0.22)
+    private let soft = Color(white: 0.32)
+    private let rule = Color(white: 0.78)
+    private var first: Int { facts.sessionRange?.lowerBound ?? 1 }
+    private var last: Int { facts.sessionRange?.upperBound ?? first }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text([facts.academy, facts.className].compactMap { $0 }.joined(separator: "   /   "))
+                Spacer()
+                if facts.draft { Text(z ? "草稿" : "DRAFT").foregroundStyle(Color(red: 0.65, green: 0.22, blue: 0.05)) }
+                Text(z ? "训练说明   /   DRILL NOTES" : "DRILL NOTES   /   训练说明")
+            }.font(.system(size: 10, weight: .semibold)).lineLimit(1).frame(height: 20)
+            HStack(alignment: .firstTextBaseline) {
+                Text("\(facts.age)   /   " + (z ? "\(facts.track) 级   /   第 \(facts.phase) 阶段" : "Level \(facts.track)   /   Phase \(facts.phase)"))
+                    .font(.system(size: 20,weight: .bold))
+                Spacer()
+                Text(z ? "第 \(first)–\(last) 节" : "Sessions \(first)–\(last)").font(.system(size: 14,weight: .semibold))
+            }.frame(height: 39)
+            if notes.isEmpty {
+                Text(z ? "这一段还没有安排训练。" : "No drills are placed in this stretch.")
+                    .font(.system(size: 12)).foregroundStyle(soft).padding(.top, 12)
+            } else {
+                HStack(alignment: .top, spacing: 18) {
+                    noteColumn(leftNotes)
+                    noteColumn(rightNotes)
+                }
+                .padding(.top, 4)
+            }
+            Spacer(minLength: 0)
+            HStack {
+                Text(z ? "每项只取训练原文的第一句。" : "Each line is the first sentence of the stored drill text.")
+                Spacer()
+                Text("\(page)  /  \(pages)").bold()
+            }.font(.system(size: 9)).foregroundStyle(soft).frame(height: 21)
+        }
+        .foregroundStyle(ink)
+        .padding(.horizontal,24).padding(.vertical,20)
+        .frame(width: 842,height: 595).background(.white).environment(\.colorScheme,.light)
+    }
+
+    private var leftNotes: [GuidePhaseGridDrillNote] {
+        Array(notes.prefix((notes.count + 1) / 2))
+    }
+    private var rightNotes: [GuidePhaseGridDrillNote] {
+        Array(notes.suffix(notes.count / 2))
+    }
+
+    private func noteColumn(_ column: [GuidePhaseGridDrillNote]) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            ForEach(column) { note in
+                noteBlock(note)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func noteBlock(_ note: GuidePhaseGridDrillNote) -> some View {
+        let title = z ? ((note.nameZh?.isEmpty == false) ? note.nameZh! : note.name) : (note.name.isEmpty ? (note.nameZh ?? "") : note.name)
+        let other = z ? note.name : (note.nameZh ?? "")
+        let howSource = z ? ((note.howItRunsZh?.isEmpty == false) ? note.howItRunsZh! : note.howItRuns) : note.howItRuns
+        let howOtherSource = z ? note.howItRuns : (note.howItRunsZh ?? "")
+        let how = firstSentence(howSource)
+        let howOther = firstSentence(howOtherSource)
+        return VStack(alignment: .leading, spacing: 1) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(title).font(.system(size: 10, weight: .bold)).lineLimit(1)
+                if !other.isEmpty, other != title {
+                    Text(other).font(.system(size: 8.5)).foregroundStyle(soft).lineLimit(1)
+                }
+                Spacer(minLength: 4)
+                Text(placeLine(note)).font(.system(size: 8, weight: .semibold)).foregroundStyle(soft).lineLimit(1)
+            }
+            if !how.isEmpty {
+                Text(how).font(.system(size: 8.5)).lineLimit(2)
+                if !howOther.isEmpty, howOther != how {
+                    Text(howOther).font(.system(size: 8)).foregroundStyle(soft).lineLimit(2)
+                }
+            }
+        }
+        .padding(.bottom, 4)
+        .overlay(alignment: .bottom) { Rectangle().fill(rule).frame(height: 0.5) }
+    }
+
+    /// First sentence of the stored how-it-runs line. Nothing is rewritten.
+    private func firstSentence(_ text: String) -> String {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return "" }
+        let stops: [Character] = [".", "。", "!", "！"]
+        if let i = trimmed.firstIndex(where: { stops.contains($0) }) { return String(trimmed[...i]) }
+        return trimmed
+    }
+
+    private func placeLine(_ note: GuidePhaseGridDrillNote) -> String {
+        let blocks = note.stages.map { GuidePhaseGrid.stageTitle($0, chinese: z) }.joined(separator: z ? " · " : " · ")
+        let sessions = sessionLine(note.sessions)
+        return blocks + "   " + sessions
+    }
+
+    private func sessionLine(_ sessions: [Int]) -> String {
+        let sorted = sessions.sorted()
+        guard let first = sorted.first else { return "" }
+        var ranges: [(Int, Int)] = []
+        var start = first, end = first
+        for n in sorted.dropFirst() {
+            if n == end + 1 { end = n }
+            else { ranges.append((start, end)); start = n; end = n }
+        }
+        ranges.append((start, end))
+        let body = ranges.map { $0.0 == $0.1 ? "\($0.0)" : "\($0.0)–\($0.1)" }.joined(separator: ", ")
+        return z ? "第 \(body) 节" : "Sessions \(body)"
     }
 }
