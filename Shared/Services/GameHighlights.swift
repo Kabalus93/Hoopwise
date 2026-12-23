@@ -93,8 +93,21 @@ enum GameHighlights {
         var out: [GameFilmEvent] = []
         for game in games {
             for action in game.events ?? [] {
+                let second: Double
+                if let sequence = info.sequence {
+                    if let live = sequence.liveGame {
+                        guard game.id == live, let t = sequence.position(of: action.at) else { continue }
+                        second = t
+                    } else {
+                        guard let record = game.film, record.filmId == sequence.id else { continue }
+                        second = FilmScoring.time(of: action, in: record)
+                    }
+                } else {
+                    guard game.film?.continuousTimeline != true else { continue }
+                    second = info.filmTime(of: action.at)
+                }
                 let event = GameFilmEvent(key: action.basketId.uuidString, gameId: game.id, gameNumber: game.gameNumber,
-                                          action: action, time: info.filmTime(of: action.at))
+                                          action: action, time: second)
                 out.append(event)
             }
         }
@@ -134,10 +147,12 @@ enum GameHighlights {
     static func plan(filmId: UUID, info: GameFilmInfo, duration: Double, games: [SessionGame]) -> [Planned] {
         let lead = max(0, info.settings.lead), tail = max(0, info.settings.tail)
         let highlights = events(info, games: games).filter { $0.isHighlight && inFilm($0, duration: duration) }
+        let joins = info.sequence?.joins ?? []
         let closing = closingBaskets(games)
         var groups: [[GameFilmEvent]] = []
         for event in highlights {
             if let last = groups.last?.last, last.teamId == event.teamId, last.gameId == event.gameId,
+               !joins.contains(where: { $0 > last.time && $0 <= event.time }),
                event.time - last.time <= lead {
                 groups[groups.count - 1].append(event)
             } else {
@@ -148,6 +163,8 @@ enum GameHighlights {
             guard let first = group.first, let last = group.last else { return nil }
             var end = last.time + tail
             var start = first.time - lead
+            if let prior = joins.last(where: { $0 <= first.time }) { start = max(start, prior) }
+            if let next = joins.first(where: { $0 > last.time }) { end = min(end, next) }
             if end - start > GameFilmKeys.longest { start = end - GameFilmKeys.longest }
             start = max(0, start)
             if duration > 0 { end = min(duration, end) }

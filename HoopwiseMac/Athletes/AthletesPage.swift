@@ -472,6 +472,7 @@ private struct AthleteRow: View {
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 5) {
                     Text(student.primaryDisplayName).lineLimit(1)
+                    MediaIndicator(student: student)
                     MacOrganizationTag(organization: data.organizationScope.of(student))
                 }
                 if let second = student.secondaryNameLine {

@@ -168,6 +168,8 @@ nonisolated struct FilmCut: Codable, Hashable, Identifiable, Sendable {
     /// A cut by hand on a game film: who did what (FilmCredits). `players`
     /// follows it, so the clip is that player's highlight. Optional key.
     var credits: [FilmCredit]?
+    /// A separate coaching cut references the same footage without scoring a play.
+    var review: FilmReview?
 
     init(id: UUID = UUID(), name: String = "", start: Double, end: Double, tags: [FilmTag] = [],
          result: FilmResult? = nil, createdAt: Date = Date(), event: String? = nil, players: [UUID]? = nil,
@@ -199,6 +201,7 @@ nonisolated struct FilmCut: Codable, Hashable, Identifiable, Sendable {
         auto = try? c.decodeIfPresent(Bool.self, forKey: .auto)
         edited = try? c.decodeIfPresent(Bool.self, forKey: .edited)
         angleChosen = try? c.decodeIfPresent(Bool.self, forKey: .angleChosen)
+        review = try? c.decodeIfPresent(FilmReview.self, forKey: .review)
         credits = try? c.decodeIfPresent([FilmCredit].self, forKey: .credits)
     }
 
@@ -411,9 +414,53 @@ final class FilmStudyStore {
     /// Copies that could not be made, by the same key.
     var failed: Set<String> = []
 
-    func set(_ new: [StudyFilm]) { films = new }
+    private(set) var mediaPlayers = Set<UUID>()
+    private(set) var mediaSessions = Set<UUID>()
+
+    func set(_ new: [StudyFilm]) {
+        films = new
+        var players = Set<UUID>()
+        for film in new {
+            for cut in film.cuts {
+                players.formUnion(cut.players ?? [])
+                if let review = cut.review { players.insert(review.player) }
+                for tag in cut.tags where tag.kind == .athlete {
+                    if let id = tag.uuid { players.insert(id) }
+                }
+            }
+        }
+        mediaPlayers = players
+        mediaSessions = Set(new.compactMap { $0.game?.sessionId ?? $0.media.sessionId })
+    }
 
     func film(_ id: UUID) -> StudyFilm? { films.first { $0.id == id } }
 
     static func copyKey(cut: UUID, athlete: String) -> String { cut.uuidString + "|" + athlete }
+}
+
+nonisolated struct FilmReview: Codable, Hashable, Sendable {
+    enum Kind: String, Codable, Sendable {
+        case improve, observation
+        func title(_ zh: Bool) -> String {
+            switch self {
+            case .improve: zh ? "待改进" : "To improve"
+            case .observation: zh ? "观察记录" : "Observation"
+            }
+        }
+    }
+
+    var player: UUID
+    var kind: Kind
+    var note: String
+    var discussedAt: Date?
+
+    func cut(start: Double, end: Double, playerName: String, chinese: Bool, updating existing: FilmCut? = nil) -> FilmCut {
+        var cut = FilmCut(start: start, end: end)
+        if let existing, existing.review != nil { cut = existing }
+        cut.name = playerName + " · " + kind.title(chinese)
+        cut.start = start
+        cut.end = end
+        cut.review = self
+        return cut
+    }
 }

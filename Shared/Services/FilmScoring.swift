@@ -36,6 +36,7 @@ nonisolated struct FilmScoreRecord: Codable, Hashable, Sendable {
     var clock: [ClockRun] = []
     var subs: [Sub] = []
     var pad: [PadPoints] = []
+    var continuousTimeline: Bool?
 
     nonisolated struct ClockRun: Codable, Hashable, Sendable {
         var from: Double
@@ -66,7 +67,7 @@ nonisolated enum FilmScoring {
 
     /// The game made ready to be scored from `film`: its teams as they stand
     /// now are the lineups at video second 0.
-    static func begin(_ game: SessionGame, filmId: UUID, start: Date) -> SessionGame {
+    static func begin(_ game: SessionGame, filmId: UUID, start: Date, continuous: Bool = false) -> SessionGame {
         var g = game
         var lineups: [UUID: [UUID]] = [:], starters: [UUID: Int] = [:]
         for team in g.teams {
@@ -75,6 +76,7 @@ nonisolated enum FilmScoring {
         }
         g.film = FilmScoreRecord(filmId: filmId, start: start, lineups: lineups, starters: starters,
                                  commonBench: g.commonBench)
+        if continuous { g.film?.continuousTimeline = true }
         if g.status == .setup || g.status == .ready { g.status = .inProgress }
         if g.startedAt == nil { g.startedAt = start }
         return rebuilt(g)

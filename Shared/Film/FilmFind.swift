@@ -80,7 +80,7 @@ struct FilmDeskFindPanel: View {
             }
         }
         .padding(14)
-        .frame(width: Self.width)
+        .frame(maxWidth: Self.width)
         .filmDeskGlass(RoundedRectangle(cornerRadius: 18), card: true)
         .foregroundStyle(.white)
         .onAppear {

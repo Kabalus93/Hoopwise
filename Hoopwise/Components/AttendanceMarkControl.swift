@@ -135,6 +135,7 @@ struct AttendanceStudentRow: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 12) {
                 StudentAvatarView(student: student, size: 40)
+                .overlay(alignment: .bottomTrailing) { MediaIndicator(student: student).background(.background, in: Circle()) }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(student.displayName)
                         .font(.subheadline.weight(.medium))

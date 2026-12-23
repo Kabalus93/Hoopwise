@@ -109,6 +109,7 @@ struct RollCallView: View {
                     VStack(alignment: .leading, spacing: 1) {
                         HStack(spacing: 4) {
                             Text(row.name).font(.mac(.body).weight(.medium))
+                            MediaIndicator(student: row.student)
                             if let medical = row.medical {
                                 Image(systemName: "cross.case.fill").foregroundStyle(.red)
                                     .help(medical)

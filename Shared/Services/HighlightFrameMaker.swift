@@ -15,6 +15,7 @@ enum HighlightFrameMaker {
         #if DEBUG
         if let demo = ReelComposition.debugAssets[media.localId] { return demo }
         #endif
+        if let parts = media.parts { return try? await FilmFiles.joined(parts, localOnly: true, progress: { _ in }) }
         if media.file != nil {
             return await Task.detached(priority: .utility) { () -> AVAsset? in
                 guard let url = FilmFiles.url(for: media), FilmFiles.isDownloaded(url) else { return nil }

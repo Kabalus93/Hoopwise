@@ -58,6 +58,7 @@ struct FilmClipCard<Footer: View>: View {
     /// bubbles, in place of "Filed under" and the result.
     var credits: Binding<[FilmCredit]>? = nil
     var people: [FilmDeskPerson] = []
+    var reviewPlayer: ((UUID?) -> Void)? = nil
     @ViewBuilder var footer: () -> Footer
 
     var body: some View {
@@ -74,7 +75,15 @@ struct FilmClipCard<Footer: View>: View {
                 .accessibilityIdentifier("filmDesk.card.name")
 
             if let credits {
-                FilmCreditRow(credits: credits, people: people)
+                FilmCreditRow(credits: credits, people: people, reviewPlayer: reviewPlayer)
+                if let reviewPlayer {
+                    Button { reviewPlayer(nil) } label: {
+                        Label(cardTr("Coaching review", "教练复盘"), systemImage: "text.bubble")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity, minHeight: FilmDeskPlatform.touch ? 40 : 30)
+                            .background(Color.orange.opacity(0.16), in: RoundedRectangle(cornerRadius: 8))
+                    }.buttonStyle(.plain).foregroundStyle(.orange).disabled(length == nil)
+                }
                 FilmDeskTagRow(tags: $tags, add: chooseTags)
             } else {
                 VStack(alignment: .leading, spacing: 6) {
@@ -93,10 +102,10 @@ extension FilmClipCard where Footer == EmptyView {
     /// The new-range card (sheet B2).
     init(kicker: String = cardTr("New clip", "新片段"), name: Binding<String>, tags: Binding<[FilmTag]>, result: Binding<FilmResult?>, length: Double?,
          focus: FocusState<Bool>.Binding, chooseTags: @escaping () -> Void, leaveField: @escaping () -> Void,
-         credits: Binding<[FilmCredit]>? = nil, people: [FilmDeskPerson] = []) {
+         credits: Binding<[FilmCredit]>? = nil, people: [FilmDeskPerson] = [], reviewPlayer: ((UUID?) -> Void)? = nil) {
         self.init(kicker: kicker, name: name, tags: tags, result: result, length: length,
                   focus: focus, chooseTags: chooseTags, leaveField: leaveField,
-                  credits: credits, people: people) { EmptyView() }
+                  credits: credits, people: people, reviewPlayer: reviewPlayer) { EmptyView() }
     }
 }
 
@@ -147,6 +156,7 @@ private extension Character {
 struct FilmCreditRow: View {
     @Binding var credits: [FilmCredit]
     let people: [FilmDeskPerson]
+    var reviewPlayer: ((UUID?) -> Void)? = nil
 
     var body: some View {
         if people.isEmpty {
@@ -178,6 +188,12 @@ struct FilmCreditRow: View {
                 }
                 .accessibilityIdentifier("filmDesk.credit.\(choice.rawValue)")
                 if choice == .three { Divider() }
+            }
+            if let reviewPlayer {
+                Divider()
+                Button { reviewPlayer(person.id) } label: {
+                    Label(cardTr("Coaching review…", "教练复盘…"), systemImage: "text.bubble")
+                }
             }
         } label: {
             VStack(spacing: 4) {
@@ -410,5 +426,86 @@ struct FilmDeskActionButton: View {
         .buttonStyle(.plain)
         .disabled(action == .tooShort)
         .accessibilityIdentifier("filmDesk.action")
+    }
+}
+
+struct FilmReviewDraft: Identifiable {
+    let id = UUID()
+    let player: UUID?
+    let existing: FilmReview?
+    let note: String
+}
+
+struct FilmReviewEditor: View {
+    let draft: FilmReviewDraft
+    let players: [Student]
+    let timing: String
+    let save: (FilmReview) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var selected: UUID?
+    @State private var kind = FilmReview.Kind.improve
+    @State private var note = ""
+    @FocusState private var writing: Bool
+
+    private var clean: String { note.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    var body: some View {
+        #if os(iOS)
+        ScrollView { form }.scrollDismissesKeyboard(.interactively)
+        #else
+        form
+        #endif
+    }
+
+    private var form: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Label(cardTr("Coaching review", "教练复盘"), systemImage: "text.bubble").font(.headline)
+                Spacer()
+                Text(timing).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+            }
+            Picker(cardTr("Player", "球员"), selection: $selected) {
+                Text(cardTr("Choose player", "选择球员")).tag(nil as UUID?)
+                ForEach(players) { student in
+                    Text(student.primaryDisplayName).tag(Optional(student.id))
+                }
+            }.pickerStyle(.menu)
+            Picker(cardTr("Focus", "重点"), selection: $kind) {
+                ForEach([FilmReview.Kind.improve, .observation], id: \.self) { option in
+                    Text(option.title(cardChinese)).tag(option)
+                }
+            }.pickerStyle(.segmented).labelsHidden()
+            TextField(cardTr("What happened? What should they do next time?", "发生了什么？下次应该怎么做？"),
+                      text: $note, axis: .vertical)
+                .lineLimit(3...5).textFieldStyle(.roundedBorder).focused($writing)
+            Text(cardTr("Saved to the player’s profile and session. Excluded from highlight reels.",
+                        "保存到球员档案和本节课的复盘中，不加入精彩集锦。"))
+                .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Button(cardTr("Cancel", "取消")) { dismiss() }.keyboardShortcut(.cancelAction)
+                Spacer()
+                Button(cardTr("Save review", "保存复盘")) {
+                    guard let selected, !clean.isEmpty else { return }
+                    let old = draft.existing
+                    let keepStatus = old?.player == selected && old?.kind == kind && old?.note == clean
+                    save(FilmReview(player: selected, kind: kind, note: clean,
+                                    discussedAt: keepStatus ? old?.discussedAt : nil))
+                    dismiss()
+                }
+                .buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
+                .disabled(clean.isEmpty || !players.contains { $0.id == selected })
+            }
+        }
+        .padding(22)
+        .frame(maxWidth: 480)
+        .onAppear {
+            selected = draft.player
+            note = draft.note
+            kind = draft.existing?.kind ?? .improve
+            writing = selected != nil
+        }
+        #if os(macOS)
+        .frame(width: 460)
+        #endif
     }
 }

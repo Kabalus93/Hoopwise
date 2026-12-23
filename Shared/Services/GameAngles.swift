@@ -100,6 +100,14 @@ nonisolated enum GameAngles {
             let ra = a.game?.cameraAngle.rank ?? 9, rb = b.game?.cameraAngle.rank ?? 9
             return ra == rb ? a.id.uuidString < b.id.uuidString : ra < rb
         }
+        // The aligned version supersedes the raw camera clock for the same event.
+        var aligned: [String: UUID] = [:]
+        for film in films.sorted(by: { $0.createdAt < $1.createdAt }) where film.game?.sequence?.liveGame != nil {
+            for cut in film.cuts where cut.isAuto {
+                if let event = cut.event { aligned[event] = film.id }
+            }
+        }
+        let sequences = Set(films.filter { $0.game?.sequence != nil }.map(\.id))
         var plays: [GamePlay] = []
         var byEvent: [String: Int] = [:]
         for film in ordered {
@@ -109,18 +117,19 @@ nonisolated enum GameAngles {
             for cut in film.cuts where isCredited(cut) {
                 plays.append(GamePlay(key: cut.id.uuidString, angles: [
                     GamePlay.Angle(filmId: film.id, cut: cut, angle: info.cameraAngle,
-                                   from: info.effectiveStart.addingTimeInterval(cut.start),
-                                   to: info.effectiveStart.addingTimeInterval(cut.end))]))
+                                   from: info.sequence?.recordedDate(at: cut.start) ?? info.effectiveStart.addingTimeInterval(cut.start),
+                                   to: info.sequence?.recordedDate(at: cut.end, ending: true) ?? info.effectiveStart.addingTimeInterval(cut.end))]))
             }
             let autos = film.cuts.filter { $0.isAuto && $0.event != nil }.sorted { $0.start < $1.start }
             for cut in autos {
                 let angle = GamePlay.Angle(filmId: film.id, cut: cut, angle: info.cameraAngle,
-                                           from: info.effectiveStart.addingTimeInterval(cut.start),
-                                           to: info.effectiveStart.addingTimeInterval(cut.end))
+                                           from: info.sequence?.recordedDate(at: cut.start) ?? info.effectiveStart.addingTimeInterval(cut.start),
+                                           to: info.sequence?.recordedDate(at: cut.end, ending: true) ?? info.effectiveStart.addingTimeInterval(cut.end))
                 let key = cut.event ?? cut.id.uuidString
+                if let preferred = aligned[key], preferred != film.id { continue }
                 if let i = byEvent[key], plays[i].angle(in: film.id) == nil {
                     plays[i].angles.append(angle)
-                } else if let i = match(angle, in: plays, film: film.id) {
+                } else if info.sequence == nil, let i = match(angle, in: plays, film: film.id, excluding: sequences) {
                     plays[i].angles.append(angle)
                     byEvent[key] = byEvent[key] ?? i
                 } else {
@@ -136,9 +145,9 @@ nonisolated enum GameAngles {
     static func isCredited(_ cut: FilmCut) -> Bool { !cut.isAuto && !(cut.players ?? []).isEmpty }
 
     /// A play the clip overlaps enough (one this film has no angle in yet).
-    private static func match(_ angle: GamePlay.Angle, in plays: [GamePlay], film: UUID) -> Int? {
+    private static func match(_ angle: GamePlay.Angle, in plays: [GamePlay], film: UUID, excluding: Set<UUID>) -> Int? {
         var best: (index: Int, share: Double)?
-        for (i, play) in plays.enumerated() where play.angle(in: film) == nil && !play.angles.contains(where: { isCredited($0.cut) }) {
+        for (i, play) in plays.enumerated() where play.angle(in: film) == nil && !play.angles.contains(where: { isCredited($0.cut) || excluding.contains($0.filmId) }) {
             for other in play.angles {
                 let shared = min(angle.to, other.to).timeIntervalSince(max(angle.from, other.from))
                 let shorter = min(angle.length, other.length)

@@ -173,16 +173,16 @@ nonisolated struct FilmDeskFind: Equatable, Sendable {
     var query = ""
     var kind: FilmTag.Kind?
     var results: Set<FilmResult> = []
-    /// A game film: only the highlights crediting this athlete.
+    /// A game film: highlights and coaching reviews for this athlete.
     var player: UUID?
 
     func matches(_ cut: FilmCut, name: String) -> Bool {
-        if let player, !(cut.players ?? []).contains(player) { return false }
+        if let player, cut.review?.player != player, !(cut.players ?? []).contains(player) { return false }
         if let kind, !cut.tags.contains(where: { $0.kind == kind }) { return false }
         if !results.isEmpty, !(cut.result.map(results.contains) ?? false) { return false }
         let words = query.lowercased().split(whereSeparator: \.isWhitespace)
         guard !words.isEmpty else { return true }
-        let text = ([name, cut.name] + cut.tags.map(\.label)).joined(separator: " ").lowercased()
+        let text = ([name, cut.name, cut.review?.note ?? ""] + cut.tags.map(\.label)).joined(separator: " ").lowercased()
         return words.allSatisfy { text.contains($0) }
     }
 

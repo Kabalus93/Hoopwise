@@ -36,7 +36,7 @@ struct SessionMediaTab: View {
     var onScore: (() -> Void)? = nil
     /// "File to athletes": the session's photos sheet.
     let onFilePhotos: () -> Void
-    /// A film's Score: choose the game to score from it (regular width).
+    /// A film's Score: choose the game to score from it.
     var onScoreFilm: ((UUID) -> Void)? = nil
     var onContinueFilmScore: ((FilmScoringTarget) -> Void)? = nil
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -55,6 +55,7 @@ struct SessionMediaTab: View {
     @State private var importProblem: String?
     // What opens over the page.
     @State private var openedFilm: Opened?
+    @State private var angleViewer: Opened?
     @State private var openedReel: Opened?
 
     struct Opened: Identifiable { let id: UUID }
@@ -86,7 +87,13 @@ struct SessionMediaTab: View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 18) {
                 recordCard
+                if canEdit, let onScoreFilm, let first = films.first {
+                    Button { onScoreFilm(first.id) } label: {
+                        Label(isChinese ? "从录像记分" : "Score from film", systemImage: "film.stack")
+                    }.buttonStyle(.borderedProminent)
+                }
                 gameFilmSection
+                if canEdit { CoachingReviews(session: session.id) }
                 sessionSection
                 Spacer(minLength: 100)
             }
@@ -110,13 +117,13 @@ struct SessionMediaTab: View {
             guard case .success(let url) = result else { return }
             importVideo { try await GameFilmImport.fromFiles(url, session: session, data: dataManager) }
         }
-        .fullScreenCover(item: Binding(get: { regular ? openedFilm : nil }, set: { openedFilm = $0 })) { film in
+        .fullScreenCover(item: $openedFilm) { film in
             FilmDeskHost(target: FilmWindowTarget(film: film.id)).environmentObject(dataManager)
         }
-        .sheet(item: Binding(get: { regular ? nil : openedFilm }, set: { openedFilm = $0 })) { film in
+        .sheet(item: $angleViewer) { film in
             NavigationStack {
                 GameFilmScreen(filmId: film.id)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "完成" : "Done") { openedFilm = nil } } }
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "完成" : "Done") { angleViewer = nil } } }
             }
             .environmentObject(dataManager)
         }
@@ -291,7 +298,10 @@ struct SessionMediaTab: View {
         let first = plays.first { $0.chosen.filmId == film.id }
         let scored = session.games.first { $0.film?.filmId == film.id }
         return HStack(spacing: 12) {
-            Button { openedFilm = Opened(id: film.id) } label: {
+            Button {
+                if canEdit { openedFilm = Opened(id: film.id) }
+                else { angleViewer = Opened(id: film.id) }
+            } label: {
                 HStack(spacing: 12) {
                     Group {
                         if let first {
@@ -313,13 +323,16 @@ struct SessionMediaTab: View {
             .buttonStyle(.plain)
             .contextMenu {
                 if canEdit {
+                    Button { angleViewer = Opened(id: film.id) } label: {
+                        Label(isChinese ? "机位与回合" : "Camera angles and plays", systemImage: "video")
+                    }
                     Button(role: .destructive) { removeFilm(film) } label: {
                         Label(isChinese ? "移除这段视频（原视频保留）" : "Remove Video (the original stays)", systemImage: "minus.circle")
                     }
                 }
             }
             .accessibilityIdentifier("media.film.open")
-            if canEdit, regular, let onScoreFilm {
+            if canEdit, let onScoreFilm {
                 Button {
                     if let scored, let f = scored.film {
                         onContinueFilmScore?(FilmScoringTarget(filmId: f.filmId, gameId: scored.id))
@@ -342,7 +355,7 @@ struct SessionMediaTab: View {
     /// "Gimbal · iPhone 17" for a film Hoopwise recorded, "Imported video"
     /// for one brought in.
     private func filmTitle(_ film: StudyFilm) -> String {
-        guard let info = film.game else { return film.title }
+        guard let info = film.game, info.sequence == nil else { return film.title }
         // Brought in with + (placed by the video's own date, no camera).
         if info.alignedBy == "date" || info.cameraName.isEmpty { return film.title }
         let place = info.cameraAngle.label(chinese: isChinese)

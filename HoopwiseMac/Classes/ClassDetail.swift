@@ -589,6 +589,7 @@ private struct PhaseSheet: View {
             List(sessions) { s in
                 HStack {
                     Text(s.startTime.formatted(.dateTime.weekday(.abbreviated).day().month().hour().minute())).monospacedDigit()
+                    MediaIndicator(session: s)
                     Spacer()
                     Text(s.status.title).foregroundStyle(.secondary)
                     Text(s.curriculum.totalDrillCount > 0 ? tr("Planned", "已有计划") : "—").foregroundStyle(.secondary).frame(width: 70)

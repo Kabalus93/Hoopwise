@@ -697,6 +697,7 @@ struct StudentIntelligenceListView: View {
         return HStack(spacing: 12) {
             // Avatar
             StudentAvatarView(student: student, size: 40)
+                .overlay(alignment: .bottomTrailing) { MediaIndicator(student: student).background(.background, in: Circle()) }
             
             // Name and date
             VStack(alignment: .leading, spacing: 2) {
@@ -816,6 +817,7 @@ struct StudentIntelligenceListView: View {
     private func contactsRow(student: Student, selected: Bool) -> some View {
         HStack(spacing: 12) {
             StudentAvatarView(student: student, size: 40)
+                .overlay(alignment: .bottomTrailing) { MediaIndicator(student: student).background(.background, in: Circle()) }
             VStack(alignment: .leading, spacing: 1) {
                 Text(student.primaryDisplayName)
                     .font(.body)

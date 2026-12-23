@@ -38,6 +38,7 @@ struct AthleteCard: View {
                                 .accessibilityIdentifier("athlete.medical")
                         }
                         AthleteFigures(student: student)
+                        CoachingReviews(player: student.id)
                         AthleteContractsSection(student: student)
                         AthleteSkillsSection(student: student, sheet: $sheet)
                         AthleteWhySection(student: student)

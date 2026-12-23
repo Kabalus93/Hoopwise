@@ -46,6 +46,7 @@ struct FlightySessionPageView: View {
     /// a film, and the screen.
     /// A film whose Score was tapped on the Media tab: choose the game.
     @State private var filmToScore: UUID?
+    @State private var pendingScore: (film: UUID, game: UUID?)?
     /// "Score with This Device" on the Media tab: the Games tab opens the
     /// game's setup (19 Dec 2026).
     @State private var openGameSetup = false
@@ -636,14 +637,20 @@ struct FlightySessionPageView: View {
         }
         .makeUpOfferAlert()
         .mediaUndoToast()
-        .sheet(isPresented: Binding(get: { filmToScore != nil }, set: { if !$0 { filmToScore = nil } })) {
+        .sheet(isPresented: Binding(get: { filmToScore != nil }, set: { if !$0 { filmToScore = nil } }),
+               onDismiss: {
+            // Wait for the picker to close before presenting another controller.
+            guard let request = pendingScore else { return }
+            pendingScore = nil
+            if let gameId = request.game {
+                startFilmScoring(filmId: request.film, gameId: gameId)
+            } else {
+                gamesBeforeNewGame = Set(session.games.map(\.id))
+                newGameForFilm = request.film
+            }
+        }) {
             FilmScoreStartSheet(session: session, filmId: filmToScore ?? UUID()) { filmId, gameId in
-                if let gameId {
-                    startFilmScoring(filmId: filmId, gameId: gameId)
-                } else {
-                    gamesBeforeNewGame = Set(session.games.map(\.id))
-                    newGameForFilm = filmId
-                }
+                pendingScore = (filmId, gameId)
             }
             .environmentObject(dataManager)
         }
@@ -3533,7 +3540,7 @@ struct FlightySessionPageView: View {
               let film = dataManager.studyFilm(filmId) else { return }
         if session.games[index].film?.filmId != filmId {
             let start = film.game?.effectiveStart ?? session.startTime
-            session.games[index] = FilmScoring.begin(session.games[index], filmId: filmId, start: start)
+            session.games[index] = FilmScoring.begin(session.games[index], filmId: filmId, start: start, continuous: film.game?.sequence != nil)
             dataManager.updateSessionGame(inSessionId: session.id, game: session.games[index])
         }
         filmScoring = FilmScoringTarget(filmId: filmId, gameId: gameId)

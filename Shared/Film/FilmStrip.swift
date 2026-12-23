@@ -111,7 +111,7 @@ struct FilmDeskStrip: View {
             if right > 0, left < w, cut.id != openId {
                 let shown = max(4, right - left)
                 // A highlight is dashed until the coach names it.
-                clipBox(auto: cut.isAuto && cut.trimmedName == nil)
+                clipBox(auto: cut.isAuto && cut.trimmedName == nil, review: cut.review != nil)
                     .overlay(alignment: .leading) {
                         if shown > 32 {
                             Text(shown >= 100 ? name(cut) : FilmStudy.length(cut.start))
@@ -159,9 +159,11 @@ struct FilmDeskStrip: View {
     }
 
     @ViewBuilder
-    private func clipBox(auto: Bool) -> some View {
+    private func clipBox(auto: Bool, review: Bool) -> some View {
         let shape = RoundedRectangle(cornerRadius: 8)
-        if auto {
+        if review {
+            shape.fill(Color.orange.opacity(0.46)).overlay(shape.strokeBorder(.orange, lineWidth: 1.5))
+        } else if auto {
             shape.fill(FilmDeskInk.clip.opacity(0.14))
                 .overlay(shape.strokeBorder(FilmDeskInk.clip.opacity(0.9), style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])))
         } else {

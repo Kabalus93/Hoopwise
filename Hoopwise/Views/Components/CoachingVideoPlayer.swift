@@ -59,6 +59,8 @@ struct CoachingVideoPlayer: View {
     let playback: ClipPlayback
     var trim: ClipTrim? = nil
     var marks: [Double] = []
+    var managesPlayback = true
+    var condensed = false
     @State private var dragStart: Double?
     /// The picture's zoom (pinch) and where it has been moved to.
     @State private var zoom: CGFloat = 1
@@ -157,32 +159,49 @@ struct CoachingVideoPlayer: View {
 
             // One row where it fits (iPad, Mac); on a phone the transport,
             // then the speeds and the loop marks under it.
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) {
-                    timeLabel
-                    Spacer(minLength: 4)
+            if condensed {
+                HStack(spacing: 6) {
+                    Text(ClipPlayback.label(playback.time)).font(.caption.monospacedDigit())
+                    Spacer(minLength: 0)
                     transport
-                    Spacer(minLength: 4)
-                    loopControls
-                    speedControls
+                    Spacer(minLength: 0)
+                    Menu {
+                        ForEach([0.25, 0.5, 1, 1.5, 2], id: \.self) { value in
+                            Button(String(format: "%g×", value)) { playback.setSpeed(value) }
+                        }
+                        Button(isChinese ? "循环起点" : "Loop start") { playback.markLoopStart() }
+                        Button(isChinese ? "循环终点" : "Loop end") { playback.markLoopEnd() }
+                        Button(isChinese ? "取消循环" : "Clear loop") { playback.clearLoop() }
+                    } label: { Text(String(format: "%g×", playback.speed)).frame(minHeight: 44) }
                 }
-                VStack(spacing: 10) {
+            } else {
+                ViewThatFits(in: .horizontal) {
                     HStack(spacing: 12) {
                         timeLabel
                         Spacer(minLength: 4)
                         transport
-                    }
-                    HStack(spacing: 12) {
-                        loopControls
                         Spacer(minLength: 4)
+                        loopControls
                         speedControls
+                    }
+                    VStack(spacing: 10) {
+                        HStack(spacing: 12) {
+                            timeLabel
+                            Spacer(minLength: 4)
+                            transport
+                        }
+                        HStack(spacing: 12) {
+                            loopControls
+                            Spacer(minLength: 4)
+                            speedControls
+                        }
                     }
                 }
             }
         }
-        .task(id: ObjectIdentifier(asset)) { await playback.load(asset, trim: trim) }
+        .task(id: ObjectIdentifier(asset)) { if managesPlayback { await playback.load(asset, trim: trim) } }
         .onChange(of: trim) { _, new in playback.setTrim(new) }
-        .onDisappear { playback.stop() }
+        .onDisappear { if managesPlayback { playback.stop() } }
     }
 
     private var timeLabel: some View {

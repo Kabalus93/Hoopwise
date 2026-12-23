@@ -90,6 +90,7 @@ struct StudentDetailView: View {
                     GuideRatingsProfileSection(studentId: student.id)
 
                     // The media vault (26 Nov 2026).
+                    CoachingReviews(player: student.id)
                     AthleteMediaCard(studentId: student.id)
                     // Game highlights are inside the Media card (19 Dec 2026).
 

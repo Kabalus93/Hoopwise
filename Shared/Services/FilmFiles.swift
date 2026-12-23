@@ -169,6 +169,11 @@ nonisolated enum FilmFiles {
     @MainActor
     static func load(_ media: VaultPhoto,
                      progress: @escaping @Sendable (Double) -> Void) async -> Result<AVAsset, VideoPost.LoadProblem> {
+        if let parts = media.parts {
+            do { return .success(try await joined(parts, localOnly: false, progress: progress)) }
+            catch { return .failure(VideoPost.LoadProblem(message: error.localizedDescription, inCloud: false,
+                                                         cancelled: Task.isCancelled, notHere: false)) }
+        }
         if media.file != nil {
             return await loadFile(media, progress: progress)
         }
@@ -298,5 +303,61 @@ struct FilmFileThumb: View {
             }
             .clipped()
             .task(id: media.file) { image = await FilmFiles.thumbnail(media, side: side) }
+    }
+}
+
+extension FilmFiles {
+    @MainActor
+    static func joined(_ parts: [FilmSourcePart], localOnly: Bool,
+                       progress: @escaping @Sendable (Double) -> Void) async throws -> AVAsset {
+        let composition = AVMutableComposition()
+        guard !parts.isEmpty,
+              let video = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)
+        else { throw FileError.notAVideo }
+        var audio: AVMutableCompositionTrack?
+        var size: CGSize?
+        var cursor = CMTime.zero
+        for (index, part) in parts.enumerated() {
+            try Task.checkCancellation()
+            guard part.media.parts == nil, part.duration.isFinite, part.duration > 0 else { throw FileError.unreadable }
+            let asset: AVAsset
+            if localOnly {
+                guard let local = await HighlightFrameMaker.localVideo(part.media) else { throw FileError.unreadable }
+                asset = local
+            } else {
+                let result = await load(part.media) { p in progress((Double(index) + p) / Double(parts.count)) }
+                guard case .success(let loaded) = result else { throw FileError.unreadable }
+                asset = loaded
+            }
+            guard let source = try await asset.loadTracks(withMediaType: .video).first else { throw FileError.notAVideo }
+            let transform = try await source.load(.preferredTransform)
+            let dimensions = try await source.load(.naturalSize)
+            if let size, size != dimensions || transform != video.preferredTransform {
+                throw SequenceError.incompatible
+            }
+            size = dimensions
+            video.preferredTransform = transform
+            let length = CMTime(seconds: part.duration, preferredTimescale: 60000)
+            let range = CMTimeRange(start: .zero, duration: length)
+            let trackRange = try await source.load(.timeRange)
+            let visible = CMTimeRangeGetIntersection(range, otherRange: trackRange)
+            guard visible.duration.seconds >= part.duration - 0.25, visible.duration.seconds > 0 else { throw FileError.unreadable }
+            try video.insertTimeRange(visible, of: source, at: cursor + visible.start)
+            if let sound = try await asset.loadTracks(withMediaType: .audio).first {
+                let audible = CMTimeRangeGetIntersection(range, otherRange: try await sound.load(.timeRange))
+                if audible.duration.seconds > 0 {
+                    if audio == nil { audio = composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) }
+                    try audio?.insertTimeRange(audible, of: sound, at: cursor + audible.start)
+                }
+            }
+            cursor = cursor + length
+            progress(Double(index + 1) / Double(parts.count))
+        }
+        return composition
+    }
+
+    enum SequenceError: LocalizedError {
+        case incompatible
+        var errorDescription: String? { "Choose recordings with matching resolution and orientation." }
     }
 }

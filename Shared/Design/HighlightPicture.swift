@@ -1,19 +1,38 @@
 import SwiftUI
 
 // A highlight's picture (Models/HighlightFrames.swift): the frame of the play
-// taken from the film, else the orange card it always was. Fills its frame —
+// taken from the film, with a local frame fallback. Fills its frame —
 // give it one and clip it.
 
 struct HighlightPicture: View {
     let play: GamePlay
+    @State private var preview: CGImage?
 
     var body: some View {
-        if let image = HighlightFrameStore.shared.image(of: play) {
+        if let image = HighlightFrameStore.shared.image(of: play) ?? preview {
             Image(decorative: image, scale: 1)
                 .resizable()
                 .scaledToFill()
         } else {
-            LinearGradient(colors: [.orange, .orange.opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            Color(white: 0.18)
+                .overlay { Image(systemName: "film").foregroundStyle(.white.opacity(0.45)) }
+                .task(id: play.chosen) {
+                    let angle = play.chosen
+                    guard let film = FilmStudyStore.shared.film(angle.filmId) else { return }
+                    let time = HighlightFrames.time(of: angle.cut, in: film)
+                    var media = film.media
+                    var local = time
+                    if let parts = media.parts {
+                        for part in parts {
+                            if local < part.duration { media = part.media; break }
+                            local -= part.duration
+                        }
+                    }
+                    guard let asset = await HighlightFrameMaker.localVideo(media) else { return }
+                    let frames = await HighlightFrameMaker.frames(from: asset, at: [(cut: angle.cut.id, time: local)])
+                    guard !Task.isCancelled, let frame = frames[angle.cut.id] else { return }
+                    preview = HighlightFrames.image(frame.jpeg)
+                }
         }
     }
 

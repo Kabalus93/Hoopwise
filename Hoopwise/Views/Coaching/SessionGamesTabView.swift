@@ -221,7 +221,7 @@ struct SessionGamesTabView: View {
             // are on the Media tab (18 Dec 2026).
             VStack(spacing: 8) {
                 GameCameraBar(sessionId: session.id)
-                if horizontalSizeClass == .regular { SessionFilmActions(session: session) }
+                SessionFilmActions(session: session)
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 8)

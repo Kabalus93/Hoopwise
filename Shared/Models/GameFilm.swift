@@ -90,6 +90,7 @@ nonisolated struct GameFilmInfo: Codable, Hashable, Sendable {
     /// How the film is lined up with the game: "clock" · "sound" · "hand" ·
     /// "date" (only the video's own date — no clock was measured).
     var alignedBy: String?
+    var sequence: FilmSequence?
 
     init(sessionId: UUID, start: Date, cameraName: String = "", clockOffset: Double = 0,
          settings: GameFilmSettings = GameFilmSettings(), tracked: Bool? = nil, copiesMade: Bool? = nil,
@@ -117,6 +118,7 @@ nonisolated struct GameFilmInfo: Codable, Hashable, Sendable {
         hidden = try? c.decodeIfPresent([String].self, forKey: .hidden)
         angle = try? c.decodeIfPresent(GameCameraAngle.self, forKey: .angle)
         alignment = try? c.decodeIfPresent(Double.self, forKey: .alignment)
+        sequence = try? c.decodeIfPresent(FilmSequence.self, forKey: .sequence)
         alignedBy = try? c.decodeIfPresent(String.self, forKey: .alignedBy)
     }
 
@@ -247,5 +249,64 @@ nonisolated enum GameFilmKeys {
         bytes[8] = (bytes[8] & 0x3F) | 0x80   // RFC 4122 variant
         return UUID(uuid: (bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7],
                            bytes[8], bytes[9], bytes[10], bytes[11], bytes[12], bytes[13], bytes[14], bytes[15]))
+    }
+}
+
+/// Only references are stored. No second movie is exported.
+nonisolated struct FilmSourcePart: Codable, Hashable, Sendable {
+    let source: UUID
+    let media: VaultPhoto
+    let duration: Double
+}
+
+nonisolated struct FilmSequence: Codable, Hashable, Sendable {
+    struct Part: Codable, Hashable, Sendable {
+        let source: UUID
+        let date: Date
+        let duration: Double
+    }
+    let id: UUID
+    let parts: [Part]
+    var liveGame: UUID?
+    var correction: Double = 0
+
+    var duration: Double { parts.reduce(0) { $0 + $1.duration } }
+    var joins: [Double] {
+        var offset = 0.0
+        return parts.dropLast().map { offset += $0.duration; return offset }
+    }
+
+    /// Recording gaps have no corresponding frame. Never snap a missing play to a join.
+    func position(of date: Date) -> Double? {
+        var offset = 0.0
+        for part in parts {
+            let time = date.timeIntervalSince(part.date) + correction
+            if time >= 0 && time < part.duration { return offset + time }
+            offset += part.duration
+        }
+        return nil
+    }
+
+    /// An end exactly at a join belongs to the previous shot, a start to the next.
+    func recordedDate(at position: Double, ending: Bool = false) -> Date? {
+        var time = position
+        for part in parts {
+            if time >= 0 && (time < part.duration || (ending && time == part.duration)) {
+                return part.date.addingTimeInterval(time)
+            }
+            time -= part.duration
+        }
+        return nil
+    }
+
+    func correction(for event: Date, at position: Double) -> Double? {
+        var remaining = position
+        for part in parts {
+            if remaining >= 0 && remaining < part.duration {
+                return remaining - event.timeIntervalSince(part.date)
+            }
+            remaining -= part.duration
+        }
+        return nil
     }
 }

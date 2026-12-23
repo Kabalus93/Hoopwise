@@ -33,6 +33,7 @@ nonisolated struct VaultPhoto: Codable, Hashable, Identifiable, Sendable {
     /// inside the Hoopwise folder ("Game Film/Game 3.mov"); `localId` is then
     /// "file:<path>". Optional key, written only when set.
     var file: String?
+    var parts: [FilmSourcePart]?
 
     /// The same photo in Photos (by either identifier).
     func sameAsset(as other: VaultPhoto) -> Bool {

@@ -52,6 +52,7 @@ extension SwiftDataManager {
         guard let film = studyFilm(id), film.game != nil else { return }
         guard let cuts = GameHighlights.reconcile(film, games: games ?? self.games(of: film)) else { return }
         setFilm(id) { $0.cuts = cuts }
+        scheduleHighlightFrames()
     }
 
     /// Every game film's highlights brought in line with its games (a stat
@@ -98,7 +99,7 @@ extension SwiftDataManager {
     /// film is tried once per run. What it did, in words.
     func lineUpBySound(session sessionId: UUID) async -> [String] {
         let chinese = LocalizationManager.shared.currentLanguage == .chinese
-        let films = gameAngles(ofSession: sessionId)
+        let films = gameAngles(ofSession: sessionId).filter { $0.game?.sequence == nil }
         guard films.count > 1 else { return [] }
         // The reference: the best angle the clock placed, else the best.
         guard let reference = films.first(where: { $0.game?.needsLineUp == false }) ?? films.first,

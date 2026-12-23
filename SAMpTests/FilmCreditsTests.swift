@@ -75,3 +75,27 @@ final class FilmCreditsTests: XCTestCase {
         XCTAssertEqual(both.first { $0.key == credited.id.uuidString }?.angles.count, 1)
     }
 }
+
+extension FilmCreditsTests {
+    func testReviewAndHighlightCanShareFootageWithoutSharingCredits() throws {
+        let highlight = FilmCredits.applied([FilmCredit(player: a, act: .two)], to: FilmCut(start: 10, end: 15))
+        let review = FilmReview(player: b, kind: .improve, note: "Box out before chasing the rebound")
+        let cut = review.cut(start: 10, end: 15, playerName: "Wu", chinese: false, updating: highlight)
+        XCTAssertNotEqual(cut.id, highlight.id)
+        XCTAssertNil(cut.players)
+        let film = StudyFilm(media: VaultPhoto(localId: "review", cloudId: nil, addedAt: start), title: "Game",
+                             duration: 60, cuts: [highlight, cut], game: GameFilmInfo(sessionId: session, start: start))
+        let restored = try XCTUnwrap(FilmStudy.decode(caption: FilmStudy.caption(film)))
+        XCTAssertEqual(restored.cut(cut.id)?.review, review)
+        XCTAssertNil(restored.cut(highlight.id)?.review)
+        XCTAssertEqual(GameAngles.reel([restored], games: [], replays: false).map(\.cut.id), [highlight.id])
+        XCTAssertTrue(GameAngles.plays(of: b, in: GameAngles.plays([restored])).isEmpty)
+        XCTAssertTrue(FilmDeskFind(query: "box out", player: b).matches(cut, name: cut.name))
+        XCTAssertFalse(FilmDeskFind(player: a).matches(cut, name: cut.name))
+        var discussed = review
+        discussed.discussedAt = start
+        let changed = discussed.cut(start: 9, end: 16, playerName: "Wu", chinese: true, updating: cut)
+        XCTAssertEqual(changed.id, cut.id)
+        XCTAssertEqual(changed.review?.discussedAt, start)
+    }
+}

@@ -132,3 +132,30 @@ final class FilmScoringTests: XCTestCase {
         XCTAssertFalse(json.contains("\"film\""), "written only on a game scored from film")
     }
 }
+
+extension FilmScoringTests {
+    func testInterruptedRecordingAndLiveSync() throws {
+        var g = game()
+        let id = try XCTUnwrap(g.film?.filmId)
+        var sequence = FilmSequence(id: id, parts: [
+            .init(source: UUID(), date: start, duration: 30),
+            .init(source: UUID(), date: start.addingTimeInterval(80), duration: 30)
+        ])
+        XCTAssertEqual(sequence.joins, [30])
+        XCTAssertNil(sequence.position(of: start.addingTimeInterval(45)))
+        XCTAssertEqual(sequence.position(of: start.addingTimeInterval(82)), 32)
+        sequence.correction = try XCTUnwrap(sequence.correction(for: start.addingTimeInterval(88), at: 32))
+        XCTAssertEqual(sequence.position(of: start.addingTimeInterval(88)), 32)
+        g.film?.continuousTimeline = true
+        g = FilmScoring.logging(basket(a, blue), at: 28, basketValue: 2, to: g)
+        g = FilmScoring.logging(basket(a, blue), at: 32, basketValue: 2, to: g)
+        var info = GameFilmInfo(sessionId: UUID(), start: start)
+        XCTAssertTrue(GameHighlights.events(info, games: [g]).isEmpty)
+        info.sequence = sequence
+        let cuts = GameHighlights.plan(filmId: id, info: info, duration: 60, games: [g])
+        XCTAssertEqual(cuts.count, 2)
+        XCTAssertEqual(cuts.first?.end, 30)
+        XCTAssertEqual(cuts.last?.start, 30)
+        XCTAssertEqual(try JSONDecoder().decode(GameFilmInfo.self, from: JSONEncoder().encode(info)).sequence, sequence)
+    }
+}

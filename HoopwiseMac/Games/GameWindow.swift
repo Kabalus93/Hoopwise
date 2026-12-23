@@ -27,6 +27,7 @@ struct GameWindow: View {
 
     @State private var live: MacLiveGame?
     @State private var playback = ClipPlayback()
+    @State private var retry = 0
     @State private var footage = AngleFootage()
     @State private var selected: UUID?
     @State private var awaitingAssist = false
@@ -47,7 +48,8 @@ struct GameWindow: View {
     var body: some View {
         Group {
             if let live {
-                board(live)
+                if live.isFilm && playback.duration <= 0 { filmPane(live) }
+                else { board(live) }
             } else {
                 ContentUnavailableView(tr("No Game", "没有比赛"), systemImage: "sportscourt",
                                        description: Text(tr("This game was deleted.", "这场比赛已被删除。")))
@@ -65,7 +67,7 @@ struct GameWindow: View {
         }
         .onDisappear { live?.flush(); playback.stop() }
         .onChange(of: playback.time) { _, t in live?.setFilmTime(t) }
-        .task(id: filmId) {
+        .task(id: "\(filmId?.uuidString ?? "")-\(retry)") {
             guard let filmId, let film = data.studyFilm(filmId), let asset = await footage.load(film) else { return }
             await playback.load(asset)
             playback.pause()
@@ -175,12 +177,24 @@ struct GameWindow: View {
         let marks = (live.filmStored?.events ?? []).compactMap { e in live.filmStored?.film.map { FilmScoring.time(of: e, in: $0) } }
         Group {
             if let filmId, footage.assets[filmId] != nil {
-                CoachingPlayer(playback: playback, marks: marks)
+                if let film = data.studyFilm(filmId) {
+                    VStack {
+                        CoachingPlayer(playback: playback, marks: marks + (film.game?.sequence?.joins ?? []))
+                        ScoringFilmTools(film: film, playback: playback)
+                    }
+                }
             } else {
+                if let filmId, footage.problems[filmId] != nil || footage.missing.contains(filmId) {
+                    VStack {
+                        Text(footage.problems[filmId] ?? tr("Recording unavailable on this Mac", "此 Mac 上没有这段录像"))
+                        Button(tr("Retry", "重试")) { footage.forget(filmId); retry += 1 }
+                    }
+                } else {
                 Text(filmId.map { footage.missing.contains($0) } == true
                      ? tr("The film is not on this Mac yet (iCloud Photos).", "录像还没通过 iCloud 照片传到这台 Mac。")
                      : tr("Opening the film…", "正在打开录像…"))
                     .foregroundStyle(.secondary).frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
             }
         }
         .frame(minHeight: 260, idealHeight: 360, maxHeight: 420)

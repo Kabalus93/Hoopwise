@@ -91,6 +91,7 @@ extension SwiftDataManager {
             if let kept = old?.tags.first(where: { $0.sameTarget(as: saved.tags[i]) })?.copy { saved.tags[i].copy = kept }
         }
         setFilm(filmId) { $0 = FilmStudy.setting(saved, in: $0) }
+        scheduleHighlightFrames()
         guard let updated = studyFilm(filmId) else { return }
         let clip = saved.clip(of: updated)
         for tag in change.removed where tag.isLinked { unfile(cut: cut.id, from: tag) }

@@ -1058,6 +1058,7 @@ struct CompactSessionRow: View {
                         .strikethrough(isCancelled)
                         .lineLimit(1)
                     OrganizationRowTag(organization: dataManager.scoped.scope.of(session))
+                    MediaIndicator(session: session)
                     if isNow {
                         Text(LocalizationManager.shared.currentLanguage == .chinese ? "进行中" : "NOW")
                             .font(.system(size: 9, weight: .bold))

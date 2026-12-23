@@ -13,7 +13,7 @@ import AVFoundation
 // (LiveTeamPanel, the stat island, the drag line — the same gestures), the
 // game clock, the value strip and Undo in the bar between. The board shows the
 // game AT THE MOMENT ON SCREEN; every stat lands on the film's timeline.
-// Regular width (iPad); the phone's live screen shows one team at a time.
+// Keep both teams available for cross-team actions on the phone.
 
 private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
@@ -27,6 +27,13 @@ struct FilmScoringScreen: View {
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
     @State private var playback = ClipPlayback()
+    @State private var editor: FilmWindowTarget?
+    @Environment(\.horizontalSizeClass) private var horizontal
+    @Environment(\.verticalSizeClass) private var vertical
+    private var compact: Bool { horizontal == .compact || vertical == .compact }
+    private var filmTools: some View {
+        ScoringFilmTools(film: film, playback: playback) { editor = $0 }
+    }
     @State private var footage = AngleFootage()
     @State private var court = CourtBoard()
     @State private var basketValue = 2
@@ -54,16 +61,36 @@ struct FilmScoringScreen: View {
         GeometryReader { geo in
             VStack(spacing: 0) {
                 topBar
-                video
-                    .frame(height: max(220, geo.size.height * 0.40))
-                controls
-                board
+                if compact {
+                    let landscape = vertical == .compact
+                    let layout = landscape ? AnyLayout(HStackLayout(spacing: 6)) : AnyLayout(VStackLayout(spacing: 0))
+                    layout {
+                        VStack(spacing: 0) {
+                            video.frame(height: landscape ? nil : min(310, geo.size.height * 0.37))
+                            if playback.duration > 0 { filmTools.controlSize(.small) }
+                        }.frame(width: landscape ? geo.size.width * 0.45 : nil)
+                        VStack(spacing: 0) {
+                            controls
+                            ScrollView {
+                                board.frame(height: teams.contains { $0.playerIds.count > ($0.starters ?? 5) } ? 490 : 400)
+                            }.scrollBounceBehavior(.basedOnSize)
+                        }.disabled(playback.duration <= 0)
+                    }
+                } else {
+                    video.frame(height: max(220, geo.size.height * 0.40))
+                    controls.disabled(playback.duration <= 0)
+                    board.disabled(playback.duration <= 0)
+                }
             }
         }
         .background(GameRecapView.page.ignoresSafeArea())
         .environment(\.colorScheme, .dark)
         .onAppear { basketValue = game.basketValue }
+        .fullScreenCover(isPresented: Binding(get: { editor != nil }, set: { if !$0 { editor = nil } })) {
+            if let editor { FilmDeskHost(target: editor) }
+        }
         .task(id: attempt) {
+            guard playback.player.currentItem == nil else { return }
             slow = false
             let watch = Task { try? await Task.sleep(for: .seconds(12)); if !Task.isCancelled { slow = true } }
             // A STALLED DOWNLOAD STARTS AGAIN (19 Dec 2026, Luther: the film
@@ -77,6 +104,7 @@ struct FilmScoringScreen: View {
         }
         .onChange(of: playback.time) { _, now in buzzer(at: now) }
         .onDisappear {
+            guard editor == nil else { return }
             // A clock left running stops where the film was left.
             if let r = game.film, r.clock.contains(where: { $0.to == nil }) {
                 game.film = FilmScoring.stoppingClock(r, at: t)
@@ -108,15 +136,18 @@ struct FilmScoringScreen: View {
             Button(isChinese ? "完成" : "Done") { dismiss() }
                 .font(.body.weight(.semibold))
                 .accessibilityIdentifier("filmScore.done")
-            VStack(alignment: .leading, spacing: 1) {
-                Text(isChinese ? "从录像记分 · 第 \(game.gameNumber) 场" : "Score from film · Game \(game.gameNumber)")
-                    .font(.headline)
-                Text(isChinese ? "暂停在某一刻，记下那时发生了什么" : "Pause on a moment, log what happened there")
-                    .font(.caption).foregroundStyle(.secondary)
+            if !compact {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(isChinese ? "从录像记分 · 第 \(game.gameNumber) 场" : "Score from film · Game \(game.gameNumber)")
+                        .font(.headline)
+                    Text(isChinese ? "暂停在某一刻，记下那时发生了什么" : "Pause on a moment, log what happened there")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
             }
             Spacer()
             scoreboard
             Spacer()
+            if !compact && playback.duration > 0 { filmTools }
             Button { showingHistory = true } label: { Image(systemName: "list.bullet.rectangle") }
                 .accessibilityLabel(isChinese ? "记录" : "History")
                 .accessibilityIdentifier("filmScore.history")
@@ -125,22 +156,22 @@ struct FilmScoringScreen: View {
                 .disabled(game.status == .completed)
                 .accessibilityIdentifier("filmScore.finish")
         }
-        .padding(.horizontal, 16).padding(.vertical, 10)
+        .padding(.horizontal, compact ? 8 : 16).padding(.vertical, compact ? 5 : 10)
     }
 
     /// "Blue 12 · 10 White" at the moment on screen.
     private var scoreboard: some View {
         let g = shown
-        return HStack(spacing: 14) {
+        return HStack(spacing: compact ? 6 : 14) {
             ForEach(Array(teams.enumerated()), id: \.element.id) { i, team in
                 if i > 0 { Text("–").foregroundStyle(.secondary) }
                 HStack(spacing: 6) {
-                    if i == 0 { Text(GameTeam.localizedColorName(team.name)).font(.subheadline.weight(.semibold)).lineLimit(1) }
+                    if !compact && i == 0 { Text(GameTeam.localizedColorName(team.name)).font(.subheadline.weight(.semibold)).lineLimit(1) }
                     Text("\(g.score(for: team.id))")
-                        .font(.system(size: 30, weight: .heavy, design: .rounded)).monospacedDigit()
+                        .font(.system(size: compact ? 23 : 30, weight: .heavy, design: .rounded)).monospacedDigit()
                         .contentTransition(.numericText())
                         .foregroundStyle(team.displayColor(for: .dark))
-                    if i > 0 { Text(GameTeam.localizedColorName(team.name)).font(.subheadline.weight(.semibold)).lineLimit(1) }
+                    if !compact && i > 0 { Text(GameTeam.localizedColorName(team.name)).font(.subheadline.weight(.semibold)).lineLimit(1) }
                 }
             }
         }
@@ -154,8 +185,9 @@ struct FilmScoringScreen: View {
     private var video: some View {
         if let asset = footage.assets[film.id] {
             CoachingVideoPlayer(asset: asset, identifier: "filmScore.player", playback: playback,
-                                marks: (game.events ?? []).compactMap { e in record.map { FilmScoring.time(of: e, in: $0) } })
-                .padding(.horizontal, 16)
+                                marks: (film.game?.sequence?.joins ?? []) + (game.events ?? []).compactMap { e in record.map { FilmScoring.time(of: e, in: $0) } },
+                                managesPlayback: false, condensed: compact)
+                .padding(.horizontal, compact ? 6 : 16)
         } else {
             VStack(spacing: 10) {
                 Image(systemName: footage.missing.contains(film.id) || footage.progress[film.id] != nil
@@ -239,20 +271,21 @@ struct FilmScoringScreen: View {
     // MARK: Clock, value, undo
 
     private var controls: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: compact ? 5 : 14) {
             clockButton
             valueStrip
             Spacer(minLength: 8)
-            lastLine
+            if !compact { lastLine }
             Button { undo() } label: {
                 Label(isChinese ? "撤销" : "Undo", systemImage: "arrow.uturn.backward")
+                    .labelStyle(.iconOnly)
                     .font(.subheadline.weight(.semibold))
             }
             .buttonStyle(.bordered)
             .disabled(logged.isEmpty)
             .accessibilityIdentifier("filmScore.undo")
         }
-        .padding(.horizontal, 16).padding(.vertical, 10)
+        .padding(.horizontal, compact ? 8 : 16).padding(.vertical, compact ? 5 : 10)
     }
 
     /// The game clock at the moment on screen; tap to start or stop it there.
@@ -315,7 +348,7 @@ struct FilmScoringScreen: View {
                     CourtStatIsland(board: court, chips: CourtChip.island(for: scheme), compact: narrow) { chip, player, team in
                         giveStat(chip, to: player, team: team)
                     }
-                    .frame(width: 72)
+                    .frame(width: compact ? 46 : 72)
                 }
                 if teams.count > 1 { panel(teams[1], leading: false) }
             }
@@ -326,7 +359,7 @@ struct FilmScoringScreen: View {
                 CourtFooterLine(board: court, scheme: scheme, showsHint: false)
             }
         }
-        .padding(.horizontal, 16).padding(.bottom, 8)
+        .padding(.horizontal, compact ? 4 : 16).padding(.bottom, 8)
         .background {
             Color.clear.contentShape(Rectangle())
                 .onTapGesture {
@@ -467,55 +500,7 @@ struct FilmScoreStartSheet: View {
     let filmId: UUID
     /// The film and the game; the game nil = set up a new one first.
     let onStart: (_ filmId: UUID, _ gameId: UUID?) -> Void
-    @EnvironmentObject var dataManager: DataManager
-    @Environment(\.dismiss) private var dismiss
-
-    /// Games that can be scored from a film: not scored live (no stats), or
-    /// already scored from this film.
-    private var games: [SessionGame] {
-        session.games.filter { g in
-            guard !g.gameType.isIndividual else { return false }
-            if let f = g.film { return f.filmId == filmId }
-            return (g.events ?? []).isEmpty && g.playerStats.isEmpty
-        }
-    }
-
     var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    ForEach(games) { g in
-                        Button { start(g.id) } label: {
-                            HStack {
-                                Text(isChinese ? "第 \(g.gameNumber) 场" : "Game \(g.gameNumber)").foregroundStyle(.primary)
-                                Spacer()
-                                Text(g.film != nil ? (isChinese ? "继续记分" : "Continue scoring") : g.teams.map { GameTeam.localizedColorName($0.name) }.joined(separator: " v "))
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }
-                        }
-                        .accessibilityIdentifier("filmScore.game")
-                    }
-                    Button { start(nil) } label: {
-                        Label(isChinese ? "设置一场新比赛…" : "Set Up a New Game…", systemImage: "plus")
-                    }
-                    .accessibilityIdentifier("filmScore.newGame")
-                } header: {
-                    Text(isChinese ? "比赛" : "Game")
-                } footer: {
-                    Text(isChinese ? "选队伍和首发，就像现场比赛一样；之后看着录像记分：你记下的每条数据都落在录像的时间线上，精彩片段自动剪出来。"
-                                   : "Pick the teams and starters as for a live game; then score it while the film plays — every stat lands on the film's timeline and the highlights cut themselves.")
-                }
-            }
-            .navigationTitle(isChinese ? "从录像记分" : "Score from Film")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "取消" : "Cancel") { dismiss() } }
-            }
-        }
-    }
-
-    private func start(_ gameId: UUID?) {
-        dismiss()
-        onStart(filmId, gameId)
+        ScoreFilmSetup(session: session, initial: filmId, start: onStart)
     }
 }
