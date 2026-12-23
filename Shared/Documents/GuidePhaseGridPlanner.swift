@@ -1,6 +1,8 @@
+import Combine
 import SwiftUI
 import PDFKit
 import UniformTypeIdentifiers
+import OSLog
 #if canImport(AppKit)
 import AppKit
 #endif
@@ -38,7 +40,7 @@ enum PhaseGridDrag {
         }
         if body.hasPrefix("own:"), let id = UUID(uuidString: String(body.dropFirst(4))),
            let drill = DataManager.shared.drills.first(where: { $0.id == id }) {
-            return GuidePhaseGridDrill(name: drill.name, drillId: drill.id)
+            return GuidePhaseGridDrill(name: drill.name, nameZh: drill.chineseDrillName, drillId: drill.id)
         }
         return nil
     }
@@ -95,6 +97,15 @@ struct GuidePhaseGridPlanner: View {
     let target: GuidePhaseGridTarget
 
     @State private var shown: GuidePhaseGridTarget
+    #if os(iOS)
+    @State private var hideDrills = false
+    @State private var planSettings = false
+    @State private var editor: PhaseMove?
+    #endif
+    @State private var visibleColumns = GuidePhaseGrid.columnsPerPage
+    @State private var dropHover: String?
+    @State private var undoGrid: [[String: GuidePhaseGridReplacement]] = []
+    @State private var gridNotice = ""
     @State private var page = 0
     @State private var query = ""
     @State private var skill: DrillAttribute?
@@ -104,16 +115,22 @@ struct GuidePhaseGridPlanner: View {
     @State private var facts: GuidePhaseGridFacts?
     @State private var saving = false
     @State private var showingPDF = false
+    @State private var showingGuidePages = false
     @State private var columnWidth: CGFloat = 140
+    @State private var pickerBarWidth: CGFloat = 0
     @State private var draftEdits: [String: GuidePhaseGridReplacement] = [:]
     @State private var draftShape = GuidePhaseGridShape()
     @State private var dirty = false
     @State private var boxes: [GuidePhaseGrid.Box] = []
-    @State private var libraryRows: [LibraryActivity] = []
-    @State private var ownRows: [DrillItem] = []
+    @State private var catalog: [PhasePickerRow] = []
+    @State private var suggestions: [PhasePickerRow] = []
+    @State private var remaining: [PhasePickerRow] = []
+    @State private var alphabetical = false
     @State private var stretchPreview: PhaseStretchPreview?
     @State private var stretchOrigin: GuidePhaseGrid.Drill?
     @State private var reorderPreview: PhaseReorderPreview?
+    @State private var chipHeights: [String: CGFloat] = [:]
+    @State private var chipFrames: [String: CGRect] = [:]
     @State private var quick: PhaseQuickDrill?
     @State private var pendingLibrary: [String: LibraryEdit] = [:]
     @State private var pendingOwn: [UUID: DrillItem] = [:]
@@ -130,11 +147,10 @@ struct GuidePhaseGridPlanner: View {
     private var sessionTotal: Int { GuidePhaseGrid.sessionCount(age: shown.age, track: shown.track, shape: draftShape) }
     private var phaseTotal: Int { GuidePhaseGrid.phaseCount(age: shown.age, track: shown.track, shape: draftShape) }
 
-    private var pageCount: Int { max(1, (sessionTotal + GuidePhaseGrid.columnsPerPage - 1) / GuidePhaseGrid.columnsPerPage) }
-
+    private var pageCount: Int { max(1,(sessionTotal + visibleColumns - 1) / visibleColumns) }
     private var pageSessions: [Int] {
-        let start = page * GuidePhaseGrid.columnsPerPage + 1
-        return Array(start..<min(start + GuidePhaseGrid.columnsPerPage, sessionTotal + 1))
+        let start = min(max(0,page),pageCount - 1) * visibleColumns + 1
+        return Array(start..<min(start + visibleColumns,sessionTotal + 1))
     }
 
     private var ages: [String] {
@@ -150,29 +166,49 @@ struct GuidePhaseGridPlanner: View {
 
     var body: some View {
         GeometryReader { geo in
+            #if os(iOS)
+            if isPad {
+                tablet(geo.size)
+            } else {
+                VStack(spacing:0) {
+                    drillSidebar(stacked:true).frame(height:248)
+                    Divider()
+                    planningSurface
+                }
+            }
+            #else
             let side = geo.size.width >= 700
+            let sidebarWidth = min(292, geo.size.width * 0.32)
+            let stackedHeight: CGFloat = 220
             Group {
                 if side {
                     HStack(spacing: 0) {
-                        drillSidebar.frame(width: min(292, geo.size.width * 0.32))
+                        drillSidebar(stacked: false).frame(width: sidebarWidth)
                         Divider()
                         planningSurface
                     }
                 } else {
                     VStack(spacing: 0) {
-                        drillSidebar.frame(height: 220)
+                        drillSidebar(stacked: true).frame(height: stackedHeight)
                         Divider()
                         planningSurface
                     }
                 }
             }
+            #endif
         }
         #if os(macOS)
         .frame(minWidth: 980, minHeight: 640)
         #endif
         .navigationTitle(windowTitle)
         .toolbar { toolbar }
-        .safeAreaInset(edge: .top, spacing: 0) { pickerBar }
+        #if os(iOS)
+        .safeAreaInset(edge:.top,spacing:0) { if !isPad { pickerBar } }
+        .toolbar(isPad ? .hidden : .automatic, for:.tabBar)
+        .navigationBarTitleDisplayMode(.inline)
+        #else
+        .safeAreaInset(edge:.top,spacing:0) { pickerBar }
+        #endif
         .onAppear {
             #if os(macOS)
             GuidePhaseGridWindow.remember(shown)
@@ -188,7 +224,7 @@ struct GuidePhaseGridPlanner: View {
                 debugShrinkFirstRoutine()
             }
             if ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_QUICK"] == "1",
-               let first = libraryRows.first {
+               let first = ActivityLibrary.shared.plannable.first {
                 quick = .library(first)
             }
             if ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_PDF"] == "1" {
@@ -202,6 +238,8 @@ struct GuidePhaseGridPlanner: View {
             GuidePhaseGridWindow.remember(now)
             #endif
             page = 0
+            undoGrid = []
+            gridNotice = ""
             selectedDrill = nil
             refreshBoxes()
             refreshLists()
@@ -209,9 +247,15 @@ struct GuidePhaseGridPlanner: View {
         .onChange(of: chineseFirst) { _, _ in
             UserDefaults.standard.set(chineseFirst, forKey: "guide.phaseGrid.chineseFirst")
         }
-        .onChange(of: query) { _, _ in refreshLists() }
-        .onChange(of: skill) { _, _ in refreshLists() }
+        .onReceive(data.$cachedDrills.debounce(for:.milliseconds(500),scheduler:RunLoop.main)) { _ in
+            refreshLists()
+            refreshBoxes()
+        }
+        .onChange(of: query) { _, _ in filterPicker(catalog) }
+        .onChange(of: skill) { _, _ in filterPicker(catalog) }
+        .onChange(of: alphabetical) { _, _ in filterPicker(catalog) }
         .sheet(isPresented: $showingPDF) { pdfSheet }
+        .sheet(isPresented: $showingGuidePages) { guidePagesSheet }
         .sheet(item: $quick) { item in
             PhaseDrillQuickView(item: item, chinese: zh) { saved in
                 rememberQuick(saved)
@@ -228,6 +272,7 @@ struct GuidePhaseGridPlanner: View {
         .fileExporter(isPresented: $saving,
                       document: GuidePhaseGridPDFFile(data: GuideSheetRenderer.pdf(pages, size: GuideSheetRenderer.landscapeSize)),
                       contentType: .pdf, defaultFilename: (facts?.fileStem ?? "PhasePlan") + ".pdf") { _ in }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("phaseGrid.planner")
     }
 
@@ -237,9 +282,171 @@ struct GuidePhaseGridPlanner: View {
                   "阶段计划 · \(shown.age) \(shown.track)级 · 第 \(shown.phase) 阶段")
     }
 
+    #if os(iOS)
+    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
+
+    private func tablet(_ size: CGSize) -> some View {
+        let docked = size.width >= 680 && !hideDrills
+        let libraryWidth = min(300,max(220,size.width * 0.225))
+        let available = size.width - (docked ? libraryWidth + 1 : 0) - 24
+        let columns = min(5,max(1,Int((available - 80) / 135)))
+        return VStack(spacing:0) {
+            if !docked && !hideDrills {
+                drillSidebar(stacked:true).frame(height:min(224,max(150,size.height * 0.36)))
+                Divider()
+            }
+            HStack(spacing:0) {
+                if docked {
+                    drillSidebar(stacked: false).frame(width: libraryWidth)
+                    Divider()
+                }
+                VStack(spacing: 4) {
+                    HStack(spacing: 6) {
+                        Button {
+                            hideDrills.toggle()
+                        } label: {
+                            Label(tr("Drills","训练库"),systemImage: size.width >= 680 ? "sidebar.left" : "rectangle.topthird.inset.filled")
+                                .frame(minHeight: 44)
+                        }
+                        .accessibilityIdentifier("phaseGrid.drills")
+                        Button { planSettings = true } label: {
+                            Label(tr("Plan","计划"),systemImage: "slider.horizontal.3").frame(minHeight: 44)
+                        }
+                        Button { showingGuidePages = true } label: {
+                            Label(tr("Ages","年龄组"),systemImage: "map").frame(minHeight: 44)
+                        }.accessibilityIdentifier("phaseGrid.ages")
+                        Spacer(minLength: 0)
+                        if dirty {
+                            ViewThatFits(in:.horizontal) {
+                                Text(tr("Unsaved","未保存")).font(.caption).fixedSize()
+                                Circle().frame(width:8,height:8)
+                            }.foregroundStyle(.orange).accessibilityLabel(tr("Unsaved","未保存"))
+                        }
+                        Button {
+                            if let previous = undoGrid.popLast() {
+                                draftEdits = previous
+                                selectedDrill = nil
+                                gridNotice = ""
+                                dirty = true
+                                refreshBoxes()
+                            }
+                        } label: {
+                            Image(systemName: "arrow.uturn.backward").frame(width:44,height:44)
+                        }.disabled(undoGrid.isEmpty).accessibilityLabel(tr("Undo","撤销"))
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .labelStyle(.titleAndIcon)
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Color.accentColor)
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                    HStack(spacing: 2) {
+                        VStack(alignment: .leading,spacing: 2) {
+                            if let program { Text(program.name).font(.caption).foregroundStyle(.secondary) }
+                            if let phase { Text(phase.purpose(chinese: zh)).font(.headline) }
+                        }.lineLimit(1)
+                        Spacer(minLength:0)
+                        Button { page = max(0,page-1) } label: {
+                            Image(systemName:"chevron.left").frame(width:44,height:44)
+                        }.disabled(page == 0).accessibilityIdentifier("phaseGrid.prev")
+                        Text("\(pageSessions.first ?? 1)–\(pageSessions.last ?? 1) / \(sessionTotal)")
+                            .font(.subheadline.bold()).monospacedDigit().fixedSize()
+                        Button { page = min(pageCount-1,page+1) } label: {
+                            Image(systemName:"chevron.right").frame(width:44,height:44)
+                        }.disabled(page >= pageCount-1).accessibilityIdentifier("phaseGrid.next")
+                    }
+                    if !gridNotice.isEmpty { Text(gridNotice).font(.caption).foregroundStyle(.orange) }
+                    PhaseCanvas(boxes: boxes, sessions: pageSessions, total: sessionTotal, zh: zh,
+                                tint: { PhaseGridSkill.main(for: $0, coachDrills: data.drills).planTint },
+                                selection: $selectedDrill, commit: applyMotion, add: insertSidebar,
+                                hover: $dropHover, inspect: { editor = $0 })
+                        .id("\(shown.id)-\(page)-\(visibleColumns)")
+                        .accessibilityIdentifier("phaseGrid.screen")
+                }
+                .padding(.horizontal,12).padding(.bottom,8)
+                .frame(maxWidth:.infinity,maxHeight:.infinity)
+            }
+        }
+        .onChange(of: columns, initial:true) { _, n in
+            let anchor = page * visibleColumns
+            visibleColumns = n
+            page = min(pageCount - 1,anchor / n)
+        }
+        .sheet(isPresented:$planSettings) { tabletSettings }
+        .sheet(item:$editor) { item in
+            PhaseTouchEditor(item:item, total:sessionTotal, zh:zh, commit:applyMotion)
+        }
+    }
+
+    private var tabletSettings: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Picker(tr("Age","年龄组"),selection:ageBinding) {
+                        ForEach(ages,id:\.self) { Text($0).tag($0) }
+                    }
+                    Picker(tr("Level","级别"),selection:trackBinding) {
+                        ForEach(["C","B","A"],id:\.self) { Text($0).tag($0) }
+                    }
+                    Picker(tr("Phase","阶段"),selection:phaseBinding) {
+                        ForEach(1...phaseTotal,id:\.self) { Text(String($0)).tag($0) }
+                    }
+                    Picker(tr("Plan","计划"),selection:classBinding) {
+                        Text(tr("Guide","指南")).tag(Optional<UUID>.none)
+                        ForEach(followingClasses) { Text($0.name).tag(Optional($0.id)) }
+                    }
+                }
+                Section {
+                    Stepper(tr("Sessions","节数") + "   \(sessionTotal)",value:sessionsBinding,in:1...40)
+                        .accessibilityIdentifier("phaseGrid.sessions")
+                    Stepper(tr("Phases","阶段数") + "   \(phaseTotal)",value:phasesBinding,in:1...12)
+                        .accessibilityIdentifier("phaseGrid.phases")
+                    Picker(tr("PDF language","打印语言"),selection:$chineseFirst) {
+                        Text("中文在前").tag(true)
+                        Text("English first").tag(false)
+                    }
+                }
+            }
+            .navigationTitle(tr("Phase plan","阶段计划")).navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement:.confirmationAction) { Button(tr("Done","完成")) { planSettings = false } } }
+        }
+    }
+
+    #endif
+
     private var pickerBar: some View {
+        #if os(iOS)
+        Group {
+            if pickerBarWidth > 0 && pickerBarWidth < 700 {
+                pickerPhoneRows
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    pickerControls(spacing: 12)
+                    VStack(alignment: .leading, spacing: 8) {
+                        pickerLeadingControls(spacing: 12)
+                        pickerTrailingControls(spacing: 12)
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.bar)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { pickerBarWidth = $0 }
+        #else
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(alignment: .bottom, spacing: 16) {
+            pickerControls(spacing: 16)
+                .padding(.horizontal, 18)
+                .padding(.vertical, 10)
+        }
+        .background(.bar)
+        #endif
+    }
+
+    /// iPhone width: age, level and phase; then the two counts; then plan, language and Ages.
+    private var pickerPhoneRows: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .bottom, spacing: 12) {
                 labeledPicker(tr("Age", "年龄组")) {
                     Picker(tr("Age", "年龄组"), selection: ageBinding) {
                         ForEach(ages, id: \.self) { Text($0).tag($0) }
@@ -264,46 +471,130 @@ struct GuidePhaseGridPlanner: View {
                     .labelsHidden()
                     .frame(width: 118)
                 }
+            }
+            HStack(alignment: .bottom, spacing: 12) {
                 labeledPicker(tr("Sessions", "节数")) {
-                    Stepper(value: sessionsBinding, in: 1...40) {
-                        Text("\(sessionTotal)").font(.callout).monospacedDigit()
-                    }
+                    countStepper(value: sessionsBinding, range: 1...40, shown: sessionTotal)
                 }
                 .accessibilityIdentifier("phaseGrid.sessions")
                 labeledPicker(tr("Phases", "阶段数")) {
-                    Stepper(value: phasesBinding, in: 1...12) {
-                        Text("\(phaseTotal)").font(.callout).monospacedDigit()
-                    }
+                    countStepper(value: phasesBinding, range: 1...12, shown: phaseTotal)
                 }
                 .accessibilityIdentifier("phaseGrid.phases")
-                labeledPicker(tr("Plan", "计划")) {
-                    Picker(tr("Plan", "计划"), selection: classBinding) {
-                        Text(tr("Guide", "指南")).tag(Optional<UUID>.none)
-                        ForEach(followingClasses) { p in
-                            Text(p.name).tag(Optional(p.id))
+            }
+            ViewThatFits(in: .horizontal) {
+                pickerTrailingControls(spacing: 12)
+                VStack(alignment: .leading, spacing: 8) {
+                    labeledPicker(tr("Language", "语言")) {
+                        Picker(tr("Language", "语言"), selection: $chineseFirst) {
+                            Text("中文在前").tag(true)
+                            Text("English first").tag(false)
                         }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+                        .frame(width: 168)
                     }
-                    .labelsHidden()
-                    .frame(minWidth: 120)
-                }
-                labeledPicker(tr("Language", "语言")) {
-                    Picker(tr("Language", "语言"), selection: $chineseFirst) {
-                        Text("中文在前").tag(true)
-                        Text("English first").tag(false)
+                    HStack(alignment: .bottom, spacing: 12) {
+                        labeledPicker(tr("Plan", "计划")) {
+                            Picker(tr("Plan", "计划"), selection: classBinding) {
+                                Text(tr("Guide", "指南")).tag(Optional<UUID>.none)
+                                ForEach(followingClasses) { p in
+                                    Text(p.name).tag(Optional(p.id))
+                                }
+                            }
+                            .labelsHidden()
+                            .frame(minWidth: 100)
+                        }
+                        Button { showingGuidePages = true } label: {
+                            Label(zh ? "年龄组" : "Ages", systemImage: "map")
+                                .font(.callout)
+                        }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("phaseGrid.ages")
                     }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
-                    .frame(width: 168)
-                }
-                if dirty {
-                    Text(tr("Not saved yet", "还没保存")).font(.caption).foregroundStyle(.orange)
-                        .padding(.bottom, 6)
                 }
             }
-            .padding(.horizontal, 18)
-            .padding(.vertical, 10)
         }
-        .background(.bar)
+    }
+
+    private func pickerControls(spacing: CGFloat) -> some View {
+        HStack(alignment: .bottom, spacing: spacing) {
+            pickerLeadingControls(spacing: spacing)
+            pickerTrailingControls(spacing: spacing)
+        }
+    }
+
+    private func pickerLeadingControls(spacing: CGFloat) -> some View {
+        HStack(alignment: .bottom, spacing: spacing) {
+            labeledPicker(tr("Age", "年龄组")) {
+                Picker(tr("Age", "年龄组"), selection: ageBinding) {
+                    ForEach(ages, id: \.self) { Text($0).tag($0) }
+                }
+                .labelsHidden()
+                .frame(width: 72)
+            }
+            labeledPicker(tr("Level", "级别")) {
+                Picker(tr("Level", "级别"), selection: trackBinding) {
+                    ForEach(["C", "B", "A"], id: \.self) { Text($0).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .frame(width: 120)
+            }
+            labeledPicker(tr("Phase", "阶段")) {
+                Picker(tr("Phase", "阶段"), selection: phaseBinding) {
+                    ForEach(1...phaseTotal, id: \.self) { n in
+                        Text(zh ? "第 \(n) 阶段" : "Phase \(n)").tag(n)
+                    }
+                }
+                .labelsHidden()
+                .frame(width: 118)
+            }
+            labeledPicker(tr("Sessions", "节数")) {
+                countStepper(value: sessionsBinding, range: 1...40, shown: sessionTotal)
+            }
+            .accessibilityIdentifier("phaseGrid.sessions")
+            labeledPicker(tr("Phases", "阶段数")) {
+                countStepper(value: phasesBinding, range: 1...12, shown: phaseTotal)
+            }
+            .accessibilityIdentifier("phaseGrid.phases")
+        }
+    }
+
+    private func pickerTrailingControls(spacing: CGFloat) -> some View {
+        HStack(alignment: .bottom, spacing: spacing) {
+            labeledPicker(tr("Plan", "计划")) {
+                Picker(tr("Plan", "计划"), selection: classBinding) {
+                    Text(tr("Guide", "指南")).tag(Optional<UUID>.none)
+                    ForEach(followingClasses) { p in
+                        Text(p.name).tag(Optional(p.id))
+                    }
+                }
+                .labelsHidden()
+                .frame(minWidth: 100)
+            }
+            labeledPicker(tr("Language", "语言")) {
+                Picker(tr("Language", "语言"), selection: $chineseFirst) {
+                    Text("中文在前").tag(true)
+                    Text("English first").tag(false)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .frame(width: 168)
+            }
+            if dirty {
+                Text(tr("Not saved yet", "还没保存")).font(.caption).foregroundStyle(.orange)
+                    .padding(.bottom, 6)
+            }
+            Button { showingGuidePages = true } label: {
+                Label(zh ? "年龄组" : "Ages", systemImage: "map")
+                    .font(.callout)
+            }
+            .buttonStyle(.bordered)
+            .padding(.bottom, 2)
+            .help(zh ? "年龄组、级别和技能" : "Ages, levels, and skills")
+            .accessibilityIdentifier("phaseGrid.ages")
+        }
     }
 
     private func labeledPicker<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
@@ -311,6 +602,20 @@ struct GuidePhaseGridPlanner: View {
             Text(title).font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
             content()
         }
+    }
+
+    /// The count sits against its minus and plus. A bare Stepper stretches and
+    /// leaves the number behind on the left.
+    private func countStepper(value: Binding<Int>, range: ClosedRange<Int>, shown: Int) -> some View {
+        HStack(spacing: 6) {
+            Text("\(shown)")
+                .font(.callout)
+                .monospacedDigit()
+                .frame(minWidth: 18, alignment: .trailing)
+            Stepper("", value: value, in: range)
+                .labelsHidden()
+        }
+        .fixedSize()
     }
 
     @ToolbarContentBuilder
@@ -326,9 +631,17 @@ struct GuidePhaseGridPlanner: View {
                 Label(tr("Preview PDF", "预览 PDF"), systemImage: "doc.richtext")
             }
             .help(tr("The phase plan as a PDF for coaches", "给教练看的阶段计划 PDF"))
+            #if os(iOS)
+            Menu {
+                Button { share() } label: { Label(tr("Share PDF","分享 PDF"),systemImage:"square.and.arrow.up") }
+                Button { printPDF() } label: { Label(tr("Print","打印"),systemImage:"printer") }
+                Button { buildPDF(); saving = true } label: { Label(tr("Save PDF","保存 PDF"),systemImage:"square.and.arrow.down") }
+            } label: { Label(tr("Export","导出"),systemImage:"square.and.arrow.up") }
+            #else
             Button { share() } label: { Label(tr("Share…", "分享…"), systemImage: "square.and.arrow.up") }
             Button { printPDF() } label: { Label(tr("Print…", "打印…"), systemImage: "printer") }
             Button { saving = true; buildPDF() } label: { Label(tr("Save PDF…", "保存 PDF…"), systemImage: "square.and.arrow.down") }
+            #endif
         }
     }
 
@@ -371,48 +684,32 @@ struct GuidePhaseGridPlanner: View {
 
     // MARK: Drill sidebar
 
-    private var drillSidebar: some View {
+    private func drillSidebar(stacked: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(tr("Drills", "训练")).font(.headline)
-                Text(tr("Click a drill to open it. Drag it onto a session to place it.",
-                          "点一项训练打开。拖到一节课上放下。"))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment:.leading,spacing:6) {
                 HStack {
-                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                    TextField(tr("Search every drill", "搜索所有训练"), text: $query)
+                    Image(systemName:"magnifyingglass").foregroundStyle(.secondary)
+                    TextField(tr("Search all drills","搜索全部训练"),text:$query)
                         .textFieldStyle(.plain)
+                    if !query.isEmpty {
+                        Button { query = "" } label: { Image(systemName:"xmark.circle.fill") }
+                            .buttonStyle(.plain).accessibilityLabel(tr("Clear","清空"))
+                    }
                 }
                 .padding(8)
-                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.primary.opacity(0.05)))
-                skillFilters
-            }
-            .padding(14)
-            Divider()
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 6) {
-                    if !ownRows.isEmpty {
-                        Text(tr("YOUR DRILLS", "我的训练"))
-                            .font(.caption2.weight(.bold)).tracking(0.6)
-                            .foregroundStyle(.secondary)
-                            .padding(.top, 8)
-                        ForEach(ownRows) { d in
-                            sidebarOwn(d)
-                        }
-                    }
-                    Text(tr("LIBRARY", "资料库"))
-                        .font(.caption2.weight(.bold)).tracking(0.6)
-                        .foregroundStyle(.secondary)
-                        .padding(.top, 8)
-                    ForEach(libraryRows, id: \.key) { a in
-                        sidebarLibrary(a)
-                    }
+                .background(Color.primary.opacity(0.055),in:RoundedRectangle(cornerRadius:8))
+                if query.isEmpty {
+                    pickerOptions
+                } else {
+                    Text(tr("Searching all ages and skills","搜索所有年龄组和技能")).font(.caption).foregroundStyle(.secondary)
                 }
-                .padding(.horizontal, 10)
-                .padding(.bottom, 16)
-            }
+                if !stacked {
+                    Text(tr("Drag a drill onto a session.","将训练拖到对应课次。"))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }.padding(stacked ? 6 : 12)
+            Divider()
+            pickerList
         }
         .background(sidebarFill)
         .accessibilityIdentifier("phaseGrid.sidebar")
@@ -426,50 +723,21 @@ struct GuidePhaseGridPlanner: View {
         #endif
     }
 
-    private var skillFilters: some View {
-        let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 4)
-        return LazyVGrid(columns: columns, alignment: .leading, spacing: 6) {
-            ForEach(DrillAttribute.allCases) { axis in
-                Button {
-                    skill = skill == axis ? nil : axis
-                } label: {
-                    HStack(spacing: 4) {
-                        Circle().fill(axis.planTint).frame(width: 7, height: 7)
-                        Text(axis.short(chinese: zh)).font(.caption2.weight(.semibold)).lineLimit(1)
-                    }
-                    .padding(.horizontal, 7).padding(.vertical, 4)
-                    .frame(maxWidth: .infinity)
-                    .background(axis.planTint.opacity(skill == axis ? 0.28 : 0.10),
-                                in: Capsule())
-                    .overlay(Capsule().stroke(axis.planTint.opacity(skill == axis ? 0.7 : 0.18), lineWidth: 1))
-                }
-                .buttonStyle(.plain)
-                .help(axis.title(chinese: zh))
-            }
-        }
-    }
-
     private func sidebarLibrary(_ a: LibraryActivity) -> some View {
-        let shownItem = a.applying(pendingLibrary[a.key])
-        let tint = (PhaseGridSkill.profile(for: shownItem).main.first ?? .gameIQ).planTint
-        return Button { quick = .library(shownItem) } label: {
-            sidebarRow(title: zh ? (shownItem.nameZh ?? shownItem.name) : shownItem.name,
-                       subtitle: zh ? shownItem.name : (shownItem.nameZh ?? ""),
-                       skill: PhaseGridSkill.profile(for: shownItem).main.first,
-                       tint: tint)
-        }
-        .buttonStyle(.plain)
-        .draggable(PhaseGridDrag.library(a.key))
+        let axis = PhaseGridSkill.profile(for:a).main.first
+        return sidebarRow(title:zh ? (a.nameZh ?? a.name) : a.name,
+                          subtitle:zh ? a.name : (a.nameZh ?? ""),skill:axis,tint:(axis ?? .gameIQ).planTint)
+            .onDrag { NSItemProvider(object:PhaseGridDrag.library(a.key) as NSString) }
+            .onTapGesture { quick = .library(a) }
+            .accessibilityAddTraits(.isButton)
     }
 
     private func sidebarOwn(_ d: DrillItem) -> some View {
-        let item = pendingOwn[d.id] ?? d
-        let axis = item.attributes.main.first
-        return Button { quick = .own(item) } label: {
-            sidebarRow(title: item.name, subtitle: tr("Personal", "个人"), skill: axis, tint: (axis ?? .gameIQ).planTint)
-        }
-        .buttonStyle(.plain)
-        .draggable(PhaseGridDrag.own(d.id))
+        let axis = d.attributes.main.first
+        return sidebarRow(title:zh ? (d.chineseDrillName ?? d.name) : d.name,subtitle:zh ? d.name : (d.chineseDrillName ?? tr("Personal","个人")),skill:axis,tint:(axis ?? .gameIQ).planTint)
+            .onDrag { NSItemProvider(object:PhaseGridDrag.own(d.id) as NSString) }
+            .onTapGesture { quick = .own(d) }
+            .accessibilityAddTraits(.isButton)
     }
 
     private func sidebarRow(title: String, subtitle: String, skill: DrillAttribute?, tint: Color) -> some View {
@@ -495,50 +763,197 @@ struct GuidePhaseGridPlanner: View {
     }
 
     private func refreshLists() {
-        let all = ActivityLibrary.shared.items.filter { !$0.isRemoved && $0.kind != "rule" }
-        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        let aged = q.isEmpty
-            ? all.filter { $0.age.rawValue == shown.age || ($0.suits ?? []).contains(shown.age) }
-            : all.filter { SearchText.matches([$0.name, $0.nameZh ?? "", $0.howItRuns, $0.howItRunsZh ?? ""].joined(separator: " "), q) }
-        let skilled = skill.map { axis in
-            aged.filter { PhaseGridSkill.profile(for: $0)[axis] >= 2 }
-        } ?? aged
-        libraryRows = Array(skilled.prefix(160))
-
-        let own = data.drills.filter {
-            !$0.isLibraryDrill && !$0.isHiddenFromLibrary && $0.guideCheck == nil && $0.trackedShooting == nil
+        let goals = Set(phase.map { Guide.shared.rungs(in:$0).map(\.id) } ?? [])
+        let stored = Dictionary(data.drills.map { ($0.id,$0) },uniquingKeysWith:{ a,_ in a })
+        var rows: [PhasePickerRow] = []
+        for original in ActivityLibrary.shared.plannable {
+            let record = stored[original.id]
+            var a = original.applying(pendingLibrary[original.key] ?? record?.libraryEdit)
+            if a.nameZh?.isEmpty != false { a.nameZh = record?.chineseDrillName }
+            let ages = (a.suits ?? []).isEmpty ? [a.age.rawValue] : (a.suits ?? [])
+            let rungs = a.rungs ?? []
+            let match = PhasePickerMatch.rank(age:shown.age,track:shown.track,ages:ages,phase:goals,
+                rungs:rungs,level:nil,preference:record?.preference ?? .normal,favorite:record?.isFavorite ?? false,zh:zh)
+            let names = [a.name,a.nameZh ?? "",a.fibaNameZh ?? ""].map(PhasePickerMatch.folded)
+            var fields = names + ages + rungs
+            fields += [a.type.rawValue,a.howItRuns,a.howItRunsZh ?? "",a.group ?? ""]
+            fields += a.steps ?? []
+            fields += a.stepsZh ?? []
+            rows.append(.init(id:"lib:"+a.key,source:.library(a),names:names,
+                text:PhasePickerMatch.folded(fields.joined(separator:" ")),match:match,profile:PhaseGridSkill.profile(for:a)))
         }
-        let list = q.isEmpty ? own : own.filter { SearchText.matches($0.name, q) }
-        let ownSkilled = skill.map { axis in list.filter { $0.attributes[axis] >= 2 } } ?? list
-        ownRows = Array(ownSkilled.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }.prefix(60))
+        for original in data.drills where !original.isLibraryDrill && !original.isHiddenFromLibrary && original.guideCheck == nil && original.trackedShooting == nil {
+            let d = pendingOwn[original.id] ?? original
+            let tags = d.tags.filter { !$0.hasPrefix(DrillChinese.prefix) && !$0.hasPrefix("libedit:") && !$0.hasPrefix("track:") }
+            let ages = PhasePickerMatch.ageTags(tags)
+            let match = PhasePickerMatch.rank(age:shown.age,track:shown.track,ages:ages,phase:goals,
+                rungs:[],level:d.difficulty.level,preference:d.preference,favorite:d.isFavorite,zh:zh)
+            let chinese = d.chineseDrillName ?? ""
+            let fields = [d.name,chinese,d.description,d.category.rawValue,d.difficulty.rawValue] + d.instructions + tags + ages
+            rows.append(.init(id:"own:"+d.id.uuidString,source:.personal(d),names:[PhasePickerMatch.folded(d.name),PhasePickerMatch.folded(chinese)],
+                text:PhasePickerMatch.folded(fields.joined(separator:" ")),match:match,profile:d.attributes))
+        }
+        catalog = rows
+        filterPicker(rows)
+    }
+
+    private func filterPicker(_ rows:[PhasePickerRow]) {
+        let q = PhasePickerMatch.folded(query.trimmingCharacters(in:.whitespacesAndNewlines))
+        var matches: [PhasePickerRow] = []
+        for var row in rows {
+            if q.isEmpty, let skill, row.profile[skill] < 2 { continue }
+            row.relevance = PhasePickerMatch.search(q,names:row.names,text:row.text)
+            if row.relevance > 0 { matches.append(row) }
+        }
+        matches.sort { a,b in
+            if a.relevance != b.relevance { return a.relevance > b.relevance }
+            if !q.isEmpty && a.match.score != b.match.score { return a.match.score > b.match.score }
+            let first = a.names.first ?? ""
+            let second = b.names.first ?? ""
+            return first == second ? a.id < b.id : first < second
+        }
+        let best = matches.filter { $0.match.score > 0 }.sorted {
+            if $0.match.score != $1.match.score { return $0.match.score > $1.match.score }
+            return $0.id < $1.id
+        }
+        let picks = q.isEmpty && !alphabetical ? Array(best.prefix(8)) : []
+        suggestions = picks
+        let ids = Set(picks.map(\.id))
+        remaining = matches.filter { !ids.contains($0.id) }
+    }
+
+    @ViewBuilder private func pickerRow(_ row:PhasePickerRow) -> some View {
+        switch row.source {
+        case .library(let a): sidebarLibrary(a)
+        case .personal(let d): sidebarOwn(d)
+        }
+    }
+
+    private var pickerOptions: some View {
+        HStack(spacing:6) {
+            Menu {
+                Button(tr("All skills","全部技能")) { skill = nil }
+                ForEach(DrillAttribute.allCases) { axis in
+                    Button(axis.title(chinese:zh)) { skill = axis }
+                }
+            } label: {
+                Label(skill?.title(chinese:zh) ?? tr("All skills","全部技能"), systemImage:"line.3.horizontal.decrease.circle")
+                    .lineLimit(1)
+            }
+            Spacer(minLength:0)
+            Button { alphabetical.toggle() } label: {
+                Text(alphabetical ? tr("Suggested","推荐") : tr("All A–Z","全部 A–Z")).fixedSize()
+            }.buttonStyle(.plain).foregroundStyle(Color.accentColor)
+        }.font(.caption.weight(.semibold))
+    }
+
+    private var pickerList: some View {
+        ScrollView {
+            LazyVStack(alignment:.leading,spacing:6) {
+                if !suggestions.isEmpty {
+                    Text(tr("Suggested","推荐") + " · \(shown.age) \(shown.track) · " + (zh ? "第 \(shown.phase) 阶段" : "Phase \(shown.phase)"))
+                        .font(.caption.bold()).foregroundStyle(.secondary)
+                    ForEach(suggestions) { row in
+                        VStack(alignment:.leading,spacing:2) {
+                            Text(row.match.reason).font(.caption2.weight(.medium)).foregroundStyle(.secondary)
+                            pickerRow(row)
+                        }
+                    }
+                }
+                if !remaining.isEmpty {
+                    Text((!query.isEmpty ? tr("Results","搜索结果") : suggestions.isEmpty ? tr("All drills","全部训练") : tr("More drills","其他训练")) + " · \(remaining.count)")
+                        .font(.caption.bold()).foregroundStyle(.secondary)
+                    ForEach(remaining) { row in pickerRow(row) }
+                } else if suggestions.isEmpty {
+                    Button(tr("No matches · Reset","未找到训练 · 重置")) { query = ""; skill = nil }
+                }
+            }
+            .padding(.horizontal,10).padding(.vertical,10)
+        }
+        .id("\(shown.id)|\(query)|\(skill?.rawValue ?? "")|\(alphabetical)")
     }
 
     // MARK: Grid
 
     private var planningSurface: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: {
+            #if os(iOS)
+            8
+            #else
+            16
+            #endif
+        }()) {
             header
             pager
-            GeometryReader { geo in
-                let label: CGFloat = 108
-                let cols = CGFloat(max(pageSessions.count, 1))
-                let fitted = (geo.size.width - label - 12) / cols
-                let width = max(132, fitted)
-                ScrollView(.horizontal, showsIndicators: fitted < 132) {
-                    grid(columnWidth: width, height: geo.size.height)
-                        .frame(width: label + width * cols, height: geo.size.height, alignment: .topLeading)
-                }
-                .onAppear { columnWidth = width }
-                .onChange(of: width) { _, now in columnWidth = now }
+            #if os(macOS)
+            HStack {
+                Text(gridNotice.isEmpty ? tr("Drag the centre to move · Pull either edge to resize · Right-click for more", "拖动中间移动，拖动两端调整课次，右键查看更多") : gridNotice)
+                    .font(.caption).foregroundStyle(.secondary)
+                Spacer()
+                Button {
+                    if let previous = undoGrid.popLast() {
+                        draftEdits = previous
+                        selectedDrill = nil
+                        gridNotice = ""
+                        dirty = true
+                        refreshBoxes()
+                    }
+                } label: { Label(tr("Undo", "撤销"), systemImage: "arrow.uturn.backward") }
+                .disabled(undoGrid.isEmpty)
             }
-            Text(zh ? "点一项训练来选中它。同样的训练连着几节课会合成一项。拖左边的训练放进格子，拖格子里的训练可以换顺序。右键一项训练再选删除。改动先留在这个窗口，点保存才写进指南课程。"
-                    : "Click a drill to select it. The same drill in consecutive sessions becomes one drill. Drag a drill from the left onto a session, and drag a drill in the grid to reorder it. Right-click a drill, then Delete. Changes stay in this window until Save.")
-                .font(.caption).foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+            PhaseCanvas(boxes: boxes, sessions: pageSessions, total: sessionTotal, zh: zh,
+                        tint: { PhaseGridSkill.main(for: $0, coachDrills: data.drills).planTint },
+                        selection: $selectedDrill, commit: applyMotion, add: insertSidebar, hover: $dropHover)
+                .id(shown.id + String(page))
+                .onChange(of: page) { _, _ in selectedDrill = nil }
+            #else
+            GeometryReader { geo in
+                let cols = CGFloat(max(pageSessions.count, 1))
+                #if os(iOS)
+                let label: CGFloat = 96
+                let fitted = (geo.size.width - label) / cols
+                let width = max(1, fitted)
+                grid(columnWidth: width, height: geo.size.height, labelWidth: label)
+                    .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
+                    .clipped()
+                    .onAppear { columnWidth = width }
+                    .onChange(of: width) { _, now in columnWidth = now }
+                #endif
+            }
+            #endif
         }
+        #if os(iOS)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        #else
         .padding(22)
+        #endif
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .accessibilityIdentifier("phaseGrid.screen")
+    }
+
+    private func cellHorizontalPadding(_ columnWidth: CGFloat) -> CGFloat {
+        #if os(iOS)
+        columnWidth < 120 ? 4 : 10
+        #else
+        10
+        #endif
+    }
+
+    private func chipTitleFont(_ columnWidth: CGFloat) -> Font {
+        #if os(iOS)
+        columnWidth < 110 ? .caption.weight(.medium) : .callout.weight(.medium)
+        #else
+        .callout.weight(.medium)
+        #endif
+    }
+
+    private var chipTitleLineLimit: Int? {
+        #if os(iOS)
+        nil
+        #else
+        3
+        #endif
     }
 
     private var header: some View {
@@ -547,7 +962,11 @@ struct GuidePhaseGridPlanner: View {
                     : "\(shown.age) · Level \(shown.track) · Phase \(shown.phase)")
                 .font(.caption.weight(.bold)).foregroundStyle(.secondary)
             if let phase {
+                #if os(iOS)
+                Text(phase.purpose(chinese: zh)).font(.headline.weight(.bold))
+                #else
                 Text(phase.purpose(chinese: zh)).font(.title3.weight(.bold))
+                #endif
             }
             if let program {
                 Text(program.name).font(.subheadline).foregroundStyle(.secondary)
@@ -571,15 +990,21 @@ struct GuidePhaseGridPlanner: View {
         }
     }
 
-    private func grid(columnWidth: CGFloat, height: CGFloat) -> some View {
+    private func grid(columnWidth: CGFloat, height: CGFloat, labelWidth: CGFloat = 108) -> some View {
         VStack(spacing: 0) {
             HStack(spacing: 0) {
-                Text("").frame(width: 108)
+                Text("").frame(width: labelWidth)
                 ForEach(pageSessions, id: \.self) { n in
                     Text(zh ? "第 \(n) 节" : "Session \(n)")
                         .font(.caption.weight(.bold))
                         .frame(width: columnWidth)
-                        .padding(.vertical, 8)
+                        .padding(.vertical, {
+                            #if os(iOS)
+                            6
+                            #else
+                            8
+                            #endif
+                        }())
                 }
             }
             ForEach(GuidePhaseGrid.stages, id: \.self) { stage in
@@ -589,11 +1014,21 @@ struct GuidePhaseGridPlanner: View {
                         Text(zh ? "\(GuidePhaseGrid.stageMinutes(stage)) 分钟" : "\(GuidePhaseGrid.stageMinutes(stage)) min")
                             .font(.caption).foregroundStyle(.secondary)
                     }
-                    .frame(width: 108, alignment: .leading)
+                    .frame(width: labelWidth, alignment: .leading)
                     .padding(.horizontal, 10)
-                    .padding(.vertical, 14)
+                    .padding(.vertical, {
+                        #if os(iOS)
+                        8
+                        #else
+                        14
+                        #endif
+                    }())
                     ForEach(pageSessions, id: \.self) { session in
                         cell(session: session, stage: stage, columnWidth: columnWidth)
+                            // A stretching chip grows across the next column.
+                            // Later cells are drawn on top, so the start cell
+                            // has to rise or the growing bar disappears under them.
+                            .zIndex(stretchPreview?.stage == stage && stretchPreview?.session == session ? 4 : 0)
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -606,55 +1041,244 @@ struct GuidePhaseGridPlanner: View {
         .background(Color.secondary.opacity(0.05), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
-    private func displayDrill(_ drill: GuidePhaseGrid.Drill) -> GuidePhaseGrid.Drill {
-        guard let stretchPreview, stretchPreview.drillId == drill.id else { return drill }
-        var copy = drill
-        copy.spanStart = stretchPreview.start
-        copy.spanEnd = stretchPreview.end
-        return copy
+    /// Drills of this session. Order stays put while a drag is in progress;
+    /// the dragged chip follows the finger and the others slide to make room.
+    private func shownDrills(session: Int, stage: String) -> [GuidePhaseGrid.Drill] {
+        GuidePhaseGrid.box(boxes, session: session, stage: stage)?.drills ?? []
     }
 
-    /// Drills of this session, with a live reorder applied while a drag is in progress.
-    private func shownDrills(session: Int, stage: String) -> [GuidePhaseGrid.Drill] {
-        let box = GuidePhaseGrid.box(boxes, session: session, stage: stage)
-        var drills = (box?.drills ?? []).map(displayDrill)
-        guard let reorderPreview, reorderPreview.stage == stage, reorderPreview.session == session,
-              let from = drills.firstIndex(where: { $0.id == reorderPreview.drillId }) else { return drills }
-        let item = drills.remove(at: from)
-        let to = min(max(0, reorderPreview.index), drills.count)
-        drills.insert(item, at: to)
-        return drills
+    private func chipHeightKey(_ drill: GuidePhaseGrid.Drill, stage: String) -> String {
+        stage + "|" + drill.id
+    }
+
+    private func chipFrameKey(_ drill: GuidePhaseGrid.Drill, stage: String, session: Int) -> String {
+        "\(session)|" + chipHeightKey(drill, stage: stage)
+    }
+
+    private func chipHeight(_ drill: GuidePhaseGrid.Drill, stage: String) -> CGFloat {
+        if let height = chipHeights[chipHeightKey(drill, stage: stage)] { return height }
+        if let frame = chipFrames.first(where: { $0.key.hasSuffix(chipHeightKey(drill, stage: stage)) })?.value {
+            return frame.height
+        }
+        return 52
+    }
+
+    /// Where the dragged chip would land, from the finger and the measured rows.
+    /// A small margin keeps the landing slot from flipping back and forth when
+    /// the finger sits on the boundary between two rows.
+    private func reorderTarget(origin: Int, translation: CGFloat, drills: [GuidePhaseGrid.Drill], stage: String,
+                               current: Int) -> Int {
+        guard !drills.isEmpty else { return 0 }
+        let spacing: CGFloat = 8
+        let heights = drills.map { drawnLaneHeight($0, stage: stage) }
+        var centers: [CGFloat] = []
+        var y: CGFloat = 0
+        for height in heights {
+            centers.append(y + height / 2)
+            y += height + spacing
+        }
+        let start = min(max(0, origin), centers.count - 1)
+        let finger = centers[start] + translation
+        var best = start
+        var bestDistance = CGFloat.greatestFiniteMagnitude
+        for (index, center) in centers.enumerated() {
+            let distance = abs(center - finger)
+            if distance < bestDistance {
+                bestDistance = distance
+                best = index
+            }
+        }
+        let held = min(max(0, current), centers.count - 1)
+        if best != held, abs(centers[best] - finger) + 10 >= abs(centers[held] - finger) {
+            return held
+        }
+        return best
+    }
+
+    private func reorderOffset(drill: GuidePhaseGrid.Drill, stage: String, session: Int, index: Int,
+                               drills: [GuidePhaseGrid.Drill]) -> CGFloat {
+        guard let reorderPreview, reorderPreview.stage == stage, reorderPreview.session == session else { return 0 }
+        if reorderPreview.drillId == drill.id { return reorderPreview.offset }
+        guard let dragged = drills.first(where: { $0.id == reorderPreview.drillId }) else { return 0 }
+        let origin = reorderPreview.origin
+        let stride = drawnLaneHeight(dragged, stage: stage) + 8
+        let shift = reorderPreview.offset
+        // Neighbors slide with the finger, so the dragged chip does not sit on
+        // top of the row it is passing.
+        if origin > index, shift < 0 {
+            let passed = CGFloat(origin - index - 1) * stride
+            // The dragged chip and this row move toward each other, so the row
+            // has to travel farther than the finger or the two titles overlap.
+            let opened = -shift - passed + drawnLaneHeight(drill, stage: stage) * min(1, max(0, -shift - passed) / max(stride, 1))
+            return min(stride, max(0, opened))
+        }
+        if origin < index, shift > 0 {
+            let passed = CGFloat(index - origin - 1) * stride
+            let opened = shift - passed + drawnLaneHeight(drill, stage: stage) * min(1, max(0, shift - passed) / max(stride, 1))
+            return -min(stride, max(0, opened))
+        }
+        return 0
+    }
+
+    /// The sessions of this phase. Lanes are decided for the whole phase, so a
+    /// chip keeps its lane when the page turns.
+    private var phaseSessions: [Int] { Array(1...max(sessionTotal, 1)) }
+
+    /// How far this chip may stretch before its lane is taken.
+    private func stretchLimit(drill: GuidePhaseGrid.Drill, stage: String) -> (start: Int, end: Int) {
+        GuidePhaseGrid.allowedStretch(boxes: boxes, stage: stage, drill: drill,
+                                      start: 1, end: sessionTotal, sessions: phaseSessions)
+    }
+
+    private func chipRestWidth(drill: GuidePhaseGrid.Drill, columnWidth: CGFloat) -> CGFloat {
+        let pageFirst = pageSessions.first ?? drill.spanStart
+        let pageLast = pageSessions.last ?? drill.spanEnd
+        let visibleStart = max(drill.spanStart, pageFirst)
+        let visibleEnd = min(drill.spanEnd, pageLast)
+        let columns = max(1, visibleEnd - visibleStart + 1)
+        if drill.spans { return columnWidth * CGFloat(columns) - 16 }
+        return max(44, columnWidth - cellHorizontalPadding(columnWidth) * 2)
+    }
+
+    /// Live width and horizontal shift while a handle is dragged. Span snaps on release.
+    private func stretchLayout(drill: GuidePhaseGrid.Drill, stage: String, columnWidth: CGFloat) -> (width: CGFloat?, shift: CGFloat) {
+        let rest = chipRestWidth(drill: drill, columnWidth: columnWidth)
+        guard let stretchPreview, stretchPreview.drillId == drill.id, stretchPreview.stage == stage,
+              stretchPreview.session == drill.spanStart else {
+            return (drill.spans ? rest : nil, 0)
+        }
+        let pageFirst = pageSessions.first ?? drill.spanStart
+        let pageLast = pageSessions.last ?? drill.spanEnd
+        let visibleStart = max(drill.spanStart, pageFirst)
+        let visibleEnd = min(drill.spanEnd, pageLast)
+        let columns = max(1, visibleEnd - visibleStart + 1)
+        let minWidth = max(44, columnWidth - cellHorizontalPadding(columnWidth) * 2)
+        let limit = stretchLimit(drill: drill, stage: stage)
+        if stretchPreview.leading {
+            let grow = CGFloat(max(0, drill.spanStart - limit.start)) * columnWidth
+            let shrink = CGFloat(max(0, columns - 1)) * columnWidth
+            let delta = min(max(-stretchPreview.translation, -shrink), grow)
+            return (max(minWidth, rest + delta), -delta)
+        } else {
+            let grow = CGFloat(max(0, limit.end - drill.spanEnd)) * columnWidth
+            let shrink = CGFloat(max(0, columns - 1)) * columnWidth
+            let delta = min(max(stretchPreview.translation, -shrink), grow)
+            return (max(minWidth, rest + delta), 0)
+        }
+    }
+
+    private func snappedStretch(origin: GuidePhaseGrid.Drill, stage: String, leading: Bool, translation: CGFloat) -> (start: Int, end: Int) {
+        let steps = Int((translation / max(columnWidth, 1)).rounded())
+        var start = origin.spanStart
+        var end = origin.spanEnd
+        if leading {
+            start = min(max(1, origin.spanStart + steps), origin.spanEnd)
+        } else {
+            end = min(max(origin.spanStart, origin.spanEnd + steps), sessionTotal)
+        }
+        return GuidePhaseGrid.allowedStretch(boxes: boxes, stage: stage, drill: origin,
+                                             start: start, end: end, sessions: phaseSessions)
+    }
+
+    private func lanePlaces(stage: String) -> [GuidePhaseGrid.LanePlace] {
+        GuidePhaseGrid.lanePlaces(boxes: boxes, stage: stage, sessions: phaseSessions)
+            .filter { place in pageSessions.contains { place.spanStart <= $0 && $0 <= place.spanEnd } }
+    }
+
+    private func drawnLaneHeight(_ drill: GuidePhaseGrid.Drill, stage: String) -> CGFloat {
+        let lane = lanePlaces(stage: stage).first { $0.key == GuidePhaseGrid.laneKey(drill) }?.lane ?? 0
+        return laneHeight(lane, stage: stage)
+    }
+
+    private func laneHeight(_ lane: Int, stage: String) -> CGFloat {
+        let places = lanePlaces(stage: stage).filter { $0.lane == lane }
+        let heights = places.compactMap { place -> CGFloat? in
+            guard let drill = drill(for: place, stage: stage) else { return nil }
+            return chipHeight(drill, stage: stage)
+        }
+        return max(heights.max() ?? 52, 36)
+    }
+
+    private func drill(for place: GuidePhaseGrid.LanePlace, stage: String) -> GuidePhaseGrid.Drill? {
+        for session in pageSessions {
+            if let drill = GuidePhaseGrid.box(boxes, session: session, stage: stage)?.drills.first(where: {
+                GuidePhaseGrid.laneKey($0) == place.key
+            }) {
+                return drill
+            }
+        }
+        return nil
+    }
+
+    /// Chips drawn in this session, top to bottom, in lane order.
+    private func drawnDrills(session: Int, stage: String) -> [GuidePhaseGrid.Drill] {
+        let pageFirst = pageSessions.first ?? session
+        return lanePlaces(stage: stage)
+            .filter { place in
+                let visibleStart = max(place.spanStart, pageFirst)
+                return visibleStart == session
+            }
+            .sorted { $0.lane < $1.lane }
+            .compactMap { drill(for: $0, stage: stage) }
     }
 
     private func cell(session: Int, stage: String, columnWidth: CGFloat) -> some View {
         let box = GuidePhaseGrid.box(boxes, session: session, stage: stage)
-        let drills = shownDrills(session: session, stage: stage)
-        let local = drills.filter { $0.spanStart == session || ($0.spanStart < (pageSessions.first ?? session) && session == pageSessions.first) }
-        let incoming = drills.filter { $0.spanEnd > $0.spanStart && $0.spanStart < session && $0.spanEnd >= session }
+        let places = lanePlaces(stage: stage)
+        let laneCount = (places.map(\.lane).max() ?? -1) + 1
+        let local = drawnDrills(session: session, stage: stage)
+        let pageFirst = pageSessions.first ?? session
         return VStack(alignment: .leading, spacing: 8) {
-            ForEach(incoming) { d in
-                Color.clear.frame(height: 58)
-                    .accessibilityHidden(true)
-                    .id("span-\(d.id)-\(session)")
-            }
-            if let box, box.stillToFill, local.isEmpty, incoming.isEmpty {
+            if let box, box.stillToFill, local.isEmpty, places.allSatisfy({ !($0.spanStart <= session && session <= $0.spanEnd) }) {
                 Text(zh ? "待填写" : "Still to fill").font(.caption).foregroundStyle(.orange)
             }
-            ForEach(Array(local.enumerated()), id: \.element.id) { index, d in
-                drillChip(d, stage: stage, session: session, columnWidth: columnWidth, index: index)
-                    .zIndex(d.spans ? 2 : 0)
-                    .animation(.snappy(duration: 0.18), value: reorderPreview)
+            ForEach(0..<laneCount, id: \.self) { lane in
+                let height = laneHeight(lane, stage: stage)
+                if let place = places.first(where: { $0.lane == lane && $0.spanStart <= session && session <= $0.spanEnd }),
+                   let drill = drill(for: place, stage: stage) {
+                    let visibleStart = max(drill.spanStart, pageFirst)
+                    if visibleStart == session {
+                        let index = local.firstIndex(where: { $0.id == drill.id }) ?? 0
+                        let dragging = reorderPreview?.drillId == drill.id && reorderPreview?.stage == stage && reorderPreview?.session == session
+                        let stretching = stretchPreview?.drillId == drill.id && stretchPreview?.stage == stage && stretchPreview?.session == drill.spanStart
+                        drillChip(drill, stage: stage, session: session, columnWidth: columnWidth, index: index, drills: local)
+                            .frame(height: height, alignment: .top)
+                            .zIndex(dragging ? 20 : (stretching || drill.spans ? 2 : 0))
+                            .transaction { transaction in
+                                if reorderPreview != nil || stretchPreview != nil {
+                                    transaction.disablesAnimations = true
+                                    transaction.animation = nil
+                                }
+                            }
+                    } else {
+                        // The spanning chip is drawn in its first column. Later
+                        // columns keep the same lane, and the last one carries the end handle.
+                        incomingSpanSlot(drill, stage: stage, session: session, height: height)
+                    }
+                } else {
+                    Color.clear.frame(height: height)
+                }
             }
             if box?.handChanged == true {
                 Text(zh ? "课上已改" : "Changed").font(.caption2).foregroundStyle(.orange)
             }
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 12)
+        .padding(.horizontal, cellHorizontalPadding(columnWidth))
+        .padding(.vertical, {
+            #if os(iOS)
+            8
+            #else
+            12
+            #endif
+        }())
         .frame(width: columnWidth, alignment: .topLeading)
         .frame(maxHeight: .infinity, alignment: .topLeading)
         .contentShape(Rectangle())
+        // The handle sits on the chip edge, and a drag that starts there often
+        // never reaches the chip. The cell sees that touch, so the stretch
+        // starts here when the finger lands in a handle zone.
+        .simultaneousGesture(cellHandleGesture(session: session, stage: stage))
         .onTapGesture { selectedDrill = nil }
         .dropDestination(for: String.self) { items, _ in
             guard let raw = items.first, let box else { return false }
@@ -665,81 +1289,338 @@ struct GuidePhaseGridPlanner: View {
         .accessibilityIdentifier("phaseGrid.box.\(session).\(stage)")
     }
 
-    private func drillChip(_ drill: GuidePhaseGrid.Drill, stage: String, session: Int, columnWidth: CGFloat, index: Int) -> some View {
+    private func drillChip(_ drill: GuidePhaseGrid.Drill, stage: String, session: Int, columnWidth: CGFloat, index: Int,
+                           drills: [GuidePhaseGrid.Drill]) -> some View {
         let axis = PhaseGridSkill.main(for: drill, coachDrills: data.drills)
         let tint = axis.planTint
-        let pageFirst = pageSessions.first ?? session
-        let pageLast = pageSessions.last ?? session
-        let visibleStart = max(drill.spanStart, pageFirst)
-        let visibleEnd = min(drill.spanEnd, pageLast)
-        let columns = max(1, visibleEnd - visibleStart + 1)
-        let width = columnWidth * CGFloat(columns) - 16
+        let stretch = stretchLayout(drill: drill, stage: stage, columnWidth: columnWidth)
         let chosen = selectedDrill?.drillId == drill.id && selectedDrill?.stage == stage
-        return HStack(spacing: 0) {
-            stretchHandle(drill: drill, stage: stage, leading: true, tint: tint)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(drill.title(chinese: zh))
-                    .font(.callout.weight(.medium))
-                    .lineLimit(3)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(axis.short(chinese: zh))
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(tint)
+        let dragging = reorderPreview?.drillId == drill.id && reorderPreview?.stage == stage && reorderPreview?.session == session
+        let stretching = stretchPreview?.drillId == drill.id && stretchPreview?.stage == stage && stretchPreview?.session == drill.spanStart
+        let restWidth = drill.spans ? chipRestWidth(drill: drill, columnWidth: columnWidth) : nil
+        let lifted = dragging || stretching
+        // Gestures stay on a resting layer that never moves, resizes, or fades.
+        // Hiding that layer cancelled the handle drag, and moving it made the
+        // chip shake under the finger.
+        return ZStack(alignment: .topLeading) {
+            if lifted {
+                chipFace(drill, stage: stage, session: session, columnWidth: columnWidth, index: index, drills: drills,
+                         tint: tint, chosen: true, width: stretching ? stretch.width : restWidth,
+                         handles: false, solid: true)
+                    .offset(x: stretching ? stretch.shift : 0,
+                            y: dragging ? (reorderPreview?.offset ?? 0) : 0)
+                    .allowsHitTesting(false)
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 8)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            stretchHandle(drill: drill, stage: stage, leading: false, tint: tint)
+            chipFace(drill, stage: stage, session: session, columnWidth: columnWidth, index: index, drills: drills,
+                     tint: tint, chosen: chosen, width: restWidth, handles: true, solid: false)
+                .opacity(lifted ? 0 : 1)
+                .accessibilityHidden(lifted)
         }
-        .frame(width: drill.spans ? width : nil, alignment: .leading)
-        .background(tint.opacity(chosen ? 0.24 : 0.13), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(tint.opacity(chosen ? 0.85 : 0.28), lineWidth: chosen ? 2 : 1))
-        .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-        .onTapGesture {
-            selectedDrill = PhaseDrillSelection(drillId: drill.id, stage: stage, session: drill.spanStart)
-        }
-        .offset(y: reorderPreview?.drillId == drill.id && reorderPreview?.stage == stage ? reorderPreview?.offset ?? 0 : 0)
-        .gesture(reorderGesture(drill: drill, stage: stage, session: session, index: index))
-        .contextMenu {
-            Button(tr("Delete", "删除"), role: .destructive) {
-                delete(drill, stage: stage)
+        .offset(y: dragging ? 0 : reorderOffset(drill: drill, stage: stage, session: session, index: index, drills: drills))
+        .transaction { transaction in
+            // Neighbors have to slide on the same frame as the finger.
+            // An implicit animation lets the dragged chip cover them.
+            if reorderPreview != nil || stretchPreview != nil {
+                transaction.disablesAnimations = true
+                transaction.animation = nil
             }
         }
         .help(tr("Click to select. Drag the edges to cover more sessions. Drag the drill to reorder it.",
                  "点一下选中。拖左右边跨更多课。拖这项训练可以换顺序。"))
     }
 
-    private func stretchHandle(drill: GuidePhaseGrid.Drill, stage: String, leading: Bool, tint: Color) -> some View {
+    private func chipFace(_ drill: GuidePhaseGrid.Drill, stage: String, session: Int, columnWidth: CGFloat,
+                          index: Int, drills: [GuidePhaseGrid.Drill], tint: Color, chosen: Bool,
+                          width: CGFloat?, handles: Bool, solid: Bool) -> some View {
+        HStack(spacing: 0) {
+            if handles {
+                stretchHandle(drill: drill, stage: stage, session: session, leading: true, tint: tint)
+            } else {
+                stretchGlyph(tint: tint)
+            }
+            chipTitle(drill, stageTint: tint, columnWidth: columnWidth)
+            if handles && !(drill.spans && drill.spanEnd > session) {
+                stretchHandle(drill: drill, stage: stage, session: session, leading: false, tint: tint)
+            } else {
+                stretchGlyph(tint: tint)
+            }
+        }
+        .contentShape(Rectangle())
+        // One drag on the resting chip. The outer edge stretches; the middle
+        // reorders. A gesture that lived only on the 22 pt handle never started.
+        .highPriorityGesture(chipGesture(drill: drill, stage: stage, session: session, index: index, drills: drills,
+                                         columnWidth: columnWidth, width: width),
+                             including: handles ? .all : .none)
+        .frame(width: width, alignment: .leading)
+        .background {
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .fill(chipCardFill)
+                .opacity(solid ? 1 : 0)
+            // The lifted chip has to hide the row it is passing. The card fill
+            // alone still lets the neighbor's title show through.
+            if solid {
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .fill(chipSolidFill)
+            }
+        }
+        .background(tint.opacity(chosen ? 0.24 : 0.13), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(tint.opacity(chosen ? 0.85 : 0.28), lineWidth: chosen ? 2 : 1))
+        .onGeometryChange(for: CGRect.self) { proxy in
+            proxy.frame(in: .global)
+        } action: { frame in
+            // Only the resting face stays put. The lifted copy moves with the finger.
+            guard handles else { return }
+            let sizeKey = chipHeightKey(drill, stage: stage)
+            if chipHeights[sizeKey] != frame.height { chipHeights[sizeKey] = frame.height }
+            let frameKey = chipFrameKey(drill, stage: stage, session: session)
+            if chipFrames[frameKey] != frame { chipFrames[frameKey] = frame }
+        }
+        .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+        .onTapGesture {
+            guard handles else { return }
+            selectedDrill = PhaseDrillSelection(drillId: drill.id, stage: stage, session: drill.spanStart)
+        }
+        .contextMenu {
+            if handles {
+                Button(tr("Delete", "删除"), role: .destructive) {
+                    delete(drill, stage: stage)
+                }
+            }
+        }
+    }
+
+    private func chipTitle(_ drill: GuidePhaseGrid.Drill, stageTint: Color, columnWidth: CGFloat) -> some View {
+        let skill = PhaseGridSkill.main(for: drill, coachDrills: data.drills).short(chinese: zh)
+        return VStack(alignment: .leading, spacing: 3) {
+            Text(drill.title(chinese: zh))
+                .font(chipTitleFont(columnWidth))
+                .lineLimit(chipTitleLineLimit)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(skill)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(stageTint)
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, chipTitlePadding)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var chipTitlePadding: CGFloat {
+        #if os(iOS)
+        6
+        #else
+        8
+        #endif
+    }
+
+    private var chipCardFill: Color {
+        #if os(iOS)
+        Color(.secondarySystemGroupedBackground)
+        #else
+        Color(nsColor: .controlBackgroundColor)
+        #endif
+    }
+
+    private var chipSolidFill: Color {
+        #if os(iOS)
+        Color(.systemBackground)
+        #else
+        Color(nsColor: .windowBackgroundColor)
+        #endif
+    }
+
+    /// Slot under a chip that started in an earlier session. The last covered
+    /// session carries the trailing handle, because the chip's own handle is
+    /// drawn outside its column and the later cell takes the touch.
+    private func incomingSpanSlot(_ drill: GuidePhaseGrid.Drill, stage: String, session: Int, height: CGFloat) -> some View {
+        let pageLast = pageSessions.last ?? session
+        let endsHere = drill.spanEnd == session || (drill.spanEnd > pageLast && session == pageLast)
+        let tint = PhaseGridSkill.main(for: drill, coachDrills: data.drills).planTint
+        return ZStack(alignment: .topTrailing) {
+            Color.clear
+            if endsHere {
+                Color.clear
+                    .frame(width: 36, height: chipHeight(drill, stage: stage))
+                    .contentShape(Rectangle())
+                    .overlay(alignment: .trailing) {
+                        stretchHandle(drill: drill, stage: stage, session: drill.spanStart, leading: false, tint: tint)
+                    }
+                    .highPriorityGesture(stretchDrag(drill: drill, stage: stage, leading: false))
+            }
+        }
+        .frame(height: height, alignment: .top)
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .allowsHitTesting(endsHere)
+        .accessibilityHidden(!endsHere)
+        .id("span-\(drill.id)-\(session)")
+    }
+
+    private func stretchGlyph(tint: Color) -> some View {
         Capsule()
             .fill(tint.opacity(0.55))
             .frame(width: 4, height: 18)
-            .padding(.horizontal, 4)
-            .contentShape(Rectangle().inset(by: -4))
-            .highPriorityGesture(
-                DragGesture(minimumDistance: 1)
-                    .onChanged { value in
-                        let origin = stretchOrigin ?? originalDrill(drill, stage: stage)
-                        if stretchOrigin == nil { stretchOrigin = origin }
-                        let steps = Int((value.translation.width / max(columnWidth, 1)).rounded())
-                        var start = origin.spanStart
-                        var end = origin.spanEnd
-                        if leading {
-                            start = min(max(1, origin.spanStart + steps), origin.spanEnd)
-                        } else {
-                            end = min(max(origin.spanStart, origin.spanEnd + steps), sessionTotal)
-                        }
-                        stretchPreview = PhaseStretchPreview(drillId: origin.id, stage: stage, start: start, end: end)
-                    }
-                    .onEnded { _ in
-                        guard let stretchPreview, let origin = stretchOrigin else { return }
-                        stretch(origin, stage: stage, from: stretchPreview.start, through: stretchPreview.end)
-                        self.stretchPreview = nil
-                        self.stretchOrigin = nil
-                    }
-            )
+            .padding(.horizontal, 8)
+            .accessibilityHidden(true)
+    }
+
+    private func stretchHandle(drill: GuidePhaseGrid.Drill, stage: String, session: Int, leading: Bool, tint: Color) -> some View {
+        Capsule()
+            .fill(tint.opacity(0.55))
+            .frame(width: 4, height: 18)
+            .padding(.horizontal, 8)
+            .frame(width: 22, height: 36)
+            .contentShape(Rectangle())
+            // The handle is only a picture. The chip under it owns the drag,
+            // because a gesture that lived only on this 22 pt handle never started.
+            .allowsHitTesting(false)
             .help(leading ? tr("Drag to start earlier or later", "拖动，让这项训练提早或推迟开始")
                           : tr("Drag to cover later sessions", "拖动，让这项训练跨到后面的课"))
             .accessibilityIdentifier(leading ? "phaseGrid.stretch.leading" : "phaseGrid.stretch.trailing")
+            .accessibilityLabel(leading ? tr("Start handle", "开始边") : tr("End handle", "结束边"))
+    }
+
+    /// One drag on the resting chip: the outer 28 pt stretches, the middle reorders.
+    /// Local space is stable because this resting face does not move or resize.
+    private func chipGesture(drill: GuidePhaseGrid.Drill, stage: String, session: Int, index: Int,
+                             drills: [GuidePhaseGrid.Drill], columnWidth: CGFloat, width: CGFloat?) -> some Gesture {
+        let endsHere = !(drill.spans && drill.spanEnd > session)
+        let edge: CGFloat = 32
+        return DragGesture(minimumDistance: 4, coordinateSpace: .global)
+            .onChanged { value in
+                if let stretchPreview, stretchPreview.drillId == drill.id, stretchPreview.stage == stage {
+                    updateStretch(drill: drill, stage: stage, leading: stretchPreview.leading,
+                                  translation: value.translation.width)
+                    return
+                }
+                if reorderPreview?.drillId == drill.id, reorderPreview?.session == session, reorderPreview?.stage == stage {
+                    updateReorder(drill: drill, stage: stage, session: session, index: index, drills: drills,
+                                  translation: value.translation.height)
+                    return
+                }
+                let frame = chipFrames[chipFrameKey(drill, stage: stage, session: session)]
+                let chipWidth = frame?.width ?? width ?? max(44, columnWidth - cellHorizontalPadding(columnWidth) * 2)
+                let localX = frame.map { value.startLocation.x - $0.minX } ?? value.startLocation.x
+                if localX <= edge {
+                    updateStretch(drill: drill, stage: stage, leading: true, translation: value.translation.width)
+                } else if endsHere, localX >= chipWidth - edge {
+                    updateStretch(drill: drill, stage: stage, leading: false, translation: value.translation.width)
+                } else {
+                    updateReorder(drill: drill, stage: stage, session: session, index: index, drills: drills,
+                                  translation: value.translation.height)
+                }
+            }
+            .onEnded { _ in
+                if stretchPreview != nil { finishStretch() }
+                else if reorderPreview != nil { finishReorder() }
+            }
+    }
+
+    private func cellHandleGesture(session: Int, stage: String) -> some Gesture {
+        DragGesture(minimumDistance: 4, coordinateSpace: .global)
+            .onChanged { value in
+                if let preview = stretchPreview, preview.stage == stage {
+                    guard let drill = stretchDrill(preview) else { return }
+                    updateStretch(drill: drill, stage: stage, leading: preview.leading,
+                                  translation: value.translation.width)
+                    return
+                }
+                let hit = handleHit(at: value.startLocation, session: session, stage: stage)
+                guard stretchPreview == nil, reorderPreview == nil, let hit else { return }
+                updateStretch(drill: hit.drill, stage: stage, leading: hit.leading,
+                              translation: value.translation.width)
+            }
+            .onEnded { _ in
+                if stretchPreview?.stage == stage { finishStretch() }
+            }
+    }
+
+    private func stretchDrill(_ preview: PhaseStretchPreview) -> GuidePhaseGrid.Drill? {
+        GuidePhaseGrid.box(boxes, session: preview.session, stage: preview.stage)?
+            .drills.first { $0.id == preview.drillId }
+    }
+
+    /// A touch in the leading or trailing handle zone of a chip drawn in this cell.
+    private func handleHit(at point: CGPoint, session: Int, stage: String) -> (drill: GuidePhaseGrid.Drill, leading: Bool)? {
+        let zone: CGFloat = 36
+        let pageLast = pageSessions.last ?? session
+        for drill in shownDrills(session: session, stage: stage) {
+            guard let frame = chipFrames[chipFrameKey(drill, stage: stage, session: drill.spanStart)] else { continue }
+            guard point.y >= frame.minY - 6, point.y <= frame.maxY + 6 else { continue }
+            if drill.spanStart == session, point.x >= frame.minX - 8, point.x <= frame.minX + zone {
+                return (drill, true)
+            }
+            let endsHere = drill.spanEnd == session || (drill.spanEnd > pageLast && session == pageLast)
+            if endsHere, point.x <= frame.maxX + 8, point.x >= frame.maxX - zone {
+                return (drill, false)
+            }
+        }
+        return nil
+    }
+
+    private func stretchDrag(drill: GuidePhaseGrid.Drill, stage: String, leading: Bool) -> some Gesture {
+        DragGesture(minimumDistance: 1, coordinateSpace: .global)
+            .onChanged { value in
+                updateStretch(drill: drill, stage: stage, leading: leading, translation: value.translation.width)
+            }
+            .onEnded { _ in finishStretch() }
+    }
+
+    private func withoutDragAnimation(_ update: () -> Void) {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        transaction.animation = nil
+        withTransaction(transaction, update)
+    }
+
+    private func updateStretch(drill: GuidePhaseGrid.Drill, stage: String, leading: Bool, translation: CGFloat) {
+        let origin = stretchOrigin ?? originalDrill(drill, stage: stage)
+        withoutDragAnimation {
+            if stretchOrigin == nil { stretchOrigin = origin }
+            stretchPreview = PhaseStretchPreview(drillId: origin.id, stage: stage, session: origin.spanStart,
+                                                 leading: leading, translation: translation)
+        }
+    }
+
+    private func finishStretch() {
+        withoutDragAnimation {
+            guard let origin = stretchOrigin, let preview = stretchPreview else {
+                stretchPreview = nil
+                stretchOrigin = nil
+                return
+            }
+            let snapped = snappedStretch(origin: origin, stage: preview.stage, leading: preview.leading, translation: preview.translation)
+            if snapped.start != origin.spanStart || snapped.end != origin.spanEnd {
+                stretch(origin, stage: preview.stage, from: snapped.start, through: snapped.end)
+            }
+            stretchPreview = nil
+            stretchOrigin = nil
+        }
+    }
+
+    private func updateReorder(drill: GuidePhaseGrid.Drill, stage: String, session: Int, index: Int,
+                               drills: [GuidePhaseGrid.Drill], translation: CGFloat) {
+        let same = reorderPreview?.drillId == drill.id && reorderPreview?.session == session && reorderPreview?.stage == stage
+        let origin = same ? (reorderPreview?.origin ?? index) : index
+        let current = same ? (reorderPreview?.index ?? origin) : origin
+        let target = reorderTarget(origin: origin, translation: translation, drills: drills, stage: stage, current: current)
+        withoutDragAnimation {
+            reorderPreview = PhaseReorderPreview(drillId: drill.id, stage: stage, session: session,
+                                                 origin: origin, index: target, offset: translation)
+        }
+    }
+
+    private func finishReorder() {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            guard let reorderPreview,
+                  let box = GuidePhaseGrid.box(boxes, session: reorderPreview.session, stage: reorderPreview.stage) else {
+                self.reorderPreview = nil
+                return
+            }
+            commitReorder(reorderPreview, in: box)
+            self.reorderPreview = nil
+        }
     }
 
     // MARK: Draft
@@ -753,6 +1634,8 @@ struct GuidePhaseGridPlanner: View {
     }
 
     private func loadDraft() {
+        undoGrid = []
+        gridNotice = ""
         draftEdits = GuidePhaseGridEditStore.shared.edits
         draftShape = GuidePhaseGridEditStore.shared.shape
         dirty = false
@@ -770,6 +1653,16 @@ struct GuidePhaseGridPlanner: View {
             boxes = GuidePhaseGrid.guideBoxes(age: shown.age, track: shown.track, phase: shown.phase,
                                               edits: draftEdits, shape: draftShape)
         }
+        let byID = Dictionary(data.drills.map { ($0.id,$0) },uniquingKeysWith:{ a,_ in a })
+        var updated = boxes
+        for i in updated.indices {
+            for j in updated[i].drills.indices {
+                let item = updated[i].drills[j]
+                guard item.nameZh?.isEmpty != false,let id = item.drillId,let source = byID[id],source.name == item.name else { continue }
+                updated[i].drills[j].nameZh = source.chineseDrillName
+            }
+        }
+        boxes = updated
     }
 
     private func write(session: Int, stage: String, _ replacement: GuidePhaseGridReplacement) {
@@ -799,11 +1692,47 @@ struct GuidePhaseGridPlanner: View {
         write(session: box.session, stage: box.stage, .init(kind: .drills, drills: drills, through: max(box.session, drills.compactMap(\.through).max() ?? box.session)))
     }
 
+    private func insertSidebar(_ raw: String, _ n: Int, _ stage: String) {
+        guard var item = PhaseGridDrag.parse(raw) else { return }
+        if let key = item.libraryKey, let edit = pendingLibrary[key] ?? data.drills.first(where: { $0.id == item.drillId })?.libraryEdit {
+            if let name = edit.name { item.name = name }
+            if let nameZh = edit.nameZh { item.nameZh = nameZh }
+        } else if let id = item.drillId, let personal = pendingOwn[id] { item.name = personal.name }
+        let d = GuidePhaseGrid.Drill(name: item.name, nameZh: item.nameZh, drillId: item.drillId, libraryKey: item.libraryKey, spanStart: n, spanEnd: n)
+        applyMotion(.init(source: "", drill: d, stage: stage, start: n, end: n))
+    }
+
+    private func applyMotion(_ move: PhaseMove) {
+        guard let edits = move.changes(in: boxes, total: sessionTotal) else {
+            gridNotice = tr("This session has its own changes. Edit it directly.", "该课次已单独修改，请在课程中编辑。")
+            return
+        }
+        guard !edits.isEmpty else {
+            if move.source.isEmpty { gridNotice = tr("Already scheduled here","该课次已有此训练") }
+            return
+        }
+        undoGrid = Array(undoGrid.suffix(29)) + [draftEdits]
+        for (box, edit) in edits {
+            draftEdits[placeKey(session: box.session, stage: box.stage)] = edit
+        }
+        dirty = true
+        selectedDrill = nil
+        gridNotice = ""
+        refreshBoxes()
+        if !move.remove && !pageSessions.contains(where: { move.start <= $0 && $0 <= move.end }) {
+            page = (move.start - 1) / visibleColumns
+        }
+    }
+
     private func deleteSelectedDrill() {
         guard let selectedDrill,
               let box = GuidePhaseGrid.box(boxes, session: selectedDrill.session, stage: selectedDrill.stage),
               let drill = box.drills.first(where: { $0.id == selectedDrill.drillId }) else { return }
+        #if os(macOS)
+        applyMotion(.init(source: selectedDrill.stage, drill: drill, stage: selectedDrill.stage, start: drill.spanStart, end: drill.spanEnd, remove: true))
+        #else
         delete(drill, stage: selectedDrill.stage)
+        #endif
     }
 
     private func delete(_ drill: GuidePhaseGrid.Drill, stage: String) {
@@ -823,34 +1752,21 @@ struct GuidePhaseGridPlanner: View {
         selectedDrill = nil
     }
 
-    private func reorderGesture(drill: GuidePhaseGrid.Drill, stage: String, session: Int, index: Int) -> some Gesture {
-        DragGesture(minimumDistance: 8)
-            .onChanged { value in
-                let row: CGFloat = 66
-                let origin = reorderPreview?.drillId == drill.id ? (reorderPreview?.origin ?? index) : index
-                let shift = Int((value.translation.height / row).rounded())
-                let count = GuidePhaseGrid.box(boxes, session: session, stage: stage)?.drills.count ?? 1
-                let target = min(max(0, origin + shift), max(0, count - 1))
-                reorderPreview = PhaseReorderPreview(drillId: drill.id, stage: stage, session: session,
-                                                     origin: origin, index: target, offset: value.translation.height)
-            }
-            .onEnded { _ in
-                guard let reorderPreview,
-                      let box = GuidePhaseGrid.box(boxes, session: reorderPreview.session, stage: reorderPreview.stage) else {
-                    self.reorderPreview = nil
-                    return
-                }
-                commitReorder(reorderPreview, in: box)
-                self.reorderPreview = nil
-            }
-    }
-
     private func commitReorder(_ preview: PhaseReorderPreview, in box: GuidePhaseGrid.Box) {
-        var drills = snapshot(box)
-        guard let from = drills.firstIndex(where: { drillId($0) == preview.drillId }) else { return }
-        let item = drills.remove(at: from)
-        let to = min(max(0, preview.index), drills.count)
-        drills.insert(item, at: to)
+        var drawn = drawnDrills(session: box.session, stage: box.stage)
+        guard let from = drawn.firstIndex(where: { $0.id == preview.drillId }) else { return }
+        let item = drawn.remove(at: from)
+        let to = min(max(0, preview.index), drawn.count)
+        drawn.insert(item, at: to)
+        let drawnKeys = Set(drawn.map { GuidePhaseGrid.laneKey($0) })
+        var nextDrawn = drawn.makeIterator()
+        let drills: [GuidePhaseGridDrill] = box.drills.compactMap { drill in
+            let chosen = drawnKeys.contains(GuidePhaseGrid.laneKey(drill)) ? nextDrawn.next() : drill
+            guard let chosen else { return nil }
+            var stored = chosen.stored
+            stored.through = chosen.spanEnd
+            return stored
+        }
         write(session: box.session, stage: box.stage, .init(kind: .drills, drills: drills, through: box.session))
     }
 
@@ -858,13 +1774,11 @@ struct GuidePhaseGridPlanner: View {
         GuidePhaseGrid.box(boxes, session: drill.spanStart, stage: stage)?.drills.first { $0.id == drill.id } ?? drill
     }
 
-    private func drillId(_ drill: GuidePhaseGridDrill) -> String {
-        (drill.libraryKey ?? drill.drillId?.uuidString ?? drill.name) + "|" + (drill.nameZh ?? "")
-    }
-
     private func stretch(_ drill: GuidePhaseGrid.Drill, stage: String, from newStart: Int, through newEnd: Int) {
-        let start = max(1, min(newStart, newEnd))
-        let end = min(sessionTotal, max(newStart, newEnd))
+        let allowed = GuidePhaseGrid.allowedStretch(boxes: boxes, stage: stage, drill: drill,
+                                                    start: newStart, end: newEnd, sessions: phaseSessions)
+        let start = max(1, min(allowed.start, allowed.end))
+        let end = min(sessionTotal, max(allowed.start, allowed.end))
         for item in GuidePhaseGrid.spanReplacements(boxes: boxes, drill: drill, stage: stage, start: start, end: end) {
             var replacement = item.replacement
             replacement.editedAt = Date()
@@ -916,6 +1830,28 @@ struct GuidePhaseGridPlanner: View {
 
     // MARK: PDF
 
+    @ViewBuilder
+    private var guidePagesSheet: some View {
+        #if os(iOS)
+        NavigationStack {
+            AgeCategoriesScreen()
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(zh ? "完成" : "Done") { showingGuidePages = false }
+                    }
+                }
+        }
+        #else
+        GuidePage(model: WindowModel())
+            .frame(minWidth: 980, minHeight: 640)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(tr("Done", "完成")) { showingGuidePages = false }
+                }
+            }
+        #endif
+    }
+
     private var pdfSheet: some View {
         VStack(spacing: 0) {
             GeometryReader { geo in
@@ -944,7 +1880,6 @@ struct GuidePhaseGridPlanner: View {
             }
             .padding(12)
         }
-        .frame(minWidth: 640, minHeight: 520)
         #if os(macOS)
         .frame(minWidth: 860, minHeight: 640)
         #endif
@@ -974,14 +1909,24 @@ struct GuidePhaseGridPlanner: View {
         NSSharingServicePicker(items: [url]).show(relativeTo: .zero, of: NSApp.keyWindow?.contentView ?? NSView(), preferredEdge: .minY)
         #elseif canImport(UIKit)
         let controller = UIActivityViewController(activityItems: [url], applicationActivities: nil)
-        UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }
-            .flatMap(\.windows)
-            .first { $0.isKeyWindow }?
-            .rootViewController?
-            .present(controller, animated: true)
+        guard let presenter = pdfPresenter else { return }
+        if let popover = controller.popoverPresentationController {
+            popover.sourceView = presenter.view
+            popover.sourceRect = CGRect(x: presenter.view.bounds.midX, y: presenter.view.bounds.maxY - 30, width: 1, height: 1)
+            popover.permittedArrowDirections = []
+        }
+        presenter.present(controller,animated:true)
         #endif
     }
+
+    #if os(iOS)
+    private var pdfPresenter: UIViewController? {
+        var current = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive }?.keyWindow?.rootViewController
+        while let next = current?.presentedViewController { current = next }
+        return current
+    }
+    #endif
 
     private func printPDF() {
         buildPDF()
@@ -993,7 +1938,9 @@ struct GuidePhaseGridPlanner: View {
         #elseif canImport(UIKit)
         let controller = UIPrintInteractionController.shared
         controller.printingItem = pdfData()
-        controller.present(animated: true)
+        if isPad, let view = pdfPresenter?.view {
+            controller.present(from:CGRect(x:view.bounds.midX,y:view.bounds.maxY - 30,width:1,height:1),in:view,animated:true)
+        } else { controller.present(animated:true) }
         #endif
     }
 }
@@ -1013,8 +1960,9 @@ private struct GuidePhaseGridPDFFile: FileDocument {
 private struct PhaseStretchPreview: Equatable {
     var drillId: String
     var stage: String
-    var start: Int
-    var end: Int
+    var session: Int
+    var leading: Bool
+    var translation: CGFloat
 }
 
 private struct PhaseReorderPreview: Equatable {
@@ -1159,4 +2107,460 @@ private struct PhaseDrillQuickView: View {
             return .own(d)
         }
     }
+}
+
+#if os(iOS)
+extension PhaseMove: Identifiable {
+    var id: String { "\(source)|\(drill.id)|\(start)" }
+}
+
+private struct PhaseTouchEditor: View {
+    @Environment(\.dismiss) private var dismiss
+    let item: PhaseMove
+    let total: Int
+    let zh: Bool
+    let commit: (PhaseMove) -> Void
+    @State private var stage: String
+    @State private var start: Int
+    @State private var end: Int
+
+    init(item:PhaseMove,total:Int,zh:Bool,commit:@escaping (PhaseMove)->Void) {
+        self.item = item
+        self.total = total
+        self.zh = zh
+        self.commit = commit
+        _stage = State(initialValue:item.stage)
+        _start = State(initialValue:min(total,item.start))
+        _end = State(initialValue:min(total,item.end))
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Text(item.drill.title(chinese:zh)).font(.headline)
+                    Picker(zh ? "训练环节" : "Block",selection:$stage) {
+                        ForEach(GuidePhaseGrid.stages,id:\.self) { key in
+                            Text(GuidePhaseGrid.stageTitle(key,chinese:zh)).tag(key)
+                        }
+                    }.pickerStyle(.segmented)
+                }
+                Section {
+                    Stepper((zh ? "开始课次" : "First session") + "   \(start)",value:$start,in:1...total)
+                        .onChange(of:start) { _,n in end = max(n,end) }
+                    Stepper((zh ? "结束课次" : "Last session") + "   \(end)",value:$end,in:1...total)
+                        .onChange(of:end) { _,n in start = min(n,start) }
+                }
+                if !item.source.isEmpty {
+                    Button(zh ? "从计划移除" : "Remove from plan",role:.destructive) {
+                        var move = item
+                        move.remove = true
+                        commit(move)
+                        dismiss()
+                    }
+                }
+            }
+            .navigationTitle(zh ? "安排训练" : "Schedule drill").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement:.cancellationAction) { Button(zh ? "取消" : "Cancel") { dismiss() } }
+                ToolbarItem(placement:.confirmationAction) {
+                    Button(zh ? "应用" : "Apply") {
+                        commit(.init(source:item.source,drill:item.drill,stage:stage,start:start,end:end))
+                        dismiss()
+                    }
+                }
+            }
+        }
+        .presentationDetents([.medium,.large])
+    }
+}
+#endif
+
+private struct PhaseMove {
+    let source: String
+    let drill: GuidePhaseGrid.Drill
+    let stage: String
+    let start: Int
+    let end: Int
+    var index: Int? = nil
+    var remove = false
+}
+
+private struct PhaseCanvas: View {
+    typealias Grid = GuidePhaseGrid
+    let boxes: [Grid.Box]
+    let sessions: [Int]
+    let total: Int
+    let zh: Bool
+    let tint: (Grid.Drill) -> Color
+    @Binding var selection: PhaseDrillSelection?
+    let commit: (PhaseMove) -> Void
+    let add: (String, Int, String) -> Void
+    @GestureState private var active: Motion?
+    @Binding var hover: String?
+    #if os(iOS)
+    let inspect: (PhaseMove) -> Void
+    private let gutter: CGFloat = 80
+    private let pitch: CGFloat = 86
+    private let minimum: CGFloat = 132
+    private let edge: CGFloat = 26
+    private let fill = Color(uiColor:.secondarySystemGroupedBackground)
+    #else
+    private let minimum: CGFloat = 146
+    private let edge: CGFloat = 20
+    private let fill = Color(nsColor:.controlBackgroundColor)
+    private let gutter: CGFloat = 102
+    private let pitch: CGFloat = 60
+    #endif
+    private let top: CGFloat = 36
+    private var first: Int { sessions.first ?? 1 }
+    private var last: Int { sessions.last ?? first }
+    private struct Motion {
+        let key: String
+        let dx: CGFloat
+        let dy: CGFloat
+        let grow: CGFloat
+        let move: PhaseMove
+    }
+    private struct Band {
+        let stage: String
+        let y: CGFloat
+        let height: CGFloat
+        let places: [Grid.LanePlace]
+    }
+    private func bands(_ available: CGFloat) -> [Band] {
+        let groups = Grid.stages.map { Grid.lanePlaces(boxes: boxes, stage: $0, sessions: sessions) }
+        let heights = groups.map { CGFloat(($0.map(\.lane).max() ?? 0) + 1) * pitch + 20 }
+        let extra = max(0, available - top - heights.reduce(0,+)) / CGFloat(groups.count)
+        var y = top
+        return groups.indices.map { i in
+            let h = heights[i] + extra
+            defer { y += h }
+            return Band(stage: Grid.stages[i], y: y, height: h, places: groups[i])
+        }
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            let rows = bands(geo.size.height)
+            let unit = max(minimum, (geo.size.width - gutter) / CGFloat(max(1, sessions.count)))
+            let width = gutter + unit * CGFloat(sessions.count)
+            ScrollView(width > geo.size.width + 0.5 ? [.horizontal,.vertical] : .vertical) {
+                ZStack(alignment: .topLeading) {
+                    ForEach(sessions, id: \.self) { n in
+                        Text(zh ? "第 \(n) 节" : "Session \(n)")
+                            .font(.subheadline.bold()).monospacedDigit()
+                            .frame(width: unit, height: top)
+                            .offset(x: gutter + CGFloat(n - first) * unit)
+                    }
+                    ForEach(rows, id: \.stage) { row in
+                        band(row, rows: rows, unit: unit)
+                            .offset(y: row.y)
+                            .zIndex(active?.move.source == row.stage ? 2 : 0)
+                    }
+                }
+                .frame(width: width, height: rows.last.map { $0.y + $0.height } ?? 0, alignment: .topLeading)
+                .coordinateSpace(name: "planCanvas")
+                .background(.secondary.opacity(0.055))
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+        }
+    }
+
+    private func band(_ row: Band, rows: [Band], unit: CGFloat) -> some View {
+        ZStack(alignment: .topLeading) {
+            HStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(Grid.stageTitle(row.stage, chinese: zh)).font(.subheadline.bold()).lineLimit(1).minimumScaleFactor(0.75)
+                    Text("\(Grid.stageMinutes(row.stage)) " + (zh ? "分钟" : "min")).font(.caption).foregroundStyle(.secondary)
+                }.frame(width: gutter, height: row.height)
+                ForEach(sessions, id: \.self) { n in
+                    let box = Grid.box(boxes, session: n, stage: row.stage)
+                    let target = active?.move
+                    let lit = target?.stage == row.stage && n >= (target?.start ?? 0) && n <= (target?.end ?? 0)
+                    let highlighted = lit || hover == row.stage + String(n)
+                    Rectangle().fill(highlighted ? Color.accentColor.opacity(0.16) : Color.primary.opacity(n % 2 == 0 ? 0.025 : 0.001))
+                        .frame(width: unit, height: row.height)
+                        .overlay(alignment: .leading) { Divider() }
+                        .overlay(alignment: .bottom) {
+                            if box?.handChanged == true {
+                                Text(zh ? "课上已改" : "Session override").font(.caption).foregroundStyle(.orange)
+                            } else if box?.stillToFill == true {
+                                Text(zh ? "＋ 拖入训练" : "+ Drop drill").font(.caption).foregroundStyle(.secondary).padding(.bottom, 10)
+                            }
+                        }
+                        .accessibilityIdentifier("phaseGrid.box.\(n).\(row.stage)")
+                }
+            }.onTapGesture { selection = nil }
+            ForEach(row.places, id: \.key) { p in
+                if let d = Grid.box(boxes, session: max(first,p.spanStart), stage: row.stage)?.drills.first(where: { Grid.laneKey($0) == p.key }) {
+                    card(d, p: p, row: row, rows: rows, unit: unit)
+                }
+            }
+        }
+        .overlay(alignment: .top) { Divider() }
+        .contentShape(Rectangle())
+        .onDrop(of: [.plainText], delegate: PhaseDrop(stage: row.stage, sessions: sessions, gutter: gutter, unit: unit, hover: $hover, add: add))
+    }
+
+    private func card(_ d: Grid.Drill, p: Grid.LanePlace, row: Band, rows: [Band], unit: CGFloat) -> some View {
+        let key = row.stage + p.key
+        let motion = active?.key == key ? active : nil
+        let color = tint(d)
+        let selected = selection == PhaseDrillSelection(drillId: d.id, stage: row.stage, session: d.spanStart)
+        let x = gutter + CGFloat(max(first,d.spanStart) - first) * unit + 5
+        let y = 8 + CGFloat(p.lane) * pitch
+        let w = CGFloat(min(last,d.spanEnd) - max(first,d.spanStart) + 1) * unit - 10
+        let start = motion?.move.start ?? d.spanStart
+        let end = motion?.move.end ?? d.spanEnd
+        return HStack(spacing: 0) {
+            #if os(macOS)
+            grip(color, clipped: d.spanStart < first, leading: true)
+            #endif
+            VStack(alignment: .leading, spacing: 2) {
+                #if os(iOS)
+                Text(d.title(chinese:zh)).font(.subheadline.weight(.semibold)).lineLimit(3).minimumScaleFactor(0.85)
+                #else
+                Text(d.title(chinese: zh)).font(.callout.weight(.semibold)).lineLimit(2)
+                #endif
+                if start != end || motion != nil {
+                    Text((zh ? "课次 " : "Sessions ") + (start == end ? "\(start)" : "\(start)–\(end)"))
+                        .font(.caption2.bold()).monospacedDigit().foregroundStyle(.secondary)
+                }
+            }.frame(maxWidth: .infinity, alignment: .leading)
+            #if os(iOS)
+            .padding(.horizontal,13)
+            #endif
+            #if os(macOS)
+            grip(color, clipped: d.spanEnd > last, leading: false)
+            #endif
+        }
+        .frame(width: max(72,w + (motion?.grow ?? 0)), height: pitch - 7)
+        .background(fill)
+        #if os(iOS)
+        .overlay {
+            HStack(spacing:0) {
+                grip(color,clipped:d.spanStart < first,leading:true)
+                Spacer()
+                grip(color,clipped:d.spanEnd > last,leading:false)
+            }.allowsHitTesting(false)
+        }
+        #endif
+        .overlay { RoundedRectangle(cornerRadius: 9).fill(color.opacity(0.09)).allowsHitTesting(false) }
+        .clipShape(RoundedRectangle(cornerRadius: 9))
+        .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(color.opacity(selected || motion != nil ? 1 : 0.45), lineWidth: selected || motion != nil ? 2 : 1) }
+        .shadow(color: .black.opacity(motion == nil ? 0 : 0.16), radius: 5, y: 3)
+        .contentShape(Rectangle())
+        .highPriorityGesture(gesture(d, key: key, row: row, rows: rows, unit: unit, width: w, x: x))
+        #if os(iOS)
+        .onTapGesture { inspect(.init(source:row.stage,drill:d,stage:row.stage,start:d.spanStart,end:d.spanEnd)) }
+        .accessibilityAddTraits(.isButton)
+        .accessibilityLabel(d.title(chinese:zh) + "  " + String(start) + "–" + String(end))
+        #else
+        .onTapGesture { selection = .init(drillId: d.id, stage: row.stage, session: d.spanStart) }
+        .contextMenu { commands(d, stage: row.stage) }
+        #endif
+        .help(d.title(chinese: zh) + (zh ? " · 拖动中间移动，两端调整课次" : " · Drag to move, pull either edge to resize"))
+        .offset(x: x + (motion?.dx ?? 0), y: y + (motion?.dy ?? 0))
+        .zIndex(motion == nil ? 1 : 10)
+    }
+
+    private func grip(_ color: Color, clipped: Bool, leading: Bool) -> some View {
+        #if os(iOS)
+        Capsule().fill(color.opacity(clipped ? 0.2 : 0.8)).frame(width:3,height:23).frame(width:12)
+        #else
+        Image(systemName: clipped ? (leading ? "chevron.left" : "chevron.right") : "pause.fill")
+            .font(.system(size: 9)).foregroundStyle(color).frame(width: 20, height: 48)
+            .contentShape(Rectangle())
+            .onHover { inside in
+                if inside && !clipped { NSCursor.resizeLeftRight.set() } else { NSCursor.arrow.set() }
+            }
+        #endif
+    }
+
+    private func gesture(_ d: Grid.Drill, key: String, row: Band, rows: [Band], unit: CGFloat, width: CGFloat, x: CGFloat) -> some Gesture {
+        func resolve(_ v: DragGesture.Value) -> Motion? {
+            let tx = v.translation.width
+            let ty = v.translation.height
+            let steps = Int((tx / unit).rounded())
+            var m = PhaseMove(source: row.stage, drill: d, stage: row.stage, start: d.spanStart, end: d.spanEnd)
+            if (v.startLocation.x - x) <= edge && d.spanStart >= first {
+                let dx = min(width - unit + 10, max(CGFloat(first - d.spanStart) * unit, tx))
+                m = .init(source: row.stage, drill: d, stage: row.stage, start: min(min(last,d.spanEnd),max(first,d.spanStart + steps)), end: d.spanEnd)
+                return Motion(key: key, dx: dx, dy: 0, grow: -dx, move: m)
+            }
+            if (v.startLocation.x - x) >= width - edge && d.spanEnd <= last {
+                let dx = min(CGFloat(last - d.spanEnd) * unit, max(unit - 10 - width,tx))
+                m = .init(source: row.stage, drill: d, stage: row.stage, start: d.spanStart, end: min(last,max(max(first,d.spanStart),d.spanEnd + steps)))
+                return Motion(key: key, dx: 0, dy: 0, grow: dx, move: m)
+            }
+            let pointer = v.location.y
+            guard let dest = rows.first(where: { pointer >= $0.y && pointer < $0.y + $0.height }) else { return nil }
+            let cursor = v.location.x - gutter
+            guard cursor >= 0, cursor < unit * CGFloat(sessions.count) else { return nil }
+            let delta = max(1 - d.spanStart, min(total - d.spanEnd, steps))
+            let lane = max(0,Int((pointer - dest.y - 5) / pitch))
+            let index = dest.places.filter { $0.spanStart <= d.spanStart + delta && $0.spanEnd >= d.spanStart + delta && $0.lane < lane && !(dest.stage == row.stage && $0.key == Grid.laneKey(d)) }.count
+            m = .init(source: row.stage, drill: d, stage: dest.stage, start: d.spanStart + delta, end: d.spanEnd + delta, index: index)
+            return Motion(key: key, dx: tx, dy: ty, grow: 0, move: m)
+        }
+        return DragGesture(minimumDistance: edge > 20 ? 8 : 3, coordinateSpace: .named("planCanvas"))
+            .updating($active) { value, state, transaction in
+                transaction.disablesAnimations = true
+                state = resolve(value)
+            }.onEnded { v in if let motion = resolve(v) { commit(motion.move) } }
+    }
+
+    @ViewBuilder private func commands(_ d: Grid.Drill, stage: String) -> some View {
+        let length = d.spanEnd - d.spanStart
+        Menu(zh ? "移动到" : "Move to") {
+            ForEach(1...max(1,total - length), id: \.self) { n in
+                Button(zh ? "第 \(n) 节" : "Session \(n)") {
+                    commit(.init(source: stage, drill: d, stage: stage, start: n, end: n + length))
+                }
+            }
+        }
+        Menu(zh ? "结束课次" : "End at") {
+            ForEach(d.spanStart...max(d.spanStart,total), id: \.self) { n in
+                Button("\(n)") { commit(.init(source: stage, drill: d, stage: stage, start: d.spanStart, end: n)) }
+            }
+        }
+        Button(zh ? "移除训练" : "Remove drill", role: .destructive) {
+            commit(.init(source: stage, drill: d, stage: stage, start: d.spanStart, end: d.spanEnd, remove: true))
+        }
+    }
+}
+
+private struct PhaseDrop: DropDelegate {
+    let stage: String
+    let sessions: [Int]
+    let gutter: CGFloat
+    let unit: CGFloat
+    @Binding var hover: String?
+    let add: (String, Int, String) -> Void
+    func session(_ info: DropInfo) -> Int? {
+        let i = Int(floor((info.location.x - gutter) / unit))
+        return sessions.indices.contains(i) ? sessions[i] : nil
+    }
+    func dropUpdated(info: DropInfo) -> DropProposal? {
+        let n = session(info)
+        hover = n.map { stage + String($0) }
+        return DropProposal(operation: n == nil ? .forbidden : .copy)
+    }
+    func dropExited(info: DropInfo) { hover = nil }
+    func performDrop(info: DropInfo) -> Bool {
+        hover = nil
+        guard let n = session(info), let provider = info.itemProviders(for: [.plainText]).first else { return false }
+        let callback = add
+        let destination = stage
+        provider.loadObject(ofClass: NSString.self) { item, _ in
+            guard let raw = item as? String else { return }
+            DispatchQueue.main.async { callback(raw, n, destination) }
+        }
+        return true
+    }
+}
+
+private extension PhaseMove {
+    // Replace only the union of source and destination, from one immutable snapshot.
+    // The existing resolver fuses consecutive copies when the grid is reloaded.
+    func changes(in boxes: [GuidePhaseGrid.Box], total: Int) -> [(GuidePhaseGrid.Box, GuidePhaseGridReplacement)]? {
+        guard start >= 1, end >= start, end <= total else { return nil }
+        var result: [(GuidePhaseGrid.Box, GuidePhaseGridReplacement)] = []
+        for box in boxes {
+            let n = box.session
+            let origin = source == box.stage && drill.spanStart <= n && n <= drill.spanEnd
+            let destination = !remove && stage == box.stage && start <= n && n <= end
+            guard origin || destination else { continue }
+            guard !box.handChanged else { return nil }
+            var items = box.drills
+            let old = items.firstIndex { GuidePhaseGrid.sameDrill($0,drill) }
+            if origin, let old { items.remove(at: old) }
+            if destination && !items.contains(where: { GuidePhaseGrid.sameDrill($0,drill) }) {
+                var copy = drill
+                copy.spanStart = start
+                copy.spanEnd = end
+                let position = index ?? (origin ? old : nil) ?? items.count
+                items.insert(copy, at: min(max(0,position),items.count))
+            }
+            if items == box.drills { continue }
+            let stored = items.map { item -> GuidePhaseGridDrill in
+                var value = item.stored
+                value.through = min(total,item.spanEnd)
+                return value
+            }
+            result.append((box,.init(kind: stored.isEmpty ? .empty : .drills, drills: stored, through: n)))
+        }
+        return result
+    }
+}
+
+// The phase is specific to both age and track. The library's difficulty is
+// generated from filing age, so only a real Guide rung can establish a phase fit.
+private struct PhasePickerMatch {
+    let score: Int
+    let reason: String
+
+    static func rank(age: String, track: String, ages: [String], phase: Set<String>,
+                     rungs: [String], level: Int?, preference: DrillPreference,
+                     favorite: Bool, zh: Bool) -> Self {
+        let ageOK = ages.contains(age.uppercased())
+        let levelOK = level == (track == "C" ? 1 : track == "B" ? 2 : 3)
+        let phaseOK = !phase.isDisjoint(with:rungs)
+        guard preference != .never, preference != .less, ageOK || ages.isEmpty else {
+            return .init(score:0, reason:"")
+        }
+        let base: Int
+        let label: String
+        if ageOK && phaseOK {
+            base = 40
+            label = zh ? "阶段目标" : "Phase goal"
+        } else if ageOK && levelOK {
+            base = 30
+            label = zh ? "年龄与级别" : "Age and level"
+        } else if ageOK && level == nil && rungs.isEmpty {
+            base = 20
+            label = zh ? "适合该年龄" : "Age match"
+        } else if ages.isEmpty && levelOK {
+            base = 10
+            label = zh ? "级别匹配" : "Level match"
+        } else {
+            return .init(score:0, reason:"")
+        }
+        return .init(score:base + (preference == .more ? 2 : 0) + (favorite ? 1 : 0), reason:label)
+    }
+
+    static func folded(_ text:String) -> String {
+        text.folding(options:[.caseInsensitive,.diacriticInsensitive,.widthInsensitive],locale:.current)
+    }
+
+    static func ageTags(_ tags:[String]) -> [String] {
+        tags.compactMap { tag in
+            var value = tag.uppercased().replacingOccurrences(of:" ",with:"").replacingOccurrences(of:"-",with:"")
+            for prefix in ["AGES:","AGE:"] where value.hasPrefix(prefix) { value.removeFirst(prefix.count) }
+            if ["ADULT","PRO","SENIOR"].contains(value) { return "ADULT" }
+            guard value.first == "U", Int(value.dropFirst()) != nil else { return nil }
+            return value
+        }
+    }
+
+    static func search(_ q:String, names:[String], text:String) -> Int {
+        if q.isEmpty { return 1 }
+        if names.contains(q) { return 4 }
+        if names.contains(where: { $0.hasPrefix(q) }) { return 3 }
+        let words = q.split(whereSeparator: \.isWhitespace)
+        if names.contains(where: { name in words.allSatisfy { name.contains($0) } }) { return 2 }
+        return words.allSatisfy { text.contains($0) } ? 1 : 0
+    }
+}
+
+private struct PhasePickerRow: Identifiable {
+    enum Source { case library(LibraryActivity), personal(DrillItem) }
+    let id: String
+    let source: Source
+    let names: [String]
+    let text: String
+    let match: PhasePickerMatch
+    let profile: AttributeProfile
+    var relevance = 1
 }

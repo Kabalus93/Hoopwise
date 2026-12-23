@@ -3,8 +3,8 @@ import SwiftUI
 // DRILLS (SPEC.md §4.11; LEDGER DRL-001…020): a filter column — the eight
 // skills, age, block, type, where a drill comes from, the order — the list,
 // and the drill beside it. Search covers the whole library (every typed word
-// in name, Chinese name, how it runs, the steps); Return asks Claude when the
-// key is set (Settings ▸ Claude), else the on-device ranking. Space shows the
+// in name, Chinese name, how it runs, the steps); Return asks AI when the
+// key is set (Settings ▸ AI), else the on-device ranking. Space shows the
 // selected drill (Quick Look). File ▸ New Drill (⇧⌘D).
 
 struct DrillFilters: Equatable {
@@ -95,7 +95,7 @@ struct DrillsPage: View {
             .filter { !$0.isHiddenFromLibrary }
             .filter { searching || filters.keeps($0) }
             .filter { d in
-                q.isEmpty || DrillFinder.typedMatch(q, in: [d.localizedName, d.name, d.localizedDescription] + d.localizedInstructions)
+                q.isEmpty || DrillFinder.typedMatch(q, in: [d.localizedName, d.name, d.chineseDrillName ?? "", d.localizedDescription] + d.localizedInstructions)
             }
         return list.sorted(by: order)
     }
@@ -174,7 +174,7 @@ struct DrillsPage: View {
         }
         .navigationTitle(tr("Drills", "训练"))
         .navigationSubtitle(tr("\(drills.count) drills", "\(drills.count) 个训练"))
-        .searchable(text: $query, placement: .toolbar, prompt: Text(tr("Search all drills — Return asks Claude", "搜索全部训练 — 回车请 Claude 找")))
+        .searchable(text: $query, placement: .toolbar, prompt: Text(tr("Search all drills — Return asks AI", "搜索全部训练 — 回车请 AI 找")))
         .onSubmit(of: .search) { ask() }
         .onChange(of: query) { _, new in if new != askedFor { claude = nil } }
         .sheet(item: $lookingAt) { DrillQuickLook(drill: $0) }
@@ -214,7 +214,7 @@ struct DrillsPage: View {
         let drills = drills
         return List(selection: Binding(get: { selected }, set: { selectedRaw = $0?.uuidString ?? "" })) {
             if let claude, searching {
-                Section(asking ? tr("Claude is looking…", "Claude 正在找…") : tr("Claude suggests", "Claude 推荐")) {
+                Section(asking ? tr("AI is looking…", "AI 正在找…") : tr("AI suggests", "AI 推荐")) {
                     if !claude.note.isEmpty { Text(claude.note).font(.caption).foregroundStyle(.secondary) }
                     ForEach(claude.matches, id: \.drillId) { pick in
                         if let d = data.drills.first(where: { $0.id == pick.drillId }) {
@@ -258,7 +258,7 @@ struct DrillsPage: View {
                 ContentUnavailableView {
                     Label(searching ? tr("No Matches", "没有匹配") : tr("No Drills Here", "这里没有训练"), systemImage: "figure.basketball")
                 } description: {
-                    Text(searching ? tr("Press Return to ask Claude to find it from your description.", "按回车，让 Claude 按描述找。") : "")
+                    Text(searching ? tr("Press Return to ask AI to find it from your description.", "按回车，让 AI 按描述找。") : "")
                 } actions: {
                     if !filters.isEmpty { Button(tr("Clear Filters", "清除筛选")) { filters = DrillFilters() } }
                 }
@@ -306,21 +306,23 @@ struct DrillsPage: View {
         }
     }
 
-    // MARK: - Claude
+    // MARK: - AI
 
     private func ask() {
         let q = query.trimmingCharacters(in: .whitespaces)
         guard !q.isEmpty else { return }
         askedFor = query
         let entries = DrillFinder.entries(for: data.drills.filter { !$0.isHiddenFromLibrary })
-        guard let key = AnthropicKeyStore.key else {
+        let provider = DrillProvider.current
+        guard let key = provider.key else {
             claude = DrillFinder.rankOnDevice(q, entries: entries)
             return
         }
         asking = true
         claude = DrillFinderResult(matches: [], note: "", source: .claude)
         Task {
-            let result = try? await DrillFinder.askClaude(description: q, entries: entries, chinese: zh, key: key)
+            let body = DrillFinder.requestBody(description:q,entries:entries,chinese:zh)
+            let result = try? DrillFinder.parse(await provider.structured(body,key:key),entries:entries)
             guard askedFor == query else { return }
             claude = result ?? DrillFinder.rankOnDevice(q, entries: entries)
             asking = false

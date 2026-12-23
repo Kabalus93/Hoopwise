@@ -45,11 +45,6 @@ final class LiveSessionEngine: ObservableObject {
     @Published var drillElapsedSeconds: Int = 0
     @Published var isPaused: Bool = false
 
-    /// Set once when the 5-minute mark hits so the roll-call sheet doesn't
-    /// re-open every tick. Cleared on `end()`.
-    @Published var rollCallPromptPending: Bool = false
-    private var rollCallTriggered: Bool = false
-
     /// Whether a session is currently active (banner visibility).
     var isActive: Bool { session != nil }
 
@@ -90,8 +85,6 @@ final class LiveSessionEngine: ObservableObject {
         self.currentDrillIndex = drillIndex(forElapsedSeconds: secondsSinceStart, drills: drills)
         self.drillElapsedSeconds = drillOffset(forElapsedSeconds: secondsSinceStart, drills: drills)
         self.isPaused = false
-        self.rollCallTriggered = false
-        self.rollCallPromptPending = false
 
         startTimer()
 
@@ -131,8 +124,6 @@ final class LiveSessionEngine: ObservableObject {
         sessionElapsedSeconds = 0
         drillElapsedSeconds = 0
         isPaused = false
-        rollCallTriggered = false
-        rollCallPromptPending = false
     }
 
     // MARK: - Controls
@@ -161,13 +152,6 @@ final class LiveSessionEngine: ObservableObject {
         guard drills.indices.contains(index) else { return }
         currentDrillIndex = index
         drillElapsedSeconds = 0
-    }
-
-    /// Mark roll-call as handled (acknowledged or completed) so the prompt
-    /// won't fire again this session.
-    func dismissRollCallPrompt() {
-        rollCallPromptPending = false
-        rollCallTriggered = true
     }
 
     // MARK: - Derived
@@ -233,12 +217,6 @@ final class LiveSessionEngine: ObservableObject {
         if let drill = currentDrill, drillElapsedSeconds >= drill.durationSeconds,
            currentDrillIndex < drills.count - 1 {
             nextDrill()
-        }
-
-        // Roll-call reminder: fires when 5 min remain (and once only).
-        if !rollCallTriggered, sessionRemainingSeconds <= 5 * 60, sessionRemainingSeconds > 0 {
-            rollCallTriggered = true
-            rollCallPromptPending = true
         }
     }
 }

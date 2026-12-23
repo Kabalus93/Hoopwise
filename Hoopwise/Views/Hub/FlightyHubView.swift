@@ -561,7 +561,7 @@ struct FlightyHubView: View {
             referenceRow(isChinese ? "术语词典" : "Glossary", isChinese ? "\(entries) 个术语" : "\(entries) terms")
         }
         .buttonStyle(.plain).accessibilityIdentifier("hub.lexicon")
-        let guide = NavigationLink(destination: AgeCategoriesScreen()) {
+        let guide = NavigationLink(destination: GuideLandingScreen()) {
             referenceRow(isChinese ? "训练指南" : "Guide",
                          isChinese ? "\(ages) 个年龄组 · \(pathways) 条路径" : "\(ages) age groups · \(pathways) pathways")
         }

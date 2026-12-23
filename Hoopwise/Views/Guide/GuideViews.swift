@@ -93,13 +93,11 @@ struct GuideProgramCard: View {
                     .environmentObject(dataManager)
             }
         }
-        .sheet(isPresented: $showingPhaseGrid) {
-            if let guide {
-                GuidePhaseGridScreen(target: GuidePhaseGridTarget(age: guide.age, track: guide.track,
-                                                                  phase: guide.phase, programId: stored.id))
-                    .environmentObject(dataManager)
-            }
-        }
+        .presentingPhaseGrid(isPresented: $showingPhaseGrid,
+                             target: guide.map {
+                                 GuidePhaseGridTarget(age: $0.age, track: $0.track,
+                                                      phase: $0.phase, programId: stored.id)
+                             })
         .sheet(isPresented: $sharingPhaseGrid) {
             if let guide {
                 GuidePhaseGridShare(target: GuidePhaseGridTarget(age: guide.age, track: guide.track,

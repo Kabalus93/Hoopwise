@@ -211,6 +211,98 @@ final class GuidePhaseGridTests: XCTestCase {
         }
     }
 
+    func testOverlappingSpansEachKeepOneLane() {
+        let boxes = screenshotRoutine()
+        let places = GuidePhaseGrid.lanePlaces(boxes: boxes, stage: "routine", sessions: Array(1...5))
+        XCTAssertEqual(places.count, 6)
+        var laneByName: [String: Int] = [:]
+        for place in places {
+            laneByName[place.drillId] = place.lane
+        }
+        XCTAssertEqual(laneByName["Ball around the body|"], 0)
+        XCTAssertEqual(laneByName["Toss, clap, catch|"], 1)
+        XCTAssertEqual(laneByName["Ball between the ankles|"], 2)
+        XCTAssertEqual(laneByName["Dribbling in a Linear Path|"], 3)
+        XCTAssertEqual(laneByName["Around the knees, moving the feet|"], 2)
+        XCTAssertEqual(laneByName["Figure 8 around the legs, no dribble|"], 2)
+        for session in 1...5 {
+            let covering = places.filter { $0.spanStart <= session && session <= $0.spanEnd }
+            XCTAssertEqual(Set(covering.map(\.lane)).count, covering.count, "session \(session) shares a lane")
+        }
+        for place in places {
+            XCTAssertEqual(places.filter { $0.key == place.key }.count, 1)
+        }
+    }
+
+    func testAStretchStopsWhenTheLaneIsTaken() throws {
+        let boxes = screenshotRoutine()
+        let around = try XCTUnwrap(GuidePhaseGrid.box(boxes, session: 2, stage: "routine")?
+            .drills.first { $0.name == "Around the knees, moving the feet" })
+        let blockedLeft = GuidePhaseGrid.allowedStretch(boxes: boxes, stage: "routine", drill: around,
+                                                        start: 1, end: 4, sessions: Array(1...5))
+        XCTAssertEqual(blockedLeft.start, 2)
+        XCTAssertEqual(blockedLeft.end, 4)
+        let blockedRight = GuidePhaseGrid.allowedStretch(boxes: boxes, stage: "routine", drill: around,
+                                                         start: 2, end: 5, sessions: Array(1...5))
+        XCTAssertEqual(blockedRight.start, 2)
+        XCTAssertEqual(blockedRight.end, 4)
+
+        let only = [routineBox(session: 1, names: [("Alone", 1, 1)])]
+            + (2...5).map { routineBox(session: $0, names: []) }
+        let alone = try XCTUnwrap(GuidePhaseGrid.box(only, session: 1, stage: "routine")?.drills.first)
+        let free = GuidePhaseGrid.allowedStretch(boxes: only, stage: "routine", drill: alone,
+                                                 start: 1, end: 3, sessions: Array(1...5))
+        XCTAssertEqual(free.start, 1)
+        XCTAssertEqual(free.end, 3)
+    }
+
+    func testTheSameDrillInTwoSpansGetsTwoPlaces() {
+        let boxes = [
+            routineBox(session: 1, names: [("Repeat", 1, 2)]),
+            routineBox(session: 2, names: [("Repeat", 1, 2)]),
+            routineBox(session: 3, names: []),
+            routineBox(session: 4, names: [("Repeat", 4, 4)]),
+            routineBox(session: 5, names: [])
+        ]
+        let places = GuidePhaseGrid.lanePlaces(boxes: boxes, stage: "routine", sessions: Array(1...5))
+        XCTAssertEqual(places.count, 2)
+        XCTAssertEqual(Set(places.map(\.key)).count, 2)
+        XCTAssertEqual(places.map(\.lane), [0, 0])
+    }
+
+    func testTheGuideFillGivesEveryChipItsOwnLane() {
+        let boxes = GuidePhaseGrid.guideBoxes(age: "U6", track: "C", phase: 1)
+        for stage in GuidePhaseGrid.stages {
+            let places = GuidePhaseGrid.lanePlaces(boxes: boxes, stage: stage, sessions: Array(1...20))
+            for session in 1...20 {
+                let covering = places.filter { $0.spanStart <= session && session <= $0.spanEnd }
+                XCTAssertEqual(Set(covering.map(\.lane)).count, covering.count, "\(stage) session \(session)")
+            }
+        }
+    }
+
+    /// The Mac plan that drew "Around the knees" over the session 1 chips:
+    /// two spans across 1–5, two chips only in session 1, a span on 2–4, and a chip on session 5.
+    private func screenshotRoutine() -> [GuidePhaseGrid.Box] {
+        let across: [(String, Int, Int)] = [
+            ("Ball around the body", 1, 5),
+            ("Toss, clap, catch", 1, 5)
+        ]
+        return [
+            routineBox(session: 1, names: across + [("Ball between the ankles", 1, 1), ("Dribbling in a Linear Path", 1, 1)]),
+            routineBox(session: 2, names: across + [("Around the knees, moving the feet", 2, 4)]),
+            routineBox(session: 3, names: across + [("Around the knees, moving the feet", 2, 4)]),
+            routineBox(session: 4, names: across + [("Around the knees, moving the feet", 2, 4)]),
+            routineBox(session: 5, names: across + [("Figure 8 around the legs, no dribble", 5, 5)])
+        ]
+    }
+
+    private func routineBox(session: Int, names: [(String, Int, Int)]) -> GuidePhaseGrid.Box {
+        let drills = names.map { GuidePhaseGrid.Drill(name: $0.0, spanStart: $0.1, spanEnd: $0.2) }
+        return GuidePhaseGrid.Box(session: session, stage: "routine", drills: drills, empty: drills.isEmpty,
+                                  spanStart: session, spanEnd: session, edited: true, handChanged: false)
+    }
+
     func testTheCoachPDFIsLandscapeAndKeepsEmptyBoxes() throws {
         let facts = try XCTUnwrap(GuidePhaseGridFacts.guide(age: "U6", track: "C", phase: 1, chineseFirst: true))
         let pages = GuidePhaseGridRenderer.pages(facts)

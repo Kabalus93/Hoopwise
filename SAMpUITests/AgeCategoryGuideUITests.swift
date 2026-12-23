@@ -21,14 +21,36 @@ final class AgeCategoryGuideUITests: XCTestCase {
 
     func testTheHubTileOpensTheAgeCategories() {
         continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
         let app = launch("hub")
         let tile = app.buttons["hub.ages"]
-        XCTAssertTrue(tile.waitForExistence(timeout: 20), "the Hub has an Age categories tile")
+        XCTAssertTrue(tile.waitForExistence(timeout: 20), "the Hub has a Guide tile")
         if !tile.isHittable { app.swipeUp() }
         keep(app, "hub")
         tile.tap()
-        XCTAssertTrue(app.buttons.matching(identifier: "ages.row").firstMatch.waitForExistence(timeout: 5))
-        keep(app, "ages")
+        XCTAssertTrue(app.otherElements["phaseGrid.planner"].waitForExistence(timeout: 8)
+                      || app.otherElements["phaseGrid.screen"].waitForExistence(timeout: 2),
+                      "Guide opens on the phase grid")
+        let ages = app.buttons["phaseGrid.ages"]
+        XCTAssertTrue(ages.waitForExistence(timeout: 4), "Ages stays reachable")
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Changes stay here until Save'")).firstMatch.exists,
+                       "the help line that covered the grid is gone")
+        keep(app, "guide-grid")
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            // iPadOS refuses a programmatic rotation while the scene is resizable.
+            // Turn the device so the landscape grid can be checked.
+            XCUIDevice.shared.orientation = .landscapeLeft
+            let window = app.windows.firstMatch
+            let landscape = NSPredicate { _, _ in window.frame.width > window.frame.height }
+            wait(for: [expectation(for: landscape, evaluatedWith: window)], timeout: 4)
+            XCTAssertGreaterThan(window.frame.width, window.frame.height, "the phase grid is landscape")
+            keep(app, "guide-grid-landscape")
+        }
+        ages.tap()
+        XCTAssertTrue(app.buttons.matching(identifier: "ages.row").firstMatch.waitForExistence(timeout: 8)
+                      || app.otherElements["ages.screen"].waitForExistence(timeout: 2),
+                      "Ages opens the written Guide")
+        keep(app, "guide-ages")
     }
 
     func testAnAgeCategoryOpensItsGuide() {

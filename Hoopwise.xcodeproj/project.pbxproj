@@ -67,8 +67,8 @@
 		2D8D33582FA0B74100F1AD64 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		2D8D33B22FA0B80800F1AD64 /* SAMWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SAMWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D8D3AA32FA6582F00F1AD64 /* Configuration.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configuration.xcconfig; sourceTree = "<group>"; };
-		AB0C0E032FB9000000A10C01 /* HoopwiseNotifications.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HoopwiseNotifications.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A3E0C01000000000B000001 /* HoopwiseMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HoopwiseMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB0C0E032FB9000000A10C01 /* HoopwiseNotifications.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HoopwiseNotifications.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -94,6 +94,13 @@
 			);
 			target = 2D8D33B12FA0B80800F1AD64 /* SAMWidgetsExtension */;
 		};
+		5A3E0C01000000000B000003 /* Exceptions for "HoopwiseMac" folder in "HoopwiseMac" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 5A3E0C01000000000B000004 /* HoopwiseMac */;
+		};
 		AB0C0E042FB9000000A10C01 /* Exceptions for "HoopwiseNotifications" folder in "HoopwiseNotifications" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -107,15 +114,6 @@
 				Models/NotificationCard.swift,
 			);
 			target = AB0C0E0A2FB9000000A10C01 /* HoopwiseNotifications */;
-		};
-		5A3E0C01000000000B000003 /* Exceptions for "HoopwiseMac" folder in "HoopwiseMac" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				HoopwiseMac.entitlements,
-				HoopwiseMacDev.entitlements,
-				Info.plist,
-			);
-			target = 5A3E0C01000000000B000004 /* HoopwiseMac */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -146,14 +144,6 @@
 			path = SAMWidgets;
 			sourceTree = "<group>";
 		};
-		AB0C0E062FB9000000A10C01 /* HoopwiseNotifications */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				AB0C0E042FB9000000A10C01 /* Exceptions for "HoopwiseNotifications" folder in "HoopwiseNotifications" target */,
-			);
-			path = HoopwiseNotifications;
-			sourceTree = "<group>";
-		};
 		5A3E0C0100000000000A0001 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -169,6 +159,14 @@
 				5A3E0C01000000000B000003 /* Exceptions for "HoopwiseMac" folder in "HoopwiseMac" target */,
 			);
 			path = HoopwiseMac;
+			sourceTree = "<group>";
+		};
+		AB0C0E062FB9000000A10C01 /* HoopwiseNotifications */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				AB0C0E042FB9000000A10C01 /* Exceptions for "HoopwiseNotifications" folder in "HoopwiseNotifications" target */,
+			);
+			path = HoopwiseNotifications;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -204,14 +202,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AB0C0E072FB9000000A10C01 /* Frameworks */ = {
+		5A3E0C01000000000B000006 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		5A3E0C01000000000B000006 /* Frameworks */ = {
+		AB0C0E072FB9000000A10C01 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -356,6 +354,29 @@
 			productReference = 2D8D33B22FA0B80800F1AD64 /* SAMWidgetsExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		5A3E0C01000000000B000004 /* HoopwiseMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A3E0C01000000000B000008 /* Build configuration list for PBXNativeTarget "HoopwiseMac" */;
+			buildPhases = (
+				5A3E0C01000000000B000005 /* Sources */,
+				5A3E0C01000000000B000006 /* Frameworks */,
+				5A3E0C01000000000B000007 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5A3E0C0100000000000A0001 /* Shared */,
+				5A3E0C01000000000B000002 /* HoopwiseMac */,
+			);
+			name = HoopwiseMac;
+			packageProductDependencies = (
+			);
+			productName = HoopwiseMac;
+			productReference = 5A3E0C01000000000B000001 /* HoopwiseMac.app */;
+			productType = "com.apple.product-type.application";
+		};
 		AB0C0E0A2FB9000000A10C01 /* HoopwiseNotifications */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = AB0C0E0E2FB9000000A10C01 /* Build configuration list for PBXNativeTarget "HoopwiseNotifications" */;
@@ -377,29 +398,6 @@
 			productName = HoopwiseNotifications;
 			productReference = AB0C0E032FB9000000A10C01 /* HoopwiseNotifications.appex */;
 			productType = "com.apple.product-type.app-extension";
-		};
-		5A3E0C01000000000B000004 /* HoopwiseMac */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 5A3E0C01000000000B000008 /* Build configuration list for PBXNativeTarget "HoopwiseMac" */;
-			buildPhases = (
-				5A3E0C01000000000B000005 /* Sources */,
-				5A3E0C01000000000B000006 /* Frameworks */,
-				5A3E0C01000000000B000007 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				5A3E0C01000000000B000002 /* HoopwiseMac */,
-				5A3E0C0100000000000A0001 /* Shared */,
-			);
-			name = HoopwiseMac;
-			packageProductDependencies = (
-			);
-			productName = HoopwiseMac;
-			productReference = 5A3E0C01000000000B000001 /* HoopwiseMac.app */;
-			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
@@ -483,14 +481,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AB0C0E092FB9000000A10C01 /* Resources */ = {
+		5A3E0C01000000000B000007 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		5A3E0C01000000000B000007 /* Resources */ = {
+		AB0C0E092FB9000000A10C01 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -528,14 +526,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AB0C0E082FB9000000A10C01 /* Sources */ = {
+		5A3E0C01000000000B000005 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		5A3E0C01000000000B000005 /* Sources */ = {
+		AB0C0E082FB9000000A10C01 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -955,75 +953,6 @@
 			};
 			name = Release;
 		};
-		AB0C0E0C2FB9000000A10C01 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 330;
-				DEVELOPMENT_TEAM = 3SGGYH29MQ;
-				ENABLE_DEBUG_DYLIB = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = HoopwiseNotifications/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = HoopwiseNotifications;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 4.0;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					UserNotificationsUI,
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = OKTO.SAMp.HoopwiseNotifications;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		AB0C0E0D2FB9000000A10C01 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 330;
-				DEVELOPMENT_TEAM = 3SGGYH29MQ;
-				ENABLE_DEBUG_DYLIB = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = HoopwiseNotifications/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = HoopwiseNotifications;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 4.0;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					UserNotificationsUI,
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = OKTO.SAMp.HoopwiseNotifications;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
 		5A3E0C01000000000B000009 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 2D8D3AA32FA6582F00F1AD64 /* Configuration.xcconfig */;
@@ -1110,6 +1039,75 @@
 			};
 			name = Release;
 		};
+		AB0C0E0C2FB9000000A10C01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 330;
+				DEVELOPMENT_TEAM = 3SGGYH29MQ;
+				ENABLE_DEBUG_DYLIB = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HoopwiseNotifications/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HoopwiseNotifications;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 4.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					UserNotificationsUI,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = OKTO.SAMp.HoopwiseNotifications;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AB0C0E0D2FB9000000A10C01 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 330;
+				DEVELOPMENT_TEAM = 3SGGYH29MQ;
+				ENABLE_DEBUG_DYLIB = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HoopwiseNotifications/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HoopwiseNotifications;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 4.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					UserNotificationsUI,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = OKTO.SAMp.HoopwiseNotifications;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1158,20 +1156,20 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AB0C0E0E2FB9000000A10C01 /* Build configuration list for PBXNativeTarget "HoopwiseNotifications" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				AB0C0E0C2FB9000000A10C01 /* Debug */,
-				AB0C0E0D2FB9000000A10C01 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		5A3E0C01000000000B000008 /* Build configuration list for PBXNativeTarget "HoopwiseMac" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5A3E0C01000000000B000009 /* Debug */,
 				5A3E0C01000000000B000010 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AB0C0E0E2FB9000000A10C01 /* Build configuration list for PBXNativeTarget "HoopwiseNotifications" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0C0E0C2FB9000000A10C01 /* Debug */,
+				AB0C0E0D2FB9000000A10C01 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

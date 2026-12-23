@@ -4358,7 +4358,7 @@ struct FlightySessionPageView: View {
             SessionLiveActivityManager.shared.endActivity(showAttendanceReminder: true)
         }
         // The roll-call photo: who was there, as a picture. Skipped if one
-        // was already taken (e.g. from the 5-minute reminder).
+        // was already taken.
         if session.attendancePhotoPath == nil {
             rollCallReason = .completed
             showingSessionPhotoCapture = true

@@ -890,6 +890,19 @@ enum SheetGalleryDebug {
                 phase: Int(ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_PHASE"] ?? "1") ?? 1,
                 programId: nil))
 
+        case "guidePhase":
+            // The Guide phase page, so Phase plan opens the way the app does.
+            if let pathway = Guide.shared.pathway(
+                age: ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_AGE"] ?? "U6",
+                track: ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_TRACK"] ?? "C"),
+               let phase = pathway.phases.first(where: {
+                   $0.phase == Int(ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_PHASE"] ?? "1") ?? 1
+               }) {
+                NavigationStack { GuidePhaseScreen(pathway: pathway, phase: phase) }
+            } else {
+                missing("guidePhase: pathway or phase not found")
+            }
+
         case "guidePhaseGridShare":
             GuidePhaseGridShare(target: GuidePhaseGridTarget(
                 age: ProcessInfo.processInfo.environment["HOOPWISE_GUIDE_AGE"] ?? "U6",

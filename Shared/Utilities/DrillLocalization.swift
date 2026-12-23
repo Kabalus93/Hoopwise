@@ -238,6 +238,7 @@ struct DrillLocalization {
 // MARK: - DrillItem Extension for Localization
 extension DrillItem {
     var localizedName: String {
+        if LocalizationManager.shared.currentLanguage == .chinese,let zh = chineseDrillName { return zh }
         // Library activities carry their own Chinese name where the library
         // gives one; everything else goes through the translation table.
         // A library drill's name comes from the library's own translation,
@@ -264,7 +265,12 @@ extension DrillItem {
     }
     
     var localizedEquipment: [String] {
-        equipmentNeeded.map { DrillLocalization.localizedEquipment($0) }
+        let cache = DrillChinese.read(tags)
+        return equipmentNeeded.enumerated().map { index,item in
+            if LocalizationManager.shared.currentLanguage == .chinese,
+               let value = cache.match("equipment.\(index)",item) { return value }
+            return DrillLocalization.localizedEquipment(item)
+        }
     }
     
     var localizedPlayerRange: String {
@@ -380,6 +386,9 @@ extension DrillItem {
     
     /// Localized description - falls back to original if no translation
     var localizedDescription: String {
+        if LocalizationManager.shared.currentLanguage == .chinese,
+           let text = DrillChinese.read(tags).match("description",description),
+           libraryActivity?.howItRuns != description || libraryEntry?.howItRunsZh?.isEmpty != false { return text }
         // Library drill, text untouched by a coach: the library's translation.
         if let activity = libraryActivity, description == activity.howItRuns, let entry = libraryEntry {
             return entry.localizedHowItRuns
@@ -396,6 +405,7 @@ extension DrillItem {
     
     /// Localized instructions - falls back to original if no translation
     var localizedInstructions: [String] {
+        if let translated = chineseLines("steps",instructions,libraryActivity?.steps == instructions ? libraryEntry?.stepsZh : nil) { return translated }
         // Library drill whose steps a coach has not rewritten: the library's
         // steps (with any reviewed edit) in the app's language.
         if let activity = libraryActivity, let entry = libraryEntry,
@@ -407,6 +417,7 @@ extension DrillItem {
     
     /// Localized key points - falls back to original if no translation
     var localizedKeyPoints: [String] {
+        if let translated = chineseLines("points",keyPoints,libraryActivity?.points == keyPoints ? libraryEntry?.pointsZh : nil) { return translated }
         if let activity = libraryActivity, let entry = libraryEntry,
            keyPoints == (activity.points ?? []) {
             return entry.localizedPoints
@@ -416,10 +427,95 @@ extension DrillItem {
     
     /// Localized variations - falls back to original if no translation
     var localizedVariations: [String] {
+        if let translated = chineseLines("variations",variations,libraryActivity?.variations == variations ? libraryEntry?.variationsZh : nil) { return translated }
         if let activity = libraryActivity, let entry = libraryEntry,
            variations == (activity.variations ?? []) {
             return entry.localizedVariations
         }
         return isLibraryDrill ? variations : (DrillContentLocalization.localizedVariations(for: name) ?? variations)
     }
+}
+
+
+import CryptoKit
+
+// Stored alongside the original drill. A translation is valid only for the
+// exact source line it was generated from, even after edits from another device.
+nonisolated struct DrillChinese: Codable {
+    static let prefix = "drillzh1:"
+    struct Line: Codable {
+        let fingerprint: String
+        let text: String
+    }
+    var lines: [String:Line] = [:]
+    static func hasHan(_ value:String) -> Bool {
+        value.unicodeScalars.contains { (0x3400...0x9fff).contains($0.value) }
+    }
+    static func fingerprint(_ value:String) -> String {
+        Data(SHA256.hash(data:Data(value.utf8))).base64EncodedString()
+    }
+    func match(_ field:String,_ value:String) -> String? {
+        guard let line = lines[field], line.fingerprint == Self.fingerprint(value) else { return nil }
+        return line.text
+    }
+    static func read(_ tags:[String]) -> Self {
+        guard let tag = tags.first(where: { $0.hasPrefix(prefix) }),
+              let data = Data(base64Encoded:String(tag.dropFirst(prefix.count))),
+              let result = try? JSONDecoder().decode(Self.self,from:data) else { return Self() }
+        return result
+    }
+    func tag() throws -> String { Self.prefix + (try JSONEncoder().encode(self)).base64EncodedString() }
+}
+
+extension DrillItem {
+    var chineseDrillName: String? {
+        if let activity = libraryActivity, name == activity.name, let text = libraryEntry?.nameZh,
+           !text.isEmpty, text != name || DrillChinese.hasHan(text) { return text }
+        return DrillChinese.read(tags).match("name",name) ?? (isLibraryDrill ? nil : DrillLocalization.drillNames[name])
+    }
+
+    func chineseLines(_ field:String,_ values:[String],_ reviewed:[String]? = nil) -> [String]? {
+        guard LocalizationManager.shared.currentLanguage == .chinese else { return nil }
+        let stored = DrillChinese.read(tags)
+        var used = false
+        let translated = values.enumerated().map { index, value -> String in
+            if let reviewed, reviewed.indices.contains(index), !reviewed[index].isEmpty,
+               reviewed[index] != value || DrillChinese.hasHan(value) { return reviewed[index] }
+            if let text = stored.match("\(field).\(index)",value) { used = true; return text }
+            return value
+        }
+        return used ? translated : nil
+    }
+
+    #if os(macOS)
+    var translationInput: [String:String] {
+        if isHiddenFromLibrary || guideCheck != nil || trackedShooting != nil { return [:] }
+        let source = libraryActivity
+        let edited = libraryEntry
+        let cache = DrillChinese.read(tags)
+        var pending: [String:String] = [:]
+        func include(_ key:String,_ value:String,_ existing:String?) {
+            if let existing, !existing.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,
+               existing != value || DrillChinese.hasHan(existing) { return }
+            guard !DrillChinese.hasHan(value),value.rangeOfCharacter(from:.letters) != nil,
+                  cache.match(key,value) == nil else { return }
+            pending[key] = value
+        }
+        func list(_ key:String,_ values:[String],_ existing:[String]?) {
+            for (i,value) in values.enumerated() {
+                let prior = existing.flatMap { $0.indices.contains(i) ? $0[i] : nil }
+                include("\(key).\(i)",value,prior)
+            }
+        }
+        include("name",name,chineseDrillName)
+        include("description", description, source?.howItRuns == description ? edited?.howItRunsZh : nil)
+        list("steps",instructions,source?.steps == instructions ? edited?.stepsZh : nil)
+        list("points",keyPoints,source?.points == keyPoints ? edited?.pointsZh : nil)
+        list("variations",variations,source?.variations == variations ? edited?.variationsZh : nil)
+        for (i,value) in equipmentNeeded.enumerated() {
+            include("equipment.\(i)",value,DrillLocalization.equipmentNames[value])
+        }
+        return pending
+    }
+    #endif
 }

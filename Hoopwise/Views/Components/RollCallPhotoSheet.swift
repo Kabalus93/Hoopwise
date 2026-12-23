@@ -9,21 +9,17 @@ import UIKit
 struct RollCallPhotoSheet: View {
     @Environment(\.dismiss) private var dismiss
     let programColor: Color
-    /// Why the sheet is up: the engine's reminder near the end of a running
-    /// class, or the coach completing the session.
-    var reason: Reason = .endingSoon
+    /// Why the sheet is up: the coach asked for the photo, or is completing
+    /// the session.
+    var reason: Reason = .manual
     let onCaptured: (PlatformImage) -> Void
 
-    enum Reason { case endingSoon, completed, manual }
+    enum Reason { case completed, manual }
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
     private var message: String {
         switch reason {
-        case .endingSoon:
-            return isChinese
-                ? "本节课还剩 5 分钟。拍一张合照记录到场学员，照片会保存到这节课。"
-                : "5 minutes left in this session. Snap a quick group photo to record who was there — it'll be saved to this session."
         case .completed:
             return isChinese
                 ? "课程已完成。拍一张合照记录到场学员，照片会保存到这节课。"

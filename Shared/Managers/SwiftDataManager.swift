@@ -3001,6 +3001,7 @@ class SwiftDataManager: ObservableObject {
                     fresh.tags += sd.tags.filter { $0.hasPrefix(DrillItem.trackPrefix) }
                     // And a reviewed edit (LibraryEdit) laid over the library text.
                     fresh.tags += sd.tags.filter { $0.hasPrefix(DrillItem.libraryEditPrefix) }
+                    fresh.tags += sd.tags.filter { $0.hasPrefix(DrillChinese.prefix) }
                     // Footage filed from Film Study (10 Dec 2026) survives the refresh.
                     fresh.tags += sd.tags.filter { $0.hasPrefix(DrillItem.clipsPrefix) }
                     guard sd.lastModifiedAt == nil,
@@ -3142,6 +3143,14 @@ class SwiftDataManager: ObservableObject {
         }
     }
     
+    #if os(macOS)
+    func refreshTranslatedDrill(_ drill:DrillItem) {
+        if let index = cachedDrills.firstIndex(where:{ $0.id == drill.id }) {
+            cachedDrills[index] = drill
+        }
+    }
+    #endif
+
     func addDrill(_ drill: DrillItem) {
         let sdDrill = SDDrill.from(drill)
         modelContext.insert(sdDrill)
@@ -3174,7 +3183,8 @@ class SwiftDataManager: ObservableObject {
                 sdDrill.maxPlayers = drill.maxPlayers
                 sdDrill.variations = drill.variations
                 sdDrill.videoUrl = drill.videoUrl
-                sdDrill.tags = drill.tags
+                let translations = sdDrill.tags.filter { $0.hasPrefix(DrillChinese.prefix) }
+                sdDrill.tags = drill.tags.filter { !$0.hasPrefix(DrillChinese.prefix) } + translations
                 sdDrill.isFavorite = drill.isFavorite
                 syncMedia(on: sdDrill, target: drill.media)
                 sdDrill.updatedAt = Date()

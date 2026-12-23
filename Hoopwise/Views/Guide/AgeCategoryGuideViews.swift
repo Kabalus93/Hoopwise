@@ -692,13 +692,18 @@ struct GuidePhaseScreen: View {
         .sheet(isPresented: $showingSheet) {
             GuidePhaseSheetShare(pathway: pathway, phase: phase.phase)
         }
-        .sheet(isPresented: $showingGrid) {
-            GuidePhaseGridScreen(target: GuidePhaseGridTarget(age: pathway.age, track: pathway.track,
-                                                              phase: phase.phase, programId: nil))
-                .environmentObject(dataManager)
-        }
+        .presentingPhaseGrid(isPresented: $showingGrid,
+                             target: GuidePhaseGridTarget(age: pathway.age, track: pathway.track,
+                                                          phase: phase.phase, programId: nil))
         .filmRoomPage()
         .accessibilityIdentifier("guidePhase.screen")
+        #if DEBUG
+        .onAppear {
+            if ProcessInfo.processInfo.environment["HOOPWISE_PHASEGRID_OPEN"] == "1" {
+                showingGrid = true
+            }
+        }
+        #endif
     }
 
     private var testLine: String {

@@ -28,7 +28,7 @@ struct MacSettings: View {
                 .tabItem { Label(tr("Coaching", "执教"), systemImage: "figure.basketball") }
                 .tag(MacSettingsTab.coaching)
             ClaudeSettings()
-                .tabItem { Label("Claude", systemImage: "sparkles") }
+                .tabItem { Label(tr("AI","AI 助手"), systemImage: "sparkles") }
                 .tag(MacSettingsTab.claude)
             SyncSettings()
                 .tabItem { Label(tr("Sync & Data", "同步与数据"), systemImage: "icloud") }
@@ -233,12 +233,10 @@ struct ClaudeSettings: View {
     @State private var savingBridge = false
     @State private var bridgeSaved = false
     @State private var setupCopied = false
-    @State private var keySet = AnthropicKeyStore.key != nil
-    @State private var keyDraft = ""
-    @State private var keyEditing = false
 
     var body: some View {
         Form {
+            DrillAISettings()
             Section {
                 Toggle(tr("Let Claude Desktop use HoopWise", "允许 Claude Desktop 使用 HoopWise"), isOn: Binding(
                     get: { connectorOn },
@@ -260,37 +258,9 @@ struct ClaudeSettings: View {
                         "开启后，本机上的 Claude Desktop 可以查看学员姓名、课程、考勤和训练计划，并在你同意后进行修改，包括删除课程和战术；学员档案、合同和付款永远不会被删除。数据会按 Anthropic 的条款发送给 Claude。设置里含有访问密钥，请勿分享。"))
             }
 
-            Section {
-                if keySet && !keyEditing {
-                    LabeledContent(tr("API key", "API 密钥")) {
-                        HStack {
-                            Text(tr("Set", "已设置")).foregroundStyle(.secondary)
-                            Button(tr("Change", "更换")) { keyEditing = true }
-                            Button(tr("Remove", "移除"), role: .destructive) { AnthropicKeyStore.remove(); keySet = false }
-                        }
-                    }
-                } else {
-                    SecureField(tr("Anthropic API key", "Anthropic API 密钥"), text: $keyDraft, prompt: Text("sk-ant-…"))
-                    HStack {
-                        Spacer()
-                        if keyEditing {
-                            Button(tr("Cancel", "取消")) { keyEditing = false; keyDraft = "" }
-                        }
-                        Button(tr("Save to Keychain", "保存到钥匙串")) {
-                            if AnthropicKeyStore.save(keyDraft) { keySet = true; keyEditing = false; keyDraft = "" }
-                        }
-                        .disabled(!keyDraft.trimmingCharacters(in: .whitespaces).hasPrefix("sk-ant-"))
-                        .keyboardShortcut(.defaultAction)
-                    }
-                }
-            } header: {
-                Text(tr("Claude in the app", "App 中的 Claude"))
-            } footer: {
-                Text(tr("In the drills library, describe a drill and press Return: Claude finds the closest drills in the whole library. Writing a new drill's description and pressing Return fills in its steps. Only drill text is sent, never athletes. The key stays in this Mac's Keychain.",
-                        "在训练库中描述一个训练并按回车，Claude 会从整个训练库中找出最接近的训练；新建训练时写好描述按回车，会填写步骤。只发送训练内容，不含学员信息。密钥只保存在这台 Mac 的钥匙串里。"))
-            }
         }
         .formStyle(.grouped)
+        .frame(height:520)
         .alert(tr("Let Claude Desktop in?", "允许 Claude Desktop 访问？"), isPresented: $askingConsent) {
             Button(tr("Allow", "允许")) { setConnector(true) }
             Button(tr("Cancel", "取消"), role: .cancel) {}
@@ -497,5 +467,97 @@ struct AboutSettings: View {
             }
         }
         .formStyle(.grouped)
+    }
+}
+
+private struct DrillAISettings: View {
+    @EnvironmentObject private var data: DataManager
+    @ObservedObject private var queue = DrillTranslationQueue.shared
+    @State private var provider = DrillProvider.current
+    @State private var model = DrillProvider.current.model
+    @State private var hasKey = DrillProvider.current.key != nil
+    @State private var draft = ""
+    @State private var editing = false
+    @State private var keyError = false
+    @State private var enabled = UserDefaults.standard.bool(forKey:DrillProvider.autoKey)
+
+    private func enable(_ value:Bool) {
+        enabled = value
+        UserDefaults.standard.set(value,forKey:DrillProvider.autoKey)
+        queue.reset(data)
+    }
+
+    var body: some View {
+        Section {
+            Picker(tr("Provider","服务商"),selection:$provider) {
+                ForEach(DrillProvider.allCases,id:\.rawValue) { Text($0.rawValue).tag($0) }
+            }
+            .onChange(of:provider) { _, value in
+                enable(false)
+                UserDefaults.standard.set(value.rawValue,forKey:DrillProvider.providerKey)
+                draft = ""
+                editing = false
+                keyError = false
+                model = value.model
+                hasKey = value.key != nil
+            }
+            HStack {
+                TextField(tr("Model ID","模型 ID"),text:$model)
+                Button(tr("Apply","应用")) {
+                    UserDefaults.standard.set(model.trimmingCharacters(in:.whitespacesAndNewlines),forKey:provider.modelKey)
+                    model = provider.model
+                    queue.reset(data)
+                }.disabled(model == provider.model || model.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
+            }
+            if hasKey && !editing {
+                LabeledContent(tr("API key","API 密钥")) {
+                    Button(tr("Change","更换")) { editing = true }
+                    Button(tr("Remove","移除"),role:.destructive) {
+                        enable(false)
+                        keyError = !provider.remove()
+                        hasKey = provider.key != nil
+                    }
+                }
+            } else {
+                SecureField(provider.rawValue + " API key",text:$draft)
+                HStack {
+                    Spacer()
+                    if hasKey { Button(tr("Cancel","取消")) { draft = ""; editing = false } }
+                    Button(tr("Save to Keychain","保存到钥匙串")) {
+                        keyError = !provider.save(draft)
+                        if !keyError {
+                            draft = ""
+                            hasKey = true
+                            editing = false
+                            queue.reset(data)
+                        }
+                    }.disabled(draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
+                }
+            }
+            if keyError { Text(tr("Keychain update failed.","钥匙串更新失败。")).foregroundStyle(.red) }
+        } header: {
+            Text(tr("Drill assistant","训练助手"))
+        } footer: {
+            Text(tr("Return in drill search sends your query and drill catalogue to the selected provider. Return in the drill form sends the drill details to draft steps. Keys stay in this Mac’s Keychain.",
+                    "搜索时按回车会将搜索词和训练目录发送给所选服务商。新建训练时按回车会发送训练信息以生成步骤。密钥仅保存在本机钥匙串中。"))
+        }
+        Section {
+            Toggle(tr("Auto-translate drills into Simplified Chinese","自动翻译为简体中文"),
+                   isOn:Binding(get:{enabled},set:enable)).disabled(!hasKey && !enabled)
+            if enabled {
+                HStack {
+                    if queue.busy { ProgressView().controlSize(.small) }
+                    Text(tr("\(queue.completed) translated · \(queue.pending) pending","已翻译 \(queue.completed) 项 · 待处理 \(queue.pending) 项"))
+                    Spacer()
+                    Button(tr("Retry","重试")) { queue.reset(data) }.disabled(queue.busy)
+                }
+                if !queue.failure.isEmpty { Text(queue.failure).foregroundStyle(.orange) }
+            }
+        } header: {
+            Text(tr("Chinese translations","中文翻译"))
+        } footer: {
+            Text(tr("Enabling this sends missing drill text from existing, new and edited drills to \(provider.rawValue). API usage may cost money. Keep personal details out of drill text. Originals are preserved. Translations sync with drills. Switching providers pauses translation.",
+                    "开启后，现有、新建和修改的训练中缺少翻译的文字会发送至 \(provider.rawValue)，可能产生 API 费用。请勿在训练文字中填写个人信息。原文保留，译文随训练同步。切换服务商后需重新开启。"))
+        }
     }
 }

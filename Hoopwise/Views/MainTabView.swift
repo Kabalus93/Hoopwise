@@ -20,7 +20,6 @@ struct MainTabView: View {
     private var liveEngine: LiveSessionEngine { LiveSessionEngine.shared }
     @State private var engineActive = LiveSessionEngine.shared.isActive
     @SceneStorage("selectedTab") private var selectedTab: Int = 0
-    @State private var showingRollCallFromBanner = false
     @State private var widgetDeepLink: WidgetDeepLink?
 
     /// Where a link, a Spotlight result or Siri lands (AppRoute). One item
@@ -107,11 +106,6 @@ struct MainTabView: View {
         .tint(Color.accentColor)
         .preferredColorScheme(themeManager.isDarkMode ? .dark : .light)
         .sensoryFeedback(.selection, trigger: selectedTab)
-        .onReceive(LiveSessionEngine.shared.$rollCallPromptPending.removeDuplicates().dropFirst()) { pending in
-            // The engine's 5-minute reminder: a global sheet so it is seen
-            // whichever tab is open.
-            if pending { showingRollCallFromBanner = true }
-        }
         .onReceive(NotificationCenter.default.publisher(for: .openLiveSession)) { _ in
             if let live = liveEngine.session { openWidgetSession(live.id) }
         }
@@ -140,30 +134,6 @@ struct MainTabView: View {
         }
         .makeUpOfferAlert()
         .sheet(item: $widgetDeepLink) { link in deepLinkPage(link) }
-        .sheet(isPresented: $showingRollCallFromBanner, onDismiss: {
-            liveEngine.dismissRollCallPrompt()
-        }) {
-            RollCallPhotoSheet(programColor: Color(hex: liveEngine.programColorHex), reason: .endingSoon) { image in
-                #if os(iOS)
-                if let s = liveEngine.session,
-                   let path = PhotoCaptureManager.shared.saveAttendancePhoto(image, for: s.id) {
-                    // The photo ALONE (14 Nov 2026): the engine's copy dates
-                    // from the start of class, and saving it whole erased
-                    // every game and mark recorded since.
-                    dataManager.setSessionAttendancePhoto(sessionId: s.id, path: path)
-                    var updated = s
-                    updated.attendancePhotoPath = path
-                    liveEngine.session = updated
-                    // Then into Photos, so every device sees it.
-                    Task { @MainActor in
-                        guard let reference = await RollCallPhotos.save(image, for: s.id) else { return }
-                        dataManager.setAttendancePhotoReferences([s.id: reference])
-                    }
-                }
-                #endif
-                liveEngine.dismissRollCallPrompt()
-            }
-        }
     }
 
     // MARK: - Widget deep-link routing

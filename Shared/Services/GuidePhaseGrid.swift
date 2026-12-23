@@ -377,7 +377,7 @@ enum GuidePhaseGrid {
         }
         let list = ids.map { id -> Drill in
             if let d = drills[id] {
-                return Drill(name: d.name, nameZh: nil, drillId: id, libraryKey: nil, spanStart: number, spanEnd: number)
+                return Drill(name: d.name, nameZh: d.chineseDrillName, drillId: id, libraryKey: nil, spanStart: number, spanEnd: number)
             }
             if let item = ActivityLibrary.shared.items.first(where: { ActivityLibrary.drillId(forKey: $0.key) == id }) {
                 return Drill(name: item.name, nameZh: item.nameZh, drillId: id, libraryKey: item.key, spanStart: number, spanEnd: number)
@@ -418,6 +418,106 @@ enum GuidePhaseGrid {
             }
         }
         return out
+    }
+
+    /// One chip's place in a stage. A chip keeps one lane for its whole span,
+    /// and no two chips share a lane on a session they both cover.
+    struct LanePlace: Equatable {
+        var key: String
+        var drillId: String
+        var lane: Int
+        var spanStart: Int
+        var spanEnd: Int
+    }
+
+    static func laneKey(_ drill: Drill) -> String {
+        drill.id + "|" + String(drill.spanStart)
+    }
+
+    /// Lane rules, for the sessions of the phase:
+    /// 1. Walk sessions left to right, and each session's drills in order.
+    /// 2. A chip is placed once, when its span first reaches these sessions.
+    /// 3. It takes the lowest lane that is free in every session it covers.
+    /// 4. A chip already placed keeps that lane for its whole span.
+    /// 5. The same drill in a later, separate span is a new chip and is placed again.
+    /// The page draws a chip from its first visible session through its last, in that lane.
+    /// A lane's height is the tallest chip in it, and every column reserves that height,
+    /// so a span and the chips beside it share a top and a bottom.
+    /// A stretch may enter a session only while that lane is free there; a taken lane stops the edge.
+    /// A drop adds a one-session chip, which takes a free lane on that session.
+    /// "Still to fill" is not a chip and has no lane.
+    static func lanePlaces(boxes: [Box], stage: String, sessions: [Int]) -> [LanePlace] {
+        let visible = sessions.sorted()
+        guard let first = visible.first, let last = visible.last else { return [] }
+        var laneOf: [String: Int] = [:]
+        var spanOf: [String: (Int, Int)] = [:]
+        var drillOf: [String: String] = [:]
+        var occupied: [Int: Set<Int>] = [:]
+        for session in visible {
+            let drills = box(boxes, session: session, stage: stage)?.drills ?? []
+            for drill in drills {
+                let key = laneKey(drill)
+                if laneOf[key] != nil { continue }
+                let start = max(drill.spanStart, first)
+                let end = min(drill.spanEnd, last)
+                guard start <= end else { continue }
+                let covered = visible.filter { $0 >= start && $0 <= end }
+                var lane = 0
+                while covered.contains(where: { occupied[$0, default: []].contains(lane) }) {
+                    lane += 1
+                }
+                laneOf[key] = lane
+                spanOf[key] = (drill.spanStart, drill.spanEnd)
+                drillOf[key] = drill.id
+                for coveredSession in covered {
+                    occupied[coveredSession, default: []].insert(lane)
+                }
+            }
+        }
+        return laneOf.keys.sorted().compactMap { key in
+            guard let lane = laneOf[key], let span = spanOf[key], let drillId = drillOf[key] else { return nil }
+            return LanePlace(key: key, drillId: drillId, lane: lane, spanStart: span.0, spanEnd: span.1)
+        }
+    }
+
+    /// The farthest span this chip may take without entering a session whose lane is already taken.
+    /// The chip keeps its current lane. A blocked session stops the edge; the stretch does not jump it.
+    static func allowedStretch(boxes: [Box], stage: String, drill: Drill, start: Int, end: Int,
+                               sessions: [Int]) -> (start: Int, end: Int) {
+        let places = lanePlaces(boxes: boxes, stage: stage, sessions: sessions)
+        let key = laneKey(drill)
+        guard let lane = places.first(where: { $0.key == key })?.lane else {
+            return (min(start, end), max(start, end))
+        }
+        func laneFree(_ session: Int) -> Bool {
+            !places.contains { place in
+                place.key != key && place.lane == lane && place.spanStart <= session && session <= place.spanEnd
+            }
+        }
+        var lo = drill.spanStart
+        var hi = drill.spanEnd
+        let wantStart = min(start, end)
+        let wantEnd = max(start, end)
+        if wantStart < drill.spanStart {
+            var session = drill.spanStart - 1
+            while session >= wantStart, laneFree(session) {
+                lo = session
+                session -= 1
+            }
+        } else {
+            lo = max(wantStart, 1)
+        }
+        if wantEnd > drill.spanEnd {
+            var session = drill.spanEnd + 1
+            while session <= wantEnd, laneFree(session) {
+                hi = session
+                session += 1
+            }
+        } else {
+            hi = wantEnd
+        }
+        if lo > hi { return (drill.spanStart, drill.spanEnd) }
+        return (lo, hi)
     }
 
     static func resolveIds(_ drills: [Drill], coachDrills: [DrillItem]) -> (ids: [UUID], keys: [String]) {

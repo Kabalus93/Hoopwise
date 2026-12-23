@@ -54,173 +54,157 @@ struct GuidePhaseGridFacts {
     }
 }
 
+private struct PhasePrintBand {
+    let stage: String
+    let lanes: Range<Int>
+    let places: [GuidePhaseGrid.LanePlace]
+}
+
 enum GuidePhaseGridRenderer {
     @MainActor
     static func pages(_ facts: GuidePhaseGridFacts) -> [AnyView] {
-        let total = GuidePhaseGrid.sessionCount(age: facts.age, track: facts.track)
+        let total = facts.boxes.map(\.session).max() ?? 0
         let per = GuidePhaseGrid.columnsPerPage
-        let pageCount = (total + per - 1) / per
-        return (0..<pageCount).map { i in
-            let start = i * per + 1
-            let end = min(start + per - 1, total)
-            return AnyView(GuidePhaseGridPage(facts: facts, sessions: Array(start...end),
-                                              page: i + 1, pages: pageCount, showLead: i == 0))
+        var sheets: [([Int], [PhasePrintBand], Int)] = []
+        for start in stride(from: 1, through: total, by: per) {
+            let sessions = Array(start...min(total,start + per - 1))
+            var bands: [PhasePrintBand] = []
+            var available = 8
+            var part = 1
+            for stage in GuidePhaseGrid.stages {
+                let places = GuidePhaseGrid.lanePlaces(boxes: facts.boxes, stage: stage, sessions: sessions)
+                let count = (places.map(\.lane).max() ?? 0) + 1
+                var lower = 0
+                while lower < count {
+                    if available == 0 || (count <= 8 && count > available) {
+                        sheets.append((sessions,bands,part))
+                        part += 1
+                        bands = []
+                        available = 8
+                    }
+                    let length = min(count - lower, available)
+                    bands.append(.init(stage: stage, lanes: lower..<(lower + length), places: places))
+                    lower += length
+                    available -= length
+                }
+            }
+            if !bands.isEmpty { sheets.append((sessions,bands,part)) }
+        }
+        return sheets.enumerated().map { index, sheet in
+            AnyView(GuidePhaseGridPage(facts: facts, sessions: sheet.0, bands: sheet.1,
+                                       part: sheet.2, page: index + 1, pages: sheets.count))
         }
     }
 }
 
-private let gridInk = Color(red: 0.11, green: 0.12, blue: 0.14)
-private let gridSoft = Color(red: 0.42, green: 0.44, blue: 0.48)
-private let gridHair = Color(red: 0.80, green: 0.81, blue: 0.83)
-
-struct GuidePhaseGridPage: View {
+private struct GuidePhaseGridPage: View {
     let facts: GuidePhaseGridFacts
     let sessions: [Int]
+    let bands: [PhasePrintBand]
+    let part: Int
     let page: Int
     let pages: Int
-    let showLead: Bool
-
     private var z: Bool { facts.chineseFirst }
-    private var size: CGSize { GuideSheetRenderer.landscapeSize }
+    private let ink = Color(red: 0.06, green: 0.14, blue: 0.22)
+    private let soft = Color(white: 0.32)
+    private let rule = Color(white: 0.78)
+    private let gutter: CGFloat = 88
+    private var unit: CGFloat { (794 - gutter) / CGFloat(sessions.count) }
+    private var first: Int { sessions.first ?? 1 }
+    private var last: Int { sessions.last ?? first }
+    private var strideHeight: CGFloat { (406 - CGFloat(bands.count) * 16) / CGFloat(max(1,bands.reduce(0) { $0 + $1.lanes.count })) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            header
-            if showLead { lead }
-            grid
-            Spacer(minLength: 0)
-            footer
-        }
-        .padding(22)
-        .frame(width: size.width, height: size.height, alignment: .top)
-        .background(Color.white)
-    }
-
-    private var header: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(facts.academy).font(.system(size: 11, weight: .bold)).foregroundStyle(gridInk)
-            Spacer()
-            Text(facts.chineseFirst
-                 ? "阶段计划 · Phase plan"
-                 : "Phase plan · 阶段计划")
-                .font(.system(size: 10, weight: .semibold)).foregroundStyle(gridSoft)
-        }
-    }
-
-    private var lead: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(titleLine).font(.system(size: 16, weight: .bold)).foregroundStyle(gridInk)
-            if let name = facts.className {
-                Text(name).font(.system(size: 10)).foregroundStyle(gridSoft)
-            }
-            if facts.draft {
-                Text(facts.chineseFirst ? "草稿 · 尚未审定" : "Draft · not yet reviewed")
-                    .font(.system(size: 8)).foregroundStyle(.orange)
-            }
-        }
-    }
-
-    private var titleLine: String {
-        let level = Guide.shared.trackTitle(facts.track, chinese: facts.chineseFirst)
-        if facts.chineseFirst {
-            return "\(facts.age) · \(level) · 第 \(facts.phase) 阶段"
-        }
-        return "\(facts.age) · \(level) · Phase \(facts.phase)"
-    }
-
-    private var grid: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 0) {
-                Text("").frame(width: 78)
-                ForEach(sessions, id: \.self) { n in
-                    Text(facts.chineseFirst ? "第 \(n) 节" : "Session \(n)")
-                        .font(.system(size: 9, weight: .bold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 4)
-                }
-            }
-            .background(Color(white: 0.95))
-            ForEach(GuidePhaseGrid.stages, id: \.self) { stage in
-                HStack(alignment: .top, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(GuidePhaseGrid.stageTitle(stage, chinese: facts.chineseFirst))
-                            .font(.system(size: 9, weight: .bold))
-                        Text(facts.chineseFirst
-                             ? "\(GuidePhaseGrid.stageMinutes(stage)) 分钟"
-                             : "\(GuidePhaseGrid.stageMinutes(stage)) min")
-                            .font(.system(size: 7.5)).foregroundStyle(gridSoft)
-                    }
-                    .frame(width: 78, alignment: .leading)
-                    .padding(6)
-                    GeometryReader { geo in
-                        let unit = geo.size.width / CGFloat(max(sessions.count, 1))
-                        HStack(spacing: 0) {
-                            ForEach(pageRuns(stage: stage), id: \.start) { run in
-                                cell(session: run.start, stage: stage, columns: run.columns)
-                                    .frame(width: unit * CGFloat(run.columns), alignment: .topLeading)
-                            }
-                        }
-                    }
-                    .frame(height: showLead ? 118 : 140)
-                }
-                .overlay(alignment: .bottom) { Rectangle().fill(gridHair).frame(height: 0.6) }
-            }
-        }
-        .overlay(alignment: .bottom) { Rectangle().fill(gridHair).frame(height: 0.8) }
-    }
-
-    private struct PageRun: Hashable {
-        var start: Int
-        var columns: Int
-    }
-
-    private func pageRuns(stage: String) -> [PageRun] {
-        var runs: [PageRun] = []
-        var n = sessions.first ?? 1
-        let last = sessions.last ?? n
-        while n <= last {
-            runs.append(PageRun(start: n, columns: 1))
-            n += 1
-        }
-        return runs
-    }
-
-    @ViewBuilder
-    private func cell(session: Int, stage: String, columns: Int) -> some View {
-        let box = GuidePhaseGrid.box(facts.boxes, session: session, stage: stage)
-        VStack(alignment: .leading, spacing: 2) {
-            if let box, box.stillToFill {
-                Text(facts.chineseFirst ? "待填写" : "Still to fill")
-                    .font(.system(size: 8, weight: .medium)).foregroundStyle(.orange)
-            } else if let box {
-                ForEach(box.drills) { d in
-                    bilingual(GuideLine(en: d.name, zh: d.nameZh), size: 8, weight: .medium)
-                }
-                if box.handChanged {
-                    Text(facts.chineseFirst ? "这节课已改" : "Changed on the session")
-                        .font(.system(size: 7)).foregroundStyle(.orange)
-                }
-            }
-        }
-        .padding(6)
-        .frame(maxWidth: .infinity, minHeight: showLead ? 118 : 140, alignment: .topLeading)
-    }
-
-    private var footer: some View {
-        HStack {
-            Text(facts.academy).font(.system(size: 8)).foregroundStyle(gridSoft)
-            Spacer()
-            Text("\(page)/\(pages)").font(.system(size: 8)).foregroundStyle(gridSoft)
-        }
-    }
-
-    private func bilingual(_ line: GuideLine, size: CGFloat, weight: Font.Weight) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(z ? (line.zh ?? line.en) : line.en)
-                .font(.system(size: size, weight: weight)).foregroundStyle(gridInk)
-            if let second = z ? (line.zh == nil || line.zh == line.en ? nil : line.en) : line.zh {
-                Text(second).font(.system(size: max(size - 1.2, 6.5))).foregroundStyle(gridSoft)
+            HStack {
+                Text([facts.academy, facts.className].compactMap { $0 }.joined(separator: "   /   "))
+                Spacer()
+                if facts.draft { Text(z ? "草稿" : "DRAFT").foregroundStyle(Color(red: 0.65, green: 0.22, blue: 0.05)) }
+                Text(z ? "阶段计划   /   PHASE PLAN" : "PHASE PLAN   /   阶段计划")
+            }.font(.system(size: 10, weight: .semibold)).lineLimit(1).frame(height: 20)
+            HStack(alignment: .firstTextBaseline) {
+                Text("\(facts.age)   /   " + (z ? "\(facts.track) 级   /   第 \(facts.phase) 阶段" : "Level \(facts.track)   /   Phase \(facts.phase)"))
+                    .font(.system(size: 20,weight: .bold))
+                Spacer()
+                if part > 1 { Text(z ? "续页 \(part)" : "Continued · \(part)").font(.system(size: 10,weight: .bold)) }
+                Text(z ? "第 \(first)–\(last) 节" : "Sessions \(first)–\(last)").font(.system(size: 14,weight: .semibold))
+            }.frame(height: 39)
+            HStack(spacing: 0) {
+                Text(z ? "训练环节" : "Block").frame(width: gutter)
+                ForEach(sessions, id: \.self) { n in
+                    let changed = facts.boxes.contains { $0.session == n && $0.handChanged }
+                    Text((z ? "第 \(n) 节" : "Session \(n)") + (changed ? " *" : "")).frame(width: unit)
+                }
+            }.font(.system(size: 11,weight: .bold)).foregroundStyle(.white).frame(height: 27).background(ink)
+            ForEach(bands.indices, id: \.self) { i in band(bands[i]) }
+            Spacer(minLength: 0)
+            HStack {
+                Text(z ? "教练记录" : "Coach notes").font(.system(size: 10,weight: .semibold))
+                Rectangle().fill(rule).frame(height: 0.6).offset(y: 5)
+            }.frame(height: 26)
+            HStack {
+                Text(z ? "横条覆盖的每节课均安排该训练   ·   * 该课次已单独调整" : "Repeat each drill across its full bar   ·   * Session adjusted individually")
+                Spacer()
+                Text("\(page)  /  \(pages)").bold()
+            }.font(.system(size: 9)).foregroundStyle(soft).frame(height: 21)
+        }
+        .foregroundStyle(ink)
+        .padding(.horizontal,24).padding(.vertical,20)
+        .frame(width: 842,height: 595).background(.white).environment(\.colorScheme,.light)
+    }
+
+    private func band(_ b: PhasePrintBand) -> some View {
+        let h = strideHeight * CGFloat(b.lanes.count) + 16
+        return ZStack(alignment: .topLeading) {
+            HStack(spacing: 0) {
+                VStack(spacing: 3) {
+                    Text(GuidePhaseGrid.stageTitle(b.stage, chinese: z)).font(.system(size: 11,weight: .bold))
+                    Text(GuidePhaseGrid.stageTitle(b.stage, chinese: !z)).font(.system(size: 9))
+                    Text("\(GuidePhaseGrid.stageMinutes(b.stage)) " + (z ? "分钟" : "min")).font(.system(size: 9,weight: .semibold))
+                }.frame(width: gutter,height: h).background(Color(white: 0.94))
+                ForEach(sessions,id: \.self) { n in
+                    let empty = !b.places.contains { $0.spanStart <= n && n <= $0.spanEnd }
+                    Text(empty ? (z ? "待填写" : "Still to fill") : "")
+                        .font(.system(size: 9)).foregroundStyle(soft)
+                        .frame(width: unit,height: h)
+                        .overlay(alignment: .trailing) { Rectangle().fill(rule).frame(width: 0.5) }
+                }
+            }
+            ForEach(b.places.filter { b.lanes.contains($0.lane) }, id: \.key) { p in
+                let n = max(first,p.spanStart)
+                let width = unit * CGFloat(min(last,p.spanEnd) - n + 1) - 8
+                if let drill = GuidePhaseGrid.box(facts.boxes,session: n,stage: b.stage)?.drills.first(where: { GuidePhaseGrid.laneKey($0) == p.key }) {
+                    bar(drill,width: width)
+                        .offset(x: gutter + CGFloat(n - first) * unit + 4, y: 8 + max(0, (strideHeight - 66) / 2) + CGFloat(p.lane - b.lanes.lowerBound) * strideHeight)
+                }
+            }
+        }.overlay(alignment: .bottom) { Rectangle().fill(rule).frame(height: 0.7) }
+    }
+
+    private func bar(_ d: GuidePhaseGrid.Drill,width: CGFloat) -> some View {
+        let second = d.title(chinese: !z)
+        let title = d.title(chinese: z)
+        let height = min(66, strideHeight - 3)
+        return VStack(alignment: .leading,spacing: 1) {
+            Text((d.spanStart < first ? "‹ " : "") + title + (d.spanEnd > last ? " ›" : ""))
+                .font(.system(size: 10.5,weight: .semibold)).layoutPriority(1)
+            if second != title && !second.isEmpty {
+                Text(second).font(.system(size: 9)).foregroundStyle(soft)
             }
         }
+        .lineLimit(3).minimumScaleFactor(0.82)
+        .padding(.horizontal,7).padding(.vertical,2)
+        .padding(.trailing,d.spans && width > 260 ? 78 : 0)
+        .frame(width: width,height: height,alignment: .leading)
+        .overlay(alignment: .trailing) {
+            if d.spans && width > 260 {
+                Text((z ? "课次 " : "Sessions ") + "\(d.spanStart)–\(d.spanEnd)")
+                    .font(.system(size: 9,weight: .semibold)).foregroundStyle(soft)
+                    .padding(.trailing,10)
+            }
+        }
+        .background(Color(red: 0.94,green: 0.96,blue: 0.98))
+        .overlay(alignment: .leading) { Rectangle().fill(ink).frame(width: 2) }
+        .overlay { Rectangle().strokeBorder(Color(white:0.68),lineWidth:0.5) }
     }
 }

@@ -55,13 +55,13 @@ struct DrillPage: View {
                         }
                         if let tracking = drill.tracking { trackingCard(tracking) }
                         seriesCard(drill)
-                        listCard(tr("How it runs", "怎么练"), lines: drill.localizedInstructions, numbered: true,
+                        listCard(tr("How it runs", "怎么练"), lines: drill.localizedInstructions, original: drill.instructions, numbered: true,
                                  editing: $editingSteps, draft: $stepsDraft) { lines in save(drill) { $0.instructions = lines } }
-                        listCard(tr("Key points", "要点"), lines: drill.localizedKeyPoints, numbered: false,
+                        listCard(tr("Key points", "要点"), lines: drill.localizedKeyPoints, original: drill.keyPoints, numbered: false,
                                  editing: $editingPoints, draft: $pointsDraft) { lines in save(drill) { $0.keyPoints = lines } }
                         photos(drill)
-                        if !drill.equipmentNeeded.isEmpty { textCard(tr("Equipment", "器材"), drill.equipmentNeeded.joined(separator: ", ")) }
-                        if !drill.variations.isEmpty { textCard(tr("Variations", "变化"), drill.variations.map { "• " + $0 }.joined(separator: "\n")) }
+                        if !drill.equipmentNeeded.isEmpty { textCard(tr("Equipment", "器材"), drill.localizedEquipment.joined(separator: ", ")) }
+                        if !drill.variations.isEmpty { textCard(tr("Variations", "变化"), drill.localizedVariations.map { "• " + $0 }.joined(separator: "\n")) }
                         sourceCard(drill)
                         tagsLine(drill)
                     }
@@ -127,7 +127,7 @@ struct DrillPage: View {
         return VStack(alignment: .leading, spacing: 6) {
             Text(eyebrow).font(.caption.weight(.semibold)).tracking(0.8).foregroundStyle(.white.opacity(0.8))
             Text(drill.localizedName).font(.largeTitle.weight(.bold)).foregroundStyle(.white).textSelection(.enabled)
-            if zh == false, let other = entry?.nameZh, !other.isEmpty, other != drill.localizedName {
+            if zh == false, let other = drill.chineseDrillName, !other.isEmpty, other != drill.localizedName {
                 Text(other).font(.title3).foregroundStyle(.white.opacity(0.8))
             } else if zh, drill.name != drill.localizedName {
                 Text(drill.name).font(.title3).foregroundStyle(.white.opacity(0.8))
@@ -381,12 +381,12 @@ struct DrillPage: View {
         }
     }
 
-    private func listCard(_ title: String, lines: [String], numbered: Bool, editing: Binding<Bool>, draft: Binding<[String]>,
+    private func listCard(_ title: String, lines: [String], original: [String], numbered: Bool, editing: Binding<Bool>, draft: Binding<[String]>,
                           save: @escaping ([String]) -> Void) -> some View {
         card(title, trailing: {
             if !editing.wrappedValue {
                 Button(lines.isEmpty ? tr("Add", "添加") : tr("Edit", "编辑")) {
-                    draft.wrappedValue = lines.isEmpty ? [""] : lines
+                    draft.wrappedValue = original.isEmpty ? [""] : original
                     editing.wrappedValue = true
                 }
                 .controlSize(.small)

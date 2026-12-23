@@ -1,9 +1,9 @@
 import SwiftUI
 
 // NEW DRILL / EDIT DRILL (LEDGER DRL-070…078): one form, the iPhone's —
-// name, kind, level, minutes, players; the description (Return asks Claude to
+// name, kind, level, minutes, players; the description (Return asks AI to
 // write the steps, the key points, what it develops and how it could be
-// tracked — filling only what is blank or still Claude's last answer); WHAT IT
+// tracked — filling only what is blank or still AI's last answer); WHAT IT
 // DEVELOPS (eight rows, kept as the coach's rating only when changed here);
 // how it runs and the key points; TRACKING (the kind first, which sets the
 // rest up: measure, amount, unit, course, sides, zones on the shot map, the
@@ -51,7 +51,7 @@ struct DrillForm: View {
             .formStyle(.grouped)
             Divider()
             HStack {
-                if writing { ProgressView().controlSize(.small); Text(tr("Claude is writing…", "Claude 正在写…")).font(.caption).foregroundStyle(.secondary) }
+                if writing { ProgressView().controlSize(.small); Text(tr("AI is writing…", "AI 正在写…")).font(.caption).foregroundStyle(.secondary) }
                 Spacer()
                 Button(tr("Cancel", "取消"), role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Button(editing == nil ? tr("Create Drill", "创建训练") : tr("Save", "保存"), action: save)
@@ -93,9 +93,9 @@ struct DrillForm: View {
                 if writing { ProgressView().controlSize(.mini) }
             }
         } footer: {
-            Text(AnthropicKeyStore.key == nil
-                 ? tr("Write what happens; set Claude's key in Settings to have it write the steps.", "写下怎么练；在设置里填 Claude 的密钥，它就能写步骤。")
-                 : tr("Press Return and Claude writes the steps, key points and skills from it — only where they are blank.", "按回车，Claude 会根据说明写步骤、要点和能力——只填空白处。"))
+            Text(DrillProvider.current.key == nil
+                 ? tr("Describe the drill. Add an API key in Settings → AI to generate the steps.", "写下怎么练；在设置里填 AI 的密钥，它就能写步骤。")
+                 : tr("Press Return and AI writes the steps, key points and skills from it — only where they are blank.", "按回车，AI 会根据说明写步骤、要点和能力——只填空白处。"))
                 .font(.caption).foregroundStyle(.secondary)
         }
     }
@@ -137,7 +137,7 @@ struct DrillForm: View {
             .accessibilityIdentifier("drillForm.track")
             if let s = suggestedTracking, tracking == nil {
                 HStack {
-                    Text(tr("Claude suggests tracking: ", "Claude 建议记录：") + s.kind.title(chinese: zh)).font(.caption)
+                    Text(tr("AI suggests tracking: ", "AI 建议记录：") + s.kind.title(chinese: zh)).font(.caption)
                     Button(tr("Use", "采用")) { tracking = s }.controlSize(.small)
                 }
             }
@@ -240,7 +240,7 @@ struct DrillForm: View {
         }
     }
 
-    // MARK: - Load, Claude, save
+    // MARK: - Load, AI, save
 
     private func load() {
         guard !loaded else { return }
@@ -258,12 +258,14 @@ struct DrillForm: View {
         tracking = d.tracking
     }
 
-    /// Claude fills what is blank (or still its own last answer).
+    /// AI fills what is blank (or still its own last answer).
     private func write() {
-        guard let key = AnthropicKeyStore.key, !description.trimmingCharacters(in: .whitespaces).isEmpty, !writing else { return }
+        let provider = DrillProvider.current
+        guard let key = provider.key, !description.trimmingCharacters(in: .whitespaces).isEmpty, !writing else { return }
         writing = true
         Task {
-            let result = try? await DrillWriter.write(name: name, description: description, minPlayers: players, minutes: minutes, key: key)
+            let body = DrillWriter.requestBody(name:name,description:description,minPlayers:players,minutes:minutes)
+            let result = try? DrillWriter.parse(await provider.structured(body,key:key))
             writing = false
             guard let result else { return }
             let cleanSteps = instructions.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
