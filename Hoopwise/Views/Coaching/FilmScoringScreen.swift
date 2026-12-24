@@ -29,6 +29,7 @@ struct FilmScoringScreen: View {
     @State private var playback = ClipPlayback()
     @State private var editor: FilmWindowTarget?
     @State private var draft = ScoreClipDraft()
+    @State private var correctingMark: FilmActionMark?
     @Environment(\.horizontalSizeClass) private var horizontal
     @Environment(\.verticalSizeClass) private var vertical
     private var compact: Bool { horizontal == .compact || vertical == .compact }
@@ -85,7 +86,12 @@ struct FilmScoringScreen: View {
                     }
                 } else {
                     video.frame(height: max(220, geo.size.height * 0.40))
-                    if playback.duration > 0 { filmTools }
+                    if playback.duration > 0 {
+                        filmTools
+                        ScoringTracks(film: dataManager.studyFilm(film.id) ?? film, game: game, playback: playback,
+                                      draft: $draft, height: geo.size.height, correct: { correctingMark = $0 }) { editor = $0 }
+                            .padding(.horizontal, 12)
+                    }
                     controls.disabled(playback.duration <= 0)
                     ScrollView {
                         if draft.range.isClosed {
@@ -127,6 +133,13 @@ struct FilmScoringScreen: View {
             }
             playback.stop()
             footage.cancel(film.id)
+        }
+        .sheet(item: $correctingMark) { mark in
+            if let action = game.events?.first(where: { $0.basketId == mark.statID }) {
+                GameEventEditor(event: action, game: FilmScoring.state(game, at: mark.time), students: students) { result in
+                    correct(action, result: result)
+                }
+            }
         }
         .sheet(isPresented: $showingHistory) {
             GameHistorySheet(game: Binding(get: { game }, set: { game = FilmScoring.rebuilt($0) }), students: students)
@@ -462,6 +475,30 @@ struct FilmScoringScreen: View {
         court.say(q < p.count
                   ? (isChinese ? "第\(q)节结束 · 下一节开始时点时钟" : "End of Q\(q) · start the clock when Q\(q + 1) begins")
                   : (isChinese ? "比赛时间到" : "Time is up"))
+    }
+
+    private func correct(_ action: GameStatAction, result: GameEventEditor.Result) {
+        guard let index = game.events?.firstIndex(of: action) else { return }
+        var updated = game
+        switch result {
+        case .save(var edit):
+            edit.shotValue = action.shotValue
+            if let start = game.film?.start { edit.at = max(start, edit.at) }
+            updated.events?[index] = edit
+            logged.append(.correction(action))
+        case .delete:
+            updated.events?.remove(at: index)
+            logged.removeAll {
+                switch $0 {
+                case .stat(let id): id == action.basketId
+                case .correction(let before): before.basketId == action.basketId
+                default: false
+                }
+            }
+        }
+        court.closeRebound()
+        updated.updatedAt = Date()
+        game = FilmScoring.rebuilt(updated)
     }
 
     private func undo() {

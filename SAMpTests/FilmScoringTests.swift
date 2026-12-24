@@ -192,6 +192,15 @@ extension FilmScoringTests {
         XCTAssertEqual(cuts.count, 2)
         XCTAssertEqual(cuts.first?.end, 30)
         XCTAssertEqual(cuts.last?.start, 30)
+        let film = StudyFilm(id: id, media: VaultPhoto(localId: "joined", cloudId: nil, addedAt: start),
+                             title: "Game", kind: .game, duration: 60, game: info)
+        for scoring in [false, true] {
+            let marks = FilmActionMark.build(film: film, games: [g], duration: 60, scoring: scoring)
+            XCTAssertEqual(marks.map(\.time), [28, 32])
+            XCTAssertEqual(marks.first?.span.upperBound, 30)
+            XCTAssertEqual(marks.last?.span.lowerBound, 30)
+            XCTAssertEqual(Set(marks.map(\.group)).count, 2)
+        }
         XCTAssertEqual(try JSONDecoder().decode(GameFilmInfo.self, from: JSONEncoder().encode(info)).sequence, sequence)
     }
 }

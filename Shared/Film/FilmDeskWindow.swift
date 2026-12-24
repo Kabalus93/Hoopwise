@@ -39,6 +39,9 @@ struct FilmWindow: View {
     #endif
 
     @State private var playback = ClipPlayback()
+    @State private var deskHeight: CGFloat = 0
+    @State private var trackHeight: CGFloat = 0
+    @State private var trackRemoval: FilmCut?
     @State private var chrome = FilmDeskChrome()
     @State private var state: LoadState = .opening
     @State private var fullScreen = false
@@ -155,6 +158,7 @@ struct FilmWindow: View {
 
     var body: some View {
         desk
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { deskHeight = $0 }
             .onGeometryChange(for: Bool.self) { $0.size.width < $0.size.height } action: { upright = $0 }
             .onGeometryChange(for: Bool.self) { $0.size.width >= 1120 } action: { sideDock = $0 }
             .environment(\.filmDeskWideCards, FilmDeskPlatform.touch && (upright || compactDesk))
@@ -204,6 +208,7 @@ struct FilmWindow: View {
                     followerColumn.frame(width: 320)
                 }
             }
+            .padding(.bottom, trackHeight > FilmDeskStrip.height ? trackHeight + 40 : 0)
             if showing {
                 VStack(spacing: 0) {
                     topBar.transition(.opacity)
@@ -238,7 +243,8 @@ struct FilmWindow: View {
                     .padding(.horizontal, 24)
                     .transition(.opacity)
                 }
-                strip
+                gameTimeline
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { trackHeight = $0 }
                 .padding(.horizontal, 24)
                 .padding(.bottom, 32)
                 .opacity(film == nil ? 0 : 1)
@@ -399,6 +405,55 @@ struct FilmWindow: View {
             back5: ready ? { jump(-5) } : nil,
             forward5: ready ? { jump(5) } : nil,
             fileUnder: range.isClosed && openCut?.review == nil ? { choosingTags = true } : nil)
+    }
+
+    @ViewBuilder
+    private var gameTimeline: some View {
+        if let film, film.game != nil {
+            FilmTracks(film: film, games: games, playback: playback,
+                       suspended: !showing || state != .ready || !range.isEmpty || cardOpen,
+                       availableHeight: deskHeight, seek: { start, end in
+                playback.jump(to: start)
+                playOnceEnd = end
+                if end != nil { playback.play() }
+                focused = true
+                chrome.poke()
+            }, perform: trackAction) { strip }
+            .id(film.id)
+            .confirmationDialog(tr("Remove this clip?", "移除此片段？"),
+                                isPresented: Binding(get: { trackRemoval != nil }, set: { if !$0 { trackRemoval = nil } }),
+                                titleVisibility: .visible, presenting: trackRemoval) { cut in
+                Button(tr("Remove clip", "移除片段"), role: .destructive) {
+                    guard film.cut(cut.id) != nil else { return }
+                    record()
+                    if cut.isAuto, let play = GameAngles.plays(angles).first(where: { $0.angle(in: filmId)?.cut.id == cut.id }) {
+                        data.hide(play: play)
+                    } else { data.deleteCut(cut.id, in: filmId) }
+                    say(tr("Clip removed · Undo to restore", "已移除片段，可撤销"))
+                }
+            } message: { _ in
+                Text(tr("This removes the clip for all tagged players. The recording and stats stay intact.",
+                        "将从所有相关球员中移除此片段，保留原录像和统计。"))
+            }
+        } else { strip }
+    }
+
+    private func trackAction(_ action: FilmTrackAction, item: FilmActionMark) {
+        let cut = item.cutID.flatMap { film?.cut($0) }
+        playback.pause()
+        switch action {
+        case .add(let reel):
+            if let cut { add(cut, toReel: reel) }
+        case .remove: trackRemoval = cut
+        case .edit, .review:
+            playback.jump(to: item.span.lowerBound)
+            if case .edit = action, let cut { open(cut); return }
+            startNew()
+            range = FilmDeskRange(inPoint: item.span.lowerBound, outPoint: item.span.upperBound)
+            name = defaultName
+            if case .review = action { beginReview(item.players.first) }
+            else { openCard() }
+        }
     }
 
     private var strip: some View {

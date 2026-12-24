@@ -192,7 +192,7 @@ enum GameEventText {
 
 /// Change one event: who, and for a basket its value and assist, for a steal
 /// or turnover the other player. Its kind stays (delete it and log another).
-private struct GameEventEditor: View {
+struct GameEventEditor: View {
     enum Result { case save(GameStatAction), delete }
 
     let event: GameStatAction

@@ -39,6 +39,7 @@ struct GameWindow: View {
     @State private var frames: [UUID: CGRect] = [:]
     @State private var drag: (player: UUID, team: UUID, point: CGPoint)?
     @State private var draft = ScoreClipDraft()
+    @State private var correctingMark: FilmActionMark?
     @State private var choosingNext = false
     @State private var confirmReset = false
     @State private var confirmDelete = false
@@ -125,7 +126,7 @@ struct GameWindow: View {
                 GeometryReader { geo in
                     HStack(spacing: 0) {
                         ScrollView {
-                            filmPane(live).frame(maxWidth: .infinity, alignment: .top)
+                            filmPane(live, height: geo.size.height).frame(maxWidth: .infinity, alignment: .top)
                         }.scrollBounceBehavior(.basedOnSize)
                         Divider()
                         ScrollView {
@@ -152,6 +153,11 @@ struct GameWindow: View {
                                                           : tr("Game \(live.game.gameNumber)", "第 \(live.game.gameNumber) 场"))
         .sheet(isPresented: $choosingNext) { NextTeamsSheet(live: live) { picked in next(live, picked) } }
         .sheet(isPresented: $historyShown) { GameHistoryList(live: live) }
+        .sheet(item: $correctingMark) { mark in
+            if let stored = live.filmStored, let event = stored.events?.first(where: { $0.basketId == mark.statID }) {
+                CorrectFilmAction(live: live, original: event, at: mark.time, stored: stored)
+            }
+        }
         .sheet(isPresented: $quartersShown) { QuarterStatsSheet(game: live.game, name: live.name) }
         .sheet(isPresented: $exporting) {
             if let session = data.sessionEvents.first(where: { $0.id == sessionId }) {
@@ -246,7 +252,7 @@ struct GameWindow: View {
 
     /// One playhead for the scoring board, clip range and coaching notes.
     @ViewBuilder
-    private func filmPane(_ live: MacLiveGame) -> some View {
+    private func filmPane(_ live: MacLiveGame, height: CGFloat = 0) -> some View {
         let marks = (live.filmStored?.events ?? []).compactMap { e in live.filmStored?.film.map { FilmScoring.time(of: e, in: $0) } }
         Group {
             if let filmId, footage.assets[filmId] != nil {
@@ -254,6 +260,12 @@ struct GameWindow: View {
                     VStack(spacing: 10) {
                         CoachingPlayer(playback: playback, marks: marks + (film.game?.sequence?.joins ?? []), scoringRange: draft.range)
                         ScoringFilmTools(film: film, playback: playback, draft: $draft, selected: selected)
+                        if let stored = live.filmStored, playback.duration > 0 {
+                            ScoringTracks(film: film, game: stored, playback: playback, draft: $draft,
+                                          height: height, correct: { correctingMark = $0 }) { target in
+                                openWindow(id: FilmWindow.id, value: target)
+                            }
+                        }
                         if draft.range.isClosed {
                             ScoreClipEditor(filmId: filmId, playback: playback, game: live.game, draft: $draft)
                         } else if draft.range.isEmpty {

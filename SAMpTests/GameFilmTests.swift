@@ -32,6 +32,56 @@ final class GameFilmTests: XCTestCase {
                          kind: .game, duration: duration, cuts: cuts, game: info)
     }
 
+    func testTracksKeepExactRolesAndUseOneReplayRangeForAnAssistedBasket() throws {
+        var g = game([(.steal, a, blue, 10, nil), (.points(2), b, blue, 14, a)])
+        g.events?[0].counterpartId = c
+        var f = film()
+        f.cuts = try XCTUnwrap(GameHighlights.reconcile(f, games: [g]))
+        f.cuts[0].start = 8
+        let marks = FilmActionMark.build(film: f, games: [g], duration: f.duration, scoring: false)
+        XCTAssertEqual(marks.count, 4)
+        XCTAssertEqual(marks.first { $0.lane == .turnovers }?.players, [c])
+        XCTAssertEqual(marks.first { $0.lane == .steals }?.time, 10)
+        XCTAssertEqual(marks.first { $0.lane == .assists }?.players, [a])
+        XCTAssertEqual(marks.first { $0.lane == .scoring }?.players, [b])
+        XCTAssertEqual(marks.first { $0.lane == .scoring }?.time, 14)
+        XCTAssertEqual(Set(marks.map(\.group)).count, 1)
+        XCTAssertTrue(marks.allSatisfy { $0.span == 8...17 && $0.cutID == f.cuts[0].id })
+    }
+
+    func testTracksOmitRecordingGapsAndClampToJoins() {
+        let g = game([(.rebound, a, blue, 29, nil), (.miss, b, blue, 50, nil), (.foul, c, white, 91, nil)])
+        var f = film(duration: 60)
+        f.game?.sequence = FilmSequence(id: f.id, parts: [
+            .init(source: UUID(), date: start, duration: 30),
+            .init(source: UUID(), date: start.addingTimeInterval(90), duration: 30)
+        ], liveGame: g.id)
+        let marks = FilmActionMark.build(film: f, games: [g], duration: 60, scoring: false)
+        XCTAssertEqual(marks.map(\.time), [29, 31])
+        XCTAssertEqual(marks.map(\.span), [17...30, 30...34])
+        XCTAssertTrue(marks.allSatisfy { $0.cutID == nil })
+    }
+
+    func testTrackClustersPreserveSimultaneousStatsAndSeparateOnZoom() {
+        let g = game([(.rebound, a, blue, 10, nil), (.rebound, b, blue, 10, nil), (.rebound, c, white, 11, nil)])
+        let marks = FilmActionMark.build(film: film(), games: [g], duration: 600, scoring: false)
+        let overview = FilmActionMark.clusters(marks, window: 0...600, width: 900, spacing: 28)
+        XCTAssertEqual(overview.map(\.count), [3])
+        let detail = FilmActionMark.clusters(marks, window: 8...16, width: 900, spacing: 28)
+        XCTAssertEqual(detail.map(\.count), [2, 1])
+        XCTAssertEqual(detail.flatMap { $0 }.map(\.id), marks.map(\.id))
+    }
+
+    func testStatAvatarsAtBothEdgesStayInsideTheTrackWithoutOverlapping() {
+        let g = game([(.rebound, a, blue, 0, nil), (.rebound, b, blue, 3, nil),
+                      (.rebound, b, blue, 27, nil), (.rebound, c, white, 30, nil)])
+        let marks = FilmActionMark.build(film: film(duration: 30), games: [g], duration: 30, scoring: false)
+        let groups = FilmActionMark.clusters(marks, window: 0...30, width: 300, spacing: 28)
+        XCTAssertEqual(groups.map(\.count), [2, 2])
+        XCTAssertEqual(marks.first?.center(in: 0...30, width: 300, spacing: 28), 14)
+        XCTAssertEqual(marks.last?.center(in: 0...30, width: 300, spacing: 28), 286)
+    }
+
     // MARK: Storage
 
     func testAnOldFilmReadsUnchangedAndANewOneRoundTrips() throws {
