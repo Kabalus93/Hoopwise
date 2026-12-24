@@ -42,8 +42,6 @@ enum GameScoringSettings {
 
     static let defaultHold = 0.3
     static let holdRange: ClosedRange<Double> = 0.2...0.6
-    /// How long "Rebound?" waits after a miss.
-    static let reboundSeconds = 5.0
     /// The hint line shows for the coach's first games on the board.
     static let hintGames = 3
     /// A player with this many fouls is out (FIBA); shown in red, not enforced.

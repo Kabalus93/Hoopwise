@@ -343,7 +343,7 @@ struct FilmScoringScreen: View {
     private var valueStrip: some View {
         HStack(spacing: 4) {
             ForEach([1, 2, 3], id: \.self) { v in
-                Button { basketValue = v } label: {
+                Button { court.closeRebound(); basketValue = v } label: {
                     Text("+\(v)").font(.subheadline.weight(.heavy))
                         .frame(width: 44, height: 34)
                         .background(RoundedRectangle(cornerRadius: 9).fill(basketValue == v ? Color.accentColor : Color.white.opacity(0.08)))
@@ -395,11 +395,6 @@ struct FilmScoringScreen: View {
                     court.say(isChinese ? "没人抢到篮板" : "No rebound")
                 }
         }
-        .task(id: court.rebound) {
-            guard let token = court.rebound else { return }
-            try? await Task.sleep(nanoseconds: UInt64(GameScoringSettings.reboundSeconds * 1_000_000_000))
-            if !Task.isCancelled, court.rebound == token { court.closeRebound() }
-        }
     }
 
     private func panel(_ team: GameTeam, leading: Bool) -> some View {
@@ -429,6 +424,7 @@ struct FilmScoringScreen: View {
     // MARK: Logging
 
     private func log(_ action: GameStatAction) {
+        if action.kind == .miss { court.openRebound() } else { court.closeRebound() }
         game = FilmScoring.logging(action, at: t, basketValue: basketValue, to: game)
         logged.append(.stat(action.basketId))
         switch action.kind {
@@ -440,16 +436,7 @@ struct FilmScoringScreen: View {
     /// A stat from the island dropped on a player.
     private func giveStat(_ chip: CourtChip, to player: UUID, team: UUID) {
         log(GameStatAction(playerId: player, teamId: team, kind: chip.kind))
-        switch chip {
-        case .miss:
-            court.emit(.miss, on: player)
-            court.openRebound()
-        case .rebound, .turnover, .steal:
-            court.closeRebound()
-            court.emit(.stat(chip), on: player)
-        case .block, .foul:
-            court.emit(.stat(chip), on: player)
-        }
+        court.emit(chip == .miss ? .miss : .stat(chip), on: player)
         CourtHaptics.play(.medium)
     }
 

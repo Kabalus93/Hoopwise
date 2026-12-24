@@ -10,8 +10,8 @@ import UIKit
 //   non-zero stats as bold figures — "I sometimes struggle finding the
 //   players during a game … their picture is too small".
 // · GESTURES ON THE CARD ("Tap = miss", the default scheme): a TAP is a miss
-//   and opens "Rebound?" for five seconds — the next player tapped, either
-//   team, gets the rebound; empty space or time means nobody did. A HOLD
+//   and opens "Rebound?" — the next player tapped, either
+//   team, gets the rebound; tap empty space to dismiss. A HOLD
 //   (0.3 s, Settings → Game scoring) is a basket. A DRAG onto a teammate is a
 //   basket and an assist; onto an OPPONENT, the player lost the ball to them:
 //   a steal and a turnover in one gesture. "Classic" keeps tap = basket.
@@ -1104,17 +1104,11 @@ struct CourtFooterLine: View {
     let scheme: GameScoringScheme
     let showsHint: Bool
     private let zh = LocalizationManager.shared.currentLanguage == .chinese
-    @State private var drain: CGFloat = 1
 
     var body: some View {
         Group {
-            if let token = board.rebound {
+            if board.rebound != nil {
                 rebound
-                    .id(token)
-                    .onAppear {
-                        drain = 1
-                        withAnimation(.linear(duration: GameScoringSettings.reboundSeconds)) { drain = 0 }
-                    }
             } else if let message = board.message {
                 line(Text(message).foregroundStyle(.primary))
             } else if showsHint {
@@ -1141,20 +1135,16 @@ struct CourtFooterLine: View {
             Text(zh ? "篮板？" : "REBOUND?").font(.system(size: 13, weight: .heavy)).tracking(1).foregroundStyle(.white)
             Text(zh ? "点抢到篮板的人（两队都可以）" : "tap whoever got it, either team")
                 .font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.85))
-            GeometryReader { geo in
-                Capsule().fill(.white.opacity(0.18))
-                    .overlay(alignment: .leading) { Capsule().fill(.white).frame(width: geo.size.width * drain) }
-            }
-            .frame(width: 110, height: 4)
-            Text(zh ? "点空白处 = 没人抢到" : "empty space = nobody")
-                .font(.footnote).foregroundStyle(.white.opacity(0.75))
+            Button(zh ? "不记篮板" : "No rebound") { board.closeRebound() }
+                .font(.footnote.bold()).foregroundStyle(.white)
+                .buttonStyle(.bordered)
         }
         .lineLimit(1)
         .minimumScaleFactor(0.75)
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, minHeight: 34)
         .background(Capsule().fill(Color.purple.opacity(0.85)))
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("live.rebound")
     }
 

@@ -28,8 +28,10 @@ struct TodayWidgetView: View {
     var body: some View {
         Group {
             switch family {
+            #if os(iOS)
             case .accessoryCircular:
                 circularBody
+            #endif
             case .systemLarge:
                 agendaBody(maxRows: 10, roomy: true)
             default:
@@ -37,7 +39,7 @@ struct TodayWidgetView: View {
             }
         }
         .containerBackground(for: .widget) {
-            Color(uiColor: .systemBackground)
+            widgetBackdrop
         }
     }
 
@@ -170,7 +172,11 @@ struct TodayWidget: Widget {
         }
         .configurationDisplayName("Today")
         .description("The whole day's sessions at a glance.")
+        #if os(macOS)
+        .supportedFamilies([.systemMedium, .systemLarge])
+        #else
         .supportedFamilies([.systemMedium, .systemLarge, .accessoryCircular])
+        #endif
     }
 }
 
@@ -189,7 +195,7 @@ struct AttentionWidgetView: View {
             if family == .systemSmall { smallBody } else { mediumBody }
         }
         .containerBackground(for: .widget) {
-            Color(uiColor: .systemBackground)
+            widgetBackdrop
         }
     }
 
@@ -327,7 +333,7 @@ struct CadenceWidgetView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .containerBackground(for: .widget) {
-            Color(uiColor: .systemBackground)
+            widgetBackdrop
         }
         .widgetURL(URL(string: "hoopwise://sessions")!)
     }

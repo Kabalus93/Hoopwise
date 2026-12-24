@@ -190,7 +190,7 @@ struct LevelEvaluationSheetMac: View {
             Divider()
             HStack {
                 if let evaluatedAt {
-                    Text(tr("Evaluated at ", "已于 ") + evaluatedAt.formatted(date: .omitted, time: .standard))
+                    Text(tr("Evaluated at ", "已于 ") + evaluatedAt.shown(date: .omitted, time: .standard))
                         .font(.caption).foregroundStyle(.secondary)
                         .accessibilityIdentifier("levels.evaluatedAt")
                 }
@@ -363,7 +363,7 @@ struct StudentImportSheetMac: View {
         } else if let bundle {
             Form {
                 Section {
-                    LabeledContent(tr("Exported", "导出于"), value: bundle.exportedAt.formatted(date: .abbreviated, time: .shortened))
+                    LabeledContent(tr("Exported", "导出于"), value: bundle.exportedAt.shown(date: .abbreviated, time: .shortened))
                     if let by = bundle.exportedBy { LabeledContent(tr("From", "来自"), value: by) }
                     LabeledContent(tr("Athletes", "学员"), value: "\(bundle.students.count)")
                     LabeledContent(tr("Profiles", "资料"), value: "\(bundle.players.count)")

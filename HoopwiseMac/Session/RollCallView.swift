@@ -66,29 +66,40 @@ struct RollCallView: View {
 
     private func summaryBar(_ rows: [RollCallRow]) -> some View {
         let count = { (m: AttendanceMark) in rows.filter { $0.mark == m }.count }
-        return HStack(spacing: 16) {
+        let expected = AttendanceMath.expectedIds(of: session, programs: data.programs).count
+        let figures = HStack(spacing: 16) {
             figure(count(.present), tr("present", "到场"), .green)
             figure(count(.excused), tr("excused", "请假"), .orange)
             figure(count(.absent), tr("absent", "缺席"), .red)
             figure(count(.unmarked), tr("not marked", "未点名"), .secondary)
             Divider().frame(height: 18)
-            let expected = AttendanceMath.expectedIds(of: session, programs: data.programs).count
             Text(tr("\(expected) expected", "应到 \(expected) 人") + (expected > 0
                  ? " · " + "\(Int((Double(count(.present)) / Double(expected) * 100).rounded()))%" : ""))
                 .font(.mac(.callout)).foregroundStyle(.secondary).monospacedDigit()
-            Spacer()
-            if !canMark {
-                Text(tr("This session didn't happen — attendance is closed.", "这节课没有上 — 不能点名。"))
-                    .font(.mac(.callout)).foregroundStyle(.secondary)
-            } else {
-                Button(tr("Add Athletes…", "添加学员…"), action: addAthletes)
-                Button(tr("Mark All Present…", "全部到场…"), action: askAllPresent)
-                    .disabled(SessionRoster.toMarkPresent(rows.map(\.student), session: session).isEmpty)
-                    .help(tr("Mark everyone present (⌥⌘P)", "全部标记为到场（⌥⌘P）"))
-            }
+        }
+        .lineLimit(1).fixedSize()
+        // One line when it fits, else the buttons under the count.
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 16) { figures; Spacer(minLength: 8); summaryActions(rows) }
+            VStack(alignment: .leading, spacing: 8) { figures; HStack(spacing: 12) { summaryActions(rows) } }
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
+    }
+
+    @ViewBuilder
+    private func summaryActions(_ rows: [RollCallRow]) -> some View {
+        if !canMark {
+            Text(tr("This session didn't happen — attendance is closed.", "这节课没有上 — 不能点名。"))
+                .font(.mac(.callout)).foregroundStyle(.secondary)
+        } else {
+            Button(tr("Add Athletes…", "添加学员…"), action: addAthletes).fixedSize()
+            Button(tr("Mark All Present…", "全部到场…"), action: askAllPresent)
+                .disabled(SessionRoster.toMarkPresent(rows.map(\.student), session: session).isEmpty)
+                .help(tr("Mark everyone present (⌥⌘P)", "全部标记为到场（⌥⌘P）"))
+                .fixedSize()
+        }
     }
 
     private func figure(_ n: Int, _ label: String, _ color: Color) -> some View {

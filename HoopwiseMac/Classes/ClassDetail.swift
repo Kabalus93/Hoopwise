@@ -319,10 +319,10 @@ private struct ClassHeader: View {
                     .background(Color(hex: program.colorHex).opacity(0.18), in: Capsule())
                 if program.status == .archived { Text(tr("Archived", "已归档")).foregroundStyle(.secondary) }
             }
-            Text([program.programType.displayName, ClassText.scheduleLine(program),
+            Text([ClassText.type(program.programType), ClassText.scheduleLine(program),
                   program.coachId.flatMap { id in data.staffCoaches.first { $0.id == id }?.name }].compactMap { $0 }.joined(separator: " · "))
                 .foregroundStyle(.secondary)
-            HStack(spacing: 0) {
+            HStack(alignment: .bottom, spacing: 0) {
                 figure(tr("Athletes", "学员"), "\(program.enrolledStudentIds.count)")
                 figure(tr("Phases", "阶段"), "\(phases)")
                 figure(tr("Sessions", "课程"), "\(held)/\(sessions.count)")
@@ -339,9 +339,10 @@ private struct ClassHeader: View {
     private func figure(_ title: String, _ value: String) -> some View {
         VStack(spacing: 2) {
             Text(title.uppercased()).font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
-                .lineLimit(1).minimumScaleFactor(0.7)
+                .lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.85)
             Text(value).font(.mac(.figure)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
         }
+        .padding(.horizontal, 4)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
     }
@@ -386,7 +387,7 @@ private struct ScheduleBlock: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(tr("NEXT", "下一节")).font(.caption2.weight(.bold)).foregroundStyle(.secondary)
-                            Text(next.startTime.formatted(.dateTime.weekday(.wide).day().month().hour().minute())).font(.headline)
+                            Text(next.startTime.shown(.dateTime.weekday(.wide).day().month().hour().minute())).font(.headline)
                             Text(next.curriculum.totalDrillCount > 0 ? tr("Planned", "已有计划") : tr("No plan yet", "还没有计划"))
                                 .font(.caption).foregroundStyle(next.curriculum.totalDrillCount > 0 ? Color.secondary : Color.orange)
                         }
@@ -419,8 +420,8 @@ private struct ScheduleBlock: View {
             }
             if let last = summary.last {
                 let soon = (Calendar.current.dateComponents([.day], from: Date(), to: last).day ?? 99) <= 21
-                Text(tr("\(summary.upcoming) ahead · scheduled through \(last.formatted(date: .abbreviated, time: .omitted))",
-                        "还有 \(summary.upcoming) 节 · 排到 \(last.formatted(date: .abbreviated, time: .omitted))"))
+                Text(tr("\(summary.upcoming) ahead · scheduled through \(last.shown(date: .abbreviated, time: .omitted))",
+                        "还有 \(summary.upcoming) 节 · 排到 \(last.shown(date: .abbreviated, time: .omitted))"))
                     .foregroundStyle(soon ? Color.orange : Color.secondary)
                     .accessibilityIdentifier("program.schedule.through")
             }
@@ -549,7 +550,7 @@ private struct PhasesBlock: View {
 
     private func dates(_ p: MicroCycle) -> String {
         guard let s = p.startDate, let e = p.endDate else { return tr("Not scheduled", "未安排") }
-        return "\(s.formatted(date: .abbreviated, time: .omitted)) – \(e.formatted(date: .abbreviated, time: .omitted)) · " + tr("\(p.durationWeeks) wk", "\(p.durationWeeks) 周")
+        return "\(s.shown(date: .abbreviated, time: .omitted)) – \(e.shown(date: .abbreviated, time: .omitted)) · " + tr("\(p.durationWeeks) wk", "\(p.durationWeeks) 周")
     }
 }
 
@@ -588,7 +589,7 @@ private struct PhaseSheet: View {
             Divider()
             List(sessions) { s in
                 HStack {
-                    Text(s.startTime.formatted(.dateTime.weekday(.abbreviated).day().month().hour().minute())).monospacedDigit()
+                    Text(s.startTime.shown(.dateTime.weekday(.abbreviated).day().month().hour().minute())).monospacedDigit()
                     MediaIndicator(session: s)
                     Spacer()
                     Text(s.status.title).foregroundStyle(.secondary)

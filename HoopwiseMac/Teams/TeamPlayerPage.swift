@@ -173,7 +173,7 @@ struct TeamPlayerPage: View {
                         ForEach(workouts) { s in
                             Button { openWindow(value: MacRoute.session(s.id)) } label: {
                                 HStack {
-                                    Text(s.startTime.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute()))
+                                    Text(s.startTime.shown(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute()))
                                     Spacer()
                                     Text(s.status == .completed ? tr("Done", "已完成") : tr("Scheduled", "已安排")).foregroundStyle(.secondary)
                                 }

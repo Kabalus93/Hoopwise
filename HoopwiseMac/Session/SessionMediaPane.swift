@@ -155,7 +155,7 @@ struct SessionMediaPane: View {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(film.title).font(.headline).lineLimit(2)
                             let date = film.game?.start ?? film.createdAt
-                            Text(date.formatted(date: .omitted, time: .standard) + " · " + FilmStudy.length(film.duration))
+                            Text(date.shown(date: .omitted, time: .standard) + " · " + FilmStudy.length(film.duration))
                                 .monospacedDigit().foregroundStyle(.secondary)
                         }
                         Spacer()

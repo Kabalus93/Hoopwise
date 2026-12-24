@@ -154,7 +154,7 @@ struct ClassInspector: View {
                 }
             }
             if let end = c.extendTo {
-                Button(tr("Add sessions up to \(end.formatted(date: .abbreviated, time: .omitted))", "排课到 \(end.formatted(date: .abbreviated, time: .omitted))")) {
+                Button(tr("Add sessions up to \(end.shown(date: .abbreviated, time: .omitted))", "排课到 \(end.shown(date: .abbreviated, time: .omitted))")) {
                     _ = data.extendSchedule(programId: program.id, until: end); dateChange = nil
                 }
             }

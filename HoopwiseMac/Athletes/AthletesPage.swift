@@ -66,7 +66,8 @@ struct AthletesPage: View {
                 .frame(width: wide ? 290 : 260)
                 Divider()
                 detail(list)
-                    .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .clipped()
             }
         }
         .searchable(text: $query, placement: .toolbar, prompt: Text(tr("Search athletes", "搜索学员")))

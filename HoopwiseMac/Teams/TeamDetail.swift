@@ -181,7 +181,7 @@ struct TeamDetail: View {
                         openWindow(value: MacRoute.session(next.id))
                     } label: {
                         Label(tr("Next ", "下一场 ") + (plan.isHome ? "vs " : "@ ") + plan.opponentName(chinese: zh) + " · "
-                              + next.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()),
+                              + next.startTime.shown(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()),
                               systemImage: "flag.checkered")
                     }
                     .buttonStyle(.link)
@@ -498,7 +498,7 @@ struct TeamDetail: View {
                 Button(tr("Plan…", "计划…")) { gameSheet = GameSheetTarget(session: session) }.accessibilityIdentifier("team.gameDay.plan")
                 Button(tr("Open", "打开")) { openWindow(value: MacRoute.session(session.id)) }.accessibilityIdentifier("team.gameDay.open")
             }
-            Text([session.startTime.formatted(.dateTime.weekday(.wide).day().month(.abbreviated).hour().minute()), session.location]
+            Text([session.startTime.shown(.dateTime.weekday(.wide).day().month(.abbreviated).hour().minute()), session.location]
                 .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")).foregroundStyle(.secondary)
             if !plan.starters.isEmpty {
                 HStack(spacing: 6) {
@@ -528,7 +528,7 @@ struct TeamDetail: View {
                     Text(score.text(chinese: LocalizationManager.shared.currentLanguage == .chinese))
                         .monospacedDigit().foregroundStyle(score.won ? Color.green : (score.tied ? .secondary : .red))
                 }
-                Text(session.startTime.formatted(.dateTime.month(.abbreviated).day())).foregroundStyle(.secondary).monospacedDigit()
+                Text(session.startTime.shown(.dateTime.month(.abbreviated).day())).foregroundStyle(.secondary).monospacedDigit()
             }
             .padding(.vertical, 3).contentShape(Rectangle())
         }
@@ -554,7 +554,7 @@ struct TeamDetail: View {
                             let there = SquadStats.there(s, roster: Set(team.playerIds))
                             Text(tr("\(there) there", "到场 \(there)")).foregroundStyle(.secondary)
                         }
-                        Text(s.startTime.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())).monospacedDigit().foregroundStyle(.secondary)
+                        Text(s.startTime.shown(.dateTime.weekday(.abbreviated).month(.abbreviated).day())).monospacedDigit().foregroundStyle(.secondary)
                     }
                     .padding(.vertical, 3).contentShape(Rectangle())
                 }

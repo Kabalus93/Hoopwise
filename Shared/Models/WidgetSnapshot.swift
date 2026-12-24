@@ -12,7 +12,14 @@ import Foundation
 // disk still decodes — widgets degrade to v1 content, never crash or blank.
 
 enum WidgetShared {
+    #if HOOPWISE_MACDEV
+    /// The Mac's development build and its widgets share a folder of their
+    /// own, never the coach's live one (docs/mac-native/decisions.md D3). A
+    /// team-prefixed group needs no registration on macOS.
+    static let appGroup = "3SGGYH29MQ.OKTO.SAMp.macdev"
+    #else
     static let appGroup = "group.OKTO.SAMp"
+    #endif
     static let snapshotFilename = "nextup-snapshot.json"
     static let photosDirectoryName = "WidgetPhotos"
     static let widgetKind = "NextUpWidget"            // legacy kind string
@@ -154,15 +161,23 @@ struct NextUpSnapshot: Codable, Equatable {
     }
 
     /// Today's agenda with a v1 fallback (derive from the 48h horizon).
+    /// "Today" is the day being SHOWN: past midnight, before the app has
+    /// written again, it is the list stored as tomorrow's.
     func agendaToday(at date: Date, calendar: Calendar = .current) -> [NextUpSession] {
-        if let today = todaySessions { return today }
+        if let today = todaySessions, calendar.isDate(date, inSameDayAs: generatedAt) { return today }
+        if let tomorrow = tomorrowSessions, isDayAfterWriting(date, calendar: calendar) { return tomorrow }
         return sessions.filter { calendar.isDate($0.start, inSameDayAs: date) }
     }
 
     func agendaTomorrow(at date: Date, calendar: Calendar = .current) -> [NextUpSession] {
-        if let tomorrow = tomorrowSessions { return tomorrow }
+        if let tomorrow = tomorrowSessions, calendar.isDate(date, inSameDayAs: generatedAt) { return tomorrow }
         guard let next = calendar.date(byAdding: .day, value: 1, to: date) else { return [] }
         return sessions.filter { calendar.isDate($0.start, inSameDayAs: next) }
+    }
+
+    private func isDayAfterWriting(_ date: Date, calendar: Calendar) -> Bool {
+        calendar.date(byAdding: .day, value: 1, to: generatedAt)
+            .map { calendar.isDate(date, inSameDayAs: $0) } ?? false
     }
 
     /// Attention list with a v1 fallback (the single highlight).

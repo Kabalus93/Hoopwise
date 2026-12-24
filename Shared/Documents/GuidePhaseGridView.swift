@@ -63,7 +63,7 @@ struct GuidePhaseGridScreen: View {
     var body: some View {
         Group {
             if embedded {
-                GuidePhaseGridPlanner(target: target)
+                GuidePhaseGridPlanner(target: target, embedded: true)
             } else {
                 NavigationStack {
                     GuidePhaseGridPlanner(target: target)

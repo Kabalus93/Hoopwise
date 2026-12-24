@@ -152,13 +152,24 @@ struct ClassesPage: View {
 
 /// Words a class page repeats.
 enum ClassText {
+    static func type(_ t: ProgramType) -> String {
+        switch t {
+        case .group: tr("Group Training", "团体训练")
+        case .privateSessions: tr("Private Sessions", "私教课")
+        case .coachWorkshop: tr("Coach Workshop", "教练培训")
+        case .team: tr("Team Class", "球队训练班")
+        case .clinic: tr("Clinic/Camp", "训练营")
+        case .school: tr("School Class", "学校训练班")
+        }
+    }
+
     static func scheduleLine(_ p: Program) -> String {
         let zh = LocalizationManager.shared.currentLanguage == .chinese
         var parts: [String] = []
         if !p.recurringDays.isEmpty {
             parts.append(p.recurringDays.sorted { $0.rawValue < $1.rawValue }.map { zh ? dayZh($0) : String($0.displayName.prefix(3)) }.joined(separator: zh ? "、" : ", "))
         }
-        if let t = p.defaultSessionTime { parts.append(t.formatted(date: .omitted, time: .shortened)) }
+        if let t = p.defaultSessionTime { parts.append(t.shown(date: .omitted, time: .shortened)) }
         if p.defaultSessionDurationMinutes > 0 { parts.append(tr("\(p.defaultSessionDurationMinutes) min", "\(p.defaultSessionDurationMinutes) 分钟")) }
         if let venue = p.locationName, !venue.isEmpty { parts.append(venue) }
         return parts.isEmpty ? (SessionPrivacy.isPrivate(p) ? tr("Booked one at a time", "逐次预约") : tr("No fixed day", "没有固定上课日")) : parts.joined(separator: " · ")

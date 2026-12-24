@@ -359,7 +359,7 @@ struct TeamPostSheet: View {
                             ForEach(games) { g in
                                 let plan = g.curriculum.gamePlan ?? GamePlan()
                                 Text((plan.isHome ? "vs " : "@ ") + plan.opponentName(chinese: zh) + " · "
-                                     + g.startTime.formatted(.dateTime.day().month(.abbreviated))).tag(Optional(g.id))
+                                     + g.startTime.shown(.dateTime.day().month(.abbreviated))).tag(Optional(g.id))
                             }
                         }
                         .accessibilityIdentifier("teamPost.game")

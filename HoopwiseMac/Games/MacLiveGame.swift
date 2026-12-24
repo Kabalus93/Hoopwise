@@ -19,8 +19,8 @@ final class MacLiveGame {
     var basketValue: Int
     /// The last thing said on the footer line.
     private(set) var message: String?
-    /// "Rebound?" is open after a miss until this moment.
-    private(set) var reboundUntil: Date?
+    /// A miss waits for a rebound or explicit cancellation, independent of both clocks.
+    private(set) var reboundOpen = false
 
     private var clockMark: Date?
     private var pendingCourt: [UUID: Int] = [:]
@@ -112,7 +112,6 @@ final class MacLiveGame {
 
     var quarter: Int { game.quarter(at: timerSeconds) }
     var isExpired: Bool { game.periods?.mode != .points && timerSeconds >= game.totalSeconds && game.totalSeconds > 0 }
-    var reboundOpen: Bool { (reboundUntil ?? .distantPast) > Date() }
 
     /// The clock as shown: what is left of a time quarter, else time played.
     var clockText: String {
@@ -249,6 +248,7 @@ final class MacLiveGame {
     }
 
     func endQuarterNow() {
+        closeRebound()
         guard !isFilm else { return }
         guard let p = game.periods, p.mode == .time, timerSeconds < game.totalSeconds else { return }
         let ended = quarter
@@ -270,23 +270,19 @@ final class MacLiveGame {
               let updated = FilmScoring.correcting(action, player: player, team: team, kind: kind,
                                                    partner: partner, partnerTeam: partnerTeam,
                                                    shotValue: shotValue, in: stored) else { return }
-        reboundUntil = nil
+        closeRebound()
         filmStore(updated, logging: [.correction(action)])
         say(zh ? "已更正" : "Action corrected")
     }
 
     func log(_ action: GameStatAction) {
         guard game.status != .completed else { return }
+        reboundOpen = action.kind == .miss
         if let stored = filmStored {
             filmStore(FilmScoring.logging(action, at: filmTime, basketValue: basketValue, to: stored),
                       logging: [.stat(action.basketId)])
             switch action.kind {
             case .points, .miss: basketValue = game.basketValue
-            default: break
-            }
-            switch action.kind {
-            case .miss: reboundUntil = Date().addingTimeInterval(GameScoringSettings.reboundSeconds)
-            case .points, .rebound, .steal, .turnover: reboundUntil = nil
             default: break
             }
             say(FilmStudy.label(filmTime) + " · " + describe(action))
@@ -299,11 +295,6 @@ final class MacLiveGame {
         case .points, .miss: basketValue = game.basketValue
         default: break
         }
-        switch action.kind {
-        case .miss: reboundUntil = Date().addingTimeInterval(GameScoringSettings.reboundSeconds)
-        case .points, .rebound, .steal, .turnover: reboundUntil = nil
-        default: break
-        }
         say(describe(action))
         save()
     }
@@ -314,7 +305,7 @@ final class MacLiveGame {
     func undo() {
         if let stored = filmStored {
             guard let last = filmLogged.popLast() else { return }
-            reboundUntil = nil
+            closeRebound()
             filmStored = FilmScoring.undoing(last, in: stored)
             refreshFilm()
             say(zh ? "已撤销" : "Undone")
@@ -323,13 +314,13 @@ final class MacLiveGame {
         }
         let old = game.teamScores
         guard game.undoLastAction() else { return }
-        reboundUntil = nil
+        closeRebound()
         scoresChanged(old: old)
         say(zh ? "已撤销" : "Undone")
         save()
     }
 
-    func closeRebound() { reboundUntil = nil }
+    func closeRebound() { reboundOpen = false }
 
     /// The teams on the board: in a Continuous game the two of this
     /// possession (the third waits at the other basket), else every team on
@@ -342,7 +333,7 @@ final class MacLiveGame {
     func changePossession(back: Bool = false) {
         guard game.status != .completed, !isFilm else { return }
         if back { game.previousContinuousPossession() } else { game.nextContinuousPossession() }
-        reboundUntil = nil
+        closeRebound()
         if let a = game.continuousOrder.first, game.continuousOrder.count == 3 {
             let d = game.continuousOrder[1]
             say(zh ? "\(GameTeam.localizedColorName(a.name))进攻\(GameTeam.localizedColorName(d.name))"
@@ -377,6 +368,7 @@ final class MacLiveGame {
     }
 
     func typeScore(_ team: UUID, _ value: Int) {
+        closeRebound()
         if isFilm { filmApply { $0.teamScores[team] = max(0, value) }; return }
         guard game.typeScore(team, value) else { return }
         save()
@@ -385,6 +377,7 @@ final class MacLiveGame {
     func substitute(in incoming: UUID, out outgoing: UUID, team: UUID, answering: [UUID] = []) {
         guard let t = game.teams.first(where: { $0.id == team }),
               game.canSubstitute(in: incoming, out: outgoing, team: team) else { return }
+        closeRebound()
         if isFilm {
             filmApply { $0.substitute(in: incoming, out: outgoing, team: team, onCourt: $0.onCourtCount(of: t), answering: answering) }
             say(FilmStudy.label(filmTime) + " · " + (zh ? "\(name(incoming)) 换下 \(name(outgoing))" : "\(name(incoming)) in for \(name(outgoing))"))
@@ -414,6 +407,7 @@ final class MacLiveGame {
     }
 
     func putOnCourt(_ waiting: GameTeam, replacing current: GameTeam) {
+        closeRebound()
         guard lineupEditable, let slot = game.activeTeamIds.firstIndex(of: current.id),
               let a = game.teams.firstIndex(where: { $0.id == current.id }),
               let b = game.teams.firstIndex(where: { $0.id == waiting.id }) else { return }
@@ -432,11 +426,12 @@ final class MacLiveGame {
         timerSeconds = 0
         alarmFired = false
         basketValue = game.basketValue
-        reboundUntil = nil
+        closeRebound()
         save()
     }
 
     func endGame() {
+        closeRebound()
         if var stored = filmStored {
             if let r = stored.film { stored.film = FilmScoring.stoppingClock(r, at: filmTime) }
             stored = FilmScoring.rebuilt(stored)
@@ -487,7 +482,7 @@ final class MacLiveGame {
         case .miss:
             let v = a.shotValue ?? game.basketValue
             let kind = v == 1 && game.oneIsFreeThrow ? (zh ? "罚球" : "free throw") : "\(v)"
-            return zh ? "\(kind)不中 \(who) · 篮板？" : "Missed \(kind) · \(who) · rebound?"
+            return zh ? "\(kind)不中 \(who)" : "Missed \(kind) · \(who)"
         case .turnover: return (zh ? "失误 " : "Turnover ") + who
         case .foul: return (zh ? "犯规 " : "Foul ") + who + " · \(game.stats(for: a.playerId)?.fouls ?? 0) PF"
         }

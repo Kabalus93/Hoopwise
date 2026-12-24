@@ -93,7 +93,7 @@ struct PhaseDrillsSection: View {
                     ForEach(sessions) { s in
                         Circle().fill(use.sessionIds.contains(s.id) ? Color.accentColor : Color.primary.opacity(0.14))
                             .frame(width: 7, height: 7)
-                            .help(s.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
+                            .help(s.startTime.shown(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
                     }
                     Text("\(use.sessionIds.count)/\(sessions.count)").font(.caption).monospacedDigit().foregroundStyle(.secondary)
                         .padding(.leading, 4)
@@ -189,9 +189,9 @@ struct PhaseDrillChooserSheet: View {
                             Toggle(isOn: Binding(get: { chosen.contains(s.id) },
                                                  set: { if $0 { chosen.insert(s.id) } else { chosen.remove(s.id) } })) {
                                 HStack {
-                                    Text(s.startTime.formatted(.dateTime.weekday(.wide).day().month(.abbreviated)))
+                                    Text(s.startTime.shown(.dateTime.weekday(.wide).day().month(.abbreviated)))
                                     Spacer()
-                                    Text(s.startTime.formatted(date: .omitted, time: .shortened)).foregroundStyle(.secondary).monospacedDigit()
+                                    Text(s.startTime.shown(date: .omitted, time: .shortened)).foregroundStyle(.secondary).monospacedDigit()
                                 }
                             }
                             .toggleStyle(.checkbox)
@@ -392,8 +392,8 @@ struct SeriesSpreadSheet: View {
                     let (session, slot) = pair
                     HStack(alignment: .top, spacing: 12) {
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
-                            Text(session.startTime.formatted(date: .omitted, time: .shortened)).font(.caption).foregroundStyle(.secondary)
+                            Text(session.startTime.shown(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
+                            Text(session.startTime.shown(date: .omitted, time: .shortened)).font(.caption).foregroundStyle(.secondary)
                         }
                         .frame(width: 100, alignment: .leading)
                         VStack(alignment: .leading, spacing: 3) {

@@ -53,7 +53,7 @@ struct TeamsPage: View {
         .toolbar {
             ToolbarItem(placement: .navigation) {
                 if selected != nil {
-                    Button { selectedRaw = "" } label: { Label(tr("All Teams", "全部球队"), systemImage: "chevron.left") }
+                    Button { selectedRaw = "" } label: { Label(tr("All Teams", "全部球队"), systemImage: "square.grid.2x2").labelStyle(.titleAndIcon) }
                         .help(tr("Back to the teams", "回到球队"))
                         .accessibilityIdentifier("teams.back")
                 }
@@ -156,7 +156,7 @@ struct TeamTile: View {
         let what = next.sessionType == .game
             ? (next.curriculum.gamePlan.map { ($0.isHome ? tr("vs ", "对 ") : "@ ") + $0.opponent } ?? tr("Game", "比赛"))
             : tr("Practice", "训练")
-        return what + " · " + next.startTime.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute())
+        return what + " · " + next.startTime.shown(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute())
     }
 }
 

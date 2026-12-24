@@ -41,19 +41,34 @@ struct RevenuePage: View {
 
     var body: some View {
         let totals = Dictionary(uniqueKeysWithValues: months.map { ($0, data.coachRevenue(in: $0, organization: organization)) })
-        HStack(spacing: 0) {
-            monthList(totals)
-                .frame(width: 220)
-            Divider()
-            VSplitView {
-                ScrollView { monthDetail(totals).padding(20) }
-                    .frame(minHeight: 260)
-                clientsTable
-                    .frame(minHeight: 180)
+        GeometryReader { geo in
+            // In a narrow window (or beside a contract) the months fold into a
+            // menu over the page, as Athletes folds its groups.
+            let wide = geo.size.width >= 640
+            HStack(spacing: 0) {
+                if wide {
+                    monthList(totals)
+                        .frame(width: 220)
+                    Divider()
+                }
+                VStack(spacing: 0) {
+                    if !wide {
+                        monthMenu.padding(.horizontal, 10).padding(.vertical, 8)
+                        Divider()
+                    }
+                    VSplitView {
+                        ScrollView { monthDetail(totals).padding(20) }
+                            .frame(minHeight: 260)
+                        clientsTable
+                            .frame(minHeight: 180)
+                    }
+                }
+                .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .inspector(isPresented: $inspectorShown) {
+        // A contract has the inspector; with no client chosen it would only be
+        // an empty third of the window.
+        .inspector(isPresented: Binding(get: { inspectorShown && selectedLine != nil }, set: { inspectorShown = $0 })) {
             Group {
                 if let line = selectedLine {
                     ContractPane(line: line).id(line.id)
@@ -96,6 +111,7 @@ struct RevenuePage: View {
             ToolbarItem(placement: .primaryAction) {
                 Button { inspectorShown.toggle() } label: { Label(tr("Contract", "合同"), systemImage: "sidebar.trailing") }
                     .keyboardShortcut("l")
+                    .disabled(selectedLine == nil)
                     .help(tr("Show the client's contract", "显示学员的合同") + "  ⌘L")
                     .accessibilityIdentifier("revenue.inspector")
             }
@@ -105,6 +121,15 @@ struct RevenuePage: View {
 
     // MARK: - Months
 
+    private var monthMenu: some View {
+        Picker(tr("Month", "月份"), selection: Binding(get: { month }, set: { monthStamp = $0.timeIntervalSinceReferenceDate })) {
+            ForEach(months, id: \.self) { m in Text(m.shown(.dateTime.month(.wide).year())).tag(m) }
+        }
+        .labelsHidden()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityIdentifier("revenue.monthMenu")
+    }
+
     private func monthList(_ totals: [Date: Double]) -> some View {
         let best = max(totals.values.max() ?? 0, 1)
         return List(selection: Binding(get: { Optional(month) }, set: { if let m = $0 { monthStamp = m.timeIntervalSinceReferenceDate } })) {
@@ -113,9 +138,9 @@ struct RevenuePage: View {
                 let prior = Self.cal.date(byAdding: .month, value: -1, to: m).map { data.coachRevenue(in: $0, organization: organization) } ?? 0
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text(m.formatted(.dateTime.month(.wide).year())).lineLimit(1)
+                        Text(m.shown(.dateTime.month(.wide).year())).lineLimit(1)
                         Spacer()
-                        Text(total, format: .currency(code: code).precision(.fractionLength(0))).monospacedDigit()
+                        Text(total, format: .currency(code: code).presentation(.narrow).precision(.fractionLength(0))).monospacedDigit()
                     }
                     HStack(spacing: 8) {
                         GeometryReader { g in
@@ -161,22 +186,22 @@ struct RevenuePage: View {
         return VStack(alignment: .leading, spacing: 22) {
             HStack(alignment: .firstTextBaseline, spacing: 16) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(month.formatted(.dateTime.month(.wide).year())).font(.mac(.title))
+                    Text(month.shown(.dateTime.month(.wide).year())).font(.mac(.title)).lineLimit(1).minimumScaleFactor(0.7)
                     HStack(spacing: 10) {
                         change(total, prior)
-                        Text(tr("vs ", "对比 ") + priorMonth.formatted(.dateTime.month(.wide)) + " "
-                             + prior.formatted(.currency(code: code).precision(.fractionLength(0))))
+                        Text(tr("vs ", "对比 ") + priorMonth.shown(.dateTime.month(.wide)) + " "
+                             + prior.formatted(.currency(code: code).presentation(.narrow).precision(.fractionLength(0))))
                             .foregroundStyle(.secondary)
                     }
                     if let projection = projection(total) {
-                        Text(tr("On pace for ", "按目前进度，月底约 ") + projection.formatted(.currency(code: code).precision(.fractionLength(0))))
+                        Text(tr("On pace for ", "按目前进度，月底约 ") + projection.formatted(.currency(code: code).presentation(.narrow).precision(.fractionLength(0))))
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("revenue.projection")
                     }
                 }
                 Spacer()
-                Text(total, format: .currency(code: code).precision(.fractionLength(0)))
-                    .font(.mac(.bigFigure)).monospacedDigit()
+                Text(total, format: .currency(code: code).presentation(.narrow).precision(.fractionLength(0)))
+                    .font(.mac(.bigFigure)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
                     .accessibilityIdentifier("revenue.total")
             }
             trendChart
@@ -224,11 +249,11 @@ struct RevenuePage: View {
                     .foregroundStyle(.secondary)
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
                     .annotation(position: .top, alignment: .leading) {
-                        Text(tr("Average ", "平均 ") + average.formatted(.currency(code: code).precision(.fractionLength(0))))
+                        Text(tr("Average ", "平均 ") + average.formatted(.currency(code: code).presentation(.narrow).precision(.fractionLength(0))))
                             .font(.caption2).foregroundStyle(.secondary)
                     }
             }
-            .chartXAxis { AxisMarks(values: .stride(by: .month)) { _ in AxisValueLabel(format: .dateTime.month(.narrow)) } }
+            .chartXAxis { AxisMarks(values: .stride(by: .month)) { _ in AxisValueLabel(format: .dateTime.month(.narrow).locale(MacLocale.current)) } }
             .chartOverlay { proxy in
                 GeometryReader { g in
                     Rectangle().fill(.clear).contentShape(Rectangle())
@@ -254,6 +279,7 @@ struct RevenuePage: View {
             tile(tr("Bundles bought", "购买套餐"), bundles.count, bundles.reduce(0) { $0 + $1.amount }, "shippingbox")
             tile(tr("Pay-as-you-go sessions", "按次付费课"), payg.count, payg.reduce(0) { $0 + $1.amount }, "person.fill.checkmark")
         }
+        .fixedSize(horizontal: false, vertical: true)
         .accessibilityIdentifier("revenue.breakdown")
     }
 
@@ -263,14 +289,14 @@ struct RevenuePage: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).foregroundStyle(.secondary)
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(amount, format: .currency(code: code).precision(.fractionLength(0))).font(.mac(.figure)).monospacedDigit()
+                    Text(amount, format: .currency(code: code).presentation(.narrow).precision(.fractionLength(0))).font(.mac(.figure)).monospacedDigit()
                     Text("× \(count)").foregroundStyle(.secondary).monospacedDigit()
                 }
             }
             Spacer(minLength: 0)
         }
         .padding(12)
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
         .accessibilityElement(children: .combine)
     }
@@ -289,7 +315,7 @@ struct RevenuePage: View {
                             AthleteAvatar(student: s, size: 24)
                             Text(s.primaryDisplayName).lineLimit(1)
                             Spacer()
-                            Text(item.amount, format: .currency(code: code).precision(.fractionLength(0))).monospacedDigit()
+                            Text(item.amount, format: .currency(code: code).presentation(.narrow).precision(.fractionLength(0))).monospacedDigit()
                         }
                         .contentShape(Rectangle())
                     }
@@ -329,8 +355,8 @@ struct RevenuePage: View {
                     Text(secondary(e, contract)).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
-                Text(e.date.formatted(.dateTime.month(.abbreviated).day())).foregroundStyle(.secondary).monospacedDigit()
-                Text(e.amount, format: .currency(code: code).precision(.fractionLength(0))).monospacedDigit().frame(width: 90, alignment: .trailing)
+                Text(e.date.shown(.dateTime.month(.abbreviated).day())).foregroundStyle(.secondary).monospacedDigit()
+                Text(e.amount, format: .currency(code: code).presentation(.narrow).precision(.fractionLength(0))).monospacedDigit().frame(width: 90, alignment: .trailing)
             }
             .padding(.vertical, 5)
             .contentShape(Rectangle())
@@ -425,11 +451,11 @@ struct RevenuePage: View {
                 }
                 .width(min: 80, ideal: 115)
                 TableColumn(tr("Last Session", "上一节"), value: \.last, comparator: OptionalDateComparator()) { row in
-                    Text(row.last.map { $0.formatted(.dateTime.month(.abbreviated).day()) } ?? "—").monospacedDigit().foregroundStyle(.secondary)
+                    Text(row.last.map { $0.shown(.dateTime.month(.abbreviated).day()) } ?? "—").monospacedDigit().foregroundStyle(.secondary)
                 }
                 .width(min: 64, ideal: 78)
                 TableColumn(tr("Next Session", "下一节"), value: \.next, comparator: OptionalDateComparator()) { row in
-                    Text(row.next.map { $0.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()) } ?? "—").monospacedDigit()
+                    Text(row.next.map { $0.shown(.dateTime.weekday(.abbreviated).month(.abbreviated).day()) } ?? "—").monospacedDigit()
                 }
                 .width(min: 80, ideal: 100)
                 TableColumn(tr("Renew", "续费")) { row in

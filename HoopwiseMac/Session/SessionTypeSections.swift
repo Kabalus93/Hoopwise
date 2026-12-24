@@ -42,7 +42,7 @@ struct GamePrepSection: View {
                 if canEdit {
                     Menu(prep.isEmpty ? tr("Choose Game", "选择比赛") : tr("Change", "更换")) {
                         ForEach(comingGames) { game in
-                            Button("\(game.title) · \(game.startTime.formatted(.dateTime.weekday(.abbreviated).month().day()))") {
+                            Button("\(game.title) · \(game.startTime.shown(.dateTime.weekday(.abbreviated).month().day()))") {
                                 set { $0.gameId = game.id }
                             }
                         }
@@ -72,7 +72,7 @@ struct GamePrepSection: View {
         let plan = game.curriculum.gamePlan ?? GamePlan()
         VStack(alignment: .leading, spacing: 8) {
             Text(game.title).font(.mac(.title3).weight(.semibold))
-            Text(game.startTime.formatted(date: .complete, time: .shortened)).foregroundStyle(.secondary)
+            Text(game.startTime.shown(date: .complete, time: .shortened)).foregroundStyle(.secondary)
             if !plan.keys.isEmpty {
                 Text(tr("Keys to the game", "比赛要点")).font(.mac(.headline)).padding(.top, 4)
                 ForEach(Array(plan.keys.enumerated()), id: \.offset) { i, key in Text("\(i + 1). \(key)") }

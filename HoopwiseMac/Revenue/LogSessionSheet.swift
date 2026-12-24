@@ -89,8 +89,8 @@ struct LogSessionSheet: View {
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("logSession.length")
-                    Text(start.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()) + " · "
-                         + start.formatted(date: .omitted, time: .shortened) + " – " + end.formatted(date: .omitted, time: .shortened))
+                    Text(start.shown(.dateTime.weekday(.wide).month(.abbreviated).day()) + " · "
+                         + start.shown(date: .omitted, time: .shortened) + " – " + end.shown(date: .omitted, time: .shortened))
                         .foregroundStyle(.secondary).monospacedDigit()
                 }
                 Section(tr("Where", "地点")) {

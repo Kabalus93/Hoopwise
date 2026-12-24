@@ -1067,14 +1067,6 @@ struct LiveGameScoringView: View {
                     }
             }
         }
-        .task(id: court.rebound) {
-            guard let token = court.rebound else { return }
-            try? await Task.sleep(nanoseconds: UInt64(GameScoringSettings.reboundSeconds * 1_000_000_000))
-            if !Task.isCancelled, court.rebound == token {
-                court.closeRebound()
-                court.say(isChinese ? "没记篮板" : "No rebound recorded")
-            }
-        }
     }
 
     private func courtPanel(_ team: GameTeam, leading: Bool) -> some View {
@@ -1092,19 +1084,7 @@ struct LiveGameScoringView: View {
     /// A stat from the island dropped on a player.
     private func giveStat(_ chip: CourtChip, to player: UUID, team: UUID) {
         log(GameStatAction(playerId: player, teamId: team, kind: chip.kind))
-        switch chip {
-        case .miss:
-            court.emit(.miss, on: player)
-            court.openRebound()
-        case .rebound, .turnover, .steal:
-            // STL on its own (14 Dec 2026, Luther): a steal from an opponent
-            // with no cards (a Game Day's score pad) or by a coach — nobody
-            // to drag the lost ball from.
-            court.closeRebound()
-            court.emit(.stat(chip), on: player)
-        case .block, .foul:
-            court.emit(.stat(chip), on: player)
-        }
+        court.emit(chip == .miss ? .miss : .stat(chip), on: player)
         CourtHaptics.play(.medium)
     }
 
@@ -1116,6 +1096,7 @@ struct LiveGameScoringView: View {
                 let selected = basketValue == value
                 let standard = game.basketValue == value
                 Button {
+                    court.closeRebound()
                     basketValue = value
                 } label: {
                     VStack(spacing: 0) {
@@ -1248,6 +1229,7 @@ struct LiveGameScoringView: View {
     }
 
     private func log(_ action: GameStatAction) {
+        if action.kind == .miss { court.openRebound() } else { court.closeRebound() }
         game.log(action, clock: timerSeconds, basketValue: basketValue)
         // After a shot — made OR missed — the strip goes back to the game's
         // standard value (14 Dec 2026, Luther: "after a 3pt miss, the points
@@ -1762,6 +1744,7 @@ struct LiveGameScoringView: View {
     /// announced. A finished game's result follows the new score.
     private func typeScore(_ team: UUID, _ value: Int) {
         guard game.score(for: team) != value else { return }
+        court.closeRebound()
         scoresResetting = true
         game.typeScore(team, value)
         onSave()

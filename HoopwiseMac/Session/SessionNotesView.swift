@@ -103,8 +103,8 @@ private struct NotesColumn: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.top, 6)
                 } label: {
-                    Text(tr("Previous session · \(previous.startTime.formatted(.dateTime.weekday(.wide).day().month()))",
-                            "上节课 · \(previous.startTime.formatted(.dateTime.weekday(.wide).day().month()))"))
+                    Text(tr("Previous session · \(previous.startTime.shown(.dateTime.weekday(.wide).day().month()))",
+                            "上节课 · \(previous.startTime.shown(.dateTime.weekday(.wide).day().month()))"))
                         .font(.mac(.headline))
                 }
             }
@@ -427,7 +427,7 @@ struct SessionRemindersColumn: View {
 
     private func dueLabel(_ choice: SessionReminderDue.Choice) -> String {
         if let next = SessionReminderDue.nextSession(after: session, in: data.sessionEvents) {
-            let day = next.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+            let day = next.startTime.shown(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
             return tr("Before next session · \(day)", "下节课前 · \(day)")
         }
         return tr("Tomorrow", "明天")
@@ -472,7 +472,7 @@ struct SessionRemindersColumn: View {
                     .foregroundStyle(r.isCompleted ? .secondary : .primary)
                 HStack(spacing: 6) {
                     let overdue = !r.isCompleted && r.dueDate < Date()
-                    Text(r.dueDate.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()))
+                    Text(r.dueDate.shown(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()))
                         .foregroundStyle(overdue ? Color.red : Color.secondary)
                     let names = data.students.filter { r.taggedStudentIds.contains($0.id) }.map(\.primaryDisplayName)
                     if !names.isEmpty { Text("· " + names.joined(separator: ", ")).foregroundStyle(.secondary) }

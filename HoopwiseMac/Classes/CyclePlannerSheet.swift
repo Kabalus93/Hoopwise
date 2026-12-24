@@ -190,7 +190,7 @@ struct CyclePlannerSheet: View {
                                 .background(Color.accentColor.opacity(0.14), in: Circle())
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(p.template.title.resolve()).font(.headline)
-                                Text("\(p.start.formatted(.dateTime.month().day())) – \(p.end.formatted(.dateTime.month().day()))")
+                                Text("\(p.start.shown(.dateTime.month().day())) – \(p.end.shown(.dateTime.month().day()))")
                                     .font(.callout).foregroundStyle(.secondary)
                                 if !p.focus.isEmpty {
                                     Text(p.focus.prefix(4).map(\.title).joined(separator: " · ")).font(.caption).foregroundStyle(.secondary)

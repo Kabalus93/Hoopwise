@@ -1060,6 +1060,28 @@ struct ScoreClipDraft {
     var feedback = ""
     var previewEnd: Double?
 
+    /// Both instant and edited clips use the same filing and review rules.
+    @MainActor func persist(in filmId: UUID, duration: Double, data: DataManager) -> Bool {
+        guard let id = player, let range = range.valid(duration: duration) else { return false }
+        let name = data.shortName(id)
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        let text = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cut: FilmCut
+        if let kind {
+            guard attached != nil || !text.isEmpty else { return false }
+            let point = attached ?? FilmReview(player: id, kind: kind, note: text)
+            guard point.player == id, point.kind == kind else { return false }
+            cut = point.cut(start: range.start, end: range.end, playerName: name, chinese: zh)
+        } else {
+            let credits = [FilmCredit(player: id, act: .move)]
+            let title = text.isEmpty ? FilmCredits.name(credits, chinese: zh, name: data.shortName) : text
+            cut = FilmCredits.applied(credits, to: FilmDeskCutting.newCut(name: title, range: range, tags: [], result: nil))
+        }
+        if cut.review == nil { data.saveCut(cut, in: filmId) }
+        let saved = cut.review == nil ? data.studyFilm(filmId)?.cut(cut.id) != nil : data.saveEvidence(cut, in: filmId)
+        return saved
+    }
+
     @MainActor mutating func mark(_ start: Bool, playback: ClipPlayback, selected: UUID?) {
         previewEnd = nil
         feedback = ""
@@ -1135,22 +1157,9 @@ struct ScoreClipEditor: View {
     }
 
     private func save() {
-        guard let id = draft.player, let range = draft.range.valid(duration: playback.duration) else { return }
+        guard let id = draft.player else { return }
         let name = data.shortName(id)
-        let cut: FilmCut
-        if let kind = draft.kind {
-            guard draft.attached != nil || !text.isEmpty else { return }
-            let point = draft.attached ?? FilmReview(player: id, kind: kind, note: text)
-            guard point.player == id, point.kind == kind else { return }
-            cut = point.cut(start: range.start, end: range.end, playerName: name, chinese: zh)
-        } else {
-            let credits = [FilmCredit(player: id, act: .move)]
-            let title = text.isEmpty ? FilmCredits.name(credits, chinese: zh, name: data.shortName) : text
-            cut = FilmCredits.applied(credits, to: FilmDeskCutting.newCut(name: title, range: range, tags: [], result: nil))
-        }
-        if cut.review == nil { data.saveCut(cut, in: filmId) }
-        let saved = cut.review == nil ? data.studyFilm(filmId)?.cut(cut.id) != nil : data.saveEvidence(cut, in: filmId)
-        guard saved else {
+        guard draft.persist(in: filmId, duration: playback.duration, data: data) else {
             draft.feedback = zh ? "保存失败" : "Could not save clip"
             return
         }

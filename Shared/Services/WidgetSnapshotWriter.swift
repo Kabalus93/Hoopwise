@@ -1,5 +1,5 @@
 import Foundation
-#if os(iOS)
+#if os(iOS) || os(macOS)
 import WidgetKit
 import ImageIO
 import CryptoKit
@@ -31,7 +31,8 @@ private enum WriterDebugTrace {
 // The app-side half: builds the compact snapshot from the shared caches and
 // writes it to the App Group whenever relevant data changes (hooked into the
 // data manager's refresh paths) — the widgets are dumb renderers.
-// Compiled into both apps; inert on the Mac, whose target has no App Group.
+// Both apps write it: the iPhone / iPad for the home screen, the Mac for its
+// desktop widgets (24 Dec 2026), each on its own device.
 //
 // Photos: the widget process cannot reliably read the app's container or
 // SwiftData external storage, so athlete thumbnails are EXPORTED into
@@ -46,7 +47,7 @@ enum WidgetSnapshotWriter {
     /// Deep-link routing evidence for headless device verification — lands
     /// in the same pullable trace file as the writer's window log.
     static func traceDeepLink(_ line: String) {
-        #if os(iOS)
+        #if os(iOS) || os(macOS)
         WriterDebugTrace.append(["deeplink \(line) @ \(traceTimestamp(Date()))"])
         #endif
     }
@@ -54,7 +55,7 @@ enum WidgetSnapshotWriter {
     /// Debounced: refresh storms (bulk edits, roll call) collapse to one
     /// write, and the widgets reload once.
     static func scheduleWrite(dataManager: DataManager) {
-        #if os(iOS)
+        #if os(iOS) || os(macOS)
         pendingWrite?.cancel()
         pendingWrite = Task { @MainActor [weak dataManager] in
             try? await Task.sleep(nanoseconds: 800_000_000)
@@ -64,7 +65,7 @@ enum WidgetSnapshotWriter {
         #endif
     }
 
-    #if os(iOS)
+    #if os(iOS) || os(macOS)
     static func writeNow(dataManager: DataManager) {
         let now = Date()
         let calendar = Calendar.current

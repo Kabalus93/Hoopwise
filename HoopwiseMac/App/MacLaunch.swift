@@ -172,24 +172,33 @@ enum MacDebugOpen {
 enum MacOpenURL {
     static func handle(_ url: URL) {
         if url.scheme == AppRoute.scheme {
-            if let route = AppRoute(url: url) { open(route) }
+            if let route = AppRoute(url: url) {
+                open(route)
+            } else if url.host == "sessions" {
+                // The week widget, and Attention with nobody on it.
+                pendingPlace = .calendar
+                NotificationCenter.default.post(name: .macOpenPlace, object: nil)
+            }
             return
         }
         // A .hoopwise bundle opened from Finder, Mail or AirDrop.
         NotificationCenter.default.post(name: .hoopwiseBundleOpenRequest, object: nil, userInfo: ["url": url])
     }
 
-    /// Shows a route in the key main window, else in a window of its own.
+    /// A sidebar place a link asked for, until a main window shows it.
+    @MainActor static var pendingPlace: MacPlace?
+
+    /// Shows a route in the main window that was key last. Through AppRouter,
+    /// as Siri's are: a widget click or Spotlight result often LAUNCHES the
+    /// app, and the route has to wait for the window (24 Dec 2026).
     static func open(_ route: AppRoute) {
-        if let mac = MacRoute(route) {
-            NotificationCenter.default.post(name: .macOpenRoute, object: mac)
-        } else {
-            NotificationCenter.default.post(name: .macOpenAppRoute, object: route)
-        }
+        AppRouter.open(route)
     }
 }
 
 extension Notification.Name {
+    /// MacOpenURL.pendingPlace is waiting for a main window.
+    static let macOpenPlace = Notification.Name("macOpenPlace")
     /// Object: a MacRoute. The key main window shows it.
     static let macOpenRoute = Notification.Name("macOpenRoute")
     /// Object: an AppRoute a place shows (a class, a play, a coach…).

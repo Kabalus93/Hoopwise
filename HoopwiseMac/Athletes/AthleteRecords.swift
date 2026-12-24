@@ -47,9 +47,9 @@ struct AthleteGameShootingSection: View {
                                 RoundedRectangle(cornerRadius: 3)
                                     .fill(Color.accentColor.opacity(0.35 + 0.65 * share))
                                     .frame(width: 30, height: max(4, 48 * share))
-                                Text(g.date.formatted(.dateTime.day().month(.abbreviated))).font(.caption2).foregroundStyle(.tertiary)
+                                Text(g.date.shown(.dateTime.day().month(.abbreviated))).font(.caption2).foregroundStyle(.tertiary)
                             }
-                            .help("\(g.date.formatted(date: .abbreviated, time: .omitted)) · \(Int((share * 100).rounded()))%")
+                            .help("\(g.date.shown(date: .abbreviated, time: .omitted)) · \(Int((share * 100).rounded()))%")
                         }
                     }
                     .frame(height: 84, alignment: .bottom)
@@ -134,9 +134,9 @@ struct TeamPracticesRecordSheet: View {
             .padding(.horizontal, 20).padding(.vertical, 12)
             Divider()
             Table(rows, selection: $selection) {
-                TableColumn(tr("Date", "日期")) { r in Text(r.date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).year())) }
+                TableColumn(tr("Date", "日期")) { r in Text(r.date.shown(.dateTime.weekday(.abbreviated).day().month(.abbreviated).year())) }
                 TableColumn(tr("Team", "球队")) { r in Text(r.team) }
-                TableColumn(tr("Time", "时间")) { r in Text(r.date.formatted(date: .omitted, time: .shortened)).monospacedDigit() }
+                TableColumn(tr("Time", "时间")) { r in Text(r.date.shown(date: .omitted, time: .shortened)).monospacedDigit() }
                     .width(70)
                 TableColumn(tr("Mark", "考勤")) { r in
                     Text(r.mark).fontWeight(.semibold)

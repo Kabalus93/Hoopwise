@@ -72,9 +72,9 @@ struct CalendarPage: View {
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 ControlGroup {
-                    Button { step(-1) } label: { Image(systemName: "chevron.left") }.help(tr("Previous (⌘←)", "上一页（⌘←）"))
+                    Button { step(-1) } label: { Label(tr("Previous", "上一页"), systemImage: "chevron.left").labelStyle(.iconOnly) }.help(tr("Previous (⌘←)", "上一页（⌘←）"))
                     Button(tr("Today", "今天")) { day = cal.startOfDay(for: Date()) }.help(tr("Go to today (⌥⌘T)", "回到今天（⌥⌘T）"))
-                    Button { step(1) } label: { Image(systemName: "chevron.right") }.help(tr("Next (⌘→)", "下一页（⌘→）"))
+                    Button { step(1) } label: { Label(tr("Next", "下一页"), systemImage: "chevron.right").labelStyle(.iconOnly) }.help(tr("Next (⌘→)", "下一页（⌘→）"))
                 }
             }
             ToolbarItem(placement: .principal) {
@@ -145,9 +145,9 @@ struct CalendarPage: View {
 
     private var title: String {
         switch scale {
-        case .day: day.formatted(.dateTime.weekday(.wide).day().month(.wide).year())
-        case .week: weekDays.first.map { $0.formatted(.dateTime.month(.wide).year()) } ?? ""
-        case .month: day.formatted(.dateTime.month(.wide).year())
+        case .day: day.shown(.dateTime.weekday(.wide).day().month(.wide).year())
+        case .week: weekDays.first.map { $0.shown(.dateTime.month(.wide).year()) } ?? ""
+        case .month: day.shown(.dateTime.month(.wide).year())
         }
     }
 
@@ -212,7 +212,7 @@ struct CalendarPage: View {
         Button(tr("Open in New Window", "在新窗口中打开")) { open(s.id, newWindow: true) }
         Divider()
         Button(tr("Copy Details", "拷贝详情")) {
-            let text = "\(s.title)\n\(s.startTime.formatted(date: .complete, time: .shortened)) – \(s.endTime.formatted(date: .omitted, time: .shortened))"
+            let text = "\(s.title)\n\(s.startTime.shown(date: .complete, time: .shortened)) – \(s.endTime.shown(date: .omitted, time: .shortened))"
                 + (s.location.map { "\n\($0)" } ?? "")
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(text, forType: .string)
@@ -388,7 +388,7 @@ private struct TimeGrid: View {
                 Color.clear.frame(width: 52, height: 1)
                 ForEach(days, id: \.self) { d in
                     VStack(spacing: 0) {
-                        Text(d.formatted(.dateTime.weekday(.abbreviated))).font(.caption).foregroundStyle(.secondary)
+                        Text(d.shown(.dateTime.weekday(.abbreviated))).font(.caption).foregroundStyle(.secondary)
                         Text("\(cal.component(.day, from: d))")
                             .font(.title3.weight(cal.isDateInToday(d) ? .bold : .regular))
                             .foregroundStyle(cal.isDateInToday(d) ? Color.red : Color.primary)
@@ -500,12 +500,12 @@ private struct EventChip: View {
         HStack(alignment: .top, spacing: 4) {
             RoundedRectangle(cornerRadius: 1.5).fill(color).frame(width: 3)
             VStack(alignment: .leading, spacing: 0) {
-                Text(compact ? "\(session.startTime.formatted(date: .omitted, time: .shortened)) \(session.title)" : session.title)
+                Text(compact ? "\(session.startTime.shown(date: .omitted, time: .shortened)) \(session.title)" : session.title)
                     .font(.caption.weight(.medium)).lineLimit(compact ? 1 : 2)
                     .strikethrough(gone)
                 if !compact {
                     HStack(spacing: 4) {
-                        Text(session.startTime.formatted(date: .omitted, time: .shortened)).font(.caption2).foregroundStyle(.secondary)
+                        Text(session.startTime.shown(date: .omitted, time: .shortened)).font(.caption2).foregroundStyle(.secondary)
                             .lineLimit(1).minimumScaleFactor(0.8)
                         MacOrganizationTag(organization: data.organizationScope.of(session))
                     }
@@ -538,7 +538,7 @@ private struct SessionInspector: View {
                     Text(s.title).font(.title3.weight(.semibold)).textSelection(.enabled)
                     StatusPill(status: s.status)
                     Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 6) {
-                        row(tr("When", "时间"), "\(s.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))) · \(s.startTime.formatted(date: .omitted, time: .shortened)) – \(s.endTime.formatted(date: .omitted, time: .shortened))")
+                        row(tr("When", "时间"), "\(s.startTime.shown(.dateTime.weekday(.abbreviated).day().month(.abbreviated))) · \(s.startTime.shown(date: .omitted, time: .shortened)) – \(s.endTime.shown(date: .omitted, time: .shortened))")
                         if let place = s.location, !place.isEmpty { row(tr("Where", "地点"), place) }
                         if let program { row(tr("Class", "训练班"), program.name) }
                         if let phase = s.microCycleId.flatMap({ id in data.microCycles.first { $0.id == id } }) {

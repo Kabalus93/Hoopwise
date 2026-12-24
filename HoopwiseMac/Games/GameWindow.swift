@@ -39,6 +39,7 @@ struct GameWindow: View {
     @State private var frames: [UUID: CGRect] = [:]
     @State private var drag: (player: UUID, team: UUID, point: CGPoint)?
     @State private var draft = ScoreClipDraft()
+    @AppStorage(FilmInput.stepKey) private var scrubStep = 1.0
     @State private var correctingMark: FilmActionMark?
     @State private var choosingNext = false
     @State private var confirmReset = false
@@ -125,14 +126,33 @@ struct GameWindow: View {
             } else if live.isFilm {
                 GeometryReader { geo in
                     HStack(spacing: 0) {
-                        ScrollView {
-                            filmPane(live, height: geo.size.height).frame(maxWidth: .infinity, alignment: .top)
-                        }.scrollBounceBehavior(.basedOnSize)
+                        filmPane(live, height: geo.size.height)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                         Divider()
                         ScrollView {
-                            scoringBoard(live)
+                            VStack(spacing: 10) {
+                                scoringBoard(live)
+                                if let filmId, let film = data.studyFilm(filmId) {
+                                    if draft.range.isClosed {
+                                        ScoreClipEditor(filmId: filmId, playback: playback, game: live.game, draft: $draft)
+                                            .padding(.horizontal, 12)
+                                    } else if draft.range.isEmpty {
+                                        RecentFilmActions(live: live, film: film, playback: playback, draft: $draft)
+                                            .padding(.horizontal, 12)
+                                    }
+                                }
+                            }
+                            .padding(.bottom, 12)
+                            .frame(minHeight: geo.size.height, alignment: .top)
+                            .background { emptyCourt(live) }
                         }
-                        .frame(width: min(610, max(430, geo.size.width * 0.37)))
+                        .scrollBounceBehavior(.basedOnSize)
+                        .frame(width: min(660, max(430, geo.size.width * 0.34)))
+                    }
+                    .background {
+                        FilmControls { command, step in
+                            performFilmCommand(command, step: step, live: live)
+                        }
                     }
                 }
             } else {
@@ -142,6 +162,7 @@ struct GameWindow: View {
             Divider()
             footer(live)
         }
+        .background { emptyCourt(live) }
         .focusable()
         .focusEffectDisabled()
         .focused($focused)
@@ -179,6 +200,12 @@ struct GameWindow: View {
         } message: {
             Text(tr("The game and all its stats are removed. This can't be undone.", "这场比赛和它的所有数据都会删除，无法恢复。"))
         }
+    }
+
+    // Behind the cards so the tap that records a miss cannot cancel it too.
+    private func emptyCourt(_ live: MacLiveGame) -> some View {
+        Color.clear.contentShape(Rectangle())
+            .onTapGesture { live.closeRebound() }
     }
 
     private func scoringBoard(_ live: MacLiveGame) -> some View {
@@ -260,16 +287,12 @@ struct GameWindow: View {
                     VStack(spacing: 10) {
                         CoachingPlayer(playback: playback, marks: marks + (film.game?.sequence?.joins ?? []), scoringRange: draft.range)
                         ScoringFilmTools(film: film, playback: playback, draft: $draft, selected: selected)
+                            .fixedSize(horizontal: false, vertical: true)
                         if let stored = live.filmStored, playback.duration > 0 {
                             ScoringTracks(film: film, game: stored, playback: playback, draft: $draft,
                                           height: height, correct: { correctingMark = $0 }) { target in
                                 openWindow(id: FilmWindow.id, value: target)
-                            }
-                        }
-                        if draft.range.isClosed {
-                            ScoreClipEditor(filmId: filmId, playback: playback, game: live.game, draft: $draft)
-                        } else if draft.range.isEmpty {
-                            RecentFilmActions(live: live, film: film, playback: playback, draft: $draft)
+                            }.fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }
@@ -290,6 +313,77 @@ struct GameWindow: View {
         .padding(.bottom, 10)
         .padding(.horizontal, 14).padding(.top, 10)
         .accessibilityIdentifier("filmScore.player")
+    }
+
+    private func performFilmCommand(_ command: FilmCommand, step: Double, live: MacLiveGame) {
+        if command == .cancel {
+            awaitingAssist = false
+            selected = nil
+            live.closeRebound()
+            return
+        }
+        guard playback.duration > 0, let filmId, let film = data.studyFilm(filmId) else { return }
+        let now = playback.time
+        func seek(_ target: Double) {
+            draft.previewEnd = nil
+            playback.clearLoop()
+            playback.seek(to: target)
+            live.setFilmTime(playback.time)
+        }
+        switch command {
+        case .off, .cancel: break
+        case .play: playback.toggle()
+        case .markIn, .markOut:
+            draft.mark(command == .markIn, playback: playback, selected: selected)
+        case .slow:
+            playback.setSpeed(playback.speed == 1 ? 0.5 : 1)
+        case .back, .forward:
+            seek(now + (command == .back ? -step : step))
+        case .replay:
+            seek(max(0, now - 8))
+            playback.play()
+        case .previous, .next:
+            guard let stored = live.filmStored, let record = stored.film else { return }
+            let stats = (stored.events ?? []).map { FilmScoring.time(of: $0, in: record) }
+            let cuts = film.cuts.filter { !$0.isAuto }.map(\.start)
+            guard let target = FilmCommand.adjacent(stats + cuts, from: now, forward: command == .next,
+                                                    duration: playback.duration) else {
+                draft.feedback = command == .next ? tr("No later action", "没有下一条记录") : tr("No earlier action", "没有上一条记录")
+                return
+            }
+            draft.feedback = ""
+            playback.pause()
+            seek(target)
+        case .highlight, .observation:
+            guard draft.range.isEmpty else {
+                draft.feedback = tr("Save or clear the current clip first", "请先保存或清除当前片段")
+                return
+            }
+            let range = FilmDeskRange(inPoint: max(0, now - 10), outPoint: now)
+            guard range.valid(duration: playback.duration) != nil else {
+                draft.feedback = tr("Play more footage first", "请先播放一段录像")
+                return
+            }
+            let player = selected.flatMap { teamOf($0, live) == nil ? nil : $0 }
+            let clip = ScoreClipDraft(range: range, player: player, kind: command == .observation ? .observation : nil)
+            guard command == .highlight, let player else {
+                playback.pause()
+                draft = clip
+                return
+            }
+            if film.cuts.contains(where: { !$0.isAuto && $0.review == nil && $0.players == [player] &&
+                abs($0.end - now) < playback.frame && abs($0.start - max(0, now - 10)) < playback.frame }) {
+                draft.feedback = tr("Already saved", "已保存") + " · " + data.shortName(player)
+                return
+            }
+            if clip.persist(in: filmId, duration: playback.duration, data: data) {
+                draft.feedback = tr("Saved", "已保存") + " · " + data.shortName(player)
+            } else {
+                playback.pause()
+                draft = clip
+                draft.feedback = tr("Could not save clip", "保存失败")
+            }
+        }
     }
 
     // MARK: Pointer and chips
@@ -360,29 +454,15 @@ struct GameWindow: View {
     }
 
     private func key(_ press: KeyPress, _ live: MacLiveGame) -> KeyPress.Result {
-        let arrow = press.key == .leftArrow || press.key == .rightArrow
-        // Only scrubbing repeats. Holding a player or stat key must never log extra events.
-        guard press.phase == .down || (arrow && live.isFilm) else { return .ignored }
+        // Playback shortcuts are handled by FilmControls in the film pane.
+        guard press.phase == .down else { return .ignored }
         guard press.modifiers.subtracting([.shift, .numericPad]).isEmpty else { return .ignored }
         guard !(NSApp.keyWindow?.firstResponder is NSTextView) else { return .ignored }
         if live.isFilm {
             guard !(live.game.status == .completed && (showsRecap ?? true)) else { return .ignored }
-            if arrow {
-                guard playback.duration > 0 else { return .ignored }
-                let seconds = press.modifiers.contains(.shift) ? 5.0 : 1.0
-                draft.previewEnd = nil
-                playback.clearLoop()
-                playback.seek(to: playback.time + (press.key == .leftArrow ? -seconds : seconds))
-                live.setFilmTime(playback.time)
-                return .handled
-            }
             live.setFilmTime(playback.time)
             switch press.characters.lowercased() {
-            case " ": playback.toggle(); return .handled
             case "c": live.toggleClock(); return .handled
-            case "i", "o":
-                draft.mark(press.characters.lowercased() == "i", playback: playback, selected: selected)
-                return .handled
             case ",": playback.step(-1); return .handled
             case ".": playback.step(1); return .handled
             default: break
@@ -398,8 +478,6 @@ struct GameWindow: View {
                 a.assistId = hit.player
                 live.log(a)
                 awaitingAssist = false
-            } else if live.reboundOpen, selected == nil || selected == hit.player {
-                selected = hit.player
             } else {
                 selected = hit.player
             }
@@ -417,7 +495,7 @@ struct GameWindow: View {
         case "b": live.log(GameStatAction(playerId: player, teamId: team, kind: .block))
         case "t": live.log(GameStatAction(playerId: player, teamId: team, kind: .turnover))
         case "f": live.log(GameStatAction(playerId: player, teamId: team, kind: .foul))
-        case "a": awaitingAssist = true
+        case "a": live.closeRebound(); awaitingAssist = true
         default: return .ignored
         }
         return .handled
@@ -444,7 +522,7 @@ struct GameWindow: View {
                     Text(tr("\(live.name(s)) scores · type the passer's number (Esc cancels)", "\(live.name(s)) 得分 · 输入传球人的号码（Esc 取消）"))
                         .foregroundStyle(Color.accentColor)
                 } else if live.reboundOpen {
-                    Text(tr("Rebound? Click the player who got it (or type their number, then R)", "篮板？点击抢到的球员（或输入号码再按 R）"))
+                    Text(tr("Rebound? Click a player or type their number then R · Esc to dismiss", "篮板？点击球员或输入号码再按 R · Esc 取消"))
                         .foregroundStyle(.orange)
                 } else if let s = selected {
                     Text(tr("\(live.name(s)) · ⏎ basket  M miss  R reb  A assist  S steal  B block  T turnover  F foul",
@@ -455,8 +533,8 @@ struct GameWindow: View {
                 } else if let m = live.message {
                     Text(m)
                 } else if live.isFilm {
-                    Text(tr("Space  Play / pause    ← →  1s    Shift + ← →  5s    , / .  Frame    I / O  In / Out    C  Clock",
-                            "空格 播放或暂停 · ← → 1秒 · Shift + ← → 5秒 · , / . 逐帧 · I / O 入点和出点 · C 比赛计时"))
+                    Text(tr("Space  Play / pause    ← →  \(scrubStep.formatted())s    Shift + ← →  5s    , / .  Frame    I / O  In / Out    C  Clock",
+                            "空格 播放或暂停 · ← → \(scrubStep.formatted())秒 · Shift + ← → 5秒 · , / . 逐帧 · I / O 入点和出点 · C 比赛计时"))
                         .foregroundStyle(.secondary)
                 } else if let last = live.game.events?.last {
                     Text(live.describe(last)).foregroundStyle(.secondary)
@@ -469,6 +547,9 @@ struct GameWindow: View {
             .lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityIdentifier("live.last")
+            if live.reboundOpen {
+                Button(tr("No rebound", "不记篮板")) { live.closeRebound() }
+            }
             Button(tr("History", "记录")) { historyShown = true }
                 .disabled((live.game.events ?? []).isEmpty)
             Button { live.undo() } label: { Label(tr("Undo", "撤销"), systemImage: "arrow.uturn.backward") }
@@ -671,6 +752,7 @@ private struct Scoreboard: View {
         HStack(spacing: 6) {
             ForEach(1...3, id: \.self) { v in
                 Button {
+                    live.closeRebound()
                     live.basketValue = v
                 } label: {
                     Text("+\(v)").font(.headline).frame(width: live.isFilm ? 36 : 46, height: 26)

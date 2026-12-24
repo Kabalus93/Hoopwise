@@ -136,7 +136,7 @@ struct ManagePhasesSheet: View {
     private func dates(_ p: MicroCycle) -> String {
         let weeks = tr("\(p.durationWeeks) wk", "\(p.durationWeeks) 周")
         guard let s = p.startDate, let e = p.endDate else { return weeks }
-        return "\(s.formatted(.dateTime.month(.abbreviated).day())) – \(e.formatted(.dateTime.month(.abbreviated).day())) · \(weeks)"
+        return "\(s.shown(.dateTime.month(.abbreviated).day())) – \(e.shown(.dateTime.month(.abbreviated).day())) · \(weeks)"
     }
 
     private func move(from source: IndexSet, to destination: Int) {

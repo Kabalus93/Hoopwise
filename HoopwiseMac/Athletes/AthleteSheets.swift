@@ -70,7 +70,7 @@ struct StudentVersionsSheet: View {
                 List(versions) { v in
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(v.createdAt.formatted(date: .abbreviated, time: .shortened))
+                            Text(v.createdAt.shown(date: .abbreviated, time: .shortened))
                             Text(reason(v)).font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()

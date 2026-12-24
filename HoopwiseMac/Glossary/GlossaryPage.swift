@@ -21,10 +21,13 @@ struct GlossaryPage: View {
     private var located: Lexicon.Located? { lexicon.all.first { $0.id == entryId } }
 
     var body: some View {
+        GeometryReader { geo in
+        // The two lists give way in a narrow window so the term keeps room.
+        let wide = geo.size.width >= 900
         HStack(spacing: 0) {
-            sectionsColumn.frame(width: 240)
+            sectionsColumn.frame(width: wide ? 240 : 180)
             Divider()
-            termsColumn.frame(width: 320)
+            termsColumn.frame(width: wide ? 320 : 230)
             Divider()
             Group {
                 if let located {
@@ -38,6 +41,7 @@ struct GlossaryPage: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        }
         .takingOpen(model) { route in
             guard case .lexicon(let stable) = route else { return false }
             if let item = lexicon.located(stableId: stable) { query = ""; open(item) }
@@ -47,9 +51,10 @@ struct GlossaryPage: View {
         .searchable(text: $query, placement: .toolbar, prompt: Text(tr("Search all terms", "搜索全部术语")))
         .toolbar {
             ToolbarItem(placement: .navigation) {
-                Button { goBack() } label: { Label(tr("Back", "后退"), systemImage: "chevron.backward") }
-                    .disabled(history.isEmpty)
-                    .help(tr("The term before", "上一个术语"))
+                if !history.isEmpty {
+                    Button { goBack() } label: { Label(tr("Previous Term", "上一个术语"), systemImage: "arrow.uturn.backward").labelStyle(.titleAndIcon) }
+                        .help(tr("The term before", "上一个术语"))
+                }
             }
             ToolbarItem(placement: .primaryAction) {
                 Button { showingSources = true } label: { Label(tr("Sources", "来源"), systemImage: "books.vertical") }

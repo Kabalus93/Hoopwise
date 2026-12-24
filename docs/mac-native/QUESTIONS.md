@@ -110,6 +110,7 @@ keeping the design. If you have a Mac-specific icon in mind, send it.
 **Q17. Desktop widgets.**
 Recommended: not in this rebuild (the Catalyst app has none, so it isn't
 parity). They can follow once the app is done.
+(Built 24 Dec 2026 — CLAUDE.md, "Mac desktop widgets".)
 
 ## Ledger lines to drop or merge
 

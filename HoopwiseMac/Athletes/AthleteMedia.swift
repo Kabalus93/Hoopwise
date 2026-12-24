@@ -306,7 +306,7 @@ struct AthleteMediaGrid: View {
                             }
                             .overlay(alignment: .bottomLeading) {
                                 if let date = entry.takenAt {
-                                    Text(date.formatted(.dateTime.day().month(.abbreviated)))
+                                    Text(date.shown(.dateTime.day().month(.abbreviated)))
                                         .font(.caption2).foregroundStyle(.white).padding(4)
                                         .shadow(radius: 2)
                                 }
@@ -349,7 +349,7 @@ struct AthleteMediaGrid: View {
         guard let id = group.sessionId, let session = data.sessionEvents.first(where: { $0.id == id }) else {
             return tr("Added by hand", "手动添加")
         }
-        return session.title + " · " + session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+        return session.title + " · " + session.startTime.shown(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
     }
 }
 
@@ -437,7 +437,7 @@ struct VaultItemPage: View {
             HStack(spacing: 10) {
                 Text(isVideo ? tr("Video", "视频") : tr("Photo", "照片")).font(.headline)
                 if let date = entry.takenAt {
-                    Text(date.formatted(date: .abbreviated, time: .shortened) + (isVideo ? " · " + VideoTime.text(asset?.duration ?? 0) : ""))
+                    Text(date.shown(date: .abbreviated, time: .shortened) + (isVideo ? " · " + VideoTime.text(asset?.duration ?? 0) : ""))
                         .foregroundStyle(.secondary)
                 }
                 Spacer()

@@ -80,7 +80,7 @@ struct TodayPage: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(greeting).font(.mac(.largeTitle))
-            Text(Date().formatted(.dateTime.weekday(.wide).day().month(.wide).year()))
+            Text(Date().shown(.dateTime.weekday(.wide).day().month(.wide).year()))
                 .foregroundStyle(.secondary)
         }
     }
@@ -102,7 +102,7 @@ struct TodayPage: View {
             ForEach(todaysSessions) { s in
                 Button { selection = .session(s.id) } label: {
                     HStack(spacing: 10) {
-                        Text(s.startTime.formatted(date: .omitted, time: .shortened)).monospacedDigit()
+                        Text(s.startTime.shown(date: .omitted, time: .shortened)).monospacedDigit()
                             .foregroundStyle(.secondary).frame(width: 70, alignment: .leading)
                         Text(s.title).strikethrough(SessionLifecycle.didNotHappen(s))
                         Spacer()
@@ -169,16 +169,16 @@ private struct NowNextCard: View {
                 }
                 Text(session.title).font(.mac(.title))
                 HStack(spacing: 12) {
-                    Label("\(session.startTime.formatted(.dateTime.weekday(.abbreviated).hour().minute())) – \(session.endTime.formatted(date: .omitted, time: .shortened))",
+                    Label("\(session.startTime.shown(.dateTime.weekday(.abbreviated).hour().minute())) – \(session.endTime.shown(date: .omitted, time: .shortened))",
                           systemImage: "clock")
                     if let venue = session.location, !venue.isEmpty { Label(venue, systemImage: "mappin.and.ellipse") }
                 }
                 .foregroundStyle(.secondary)
                 HStack {
                     if !expected.isEmpty {
-                        ProgressView(value: Double(marked), total: Double(expected.count)).frame(width: 160)
+                        ProgressView(value: Double(marked), total: Double(expected.count)).frame(minWidth: 40, maxWidth: 160)
                         Text(tr("\(marked) of \(expected.count) marked", "已记录 \(marked)/\(expected.count)"))
-                            .monospacedDigit().foregroundStyle(.secondary)
+                            .monospacedDigit().foregroundStyle(.secondary).lineLimit(1).fixedSize()
                     }
                     Spacer()
                     Button(tr("Open", "打开")) { open(session.id) }
@@ -188,7 +188,7 @@ private struct NowNextCard: View {
             }
         }
         .padding(16)
-        .background(Color.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
+        .background(Color.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
         .contentShape(Rectangle())
         .onTapGesture { selection = .session(session.id) }
         .contextMenu {
@@ -447,7 +447,10 @@ private struct TodaysAthletesSection: View {
         let athletes = data.students.filter { ids.contains($0.id) }.sorted { $0.primaryDisplayName < $1.primaryDisplayName }
         if !athletes.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                TodayHeading(tr("Today's Athletes · \(athletes.count)", "今天的学员 · \(athletes.count)"))
+                // The session in the card above, which may be tomorrow's or later.
+                let today = Calendar.current.isDateInToday(session.startTime)
+                TodayHeading(today ? tr("Today's Athletes · \(athletes.count)", "今天的学员 · \(athletes.count)")
+                                   : tr("Next Session's Athletes · \(athletes.count)", "下节课的学员 · \(athletes.count)"))
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 64), spacing: 10)], alignment: .leading, spacing: 10) {
                     ForEach(athletes) { s in
                         VStack(spacing: 4) {
@@ -539,7 +542,7 @@ private struct PinnedTeamsSection: View {
         guard let s = data.sessionEvents
             .filter({ $0.curriculum.teamId == team.id && $0.startTime > now && !SessionLifecycle.didNotHappen($0) })
             .min(by: { $0.startTime < $1.startTime }) else { return tr("Nothing scheduled", "没有安排") }
-        return "\(s.title) · \(s.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()))"
+        return "\(s.title) · \(s.startTime.shown(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()))"
     }
 }
 
@@ -562,8 +565,9 @@ private struct TodayInspector: View {
                 case .athlete(let id):
                     if let a = data.students.first(where: { $0.id == id }) { athlete(a) }
                 case nil:
-                    Text(tr("Select a session or an athlete to see it here.", "选择一节课或一名学员，在这里查看。"))
-                        .foregroundStyle(.secondary)
+                    ContentUnavailableView(tr("Nothing Selected", "未选择"), systemImage: "sidebar.trailing",
+                                           description: Text(tr("Select a session or an athlete to see it here.", "选择一节课或一名学员，在这里查看。")))
+                        .padding(.top, 80)
                 }
             }
             .padding(16)
@@ -577,7 +581,7 @@ private struct TodayInspector: View {
         let present = expected.filter { s.attendanceMark(for: $0) == .present }.count
         return VStack(alignment: .leading, spacing: 10) {
             Text(s.title).font(.mac(.title2))
-            Text(s.startTime.formatted(.dateTime.weekday(.wide).day().month().hour().minute()))
+            Text(s.startTime.shown(.dateTime.weekday(.wide).day().month().hour().minute()))
                 .foregroundStyle(.secondary)
             if let venue = s.location, !venue.isEmpty { Label(venue, systemImage: "mappin.and.ellipse") }
             Label(s.status.title, systemImage: "circle.dashed")

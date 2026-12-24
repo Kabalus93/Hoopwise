@@ -195,7 +195,7 @@ private struct RailSchedule: View {
                     HStack(spacing:6) {
                         Text(day(session.startTime)).font(.system(size:11,weight:.semibold))
                         Spacer()
-                        Text(session.startTime.formatted(.dateTime.month(.abbreviated).day()))
+                        Text(session.startTime.shown(.dateTime.month(.abbreviated).day()))
                             .font(.system(size:10,weight:.regular))
                     }
                     .foregroundStyle(.secondary).padding(.horizontal,10).padding(.top,7).padding(.bottom,2)
@@ -222,7 +222,7 @@ private struct RailSchedule: View {
     private func day(_ date:Date) -> String {
         if Calendar.current.isDateInToday(date) { return tr("Today","今天") }
         if Calendar.current.isDateInTomorrow(date) { return tr("Tomorrow","明天") }
-        return date.formatted(.dateTime.weekday(.wide))
+        return date.shown(.dateTime.weekday(.wide))
     }
 }
 
@@ -254,7 +254,7 @@ struct UpNextRow: View {
         .accessibilityElement(children:.combine)
         .accessibilityAddTraits(selected ? [.isButton,.isSelected] : .isButton)
         .accessibilityAction { action() }
-        .help(session.title + " · " + session.startTime.formatted(date:.abbreviated,time:.shortened))
+        .help(session.title + " · " + session.startTime.shown(date:.abbreviated,time:.shortened))
     }
 }
 

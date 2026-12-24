@@ -195,7 +195,7 @@ struct ContractTermsSheet: View {
                 HStack {
                     Text(money(p.amount)).monospacedDigit()
                     Spacer()
-                    Text(p.date.formatted(date: .abbreviated, time: .omitted)).foregroundStyle(.secondary)
+                    Text(p.date.shown(date: .abbreviated, time: .omitted)).foregroundStyle(.secondary)
                     Button { terms.payments.removeAll { $0.id == p.id } } label: { Image(systemName: "minus.circle") }
                         .buttonStyle(.borderless)
                         .help(tr("Remove this payment", "删除这笔付款"))

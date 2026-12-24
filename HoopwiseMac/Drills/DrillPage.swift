@@ -49,9 +49,16 @@ struct DrillPage: View {
                         }
                         drawings(drill)
                         if !drill.localizedDescription.isEmpty || editingDescription { descriptionCard(drill) }
-                        HStack(alignment: .top, spacing: 18) {
-                            developsCard(drill)
-                            preferenceCard(drill)
+                        // Side by side when the skill graph keeps its room, else one over the other.
+                        ViewThatFits(in: .horizontal) {
+                            HStack(alignment: .top, spacing: 18) {
+                                developsCard(drill).frame(minWidth: 320, idealWidth: 320, maxWidth: .infinity)
+                                preferenceCard(drill).frame(width: 300)
+                            }
+                            VStack(alignment: .leading, spacing: 18) {
+                                developsCard(drill)
+                                preferenceCard(drill)
+                            }
                         }
                         if let tracking = drill.tracking { trackingCard(tracking) }
                         seriesCard(drill)
@@ -132,11 +139,16 @@ struct DrillPage: View {
             } else if zh, drill.name != drill.localizedName {
                 Text(drill.name).font(.title3).foregroundStyle(.white.opacity(0.8))
             }
-            HStack(spacing: 8) {
-                pill(entry?.type.icon ?? drill.category.icon, entry?.type.title ?? drill.localizedCategory)
-                pill("clock", drill.localizedDuration)
-                pill("person.2", drill.localizedPlayerRange)
-                if entry == nil { pill("chart.bar", drill.localizedDifficulty) }
+            let kind = pill(entry?.type.icon ?? drill.category.icon, entry?.type.title ?? drill.localizedCategory)
+            let time = pill("clock", drill.localizedDuration)
+            let players = pill("person.2", drill.localizedPlayerRange)
+            let level = entry == nil ? pill("chart.bar", drill.localizedDifficulty) : nil
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { kind; time; players; level }
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 8) { kind; time }
+                    HStack(spacing: 8) { players; level }
+                }
             }
             .padding(.top, 4)
         }
@@ -157,6 +169,7 @@ struct DrillPage: View {
         Label(text, systemImage: icon)
             .font(.caption.weight(.semibold))
             .foregroundStyle(.white)
+            .lineLimit(1).fixedSize()
             .padding(.horizontal, 10).padding(.vertical, 4)
             .background(Capsule().fill(.black.opacity(0.3)))
     }
@@ -319,7 +332,6 @@ struct DrillPage: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
-        .frame(width: 300)
     }
 
     private func trackingCard(_ t: TrackDefinition) -> some View {

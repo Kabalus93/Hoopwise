@@ -99,7 +99,9 @@ struct CoachingPlayer: View {
                     }
                     .accessibilityIdentifier("clip.player.picture")
             }
-            .aspectRatio(16 / 9, contentMode: .fit)
+            // The scoring pane has a finite height. Give the surface the space
+            // remaining after the controls and tracks. AVPlayerLayer fits the frame.
+            .modifier(CoachingSurfaceSize(scoring: scoringRange != nil))
             .clipShape(RoundedRectangle(cornerRadius: 8))
 
             ScrubBar(playback: playback, marks: marks, selection: scoringRange)
@@ -233,6 +235,18 @@ private struct ScrubBar: View {
         .accessibilityAdjustableAction { direction in
             let step = max(playback.frame, (playback.window.upperBound - playback.window.lowerBound) / 20)
             playback.seek(to: playback.time + (direction == .increment ? step : -step))
+        }
+    }
+}
+
+private struct CoachingSurfaceSize: ViewModifier {
+    let scoring: Bool
+
+    func body(content: Content) -> some View {
+        if scoring {
+            content.frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            content.aspectRatio(16 / 9, contentMode: .fit)
         }
     }
 }

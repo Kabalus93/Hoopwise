@@ -148,41 +148,59 @@ struct AthleteHeader: View {
                     Text(second).font(.title3).foregroundStyle(.secondary).textSelection(.enabled)
                 }
                 if !subtitle.isEmpty { Text(subtitle).foregroundStyle(.secondary) }
-                HStack(spacing: 8) {
-                    Button { sheet = .level(student.id) } label: {
-                        if let tier = data.skillTier(for: student.id) {
-                            pill(Color(hex: tier.hex), tier.title(chinese: zh))
-                        } else {
-                            pill(Color.secondary.opacity(0.5), tr("No level yet", "暂无水平"))
-                        }
+                // One line when it fits; the focus drops under it in a narrow window.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) { levelButton; badgeMenu; focusLabel.fixedSize() }
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 8) { levelButton; badgeMenu }
+                        focusLabel
                     }
-                    .buttonStyle(.plain)
-                    .help(tr("Level in the class — for you, never on anything shared. Click for the path to the next level.",
-                             "在班里的水平——只给教练看，不会出现在分享内容里。点击查看如何升到下一级。"))
-                    .accessibilityIdentifier("athlete.levelMark")
-                    badgeMenu
-                    let focus = data.athleteFocus(student.id)
-                    if !focus.isEmpty {
-                        Label(focus.map { $0.title(chinese: zh) }.joined(separator: ", "), systemImage: "scope")
-                            .font(.callout).foregroundStyle(.orange).lineLimit(1)
-                            .accessibilityIdentifier("athlete.focus")
-                    }
+                    VStack(alignment: .leading, spacing: 6) { levelButton; badgeMenu; focusLabel }
                 }
                 .padding(.top, 2)
             }
+            .layoutPriority(1)
             Spacer(minLength: 0)
-            Menu {
-                Button(tr("Player Card…", "球员卡…")) { sheet = .playerCard(student.id) }
-                Button(tr("Progress Report…", "成长报告…")) { sheet = .report(student.id) }
-                Button(tr("Make a Post…", "制作图片…")) { sheet = .post(student.id) }
-            } label: {
-                Label(tr("Share", "分享"), systemImage: "square.and.arrow.up")
-            }
-            .menuStyle(.borderlessButton)
-            .fixedSize()
-            .help(tr("Their player card, a progress report for the family, or a post", "球员卡、给家长的成长报告，或一张图片"))
-            .accessibilityIdentifier("athlete.share")
+            shareMenu
         }
+    }
+
+    private var levelButton: some View {
+        Button { sheet = .level(student.id) } label: {
+            if let tier = data.skillTier(for: student.id) {
+                pill(Color(hex: tier.hex), tier.title(chinese: zh))
+            } else {
+                pill(Color.secondary.opacity(0.5), tr("No level yet", "暂无水平"))
+            }
+        }
+        .buttonStyle(.plain)
+        .help(tr("Level in the class — for you, never on anything shared. Click for the path to the next level.",
+                 "在班里的水平——只给教练看，不会出现在分享内容里。点击查看如何升到下一级。"))
+        .accessibilityIdentifier("athlete.levelMark")
+    }
+
+    @ViewBuilder
+    private var focusLabel: some View {
+        let focus = data.athleteFocus(student.id)
+        if !focus.isEmpty {
+            Label(focus.map { $0.title(chinese: zh) }.joined(separator: ", "), systemImage: "scope")
+                .font(.callout).foregroundStyle(.orange).lineLimit(1)
+                .accessibilityIdentifier("athlete.focus")
+        }
+    }
+
+    private var shareMenu: some View {
+        Menu {
+            Button(tr("Player Card…", "球员卡…")) { sheet = .playerCard(student.id) }
+            Button(tr("Progress Report…", "成长报告…")) { sheet = .report(student.id) }
+            Button(tr("Make a Post…", "制作图片…")) { sheet = .post(student.id) }
+        } label: {
+            Label(tr("Share", "分享"), systemImage: "square.and.arrow.up")
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .help(tr("Their player card, a progress report for the family, or a post", "球员卡、给家长的成长报告，或一张图片"))
+        .accessibilityIdentifier("athlete.share")
     }
 
     private var subtitle: String {
@@ -195,8 +213,9 @@ struct AthleteHeader: View {
     private func pill(_ colour: Color, _ text: String) -> some View {
         HStack(spacing: 6) {
             Circle().fill(colour).frame(width: 8, height: 8)
-            Text(text).font(.callout)
+            Text(text).font(.callout).lineLimit(1)
         }
+        .fixedSize()
         .padding(.horizontal, 9).padding(.vertical, 4)
         .background(Color.secondary.opacity(0.12), in: Capsule())
     }
@@ -247,25 +266,48 @@ struct AthleteFigures: View {
         let report = GameStatsReport.player(student.id, sessions: data.sessionEvents)
         let line = data.headlineLine(for: student.id)
         let games = report.recent.reversed().prefix(10)
-        HStack(spacing: 0) {
-            figure(tr("Attendance", "出勤"), totals.rate.map { "\($0)%" } ?? "—", id: "attendance")
-            divider
-            figure(tr("Sessions Left", "剩余课时"), left(line), tint: (line?.needsRenewal ?? false) ? .orange : nil, id: "left")
-            divider
-            figure("PPG", per(report, .points), spark: games.map { Double($0.line.points) }, id: "ppg")
-            divider
-            figure("RPG", per(report, .rebounds), spark: games.map { Double($0.line.rebounds) }, id: "rpg")
-            divider
-            figure("APG", per(report, .assists), spark: games.map { Double($0.line.assists) }, id: "apg")
-            divider
-            figure(tr("Games", "比赛"), report.games > 0 ? "\(report.games)" : "—", id: "games")
-            divider
-            figure(tr("Rating", "评分"), data.player(for: student.id)?.skills.ratedAverage.map { String(format: "%.1f", $0) } ?? "—", id: "rating")
+        // One row when every label is readable, else the averages under the rest.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 0) {
+                recordFigures(totals, line)
+                divider
+                gameFigures(report, Array(games))
+                divider
+                summaryFigures(report)
+            }
+            .frame(minWidth: 560)
+            VStack(spacing: 12) {
+                HStack(spacing: 0) { recordFigures(totals, line); divider; summaryFigures(report) }
+                HStack(spacing: 0) { gameFigures(report, Array(games)) }
+            }
         }
         .padding(.vertical, 12)
         .background(Color.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("athlete.figures")
+    }
+
+    @ViewBuilder
+    private func recordFigures(_ totals: AthleteAttendance.Totals, _ line: ContractStanding.Line?) -> some View {
+        figure(tr("Attendance", "出勤"), totals.rate.map { "\($0)%" } ?? "—", id: "attendance")
+        divider
+        figure(tr("Sessions Left", "剩余课时"), left(line), tint: (line?.needsRenewal ?? false) ? .orange : nil, id: "left")
+    }
+
+    @ViewBuilder
+    private func summaryFigures(_ report: GameStatsReport.PlayerReport) -> some View {
+        figure(tr("Games", "比赛"), report.games > 0 ? "\(report.games)" : "—", id: "games")
+        divider
+        figure(tr("Rating", "评分"), data.player(for: student.id)?.skills.ratedAverage.map { String(format: "%.1f", $0) } ?? "—", id: "rating")
+    }
+
+    @ViewBuilder
+    private func gameFigures(_ report: GameStatsReport.PlayerReport, _ games: [GameStatsReport.PlayerGame]) -> some View {
+        figure("PPG", per(report, .points), spark: games.map { Double($0.line.points) }, id: "ppg")
+        divider
+        figure("RPG", per(report, .rebounds), spark: games.map { Double($0.line.rebounds) }, id: "rpg")
+        divider
+        figure("APG", per(report, .assists), spark: games.map { Double($0.line.assists) }, id: "apg")
     }
 
     private var divider: some View { Divider().frame(height: 44) }
@@ -289,6 +331,7 @@ struct AthleteFigures: View {
                 .lineLimit(1).minimumScaleFactor(0.6)
             Sparkline(values: spark).frame(maxWidth: 54).frame(height: 12).opacity(spark.count >= 2 ? 1 : 0)
         }
+        .padding(.horizontal, 5)
         .frame(minWidth: 0, maxWidth: .infinity)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("athlete.figure.\(id)")
@@ -474,8 +517,8 @@ struct AthleteSkillsSection: View {
                     }
                 }
                 if let last = skills.history.last?.date {
-                    Text(tr("\(skills.history.count) evaluations · latest \(last.formatted(date: .abbreviated, time: .omitted))",
-                            "共 \(skills.history.count) 次评估 · 最近 \(last.formatted(date: .abbreviated, time: .omitted))"))
+                    Text(tr("\(skills.history.count) evaluations · latest \(last.shown(date: .abbreviated, time: .omitted))",
+                            "共 \(skills.history.count) 次评估 · 最近 \(last.shown(date: .abbreviated, time: .omitted))"))
                         .font(.caption).foregroundStyle(.secondary)
                 }
             } else {
@@ -559,7 +602,7 @@ private struct AthleteGamesSection: View {
                     Divider().gridCellUnsizedAxes(.horizontal)
                     ForEach(report.recent.prefix(10)) { g in
                         GridRow {
-                            Text(g.date.formatted(.dateTime.day().month(.abbreviated))) + Text(" · G\(g.game.gameNumber)").foregroundStyle(.secondary)
+                            Text(g.date.shown(.dateTime.day().month(.abbreviated))) + Text(" · G\(g.game.gameNumber)").foregroundStyle(.secondary)
                             Text(g.won.map { $0 ? tr("Won", "胜") : tr("Lost", "负") } ?? "—")
                                 .foregroundStyle(g.won == true ? Color.green : Color.secondary)
                             Text("\(g.line.points)"); Text("\(g.line.rebounds)"); Text("\(g.line.assists)")
@@ -642,7 +685,7 @@ private struct AthleteAttendanceSection: View {
     private func row(_ entry: AthleteAttendance.Entry) -> some View {
         HStack(spacing: 10) {
             Image(systemName: entry.mark.icon).foregroundStyle(entry.mark.tint).frame(width: 18)
-            Text(entry.session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).year()))
+            Text(entry.session.startTime.shown(.dateTime.weekday(.abbreviated).day().month(.abbreviated).year()))
                 .monospacedDigit().lineLimit(1).frame(width: 130, alignment: .leading)
             Text(entry.session.title).lineLimit(1)
             if entry.session.curriculum.bonus == true {
@@ -701,7 +744,7 @@ struct AthleteRemindersSection: View {
                         .accessibilityLabel(tr("Done", "完成"))
                         VStack(alignment: .leading, spacing: 1) {
                             Text(r.title)
-                            Text(r.dueDate.formatted(date: .abbreviated, time: .shortened)
+                            Text(r.dueDate.shown(date: .abbreviated, time: .shortened)
                                  + (data.reminderSource(r).map { " · \($0)" } ?? ""))
                                 .font(.caption)
                                 .foregroundStyle(r.dueDate < Date() ? Color.red : Color.secondary)
@@ -766,7 +809,7 @@ struct AthleteFamilySection: View {
                         Text(c.type.title(chinese: zh)).frame(width: 130, alignment: .leading)
                         Text(c.notes ?? "").foregroundStyle(.secondary).lineLimit(2)
                         Spacer()
-                        Text(c.date.formatted(date: .abbreviated, time: .omitted)).foregroundStyle(.secondary).monospacedDigit()
+                        Text(c.date.shown(date: .abbreviated, time: .omitted)).foregroundStyle(.secondary).monospacedDigit()
                     }
                 }
                 if contacts.count > 3 {
@@ -815,10 +858,10 @@ struct AthleteAboutSection: View {
         CardSection(title: tr("About", "关于"), id: "athlete.about") {
             VStack(alignment: .leading, spacing: 4) {
                 if let p = provenance {
-                    Text(tr("Added \(p.createdAt.formatted(date: .abbreviated, time: .omitted))", "添加于 \(p.createdAt.formatted(date: .abbreviated, time: .omitted))")
+                    Text(tr("Added \(p.createdAt.shown(date: .abbreviated, time: .omitted))", "添加于 \(p.createdAt.shown(date: .abbreviated, time: .omitted))")
                          + (p.createdByCoachName.map { tr(" by \($0)", "，由 \($0)") } ?? ""))
                     if let changed = p.lastModifiedAt {
-                        Text(tr("Changed \(changed.formatted(date: .abbreviated, time: .shortened))", "修改于 \(changed.formatted(date: .abbreviated, time: .shortened))"))
+                        Text(tr("Changed \(changed.shown(date: .abbreviated, time: .shortened))", "修改于 \(changed.shown(date: .abbreviated, time: .shortened))"))
                     }
                 }
                 if data.isExcludedFromExport(studentId: student.id) {

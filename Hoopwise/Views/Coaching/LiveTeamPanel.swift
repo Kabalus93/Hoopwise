@@ -337,6 +337,7 @@ struct LiveTeamPanel: View {
     /// Their score typed in: written as it is, and not read as points scored
     /// against the players on the floor (no plus-minus).
     private func setOpponentScore(_ value: Int) {
+        court?.closeRebound()
         if let onTypedScore {
             onTypedScore(team.id, max(0, value))
             return
@@ -726,6 +727,7 @@ struct LiveTeamPanel: View {
     /// bench in the other's spot. Stats stay with each player.
     private func substitute(in incoming: UUID, out outgoing: UUID) {
         guard game.canSubstitute(in: incoming, out: outgoing, team: team.id) else { return }
+        court?.closeRebound()
         // Coming on answers this player's planned subs, however it was done.
         let answered = plannedSubs.filter { $0.playerIn == incoming && $0.shows(inPeriod: period) }.map(\.id)
         withAnimation(.spring(response: 0.32, dampingFraction: 0.86)) {
@@ -880,20 +882,17 @@ struct LiveTeamPanel: View {
         switch outcome {
         case .bucket(let assist):
             CourtHaptics.play(.heavy)
-            court?.closeRebound()
             court?.emit(.bucket(pointValue), on: student.id)
             if let assist { court?.emit(.assist, on: assist) }
             onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .points(pointValue), assistId: assist))
         case .steal(let by, let byTeam):
             CourtHaptics.play(.medium)
-            court?.closeRebound()
             court?.emit(.steal, on: by)
             court?.emit(.lost, on: student.id)
             onAction(GameStatAction(playerId: by, teamId: byTeam, kind: .steal,
                                     counterpartId: student.id, counterpartTeamId: team.id))
         case .lost(let to):
             CourtHaptics.play(.medium)
-            court?.closeRebound()
             court?.emit(.lost, on: student.id)
             let other = game.teams.first { $0.id == to }.map { GameTeam.localizedColorName($0.name) } ?? ""
             court?.say(zh ? "\(student.primaryDisplayName) 被\(other)抢断 · 失误"
@@ -903,11 +902,9 @@ struct LiveTeamPanel: View {
         case .miss:
             CourtHaptics.play(.light)
             court?.emit(.miss, on: student.id, at: point)
-            court?.openRebound()
             onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .miss))
         case .rebound:
             CourtHaptics.play(.medium)
-            court?.closeRebound()
             court?.emit(.stat(.rebound), on: student.id)
             onAction(GameStatAction(playerId: student.id, teamId: team.id, kind: .rebound))
         case .nothing:

@@ -39,7 +39,7 @@ struct SessionPhotosSheetMac: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(tr("Add Session Photos to Athletes", "把课堂照片加给学员")).font(.headline)
                     if let session {
-                        Text(session.title + " · " + session.startTime.formatted(date: .abbreviated, time: .shortened))
+                        Text(session.title + " · " + session.startTime.shown(date: .abbreviated, time: .shortened))
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }

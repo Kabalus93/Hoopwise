@@ -207,7 +207,7 @@ struct ContractPane: View {
                 actionButtons(line)
             }
             if line.isPrivate, let next = nextSession {
-                Text(tr("Next: ", "下一节 ") + next.startTime.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute()))
+                Text(tr("Next: ", "下一节 ") + next.startTime.shown(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute()))
                     .font(.caption).foregroundStyle(.secondary)
                     .accessibilityIdentifier("contract.next")
             }
@@ -283,7 +283,7 @@ struct ContractPane: View {
         return HStack(spacing: 10) {
             Image(systemName: entry.mark.icon).foregroundStyle(entry.mark.tint).frame(width: 18)
             VStack(alignment: .leading, spacing: 1) {
-                Text(entry.session.startTime.formatted(.dateTime.day().month(.abbreviated).year()))
+                Text(entry.session.startTime.shown(.dateTime.day().month(.abbreviated).year()))
                     .monospacedDigit()
                 Text(name(of: entry.session, line: line)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
@@ -324,7 +324,7 @@ struct ContractPane: View {
     /// A private lesson is named by its day (its title repeats the client's
     /// name); a class session by its class.
     private func name(of session: SessionEvent, line: ContractStanding.Line) -> String {
-        if line.isPrivate { return session.startTime.formatted(.dateTime.weekday(.wide).hour().minute()) }
+        if line.isPrivate { return session.startTime.shown(.dateTime.weekday(.wide).hour().minute()) }
         if let pid = session.programId, let program = data.programs.first(where: { $0.id == pid }) {
             return program.resolvedDisplayName(in: data.programs)
         }

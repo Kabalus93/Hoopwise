@@ -146,7 +146,7 @@ struct BundleImportSheet: View {
         return Form {
             Section {
                 LabeledContent(tr("From", "来自"), value: s.sourceCoachName)
-                LabeledContent(tr("Made", "导出时间"), value: s.bundleExportedAt.formatted(date: .abbreviated, time: .shortened))
+                LabeledContent(tr("Made", "导出时间"), value: s.bundleExportedAt.shown(date: .abbreviated, time: .shortened))
             }
             if s.totalChanges == 0 {
                 Text(tr("Everything in this file is already up to date. Nothing to import.", "此文件中的所有数据已是最新版本，没有需要更新的内容。"))

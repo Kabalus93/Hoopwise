@@ -90,7 +90,7 @@ struct SessionPage: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .navigationTitle(shown.title)
-            .navigationSubtitle(shown.startTime.formatted(.dateTime.weekday(.wide).day().month(.wide)))
+            .navigationSubtitle(shown.startTime.shown(.dateTime.weekday(.wide).day().month(.wide)))
             .toolbar { toolbar(stored, current: current) }
             .focusedSceneValue(\.sessionCommands, commands(stored, current: current))
             .sheet(isPresented: $creatingGame) {
@@ -356,9 +356,9 @@ struct SessionHeader: View {
     }
 
     private var when: String {
-        let day = session.startTime.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
-        let start = session.startTime.formatted(date: .omitted, time: .shortened)
-        let end = session.endTime.formatted(date: .omitted, time: .shortened)
+        let day = session.startTime.shown(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+        let start = session.startTime.shown(date: .omitted, time: .shortened)
+        let end = session.endTime.shown(date: .omitted, time: .shortened)
         return "\(day) · \(start) – \(end)"
     }
 }

@@ -62,7 +62,7 @@ These have no screen of their own (or only a settings row). They live in the sha
 | SVC-024 | Organization scope (two organizations, the switch only hides) | service | Services/OrganizationScope.swift | all | switcher in the Mac sidebar | done (Mac) |
 | SVC-025 | Roll-call photos kept in Photos; older ones upgraded | service | Services/RollCallPhotos.swift | all | | done (Mac): roll-call photos into Photos (real Mac app) |
 | SVC-026 | Coach photo cut-outs once per photo | service | Services/CoachPhotoCutout.swift | all | Vision runs on the Mac | done (Mac): CoachPhotoCutout 6 s after launch |
-| SVC-027 | Widget snapshot writer | service | Services/WidgetSnapshotWriter.swift | phone / iPad | not on the Mac (no widget extension there) | dropped |
+| SVC-027 | Widget snapshot writer | service | Services/WidgetSnapshotWriter.swift | all | the Mac writes its own snapshot for its desktop widgets (HoopwiseMacWidgets, 24 Dec 2026) | done (Mac) |
 | SVC-028 | Live Activities | service | Services/SessionLiveActivityManager.swift | phone / iPad | none on the Mac | dropped |
 | SVC-029 | Background refresh that ends a finished Live Activity | service | SAMApp BGTask | phone / iPad | none on the Mac | dropped |
 | SVC-030 | Language: English / Chinese in-app switch, plus Languages by Area | setting | LocalizationManager, AreaLanguage | all | | done (Mac) |

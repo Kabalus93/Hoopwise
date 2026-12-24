@@ -46,7 +46,7 @@ struct RollCallPhotoStrip: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 if let when = takenAt(stored) {
-                    Text(when.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
+                    Text(when.shown(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
                 Button(tr("Save with Names…", "存储带名单的照片…")) { saveWatermarked() }

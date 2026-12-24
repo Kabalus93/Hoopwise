@@ -35,6 +35,7 @@ enum WidgetDebugTrace {
     }
 }
 
+#if os(iOS)
 /// Render-on-request evidence channel: when Library/Caches/render-request
 /// exists, the next timeline build renders each window's medium widget into
 /// Library/Caches/renders/ and consumes the flag. This is the only way to
@@ -79,6 +80,7 @@ enum WidgetRenderDump {
         }
     }
 }
+#endif
 
 // MARK: - "Next Up" home-screen widget
 //
@@ -88,12 +90,25 @@ enum WidgetRenderDump {
 // Typography carries the design: time is the hero, one accent color,
 // no decoration.
 
+#if os(macOS)
+// The Mac app's accent (AccentColor): blue in both appearances.
+let widgetAccent = Color(nsColor: NSColor(name: nil) { appearance in
+    appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+        ? NSColor(srgbRed: 0.039, green: 0.518, blue: 1.00, alpha: 1)   // #0A84FF
+        : NSColor(srgbRed: 0.00, green: 0.478, blue: 1.00, alpha: 1)    // #007AFF
+})
+let widgetBackdrop = Color(nsColor: .textBackgroundColor)
+typealias WidgetPlatformImage = NSImage
+#else
 // The app's actual identity: iOS blue in light, lime in dark (AppTheme).
 let widgetAccent = Color(uiColor: UIColor { traits in
     traits.userInterfaceStyle == .dark
         ? UIColor(red: 0.80, green: 1.00, blue: 0.00, alpha: 1)   // #CDFF00
         : UIColor(red: 0.00, green: 0.48, blue: 1.00, alpha: 1)   // #007AFF
 })
+let widgetBackdrop = Color(uiColor: .systemBackground)
+typealias WidgetPlatformImage = UIImage
+#endif
 
 struct NextUpEntry: TimelineEntry {
     let date: Date
@@ -170,7 +185,9 @@ struct NextUpProvider: TimelineProvider {
         }
         for line in trace { widgetLog.info("\(line, privacy: .public)") }
         WidgetDebugTrace.append(trace)
+        #if os(iOS)
         WidgetRenderDump.renderIfRequested(snapshot: snapshot)
+        #endif
         completion(Timeline(entries: entries, policy: .atEnd))
     }
 }
@@ -190,16 +207,18 @@ struct NextUpWidgetView: View {
             switch family {
             case .systemMedium:
                 mediumBody
+            #if os(iOS)
             case .accessoryInline:
                 inlineBody
             case .accessoryRectangular:
                 rectangularBody
+            #endif
             default:
                 smallBody
             }
         }
         .containerBackground(for: .widget) {
-            Color(uiColor: .systemBackground)
+            widgetBackdrop
         }
     }
 
@@ -417,8 +436,7 @@ struct WidgetAvatar: View {
         ZStack {
             monogram
             if let image = loadPhoto() {
-                Image(uiImage: image)
-                    .resizable()
+                photo(image)
                     .aspectRatio(contentMode: .fill)
                     .frame(width: size, height: size)
                     .clipShape(Circle())
@@ -437,13 +455,25 @@ struct WidgetAvatar: View {
                     .foregroundStyle(widgetAccent))
     }
 
-    private func loadPhoto() -> UIImage? {
+    #if os(macOS)
+    /// On a tinted or clear desktop a photo keeps its picture, drained of
+    /// colour, instead of becoming a solid disc.
+    private func photo(_ image: NSImage) -> some View {
+        Image(nsImage: image).resizable().widgetAccentedRenderingMode(.desaturated)
+    }
+    #else
+    private func photo(_ image: UIImage) -> some View {
+        Image(uiImage: image).resizable()
+    }
+    #endif
+
+    private func loadPhoto() -> WidgetPlatformImage? {
         if let filename = student.photoFilename,
            let url = WidgetShared.photoURL(filename: filename),
-           let image = UIImage(contentsOfFile: url.path) {
+           let image = WidgetPlatformImage(contentsOfFile: url.path) {
             return image
         }
-        if let data = student.avatarJPEG { return UIImage(data: data) }
+        if let data = student.avatarJPEG { return WidgetPlatformImage(data: data) }
         return nil
     }
 }
@@ -457,8 +487,12 @@ struct NextUpWidget: Widget {
         }
         .configurationDisplayName("Next Up")
         .description("Your next session and one athlete worth a look.")
+        #if os(macOS)
+        .supportedFamilies([.systemSmall, .systemMedium])
+        #else
         .supportedFamilies([.systemSmall, .systemMedium,
                             .accessoryInline, .accessoryRectangular])
+        #endif
     }
 }
 

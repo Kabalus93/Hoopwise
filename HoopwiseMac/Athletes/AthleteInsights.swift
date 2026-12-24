@@ -260,7 +260,7 @@ struct AthleteGuideRatingsSection: View {
                                     }
                                 }
                                 Text(latest.value.title(chinese: zh)).foregroundStyle(colour(latest.value)).frame(width: 110, alignment: .trailing)
-                                Text(latest.date.formatted(date: .abbreviated, time: .omitted)).font(.caption)
+                                Text(latest.date.shown(date: .abbreviated, time: .omitted)).font(.caption)
                                     .foregroundStyle(.secondary).frame(width: 90, alignment: .trailing)
                             }
                         }

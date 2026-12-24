@@ -124,7 +124,7 @@ struct PlaysPage: View {
     private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
             if layout == "grid", selected != nil {
-                Button { selectedKey = "" } label: { Label(tr("All Plays", "全部战术"), systemImage: "chevron.left") }
+                Button { selectedKey = "" } label: { Label(tr("All Plays", "全部战术"), systemImage: "square.grid.2x2").labelStyle(.titleAndIcon) }
                     .help(tr("Back to the library", "回到战术库"))
                     .accessibilityIdentifier("plays.back")
             }

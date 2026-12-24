@@ -55,7 +55,7 @@ struct CommandPalette: View {
             .prefix(8)
         out += sessions.map { session in
             Item(id: "session.\(session.id)", kind: .session, title: session.title,
-                 detail: session.startTime.formatted(date: .abbreviated, time: .shortened),
+                 detail: session.startTime.shown(date: .abbreviated, time: .shortened),
                  symbol: "calendar", shortcut: nil, route: .session(session.id)) {
                 model.go(.route(.session(session.id)))
             }

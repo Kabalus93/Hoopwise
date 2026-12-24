@@ -242,11 +242,17 @@ struct FilmTracks<Compact: View>: View {
         }
     }
 
+    private var defaultHeight: CGFloat {
+        scoring && !FilmDeskPlatform.touch
+            ? min(maxHeight, max(rowHeight * 3, floor(availableHeight * 0.25 / rowHeight) * rowHeight))
+            : rowHeight * (scoring ? 3 : 5)
+    }
+
     private var panel: some View {
         let filtered = marks.filter { players.isEmpty || !players.isDisjoint(with: $0.players) }
         let grouped = Dictionary(grouping: filtered, by: \.lane)
         let lanes = FilmLane.allCases.filter { lane in grouped[lane] != nil && (solo.map { $0 == lane } ?? !hidden.contains(lane)) }
-        let limit = min(maxHeight, height ?? rowHeight * (scoring ? 3 : 5))
+        let limit = min(maxHeight, height ?? defaultHeight)
         let visible = min(limit, rowHeight * CGFloat(max(1, lanes.count)))
         let view = window
         return VStack(spacing: 0) {
@@ -368,7 +374,7 @@ struct FilmTracks<Compact: View>: View {
                 .frame(width: labelWidth, height: 24).contentShape(Rectangle())
                 .help(tr("Drag to resize", "拖动调整高度"))
                 .gesture(DragGesture(coordinateSpace: .global).onChanged { g in
-                    let initial = baseHeight ?? min(maxHeight, height ?? rowHeight * (scoring ? 3 : 5))
+                    let initial = baseHeight ?? min(maxHeight, height ?? defaultHeight)
                     baseHeight = initial
                     height = min(maxHeight, max(rowHeight * 2, initial + g.translation.height * (scoring ? 1 : -1)))
                 }.onEnded { _ in baseHeight = nil })

@@ -104,7 +104,7 @@ private struct VersionSummary: View {
         VStack(alignment: .leading, spacing: 3) {
             if let date {
                 HStack(spacing: 6) {
-                    Text(date.formatted(.dateTime.month(.abbreviated).day().hour().minute().second())).fontWeight(.medium)
+                    Text(date.shown(.dateTime.month(.abbreviated).day().hour().minute().second())).fontWeight(.medium)
                     if actor == "Before overwrite" {
                         Text(tr("before overwrite", "覆盖前")).font(.caption).foregroundStyle(.orange)
                     }

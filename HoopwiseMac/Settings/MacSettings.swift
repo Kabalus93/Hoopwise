@@ -4,7 +4,7 @@ import UserNotifications
 
 /// Which Settings tab to open on (Help ▸ Set Up Claude Desktop… opens Claude).
 enum MacSettingsTab: String, Hashable {
-    case general, profile, notifications, coaching, claude, sync, about
+    case general, profile, notifications, coaching, controls, claude, sync, about
     @MainActor static var requested: MacSettingsTab?
 }
 
@@ -27,6 +27,9 @@ struct MacSettings: View {
             CoachingSettings()
                 .tabItem { Label(tr("Coaching", "执教"), systemImage: "figure.basketball") }
                 .tag(MacSettingsTab.coaching)
+            FilmControlSettings()
+                .tabItem { Label(tr("Keyboard & Mouse", "键盘与鼠标"), systemImage: "keyboard") }
+                .tag(MacSettingsTab.controls)
             ClaudeSettings()
                 .tabItem { Label(tr("AI","AI 助手"), systemImage: "sparkles") }
                 .tag(MacSettingsTab.claude)

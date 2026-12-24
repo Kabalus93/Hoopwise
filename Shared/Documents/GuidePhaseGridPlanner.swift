@@ -95,6 +95,9 @@ enum PhaseGridSkill {
 struct GuidePhaseGridPlanner: View {
     @EnvironmentObject private var data: DataManager
     let target: GuidePhaseGridTarget
+    /// A page of the main window: that window sets the smallest size. In a
+    /// window of its own the planner does (Mac).
+    var embedded = false
 
     @State private var shown: GuidePhaseGridTarget
     #if os(iOS)
@@ -138,8 +141,9 @@ struct GuidePhaseGridPlanner: View {
     @State private var pendingLibrary: [String: LibraryEdit] = [:]
     @State private var pendingOwn: [UUID: DrillItem] = [:]
 
-    init(target: GuidePhaseGridTarget) {
+    init(target: GuidePhaseGridTarget, embedded: Bool = false) {
         self.target = target
+        self.embedded = embedded
         _shown = State(initialValue: target)
     }
 
@@ -201,7 +205,7 @@ struct GuidePhaseGridPlanner: View {
             #endif
         }
         #if os(macOS)
-        .frame(minWidth: 980, minHeight: 640)
+        .frame(minWidth: embedded ? nil : 980, minHeight: embedded ? nil : 640)
         #endif
         .navigationTitle(windowTitle)
         .toolbar { toolbar }

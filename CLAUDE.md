@@ -6667,6 +6667,27 @@ own language.
   subsystem "hoopwise.demo". It disables persistence so scratch plays
   never reach the library.
 
+## Mac desktop widgets (24 Dec 2026, Luther: "create a Mac widget for Hoopwise")
+- TARGET HoopwiseMacWidgets (embedded in HoopwiseMac; Release
+  OKTO.SAMp.MacWidgets, Debug OKTO.SAMp.macdev.MacWidgets): Next Up, Today,
+  Attention, Cadence — the iPhone's own views (SAMWidgets/NextUpWidget.swift,
+  WidgetSuite.swift, one copy compiled by both extensions; no lock-screen
+  sizes, the Mac's blue accent, `widgetBackdrop`). A new file they need must
+  join BOTH extensions (membershipExceptions).
+- WidgetSnapshotWriter now runs on the Mac too: each device writes its own
+  snapshot, only while its app runs. The DEBUG Mac app and widgets share
+  their own App Group (3SGGYH29MQ.OKTO.SAMp.macdev), never the live one.
+- AGENDA BY DAY (iPhone too): past midnight the Today widget shows the list
+  stored as tomorrow's; it kept yesterday's. Tests: WidgetSnapshotTests.
+- MAC LINKS: routes go through AppRouter, so one that LAUNCHES the app waits
+  for the window (it was lost); `hoopwise://sessions` opens Calendar; an open
+  window takes the link (`handlesExternalEvents` — each link opened another
+  main window).
+- Seen: the views drawn with made-up athletes (docs/mac-native/evidence/
+  widgets-*.png), the snapshot written on the demo copy, the extension
+  registered, links cold and warm. NOT seen: a widget placed on a real
+  desktop, photos in it, the tinted / clear look, a signed Release build.
+
 ## Widget suite (iOS home screen, August 2026)
 - FOUR widgets (NextUp, Today, Attention, Cadence in SAMWidgets/) + lock
   accessories, all reading ONE snapshot (schema v2, versioned) through one
@@ -10456,3 +10477,19 @@ back).
   the backdrop, so the header, month pill and graph are that colour. This
   REVERSES the 15 Dec choice of the class colour on Progress cards (kept then
   so children would not learn which colour means best) — at his request.
+
+MAC UI CONSISTENCY AUDIT (25 Dec 2026, Luther: "a UI consistency audit on mac
+and polish what's still raw"):
+- DATES ON SCREEN go through `Date.shown(…)` (HoopwiseMac/Design/MacDates.swift):
+  the APP's language and a 24-hour clock. Never `.formatted(.dateTime…)` /
+  `.formatted(date:…)` in HoopwiseMac (file names keep `.iso8601`). Every
+  window's content has `.macLocale()` so pickers and charts follow; a new
+  scene needs it. Still to move: Settings/MacSettings.swift, Film/, the game
+  window.
+- 900×600 IS THE SMALLEST MAIN WINDOW — look at a changed page there too.
+  Rows that do not fit use `ViewThatFits`, never a squeezed label: athlete
+  header and figures, drill page, Roll Call summary, Revenue (months become a
+  menu; the inspector shows only with a client chosen), Glossary columns, and
+  the Phase Plan page (`GuidePhaseGridPlanner(embedded:)`).
+- ‹ › in the toolbar is the only pair of chevrons for back/forward; a page's
+  own way out is a titled button (All Teams, All Plays, Previous Term).

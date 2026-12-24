@@ -59,12 +59,7 @@ struct MainWindow: View {
             guard MainWindowRegistry.lastActive === model, let route = note.object as? AppRoute else { return }
             model.show(route)
         }
-        // Siri and Shortcuts (Shared/Services/HoopwiseAppIntents.swift) ask through AppRouter.
-        .onReceive(NotificationCenter.default.publisher(for: .hoopwiseOpenRoute)) { note in
-            guard MainWindowRegistry.lastActive === model, let route = note.object as? AppRoute else { return }
-            _ = AppRouter.takePending()
-            model.show(route)
-        }
+        .modifier(OpensLinks(model: model))
         // A .hoopwise file opened from Finder, Mail or AirDrop: what it would
         // change, before anything is merged.
         .onReceive(NotificationCenter.default.publisher(for: .hoopwiseBundleOpenRequest)) { note in
@@ -87,8 +82,6 @@ struct MainWindow: View {
                 startupProblemShown = true
             }
         }
-        // Siri launched the app: the route waited for this window.
-        .onAppear { if let route = AppRouter.takePending() { model.show(route) } }
         .task {
             // After the store has loaded (a coach already named there is never asked).
             try? await Task.sleep(for: .seconds(1.5))
@@ -127,9 +120,14 @@ struct MainWindow: View {
             }
             #endif
             if MainWindowRegistry.lastActive == nil || controlActiveState == .key { MainWindowRegistry.lastActive = model }
+            // A widget, link, Spotlight result or Siri launched the app: the
+            // route waited for this window. After the restored destination,
+            // which would otherwise replace it.
+            OpensLinks.takeWaiting(model)
         }
         .onChange(of: model.destination) { _, _ in storedDestination = model.storedDestination }
         .frame(minWidth: 900, minHeight: 600)
+        .macLocale()
         // The language switch rebuilds the window in the new language.
         .id(language.currentLanguage)
     }
@@ -141,6 +139,32 @@ struct MainWindow: View {
         case .route(.athlete(let id)): data.students.first { $0.id == id }?.primaryDisplayName ?? tr("Athlete", "学员")
         case .route(.game), .route(.filmScore): tr("Game", "比赛")
         case nil: "HoopWise"
+        }
+    }
+}
+
+/// Widgets, links, Spotlight, Siri and Shortcuts (Shared/Services/
+/// HoopwiseAppIntents.swift): what they ask for waits in AppRouter (a page)
+/// or MacOpenURL (a sidebar place) until the main window takes it.
+private struct OpensLinks: ViewModifier {
+    let model: WindowModel
+
+    func body(content: Content) -> some View {
+        content
+            .onReceive(NotificationCenter.default.publisher(for: .hoopwiseOpenRoute)) { _ in take() }
+            .onReceive(NotificationCenter.default.publisher(for: .macOpenPlace)) { _ in take() }
+    }
+
+    private func take() {
+        guard MainWindowRegistry.lastActive === model else { return }
+        Self.takeWaiting(model)
+    }
+
+    static func takeWaiting(_ model: WindowModel) {
+        if let route = AppRouter.takePending() { model.show(route) }
+        if let place = MacOpenURL.pendingPlace {
+            MacOpenURL.pendingPlace = nil
+            model.go(.place(place))
         }
     }
 }

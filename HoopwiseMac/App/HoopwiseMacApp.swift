@@ -26,6 +26,9 @@ struct HoopwiseMacApp: App {
             .environmentObject(language)
             .modelContainer(data.modelContainer)
             .task { await launch.start(data: data) }
+            // An open window takes a widget click, link or file; without this
+            // macOS opens another main window for every one.
+            .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
             .onOpenURL { url in MacOpenURL.handle(url) }
             .onContinueUserActivity(CSSearchableItemActionType) { activity in
                 if let id = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String,
@@ -55,6 +58,7 @@ struct HoopwiseMacApp: App {
             .environmentObject(language)
             .modelContainer(data.modelContainer)
             .frame(minWidth: 760, minHeight: 560)
+            .macLocale()
             .id(language.currentLanguage)
         }
         .defaultSize(width: 1040, height: 760)
@@ -67,6 +71,7 @@ struct HoopwiseMacApp: App {
             .environmentObject(data)
             .environmentObject(language)
             .modelContainer(data.modelContainer)
+            .macLocale()
             .id(language.currentLanguage)
         }
         .defaultSize(width: 1360, height: 860)
@@ -79,6 +84,7 @@ struct HoopwiseMacApp: App {
             .environmentObject(data)
             .environmentObject(language)
             .modelContainer(data.modelContainer)
+            .macLocale()
             .id(language.currentLanguage)
         }
         .defaultSize(width: 1360, height: 860)
@@ -92,6 +98,7 @@ struct HoopwiseMacApp: App {
             .environmentObject(data)
             .environmentObject(language)
             .modelContainer(data.modelContainer)
+            .macLocale()
             .id(language.currentLanguage)
         }
         .windowStyle(.hiddenTitleBar)
@@ -105,6 +112,7 @@ struct HoopwiseMacApp: App {
             .environmentObject(data)
             .environmentObject(language)
             .modelContainer(data.modelContainer)
+            .macLocale()
             .id(language.currentLanguage)
         }
         .defaultSize(width: 1280, height: 840)
@@ -120,7 +128,8 @@ struct HoopwiseMacApp: App {
                 .environmentObject(data)
                 .environmentObject(language)
                 .modelContainer(data.modelContainer)
-                .id(language.currentLanguage)
+                .macLocale()
+            .id(language.currentLanguage)
         }
         .defaultSize(width: 1400, height: 900)
 
@@ -129,7 +138,8 @@ struct HoopwiseMacApp: App {
                 .environmentObject(data)
                 .environmentObject(language)
                 .modelContainer(data.modelContainer)
-                .id(language.currentLanguage)
+                .macLocale()
+            .id(language.currentLanguage)
         }
     }
 }

@@ -52,7 +52,7 @@ struct TodayPlaySection: View {
                     Spacer(minLength: 0)
                 }
                 .padding(12)
-                .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+                .background(Color.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)

@@ -346,7 +346,7 @@ struct CoachCard: View {
                     }
                 }
                 if let last = played.last(where: { $0.startTime <= Date() }) {
-                    fact(tr("Last played", "上次打球"), last.startTime.formatted(date: .abbreviated, time: .omitted))
+                    fact(tr("Last played", "上次打球"), last.startTime.shown(date: .abbreviated, time: .omitted))
                 }
                 if coach.playerPosition == nil && coach.playerTendencies.isEmpty && played.isEmpty {
                     Text(tr("Add a position and tendencies to put them in a scrimmage.", "添加位置和特点，以便安排进对抗赛。")).foregroundStyle(.secondary)
