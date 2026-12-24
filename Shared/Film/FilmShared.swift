@@ -49,6 +49,38 @@ extension View {
     }
 }
 
+#if os(macOS)
+/// Use AppKit directly. Creating the SwiftUI AVKit bridge can abort during
+/// Swift metadata initialization on macOS, before playback even starts.
+struct FilmVideoPlayer: NSViewRepresentable {
+    let player: AVPlayer
+
+    func makeNSView(context: Context) -> AVPlayerView {
+        let view = AVPlayerView()
+        view.controlsStyle = .inline
+        view.videoGravity = .resizeAspect
+        view.player = player
+        return view
+    }
+
+    func updateNSView(_ view: AVPlayerView, context: Context) {
+        guard view.player !== player else { return }
+        view.player?.pause()
+        view.player = player
+    }
+
+    static func dismantleNSView(_ view: AVPlayerView, coordinator: ()) {
+        view.player?.pause()
+        view.player = nil
+    }
+}
+#else
+struct FilmVideoPlayer: View {
+    let player: AVPlayer
+    var body: some View { VideoPlayer(player: player) }
+}
+#endif
+
 #if !canImport(UIKit)
 import AVFoundation
 import Photos
@@ -453,7 +485,7 @@ struct EvidencePlayer: View {
             if let review = item.cut.review { Text(review.note).fixedSize(horizontal: false, vertical: true) }
             ZStack {
                 Color.black
-                if let player { VideoPlayer(player: player) }
+                if let player { FilmVideoPlayer(player: player) }
                 else if failed {
                     VStack {
                         Text(zh ? "无法准备片段，请检查原录像和本机空间。" : "Clip unavailable. Check the original recording and device storage.")
@@ -1101,7 +1133,7 @@ private struct ScoreSyncPreview: View {
         VStack(spacing: 14) {
             Text(zh ? "暂停在所选回合发生的瞬间" : "Pause at the selected play").font(.headline)
             if let player {
-                VideoPlayer(player: player)
+                FilmVideoPlayer(player: player)
             } else if let issue {
                 Text(issue).foregroundStyle(.secondary)
             } else {

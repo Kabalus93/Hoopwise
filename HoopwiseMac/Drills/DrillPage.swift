@@ -546,6 +546,20 @@ struct AdjustSkillsSheet: View {
     }
 }
 
+private struct DrillClipPlayer: View {
+    let url: URL
+    @State private var player: AVPlayer?
+
+    var body: some View {
+        Group {
+            if let player { FilmVideoPlayer(player: player) }
+            else { ProgressView() }
+        }
+        .onAppear { if player == nil { player = AVPlayer(url: url) } }
+        .onDisappear { player?.pause(); player = nil }
+    }
+}
+
 /// A photo or video kept on a drill, small.
 struct DrillMediaThumb: View {
     let media: DrillMedia
@@ -578,7 +592,7 @@ struct DrillMediaViewer: View {
             Group {
                 if let path = media.localPath, let absolute = DrillMediaStorage.shared.absolutePath(forRelative: path) {
                     if media.kind == .videoClip {
-                        VideoPlayer(player: AVPlayer(url: URL(fileURLWithPath: absolute)))
+                        DrillClipPlayer(url: URL(fileURLWithPath: absolute)).id(absolute)
                     } else if let image = NSImage(contentsOfFile: absolute) {
                         Image(nsImage: image).resizable().scaledToFit()
                     } else {
