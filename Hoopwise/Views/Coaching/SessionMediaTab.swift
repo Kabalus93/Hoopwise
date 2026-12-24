@@ -87,6 +87,42 @@ struct SessionMediaTab: View {
     // MARK: The page
 
     var body: some View {
+        mediaPage
+            .filmRoomPage()
+            .accessibilityIdentifier("session.media")
+            .modifier(SessionMediaImporting(
+                showingPanel: $showingPanel,
+                pickingPhoto: $pickingPhoto,
+                pickedItem: $pickedItem,
+                pickingFile: $pickingFile,
+                session: session,
+                dataManager: dataManager,
+                importVideo: { importVideo($0) }
+            ))
+            .highlightPicker($highlightRequest, films: films, games: session.games, data: dataManager) {
+                openedReel = Opened(id: $0)
+            }
+            .confirmationDialog(tr("Remove this play for all tagged players?", "从所有相关球员中移出此回合？"),
+                                isPresented: removingPlayPresented,
+                                titleVisibility: .visible, presenting: removingPlay) { key in
+                Button(tr("Remove highlight", "移出精彩片段"), role: .destructive) {
+                    _ = dataManager.remove([.highlight(session: session.id, key: key)], alsoStats: false)
+                }
+            } message: { _ in Text(tr("The recording and game stats stay intact.", "保留原录像和比赛数据。")) }
+            .modifier(SessionMediaOpening(
+                openedFilm: $openedFilm,
+                angleViewer: $angleViewer,
+                openedReel: $openedReel,
+                canEdit: canEdit,
+                dataManager: dataManager
+            ))
+            .task(id: session.id) { await loadUnfiled() }
+            // Highlights still without a picture, from footage this device holds.
+            .task(id: session.id) { dataManager.scheduleHighlightFrames() }
+            .onChange(of: allFiledIds) { _, _ in Task { await loadUnfiled() } }
+    }
+
+    private var mediaPage: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 18) {
                 recordCard
@@ -106,57 +142,10 @@ struct SessionMediaTab: View {
             .frame(maxWidth: 900)
             .frame(maxWidth: .infinity)
         }
-        .filmRoomPage()
-        .accessibilityIdentifier("session.media")
-        .sheet(isPresented: $showingPanel) {
-            GameCameraPanel(sessionId: session.id).presentationDetents([.medium, .large])
-        }
-        .photosPicker(isPresented: $pickingPhoto, selection: $pickedItem, matching: .videos, photoLibrary: .shared())
-        .onChange(of: pickedItem) { _, item in
-            guard let id = item?.itemIdentifier else { return }
-            pickedItem = nil
-            importVideo { try await GameFilmImport.fromPhotos(id, session: session, data: dataManager) }
-        }
-        .fileImporter(isPresented: $pickingFile, allowedContentTypes: FilmFiles.types) { result in
-            guard case .success(let url) = result else { return }
-            importVideo { try await GameFilmImport.fromFiles(url, session: session, data: dataManager) }
-        }
-        .highlightPicker($highlightRequest, films: films, games: session.games, data: dataManager) {
-            openedReel = Opened(id: $0)
-        }
-        .confirmationDialog(tr("Remove this play for all tagged players?", "从所有相关球员中移出此回合？"),
-                            isPresented: Binding(get: { removingPlay != nil }, set: { if !$0 { removingPlay = nil } }),
-                            titleVisibility: .visible, presenting: removingPlay) { key in
-            Button(tr("Remove highlight", "移出精彩片段"), role: .destructive) {
-                _ = dataManager.remove([.highlight(session: session.id, key: key)], alsoStats: false)
-            }
-        } message: { Text(tr("The recording and game stats stay intact.", "保留原录像和比赛数据。")) }
-        .fullScreenCover(item: $openedFilm) { film in
-            FilmDeskHost(target: FilmWindowTarget(film: film.id, cut: film.cut)).environmentObject(dataManager)
-        }
-        .sheet(item: $angleViewer) { film in
-            NavigationStack {
-                GameFilmScreen(filmId: film.id)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "完成" : "Done") { angleViewer = nil } } }
-            }
-            .environmentObject(dataManager)
-        }
-        .fullScreenCover(item: Binding(get: { canEdit ? openedReel : nil }, set: { openedReel = $0 })) { reel in
-            FilmDeskHost(target: .reel(reel.id, data: dataManager)).environmentObject(dataManager)
-        }
-        .sheet(item: Binding(get: { canEdit ? nil : openedReel }, set: { openedReel = $0 })) { reel in
-            NavigationStack {
-                ReelWatchScreen(reelId: reel.id)
-                    .navigationTitle(dataManager.studyReel(reel.id)?.title ?? "")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "完成" : "Done") { openedReel = nil } } }
-            }
-            .environmentObject(dataManager)
-        }
-        .task(id: session.id) { await loadUnfiled() }
-        // Highlights still without a picture, from footage this device holds.
-        .task(id: session.id) { dataManager.scheduleHighlightFrames() }
-        .onChange(of: allFiledIds) { _, _ in Task { await loadUnfiled() } }
+    }
+
+    private var removingPlayPresented: Binding<Bool> {
+        Binding(get: { removingPlay != nil }, set: { if !$0 { removingPlay = nil } })
     }
 
     private func header(_ title: String) -> some View {
@@ -596,5 +585,66 @@ struct SessionMediaTab: View {
         access = true
         let filed = allFiledIds
         unfiled = PhotoVault.photos(during: session).filter { !filed.contains($0.localIdentifier) }
+    }
+}
+
+private struct SessionMediaImporting: ViewModifier {
+    @Binding var showingPanel: Bool
+    @Binding var pickingPhoto: Bool
+    @Binding var pickedItem: PhotosPickerItem?
+    @Binding var pickingFile: Bool
+    let session: SessionEvent
+    let dataManager: DataManager
+    let importVideo: (@escaping () async throws -> UUID) -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .sheet(isPresented: $showingPanel) {
+                GameCameraPanel(sessionId: session.id).presentationDetents([.medium, .large])
+            }
+            .photosPicker(isPresented: $pickingPhoto, selection: $pickedItem, matching: .videos, photoLibrary: .shared())
+            .onChange(of: pickedItem) { _, item in
+                guard let id = item?.itemIdentifier else { return }
+                pickedItem = nil
+                importVideo { try await GameFilmImport.fromPhotos(id, session: session, data: dataManager) }
+            }
+            .fileImporter(isPresented: $pickingFile, allowedContentTypes: FilmFiles.types) { result in
+                guard case .success(let url) = result else { return }
+                importVideo { try await GameFilmImport.fromFiles(url, session: session, data: dataManager) }
+            }
+    }
+}
+
+private struct SessionMediaOpening: ViewModifier {
+    @Binding var openedFilm: SessionMediaTab.Opened?
+    @Binding var angleViewer: SessionMediaTab.Opened?
+    @Binding var openedReel: SessionMediaTab.Opened?
+    let canEdit: Bool
+    let dataManager: DataManager
+
+    func body(content: Content) -> some View {
+        content
+            .fullScreenCover(item: $openedFilm) { film in
+                FilmDeskHost(target: FilmWindowTarget(film: film.id, cut: film.cut)).environmentObject(dataManager)
+            }
+            .sheet(item: $angleViewer) { film in
+                NavigationStack {
+                    GameFilmScreen(filmId: film.id)
+                        .toolbar { ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "完成" : "Done") { angleViewer = nil } } }
+                }
+                .environmentObject(dataManager)
+            }
+            .fullScreenCover(item: Binding(get: { canEdit ? openedReel : nil }, set: { openedReel = $0 })) { reel in
+                FilmDeskHost(target: .reel(reel.id, data: dataManager)).environmentObject(dataManager)
+            }
+            .sheet(item: Binding(get: { canEdit ? nil : openedReel }, set: { openedReel = $0 })) { reel in
+                NavigationStack {
+                    ReelWatchScreen(reelId: reel.id)
+                        .navigationTitle(dataManager.studyReel(reel.id)?.title ?? "")
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar { ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "完成" : "Done") { openedReel = nil } } }
+                }
+                .environmentObject(dataManager)
+            }
     }
 }
