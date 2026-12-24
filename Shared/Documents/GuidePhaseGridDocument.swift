@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreText
 
 // The phase grid as a coach PDF (22 Dec 2026): bilingual, Chinese first like
 // the weekly sheet; landscape A4; five session columns; empty boxes marked.
@@ -67,6 +68,8 @@ private struct PhasePrintBand {
     let stage: String
     let lanes: Range<Int>
     let places: [GuidePhaseGrid.LanePlace]
+    let drillCount: Int
+    let rules: [Int: [String]]
 }
 
 /// Stored words for one drill on a stretch export. Empty fields stay empty.
@@ -215,6 +218,48 @@ enum GuidePhaseGridNotes {
 }
 
 enum GuidePhaseGridRenderer {
+    private static let gridWidth: CGFloat = 794
+    fileprivate static let gutter: CGFloat = 88
+    fileprivate static func columnWidth(_ count: Int) -> CGFloat { (gridWidth - gutter) / CGFloat(count) }
+
+    @MainActor
+    // Each printed lane has room for three lines even on a full page.
+    // Split at measured line breaks so a long custom rule can cross pages.
+    static func ruleRows(_ rules: [SessionRule], chineseFirst: Bool, width: CGFloat) -> [String] {
+        let english = SessionRule.common(chinese: false)
+        let chinese = SessionRule.common(chinese: true)
+        let font = CTFontCreateUIFontForLanguage(.system, 9.5, nil) ?? CTFontCreateWithName("Helvetica" as CFString, 9.5, nil)
+        var rows: [String] = []
+        for rule in rules {
+            let title: String
+            if let activity = rule.activity {
+                if chineseFirst, let zh = activity.nameZh, !zh.isEmpty { title = zh }
+                else { title = activity.name }
+            } else if let i = english.firstIndex(of: rule.text) ?? chinese.firstIndex(of: rule.text),
+                      english.indices.contains(i), chinese.indices.contains(i) {
+                title = chineseFirst ? chinese[i] : english[i]
+            } else {
+                title = rule.text
+            }
+            let text = (chineseFirst ? "规则 · " : "Rule · ") + title.trimmingCharacters(in: .whitespacesAndNewlines)
+            let attributed = NSAttributedString(string: text, attributes: [.font: font])
+            let typesetter = CTTypesetterCreateWithAttributedString(attributed)
+            var start = 0
+            while start < attributed.length {
+                var end = start
+                for _ in 0..<3 where end < attributed.length {
+                    let length = CTTypesetterSuggestLineBreak(typesetter, end, Double(width - 24))
+                    guard length > 0 else { end = attributed.length; break }
+                    end += length
+                }
+                let chunk = (text as NSString).substring(with: NSRange(location: start, length: end - start))
+                rows.append(chunk.trimmingCharacters(in: .whitespacesAndNewlines))
+                start = end
+            }
+        }
+        return rows
+    }
+
     @MainActor
     static func pages(_ facts: GuidePhaseGridFacts, notes: [GuidePhaseGridDrillNote] = []) -> [AnyView] {
         let total = facts.boxes.map(\.session).max() ?? 0
@@ -230,7 +275,16 @@ enum GuidePhaseGridRenderer {
             var part = 1
             for stage in GuidePhaseGrid.stages {
                 let places = GuidePhaseGrid.lanePlaces(boxes: facts.boxes, stage: stage, sessions: sessions)
-                let count = (places.map(\.lane).max() ?? 0) + 1
+                var rules: [Int: [String]] = [:]
+                if stage == "game" {
+                    for n in sessions {
+                        let items = GuidePhaseGrid.box(facts.boxes, session: n, stage: stage)?.rules ?? []
+                        rules[n] = ruleRows(items, chineseFirst: facts.chineseFirst, width: columnWidth(sessions.count))
+                    }
+                }
+                let drillCount = (places.map(\.lane).max() ?? -1) + 1
+                let ruleCount = rules.values.map(\.count).max() ?? 0
+                let count = max(1, drillCount + ruleCount)
                 var lower = 0
                 while lower < count {
                     if available == 0 || (count <= 8 && count > available) {
@@ -240,7 +294,8 @@ enum GuidePhaseGridRenderer {
                         available = 8
                     }
                     let length = min(count - lower, available)
-                    bands.append(.init(stage: stage, lanes: lower..<(lower + length), places: places))
+                    bands.append(.init(stage: stage, lanes: lower..<(lower + length), places: places,
+                                       drillCount: drillCount, rules: rules))
                     lower += length
                     available -= length
                 }
@@ -273,8 +328,8 @@ private struct GuidePhaseGridPage: View {
     private let ink = Color(red: 0.06, green: 0.14, blue: 0.22)
     private let soft = Color(white: 0.32)
     private let rule = Color(white: 0.78)
-    private let gutter: CGFloat = 88
-    private var unit: CGFloat { (794 - gutter) / CGFloat(sessions.count) }
+    private let gutter = GuidePhaseGridRenderer.gutter
+    private var unit: CGFloat { GuidePhaseGridRenderer.columnWidth(sessions.count) }
     private var first: Int { sessions.first ?? 1 }
     private var last: Int { sessions.last ?? first }
     private var strideHeight: CGFloat { (406 - CGFloat(bands.count) * 16) / CGFloat(max(1,bands.reduce(0) { $0 + $1.lanes.count })) }
@@ -328,11 +383,24 @@ private struct GuidePhaseGridPage: View {
                     Text("\(GuidePhaseGrid.stageMinutes(b.stage)) " + (z ? "分钟" : "min")).font(.system(size: 9,weight: .semibold))
                 }.frame(width: gutter,height: h).background(Color(white: 0.94))
                 ForEach(sessions,id: \.self) { n in
-                    let empty = !b.places.contains { $0.spanStart <= n && n <= $0.spanEnd }
+                    let empty = b.lanes.lowerBound == 0 && (b.rules[n] ?? []).isEmpty && !b.places.contains { $0.spanStart <= n && n <= $0.spanEnd }
                     Text(empty ? (z ? "待填写" : "Still to fill") : "")
                         .font(.system(size: 9)).foregroundStyle(soft)
                         .frame(width: unit,height: h)
                         .overlay(alignment: .trailing) { Rectangle().fill(rule).frame(width: 0.5) }
+                }
+            }
+            ForEach(sessions, id: \.self) { n in
+                let rows = b.rules[n] ?? []
+                ForEach(rows.indices.filter { b.lanes.contains(b.drillCount + $0) }, id: \.self) { i in
+                    Text(verbatim: rows[i])
+                        .font(.system(size: 9.5)).minimumScaleFactor(0.8).lineLimit(3)
+                        .padding(.horizontal, 6)
+                        .frame(width: unit - 8, height: min(52, strideHeight - 3), alignment: .leading)
+                        .background(Color.indigo.opacity(0.07))
+                        .overlay(alignment: .leading) { Rectangle().fill(Color.indigo).frame(width: 2) }
+                        .offset(x: gutter + CGFloat(n - first) * unit + 4,
+                                y: 8 + CGFloat(b.drillCount + i - b.lanes.lowerBound) * strideHeight)
                 }
             }
             ForEach(b.places.filter { b.lanes.contains($0.lane) }, id: \.key) { p in

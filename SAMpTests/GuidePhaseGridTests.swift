@@ -366,6 +366,39 @@ final class GuidePhaseGridTests: XCTestCase {
         XCTAssertFalse(text.contains(pathwayPurposePrefix), text)
     }
 
+    func testPrintedGameRulesRespectRangeAndContinueWithoutDrills() throws {
+        var facts = try XCTUnwrap(GuidePhaseGridFacts.guide(age: "U6", track: "C", phase: 1, chineseFirst: false))
+        facts.sessionFrom = 6
+        facts.sessionTo = 10
+        facts.boxes = (6...11).map { n in
+            var box = routineBox(session: n, names: [])
+            box.stage = "game"
+            box.rules = [SessionRule(text: n == 11 ? "ExcludedRule" : "No dribble")]
+            return box
+        }
+        facts.boxes[1].drills = [.init(name: "Scrimmage", spanStart: 7, spanEnd: 7)]
+        facts.boxes[1].empty = false
+        facts.boxes[4].rules.append(SessionRule(text: String(repeating: "Rotate after passing. ", count: 60) + "LastCue"))
+        for n in 6...10 {
+            for stage in ["routine", "target"] {
+                var box = routineBox(session: n, names: [("Warmup", n, n)])
+                box.stage = stage
+                facts.boxes.append(box)
+            }
+        }
+        let pages = GuidePhaseGridRenderer.pages(facts)
+        XCTAssertGreaterThan(pages.count, 1)
+        let pdf = try XCTUnwrap(PDFDocument(data: GuideSheetRenderer.pdf(pages, size: GuideSheetRenderer.landscapeSize)))
+        let text = try XCTUnwrap(pdf.string)
+        XCTAssertEqual(text.components(separatedBy: "No dribble").count - 1, 5)
+        XCTAssertTrue(text.contains("Scrimmage"))
+        XCTAssertTrue(text.contains("LastCue"))
+        XCTAssertFalse(text.contains("ExcludedRule"))
+        XCTAssertFalse(text.contains("Still to fill"))
+        let translated = GuidePhaseGridRenderer.ruleRows([SessionRule(text: "No dribble")], chineseFirst: true, width: 140)
+        XCTAssertTrue(translated.joined().contains("不许运球"))
+    }
+
     func testAChosenStretchPrintsThoseSessionsAndTheStoredDrillText() throws {
         var facts = try XCTUnwrap(GuidePhaseGridFacts.guide(age: "U6", track: "A", phase: 1, chineseFirst: true))
         facts.sessionFrom = 6
