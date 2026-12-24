@@ -48,12 +48,12 @@ enum ReelExport {
     }
 
     /// Writes the reel to a temporary .mp4.
-    static func export(_ reel: StudyReel, aspect: ReelAspect, voice: URL?) async throws -> URL {
+    static func export(_ reel: StudyReel, aspect: ReelAspect, voice: URL?, sourceRanges: [ClosedRange<Double>]? = nil) async throws -> URL {
         let assets = await ReelComposition.assets(for: reel)
         guard !assets.isEmpty else {
             throw NSError(domain: "Reel", code: 10, userInfo: [NSLocalizedDescriptionKey: "No film of this reel is in Photos on this device"])
         }
-        let built = try await ReelComposition.build(reel, assets: assets, render: aspect.size, fill: aspect.fills, voice: voice)
+        let built = try await ReelComposition.build(reel, assets: assets, render: aspect.size, fill: aspect.fills, voice: voice, sourceRanges: sourceRanges)
         let videoComposition = built.videoComposition.mutableCopy() as! AVMutableVideoComposition
         if burnsDrawings {
             let size = aspect.size

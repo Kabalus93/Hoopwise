@@ -253,6 +253,7 @@ struct CutForDestination: View {
 
 struct SessionFilmActions: View {
     @EnvironmentObject private var data: DataManager
+    @State private var highlightRequest: HighlightRequest?
     let session: SessionEvent
     #if os(macOS)
     @Environment(\.openWindow) private var openWindow
@@ -279,15 +280,17 @@ struct SessionFilmActions: View {
                 Spacer()
                 if !GameAngles.plays(films).isEmpty {
                     Button(zh ? "本节集锦" : "Session highlights") {
-                        guard let id = data.makeSessionReel(session: session.id, replays: films.count > 1, chinese: zh) else { return }
-                        #if os(macOS)
-                        FilmDeskRouting.openReel(id, data: data, openWindow: openWindow)
-                        #else
-                        reel = data.studyReel(id)
-                        #endif
+                        highlightRequest = HighlightRequest(player: nil)
                     }
                 }
             }.buttonStyle(.bordered)
+            .highlightPicker($highlightRequest, films: films, games: session.games, data: data) { id in
+                #if os(macOS)
+                FilmDeskRouting.openReel(id, data: data, openWindow: openWindow)
+                #else
+                reel = data.studyReel(id)
+                #endif
+            }
             #if os(iOS)
             .fullScreenCover(item: $opened) { film in FilmDeskHost(target: FilmWindowTarget(film: film.id)) }
             .fullScreenCover(item: $reel) { item in
@@ -359,6 +362,123 @@ struct PlayReferencePhoto: View {
     }
 }
 
+extension HighlightKind {
+    var tint: Color {
+        switch self {
+        case .scoring: .green
+        case .assists: .blue
+        case .steals: .orange
+        case .blocks: .purple
+        case .moves: .teal
+        }
+    }
+}
+
+struct HighlightRequest: Identifiable {
+    let id = UUID()
+    let player: Student?
+}
+
+extension View {
+    func highlightPicker(_ request: Binding<HighlightRequest?>, films: [StudyFilm], games: [SessionGame],
+                         data: DataManager, open: @escaping (UUID) -> Void) -> some View {
+        modifier(HighlightPicker(request: request, films: films, games: games, data: data, open: open))
+    }
+}
+
+/// Wait for the sheet to close before presenting the editor on touch devices.
+private struct HighlightPicker: ViewModifier {
+    @Binding var request: HighlightRequest?
+    let films: [StudyFilm]
+    let games: [SessionGame]
+    let data: DataManager
+    let open: (UUID) -> Void
+    @State private var pending: UUID?
+
+    func body(content: Content) -> some View {
+        content.sheet(item: $request, onDismiss: {
+            if let pending { self.pending = nil; open(pending) }
+        }) { item in
+            HighlightChooser(request: item, films: films, games: games) { pending = $0 }
+                .environmentObject(data)
+        }
+    }
+}
+
+private struct HighlightChooser: View {
+    let request: HighlightRequest
+    let films: [StudyFilm]
+    let games: [SessionGame]
+    let open: (UUID) -> Void
+    @EnvironmentObject private var data: DataManager
+    @Environment(\.dismiss) private var dismiss
+    @State private var selected: Set<HighlightKind> = []
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    var body: some View {
+        let player = request.player
+        let index = HighlightIndex(films: films, games: games)
+        let plays = GameAngles.plays(films).filter { play in player.map { play.players.contains($0.id) } ?? true }
+        let groups = plays.map { index.kinds($0, player: player?.id) }
+        let included = plays.indices.filter { selected.isEmpty || !groups[$0].isDisjoint(with: selected) }
+        NavigationStack {
+            List {
+                Section {
+                    HighlightChoices(groups: groups, selection: $selected)
+                } footer: {
+                    Text(tr("Choose one or more types. Each play appears once.", "可多选，同一回合只收录一次。"))
+                }
+            }
+            .navigationTitle(player?.primaryName(chinese: zh) ?? tr("Session highlights", "本节集锦"))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(tr("Cancel", "取消")) { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(tr("Open reel (\(included.count))", "打开集锦（\(included.count)）")) {
+                        guard let id = data.makeMediaReel(plays: included.map { plays[$0] }, films: films,
+                                                           games: games, player: player, index: index,
+                                                           selected: selected, chinese: zh) else { return }
+                        open(id)
+                        dismiss()
+                    }.disabled(included.isEmpty)
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .macSheetSize(width: 440, height: 370)
+    }
+}
+
+struct HighlightChoices: View {
+    let groups: [Set<HighlightKind>]
+    @Binding var selection: Set<HighlightKind>
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    var body: some View {
+        choice(nil, count: groups.count)
+        ForEach(HighlightKind.allCases, id: \.self) { kind in
+            let count = groups.filter { $0.contains(kind) }.count
+            if count > 0 { choice(kind, count: count) }
+        }
+    }
+
+    private func choice(_ kind: HighlightKind?, count: Int) -> some View {
+        let checked = kind.map { selection.contains($0) } ?? selection.isEmpty
+        return Button {
+            if let kind { selection.formSymmetricDifference([kind]) }
+            else { selection = [] }
+        } label: {
+            HStack {
+                Image(systemName: checked ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(checked ? Color.accentColor : Color.secondary)
+                if let kind { Circle().fill(kind.tint).frame(width: 8, height: 8) }
+                Text(kind?.title(zh) ?? tr("All highlights", "全部集锦"))
+                Spacer()
+                Text("\(count)").monospacedDigit().foregroundStyle(.secondary)
+            }.frame(minHeight: 32).contentShape(Rectangle())
+        }.buttonStyle(.plain)
+    }
+}
+
 /// A single observation can span sessions. The session view only lists its own examples.
 struct CoachingReviews: View {
     @EnvironmentObject private var data: DataManager
@@ -381,19 +501,22 @@ struct CoachingReviews: View {
         let done = items.filter { $0.review.discussedAt != nil }
         if !items.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Label(zh ? "教练复盘" : "Coaching review", systemImage: "text.bubble").font(.headline)
-                    Spacer()
-                    Text(zh ? "待沟通 \(pending.count)" : "\(pending.count) to discuss")
-                        .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
-                }
-                ForEach(pending.prefix(expanded ? pending.count : 3)) { item in row(item) }
-                if pending.count > 3 {
-                    Button(expanded ? (zh ? "收起" : "Show less") : (zh ? "查看全部" : "Show all")) { expanded.toggle() }
-                }
-                if !done.isEmpty {
-                    DisclosureGroup(zh ? "已沟通 · \(done.count)" : "Discussed · \(done.count)", isExpanded: $showDiscussed) {
-                        ForEach(done) { item in row(item) }
+                DisclosureGroup {
+                    ForEach(pending.prefix(expanded ? pending.count : 3)) { item in row(item) }
+                    if pending.count > 3 {
+                        Button(expanded ? (zh ? "收起" : "Show less") : (zh ? "查看全部" : "Show all")) { expanded.toggle() }
+                    }
+                    if !done.isEmpty {
+                        DisclosureGroup(zh ? "已沟通 · \(done.count)" : "Discussed · \(done.count)", isExpanded: $showDiscussed) {
+                            ForEach(done) { item in row(item) }
+                        }
+                    }
+                } label: {
+                    HStack {
+                        Label(zh ? "教练复盘" : "Coaching review", systemImage: "text.bubble").font(.headline)
+                        Spacer()
+                        Text(zh ? "待沟通 \(pending.count)" : "\(pending.count) to discuss")
+                            .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -1159,6 +1282,20 @@ private struct ScoreSyncPreview: View {
                 let movie = try await FilmFiles.joined(parts, localOnly: false, progress: { _ in })
                 player = AVPlayer(playerItem: AVPlayerItem(asset: movie))
             } catch { issue = error.localizedDescription }
+        }
+    }
+}
+
+struct HighlightBadges: View {
+    let kinds: Set<HighlightKind>
+    var body: some View {
+        let zh = LocalizationManager.shared.currentLanguage == .chinese
+        let ordered = HighlightKind.allCases.filter { kinds.contains($0) }
+        HStack(spacing: 4) {
+            ForEach(ordered, id: \.self) { kind in
+                Circle().fill(kind.tint).frame(width: 8, height: 8)
+            }
+            Text(ordered.map { $0.title(zh) }.joined(separator: " · ")).font(.caption.bold()).lineLimit(1)
         }
     }
 }

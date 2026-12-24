@@ -243,6 +243,47 @@ extension SwiftDataManager {
         return makeHighlightReel(source: sessionId.uuidString + athlete.id.uuidString, title: title, items: items, films: films, games: games(of: first), chinese: chinese)
     }
 
+    /// Older generated reels stored their session and optional athlete in
+    /// the revision prefix. Recover missing roles without rewriting the edit.
+    func highlightExportSource(_ id: UUID) -> StudyReel? {
+        guard var reel = studyReel(id) else { return nil }
+        guard reel.clips.contains(where: { $0.highlightKinds == nil }),
+              let prefix = reel.sourceRevision?.prefix(while: { $0 != "|" }),
+              let session = UUID(uuidString: String(prefix.prefix(36))) else { return reel }
+        let player = UUID(uuidString: String(prefix.dropFirst(36).prefix(36)))
+        let films = gameAngles(ofSession: session)
+        guard let first = films.first else { return reel }
+        let index = HighlightIndex(films: films, games: games(of: first))
+        var roles: [UUID: [HighlightKind]] = [:]
+        for play in GameAngles.plays(films) {
+            let kinds = index.kinds(play, player: player)
+            for angle in play.angles { roles[angle.cut.id] = HighlightKind.allCases.filter(kinds.contains) }
+        }
+        for i in reel.clips.indices where reel.clips[i].highlightKinds == nil {
+            if let cut = reel.clips[i].cutId { reel.clips[i].highlightKinds = roles[cut] }
+        }
+        return reel
+    }
+
+    /// Media uses the complete chosen set, one angle per possession, in game order.
+    func makeMediaReel(plays: [GamePlay], films: [StudyFilm], games: [SessionGame], player: Student?,
+                       index: HighlightIndex, selected: Set<HighlightKind>, chinese: Bool) -> UUID? {
+        guard let first = films.first, let session = first.game?.sessionId else { return nil }
+        let types = HighlightKind.allCases.filter(selected.contains)
+        let label = types.map { $0.title(chinese) }.joined(separator: " + ")
+        let who = player?.primaryName(chinese: chinese) ?? (chinese ? "精彩集锦" : "Highlights")
+        let title = [who, label, sessionFilmTitle(first, chinese: chinese)].filter { !$0.isEmpty }.joined(separator: " · ")
+        let source = session.uuidString + (player?.id.uuidString ?? "") + types.map(\.rawValue).joined(separator: "+")
+        var kinds: [UUID: [HighlightKind]] = [:]
+        let items = plays.map { play in
+            let roles = index.kinds(play, player: player?.id)
+            kinds[play.chosen.cut.id] = HighlightKind.allCases.filter(roles.contains)
+            return GameAngles.ReelItem(play: play.key, filmId: play.chosen.filmId, cut: play.chosen.cut, speed: 1, replay: false)
+        }
+        return makeHighlightReel(source: source, title: title, items: items, films: films, games: games,
+                                 chinese: chinese, kinds: kinds, index: index)
+    }
+
     /// The session part of a game film's title ("U10 Development · 17 Dec").
     func sessionFilmTitle(_ film: StudyFilm, chinese: Bool) -> String {
         let angle = film.game.map { " · " + $0.cameraAngle.label(chinese: chinese) } ?? ""
@@ -251,13 +292,16 @@ extension SwiftDataManager {
     }
 
     private func makeHighlightReel(source: String, title: String, items: [GameAngles.ReelItem], films: [StudyFilm],
-                                   games: [SessionGame], chinese: Bool) -> UUID? {
+                                   games: [SessionGame], chinese: Bool, kinds: [UUID: [HighlightKind]] = [:],
+                                   index: HighlightIndex? = nil) -> UUID? {
         let byId = Dictionary(films.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let clips = items.compactMap { item -> ReelClip? in
             guard let film = byId[item.filmId] else { return nil }
             var clip = ReelClip(cut: item.cut, of: film)
-            let words = GameHighlights.title(of: item.cut, in: film, games: games, chinese: chinese, name: shortName)
+            let words = index?.title(item.cut, chinese: chinese, name: shortName)
+                ?? GameHighlights.title(of: item.cut, in: film, games: games, chinese: chinese, name: shortName)
             clip.name = item.replay ? (chinese ? "回放 · " : "Replay · ") + words : words
+            clip.highlightKinds = kinds[item.cut.id]
             clip.speed = item.speed
             clip.sound = !item.replay
             return clip
@@ -270,6 +314,16 @@ extension SwiftDataManager {
             return "|\(item.filmId)/\(cut.id)/\(cut.start)/\(cut.end)/\(item.speed)/\(cut.trimmedName ?? "")"
         }.joined()
         if let existing = studyReels.first(where: { $0.sourceRevision == revision }) {
+            if existing.clips.contains(where: { clip in
+                guard let id = clip.cutId, let roles = kinds[id] else { return false }
+                return clip.highlightKinds != roles
+            }) {
+                setReel(existing.id) { reel in
+                    for i in reel.clips.indices {
+                        if let id = reel.clips[i].cutId, let roles = kinds[id] { reel.clips[i].highlightKinds = roles }
+                    }
+                }
+            }
             return existing.id
         }
         var reel = StudyReel(title: title, clips: clips)

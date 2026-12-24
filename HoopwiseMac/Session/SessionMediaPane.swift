@@ -7,7 +7,7 @@ import Photos
 // Media; the notes and reminders are a card at the foot of the Plan. In his
 // order: recording (the iPhone or iPad films — the Mac says how), the game
 // film, each athlete's photos, videos and highlights from this session, then
-// the session's own photos and clips. Click selects, ⌘-click adds; Remove (⌫)
+// the session's own photos and clips. Click opens, Select or ⌘-click starts a selection; Remove (⌫)
 // asks — a highlight's stats stay unless he says otherwise — and Edit ▸ Undo
 // puts everything back. Nothing is deleted from Photos.
 
@@ -21,7 +21,9 @@ struct SessionMediaPane: View {
     @State private var selection: Set<MediaPick> = []
     @State private var confirming = false
     @State private var opened: Opened?
-    @State private var playbackSelection: EvidenceSelection?
+    @State private var highlightRequest: HighlightRequest?
+    @State private var selecting = false
+    @State private var expandedPlayers: Set<UUID> = []
     /// Score a game from film (18 Dec 2026): pick the film and the game;
     /// a new game is set up first.
     private struct ScoreRequest: Identifiable {
@@ -91,10 +93,11 @@ struct SessionMediaPane: View {
         } message: {
             Text(highlights.isEmpty
                  ? tr("They stay in your Photos library. Edit ▸ Undo puts them back.", "它们仍保留在“照片”App 中。编辑 ▸ 撤销可放回。")
-                 : tr("The film stays in Photos. The stats stay unless you choose to delete them — that changes the score and the players' numbers. Edit ▸ Undo puts it all back.",
-                      "录像仍在“照片”中。数据默认保留；删除数据会改变比分和球员数据。编辑 ▸ 撤销可全部放回。"))
+                 : tr("Shared plays are removed for every tagged athlete. The recording stays intact. The stats stay unless you choose to delete them — that changes the score and the players' numbers. Edit ▸ Undo puts it all back.",
+                      "将从所有相关球员中移出该回合，原录像保留。数据默认保留；删除数据会改变比分和球员数据。编辑 ▸ 撤销可全部放回。"))
         }
-        .sheet(item: $playbackSelection) { EvidencePlayer(selection: $0) }
+        .onChange(of: confirming) { _, shown in if !shown && !selecting { selection = [] } }
+        .highlightPicker($highlightRequest, films: films, games: session.games, data: data) { openReel($0) }
         .sheet(item: $opened) { o in VaultItemPage(studentId: o.student, entry: o.entry).environmentObject(data) }
         .sheet(item: $scoreRequest) { request in
             ScoreFilmSetup(session: session, initial: nil, initialGame: request.game) { filmId, gameId in
@@ -139,7 +142,7 @@ struct SessionMediaPane: View {
                 Spacer()
                 if !plays.isEmpty {
                     Button(tr("Session highlights", "本节集锦")) {
-                        openReel(data.makeSessionReel(session: session.id, replays: films.count > 1, chinese: zh))
+                        highlightRequest = HighlightRequest(player: nil)
                     }.buttonStyle(.borderedProminent)
                 }
             }
@@ -192,7 +195,7 @@ struct SessionMediaPane: View {
                         scoreRequest = ScoreRequest(game: g.id)
                     }
                     .accessibilityIdentifier("media.filmScore.addRecordings")
-                    Button(g.status == .completed ? tr("Edit", "修改") : tr("Continue", "继续")) {
+                    Button(g.status == .completed ? tr("Edit score", "修改记分") : tr("Continue scoring", "继续记分")) {
                         if let f = g.film { openFilmScore(filmId: f.filmId, gameId: g.id) }
                     }
                     .accessibilityIdentifier("media.filmScore.continue")
@@ -219,7 +222,8 @@ struct SessionMediaPane: View {
     // MARK: By athlete
 
     private func athletes(_ rows: [(student: Student, media: [VaultPhoto], plays: [GamePlay])]) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        let index = HighlightIndex(films: films, games: session.games)
+        return VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text(tr("By Athlete", "按学员")).font(.title3)
                 Spacer()
@@ -230,37 +234,49 @@ struct SessionMediaPane: View {
                         .accessibilityIdentifier("media.remove")
                     Button(tr("Deselect", "取消选择")) { selection = [] }
                 }
-                Button(tr("Select All", "全选")) {
-                    var all = Set<MediaPick>()
-                    for row in rows {
-                        for e in row.media { all.insert(.vault(student: row.student.id, entry: e.id)) }
-                        for p in row.plays { all.insert(.highlight(session: session.id, key: p.key)) }
+                if selecting {
+                    Button(tr("Select All", "全选")) {
+                        var all = Set<MediaPick>()
+                        for row in rows {
+                            for e in row.media { all.insert(.vault(student: row.student.id, entry: e.id)) }
+                            for p in row.plays { all.insert(.highlight(session: session.id, key: p.key)) }
+                        }
+                        selection = all
                     }
-                    selection = all
+                }
+                Button(selecting ? tr("Done", "完成") : tr("Select", "选择")) {
+                    selection = []
+                    selecting.toggle()
                 }
             }
             .controlSize(.small)
             ForEach(rows, id: \.student.id) { row in
+                let expanded = expandedPlayers.contains(row.student.id)
                 HStack {
-                    DisclosureGroup {
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 164), spacing: 10)], spacing: 10) {
-                            ForEach(row.plays) { play in highlightTile(play) }
-                            ForEach(row.media) { entry in mediaTile(row.student, entry) }
-                        }.padding(.vertical, 8)
+                    Button {
+                        expandedPlayers.formSymmetricDifference([row.student.id])
                     } label: {
                         HStack(spacing: 8) {
+                            Image(systemName: expanded ? "chevron.down" : "chevron.right")
+                                .font(.caption.bold()).foregroundStyle(.secondary).frame(width: 12)
                             AthleteAvatar(student: row.student, size: 32)
                             Text(row.student.primaryDisplayName).font(.headline)
                             Text(countLine(row.media.count, row.plays.count)).foregroundStyle(.secondary)
                             Spacer()
-                        }
-                    }
+                        }.contentShape(Rectangle())
+                    }.buttonStyle(.plain)
                     if !row.plays.isEmpty {
                         Button {
-                            openReel(data.makeAthleteReel(athlete: row.student, session: session.id, chinese: zh))
+                            highlightRequest = HighlightRequest(player: row.student)
                         } label: { Label(tr("Player reel", "球员集锦"), systemImage: "play.fill") }
                     }
                 }.padding(.vertical, 4)
+                if expanded {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 164), spacing: 10, alignment: .topLeading)], spacing: 14) {
+                        ForEach(row.plays) { play in highlightTile(play, player: row.student.id, index: index) }
+                        ForEach(row.media) { entry in mediaTile(row.student, entry) }
+                    }.padding(.bottom, 8)
+                }
                 Divider()
             }
         }
@@ -278,34 +294,38 @@ struct SessionMediaPane: View {
         return VaultThumb(entry: entry, side: 96)
             .overlay(selectionMark(pick))
             .contentShape(Rectangle())
-            .onTapGesture(count: 2) { opened = Opened(student: student.id, entry: entry) }
-            .onTapGesture { click(pick) }
+            .onTapGesture { activate(pick) { opened = Opened(student: student.id, entry: entry) } }
             .contextMenu { tileMenu(pick, open: { opened = Opened(student: student.id, entry: entry) }) }
             .accessibilityIdentifier("media.athlete.photo")
     }
 
-    private func highlightTile(_ play: GamePlay) -> some View {
+    private func highlightTile(_ play: GamePlay, player: UUID, index: HighlightIndex) -> some View {
         let pick = MediaPick.highlight(session: session.id, key: play.key)
-        let film = films.first { $0.id == play.chosen.filmId } ?? films.first
-        let title = film.map { GameHighlights.title(of: play.chosen.cut, in: $0, games: data.games(of: $0), chinese: zh, name: data.shortName) } ?? ""
+        let film = data.studyFilm(play.chosen.filmId)
+        let title = index.title(play.chosen.cut, chinese: zh, name: data.shortName)
         let open = { if let film { openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id, cut: play.chosen.cut.id)) } }
         return VStack(alignment: .leading, spacing: 5) {
             ZStack {
                 HighlightPicture(play: play).id(play.chosen).frame(width: 164, height: 92).clipped()
                 Image(systemName: "play.circle.fill").font(.title).foregroundStyle(.white).shadow(radius: 3)
             }.frame(width: 164, height: 92).background(.black).clipShape(RoundedRectangle(cornerRadius: 8))
-            Text(title).font(.caption.weight(.semibold)).lineLimit(2)
+            HighlightBadges(kinds: index.kinds(play, player: player))
+            Text(title).font(.caption.weight(.semibold)).lineLimit(2, reservesSpace: true).help(title)
             Text(FilmStudy.label(play.chosen.cut.start) + " – " + FilmStudy.label(play.chosen.cut.end))
                 .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
         }.frame(width: 164, alignment: .leading)
         .overlay(selectionMark(pick))
         .contentShape(Rectangle())
-        .onTapGesture(count: 2) {
-            if let film, film.id == play.chosen.filmId {
-                playbackSelection = EvidenceSelection(items: [FilmEvidence(film: film, cut: play.chosen.cut)])
+        .onTapGesture { activate(pick, open: open) }
+        .overlay(alignment: .topTrailing) {
+            if !selecting {
+                Menu { tileMenu(pick, open: open) } label: {
+                    Image(systemName: "ellipsis").foregroundStyle(.white).frame(width: 26, height: 24)
+                        .background(.black.opacity(0.7), in: Capsule())
+                }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().padding(4)
+                .accessibilityLabel(tr("Clip options", "片段选项"))
             }
         }
-        .onTapGesture { click(pick) }
         .contextMenu { tileMenu(pick, open: open) }
         .accessibilityIdentifier("media.athlete.highlight")
     }
@@ -324,7 +344,7 @@ struct SessionMediaPane: View {
 
     @ViewBuilder
     private func tileMenu(_ pick: MediaPick, open: @escaping () -> Void) -> some View {
-        Button(tr("Open", "打开"), action: open)
+        Button(pick.isHighlight ? tr("Trim and edit", "修剪和编辑") : tr("Open", "打开"), action: open)
         Divider()
         Button(selection.contains(pick) && selection.count > 1
                ? tr("Remove \(selection.count)…", "移出 \(selection.count) 项…")
@@ -334,12 +354,10 @@ struct SessionMediaPane: View {
         }
     }
 
-    private func click(_ pick: MediaPick) {
-        if NSEvent.modifierFlags.contains(.command) {
-            if selection.contains(pick) { selection.remove(pick) } else { selection.insert(pick) }
-        } else {
-            selection = selection == [pick] ? [] : [pick]
-        }
+    private func activate(_ pick: MediaPick, open: () -> Void) {
+        guard selecting || NSEvent.modifierFlags.contains(.command) else { open(); return }
+        selecting = true
+        selection.formSymmetricDifference([pick])
     }
 
     // MARK: The session's photos and clips

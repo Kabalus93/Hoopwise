@@ -181,6 +181,7 @@ nonisolated struct ReelClip: Codable, Hashable, Identifiable, Sendable {
     /// The film and the cut it came from, when it did.
     var filmId: UUID?
     var cutId: UUID?
+    var highlightKinds: [HighlightKind]?
     var media: VaultPhoto
     var name: String = ""
     var start: Double
@@ -200,6 +201,7 @@ nonisolated struct ReelClip: Codable, Hashable, Identifiable, Sendable {
         id = (try? c.decodeIfPresent(UUID.self, forKey: .id)) ?? UUID()
         filmId = try? c.decodeIfPresent(UUID.self, forKey: .filmId)
         cutId = try? c.decodeIfPresent(UUID.self, forKey: .cutId)
+        highlightKinds = try? c.decodeIfPresent([HighlightKind].self, forKey: .highlightKinds)
         media = try c.decode(VaultPhoto.self, forKey: .media)
         name = (try? c.decodeIfPresent(String.self, forKey: .name)) ?? ""
         start = (try? c.decodeIfPresent(Double.self, forKey: .start)) ?? 0
@@ -575,5 +577,55 @@ final class ReelStore {
     func reels(sentTo kind: FilmTag.Kind, ref: String, aspect: UUID? = nil) -> [StudyReel] {
         let probe = FilmTag(kind: kind, ref: ref, aspect: aspect, label: "")
         return reels.filter { $0.sentTo.contains { $0.sameTarget(as: probe) } }
+    }
+}
+
+/// Export only. Keep the saved edit intact and retain the original time ranges
+/// so the audio mixer can cut the narration at exactly the same boundaries.
+nonisolated struct HighlightExport {
+    let reel: StudyReel
+    let ranges: [ClosedRange<Double>]?
+
+    init(_ source: StudyReel, kinds: Set<HighlightKind>) {
+        let keep = source.clips.indices.filter {
+            kinds.isEmpty || !kinds.isDisjoint(with: source.clips[$0].highlightKinds ?? [.moves])
+        }
+        guard keep.count != source.clips.count else {
+            reel = source
+            ranges = nil
+            return
+        }
+        let timeline = ReelTimeline(source)
+        let spans = keep.map { timeline.clipRanges[$0] }
+        var copy = source
+        copy.clips = keep.map { source.clips[$0] }
+        copy.drawings = []
+        copy.moments = []
+        var cursor = 0.0
+        for span in spans {
+            let shift = cursor - span.lowerBound
+            for var mark in source.drawings {
+                guard let originalStart = mark.start, let originalEnd = mark.end else { continue }
+                let start = max(span.lowerBound, originalStart)
+                let end = min(span.upperBound, originalEnd)
+                guard end > start else { continue }
+                mark.id = UUID()
+                mark.start = start + shift
+                mark.end = end + shift
+                mark.track = mark.track?.map { sample in
+                    var adjusted = sample
+                    adjusted.t += shift
+                    return adjusted
+                }
+                copy.drawings.append(mark)
+            }
+            for var moment in source.moments where moment.time >= span.lowerBound && moment.time < span.upperBound {
+                moment.time += shift
+                copy.moments.append(moment)
+            }
+            cursor += span.upperBound - span.lowerBound
+        }
+        reel = copy
+        ranges = spans
     }
 }

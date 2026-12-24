@@ -36,7 +36,7 @@ struct FilmDeskReelStrip: View {
     var personKey: (ReelClip) -> String? = { _ in nil }
 
     static let height: CGFloat = 56
-    @State private var trimDrag: (id: UUID, start: Double, end: Double)?
+    @State private var trimDrag: (id: UUID, start: Double, end: Double, leading: Bool)?
     @State private var moveDrag: (id: UUID, dx: CGFloat)?
     @State private var dragging: DragKind?
 
@@ -46,7 +46,7 @@ struct FilmDeskReelStrip: View {
     var body: some View {
         HStack(spacing: 10) {
             GeometryReader { geo in
-                let w = max(1, geo.size.width)
+                let w = max(1, geo.size.width - (thin ? 0 : 12))
                 let total = max(0.001, timeline.duration)
                 let x = { (t: Double) -> CGFloat in CGFloat(t / total) * w }
                 let t = { (px: CGFloat) -> Double in min(max(0, Double(px / w) * total), total) }
@@ -55,18 +55,19 @@ struct FilmDeskReelStrip: View {
                         Capsule().fill(Color.white.opacity(0.22)).frame(height: 3)
                         Capsule().fill(FilmDeskInk.here).frame(width: max(3, x(time)), height: 3)
                     } else {
-                        track
+                        track.padding(.horizontal, -6)
                         clips(x: x, w: w)
                         playhead(x(time), w: w)
                     }
                 }
                 .frame(width: w, height: thin ? 3 : Self.height, alignment: .bottomLeading)
-                .coordinateSpace(.named("filmDesk.reelStrip"))
                 .overlay(alignment: .topLeading) { if !thin { above(x: x) } }
                 .overlay(alignment: .bottomLeading) { if !thin { voiceLine(x: x) } }
                 .frame(maxHeight: .infinity, alignment: .bottom)
                 .contentShape(Rectangle())
                 .gesture(stripGesture(x: x, t: t, w: w))
+                .coordinateSpace(.named("filmDesk.reelStrip"))
+                .padding(.horizontal, thin ? 0 : 6)
             }
             if !thin {
                 Button(action: addClips) {
@@ -103,21 +104,28 @@ struct FilmDeskReelStrip: View {
             let range = timeline.clipRanges.indices.contains(index) ? timeline.clipRanges[index] : 0...0
             let on = selected == clip.id
             let dx: CGFloat = moveDrag?.id == clip.id ? moveDrag!.dx : 0
-            let left = x(range.lowerBound) + 1, width = max(6, x(range.upperBound) - x(range.lowerBound) - 2)
-            let hue = ReelClipColors.color(personKey(clip) ?? clip.filmId?.uuidString ?? clip.name)
+            let drag = trimDrag?.id == clip.id ? trimDrag : nil
+            let low = max(0, x(range.lowerBound + ((drag?.start ?? clip.start) - clip.start) / clip.safeSpeed))
+            let high = min(w, x(range.upperBound + ((drag?.end ?? clip.end) - clip.end) / clip.safeSpeed))
+            let gap = min(4, max(0, high - low) / 5)
+            let left = low + gap / 2
+            let width = max(1, high - low - gap)
+            let hue = clip.highlightKinds?.first?.tint ?? ReelClipColors.color(personKey(clip) ?? clip.filmId?.uuidString ?? clip.name)
+            let active = time >= range.lowerBound && time < range.upperBound
+            let shape = RoundedRectangle(cornerRadius: 6, style: .continuous)
             ZStack(alignment: .leading) {
-                // The clip's picture under a wash of its colour.
                 ClipPicture(filmId: clip.filmId, cutId: clip.cutId, tint: hue)
                     .frame(width: width, height: Self.height - 12)
                     .clipped()
-                    .overlay(LinearGradient(colors: [hue.opacity(0.55), .black.opacity(0.55)],
+                    .overlay(LinearGradient(colors: [.black.opacity(0.18), .black.opacity(0.8)],
                                             startPoint: .top, endPoint: .bottom))
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
                     .overlay(alignment: .top) {
-                        Rectangle().fill(hue).frame(height: 3)
-                            .clipShape(UnevenRoundedRectangle(topLeadingRadius: 8, topTrailingRadius: 8))
+                        HStack(spacing: 0) {
+                            if let kinds = clip.highlightKinds, !kinds.isEmpty {
+                                ForEach(kinds, id: \.self) { kind in Rectangle().fill(kind.tint) }
+                            } else { Rectangle().fill(hue) }
+                        }.frame(height: 3)
                     }
-                    .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(on ? FilmDeskInk.here : hue.opacity(0.7), lineWidth: on ? 2 : 1))
                 // Freezes inside the clip.
                 ForEach(clip.freezes) { freeze in
                     if let f = timeline.range(ofFreeze: freeze.id) {
@@ -131,29 +139,51 @@ struct FilmDeskReelStrip: View {
                             .accessibilityIdentifier("filmDesk.reel.freeze")
                     }
                 }
-                HStack(spacing: 5) {
-                    Text("\(index + 1)").foregroundStyle(.white.opacity(0.5))
-                    Text(clip.name.isEmpty ? (zh ? "片段" : "Clip") : clip.name).lineLimit(1)
-                    if clip.speed != 1 {
-                        Text(ClipPlayback.speedLabel(clip.speed)).foregroundStyle(FilmDeskInk.here)
-                    }
-                }
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(.white)
-                .shadow(color: .black.opacity(0.7), radius: 2)
-                .padding(.horizontal, 8)
-                .allowsHitTesting(false)
+                caption(clip, index: index, width: width, on: on, active: active)
             }
             .frame(width: width, height: Self.height - 12)
-            .offset(x: left + dx, y: -6)
+            .clipShape(shape)
+            .overlay(shape.strokeBorder(on ? FilmDeskInk.here : Color.white.opacity(active ? 0.9 : 0.16),
+                                        lineWidth: on || active ? 2 : 1))
+            .help("\(index + 1) · \(clip.name) · \(FilmStudy.label(clip.reelLength))")
             .shadow(color: .black.opacity(dx != 0 ? 0.5 : 0), radius: 8)
-            .zIndex(dx != 0 ? 1 : 0)
+            .zIndex(dx != 0 || drag != nil ? 1 : 0)
+            .contextMenu {
+                Button(tr("Move earlier", "前移")) { move(clip.id, index - 1) }.disabled(index == 0)
+                Button(tr("Move later", "后移")) { move(clip.id, index + 1) }.disabled(index + 1 >= reel.clips.count)
+            }
+            .offset(x: left + dx, y: -6)
             .accessibilityIdentifier("filmDesk.reel.clip")
             if on, moveDrag == nil {
-                handle(clip: clip, start: true, at: x(range.lowerBound), w: w)
-                handle(clip: clip, start: false, at: x(range.upperBound), w: w)
+                handle(clip: clip, start: true, at: low, w: w)
+                handle(clip: clip, start: false, at: high, w: w)
             }
         }
+    }
+
+    private func caption(_ clip: ReelClip, index: Int, width: CGFloat, on: Bool, active: Bool) -> some View {
+        VStack(spacing: 1) {
+            if on && width >= 44 {
+                Image(systemName: "line.3.horizontal").frame(maxWidth: .infinity).frame(height: 18)
+                    .foregroundStyle(FilmDeskInk.here).background(.black.opacity(0.55))
+                    .help(tr("Drag the grip to reorder", "拖动手柄调整顺序"))
+            } else if width >= 24 {
+                HStack(spacing: 3) {
+                    Text("\(index + 1)").monospacedDigit()
+                        .foregroundStyle(active ? Color.black : Color.white)
+                        .padding(.horizontal, 4)
+                        .background(active ? FilmDeskInk.here : Color.black.opacity(0.65), in: Capsule())
+                    if clip.speed != 1 && width >= 68 { Text(ClipPlayback.speedLabel(clip.speed)) }
+                    Spacer(minLength: 0)
+                }.padding(.horizontal, 3).frame(height: 18)
+            }
+            if width >= 54 {
+                Text(clip.name.isEmpty ? tr("Clip", "片段") : clip.name)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, on ? 9 : 5)
+            }
+        }
+        .padding(.top, 3).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white)
+        .lineLimit(1).shadow(radius: 2)
     }
 
     private func handle(clip: ReelClip, start: Bool, at px: CGFloat, w: CGFloat) -> some View {
@@ -162,14 +192,13 @@ struct FilmDeskReelStrip: View {
             .overlay(Capsule().fill(Color.black.opacity(0.55)).frame(width: 2, height: 16))
             .frame(width: 12, height: Self.height)
             .contentShape(Rectangle().inset(by: -6))
-            .offset(x: px - 6)
             .highPriorityGesture(
                 DragGesture(minimumDistance: 1, coordinateSpace: .named("filmDesk.reelStrip"))
                     .onChanged { g in
                         let seconds = Double(g.translation.width / w) * max(0.001, timeline.duration)
                         let next = FilmDeskReelRules.dragged(clip, start: start, reelSeconds: seconds,
                                                              filmLength: clip.filmId.flatMap(filmLength))
-                        trimDrag = (clip.id, next.start, next.end)
+                        trimDrag = (clip.id, next.start, next.end, start)
                     }
                     .onEnded { _ in
                         if let d = trimDrag { trim(d.id, d.start, d.end) }
@@ -177,14 +206,18 @@ struct FilmDeskReelStrip: View {
                     }
             )
             .overlay(alignment: .bottom) {
-                if let d = trimDrag, d.id == clip.id {
+                if let d = trimDrag, d.id == clip.id, d.leading == start {
                     Text(FilmStudy.label(start ? d.start : d.end))
                         .font(.system(size: 11, weight: .semibold).monospacedDigit())
                         .foregroundStyle(FilmDeskInk.here)
+                        .padding(.horizontal, 7).padding(.vertical, 3)
+                        .background(.black.opacity(0.9), in: Capsule())
                         .fixedSize()
-                        .offset(y: 18)
+                        .offset(x: min(max(px, 34), max(34, w - 34)) - px, y: 22)
                 }
             }
+            .offset(x: min(w, max(0, px)) - 6)
+            .zIndex(3)
             .help(start ? (zh ? "拖动片段开始  [" : "Drag the clip's start  [") : (zh ? "拖动片段结束  ]" : "Drag the clip's end  ]"))
             .accessibilityIdentifier(start ? "filmDesk.reel.trim.start" : "filmDesk.reel.trim.end")
     }
@@ -198,7 +231,7 @@ struct FilmDeskReelStrip: View {
                 .frame(width: 10, height: 10)
                 .offset(x: min(max(-4, px - 5), w - 6), y: -(Self.height - 5))
         }
-        .allowsHitTesting(false)
+        .allowsHitTesting(false).zIndex(2)
     }
 
     // MARK: Above and below
@@ -256,15 +289,17 @@ struct FilmDeskReelStrip: View {
 
     // MARK: Gesture
 
-    /// A drag that starts on the SELECTED clip moves it; otherwise it scrubs.
+    /// Only the selected clip’s top grip moves it. The rest always scrubs.
     /// A click selects the clip under it.
     private func stripGesture(x: @escaping (Double) -> CGFloat, t: @escaping (CGFloat) -> Double, w: CGFloat) -> some Gesture {
         DragGesture(minimumDistance: 0)
             .onChanged { g in
                 if dragging == nil {
                     let at = t(g.startLocation.x)
-                    if let id = selected, let i = reel.clips.firstIndex(where: { $0.id == id }),
-                       timeline.clipRanges.indices.contains(i), timeline.clipRanges[i].contains(at) {
+                    if !thin, g.startLocation.y <= 28, let id = selected,
+                       let i = reel.clips.firstIndex(where: { $0.id == id }),
+                       timeline.clipRanges.indices.contains(i), timeline.clipRanges[i].contains(at),
+                       x(timeline.clipRanges[i].upperBound) - x(timeline.clipRanges[i].lowerBound) >= 48 {
                         dragging = .move(id, x(timeline.clipRanges[i].lowerBound))
                     } else {
                         dragging = .scrub
@@ -288,7 +323,7 @@ struct FilmDeskReelStrip: View {
                         if to != i { move(id, to) }
                     }
                 default:
-                    if !moved {
+                    if moved { seek(t(g.location.x)) } else {
                         let at = t(g.location.x)
                         // A click on a stop opens its card.
                         for clip in reel.clips {

@@ -58,7 +58,10 @@ struct SessionMediaTab: View {
     @State private var angleViewer: Opened?
     @State private var openedReel: Opened?
 
-    struct Opened: Identifiable { let id: UUID }
+    @State private var highlightRequest: HighlightRequest?
+    @State private var removingPlay: String?
+    @State private var expandedPlayers: Set<UUID> = []
+    struct Opened: Identifiable { let id: UUID; var cut: UUID? = nil }
 
     // MARK: What there is
 
@@ -118,8 +121,18 @@ struct SessionMediaTab: View {
             guard case .success(let url) = result else { return }
             importVideo { try await GameFilmImport.fromFiles(url, session: session, data: dataManager) }
         }
+        .highlightPicker($highlightRequest, films: films, games: session.games, data: dataManager) {
+            openedReel = Opened(id: $0)
+        }
+        .confirmationDialog(tr("Remove this play for all tagged players?", "从所有相关球员中移出此回合？"),
+                            isPresented: Binding(get: { removingPlay != nil }, set: { if !$0 { removingPlay = nil } }),
+                            titleVisibility: .visible, presenting: removingPlay) { key in
+            Button(tr("Remove highlight", "移出精彩片段"), role: .destructive) {
+                _ = dataManager.remove([.highlight(session: session.id, key: key)], alsoStats: false)
+            }
+        } message: { Text(tr("The recording and game stats stay intact.", "保留原录像和比赛数据。")) }
         .fullScreenCover(item: $openedFilm) { film in
-            FilmDeskHost(target: FilmWindowTarget(film: film.id)).environmentObject(dataManager)
+            FilmDeskHost(target: FilmWindowTarget(film: film.id, cut: film.cut)).environmentObject(dataManager)
         }
         .sheet(item: $angleViewer) { film in
             NavigationStack {
@@ -128,10 +141,10 @@ struct SessionMediaTab: View {
             }
             .environmentObject(dataManager)
         }
-        .fullScreenCover(item: Binding(get: { regular ? openedReel : nil }, set: { openedReel = $0 })) { reel in
+        .fullScreenCover(item: Binding(get: { canEdit ? openedReel : nil }, set: { openedReel = $0 })) { reel in
             FilmDeskHost(target: .reel(reel.id, data: dataManager)).environmentObject(dataManager)
         }
-        .sheet(item: Binding(get: { regular ? nil : openedReel }, set: { openedReel = $0 })) { reel in
+        .sheet(item: Binding(get: { canEdit ? nil : openedReel }, set: { openedReel = $0 })) { reel in
             NavigationStack {
                 ReelWatchScreen(reelId: reel.id)
                     .navigationTitle(dataManager.studyReel(reel.id)?.title ?? "")
@@ -342,7 +355,7 @@ struct SessionMediaTab: View {
                     }
                 } label: {
                     Text(scored == nil ? (isChinese ? "记分" : "Score")
-                         : scored?.status == .completed ? (isChinese ? "修改" : "Edit") : (isChinese ? "继续" : "Continue"))
+                         : scored?.status == .completed ? (isChinese ? "修改记分" : "Edit score") : (isChinese ? "继续记分" : "Continue scoring"))
                         .font(.subheadline.weight(.semibold))
                         .padding(.horizontal, 6)
                 }
@@ -430,8 +443,8 @@ struct SessionMediaTab: View {
                         .overlay(LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .center, endPoint: .bottom))
                     HStack(alignment: .bottom) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(isChinese ? "比赛精彩集锦" : "Game highlights").font(.headline)
-                            Text(isChinese ? "从 \(plays.count) 个回合中精选" : "Selected from \(plays.count) plays")
+                            Text(tr("Session highlights", "本节集锦")).font(.headline)
+                            Text(isChinese ? "从 \(plays.count) 个回合中选择" : "Choose from \(plays.count) plays")
                                 .font(.caption)
                         }
                         Spacer()
@@ -450,22 +463,29 @@ struct SessionMediaTab: View {
             if !reels.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(isChinese ? "球员集锦" : "Player highlights").font(.subheadline.weight(.semibold))
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 210), spacing: 10)], spacing: 10) {
+                    let index = HighlightIndex(films: films, games: session.games)
+                    VStack(spacing: 10) {
                         ForEach(reels, id: \.person.id) { reel in
-                            Button { openPlayerReel(reel.person) } label: {
-                                HStack {
-                                    StudentAvatarView(student: reel.person, size: 38)
-                                    VStack(alignment: .leading) {
-                                        Text(reel.person.primaryDisplayName).font(.subheadline.weight(.semibold)).lineLimit(2)
-                                        Text(isChinese ? "\(reel.count) 个片段" : (reel.count == 1 ? "1 clip" : "\(reel.count) clips"))
-                                            .font(.caption).foregroundStyle(.secondary)
-                                    }
-                                    Spacer()
-                                    Image(systemName: "play.fill").foregroundStyle(Color.accentColor)
-                                }.padding(10).background(.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+                            let id = reel.person.id
+                            let expanded = expandedPlayers.contains(id)
+                            HStack {
+                                Button {
+                                    expandedPlayers.formSymmetricDifference([id])
+                                } label: {
+                                    HStack {
+                                        if canEdit { Image(systemName: expanded ? "chevron.down" : "chevron.right").font(.caption) }
+                                        StudentAvatarView(student: reel.person, size: 38)
+                                        Text(reel.person.primaryDisplayName).font(.subheadline.bold()).lineLimit(2)
+                                        Text("\(reel.count)").foregroundStyle(.secondary)
+                                        Spacer(minLength: 0)
+                                    }.contentShape(Rectangle())
+                                }.buttonStyle(.plain).disabled(!canEdit)
+                                Button { openPlayerReel(reel.person) } label: {
+                                    Label(tr("Player reel", "球员集锦"), systemImage: "play.fill").font(.subheadline)
+                                }.buttonStyle(.bordered).accessibilityIdentifier("media.playerHighlights")
                             }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("media.playerHighlights")
+                            if canEdit && expanded { playerClips(reel.person, index: index) }
+                            Divider()
                         }
                     }
                 }
@@ -477,16 +497,38 @@ struct SessionMediaTab: View {
         .accessibilityIdentifier("media.highlights")
     }
 
-    /// Open the edited reel for this selection.
-    private func openSessionReel() {
-        guard let id = dataManager.makeSessionReel(session: session.id, replays: films.count > 1, chinese: isChinese) else { return }
-        openedReel = Opened(id: id)
+    private func playerClips(_ player: Student, index: HighlightIndex) -> some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 136), alignment: .topLeading)], spacing: 12) {
+            ForEach(GameAngles.plays(of: player.id, in: plays)) { play in
+                VStack(alignment: .leading, spacing: 4) {
+                    Button {
+                        openedFilm = Opened(id: play.chosen.filmId, cut: play.chosen.cut.id)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Color.black.aspectRatio(16/9, contentMode: .fit)
+                                .overlay { HighlightPicture(play: play).id(play.chosen) }
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                                .overlay { Image(systemName: "play.circle.fill").foregroundStyle(.white).shadow(radius: 2) }
+                            HighlightBadges(kinds: index.kinds(play, player: player.id))
+                            Text(index.title(play.chosen.cut, chinese: isChinese, name: dataManager.shortName))
+                                .font(.caption).lineLimit(2, reservesSpace: true)
+                        }.contentShape(Rectangle())
+                    }.buttonStyle(.plain)
+                    HStack {
+                        Text(FilmStudy.label(play.chosen.cut.start)).font(.caption.monospacedDigit())
+                        Spacer()
+                        Menu {
+                            Button(tr("Remove highlight…", "移出精彩片段…"), role: .destructive) { removingPlay = play.key }
+                        } label: { Image(systemName: "ellipsis").frame(width: 44, height: 36) }
+                        .accessibilityLabel(tr("Clip options", "片段选项"))
+                    }
+                }
+            }
+        }
     }
 
-    private func openPlayerReel(_ student: Student) {
-        guard let id = dataManager.makeAthleteReel(athlete: student, session: session.id, chinese: isChinese) else { return }
-        openedReel = Opened(id: id)
-    }
+    private func openSessionReel() { highlightRequest = HighlightRequest(player: nil) }
+    private func openPlayerReel(_ student: Student) { highlightRequest = HighlightRequest(player: student) }
 
     /// The roll-call photo and what this device shot during the session and
     /// nobody filed yet; File to Athletes.

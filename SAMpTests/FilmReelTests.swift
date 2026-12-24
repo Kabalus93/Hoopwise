@@ -20,6 +20,34 @@ final class FilmReelTests: XCTestCase {
                          createdAt: Date(timeIntervalSince1970: 1_765_000_000))
     }
 
+    func testHighlightRolesBelongToEachParticipant() {
+        let scorer = UUID(), passer = UUID(), defender = UUID(), team = UUID()
+        let roles = HighlightIndex.credits([
+            GameStatAction(playerId: passer, teamId: team, kind: .steal),
+            GameStatAction(playerId: scorer, teamId: team, kind: .points(2), assistId: passer),
+            GameStatAction(playerId: defender, teamId: team, kind: .block)
+        ], manual: [FilmCredit(player: scorer, act: .two), FilmCredit(player: passer, act: .assist)])
+        XCTAssertEqual(roles[scorer], [.scoring])
+        XCTAssertEqual(roles[passer], [.steals, .assists])
+        XCTAssertEqual(roles[defender], [.blocks])
+    }
+
+    func testHighlightExportCombinesTypesOnceAndRetimesMarks() throws {
+        var source = reel()
+        source.clips[0].highlightKinds = [.scoring]
+        source.clips[1].highlightKinds = [.steals, .assists]
+        source.moments = [ReelMoment(name: "Pass", time: 6)]
+        let result = HighlightExport(source, kinds: [.assists, .steals])
+        XCTAssertEqual(result.reel.clips, [source.clips[1]])
+        XCTAssertEqual(result.ranges, [6...12])
+        XCTAssertEqual(result.reel.moments.first?.time, 0)
+        XCTAssertEqual(result.reel.drawings.first?.start, 1)
+        XCTAssertEqual(result.reel.drawings.first?.end, 3)
+        XCTAssertEqual(source.duration, 12)
+        XCTAssertEqual(HighlightExport(source, kinds: []).reel, source)
+        XCTAssertEqual(try JSONDecoder().decode(StudyReel.self, from: JSONEncoder().encode(source)), source)
+    }
+
     // MARK: The timeline
 
     func testTheTimelineLaysOutFilmFreezesAndSpeeds() throws {

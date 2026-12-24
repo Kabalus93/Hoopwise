@@ -303,3 +303,79 @@ extension SessionGame {
         events = list
     }
 }
+
+nonisolated enum HighlightKind: String, CaseIterable, Codable, Hashable, Sendable {
+    case scoring, assists, steals, blocks, moves
+
+    func title(_ zh: Bool) -> String {
+        switch self {
+        case .scoring: zh ? "得分" : "Scoring"
+        case .assists: zh ? "助攻" : "Assists"
+        case .steals: zh ? "抢断" : "Steals"
+        case .blocks: zh ? "盖帽" : "Blocks"
+        case .moves: zh ? "其他精彩动作" : "Other highlights"
+        }
+    }
+}
+
+/// A possession may include several actions. Classify each participant
+/// separately, using the underlying events even when the coach renames a cut.
+struct HighlightIndex {
+    private var actionsByCut: [UUID: [GameStatAction]] = [:]
+    private var roles: [UUID: [UUID: Set<HighlightKind>]] = [:]
+
+    init(films: [StudyFilm], games: [SessionGame]) {
+        for film in films {
+            guard let info = film.game else { continue }
+            let plans = GameHighlights.plan(filmId: film.id, info: info, duration: film.duration, games: games)
+            let planned = Dictionary(plans.map { ($0.id, $0.events.map(\.action)) }, uniquingKeysWith: { first, _ in first })
+            let unmatched = film.cuts.contains { $0.event != nil && planned[$0.id] == nil }
+            let events = unmatched ? GameHighlights.events(info, games: games) : []
+            let fallback = Dictionary(events.map { ($0.key, [$0.action]) }, uniquingKeysWith: { first, _ in first })
+            for cut in film.cuts where cut.review == nil {
+                let actions = planned[cut.id] ?? cut.event.flatMap { fallback[$0] } ?? []
+                actionsByCut[cut.id] = actions
+                roles[cut.id] = Self.credits(actions, manual: cut.credits ?? [])
+            }
+        }
+    }
+
+    func title(_ cut: FilmCut, chinese: Bool, name: (UUID) -> String) -> String {
+        if let own = cut.trimmedName { return own }
+        guard let actions = actionsByCut[cut.id], !actions.isEmpty else { return chinese ? "精彩片段" : "Highlight" }
+        return actions.map { GameHighlights.describe($0, chinese: chinese, name: name) }.joined(separator: " → ")
+    }
+
+    static func credits(_ actions: [GameStatAction], manual: [FilmCredit]) -> [UUID: Set<HighlightKind>] {
+        var result: [UUID: Set<HighlightKind>] = [:]
+        for a in actions {
+            switch a.kind {
+            case .points:
+                result[a.playerId, default: []].insert(.scoring)
+                if let id = a.assistId { result[id, default: []].insert(.assists) }
+            case .steal: result[a.playerId, default: []].insert(.steals)
+            case .block: result[a.playerId, default: []].insert(.blocks)
+            default: break
+            }
+        }
+        for credit in manual {
+            let kind: HighlightKind = switch credit.act {
+            case .one, .two, .three: .scoring
+            case .assist: .assists
+            case .move: .moves
+            }
+            result[credit.player, default: []].insert(kind)
+        }
+        return result
+    }
+
+    func kinds(_ play: GamePlay, player: UUID?) -> Set<HighlightKind> {
+        var result: Set<HighlightKind> = []
+        for angle in play.angles {
+            guard let map = roles[angle.cut.id] else { continue }
+            if let player { result.formUnion(map[player] ?? []) }
+            else { for set in map.values { result.formUnion(set) } }
+        }
+        return result.isEmpty ? [.moves] : result
+    }
+}

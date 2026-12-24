@@ -46,7 +46,7 @@ enum ReelComposition {
     }
 
     static func build(_ reel: StudyReel, assets: [String: AVAsset], render: CGSize, fill: Bool = false,
-                      voice: URL? = nil) async throws -> Built {
+                      voice: URL? = nil, sourceRanges: [ClosedRange<Double>]? = nil) async throws -> Built {
         let timeline = ReelTimeline(reel)
         let composition = AVMutableComposition()
         guard let video = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else {
@@ -119,17 +119,38 @@ enum ReelComposition {
            let track = try? await voiceAsset.loadTracks(withMediaType: .audio).first,
            let voiceTrack = composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) {
             let voiceLength = (try? await voiceAsset.load(.duration)) ?? .zero
-            let room = CMTime(seconds: max(0, timeline.duration - place.start), preferredTimescale: scale)
-            let span = CMTimeMinimum(voiceLength, room)
-            if span > .zero {
-                // In at 0:00, then an empty range before it pushes it to its
-                // place (an empty track takes nothing past its end).
-                let at = CMTime(seconds: place.start, preferredTimescale: scale)
-                do {
-                    try voiceTrack.insertTimeRange(CMTimeRange(start: .zero, duration: span), of: track, at: .zero)
-                    if at > .zero { voiceTrack.insertEmptyTimeRange(CMTimeRange(start: .zero, duration: at)) }
-                } catch {
-                    debugLog("🎙️ voice-over not placed: \(error)")
+            if let sourceRanges {
+                // The first retained narration sample may follow a silent lead-in.
+                // Subsequent slices are contiguous because narration is one take.
+                var cursor = 0.0
+                for span in sourceRanges {
+                    defer { cursor += span.upperBound - span.lowerBound }
+                    let from = max(span.lowerBound, place.start)
+                    let to = min(span.upperBound, place.start + voiceLength.seconds)
+                    guard to > from else { continue }
+                    let start = CMTime(seconds: from - place.start, preferredTimescale: scale)
+                    let end = CMTimeMinimum(voiceLength, CMTime(seconds: to - place.start, preferredTimescale: scale))
+                    guard end > start else { continue }
+                    let at = CMTime(seconds: cursor + (from - span.lowerBound), preferredTimescale: scale)
+                    let insertion = voiceTrack.timeRange.end
+                    try voiceTrack.insertTimeRange(CMTimeRange(start: start, end: end), of: track, at: insertion)
+                    if at > insertion {
+                        voiceTrack.insertEmptyTimeRange(CMTimeRange(start: insertion, end: at))
+                    }
+                }
+            } else {
+                let room = CMTime(seconds: max(0, timeline.duration - place.start), preferredTimescale: scale)
+                let span = CMTimeMinimum(voiceLength, room)
+                if span > .zero {
+                    // In at 0:00, then an empty range before it pushes it to its
+                    // place (an empty track takes nothing past its end).
+                    let at = CMTime(seconds: place.start, preferredTimescale: scale)
+                    do {
+                        try voiceTrack.insertTimeRange(CMTimeRange(start: .zero, duration: span), of: track, at: .zero)
+                        if at > .zero { voiceTrack.insertEmptyTimeRange(CMTimeRange(start: .zero, duration: at)) }
+                    } catch {
+                        debugLog("🎙️ voice-over not placed: \(error)")
+                    }
                 }
             }
         }

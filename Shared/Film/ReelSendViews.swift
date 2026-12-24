@@ -143,14 +143,29 @@ struct ReelExportSheet: View {
     @State private var shared: URL?
     @State private var outcome: String?
 
+    @State private var kinds: Set<HighlightKind> = []
+
+    private var groups: [Set<HighlightKind>] {
+        guard let clips = dataManager.highlightExportSource(reelId)?.clips,
+              clips.contains(where: { $0.highlightKinds != nil }) else { return [] }
+        return clips.map { Set($0.highlightKinds ?? [.moves]) }
+    }
+
     var body: some View {
+        let groups = self.groups
         NavigationStack {
             Form {
+                if !groups.isEmpty {
+                    let count = groups.filter { kinds.isEmpty || !$0.isDisjoint(with: kinds) }.count
+                    Section(tr("Highlights · \(count) clips", "精彩集锦 · \(count) 个片段")) {
+                        HighlightChoices(groups: groups, selection: $kinds).disabled(working)
+                    }
+                }
                 Section(isChinese ? "画面" : "Shape") {
                     Picker("", selection: $aspect) {
                         ForEach(ReelAspect.allCases) { Text($0.title(chinese: isChinese)).tag($0) }
                     }
-                    .pickerStyle(.segmented).labelsHidden()
+                    .pickerStyle(.segmented).labelsHidden().disabled(working)
                     .accessibilityIdentifier("reel.export.aspect")
                     Text(aspect == .wide ? (isChinese ? "整个画面，必要时留黑边。" : "The whole picture, with bars where shapes differ.")
                                          : (isChinese ? "填满画面，居中裁切。" : "Fills the frame, cropped around the centre."))
@@ -194,18 +209,23 @@ struct ReelExportSheet: View {
             #endif
         }
         .presentationDetents([.medium, .large])
-        .macSheetSize(width: 460, height: 460)
+        .macSheetSize(width: 460, height: groups.isEmpty ? 460 : 610)
+        .onChange(of: kinds) { _, _ in shared = nil; outcome = nil }
+        .onChange(of: aspect) { _, _ in shared = nil; outcome = nil }
     }
 
     private struct SharedFile: Identifiable { let url: URL; var id: String { url.path } }
 
     private func run(save: Bool) async {
-        guard let reel = dataManager.studyReel(reelId) else { return }
+        guard !working, let source = dataManager.highlightExportSource(reelId) else { return }
+        let selection = HighlightExport(source, kinds: kinds)
+        let reel = selection.reel
+        guard !reel.clips.isEmpty else { outcome = tr("No matching clips", "没有匹配的片段"); return }
         working = true
         defer { working = false }
         do {
             let voice = reel.voice != nil && dataManager.reelVoiceData(reel.id) != nil ? ReelVoiceFiles.url(reel: reel.id) : nil
-            let url = try await ReelExport.export(reel, aspect: aspect, voice: voice)
+            let url = try await ReelExport.export(reel, aspect: aspect, voice: voice, sourceRanges: selection.ranges)
             if save {
                 let id = await ReelExport.saveToPhotos(url, album: isChinese ? "录像研究" : "Film Study")
                 try? FileManager.default.removeItem(at: url)
